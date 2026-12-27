@@ -5,10 +5,10 @@ import QtQuick.Layouts
 import Ryoku.Blobs
 import "../../../config"
 import "../../../port/i18n"
+import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
 import "../../../components/effects"
-import "../../../services"
 
 Item {
     id: root
@@ -45,7 +45,7 @@ Item {
     BlobGroup {
         id: blobGroup
 
-        color: root.open ? Colours.palette.m3surfaceContainerHighest : Colours.tPalette.m3surfaceContainer
+        color: root.open ? Colours.palette.surfaceContainerHighest : Colours.tPalette.surfaceContainer
 
         Behavior on color {
             CAnim {}
@@ -191,7 +191,7 @@ Item {
                         active: root.separateContent
                         sourceComponent: StyledRect {
                             implicitHeight: 1
-                            color: Colours.palette.m3outline
+                            color: Colours.palette.outline
                         }
                     }
 
@@ -209,7 +209,7 @@ Item {
                         active: root.separateContent
                         sourceComponent: StyledRect {
                             implicitHeight: 1
-                            color: Colours.palette.m3outline
+                            color: Colours.palette.outline
                         }
                     }
 

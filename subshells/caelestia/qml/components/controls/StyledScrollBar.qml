@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates
 import "../../config"
+import "../../port/core/Scheme"
 import ".."
-import "../../services"
 
 ScrollBar {
     id: root
@@ -62,7 +62,7 @@ ScrollBar {
             return 0;
         }
         radius: Tokens.rounding.full
-        color: Colours.palette.m3secondary
+        color: Colours.palette.secondary
 
         MouseArea {
             id: mouse

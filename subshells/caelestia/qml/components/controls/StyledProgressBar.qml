@@ -5,8 +5,8 @@ import QtQuick.Templates
 import "../../port/core"
 import "../../port/components"
 import "../../config"
+import "../../port/core/Scheme"
 import ".."
-import "../../services"
 
 ProgressBar {
     id: root
@@ -17,8 +17,8 @@ ProgressBar {
         Stopped
     }
 
-    property color fgColour: Colours.palette.m3primary
-    property color bgColour: Colours.palette.m3secondaryContainer
+    property color fgColour: Colours.palette.primary
+    property color bgColour: Colours.palette.secondaryContainer
 
     property bool wavy
     property bool wavePaused

@@ -5,16 +5,16 @@ import "../../../port/shapes"
 import "../../../port/core"
 import "../../../config"
 import "../../../port/multimedia"
+import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/effects"
-import "../../../services"
 import "../../../utils"
 
 Item {
     id: root
 
     required property int centerWidth
-    readonly property color bgColour: Colours.tPalette.m3surfaceContainerHighest
+    readonly property color bgColour: Colours.tPalette.surfaceContainerHighest
 
     implicitWidth: Math.round(centerWidth * 0.7)
     implicitHeight: {
@@ -38,7 +38,7 @@ Item {
         anchors.centerIn: parent
 
         text: "person"
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         fontStyle: Tokens.font.icon.size(root.centerWidth / 4).build()
         visible: !pfp.ready
     }
@@ -48,6 +48,7 @@ Item {
 
         anchors.fill: shape
         source: `${Paths.home}/.face`
+        playing: true
 
         layer.enabled: true
         layer.effect: Mask {

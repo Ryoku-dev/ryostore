@@ -2,9 +2,9 @@ import QtQuick
 import "../../port/core"
 import "../../config"
 import "../../port/multimedia"
+import "../../port/core/Scheme"
 import "../../port/shaders"
 import "../../port/state"
-import "../../services"
 
 Item {
     id: root

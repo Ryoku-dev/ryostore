@@ -4,8 +4,8 @@ import QtQuick
 import Quickshell
 import "../../config"
 import "../../port/i18n"
+import "../../port/core/Scheme"
 import "../../components"
-import "../../services"
 import "."
 
 Singleton {
@@ -25,7 +25,7 @@ Singleton {
         FloatingWindow {
             id: win
 
-            color: Colours.tPalette.m3surface
+            color: Colours.tPalette.surface
             surfaceFormat.opaque: false
 
             onVisibleChanged: {

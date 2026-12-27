@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../../config"
+import "../../../port/core/Scheme"
 import "../../../port/services"
 import "../../../components"
 import "../../../components/controls"
-import "../../../services"
 
 Item {
     id: root
@@ -43,13 +43,13 @@ Item {
         Resource {
             icon: "memory_alt"
             value: Memory.percentage
-            fgColour: Colours.palette.m3tertiary
+            fgColour: Colours.palette.tertiary
         }
 
         Resource {
             icon: "hard_disk"
             value: Storage.percentage
-            fgColour: Colours.palette.m3secondary
+            fgColour: Colours.palette.secondary
         }
     }
 

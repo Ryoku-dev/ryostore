@@ -4,9 +4,9 @@ import "../../../port/core"
 import Ryoku.Blobs
 import "../../../config"
 import "../../../port/i18n"
+import "../../../port/core/Scheme"
 import "../../../port/services"
 import "../../../components"
-import "../../../services"
 
 Item {
     id: root
@@ -20,7 +20,7 @@ Item {
     BlobGroup {
         id: blobGroup
 
-        color: Colours.palette.m3surfaceContainerHighest
+        color: Colours.palette.surfaceContainerHighest
         smoothing: root.Tokens.rounding.medium
 
         Behavior on color {
@@ -151,7 +151,7 @@ Item {
                 StyledText {
                     // TRANSLATORS: %1 = lyrics backend name, e.g. LRCLIB
                     text: Tr.tr("Backend: %1").arg(CUtils.enumToString(Lyrics, "backend"))
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     animate: true
                 }
 
@@ -159,7 +159,7 @@ Item {
                     Layout.maximumWidth: Tokens.sizes.dashboard.mediaTabWidth / 2
                     // TRANSLATORS: %1/%2/%3 = matched track title, artist and album
                     text: Tr.tr("Selected candidate: %1 | %2 | %3").arg(Lyrics.selectedCandidate.title).arg(Lyrics.selectedCandidate.artist).arg(Lyrics.selectedCandidate.album)
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                     animate: true
                 }
@@ -167,7 +167,7 @@ Item {
                 StyledText {
                     // TRANSLATORS: %1 = lyric timing offset; ms is the millisecond unit, leave untranslated
                     text: Tr.tr("Offset: %1 ms").arg(Lyrics.offset)
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     animate: true
                 }
             }
@@ -183,7 +183,7 @@ Item {
                     id: placeholderText
 
                     text: Lyrics.loading ? Tr.tr("Loading...") : Tr.tr("No lyrics found")
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                     animate: true
                 }

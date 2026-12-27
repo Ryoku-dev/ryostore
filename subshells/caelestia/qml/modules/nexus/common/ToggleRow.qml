@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
 import "../../../config"
+import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
-import "../../../services"
 
 StyledSwitch {
     id: root
@@ -74,7 +74,7 @@ StyledSwitch {
 
                 visible: root.subtext
                 text: root.subtext
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 elide: Text.ElideRight
             }
