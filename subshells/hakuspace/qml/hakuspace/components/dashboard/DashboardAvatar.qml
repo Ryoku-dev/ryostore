@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Effects
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 
 Item {
@@ -92,9 +91,9 @@ Item {
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: UiCatalog.icons.logo
+                    text: "󰮯"
                     color: Theme.accent
-                    font.family: Theme.iconFontFamily
+                    font.family: Theme.fontFamily
                     font.pixelSize: Math.max(30, Math.round(root.diameter * 0.26))
                     font.weight: Font.Bold
                 }

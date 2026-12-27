@@ -1,11 +1,11 @@
 import QtQuick
-import QtQuick.Controls as Controls
+import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import "../../services"
 import "../../config/UiCatalog.js" as UiCatalog
 import "../motion" as Motion
-import "../ui" as UI
+import "../settings" as Settings
 import "../base" as Base
 
 Item {
@@ -42,7 +42,6 @@ Item {
     readonly property var visibleItems: filteredItems()
     signal restoreSearchFocus()
     signal launched()
-    signal settingsRequested(string category)
     signal highlightedLabelChanged(string label)
 
     // Normalize the General tab search prefix.
@@ -101,13 +100,6 @@ Item {
     function closeEditor() {
         editorRequested = false
         if (visible && panelOpen) restoreSearchFocus()
-    }
-
-    function reloadQuickshell() {
-        if (LockState.locked) return
-        closeRail()
-        root.launched()
-        Qt.callLater(function() { Quickshell.reload(false) })
     }
 
     // Confirm deletion inside the row before sending a mutation to the backend.
@@ -174,7 +166,10 @@ Item {
                 return
             }
             if (item.action === "settings") {
-                root.settingsRequested(item.settingsCategory || "")
+                // Closing the menu clears its output name before Settings takes ownership.
+                var screenName = UiState.hakuMenuScreenName
+                root.launched()
+                UiState.openSettings(screenName)
                 return
             }
             if (item.action === "shellSwitcher") {
@@ -253,21 +248,13 @@ Item {
             currentIndex: count > 0 ? 0 : -1
             model: root.visibleItems
             // Keep Add reachable when every custom row is hidden, disabled or removed.
-            header: Item {
-                width: generalList.width
-                height: visible ? headerActions.implicitHeight : 0
+            header: GeneralDivider {
+                width: generalList.width - vbar.reservedGutter
+                height: visible ? implicitHeight : 0
                 visible: root.customItems.length === 0 && root.normalizedQuery().length === 0
-
-                GeneralDivider {
-                    id: headerActions
-                    anchors.fill: parent
-                    anchors.rightMargin: vbar.reservedGutter
-                    showLine: false
-                    showAdd: !GeneralMenuService.busy
-                    showReload: !LockState.locked
-                    onAddRequested: root.openEditor(null)
-                    onReloadRequested: root.reloadQuickshell()
-                }
+                showLine: false
+                showAdd: !GeneralMenuService.busy
+                onAddRequested: root.openEditor(null)
             }
             onCurrentIndexChanged: {
                 root.syncSelectionLabel();
@@ -285,7 +272,7 @@ Item {
                 transformOrigin: Item.Center
             }
 
-            Controls.ScrollBar.vertical: Motion.HScrollBar {
+            ScrollBar.vertical: Motion.HScrollBar {
                 id: vbar
             }
 
@@ -311,13 +298,11 @@ Item {
                         Layout.preferredHeight: root.sectionGap
                         visible: !!rowWrap.modelData.sectionStart
                         showAdd: root.normalizedQuery().length === 0
-                        showReload: root.normalizedQuery().length === 0 && !LockState.locked
                         enabled: !GeneralMenuService.busy
                         onAddRequested: root.openEditor(null)
-                        onReloadRequested: root.reloadQuickshell()
                     }
 
-                    UI.Button {
+                    Motion.MorphButton {
                         id: row
                         objectName: "general-row-" + rowWrap.modelData.id
                         z: 1
@@ -326,13 +311,21 @@ Item {
                         Layout.columnSpan: rail.visible ? 1 : 2
                         Layout.fillWidth: true
                         Layout.preferredHeight: root.rowHeight
-                        variant: "ghost"
-                        activeFocusOnTab: false
-                        pointerArea.objectName: "general-row-input-" + rowWrap.modelData.id
-                        pointerArea.acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        interactive: false
+                        externalHovered: rowInput.containsMouse
+                        externalPressed: rowInput.pressed
                         radius: Theme.radius
                         selected: generalList.currentIndex === rowWrap.index
+                        selectedOverridesHover: true
+                        idleColor: "transparent"
+                        hoverColor: (selected || focused) ? "transparent" : root.rowHoverColor
+                        pressedColor: (selected || focused) ? "transparent" : root.rowHoverColor
                         selectedColor: "transparent"
+                        foregroundColor: Theme.fg
+                        hoverForegroundColor: (selected || focused) ? Theme.onAccentColor : Theme.fg
+                        pressedForegroundColor: (selected || focused) ? Theme.onAccentColor : Theme.fg
+                        selectedForegroundColor: Theme.onAccentColor
+                        hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
                         pressScaleDelta: 0.012
 
                         Component.onCompleted: {
@@ -353,53 +346,31 @@ Item {
                                 root.syncSelectionLabel()
                             }
                         }
+                        Accessible.role: Accessible.Button
                         Accessible.name: rowWrap.modelData.label
-                        onClicked: root.rowClicked(rowWrap.index, Qt.LeftButton)
-
-                        Connections {
-                            target: row.pointerArea
-                            function onClicked(mouse) {
-                                if (mouse.button === Qt.RightButton) root.rowClicked(rowWrap.index, Qt.RightButton)
-                            }
+                        Accessible.onPressAction: root.activateIndex(rowWrap.index)
+                        MouseArea {
+                            id: rowInput
+                            objectName: "general-row-input-" + rowWrap.modelData.id
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: mouse => root.rowClicked(rowWrap.index, mouse.button)
                         }
 
-                        Row {
-                            id: generalRowContent
+                        Text {
                             anchors.left: parent.left
                             anchors.leftMargin: Theme.pad * 1.5
                             anchors.right: parent.right
                             anchors.rightMargin: Theme.pad * 1.5
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: Theme.spaceMd
-                            // Keep content fixed while the row and selection surface scale around their center.
-                            transform: Scale {
-                                origin.x: row.width / 2 - (Theme.pad * 1.5)
-                                origin.y: generalRowContent.height / 2
-                                xScale: 1 / row.scale
-                                yScale: 1 / row.scale
-                            }
-
-                            Text {
-                                id: generalRowIcon
-                                width: Theme.iconMd
-                                horizontalAlignment: Text.AlignHCenter
-                                visible: (rowWrap.modelData.icon || "").length > 0
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: rowWrap.modelData.icon || ""
-                                color: row.foreground
-                                font.family: Theme.iconFontFamily
-                                font.pixelSize: Theme.iconSm
-                            }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: Math.max(0, parent.width - (generalRowIcon.visible ? generalRowIcon.width + parent.spacing : 0))
-                                text: rowWrap.modelData.label
-                                color: row.foreground
-                                font.family: Theme.fontFamily
-                                font.pixelSize: Theme.fontSize + 1
-                                font.weight: (row.selected || row.focused) ? Font.Medium : Font.Normal
-                                elide: Text.ElideRight
-                            }
+                            text: rowWrap.modelData.icon + "  " + rowWrap.modelData.label
+                            color: row.foreground
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontSize + 1
+                            font.weight: (row.selected || row.focused) ? Font.Medium : Font.Normal
+                            elide: Text.ElideRight
                         }
                     }
 
@@ -413,54 +384,69 @@ Item {
                         enabled: !GeneralMenuService.busy
                         z: 2
                         spacing: Theme.spaceSm
-                        UI.Button {
+                        Settings.SettingsActionButton {
                             id: editButton
                             objectName: "general-edit-" + rowWrap.modelData.id
                             width: 32; height: 32
                             visible: root.deleteRowId !== rowWrap.modelData.id
-                            icon: UiCatalog.icons.edit
-                            iconSize: Theme.iconMd
+                            text: ""
                             idleColor: Theme.hoverMuted
+                            hoverColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.12))
+                            pressedColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.2))
                             foregroundColor: Theme.fg
                             hoverForegroundColor: foregroundColor
+                            pressedForegroundColor: foregroundColor
                             hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
+                            activeFocusOnTab: true; focused: activeFocus
                             Accessible.name: "Edit " + rowWrap.modelData.label
                             onClicked: root.openEditor(rowWrap.modelData)
-                            UI.Tooltip { target: editButton; active: editButton.hovered; text: "Edit custom action" }
+                            Keys.onReturnPressed: clicked()
+                            Keys.onSpacePressed: clicked()
+                            Settings.SettingsTooltip { target: editButton; active: editButton.hovered; text: "Edit custom action" }
                         }
-                        UI.Button {
+                        Settings.SettingsActionButton {
                             id: deleteButton
                             objectName: "general-delete-" + rowWrap.modelData.id
                             width: root.deleteRowId === rowWrap.modelData.id ? 84 : 32
                             height: 32
-                            icon: root.deleteRowId === rowWrap.modelData.id ? "" : UiCatalog.icons.trash
-                            text: root.deleteRowId === rowWrap.modelData.id ? "Delete?" : ""
-                            iconSize: Theme.iconMd
+                            text: root.deleteRowId === rowWrap.modelData.id ? "Delete?" : "󰆴"
                             idleColor: Theme.hoverMuted
+                            hoverColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.12))
+                            pressedColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.2))
                             foregroundColor: Theme.fg
                             hoverForegroundColor: foregroundColor
+                            pressedForegroundColor: foregroundColor
                             hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
+                            activeFocusOnTab: true; focused: activeFocus
                             Accessible.name: root.deleteRowId === rowWrap.modelData.id ? "Confirm delete " + rowWrap.modelData.label : "Delete " + rowWrap.modelData.label
                             onClicked: root.deleteAction(rowWrap.modelData)
+                            Keys.onReturnPressed: clicked()
+                            Keys.onSpacePressed: clicked()
                             Behavior on width { NumberAnimation { duration: HAnimation.fast } }
-                            UI.Tooltip {
+                            Settings.SettingsTooltip {
                                 objectName: "general-delete-tooltip-" + rowWrap.modelData.id
                                 target: deleteButton
                                 active: deleteButton.hovered || deleteButton.activeFocus
                                 text: root.deleteRowId === rowWrap.modelData.id ? "Confirm deletion" : "Delete custom action"
                             }
                         }
-                        UI.Button {
+                        Settings.SettingsActionButton {
                             objectName: "general-delete-cancel-" + rowWrap.modelData.id
                             width: 32; height: 32
                             visible: root.deleteRowId === rowWrap.modelData.id
-                            icon: UiCatalog.icons.close
+                            text: "×"
                             idleColor: Theme.hoverMuted
+                            hoverColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.12))
+                            pressedColor: Qt.tint(Theme.hoverMuted, Qt.alpha(Theme.accent, 0.2))
                             foregroundColor: Theme.fg
                             hoverForegroundColor: foregroundColor
+                            pressedForegroundColor: foregroundColor
                             hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
+                            activeFocusOnTab: true; focused: activeFocus
                             Accessible.name: "Cancel delete"
                             onClicked: root.deleteRowId = ""
+                            Keys.onReturnPressed: clicked()
+                            Keys.onSpacePressed: clicked()
                         }
                     }
                 }

@@ -2039,13 +2039,19 @@
       "accent": "#7aa2f7",
       "author": "Hakuimaku",
       "description": "The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes.\n\nPorted by the Ryoku team.",
-      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
-      "downloadPaused": true,
       "id": "hakuspace",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "29db8de0e78a3d4a9ed31df1749f609f1ff928849e82a1f754e10da4a7956b24",
+      "manifestSha256": "c78d94496b3a8c9ff84c80bf74b66c103edfe48db9fda06ea607fb26b65e6928",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.12,
+          "gpuMB": 49.8,
+          "launchesPerMin": 0.0,
+          "pssMB": 40.7,
+          "wakeupsPerSec": 10.7
+        },
+        "resourceTier": "standard",
         "standaloneBar": true
       },
       "name": "HakuSpace",
@@ -2053,178 +2059,178 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1437700,
-          "files": 199,
+          "bytes": 1273447,
+          "files": 182,
           "name": "HakuSpace"
         },
         "clipboard/hakuspace-clipboard": {
-          "bytes": 962995,
-          "files": 141,
+          "bytes": 766832,
+          "files": 121,
           "name": "HakuSpace Clipboard"
         },
         "colorscheme/hakuspace-green": {
-          "bytes": 532294,
-          "files": 91,
+          "bytes": 392217,
+          "files": 76,
           "name": "HakuSpace Green"
         },
         "colorscheme/hakuspace-grey": {
-          "bytes": 532294,
-          "files": 91,
+          "bytes": 392217,
+          "files": 76,
           "name": "HakuSpace Grey"
         },
         "colorscheme/hakuspace-peach": {
-          "bytes": 532294,
-          "files": 91,
+          "bytes": 392217,
+          "files": 76,
           "name": "HakuSpace Peach"
         },
         "colorscheme/hakuspace-pink": {
-          "bytes": 532294,
-          "files": 91,
+          "bytes": 392217,
+          "files": 76,
           "name": "HakuSpace Pink"
         },
         "colorscheme/hakuspace-slate-blue": {
-          "bytes": 532294,
-          "files": 91,
+          "bytes": 392217,
+          "files": 76,
           "name": "HakuSpace Slate Blue"
         },
         "colorscheme/hakuspace-white": {
-          "bytes": 532294,
-          "files": 91,
+          "bytes": 392217,
+          "files": 76,
           "name": "HakuSpace White"
         },
         "colorscheme/hakuspace-yellow": {
-          "bytes": 532294,
-          "files": 91,
+          "bytes": 392217,
+          "files": 76,
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 4924253,
-          "files": 454,
+          "bytes": 2714878,
+          "files": 324,
           "name": "HakuSpace"
         },
         "dock/hakuspace-dock": {
-          "bytes": 602165,
-          "files": 104,
+          "bytes": 487661,
+          "files": 94,
           "name": "HakuSpace Dockbar"
         },
         "launcher/hakuspace-hakumenu": {
-          "bytes": 1167551,
-          "files": 157,
+          "bytes": 967180,
+          "files": 138,
           "name": "HakuMenu"
         },
         "lockscreen/hakuspace-lock": {
-          "bytes": 594554,
-          "files": 99,
+          "bytes": 454366,
+          "files": 84,
           "name": "HakuSpace Lock"
         },
         "notification/hakuspace-notification": {
-          "bytes": 549559,
-          "files": 94,
+          "bytes": 398842,
+          "files": 78,
           "name": "HakuSpace Notifications"
         },
         "osd/hakuspace-osd": {
-          "bytes": 536249,
-          "files": 91,
+          "bytes": 396172,
+          "files": 76,
           "name": "HakuSpace OSD"
         },
         "overview/hakuspace-windows": {
-          "bytes": 563450,
-          "files": 100,
+          "bytes": 411737,
+          "files": 83,
           "name": "HakuSpace Window Navigator"
         },
         "powerMenu/hakuspace-power": {
-          "bytes": 962983,
-          "files": 141,
+          "bytes": 766820,
+          "files": 121,
           "name": "HakuSpace Power"
         },
         "preset/hakuspace-default": {
-          "bytes": 531888,
-          "files": 91,
+          "bytes": 391811,
+          "files": 76,
           "name": "HakuSpace"
         },
         "preset/hakuspace-green": {
-          "bytes": 532020,
-          "files": 91,
+          "bytes": 391943,
+          "files": 76,
           "name": "HakuSpace Green"
         },
         "preset/hakuspace-green-light": {
-          "bytes": 532021,
-          "files": 91,
+          "bytes": 391944,
+          "files": 76,
           "name": "HakuSpace Green Light"
         },
         "preset/hakuspace-grey": {
-          "bytes": 532019,
-          "files": 91,
+          "bytes": 391942,
+          "files": 76,
           "name": "HakuSpace Grey"
         },
         "preset/hakuspace-grey-light": {
-          "bytes": 532020,
-          "files": 91,
+          "bytes": 391943,
+          "files": 76,
           "name": "HakuSpace Grey Light"
         },
         "preset/hakuspace-peach": {
-          "bytes": 532020,
-          "files": 91,
+          "bytes": 391943,
+          "files": 76,
           "name": "HakuSpace Peach"
         },
         "preset/hakuspace-peach-light": {
-          "bytes": 532021,
-          "files": 91,
+          "bytes": 391944,
+          "files": 76,
           "name": "HakuSpace Peach Light"
         },
         "preset/hakuspace-pink": {
-          "bytes": 532019,
-          "files": 91,
+          "bytes": 391942,
+          "files": 76,
           "name": "HakuSpace Pink"
         },
         "preset/hakuspace-pink-light": {
-          "bytes": 532020,
-          "files": 91,
+          "bytes": 391943,
+          "files": 76,
           "name": "HakuSpace Pink Light"
         },
         "preset/hakuspace-slate-blue": {
-          "bytes": 532025,
-          "files": 91,
+          "bytes": 391948,
+          "files": 76,
           "name": "HakuSpace Slate Blue"
         },
         "preset/hakuspace-slate-blue-light": {
-          "bytes": 532026,
-          "files": 91,
+          "bytes": 391949,
+          "files": 76,
           "name": "HakuSpace Slate Blue Light"
         },
         "preset/hakuspace-white": {
-          "bytes": 532020,
-          "files": 91,
+          "bytes": 391943,
+          "files": 76,
           "name": "HakuSpace White"
         },
         "preset/hakuspace-white-light": {
-          "bytes": 532021,
-          "files": 91,
+          "bytes": 391944,
+          "files": 76,
           "name": "HakuSpace White Light"
         },
         "preset/hakuspace-yellow": {
-          "bytes": 532021,
-          "files": 91,
+          "bytes": 391944,
+          "files": 76,
           "name": "HakuSpace Yellow"
         },
         "preset/hakuspace-yellow-light": {
-          "bytes": 532022,
-          "files": 91,
+          "bytes": 391945,
+          "files": 76,
           "name": "HakuSpace Yellow Light"
         },
         "settings/hakuspace-settings": {
-          "bytes": 541762,
-          "files": 91,
+          "bytes": 401685,
+          "files": 76,
           "name": "HakuSpace"
         },
         "sidebar/hakuspace-sidebar": {
-          "bytes": 557924,
-          "files": 93,
+          "bytes": 426410,
+          "files": 80,
           "name": "HakuSpace Control Center"
         },
         "wallpaperPicker/hakuspace-wallpaper": {
-          "bytes": 737073,
-          "files": 116,
+          "bytes": 603114,
+          "files": 101,
           "name": "HakuSpace Wallpapers"
         }
       },
@@ -2306,7 +2312,7 @@
       ],
       "upstream": "https://github.com/hakuimaku/hakuspace",
       "upstreamTracked": true,
-      "version": "0.2.4"
+      "version": "0.2.3"
     },
     {
       "accent": "#cbc4cb",
@@ -5398,7 +5404,7 @@
       "id": "iris",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "6f3ccc8367d1e0ef90a65f5900067d22040db84b789ddd19da42363ad1e78d7a",
+      "manifestSha256": "40e3579e75cecc20c60f7e4f54a1e07f6d603ee874bc65c6873f69dc344a4624",
       "metadata": {
         "standaloneBar": true
       },
@@ -5407,7 +5413,7 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 20613292,
+          "bytes": 20615025,
           "files": 1111,
           "name": "Shima"
         },
@@ -5657,7 +5663,7 @@
           "name": "Zenburn"
         },
         "desktop": {
-          "bytes": 50280416,
+          "bytes": 50282149,
           "files": 1789,
           "name": "Shima"
         },
@@ -6077,7 +6083,7 @@
           "name": "Zenburn"
         },
         "sidebar/iris-control-center": {
-          "bytes": 19291912,
+          "bytes": 19293645,
           "files": 1037,
           "name": "Shima Control Center"
         },
@@ -6277,7 +6283,7 @@
       ],
       "upstream": "https://github.com/snowarch/iNiR",
       "upstreamTracked": true,
-      "version": "3.0.5",
+      "version": "3.0.6",
       "widgets": {
         "inir": [
           {
@@ -6837,28 +6843,28 @@
     },
     {
       "accent": "#7aa2f7",
-      "author": "Himanshu",
-      "description": "NetScope displays real-time network download and upload speeds in a compact two-card widget. It uses Ryoku's shared network monitor and adapts its colours to the desktop wallpaper through Material You theming. Designed to provide useful network information without cluttering the desktop.",
+      "author": "Himanshu Chandani",
+      "description": "A versatile collection of thoughtfully designed desktop widgets focused on simplicity, functionality, and seamless integration with the Ryoku desktop environment. Built to provide useful information, convenient tools, and a consistent visual experience while keeping the desktop clean, customizable, and clutter-free.\n\nWhat it touches\nNetwork: Fetches public LeetCode GraphQL statistics for the entered username.",
       "id": "netscope",
       "license": "GPL-3.0-or-later",
       "manifest": "manifest.json",
-      "manifestSha256": "7479285eb2c46b304043642dac7c807dab6f5e9920093391ea51883bd315eaca",
+      "manifestSha256": "3126d40ec9cd93f1f0d957167db6f96dcad95df484bcaed838bbab93eee9d0a8",
       "metadata": {
         "componentsOnly": true
       },
-      "name": "NetScope",
+      "name": "Hi Widgets",
       "official": false,
       "origin": "ryoku-original",
       "parts": {
         "desktop": {
-          "bytes": 424876,
-          "files": 10,
-          "name": "NetScope"
+          "bytes": 292798,
+          "files": 14,
+          "name": "Hi Widgets"
         },
         "desktopWidgets/netscope": {
-          "bytes": 43486,
-          "files": 5,
-          "name": "NetScope"
+          "bytes": 70364,
+          "files": 9,
+          "name": "Hi Widgets"
         }
       },
       "path": "subshells/netscope",
@@ -6874,22 +6880,29 @@
         "screenshots/screenshot-3.webp",
         "screenshots/screenshot-4.webp"
       ],
-      "summary": "Live download and upload speed monitor for your desktop.",
+      "summary": "A collection of lightweight, customizable desktop widgets designed to bring useful information and functionality to your Ryoku desktop.",
       "surface": "#101010",
       "tags": [
-        "widget",
-        "network",
+        "widgets",
+        "desktop",
+        "productivity",
+        "customization",
         "monitoring",
-        "desktop"
+        "coding"
       ],
       "upstream": "https://github.com/himanshu110109/ryoku-widget-netscope",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "widgets": {
         "netscope": [
           {
             "icon": "network_check",
             "id": "netscope",
             "label": "NetScope"
+          },
+          {
+            "icon": "code",
+            "id": "leettrack",
+            "label": "LeetTrack"
           }
         ]
       }

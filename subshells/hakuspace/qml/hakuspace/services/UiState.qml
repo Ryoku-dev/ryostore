@@ -1,7 +1,6 @@
 pragma Singleton
 import QtQuick
 import Quickshell
-import Quickshell.Io
 
 QtObject {
     id: root
@@ -17,7 +16,6 @@ QtObject {
     // Release the previous lease synchronously before announcing the new owner.
     function claimInteraction(owner, screenName) {
         if (interactionOwner === owner && interactionScreenName === screenName) return
-        if (owner && owner !== "desktopWidgetDrawer") closeDesktopWidgetDrawer()
         interactionReleasing(interactionOwner, interactionScreenName)
         interactionOwner = ""
         interactionScreenName = screenName || ""
@@ -98,12 +96,9 @@ QtObject {
 
     // Suspend the layer's keyboard lease without closing its draft-owning surface.
     function beginNativeDialog(owner) {
-        var isActive = owner === "settings" ? settingsOpen
-            : activePanel === owner
-        if (nativeDialogOpen || !isActive) return 0
+        if (nativeDialogOpen || activePanel !== owner) return 0
         nativeDialogOwner = owner
-        nativeDialogScreenName = owner === "settings" ? settingsScreenName
-            : interactionScreenName
+        nativeDialogScreenName = interactionScreenName
         ++nativeDialogSerial
         claimInteraction("nativeDialog", nativeDialogScreenName)
         return nativeDialogSerial
@@ -116,10 +111,8 @@ QtObject {
         var screenName = nativeDialogScreenName
         nativeDialogOwner = ""
         nativeDialogScreenName = ""
-        var stillOpen = owner === "settings" ? settingsOpen
-            : activePanel === owner
         if (interactionOwner === "nativeDialog") {
-            if (stillOpen) claimInteraction(owner, screenName)
+            if (activePanel === owner) claimInteraction(owner, screenName)
             else releaseInteraction("nativeDialog", screenName)
         }
         nativeDialogFinished(owner, screenName)
@@ -136,21 +129,6 @@ QtObject {
     }
 
     property string navigationMode: "closed"
-    property string _prevNavigationMode: "closed"
-    onNavigationModeChanged: {
-        var prev = _prevNavigationMode
-        var next = navigationMode
-        if (next === prev) return
-        _prevNavigationMode = next
-        if (next === "handoff-dashboard") {
-            SoundEffects.play("dashboard.open")
-        } else if (next === "handoff-sidebar") {
-            SoundEffects.play("sidebar.open")
-        } else if (next === "open" || (next === "closed" && activePanel === "")) {
-            if (prev === "handoff-dashboard") SoundEffects.play("dashboard.close")
-            else if (prev === "handoff-sidebar") SoundEffects.play("sidebar.close")
-        }
-    }
     property string navigationScreenName: ""
     // Visual ownership intentionally outlives logical navigation state while
     // the close morph finishes, so TopBar left modules do not reappear under
@@ -164,11 +142,7 @@ QtObject {
     property var appMenu: null
     property var notificationPanel: null
     // Select the root page independently of HakuMenu's retained submode.
-    readonly property var hakuPanelTabs: ["hakumenu", "controlCenter", "taskManager"]
     property string hakuPanelTab: "hakumenu"
-    onHakuPanelTabChanged: {
-        if (activePanel === "hakumenu") SoundEffects.play("tab.switch")
-    }
     property string hakuMenuMode: "closed"
     property string hakuMenuScreenName: ""
     // Retain the source-selected presentation for the current menu lifetime.
@@ -179,8 +153,7 @@ QtObject {
     signal hakuMenuReturnRequested(string screenName)
     property string hakuMenuQuery: ""
     property string hakuMenuSelectionLabel: ""
-    property bool hakuMenuPerformancePinned: false
-    // Carry the requested domain until its Settings panel can select it.
+    // Remember the requested Settings domain when opening from the wallpaper browser.
     property string settingsGroup: ""
     // Wallpaper presentation shares one interaction owner and output.
     property string wallpaperPresentation: "closed"
@@ -192,12 +165,7 @@ QtObject {
     property string actionMenuScreenName: ""
     property string actionMenuFlow: ""
     property bool actionMenuCloseRequested: false
-    // Keep Settings independent of mutually exclusive panels so it stays open across outside clicks and other layers.
-    property bool settingsOpen: false
     property string settingsScreenName: ""
-    property string settingsReturnScreenName: ""
-    property string settingsReturnCategory: ""
-    property var settingsPendingExternalCmd: null
     // Keep the pinned note independent of mutually exclusive panels.
     property bool tempNoteOpen: false
     // Assign the shared scratch editor to exactly one output.
@@ -217,12 +185,11 @@ QtObject {
     signal taskManagerClosing(string screenName)
     signal taskManagerFocusRequested(string screenName)
     readonly property string hakuMenuTabLabel: hakuPanelTab === "taskManager" ? "Performance"
-                                                   : hakuPanelTab === "controlCenter" ? "Hub"
                                                    : hakuMenuMode === "general" ? "General"
                                                    : hakuMenuMode === "drun" ? "Drun"
                                                    : hakuMenuMode === "theme" ? "Theme"
                                                    : ""
-    readonly property string hakuMenuBreadcrumb: hakuPanelTab !== "hakumenu"
+    readonly property string hakuMenuBreadcrumb: hakuPanelTab === "taskManager"
                                                   ? hakuMenuTabLabel
                                                   : (hakuMenuSelectionLabel.length > 0
                                                      ? hakuMenuTabLabel + " → " + hakuMenuSelectionLabel
@@ -436,7 +403,7 @@ QtObject {
 
     // Switch root pages without changing the panel or HakuMenu submode.
     function setHakuPanelTab(tab) {
-        if (hakuPanelTabs.indexOf(tab) < 0) return
+        if (tab !== "hakumenu" && tab !== "taskManager") return
         hakuPanelTab = tab
     }
 
@@ -476,11 +443,6 @@ QtObject {
         closeHakuMenu()
     }
 
-    // Toggle pin state for keeping HakuMenu open on the Performance tab when the pointer exits.
-    function toggleHakuMenuPerformancePinned() {
-        hakuMenuPerformancePinned = !hakuMenuPerformancePinned
-    }
-
     // Closes HakuMenu panel and resets query and selection state.
     function closeHakuMenu() {
         if (activePanel === "hakumenu") activePanel = ""
@@ -489,7 +451,6 @@ QtObject {
         hakuMenuScreenName = ""
         hakuMenuQuery = ""
         hakuMenuSelectionLabel = ""
-        hakuMenuPerformancePinned = false
         hakuMenuStyle = "topFlare"
         hakuMenuAnchorRect = null
         hakuMenuSource = ""
@@ -637,7 +598,7 @@ QtObject {
 
     // Toggles centered settings panel visibility for the specified screen.
     function toggleSettings(screenName) {
-        if (settingsOpen && (!screenName || settingsScreenName === screenName)) {
+        if (activePanel === "settings" && (!screenName || settingsScreenName === screenName)) {
             closeSettings()
             return
         }
@@ -646,140 +607,13 @@ QtObject {
 
     // Closes centered settings panel.
     function closeSettings() {
-        if (!settingsOpen) return
-        var prevScreen = settingsScreenName
-        settingsOpen = false
+        if (activePanel === "settings") activePanel = ""
         settingsScreenName = ""
-        releaseInteraction("settings", prevScreen)
     }
 
     // Closes settings panel if active on the specified screen.
     function closeSettingsIfScreen(screenName) {
         if (settingsScreenName === screenName) closeSettings()
-    }
-
-    property bool desktopWidgetDrawerOpen: false
-    property bool desktopWidgetDrawerCloseRequested: false
-    property string desktopWidgetDrawerScreenName: ""
-
-    property Connections desktopWidgetEvents: Connections {
-        target: DesktopWidgetService
-        function onEnabledChanged() {
-            if (!DesktopWidgetService.enabled) root.closeDesktopWidgetDrawer()
-        }
-    }
-
-    function openDesktopWidgetDrawer(screenName) {
-        if (!screenName || AppState.shellBackend !== "hikai" || !DesktopWidgetService.enabled) return
-        if (activePanel === "navigation") closeNavigation()
-        if (activePanel === "hakumenu") closeHakuMenu()
-        if (activePanel === "wallpaper") closeWallpaper()
-        if (activePanel === "actionMenu") closeActionMenu()
-        if (activePanel === "notifications") closeNotifications()
-        if (activePanel === "tray") closeTrayMenu()
-        if (activePanel === "appMenu") closeAppMenu()
-        if (agentOpen) closeAgent()
-        if (activePanel) activePanel = ""
-        if (desktopWidgetDrawerScreenName && desktopWidgetDrawerScreenName !== screenName)
-            forceCloseDesktopWidgetDrawerIfScreen(desktopWidgetDrawerScreenName)
-        desktopWidgetDrawerScreenName = screenName
-        desktopWidgetDrawerCloseRequested = false
-        desktopWidgetDrawerOpen = true
-        claimInteraction("desktopWidgetDrawer", screenName)
-    }
-
-    function openDesktopWidgetDrawerFromHakuMenu() {
-        const screenName = hakuMenuScreenName || (Quickshell.screens.length ? Quickshell.screens[0].name : "")
-        if (!DesktopWidgetService.enabled) return
-        closeHakuMenu()
-        openDesktopWidgetDrawer(screenName)
-    }
-
-    function closeDesktopWidgetDrawer() {
-        if (!desktopWidgetDrawerOpen) return
-        desktopWidgetDrawerCloseRequested = true
-    }
-
-    function finishCloseDesktopWidgetDrawer(screenName) {
-        if (desktopWidgetDrawerScreenName !== screenName) return
-        desktopWidgetDrawerOpen = false
-        desktopWidgetDrawerCloseRequested = false
-        releaseInteraction("desktopWidgetDrawer", screenName)
-        desktopWidgetDrawerScreenName = ""
-    }
-
-    function forceCloseDesktopWidgetDrawerIfScreen(screenName) {
-        finishCloseDesktopWidgetDrawer(screenName)
-    }
-
-    function toggleDesktopWidgetDrawer(screenName) {
-        if (desktopWidgetDrawerOpen && !desktopWidgetDrawerCloseRequested && desktopWidgetDrawerScreenName === screenName)
-            closeDesktopWidgetDrawer()
-        else openDesktopWidgetDrawer(screenName)
-    }
-
-    // Bottom-center Hikai Agent panel lifecycle (persistent across outside clicks and other layers).
-    property bool agentOpen: false
-    property string agentScreenName: ""
-    property bool agentCloseRequested: false
-    property string agentTriggerScreenName: ""
-    property real agentTriggerPointerX: NaN
-    signal dockRevealRequested(string screenName)
-    signal taskbarRevealRequested(string screenName)
-
-    function setAgentTriggerHover(screenName, active, pointerX) {
-        if (active && screenName) {
-            agentTriggerScreenName = screenName
-            agentTriggerPointerX = isFinite(pointerX) ? pointerX : NaN
-        } else if (!screenName || agentTriggerScreenName === screenName) {
-            agentTriggerScreenName = ""
-            agentTriggerPointerX = NaN
-        }
-    }
-
-    function openAgent(screenName) {
-        if (!screenName) return
-        agentCloseRequested = false
-        agentScreenName = screenName
-        agentOpen = true
-        claimInteraction("agent", screenName)
-    }
-
-    function toggleAgent(screenName) {
-        if (agentOpen && (!screenName || agentScreenName === screenName)) {
-            if (agentCloseRequested) {
-                agentCloseRequested = false
-                return
-            }
-            closeAgent()
-            return
-        }
-        openAgent(screenName)
-    }
-
-    function closeAgent() {
-        if (agentOpen) agentCloseRequested = true
-    }
-
-    function finishCloseAgent(screenName) {
-        if (!agentOpen || agentScreenName !== screenName) return
-        agentCloseRequested = false
-        agentOpen = false
-        agentScreenName = ""
-        releaseInteraction("agent", screenName)
-    }
-
-    function forceCloseAgentIfScreen(screenName) {
-        if (agentScreenName !== screenName) return
-        agentCloseRequested = false
-        agentOpen = false
-        agentScreenName = ""
-        releaseInteraction("agent", screenName)
-    }
-
-    function closeAgentIfScreen(screenName) {
-        if (agentScreenName === screenName) closeAgent()
-        if (agentTriggerScreenName === screenName) setAgentTriggerHover(screenName, false, NaN)
     }
 
     // Opens action menu panel with specified flow page on a screen.
@@ -840,6 +674,7 @@ QtObject {
     onActivePanelChanged: {
         var output = activePanel === "navigation" ? navigationScreenName
             : activePanel === "imageEditor" ? imageEditorScreenName
+            : activePanel === "settings" ? settingsScreenName
             : activePanel === "wallpaper" ? wallpaperScreenName
             : activePanel === "actionMenu" ? actionMenuScreenName
             : activePanel === "hakumenu" ? hakuMenuScreenName
@@ -875,41 +710,12 @@ QtObject {
             hakuMenuScreenName = ""
             hakuMenuQuery = ""
             hakuMenuSelectionLabel = ""
-            hakuMenuPerformancePinned = false
             hakuMenuStyle = "topFlare"
             hakuMenuAnchorRect = null
             hakuMenuSource = ""
         }
-    }
-
-    // Compositor-neutral state for suppressing edge triggers during active window drags.
-    property bool windowDragActive: false
-    property bool _edgeTriggerCooldown: false
-    readonly property bool edgeTriggerSuppressed: windowDragActive || _edgeTriggerCooldown
-    property Timer _windowDragWatchdog: Timer {
-        interval: 30000
-        repeat: false
-        onTriggered: root.setWindowDragActive(false)
-    }
-    property Timer _edgeTriggerCooldownTimer: Timer {
-        interval: 450
-        repeat: false
-        onTriggered: root._edgeTriggerCooldown = false
-    }
-
-    function setWindowDragActive(active: bool) {
-        if (active) {
-            _edgeTriggerCooldownTimer.stop()
-            _edgeTriggerCooldown = false
-            windowDragActive = true
-            _windowDragWatchdog.restart()
-        } else {
-            _windowDragWatchdog.stop()
-            if (windowDragActive) {
-                windowDragActive = false
-                _edgeTriggerCooldown = true
-                _edgeTriggerCooldownTimer.restart()
-            }
+        if (activePanel !== "settings") {
+            settingsScreenName = ""
         }
     }
 

@@ -12,7 +12,7 @@ import "../config/Defaults.js" as Defaults
 // defaults, validation and draft/apply/discard flow are upstream's. Choices
 // upstream kept in separate state files (Taskbar layout, launcher pin, font)
 // sit beside them in the same file. Ryoku owns light/dark, so colorMode is kept
-// only for compatibility and the mode toggle opens Ryoku's Style page.
+// only for compatibility; the mode toggle applies a HakuSpace theme (HakuThemes).
 //
 // Moving over: while settings.json does not exist yet, upstream's document
 // (Env.legacySettingsFile) is copied in once. The copy goes to a temporary file
@@ -230,8 +230,9 @@ QtObject {
         write(document)
     }
     // Light/dark belongs to Ryoku: open Settings > Appearance > Style.
+    // The Theme tab's Dark / Light switch applies the HakuSpace theme of the accent in use in that mode.
     function applyColorMode(mode) {
-        RyokuSession.openHub("style")
+        HakuThemes.applyMode(mode)
     }
     function write(document) {
         saving = true

@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 
 Item {
@@ -146,8 +145,7 @@ Item {
             }
 
             EditorToolButton {
-                text: UiCatalog.icons.checkBox
-                fontFamily: Theme.iconFontFamily
+                text: "☑"
                 tooltipText: "Checklist"
                 compact: root.isCompactToolbar
                 tooltipAlignRight: true

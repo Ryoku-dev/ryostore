@@ -1,7 +1,7 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import Quickshell.Services.UPower
-import "../../config/UiCatalog.js" as UiCatalog
 import "../"
 import "../base"
 import "../../services"
@@ -90,8 +90,10 @@ Row {
 
                 Text {
                     id: iconTextBL
-                    text: UiCatalog.icons.brightness
-                    font.family: Theme.iconFontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Math.max(13, Theme.fontSize + 1); font.weight: Font.Bold
+                    property var icons: ["", "", "", "", "", "", "", "", ""]
+                    property int idx: Math.max(0, Math.min(8, Math.floor((root.backlight / 100) * 9)))
+                    text: icons[idx]
+                    font.family: Theme.fontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.fontSize + 2; font.weight: Font.Bold
                     color: Theme.onAccentColor
                     anchors.centerIn: parent
                     scale: blMA.containsMouse ? 1.2 : 1.0
@@ -103,17 +105,12 @@ Row {
                     anchors.fill: parent
                     acceptedButtons: Qt.LeftButton
                     hoverEnabled: true
-                    onEntered: { blTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: blTooltip.active = true
                     onExited: blTooltip.active = false
                     onClicked: RyokuBridge.toggleNightLight()
                     onWheel: (wheel) => Brightness.change("brightnessctl set " + (wheel.angleDelta.y > 0 ? "1%+" : "1%-"))
                 }
-                HTooltip {
-                    id: blTooltip
-                    target: blItem
-                    text: DisplayService.nightLightError
-                        || (DisplayService.nightLightBusy ? "Updating Night Light…" : "Brightness: " + root.backlight + "%")
-                }
+                HTooltip { id: blTooltip; target: blItem; text: "Brightness: " + root.backlight + "%" }
             }
             
             Item {
@@ -125,10 +122,10 @@ Row {
 
                 Text {
                     id: iconTextVol
-                    property var icons: [UiCatalog.icons.volumeLow, UiCatalog.icons.volumeMedium, UiCatalog.icons.volumeHigh]
+                    property var icons: ["", "", ""]
                     property int idx: root.volume > 60 ? 2 : (root.volume > 30 ? 1 : 0)
-                    text: root.muted ? UiCatalog.icons.volumeOff : icons[idx]
-                    font.family: Theme.iconFontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Math.max(13, Theme.fontSize + 1); font.weight: Font.Bold
+                    text: root.muted ? "󰝟" : icons[idx]
+                    font.family: Theme.fontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.fontSize + 2; font.weight: Font.Bold
                     color: Theme.onAccentColor
                     anchors.centerIn: parent
                     scale: volMA.containsMouse ? 1.2 : 1.0
@@ -140,7 +137,7 @@ Row {
                     anchors.fill: parent
                     acceptedButtons: Qt.LeftButton | Qt.RightButton
                     hoverEnabled: true
-                    onEntered: { volTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: volTooltip.active = true
                     onExited: volTooltip.active = false
                     onClicked: (mouse) => {
                         if (mouse.button === Qt.RightButton) {
@@ -162,17 +159,18 @@ Row {
                 
                 property var bat: UPower.displayDevice
                 property bool isPresent: !!bat && bat.isPresent
-                property int state: bat ? bat.state : 0
-                property bool isCharging: state === 1
-                property int capacity: bat && isFinite(bat.percentage) ? Math.round(bat.percentage * 100) : 0
-                property string stateLabel: UiCatalog.batteryStateLabel(state)
+                property bool isCharging: !!bat && bat.state === 1
+                property int capacity: bat ? Math.round(bat.percentage * 100) : 0
                 
                 visible: isPresent
 
                 Text {
                     id: iconTextBat
-                    text: UiCatalog.batteryIcon(batItem.capacity, batItem.state)
-                    font.family: Theme.iconFontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Math.max(13, Theme.fontSize + 1); font.weight: Font.Bold
+                    property var defIcons: ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+                    property var chgIcons: ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+                    property int idx: Math.max(0, Math.min(10, Math.round(batItem.capacity / 10)))
+                    text: batItem.isCharging ? chgIcons[idx] : defIcons[idx]
+                    font.family: Theme.fontFamily; font.pixelSize: root.vertical ? ScreenGeometry.leftIconSize : Theme.fontSize + 2; font.weight: Font.Bold
                     color: Theme.onAccentColor
                     anchors.centerIn: parent
                     scale: batMA.containsMouse ? 1.2 : 1.0
@@ -183,14 +181,10 @@ Row {
                     id: batMA
                     anchors.fill: parent
                     hoverEnabled: true
-                    onEntered: { batTooltip.active = true; SoundEffects.play("ui.hover") }
+                    onEntered: batTooltip.active = true
                     onExited: batTooltip.active = false
                 }
-                HTooltip {
-                    id: batTooltip
-                    target: batItem
-                    text: "Battery: " + batItem.capacity + "%" + (batItem.stateLabel && batItem.state !== 2 ? " (" + batItem.stateLabel + ")" : "")
-                }
+                HTooltip { id: batTooltip; target: batItem; text: "Battery: " + batItem.capacity + "%" + (batItem.isCharging ? " (Charging)" : "") }
             }
         }
     }
