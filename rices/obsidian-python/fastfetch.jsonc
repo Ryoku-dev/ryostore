@@ -1,0 +1,108 @@
+// ryoku:recolor keys=primary output=onSurfaceVariant
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty",
+    "source": "~/Загрузки/images.jpg",
+    "width": 28,
+    "height": 14,
+    "padding": {
+      "left": 3,
+      "right": 5,
+      "top": 2
+    }
+  },
+  "display": {
+    "color": {
+      "keys": "38;2;226;52;42",
+      "output": "#c5c9c5"
+    },
+    "separator": " "
+  },
+  "modules": [
+    {
+      "format": "\u001b[38;2;226;52;42m■\u001b[0m \u001b[38;2;143;135;112m\u001b[0m",
+      "type": "custom"
+    },
+    {
+      "format": "\u001b[38;2;226;52;42m■\u001b[0m \u001b[38;2;143;135;112m\u001b[0m",
+      "type": "custom"
+    },
+    {
+      "key": "│ {icon} OS       │",
+      "type": "os"
+    },
+    {
+      "key": "│ 󰒋 Kernel   │",
+      "type": "kernel"
+    },
+    {
+      "key": "│ 󰏖 Packages │",
+      "type": "packages"
+    },
+    {
+      "key": "│  Shell    │",
+      "type": "shell"
+    },
+    {
+      "key": "{#34}│  DE/WM    │",
+      "type": "wm"
+    },
+    {
+      "key": "{#34}│ 󰧨 Login    │",
+      "type": "lm"
+    },
+    {
+      "key": "{#34}│ 󰉼 Theme    │",
+      "type": "wmtheme"
+    },
+    {
+      "key": "{#34}│ 󰀻 Icons    │",
+      "type": "icons"
+    },
+    {
+      "key": "{#34}│  Terminal │",
+      "type": "terminal"
+    },
+    {
+      "key": "{#34}│ 󰸉 Paper    │",
+      "type": "wallpaper"
+    },
+    {
+      "key": "│ 󰌢 Host     │",
+      "type": "host"
+    },
+    {
+      "key": "│ 󰻠 CPU      │",
+      "type": "cpu"
+    },
+    {
+      "key": "│ 󰍛 GPU      │",
+      "type": "gpu"
+    },
+    {
+      "key": "│ 󰋊 Disk     │",
+      "type": "disk"
+    },
+    {
+      "key": "│ 󰑭 Memory   │",
+      "type": "memory"
+    },
+    {
+      "key": "│ 󰓡 Swap     │",
+      "type": "swap"
+    },
+    {
+      "key": "│ 󰅐 Uptime   │",
+      "type": "uptime"
+    },
+    {
+      "key": "│ 󰍹 Display  │",
+      "type": "display"
+    },
+    {
+      "format": "\u001b[38;2;226;52;42m■\u001b[0m \u001b[38;2;143;135;112m\u001b[0m",
+      "type": "custom"
+    }
+  ]
+}

@@ -22,12 +22,12 @@ Item {
     property real lineThickness: 8
 
     property bool compactMode: Math.min(root.height, root.width) < Scaler.s(110)
-    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
+    readonly property bool christmasRunning: Festive.decorations && root.visible
     readonly property int decorSeed: root.metric === "ram" ? 331 : (root.metric === "temp" ? 359 : (root.metric === "disk" ? 389 : 307))
 
     SubscriptionGate {
         target: SysData
-        wanted: root.visible && !root.previewMode
+        wanted: root.visible
     }
 
     readonly property real rawValue: {
@@ -55,7 +55,7 @@ Item {
     }
 
     property real animAux: rawAux
-    Behavior on animAux { enabled: root.visible && !root.previewMode; NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
+    Behavior on animAux { enabled: root.visible; NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
 
     readonly property color metricColor: {
         if (Festive.decorations) {
@@ -80,7 +80,7 @@ Item {
     readonly property string metricTitle: {
         if (root.metric === "ram") return I18n.t("quickactions.systemusage.ram");
         if (root.metric === "temp") return I18n.t("quickactions.systemusage.temp");
-        if (root.metric === "disk") return SysData.diskTotalGb > 0 ? SysData.formatGb(SysData.diskTotalGb) : "";
+        if (root.metric === "disk") return SysData.diskTotalGb > 0 ? (SysData.diskTotalGb.toFixed(1) + "G") : "";
         return I18n.t("quickactions.systemusage.cpu");
     }
 

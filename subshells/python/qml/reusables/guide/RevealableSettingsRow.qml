@@ -23,7 +23,7 @@ SettingsRow {
                 tempVisible = true;
                 collapseTimer.restart();
             }
-            scheduleHighlight();
+            highlightDelayTimer.restart();
         }
     }
 

@@ -13,7 +13,6 @@ Item {
     clip: true
 
     property bool previewMode: false
-    property real surfaceOpacity: 1.0
 
     property real minWidth: 160
     property real minHeight: 60
@@ -58,7 +57,7 @@ Item {
     }
 
     Behavior on animCapacity {
-        enabled: root.visible && !root.previewMode
+        enabled: root.visible
         NumberAnimation { duration: 1200; easing.type: Easing.OutQuint }
     }
 
@@ -118,13 +117,12 @@ Item {
     HyperionShape.StyleRect {
         id: bgContainer
         anchors.fill: parent
-        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.borderRadius
         clipContent: true
 
         WallpaperBlur {
             z: -1
-            opacity: root.surfaceOpacity
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare

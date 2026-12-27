@@ -54,7 +54,7 @@ Item {
 
     property real animCapacity: 0
     Behavior on animCapacity {
-        enabled: root.visible && !root.previewMode
+        enabled: root.visible
         NumberAnimation { duration: 800; easing.type: Easing.OutQuint }
     }
 
@@ -72,7 +72,7 @@ Item {
         iconColor: root.batColor
         useSineWave: root.sineWave
         lineThickness: root.lineThickness
-        isLive: root.visible && !root.previewMode
+        isLive: root.visible
         compact: root.compactMode
         scaleFunc: Scaler.s
     }

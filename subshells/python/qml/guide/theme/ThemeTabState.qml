@@ -59,14 +59,6 @@ GuideTab {
 
     function loadAvailableFonts() {
         if (availableFonts.length > 0) return;
-        if (PresetCache.fonts && PresetCache.fonts.length > 0) {
-            let cached = PresetCache.fonts;
-            if (themeTabRoot.currentFontFamily && cached.indexOf(themeTabRoot.currentFontFamily) === -1) {
-                cached = cached.concat([themeTabRoot.currentFontFamily]);
-            }
-            themeTabRoot.availableFonts = cached;
-            return;
-        }
         let curated = themeTabRoot.curatedFonts;
         let dedupedCurated = [];
         let seen = new Set();
@@ -101,9 +93,8 @@ GuideTab {
         }
         rest.sort(function(a, b) { return a.localeCompare(b); });
         let combined = dedupedCurated.concat(rest);
-        PresetCache.fonts = combined;
         if (themeTabRoot.currentFontFamily && combined.indexOf(themeTabRoot.currentFontFamily) === -1) {
-            combined = combined.concat([themeTabRoot.currentFontFamily]);
+            combined.push(themeTabRoot.currentFontFamily);
         }
         themeTabRoot.availableFonts = combined;
     }
@@ -220,7 +211,9 @@ GuideTab {
 
     function setBorderRadius(val) {
         themeCfg.set("borderRadius", val);
-        ThemeBackend.reloadColors();
+        if (typeof ThemeBackend !== "undefined") {
+            ThemeBackend.reloadColors();
+        }
     }
 
     function setBorderRadiusDebounced(val) {

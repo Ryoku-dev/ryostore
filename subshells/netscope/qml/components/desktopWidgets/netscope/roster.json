@@ -1,4 +1,3 @@
-
 [
   {
     "id": "netscope",
@@ -7,6 +6,15 @@
     "icon": "network_check",
     "kind": "face",
     "sizes": ["default"],
+    "style": "original"
+  },
+  {
+    "id": "leettrack",
+    "prefix": "leettrack",
+    "label": "LeetTrack",
+    "icon": "code",
+    "kind": "face",
+    "sizes": ["default", "compact"],
     "style": "original"
   }
 ]
