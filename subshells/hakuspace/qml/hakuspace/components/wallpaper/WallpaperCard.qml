@@ -1,6 +1,6 @@
 import QtQuick
-import QtQuick.Effects
 import Quickshell.Widgets
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 
 Item {
@@ -118,7 +118,7 @@ Item {
         ]
         Image {
             anchors.fill: parent
-            source: backingLayer.visible ? WallpaperService.fileUrl(root.nextBackingThumb) : ""
+            source: backingLayer.visible && root.visible && root.width > 1 ? WallpaperService.fileUrl(root.nextBackingThumb) : ""
             sourceSize: Qt.size(Math.max(1, Math.ceil(root.width * 0.5 * root.decodeScale)),
                 Math.max(1, Math.ceil(root.height * 0.5 * root.decodeScale)))
             asynchronous: true
@@ -138,9 +138,10 @@ Item {
         radius: root.cornerRadius
         color: Theme.hoverMuted
         Text {
+            font.family: Theme.iconFontFamily
             anchors.centerIn: parent
             visible: preview.status !== Image.Ready && !root.rolling
-            text: root.currentLayer.kind === "video" ? "▶" : "◇"
+            text: root.currentLayer.kind === "video" ? UiCatalog.icons.play : UiCatalog.icons.wallpaper
             color: Theme.fgMuted; font.pixelSize: 32
         }
         Image {
@@ -169,9 +170,9 @@ Item {
             id: preview
             objectName: "wallpaperThumbnail"
             anchors.fill: parent
-            source: WallpaperService.fileUrl(root.currentLayer.thumbnail)
-            sourceSize: Qt.size(Math.ceil(root.width * root.decodeScale * (root.Window.window ? root.Window.window.devicePixelRatio : 1)),
-                Math.ceil(root.height * root.decodeScale * (root.Window.window ? root.Window.window.devicePixelRatio : 1)))
+            source: root.visible && root.width > 1 ? WallpaperService.fileUrl(root.currentLayer.thumbnail) : ""
+            sourceSize: Qt.size(Math.max(1, Math.ceil(root.width * root.decodeScale * (root.Window.window ? root.Window.window.devicePixelRatio : 1))),
+                Math.max(1, Math.ceil(root.height * root.decodeScale * (root.Window.window ? root.Window.window.devicePixelRatio : 1))))
             asynchronous: true
             fillMode: Image.PreserveAspectCrop
             cache: false
@@ -195,58 +196,19 @@ Item {
             visible: opacity > 0
         }
         Text {
+            font.family: Theme.iconFontFamily
             x: 12; y: 8
             visible: root.activeWallpaper
-            text: "✓"; color: Theme.accent; font.pixelSize: 20
+            text: UiCatalog.icons.check; color: Theme.accent; font.pixelSize: 20
         }
     }
     Rectangle {
         anchors.fill: parent
-        visible: root.outlineSelection
+        visible: root.revealProgress >= 1
         radius: root.cornerRadius
         color: "transparent"
         border.width: 1 / root.decodeScale
-        border.color: root.chosen ? Theme.fgMuted : Qt.alpha(Theme.fgMuted, 0.45)
-    }
-    // Capture only the opening selection and release both mask textures after reveal.
-    Loader {
-        objectName: "wallpaper-circular-reveal"
-        anchors.fill: parent
-        active: root.revealProgress < 1
-        sourceComponent: Item {
-            ShaderEffectSource {
-                id: capture
-                anchors.fill: parent
-                sourceItem: artwork
-                hideSource: true
-                live: true
-                visible: false
-            }
-            Item {
-                id: circleMask
-                anchors.fill: parent
-                visible: false
-                layer.enabled: true
-                Rectangle {
-                    objectName: "wallpaper-reveal-circle"
-                    anchors.centerIn: parent
-                    width: Math.max(1, Math.hypot(root.width, root.height) * root.revealProgress)
-                    height: width
-                    radius: width / 2
-                    color: "white"
-                }
-            }
-            MultiEffect {
-                anchors.fill: parent
-                source: capture
-                maskEnabled: true
-                maskSource: circleMask
-                maskThresholdMin: 0.5
-                maskSpreadAtMin: 0.025
-                maskThresholdMax: 1
-                maskSpreadAtMax: 0
-            }
-        }
+        border.color: root.outlineSelection && root.chosen ? Theme.fgMuted : Theme.border
     }
     MouseArea {
         anchors.fill: parent

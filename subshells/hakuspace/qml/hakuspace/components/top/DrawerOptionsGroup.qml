@@ -1,4 +1,5 @@
 import QtQuick
+import "../../config/UiCatalog.js" as UiCatalog
 import "../"
 import "../base"
 import "../../services"
@@ -22,8 +23,8 @@ HDrawer {
         hoverAxis: root.vertical ? "vertical" : "horizontal"
         iconFontSize: (root.vertical ? ScreenGeometry.leftIconSize : Theme.fontSize) + 6
         icon: root.vertical
-            ? (root.open ? "" : "")
-            : (root.open ? "" : "")
+            ? (root.open ? UiCatalog.icons.dropdown : UiCatalog.icons.caretUp)
+            : (root.open ? UiCatalog.icons.caretRight : UiCatalog.icons.caretLeft)
         isAccent: Recorder.isRecording
         blink: Recorder.isRecording && !root.open
         blinkDuration: 500
@@ -47,7 +48,7 @@ HDrawer {
     }
 
     Grid {
-        columns: root.vertical ? 1 : 3
+        columns: root.vertical ? 1 : (DesktopWidgetService.enabled ? 4 : 3)
         spacing: root.vertical ? ScreenGeometry.leftModuleGap : Theme.gap
 
         PowerProfileGroup {
@@ -57,6 +58,11 @@ HDrawer {
         }
 
         WallpaperGroup {
+            hoverAxis: root.vertical ? "vertical" : "horizontal"
+            screenName: root.screenName
+        }
+
+        DesktopWidgetsGroup {
             hoverAxis: root.vertical ? "vertical" : "horizontal"
             screenName: root.screenName
         }

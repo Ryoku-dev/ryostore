@@ -19,7 +19,7 @@ Item {
     readonly property real controlRadius: Math.min(Theme.radius, controlHeight / 3)
     readonly property real controlHeight: stacked ? Math.max(Theme.controlHeight, root.toolbarControlHeight) : root.toolbarControlHeight
     readonly property int libraryFontSize: dense && !stacked ? Math.min(13, Theme.fontSize - 1) : Theme.fontSize - 1
-    readonly property real edgePadding: compact ? 16 : 24
+    readonly property real edgePadding: toolbar.stacked ? Theme.cardPadding : (compact ? 16 : 24)
     Text {
         id: longestModeLabel
         visible: false
@@ -32,7 +32,7 @@ Item {
         x: toolbar.edgePadding
         y: toolbar.stacked ? toolbar.edgePadding : 0
         anchors.verticalCenter: toolbar.stacked ? undefined : parent.verticalCenter
-        spacing: toolbar.compact ? 8 : 12
+        spacing: toolbar.stacked ? Theme.spaceMd : (toolbar.compact ? 8 : 12)
         Row {
             id: modeBadge
             objectName: "wallpaper-mode-badge"
@@ -42,11 +42,11 @@ Item {
             HoverHandler { id: modeHover }
             Text {
                 objectName: "wallpaper-mode-icon"
-                text: "\uf03e"
+                text: UiCatalog.icons.wallpaper
                 height: toolbar.controlHeight
                 verticalAlignment: Text.AlignVCenter
                 color: Theme.fg
-                font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 24
+                font.family: Theme.iconFontFamily; font.pixelSize: 24
                 Accessible.name: "Wallpaper"
             }
             Text {
@@ -76,14 +76,14 @@ Item {
             Row {
                 id: libraryButtons
                 anchors.centerIn: parent
-                spacing: toolbar.stacked ? Theme.gap : 2
+                spacing: toolbar.stacked ? Theme.spaceSm : 2
                 WallpaperToolbarButton {
                     objectName: "wallpaper-shuffle"
-                    width: toolbar.stacked ? (libraryGroup.width - Theme.gap) / 2 : implicitWidth
+                    width: toolbar.stacked ? (libraryGroup.width - Theme.spaceSm) / 2 : implicitWidth
                     height: toolbar.stacked ? toolbar.controlHeight : toolbar.controlHeight - 4
                     radius: toolbar.stacked ? toolbar.controlRadius : Math.min(8, height / 2)
                     idleColor: toolbar.stacked ? Theme.hoverMuted : "transparent"
-                    caption: "Shuffle"; icon: "\uf074"; description: "Shuffle selection"
+                    caption: "Shuffle"; icon: UiCatalog.icons.shuffle; description: "Shuffle selection"
                     fontSize: toolbar.libraryFontSize
                     iconSize: toolbar.stacked ? Theme.fontSize + 2 : toolbar.dense ? 14 : 18
                     horizontalPadding: toolbar.dense ? 8 : 12
@@ -92,11 +92,11 @@ Item {
                 }
                 WallpaperToolbarButton {
                     objectName: "wallpaper-refresh"
-                    width: toolbar.stacked ? (libraryGroup.width - Theme.gap) / 2 : implicitWidth
+                    width: toolbar.stacked ? (libraryGroup.width - Theme.spaceSm) / 2 : implicitWidth
                     height: toolbar.stacked ? toolbar.controlHeight : toolbar.controlHeight - 4
                     radius: toolbar.stacked ? toolbar.controlRadius : Math.min(8, height / 2)
                     idleColor: toolbar.stacked ? Theme.hoverMuted : "transparent"
-                    caption: "Refresh"; icon: "\uf021"; description: "Refresh wallpaper library"
+                    caption: "Refresh"; icon: UiCatalog.icons.refresh; description: "Refresh wallpaper library"
                     fontSize: toolbar.libraryFontSize
                     iconSize: toolbar.stacked ? Theme.fontSize + 2 : toolbar.dense ? 14 : 18
                     horizontalPadding: toolbar.dense ? 8 : 12
@@ -141,7 +141,7 @@ Item {
         objectName: "wallpaper-selected-title"
         anchors.centerIn: toolbar.stacked ? undefined : parent
         x: toolbar.stacked ? toolbar.edgePadding : 0
-        y: toolbar.stacked ? leftTools.y + leftTools.height + Theme.gap : 0
+        y: toolbar.stacked ? leftTools.y + leftTools.height + Theme.spaceMd : 0
         anchors.alignWhenCentered: false
         width: toolbar.stacked ? toolbar.width - toolbar.edgePadding * 2 : Math.max(0, Math.min(520, toolbar.width - 2 * (Math.max(leftTools.width, rightTools.width) + toolbar.edgePadding + 16)))
         text: root.selectedTitle
@@ -203,9 +203,9 @@ Item {
             + Math.max(0, visibleChildren.length - 1) * spacing
         width: toolbar.stacked ? toolbar.width - toolbar.edgePadding * 2 : naturalWidth
         x: toolbar.stacked ? toolbar.edgePadding : parent.width - width - toolbar.edgePadding
-        y: toolbar.stacked ? selectedTitle.y + selectedTitle.height + Theme.gap : 0
+        y: toolbar.stacked ? selectedTitle.y + selectedTitle.height + Theme.spaceMd : 0
         anchors.verticalCenter: toolbar.stacked ? undefined : parent.verticalCenter
-        spacing: toolbar.compact ? 8 : 12
+        spacing: toolbar.stacked ? Theme.spaceMd : (toolbar.compact ? 8 : 12)
         Rectangle {
             id: quality
             objectName: "wallpaper-video-quality"
@@ -243,10 +243,8 @@ Item {
                         fontSize: Math.max(11, Theme.fontSize - 2)
                         disabledOpacity: root.filter === "video" ? 0.45 : 1
                         selectedColor: "transparent"
-                        hoverColor: "transparent"
-                        pressedColor: "transparent"
                         focusColor: "transparent"
-                        hoverScaleDelta: 0.02
+                        hoverScaleDelta: Theme.controlHoverScaleDelta
                         pressScaleDelta: 0.04
                         disabledColor: "transparent"
                         disabledForegroundColor: selected ? selectedForegroundColor : foregroundColor
@@ -271,7 +269,7 @@ Item {
             objectName: "wallpaper-lively-controls"
             visible: false
             enabled: root.filter === "video"
-            opacity: root.filter === "video" ? 1 : toolbar.stacked ? 0.3 : 0.45
+            opacity: root.filter === "video" ? 1 : Theme.disabledOpacity
             Behavior on opacity { NumberAnimation { duration: HAnimation.effects; easing.type: Easing.BezierSpline; easing.bezierCurve: HAnimation.effectsCurve } }
             width: toolbar.stacked ? rightTools.width : preferenceButtons.implicitWidth + 4; height: toolbar.controlHeight
             radius: toolbar.stacked ? toolbar.controlRadius : 8
@@ -279,16 +277,16 @@ Item {
             Row {
                 id: preferenceButtons
                 anchors.centerIn: parent
-                spacing: toolbar.stacked ? Theme.gap : 2
+                spacing: toolbar.stacked ? Theme.spaceSm : 2
                 WallpaperToolbarButton {
                     objectName: "wallpaper-playback"
-                    width: toolbar.stacked ? (livelyControls.width - Theme.gap) / 2 : implicitWidth
+                    width: toolbar.stacked ? (livelyControls.width - Theme.spaceSm) / 2 : implicitWidth
                     height: toolbar.stacked ? toolbar.controlHeight : toolbar.controlHeight - 4
                     radius: toolbar.stacked ? toolbar.controlRadius : Math.min(8, height / 2)
                     iconSize: toolbar.stacked ? Theme.fontSize + 2 : 20
                     idleColor: toolbar.stacked ? Theme.hoverMuted : "transparent"
                     caption: toolbar.compact && !toolbar.stacked ? "" : "Playback"
-                    icon: toolbar.compact ? "\uf144" : ""
+                    icon: toolbar.compact ? UiCatalog.icons.playCircle : ""
                     description: "Video playback settings"
                     disabledOpacity: 1
                     selected: root.settingsSection === "playback"
@@ -296,13 +294,13 @@ Item {
                 }
                 WallpaperToolbarButton {
                     objectName: "wallpaper-cache"
-                    width: toolbar.stacked ? (livelyControls.width - Theme.gap) / 2 : implicitWidth
+                    width: toolbar.stacked ? (livelyControls.width - Theme.spaceSm) / 2 : implicitWidth
                     height: toolbar.stacked ? toolbar.controlHeight : toolbar.controlHeight - 4
                     radius: toolbar.stacked ? toolbar.controlRadius : Math.min(8, height / 2)
                     iconSize: toolbar.stacked ? Theme.fontSize + 2 : 20
                     idleColor: toolbar.stacked ? Theme.hoverMuted : "transparent"
                     caption: toolbar.compact && !toolbar.stacked ? "" : "Cache"
-                    icon: toolbar.compact ? "\uf1c0" : ""
+                    icon: toolbar.compact ? UiCatalog.icons.storage : ""
                     description: "Video cache settings"
                     disabledOpacity: 1
                     selected: root.settingsSection === "cache"
@@ -317,7 +315,7 @@ Item {
             parent: toolbar.stacked ? headerTools : rightTools
             height: toolbar.controlHeight
             width: toolbar.stacked ? toolbar.controlHeight : implicitWidth
-            icon: "\uf013"; description: "All wallpaper settings"
+            icon: UiCatalog.icons.settings; description: "All wallpaper settings"
             fontSize: Theme.fontSize + 2
             onClicked: root.settingsRequested()
         }
@@ -328,7 +326,7 @@ Item {
             parent: toolbar.stacked ? headerTools : rightTools
             height: toolbar.controlHeight
             width: toolbar.stacked ? toolbar.controlHeight : implicitWidth
-            icon: "\uf00d"; description: "Close wallpaper workspace"
+            icon: UiCatalog.icons.close; description: "Close wallpaper workspace"
             fontSize: Theme.fontSize + 4
             onClicked: root.dismiss()
         }
@@ -341,7 +339,7 @@ Item {
             height: toolbar.controlHeight
             readonly property bool preparingSelection: WallpaperService.busy && !!root.selected && WallpaperService.requestedPath === root.selected.path
             caption: toolbar.dense && !toolbar.stacked ? "" : preparingSelection ? "Preparing…" : WallpaperService.error ? "Retry apply" : "Apply"
-            icon: toolbar.dense ? (preparingSelection ? "\uf110" : WallpaperService.error ? "\uf071" : "\uf00c") : ""
+            icon: toolbar.dense ? (preparingSelection ? UiCatalog.icons.spinner : WallpaperService.error ? UiCatalog.icons.warning : UiCatalog.icons.check) : ""
             description: WallpaperService.error || "Apply selected wallpaper"
             selected: true
             enabled: !!root.selected
