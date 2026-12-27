@@ -240,11 +240,13 @@ Item {
 
     BorderSurface {
       id: card
+      shadowSection: "menu"
       width: root.cardWidth
       height: root.cardHeight
       radius: root.cornerRadius
       anchors.centerIn: parent
       color: root.background
+      fillGradient: Commons.Color.menu.backgroundGradient
       borderSpec: root.borderSpec
       padding: root.contentMargin
 
@@ -293,7 +295,9 @@ Item {
             root.selectAbsolute(displayModel.count - 1)
             event.accepted = true
           } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-            if (root.cursorActive && (event.modifiers & Qt.ShiftModifier)) root.copyIndex(root.selectedIndex)
+            if ((event.modifiers & ~Qt.KeypadModifier) === Qt.ControlModifier) {
+              if (root.cursorActive && root.selectedIndex < displayModel.count) root.sendSelected(displayModel.get(root.selectedIndex))
+            } else if (root.cursorActive && (event.modifiers & Qt.ShiftModifier)) root.copyIndex(root.selectedIndex)
             else if (root.cursorActive) root.activateIndex(root.selectedIndex)
             else if (displayModel.count > 0) root.cursorActive = true
             event.accepted = true
@@ -331,7 +335,7 @@ Item {
         anchors.leftMargin: card.contentLeftInset
         spacing: root.contentSpacing
 
-        Rectangle {
+        CornerRectangle {
           width: parent.width
           height: root.headerHeight
           radius: root.cornerRadius
@@ -394,7 +398,7 @@ Item {
                   onWheel: function(event) { Util.wheelScroll(resultList, event, root.rowHeight * 3) }
                 }
 
-                delegate: Rectangle {
+                delegate: CornerRectangle {
                   id: row
                   required property int index
                   required property string entryType
@@ -408,6 +412,7 @@ Item {
                   height: root.rowHeight
                   radius: root.cornerRadius
                   color: hasCursor ? root.selectedBackground : "transparent"
+                  fillGradient: hasCursor ? Commons.Color.menu.selectedBackgroundGradient : null
 
                   HoverHandler { id: rowHover }
 
