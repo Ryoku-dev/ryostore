@@ -10,7 +10,8 @@ Item {
 
     property bool clickable: true
     property real artSize: Constants.sizeXl
-    required property bool showMedia
+    readonly property bool hasPlayingMedia: MprisService.activePlayer !== null && (((MprisService.activePlayer.trackTitle || "").trim() !== "") || ((MprisService.activePlayer.trackArtist || "").trim() !== ""))
+    readonly property bool showMedia: (SettingsService.islandRightMode === "music") || (SettingsService.islandRightMode === "auto" && hasPlayingMedia)
 
     clip: true
 
@@ -29,7 +30,6 @@ Item {
 
             anchors.fill: parent
             source: MprisService.activePlayer ? (MprisService.activePlayer.trackArtUrl || "") : ""
-            sourceSize: Qt.size(Math.ceil(root.artSize), Math.ceil(root.artSize))
             fillMode: Image.PreserveAspectCrop
             mipmap: true
             asynchronous: true

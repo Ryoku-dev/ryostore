@@ -11,7 +11,6 @@ Card {
     property string icon: ""
     property string badge: ""
     property bool showDividers: true
-    property bool sentenceCaseTitle: false
     // Vertical rhythm between the group's children. Groups that draw their own
     // dividers can tighten it without changing the default spacing.
     property int contentSpacing: Constants.size2Xl
@@ -42,11 +41,11 @@ Card {
             }
 
             ThemedText {
-                text: root.sentenceCaseTitle ? root.title : root.title.toUpperCase()
-                customSize: root.sentenceCaseTitle ? Constants.sizeSm : Constants.sizeXs + 2
+                text: root.title.toUpperCase()
+                customSize: Constants.sizeXs + 2
                 font.weight: Font.Bold
-                font.letterSpacing: root.sentenceCaseTitle ? 0 : 0.9
-                color: root.sentenceCaseTitle ? Theme.fg : Theme.muted
+                font.letterSpacing: 0.9
+                color: Theme.muted
                 Layout.fillWidth: true
             }
 

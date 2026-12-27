@@ -13,21 +13,21 @@ Item {
     id: root
 
     property var notificationService
-    readonly property var currentTime: visible ? SystemInfoService.currentTime : null
+    property var currentTime: SystemInfoService.currentTime
     property bool controlCenterOpen: false
     property bool isClearingAll: false
     property var expandedGroups: ({
     })
     readonly property int historyCount: notificationService && notificationService.historyList ? notificationService.historyList.count : 0
-    // Keep the panel through the closing animation, then detach history updates.
-    readonly property var groupedModel: visible ? buildGroups() : []
+    readonly property var groupedModel: buildGroups()
 
     function buildGroups() {
         if (!notificationService || !notificationService.historyList)
             return [];
 
         let groups = [];
-        const groupsByKey = Object.create(null);
+        let groupsByKey = ({
+        });
         let total = notificationService.historyList.count;
         for (let i = 0; i < total; i++) {
             let row = notificationService.historyList.get(i);
@@ -47,7 +47,6 @@ Item {
                     "appName": appName,
                     "iconData": nd,
                     "latest": nd,
-                    "latestIndex": 0,
                     "items": []
                 };
                 groupsByKey[key] = group;
@@ -60,10 +59,8 @@ Item {
                 else if (!group.iconData.image && nd.image)
                     group.iconData = nd;
             }
-            if ((nd.timestamp || 0) > (group.latest.timestamp || 0)) {
+            if ((nd.timestamp || 0) > (group.latest.timestamp || 0))
                 group.latest = nd;
-                group.latestIndex = group.items.length - 1;
-            }
 
         }
         return groups;
@@ -110,74 +107,75 @@ Item {
 
     }
     implicitWidth: 400
-    implicitHeight: Constants.notificationCenterHeight
+    implicitHeight: 450
 
     ColumnLayout {
         anchors.fill: parent
-        spacing: Constants.panelCardSpacing
+        spacing: Constants.sizeLg
 
         RowLayout {
-            id: header
-
             Layout.fillWidth: true
             spacing: Constants.sizeXs
 
-            ThemedText {
-                text: "Notifications"
-                customSize: Constants.sizeLg
-                font.bold: true
-            }
-
-            Rectangle {
-                visible: root.historyCount > 0
-                implicitHeight: Constants.sizeXl
-                implicitWidth: Math.max(implicitHeight, countLabel.implicitWidth + Constants.sizeSm)
-                radius: height / 2
-                color: Theme.bgAccent
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: Constants.size3Xs
 
                 ThemedText {
-                    id: countLabel
-
-                    anchors.centerIn: parent
-                    text: root.historyCount
-                    customSize: Constants.captionSize
+                    text: "Notifications"
+                    customSize: Constants.sizeLg
                     font.bold: true
+                    color: Theme.fg
                 }
+
+                ThemedText {
+                    text: (root.historyCount > 0 && !root.isClearingAll) ? (root.historyCount + (root.historyCount === 1 ? " active notification" : " active notifications")) : "All caught up"
+                    customSize: Constants.sizeXs + 2
+                    color: Theme.muted
+                }
+
             }
 
-            Item { Layout.fillWidth: true }
-
-            SvgIconButton {
-                id: mute
-
-                isActive: root.notificationService?.dndEnabled ?? false
-                icon: isActive ? "bell-off" : "bell"
-                iconColor: isActive ? Theme.bg : Theme.fg
-                padding: Constants.sizeXs
-                onClicked: {
-                    if (root.notificationService)
-                        root.notificationService.dndEnabled = !isActive;
-                }
-
-                ThemedTooltip {
-                    visible: mute.hovered
-                    text: mute.isActive ? "Unmute" : "Mute"
-                }
+            Item {
+                Layout.fillWidth: true
             }
 
-            SvgIconButton {
-                id: clearAll
+            RowLayout {
+                spacing: Constants.sizeXs
+                Layout.alignment: Qt.AlignVCenter
 
-                icon: "trash"
-                padding: Constants.sizeXs
-                disabled: root.historyCount === 0 || root.isClearingAll
-                onClicked: root.startClearAllAnimation()
+                SvgIconButton {
+                    isActive: root.notificationService && root.notificationService.dndEnabled
+                    icon: isActive ? "bell-off" : "bell"
+                    iconColor: isActive ? Theme.fg : Theme.accent
+                    iconSize: Constants.sizeSm
+                    textIcon: isActive ? "Unmute" : "Mute"
+                    textIconSize: Constants.sizeSm
+                    useCustomWidth: true
+                    onClicked: {
+                        if (root.notificationService)
+                            root.notificationService.dndEnabled = !root.notificationService.dndEnabled;
 
-                ThemedTooltip {
-                    visible: clearAll.hovered
-                    text: "Clear all"
+                    }
                 }
+
+                SvgIconButton {
+                    icon: "trash"
+                    iconSize: Constants.sizeSm
+                    iconColor: Theme.accent
+                    textIcon: "Clear All"
+                    textIconSize: Constants.sizeSm
+                    onClicked: {
+                        if (notificationService && root.historyCount > 0)
+                            root.startClearAllAnimation();
+
+                    }
+                    useCustomWidth: true
+                    disabled: root.historyCount === 0 || root.isClearingAll
+                }
+
             }
+
         }
 
         RowLayout {
@@ -199,16 +197,24 @@ Item {
                     opacity: (root.historyCount === 0 && !root.isClearingAll) ? 1 : 0
 
                     SvgIcon {
-                        icon: "bell-check"
-                        iconSize: Constants.size3Xl
-                        iconColor: Theme.accent
+                        icon: "bell"
+                        iconSize: Constants.size5Xl
+                        iconColor: Theme.muted
                         Layout.alignment: Qt.AlignHCenter
                         flat: true
                     }
 
                     ThemedText {
-                        text: "All caught up"
-                        color: Qt.alpha(Theme.fg, Constants.secondaryTextOpacity)
+                        text: "All caught up!"
+                        font.bold: true
+                        color: Theme.fg
+                        Layout.alignment: Qt.AlignHCenter
+                    }
+
+                    ThemedText {
+                        text: "No new notifications at the moment."
+                        customSize: Constants.sizeXs + 2
+                        color: Theme.muted
                         Layout.alignment: Qt.AlignHCenter
                     }
 
@@ -236,11 +242,9 @@ Item {
                         id: historyView
 
                         anchors.fill: parent
-                        interactive: contentHeight > height
-                        boundsBehavior: Flickable.StopAtBounds
-                        ScrollIndicator.vertical: ScrollIndicator {}
+                        interactive: true
                         model: root.groupedModel
-                        spacing: Constants.panelCardSpacing
+                        spacing: Constants.sizeXs
 
                         displaced: Transition {
                             NumberAnimation {
@@ -251,37 +255,13 @@ Item {
 
                         }
 
-                        delegate: Loader {
-                            id: row
-
-                            required property var modelData
-                            width: historyView.width
-                            sourceComponent: modelData.items.length === 1 ? singleNotification : group
-
-                            Component {
-                                id: singleNotification
-
-                                NotificationItemDelegate {
-                                    width: row.width
-                                    currentTime: root.currentTime
-                                    notifData: row.modelData.latest
-                                    notificationService: root.notificationService
-                                }
-                            }
-
-                            Component {
-                                id: group
-
-                                NotificationGroupDelegate {
-                                    width: row.width
-                                    expanded: root.expandedGroups[row.modelData.key] === true
-                                    currentTime: root.currentTime
-                                    groupData: row.modelData
-                                    notificationService: root.notificationService
-                                    onClearGroupRequested: root.clearGroup(row.modelData)
-                                    onToggleRequested: root.toggleGroup(row.modelData.key)
-                                }
-                            }
+                        delegate: NotificationGroupDelegate {
+                            expanded: root.expandedGroups[modelData.key] === true
+                            currentTime: root.currentTime
+                            groupData: modelData
+                            notificationService: root.notificationService
+                            onClearGroupRequested: root.clearGroup(modelData)
+                            onToggleRequested: root.toggleGroup(modelData.key)
                         }
 
                     }

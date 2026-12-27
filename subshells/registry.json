@@ -5404,7 +5404,7 @@
       "id": "iris",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "6f3ccc8367d1e0ef90a65f5900067d22040db84b789ddd19da42363ad1e78d7a",
+      "manifestSha256": "40e3579e75cecc20c60f7e4f54a1e07f6d603ee874bc65c6873f69dc344a4624",
       "metadata": {
         "standaloneBar": true
       },
@@ -5413,7 +5413,7 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 20613292,
+          "bytes": 20615025,
           "files": 1111,
           "name": "Shima"
         },
@@ -5663,7 +5663,7 @@
           "name": "Zenburn"
         },
         "desktop": {
-          "bytes": 50280416,
+          "bytes": 50282149,
           "files": 1789,
           "name": "Shima"
         },
@@ -6083,7 +6083,7 @@
           "name": "Zenburn"
         },
         "sidebar/iris-control-center": {
-          "bytes": 19291912,
+          "bytes": 19293645,
           "files": 1037,
           "name": "Shima Control Center"
         },
@@ -6283,7 +6283,7 @@
       ],
       "upstream": "https://github.com/snowarch/iNiR",
       "upstreamTracked": true,
-      "version": "3.0.5",
+      "version": "3.0.6",
       "widgets": {
         "inir": [
           {
@@ -6661,13 +6661,19 @@
       "accent": "#a77ef5",
       "author": "t4lentles5 (Omar Obregon)",
       "description": "Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair). Two bar styles: Convex, an organic curved frame, and Island, a floating pill that grows into its panels, plus a gaming bar for game mode. The dashboard, music, calendar, system usage, notification center, screen capture and control center unfold from the bar. Its launcher, clipboard, wallpaper carousel, power menu, control center, keybind sheet, lock screen, notification banner, OSD and recording pill are each offered on their own, and its settings window and Pomodoro come with the full subshell. Colours follow Ryoku's palette; compositor, wallpaper and system work goes through Ryoku.\n\nPorted by the Ryoku team.",
-      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
-      "downloadPaused": true,
       "id": "minflair",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "3d62b81e6cca764c6aaf9e7ee15bb86f0e427209d6d343be5be39c3c08cb6dff",
+      "manifestSha256": "3de9014159ba97013c9f9df056dde4d452c4570cbf77eeb07abeca296c12f630",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 1.67,
+          "gpuMB": 175.7,
+          "launchesPerMin": 0.0,
+          "pssMB": 63.3,
+          "wakeupsPerSec": 195.3
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Minflair",
@@ -6675,93 +6681,93 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1022271,
-          "files": 379,
+          "bytes": 919776,
+          "files": 328,
           "name": "Minflair"
         },
         "cheatsheet/minflair-keybindscheatsheet": {
-          "bytes": 331988,
-          "files": 185,
+          "bytes": 287509,
+          "files": 164,
           "name": "Minflair Keybinds"
         },
         "clipboard/minflair-clipboard": {
-          "bytes": 358231,
-          "files": 192,
+          "bytes": 298332,
+          "files": 163,
           "name": "Minflair Clipboard"
         },
         "colorscheme/minflair-default": {
-          "bytes": 127468,
-          "files": 133,
+          "bytes": 116804,
+          "files": 116,
           "name": "Default"
         },
         "colorscheme/minflair-default-light": {
-          "bytes": 127469,
-          "files": 133,
+          "bytes": 116805,
+          "files": 116,
           "name": "Default Light"
         },
         "desktop": {
-          "bytes": 2916183,
-          "files": 474,
+          "bytes": 2267538,
+          "files": 397,
           "name": "Minflair"
         },
         "launcher/minflair-launcher": {
-          "bytes": 367736,
-          "files": 192,
+          "bytes": 317296,
+          "files": 169,
           "name": "Minflair Launcher"
         },
         "lockscreen/minflair-lockscreen": {
-          "bytes": 313628,
-          "files": 176,
+          "bytes": 276349,
+          "files": 153,
           "name": "Minflair Lock"
         },
         "notification/minflair-notifications": {
-          "bytes": 305113,
-          "files": 176,
+          "bytes": 246933,
+          "files": 149,
           "name": "Minflair Notification"
         },
         "osd/minflair-osd": {
-          "bytes": 285227,
-          "files": 164,
+          "bytes": 241233,
+          "files": 144,
           "name": "Minflair OSD"
         },
         "powerMenu/minflair-powermenu": {
-          "bytes": 340069,
-          "files": 189,
+          "bytes": 278794,
+          "files": 160,
           "name": "Minflair Power"
         },
         "preset/minflair-dark": {
-          "bytes": 127983,
-          "files": 133,
+          "bytes": 117319,
+          "files": 116,
           "name": "Default"
         },
         "preset/minflair-default": {
-          "bytes": 127815,
-          "files": 133,
+          "bytes": 117151,
+          "files": 116,
           "name": "Minflair"
         },
         "preset/minflair-light": {
-          "bytes": 127990,
-          "files": 133,
+          "bytes": 117326,
+          "files": 116,
           "name": "Default Light"
         },
         "recording/minflair-recording": {
-          "bytes": 285946,
-          "files": 165,
+          "bytes": 241705,
+          "files": 145,
           "name": "Minflair Recording"
         },
         "settings/minflair-settings": {
-          "bytes": 132422,
-          "files": 133,
+          "bytes": 121758,
+          "files": 116,
           "name": "Minflair"
         },
         "sidebar/minflair-controlcenter": {
-          "bytes": 383129,
-          "files": 194,
+          "bytes": 335348,
+          "files": 168,
           "name": "Minflair Control Center"
         },
         "wallpaperPicker/minflair-wallpaperselector": {
-          "bytes": 362731,
-          "files": 192,
+          "bytes": 296233,
+          "files": 163,
           "name": "Minflair Wallpapers"
         }
       },
@@ -6833,32 +6839,32 @@
       ],
       "upstream": "https://github.com/t4lentles5/minflair",
       "upstreamTracked": true,
-      "version": "1.1.3"
+      "version": "1.1.2"
     },
     {
       "accent": "#7aa2f7",
-      "author": "Himanshu",
-      "description": "NetScope displays real-time network download and upload speeds in a compact two-card widget. It uses Ryoku's shared network monitor and adapts its colours to the desktop wallpaper through Material You theming. Designed to provide useful network information without cluttering the desktop.",
+      "author": "Himanshu Chandani",
+      "description": "A versatile collection of thoughtfully designed desktop widgets focused on simplicity, functionality, and seamless integration with the Ryoku desktop environment. Built to provide useful information, convenient tools, and a consistent visual experience while keeping the desktop clean, customizable, and clutter-free.\n\nWhat it touches\nNetwork: Fetches public LeetCode GraphQL statistics for the entered username.",
       "id": "netscope",
       "license": "GPL-3.0-or-later",
       "manifest": "manifest.json",
-      "manifestSha256": "7479285eb2c46b304043642dac7c807dab6f5e9920093391ea51883bd315eaca",
+      "manifestSha256": "3126d40ec9cd93f1f0d957167db6f96dcad95df484bcaed838bbab93eee9d0a8",
       "metadata": {
         "componentsOnly": true
       },
-      "name": "NetScope",
+      "name": "Hi Widgets",
       "official": false,
       "origin": "ryoku-original",
       "parts": {
         "desktop": {
-          "bytes": 424876,
-          "files": 10,
-          "name": "NetScope"
+          "bytes": 292798,
+          "files": 14,
+          "name": "Hi Widgets"
         },
         "desktopWidgets/netscope": {
-          "bytes": 43486,
-          "files": 5,
-          "name": "NetScope"
+          "bytes": 70364,
+          "files": 9,
+          "name": "Hi Widgets"
         }
       },
       "path": "subshells/netscope",
@@ -6874,22 +6880,29 @@
         "screenshots/screenshot-3.webp",
         "screenshots/screenshot-4.webp"
       ],
-      "summary": "Live download and upload speed monitor for your desktop.",
+      "summary": "A collection of lightweight, customizable desktop widgets designed to bring useful information and functionality to your Ryoku desktop.",
       "surface": "#101010",
       "tags": [
-        "widget",
-        "network",
+        "widgets",
+        "desktop",
+        "productivity",
+        "customization",
         "monitoring",
-        "desktop"
+        "coding"
       ],
       "upstream": "https://github.com/himanshu110109/ryoku-widget-netscope",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "widgets": {
         "netscope": [
           {
             "icon": "network_check",
             "id": "netscope",
             "label": "NetScope"
+          },
+          {
+            "icon": "code",
+            "id": "leettrack",
+            "label": "LeetTrack"
           }
         ]
       }

@@ -6,7 +6,7 @@ import "../../../../Core/Components"
 Rectangle {
     id: itemRoot
 
-    required property var trayMenu
+    required property var menuRoot
     required property var modelData
     required property int index
     property bool isHovered: itemMouseArea.containsMouse
@@ -25,7 +25,7 @@ Rectangle {
             return false;
 
         if (modelData.isSeparator)
-            return trayMenu ? !trayMenu.isRedundantSeparator(index) : false;
+            return menuRoot ? !menuRoot.isRedundantSeparator(index) : false;
 
         return Boolean(modelData.text && modelData.text !== "");
     }
@@ -148,14 +148,14 @@ Rectangle {
                 return ;
 
             if (modelData.hasChildren) {
-                let s = trayMenu.menuStack.slice();
+                let s = menuRoot.menuStack.slice();
                 s.push(modelData);
-                trayMenu.menuStack = s;
+                menuRoot.menuStack = s;
             } else {
                 if (typeof modelData.triggered === "function")
                     modelData.triggered();
 
-                trayMenu?.closeRequested();
+                menuRoot.closeRequested();
             }
         }
     }

@@ -8,23 +8,16 @@ import "../../../../Core/Services"
 import "."
 import "../../../Clipboard"
 import "../../../Launcher"
-import "../../../Music"
 import "../../../PowerMenu"
+import "../../../ScreenCapture"
 import "../../../WallpaperSelector"
 
 Item {
     id: root
 
-    readonly property alias blurItem: blurInterior
     property int edge: Qt.BottomEdge
     readonly property bool isBottom: true
     readonly property string activeWidgetId: {
-        if (!root.enabled)
-            return "";
-
-        if (SettingsService.barEdgeMode && AppState.isWidgetOpen("music"))
-            return "music";
-
         if (AppState.isWidgetOpen("launcher"))
             return "launcher";
 
@@ -37,13 +30,16 @@ Item {
         if (AppState.isWidgetOpen("powerMenu"))
             return "powerMenu";
 
+        if (AppState.isWidgetOpen("screenshot"))
+            return "screenshot";
+
         return "";
     }
     property string displayedWidgetId: ""
     readonly property bool isOpen: activeWidgetId !== ""
     property bool isClosing: false
     property bool _visible: false
-    readonly property bool isCompactWidget: displayedWidgetId === "powerMenu"
+    readonly property bool isCompactWidget: displayedWidgetId === "powerMenu" || displayedWidgetId === "screenshot"
     property int cornerRadius: isCompactWidget ? Constants.sizeMd : Constants.sizeLg * 2
     property int contentPadding: isCompactWidget ? 0 : Constants.sizeLg
     property color backgroundColor: Theme.bg
@@ -59,8 +55,6 @@ Item {
     property real smoothHeight: targetHeight
     readonly property Component activeSourceComponent: {
         switch (displayedWidgetId) {
-        case "music":
-            return musicComp;
         case "launcher":
             return launcherComp;
         case "clipboard":
@@ -69,6 +63,8 @@ Item {
             return wallpaperComp;
         case "powerMenu":
             return powerMenuComp;
+        case "screenshot":
+            return screenshotComp;
         default:
             return null;
         }
@@ -79,7 +75,7 @@ Item {
     function close() {
         if (root.activeWidgetId !== "")
             AppState.closeWidget(root.activeWidgetId);
-        else if (!SettingsService.barEdgeMode)
+        else
             AppState.closeAllWidgets();
     }
 
@@ -101,6 +97,9 @@ Item {
 
         if (typeof loader.item.resetPowerMenu === "function")
             loader.item.resetPowerMenu();
+
+        if (typeof loader.item.resetScreenCapture === "function")
+            loader.item.resetScreenCapture();
 
         Qt.callLater(() => {
             if (loader.item) {
@@ -143,7 +142,7 @@ Item {
         } else {
             isClosing = true;
             openProgress = 0;
-            if (!CompositorService.shellAnimationsEnabled) {
+            if (!HyprlandService.enableAnimations) {
                 _visible = false;
                 displayedWidgetId = "";
                 isClosing = false;
@@ -180,28 +179,6 @@ Item {
         }
     }
 
-    // Animate the silhouette inside a fixed-size shadow layer.
-    Item {
-        anchors.fill: parent
-        layer.enabled: root.visible && CompositorService.shadowsActive && Theme.bg.a === 1
-
-        ConvexDrawerShape {
-            id: bg
-
-            x: contentContainer.x
-            y: contentContainer.y
-            width: contentContainer.width
-            height: contentContainer.height
-            color: root.backgroundColor
-            cornerRadius: root.cornerRadius
-            edge: root.edge
-        }
-
-        layer.effect: ConvexShadow {
-        }
-
-    }
-
     Item {
         id: contentContainer
 
@@ -219,23 +196,14 @@ Item {
         x: Math.round((root.width - currentWidth) / 2)
         y: Math.round(smoothHeight - currentHeight)
 
-        // The curve flares outward at the bezel, but the straight sides are inset.
-        Item {
-            id: blurInterior
+        ConvexDrawerShape {
+            id: bg
 
-            readonly property bool compressed: bg.ry < bg.rx
-            readonly property real cornerRadius: compressed ? 0 : Math.ceil(bg.rx)
-
-            x: Math.ceil(bg.rx)
-            y: compressed ? Math.ceil(bg.ry) : 0
-            width: Math.max(0, parent.width - 2 * x)
-            height: Math.max(0, parent.height - y)
-        }
-
-        MouseArea {
-            anchors.fill: blurInterior
-            enabled: SettingsService.barEdgeMode
-            acceptedButtons: Qt.AllButtons
+            anchors.fill: parent
+            color: root.backgroundColor
+            cornerRadius: root.cornerRadius
+            edge: root.edge
+            enableShadow: false
         }
 
         Loader {
@@ -284,15 +252,6 @@ Item {
     }
 
     Component {
-        id: musicComp
-
-        MiniMusicWidget {
-            widget: widgetProxy
-        }
-
-    }
-
-    Component {
         id: launcherComp
 
         LauncherContent {
@@ -328,9 +287,18 @@ Item {
 
     }
 
+    Component {
+        id: screenshotComp
+
+        ScreenCaptureContent {
+            widget: widgetProxy
+        }
+
+    }
+
     // Island-matched opening/closing physics
     Behavior on openProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.isClosing ? Constants.animNormal : Constants.animExpressive
@@ -349,7 +317,7 @@ Item {
 
     // Island-matched morphing durations
     Behavior on smoothHeight {
-        enabled: CompositorService.shellAnimationsEnabled && root.isOpen
+        enabled: HyprlandService.enableAnimations && root.isOpen
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -359,7 +327,7 @@ Item {
     }
 
     Behavior on smoothWidth {
-        enabled: CompositorService.shellAnimationsEnabled && root.isOpen
+        enabled: HyprlandService.enableAnimations && root.isOpen
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -369,7 +337,7 @@ Item {
     }
 
     Behavior on cornerRadius {
-        enabled: CompositorService.shellAnimationsEnabled && root.isOpen
+        enabled: HyprlandService.enableAnimations && root.isOpen
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -379,7 +347,7 @@ Item {
     }
 
     Behavior on contentCrossFade {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: Constants.animFast
