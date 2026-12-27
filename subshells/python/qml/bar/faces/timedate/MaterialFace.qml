@@ -10,16 +10,16 @@ Item {
 
     readonly property bool isVertical: widget ? widget.orientation === "vertical" : false
 
-    readonly property string hours: (widget && widget.hourStr !== undefined && widget.hourStr !== "") ? String(widget.hourStr) : (typeof DateTime !== "undefined" && DateTime.hours ? String(DateTime.hours) : "14")
-    readonly property string minutes: (widget && widget.minuteStr !== undefined) ? String(widget.minuteStr) : (typeof DateTime !== "undefined" && DateTime.minutes ? String(DateTime.minutes) : "")
-    readonly property string seconds: (widget && widget.secondStr !== undefined) ? String(widget.secondStr) : (typeof DateTime !== "undefined" && DateTime.seconds ? String(DateTime.seconds) : "")
-    readonly property string ampm: (widget && widget.ampmStr !== undefined) ? String(widget.ampmStr) : (typeof DateTime !== "undefined" && DateTime.ampm ? String(DateTime.ampm) : "")
+    readonly property string hours: (widget && widget.hourStr !== undefined && widget.hourStr !== "") ? String(widget.hourStr) : (DateTime.hours ? String(DateTime.hours) : "14")
+    readonly property string minutes: (widget && widget.minuteStr !== undefined) ? String(widget.minuteStr) : (DateTime.minutes ? String(DateTime.minutes) : "")
+    readonly property string seconds: (widget && widget.secondStr !== undefined) ? String(widget.secondStr) : (DateTime.seconds ? String(DateTime.seconds) : "")
+    readonly property string ampm: (widget && widget.ampmStr !== undefined) ? String(widget.ampmStr) : (DateTime.ampm ? String(DateTime.ampm) : "")
     readonly property bool hasMinutes: minutes !== ""
     readonly property bool hasSeconds: seconds !== ""
 
-    readonly property string dayVal: (widget && widget.dayStr !== undefined && widget.dayStr !== "") ? String(widget.dayStr) : (typeof DateTime !== "undefined" && DateTime.day ? String(DateTime.day) : "18")
-    readonly property string monthVal: ((widget && widget.monthStr !== undefined && widget.monthStr !== "") ? String(widget.monthStr) : (typeof DateTime !== "undefined" && DateTime.monthShort ? String(DateTime.monthShort) : "Sep")).toUpperCase()
-    readonly property string weekdayVal: ((widget && widget.weekdayStr !== undefined && widget.weekdayStr !== "") ? String(widget.weekdayStr) : (typeof DateTime !== "undefined" && DateTime.weekdayShort ? String(DateTime.weekdayShort) : "")).toUpperCase()
+    readonly property string dayVal: (widget && widget.dayStr !== undefined && widget.dayStr !== "") ? String(widget.dayStr) : (DateTime.day ? String(DateTime.day) : "18")
+    readonly property string monthVal: ((widget && widget.monthStr !== undefined && widget.monthStr !== "") ? String(widget.monthStr) : (DateTime.monthShort ? String(DateTime.monthShort) : "Sep")).toUpperCase()
+    readonly property string weekdayVal: ((widget && widget.weekdayStr !== undefined && widget.weekdayStr !== "") ? String(widget.weekdayStr) : (DateTime.weekdayShort ? String(DateTime.weekdayShort) : "")).toUpperCase()
 
     readonly property string clockFont: ThemeBackend.fontFamily !== "" ? ThemeBackend.fontFamily : "sans-serif"
 
@@ -113,7 +113,20 @@ Item {
                     visible: materialFaceRoot.hasSeconds
                     x: hourText.width + (widget ? widget.s(4) : 4)
                     anchors.verticalCenter: parent.verticalCenter
+                    width: Math.max(implicitWidth, secondsText.x + widestSeconds)
                     spacing: 0
+
+                    readonly property real widestSeconds: {
+                        let font = secondsMetrics.font;
+                        let widest = 0;
+                        for (let d = 0; d < 10; d++) widest = Math.max(widest, secondsMetrics.advanceWidth(String(d) + d));
+                        return Math.ceil(widest);
+                    }
+
+                    FontMetrics {
+                        id: secondsMetrics
+                        font: secondsText.font
+                    }
 
                     Row {
                         spacing: widget ? widget.s(2) : 2
@@ -141,6 +154,7 @@ Item {
                     }
 
                     Text {
+                        id: secondsText
                         x: widget ? widget.s(2) : 2
                         text: materialFaceRoot.seconds
                         font.family: materialFaceRoot.clockFont
@@ -364,7 +378,7 @@ Item {
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: widget ? widget.monthStr : (typeof DateTime !== "undefined" ? DateTime.monthShort : "Sep")
+                    text: widget ? widget.monthStr : DateTime.monthShort
                     font.family: materialFaceRoot.clockFont
                     font.pixelSize: widget ? widget.s(widget.isCompact ? 8.5 : 9.5) : 9.5
                     font.weight: Font.Bold

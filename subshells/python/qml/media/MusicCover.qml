@@ -22,6 +22,8 @@ Item {
     property real artRadius: availableRadius * 0.86
     property real maxBarHeight: availableRadius - artRadius
     property real barWidth: Math.max(root.s(2), (2 * Math.PI * artRadius) / root.barCount * 0.65)
+    readonly property color discAccent: Festive.decorations ? Festive.green : (ThemeBackend.mauve || "#cba6f7")
+    readonly property color hubAccent: Festive.decorations ? Festive.gold : (ThemeBackend.mauve || "#cba6f7")
 
     Item {
         id: discAndVisGroup
@@ -113,6 +115,7 @@ Item {
             anchors.centerIn: parent
             width: (coverHost.artRadius + coverHost.maxBarHeight * 1.4) * 2 + 2
             height: width
+            visible: root.active
             active: root.spectrumRegistered
             count: root.barCount
             color: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
@@ -138,6 +141,7 @@ Item {
             property real borderWidth: 0
 
             HyperionShape.StyleRect {
+                id: discGlow
                 z: -1
                 anchors.centerIn: parent
                 width: parent.width + root.s(12)
@@ -146,8 +150,9 @@ Item {
                 design: "native"
                 color: Festive.decorations ? Festive.gold : (ThemeBackend.mauve)
                 opacity: (root.targetPlayer && root.targetPlayer.isPlaying) ? (0.35 + root.kickLevel * 0.25) : 0.0
+                visible: opacity > 0.001
                 Behavior on opacity { NumberAnimation { duration: 500 } }
-                layer.enabled: true
+                layer.enabled: root.active && visible
                 layer.effect: MultiEffect {
                     blurEnabled: true
                     blurMax: 32
@@ -178,21 +183,29 @@ Item {
                     anchors.fill: parent
                     anchors.margins: vinylBase.border.width
 
+                    property bool hasReadyArt: false
+                    Binding on hasReadyArt {
+                        value: artImgA.status === Image.Ready || artImgB.status === Image.Ready
+                        delayed: true
+                    }
+
                     Rectangle {
                         id: maskRect
                         anchors.fill: parent
                         radius: width / 2
                         visible: false
-                        layer.enabled: true 
+                        layer.enabled: root.active && parent.hasReadyArt
                     }
 
                     Item {
                         id: artMaskedContainer
                         anchors.fill: parent
-                        layer.enabled: true
+                        layer.enabled: root.active && parent.hasReadyArt
                         layer.effect: MultiEffect {
                             maskEnabled: true
                             maskSource: maskRect
+                            maskThresholdMin: 0.5
+                            maskSpreadAtMin: 1.0
                         }
 
                         Item {
@@ -201,12 +214,23 @@ Item {
                             property string artSource: root.activeArtUrl ? (root.activeArtUrl.startsWith("file://") || root.activeArtUrl.startsWith("http") ? root.activeArtUrl : "file://" + root.activeArtUrl) : ""
                             property bool showingA: true
 
+                            Timer {
+                                id: artCleanupTimer
+                                interval: 700
+                                repeat: false
+                                onTriggered: {
+                                    if (artCrossfader.showingA) artImgB.source = "";
+                                    else artImgA.source = "";
+                                }
+                            }
+
                             Image {
                                 id: artImgA
                                 anchors.fill: parent
                                 fillMode: Image.PreserveAspectCrop
                                 asynchronous: true
-                                sourceSize: Qt.size(Math.max(1, Math.ceil(Math.max(coverHost.width, coverHost.Layout.preferredWidth) * 2 * (Screen.devicePixelRatio || 1))), Math.max(1, Math.ceil(Math.max(coverHost.height, coverHost.Layout.preferredHeight) * 2 * (Screen.devicePixelRatio || 1))))
+                                cache: false
+                                sourceSize: Qt.size(Math.max(1, Math.ceil(Math.max(coverHost.width, coverHost.Layout.preferredWidth) * (Screen.devicePixelRatio || 1))), Math.max(1, Math.ceil(Math.max(coverHost.height, coverHost.Layout.preferredHeight) * (Screen.devicePixelRatio || 1))))
                                 opacity: artCrossfader.showingA && status === Image.Ready ? 1.0 : 0.0
                                 Behavior on opacity { NumberAnimation { duration: 650; easing.type: Easing.InOutQuad } }
                             }
@@ -216,13 +240,15 @@ Item {
                                 anchors.fill: parent
                                 fillMode: Image.PreserveAspectCrop
                                 asynchronous: true
-                                sourceSize: Qt.size(Math.max(1, Math.ceil(Math.max(coverHost.width, coverHost.Layout.preferredWidth) * 2 * (Screen.devicePixelRatio || 1))), Math.max(1, Math.ceil(Math.max(coverHost.height, coverHost.Layout.preferredHeight) * 2 * (Screen.devicePixelRatio || 1))))
+                                cache: false
+                                sourceSize: Qt.size(Math.max(1, Math.ceil(Math.max(coverHost.width, coverHost.Layout.preferredWidth) * (Screen.devicePixelRatio || 1))), Math.max(1, Math.ceil(Math.max(coverHost.height, coverHost.Layout.preferredHeight) * (Screen.devicePixelRatio || 1))))
                                 opacity: !artCrossfader.showingA && status === Image.Ready ? 1.0 : 0.0
                                 Behavior on opacity { NumberAnimation { duration: 650; easing.type: Easing.InOutQuad } }
                             }
 
                             onArtSourceChanged: {
                                 if (!artSource) {
+                                    artCleanupTimer.stop();
                                     artImgA.source = "";
                                     artImgB.source = "";
                                     return;
@@ -234,6 +260,7 @@ Item {
                                     artImgA.source = artSource;
                                     showingA = true;
                                 }
+                                artCleanupTimer.restart();
                             }
 
                             Component.onCompleted: {
@@ -299,10 +326,7 @@ Item {
                         opacity: 0.96
                         scale: 1.0 + (root.kickLevel * 0.0135)
                         border.width: 1.5
-                        border.color: {
-                            let m = Festive.decorations ? Festive.gold : (ThemeBackend.mauve || Qt.rgba(0.8, 0.6, 0.9, 1));
-                            return Qt.rgba(m.r, m.g, m.b, 0.45 + (root.kickLevel * 0.4));
-                        }
+                        border.color: Qt.rgba(coverHost.hubAccent.r, coverHost.hubAccent.g, coverHost.hubAccent.b, 0.45 + (root.kickLevel * 0.4))
 
                         Behavior on scale {
                             SpringAnimation {
@@ -336,7 +360,7 @@ Item {
             Loader {
                 z: 10
                 anchors.fill: parent
-                active: Festive.decorations
+                active: Festive.decorations && coverHost.root.active
                 sourceComponent: Component {
                     MusicCoverChristmasDecor {
                         root: coverHost.root

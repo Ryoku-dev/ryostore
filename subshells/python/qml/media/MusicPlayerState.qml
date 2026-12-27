@@ -31,22 +31,38 @@ HostedPanel {
         when: root.active
     }
 
-    property var beat: {
+    property real bassLevel: 0.0
+    property real kickLevel: 0.0
+
+    onRawBarLevelsChanged: {
+        if (!root.active) return;
         let source = rawBarLevels;
-        if (!source || source.length === 0) return { bass: 0.0, kick: 0.0 };
+        if (!source || source.length === 0) {
+            if (bassLevel !== 0.0) bassLevel = 0.0;
+            if (kickLevel !== 0.0) kickLevel = 0.0;
+            return;
+        }
+        let s0 = source[0] || 0.0;
+        let s1 = source[1] || 0.0;
+        let s2 = source[2] || 0.0;
+        let s3 = source[3] || 0.0;
+        let subBass = s0 * 0.50 + s1 * 0.35 + s2 * 0.15;
+        let kickPunch = s1 * 0.30 + s2 * 0.45 + s3 * 0.25;
+        let rawKick = subBass > kickPunch ? subBass : kickPunch;
 
-        let subBass = (source[0] || 0.0) * 0.50 + (source[1] || 0.0) * 0.35 + (source[2] || 0.0) * 0.15;
-        let kickPunch = (source[1] || 0.0) * 0.30 + (source[2] || 0.0) * 0.45 + (source[3] || 0.0) * 0.25;
-        let rawKick = Math.max(subBass, kickPunch);
-
-        let kick = rawKick > 0.10 ? Math.min(1.0, Math.pow((rawKick - 0.10) / 0.90, 1.8) * 1.4) : 0.0;
-        let bass = Math.max(0.0, Math.min(1.0, subBass * 0.6 + kickPunch * 0.4));
-
-        return { bass: bass, kick: kick };
+        let nextKick = rawKick > 0.10 ? Math.min(1.0, Math.pow((rawKick - 0.10) / 0.90, 1.8) * 1.4) : 0.0;
+        let nextBass = Math.max(0.0, Math.min(1.0, subBass * 0.6 + kickPunch * 0.4));
+        if (bassLevel !== nextBass) bassLevel = nextBass;
+        if (kickLevel !== nextKick) kickLevel = nextKick;
     }
 
-    property real bassLevel: beat.bass
-    property real kickLevel: beat.kick
+    onActiveChanged: {
+        if (!active) {
+            localArtFetchDebounce.stop();
+            if (bassLevel !== 0.0) bassLevel = 0.0;
+            if (kickLevel !== 0.0) kickLevel = 0.0;
+        }
+    }
 
     readonly property var playerList: MprisController.players
     readonly property var targetPlayer: MprisController.targetPlayer
@@ -139,19 +155,30 @@ HostedPanel {
                         }
                         root.localDeviceIcon = d.deviceIcon || "󰓃";
                         root.localDeviceName = d.deviceName || "Speaker";
-                    } catch(e) {}
+                    } catch (e) { console.warn("MusicPlayerState: parsing player art data failed", e); }
                 }
             }
         }
     }
 
-    function triggerLocalArtFetch() {
-        if (root.targetPlayer && root.targetPlayer !== MprisController.activePlayer) {
+    Timer {
+        id: localArtFetchDebounce
+        interval: 50
+        repeat: false
+        onTriggered: {
+            if (!root.targetPlayer || root.targetPlayer === MprisController.activePlayer) return;
             customArtFetchProc.running = false;
             root.localFetchArtUrl = root.targetPlayer.trackArtUrl || "";
             customArtFetchProc.stdinEnabled = root.localFetchArtUrl.startsWith("data:");
             customArtFetchProc.running = true;
+        }
+    }
+
+    function triggerLocalArtFetch() {
+        if (root.targetPlayer && root.targetPlayer !== MprisController.activePlayer) {
+            localArtFetchDebounce.restart();
         } else if (root.targetPlayer && root.targetPlayer === MprisController.activePlayer) {
+            localArtFetchDebounce.stop();
             if (!MprisController.artUrl) {
                 MprisController.queueFetch();
             }
@@ -166,7 +193,7 @@ HostedPanel {
 
     property var borderColors: {
         var defaultColors = [ThemeBackend.mauve, ThemeBackend.blue, ThemeBackend.red, ThemeBackend.mauve];
-        var gradSource = root.activeGrad || (typeof MprisController !== "undefined" ? MprisController.grad : "");
+        var gradSource = root.activeGrad || MprisController.grad;
         if (!gradSource) return defaultColors;
         
         var hexRegex = /#[0-9a-fA-F]{6}/g;
@@ -184,7 +211,7 @@ HostedPanel {
     property color bc4: borderColors[3] || ThemeBackend.mauve
 
     property color dynamicTextColor: {
-        var rawCol = root.activeTextColor || (typeof MprisController !== "undefined" ? MprisController.textColor : "");
+        var rawCol = root.activeTextColor || MprisController.textColor;
         if (rawCol) {
             var c = String(rawCol).trim();
             var match = c.match(/^(#[0-9a-fA-F]{6})/);

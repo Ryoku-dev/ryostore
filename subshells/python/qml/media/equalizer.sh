@@ -254,55 +254,25 @@ except Exception:
     easyeffects -l "$PRESET_NAME" >/dev/null 2>&1 &
 }
 
-save_preset() {
-    balance=$(jq -r '.balance // 0' "$STATE_FILE")
-    mono=$(jq -r '.mono // false' "$STATE_FILE")
-    swap=$(jq -r '.swap // false' "$STATE_FILE")
-    dynamics=$(jq -r '.dynamics // "off"' "$STATE_FILE")
-    dyneq=$(jq -r '.dyneq // false' "$STATE_FILE")
+mutate_only() {
+    local filter="$1"
+    shift
+    jq -c "$@" "$JQ_DEFAULTS | $filter" "$STATE_FILE" > "$STATE_FILE.tmp.$$" 2>/dev/null && mv -f "$STATE_FILE.tmp.$$" "$STATE_FILE"
+}
 
-    jq -n -c \
-        --arg b1 "$1" \
-        --arg b2 "$2" \
-        --arg b3 "$3" \
-        --arg b4 "$4" \
-        --arg b5 "$5" \
-        --arg b6 "$6" \
-        --arg b7 "$7" \
-        --arg b8 "$8" \
-        --arg b9 "$9" \
-        --arg b10 "${10}" \
-        --arg p "${11}" \
-        --argjson balance "$balance" \
-        --argjson mono "$mono" \
-        --argjson swap "$swap" \
-        --arg dynamics "$dynamics" \
-        --argjson dyneq "$dyneq" \
-        '{
-            "b1": $b1,
-            "b2": $b2,
-            "b3": $b3,
-            "b4": $b4,
-            "b5": $b5,
-            "b6": $b6,
-            "b7": $b7,
-            "b8": $b8,
-            "b9": $b9,
-            "b10": $b10,
-            "preset": $p,
-            "pending": false,
-            "balance": $balance,
-            "mono": $mono,
-            "swap": $swap,
-            "dynamics": $dynamics,
-            "dyneq": $dyneq
-        }' > "$STATE_FILE"
+proc_start_time() {
+    local stat fields
+    read -r stat 2>/dev/null < "/proc/$1/stat" || return 1
+    read -ra fields <<< "${stat##*) }"
+    printf '%s\n' "${fields[19]}"
 }
 
 stop_test() {
     if [ -f "$TEST_PID_FILE" ]; then
-        pid=$(cat "$TEST_PID_FILE" 2>/dev/null || true)
-        if [[ "$pid" =~ ^[0-9]+$ ]]; then
+        local pid="" start=""
+        read -r pid start 2>/dev/null < "$TEST_PID_FILE" || true
+        if [[ "$pid" =~ ^[0-9]+$ ]] && [ -n "$start" ] &&
+           [ "$(proc_start_time "$pid")" = "$start" ]; then
             kill "$pid" >/dev/null 2>&1 || true
         fi
         rm -f "$TEST_PID_FILE"
@@ -314,23 +284,29 @@ play_test() {
 
     if [ ! -s "$TEST_FILE" ]; then
         python3 - "$TEST_FILE" <<'PY'
-import math, struct, sys, wave
+import array, math, sys, wave
 
 path = sys.argv[1]
 rate = 48000
+fade_len = rate * 0.015
+two_pi_over_rate = 2.0 * math.pi / rate
 segments = [(0.75, 660, 0), (0.18, 0, 0), (0.75, 0, 880),
             (0.18, 0, 0), (1.0, 770, 770)]
+buf = array.array('h')
+for duration, left_hz, right_hz in segments:
+    n = int(duration * rate)
+    l_step = two_pi_over_rate * left_hz
+    r_step = two_pi_over_rate * right_hz
+    for i in range(n):
+        fade = min(1.0, i / fade_len, (n - i) / fade_len)
+        amp = 9000.0 * fade
+        buf.append(int(amp * math.sin(l_step * i)) if left_hz else 0)
+        buf.append(int(amp * math.sin(r_step * i)) if right_hz else 0)
 with wave.open(path, 'wb') as out:
     out.setnchannels(2)
     out.setsampwidth(2)
     out.setframerate(rate)
-    for duration, left_hz, right_hz in segments:
-        for index in range(int(duration * rate)):
-            fade = min(1.0, index / (rate * 0.015),
-                       (duration * rate - index) / (rate * 0.015))
-            def sample(freq):
-                return int(9000 * fade * math.sin(2 * math.pi * freq * index / rate)) if freq else 0
-            out.writeframesraw(struct.pack('<hh', sample(left_hz), sample(right_hz)))
+    out.writeframesraw(buf.tobytes())
 PY
     fi
 
@@ -345,7 +321,9 @@ PY
         player_pid=""
         cleanup_test() {
             [ -n "$player_pid" ] && kill "$player_pid" >/dev/null 2>&1 || true
-            if [ "$(cat "$TEST_PID_FILE" 2>/dev/null)" = "$BASHPID" ]; then
+            local cur_pid=""
+            read -r cur_pid _ 2>/dev/null < "$TEST_PID_FILE" || true
+            if [ "$cur_pid" = "$BASHPID" ]; then
                 rm -f "$TEST_PID_FILE"
             fi
         }
@@ -355,8 +333,9 @@ PY
             "$TEST_FILE" >/dev/null 2>&1 &
         player_pid=$!
         wait "$player_pid"
+        player_pid=""
     ) &
-    echo "$!" > "$TEST_PID_FILE"
+    printf '%s %s\n' "$!" "$(proc_start_time "$!")" > "$TEST_PID_FILE"
 }
 
 cmd=$1
@@ -365,76 +344,55 @@ arg2=$3
 
 case $cmd in
     "get")
-        cat "$STATE_FILE"
+        raw="$(<"$STATE_FILE")"
+        if [[ "$raw" != *'"balance"'* || "$raw" != *'"dyneq"'* ]]; then
+            mutate_only '.'
+            raw="$(<"$STATE_FILE")"
+        fi
+        printf '%s\n' "$raw"
         ;;
 
     "set_band")
-        tmp=$(cat "$STATE_FILE")
+        [[ "$arg1" =~ ^([1-9]|10)$ ]] || exit 1
+        mutate_only ".b$arg1 = \$val | .preset = \"Custom\" | .pending = true" --arg val "$arg2"
+        ;;
 
-        updated=$(echo "$tmp" |
-            jq -c \
-                --arg val "$arg2" \
-                ".b$arg1 = \$val | .preset = \"Custom\" | .pending = true")
-
-        echo "$updated" > "$STATE_FILE"
+    "set_bands")
+        [ "$#" -ge 11 ] || exit 1
+        mutate_and_apply \
+            '.b1 = $b1 | .b2 = $b2 | .b3 = $b3 | .b4 = $b4 | .b5 = $b5 | .b6 = $b6 | .b7 = $b7 | .b8 = $b8 | .b9 = $b9 | .b10 = $b10 | .preset = "Custom" | .pending = false' \
+            --arg b1 "$2" --arg b2 "$3" --arg b3 "$4" --arg b4 "$5" --arg b5 "$6" \
+            --arg b6 "$7" --arg b7 "$8" --arg b8 "$9" --arg b9 "${10}" --arg b10 "${11}"
         ;;
 
     "apply")
-        tmp=$(cat "$STATE_FILE")
-
-        updated=$(echo "$tmp" |
-            jq -c ".pending = false")
-
-        echo "$updated" > "$STATE_FILE"
-
-        apply_eq
+        mutate_and_apply '.pending = false'
         ;;
 
     "set_balance")
-        if ! [[ "$arg1" =~ ^-?([0-9]+([.][0-9]*)?|[.][0-9]+)$ ]]; then
-            exit 1
-        fi
-
-        updated=$(jq -c \
-            --argjson val "$arg1" \
-            '.balance = (if $val < -1 then -1 elif $val > 1 then 1 else $val end)' \
-            "$STATE_FILE") || exit 1
-
-        echo "$updated" > "$STATE_FILE"
-        apply_eq
+        [[ "$arg1" =~ ^-?([0-9]+([.][0-9]*)?|[.][0-9]+)$ ]] || exit 1
+        mutate_and_apply '.balance = (if $val < -1 then -1 elif $val > 1 then 1 else $val end)' --argjson val "$arg1"
         ;;
 
     "set_dyneq")
         [ "$arg1" = "true" ] || [ "$arg1" = "false" ] || exit 1
-        jq -c --argjson val "$arg1" '.dyneq = $val' \
-            "$STATE_FILE" > "$STATE_FILE.tmp.$$" || exit 1
-        mv -f "$STATE_FILE.tmp.$$" "$STATE_FILE"
-        apply_eq
+        mutate_and_apply '.dyneq = $val' --argjson val "$arg1"
         ;;
 
     "set_mono"|"set_swap")
         [ "$arg1" = "true" ] || [ "$arg1" = "false" ] || exit 1
         key=${cmd#set_}
-        jq -c --arg key "$key" --argjson val "$arg1" '.[$key] = $val' \
-            "$STATE_FILE" > "$STATE_FILE.tmp.$$" || exit 1
-        mv -f "$STATE_FILE.tmp.$$" "$STATE_FILE"
-        apply_eq
+        mutate_and_apply '.[$key] = $val' --arg key "$key" --argjson val "$arg1"
         ;;
 
     "set_dynamics")
         case "$arg1" in off|balanced|night) ;; *) exit 1 ;; esac
-        jq -c --arg val "$arg1" '.dynamics = $val' \
-            "$STATE_FILE" > "$STATE_FILE.tmp.$$" || exit 1
-        mv -f "$STATE_FILE.tmp.$$" "$STATE_FILE"
-        apply_eq
+        mutate_and_apply '.dynamics = $val' --arg val "$arg1"
         ;;
 
     "reset_audio")
-        jq -c '.balance = 0 | .mono = false | .swap = false | .dynamics = "off"' \
-            "$STATE_FILE" > "$STATE_FILE.tmp.$$" || exit 1
-        mv -f "$STATE_FILE.tmp.$$" "$STATE_FILE"
         stop_test
-        apply_eq
+        mutate_and_apply '.balance = 0 | .mono = false | .swap = false | .dynamics = "off"'
         ;;
 
     "test")
@@ -447,7 +405,10 @@ case $cmd in
 
     "preset")
         [ -n "${PRESETS[$arg1]:-}" ] || exit 1
-        save_preset ${PRESETS[$arg1]} "$arg1"
-        apply_eq
+        read -r b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 <<< "${PRESETS[$arg1]}"
+        mutate_and_apply \
+            '.b1 = $b1 | .b2 = $b2 | .b3 = $b3 | .b4 = $b4 | .b5 = $b5 | .b6 = $b6 | .b7 = $b7 | .b8 = $b8 | .b9 = $b9 | .b10 = $b10 | .preset = $p | .pending = false' \
+            --arg b1 "$b1" --arg b2 "$b2" --arg b3 "$b3" --arg b4 "$b4" --arg b5 "$b5" \
+            --arg b6 "$b6" --arg b7 "$b7" --arg b8 "$b8" --arg b9 "$b9" --arg b10 "$b10" --arg p "$arg1"
         ;;
 esac

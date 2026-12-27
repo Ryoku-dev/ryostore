@@ -11,19 +11,8 @@ Item {
     id: audioView
     required property var root
     property alias balanceSlider: balanceSlider
-    anchors.top: parent.top
-    anchors.bottom: parent.bottom
-    width: parent.width
-    x: {
-        if (root.bottomSectionSwitch.currentIndex === 1) return 0;
-        return root.bottomSectionSwitch.currentIndex < 1 ? parent.width + root.s(24) : -parent.width - root.s(24);
-    }
-    opacity: root.bottomSectionSwitch.currentIndex === 1 ? 1.0 : 0.0
-    visible: opacity > 0.0
+    anchors.fill: parent
     clip: true
-
-    Behavior on x { NumberAnimation { duration: 400; easing.type: Easing.OutQuart } }
-    Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
 
     ColumnLayout {
         anchors.top: parent.top
@@ -96,6 +85,7 @@ Item {
                     }
                 }
 
+                    onValueChanged: root.liveBalance = value
                     onPressedChanged: if (!pressed) root.setBalance(value)
 
                     background: HyperionShape.StyleRect {
@@ -209,17 +199,17 @@ Item {
                 Text {
                     text: Math.abs(balanceSlider.value) >= 0.995
                         ? (balanceSlider.value < 0
-                            ? (typeof I18n !== "undefined" ? I18n.t("music.audio.left_only", "Left only") : "Left only")
-                            : (typeof I18n !== "undefined" ? I18n.t("music.audio.right_only", "Right only") : "Right only"))
+                            ? (I18n.t("music.audio.left_only", "Left only"))
+                            : (I18n.t("music.audio.right_only", "Right only")))
                         : (Math.abs(balanceSlider.value) < 0.005
-                            ? (typeof I18n !== "undefined" ? I18n.t("music.audio.centered", "Centered") : "Centered")
+                            ? (I18n.t("music.audio.centered", "Centered"))
                             : (Math.abs(balanceSlider.value) < 0.25
                                 ? (balanceSlider.value < 0
-                                    ? (typeof I18n !== "undefined" ? I18n.t("music.audio.left_slightly_favored", "Slightly left favored") : "Slightly left favored")
-                                    : (typeof I18n !== "undefined" ? I18n.t("music.audio.right_slightly_favored", "Slightly right favored") : "Slightly right favored"))
+                                    ? (I18n.t("music.audio.left_slightly_favored", "Slightly left favored"))
+                                    : (I18n.t("music.audio.right_slightly_favored", "Slightly right favored")))
                                 : (balanceSlider.value < 0
-                                    ? (typeof I18n !== "undefined" ? I18n.t("music.audio.left_favored", "Left favored") : "Left favored")
-                                    : (typeof I18n !== "undefined" ? I18n.t("music.audio.right_favored", "Right favored") : "Right favored"))))
+                                    ? (I18n.t("music.audio.left_favored", "Left favored"))
+                                    : (I18n.t("music.audio.right_favored", "Right favored")))))
                     color: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: root.s(11.5)
@@ -246,8 +236,8 @@ Item {
 
             Repeater {
                 model: [
-                    { key: "mono", label: typeof I18n !== "undefined" ? I18n.t("music.audio.mono", "Mono audio") : "Mono audio" },
-                    { key: "swap", label: typeof I18n !== "undefined" ? I18n.t("music.audio.swap", "Swap L/R") : "Swap L/R" }
+                    { key: "mono", label: I18n.t("music.audio.mono", "Mono audio")},
+                    { key: "swap", label: I18n.t("music.audio.swap", "Swap L/R")}
                 ]
 
                 delegate: SettingsRow {
@@ -295,7 +285,7 @@ Item {
             opacity: root.audioIntroDynamics
             transform: Translate { y: root.s(14) * (1 - root.audioIntroDynamics) }
             baseColor: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
-            title: typeof I18n !== "undefined" ? I18n.t("music.audio.dynamic_range", "Dynamic range") : "Dynamic range"
+            title: I18n.t("music.audio.dynamic_range", "Dynamic range")
             titlePixelSize: 12
             titleBold: true
             verticalPadding: root.s(9)
@@ -307,9 +297,9 @@ Item {
                 Layout.preferredWidth: root.s(210)
                 Layout.preferredHeight: root.s(28)
                 options: [
-                    typeof I18n !== "undefined" ? I18n.t("music.audio.off", "Off") : "Off",
-                    typeof I18n !== "undefined" ? I18n.t("music.audio.balanced", "Balanced") : "Balanced",
-                    typeof I18n !== "undefined" ? I18n.t("music.audio.night", "Night") : "Night"
+                    I18n.t("music.audio.off", "Off"),
+                    I18n.t("music.audio.balanced", "Balanced"),
+                    I18n.t("music.audio.night", "Night")
                 ]
                 currentIndex: String(root.eqData.dynamics || "off") === "night" ? 2
                     : (String(root.eqData.dynamics || "off") === "balanced" ? 1 : 0)
