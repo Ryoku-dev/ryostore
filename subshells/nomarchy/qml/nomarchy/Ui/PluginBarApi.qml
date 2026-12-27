@@ -38,7 +38,6 @@ QtObject {
   property var _releasePopout: null
   property var _notePopoutCard: null
   property var _popoutCardFor: null
-  property var _popoutAlignOf: null
   property var _switchPanelFrom: null
   property var _targetBelongsToWindow: null
   property var _moduleWidgets: null
@@ -75,10 +74,6 @@ QtObject {
   // Where the last panel's card stood, if it was in this owner's section.
   function popoutCardFor(owner) {
     return _popoutCardFor ? _popoutCardFor(owner) : null
-  }
-
-  function popoutAlignOf(owner) {
-    return _popoutAlignOf ? _popoutAlignOf(owner) : ""
   }
 
   function switchPanelFrom(owner, direction) {

@@ -293,9 +293,7 @@ Item {
             root.selectAbsolute(displayModel.count - 1)
             event.accepted = true
           } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-            if ((event.modifiers & ~Qt.KeypadModifier) === Qt.ControlModifier) {
-              if (root.cursorActive && root.selectedIndex < displayModel.count) root.sendSelected(displayModel.get(root.selectedIndex))
-            } else if (root.cursorActive && (event.modifiers & Qt.ShiftModifier)) root.copyIndex(root.selectedIndex)
+            if (root.cursorActive && (event.modifiers & Qt.ShiftModifier)) root.copyIndex(root.selectedIndex)
             else if (root.cursorActive) root.activateIndex(root.selectedIndex)
             else if (displayModel.count > 0) root.cursorActive = true
             event.accepted = true

@@ -5404,7 +5404,7 @@
       "id": "iris",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "6f3ccc8367d1e0ef90a65f5900067d22040db84b789ddd19da42363ad1e78d7a",
+      "manifestSha256": "40e3579e75cecc20c60f7e4f54a1e07f6d603ee874bc65c6873f69dc344a4624",
       "metadata": {
         "standaloneBar": true
       },
@@ -5413,7 +5413,7 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 20613292,
+          "bytes": 20615025,
           "files": 1111,
           "name": "Shima"
         },
@@ -5663,7 +5663,7 @@
           "name": "Zenburn"
         },
         "desktop": {
-          "bytes": 50280416,
+          "bytes": 50282149,
           "files": 1789,
           "name": "Shima"
         },
@@ -6083,7 +6083,7 @@
           "name": "Zenburn"
         },
         "sidebar/iris-control-center": {
-          "bytes": 19291912,
+          "bytes": 19293645,
           "files": 1037,
           "name": "Shima Control Center"
         },
@@ -6283,7 +6283,7 @@
       ],
       "upstream": "https://github.com/snowarch/iNiR",
       "upstreamTracked": true,
-      "version": "3.0.5",
+      "version": "3.0.6",
       "widgets": {
         "inir": [
           {
@@ -6843,28 +6843,28 @@
     },
     {
       "accent": "#7aa2f7",
-      "author": "Himanshu",
-      "description": "NetScope displays real-time network download and upload speeds in a compact two-card widget. It uses Ryoku's shared network monitor and adapts its colours to the desktop wallpaper through Material You theming. Designed to provide useful network information without cluttering the desktop.",
+      "author": "Himanshu Chandani",
+      "description": "A versatile collection of thoughtfully designed desktop widgets focused on simplicity, functionality, and seamless integration with the Ryoku desktop environment. Built to provide useful information, convenient tools, and a consistent visual experience while keeping the desktop clean, customizable, and clutter-free.\n\nWhat it touches\nNetwork: Fetches public LeetCode GraphQL statistics for the entered username.",
       "id": "netscope",
       "license": "GPL-3.0-or-later",
       "manifest": "manifest.json",
-      "manifestSha256": "7479285eb2c46b304043642dac7c807dab6f5e9920093391ea51883bd315eaca",
+      "manifestSha256": "3126d40ec9cd93f1f0d957167db6f96dcad95df484bcaed838bbab93eee9d0a8",
       "metadata": {
         "componentsOnly": true
       },
-      "name": "NetScope",
+      "name": "Hi Widgets",
       "official": false,
       "origin": "ryoku-original",
       "parts": {
         "desktop": {
-          "bytes": 424876,
-          "files": 10,
-          "name": "NetScope"
+          "bytes": 292798,
+          "files": 14,
+          "name": "Hi Widgets"
         },
         "desktopWidgets/netscope": {
-          "bytes": 43486,
-          "files": 5,
-          "name": "NetScope"
+          "bytes": 70364,
+          "files": 9,
+          "name": "Hi Widgets"
         }
       },
       "path": "subshells/netscope",
@@ -6880,22 +6880,29 @@
         "screenshots/screenshot-3.webp",
         "screenshots/screenshot-4.webp"
       ],
-      "summary": "Live download and upload speed monitor for your desktop.",
+      "summary": "A collection of lightweight, customizable desktop widgets designed to bring useful information and functionality to your Ryoku desktop.",
       "surface": "#101010",
       "tags": [
-        "widget",
-        "network",
+        "widgets",
+        "desktop",
+        "productivity",
+        "customization",
         "monitoring",
-        "desktop"
+        "coding"
       ],
       "upstream": "https://github.com/himanshu110109/ryoku-widget-netscope",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "widgets": {
         "netscope": [
           {
             "icon": "network_check",
             "id": "netscope",
             "label": "NetScope"
+          },
+          {
+            "icon": "code",
+            "id": "leettrack",
+            "label": "LeetTrack"
           }
         ]
       }
@@ -6904,12 +6911,10 @@
       "accent": "#c75a2b",
       "author": "37signals LLC and Omarchy contributors, Noctalia contributors",
       "description": "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own.\n\nPorted by the Ryoku team.",
-      "downloadPauseReason": "Upstream update awaits native, resource and owner acceptance.",
-      "downloadPaused": true,
       "id": "nomarchy",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "9cfaa5131daf6ca95a91ec29776f1009c650feae139bf2ffc9d519b9e9978091",
+      "manifestSha256": "74d11fd239f8248e97f1e62e7ff711b16bebb95686b7dc525bc008c5c8837af2",
       "metadata": {
         "standaloneBar": true
       },
@@ -6918,277 +6923,277 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 8761629,
-          "files": 608,
+          "bytes": 8122488,
+          "files": 579,
           "name": "Nomarchy"
         },
         "clipboard/nomarchy-clipboard": {
-          "bytes": 4315550,
+          "bytes": 3825126,
           "files": 175,
           "name": "Nomarchy clipboard"
         },
-        "colorscheme/nomarchy-afterglow": {
-          "bytes": 4107814,
-          "files": 140,
-          "name": "Afterglow"
-        },
         "colorscheme/nomarchy-catppuccin": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Catppuccin"
         },
         "colorscheme/nomarchy-catppuccin-latte": {
-          "bytes": 4107815,
+          "bytes": 3620889,
           "files": 140,
           "name": "Catppuccin Latte"
         },
         "colorscheme/nomarchy-ethereal": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Ethereal"
         },
         "colorscheme/nomarchy-everforest": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Everforest"
         },
         "colorscheme/nomarchy-flexoki-light": {
-          "bytes": 4107815,
+          "bytes": 3620889,
           "files": 140,
           "name": "Flexoki Light"
         },
         "colorscheme/nomarchy-gruvbox": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Gruvbox"
         },
         "colorscheme/nomarchy-hackerman": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Hackerman"
         },
         "colorscheme/nomarchy-jade-horse": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Jade Horse"
         },
         "colorscheme/nomarchy-kanagawa": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Kanagawa"
         },
         "colorscheme/nomarchy-last-horizon": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Last Horizon"
         },
         "colorscheme/nomarchy-lumon": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Lumon"
         },
         "colorscheme/nomarchy-lupine": {
-          "bytes": 4107815,
+          "bytes": 3620889,
           "files": 140,
           "name": "Lupine"
         },
         "colorscheme/nomarchy-matte-black": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Matte Black"
         },
         "colorscheme/nomarchy-miasma": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Miasma"
         },
         "colorscheme/nomarchy-nord": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Nord"
         },
+        "colorscheme/nomarchy-retro-82": {
+          "bytes": 3620888,
+          "files": 140,
+          "name": "Retro 82"
+        },
         "colorscheme/nomarchy-ristretto": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Ristretto"
         },
         "colorscheme/nomarchy-rose-pine": {
-          "bytes": 4107815,
+          "bytes": 3620889,
           "files": 140,
           "name": "Rose Pine"
         },
         "colorscheme/nomarchy-solitude": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Solitude"
         },
         "colorscheme/nomarchy-starship": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Starship"
         },
         "colorscheme/nomarchy-tokyo-night": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Tokyo Night"
         },
         "colorscheme/nomarchy-vantablack": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Vantablack"
         },
         "colorscheme/nomarchy-white": {
-          "bytes": 4107815,
+          "bytes": 3620889,
           "files": 140,
           "name": "White"
         },
         "desktop": {
-          "bytes": 26743693,
-          "files": 737,
+          "bytes": 25298507,
+          "files": 705,
           "name": "Nomarchy"
         },
         "dock/nomarchy-dock": {
-          "bytes": 6056341,
-          "files": 331,
+          "bytes": 5562674,
+          "files": 330,
           "name": "Nomarchy Dock"
         },
         "launcher/nomarchy": {
-          "bytes": 6086822,
+          "bytes": 5589266,
           "files": 329,
           "name": "Nomarchy"
         },
         "notification/nomarchy-notifications": {
-          "bytes": 4345730,
+          "bytes": 3852693,
           "files": 176,
           "name": "Nomarchy"
         },
         "osd/nomarchy-osd": {
-          "bytes": 4288686,
+          "bytes": 3797771,
           "files": 172,
           "name": "Nomarchy"
         },
         "powerMenu/nomarchy-system": {
-          "bytes": 6086202,
+          "bytes": 5588646,
           "files": 328,
           "name": "Nomarchy"
         },
-        "preset/nomarchy-afterglow": {
-          "bytes": 4107813,
-          "files": 140,
-          "name": "Afterglow"
-        },
         "preset/nomarchy-catppuccin": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Catppuccin"
         },
         "preset/nomarchy-catppuccin-latte": {
-          "bytes": 4107821,
+          "bytes": 3620895,
           "files": 140,
           "name": "Catppuccin Latte"
         },
         "preset/nomarchy-default": {
-          "bytes": 4107638,
+          "bytes": 3620712,
           "files": 140,
           "name": "Nomarchy"
         },
         "preset/nomarchy-ethereal": {
-          "bytes": 4107812,
+          "bytes": 3620886,
           "files": 140,
           "name": "Ethereal"
         },
         "preset/nomarchy-everforest": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Everforest"
         },
         "preset/nomarchy-flexoki-light": {
-          "bytes": 4107818,
+          "bytes": 3620892,
           "files": 140,
           "name": "Flexoki Light"
         },
         "preset/nomarchy-gruvbox": {
-          "bytes": 4107811,
+          "bytes": 3620885,
           "files": 140,
           "name": "Gruvbox"
         },
         "preset/nomarchy-hackerman": {
-          "bytes": 4107813,
+          "bytes": 3620887,
           "files": 140,
           "name": "Hackerman"
         },
         "preset/nomarchy-jade-horse": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Jade Horse"
         },
         "preset/nomarchy-kanagawa": {
-          "bytes": 4107812,
+          "bytes": 3620886,
           "files": 140,
           "name": "Kanagawa"
         },
         "preset/nomarchy-last-horizon": {
-          "bytes": 4107816,
+          "bytes": 3620890,
           "files": 140,
           "name": "Last Horizon"
         },
         "preset/nomarchy-lumon": {
-          "bytes": 4107880,
+          "bytes": 3620954,
           "files": 140,
           "name": "Lumon"
         },
         "preset/nomarchy-lupine": {
-          "bytes": 4107811,
+          "bytes": 3620885,
           "files": 140,
           "name": "Lupine"
         },
         "preset/nomarchy-matte-black": {
-          "bytes": 4107815,
+          "bytes": 3620889,
           "files": 140,
           "name": "Matte Black"
         },
         "preset/nomarchy-miasma": {
-          "bytes": 4107810,
+          "bytes": 3620884,
           "files": 140,
           "name": "Miasma"
         },
         "preset/nomarchy-nord": {
-          "bytes": 4107808,
+          "bytes": 3620882,
           "files": 140,
           "name": "Nord"
         },
+        "preset/nomarchy-retro-82": {
+          "bytes": 3620886,
+          "files": 140,
+          "name": "Retro 82"
+        },
         "preset/nomarchy-ristretto": {
-          "bytes": 4107813,
+          "bytes": 3620887,
           "files": 140,
           "name": "Ristretto"
         },
         "preset/nomarchy-rose-pine": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Rose Pine"
         },
         "preset/nomarchy-solitude": {
-          "bytes": 4107812,
+          "bytes": 3620886,
           "files": 140,
           "name": "Solitude"
         },
         "preset/nomarchy-starship": {
-          "bytes": 4107812,
+          "bytes": 3620886,
           "files": 140,
           "name": "Starship"
         },
         "preset/nomarchy-tokyo-night": {
-          "bytes": 4107815,
+          "bytes": 3620889,
           "files": 140,
           "name": "Tokyo Night"
         },
         "preset/nomarchy-vantablack": {
-          "bytes": 4107814,
+          "bytes": 3620888,
           "files": 140,
           "name": "Vantablack"
         },
         "preset/nomarchy-white": {
-          "bytes": 4107810,
+          "bytes": 3620884,
           "files": 140,
           "name": "White"
         }
@@ -7200,7 +7205,6 @@
           "nomarchy-clipboard"
         ],
         "colorscheme": [
-          "nomarchy-afterglow",
           "nomarchy-catppuccin",
           "nomarchy-catppuccin-latte",
           "nomarchy-ethereal",
@@ -7216,6 +7220,7 @@
           "nomarchy-matte-black",
           "nomarchy-miasma",
           "nomarchy-nord",
+          "nomarchy-retro-82",
           "nomarchy-ristretto",
           "nomarchy-rose-pine",
           "nomarchy-solitude",
@@ -7240,7 +7245,6 @@
           "nomarchy-system"
         ],
         "preset": [
-          "nomarchy-afterglow",
           "nomarchy-catppuccin",
           "nomarchy-catppuccin-latte",
           "nomarchy-default",
@@ -7257,6 +7261,7 @@
           "nomarchy-matte-black",
           "nomarchy-miasma",
           "nomarchy-nord",
+          "nomarchy-retro-82",
           "nomarchy-ristretto",
           "nomarchy-rose-pine",
           "nomarchy-solitude",
@@ -7283,7 +7288,7 @@
       ],
       "upstream": "https://github.com/basecamp/omarchy",
       "upstreamTracked": true,
-      "version": "1.4.2"
+      "version": "1.4.1"
     },
     {
       "accent": "#9aa7e8",

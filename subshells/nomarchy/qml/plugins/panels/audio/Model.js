@@ -47,9 +47,8 @@ function rowSnapshot(list) {
 
 // tr is an optional translate(key, english) from the QML side (I18n.t);
 // without it the English text stands, which is what the Node tests assert.
-function outputVolumeName(volume, muted, tr, inputUnmuted) {
+function outputVolumeName(volume, muted, tr) {
   var t = typeof tr === "function" ? tr : function(key, english) { return english }
-  if (muted && inputUnmuted) return t("audio.level.outputMuted", "Output muted")
   if (muted) return t("audio.level.muted", "Muted")
   var p = Math.round(volume * 100)
   if (p === 0) return t("audio.level.silenced", "Silenced")
@@ -98,14 +97,7 @@ function nodeLabel(node, tr) {
   return friendlyDeviceLabel(node.description || p["node.description"] || node.name || t("audio.unknownDevice", "Unknown"))
 }
 
-function sinkLabel(node, port, tr) {
-  var label = nodeLabel(node, tr)
-  if (port && port.label && label.toLowerCase().indexOf(port.label.toLowerCase()) === -1) return label + " · " + port.label
-  return label
-}
-
-function isHeadphones(node, port) {
-  if (port && port.headphones !== undefined) return port.headphones
+function isHeadphones(node) {
   if (!node) return false
   var p = nodeProps(node)
   var blob = String([
@@ -122,13 +114,9 @@ function isHeadphones(node, port) {
     || blob.indexOf("airpod") !== -1
 }
 
-function headphonesGlyph(port) {
-  return port?.airpods?.earbuds ? "󱡏" : "󰋋"
-}
-
-function sinkGlyph(node, port) {
+function sinkGlyph(node) {
   if (!node) return "󰓃"
-  if (isHeadphones(node, port)) return headphonesGlyph(port)
+  if (isHeadphones(node)) return "󰋋"
   var p = nodeProps(node)
   var blob = String([
     node.name, node.description, node.nickname,
@@ -140,15 +128,14 @@ function sinkGlyph(node, port) {
   return "󰓃"
 }
 
-// port is the output port of the same device, which knows AirPods.
-function sourceGlyph(node, port) {
+function sourceGlyph(node) {
   if (!node) return "󰍬"
   var p = nodeProps(node)
   var blob = String([
     node.name, node.description, node.nickname,
     p["device.icon-name"] || ""
   ].join(" ")).toLowerCase()
-  if (port?.airpods || blob.indexOf("headset") !== -1) return headphonesGlyph(port)
+  if (blob.indexOf("headset") !== -1) return "󰋋"
   if (blob.indexOf("bluetooth") !== -1) return "󰂯"
   if (blob.indexOf("webcam") !== -1 || blob.indexOf("camera") !== -1) return "󰄀"
   return "󰍬"
@@ -298,36 +285,6 @@ function availableDevices(candidates, availability, current) {
   return list
 }
 
-function hardwareSink(sink) {
-  var name = sink ? String(sink.name) : ""
-  return name.indexOf("alsa_output.") === 0 || name.indexOf("bluez_output.") === 0 ? sink : null
-}
-
-function findSinkByName(nodes, name) {
-  var target = String(name || "")
-  if (target === "" || !nodes || !nodes.length) return null
-  for (var i = 0; i < nodes.length; i++) {
-    var n = nodes[i]
-    if (n && n.isSink && !n.isStream && String(n.name || "") === target && n.audio)
-      return n
-  }
-  return null
-}
-
-function resolveVolumeSink(defaultSink, nodes, volumeSinkName) {
-  var target = String(volumeSinkName || "")
-  if (target === "") return defaultSink || null
-  if (defaultSink && String(defaultSink.name || "") === target) return defaultSink
-  return findSinkByName(nodes, target) || defaultSink || null
-}
-
-function isActiveSink(activeSink, node, selectedSinkName) {
-  if (!node) return false
-  if (activeSink) return activeSink.id === node.id
-  var target = String(selectedSinkName || "")
-  return target !== "" && String(node.name || "") === target
-}
-
 if (typeof module !== "undefined") {
   module.exports = {
     isPlaybackStream: isPlaybackStream,
@@ -339,9 +296,7 @@ if (typeof module !== "undefined") {
     friendlyDeviceLabel: friendlyDeviceLabel,
     nodeProps: nodeProps,
     nodeLabel: nodeLabel,
-    sinkLabel: sinkLabel,
     isHeadphones: isHeadphones,
-    headphonesGlyph: headphonesGlyph,
     sinkGlyph: sinkGlyph,
     sourceGlyph: sourceGlyph,
     friendlyStreamLabel: friendlyStreamLabel,
@@ -357,10 +312,6 @@ if (typeof module !== "undefined") {
     streamLabel: streamLabel,
     streamRepresentsPlayer: streamRepresentsPlayer,
     isUntypedSource: isUntypedSource,
-    availableDevices: availableDevices,
-    hardwareSink: hardwareSink,
-    findSinkByName: findSinkByName,
-    resolveVolumeSink: resolveVolumeSink,
-    isActiveSink: isActiveSink
+    availableDevices: availableDevices
   }
 }
