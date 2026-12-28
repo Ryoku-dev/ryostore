@@ -1122,12 +1122,26 @@
         "ryoku-shell",
         "ipc",
         "call",
-        "iris",
+        "equalizer",
         "toggle"
       ],
       "id": "upstream-f1e1a412b49055e0",
-      "reason": "The shell's `iris` calls over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "reason": "The shell's `equalizer` calls over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
       "sourceId": "f1e1a412b49055e0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "ipc",
+        "call",
+        "iris",
+        "toggle"
+      ],
+      "id": "upstream-1b20fb69798f3c35",
+      "reason": "The shell's `iris` calls over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "1b20fb69798f3c35",
       "status": "ported"
     },
     {
@@ -1597,9 +1611,9 @@
     {
       "chord": "",
       "command": [],
-      "id": "upstream-bea1dba9649b43b5",
+      "id": "upstream-f95f3ecb42425c3e",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "bea1dba9649b43b5",
+      "sourceId": "f95f3ecb42425c3e",
       "status": "excluded"
     },
     {
@@ -5235,47 +5249,47 @@
     {
       "inventory": [
         {
-          "id": "2030edad9c3c0170",
-          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
-          "line": 81,
           "chord": "",
           "definition": "IpcHandler {",
+          "id": "2030edad9c3c0170",
+          "line": 81,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
           "target": "iris"
         },
         {
+          "chord": "",
+          "definition": "+ AnimeWatch.subtitles.map((t, i) => `${t.id}\\t${AnimeWatch.subtitleLabel(t, i)}`).join(\"\\n\")",
           "id": "f043d0bda1f3d476",
-          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
           "line": 804,
-          "chord": "",
-          "definition": "+ AnimeWatch.subtitles.map((t, i) => `${t.id}\\t${AnimeWatch.subtitleLabel(t, i)}`).join(\"\\n\")"
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
         },
         {
+          "chord": "",
+          "definition": "Shortcut {",
           "id": "46fdc37b55e905f0",
-          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
           "line": 1331,
-          "chord": "",
-          "definition": "Shortcut {"
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
         },
         {
-          "id": "87099719a355960c",
-          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
-          "line": 1332,
           "chord": "ESCAPE",
-          "definition": "sequence: \"Escape\""
+          "definition": "sequence: \"Escape\"",
+          "id": "87099719a355960c",
+          "line": 1332,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
         },
         {
-          "id": "a4f108ef3c2ef403",
-          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
-          "line": 1358,
           "chord": "",
-          "definition": "Shortcut {"
+          "definition": "Shortcut {",
+          "id": "a4f108ef3c2ef403",
+          "line": 1358,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
         },
         {
-          "id": "b2a09b08c4fd25b6",
-          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
-          "line": 1359,
           "chord": "ALT",
-          "definition": "sequence: \"Alt+\" + (pageKey.index + 1)"
+          "definition": "sequence: \"Alt+\" + (pageKey.index + 1)",
+          "id": "b2a09b08c4fd25b6",
+          "line": 1359,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
         }
       ],
       "path": "qml/inir/modules/iris/bar/IrisBar.qml",
@@ -5284,11 +5298,11 @@
     {
       "inventory": [
         {
-          "id": "9ed9094ff65f2699",
-          "source": "qml/components/launcher/spotlight/Main.qml",
-          "line": 67,
           "chord": "",
           "definition": "IpcHandler {",
+          "id": "9ed9094ff65f2699",
+          "line": 67,
+          "source": "qml/components/launcher/spotlight/Main.qml",
           "target": "clipboard"
         }
       ],
@@ -5299,23 +5313,31 @@
       "inventory": [
         {
           "chord": "",
+          "definition": "component: IpcHandler {",
+          "id": "f1e1a412b49055e0",
+          "line": 64,
+          "source": "qml/inir/FullPanels.qml",
+          "target": "equalizer"
+        },
+        {
+          "chord": "",
           "definition": "IpcHandler {",
           "id": "ec79026ad1b00ce1",
-          "line": 54,
+          "line": 75,
           "source": "qml/inir/FullPanels.qml",
           "target": "welcome"
         },
         {
           "chord": "",
           "definition": "component: IpcHandler {",
-          "id": "f1e1a412b49055e0",
-          "line": 64,
+          "id": "1b20fb69798f3c35",
+          "line": 85,
           "source": "qml/inir/FullPanels.qml",
           "target": "iris"
         }
       ],
       "path": "qml/inir/FullPanels.qml",
-      "sha256": "6457af3e36a5f5c601a038187776717f0857297832970b93b722a5c8f65f8ce8"
+      "sha256": "6bcf7301eafb2ef32a88308a2cf1bb2943173941a4e6138a16e96f4334a5e1c8"
     },
     {
       "inventory": [
@@ -5329,7 +5351,7 @@
         }
       ],
       "path": "qml/inir/GlobalStates.qml",
-      "sha256": "a9b5575970000036e7a0accf0ecd9434f488770ed7069cf0e183b195b0627480"
+      "sha256": "bef86d4aded26436c62a12139231cfba3d8132f477e425e2f6915d991df85566"
     },
     {
       "inventory": [
@@ -5779,7 +5801,7 @@
         }
       ],
       "path": "qml/inir/services/Audio.qml",
-      "sha256": "d2a31468e6af35ab453946467149e541e68ec73139ddd3f20235e3315eb9721a"
+      "sha256": "1ea9846ef08cda647b645f498efd28d50c53f9391644bb532e7600cacc78f5b2"
     },
     {
       "inventory": [
@@ -5827,8 +5849,8 @@
       "inventory": [
         {
           "chord": "",
-          "definition": "+ ` && grim -o '${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}' -`",
-          "id": "bea1dba9649b43b5",
+          "definition": "+ ` && grim -t ppm -o '${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}' -`",
+          "id": "f95f3ecb42425c3e",
           "line": 749,
           "source": "qml/inir/services/Brightness.qml"
         },
@@ -5842,7 +5864,7 @@
         }
       ],
       "path": "qml/inir/services/Brightness.qml",
-      "sha256": "c01bede970b4ba4b95c049cc53148253ab7302b856e50b718632971d35a71739"
+      "sha256": "2cdeac2fce0e0d0ece810518f186f917a98e3adcfc184f071398202481441a4d"
     },
     {
       "inventory": [
@@ -7825,12 +7847,12 @@
           "chord": "",
           "definition": "+ (root.shotWindow ? \"\" : `-crop ${rw}x${rh}+${rx}+${ry}`)",
           "id": "ae6df26b22e0014c",
-          "line": 360,
+          "line": 367,
           "source": "qml/inir/modules/shared/regionSelector/RegionSelection.qml"
         }
       ],
       "path": "qml/inir/modules/shared/regionSelector/RegionSelection.qml",
-      "sha256": "19f3f9e11d18db18863fdfae754b58b3dd8f1ef4a9ff8e983a991b6622c97119"
+      "sha256": "e3a9ceccaa3aca7069e2e3d2fd1457568fd50396dccbfda0cf617a85ee142ba3"
     },
     {
       "inventory": [
@@ -8517,18 +8539,18 @@
     {
       "inventory": [
         {
-          "id": "e2e96284c82b209d",
-          "source": "qml/components/overview/iris-orbit/Main.qml",
-          "line": 124,
           "chord": "",
-          "definition": "Shortcut {"
+          "definition": "Shortcut {",
+          "id": "e2e96284c82b209d",
+          "line": 124,
+          "source": "qml/components/overview/iris-orbit/Main.qml"
         },
         {
-          "id": "9d8103d910b3dcd7",
-          "source": "qml/components/overview/iris-orbit/Main.qml",
-          "line": 125,
           "chord": "ESCAPE",
-          "definition": "sequence: \"Escape\""
+          "definition": "sequence: \"Escape\"",
+          "id": "9d8103d910b3dcd7",
+          "line": 125,
+          "source": "qml/components/overview/iris-orbit/Main.qml"
         }
       ],
       "path": "qml/components/overview/iris-orbit/Main.qml",

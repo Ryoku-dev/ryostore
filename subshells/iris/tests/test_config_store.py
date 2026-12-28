@@ -342,6 +342,7 @@ class ConfigStore(unittest.TestCase):
         self.boot()
         self.assertEqual(self.js('Config.options.panelFamily'), 'iris')
         self.assertEqual(self.js('Config.options.apps.update'), 'ryoku-app terminal -- ryoku update')
+        self.assertEqual(self.js('Config.options.reloadToasts.enable'), False)
         self.assertEqual(self.js('Config.options.time.format'), 'hh:mm')
         self.assertEqual(self.js('Config.options.weather.city'), 'Oslo')
         self.assertEqual(self.js('Config.options.iris.dock.iconSize'), 52)

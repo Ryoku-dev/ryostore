@@ -102,7 +102,7 @@ Singleton {
 
     // Lists
     function correctType(node, isSink) {
-        return (node.isSink === isSink) && node.audio
+        return (node.isSink === isSink) && node.audio && !String(node.name).startsWith("ryoku_equalizer") // plumbing, no device
     }
     function appNodes(isSink) {
         return Pipewire.nodes.values.filter((node) => {

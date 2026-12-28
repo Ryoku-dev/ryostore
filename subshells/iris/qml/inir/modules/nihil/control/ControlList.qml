@@ -4,9 +4,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 import inir.services
+import inir.services.deferred
 import inir.modules.common
 import inir.modules.common.models.quickToggles
 import inir.modules.nihil.style
+import inir.modules.nihil.state
 
 // What a control leads to: the Wi-Fi networks, the Bluetooth devices, the sound outputs and inputs, the cable or the
 // battery. A locked network asks for its password in place. `direct` is a panel of its own, `plain` a list with no head,
@@ -59,7 +61,7 @@ Item {
     readonly property var streams: !root.sound ? []
         : (root.page === "output" ? Audio.outputAppNodes : Audio.inputAppNodes).filter(node => node?.audio)
     readonly property real mixerHeight: root.sound ? NihilStyle.s(root.rows.length > 0 ? 12 : 38) + NihilStyle.s(28)
-        + Math.max(1, root.streams.length) * NihilStyle.s(38) : 0
+        + (Math.max(1, root.streams.length) + (root.page === "output" ? 1 : 0)) * NihilStyle.s(38) : 0
     readonly property real headRoom: root.plain ? 0 : head.height + NihilStyle.s(12)
     readonly property bool leveled: root.direct && root.sound
 
@@ -318,6 +320,7 @@ Item {
                 font.pixelSize: NihilStyle.textSmall
                 color: NihilStyle.textTertiary
             }
+            NButton { visible: root.page === "output"; width: parent.width; icon: "tune"; label: Translation.tr("Equalizer"); onClicked: { NihilState.dismiss(); EasyEffects.openWindow() } }
             NText {
                 width: parent.width
                 height: NihilStyle.s(28)
