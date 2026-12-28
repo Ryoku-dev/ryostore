@@ -122,6 +122,7 @@ class _Planner:
         self.resolved: set[str] = set()
         self.carried_qmldirs: dict[str, tuple] = {}
         self.candidates: dict[str, tuple] = {}
+        self.adapter_news: list[str] = []  # the lines upstream added to files Ryoku already owns
         self.by_path = {(row["upstream"], row["path"]): target for target, row in self.lock.items()}
         self.pins = {u.repo: u.revision for u in integration.upstreams}
         self.links = follow.links(integration, sources)
@@ -347,11 +348,15 @@ class _Planner:
             if base != theirs:
                 seen = (target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
                 is_qmldir = target.endswith("qmldir")
-                if is_qmldir and theirs is not None:
-                    self.carried_qmldirs[target] = (key_new, ref, base, seen)
-                elif (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
+                if (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
                         and not local_path(self.item, target).exists() and not local_path(self.item, f"{ADAPTERS}/{target}").exists()):
                     self.candidates[target] = (key_new, base, theirs, row)
+                    return
+                if theirs is not None and not is_qmldir:
+                    old_lines = set((base or b"").splitlines())
+                    self.adapter_news.append(b"\n".join(line for line in theirs.splitlines() if line not in old_lines).decode(errors="replace"))
+                if is_qmldir and theirs is not None:
+                    self.carried_qmldirs[target] = (key_new, ref, base, seen)
                 elif not self.already_carried(base, seen):
                     self.adapter_carry(target, key_new, ref, base, theirs)
                 return
@@ -497,9 +502,9 @@ class _Planner:
         texts = [path.read_text(errors="replace") for path in self.item.rglob("*") if path.is_file() and not path.is_symlink()
                  and path.stat().st_size < 1 << 20 and "data/upstream" not in path.as_posix()]
         texts += [data.decode(errors="replace") for data in list(self.result.writes.values()) + list(self.refused.values()) if data]
+        texts += self.adapter_news
         for row in self.result.conflicts:
             texts += [place["upstream"] for place in row.get("places", []) + row.get("kept", [])]
-            texts += [line[1:] for line in row.get("diff", []) if line.startswith("+") and not str(row["target"]).endswith("qmldir")]
         skipped = carry.unnamed({target: found[2] for target, found in self.candidates.items()}, texts)
         for target, (key, base, theirs, row) in sorted(self.candidates.items()):
             if target in skipped:
