@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import tomllib
 
-from . import causes, follow, hunks, jsonkeys
+from . import causes, follow, hunks, jsonkeys, loads
 from .folders import broken, listings
 from .gaps import adapter_gaps
 from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
@@ -74,7 +74,7 @@ def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None, pa
     if any(b"\0" in content for content in (base, ours, theirs)):
         return Merge(problem="binary changes require review")
     try:
-        content, places, settled = hunks.merge(base, ours, theirs)
+        content, places, settled = hunks.merge(base, ours, theirs, path)
     except ValueError as error:
         return Merge(problem=f"overlapping upstream and local edits ({error})")
     if path.endswith(".json") and (places or settled) and (keyed := jsonkeys.merge(base, ours, theirs)) is not None:
@@ -368,12 +368,16 @@ class _Planner:
         ours = path_old.read_bytes() if path_old is not None and path_old.exists() else None
         if ours is None and target_old not in self.lock:
             base = None  # never shipped, so there is nothing of Ryoku's to merge with
-        merge = merge_bytes(transform(transforms, target_old or target, base), ours, transform(transforms, target, theirs), target)
+        incoming = transform(transforms, target, theirs)
+        merge = merge_bytes(transform(transforms, target_old or target, base), ours, incoming, target)
         merged, problem = merge.content, merge.problem
+        mixed = bool(ours and merged and merged not in (ours, incoming))
         if merge.places and target != target_old:
             problem = f"{len(merge.places)} overlapping edit(s) in a file upstream also moved to {target}"
-        elif (merge.places or merge.settled) and ours and merged and not hunks.fits(target, ours, merged):
+        elif mixed and not hunks.fits(target, ours, merged):
             problem = f"{len(merge.places)} overlapping edit(s), and the rest does not fit without them, so the file is as Ryoku had it"
+        elif mixed and (twice := loads.repeats(target, merged, ours, incoming)):
+            problem = f"the merge declares {', '.join(twice[:3])} twice, so the file would not load and is as Ryoku had it"
         if problem:
             row["disposition"] = "conflict"
             self.conflict(key_new, target_old or target, problem, "removed" if theirs is None else "merge", **({"kept": merge.places} if merge.places else {}))

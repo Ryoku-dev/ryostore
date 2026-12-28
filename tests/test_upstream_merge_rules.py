@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from ryostore_tools.upstream import jsonkeys
+from ryostore_tools.upstream import jsonkeys, loads
 from ryostore_tools.upstream.merge import merge_bytes
 
 
@@ -37,6 +37,19 @@ class JsonKeys(unittest.TestCase):
     def test_a_key_upstream_removed_goes(self):
         merged = jsonkeys.merge(b'{"a": 1, "b": 2}', b'{"a": 1, "b": 2, "c": 3}', b'{"a": 1}')
         self.assertEqual(merged, b'{"a": 1, "c": 3}')
+
+
+class TwiceDeclared(unittest.TestCase):
+    ONE = b"Item {\n    Rectangle {\n        id: btnShape\n    }\n}\n"
+
+    def test_two_items_with_one_id_are_refused(self):
+        # python FlipIcon.qml: upstream's rebuilt button landed beside Ryoku's
+        merged = self.ONE.replace(b"}\n}\n", b"}\n    Rectangle {\n        id: btnShape\n    }\n}\n")
+        self.assertEqual(loads.repeats("FlipIcon.qml", merged, self.ONE, self.ONE), ["btnShape"])
+
+    def test_an_id_in_another_component_is_fine(self):
+        merged = self.ONE.replace(b"}\n}\n", b"}\n    Component {\n        Rectangle {\n            id: btnShape\n        }\n    }\n}\n")
+        self.assertEqual(loads.repeats("FlipIcon.qml", merged, self.ONE, self.ONE), [])
 
 
 if __name__ == "__main__":
