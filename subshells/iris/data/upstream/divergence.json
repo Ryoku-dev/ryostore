@@ -3900,7 +3900,7 @@
     },
     "qml/inir/modules/common/ConfigOptions.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": 5,
       "upstream": "modules/common/ConfigOptions.qml"
     },
     "qml/inir/modules/common/Directories.qml": {
@@ -17837,7 +17837,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1205,
+  "patchedLines": 1203,
   "revisions": {
     "snowarch/iNiR": "bf81547cc7a32647b3c70413cd02b5e53b5e751b",
     "snowarch/inir-hub": "934a56fa572e5b8dd3864fa8a251a85bea2f5325"
