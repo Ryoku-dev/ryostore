@@ -349,7 +349,7 @@ class _Planner:
                 if (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
                         and not local_path(self.item, target).exists() and not local_path(self.item, f"{ADAPTERS}/{target}").exists()):
                     self.candidates[target] = (key_new, base, theirs, row)
-                else:
+                elif not self.already_carried(base, seen):
                     self.adapter_carry(target, key_new, ref, base, theirs)
                 return
             if owner in (None, (repo, new)):
@@ -431,6 +431,32 @@ class _Planner:
             row["disposition"] = "merged; local changes preserved"
         self.resolved.update({target, target_old or target})
         self.record(target_old, target, upstream, source, new, theirs, transforms)
+
+    def listed_before(self, target: str) -> bool:
+        """An earlier carry row may hold changes older than this run's base, so only a person closes it."""
+        return any(row.get("target") == target for row in self.previous_conflicts)
+
+    def settle(self, seen: tuple, how: str) -> None:
+        """List an adapter's change as settled and move its merge base on."""
+        self.result.settled.append({"file": seen[1], "line": 0, "how": how})
+        self.record(*seen)
+
+    def already_carried(self, base, seen) -> bool:
+        """Ryoku's copy already holds upstream's change. A copy equal to upstream stays listed: it could be merged."""
+        _, target, _, _, _, theirs, transforms = seen
+        path = local_path(self.item, target)
+        if theirs is None or self.listed_before(target) or not path.is_file():
+            return False
+        ours, new = path.read_bytes(), transform(transforms, target, theirs)
+        old = None if base is None else transform(transforms, target, base)
+        if ours == new or not carry.applied(old, new, ours):
+            return False
+        self.settle(seen, "the Ryoku adapter already has upstream's change")
+        return True
+
+    def present(self, path: str) -> bool:
+        """Whether the port holds `path` once this update is written."""
+        return self.result.writes[path] is not None if path in self.result.writes else (self.item / path).is_file()
 
     def uncarried(self) -> None:
         """A new file in a folder Ryoku owns, that nothing Ryoku has or gets would load, is listed and not asked about."""

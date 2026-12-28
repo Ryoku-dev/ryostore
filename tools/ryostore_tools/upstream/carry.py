@@ -3,8 +3,25 @@
 A rule answers only when the result is right every time; anything less stays a row."""
 from __future__ import annotations
 
+import difflib
 import posixpath
 import re
+
+
+def _lines(data: bytes | None) -> list[str]:
+    return [line.strip() for line in (data or b"").decode(errors="replace").splitlines() if line.strip()]
+
+
+def _within(block: list[str], lines: list[str]) -> bool:
+    return any(lines[at:at + len(block)] == block for at in range(len(lines) - len(block) + 1))
+
+
+def applied(base: bytes | None, theirs: bytes, ours: bytes) -> bool:
+    """Every change upstream made is already in `ours`: the new lines stand between the same two neighbours on each
+    side, and the old form is gone. A line that only exists somewhere else in the file does not count."""
+    old, new, mine = (["^", "^", *_lines(data), "$", "$"] for data in (base, theirs, ours))
+    changes = [op for op in difflib.SequenceMatcher(a=old, b=new, autojunk=False).get_opcodes() if op[0] != "equal"]
+    return bool(changes) and all(_within(new[j1 - 2:j2 + 2], mine) and not _within(old[i1 - 2:i2 + 2], mine) for _, i1, i2, j1, j2 in changes)
 
 
 def _names(path: str, text: str) -> bool:

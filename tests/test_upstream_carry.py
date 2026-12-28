@@ -53,6 +53,27 @@ class UncarriedRules(CarryTests):
         self.assertEqual([row["target"] for row in result.conflicts], ["qml/Weather.qml"])
 
 
+class AlreadyCarriedRule(CarryTests):
+    BASE = b"Singleton {\n  id: root\n  property int code: 1\n  property int wind: 0\n  property int rain: 0\n}\n"
+    NEW = BASE.replace(b"code: 1", b"code: 2")
+
+    def test_a_change_the_adapter_already_has_is_settled(self):
+        self.put("qml/Weather.qml", self.NEW + b"// Ryoku's own\n")
+        result = self.run_plan({"src/Weather.qml": self.BASE}, {"src/Weather.qml": self.NEW}, ["qml/Weather.qml"])
+        self.assertEqual(result.conflicts, [])
+        self.assertEqual([row["file"] for row in result.settled], ["qml/Weather.qml"])
+
+    def test_the_new_line_somewhere_else_does_not_count(self):
+        self.put("qml/Weather.qml", self.BASE + b"Item {\n  property int code: 2\n}\n")
+        result = self.run_plan({"src/Weather.qml": self.BASE}, {"src/Weather.qml": self.NEW}, ["qml/Weather.qml"])
+        self.assertEqual([row["kind"] for row in result.conflicts], ["carry"])
+
+    def test_the_old_line_still_there_does_not_count(self):
+        self.put("qml/Weather.qml", self.NEW + self.BASE)
+        result = self.run_plan({"src/Weather.qml": self.BASE}, {"src/Weather.qml": self.NEW}, ["qml/Weather.qml"])
+        self.assertEqual([row["kind"] for row in result.conflicts], ["carry"])
+
+
 class BrokenRule(CarryTests):
     def setUp(self):
         super().setUp()
