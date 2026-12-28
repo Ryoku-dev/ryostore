@@ -112,5 +112,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Open, update or close the failure issue
+      - name: Open, update or close the failure and ready issues
         run: python3 tools/upstream.py notice

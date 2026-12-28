@@ -20,12 +20,14 @@ SHA = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 REPOSITORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*")
 MODULE = r"[A-Za-z_][A-Za-z0-9_.]*"
-TRANSFORM = re.compile(rf"imports:(?:(drop-same-folder-qml)|({MODULE})(?:->(?:({MODULE})|relative:([A-Za-z0-9_./-]+))|@([0-9]+(?:\.[0-9]+)?)))")
+IPC_TARGET = r"[A-Za-z_][A-Za-z0-9_-]*"
+TRANSFORM = re.compile(rf"(?:imports:(?:(?:root-uri->({MODULE}):([A-Za-z0-9_.@/-]+))|(drop-same-folder-qml)|({MODULE})(?:->(?:({MODULE})|relative:([A-Za-z0-9_./-]+))|@([0-9]+(?:\.[0-9]+)?)))|names:({MODULE})->({MODULE})@({MODULE})|ipc:({IPC_TARGET})->({IPC_TARGET})|words:([A-Za-z]+)->([A-Za-z]+))")
 TARGET_ROOTS = ("qml/", "bin/", "data/")
 FIELDS = {"schema", "enabled", "reason", "origin", "upstreams", "rules", "exceptions", "excluded", "adapters",
           "identityExclusions", "bindingSources"}
-OPTIONAL = {"budget", "derive", "generate", "transform"}
+OPTIONAL = {"budget", "derive", "generate", "transform", "watch"}
 GENERATORS = ("caelestia-config",)
+WATCH_READERS = ("inir-options", "inir-helper-verbs", "folders")
 
 
 class UpstreamError(ValueError):
@@ -228,6 +230,17 @@ class Integration:
             raise UpstreamError("Each adapter needs a safe target glob and a reason")
         if not isinstance(value["bindingSources"], list) or any(not isinstance(p, str) or not key_ok(p) for p in value["bindingSources"]):
             raise UpstreamError("Invalid bindingSources paths")
+        watch = value.get("watch", [])
+        if not isinstance(watch, list):
+            raise UpstreamError("watch must be a list")
+        for entry in watch:
+            if not isinstance(entry, dict) or entry.get("watch") not in WATCH_READERS or not set(entry) <= {"watch", "path", "known"}:
+                raise UpstreamError("Each watch names a known reader: " + ", ".join(WATCH_READERS))
+            if entry["watch"] == "folders":
+                if not isinstance(entry.get("path"), str) or not key_ok(entry["path"], glob=True) or not entry["path"].endswith("*"):
+                    raise UpstreamError("A folders watch needs an upstream path glob ending in *")
+                if not isinstance(entry.get("known", []), list) or any(not isinstance(x, str) or not x for x in entry.get("known", [])):
+                    raise UpstreamError("A folders watch needs a list of names as known")
         if not isinstance(value.get("transform", []), list) or any(not isinstance(t, str) or not TRANSFORM.fullmatch(t) for t in value.get("transform", [])):
             raise UpstreamError("Unknown transform in the item's default transform")
         budget = value.get("budget", {"maxPatchedLines": 0})

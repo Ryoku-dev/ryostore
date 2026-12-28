@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -13,6 +14,7 @@ from ryostore_tools.keybindings import RESERVED
 from ryostore_tools.upstream import cli
 from ryostore_tools.upstream.cli import derive_inputs, tracked_items, upstream_new
 from ryostore_tools.upstream.merge import merge_bytes, plan_update
+from ryostore_tools.upstream.report import markdown, record
 from ryostore_tools.upstream.model import CONFLICTS, LOCK, Integration, UpstreamError, conflict_problems
 from ryostore_tools.upstream.source import blob_id
 from ryostore_tools.upstream.status import divergence
@@ -47,8 +49,20 @@ class Source:
     def prefetch(self, revision, paths):
         pass
 
+    def blobs(self, oids):
+        out = {}
+        for tree in self.trees.values():
+            for data in tree.values():
+                if (oid := blob_id(data)) in oids:
+                    out[oid] = data
+        return out
+
     def commits(self, old, new):
         return [{"sha": "d" * 40, "author": "Upstream Contributor", "subject": "Improve clock", "url": f"https://github.com/{REPO}/commit/" + "d" * 40}]
+
+
+def git(root, *args):
+    return subprocess.run(("git", "-C", str(root)) + args, capture_output=True, text=True, check=True)
 
 
 def ledger_with(*sources, bindings=()):
@@ -162,6 +176,42 @@ class UpstreamTests(unittest.TestCase):
                          b"import QtQuick 6.11\nimport QtQuick.Layouts\nimport QtQuick 2.15\n")
         self.assertEqual(transform(["imports:qs->inir"], "bin/run", b"import qs.services\n"), b"import qs.services\n")
 
+    def test_qmldir_module_lines_are_renamed(self):
+        src = b"module qs.modules.common\nimport qs.services\noptional import qs.config\ndepends qs.util\nClock 1.0 Clock.qml\nsingleton Foo 1.0 Foo.qml\nimport QtQuick 2.15\n"
+        self.assertEqual(transform(["imports:qs->inir"], "qml/inir/modules/common/qmldir", src),
+                         b"module inir.modules.common\nimport inir.services\noptional import inir.config\ndepends inir.util\nClock 1.0 Clock.qml\nsingleton Foo 1.0 Foo.qml\nimport QtQuick 2.15\n")
+        # a fold renames the dotted prefix of the module line too
+        self.assertEqual(transform(["imports:qs.modules.background->inir.modules.shared.background"], "qml/inir/modules/shared/background/qmldir",
+                                    b"module qs.modules.background\nimport qs.modules.background.widgets\n"),
+                         b"module inir.modules.shared.background\nimport inir.modules.shared.background.widgets\n")
+        # no other rule touches a qmldir, and a file that is not a qmldir is unchanged by the qmldir path
+        for rule, data in (("imports:qs->relative:qml", b"import qs.services\n"), ("imports:QtQuick@6.11", b"import QtQuick\n"),
+                           ("imports:drop-same-folder-qml", b'import "./Card.qml"\n')):
+            self.assertEqual(transform([rule], "qml/inir/common/qmldir", data), data)
+        self.assertEqual(transform(["imports:qs->inir"], "bin/run", b"import qs.x\n"), b"import qs.x\n")
+
+    def test_shell_root_imports_become_the_payloads_own(self):
+        source = (b'import "root:"\nimport "root:services"\nimport "root:modules/common/functions/Math.js" as M\n'
+                  b'Item { source: "root:kept" }\n')
+        self.assertEqual(transform(["imports:root-uri->inir:qml/inir"], "qml/inir/services/Lyrics.qml", source),
+                         b'import inir\nimport inir.services\nimport "../modules/common/functions/Math.js" as M\n'
+                         b'Item { source: "root:kept" }\n')
+        self.assertEqual(transform(["imports:root-uri->inir:qml/inir"], "qml/inir/services/a.js", b'.import "root:services/b.js" as B\n'),
+                         b'.import "./b.js" as B\n')
+
+    def test_words_change_only_where_a_person_reads_them(self):
+        rule = ["words:iNiR->Shima"]
+        self.assertEqual(transform(rule, "qml/A.qml", b'// iNiR here\nText { text: Translation.tr("Welcome to iNiR"); b: `iNiR ${n}`; c: \'~/iNiR/x\'; d: "an iNiR-managed file" }\n'),
+                         b'// iNiR here\nText { text: Translation.tr("Welcome to Shima"); b: `Shima ${n}`; c: \'~/iNiR/x\'; d: "a Shima-managed file" }\n')
+        credit = b'Text { text: "Based on iNiR by snowarch (https://github.com/snowarch/inir)" }\n'
+        self.assertEqual(transform(rule, "qml/A.qml", credit), credit)
+        support = b'Text { text: Translation.tr("Support iNiR"); b: "iNiR is free. If it is part of your day, sponsoring it helps." }\n'
+        self.assertEqual(transform(rule, "qml/A.qml", support), support)
+        self.assertEqual(transform(rule, "qml/i.json", b'[{"label":"Support iNiR"},{"label":"About iNiR"},{"by":"snowarch"}]'),
+                         b'[{"label":"Support iNiR"},{"label":"About Shima"},{"by":"snowarch"}]')
+        self.assertEqual(transform(["imports:qs->inir"] + rule, "qml/t.json", b'{\n  "Welcome to iNiR": "iNiR",\n  "import qs": "iNiR by snowarch"\n}\n'),
+                         b'{\n  "Welcome to Shima": "Shima",\n  "import qs": "iNiR by snowarch"\n}\n')
+
     def test_same_folder_file_imports_are_dropped(self):
         source = (b'import QtQuick\nimport "./Card.qml"\nimport \'Row.qml\';\nimport "../shared/Other.qml"\n'
                   b'import "./Alias.qml" as A\nimport "./components"\nimport "./Clock.qml" // local\nItem {}\n')
@@ -173,6 +223,78 @@ class UpstreamTests(unittest.TestCase):
                            b'import oxta.config\nText { text: "a" }\n')
         self.assertEqual(result.conflicts, [])
         self.assertEqual(result.writes["qml/Clock.qml"], b'import oxta.config\nText { text: "b" }\n')
+
+    def test_name_rewrites(self):
+        rule = ["names:Quickshell.shellPath->Host.shellPath@inir.host"]
+        self.assertEqual(transform(rule, "qml/A.qml", b'import QtQuick\nItem { s: Quickshell.shellPath("a") }\n'),
+                         b'import QtQuick\nimport inir.host\nItem { s: Host.shellPath("a") }\n')
+        for untouched in (b'Item { x: XQuickshell.shellPath("") }\n', b'Item { x: Quickshell.shellPathFoo("") }\n',
+                          b'Item { s: "Quickshell.shellPath" }\n', b'// Quickshell.shellPath\nItem {}\n',
+                          b'Item { /* Quickshell.shellPath */ x: 1 }\n'):
+            self.assertEqual(transform(rule, "qml/A.qml", untouched), untouched)
+        self.assertEqual(transform(rule, "qml/A.js", b'Quickshell.shellPath("x")\n'), b'Quickshell.shellPath("x")\n')
+        # the import lands after the last import, not after a comment or a pragma, and never twice
+        self.assertEqual(transform(rule, "qml/A.qml", b'pragma ComponentBehavior: Bound\nimport QtQuick\n// note\nItem { x: Quickshell.shellPath("") }\n'),
+                         b'pragma ComponentBehavior: Bound\nimport QtQuick\nimport inir.host\n// note\nItem { x: Host.shellPath("") }\n')
+        self.assertEqual(transform(rule, "qml/A.qml", b'import QtQuick\r\nItem { x: Quickshell.shellPath("") }\r\n'),
+                         b'import QtQuick\r\nimport inir.host\r\nItem { x: Host.shellPath("") }\r\n')
+        self.assertEqual(transform(rule, "qml/A.qml", b'Item { x: Quickshell.shellPath("") }\n'),
+                         b'import inir.host\nItem { x: Host.shellPath("") }\n')
+        self.assertEqual(transform(rule, "qml/A.qml", b'import QtQuick\nimport inir.host\nItem { x: Quickshell.shellPath("") }\n'),
+                         b'import QtQuick\nimport inir.host\nItem { x: Host.shellPath("") }\n')
+        self.assertEqual(transform(rule, "qml/A.qml", b'import QtQuick\nimport "./other"\nItem { x: Quickshell.shellPath("") }\n'),
+                         b'import QtQuick\nimport "./other"\nimport inir.host\nItem { x: Host.shellPath("") }\n')
+        # several rules on one module give one import; a second pass changes nothing
+        both = rule + ["names:Quickshell.shellDir->Host.shellDir@inir.host"]
+        self.assertEqual(transform(both, "qml/A.qml", b'import QtQuick\nItem { a: Quickshell.shellPath("x") + Quickshell.shellDir }\n'),
+                         b'import QtQuick\nimport inir.host\nItem { a: Host.shellPath("x") + Host.shellDir }\n')
+        once = transform(rule, "qml/A.qml", b'import QtQuick\nItem { x: Quickshell.shellPath("") }\n')
+        self.assertEqual(transform(rule, "qml/A.qml", once), once)
+        # a single identifier is a name too, and member access still rewrites
+        self.assertEqual(transform(["names:ShellRoot->Scope@Quickshell"], "qml/A.qml", b'import QtQuick\nItem { x: ShellRoot.reload() }\n'),
+                         b'import QtQuick\nimport Quickshell\nItem { x: Scope.reload() }\n')
+        # the name inside a template's ${...} is code; the prose around it is not
+        self.assertEqual(transform(rule, "qml/A.qml", b'Item { s: `path ${Quickshell.shellPath("a")} end` }\n'),
+                         b'import inir.host\nItem { s: `path ${Host.shellPath("a")} end` }\n')
+
+    def test_name_rewrites_do_not_run_over_lines_and_literals(self):
+        rule = ["names:Quickshell.shellPath->Host.shellPath@inir.host"]
+        # a quote pair inside a regex literal is not a string: names on later lines are still seen
+        self.assertEqual(transform(rule, "qml/A.qml", b'Item {\n    property string s: t.replace(/["\']/g, "")\n    function f(): void { Quickshell.shellPath("x") }\n}\n'),
+                         b'import inir.host\nItem {\n    property string s: t.replace(/["\']/g, "")\n    function f(): void { Host.shellPath("x") }\n}\n')
+        # a quoted string never runs over a line end, so an unterminated one hides nothing after it
+        self.assertEqual(transform(rule, "qml/A.qml", b'Item {\n    s: "a quote never closed\n    t: Quickshell.shellPath(" + "b")\n}\n'),
+                         b'import inir.host\nItem {\n    s: "a quote never closed\n    t: Host.shellPath(" + "b")\n}\n')
+        # unless a backslash carries it over: the name inside a continued string stays
+        out = transform(rule, "qml/A.qml", b'Item {\n    s: "one\\\nQuickshell.shellPath two"\n    t: Quickshell.shellPath("x")\n}\n')
+        self.assertIn(b'"one\\\nQuickshell.shellPath two"', out)
+        self.assertIn(b"Host.shellPath", out)
+
+    def test_ipc_target_renames(self):
+        rule = ["ipc:hub->shimaHub"]
+        source = (b'Item {\n    IpcHandler {\n        target: "hub"\n        function f(): void { Quickshell.Ipc.send({ target: "hub" }) }\n    }\n'
+                  b'    Connections { target: "hub" }\n    Anchors { target: "hub" }\n    property string t: "hub"\n}\n')
+        want = (b'Item {\n    IpcHandler {\n        target: "shimaHub"\n        function f(): void { Quickshell.Ipc.send({ target: "hub" }) }\n    }\n'
+                b'    Connections { target: "hub" }\n    Anchors { target: "hub" }\n    property string t: "hub"\n}\n')
+        self.assertEqual(transform(rule, "qml/A.qml", source), want)
+        self.assertEqual(transform(rule, "qml/A.qml", want), want)
+        self.assertEqual(transform(rule, "qml/A.qml", b'Quickshell.IpcHandler { target: "hub" }\nBusIpcHandler { target: "hub" }\nIpcHandlerish { target: "hub" }\n'),
+                         b'Quickshell.IpcHandler { target: "shimaHub" }\nBusIpcHandler { target: "shimaHub" }\nIpcHandlerish { target: "hub" }\n')
+        # a handler nested in a handler and a handler's nested objects: each handler's own target only
+        self.assertEqual(transform(rule, "qml/A.qml", b'IpcHandler {\n    target: "hub"\n    IpcHandler { target: "hub" }\n    Timer { onTriggered: foo({ target: "hub" }) }\n}\n'),
+                         b'IpcHandler {\n    target: "shimaHub"\n    IpcHandler { target: "shimaHub" }\n    Timer { onTriggered: foo({ target: "hub" }) }\n}\n')
+        self.assertEqual(transform(rule, "qml/A.qml", b'IpcHandler {\n    target: \'hub\'\n    a: 1\n}\n'), b'IpcHandler {\n    target: \'shimaHub\'\n    a: 1\n}\n')
+        self.assertEqual(transform(rule, "qml/A.qml", b'Item {\n    // IpcHandler { target: "hub" }\n    s: "IpcHandler { target: \'hub\' }"\n}\n'),
+                         b'Item {\n    // IpcHandler { target: "hub" }\n    s: "IpcHandler { target: \'hub\' }"\n}\n')
+
+    def test_host_and_hub_rewrites_are_not_conflicts(self):
+        self.config["transform"] = ["names:Quickshell.shellDir->Host.shellDir@inir.host", "ipc:hub->shimaHub"]
+        base = b'import Quickshell\nItem {\n    IpcHandler { target: "hub" }\n    property string d: Quickshell.shellDir\n}\n'
+        new = b'import Quickshell\nItem {\n    IpcHandler { target: "hub" }\n    property string d: Quickshell.shellDir // moved\n}\n'
+        ours = b'import Quickshell\nimport inir.host\nItem {\n    IpcHandler { target: "shimaHub" }\n    property string d: Host.shellDir\n}\n'
+        result = self.plan(Source({"src/Clock.qml": base}, {"src/Clock.qml": new}), ours)
+        self.assertEqual(result.conflicts, [])
+        self.assertEqual(result.writes["qml/Clock.qml"], b'import Quickshell\nimport inir.host\nItem {\n    IpcHandler { target: "shimaHub" }\n    property string d: Host.shellDir // moved\n}\n')
 
     def test_rule_transform_replaces_the_default(self):
         self.config["transform"] = ["imports:qs->inir"]
@@ -207,12 +329,46 @@ class UpstreamTests(unittest.TestCase):
         self.assertEqual(result.writes["qml/Theme.json"], b"{}")
         self.assertIn("qml/Theme.json", result.adopted)
 
-    def test_adapter_change_is_a_warning_and_never_written(self):
+    def test_adapter_change_is_a_conflict_that_stays_until_resolved(self):
         self.config["adapters"] = [{"target": "qml/Clock.qml", "reason": "Ryoku entry point"}]
-        result = self.plan(Source({"src/Clock.qml": b"old"}, {"src/Clock.qml": b"new"}))
-        self.assertIn("adapter", " ".join(result.warnings).lower())
+        source = Source({"src/Clock.qml": b"header\nold\nfooter\n"}, {"src/Clock.qml": b"header\nlocal\nfooter\n"})
+        result = self.plan(source)
+        (row,) = result.conflicts
+        self.assertEqual((row["kind"], row["path"], row["target"], row["since"]), ("carry", "src/Clock.qml", "qml/Clock.qml", PIN))
+        self.assertEqual((row["added"], row["has"]), (1, ["local"]))  # the line the adapter already has
+        self.assertIn("+local", row["diff"])
         self.assertNotIn("qml/Clock.qml", result.writes)
-        self.assertEqual(result.conflicts, [])
+        self.assertNotIn(LOCK, result.writes)  # the base stays put, so the next run lists the change again
+        self.write_json(CONFLICTS, {"schema": 1, "conflicts": result.conflicts})
+        again = self.plan(source)
+        self.assertEqual([c["kind"] for c in again.conflicts], ["carry"])
+        args = mock.Mock(paths=["qml/Clock.qml"])
+        advanced = dict(self.config, upstreams=[dict(self.config["upstreams"][0], revision=HEAD)])
+        with mock.patch("builtins.print"):
+            self.assertEqual(cli.resolve(args, self.item, Integration.parse(advanced)), 0)
+        self.assertFalse((self.item / CONFLICTS).exists())
+        self.assertEqual(json.loads((self.item / LOCK).read_text())["files"]["qml/Clock.qml"]["since"], HEAD)
+
+    def test_adapter_equal_to_upstream_is_reported_as_mergeable(self):
+        self.config["adapters"] = [{"target": "qml/Clock.qml", "reason": "Ryoku entry point"}]
+        self.config["transform"] = ["imports:qs->inir"]
+        (self.item / "qml/Clock.qml").write_bytes(b"import inir\nItem { v: 1 }\n")
+        result = self.plan(Source({"src/Clock.qml": b"import qs\n"}, {"src/Clock.qml": b"import qs\nItem { v: 1 }\n"}), ours=None)
+        (row,) = result.conflicts
+        self.assertEqual(row["kind"], "carry")
+        self.assertIn("could be a merged file", row["reason"])
+
+    def test_pull_request_folds_adapter_changes_and_lists_watch_names(self):
+        self.config["adapters"] = [{"target": "qml/Clock.qml", "reason": "Ryoku entry point"}]
+        self.config["watch"] = [{"watch": "folders", "path": "families/*", "known": ["ii"]}]
+        (self.item / "families").mkdir()
+        result = self.plan(Source({"src/Clock.qml": b"a\n", "families/ii/A.qml": b"x", "families/waffle/A.qml": b"y"},
+                                  {"src/Clock.qml": b"b\n", "families/ii/A.qml": b"x", "families/waffle/A.qml": b"y"}))
+        report = record(result, Integration.parse(self.config), [])
+        body = markdown("test-shell", report)
+        self.assertIn("Upstream changed what a Ryoku adapter is made from", body)
+        self.assertIn("What upstream changed behind each adapter", body)
+        self.assertIn("waffle (from families/*)", body)
 
     def gaps(self, adapter, user, before=b""):
         self.config["adapters"] = [{"target": "qml/Config.qml", "reason": "Ryoku settings"}]
@@ -320,6 +476,16 @@ class UpstreamTests(unittest.TestCase):
         self.assertEqual(result.conflicts, [])
         self.assertEqual(result.writes["qml/qmldir"], b"module port\nClock 1.0 Clock.qml\n")
         self.assertEqual(result.writes["qml/deep/qmldir"], b"module port.deep\nMoved 1.0 Moved.qml\nsingleton State 1.0 State.qml\n")
+
+    def test_carried_qmldir_drops_left_out_types_and_adds_ryoku_ones(self):
+        from ryostore_tools.upstream.folders import listings
+        merged = b"module inir.common\nimport inir.services\nClock 1.0 Clock.qml\nExcluded 1.0 Excluded.qml\n"
+        (self.item / "qml/Clock.qml").write_bytes(b"import QtQuick\nItem {}\n")
+        (self.item / "qml/Extra.qml").write_bytes(b"pragma Singleton\nimport QtQuick\nQtObject {}\n")
+        writes = {"qml/qmldir": merged, "qml/Extra.qml": b"pragma Singleton\nimport QtQuick\nQtObject {}\n"}
+        out = listings(self.item, writes, lambda path: False)
+        # upstream's module/import lines and the Clock type stay; the left-out Excluded loses its line; Ryoku's Extra gains one
+        self.assertEqual(out["qml/qmldir"].decode(), "module inir.common\nimport inir.services\nClock 1.0 Clock.qml\nsingleton Extra 1.0 Extra.qml\n")
 
     def test_a_file_that_still_uses_a_removed_type_is_a_conflict(self):
         self.listed_folder("Clock 1.0 Clock.qml", "Host 1.0 Host.qml")
@@ -449,7 +615,12 @@ class UpstreamTests(unittest.TestCase):
                 with self.assertRaises(UpstreamError):
                     Integration.parse(dict(self.config, exceptions={"src/A.qml": value}))
         for rule in [{"from": "src/**", "to": "**"}, {"from": "src/**", "to": "data/upstream/**"}, {"from": "src/*", "to": "qml/**"},
-                     {"from": "src/**", "to": "qml/**", "transform": ["exec:rm"]}]:
+                     {"from": "src/**", "to": "qml/**", "transform": ["exec:rm"]},
+                     {"from": "src/**", "to": "qml/**", "transform": ["names:Quickshell.shellPath->Host.shellPath"]},
+                     {"from": "src/**", "to": "qml/**", "transform": ["names:a->b@c*d"]},
+                     {"from": "src/**", "to": "qml/**", "transform": ["ipc:hub"]},
+                     {"from": "src/**", "to": "qml/**", "transform": ["ipc:hub->"]},
+                     {"from": "src/**", "to": "qml/**", "transform": ["ipc:1x->y"]}]:
             with self.subTest(rule=rule):
                 with self.assertRaises(UpstreamError):
                     Integration.parse(dict(self.config, rules=[rule]))
@@ -476,6 +647,93 @@ class UpstreamTests(unittest.TestCase):
         result = self.plan(Source({"src/Clock.qml": b"same\n"}, {"src/Clock.qml": b"same\nnew\n"}), b"same\n")
         self.assertIsNone(result.writes[CONFLICTS])
 
+    # Merge in the checkout
+
+    def merge_repo(self, source):
+        (self.item / "item.toml").write_text('version = "1.2.3"\n')
+        self.write_json("data/upstream/integration.json", self.config)
+        (self.item / "qml/Clock.qml").write_bytes(b"header\nlocal\nfooter\n")
+        git(self.root, "init", "-b", "main")
+        git(self.root, "config", "user.name", "Local Contributor")
+        git(self.root, "config", "user.email", "local@example.com")
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-m", "Port")
+        return mock.patch.object(cli, "open_sources", return_value={REPO: source})
+
+    def test_merge_lands_in_the_working_tree_and_commits_nothing(self):
+        args = mock.Mock(command="merge", item="test-shell", root=str(self.root), base="main")
+        source = Source({"src/Clock.qml": b"header\nupstream\nfooter\n"},
+                        {"src/Clock.qml": b"header\nupstream2\nfooter\n", "src/Extra.qml": b"new\n"})
+        with self.merge_repo(source), mock.patch.object(cli, "load_item"), mock.patch.object(cli, "generate_category"), mock.patch("builtins.print") as printed:
+            self.assertEqual(cli.run(args), 0)
+        self.assertEqual((self.item / "qml/Extra.qml").read_bytes(), b"new\n")
+        self.assertEqual((self.item / "qml/Clock.qml").read_bytes(), b"header\nlocal\nfooter\n")
+        self.assertEqual(json.loads((self.item / CONFLICTS).read_text())["conflicts"][0].get("kind", "merge"), "merge")
+        self.assertEqual(json.loads((self.item / "data/upstream/integration.json").read_text())["upstreams"][0]["revision"], HEAD)
+        self.assertEqual(git(self.root, "rev-list", "--count", "HEAD").stdout.strip(), "1")
+        self.assertEqual(json.loads(printed.call_args_list[-1].args[0])["conflicts"], 1)
+
+    def test_merge_refuses_a_tree_with_uncommitted_changes_under_the_item(self):
+        args = mock.Mock(command="merge", item="test-shell", root=str(self.root), base="main")
+        source = Source({}, {"src/Extra.qml": b"new\n"})
+        with self.merge_repo(source):
+            (self.item / "qml/Extra.qml").write_bytes(b"mine\n")
+            with mock.patch.object(cli, "load_item"), mock.patch.object(cli, "generate_category"), mock.patch("builtins.print"):
+                with self.assertRaisesRegex(UpstreamError, "uncommitted changes under subshells/test-shell: subshells/test-shell/qml/Extra.qml"):
+                    cli.run(args)
+        self.assertEqual((self.item / "qml/Extra.qml").read_bytes(), b"mine\n")
+
+    # Watch lists
+
+    def test_watches_are_validated(self):
+        for watch in ({"watch": "inir-options"}, [{"watch": "elsewhat"}], [{"watch": "folders"}], [{"watch": "folders", "path": "else/where:families/*"}],
+                      [{"watch": "folders", "path": "families/*", "known": "ii"}], [{"watch": "folders", "path": "families/*", "known": [""], "extra": 1}]):
+            with self.subTest(watch=watch):
+                with self.assertRaises(UpstreamError):
+                    Integration.parse(dict(self.config, watch=watch))
+        Integration.parse(dict(self.config, watch=[{"watch": "inir-options"}, {"watch": "inir-helper-verbs"},
+                                                    {"watch": "folders", "path": "families/*", "known": ["ii"]}]))
+
+    def test_options_watch_compares_paths_and_stale_rows_only_warn(self):
+        self.config["watch"] = [{"watch": "inir-options"}]
+        schema = (b'JsonAdapter {\n    property int alpha: 1\n    property JsonObject look: JsonObject {\n'
+                  b'        property bool round: true // corners\n    }\n}\n')
+        source = Source({"modules/common/ConfigOptions.qml": schema}, {"modules/common/ConfigOptions.qml": schema})
+        self.write_json("data/settings-map.json", {"rows": [{"path": "alpha"}, {"path": "gone.row"}]})
+        result = self.plan(source, ours=None)
+        (row,) = [c for c in result.conflicts if c.get("kind") == "inir-options"]
+        self.assertEqual(row["items"], ["look.round (from modules/common/ConfigOptions.qml)"])
+        self.assertTrue(any("settings-map" in w and "gone.row" in w for w in result.warnings))
+        self.write_json("data/settings-map.json", {"rows": [{"path": "alpha"}, {"path": "look.**"}, {"path": "added", "ours": True}]})
+        result = self.plan(source, ours=None)
+        self.assertEqual([c for c in result.conflicts if c.get("kind") == "inir-options"], [])
+        self.assertFalse([w for w in result.warnings if "settings-map" in w])
+
+    def test_helper_verbs_watch_lists_program_words_and_computed_calls(self):
+        self.config["watch"] = [{"watch": "inir-helper-verbs"}]
+        self.config["rules"] = [{"from": "src/**", "to": "qml/**"}]
+        text = (b'Item { c: [Directories.inir, "lock", x] }\n'
+                b'Item { d: [Directories.accelPath, verb] }\nItem { e: [Quickshell.shellPath("scripts/lib/accel-run"), "niri-config"] }\n'
+                b'Item { readonly property string verb: on ? "chosen" : "" }\n')
+        source = Source({"src/A.qml": text}, {"src/A.qml": text})
+        self.write_json("data/helper-contract.json", {"verbs": [{"program": "inir", "verb": "lock"}, {"program": "accel", "verb": "left"},
+                                                                {"program": "accel", "verb": "chosen", "users": ["A.qml"]}]})
+        result = self.plan(source, ours=None)
+        (row,) = [c for c in result.conflicts if c.get("kind") == "inir-helper-verbs"]
+        self.assertEqual(row["items"], ["accel niri-config (from src/A.qml)", "computed in src/A.qml"])
+        self.assertTrue(any("helper-contract" in w and "1 verb" in w and "accel left" in w for w in result.warnings))
+
+    def test_helper_verbs_watch_drops_reviewed_computed_calls_until_their_number_changes(self):
+        self.config["watch"] = [{"watch": "inir-helper-verbs"}]
+        self.config["rules"] = [{"from": "src/**", "to": "qml/**"}]
+        text = b'Item { a: [Directories.accelPath, verb]; b: [Directories.scripts + "/accel-run", "usb"] }\n'
+        source = Source({"src/A.qml": text}, {"src/A.qml": text})
+        for calls, items in ((1, []), (2, ["computed in src/A.qml"])):
+            self.write_json("data/helper-contract.json", {"verbs": [{"program": "accel", "verb": "usb"}],
+                                                          "computed": [{"in": "src/A.qml", "calls": calls}]})
+            result = self.plan(source, ours=None)
+            self.assertEqual([item for c in result.conflicts if c.get("kind") == "inir-helper-verbs" for item in c["items"]], items)
+
     # Status and listing
 
     def test_resolving_the_ledger_does_not_track_it_as_an_upstream_file(self):
@@ -486,6 +744,20 @@ class UpstreamTests(unittest.TestCase):
             self.assertEqual(cli.resolve(args, self.item, Integration.parse(self.config)), 0)
         self.assertEqual(json.loads((self.item / LOCK).read_text())["files"], {})
         self.assertFalse((self.item / CONFLICTS).exists())
+
+    def test_carried_qmldir_type_lines_are_not_a_patch(self):
+        self.config["rules"] = [{"from": "src/**", "to": "qml/**"}]
+        self.config["transform"] = ["imports:qs->inir"]
+        upstream = b"module qs.common\nimport qs.services\nClock 1.0 Clock.qml\n"
+        source = Source({"src/qmldir": upstream}, {"src/qmldir": upstream})
+        # the port keeps upstream's renamed structure and only differs in its own type lines: not a patch
+        (self.item / "qml/qmldir").write_bytes(b"module inir.common\nimport inir.services\nClock 1.0 Clock.qml\nExtra 1.0 Extra.qml\n")
+        report, _ = divergence(self.item, Integration.parse(self.config), {REPO: source})
+        self.assertEqual(report["files"]["qml/qmldir"]["class"], "transformed-only")
+        # but a changed module line is a real patch
+        (self.item / "qml/qmldir").write_bytes(b"module inir.renamed\nimport inir.services\nClock 1.0 Clock.qml\n")
+        report, _ = divergence(self.item, Integration.parse(self.config), {REPO: source})
+        self.assertEqual(report["files"]["qml/qmldir"]["class"], "patched")
 
     def test_offline_status_classes_files_from_the_lock(self):
         self.config["rules"] = [{"from": "src/widgets/**", "to": "qml/widgets/**"}]
@@ -531,16 +803,16 @@ class UpstreamTests(unittest.TestCase):
                 "modules/bar/Bar.qml": b"Item {}\n", "README.md": b"x"}
 
         class Head:
-            def __init__(self):
-                self.head = HEAD
+            def __init__(self, tree=head):
+                self.head, self.tree = HEAD, tree
 
             def files(self, revision):
-                return {path: ("100644", blob_id(data)) for path, data in head.items()}
+                return {path: ("100644", blob_id(data)) for path, data in self.tree.items()}
 
             def extract(self, revision, destination, wanted):
                 for path in wanted:
                     (destination / path).parent.mkdir(parents=True, exist_ok=True)
-                    (destination / path).write_bytes(head[path])
+                    (destination / path).write_bytes(self.tree[path])
                 return destination
 
         self.config["derive"] = [{"extractor": "component-folders", "from": "modules", "manifest": "manifest.json",
@@ -548,6 +820,15 @@ class UpstreamTests(unittest.TestCase):
         new, warnings = upstream_new(self.item, Integration.parse(self.config), {REPO: Head()})
         self.assertFalse([w for w in warnings if "failed" in w], warnings)
         self.assertTrue(any("Dock" in entry or "dock" in entry for entry in new), new)
+
+        # The same folder in a second upstream: before, one such source lost the whole list.
+        self.config["upstreams"].append({"repo": "example/hub", "branch": "main", "revision": PIN})
+        self.config["derive"].append(dict(self.config["derive"][0], **{"from": "example/hub:families", "folders": {"orb": "overview"}, "ignore": {}}))
+        hub = Head({"families/orb/Orb.qml": b"Item {}\n", "families/orb/manifest.json": b'{"name": "Orb", "description": "An orb."}'})
+        both, warnings = upstream_new(self.item, Integration.parse(self.config), {REPO: Head(), "example/hub": hub})
+        self.assertFalse([w for w in warnings if "failed" in w], warnings)
+        self.assertEqual([entry for entry in both if "orb" not in entry.lower()], new)
+        self.assertTrue(any("orb" in entry.lower() for entry in both), both)
 
     def test_list_names_every_item_tracking_an_upstream(self):
         for name, config in (("tracked", self.config), ("original", dict(self.config, origin="ryoku-original", upstreams=[], rules=[]))):

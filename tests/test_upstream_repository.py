@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import json
 from pathlib import Path
 import subprocess
@@ -10,8 +11,9 @@ from unittest import mock
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from ryostore_tools.upstream.github import GitHub, GitHubError, update_body
-from ryostore_tools.upstream.model import Integration, UpstreamError
+from ryostore_tools.upstream import cli
+from ryostore_tools.upstream.github import GitHub, GitHubError, PullRequestRefused, update_body
+from ryostore_tools.upstream.model import ANNOUNCEMENT, Integration, UpstreamError
 from ryostore_tools.upstream.repository import BOT_EMAIL, advance_branch, git
 from ryostore_tools.upstream.source import GitSource
 from ryostore_tools.upstream.apply import apply_plan
@@ -290,6 +292,8 @@ class RepositoryTests(unittest.TestCase):
             if "/check-runs/" in path:
                 name = {str(job["id"]): job["name"] for job in jobs}[path.split("/")[5]].removeprefix("update (").removesuffix(")")
                 return [{"title": "", "message": "Process completed with exit code 1."}] + ([{"title": f"Upstream publish {name}", "message": f"Refused @owner. Ready on upstream/{name}"}] if name != "gokko" else [])
+            if "/compare/" in path:
+                raise GitHubError("GET", path, 404, "no branch")
             if method == "GET":
                 return [dict(row) for row in issues if row["state"] == "open"]
             if path.endswith("/comments"):
@@ -321,6 +325,73 @@ class RepositoryTests(unittest.TestCase):
         self.assertIn("ended as timed_out", issues[0]["body"])
         run(iris="success", gokko="success")
         self.assertEqual((issues[0]["state"], len(issues)), ("closed", 1))
+
+    def test_the_ready_issue_lists_updates_the_pr_creation_refused(self):
+        issues, reports = [], {"iris": {"changes": [{"local": "qml/A.qml"}, {"local": "qml/A.qml"}], "conflicts": [{"kind": "merge"}], "todo": ["x"], "upstreamCommits": []}}
+
+        def request(method, path, value=None):
+            if "/jobs?" in path:
+                return {"jobs": [{"id": 1, "name": "update (iris)", "conclusion": "success", "html_url": "u"},
+                                 {"id": 2, "name": "update (python)", "conclusion": "success", "html_url": "u"}]}
+            if path.startswith("/repos/example/store/pulls?"):
+                return []
+            if path.startswith("/repos/example/store/compare/"):
+                name = path.split("upstream/")[1]
+                if name not in reports:
+                    raise GitHubError("GET", path, 404, "Not Found")
+                return {"ahead_by": 3}
+            if path.startswith("/repos/example/store/contents/"):
+                name = path.split("subshells/")[1].split("/")[0]
+                return {"content": base64.b64encode(json.dumps(reports[name]).encode()).decode()}
+            if method == "GET":
+                return [dict(row) for row in issues if row["state"] == "open"]
+            if method == "POST":
+                issues.append(value | {"state": "open", "number": 5, "html_url": "https://github.com/example/store/issues/5"})
+                return issues[-1]
+            return issues[-1].update(value)
+
+        client = GitHub("example/store", "test-token")
+        client.request = request
+        client.notice("7", "unstable-dev")
+        body = issues[0]["body"]
+        self.assertIn("| iris | 3 commits, 1 port file touched, 1 conflict, 1 problem to fix | `upstream/iris` |", body)
+        self.assertIn("?expand=1&title=%5Bupstream%5D%20Update%20iris", body)
+        self.assertNotIn("python", body)
+        self.assertIn("Allow GitHub Actions to create and approve pull requests", body)
+        reports["python"] = {"changes": [], "conflicts": [], "todo": [], "upstreamCommits": []}
+        client.notice("7", "unstable-dev")
+        self.assertIn("| python |", issues[0]["body"])  # rewritten in place, still one issue
+        self.assertIn("| iris |", issues[0]["body"])
+        del reports["iris"]
+        client.notice("7", "unstable-dev")
+        body = issues[0]["body"]
+        self.assertIn("| python | 3 commits", body)
+        self.assertNotIn("| iris |", body)
+        del reports["python"]
+        client.notice("7", "unstable-dev")
+        self.assertEqual(issues[0]["state"], "closed")
+
+    def test_pr_creation_refused_is_a_different_failure_than_any_other_403(self):
+        client = GitHub("example/store", "test-token")
+        with mock.patch.object(client, "request", side_effect=GitHubError("POST", "/repos/example/store/pulls", 403, "not permitted")):
+            with self.assertRaises(PullRequestRefused):
+                client._upsert("python", "upstream/python", "main", "body", None)
+        with mock.patch.object(client, "request", side_effect=GitHubError("PATCH", "/repos/example/store/pulls/3", 403, "not permitted")):
+            with self.assertRaises(GitHubError):
+                client._upsert("python", "upstream/python", "main", "body", {"number": 3, "body": "old"})
+
+    def test_publish_survives_a_refused_pull_request_creation(self):
+        args = mock.Mock(command="publish", item="python", root=str(self.root), base="main")
+        (self.root / "subshells/python" / ANNOUNCEMENT).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / "subshells/python" / ANNOUNCEMENT).write_text("notes")
+        with mock.patch.dict("os.environ", {"GITHUB_REPOSITORY": "example/store", "GH_TOKEN": "t"}), \
+             mock.patch.object(cli, "GitHub") as client_class, mock.patch("builtins.print"):
+            client = client_class.return_value = mock.Mock()
+            client.publish.side_effect = PullRequestRefused("POST", "/repos/example/store/pulls", 403, "not permitted")
+            self.assertEqual(cli.update(args, self.root, self.root / "subshells/python", mock.Mock()), 0)
+            client.publish.side_effect = GitHubError("POST", "/repos/example/store/anything", 403, "other")
+            with self.assertRaises(GitHubError):
+                cli.update(args, self.root, self.root / "subshells/python", mock.Mock())
 
     @mock.patch("ryostore_tools.upstream.github.publish_scope")
     @mock.patch("ryostore_tools.upstream.github.subprocess.run")
