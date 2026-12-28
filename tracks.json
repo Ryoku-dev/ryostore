@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "53c281009af6e52b42cb13697ebe1a885fe1d36e",
+  "from": "14965236cd28c2ef6c0bf74e2a53ac8eebd7c4d0",
   "rices": [
     {
       "id": "bernina",
@@ -11983,7 +11983,7 @@
         }
       },
       "unstable": {
-        "commit": "53c281009af6e52b42cb13697ebe1a885fe1d36e",
+        "commit": "14965236cd28c2ef6c0bf74e2a53ac8eebd7c4d0",
         "row": {
           "accent": "#c75a2b",
           "author": "snowarch and the iNiR contributors",
@@ -11991,7 +11991,7 @@
           "id": "iris",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "0a821b03787d1959e4c456437d67018e4decfee0bf25dd550efcc4c30ce45f1d",
+          "manifestSha256": "4d944a968307eec907a3a6cfa4a2fe34bc299887d2d52a20ecb5df8863c1fc03",
           "metadata": {
             "standaloneBar": true
           },
@@ -12255,7 +12255,7 @@
               "name": "Zenburn"
             },
             "desktop": {
-              "bytes": 83762717,
+              "bytes": 83762125,
               "files": 4549,
               "name": "Shima"
             },

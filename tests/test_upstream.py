@@ -764,8 +764,10 @@ class UpstreamTests(unittest.TestCase):
         self.config["exceptions"] = {"src/Gone.qml": "qml/Gone.qml"}
         self.config["adapters"] = [{"target": "qml/Host.qml", "reason": "Ryoku entry point"}]
         files = {"qml/Same.qml": b"same\n", "qml/Renamed.qml": b"import inir.x\n", "qml/Edited.qml": b"edited\n", "qml/Extra.qml": b"extra\n",
-                 "qml/Host.qml": b"host\n", "qml/widgets/Clock.qml": b"clock\n"}
+                 "qml/Host.qml": b"host\n", "qml/widgets/Clock.qml": b"clock\n",
+                 "qml/__pycache__/helper.cpython-314.pyc": b"left by a run, never shipped"}
         (self.item / "qml/widgets").mkdir()
+        (self.item / "qml/__pycache__").mkdir()
         for relative, data in files.items():
             (self.item / relative).write_bytes(data)
         digest = lambda data: hashlib.sha256(data).hexdigest()

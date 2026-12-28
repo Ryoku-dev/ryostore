@@ -18,10 +18,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch pinned upstream source
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      # Fails when a file differs from upstream by more than the budget, or when the committed record is not the truth.
+      - name: Compare the shipped files with the pinned upstream
         run: |
-          curl -fsSL --retry 3 --max-time 150 "https://codeload.github.com/snowarch/iNiR/tar.gz/48cdcecb0f6089cfbb7019054602eab28e154b3b" -o "$RUNNER_TEMP/inir.tar.gz"
-      - name: Verify archive and assembled runtime
-        env:
-          SHIMA_TEST_ARCHIVE: ${{ runner.temp }}/inir.tar.gz
-        run: python3 -m unittest subshells/iris/tests/test_shima_pinned_source.py
+          python3 -B tools/upstream.py status iris --fetch
+          git diff --exit-code --stat
