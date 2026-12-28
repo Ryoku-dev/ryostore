@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Notifications
+import "../../.."
 import "../../../services"
 import "../../common"
 import "../../common/widgets"
