@@ -2,13 +2,11 @@ import QtQuick
 import QtQuick.Window
 import Quickshell
 import Quickshell.Wayland
-import "base" as Base
-import "../config/UiCatalog.js" as UiCatalog
 import "../services"
 import "sidebar" as Sidebar
 import "flare" as Flare
 
-Base.LayerWindow {
+PanelWindow {
     id: root
     // Release only after the surface has finished its visual close.
     readonly property bool releaseReady: !panelOpen && !morphAnim.running && morphProgress === 0
@@ -151,7 +149,7 @@ Base.LayerWindow {
     }
 
     // Keep the connecting flare below the Sidebar's interactive Overlay surface.
-    Base.LayerWindow {
+    PanelWindow {
         objectName: "tempNoteFlareLayer"
         screen: root.modelData
         anchors { top: true; bottom: true; left: true; right: true }
@@ -247,12 +245,11 @@ Base.LayerWindow {
             }
 
             Sidebar.SidebarMorphButton {
-                fontFamily: Theme.iconFontFamily
                 anchors { top: parent.top; right: parent.right; margins: 16 }
                 width: Theme.controlHeight
                 height: Theme.controlHeight
                 radius: Theme.controlHeight / 2
-                text: UiCatalog.icons.close
+                text: "×"
                 fontSize: 16
                 activeFocusOnTab: true
                 focused: activeFocus

@@ -5,6 +5,7 @@ import Quickshell
 import inir.modules.common
 import inir.modules.iris.style
 import inir.services
+import shell.services as Ryoku
 
 QtObject {
     id: root
@@ -186,7 +187,7 @@ QtObject {
     readonly property real dockIcon: root.rail ? root.railIcon
         : Math.max(28, Math.min(64, Number(root.dock?.iconSize ?? 40))) * root.d
     readonly property real dockBand: root.dockIcon + 18 * root.d
-    readonly property real dockMargin: root.rail || Boolean(root.dock?.notch ?? false) ? 0 : 10 * root.d
+    readonly property real dockMargin: root.rail ? 0 : (Boolean(root.dock?.notch ?? false) ? 0 : 10 * root.d) + Math.round(Number(Ryoku.Dock.cfg("edgeGap", 0)) * root.d) // Ryoku's "Edge gap"
     readonly property real dockVisualDepth: root.rail ? root.dockBand
         : (root.dock?.enable ?? true) && !(root.dock?.autoHide ?? false) ? root.dockBand + root.dockMargin : 0
     readonly property real dockDepth: root.rail ? root.dockBand

@@ -300,7 +300,7 @@ Singleton {
             const toggles = typeof action.isOn === "function"
             out.push(root.prepare({ name: action.name, detail: action.description ?? "", area: String(action.category ?? ""), areaName: Translation.tr(area),
                 words: [id].concat(action.keywords ?? []).join(" "), icon: action.icon ?? "bolt", tint: IrisStyle.identity.purple,
-                kind: "run", isOn: toggles ? action.isOn : null, keepOpen: toggles, run: () => action.execute(""), priority: toggles ? 10 : 200 }))
+                kind: "run", isOn: toggles ? action.isOn : null, keepOpen: toggles, run: () => id === "toggle-easyeffects" ? GlobalStates.openEqualizer("") : action.execute(""), priority: toggles ? 10 : 200 }))
         }
         for (const widget of root.widgetEntries()) out.push(widget)
         const flipped = new Set(quick.map(action => String(action.id ?? "").replace(/^set:/, "").split("=")[0]))

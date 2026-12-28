@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import inir.modules.common
 import inir.host
+import "ryoku/RyokuWords.js" as Words
 
 Singleton {
     id: root
@@ -273,7 +274,7 @@ Singleton {
     function tr(text) {
         // Special cases
         if (!text) return "";
-        var key = text.toString();
+        var key = Words.own(text.toString());
         if (!root?.activeTranslations?.hasOwnProperty(key))
             return key;
         

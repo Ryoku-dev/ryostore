@@ -23,6 +23,18 @@ class PrivateDesktopEnvironment(unittest.TestCase):
             desktop.close()
             shutil.rmtree(desktop.root)
 
+    def test_session_does_not_take_the_live_compositor_for_its_own(self):
+        live = {"UMBRIEL_SOCKET": "/host/umbriel", "ZEN_SOCKET": "/host/zen", "HYPRLAND_INSTANCE_SIGNATURE": "host", "SWAYSOCK": "/host/sway",
+                "XDG_CURRENT_DESKTOP": "umbriel", "XDG_SESSION_DESKTOP": "umbriel", "DESKTOP_SESSION": "umbriel"}
+        with patch.dict(os.environ, live):
+            desktop = Desktop(Path("/source/core"), Path("/source/demo"))
+        try:
+            self.assertEqual([key for key in live if live[key] in desktop.env.get(key, "")], [])
+            self.assertEqual(desktop.env["XDG_CURRENT_DESKTOP"], "niri")
+        finally:
+            desktop.close()
+            shutil.rmtree(desktop.root)
+
     def test_long_scratch_path_uses_and_cleans_its_private_runtime_alias(self):
         import tempfile
         with tempfile.TemporaryDirectory(prefix="native-long-" + "x" * 65) as scratch:
