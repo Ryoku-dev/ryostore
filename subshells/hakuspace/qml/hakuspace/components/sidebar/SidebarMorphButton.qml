@@ -5,16 +5,14 @@ import "../../services"
 Motion.MorphButton {
     idleColor: Theme.hoverMuted
     foregroundColor: Theme.accent
-    hoverColor: Theme.accent
-    hoverForegroundColor: Theme.onAccentColor
-    pressedColor: Qt.darker(Theme.accent, 1.16)
-    pressedForegroundColor: Theme.onAccentColor
+    hoverColor: idleColor
+    hoverForegroundColor: foregroundColor
     selectedColor: Theme.accent
     selectedForegroundColor: Theme.onAccentColor
     focusColor: idleColor
     focusForegroundColor: Theme.accent
-    hoverScaleDelta: 0.16
+    hoverScaleDelta: Theme.controlHoverScaleDeltaStrong
     pressScaleDelta: 0.05
-    border.width: focused ? 2 : 0
+    border.width: focused ? Theme.controlBorderWidth : 0
     border.color: Theme.accent
 }

@@ -4,20 +4,21 @@ import QtQuick.Layouts
 import "../../../services"
 import "../../../config/UiCatalog.js" as UiCatalog
 import ".." as ActionMenu
+import "../../ui" as UI
 
 ActionMenu.ActionMenuPage {
     id: root
 
     title: "Change Accent Color"
     subtitle: "Current: " + Theme.accentSeed
-    icon: ""
+    icon: UiCatalog.icons.palette
     geometryProfile: "option"
     canGoBack: true
 
     property int selectedIndex: 0
     property string customHexInput: ""
 
-    readonly property var allItems: UiCatalog.accentPresets
+    readonly property var allItems: UiCatalog.accentPresetsForMode(Theme.isLight)
 
     Component.onCompleted: {
         for (var i = 1; i < allItems.length; i++) {
@@ -211,7 +212,7 @@ ActionMenu.ActionMenuPage {
                 z: 0
             }
 
-            ScrollBar.vertical: ActionMenu.ActionMenuScrollBar {
+            ScrollBar.vertical: UI.ScrollBar {
                 id: vbar
             }
 
@@ -220,6 +221,8 @@ ActionMenu.ActionMenuPage {
                 z: 1
                 width: accentList.width - vbar.reservedGutter
                 icon: modelData.icon
+                iconColor: modelData.isPicker ? "transparent"
+                    : (selected && modelData.hex.toLowerCase() === "#ffffff" && !Theme.isLight ? "transparent" : modelData.hex)
                 label: modelData.label
                 secondaryText: modelData.secondary
                 selected: root.selectedIndex === index
