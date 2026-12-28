@@ -77,8 +77,18 @@ Item {
     property var geoSig: [NaN, 0, 0, 0, 0, 0, 0, 0]
 
     function refreshGeometry() {
+        if (root.useSharedBlur && root.parentBlur) {
+            const sp = root.parentBlur.mapFromItem(root, 0, 0);
+            const rw = root.width;
+            const rh = root.height;
+            const cr = root.sharedCropRect;
+            if (sp.x === cr.x && sp.y === cr.y && rw === cr.width && rh === cr.height) return false;
+            root.sharedCropRect = Qt.rect(sp.x, sp.y, rw, rh);
+            root.refreshTexture();
+            return true;
+        }
         const scr = root.hostScreen;
-        if (!scr) return;
+        if (!scr) return false;
         const w = root.hostWindow;
         let wx = 0;
         let wy = 0;
@@ -87,20 +97,31 @@ Item {
             wx = o.x;
             wy = o.y;
         }
-        const p0 = root.mapFromItem(null, -wx, -wy);
-        const px = root.mapFromItem(null, 1 - wx, -wy);
+        let space = root.inheritedSpace;
+        let ox = wx;
+        let oy = wy;
+        if (!space && root.coordOwner && root.coordOwner.glassCoordSpace) {
+            space = root.coordOwner.glassCoordSpace;
+            const co = root.coordOwner.glassCoordOffset;
+            if (co) {
+                ox += co.x;
+                oy += co.y;
+            }
+        }
+        const p0 = root.mapFromItem(space, -ox, -oy);
+        const px = root.mapFromItem(space, 1 - ox, -oy);
         const gs = root.geoSig;
-        if (p0.x === gs[0] && p0.y === gs[1] && px.x === gs[2] && px.y === gs[3] && scr.width === gs[4] && scr.height === gs[5] && root.width === gs[6] && root.height === gs[7]) return;
+        if (p0.x === gs[0] && p0.y === gs[1] && px.x === gs[2] && px.y === gs[3] && scr.width === gs[4] && scr.height === gs[5] && root.width === gs[6] && root.height === gs[7]) return false;
         gs[0] = p0.x; gs[1] = p0.y; gs[2] = px.x; gs[3] = px.y; gs[4] = scr.width; gs[5] = scr.height; gs[6] = root.width; gs[7] = root.height;
         const dx = px.x - p0.x;
         const dy = px.y - p0.y;
         const len = Math.sqrt(dx * dx + dy * dy);
-        if (!isFinite(len) || len <= 0) return;
+        if (!isFinite(len) || len <= 0) return false;
         root.imageX = p0.x;
         root.imageY = p0.y;
         root.imageScale = len;
         root.imageRotation = Math.atan2(dy, dx) * 180 / Math.PI;
-        const p1 = root.mapFromItem(null, scr.width - wx, scr.height - wy);
+        const p1 = root.mapFromItem(space, scr.width - ox, scr.height - oy);
         const iw = Math.max(1, root.width);
         const ih = Math.max(1, root.height);
         const x0 = Math.max(0, Math.min(1, Math.min(p0.x, p1.x) / iw));
@@ -110,6 +131,26 @@ Item {
         if (x0 !== root.validRect.x || y0 !== root.validRect.y || x1 - x0 !== root.validRect.width || y1 - y0 !== root.validRect.height)
             root.validRect = Qt.rect(x0, y0, x1 - x0, y1 - y0);
         root.refreshTexture();
+        return true;
+    }
+
+    property bool trackingGeometry: false
+
+    function pokeTrack() {
+        if (!root.active) {
+            root.trackingGeometry = false;
+            trackSettle.stop();
+            return;
+        }
+        root.trackingGeometry = true;
+        trackSettle.restart();
+    }
+
+    Timer {
+        id: trackSettle
+        interval: 350
+        repeat: false
+        onTriggered: root.trackingGeometry = false
     }
 
     onXChanged: refreshGeometry()
@@ -201,6 +242,47 @@ Item {
                     }
 
                     Loader {
+                        id: sharedBlurLoader
+                        anchors.fill: parent
+                        active: !root.liquid && root.useSharedBlur
+                        sourceComponent: Component {
+                            Item {
+                                anchors.fill: parent
+
+                                ShaderEffectSource {
+                                    id: sharedCrop
+                                    anchors.fill: parent
+                                    visible: false
+                                    sourceItem: root.parentBlur ? root.parentBlur.blurTexture : null
+                                    sourceRect: root.sharedCropRect
+                                    live: root.transitioning || root.trackingGeometry || (root.parentBlur !== null && (root.parentBlur.transitioning || root.parentBlur.trackingGeometry))
+                                    smooth: true
+                                    onSourceItemChanged: if (sourceItem) scheduleUpdate()
+                                    onSourceRectChanged: scheduleUpdate()
+                                    Component.onCompleted: scheduleUpdate()
+                                }
+
+                                Connections {
+                                    target: root
+                                    function onBlurUpdateNeeded() {
+                                        sharedCrop.scheduleUpdate();
+                                    }
+                                }
+
+                                ShaderEffect {
+                                    anchors.fill: parent
+                                    property variant src: sharedCrop
+                                    property vector2d itemSize: Qt.vector2d(width, height)
+                                    property vector4d radii: Qt.vector4d(root.topLeftRadius, root.topRightRadius, root.bottomRightRadius, root.bottomLeftRadius)
+                                    property real fillAlpha: Math.min(0.98, ThemeBackend.elementOpacity)
+                                    fragmentShader: "file://" + Caching.serpantinumDir + "/assets/shaders/ui/rounded_mask.frag.qsb"
+                                }
+                            }
+                        }
+                    }
+
+                    Loader {
+                        id: standardBlurLoader
                         anchors.fill: parent
                         sourceComponent: root.field !== null ? fieldMaskComp : (root.maskItem !== null ? itemMaskComp : roundedMaskComp)
                     }

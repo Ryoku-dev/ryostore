@@ -13,6 +13,7 @@ Item {
     clip: true
 
     property bool previewMode: false
+    property real surfaceOpacity: 1.0
 
     property real minWidth: 220
     property real minHeight: 130
@@ -28,12 +29,13 @@ Item {
     HyperionShape.StyleRect {
         id: cardBg
         anchors.fill: parent
-        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
+        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
         radius: ThemeBackend.clampedBorderRadius
         clipContent: true
 
         WallpaperBlur {
             z: -1
+            opacity: root.surfaceOpacity
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare
@@ -41,6 +43,7 @@ Item {
 
         Loader {
             active: Festive.decorations
+            opacity: root.surfaceOpacity
             anchors.fill: parent
             z: 0
             sourceComponent: Rectangle {
@@ -73,7 +76,7 @@ Item {
                         size: Scaler.s(70)
                         cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(12)) : Scaler.s(12)
                         imageRadius: cornerRadius
-                        source: SystemInfo.avatarPath !== "" ? "file://" + SystemInfo.avatarPath : ""
+                        source: Caching.fileUrl(SystemInfo.avatarPath)
                         backgroundColor: SystemInfo.avatarPath === "" ? ThemeBackend.surface1 : "transparent"
 
                         Text {
@@ -179,9 +182,9 @@ Item {
 
                 Repeater {
                     model: [
-                        { cmd: "sleep", icon: "󰒲", weight: 1.0, color: ThemeBackend.blue },
-                        { cmd: "reboot", icon: "󰑓", weight: 2.0, color: ThemeBackend.peach },
-                        { cmd: "poweroff", icon: "", weight: 3.0, color: ThemeBackend.red }
+                        { cmd: "sleep", icon: "󰒲", weight: 1.0 },
+                        { cmd: "reboot", icon: "󰑓", weight: 2.0 },
+                        { cmd: "poweroff", icon: "", weight: 3.0 }
                     ]
 
                     delegate: FillButton {
@@ -197,7 +200,7 @@ Item {
                         iconFontSize: Scaler.s(16)
                         accentColor: Festive.decorations
                             ? (modelData.cmd === "sleep" ? Festive.blue : (modelData.cmd === "reboot" ? Festive.gold : Festive.red))
-                            : modelData.color
+                            : (modelData.cmd === "sleep" ? ThemeBackend.blue : (modelData.cmd === "reboot" ? ThemeBackend.peach : ThemeBackend.red))
                         baseColor: ThemeBackend.surface1
                         hoverColor: ThemeBackend.surface2 !== undefined ? ThemeBackend.surface2 : Qt.lighter(ThemeBackend.surface1, 1.12)
                         bgOpacity: ThemeBackend.elementOpacity

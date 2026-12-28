@@ -11,10 +11,11 @@ Item {
     property int _revision: 0
     property var _pendingPatch: ({})
     property bool _hasPending: false
+    property string _lastSectionJson: ""
 
     readonly property var values: {
         let _rev = root._revision;
-        let raw = (typeof Config !== "undefined" && Config.rawSettings) ? Config.rawSettings : ({});
+        let raw = Config.rawSettings ? Config.rawSettings : ({});
         let base = {};
         if (root.defaults && typeof root.defaults === "object") {
             let defKeys = Object.keys(root.defaults);
@@ -79,9 +80,7 @@ Item {
                 debounceTimer.stop();
             }
         }
-        if (typeof Config !== "undefined") {
-            Config.setSetting(root._fullKey(key), value);
-        }
+        Config.setSetting(root._fullKey(key), value);
     }
 
     function setMany(obj) {
@@ -99,13 +98,11 @@ Item {
                 debounceTimer.stop();
             }
         }
-        if (typeof Config !== "undefined") {
-            let bulk = {};
-            for (let i = 0; i < keys.length; i++) {
-                bulk[root._fullKey(keys[i])] = obj[keys[i]];
-            }
-            Config.updateJsonBulk(bulk);
+        let bulk = {};
+        for (let i = 0; i < keys.length; i++) {
+            bulk[root._fullKey(keys[i])] = obj[keys[i]];
         }
+        Config.updateJsonBulk(bulk);
     }
 
     function setDebounced(key, value, delayMs) {
@@ -123,15 +120,13 @@ Item {
         root._pendingPatch = ({});
         root._hasPending = false;
         debounceTimer.stop();
-        if (typeof Config !== "undefined") {
-            let keys = Object.keys(patch);
-            if (keys.length === 0) return;
-            let bulk = {};
-            for (let i = 0; i < keys.length; i++) {
-                bulk[root._fullKey(keys[i])] = patch[keys[i]];
-            }
-            Config.updateJsonBulk(bulk);
+        let keys = Object.keys(patch);
+        if (keys.length === 0) return;
+        let bulk = {};
+        for (let i = 0; i < keys.length; i++) {
+            bulk[root._fullKey(keys[i])] = patch[keys[i]];
         }
+        Config.updateJsonBulk(bulk);
     }
 
     Timer {
@@ -142,14 +137,25 @@ Item {
     }
 
     Connections {
-        target: (typeof Config !== "undefined") ? Config : null
+        target: Config
         function onRawSettingsChanged() {
-            root._revision++;
-        }
-        function onSettingsLoaded() {
+            if (!root.section || root.section === "") {
+                root._revision++;
+                return;
+            }
+            let sec = root._resolveSection(Config.rawSettings);
+            let nextJson = sec === undefined ? "" : JSON.stringify(sec);
+            if (nextJson === root._lastSectionJson) return;
+            root._lastSectionJson = nextJson;
             root._revision++;
         }
     }
 
+    Component.onCompleted: {
+        if (root.section && root.section !== "") {
+            let sec = root._resolveSection(Config.rawSettings);
+            root._lastSectionJson = sec === undefined ? "" : JSON.stringify(sec);
+        }
+    }
     Component.onDestruction: root.flush()
 }
