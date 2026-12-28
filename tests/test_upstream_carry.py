@@ -1,11 +1,13 @@
 """Rules for upstream changes behind files Ryoku owns, each from a row an update really left."""
 from __future__ import annotations
 
+import json
 import unittest
 
-from test_upstream import REPO, Source, UpstreamTests as Base
+from test_upstream import HEAD, PIN, REPO, Source, UpstreamTests as Base
 from ryostore_tools.upstream.merge import plan_update
-from ryostore_tools.upstream.model import Integration
+from ryostore_tools.upstream.model import LOCK, Integration
+from ryostore_tools.upstream.report import markdown, record
 
 
 class CarryTests(Base):
@@ -22,6 +24,27 @@ class CarryTests(Base):
 # The base class's own tests run in test_upstream.py.
 for name in [name for name in dir(Base) if name.startswith("test_")]:
     setattr(CarryTests, name, None)
+
+
+class BrokenRule(CarryTests):
+    def setUp(self):
+        super().setUp()
+        self.put("qml/qmldir", b"Sizes 1.0 Sizes.qml\nSidebar 1.0 Sidebar.qml\n")
+        self.put("qml/Sizes.qml", b"Item {}\n")
+        self.put("qml/Sidebar.qml", b"Item { Sizes {} }\n")
+
+    def plan_sidebar(self, new):
+        before = {"src/Sizes.qml": b"Item {}\n", "src/Sidebar.qml": b"Item { Sizes {} }\n"}
+        return self.run_plan(before, {"src/Sidebar.qml": new}, ["qml/**/qmldir", "qml/qmldir"], {"qml/Sidebar.qml": "refused"})
+
+    def test_a_held_file_whose_new_text_drops_the_type_gets_no_second_row(self):
+        result = self.plan_sidebar(b"Item { Tokens {} }\n")
+        self.assertNotIn("broken", [row["kind"] for row in result.conflicts])
+        self.assertIn("qml/Sidebar.qml", [row["file"] for row in result.settled])
+
+    def test_a_held_file_that_still_uses_the_type_stays_a_row(self):
+        result = self.plan_sidebar(b"Item { Sizes { big: true } }\n")
+        self.assertIn("broken", [row["kind"] for row in result.conflicts])
 
 
 class DanglingCallRule(CarryTests):

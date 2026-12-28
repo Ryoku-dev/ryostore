@@ -5,9 +5,11 @@ import difflib
 import hashlib
 import json
 from pathlib import Path
+import re
 import tomllib
 
 from . import causes, follow, hunks, jsonkeys, loads, moves
+from ..imports import _COMMENTS
 from .folders import _entry, broken, listings
 from .gaps import adapter_gaps
 from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
@@ -539,7 +541,19 @@ class _Planner:
         """Ryoku's `qmldir` files follow the types that came, moved and went; a file that lost one is a conflict."""
         self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path)), self.owned_listings))
         for path, name, place in broken(self.item, self.result.writes, self.modules):
+            if self.type_dropped(path, name):
+                self.result.settled.append({"file": path, "line": 0, "how": f"uses {name}, which upstream {'moved' if place else 'removed'}; "
+                                            "the file is held or removed, and upstream's new text no longer uses it"})
+                continue
             self.conflict(path, path, f"uses {name}, which upstream {'moved to ' + place if place else 'removed'}", "broken")
+
+    def type_dropped(self, path: str, name: str) -> bool:
+        """Whether the file waits on its own row and what upstream has for it now no longer names the type."""
+        held = path in self.refused
+        if not held and not any(row["target"] == path and row["kind"] == "removed" for row in self.result.conflicts):
+            return False
+        theirs = self.refused[path].decode(errors="replace") if held else ""
+        return not re.search(rf"\b{re.escape(name)}\b", _COMMENTS.sub("", theirs))
 
     def keep(self, target, ref, base) -> None:
         """A conflicted or moved file keeps its old content, so its merge base stays where it was."""
