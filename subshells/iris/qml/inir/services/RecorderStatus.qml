@@ -89,7 +89,7 @@ Singleton {
     function parseStoredAudioConfig(payloadText: string): void {
         try {
             const payload = JSON.parse(payloadText.trim() || "{}")
-            const screenRecord = payload?.screenRecord
+            const screenRecord = payload?.inir?.screenRecord
             if (screenRecord === null || typeof screenRecord !== "object" || Array.isArray(screenRecord)) {
                 root.resetStoredAudioConfig()
                 return
@@ -107,6 +107,30 @@ Singleton {
     function refreshStoredAudioConfig(): void {
         if (Config.ready && !storedConfigProcess.running)
             storedConfigProcess.running = true
+    }
+
+    // Ryoku's recorder keeps no replay buffer and offers no codec probe to the pages.
+    readonly property bool replay: false
+    readonly property var recordingVideoCodecs: []
+    function requestRecordingCapabilities(): void {}
+
+    // Upstream's profiles, kept in Config for the pages and sent to the recorder's own settings.
+    function applyQualityPreset(preset: string): void {
+        const [fps, video, audio, quality] = ({
+            compact: [30, 6000, 128, "medium"], balanced: [60, 12000, 192, "high"],
+            quality: [60, 16000, 192, "very_high"], master: [60, 28000, 256, "ultra"]
+        })[preset] ?? []
+        if (!fps) {
+            Config.setNestedValue("screenRecord.qualityPreset", "custom")
+            return
+        }
+        const values = { accelerationMode: "auto", videoCodec: "auto", audioCodec: "aac", fps: fps, videoBitrateKbps: video,
+            audioBitrateKbps: audio, videoQuality: quality, bitrateMode: "qp", frameRateMode: "vfr", pixelFormat: "yuv420p", qualityPreset: preset }
+        for (const key in values)
+            Config.setNestedValue("screenRecord." + key, values[key])
+        const recorder = { fps: fps, quality: quality, bitrateMode: "quality", bitrate: video, framerateMode: "vfr", audioCodec: "aac", audioBitrate: audio }
+        for (const key in recorder)
+            Ryoku.Recorder.setSetting(key, recorder[key])
     }
 
     // Kept for upstream's callers: the Recorder sees a start or a stop on its own.

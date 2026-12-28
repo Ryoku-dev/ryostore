@@ -6,18 +6,15 @@ import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
+import inir.modules.iris.widgets
 import inir.modules.iris.bar.island
 
 // Rings: three rings nested as a watch's activity rings, outside in red, green and blue; each counts what the person
 // picks (iris.bar.faces.rings): the day gone, the week, the month, the year or the battery (the week on a desktop).
 // The time and the day beside them. They move once a minute.
-Item {
+IslandFace {
     id: root
-    property var island: null
-    readonly property var modes: ["idle", "clock"]
-    readonly property real d: IrisStyle.density
-    readonly property real h: root.island?.compactHeight ?? 42
-    readonly property date now: DateTime.clock.date
+    contentWidth: row.along
     readonly property real day: (root.now.getHours() * 60 + root.now.getMinutes()) / 1440
     readonly property real week: (((root.now.getDay() + 6) % 7) + root.day) / 7
     readonly property int monthDays: new Date(root.now.getFullYear(), root.now.getMonth() + 1, 0).getDate()
@@ -41,19 +38,16 @@ Item {
     }
     readonly property real size: Math.round(root.h - 10 * root.d)
     readonly property real band: Math.max(2.5, Math.round(root.size * 0.12))
-    readonly property real contentWidth: row.implicitWidth
     readonly property var levels: [
         root.ring(root.pick("outer", "day"), IrisStyle.identity.red),
         root.ring(root.pick("middle", "battery"), IrisStyle.identity.green),
         root.ring(root.pick("inner", "month"), IrisStyle.identity.sky)
     ]
 
-    Row {
+    IslandFaceLine {
         id: row
-        anchors.centerIn: parent
-        spacing: Math.round(10 * root.d)
+        face: root
         Item {
-            anchors.verticalCenter: parent.verticalCenter
             width: root.size
             height: root.size
             Repeater {
@@ -73,19 +67,14 @@ Item {
                 }
             }
         }
-        IrisClock {
-            anchors.verticalCenter: parent.verticalCenter
-            family: IrisStyle.figureFace(pixelSize)
-            minorFamily: family
-            pixelSize: root.island?.figureSize ?? IrisStyle.typeHeadline
-            separatorColor: root.island?.clockAccent ?? IrisStyle.accent
-        }
+        IslandFaceClock { face: root }
         IrisText {
-            anchors.verticalCenter: parent.verticalCenter
-            text: Translation.locale.dayName(root.now.getDay(), Locale.ShortFormat) + " " + root.now.getDate()
+            visible: !root.upright
+            text: root.weekday + " " + root.now.getDate()
             color: IrisStyle.textSecondary
             font.pixelSize: IrisStyle.typeMeta
             font.weight: IrisStyle.weight(Font.DemiBold)
         }
+        IslandFaceStamp { visible: root.upright; face: root }
     }
 }

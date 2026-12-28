@@ -30,3 +30,63 @@ take none of its freedoms away. You may still run, study, change and share this 
    truthfully that your work is "based on iNiR" is allowed and expected.
 
 Violating these terms ends your rights under the GPL for this material (GPL-3.0 section 8).
+
+
+---
+
+Shima is a modified version of iNiR, adapted to Ryoku by the Ryoku Team. Based on iNiR by snowarch
+(https://github.com/snowarch/inir). The text above is iNiR's own notice. Other work shipped here:
+
+
+inir-hub (the family plugins, https://github.com/snowarch/inir-hub)
+
+MIT License
+
+Copyright (c) 2026 snowarch and the iNiR Hub contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Each item in widgets/, themes/, iris-themes/ and webapps/ carries its own
+license, named in its hub.json.
+
+
+inir-accel (https://github.com/snowarch/inir-accel), by snowarch
+
+qml/inir/scripts/shima/washi.py is a Python port of its palette solver, version 0.1.15. inir-accel is
+LGPL-3.0-only; the port is distributed here under GPL-3.0, as LGPL-3.0 permits (see LICENSE).
+
+
+Fonts, under the SIL Open Font License 1.1, each with its licence file beside it
+
+Inter, Montserrat and Rubik (qml/inir/assets/fonts), Archivo and Geist (qml/inir/modules/iris/assets/fonts),
+Geist (qml/inir/modules/nihil/assets/fonts).
+
+
+Sounds (qml/inir/assets/sounds; README.md and sources.json there name every file, licenses/ holds the terms)
+
+Android Open Source Project, Apache-2.0. Oculus Audio Pack 01 by Oculus VR, LLC, CC BY 4.0. Kenney
+Interface Sounds, CC0. KDE Ocean by Guilherme Marçal Silva, CC BY-SA 4.0. Material Design Sound
+Resources by Google LLC, CC BY 4.0. Chromium OS system sounds, BSD-3-Clause. All adapted by iNiR.
+
+
+Icons and shapes
+
+Fluent UI System Icons by Microsoft, MIT. Three Waffle icons adapted from "Windows 11" by Joshua
+Oghenekaro Okwe, CC BY 4.0. Both are credited beside the files. qml/inir/modules/common/widgets/shapes
+is Apache-2.0, with its licence beside it.

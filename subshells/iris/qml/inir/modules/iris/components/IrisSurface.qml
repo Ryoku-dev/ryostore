@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import Quickshell
 import inir.modules.common
 import inir.modules.common.widgets
@@ -27,7 +26,7 @@ PanelSurface {
     borderWidthOverride: 1
     clipContent: false
 
-    PlatformShape.StyleRect {
+    Rectangle {
         anchors.fill: parent
         z: -1
         visible: !root.quiet

@@ -103,6 +103,7 @@ ColumnLayout {
                     NumberAnimation { duration: 180; easing.type: IrisStyle.feedbackEasing }
                 }
 
+                HoverHandler { id: rowHover }
                 activeFocusOnTab: true
                 Accessible.role: Accessible.ListItem
                 Accessible.name: Translation.tr(String(row.choice.label))
@@ -125,14 +126,12 @@ ColumnLayout {
                     opacity: row.dragged ? 1 : row.activeFocus ? 0.6 : 0
                     Behavior on opacity { NumberAnimation { duration: 120; easing.type: IrisStyle.feedbackEasing } }
                 }
-                Rectangle {
+                IrisHairline {
                     visible: !row.dragged && root.dragFrom < 0 && (row.index < root.picked.length - 1 || root.rest.length > 0)
                     anchors.left: glyph.left
                     anchors.leftMargin: glyph.width + Math.round(12 * root.d)
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
-                    height: 1
-                    color: IrisStyle.hairline
                 }
 
                 MaterialSymbol {
@@ -227,6 +226,9 @@ ColumnLayout {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     materialIcon: "close"
+                    // Quiet until its row is the one in hand: ten crosses in full ink read before the names.
+                    opacity: rowHover.hovered || row.activeFocus || remove.activeFocus ? 1 : 0.45
+                    Behavior on opacity { NumberAnimation { duration: 120; easing.type: IrisStyle.feedbackEasing } }
                     Accessible.name: Translation.tr("Remove %1").arg(Translation.tr(String(row.choice.label)))
                     onClicked: root.remove(row.modelData)
                 }

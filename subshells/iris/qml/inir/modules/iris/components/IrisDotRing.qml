@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import inir.services
 import inir.modules.common.functions
 import inir.modules.iris.style
 
@@ -78,7 +79,7 @@ Item {
             readonly property int delay: root.indeterminate ? 0
                 : Math.min(24, Math.abs(dot.index - Math.round(root._from * root.points.length))) * 12
             Behavior on color {
-                enabled: !root.indeterminate && IrisStyle.motionEnabled && root.visible
+                enabled: !Recolour.moving && (!root.indeterminate && IrisStyle.motionEnabled && root.visible)
                 SequentialAnimation {
                     PauseAnimation { duration: IrisStyle.duration(dot.delay) }
                     ColorAnimation { duration: IrisStyle.duration(70); easing.type: Easing.OutCubic }

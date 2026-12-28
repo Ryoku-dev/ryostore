@@ -1,6 +1,17 @@
-module inir.modules.common.welcome
 singleton WelcomeHost 1.0 WelcomeHost.qml
+WelcomeActionButton 1.0 WelcomeActionButton.qml
 WelcomeChoiceRow 1.0 WelcomeChoiceRow.qml
+WelcomeDesk 1.0 WelcomeDesk.qml
+WelcomeFeaturesPage 1.0 WelcomeFeaturesPage.qml
 WelcomeFill 1.0 WelcomeFill.qml
+WelcomeIntroPage 1.0 WelcomeIntroPage.qml
+WelcomeKey 1.0 WelcomeKey.qml
+WelcomeLayoutPage 1.0 WelcomeLayoutPage.qml
+WelcomeListAction 1.0 WelcomeListAction.qml
+WelcomePoster 1.0 WelcomePoster.qml
+WelcomeReadyPage 1.0 WelcomeReadyPage.qml
 WelcomeSegmentedControl 1.0 WelcomeSegmentedControl.qml
 WelcomeText 1.0 WelcomeText.qml
+WelcomeThemePage 1.0 WelcomeThemePage.qml
+WelcomeIcon 1.0 WelcomeIcon.qml
+WelcomePlate 1.0 WelcomePlate.qml

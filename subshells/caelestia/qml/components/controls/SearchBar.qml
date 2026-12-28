@@ -1,7 +1,7 @@
 import QtQuick
 import "../../config"
-import "../../port/core/Scheme"
 import ".."
+import "../../services"
 
 TextFieldBase {
     id: root
@@ -24,7 +24,7 @@ TextFieldBase {
         id: bg
 
         anchors.fill: parent
-        color: Colours.tPalette.surfaceContainer
+        color: Colours.tPalette.m3surfaceContainer
         radius: Tokens.rounding.full
 
         StateLayer {
@@ -65,7 +65,7 @@ TextFieldBase {
         anchors.leftMargin: Tokens.padding.large
 
         text: "search"
-        color: Colours.palette.onSurfaceVariant
+        color: Colours.palette.m3onSurfaceVariant
         fontStyle: Tokens.font.icon.builders.medium.scale(0.9).build()
     }
 

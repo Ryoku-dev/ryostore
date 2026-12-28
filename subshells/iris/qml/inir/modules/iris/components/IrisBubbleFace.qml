@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 import Quickshell
+import Quickshell.Services.SystemTray
 import inir.services
 import inir.services.deferred
 import inir.modules.iris.state
@@ -12,7 +13,6 @@ import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.pieces
-import shell.services as Ryoku
 
 Item {
     id: root
@@ -32,21 +32,38 @@ Item {
         ? Math.max(0, Math.min(1, MprisController.positionOf(root.player) / MprisController.lengthOf(root.player))) : 0
     // Bare on the wallpaper (a clear menu bar), `backdrop` is Lume's reading under the face: the ink flips with
     // `lightBackdrop`, identity turns to ink as a template glyph does, and state colours keep their hue at a legible depth.
-    property bool lightBackdrop: false
-    property var backdrop: null
+    property bool lightBackdrop: root.sensedLight
+    // Bare over a dark one: light ink, though the scheme be light.
+    property bool darkBackdrop: root.sensed !== null && !root.sensedLight
+    property var backdrop: root.sensed
     readonly property bool bare: root.backdrop !== null
+    readonly property bool bareShell: Config.options?.iris?.bar?.transparent ?? false
+    // In a transparent shell a bubble or a Dock piece has no body: it reads the picture under itself.
+    property bool sensedLight: false
+    readonly property var sensed: {
+        void (root.x + root.y + root.width + (root.parent?.x ?? 0) + (root.parent?.y ?? 0) + (root.parent?.parent?.x ?? 0) + (root.parent?.parent?.y ?? 0))
+        const ground = root.bareShell && root.screenName.length > 0 ? root.QsWindow.window?.contentItem : null
+        if (!ground || root.width < 1) return null
+        const at = root.mapToItem(ground, 0, 0)
+        return Lume.read(root.screenName, at.x, at.y, root.width, root.height)
+    }
+    onSensedChanged: root.sensedLight = root.sensed ? Lume.lightAfter(root.sensed.luminance, root.sensedLight, 0.30, 0.21) : false
+    readonly property string chosenMark: IrisPieces.chosenGlyph(root.kind)
+    // Stateful glyph faces already apply their own override alongside counts and colours.
+    readonly property bool overrideMark: root.chosenMark === "distro" || (root.chosenMark.length > 0
+        && ["weather", "calendar", "network", "mic", "sound", "clock", "vpn", "keyboard", "vitals", "wallpaper", "shellUpdate", "anime"].includes(root.kind))
     // Dots are Nothing's way to count; Apple (and AIRISU's edge rings) draw the ring.
     readonly property bool dotted: IrisStyle.wearsNothing(root)
     // Three designs of a bubble (10-25): Glass (the body alone), Tinted (its kind's colour as a disc, its marks white)
     // and Outline (a ring of that colour inside the edge). Pictures (covers, apps, the wallpaper) stay as they are.
-    readonly property string design: root.bare || ["", "app", "trayApp", "media", "visualizer", "anime", "watching", "wallpaper"].includes(root.kind)
+    readonly property string design: root.bareShell || root.bare || ["", "app", "trayApp", "media", "visualizer", "anime", "watching", "wallpaper"].includes(root.kind)
         ? "glass" : String(Config.options?.iris?.bubbles?.design ?? "glass")
     readonly property bool tinted: root.design === "tint"
     readonly property color kindTint: IrisPieces.tintOf(root.kind)
-    readonly property color ink: root.tinted ? IrisStyle.onTint : root.lightBackdrop ? IrisStyle.inkOnLight : IrisStyle.text
-    readonly property color inkMuted: root.tinted ? ColorUtils.applyAlpha(IrisStyle.onTint, 0.78) : root.lightBackdrop ? IrisStyle.inkOnLightMuted : IrisStyle.muted // iris-literal: white tones on a tinted disc
-    readonly property color inkFaint: root.tinted ? ColorUtils.applyAlpha(IrisStyle.onTint, 0.55) : root.lightBackdrop ? IrisStyle.inkOnLightFaint : IrisStyle.textTertiary // iris-literal: white tones on a tinted disc
-    readonly property color inkSoft: root.tinted ? ColorUtils.applyAlpha(IrisStyle.onTint, 0.88) : root.lightBackdrop ? IrisStyle.inkOnLightSoft : IrisStyle.subtext // iris-literal: white tones on a tinted disc
+    readonly property color ink: root.tinted ? IrisStyle.onTint : root.lightBackdrop ? IrisStyle.inkOnLight : root.darkBackdrop ? IrisStyle.inkOnDark : IrisStyle.text
+    readonly property color inkMuted: root.tinted ? ColorUtils.applyAlpha(IrisStyle.onTint, 0.78) : root.lightBackdrop ? IrisStyle.inkOnLightMuted : root.darkBackdrop ? ColorUtils.applyAlpha(IrisStyle.inkOnDark, 0.76) : IrisStyle.muted // iris-literal: white tones on a tinted disc
+    readonly property color inkFaint: root.tinted ? ColorUtils.applyAlpha(IrisStyle.onTint, 0.55) : root.lightBackdrop ? IrisStyle.inkOnLightFaint : root.darkBackdrop ? ColorUtils.applyAlpha(IrisStyle.inkOnDark, 0.56) : IrisStyle.textTertiary // iris-literal: white tones on a tinted disc
+    readonly property color inkSoft: root.tinted ? ColorUtils.applyAlpha(IrisStyle.onTint, 0.88) : root.lightBackdrop ? IrisStyle.inkOnLightSoft : root.darkBackdrop ? ColorUtils.applyAlpha(IrisStyle.inkOnDark, 0.88) : IrisStyle.subtext // iris-literal: white tones on a tinted disc
     function legible(seed: color, contrast: real): color {
         if (root.tinted) return root.ink
         return root.bare ? IrisStyle.markOn(seed, root.backdrop, root.lightBackdrop, contrast) : seed
@@ -71,14 +88,14 @@ Item {
     property bool lane: false
     // A bar cell is its touch target; what it draws keeps the size of the bar's other marks.
     property real contentInset: 0
-    readonly property bool inline: root.lane && ["notifications", "weather", "calendar", "updates", "vitals"].includes(root.kind)
+    // The plate it lights keeps the bar's seat (above and below, and at its sides), which may differ from the marks' box.
+    property real plateInset: root.contentInset
+    property real plateSide: root.plateInset
+    readonly property bool inline: !root.overrideMark && root.lane && (["notifications", "weather", "calendar", "updates", "vitals"].includes(root.kind) || root.kind === "visualizer" && !root.radialVisualizer)
     readonly property real laneWidth: root.inline ? Math.max(root.height, (faceLoader.item?.implicitWidth ?? 0) + 2 * Math.round(8 * root.d)) : root.height
     // What this piece opened (its card, its page, the Control Center) is showing: the plate stays lit, as a menu bar item does.
     property bool open: false
     property color tint: root.ink
-    property bool coverHidden: false
-    // The cover a media face draws, for the surfaces that carry it; null on every other kind.
-    readonly property Item artwork: root.kind === "media" ? (faceLoader.item?.cover ?? null) : null
 
     readonly property string timerKind: TimerService.pomodoroRunning ? "pomodoro"
         : TimerService.countdownRunning ? "countdown"
@@ -93,7 +110,7 @@ Item {
         : root.timerKind === "stopwatch" ? "timer" : "hourglass_top"
 
     readonly property var trayItems: SystemTray.items.values.filter(item => item && item.id
-        && (!(Config.options?.iris?.tray?.hidePassive ?? false) || item.status !== Status.passive))
+        && (!(Config.options?.iris?.tray?.hidePassive ?? false) || item.status !== Status.Passive))
     property int trayCount: root.trayItems.length
     readonly property bool trayShowsApps: String(Config.options?.iris?.tray?.face ?? "apps") === "apps"
         && root.trayItems.length > 0
@@ -104,7 +121,8 @@ Item {
     property bool plated: false
     property bool bodyless: false
     property real absorb: root.plated ? 1 : 0
-    // Stacked marks and figures size from the cell so compact frame cells keep clear of rounded corners.
+    // Faces that stack a mark over a figure size both from the cell, so in a small cell (the frame's column) the stack
+    // keeps clear of the rounded corners the hover plate draws.
     readonly property bool compactCell: Math.min(root.width, root.height) < 30 * root.d
     readonly property real vitalsLoad: root.kind === "vitals" ? Math.max(0, Math.min(1, ResourceUsage.cpuUsage)) : 0
     readonly property color vitalsState: root.vitalsLoad > 0.85 ? root.dangerInk : root.vitalsLoad > 0.6 ? root.highlight : root.faceAccent
@@ -124,6 +142,12 @@ Item {
     component Ring: Shape {
         id: ring
         property real progress: 0
+        // In half-pixel steps of the rim: a song's position, read four times a second, moved it by a fraction of a
+        // pixel and redrew the whole chassis each time.
+        readonly property real level: {
+            const steps = Math.max(1, Math.ceil(8 * ring.width))
+            return Math.round(Math.max(0, Math.min(1, ring.progress)) * steps) / steps
+        }
         property color tint: root.ink
         property real stroke: Math.max(2, (root.edgeRings ? 2 : 2.5) * root.d)
         // The bubble's own outline, inset by the ring's margin and half its stroke so it runs parallel to the body.
@@ -151,13 +175,13 @@ Item {
         preferredRendererType: Shape.CurveRenderer
         // Traced on the edge, the level alone: a resting outline would frame the bubble as a box.
         ShapePath {
-            strokeColor: root.edgeRings && ring.progress > 0 ? ring.tint : "transparent"
+            strokeColor: root.edgeRings && ring.level > 0 ? ring.tint : "transparent"
             strokeWidth: root.edgeRings ? ring.stroke : 0
             fillColor: "transparent"
             joinStyle: ShapePath.MiterJoin
             capStyle: ShapePath.FlatCap
             // An empty list reaches PathPolyline as no value at all and warns: a lone point draws nothing.
-            PathPolyline { path: root.edgeRings && ring.progress > 0 ? ring.traced(ring.progress) : [Qt.point(0, 0)] }
+            PathPolyline { path: root.edgeRings && ring.level > 0 ? ring.traced(ring.level) : [Qt.point(0, 0)] }
         }
         ShapePath {
             strokeColor: root.edgeRings ? "transparent" : IrisStyle.trackOf(ring.tint)
@@ -171,7 +195,7 @@ Item {
         }
         ShapePath {
             strokeColor: root.edgeRings ? "transparent"
-                : IrisStyle.arcInk(ring.tint, Math.PI * (ring.width - ring.stroke) * Math.max(0, Math.min(1, ring.progress)), ring.stroke)
+                : IrisStyle.arcInk(ring.tint, Math.PI * (ring.width - ring.stroke) * ring.level, ring.stroke)
             strokeWidth: ring.stroke
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
@@ -179,17 +203,19 @@ Item {
                 centerX: ring.width / 2; centerY: ring.height / 2
                 radiusX: ring.width / 2 - ring.stroke / 2; radiusY: ring.width / 2 - ring.stroke / 2
                 startAngle: -90
-                sweepAngle: 360 * Math.max(0, Math.min(1, ring.progress))
+                sweepAngle: 360 * ring.level
             }
         }
     }
 
+    // A gauge's dial: an open arc over the figure it reads, track first, the reading on top with round ends.
     component GaugeMark: Shape {
         id: gauge
         property real progress: 0
         property color tint: root.ink
         readonly property real stroke: Math.max(2, Math.round(2.6 * root.d))
         readonly property real radius: (gauge.width - gauge.stroke) / 2
+        // 240° open at the bottom: the ends sit at sin(30°) of the radius below the centre.
         implicitWidth: Math.round(20 * root.d)
         implicitHeight: Math.ceil(gauge.radius * 1.5 + gauge.stroke)
         preferredRendererType: Shape.CurveRenderer
@@ -199,12 +225,9 @@ Item {
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
             PathAngleArc {
-                centerX: gauge.width / 2
-                centerY: gauge.radius + gauge.stroke / 2
-                radiusX: gauge.radius
-                radiusY: gauge.radius
-                startAngle: 150
-                sweepAngle: 240
+                centerX: gauge.width / 2; centerY: gauge.radius + gauge.stroke / 2
+                radiusX: gauge.radius; radiusY: gauge.radius
+                startAngle: 150; sweepAngle: 240
             }
         }
         ShapePath {
@@ -213,10 +236,8 @@ Item {
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
             PathAngleArc {
-                centerX: gauge.width / 2
-                centerY: gauge.radius + gauge.stroke / 2
-                radiusX: gauge.radius
-                radiusY: gauge.radius
+                centerX: gauge.width / 2; centerY: gauge.radius + gauge.stroke / 2
+                radiusX: gauge.radius; radiusY: gauge.radius
                 startAngle: 150
                 sweepAngle: 240 * Math.max(0, Math.min(1, gauge.progress))
             }
@@ -228,21 +249,10 @@ Item {
         : ColorUtils.applyAlpha(root.ink, 0)
     // In a bar the cell is the touch target; the plate keeps to the marks' own box, like the bar's other plates.
     Rectangle {
-        visible: (root.plated || root.bodyless)
-        anchors.fill: parent
-        anchors.topMargin: root.contentInset
-        anchors.bottomMargin: root.contentInset
-        anchors.leftMargin: root.inline ? 0 : root.contentInset
-        anchors.rightMargin: root.inline ? 0 : root.contentInset
-        radius: root.inline ? height / 2 : IrisStyle.pieceRadius(width)
-        color: root.plateColor
-        Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
-    }
-    Rectangle {
         anchors.fill: parent
         radius: IrisStyle.pieceRadius(width)
         color: IrisStyle.bodySurface
-        opacity: root.bodyless ? 0 : 1 - root.absorb
+        opacity: root.bodyless || root.bareShell ? 0 : 1 - root.absorb
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
     }
@@ -257,18 +267,28 @@ Item {
         border.color: ColorUtils.applyAlpha(root.kindTint, 0.9) // iris-literal: the kind's ring, a touch under full
     }
 
+    Rectangle {
+        visible: root.plated || root.bodyless || root.pressed || root.hovered || root.open
+        anchors.fill: parent
+        anchors.topMargin: root.plateInset
+        anchors.bottomMargin: root.plateInset
+        anchors.leftMargin: root.inline ? 0 : root.plateSide
+        anchors.rightMargin: root.inline ? 0 : root.plateSide
+        radius: root.inline ? height / 2 : Math.min(Math.min(width, height) / 2, IrisStyle.pieceRadius(Math.min(width, height)))
+        color: root.plateColor
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+    }
+
     Item {
         anchors.fill: parent
         anchors.margins: root.contentInset
-        scale: root.pressed ? IrisStyle.pressScale(0.88) : root.hovered ? 1.06 : 1
-        Behavior on scale { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
 
         // One body per face, the one its kind shows: every face built all twenty-odd bodies hidden (757 objects for
         // the handful of faces at rest), and each hidden one still followed its readings.
         Loader {
             id: faceLoader
             anchors.fill: parent
-            sourceComponent: root.inline ? inlineBody : ({
+            sourceComponent: root.overrideMark ? customBody : root.inline && root.kind !== "visualizer" ? inlineBody : ({
                 media: mediaBody, timer: timerBody, task: taskBody, record: recordBody, trayApp: trayAppBody,
                 app: appBody, controls: controlsBody, tools: toolsBody, tray: trayBody, sound: soundBody, mic: soundBody,
                 weather: weatherBody, calendar: calendarBody, clock: clockBody, battery: batteryBody, focus: focusBody,
@@ -276,8 +296,33 @@ Item {
                 updates: updatesBody, visualizer: visualizerBody, vpn: vpnBody, shellUpdate: shellUpdateBody,
                 anime: animeBody, watching: watchingBody, notifications: notificationsBody,
                 awake: switchBody, nightLight: switchBody, capture: switchBody, power: switchBody,
-                keyboard: keyboardBody, wallpaper: wallpaperBody, equalizer: equalizerBody
+                keyboard: keyboardBody, wallpaper: wallpaperBody
             })[root.kind] ?? null
+        }
+        Component {
+            id: customBody
+            Item {
+                Loader {
+                    anchors.centerIn: parent
+                    active: root.chosenMark === "distro"
+                    sourceComponent: DistributionMark { size: Math.round(19 * root.d); ink: root.ink }
+                }
+                Glyph {
+                    anchors.centerIn: parent
+                    visible: root.chosenMark !== "distro"
+                    text: root.chosenMark
+                    iconSize: Math.round(19 * root.d)
+                    color: root.ink
+                }
+                Rectangle {
+                    visible: root.kind === "notifications" && Notifications.unread
+                    anchors { right: parent.right; top: parent.top }
+                    width: Math.round(6 * root.d)
+                    height: width
+                    radius: width / 2
+                    color: root.alertInk
+                }
+            }
         }
         // Stay awake and Night light fill with their colour while on; Screenshot and Power are a glyph.
         Component {
@@ -290,7 +335,7 @@ Item {
                     anchors.margins: 3 * root.d + root.platedInset
                     radius: Math.min(width / 2, Math.max(0, IrisStyle.pieceRadius(root.width) - anchors.margins))
                     color: parent.on ? root.kindTint : "transparent"
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(180); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(180); easing.type: IrisStyle.feedbackEasing } }
                 }
                 Glyph {
                     anchors.centerIn: parent
@@ -301,45 +346,12 @@ Item {
                 }
             }
         }
-        // Ryoku's equalizer: its glyph lit while on, with how many bands are moved.
-        Component {
-            id: equalizerBody
-            Item {
-                id: equalizerFace
-                readonly property int activeBands: {
-                    let count = 0
-                    for (const gain of Array.from(Ryoku.Equalizer.gains ?? []))
-                        if (Math.abs(Number(gain) || 0) > 0.05) count++
-                    return count
-                }
-                Column {
-                    anchors.centerIn: parent
-                    spacing: -Math.round(2 * root.d)
-                    Glyph {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: "equalizer"
-                        iconSize: equalizerFace.activeBands > 0 ? 14 * root.d : 18 * root.d
-                        color: Ryoku.Equalizer.on ? root.faceAccent : root.inkMuted
-                    }
-                    FaceText {
-                        visible: Ryoku.Equalizer.on && equalizerFace.activeBands > 0
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: equalizerFace.activeBands
-                        color: root.faceAccent
-                        font.family: IrisStyle.fontNumbers
-                        font.features: ({ "tnum": 1 })
-                        font.pixelSize: IrisStyle.typeMeta
-                        font.weight: IrisStyle.weight(Font.Bold)
-                    }
-                }
-            }
-        }
         Component {
             id: keyboardBody
             Item {
                 FaceText {
                     anchors.centerIn: parent
-                    text: root.layoutCode(String(WorkspaceService.keyboardLayoutNames[WorkspaceService.currentKeyboardLayoutIndex] ?? ""))
+                    text: root.layoutCode(String(NiriService.keyboardLayoutNames[NiriService.currentKeyboardLayoutIndex] ?? ""))
                     font.pixelSize: Math.round(12 * root.d)
                     font.weight: IrisStyle.weight(Font.DemiBold)
                     font.letterSpacing: 0.4
@@ -362,11 +374,9 @@ Item {
         Component {
             id: mediaBody
             Item {
-                property alias cover: cover
                 IrisArtwork {
                     id: cover
                     visible: root.kind === "media"
-                    opacity: root.coverHidden ? 0 : 1
                     anchors.centerIn: parent
                     width: parent.width - 12 * root.d - 2 * root.platedInset
                     height: width
@@ -380,7 +390,7 @@ Item {
                     anchors.fill: cover
                     radius: root.edgeRings ? IrisStyle.pieceRadius(width) : width / 2
                     color: IrisStyle.veilStrong
-                    opacity: !root.playing && !root.coverHidden ? 1 : 0
+                    opacity: !root.playing ? 1 : 0
                     Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                     Glyph {
                         anchors.centerIn: parent
@@ -392,8 +402,6 @@ Item {
                 Ring {
                     anchors.fill: parent
                     anchors.margins: 2 * root.d + root.platedInset
-                    opacity: root.coverHidden ? 0 : 1
-                    Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     tint: root.tint
                     progress: root.mediaProgress
                 }
@@ -406,8 +414,6 @@ Item {
                     visible: !root.dotted && root.timerKind !== "stopwatch"
                     anchors.fill: parent
                     anchors.margins: 2 * root.d + root.platedInset
-                    opacity: root.coverHidden ? 0 : 1
-                    Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     tint: root.highlight
                     progress: root.timerProgress
                 }
@@ -416,8 +422,6 @@ Item {
                     anchors.fill: parent
                     anchors.margins: 2 * root.d + root.platedInset
                     outlineRadius: root.edgeRings ? IrisStyle.concentric(IrisStyle.pieceRadius(root.width), (root.width - width) / 2, 2) : 0
-                    opacity: root.coverHidden ? 0 : 1
-                    Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     fillColor: root.dotted ? root.ink : root.highlight
                     emptyColor: IrisStyle.unlit(root.ink)
                     value: root.timerProgress
@@ -494,7 +498,7 @@ Item {
                     source: root.trayItem ? TrayService.getSafeIcon(root.trayItem) : ""
                 }
                 Rectangle {
-                    visible: root.kind === "trayApp" && root.trayItem?.status === Status.needsAttention
+                    visible: root.kind === "trayApp" && root.trayItem?.status === Status.NeedsAttention
                     readonly property real dot: Math.max(6, Math.round(parent.width * 0.16 / 2) * 2)
                     width: dot
                     height: dot
@@ -654,7 +658,11 @@ Item {
                     FaceText {
                         visible: weatherFace.ready
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: weatherFace.degrees
+                        text: weatherFace.degrees // a disc holds one figure; the chance of rain is in its card
+                        width: Math.max(1, root.width - 4 * root.d)
+                        fontSizeMode: Text.HorizontalFit
+                        minimumPixelSize: Math.round(8 * root.d)
+                        horizontalAlignment: Text.AlignHCenter
                         font.family: IrisStyle.fontNumbers
                         font.features: ({ "tnum": 1 })
                         font.pixelSize: root.figureSize
@@ -759,6 +767,7 @@ Item {
             Item {
                 Column {
                     id: batteryFace
+                    readonly property string mode: Config.options?.iris?.bar?.batteryStyle ?? "detail"
                     visible: root.kind === "battery"
                     anchors.centerIn: parent
                     spacing: Math.round(2 * root.d)
@@ -770,20 +779,22 @@ Item {
                         : Battery.isLow ? root.legible(IrisStyle.warning, 3) : root.ink
                     IrisBatteryMark {
                         id: batteryMark
+                        visible: batteryFace.mode !== "percent"
                         anchors.horizontalCenter: parent.horizontalCenter
                         // The body sits on the centre line the figure shares; the terminal hangs outside it.
                         anchors.horizontalCenterOffset: Math.round((batteryMark.terminal + batteryMark.line) / 2)
-                        markHeight: Math.round((root.compactCell ? 7 : 9) * root.d)
+                        markHeight: Math.round((batteryFace.mode === "icon" ? 10 : root.compactCell ? 7 : 9) * root.d)
                         level: batteryFace.level
                         tint: batteryFace.state
                         frame: root.inkFaint
                         Behavior on level { enabled: batteryFace.visible; NumberAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
                     }
                     Row {
+                        visible: batteryFace.mode !== "icon"
                         anchors.horizontalCenter: parent.horizontalCenter
                         spacing: 0
                         Glyph {
-                            visible: Battery.isCharging || batteryFace.held
+                            visible: batteryFace.mode === "detail" && (Battery.isCharging || batteryFace.held)
                             anchors.verticalCenter: parent.verticalCenter
                             text: Battery.isCharging ? "bolt" : "power"
                             iconSize: Math.round((root.compactCell ? 9 : 10) * root.d)
@@ -791,7 +802,7 @@ Item {
                         }
                         FaceText {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: Math.round(batteryFace.level * 100)
+                            text: Math.round(batteryFace.level * 100) + (batteryFace.mode === "percent" ? "%" : "")
                             font.family: IrisStyle.fontNumbers
                             font.features: ({ "tnum": 1 })
                             font.pixelSize: root.figureSize
@@ -811,7 +822,7 @@ Item {
                     anchors.margins: 3 * root.d + root.platedInset
                     radius: Math.min(width / 2, Math.max(0, IrisStyle.pieceRadius(root.width) - anchors.margins))
                     color: Notifications.silent ? IrisStyle.identity.indigo : "transparent"
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(180); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(180); easing.type: IrisStyle.feedbackEasing } }
                     Glyph {
                         anchors.centerIn: parent
                         text: IrisPieces.glyphOf("focus", "")
@@ -909,7 +920,7 @@ Item {
                     visible: root.kind === "workspaces"
                     anchors.centerIn: parent
                     spacing: Math.round(2 * root.d)
-                    readonly property var list: (WorkspaceService.allWorkspaces ?? []).filter(ws => ws.output === root.screenName)
+                    readonly property var list: (NiriService.allWorkspaces ?? []).filter(ws => ws.output === root.screenName)
                     readonly property var active: workspacesFace.list.find(ws => ws.is_active) ?? null
                     FaceText {
                         anchors.horizontalCenter: parent.horizontalCenter
@@ -930,7 +941,7 @@ Item {
                                 width: Math.max(2, 3 * root.d)
                                 height: width
                                 radius: IrisStyle.capsule(width)
-                                color: entry?.is_active ? root.faceAccent : root.inkFaint
+                                color: entry?.is_active ? root.faceAccent : entry?.is_urgent ? root.highlight : root.inkFaint
                             }
                         }
                     }
@@ -980,7 +991,7 @@ Item {
                         && !(root.QsWindow.window?.canvasSuppressed ?? false)
                     LiveLayer {
                         anchors.fill: parent
-                        // The orbiting dot (or Shima's rising island) reaches past the mark's box and the mark floats ±d.
+                        // The orbiting dot reaches past the mark's box and the mark floats ±d.
                         pad: Math.ceil(shellUpdateFace.width * 0.06 + root.d * 2)
                         live: shellUpdateFace.moving
                         content: updateMarkFace
@@ -992,9 +1003,8 @@ Item {
                             property bool drawing: false
                             function place(): void {
                                 const t = Date.now()
-                                // A Design's ring and centre dot are round: turning the whole mark turns only its orbit.
-                                // Shima's island is not round; it rises on its own while the layer draws.
-                                updateMark.rotation = updateMark.skin.length > 0 ? 360 * (t % 9000) / 9000 : 0
+                                // The ring and the centre dot are round: turning the whole mark turns only its orbit.
+                                updateMark.rotation = 360 * (t % 9000) / 9000
                                 // Two InOutSine halves between +d and −d over 1.9 s each are exactly this cosine.
                                 updateMark.anchors.verticalCenterOffset = root.d * Math.cos(2 * Math.PI * (t % 3800) / 3800)
                             }
@@ -1003,7 +1013,6 @@ Item {
                                 anchors.centerIn: parent
                                 implicitSize: Math.round(shellUpdateFace.width - (10 + 4 * root.absorb) * root.d)
                                 color: root.highlight
-                                orbiting: markHost.drawing && shellUpdateFace.moving
                             }
                             FrameAnimation {
                                 running: markHost.drawing && shellUpdateFace.moving
@@ -1047,6 +1056,7 @@ Item {
         Component {
             id: visualizerBody
             Item {
+                implicitWidth: spectrum.implicitWidth
                 ColorQuantizer {
                     id: vizArt
                     source: IrisStyle.visualizerColour === "art" ? MediaArtwork.displaySource : ""
@@ -1055,7 +1065,9 @@ Item {
                 }
                 IrisVisualizer {
                     anchors.centerIn: parent
+                    id: spectrum
                     running: root.playing
+                    scale: root.inline ? 1 : Math.min(1, parent.width / Math.max(1, implicitWidth))
                     // A ring fills the round face; a row sits in it at the height of the other marks.
                     barHeight: Math.round((root.radialVisualizer ? root.width - (8 + 4 * root.absorb) * root.d : 16 * root.d))
                     tint: root.legible(IrisStyle.visualizerTint(IrisStyle.artTintOf(vizArt.colors)), 3)
@@ -1083,7 +1095,8 @@ Item {
                 id: animeFace
                 anchors.fill: parent
                 readonly property var show: IrisPieces.animeNext
-                readonly property string cover: String(animeFace.show?.imageSmall ?? animeFace.show?.image ?? "")
+                readonly property string coverUrl: String(animeFace.show?.imageSmall || animeFace.show?.image || "")
+                readonly property string cover: typeof AnimeService.coverSource === "function" ? AnimeService.coverSource(coverUrl) : ""
                 readonly property real approach: animeFace.show ? IrisPieces.animeApproach(animeFace.show.airingAt) : 0
                 Component.onCompleted: AnimeService.fetchTopAiring()
                 Ring {
@@ -1101,12 +1114,13 @@ Item {
                     color: IrisStyle.fillQuiet
                     visible: animeFace.cover.length > 0
                     IrisImage {
+                        id: animeCover
                         anchors.fill: parent
                         source: animeFace.cover
                     }
                 }
                 Glyph {
-                    visible: animeFace.cover.length === 0
+                    visible: !animeCover.painted
                     anchors.centerIn: parent
                     text: "live_tv"
                     iconSize: 18 * root.d
@@ -1219,7 +1233,7 @@ Item {
                         font.weight: IrisStyle.weight(Font.Medium)
                     }
                     FaceText {
-                        readonly property string figure: root.kind === "weather" ? inlineBodyItem.degrees
+                        readonly property string figure: root.kind === "weather" ? Weather.withRain(inlineBodyItem.degrees, true)
                             : root.kind === "calendar" ? String(DateTime.clock.date.getDate())
                             : root.kind === "vitals" ? Math.round(root.vitalsLoad * 100) + "%"
                             : inlineFace.count > 99 ? "99+" : inlineFace.count > 0 ? String(inlineFace.count) : ""
@@ -1238,7 +1252,7 @@ Item {
         }
     }
 
-    ResourceUsageMonitor { target: root; active: root.kind === "vitals" }
+    ResourceUsageMonitor { target: root; active: root.kind === "vitals"; pausesUnderFullscreen: true }
 
     Accessible.role: Accessible.Button
     Accessible.name: root.kind === "controls" ? Translation.tr("Quick controls")
@@ -1250,12 +1264,11 @@ Item {
         : root.kind === "battery" ? Translation.tr("Battery")
         : root.kind === "focus" ? Translation.tr("Do Not Disturb")
         : root.kind === "tools" ? Translation.tr("Timers")
-        : root.kind === "weather" ? Translation.tr("Weather")
+        : root.kind === "weather" ? Weather.withRain(Translation.tr("Weather"))
         : root.kind === "media" ? Translation.tr("Now playing")
         : root.kind === "visualizer" ? Translation.tr("Visualizer")
         : root.kind === "sound" ? Translation.tr("Sound")
         : root.kind === "mic" ? Translation.tr("Microphone")
-        : root.kind === "equalizer" ? Translation.tr("Equalizer")
         : root.kind === "network" ? Translation.tr("Network")
         : root.kind === "bluetooth" ? Translation.tr("Bluetooth")
         : root.kind === "vitals" ? Translation.tr("Vitals")
@@ -1263,7 +1276,7 @@ Item {
         : root.kind === "updates" ? Translation.tr("Updates")
         : root.kind === "anime" ? Translation.tr("Airing")
         : root.kind === "watching" ? Translation.tr("Continue")
-        : root.kind === "shellUpdate" ? Translation.tr("New update")
+        : root.kind === "shellUpdate" ? Translation.tr("New Shima")
         : root.kind === "vpn" ? Translation.tr("VPN")
         : root.kind === "record" ? Translation.tr("Screen recording") : Translation.tr("Timer")
 }

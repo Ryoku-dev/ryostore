@@ -3,9 +3,9 @@ import QtQuick.Layouts
 import Quickshell
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/controls"
+import "../../../services"
 import "../common"
 
 PageBase {

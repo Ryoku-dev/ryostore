@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
@@ -12,11 +11,11 @@ import inir.services
 import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.widgets
+import inir.modules.common.glyph
 import inir.modules.iris.components
 import inir.modules.iris.preview
 import inir.modules.iris.style
 import inir.modules.iris.widgets
-import Ryoku.Ui.Singletons
 
 ClippingRectangle {
     id: card
@@ -49,18 +48,13 @@ ClippingRectangle {
     }
     readonly property string name: SystemInfo.displayName || SystemInfo.username
     // The welcome: a greeting in time with the day, who and where you are.
-    readonly property date now: DateTime.clock.date
-    readonly property int hour: card.now.getHours()
-    readonly property string greeting: card.hour >= 5 && card.hour < 12 ? Translation.tr("Good morning")
-        : card.hour >= 12 && card.hour < 19 ? Translation.tr("Good afternoon")
-        : card.hour >= 19 && card.hour < 24 ? Translation.tr("Good evening") : Translation.tr("Good night")
+    readonly property string greeting: DateTime.greeting
     readonly property string who: SystemInfo.hostname.length > 0 ? SystemInfo.username + "@" + SystemInfo.hostname : SystemInfo.username
-    readonly property string up: Translation.tr("Up %1").arg(DateTime.uptime)
+    readonly property string up: Translation.tr("Up %1").arg((DateTime.uptimeDisplay ?? DateTime.uptime))
     readonly property string whereabouts: card.who + "  ·  " + card.up
-    readonly property string weather: Weather.enabled && Weather.hasData
-        ? String(Weather.data?.temp ?? "") + (String(Weather.data?.description ?? "").length > 0 ? "  " + Weather.data.description : "") : ""
+    readonly property string weather: Weather.enabled && Weather.hasData ? Weather.withRain(Weather.data?.temp, true) : ""
     readonly property var nearby: {
-        const all = (Wallpapers.wallpapers ?? []).filter(path => Wallpapers.extensions.includes(String(path).split(".").pop().toLowerCase()))
+        const all = Array.from(Wallpapers.wallpapers ?? [])
         if (all.length === 0) return []
         const at = Math.max(0, all.indexOf(card.current))
         const out = []
@@ -68,18 +62,17 @@ ClippingRectangle {
         return out
     }
     function apply(path: string): void {
-        Wallpapers.applySelectionTarget(path, "main", "")
+        Wallpapers.applySelectionTarget(path, Wallpapers.familyTarget(), Appearance.m3colors.darkmode, "")
     }
     function chooseAvatar(): void {
         avatarDialog.open()
     }
     FilePickerDialog {
         id: avatarDialog
-        currentFolder: "file://" + Directories.homePath
         title: Translation.tr("Profile picture")
         nameFilters: [Translation.tr("Images") + " (*.png *.jpg *.jpeg *.webp *.bmp *.avif)"]
         onAccepted: {
-            setAvatar.command = [Directories.payloadPath("scripts/accounts/set-avatar.sh"), FileUtils.trimFileProtocol(String(avatarDialog.selectedFile))]
+            setAvatar.command = [Directories.inir, "__set-avatar", FileUtils.trimFileProtocol(String(selectedFile))]
             setAvatar.running = true
         }
     }
@@ -201,9 +194,16 @@ ClippingRectangle {
                 }
                 IrisText {
                     id: day
-                    readonly property string full: card.weather.length > 0 ? DateTime.date + "  ·  " + card.weather : DateTime.date
                     Layout.fillWidth: true
-                    text: { dayType.font; return dayType.advanceWidth(day.full) <= column.room - greeting.implicitWidth - Math.round(10 * card.d) ? day.full : DateTime.date }
+                    text: {
+                        dayType.font
+                        if (!card.weather) return DateTime.date
+                        const room = column.room - greeting.implicitWidth - Math.round(10 * card.d)
+                        const compact = DateTime.date + "  ·  " + card.weather
+                        const full = Weather.data?.description ? compact + "  " + Weather.data.description : compact
+                        if (dayType.advanceWidth(full) <= room) return full
+                        return dayType.advanceWidth(compact) <= room ? compact : DateTime.date
+                    }
                     FontMetrics { id: dayType; font: day.font }
                     color: IrisStyle.onSceneSecondary
                     opacity: 0.7
@@ -349,7 +349,7 @@ ClippingRectangle {
                 Accessible.role: Accessible.Button
                 Accessible.name: FileUtils.fileNameForPath(tile.modelData)
                 onClicked: if (!tile.chosen) card.apply(tile.modelData)
-                PlatformShape.StyleRect {
+                Rectangle {
                     visible: tile.chosen
                     anchors.fill: parent
                     radius: IrisStyle.radiusRow
@@ -365,8 +365,19 @@ ClippingRectangle {
                     opacity: tile.containsMouse || tile.chosen ? 1 : 0.78
                     Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                     IrisImage {
+                        id: still
                         anchors.fill: parent
                         source: Wallpapers.stillUrlFor(tile.modelData)
+                    }
+                    GlyphField {
+                        surface: "gallery"
+                        anchors.fill: parent
+                        source: still
+                        active: IrisStyle.motionEnabled && still.painted
+                        paper: IrisStyle.light
+                        tracker: tile
+                        tint: IrisStyle.accent
+                        warmth: IrisStyle.secondaryAccent
                     }
                 }
             }
@@ -380,11 +391,11 @@ ClippingRectangle {
             onClicked: card.openGallery()
             Accessible.role: Accessible.Button
             Accessible.name: Translation.tr("All wallpapers")
-            PlatformShape.StyleRect {
+            Rectangle {
                 anchors.fill: parent
                 radius: IrisStyle.radiusRow
                 color: all.containsMouse ? IrisStyle.fillHover : IrisStyle.fill
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
             }
             Column {
                 anchors.centerIn: parent
@@ -422,7 +433,7 @@ ClippingRectangle {
             radius: height / 2
             color: glass.containsMouse ? IrisStyle.onSceneFillHover : IrisStyle.onSceneFill
             scale: glass.pressed ? IrisStyle.pressScale(0.94) : 1
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
             Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
         }
         Row {
@@ -438,7 +449,7 @@ ClippingRectangle {
             IrisText {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: glass.label.length > 0
-                text: I18n.tr(glass.label)
+                text: glass.label
                 color: IrisStyle.onScene
                 font.family: IrisStyle.monoCaptions ? IrisStyle.fontMono : IrisStyle.fontMain
                 font.capitalization: IrisStyle.monoCaptions ? Font.AllUppercase : Font.MixedCase

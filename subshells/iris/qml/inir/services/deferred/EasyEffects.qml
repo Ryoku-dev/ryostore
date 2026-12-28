@@ -2,11 +2,11 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import inir.modules.common
+import inir.modules.common.functions
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Pipewire
-import Ryoku.Ui.Singletons
 import inir.services
 
 /**
@@ -36,7 +36,6 @@ Singleton {
         && root.equalizerSupported
         && root.equalizerBandCount === 10
         && root.equalizerBands.length === 10
-    readonly property string equalizerScript: Directories.payloadPath("scripts/audio/easyeffects-eq.sh")
 
     readonly property var equalizerPresets: ({
         "Flat": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -95,14 +94,14 @@ Singleton {
     function refreshEqualizer(): void {
         if (equalizerReadProc.running) return
         root.equalizerLoading = true
-        equalizerReadProc.command = [root.equalizerScript, "get"]
+        equalizerReadProc.command = [Directories.inir, "__easyeffects-eq", "get"]
         equalizerReadProc.running = true
     }
 
     function ensureEqualizer(): void {
         if (equalizerReadProc.running) return
         root.equalizerLoading = true
-        equalizerReadProc.command = [root.equalizerScript, "bootstrap"]
+        equalizerReadProc.command = [Directories.inir, "__easyeffects-eq", "bootstrap"]
         equalizerReadProc.running = true
     }
 
@@ -112,7 +111,7 @@ Singleton {
             root._equalizerCommandQueue = [...root._equalizerCommandQueue, args]
             return
         }
-        equalizerWriteProc.command = [root.equalizerScript, ...args]
+        equalizerWriteProc.command = [Directories.inir, "__easyeffects-eq", ...args]
         root.equalizerLoading = true
         equalizerWriteProc.running = true
     }
@@ -142,9 +141,9 @@ Singleton {
 
     function openWindow(): void {
         if (root.nativeInstalled) {
-            Spawn.runApp(["easyeffects"], { label: "easyeffects" })
+            ShellExec.execDetachedArgs(["easyeffects"], "Open EasyEffects")
         } else if (root.available) {
-            Spawn.runApp(["flatpak", "run", "com.github.wwmm.easyeffects"], { label: "com.github.wwmm.easyeffects" })
+            ShellExec.execDetachedArgs(["flatpak", "run", "com.github.wwmm.easyeffects"], "Open EasyEffects")
         }
     }
 
@@ -172,15 +171,16 @@ Singleton {
         root.active = false
         if (pkillProc.running || flatpakKillProc.running) return
         pkillProc.running = true
+        refreshStateTimer.restart()
     }
 
     function enable() {
         if (!root.available) return
         root.active = true
         if (root.nativeInstalled) {
-            Spawn.runApp(["easyeffects", "--service-mode"], { label: "easyeffects" })
+            Quickshell.execDetached(["easyeffects", "--service-mode"])
         } else {
-            Spawn.runApp(["flatpak", "run", "com.github.wwmm.easyeffects", "--service-mode"], { label: "com.github.wwmm.easyeffects" })
+            Quickshell.execDetached(["flatpak", "run", "com.github.wwmm.easyeffects", "--service-mode"])
         }
         refreshStateTimer.restart()
     }
@@ -210,13 +210,10 @@ Singleton {
         onTriggered: root.fetchActiveState()
     }
 
-    Timer {
-        id: statePollTimer
-        interval: 5000
-        repeat: true
-        running: Config.ready && root.available
-        onTriggered: root.fetchActiveState()
-    }
+    // Running, EasyEffects is its sink in the PipeWire graph: started or quit outside the shell, the graph says so,
+    // with no process every 5 s to ask.
+    readonly property bool sinkPresent: Pipewire.nodes.values.some(node => node?.name === "easyeffects_sink")
+    onSinkPresentChanged: if (root.available) root.active = root.sinkPresent
 
     Component.onCompleted: {
         if (Config.ready) {
@@ -236,7 +233,7 @@ Singleton {
     Process {
         id: whichProc
         running: false
-        command: ["sh", "-c", "command -v easyeffects >/dev/null 2>&1"]
+        command: ["which", "easyeffects"]
         onExited: (exitCode, exitStatus) => {
             if (exitCode === 0) {
                 root.nativeInstalled = true
@@ -251,7 +248,7 @@ Singleton {
     Process {
         id: flatpakInfoProc
         running: false
-        command: ["sh", "-c", "flatpak info com.github.wwmm.easyeffects"]
+        command: ["flatpak", "info", "com.github.wwmm.easyeffects"]
         onExited: (exitCode, exitStatus) => {
             root.nativeInstalled = false
             root.available = (exitCode === 0)
@@ -270,7 +267,7 @@ Singleton {
     Process {
         id: flatpakPsProc
         running: false
-        command: ["sh", "-c", "flatpak ps --columns=application"]
+        command: ["flatpak", "ps", "--columns=application"]
         stdout: StdioCollector {
             id: flatpakPsCollector
             onStreamFinished: {
@@ -293,14 +290,14 @@ Singleton {
     Process {
         id: flatpakKillProc
         running: false
-        command: ["sh", "-c", "flatpak kill com.github.wwmm.easyeffects"]
+        command: ["flatpak", "kill", "com.github.wwmm.easyeffects"]
         onExited: (_exitCode, _exitStatus) => refreshStateTimer.restart()
     }
 
     Process {
         id: equalizerReadProc
         running: false
-        command: [root.equalizerScript, "get"]
+        command: [Directories.inir, "__easyeffects-eq", "get"]
         stdout: StdioCollector {
             id: equalizerReadCollector
             onStreamFinished: root._applyEqualizerState(equalizerReadCollector.text)
@@ -314,7 +311,7 @@ Singleton {
     Process {
         id: equalizerWriteProc
         running: false
-        command: [root.equalizerScript, "get"]
+        command: [Directories.inir, "__easyeffects-eq", "get"]
         stdout: StdioCollector {
             id: equalizerWriteCollector
             onStreamFinished: {

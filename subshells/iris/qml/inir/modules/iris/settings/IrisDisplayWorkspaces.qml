@@ -37,10 +37,6 @@ Column {
     // Stacked, each one shows a band under the one before it, a deck seen from the front.
     readonly property real band: Math.round(22 * root.d)
     readonly property real miniWidth: Math.round(root.miniHeight * root.aspect)
-    readonly property url picture: {
-        const own = WallpaperListener.multiMonitorEnabled ? WallpaperListener.effectivePerMonitor?.[root.out?.name ?? ""]?.path : ""
-        return own ? Wallpapers.stillUrlFor(own) : Wallpapers.effectiveWallpaperUrl
-    }
     function pick(count: int): void {
         CompositorConfig.applyDisplay(root.fixed ? "workspaces" : "min-workspaces", count)
     }
@@ -85,7 +81,7 @@ Column {
                     // A place not there yet is the desk a step lighter, opaque so a deck never shows through itself.
                     color: mini.there ? "#0b0b0c" // iris-literal: the bezel's hardware black
                         : Qt.tint(IrisStyle.surfaceHighOpaque, Qt.rgba(IrisStyle.text.r, IrisStyle.text.g, IrisStyle.text.b, mini.lit ? 0.3 : mini.next ? 0.2 : 0.07 + 0.02 * (root.shown - mini.index)))
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
 
                     activeFocusOnTab: true
                     Accessible.role: Accessible.Button
@@ -97,16 +93,15 @@ Column {
                         }
                     }
 
-                    Image {
+                    IrisWallpaperView {
+                        reuseBackdrop: true
                         anchors.fill: parent
                         anchors.margins: Math.max(1, Math.round(2 * root.d))
-                        visible: mini.there
-                        source: root.picture
-                        sourceSize.width: Math.round(200 * root.d)
-                        fillMode: Image.PreserveAspectCrop
-                        asynchronous: true
-                        cache: true
-                        smooth: true
+                        active: mini.there
+                        visible: active
+                        screen: Quickshell.screens.find(screen => screen.name === root.out?.name) ?? null
+                        live: false
+                        decodeSize: Qt.size(Math.round(200 * root.d), 0)
                         opacity: mini.lit ? 1 : 0.78
                     }
                     MaterialSymbol {
@@ -144,7 +139,7 @@ Column {
             color: root.loops ? IrisStyle.accent : "#0b0b0c" // iris-literal: an idle tag is the screen's own dark
             opacity: root.loops || loopTag.lit ? 1 : 0.72
             Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
             activeFocusOnTab: true
             Accessible.role: Accessible.CheckBox
             Accessible.name: Translation.tr("Loops around")

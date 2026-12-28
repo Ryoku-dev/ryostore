@@ -3,11 +3,17 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import inir.modules.common
+import inir.modules.common.functions
 import inir.services
 
 Singleton {
     id: root
+
+    function _log(...args): void {
+        if (Quickshell.env("QS_DEBUG") === "1") console.log(...args);
+    }
 
     // Available tags for filtering
     readonly property var availableTags: [
@@ -24,16 +30,16 @@ Singleton {
     readonly property var presets: [
         {
             id: "auto",
-            name: "Auto (Wallpaper)",
-            description: "Colors generated from your wallpaper",
+            name: Translation.tr("Auto (Wallpaper)"),
+            description: Translation.tr("Colors generated from your wallpaper"),
             icon: "wallpaper",
             colors: null,
             tags: []
         },
         {
             id: "custom",
-            name: "Custom",
-            description: "Your personalized color palette",
+            name: Translation.tr("Custom"),
+            description: Translation.tr("Your personalized color palette"),
             icon: "edit",
             colors: "custom",
             tags: []
@@ -41,7 +47,7 @@ Singleton {
         {
             id: "angel",
             name: "Angel",
-            description: "Celestial twilight with warm golden halos",
+            description: Translation.tr("Celestial twilight with warm golden halos"),
             icon: "brightness_7",
             colors: angelColors,
             tags: ["dark", "pastel"],
@@ -53,7 +59,7 @@ Singleton {
         {
             id: "angel-light",
             name: "Angel Light",
-            description: "Ethereal dawn with warm cream tones",
+            description: Translation.tr("Ethereal dawn with warm cream tones"),
             icon: "wb_twilight",
             colors: angelLightColors,
             tags: ["light", "pastel"],
@@ -64,7 +70,7 @@ Singleton {
         {
             id: "regalia",
             name: "Regalia",
-            description: "Neutral-black chassis, warm ivory ink and restrained champagne hardware",
+            description: Translation.tr("Neutral-black chassis, warm ivory ink and restrained champagne hardware"),
             icon: "event_seat",
             colors: regaliaColors,
             tags: ["dark"],
@@ -75,7 +81,7 @@ Singleton {
         {
             id: "regalia-ivory",
             name: "Regalia Ivory",
-            description: "Warm ivory shell with black hardware and restrained champagne accents",
+            description: Translation.tr("Warm ivory shell with black hardware and restrained champagne accents"),
             icon: "event_seat",
             colors: regaliaIvoryColors,
             tags: ["light"],
@@ -86,7 +92,7 @@ Singleton {
         {
             id: "catppuccin-mocha",
             name: "Catppuccin Mocha",
-            description: "Pastel colors on dark backgrounds",
+            description: Translation.tr("Pastel colors on dark backgrounds"),
             icon: "palette",
             colors: catppuccinMochaColors,
             tags: ["dark", "pastel"],
@@ -97,7 +103,7 @@ Singleton {
         {
             id: "catppuccin-latte",
             name: "Catppuccin Latte",
-            description: "Pastel colors on light backgrounds",
+            description: Translation.tr("Pastel colors on light backgrounds"),
             icon: "palette",
             colors: catppuccinLatteColors,
             tags: ["light", "pastel"],
@@ -107,8 +113,8 @@ Singleton {
         },
         {
             id: "iris-ink",
-            name: "iRiS Ink",
-            description: "Washi and sumi, softer than white",
+            name: "Shima Ink",
+            description: Translation.tr("Washi and sumi, softer than white"),
             icon: "ink_pen",
             colors: irisInkColors,
             tags: ["light", "minimal"],
@@ -119,7 +125,7 @@ Singleton {
         {
             id: "material-black",
             name: "Material Black",
-            description: "Pure black with elegant muted accents",
+            description: Translation.tr("Pure black with elegant muted accents"),
             icon: "palette",
             colors: materialBlackColors,
             tags: ["dark", "minimal"]
@@ -127,7 +133,7 @@ Singleton {
         {
             id: "gruvbox-material",
             name: "Gruvbox Material",
-            description: "Gruvbox with Material Design refinements",
+            description: Translation.tr("Gruvbox with Material Design refinements"),
             icon: "palette",
             colors: gruvboxMaterialColors,
             tags: ["dark", "retro"],
@@ -139,7 +145,7 @@ Singleton {
         {
             id: "nord",
             name: "Nord",
-            description: "Arctic blue-gray tones",
+            description: Translation.tr("Arctic blue-gray tones"),
             icon: "palette",
             colors: nordColors,
             tags: ["dark", "minimal"],
@@ -151,7 +157,7 @@ Singleton {
         {
             id: "kanagawa",
             name: "Kanagawa",
-            description: "Inspired by Katsushika Hokusai's Great Wave",
+            description: Translation.tr("Inspired by Katsushika Hokusai's Great Wave"),
             icon: "tsunami",
             colors: kanagawaColors,
             tags: ["dark", "nature"],
@@ -162,7 +168,7 @@ Singleton {
         {
             id: "kanagawa-dragon",
             name: "Kanagawa Dragon",
-            description: "Darker variant with dragon ink tones",
+            description: Translation.tr("Darker variant with dragon ink tones"),
             icon: "whatshot",
             colors: kanagawaDragonColors,
             tags: ["dark", "vibrant"],
@@ -173,7 +179,7 @@ Singleton {
         {
             id: "samurai",
             name: "Samurai",
-            description: "Deep crimson and steel inspired by bushido",
+            description: Translation.tr("Deep crimson and steel inspired by bushido"),
             icon: "swords",
             colors: samuraiColors,
             tags: ["dark", "vibrant"],
@@ -185,7 +191,7 @@ Singleton {
         {
             id: "tokyo-night",
             name: "Tokyo Night",
-            description: "Neon city lights on midnight blue",
+            description: Translation.tr("Neon city lights on midnight blue"),
             icon: "location_city",
             colors: tokyoNightColors,
             tags: ["dark", "neon"],
@@ -197,7 +203,7 @@ Singleton {
         {
             id: "sakura",
             name: "Sakura",
-            description: "Cherry blossom pink on soft cream",
+            description: Translation.tr("Cherry blossom pink on soft cream"),
             icon: "local_florist",
             colors: sakuraColors,
             tags: ["light", "pastel", "nature"],
@@ -208,7 +214,7 @@ Singleton {
         {
             id: "zen-garden",
             name: "Zen Garden",
-            description: "Tranquil moss greens and stone grays",
+            description: Translation.tr("Tranquil moss greens and stone grays"),
             icon: "spa",
             colors: zenGardenColors,
             tags: ["light", "nature", "minimal"],
@@ -220,7 +226,7 @@ Singleton {
         {
             id: "everforest",
             name: "Everforest",
-            description: "Natural, warm, and organic",
+            description: Translation.tr("Natural, warm, and organic"),
             icon: "forest",
             colors: everforestColors,
             tags: ["dark", "nature"]
@@ -228,7 +234,7 @@ Singleton {
         {
             id: "ayu",
             name: "Ayu",
-            description: "Bright and elegant",
+            description: Translation.tr("Bright and elegant"),
             icon: "wb_sunny",
             colors: ayuColors,
             tags: ["dark", "minimal"],
@@ -239,7 +245,7 @@ Singleton {
         {
             id: "catppuccin-macchiato",
             name: "Catppuccin Macchiato",
-            description: "Soft, warm high-contrast dark",
+            description: Translation.tr("Soft, warm high-contrast dark"),
             icon: "coffee",
             colors: catppuccinMacchiatoColors,
             tags: ["dark", "pastel"],
@@ -250,7 +256,7 @@ Singleton {
         {
             id: "matrix",
             name: "Matrix",
-            description: "Follow the white rabbit",
+            description: Translation.tr("Follow the white rabbit"),
             icon: "terminal",
             colors: matrixColors,
             tags: ["dark", "neon", "retro"],
@@ -263,7 +269,7 @@ Singleton {
         {
             id: "one-dark",
             name: "One Dark",
-            description: "Atom-inspired dark theme",
+            description: Translation.tr("Atom-inspired dark theme"),
             icon: "code",
             colors: oneDarkColors,
             tags: ["dark", "minimal"],
@@ -275,7 +281,7 @@ Singleton {
         {
             id: "gruvbox-dark",
             name: "Gruvbox Dark",
-            description: "Retro groove color scheme (Hard)",
+            description: Translation.tr("Retro groove color scheme (Hard)"),
             icon: "dataset",
             colors: gruvboxDarkColors,
             tags: ["dark", "retro"],
@@ -288,7 +294,7 @@ Singleton {
         {
             id: "crush-charm",
             name: "Crush Charm",
-            description: "Charm's Crush TUI palette (Charmtone Pantera)",
+            description: Translation.tr("Charm's Crush TUI palette (Charmtone Pantera)"),
             icon: "terminal",
             colors: crushCharmColors,
             tags: ["dark", "vibrant", "retro"],
@@ -300,7 +306,7 @@ Singleton {
         {
             id: "catppuccin-frappe",
             name: "Catppuccin Frappe",
-            description: "Soft, warm pastel palette",
+            description: Translation.tr("Soft, warm pastel palette"),
             icon: "icecream",
             colors: catppuccinFrappeColors,
             tags: ["dark", "pastel"],
@@ -311,7 +317,7 @@ Singleton {
         {
             id: "dracula",
             name: "Dracula",
-            description: "Dark theme for vampires",
+            description: Translation.tr("Dark theme for vampires"),
             icon: "nightlight",
             colors: draculaColors,
             tags: ["dark", "vibrant"],
@@ -323,7 +329,7 @@ Singleton {
         {
             id: "solarized-dark",
             name: "Solarized Dark",
-            description: "Precision colors for machines and people",
+            description: Translation.tr("Precision colors for machines and people"),
             icon: "wb_sunny",
             colors: solarizedDarkColors,
             tags: ["dark", "minimal"],
@@ -335,7 +341,7 @@ Singleton {
         {
             id: "monokai-pro",
             name: "Monokai Pro",
-            description: "Focus and code",
+            description: Translation.tr("Focus and code"),
             icon: "filter_vintage",
             colors: monokaiProColors,
             tags: ["dark", "vibrant"],
@@ -347,7 +353,7 @@ Singleton {
         {
             id: "rose-pine",
             name: "Rosé Pine",
-            description: "All natural pine, faux fur and bits of gold",
+            description: Translation.tr("All natural pine, faux fur and bits of gold"),
             icon: "local_florist",
             colors: rosePineColors,
             tags: ["dark", "pastel", "nature"],
@@ -358,7 +364,7 @@ Singleton {
         {
             id: "synthwave84",
             name: "Synthwave '84",
-            description: "Retro neon aesthetics",
+            description: Translation.tr("Retro neon aesthetics"),
             icon: "music_note",
             colors: synthwave84Colors,
             tags: ["dark", "neon", "retro"],
@@ -370,7 +376,7 @@ Singleton {
         {
             id: "nightowl",
             name: "Night Owl",
-            description: "For the night owls",
+            description: Translation.tr("For the night owls"),
             icon: "bedtime",
             colors: nightOwlColors,
             tags: ["dark", "minimal"],
@@ -382,7 +388,7 @@ Singleton {
         {
             id: "cobalt2",
             name: "Cobalt2",
-            description: "Blue perfection",
+            description: Translation.tr("Blue perfection"),
             icon: "water_drop",
             colors: cobalt2Colors,
             tags: ["dark", "vibrant"],
@@ -394,7 +400,7 @@ Singleton {
         {
             id: "github-dark",
             name: "GitHub Dark",
-            description: "The developer standard",
+            description: Translation.tr("The developer standard"),
             icon: "code",
             colors: githubDarkColors,
             tags: ["dark", "minimal"],
@@ -406,7 +412,7 @@ Singleton {
         {
             id: "vercel",
             name: "Vercel",
-            description: "Minimalist and high contrast",
+            description: Translation.tr("Minimalist and high contrast"),
             icon: "change_history",
             colors: vercelColors,
             tags: ["dark", "minimal"],
@@ -418,7 +424,7 @@ Singleton {
         {
             id: "zenburn",
             name: "Zenburn",
-            description: "Low contrast earth tones",
+            description: Translation.tr("Low contrast earth tones"),
             icon: "contrast",
             colors: zenburnColors,
             tags: ["dark", "nature"]
@@ -426,7 +432,7 @@ Singleton {
         {
             id: "mercury",
             name: "Mercury",
-            description: "Cold and metallic",
+            description: Translation.tr("Cold and metallic"),
             icon: "science",
             colors: mercuryColors,
             tags: ["dark", "minimal"],
@@ -438,7 +444,7 @@ Singleton {
         {
             id: "flexoki",
             name: "Flexoki",
-            description: "Inky blacks and warm paper",
+            description: Translation.tr("Inky blacks and warm paper"),
             icon: "history_edu",
             colors: flexokiColors,
             tags: ["dark", "nature"],
@@ -450,7 +456,7 @@ Singleton {
         {
             id: "cursor",
             name: "Cursor",
-            description: "Modern IDE aesthetic",
+            description: Translation.tr("Modern IDE aesthetic"),
             icon: "smart_toy",
             colors: cursorColors,
             tags: ["dark", "minimal"],
@@ -462,7 +468,7 @@ Singleton {
         {
             id: "material-ocean",
             name: "Material Ocean",
-            description: "Deep oceanic blue",
+            description: Translation.tr("Deep oceanic blue"),
             icon: "sailing",
             colors: materialOceanColors,
             tags: ["dark", "vibrant"],
@@ -473,7 +479,7 @@ Singleton {
         {
             id: "palenight",
             name: "Palenight",
-            description: "Elegant and mild",
+            description: Translation.tr("Elegant and mild"),
             icon: "night_shelter",
             colors: palenightColors,
             tags: ["dark", "pastel"],
@@ -484,7 +490,7 @@ Singleton {
         {
             id: "osaka-jade",
             name: "Osaka Jade",
-            description: "Fresh jade green",
+            description: Translation.tr("Fresh jade green"),
             icon: "park",
             colors: osakaJadeColors,
             tags: ["dark", "nature"],
@@ -495,7 +501,7 @@ Singleton {
         {
             id: "monokai",
             name: "Monokai",
-            description: "The classic",
+            description: Translation.tr("The classic"),
             icon: "cookie",
             colors: monokaiColors,
             tags: ["dark", "vibrant", "retro"],
@@ -507,7 +513,7 @@ Singleton {
         {
             id: "vesper",
             name: "Vesper",
-            description: "Dark and sophisticated",
+            description: Translation.tr("Dark and sophisticated"),
             icon: "church",
             colors: vesperColors,
             tags: ["dark", "minimal"],
@@ -518,7 +524,7 @@ Singleton {
         {
             id: "orng",
             name: "Orng",
-            description: "Vibrant orange focus",
+            description: Translation.tr("Vibrant orange focus"),
             icon: "local_fire_department",
             colors: orngColors,
             tags: ["dark", "vibrant", "neon"],
@@ -529,7 +535,7 @@ Singleton {
         {
             id: "lucent-orng",
             name: "Lucent Orng",
-            description: "Transparent orange focus",
+            description: Translation.tr("Transparent orange focus"),
             icon: "blur_on",
             colors: lucentOrngColors,
             tags: ["dark", "vibrant", "neon"],
@@ -541,7 +547,7 @@ Singleton {
         {
             id: "fields-of-the-shire",
             name: "Fields of the Shire",
-            description: "Warm earthy tones of the pastoral countryside",
+            description: Translation.tr("Warm earthy tones of the pastoral countryside"),
             icon: "grass",
             colors: fieldsOfTheShireDarkColors,
             tags: ["dark", "nature"],
@@ -553,7 +559,7 @@ Singleton {
         {
             id: "fields-of-the-shire-light",
             name: "Fields of the Shire Light",
-            description: "Morning sun over parchment meadows",
+            description: Translation.tr("Morning sun over parchment meadows"),
             icon: "wb_sunny",
             colors: fieldsOfTheShireLightColors,
             tags: ["light", "nature"],
@@ -565,7 +571,7 @@ Singleton {
         {
             id: "vitesse-dark",
             name: "Vitesse Dark",
-            description: "Refined and minimal, by Anthony Fu",
+            description: Translation.tr("Refined and minimal, by Anthony Fu"),
             icon: "code",
             colors: vitesseDarkColors,
             tags: ["dark", "minimal"],
@@ -577,7 +583,7 @@ Singleton {
         {
             id: "vitesse-light",
             name: "Vitesse Light",
-            description: "Clean and warm, by Anthony Fu",
+            description: Translation.tr("Clean and warm, by Anthony Fu"),
             icon: "code",
             colors: vitesseLightColors,
             tags: ["light", "minimal"],
@@ -3452,15 +3458,728 @@ Singleton {
         return newColors;
     }
 
-    // Ryoku: a preset is worn through ThemeService, which applies the item's matching store preset
-    // (`ryoku-shell shells apply iris iris-<id>`) so Ryoku's theme daemon recolours the shell, terminals and apps
-    // together. Upstream wrote its own colour files, Appearance's colours and other apps' themes here; Appearance
-    // follows Ryoku's palette, and Ryoku alone writes other apps' colours, so none of that remains.
+    // A palette's ink as its author drew it, unless it cannot be read on its own ground: then the same hue moves just far
+    // enough (Latte's lilac words on a pale container stood at 2:1).
+    readonly property var inkGrounds: ({
+        m3onPrimary: "m3primary", m3onPrimaryContainer: "m3primaryContainer",
+        m3onSecondary: "m3secondary", m3onSecondaryContainer: "m3secondaryContainer",
+        m3onTertiary: "m3tertiary", m3onTertiaryContainer: "m3tertiaryContainer",
+        m3onSurfaceVariant: "m3surfaceContainer"
+    })
+    function readableInks(colorsObj) {
+        const next = Object.assign({}, colorsObj);
+        for (const ink in root.inkGrounds) {
+            const ground = next[root.inkGrounds[ink]];
+            if (next[ink] && ground && !ColorUtils.meetsWcagAA(next[ink], ground))
+                next[ink] = ColorUtils.ensureReadable(next[ink], ground).toString();
+        }
+        return next;
+    }
+
     function applyPreset(id, applyExternal = true, skipColorsJson = false) {
+        _log("[ThemePresets] Applying preset:", id);
         const preset = getPreset(id);
-        if (!preset.colors)
+        if (!preset.colors) {
+            _log("[ThemePresets] Preset has no colors (auto theme)");
             return false;
-        ThemeService.setTheme(id, applyExternal);
+        }
+        _log("[ThemePresets] Applying colors to Appearance.m3colors");
+        
+        var cSource = preset.colors === "custom" ? (Config.options?.appearance?.customTheme ?? {}) : preset.colors;
+        
+        // Soften colors for built-in presets (not custom) if enabled in config
+        var shouldSoften = (Config.options?.appearance?.softenColors ?? true) && (id !== "custom");
+        var c = readableInks(shouldSoften ? softenColors(cSource) : cSource);
+
+        const m3 = Appearance.m3colors;
+        // The shell's copy, with the accent and the third colour traded when asked; colors.json keeps the preset.
+        const s = MaterialThemeLoader.swapAccents ? MaterialThemeLoader.swappedAccents(c) : c;
+        
+        Recolour.turn("material", () => {
+            m3.darkmode = s.darkmode;
+            m3.transparent = s.transparent ?? false;
+            m3.m3background = s.m3background;
+            m3.m3onBackground = s.m3onBackground;
+            m3.m3surface = s.m3surface;
+            m3.m3surfaceDim = s.m3surfaceDim;
+            m3.m3surfaceBright = s.m3surfaceBright;
+            m3.m3surfaceContainerLowest = s.m3surfaceContainerLowest;
+            m3.m3surfaceContainerLow = s.m3surfaceContainerLow;
+            m3.m3surfaceContainer = s.m3surfaceContainer;
+            m3.m3surfaceContainerHigh = s.m3surfaceContainerHigh;
+            m3.m3surfaceContainerHighest = s.m3surfaceContainerHighest;
+            m3.m3onSurface = s.m3onSurface;
+            m3.m3surfaceVariant = s.m3surfaceVariant;
+            m3.m3onSurfaceVariant = s.m3onSurfaceVariant;
+            m3.m3inverseSurface = s.m3inverseSurface;
+            m3.m3inverseOnSurface = s.m3inverseOnSurface;
+            m3.m3outline = s.m3outline;
+            m3.m3outlineVariant = s.m3outlineVariant;
+            m3.m3shadow = s.m3shadow;
+            m3.m3scrim = s.m3scrim;
+            m3.m3surfaceTint = s.m3surfaceTint;
+            m3.m3primary = s.m3primary;
+            m3.m3onPrimary = s.m3onPrimary;
+            m3.m3primaryContainer = s.m3primaryContainer;
+            m3.m3onPrimaryContainer = s.m3onPrimaryContainer;
+            m3.m3inversePrimary = s.m3inversePrimary;
+            m3.m3secondary = s.m3secondary;
+            m3.m3onSecondary = s.m3onSecondary;
+            m3.m3secondaryContainer = s.m3secondaryContainer;
+            m3.m3onSecondaryContainer = s.m3onSecondaryContainer;
+            m3.m3tertiary = s.m3tertiary;
+            m3.m3onTertiary = s.m3onTertiary;
+            m3.m3tertiaryContainer = s.m3tertiaryContainer;
+            m3.m3onTertiaryContainer = s.m3onTertiaryContainer;
+            m3.m3error = s.m3error;
+            m3.m3onError = s.m3onError;
+            m3.m3errorContainer = s.m3errorContainer;
+            m3.m3onErrorContainer = s.m3onErrorContainer;
+            m3.m3primaryFixed = s.m3primaryFixed;
+            m3.m3primaryFixedDim = s.m3primaryFixedDim;
+            m3.m3onPrimaryFixed = s.m3onPrimaryFixed;
+            m3.m3onPrimaryFixedVariant = s.m3onPrimaryFixedVariant;
+            m3.m3secondaryFixed = s.m3secondaryFixed;
+            m3.m3secondaryFixedDim = s.m3secondaryFixedDim;
+            m3.m3onSecondaryFixed = s.m3onSecondaryFixed;
+            m3.m3onSecondaryFixedVariant = s.m3onSecondaryFixedVariant;
+            m3.m3tertiaryFixed = s.m3tertiaryFixed;
+            m3.m3tertiaryFixedDim = s.m3tertiaryFixedDim;
+            m3.m3onTertiaryFixed = s.m3onTertiaryFixed;
+            m3.m3onTertiaryFixedVariant = s.m3onTertiaryFixedVariant;
+            m3.m3success = s.m3success;
+            m3.m3onSuccess = s.m3onSuccess;
+            m3.m3successContainer = s.m3successContainer;
+            m3.m3onSuccessContainer = s.m3onSuccessContainer;
+        });
+
+        if (!skipColorsJson) {
+            generateColorsJson(c, id, applyExternal);
+        } else if (applyExternal) {
+            applyExternalThemes(c);
+        }
+        
         return true;
+    }
+    
+    function applyExternalThemes(c) {
+        const enableAppsAndShell = Config.options?.appearance?.wallpaperTheming?.enableAppsAndShell ?? true;
+        const enableTerminal = Config.options?.appearance?.wallpaperTheming?.enableTerminal ?? true;
+        
+        if (enableAppsAndShell || enableTerminal)
+            MaterialThemeLoader.requestExternalApply();
+    }
+    
+    function generateScssFromColors(c) {
+        // Generate SCSS format matching inir-accel material-colors output
+        let scss = `$darkmode: ${c.darkmode};\n`;
+        scss += `$transparent: ${c.transparent ?? false};\n`;
+        
+        // Map m3* properties to scss variables
+        const colorMap = {
+            "background": c.m3background,
+            "onBackground": c.m3onBackground,
+            "surface": c.m3surface,
+            "surfaceDim": c.m3surfaceDim,
+            "surfaceBright": c.m3surfaceBright,
+            "surfaceContainerLowest": c.m3surfaceContainerLowest,
+            "surfaceContainerLow": c.m3surfaceContainerLow,
+            "surfaceContainer": c.m3surfaceContainer,
+            "surfaceContainerHigh": c.m3surfaceContainerHigh,
+            "surfaceContainerHighest": c.m3surfaceContainerHighest,
+            "onSurface": c.m3onSurface,
+            "surfaceVariant": c.m3surfaceVariant,
+            "onSurfaceVariant": c.m3onSurfaceVariant,
+            "inverseSurface": c.m3inverseSurface,
+            "inverseOnSurface": c.m3inverseOnSurface,
+            "outline": c.m3outline,
+            "outlineVariant": c.m3outlineVariant,
+            "shadow": c.m3shadow,
+            "scrim": c.m3scrim,
+            "surfaceTint": c.m3surfaceTint,
+            "primary": c.m3primary,
+            "onPrimary": c.m3onPrimary,
+            "primaryContainer": c.m3primaryContainer,
+            "onPrimaryContainer": c.m3onPrimaryContainer,
+            "primaryFixed": c.m3primaryFixed,
+            "primaryFixedDim": c.m3primaryFixedDim,
+            "onPrimaryFixed": c.m3onPrimaryFixed,
+            "onPrimaryFixedVariant": c.m3onPrimaryFixedVariant,
+            "inversePrimary": c.m3inversePrimary,
+            "secondary": c.m3secondary,
+            "onSecondary": c.m3onSecondary,
+            "secondaryContainer": c.m3secondaryContainer,
+            "onSecondaryContainer": c.m3onSecondaryContainer,
+            "secondaryFixed": c.m3secondaryFixed,
+            "secondaryFixedDim": c.m3secondaryFixedDim,
+            "onSecondaryFixed": c.m3onSecondaryFixed,
+            "onSecondaryFixedVariant": c.m3onSecondaryFixedVariant,
+            "tertiary": c.m3tertiary,
+            "onTertiary": c.m3onTertiary,
+            "tertiaryContainer": c.m3tertiaryContainer,
+            "onTertiaryContainer": c.m3onTertiaryContainer,
+            "tertiaryFixed": c.m3tertiaryFixed,
+            "tertiaryFixedDim": c.m3tertiaryFixedDim,
+            "onTertiaryFixed": c.m3onTertiaryFixed,
+            "onTertiaryFixedVariant": c.m3onTertiaryFixedVariant,
+            "error": c.m3error,
+            "onError": c.m3onError,
+            "errorContainer": c.m3errorContainer,
+            "onErrorContainer": c.m3onErrorContainer,
+            "success": c.m3success,
+            "onSuccess": c.m3onSuccess,
+            "successContainer": c.m3successContainer,
+            "onSuccessContainer": c.m3onSuccessContainer,
+        };
+        
+        for (const [key, value] of Object.entries(colorMap)) {
+            if (value) scss += `$${key}: ${value};\n`;
+        }
+        
+        // Generate terminal colors
+        // If the color object provides explicit terminal colors (term1-term14),
+        // use them directly — this allows preset themes to ship their exact
+        // terminal palette instead of relying on harmonized generation.
+        const hasExplicitTermColors = c.term1 !== undefined;
+        const isDark = c.darkmode;
+
+        // Helper to convert Qt color to hex
+        function colorToHex(col) {
+            const r = Math.round(col.r * 255);
+            const g = Math.round(col.g * 255);
+            const b = Math.round(col.b * 255);
+            return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+        }
+
+        // Background colors - directly from theme (use surfaceContainerLow for slightly lighter bg)
+        const bgColor = Qt.color(c.m3surfaceContainerLow ?? c.m3background);
+        const term0 = c.term0 ?? colorToHex(bgColor);
+        
+        // Foreground colors - from theme
+        const fgColor = Qt.color(c.m3onBackground);
+        const term15 = c.term15 ?? colorToHex(fgColor);
+        
+        // Gray tones - from theme's surface variant and outline
+        const term7 = c.term7 ?? colorToHex(Qt.color(c.m3onSurfaceVariant));
+        const term8 = c.term8 ?? colorToHex(Qt.color(c.m3outline));
+
+        let term1, term2, term3, term4, term5, term6;
+        let term9, term10, term11, term12, term13, term14;
+
+        if (hasExplicitTermColors) {
+            // Preset provides exact terminal colors — use as-is
+            term1 = c.term1;   term9  = c.term9;
+            term2 = c.term2;   term10 = c.term10;
+            term3 = c.term3;   term11 = c.term11;
+            term4 = c.term4;   term12 = c.term12;
+            term5 = c.term5;   term13 = c.term13;
+            term6 = c.term6;   term14 = c.term14;
+        } else {
+            // Harmonized generation from fixed semantic hues + theme primary
+            const termAdj = Config.options?.appearance?.wallpaperTheming?.terminalColorAdjustments ?? {};
+            const userSaturation = termAdj.saturation ?? 0.65;
+            const userBrightness = termAdj.brightness ?? 0.60;
+            const userHarmony = termAdj.harmony ?? 0.40;
+
+            const primaryColor = Qt.color(c.m3primary);
+            const primaryHue = primaryColor.hslHue;
+            const primarySat = primaryColor.hslSaturation;
+
+            // Helper to create harmonized color with fixed semantic hue
+            // Harmony is intentionally gentle (~12° max shift) to preserve
+            // semantic color identity while adding subtle theme warmth.
+            function harmonizedColor(targetHue, saturation, lightness, harmony) {
+                let finalHue = targetHue;
+                if (primarySat > 0.08 && harmony > 0) {
+                    let hueDiff = primaryHue - targetHue;
+                    if (hueDiff > 0.5) hueDiff -= 1;
+                    if (hueDiff < -0.5) hueDiff += 1;
+                    const maxShift = 0.033;
+                    const rawShift = hueDiff * harmony * 0.3;
+                    const clampedShift = Math.max(-maxShift, Math.min(maxShift, rawShift));
+                    finalHue = (targetHue + clampedShift + 1) % 1;
+                }
+                const clampedSat = Math.max(0.25, Math.min(0.85, saturation));
+                const clampedLight = Math.max(0.25, Math.min(0.75, lightness));
+                const col = Qt.hsla(finalHue, clampedSat, clampedLight, 1.0);
+                return colorToHex(col);
+            }
+
+            // Calculate lightness values based on user brightness setting
+            const normalLight = isDark ? (0.42 + userBrightness * 0.35) : (0.58 - userBrightness * 0.30);
+            const brightLight = isDark ? (0.55 + userBrightness * 0.30) : (0.48 - userBrightness * 0.30);
+
+            // Saturation values - boost for vivid terminal colors
+            const normalSat = Math.min(0.85, userSaturation * 1.3);
+            const brightSat = Math.min(0.90, userSaturation * 1.3 + 0.05);
+
+            // Red
+            term1 = harmonizedColor(0.98, normalSat, normalLight, userHarmony);
+            term9 = harmonizedColor(0.98, brightSat, brightLight, userHarmony);
+            // Green
+            term2 = harmonizedColor(0.36, normalSat, normalLight, userHarmony);
+            term10 = harmonizedColor(0.36, brightSat, brightLight, userHarmony);
+            // Yellow
+            term3 = harmonizedColor(0.12, normalSat + 0.10, normalLight, userHarmony);
+            term11 = harmonizedColor(0.12, brightSat + 0.10, brightLight, userHarmony);
+            // Blue
+            term4 = harmonizedColor(0.58, normalSat, normalLight, userHarmony);
+            term12 = harmonizedColor(0.58, brightSat, brightLight, userHarmony);
+            // Magenta
+            term5 = harmonizedColor(0.85, normalSat, normalLight, userHarmony);
+            term13 = harmonizedColor(0.85, brightSat, brightLight, userHarmony);
+            // Cyan
+            term6 = harmonizedColor(0.48, normalSat, normalLight, userHarmony);
+            term14 = harmonizedColor(0.48, brightSat, brightLight, userHarmony);
+        }
+        
+        scss += `$term0: ${term0};\n`;
+        scss += `$term1: ${term1};\n`;
+        scss += `$term2: ${term2};\n`;
+        scss += `$term3: ${term3};\n`;
+        scss += `$term4: ${term4};\n`;
+        scss += `$term5: ${term5};\n`;
+        scss += `$term6: ${term6};\n`;
+        scss += `$term7: ${term7};\n`;
+        scss += `$term8: ${term8};\n`;
+        scss += `$term9: ${term9};\n`;
+        scss += `$term10: ${term10};\n`;
+        scss += `$term11: ${term11};\n`;
+        scss += `$term12: ${term12};\n`;
+        scss += `$term13: ${term13};\n`;
+        scss += `$term14: ${term14};\n`;
+        scss += `$term15: ${term15};\n`;
+        
+        return scss;
+    }
+    
+    function applyGtkTheme(c) {
+        // DEPRECATED: Use applyExternalThemes instead
+        applyExternalThemes(c);
+    }
+
+    function generateColorsJsonObject(c) {
+        return {
+            primary: c.m3primary,
+            on_primary: c.m3onPrimary,
+            primary_container: c.m3primaryContainer,
+            on_primary_container: c.m3onPrimaryContainer,
+            primary_fixed: c.m3primaryFixed,
+            primary_fixed_dim: c.m3primaryFixedDim,
+            on_primary_fixed: c.m3onPrimaryFixed,
+            on_primary_fixed_variant: c.m3onPrimaryFixedVariant,
+            secondary: c.m3secondary,
+            on_secondary: c.m3onSecondary,
+            secondary_container: c.m3secondaryContainer,
+            on_secondary_container: c.m3onSecondaryContainer,
+            secondary_fixed: c.m3secondaryFixed,
+            secondary_fixed_dim: c.m3secondaryFixedDim,
+            on_secondary_fixed: c.m3onSecondaryFixed,
+            on_secondary_fixed_variant: c.m3onSecondaryFixedVariant,
+            tertiary: c.m3tertiary,
+            on_tertiary: c.m3onTertiary,
+            tertiary_container: c.m3tertiaryContainer,
+            on_tertiary_container: c.m3onTertiaryContainer,
+            tertiary_fixed: c.m3tertiaryFixed,
+            tertiary_fixed_dim: c.m3tertiaryFixedDim,
+            on_tertiary_fixed: c.m3onTertiaryFixed,
+            on_tertiary_fixed_variant: c.m3onTertiaryFixedVariant,
+            error: c.m3error,
+            on_error: c.m3onError,
+            error_container: c.m3errorContainer,
+            on_error_container: c.m3onErrorContainer,
+            background: c.m3background,
+            on_background: c.m3onBackground,
+            surface: c.m3surface,
+            on_surface: c.m3onSurface,
+            surface_dim: c.m3surfaceDim,
+            surface_bright: c.m3surfaceBright,
+            surface_variant: c.m3surfaceVariant,
+            on_surface_variant: c.m3onSurfaceVariant,
+            surface_container_lowest: c.m3surfaceContainerLowest,
+            surface_container_low: c.m3surfaceContainerLow,
+            surface_container: c.m3surfaceContainer,
+            surface_container_high: c.m3surfaceContainerHigh,
+            surface_container_highest: c.m3surfaceContainerHighest,
+            outline: c.m3outline,
+            outline_variant: c.m3outlineVariant,
+            inverse_surface: c.m3inverseSurface,
+            inverse_on_surface: c.m3inverseOnSurface,
+            inverse_primary: c.m3inversePrimary,
+            shadow: c.m3shadow,
+            scrim: c.m3scrim,
+            surface_tint: c.m3surfaceTint,
+            success: c.m3success,
+            on_success: c.m3onSuccess,
+            success_container: c.m3successContainer,
+            on_success_container: c.m3onSuccessContainer
+        };
+    }
+
+    function colorHex(col, fallback = "#000000") {
+        const qcol = Qt.color(col ?? fallback);
+        if (!qcol || qcol.valid === false)
+            return fallback;
+        const r = Math.round(qcol.r * 255);
+        const g = Math.round(qcol.g * 255);
+        const b = Math.round(qcol.b * 255);
+        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1).toUpperCase();
+    }
+
+    function mixHex(a, b, keepA = 0.5) {
+        return colorHex(ColorUtils.mix(Qt.color(a), Qt.color(b), keepA));
+    }
+
+    function readableHex(fg, bg, minRatio = 4.5) {
+        return colorHex(ColorUtils.ensureReadable(Qt.color(fg), Qt.color(bg), minRatio));
+    }
+
+    function generateAppPaletteJsonObject(c) {
+        const base = generateColorsJsonObject(c);
+        const layer0 = base.background || base.surface || "#000000";
+        const layer1 = base.surface_container_low || base.surface || layer0;
+        const layer2 = base.surface_container || layer1;
+        const layer3 = base.surface_container_high || layer2;
+        const layer4 = base.surface_container_highest || layer3;
+        const onSurface = base.on_surface || base.on_background || "#FFFFFF";
+        const onSurfaceVariant = base.on_surface_variant || onSurface;
+        const primary = base.primary || "#6750A4";
+        const primaryContainer = base.primary_container || primary;
+        const onPrimary = base.on_primary || readableHex(onSurface, primary, 4.5);
+        const outline = base.outline || onSurfaceVariant;
+        const outlineVariant = base.outline_variant || mixHex(layer1, outline, 0.72);
+        const onLayer0 = readableHex(onSurface, layer0, 4.5);
+        const onLayer1 = readableHex(onSurfaceVariant, layer1, 4.5);
+        const onLayer2 = readableHex(onSurface, layer2, 4.5);
+        const onLayer3 = readableHex(onSurface, layer3, 4.5);
+        const onLayer4 = readableHex(onSurface, layer4, 4.5);
+        const subtext = readableHex(mixHex(onLayer1, layer1, 0.75), layer1, 3.0);
+        const layer1Hover = mixHex(layer1, onLayer1, 0.92);
+        const layer1Active = mixHex(layer1, onLayer1, 0.85);
+        const layer2Hover = mixHex(layer2, onLayer2, 0.90);
+        const layer2Active = mixHex(layer2, onLayer2, 0.80);
+        const layer3Hover = mixHex(layer3, onLayer3, 0.90);
+        const layer3Active = mixHex(layer3, onLayer3, 0.80);
+        const selection = mixHex(layer3, primary, 0.82);
+        const selectionHover = mixHex(layer3, primary, 0.74);
+        const onSelection = readableHex(onLayer3, selection, 4.5);
+
+        return Object.assign({}, base, {
+            background: layer0,
+            on_background: onLayer0,
+            surface: layer0,
+            on_surface: onLayer1,
+            surface_dim: layer0,
+            surface_bright: layer3,
+            surface_container_lowest: layer0,
+            surface_container_low: layer1,
+            surface_container: layer2,
+            surface_container_high: layer3,
+            surface_container_highest: layer4,
+            outline: outline,
+            outline_variant: outlineVariant,
+            app_background: layer0,
+            app_foreground: onLayer0,
+            app_subtext: subtext,
+            app_surface: layer1,
+            app_surface_hover: layer1Hover,
+            app_surface_active: layer1Active,
+            app_surface_elevated: layer2,
+            app_surface_elevated_hover: layer2Hover,
+            app_surface_elevated_active: layer2Active,
+            app_surface_popup: layer3,
+            app_surface_popup_hover: layer3Hover,
+            app_surface_popup_active: layer3Active,
+            app_on_surface: onLayer1,
+            app_on_surface_elevated: onLayer2,
+            app_on_surface_popup: onLayer3,
+            app_on_surface_highest: onLayer4,
+            app_border: outline,
+            app_border_subtle: outlineVariant,
+            app_accent: primary,
+            app_on_accent: onPrimary,
+            app_accent_container: primaryContainer,
+            app_selection: selection,
+            app_selection_hover: selectionHover,
+            app_on_selection: onSelection,
+            app_window_bg: layer0,
+            app_view_bg: layer0,
+            app_headerbar_bg: layer0,
+            app_sidebar_bg: layer0,
+            app_card_bg: layer1,
+            app_popover_bg: layer2,
+            app_dialog_bg: layer3,
+            app_thumbnail_bg: layer4
+        });
+    }
+    
+    function generateColorsJson(c, id, applyExternal) {
+        _log("[ThemePresets] Generating colors.json for preset theme");
+        const colorsJson = generateColorsJsonObject(c);
+        const appPaletteJson = generateAppPaletteJsonObject(c);
+        const terminalJson = buildTerminalJson(c);
+        Object.assign(colorsJson, terminalJson)
+
+        const colorsJsonStr = JSON.stringify(colorsJson, null, 2);
+        const paletteJsonStr = JSON.stringify(generateColorsJsonObject(c), null, 2);
+        const appPaletteJsonStr = JSON.stringify(appPaletteJson, null, 2);
+        const terminalJsonStr = JSON.stringify(terminalJson, null, 2);
+        const themeMetaStr = JSON.stringify(buildThemeMeta(c, id), null, 2);
+        const scssStr = generateScssFromColors(c);
+        const chromiumRgb = hexToRgbTriplet(appPaletteJson.app_headerbar_bg || appPaletteJson.app_surface || c.m3surfaceContainerLow || c.m3surface || c.m3background || "");
+
+        root._pendingPreset = {
+            id: id,
+            external: applyExternal || (root._pendingPreset?.external ?? false),
+            payload: JSON.stringify({
+                colors: colorsJsonStr, palette: paletteJsonStr, apps: appPaletteJsonStr,
+                terminal: terminalJsonStr, scss: scssStr, meta: themeMetaStr,
+                chromium: chromiumRgb.length > 0 ? chromiumRgb + "\n" : ""
+            })
+        };
+        _writeDebounce.restart();
+    }
+
+    // Debounce rapid calls: applyPreset fires 2-3x on startup from
+    // onCurrentThemeChanged + shell.qml onReadyChanged + live-regen.
+    // Only the last invocation within 60ms actually writes.
+    property var _pendingPreset: null
+    property var _publishingPreset: null
+    readonly property bool publicationPending: _pendingPreset !== null || _publishingPreset !== null
+    Timer {
+        id: _writeDebounce
+        interval: 60
+        repeat: false
+        onTriggered: root._publishPreset()
+    }
+    Connections {
+        target: Config
+        function onPersistencePendingChanged() {
+            if (!Config.persistencePending && root._pendingPreset !== null)
+                _writeDebounce.restart()
+        }
+    }
+    function _publishPreset(): void {
+        if (root._pendingPreset === null || root._publishingPreset !== null || Config.persistencePending)
+            return;
+        const request = root._pendingPreset;
+        root._pendingPreset = null;
+        if (request.id !== (Config.options?.appearance?.theme ?? "auto")
+            || (Config.options?.appearance?.palette?.type ?? "auto") !== "auto")
+            return;
+        root._publishingPreset = request;
+        presetPublisher.exec([Directories.accelPath, "preset-publish",
+            Config.choicePath, Directories.stateUserPath + "/generated", request.payload]);
+    }
+    Process {
+        id: presetPublisher
+        stdout: StdioCollector { id: presetReceipt }
+        onExited: (code, status) => {
+            const request = root._publishingPreset;
+            root._publishingPreset = null;
+            const receipt = presetReceipt.text.trim();
+            if (code !== 0 || (receipt !== "published" && receipt !== "superseded"))
+                console.warn("[ThemePresets] Preset publication failed:", code, receipt);
+            if (root._pendingPreset !== null) {
+                _writeDebounce.restart();
+            } else if (receipt === "published" && code === 0 && request
+                && request.id === (Config.options?.appearance?.theme ?? "auto")
+                && !Config.persistencePending) {
+                if (request.external) {
+                    root.applyExternalThemes(null);
+                    if ((Config.options?.appearance?.wallpaperTheming?.enableAppsAndShell ?? true)
+                        && (Config.options?.appearance?.wallpaperTheming?.enableVesktop ?? true))
+                        Quickshell.execDetached([Directories.accelPath, "system24-themegen"]);
+                }
+            }
+        }
+    }
+
+    function buildTerminalJson(c) {
+        const scss = generateScssFromColors(c);
+        const terminalJson = {};
+        const regex = /^\$(term\d+):\s*(#[0-9A-Fa-f]{6});$/gm;
+        let match;
+        while ((match = regex.exec(scss)) !== null) {
+            terminalJson[match[1]] = match[2];
+        }
+        return terminalJson;
+    }
+
+    function buildThemeMeta(c, id) {
+        return {
+            source: "preset",
+            preset: id,
+            mode: c.darkmode ? "dark" : "light",
+            scheme: "preset",
+            transparent: c.transparent ?? false,
+            term_source: c.term1 !== undefined ? "preset-explicit" : "harmonized",
+            generated_by: "ThemePresets.qml"
+        };
+    }
+
+    function hexToRgbTriplet(hex) {
+        const normalized = String(hex ?? "").trim();
+        const match = normalized.match(/^#?([0-9A-Fa-f]{6})$/);
+        if (!match)
+            return "";
+
+        const value = match[1];
+        const r = parseInt(value.slice(0, 2), 16);
+        const g = parseInt(value.slice(2, 4), 16);
+        const b = parseInt(value.slice(4, 6), 16);
+        return `${r},${g},${b}`;
+    }
+
+    // ========== Hover Preview System ==========
+    property var _previewBackup: null
+    property bool _isPreviewing: false
+
+    function captureCurrentColors() {
+        const m3 = Appearance.m3colors;
+        return {
+            darkmode: m3.darkmode,
+            transparent: m3.transparent,
+            m3background: m3.m3background,
+            m3onBackground: m3.m3onBackground,
+            m3surface: m3.m3surface,
+            m3surfaceDim: m3.m3surfaceDim,
+            m3surfaceBright: m3.m3surfaceBright,
+            m3surfaceContainerLowest: m3.m3surfaceContainerLowest,
+            m3surfaceContainerLow: m3.m3surfaceContainerLow,
+            m3surfaceContainer: m3.m3surfaceContainer,
+            m3surfaceContainerHigh: m3.m3surfaceContainerHigh,
+            m3surfaceContainerHighest: m3.m3surfaceContainerHighest,
+            m3onSurface: m3.m3onSurface,
+            m3surfaceVariant: m3.m3surfaceVariant,
+            m3onSurfaceVariant: m3.m3onSurfaceVariant,
+            m3inverseSurface: m3.m3inverseSurface,
+            m3inverseOnSurface: m3.m3inverseOnSurface,
+            m3outline: m3.m3outline,
+            m3outlineVariant: m3.m3outlineVariant,
+            m3shadow: m3.m3shadow,
+            m3scrim: m3.m3scrim,
+            m3surfaceTint: m3.m3surfaceTint,
+            m3primary: m3.m3primary,
+            m3onPrimary: m3.m3onPrimary,
+            m3primaryContainer: m3.m3primaryContainer,
+            m3onPrimaryContainer: m3.m3onPrimaryContainer,
+            m3inversePrimary: m3.m3inversePrimary,
+            m3secondary: m3.m3secondary,
+            m3onSecondary: m3.m3onSecondary,
+            m3secondaryContainer: m3.m3secondaryContainer,
+            m3onSecondaryContainer: m3.m3onSecondaryContainer,
+            m3tertiary: m3.m3tertiary,
+            m3onTertiary: m3.m3onTertiary,
+            m3tertiaryContainer: m3.m3tertiaryContainer,
+            m3onTertiaryContainer: m3.m3onTertiaryContainer,
+            m3error: m3.m3error,
+            m3onError: m3.m3onError,
+            m3errorContainer: m3.m3errorContainer,
+            m3onErrorContainer: m3.m3onErrorContainer,
+            m3primaryFixed: m3.m3primaryFixed,
+            m3primaryFixedDim: m3.m3primaryFixedDim,
+            m3onPrimaryFixed: m3.m3onPrimaryFixed,
+            m3onPrimaryFixedVariant: m3.m3onPrimaryFixedVariant,
+            m3secondaryFixed: m3.m3secondaryFixed,
+            m3secondaryFixedDim: m3.m3secondaryFixedDim,
+            m3onSecondaryFixed: m3.m3onSecondaryFixed,
+            m3onSecondaryFixedVariant: m3.m3onSecondaryFixedVariant,
+            m3tertiaryFixed: m3.m3tertiaryFixed,
+            m3tertiaryFixedDim: m3.m3tertiaryFixedDim,
+            m3onTertiaryFixed: m3.m3onTertiaryFixed,
+            m3onTertiaryFixedVariant: m3.m3onTertiaryFixedVariant,
+            m3success: m3.m3success,
+            m3onSuccess: m3.m3onSuccess,
+            m3successContainer: m3.m3successContainer,
+            m3onSuccessContainer: m3.m3onSuccessContainer
+        };
+    }
+
+    function previewPreset(id) {
+        if (!id || id === "auto") return;
+        
+        const preset = getPreset(id);
+        if (!preset?.colors) return;
+        
+        // Capture current colors if not already previewing
+        if (!_isPreviewing) {
+            _previewBackup = captureCurrentColors();
+            _isPreviewing = true;
+        }
+        
+        // Apply preview (no external apps)
+        var cSource = preset.colors === "custom" ? Config.options?.appearance?.customTheme : preset.colors;
+        var shouldSoften = (Config.options?.appearance?.softenColors ?? true) && (id !== "custom");
+        var c = readableInks(shouldSoften ? softenColors(cSource) : cSource);
+        
+        applyColorsToAppearance(c);
+    }
+
+    function restoreFromPreview() {
+        if (!_isPreviewing || !_previewBackup) return;
+        
+        applyColorsToAppearance(_previewBackup);
+        _previewBackup = null;
+        _isPreviewing = false;
+    }
+
+    function applyColorsToAppearance(c) {
+        const m3 = Appearance.m3colors;
+        m3.darkmode = c.darkmode;
+        m3.transparent = c.transparent ?? false;
+        m3.m3background = c.m3background;
+        m3.m3onBackground = c.m3onBackground;
+        m3.m3surface = c.m3surface;
+        m3.m3surfaceDim = c.m3surfaceDim;
+        m3.m3surfaceBright = c.m3surfaceBright;
+        m3.m3surfaceContainerLowest = c.m3surfaceContainerLowest;
+        m3.m3surfaceContainerLow = c.m3surfaceContainerLow;
+        m3.m3surfaceContainer = c.m3surfaceContainer;
+        m3.m3surfaceContainerHigh = c.m3surfaceContainerHigh;
+        m3.m3surfaceContainerHighest = c.m3surfaceContainerHighest;
+        m3.m3onSurface = c.m3onSurface;
+        m3.m3surfaceVariant = c.m3surfaceVariant;
+        m3.m3onSurfaceVariant = c.m3onSurfaceVariant;
+        m3.m3inverseSurface = c.m3inverseSurface;
+        m3.m3inverseOnSurface = c.m3inverseOnSurface;
+        m3.m3outline = c.m3outline;
+        m3.m3outlineVariant = c.m3outlineVariant;
+        m3.m3shadow = c.m3shadow;
+        m3.m3scrim = c.m3scrim;
+        m3.m3surfaceTint = c.m3surfaceTint;
+        m3.m3primary = c.m3primary;
+        m3.m3onPrimary = c.m3onPrimary;
+        m3.m3primaryContainer = c.m3primaryContainer;
+        m3.m3onPrimaryContainer = c.m3onPrimaryContainer;
+        m3.m3inversePrimary = c.m3inversePrimary;
+        m3.m3secondary = c.m3secondary;
+        m3.m3onSecondary = c.m3onSecondary;
+        m3.m3secondaryContainer = c.m3secondaryContainer;
+        m3.m3onSecondaryContainer = c.m3onSecondaryContainer;
+        m3.m3tertiary = c.m3tertiary;
+        m3.m3onTertiary = c.m3onTertiary;
+        m3.m3tertiaryContainer = c.m3tertiaryContainer;
+        m3.m3onTertiaryContainer = c.m3onTertiaryContainer;
+        m3.m3error = c.m3error;
+        m3.m3onError = c.m3onError;
+        m3.m3errorContainer = c.m3errorContainer;
+        m3.m3onErrorContainer = c.m3onErrorContainer;
+        m3.m3primaryFixed = c.m3primaryFixed;
+        m3.m3primaryFixedDim = c.m3primaryFixedDim;
+        m3.m3onPrimaryFixed = c.m3onPrimaryFixed;
+        m3.m3onPrimaryFixedVariant = c.m3onPrimaryFixedVariant;
+        m3.m3secondaryFixed = c.m3secondaryFixed;
+        m3.m3secondaryFixedDim = c.m3secondaryFixedDim;
+        m3.m3onSecondaryFixed = c.m3onSecondaryFixed;
+        m3.m3onSecondaryFixedVariant = c.m3onSecondaryFixedVariant;
+        m3.m3tertiaryFixed = c.m3tertiaryFixed;
+        m3.m3tertiaryFixedDim = c.m3tertiaryFixedDim;
+        m3.m3onTertiaryFixed = c.m3onTertiaryFixed;
+        m3.m3onTertiaryFixedVariant = c.m3onTertiaryFixedVariant;
+        m3.m3success = c.m3success;
+        m3.m3onSuccess = c.m3onSuccess;
+        m3.m3successContainer = c.m3successContainer;
+        m3.m3onSuccessContainer = c.m3onSuccessContainer;
     }
 }

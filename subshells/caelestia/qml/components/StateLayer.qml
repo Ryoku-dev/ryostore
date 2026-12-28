@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 import "../port/core"
 import "../config"
-import "../port/core/Scheme"
+import "../services"
 
 MouseArea {
     id: root
@@ -101,7 +101,7 @@ MouseArea {
 
         anchors.fill: parent
         opacity: root.stateOpacity
-        color: Colours.palette.onSurface
+        color: Colours.palette.m3onSurface
         // Pick up radius from parent if it has one (parent can be anything with radius props)
         // qmllint disable missing-property
         radius: root.parent?.radius ?? 0

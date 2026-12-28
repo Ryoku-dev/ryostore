@@ -1,0 +1,10 @@
+module inir.modules.ansi.bar
+AnsiBar 1.0 AnsiBar.qml
+singleton AnsiBars 1.0 AnsiBars.qml
+BarLine 1.0 BarLine.qml
+BarPart 1.0 BarPart.qml
+BarPiece 1.0 BarPiece.qml
+BarSheet 1.0 BarSheet.qml
+MediaPart 1.0 MediaPart.qml
+PartLoader 1.0 PartLoader.qml
+TrayMenu 1.0 TrayMenu.qml

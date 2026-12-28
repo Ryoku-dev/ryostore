@@ -1,4 +1,5 @@
 import QtQuick
+import inir.modules.common.widgets
 import inir.modules.iris.widgets
 
 // One event on a Prism folder: its calendar's colour as a bar, the title, and when under it (or at its right).
@@ -24,6 +25,7 @@ Item {
         x: line.gap
         width: line.width - x - (line.beside ? whenText.width + line.gap : 0)
         text: IrisFaceData.eventTitle(line.event)
+        CalendarEventTip { entry: line.event ?? null }
         size: line.face.type(13, 14, 16)
         weight: Font.DemiBold
         elide: Text.ElideRight

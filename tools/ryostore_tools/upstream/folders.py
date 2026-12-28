@@ -30,6 +30,40 @@ def _entry(line: str, folder: str) -> str | None:
     return posixpath.normpath(posixpath.join(folder, words[-1])) if len(words) > 1 and words[-1].endswith((".qml", ".js", ".mjs")) else None
 
 
+def _present(item: Path, folder: str, writes: dict[str, bytes | None], skip: str) -> set[str]:
+    """The source file names in `folder` after the update: what is on disk, plus writes added and minus those removed."""
+    here = item / folder
+    names = {p.name for p in here.glob("*") if p.is_file() and p.suffix in (".qml", ".js", ".mjs")} if here.is_dir() else set()
+    for path, data in writes.items():
+        if path == skip or posixpath.dirname(path) != folder or not path.endswith((".qml", ".js", ".mjs")):
+            continue
+        (names.add if data is not None else names.discard)(posixpath.basename(path))
+    return names
+
+
+def _reconcile(item: Path, folder: str, merged: str, writes: dict[str, bytes | None]) -> str:
+    """A carried `qmldir`: keep upstream's module and type lines, drop types the item leaves out, add Ryoku's own
+    types that have no line yet. Structural lines (module, import, depends) come from the merge untouched."""
+    present = _present(item, folder, writes, f"{folder}/qmldir")
+    nl = "\r\n" if "\r\n" in merged else "\n"
+    kept, listed = [], set()
+    for line in merged.splitlines():
+        entry = _entry(line, folder)
+        if entry is None or posixpath.basename(entry) in present:
+            kept.append(line)
+            if entry is not None:
+                listed.add(posixpath.basename(entry))
+    for name in sorted(present - listed):
+        if not name.endswith(".qml") or not name[:1].isupper():
+            continue
+        data = writes.get(f"{folder}/{name}")
+        if data is None:
+            path = item / folder / name
+            data = path.read_bytes() if path.is_file() else b""
+        kept.append(f"{'singleton ' if _SINGLETON.search(data.decode(errors='replace')) else ''}{name.removesuffix('.qml')} 1.0 {name}")
+    return "".join(line + nl for line in kept)
+
+
 def listings(item: Path, writes: dict[str, bytes | None], owned) -> dict[str, bytes]:
     """The `qmldir` files to rewrite. `owned(path)` says whether Ryoku keeps that one; a new type joins its folder's
     listing, which is created when the item keeps such files, because a singleton nobody lists does not load as one."""
@@ -57,7 +91,14 @@ def listings(item: Path, writes: dict[str, bytes | None], owned) -> dict[str, by
             text = texts.get(own, _module(folder, before))
             line = f"{'singleton ' if singleton else ''}{file.removesuffix('.qml')} 1.0 {file}\n"
             texts[own] = text + ("" if not text or text.endswith("\n") else "\n") + line
-    return {name: text.encode() for name, text in texts.items() if text != before.get(name)}
+    result = {name: text.encode() for name, text in texts.items() if text != before.get(name)}
+    for own in sorted(writes):
+        if own.endswith("/qmldir") and writes[own] is not None and not owned(own):
+            merged = writes[own].decode(errors="replace")
+            fixed = _reconcile(item, posixpath.dirname(own), merged, writes)
+            if fixed != merged:
+                result[own] = fixed.encode()
+    return result
 
 
 def _module(folder: str, texts: dict[str, str]) -> str:

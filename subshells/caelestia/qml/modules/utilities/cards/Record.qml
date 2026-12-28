@@ -5,10 +5,10 @@ import QtQuick.Layouts
 import "../../../port/components"
 import "../../../config"
 import "../../../port/i18n"
-import "../../../port/core/Scheme"
-import "../../../port/services"
 import "../../../components"
 import "../../../components/controls"
+import "../../../components/misc"
+import "../../../services"
 
 StyledRect {
     id: root
@@ -20,9 +20,9 @@ StyledRect {
     implicitHeight: layout.implicitHeight + layout.anchors.margins * 2
 
     radius: Tokens.rounding.large
-    color: Colours.tPalette.surfaceContainer
+    color: Colours.tPalette.m3surfaceContainer
 
-    ServiceRef {
+    Ref {
         service: Recorder
     }
 
@@ -46,7 +46,7 @@ StyledRect {
                 }
 
                 radius: Tokens.rounding.full
-                color: Recorder.running ? Colours.palette.secondary : Colours.palette.secondaryContainer
+                color: Recorder.running ? Colours.palette.m3secondary : Colours.palette.m3secondaryContainer
 
                 MaterialIcon {
                     id: icon
@@ -54,7 +54,7 @@ StyledRect {
                     anchors.centerIn: parent
                     anchors.verticalCenterOffset: 1
                     text: "screen_record"
-                    color: Recorder.running ? Colours.palette.onSecondary : Colours.palette.onSecondaryContainer
+                    color: Recorder.running ? Colours.palette.m3onSecondary : Colours.palette.m3onSecondaryContainer
                     fontStyle: Tokens.font.icon.large
                 }
             }
@@ -73,7 +73,7 @@ StyledRect {
                 StyledText {
                     Layout.fillWidth: true
                     text: Recorder.paused ? Tr.trCtx("Paused", "recorder state") : Recorder.running ? Tr.trCtx("Running...", "recorder state") : Tr.trCtx("Ready", "recorder state")
-                    color: Colours.palette.onSurfaceVariant
+                    color: Colours.palette.m3onSurfaceVariant
                     font: Tokens.font.body.small
                     elide: Text.ElideRight
                     animate: true
@@ -81,7 +81,7 @@ StyledRect {
             }
 
             SplitButton {
-                disabled: Recorder.running || Recorder.starting || Recorder.stopping
+                disabled: Recorder.running
 
                 active: menuItems.find(m => root.props.recordingMode === m.icon + m.text) ?? menuItems[0]
                 menu.onItemSelected: item => root.props.recordingMode = item.icon + item.text
@@ -91,25 +91,25 @@ StyledRect {
                         icon: "fullscreen"
                         text: Tr.tr("Record fullscreen")
                         activeText: Tr.trCtx("Fullscreen", "recording mode")
-                        onClicked: Recorder.startRecording()
+                        onClicked: Recorder.start()
                     },
                     MenuItem {
                         icon: "screenshot_region"
                         text: Tr.tr("Record region")
                         activeText: Tr.trCtx("Region", "recording mode")
-                        onClicked: Recorder.startRecording(true)
+                        onClicked: Recorder.start(["-r"])
                     },
                     MenuItem {
                         icon: "select_to_speak"
                         text: Tr.tr("Record fullscreen with sound")
                         activeText: Tr.trCtx("Fullscreen", "recording mode")
-                        onClicked: Recorder.startRecording(false, true)
+                        onClicked: Recorder.start(["-s"])
                     },
                     MenuItem {
                         icon: "volume_up"
                         text: Tr.tr("Record region with sound")
                         activeText: Tr.trCtx("Region", "recording mode")
-                        onClicked: Recorder.startRecording(true, true)
+                        onClicked: Recorder.start(["-sr"])
                     }
                 ]
             }
@@ -188,7 +188,7 @@ StyledRect {
 
             StyledRect {
                 radius: Tokens.rounding.full
-                color: Recorder.paused ? Colours.palette.tertiary : Colours.palette.error
+                color: Recorder.paused ? Colours.palette.m3tertiary : Colours.palette.m3error
 
                 implicitWidth: recText.implicitWidth + Tokens.padding.medium * 2
                 implicitHeight: recText.implicitHeight + Tokens.padding.large
@@ -199,7 +199,7 @@ StyledRect {
                     anchors.centerIn: parent
                     animate: true
                     text: Recorder.paused ? Tr.trCtx("PAUSED", "recording status") : Tr.trCtx("REC", "recording status")
-                    color: Recorder.paused ? Colours.palette.onTertiary : Colours.palette.onError
+                    color: Recorder.paused ? Colours.palette.m3onTertiary : Colours.palette.m3onError
                     font: Tokens.font.mono.small
                 }
 
@@ -279,10 +279,10 @@ StyledRect {
                     shapeMorph: true
                     isRound: true
                     icon: "stop"
-                    inactiveColour: Colours.palette.error
-                    inactiveOnColour: Colours.palette.onError
+                    inactiveColour: Colours.palette.m3error
+                    inactiveOnColour: Colours.palette.m3onError
                     font: Tokens.font.icon.medium
-                    onClicked: Recorder.stopRecording()
+                    onClicked: Recorder.stop()
 
                     implicitWidth: {
                         // Ensure even size so icon is centered properly

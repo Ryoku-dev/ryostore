@@ -7,10 +7,11 @@ import Quickshell.Widgets
 import "../../../config"
 import "../../../port/i18n"
 import "../../../port/models"
-import "../../../port/core/Scheme"
 import "../../../components"
 import "../../../components/containers"
 import "../../../components/controls"
+import "../../../services"
+import "../../../utils"
 
 ColumnLayout {
     id: root
@@ -55,7 +56,7 @@ ColumnLayout {
         id: list
 
         model: FileSystemModel {
-            path: LibConfig.recordingsDir
+            path: Paths.recsdir
             nameFilters: ["recording_*.mp4"]
             sortReverse: true
         }
@@ -97,7 +98,7 @@ ColumnLayout {
                     // TRANSLATORS: %1 = date, %2 = time
                     return Tr.tr("Recording at %1 %2").arg(dateStr).arg(timeStr);
                 }
-                color: Colours.palette.onSurfaceVariant
+                color: Colours.palette.m3onSurfaceVariant
                 elide: Text.ElideRight
             }
 
@@ -124,8 +125,8 @@ ColumnLayout {
             IconButton {
                 icon: "delete_forever"
                 type: IconButton.Text
-                label.color: Colours.palette.error
-                stateLayer.color: Colours.palette.error
+                label.color: Colours.palette.m3error
+                stateLayer.color: Colours.palette.m3error
                 onClicked: root.props.recordingConfirmDelete = recording.modelData.path
             }
         }
@@ -171,7 +172,7 @@ ColumnLayout {
                 MaterialIcon {
                     Layout.alignment: Qt.AlignHCenter
                     text: "scan_delete"
-                    color: Colours.palette.outline
+                    color: Colours.palette.m3outline
                     fontStyle: Tokens.font.icon.extraLarge
 
                     opacity: root.props.recordingListExpanded ? 1 : 0
@@ -199,7 +200,7 @@ ColumnLayout {
                     MaterialIcon {
                         Layout.alignment: Qt.AlignHCenter
                         text: "scan_delete"
-                        color: Colours.palette.outline
+                        color: Colours.palette.m3outline
 
                         opacity: !root.props.recordingListExpanded ? 1 : 0
                         scale: !root.props.recordingListExpanded ? 1 : 0
@@ -222,7 +223,7 @@ ColumnLayout {
 
                     StyledText {
                         text: Tr.tr("No recordings found")
-                        color: Colours.palette.outline
+                        color: Colours.palette.m3outline
                     }
                 }
             }

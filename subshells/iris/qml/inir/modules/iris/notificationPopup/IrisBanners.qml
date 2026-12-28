@@ -4,10 +4,10 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Services.Notifications
 import Quickshell.Widgets
 import inir
 import inir.services
-import shell.services as Ryoku
 import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.widgets
@@ -22,10 +22,8 @@ Item {
     readonly property string irisPlace: "notifications"
     property var screenData: null
     readonly property string screenName: root.screenData?.name ?? ""
-    // The island always yields over a fullscreen window to the popup, which owns the
-    // iris.notifications.fullscreen switch. Game mode's hold covers both surfaces.
-    readonly property bool fullscreenHere: !WorkspaceService.inOverview
-        && (GameMode.hasFullscreenOnOutput(root.screenName) || (GameMode.suppressNotifications && GameMode.active))
+    // Game mode's "Hold notifications" holds banners here too, not only over a fullscreen window.
+    readonly property bool fullscreenHere: (GameMode.active && GameMode.suppressNotifications) || (CompositorService.fullscreenStateSupported ?? CompositorService.isNiri) && GameMode.hasFullscreenOnOutput(root.screenName) && !NiriService.inOverview
     // Customize owns the Island's surroundings while it is open, the wallpaper picker its whole screen and the toolbar
     // a banner landed on: banners wait, and still land in Today.
     readonly property bool present: root.screenName === (GlobalStates.focusedScreen?.name ?? "") && !root.fullscreenHere
@@ -59,6 +57,30 @@ Item {
     // own plate there, or its words float over the page (10-25).
     readonly property bool overPlace: GlobalStates.settingsOverlayOpen || GlobalStates.wallpaperSelectorOpen
 
+    // Where they gather (`iris.notifications.position`): out of the Island by default, or placed in a corner or the
+    // middle of the top or bottom edge, clear of what that edge keeps (the frame, the Island, bubbles, the dock).
+    readonly property string position: {
+        const value = String(root.options?.position ?? "island")
+        return ["topLeft", "topCenter", "topRight", "bottomLeft", "bottomCenter", "bottomRight"].includes(value) ? value : "island"
+    }
+    readonly property bool placed: root.position !== "island"
+    readonly property bool placedTop: root.position.startsWith("top")
+    // -1 left, 0 middle, 1 right: the side a placed banner grows from and slides in on.
+    readonly property int placedSide: root.position.endsWith("Left") ? -1 : root.position.endsWith("Right") ? 1 : 0
+    readonly property real placedGap: Math.round(12 * root.d)
+    // An expanded Island, or a Dock shown on an empty workspace, can reach past what the edge reserves: a placed
+    // column clears the bodies over its span on its own half of the screen.
+    property var dockShapes: []
+    function bodiesReach(x0: real, x1: real): real {
+        const bodies = (root.islandShapes ?? []).filter(shape => shape.id !== "edge" && !shape.satellite)
+            .concat((root.dockShapes ?? []).filter(shape => shape.id !== "dockEdge"))
+            .filter(shape => shape.x < x1 && shape.x + shape.width > x0
+                && (shape.y + shape.height / 2 < root.height / 2) === root.placedTop)
+        if (bodies.length === 0) return 0
+        return root.placedTop ? Math.max(...bodies.map(shape => shape.y + shape.height))
+            : root.height - Math.min(...bodies.map(shape => shape.y))
+    }
+
     // Each banner is a body of the chassis field, so its material (solid, glass, compositor blur) and
     // its edge are the family's, and it grows out of the Island as one shape before letting go.
     property var bodies: ({})
@@ -84,29 +106,21 @@ Item {
     property real now: Date.now()
     Timer { interval: 30000; repeat: true; running: root.visible; onTriggered: root.now = Date.now() }
 
-    function activate(notification): void {
-        const actions = notification?.actions ?? []
-        const preferred = actions.find(action => action.identifier === "default")
-        if (preferred) {
-            Notifications.attemptInvokeAction(notification.notificationId, preferred.identifier)
-            return
-        }
-        const key = String(notification?.appName ?? "").toLowerCase()
-        if (key.length > 0) {
-            const window = (WorkspaceService.windows ?? []).find(w => String(w.app_id ?? "").toLowerCase().includes(key))
-            if (window) WorkspaceService.focusWindow(window.id)
-        }
-        Notifications.timeoutNotification(notification.notificationId)
-    }
-
     ListView {
         IrisScrollFeel {}
         id: popupColumn
-        readonly property bool fromBottom: root.designed || !root.barTop
-        x: Math.round(root.designed ? IrisFrame.safeInset("left", root.screenName) + root.designMargin
+        readonly property bool fromBottom: root.placed ? !root.placedTop : root.designed || !root.barTop
+        readonly property real placedX: root.placedSide < 0 ? IrisFrame.safeInset("left", root.screenName) + root.placedGap
+            : root.placedSide > 0 ? root.width - popupColumn.width - IrisFrame.safeInset("right", root.screenName) - root.placedGap
+            : (root.width - popupColumn.width) / 2
+        readonly property real placedInset: Math.max(IrisFrame.safeInset(root.placedTop ? "top" : "bottom", root.screenName),
+            root.bodiesReach(popupColumn.placedX, popupColumn.placedX + popupColumn.width)) + root.placedGap
+        x: Math.round(root.placed ? popupColumn.placedX
+            : root.designed ? IrisFrame.safeInset("left", root.screenName) + root.designMargin
             : root.islandEdge === "left" ? root.sideGap
             : root.islandEdge === "right" ? parent.width - width - root.sideGap : (parent.width - width) / 2)
-        y: Math.round(root.designed ? parent.height - height - IrisFrame.safeInset("bottom", root.screenName) - root.designMargin
+        y: Math.round(root.placed ? (root.placedTop ? popupColumn.placedInset : parent.height - height - popupColumn.placedInset)
+            : root.designed ? parent.height - height - IrisFrame.safeInset("bottom", root.screenName) - root.designMargin
             : root.islandSide ? IrisFrame.safeInset("top", root.screenName) + Math.round(12 * root.d)
             : root.barTop ? Math.max(root.edgeOffset + IrisFrame.band, root.islandClear)
             : parent.height - height - Math.max(root.edgeOffset + IrisFrame.band, root.islandClear))
@@ -147,12 +161,12 @@ Item {
             required property var modelData
             readonly property var notification: banner.modelData
             readonly property var actions: (banner.notification?.actions ?? []).filter(action => action.identifier !== "default")
-            readonly property bool critical: ["2", "critical"].includes(String(banner.notification?.urgency ?? "").toLowerCase()) // the enum's number, as a string
+            readonly property bool critical: banner.notification?.urgency === NotificationUrgency.Critical
             readonly property bool hovered: bannerHover.hovered
             width: popupColumn.width
             height: plate.height
 
-            onHoveredChanged: if (banner.hovered) Ryoku.Notifs.cancelPopupTimeout(banner.notification.notificationId)
+            onHoveredChanged: if (banner.hovered) Notifications.cancelTimeout(banner.notification.notificationId)
             HoverHandler { id: bannerHover }
 
             // Frozen: a discarded notification is destroyed before its banner leaves, orphaning a live key.
@@ -166,7 +180,7 @@ Item {
             property real leave: 0
             readonly property bool swiped: Math.abs(banner.swipe) > 1
             readonly property real bloom: Math.min(banner.appear, banner.swiped ? 1 : 1 - banner.leave)
-            readonly property bool meltsIntoIsland: root.island !== null && !root.islandSide && !root.designed
+            readonly property bool meltsIntoIsland: root.island !== null && !root.islandSide && !root.designed && !root.placed
             // Measured a tick later: wrapped text re-measures inside the layout while the plate's height is read.
             readonly property real measuredHeight: root.designed ? (designBanner.item?.implicitHeight ?? 0) : content.implicitHeight + 24 * root.d
             property real fullHeight: banner.measuredHeight
@@ -220,9 +234,13 @@ Item {
                 width: root.designed ? banner.width : Math.round(root.bubbleSize + (banner.width - root.bubbleSize) * banner.bloom)
                 height: root.designed ? banner.fullHeight : Math.round(root.bubbleSize + (banner.fullHeight - root.bubbleSize) * banner.bloom)
                 clip: true
-                x: Math.round((banner.width - width) / 2 + banner.swipe - (root.designed ? (1 - banner.bloom) * 48 * root.d : 0))
+                // Placed in a corner it grows from that side and slides in from the edge beyond it, like a Design's.
+                readonly property int sweep: root.placed ? root.placedSide : root.designed ? -1 : 0
+                x: Math.round((banner.width - width) * (root.placed ? (root.placedSide + 1) / 2 : 0.5) + banner.swipe
+                    + plate.sweep * (1 - banner.bloom) * 48 * root.d)
                 readonly property real islandLift: {
                     void (banner.y + popupColumn.y + popupColumn.contentY + popupColumn.height)
+                    if (root.placed) return root.placedSide !== 0 ? 0 : root.placedTop ? -18 * root.d : 18 * root.d
                     if (!banner.meltsIntoIsland) return root.barTop ? -18 * root.d : 18 * root.d
                     const at = banner.mapToItem(root, 0, 0)
                     return (root.island.y + root.island.height / 2) - (at.y + root.bubbleSize / 2)
@@ -240,7 +258,7 @@ Item {
                     onTriggered: if (banner.notification) Notifications.timeoutNotification(banner.notification.notificationId)
                 }
                 TapHandler {
-                    onTapped: root.activate(banner.notification)
+                    onTapped: Notifications.open(banner.notification.notificationId)
                 }
 
                 Loader {
@@ -338,18 +356,25 @@ Item {
                                 IrisButton {
                                     id: actionButton
                                     required property var modelData
+                                    required property int index
+                                    // Album: the answer a sender puts first is the solid key.
+                                    readonly property bool main: IrisDesign.wears("cards") && actionButton.index === 0
                                     implicitHeight: Math.round(28 * root.d)
-                                    implicitWidth: actionLabel.implicitWidth + 24 * root.d
+                                    // The rest are words over a line, as everywhere in Album.
+                                    text: IrisDesign.wears("cards") && !actionButton.main ? actionLabel.text : ""
+                                    implicitWidth: actionLabel.implicitWidth + (actionButton.bare ? 12 : 24) * root.d
                                     buttonRadius: IrisStyle.capsule(height)
                                     buttonRadiusPressed: IrisStyle.capsule(height)
-                                    colBackground: IrisStyle.fill
-                                    colBackgroundHover: IrisStyle.fillHover
+                                    colBackground: actionButton.main ? IrisTone.solid : IrisStyle.fill
+                                    colBackgroundHover: actionButton.main ? Qt.alpha(IrisTone.solid, 0.88) : IrisStyle.fillHover // iris-literal: a solid key under the hand
                                     Accessible.name: String(actionButton.modelData.text ?? "")
                                     onClicked: Notifications.attemptInvokeAction(banner.notification.notificationId, actionButton.modelData.identifier)
                                     IrisText {
                                         id: actionLabel
+                                        visible: !actionButton.bare
                                         anchors.centerIn: parent
                                         text: String(actionButton.modelData.text ?? "")
+                                        color: actionButton.main ? IrisTone.solidInk : IrisStyle.text
                                         font.pixelSize: IrisStyle.typeMeta
                                         font.weight: IrisStyle.weight(Font.Medium)
                                     }

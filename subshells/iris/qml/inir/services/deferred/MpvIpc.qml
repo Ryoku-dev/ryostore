@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import inir.modules.common
 
 // Talks to one mpv instance over its JSON IPC socket. `observe_property` only
 // lives while the connection stays open, so this keeps one Socket for the whole
@@ -18,6 +19,10 @@ Item {
     property string rejectPath: ""
     property bool running: false
     property bool connected: false
+    property bool musicOnly: false
+    property bool paused: false
+    property bool eofReached: false
+    property real volume: 100
     property double position: 0
     property double duration: 0
     // Subtitle tracks as mpv sees them. ani-cli hands it a single external track
@@ -46,6 +51,9 @@ Item {
         root.stop()
         root.position = 0
         root.duration = 0
+        root.paused = false
+        root.eofReached = false
+        root.volume = 100
         root.subTracks = []
         root.subId = 0
         root.audioTracks = []
@@ -120,6 +128,12 @@ Item {
             root.position = message.data
         else if (message.name === "duration" && typeof message.data === "number")
             root.duration = message.data
+        else if (message.name === "pause" && typeof message.data === "boolean")
+            root.paused = message.data
+        else if (message.name === "eof-reached" && typeof message.data === "boolean")
+            root.eofReached = message.data
+        else if (message.name === "volume" && typeof message.data === "number")
+            root.volume = message.data
         else if (message.name === "track-list") {
             const all = Array.isArray(message.data) ? message.data : []
             root.subTracks = all.filter(track => track?.type === "sub")
@@ -171,6 +185,10 @@ Item {
         root._send(["quit"])
     }
 
+    function send(command: var): void {
+        if (root.connected) root._send(command)
+    }
+
     function _send(command: var): void {
         const client = socketLoader.item
         if (!client)
@@ -185,33 +203,7 @@ Item {
     // connections, so the first QML connect succeeds instead of logging errors.
     Process {
         id: waitProcess
-        command: ["python3", "-c",
-            "import os, socket, sys, time\n"
-            + "reject = sys.argv[2]\n"
-            + "try:\n"
-            + "    os.unlink(reject)\n"
-            + "except OSError:\n"
-            + "    pass\n"
-            + "deadline = time.time() + 180\n"
-            + "while time.time() < deadline:\n"
-            + "    if os.path.exists(reject):\n"
-            + "        try:\n"
-            + "            with open(reject) as handle:\n"
-            + "                sys.stdout.write(handle.read())\n"
-            + "            os.unlink(reject)\n"
-            + "        except OSError:\n"
-            + "            pass\n"
-            + "        sys.exit(2)\n"
-            + "    try:\n"
-            + "        client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)\n"
-            + "        client.settimeout(1)\n"
-            + "        client.connect(sys.argv[1])\n"
-            + "        client.close()\n"
-            + "        sys.exit(0)\n"
-            + "    except OSError:\n"
-            + "        time.sleep(0.2)\n"
-            + "sys.exit(1)\n",
-            root.path, root.rejectPath]
+        command: [Directories.accelPath, "mpv-wait", root.path, root.rejectPath]
 
         stdout: StdioCollector {
             id: probeCollector
@@ -255,11 +247,17 @@ Item {
                         root._established = true
                         root._send(["observe_property", 1, "time-pos"])
                         root._send(["observe_property", 2, "duration"])
-                        root._send(["observe_property", 3, "track-list"])
-                        root._send(["observe_property", 4, "sid"])
-                        root._send(["observe_property", 5, "media-title"])
-                        root._send(["observe_property", 6, "aid"])
-                        root._send(["observe_property", 7, "sub-delay"])
+                        if (root.musicOnly) {
+                            root._send(["observe_property", 8, "pause"])
+                            root._send(["observe_property", 9, "eof-reached"])
+                            root._send(["observe_property", 10, "volume"])
+                        } else {
+                            root._send(["observe_property", 3, "track-list"])
+                            root._send(["observe_property", 4, "sid"])
+                            root._send(["observe_property", 5, "media-title"])
+                            root._send(["observe_property", 6, "aid"])
+                            root._send(["observe_property", 7, "sub-delay"])
+                        }
                         return
                     }
                     root._established = false

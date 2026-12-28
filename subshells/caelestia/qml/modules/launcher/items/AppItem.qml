@@ -2,8 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Widgets
 import "../../../config"
-import "../../../port/core/Scheme"
 import "../../../components"
+import "../../../services"
 import "../../../utils"
 import "../services"
 
@@ -62,7 +62,7 @@ Item {
 
                 text: (root.modelData?.comment || root.modelData?.genericName || root.modelData?.name) ?? ""
                 font: Tokens.font.body.small
-                color: Colours.palette.outline
+                color: Colours.palette.m3outline
 
                 elide: Text.ElideRight
                 width: root.width - icon.width - favouriteIcon.width - Tokens.rounding.extraLargeIncreased
@@ -82,7 +82,7 @@ Item {
             sourceComponent: MaterialIcon {
                 text: "favorite"
                 fill: 1
-                color: Colours.palette.primary
+                color: Colours.palette.m3primary
             }
         }
     }

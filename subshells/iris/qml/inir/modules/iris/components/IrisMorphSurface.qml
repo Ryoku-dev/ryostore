@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
-import shell.barkit as PlatformShape
 import inir
 import inir.modules.common
 import inir.modules.common.functions
@@ -43,8 +42,10 @@ Item {
     property bool contentTravels: false
     property real originShare: IrisStyle.absorbShare
     property bool fieldBacked: false
+    // A surface in a window of its own draws its silhouette with a field of its own: the SDF edge
+    // every other body has, instead of a ClippingRectangle's harder one. Compositor blur keeps its pane.
     property bool ownField: false
-    readonly property bool drawsOwnField: !root.fieldBacked && !IrisStyle.ryokuFrontend
+    readonly property bool drawsOwnField: !root.fieldBacked
         && root.ownField && (!IrisStyle.glassCompositor || root.compositorBlurred)
     // A Place that meets the frame hands its body to the chassis of its output (`fieldBacked`): the frame's
     // field draws it with the join, the shadow and the blur, and this window only carries the content.
@@ -57,8 +58,9 @@ Item {
     property bool leasesOnAnyRuntime: false
     readonly property string leaseScreen: root.QsWindow.window?.screen?.name ?? ""
     readonly property bool overlayShown: root.overlay && root.visible && (root.open || root.armed || root.presentation > 0)
-    onOverlayShownChanged: IrisFrame.stackOverlay(root.chassisKey, root.leaseScreen, root.overlayShown)
-    onLeaseScreenChanged: if (root.overlayShown) IrisFrame.stackOverlay(root.chassisKey, root.leaseScreen, true)
+    function standOver(): void { IrisFrame.stackOverlay(root.chassisKey, root.leaseScreen, root.overlayShown) }
+    onOverlayShownChanged: root.standOver()
+    onLeaseScreenChanged: root.standOver()
     readonly property bool chassisLeases: root.overlay && IrisFrame.leases(root.chassisKey, root.leaseScreen, root.leasesOnAnyRuntime)
     // Glass materialises by its blur, as Liquid Glass does, not by fading: over the first three quarters of the
     // movement the body goes from the clear wallpaper to its full frost and tint (`IrisField` reads it per body).
@@ -212,7 +214,7 @@ Item {
     Timer {
         interval: 3000
         running: !root.open && !root.armed && root.presentation > 0
-        onTriggered: console.warn("iRiS: " + root.motionSurface + " closed but still drawn at " + root.presentation.toFixed(4)
+        onTriggered: console.warn("Shima: " + root.motionSurface + " closed but still drawn at " + root.presentation.toFixed(4)
             + " (" + (root.chassisKey || "own window") + ")")
     }
     // After every animation of the tick has run, so a sample is the frame that is drawn, not the one before it.
@@ -287,7 +289,11 @@ Item {
             armLater.restart()
         }
     }
-    Component.onCompleted: armLater.restart()
+    Component.onCompleted: {
+        armLater.restart()
+        // Built already shown (a host loaded as it opens): no change follows, so it takes its place now.
+        if (root.overlay) root.standOver()
+    }
 
     function lerp(a: real, b: real): real { return a + (b - a) * Math.min(1, root.presentation) }
     // A corner on its way from the origin's radius to `target`, never past the body's half.
@@ -357,10 +363,8 @@ Item {
         }
     }
 
-    PlatformShape.StyleRect {
+    ClippingRectangle {
         id: chassis
-        // Build the warm frame before putting its glyphs into the clipping layer.
-        clipContent: visible && root.launched
         x: Math.round(root.x + root.lerpX(root.start.x, 0)
             - root.swellX * root.anchorX / Math.max(1, root.width)) - root.x
         y: Math.round(root.y + root.lerpY(root.start.y, 0)
@@ -379,7 +383,8 @@ Item {
         topRightRadius: chassis.corners.tr
         bottomLeftRadius: chassis.corners.bl
         bottomRightRadius: chassis.corners.br
-        color: root.material === "field" ? IrisStyle.bodyClip
+        // A part chosen on its own has no frame to paint a body handed to the chassis, so it paints itself.
+        color: root.material === "field" && (!root.fieldBacked || RyokuRuntime.irisFrame) ? IrisStyle.bodyClip
             : root.material === "compositor" ? root.energised(IrisStyle.placeSurface) : root.color
         // Visible from the request: forceActiveFocus() is ignored on invisible subtrees.
         visible: root.open || root.presentation > 0
@@ -394,6 +399,7 @@ Item {
                     return chassis.mapToItem(root.QsWindow.window?.contentItem, 0, 0)
                 }
                 windowOffset: root.windowOffset
+                corners: chassis.corners
                 live: root.presentation > 0
             }
         }

@@ -1,8 +1,8 @@
 import QtQuick
 import Ryoku.Blobs
 import "../../../config"
-import "../../../port/core/Scheme"
 import "../../../components"
+import "../../../services"
 
 Item {
     id: root
@@ -30,7 +30,7 @@ Item {
     BlobGroup {
         id: blobGroup
 
-        color: Colours.palette.surfaceContainerHighest
+        color: Colours.palette.m3surfaceContainerHighest
         smoothing: root.Tokens.rounding.medium
 
         Behavior on color {
@@ -119,7 +119,7 @@ Item {
 
             anchors.centerIn: parent
             text: "view_apps"
-            color: Colours.palette.onSurfaceVariant
+            color: Colours.palette.m3onSurfaceVariant
             fontStyle: Tokens.font.icon.medium
         }
     }

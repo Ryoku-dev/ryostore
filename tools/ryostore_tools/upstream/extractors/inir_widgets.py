@@ -1,6 +1,10 @@
-"""iNiR `widgets.list`: one widget id per line, each with a folder beside the list."""
+"""iNiR `widgets.list`: one widget id per line, each with a folder beside the list.
+
+The folder's `widget.json` names the widget, its icon and the sizes it draws.
+"""
 from __future__ import annotations
 
+import json
 import re
 
 from .model import DEFAULT_ICON, DeriveError, Extraction, Widget, join, parent, sentence
@@ -35,7 +39,16 @@ def extract(source, entry: dict) -> Extraction:
         if not (path.parent / widget_id).is_dir():
             result.warnings.append(f"{origin}: {widget_id} has no folder; widget left out")
             continue
-        result.widgets.append(Widget(widget_id, sentence(widget_id), DEFAULT_ICON, [], join(base, widget_id)))
+        manifest = path.parent / widget_id / "widget.json"
+        try:
+            told = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+            name, icon, sizes = told.get("name", sentence(widget_id)), told.get("icon", DEFAULT_ICON), told.get("sizes", [])
+        except (OSError, ValueError, AttributeError) as error:
+            raise DeriveError(f"{join(base, widget_id)}/widget.json: {error}") from error
+        if not isinstance(name, str) or not isinstance(icon, str) or not isinstance(sizes, list) \
+                or any(not isinstance(size, str) for size in sizes):
+            raise DeriveError(f"{join(base, widget_id)}/widget.json: unexpected name, icon or sizes")
+        result.widgets.append(Widget(widget_id, name, icon, sizes, join(base, widget_id)))
     for folder in sorted(p.name for p in path.parent.iterdir() if p.is_dir() and p.name not in listed):
         result.warnings.append(f"{join(base, folder)}: widget folder is not in {origin}")
     return result

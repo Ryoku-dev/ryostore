@@ -2,6 +2,9 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import inir
 import inir.modules.common
 import shell.services as Ryoku
 
@@ -26,5 +29,30 @@ Singleton {
 
     function notifyResumed(): void {
         root.resumed()
+    }
+
+    // The rest screen is the item's own surface, so its idle timer is too; Ryoku keeps lock, screen off and sleep.
+    readonly property int restTimeout: Config.options?.idle?.restTimeout ?? 120
+
+    function showRest(): void {
+        if (!GlobalStates.screenLocked && !GlobalStates.sessionOpen)
+            GlobalStates.restOpen = true
+    }
+    function hideRest(): void {
+        GlobalStates.restOpen = false
+    }
+
+    IdleMonitor {
+        enabled: root.restTimeout > 0 && !root.inhibit
+        timeout: Math.max(1, root.restTimeout)
+        onIsIdleChanged: isIdle ? root.showRest() : root.hideRest()
+    }
+
+    IpcHandler {
+        target: "rest"
+        function show(): void { root.showRest() }
+        function hide(): void { root.hideRest() }
+        function toggle(): void { if (GlobalStates.restOpen) root.hideRest(); else root.showRest() }
+        function status(): string { return GlobalStates.restOpen ? "shown" : "hidden" }
     }
 }

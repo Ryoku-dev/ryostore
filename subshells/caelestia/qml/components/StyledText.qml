@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import "../config"
-import "../port/core/Scheme"
+import "../services"
 
 Text {
     id: root
@@ -11,7 +11,7 @@ Text {
 
     renderType: Text.NativeRendering
     textFormat: Text.PlainText
-    color: Colours.palette.onSurface
+    color: Colours.palette.m3onSurface
     font: Tokens.font.body.small
 
     Behavior on color {

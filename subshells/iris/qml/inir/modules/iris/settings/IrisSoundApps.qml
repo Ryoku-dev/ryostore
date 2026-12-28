@@ -103,14 +103,12 @@ ColumnLayout {
                 Accessible.name: Translation.tr("Mute")
                 onClicked: if (stream.modelData?.audio) stream.modelData.audio.muted = !stream.muted
             }
-            Rectangle {
+            IrisHairline {
                 visible: stream.index < root.streams.length - 1
                 anchors.left: parent.left
                 anchors.leftMargin: mark.width + Math.round(12 * root.d)
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                height: 1
-                color: IrisStyle.hairline
             }
         }
     }

@@ -48,7 +48,7 @@ Item {
                     radius: height / 2
                     color: entry.lit ? IrisStyle.selectionFill : hover.hovered ? IrisStyle.fillHoverOf(IrisStyle.text) : "transparent"
                     Behavior on width { NumberAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                     clip: true
                     MaterialSymbol {
                         x: Math.round((root.key - width) / 2)

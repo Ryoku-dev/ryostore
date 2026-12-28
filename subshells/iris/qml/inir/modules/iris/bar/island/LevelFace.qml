@@ -17,8 +17,9 @@ Item {
     property color barFill: IrisStyle.fillStrong
 
     readonly property real d: IrisStyle.density
+    readonly property bool available: Number.isFinite(face.value)
     readonly property color ink: face.muted ? IrisStyle.subtext : IrisStyle.text
-    readonly property real target: face.muted ? 0 : Math.max(0, Math.min(1, face.value))
+    readonly property real target: face.muted || !face.available ? 0 : Math.max(0, Math.min(1, face.value))
     property real level: face.target
     Behavior on level { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
 
@@ -39,8 +40,8 @@ Item {
         Metric {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            value: Math.round(face.value * 100)
-            unit: "%"
+            value: face.available ? String(Math.round(face.value * 100)) : "—"
+            unit: face.available ? "%" : ""
             pixelSize: face.figureSize
             weight: IrisStyle.figureWeight
             color: face.ink

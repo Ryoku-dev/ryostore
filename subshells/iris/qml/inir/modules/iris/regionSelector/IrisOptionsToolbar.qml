@@ -8,7 +8,7 @@ import inir.services
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
-import inir.modules.regionSelector
+import inir.modules.shared.regionSelector
 
 IrisSurface {
     id: root

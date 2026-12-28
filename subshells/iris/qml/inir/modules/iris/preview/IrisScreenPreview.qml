@@ -12,9 +12,9 @@ import inir.modules.iris.style
 import inir.modules.iris.frame
 import inir.modules.iris.components
 import inir.modules.iris.pieces
+import inir.modules.iris.settings
 import inir.modules.iris.bar.island
 import inir.modules.iris.field as Field
-import shell.services as Ryoku
 import inir.modules.iris.state
 import inir.modules.iris.preview.parts
 import "../bar/island/NoticeSamples.js" as NoticeSamples
@@ -72,8 +72,7 @@ ClippingRectangle {
 
     readonly property var bar: Config.options?.iris?.bar ?? ({})
     readonly property var bubbles: Config.options?.iris?.bubbles ?? ({})
-    // Ryoku's Dock in the "shima" design: its design keys plus the shared ones IrisFrame maps (enable, notch, edge…).
-    readonly property var dockOptions: Object.assign({}, Ryoku.Dock.cfg("shima", {}), IrisFrame.dock)
+    readonly property var dockOptions: Config.options?.iris?.dock ?? ({})
     readonly property bool notch: IrisFrame.notch
     readonly property bool framed: IrisFrame.framed
     readonly property real clockScale: Math.max(0.8, Math.min(1.5, Number(root.bar?.clockScale ?? 100) / 100))
@@ -100,7 +99,7 @@ ClippingRectangle {
         const vertical = edge === "left" || edge === "right"
         const thick = IrisFrame.islandBand
         const span = vertical ? root.screenH : root.screenW
-        const full = root.layout === "full" || root.layout === "menubar" || root.layout === "pods"
+        const full = ["full", "capsule", "menubar", "pods"].includes(root.layout)
         const length = full ? span - 2 * (IrisFrame.band + IrisFrame.islandMargin) : Math.round(thick * 4.2)
         const margin = IrisFrame.band + Math.round(16 * root.d)
         const along = full ? IrisFrame.band + IrisFrame.islandMargin : root.layout === "left" ? margin
@@ -211,9 +210,11 @@ ClippingRectangle {
         }
     }
     readonly property bool menubar: root.layout === "menubar" && !root.island.vertical
-    readonly property var zoneLists: root.island.fullWidth && (root.layout === "full" || root.layout === "menubar")
-        ? [IrisStyle.structuralValue("bar.fullStart", ["workspaces", "window"]), IrisStyle.structuralValue("bar.fullEnd", ["tray", "notifications", "sound", "controls"])]
-        : [[], []]
+    readonly property var zoneLists: {
+        if (!root.island.fullWidth && root.layout !== "capsule" || !["full", "capsule", "menubar", "pods"].includes(root.layout)) return [[], []]
+        const zones = IrisOptions.barZonesFor(root.screenName)
+        return [zones[0].concat(zones[1]), zones[3].concat(zones[4])]
+    }
     readonly property bool dockNotch: Boolean(root.dockOptions?.notch ?? false)
     readonly property var apps: (TaskbarApps.apps ?? []).filter(app => app && !app.separator && String(app.appId ?? "").length > 0 && app.appId !== "SEPARATOR")
 
@@ -237,7 +238,9 @@ ClippingRectangle {
         height: root.screenH * root.s
 
         IrisWallpaperView {
+            reuseBackdrop: true
             id: canvasWallpaper
+            provideTexture: true
             live: false
             anchors.fill: parent
             screen: root.screen
@@ -255,6 +258,7 @@ ClippingRectangle {
         Field.IrisField {
             anchors.fill: parent
             backdropOverride: IrisStyle.glassy ? screenGlass : null
+            lensScale: root.s
             framed: root.framed
             band: IrisFrame.band * root.s
             cornerRadius: IrisFrame.cornerRadius * root.s
@@ -269,28 +273,19 @@ ClippingRectangle {
                     const notchW = Math.round(g.height * 4.2)
                     const inset = root.framed ? IrisFrame.band : 0
                     const clear = String(root.bar?.strip ?? "clear") === "clear"
-                    if (clear && !root.notch && !root.framed) out.push(root.edgeBody(root.islandEdge, "edge"))
-                    if (!clear) out.push({ x: inset, y: g.edge === "bottom" ? g.y + g.height - strip : g.y,
+                                        if (!clear) out.push({ x: inset, y: g.edge === "bottom" ? g.y + g.height - strip : g.y,
                         width: root.screenW - 2 * inset, height: strip, radius: 0,
                         fuse: Math.round(16 * root.d), id: "island",
                         joins: !root.notch ? "" : root.framed ? "frame" : "edge" })
-                    out.push({ x: g.x + (g.width - notchW) / 2, y: g.y, width: notchW, height: g.height, radius: IrisStyle.profileRadius(IrisStyle.bodyProfile(IrisStyle.barShape, true), g.height),
-                        fuse: clear ? IrisStyle.fuseEdge : Math.round(32 * root.d), id: "islandnotch",
-                        joins: !clear ? "island" : root.framed ? "frame" : "edge" })
+                    out.push({ x: g.x + (g.width - notchW) / 2, y: g.y, width: notchW, height: g.height, radius: clear && !root.notch ? g.height / 2 : IrisStyle.profileRadius(IrisStyle.bodyProfile(IrisStyle.barShape, true), g.height),
+                        fuse: Math.round((clear ? IrisStyle.fuseEdge : 32 * root.d) * 0.6), id: "islandnotch",
+                        joins: !clear ? "island" : !root.notch ? "" : root.framed ? "frame" : "edge" })
                 } else out.push({ x: g.fullWidth && !g.vertical ? (root.framed ? IrisFrame.band : 0) : g.x,
                     y: g.y, width: g.fullWidth && !g.vertical ? root.screenW - (root.framed ? 2 * IrisFrame.band : 0) : g.width,
                     height: g.height, radius: g.fullWidth && !g.vertical ? 0
                         : IrisStyle.profileRadius(IrisStyle.bodyProfile(IrisStyle.barShape, root.notch), Math.min(g.width, g.height)),
                     fuse: g.fullWidth && !g.vertical ? Math.round(16 * root.d) : root.notch ? IrisStyle.fuseEdge : IrisStyle.fuse, id: "island",
                     joins: !root.notch ? "" : root.framed ? "frame" : "edge" })
-                // Shelf: the Island rising out of its middle, as IrisIsland draws it.
-                const rise = Math.round(({ none: 0, low: 10, deep: 20 })[String(root.bar?.rise ?? "deep")] ?? 20) * root.d
-                if (root.layout === "full" && !g.vertical && rise > 0) {
-                    const heartW = Math.round(g.height * 4.2), tall = g.height + rise
-                    out.push({ x: Math.round((root.screenW - heartW) / 2), y: g.edge === "bottom" ? g.y - rise : g.y,
-                        width: heartW, height: tall, radius: Math.round(tall * 0.4),
-                        fuse: Math.round(rise * 1.1 + 6 * root.d), id: "islandheart", joins: "island" })
-                }
                 for (const sat of root.satellites)
                     out.push({ x: sat.x, y: sat.y, width: sat.width, height: sat.height,
                         radius: IrisStyle.pieceRadius(sat.width), fuse: IrisStyle.fuse, id: "satellite:" + sat.slot, joins: "island" })
@@ -410,7 +405,7 @@ ClippingRectangle {
                     }
                     Tabular {
                         visible: root.clockStyle === "weather"
-                        text: String(Weather.data?.temp ?? "").replace(/[CF]$/, "")
+                        text: Weather.withRain(String(Weather.data?.temp ?? "").replace(/[CF]$/, ""), true)
                         color: IrisStyle.subtext
                         font.pixelSize: IrisStyle.typeMeta
                         font.weight: IrisStyle.weight(Font.Medium)

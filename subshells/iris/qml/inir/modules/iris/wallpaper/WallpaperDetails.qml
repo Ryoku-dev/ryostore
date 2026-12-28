@@ -164,7 +164,6 @@ ColumnLayout {
             visible: !root.web && String(root.entry?.path ?? "").length > 0
             glyph: "folder_open"
             label: Translation.tr("Show in folder")
-            quiet: true
             onClicked: root.engine.openPage(root.entry)
         }
     }
