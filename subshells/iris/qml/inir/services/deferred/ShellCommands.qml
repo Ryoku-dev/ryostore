@@ -34,7 +34,7 @@ Singleton {
         "open-session": ["session", "toggle"], "open-settings": ["settings", "open"], "open-cheatsheet": ["cheatsheet", "toggle"], "toggle-overview": ["overview", "toggle"], "toggle-dashboard": ["dashboard", "toggle"],
         "open-sidebar-left": ["sidebarLeft", "toggle"], "open-sidebar-right": ["sidebarRight", "toggle"], "toggle-control-panel": ["controlPanel", "toggle"], "toggle-media-controls": ["mediaControls", "toggle"],
         "toggle-osk": ["osk", "toggle"], "toggle-tiling": ["tiling", "toggle"], "toggle-gamemode": ["gamemode", "toggle"], "toggle-dnd": ["notifications", "toggleSilent"], "change-wallpaper": ["wallpaperSelector", "toggle"],
-        "toggle-mute": ["audio", "mute"], "toggle-mic-mute": ["audio", "micMute"], "volume-up": ["audio", "volumeUp"], "volume-down": ["audio", "volumeDown"], "brightness-up": ["brightness", "increment"], "brightness-down": ["brightness", "decrement"],
+        "toggle-easyeffects": ["equalizer", "open"], "toggle-mute": ["audio", "mute"], "toggle-mic-mute": ["audio", "micMute"], "volume-up": ["audio", "volumeUp"], "volume-down": ["audio", "volumeDown"], "brightness-up": ["brightness", "increment"], "brightness-down": ["brightness", "decrement"],
         "media-play-pause": ["mpris", "playPause"], "media-next": ["mpris", "next"], "media-previous": ["mpris", "previous"], "zoom-in": ["zoom", "zoomIn"], "zoom-out": ["zoom", "zoomOut"],
         "dark-mode": ["colorMode", "set", "dark"], "light-mode": ["colorMode", "set", "light"]
     })

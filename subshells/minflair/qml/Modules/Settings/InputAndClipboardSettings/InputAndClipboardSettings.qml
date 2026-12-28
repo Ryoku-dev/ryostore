@@ -9,17 +9,6 @@ import "../Components"
 AppContainer {
     id: root
 
-    readonly property var enabledLayouts: CompositorService.isNiri
-        ? (niriKeyboard.item?.windowValue("layouts", "") ?? "").split(",").filter(Boolean)
-        : SettingsService.enabledKbLayouts
-
-    function saveLayouts(layouts) {
-        if (CompositorService.isNiri)
-            niriKeyboard.item.apply("layouts", layouts.join(","));
-        else
-            SettingsService.enabledKbLayouts = layouts;
-    }
-
     readonly property var layoutDefinitions: [
         { code: "us", name: "English (US)" },
         { code: "gb", name: "English (UK)" },
@@ -52,21 +41,8 @@ AppContainer {
         return map;
     }
 
-    Loader {
-        id: niriKeyboard
-
-        active: CompositorService.isNiri
-        visible: active
-        Layout.fillWidth: true
-        sourceComponent: NiriSettings {
-            section: "keyboard"
-        }
-    }
-
     AppGroup {
         title: "Keyboard Layouts"
-        visible: !CompositorService.isNiri || (niriKeyboard.item?.values != null
-            && !niriKeyboard.item.values.customKeymap)
         icon: "keyboard"
         showDividers: false
         // Each row draws its own divider, so the gap between rows matches the
@@ -74,7 +50,7 @@ AppContainer {
         contentSpacing: Constants.sizeSm
 
         Repeater {
-            model: root.enabledLayouts
+            model: SettingsService.enabledKbLayouts
 
             ColumnLayout {
                 Layout.fillWidth: true

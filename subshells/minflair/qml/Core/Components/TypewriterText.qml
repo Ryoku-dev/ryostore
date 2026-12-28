@@ -24,12 +24,8 @@ Item {
             return ;
 
         _prevText = text;
-        _charCount = visible ? 0 : text.length;
-    }
-    onVisibleChanged: {
-        if (!visible)
-            _charCount = text.length;
-
+        _charCount = 0;
+        typeTimer.restart();
     }
 
     Timer {
@@ -37,7 +33,7 @@ Item {
 
         interval: rootItem.typeInterval
         repeat: true
-        running: rootItem.visible && rootItem._charCount < rootItem.text.length
+        running: rootItem._charCount < rootItem.text.length
         onTriggered: {
             rootItem._charCount++;
         }

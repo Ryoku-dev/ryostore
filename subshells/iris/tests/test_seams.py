@@ -408,6 +408,73 @@ class CreditTest(unittest.TestCase):
             self.assertIn("Based on iNiR by snowarch (https://github.com/snowarch/inir)", page.read_text(), page.name)
 
 
+class EqualizerTest(unittest.TestCase):
+    """Ryoku has one equalizer, and every family's switch, panel and mixer has to mean that one."""
+
+    @unittest.skipUnless(QS, "Quickshell is not installed")
+    def test_upstreams_switch_and_sliders_drive_ryokus_equalizer(self):
+        _, output = run(
+            {"inir/services/deferred/EasyEffects": "services/deferred/EasyEffects.qml",
+             "Toggle": "modules/common/models/quickToggles/EasyEffectsToggle.qml",
+             "QuickToggleModel": "modules/common/models/quickToggles/QuickToggleModel.qml"},
+            {"inir/GlobalStates": GLOBALS + "property bool sidebarRightOpen: true\n"
+                                  "function openEqualizer(name) { console.log('PANEL') }",
+             "inir/services/Translation": "function tr(text) { return text }",
+             "inir/modules/common/Config": "property var options: ({})",
+             "inir/modules/common/functions/ShellExec": "",
+             "inir/modules/common/widgets/Appearance": "",
+             "shell/services/Equalizer": "property bool on: false\nproperty string preset: 'Rock'\n"
+                 "function gainAt(i) { return i }\nfunction setOn(v) { on = v; console.log('ON ' + v) }\n"
+                 "function setBand(i, db) { console.log('BAND ' + i + ' ' + db) }\n"
+                 "function applyPreset(name) { console.log('PRESET ' + name) }"},
+            " Toggle { id: tile }\n"
+            " Component.onCompleted: { console.log('TILE ' + tile.available + ' ' + tile.toggled); tile.mainAction()\n"
+            "  console.log('TILE ' + tile.toggled); tile.altAction()\n"
+            "  const eq = EasyEffects; console.log('READY ' + eq.equalizerReady + ' ' + eq.equalizerPreset + ' '\n"
+            "   + eq.equalizerBands[9].frequency + ' ' + eq.equalizerBands[9].gain)\n"
+            "  eq.setEqualizerBand(0, 3); eq.applyEqualizerPreset('Bass') }")
+        for line in ("TILE true false", "ON true", "TILE true", "PANEL", "READY true Rock 16000 9", "BAND 0 3", "PRESET Bass"):
+            self.assertIn(line, output)
+
+    def test_every_family_opens_the_panel_once(self):
+        # Material loads it from its own list; FullPanels stands in for the others, and only for them.
+        self.assertIn("iiEqualizer", json.loads((INIR / "modules/ii/plugin.json").read_text())["enabledPanels"])
+        source = (INIR / "FullPanels.qml").read_text()
+        self.assertIn('Plugins.active !== "ii" && (GlobalStates.equalizerOpen', source)
+        # Without a reader Ryoku's service never starts, and the curve left on stayed silent after a sign-in.
+        self.assertIn("equalizerOn: Ryoku.Equalizer.on", source)
+        self.assertIn('equalizerEnabled: Plugins.active !== "ii" ||', (INIR / "GlobalStates.qml").read_text())
+        # A way in without a command: Shima and ANSi in their launcher, NiHiL on its sound page. Material and Waffle
+        # have upstream's own buttons.
+        self.assertIn('id === "toggle-easyeffects" ? GlobalStates.openEqualizer("")', (INIR / "modules/iris/settings/IrisSearch.qml").read_text())
+        self.assertIn('"toggle-easyeffects": ["equalizer", "open"]', (INIR / "services/deferred/ShellCommands.qml").read_text())
+        self.assertIn("NihilState.dismiss(); EasyEffects.openWindow()", (INIR / "modules/nihil/control/ControlList.qml").read_text())
+
+    def test_the_filter_is_no_device_and_no_app(self):
+        # ryoku-eq puts a sink and a stream into the graph; the desktop's own mixer hides both by this name.
+        self.assertIn('node.audio && !String(node.name).startsWith("ryoku_equalizer")', (INIR / "services/Audio.qml").read_text())
+
+    def test_no_text_names_the_program_ryoku_does_not_ship(self):
+        words = set(re.findall(r'^    "(.+?)": "', (INIR / "services/ryoku/RyokuWords.js").read_text(), re.M))
+        said = set()
+        for path in INIR.rglob("*.qml"):
+            source = path.read_text()
+            # Its setup texts wait for a state Ryoku's equalizer never has.
+            if path.name != "EqualizerContent.qml":
+                said |= {text for text in re.findall(r'Translation\.tr\("([^"]*EasyEffects[^"]*)"', source)}
+            self.assertNotIn('execDetachedArgs(["easyeffects"]', source, path)
+        said |= {"EasyEffects output • %1", "Enable EasyEffects", "Disable EasyEffects", "Enable or disable audio effects"}
+        self.assertEqual(said, words)
+
+
+class DockGapTest(unittest.TestCase):
+    def test_the_dock_keeps_ryokus_edge_gap(self):
+        # Ryoku's desktop editor shows "Edge gap" for this dock; the room windows leave has to follow it too.
+        self.assertIn('Ryoku.Dock.cfg("edgeGap", 0)', (INIR / "modules/iris/frame/IrisFrame.qml").read_text())
+        self.assertIn("bodyAir: IrisFrame.dockMargin", (INIR / "modules/iris/dock/IrisDock.qml").read_text())
+        self.assertIn('Ryoku.Dock.cfg("edgeGap", 0)', (INIR.parent / "components/dock/shima/Surface.qml").read_text())
+
+
 class PathTest(unittest.TestCase):
     def test_no_about_page_names_a_folder_upstream_would_have_had(self):
         for page in sorted(INIR.glob("modules/*/settings/**/*About*.qml")):

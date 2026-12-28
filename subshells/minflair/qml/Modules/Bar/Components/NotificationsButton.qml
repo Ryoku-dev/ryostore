@@ -13,24 +13,24 @@ Rectangle {
     property bool isPressed: mouseArea.pressed
     readonly property bool isActive: AppState.isWidgetOpen("notificationsCenter")
 
-    implicitHeight: DisplayProfileService.gameModeActive ? SettingsService.barWidgetHeight : Constants.barIndicatorHeight
+    implicitHeight: SettingsService.barWidgetHeight
     implicitWidth: height
     width: implicitWidth
     height: implicitHeight
     Layout.preferredHeight: implicitHeight
     Layout.preferredWidth: implicitWidth
     Layout.alignment: Qt.AlignVCenter
-    color: isActive ? Theme.accent : isHovered ? Theme.bgHover : Theme.bgSecondary
+    color: isActive ? Theme.bgAccent : (isHovered ? Theme.bgSecondary : "transparent")
     radius: DisplayProfileService.gameModeActive ? 0 : height / 2
     visible: true
-    scale: !DisplayProfileService.gameModeActive && isPressed ? Constants.controlPressedScale : 1
+    scale: DisplayProfileService.gameModeActive ? 1 : (isPressed ? 0.92 : (isHovered ? 1.05 : 1))
 
     NotificationsIcon {
         id: notifIcon
 
         anchors.centerIn: parent
         notificationService: root.notificationService
-        iconColor: root.isActive ? Theme.opaqueBg : ((notificationService && notificationService.dndEnabled) ? Theme.muted : Theme.fg)
+        iconColor: root.isActive ? Theme.accent : ((notificationService && notificationService.dndEnabled) ? Theme.muted : Theme.fg)
 
         Behavior on iconColor {
             ColorAnimation {
@@ -46,7 +46,6 @@ Rectangle {
 
         z: 10
         anchors.fill: parent
-        anchors.margins: (root.implicitHeight - SettingsService.barWidgetHeight) / 2
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: {

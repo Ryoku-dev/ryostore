@@ -450,7 +450,7 @@ JsonAdapter {
     }
 
     property JsonObject reloadToasts: JsonObject {
-        property bool enable: false // Ryoku reloads niri on every colour change; a failed load still says so
+        property bool enable: true
     }
 
     property JsonObject audio: JsonObject {

@@ -11,6 +11,8 @@ var values = {
     "appearance.wallpaperTheming.enableCava": false,
     // The guard undoes a jump it did not make itself: Ryoku's volume slider would spring back.
     "audio.protection.enable": false,
+    // Ryoku reloads niri at every colour change; a load that fails still says so.
+    "reloadToasts.enable": false,
     // Empty would run the system's package manager; Ryoku updates with its own command.
     "apps.update": "ryoku-app terminal -- ryoku update"
 }

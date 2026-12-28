@@ -25,8 +25,8 @@ Item {
     property real notifProgress: (hasActiveNotifications && !notifLayer.isRemovingNotif) ? 1 : 0
     readonly property bool hasActiveOsd: OsdService.isOpen && !hasActiveNotifications && !isOpen
     property real osdProgress: hasActiveOsd ? 1 : 0
-    readonly property bool isCenterExpanded: SettingsService.barConvexMode && (AppState.isWidgetOpen("music") || AppState.isWidgetOpen("calendar"))
-    readonly property string activeContentType: AppState.isWidgetOpen("music") ? "music" : (AppState.isWidgetOpen("calendar") ? "calendar" : "")
+    readonly property bool isCenterExpanded: SettingsService.barConvexMode && (AppState.isWidgetOpen("music") || AppState.isWidgetOpen("calendar") || AppState.isWidgetOpen("systemUsage"))
+    readonly property string activeContentType: AppState.isWidgetOpen("music") ? "music" : (AppState.isWidgetOpen("calendar") ? "calendar" : (AppState.isWidgetOpen("systemUsage") ? "systemUsage" : ""))
     property bool isOpen: false
     property bool isClosing: false
     property real openProgress: 0
@@ -107,7 +107,7 @@ Item {
         isClosing = true;
         isOpen = false;
         openProgress = 0;
-        if (!CompositorService.shellAnimationsEnabled)
+        if (!HyprlandService.enableAnimations)
             finishClosingCenter();
 
     }
@@ -121,6 +121,9 @@ Item {
 
             if (AppState.isWidgetOpen("calendar"))
                 AppState.closeWidget("calendar");
+
+            if (AppState.isWidgetOpen("systemUsage"))
+                AppState.closeWidget("systemUsage");
 
         }
     }
@@ -229,11 +232,29 @@ Item {
                 iconSize: Constants.sizeMd
             }
 
-            SliderTrack {
+            Rectangle {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
-                position: OsdService.level
-                fillColor: OsdService.isMuted ? Theme.muted : Theme.accent
+                height: Constants.size2Xs + 2
+                radius: height / 2
+                color: Theme.bgSecondary
+
+                Rectangle {
+                    height: parent.height
+                    radius: parent.radius
+                    color: OsdService.isMuted ? Theme.muted : Theme.accent
+                    width: Math.max(0, Math.min(1, OsdService.level)) * parent.width
+
+                    Behavior on width {
+                        NumberAnimation {
+                            duration: Constants.animFast
+                            easing.type: Easing.OutQuad
+                        }
+
+                    }
+
+                }
+
             }
 
             ThemedText {
@@ -298,7 +319,7 @@ Item {
 
     // ANIMATIONS & BEHAVIORS
     Behavior on openProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.isClosing ? Constants.animNormal : Constants.animExpressive
@@ -313,7 +334,7 @@ Item {
     }
 
     Behavior on notifProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: notifLayer.isRemovingNotif ? Constants.animFast : Constants.animExpressive
@@ -329,7 +350,7 @@ Item {
     }
 
     Behavior on smoothExpandedW {
-        enabled: CompositorService.shellAnimationsEnabled && root.openProgress >= 0.85
+        enabled: HyprlandService.enableAnimations && root.openProgress >= 0.85
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -339,7 +360,7 @@ Item {
     }
 
     Behavior on smoothExpandedH {
-        enabled: CompositorService.shellAnimationsEnabled && root.openProgress >= 0.85
+        enabled: HyprlandService.enableAnimations && root.openProgress >= 0.85
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -349,7 +370,7 @@ Item {
     }
 
     Behavior on smoothNotifW {
-        enabled: CompositorService.shellAnimationsEnabled && root.notifProgress >= 0.85
+        enabled: HyprlandService.enableAnimations && root.notifProgress >= 0.85
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -359,7 +380,7 @@ Item {
     }
 
     Behavior on smoothNotifH {
-        enabled: CompositorService.shellAnimationsEnabled && root.notifProgress >= 0.85
+        enabled: HyprlandService.enableAnimations && root.notifProgress >= 0.85
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -369,7 +390,7 @@ Item {
     }
 
     Behavior on smoothIdleW {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: Constants.animNormal
@@ -379,7 +400,7 @@ Item {
     }
 
     Behavior on osdProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.hasActiveOsd ? Constants.animFast : Constants.animNormal
@@ -389,7 +410,7 @@ Item {
     }
 
     Behavior on osdW {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: Constants.animFast

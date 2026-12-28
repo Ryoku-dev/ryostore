@@ -37,7 +37,7 @@ Singleton {
     property bool mediaControlsOpen: false
     property bool equalizerOpen: false
     property string equalizerTargetOutput: ""
-    readonly property bool equalizerEnabled: (Config.options?.enabledPanels ?? []).includes("iiEqualizer")
+    readonly property bool equalizerEnabled: Plugins.active !== "ii" || (Config.options?.enabledPanels ?? []).includes("iiEqualizer")
 
     function openEqualizer(outputName: string): void {
         if (!root.equalizerEnabled)

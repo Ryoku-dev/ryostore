@@ -20,16 +20,15 @@ PanelWindow {
     property bool exclusive: true
     // We bind the external content to our inner content holder
     default property alias content: innerContentHolder.data
-    property int animationDuration: CompositorService.shellAnimationsEnabled ? Constants.animSlow : 0
-    readonly property int closeDuration: CompositorService.shellAnimationsEnabled ? Constants.animNormal : 0
-    property int fadeDuration: CompositorService.shellAnimationsEnabled ? Constants.animNormal : 0
+    property int animationDuration: HyprlandService.enableAnimations ? Constants.animSlow : 0
+    readonly property int closeDuration: HyprlandService.enableAnimations ? Constants.animNormal : 0
+    property int fadeDuration: HyprlandService.enableAnimations ? Constants.animNormal : 0
     property color backgroundColor: Theme.bg
     property int preferredWidth: (innerContentHolder.children.length > 0 && innerContentHolder.children[0].implicitWidth > 0) ? (innerContentHolder.children[0].implicitWidth + contentPadding * 2) : 600
     property int preferredHeight: (innerContentHolder.children.length > 0 && innerContentHolder.children[0].implicitHeight > 0) ? (innerContentHolder.children[0].implicitHeight + contentPadding * 2) : 500
     property real smoothPreferredWidth: preferredWidth
     property real smoothPreferredHeight: preferredHeight
     property bool positionAtBottom: false
-    property int bottomOffset: Constants.sizeXs
     property bool _windowVisible: false
     property bool forceVisible: false
     property int contentPadding: Constants.sizeLg
@@ -176,7 +175,7 @@ PanelWindow {
     Item {
         id: innerContentHolder
 
-        parent: styleLoader.item ? styleLoader.item.contentSlot : root.contentItem
+        parent: styleLoader.item ? styleLoader.item.contentSlot : root
         anchors.fill: parent
         visible: styleLoader.item !== null
         // Forward keys to the focused item
@@ -207,17 +206,6 @@ PanelWindow {
 
     }
 
-    // An empty protocol region disables blur even on a mapped, transparent
-    // layer. Keep Niri's region independent of Hyprland preferences.
-    BackgroundEffect.blurRegion: CompositorService.isNiri
-        || (HyprlandService.shellBlurActive && root.visible) ? root.panelBlur : null
-
-    property Region panelBlur: SurfaceBlurRegion {
-        surfaceItem: styleLoader.item?.container ?? null
-        cornerRadius: styleLoader.item?.blurRadius ?? 0
-        backgroundColor: root.isFloating ? root.backgroundColor : Theme.bg
-    }
-
     mask: Region {
         Region {
             x: (root.isOpen && root.windowFocusable) ? 0 : ((root._windowVisible || (styleLoader.item && styleLoader.item.isHandover)) ? (styleLoader.item ? styleLoader.item.container.x : 0) : 0)
@@ -229,7 +217,7 @@ PanelWindow {
     }
 
     Behavior on smoothPreferredWidth {
-        enabled: CompositorService.shellAnimationsEnabled && (root.isIsland || (root.isOpen && root.bounceProgress >= 0.95))
+        enabled: HyprlandService.enableAnimations && (root.isIsland || (root.isOpen && root.bounceProgress >= 0.95))
 
         NumberAnimation {
             duration: Constants.animNormal
@@ -244,7 +232,7 @@ PanelWindow {
     }
 
     Behavior on smoothPreferredHeight {
-        enabled: CompositorService.shellAnimationsEnabled && (root.isIsland || (root.isOpen && root.bounceProgress >= 0.95))
+        enabled: HyprlandService.enableAnimations && (root.isIsland || (root.isOpen && root.bounceProgress >= 0.95))
 
         NumberAnimation {
             duration: Constants.animNormal
@@ -254,7 +242,7 @@ PanelWindow {
     }
 
     Behavior on smoothWindowRadius {
-        enabled: CompositorService.shellAnimationsEnabled && (root.isIsland || (root.isOpen && root.bounceProgress >= 0.95))
+        enabled: HyprlandService.enableAnimations && (root.isIsland || (root.isOpen && root.bounceProgress >= 0.95))
 
         NumberAnimation {
             duration: Constants.animNormal
@@ -264,7 +252,7 @@ PanelWindow {
     }
 
     Behavior on smoothContentPadding {
-        enabled: CompositorService.shellAnimationsEnabled && (root.isIsland || (root.isOpen && root.bounceProgress >= 0.95))
+        enabled: HyprlandService.enableAnimations && (root.isIsland || (root.isOpen && root.bounceProgress >= 0.95))
 
         NumberAnimation {
             duration: Constants.animNormal
@@ -274,7 +262,7 @@ PanelWindow {
     }
 
     Behavior on openProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.isOpen ? root.fadeDuration : root.closeDuration
@@ -284,7 +272,7 @@ PanelWindow {
     }
 
     Behavior on bounceProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.isOpen ? ((root.isIsland && AppState.hasActiveNotification) ? Constants.animSlow : (root.isIsland ? Constants.animExpressive : Constants.animNormal)) : Constants.animNormal

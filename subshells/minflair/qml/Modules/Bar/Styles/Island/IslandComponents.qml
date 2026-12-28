@@ -1,7 +1,5 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Window
 import Quickshell
 import "../../../../Core"
 import "../../../../Core/Services"
@@ -14,6 +12,8 @@ import "../../../Launcher" as LauncherModule
 import "../../../Music" as MusicModule
 import "../../../NotificationCenter" as NotificationCenterModule
 import "../../../PowerMenu" as PowerMenuModule
+import "../../../ScreenCapture" as ScreenCaptureModule
+import "../../../SystemUsage" as SystemUsageModule
 import "../../../WallpaperSelector" as WallpaperModule
 
 Item {
@@ -23,7 +23,7 @@ Item {
     required property var notificationService
 
     function getTargetPadding(panel) {
-        if (panel === "" || panel === "powerMenu")
+        if (panel === "" || panel === "screenshot" || panel === "powerMenu")
             return 0;
 
         return Constants.sizeLg;
@@ -46,11 +46,21 @@ Item {
         return 36;
     }
 
+    function getContentWidth(panel, item) {
+        let pad = getTargetPadding(panel);
+        return Math.max(0, getTargetWidth(panel, item, 0) - (pad * 2));
+    }
+
+    function getContentHeight(panel, item) {
+        let pad = getTargetPadding(panel);
+        return Math.max(0, getTargetHeight(panel, item) - (pad * 2));
+    }
+
     function getTargetRadius(panel) {
         if (panel === "")
             return getTargetHeight("", null) / 2;
 
-        if (panel === "powerMenu") {
+        if (panel === "screenshot" || panel === "powerMenu") {
             let optionRadius = Constants.sizeSm;
             return optionRadius + getTargetPadding(panel);
         }
@@ -72,12 +82,16 @@ Item {
             return musicComp;
         case "calendar":
             return calendarComp;
+        case "systemUsage":
+            return systemUsageComp;
         case "launcher":
             return launcherComp;
         case "clipboard":
             return clipboardComp;
         case "wallpaper":
             return wallpaperComp;
+        case "screenshot":
+            return screenshotComp;
         case "powerMenu":
             return powerMenuComp;
         default:
@@ -88,34 +102,8 @@ Item {
     Component {
         id: dashboardComp
 
-        Flickable {
-            id: dashboardView
-
-            readonly property int panelPadding: root.getTargetPadding("dashboard")
-            readonly property int availableHeight: Math.max(0, Math.floor(Screen.height * 0.85) - 2 * panelPadding)
-
-            implicitWidth: dashboard.implicitWidth
-            implicitHeight: Math.min(dashboard.implicitHeight, availableHeight)
-            contentWidth: width
-            contentHeight: dashboard.implicitHeight
-            flickableDirection: Flickable.VerticalFlick
-            boundsBehavior: Flickable.StopAtBounds
-            interactive: contentHeight > height
-            clip: true
-
-            DashboardModule.DashboardContent {
-                id: dashboard
-
-                width: dashboardView.width
-                widget: root.islandBar
-                isVertical: true
-                mediaEnabled: root.islandBar.isOpen && !root.islandBar.isRemoving && root.islandBar.bounceProgress >= 1
-            }
-
-            ScrollIndicator.vertical: ScrollIndicator {
-                visible: dashboardView.interactive
-            }
-
+        DashboardModule.DashboardContent {
+            widget: root.islandBar
         }
 
     }
@@ -135,7 +123,7 @@ Item {
 
         NotificationCenterModule.NotificationCenter {
             notificationService: root.notificationService
-            controlCenterOpen: visible && root.islandBar.isOpen
+            controlCenterOpen: true
         }
 
     }
@@ -153,6 +141,15 @@ Item {
         id: calendarComp
 
         CalendarModule.CalendarWidget {
+            widget: root.islandBar
+        }
+
+    }
+
+    Component {
+        id: systemUsageComp
+
+        SystemUsageModule.SystemUsageContent {
             widget: root.islandBar
         }
 
@@ -180,6 +177,15 @@ Item {
         id: wallpaperComp
 
         WallpaperModule.WallpaperSelectorContent {
+            widget: root.islandBar
+        }
+
+    }
+
+    Component {
+        id: screenshotComp
+
+        ScreenCaptureModule.ScreenCaptureContent {
             widget: root.islandBar
         }
 
