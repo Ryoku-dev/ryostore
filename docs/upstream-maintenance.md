@@ -205,7 +205,15 @@ For every upstream commit range the bot:
 7. keeps Ryoku's `qmldir` files in step with the files that were added, moved or
    removed beside them, and lists a file that used a type which is now gone;
 8. lists a `carry` entry with upstream's own diff when the source of an adapter
-   changes, kept on every run until someone resolves it, and lists a conflict on
+   changes, kept on every run until someone resolves it. Three cases need no
+   entry, and the PR lists each: the adapter already has upstream's new lines
+   between the same neighbours and no longer the old ones; a `qmldir` whose new
+   lines the bot could all add, because the port has their files (a type that
+   arrives later is listed wherever upstream lists it); and a new file under an
+   adapter glob such as `qml/scripts/**` that nothing names, which is listed as
+   "not carried". A `broken` row is also left out when the file is held or
+   removed in the same run and upstream's new text no longer uses the type. It
+   also lists a conflict on
    the adapter when merged files start using properties, functions or signals
    that upstream has and the adapter lacks. Such a file parses and then fails
    while the shell runs, so add the members to the adapter before resolving it;
@@ -239,8 +247,8 @@ can merge". `build.py --check` fails until the list is empty.
 
 ### What a fresh Ryoku lacks
 
-The bot reads every incoming file for QML modules, programs, Python packages and
-system services. Whatever the port did not use before and `tools/shipped.json`
+The bot reads every incoming file for QML modules, programs, Python packages,
+system services and `qs -c <name>` calls to a configuration Ryoku does not have. Whatever the port did not use before and `tools/shipped.json`
 does not list is at the top of the PR, modules first. A missing module stops
 every file that imports it, and everything that uses those files. Modules are
 also refused by the same import check `build.py` runs, unless
