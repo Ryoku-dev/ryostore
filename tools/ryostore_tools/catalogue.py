@@ -803,7 +803,7 @@ class _Item:
 
         files = payload_files(self.directory, self.label)
         gate = (shell_block["modules"], qml_modules) if shell_block else None
-        screen_item(self.directory, self.label, files, gate)
+        screen_item(self.directory, self.label, files, gate, self.draft)
         problems.extend(platform_name_problems(self.label, files))
         if shell_block is not None:
             gates = self.part_gates(shell_block, window_manager, files)

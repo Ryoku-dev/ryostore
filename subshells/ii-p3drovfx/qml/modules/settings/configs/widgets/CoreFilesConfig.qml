@@ -143,10 +143,6 @@ ContentPage {
                     value: "h264_vaapi"
                 },
                 {
-                    displayName: "H264 (Intel GPU - Quick Sync)",
-                    value: "h264_qsv"
-                },
-                {
                     displayName: "H264 (AMD GPU - AMF)",
                     value: "h264_amf"
                 },
@@ -161,10 +157,6 @@ ContentPage {
                 {
                     displayName: "HEVC (Intel/AMD GPU - VAAPI)",
                     value: "hevc_vaapi"
-                },
-                {
-                    displayName: "HEVC (Intel GPU - Quick Sync)",
-                    value: "hevc_qsv"
                 },
                 {
                     displayName: "HEVC (AMD GPU - AMF)",

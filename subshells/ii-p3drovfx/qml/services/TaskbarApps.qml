@@ -33,22 +33,15 @@ Singleton {
             const synthetic = {
                 id: "shell:" + shellAction.id,
                 name: Translation.tr(shellAction.name),
-                icon: shellAction.themeIcon || "material:" + shellAction.icon,
+                icon: "material:" + shellAction.icon,
                 materialIcon: shellAction.icon,
-                customLogo: shellAction.customLogo ?? "",
-                customLogoFallback: shellAction.customLogoFallback ?? "",
-                customMonoLogo: shellAction.customMonoLogo ?? "",
-                customMonoLogoFallback: shellAction.customMonoLogoFallback ?? "",
-                customIiPackLogo: shellAction.customIiPackLogo ?? "",
-                isShellApp: !shellAction.themeIcon,
+                isShellApp: true,
                 shellActionId: shellAction.id,
                 execute: () => ShellActionRegistry.trigger(shellAction.id)
             }
             _desktopEntryCache[appId] = synthetic
             return synthetic
         }
-        if (!PanelSchedule.afterFirstPaint)
-            return null
         const entry = DesktopEntries.heuristicLookup(appId)
         _desktopEntryCache[appId] = entry ?? null
         return _desktopEntryCache[appId]
@@ -64,13 +57,8 @@ Singleton {
     }
 
     Connections {
-        target: PanelSchedule.afterFirstPaint ? DesktopEntries : null
+        target: DesktopEntries
         function onApplicationsChanged() { root.invalidateDesktopEntryCache() }
-    }
-
-    Connections {
-        target: ShellActionRegistry
-        function onActionsChanged() { root.invalidateDesktopEntryCache() }
     }
 
     // ── App ID normalization ──────────────────────────────────────────────
@@ -263,25 +251,6 @@ Singleton {
             if (!root.iconPackApplying)
                 iconRedrawTimer.restart()
         }
-    }
-
-    // Shell app branding PNGs (File Manager, Gallery, Notes, Email, Calendar) can also be
-    // regenerated independently of DynamicTheme (e.g. switchwall.sh or Settings). Watch their
-    // metadata files so DockIcon reloads them without waiting for a shell restart.
-    FileView {
-        path: FileUtils.trimFileProtocol(Directories.state) + "/user/generated/apps/filemanager-branding.json"
-        watchChanges: true
-        onFileChanged: iconRedrawTimer.restart()
-    }
-    FileView {
-        path: FileUtils.trimFileProtocol(Directories.state) + "/user/generated/apps/shell-apps-branding.json"
-        watchChanges: true
-        onFileChanged: iconRedrawTimer.restart()
-    }
-    FileView {
-        path: FileUtils.trimFileProtocol(Directories.state) + "/user/generated/apps/gallery-branding.json"
-        watchChanges: true
-        onFileChanged: iconRedrawTimer.restart()
     }
 
     // Any other tool that rewrites an icon theme in place - a wallpaper-driven folder tint for

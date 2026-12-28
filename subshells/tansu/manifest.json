@@ -110,7 +110,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "d2da874b310b3e7ef329e3bbb721d4801a5a7c1d69d7de066ee75adf74c10181",
+      "sha256": "4c359c4184debfafdf5e8f142f8a566925c5b8bafc7ebd975aa5c86025ad7ee3",
       "size": 4182,
       "source": "item.toml"
     },
@@ -15334,8 +15334,8 @@
       "destination": "qml/modules/tansu/launcher/AppPlaceholder.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "232aa20c9ad4fc23674e2fdebeafcfd73cb85a8b03eda2f46722dd66bff2aaae",
-      "size": 2762,
+      "sha256": "478cab98a7874c4cd4818ca08a95b95b39fcccfad344fb07a509168b40b79e8d",
+      "size": 3076,
       "source": "qml/modules/tansu/launcher/AppPlaceholder.qml"
     },
     {
@@ -17785,6 +17785,14 @@
       "sha256": "ae416cc0757bacca0ee2da805f031d6a616322572037091ad5efdfedcd52514a",
       "size": 2201654,
       "source": "screenshots/subshell/wallpapers.webp"
+    },
+    {
+      "destination": "tests/app-letter.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ab018714b9a44403781344e33d4d07c5e8183dd93e1aa44533f83b6e120cd7bf",
+      "size": 1777,
+      "source": "tests/app-letter.test.mjs"
     },
     {
       "destination": "tests/capture.qml",
@@ -21539,7 +21547,7 @@
       ]
     },
     "desktop": {
-      "bytes": 47240719,
+      "bytes": 47242810,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
@@ -23729,6 +23737,7 @@
         "screenshots/subshell/settings.webp",
         "screenshots/subshell/wallpapers-detail.webp",
         "screenshots/subshell/wallpapers.webp",
+        "tests/app-letter.test.mjs",
         "tests/capture.qml",
         "tests/capture_check.py",
         "tests/desktop.py",
@@ -27385,7 +27394,7 @@
       ]
     },
     "launcher/tansu-phone": {
-      "bytes": 4012612,
+      "bytes": 4012926,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -39968,7 +39977,7 @@
       ]
     },
     "wallpaperPicker/tansu-wallpapers": {
-      "bytes": 4245621,
+      "bytes": 4245935,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -42733,5 +42742,5 @@
       "notifications"
     ]
   },
-  "version": "3.1.3"
+  "version": "3.1.4"
 }

@@ -48,15 +48,10 @@ Scope {
                     property bool monitorIsFocused: Quickshell.screens.length <= 1
                         || (screenName !== "" && focusedMonitorName !== "" && screenName === focusedMonitorName)
                     property bool contentKeepAlive: false
-                    // Prepare only the focused monitor after startup. Debounce monitor
-                    // changes so crossing a screen doesn't construct a window in passing.
-                    property bool warm: false
-                    property Timer warmTimer: Timer {
-                        interval: 350
-                        running: PanelSchedule.bootSettled && realOverviewLoader.monitorIsFocused
-                            && !GlobalStates.screenLocked && !realOverviewLoader.warm
-                        onTriggered: realOverviewLoader.warm = true
-                    }
+                    // Keep the focused window alive while it is visible or
+                    // while its closing animation still has pixels on screen.
+                    // The Scope and IPC shortcuts remain loaded, but this
+                    // expensive per-monitor PanelWindow is destroyed otherwise.
                     property bool visualActive: false
 
                     // The loaded window flips these from inside its own creation and destruction,
@@ -76,12 +71,10 @@ Scope {
                     onMonitorIsFocusedChanged: {
                         if (!monitorIsFocused) {
                             visualActive = false;
-                            warm = false;
                         }
                     }
 
-                    active: monitorIsFocused && (contentKeepAlive || GlobalStates.overviewOpen
-                        || visualActive || (warm && !GlobalStates.screenLocked))
+                    active: monitorIsFocused && (contentKeepAlive || GlobalStates.overviewOpen || visualActive)
 
                     onItemChanged: {
                         // Close-time cleanup runs before the exit animation ends.
@@ -428,14 +421,11 @@ Scope {
                         }
 
                         Component.onCompleted: {
-                            if (GlobalStates.overviewOpen) {
-                                realOverviewLoader.setVisualActiveLater(true);
-                                root.consumePendingSearchQuery();
-                                delayedGrabTimer.start();
-                            }
+                            realOverviewLoader.setVisualActiveLater(true);
                             root.overviewRevealProgress = root.evaluateOverviewShouldShow() ? 1.0 : 0.0;
                             root.overviewFadeProgress = root.overviewRevealProgress;
                             root._overviewRevealInitialized = true;
+                            root.consumePendingSearchQuery();
                         }
 
                         onKeepAliveChanged: realOverviewLoader.setContentKeepAliveLater(keepAlive)
@@ -487,8 +477,6 @@ Scope {
                                     return;
                                 }
                                 if (!GlobalStates.overviewOpen) {
-                                    delayedGrabTimer.stop();
-                                    grab.active = false;
                                     searchWidget.disableExpandAnimation();
                                     overviewScope.dontAutoCancelSearch = false;
                                 } else {
@@ -561,25 +549,27 @@ Scope {
                             }
 
                             Loader { // Real Gnome window picker input and affordances
-                                id: realGnomePickerLoader
                                 anchors.fill: parent
                                 // The Dynamic Island hosts the picker when it owns search.
                                 active: root.realGnome && root.monitorIsFocused && !GlobalStates.islandOwnsSearch
-                                source: active ? Qt.resolvedUrl("RealGnomeWindowPicker.qml") : ""
-                                Binding { target: realGnomePickerLoader.item; property: "screenName"; value: root.screen?.name ?? ""; when: realGnomePickerLoader.status === Loader.Ready }
-                                Binding { target: realGnomePickerLoader.item; property: "offsetX"; value: root.screenOffsetX; when: realGnomePickerLoader.status === Loader.Ready }
-                                Binding { target: realGnomePickerLoader.item; property: "offsetY"; value: root.screenOffsetY; when: realGnomePickerLoader.status === Loader.Ready }
-                                Binding { target: realGnomePickerLoader.item; property: "shown"; value: GlobalStates.overviewOpen && root.overviewShouldShow && !!root.backgroundController && root.backgroundController.progress > 0.9; when: realGnomePickerLoader.status === Loader.Ready }
+                                sourceComponent: RealGnomeWindowPicker {
+                                    screenName: root.screen?.name ?? ""
+                                    offsetX: root.screenOffsetX
+                                    offsetY: root.screenOffsetY
+                                    shown: GlobalStates.overviewOpen && root.overviewShouldShow
+                                        && !!root.backgroundController && root.backgroundController.progress > 0.9
+                                }
                             }
 
                             Loader { // Real Gnome workspace indicator
-                                id: realGnomeIndicatorLoader
                                 active: root.realGnome && root.monitorIsFocused && !GlobalStates.islandOwnsSearch
                                 x: root.screenOffsetX + ((root.screen?.width ?? 0) - (item ? item.width : 0)) / 2
                                 y: root.screenOffsetY + (root.screen?.height ?? 0) - root.monitorReserved[3] - 20 - (item ? item.height / 2 : 0)
-                                source: active ? Qt.resolvedUrl("RealGnomeWorkspaceIndicator.qml") : ""
-                                Binding { target: realGnomeIndicatorLoader.item; property: "screenName"; value: root.screen?.name ?? ""; when: realGnomeIndicatorLoader.status === Loader.Ready }
-                                Binding { target: realGnomeIndicatorLoader.item; property: "shown"; value: GlobalStates.overviewOpen && root.overviewShouldShow && !!root.backgroundController && root.backgroundController.progress > 0.6; when: realGnomeIndicatorLoader.status === Loader.Ready }
+                                sourceComponent: RealGnomeWorkspaceIndicator {
+                                    screenName: root.screen?.name ?? ""
+                                    shown: GlobalStates.overviewOpen && root.overviewShouldShow
+                                        && !!root.backgroundController && root.backgroundController.progress > 0.6
+                                }
                             }
 
                             Item { // Wrapper for animation
@@ -788,7 +778,7 @@ Scope {
                                 // opacity alone is what let the workspaces stay on
                                 // screen behind them.
                                 // Real Gnome has no grid: the plane and its neighbours are the workspaces.
-                                active: root.visible && !root.realGnome && !GlobalStates.searchOnlyMode && !GlobalStates.searchCenterMode && !Config.options.search.suggestions.enable && (Config?.options.overview.enable ?? true) && !root.searchPanelOwned && (root.overviewShouldShow || root.overviewFadeProgress > 0.001)
+                                active: root.visible && !root.realGnome && !GlobalStates.searchOnlyMode && !GlobalStates.searchCenterMode && !Config.options.search.suggestions.enable && (Config?.options.overview.enable ?? true) && !root.searchPanelOwned
                                 // Driven by the reveal progress alone. Gating this on
                                 // `overviewShouldShow` too meant a panel that opened
                                 // without ever changing the query could leave the grid
@@ -980,7 +970,7 @@ Scope {
         // the compositor sends `released` twice: once for the key release and once
         // for the modifier state change. The 50ms window catches both without
         // affecting normal press-release cycles.
-        property double _lastToggleTime: 0
+        property int _lastToggleTime: 0
 
         onPressed: {
             GlobalStates.superReleaseMightTrigger = true;

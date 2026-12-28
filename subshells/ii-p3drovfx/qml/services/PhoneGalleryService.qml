@@ -679,7 +679,6 @@ Singleton {
                 const nid = Notifications.publishInternalNotification({
                     appName: "ii tools",
                     appIcon: "image-x-generic",
-                    category: "transfer.complete",
                     summary: Translation.tr("Saved to Pictures/Phone"),
                     body: dest.split("/").pop(),
                     actions: [

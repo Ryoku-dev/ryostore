@@ -7,9 +7,6 @@ Loader {
     id: root
     property bool requested: false
     property int retainFor: 120000 // Two minutes for repeated shortcut lookups.
-    // Minimum Wayland teardown grace so rapid toggles never destroy a window
-    // in the same tick as unmap, even when a caller sets retainFor: 0.
-    readonly property int effectiveRetainFor: Math.max(400, root.retainFor)
     property bool retained: false
     active: root.requested || root.retained
     asynchronous: true
@@ -17,9 +14,15 @@ Loader {
     onRequestedChanged: {
         if (root.requested) {
             expiry.stop();
-            root.retained = true;
+            if (root.retainFor > 0)
+                root.retained = true;
+            else
+                root.retained = false;
         } else if (root.retained) {
-            expiry.restart();
+            if (root.retainFor > 0)
+                expiry.restart();
+            else
+                root.retained = false;
         }
     }
     // A released surface leaves its JS objects for a GC that may not come
@@ -40,7 +43,7 @@ Loader {
     }
     Timer {
         id: expiry
-        interval: root.effectiveRetainFor
+        interval: Math.max(0, root.retainFor)
         onTriggered: if (!root.requested) root.retained = false
     }
 }

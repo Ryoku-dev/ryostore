@@ -5,53 +5,44 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import Quickshell.Io
+import Quickshell.Networking as NativeNetwork
 import QtQuick
 import inir.modules.common.functions
 import inir.services
 import inir.services.network
-import shell.services as Ryoku
 
 /**
- * Network controls with link state from Ryoku's shared daemon topic.
+ * Native NetworkManager link state; nmcli remains the compatibility path and
+ * handles interactive Wi-Fi operations.
  */
 Singleton {
     id: root
 
-    readonly property bool wifi: simulatedLink.length > 0
-        ? simulatedLink === "wifi"
-        : Ryoku.Network.kind === "wifi"
-    readonly property bool ethernet: simulatedLink.length > 0
-        ? simulatedLink === "ethernet"
-        : Ryoku.Network.kind === "ethernet"
+    property bool wifi: true
+    property bool ethernet: false
+    // A Wi-Fi adapter is there, its radio on or off.
+    property bool wifiDevice: true
 
-    readonly property bool wifiEnabled: simulatedLink.length > 0
-        ? simulatedLink === "wifi" || simulatedLink === "searching" || simulatedLink === "connecting"
-        : Ryoku.Network.wifiRadio
+    property bool wifiEnabled: false
     property bool wifiScanning: false
     property bool wifiConnecting: connectProc.running
     property WifiAccessPoint wifiConnectTarget
     readonly property list<WifiAccessPoint> wifiNetworks: []
     readonly property WifiAccessPoint active: wifiNetworks.find(n => n.active) ?? null
-    readonly property string wifiStatus: simulatedLink.length > 0
-        ? simulatedLink === "wifi" ? "connected"
-        : simulatedLink === "connecting" ? "connecting"
-        : simulatedLink === "searching" ? "disconnected"
-        : "disabled"
-        : Ryoku.Network.wifiConnectivity === "Connected"
-        ? (Ryoku.Network.connectivity === "limited" ? "limited" : "connected")
-        : Ryoku.Network.wifiConnectivity === "Connecting" ? "connecting"
-        : wifiEnabled ? "disconnected" : "disabled"
+    property string wifiStatus: "disconnected"
 
-    readonly property string networkName: simulatedLink === "wifi" ? "Simulated Wi-Fi"
-        : simulatedLink === "ethernet" ? "Simulated cable"
-        : Ryoku.Network.kind === "wifi" ? Ryoku.Network.activeSsid
-        : Ryoku.Network.kind === "ethernet" ? "Ethernet" : ""
-    property int simulatedStrength: 80
-    readonly property int networkStrength: simulatedLink === "wifi"
-        ? simulatedStrength
-        : Math.round(Ryoku.Network.level * 100)
+    property string networkName: ""
+    property int _cachedStrength: 0
+    readonly property bool _wifiConnected: wifiStatus === "connected" || wifiStatus === "limited"
+    readonly property int networkStrength: !_wifiConnected ? 0
+        : Number.isFinite(_smoothedDbm) ? signalQuality(_smoothedDbm) : _cachedStrength
+    onNetworkNameChanged: _smoothedDbm = NaN
+    on_WifiConnectedChanged: if (!_wifiConnected) _smoothedDbm = NaN
+    onSimulatedLinkChanged: _smoothedDbm = NaN
 
-    readonly property string connectivity: Ryoku.Network.connectivity
+    // NetworkManager's own check: full | limited | portal | none | unknown. Unknown (no check
+    // configured, NM absent, not read yet) counts as online so nothing is hidden on a guess.
+    property string connectivity: "unknown"
     property string simulatedConnectivity: ""
     // `inir network simulateLink "wifi 40"` stands in for NetworkManager's link state (wifi strength, searching,
     // connecting, radio off, cable, no adapter) until `off` or a restart; the probes stop writing while it holds.
@@ -73,11 +64,10 @@ Singleton {
             ? "signal_wifi_off"
             : (root.wifiStatus === "connected" || root.wifiStatus === "limited")
                 ? (
-                    Network.networkStrength > 83 ? "signal_wifi_4_bar" :
-                    Network.networkStrength > 67 ? "network_wifi" :
-                    Network.networkStrength > 50 ? "network_wifi_3_bar" :
-                    Network.networkStrength > 33 ? "network_wifi_2_bar" :
-                    Network.networkStrength > 17 ? "network_wifi_1_bar" :
+                    root.networkStrength >= 80 ? "signal_wifi_4_bar" :
+                    root.networkStrength >= 55 ? "network_wifi_3_bar" :
+                    root.networkStrength >= 30 ? "network_wifi_2_bar" :
+                    root.networkStrength >= 10 ? "network_wifi_1_bar" :
                     "signal_wifi_0_bar"
                 )
                 : (root.wifiStatus === "connecting")
@@ -87,6 +77,14 @@ Singleton {
                         : (root.wifiStatus === "disabled")
                             ? "signal_wifi_off"
                             : "signal_wifi_bad"
+
+    property real _smoothedDbm: NaN
+    property bool _procWirelessUnavailable: false
+
+    // Convert live RSSI (dBm) to 0-100% (-50 dBm = 100%, -100 dBm = 0%).
+    function signalQuality(dbm: real): int {
+        return Math.max(0, Math.min(100, Math.round(2 * (dbm + 100))))
+    }
 
     // Control
     function enableWifi(enabled = true): void {
@@ -104,12 +102,43 @@ Singleton {
         rescanProcess.running = true;
     }
 
-    function connectToWifiNetwork(accessPoint: WifiAccessPoint): void {
-        accessPoint.askingPassword = false;
-        root.wifiConnectTarget = accessPoint;
-        // We use this instead of `nmcli connection up SSID` because this also creates a connection profile
-        connectProc.exec(["nmcli", "dev", "wifi", "connect", accessPoint.ssid])
+    // NetworkManager groups compatible profiles by SSID. A profile's display
+    // name can differ from it and a second band can have the stronger AP.
+    function _wifiProfile(ssid: string): string {
+        let uuid = ""
+        let newest = -1
+        for (const device of NativeNetwork.Networking.devices.values) {
+            if (device.type !== NativeNetwork.DeviceType.Wifi) continue
+            for (const network of device.networks.values) {
+                if (network.name !== ssid) continue
+                for (const profile of network.nmSettings) {
+                    if (!profile?.uuid) continue
+                    const stamp = Number(profile.read()?.connection?.timestamp ?? 0)
+                    if (stamp > newest) {
+                        uuid = profile.uuid
+                        newest = stamp
+                    }
+                }
+            }
+        }
+        return uuid
+    }
 
+    function connectToWifiNetwork(accessPoint: WifiAccessPoint): void {
+        if (!accessPoint || connectProc.running) return
+        accessPoint.profileUuid = root._wifiProfile(accessPoint.ssid)
+        root._activate(accessPoint, "")
+    }
+
+    function _activate(accessPoint: WifiAccessPoint, password: string): void {
+        const uuid = accessPoint.profileUuid
+        const args = uuid ? ["connection", "up", "uuid", uuid] : ["device", "wifi", "connect", accessPoint.ssid]
+        accessPoint.askingPassword = false
+        root.wifiConnectTarget = accessPoint
+        connectProc.needsSecret = false
+        connectProc.stdinEnabled = password.length > 0
+        connectProc.input = password
+        connectProc.exec(["nmcli", ...(password ? ["--ask"] : []), ...args])
     }
 
     function disconnectWifiNetwork(): void {
@@ -152,14 +181,8 @@ Singleton {
     }
 
     function changePassword(network: WifiAccessPoint, password: string, username = ""): void {
-        // TODO: enterprise wifi with username
-        network.askingPassword = false;
-        // changePasswordProc.onExited re-runs connectProc, whose own onExited has
-        // already nulled the target — restore it so the retry can report back.
-        root.wifiConnectTarget = network;
-        changePasswordProc.exec({
-            "command": ["nmcli", "connection", "modify", network.ssid, "wifi-sec.psk", password]
-        })
+        if (!network || connectProc.running || !password || /[\r\n]/.test(password)) return
+        root._activate(network, password)
     }
 
     Process {
@@ -168,30 +191,33 @@ Singleton {
 
     Process {
         id: connectProc
+        property bool needsSecret: false
+        property string input: ""
         environment: ({
             LANG: "C",
             LC_ALL: "C"
         })
-        stdout: SplitParser {
-            onRead: line => {
-                // print(line)
-                getNetworks.running = true
-            }
+        // Supply a retry through nmcli's prompt, never in argv or by editing
+        // a possibly unrelated profile that happens to share this name.
+        onStarted: {
+            if (!input) return
+            write(input + "\n")
+            input = ""
+            stdinEnabled = false
         }
         stderr: SplitParser {
             onRead: line => {
-                // print("err:", line)
-                if (line.includes("Secrets were required") && root.wifiConnectTarget) {
-                    root.wifiConnectTarget.askingPassword = true
-                }
+                if (/secrets were required|no secrets|password .*not given|psk: property is missing/i.test(line))
+                    connectProc.needsSecret = true
             }
         }
         onExited: (exitCode, exitStatus) => {
-            // Guarded: this handler nulls the target, and changePasswordProc re-runs
-            // connectProc, so a password retry lands here a second time.
-            if (!root.wifiConnectTarget) return;
-            root.wifiConnectTarget.askingPassword = (exitCode !== 0)
+            input = ""
+            const target = root.wifiConnectTarget
             root.wifiConnectTarget = null
+            if (exitCode === 0) root.refreshActiveNetworkDetails()
+            else if (target && target.isSecure && needsSecret) target.askingPassword = true
+            else if (target) Quickshell.execDetached(["notify-send", "-a", "Shima", Translation.tr("Wi-Fi"), Translation.tr("Not connected")])
         }
     }
 
@@ -199,14 +225,6 @@ Singleton {
         id: disconnectProc
         stdout: SplitParser {
             onRead: getNetworks.running = true
-        }
-    }
-
-    Process {
-        id: changePasswordProc
-        onExited: { // Re-attempt connection after changing password
-            connectProc.running = false
-            connectProc.running = true
         }
     }
 
@@ -221,26 +239,254 @@ Singleton {
         }
     }
 
+    // Debounce timer for network status updates
+    Timer {
+        id: _updateDebounce
+        interval: 200
+        repeat: false
+        onTriggered: root._doUpdate()
+    }
 
+    // Status update (debounced — nmcli monitor can emit rapid bursts)
     function update() {
-        if (root.simulatedLink.length > 0)
-            return;
-        root.networkChanged();
-        if (!getNetworks.running)
-            getNetworks.running = true;
+        _updateDebounce.restart();
     }
 
     signal networkChanged()
 
-    Component.onCompleted: Qt.callLater(() => root.update())
+    readonly property bool _nativeStatus: SystemInfo.runtimeHas(["network-link-state"])
+        && typeof NativeNetwork.Networking.linkState?.ethernet === "boolean"
+
+    on_NativeStatusChanged: {
+        if (root._destroying) return
+        subscriber.running = !root._nativeStatus
+        root.update()
+    }
+
+    function _applyNativeLink(): void {
+        if (root._destroying || !root._nativeStatus || root.simulatedLink.length > 0) return
+        const state = NativeNetwork.Networking.linkState
+        root.ethernet = state.ethernet
+        root.wifi = state.wifi
+        root.wifiDevice = state.wifiDevice
+        root.wifiEnabled = state.wifiEnabled
+        root.wifiStatus = state.wifiStatus
+        root.connectivity = state.connectivity
+        root.networkName = state.name
+        if (root._wifiConnected) {
+            if (Number.isFinite(state.strength)) root._cachedStrength = state.strength
+            else updateNetworkStrength.running = true
+        } else root._cachedStrength = 0
+    }
 
     Connections {
-        target: Ryoku.Network
-        function onConnectionChanged(): void { root.update() }
-        function onWifiChanged(): void { root.update() }
-        function onWiredChanged(): void { root.update() }
-        function onVpnProfilesChanged(): void { root.update() }
-        function onWgTunnelsChanged(): void { root.update() }
+        target: root._nativeStatus ? NativeNetwork.Networking : null
+        ignoreUnknownSignals: true
+        function onLinkStateChanged() { root._applyNativeLink() }
+        function onConnectionsChanged() { root.update() }
+    }
+
+    // Actual update logic
+    function _doUpdate() {
+        if (root.simulatedLink.length > 0)
+            return;
+        if (root._nativeStatus) {
+            root._applyNativeLink()
+            root.networkChanged()
+            return
+        }
+        root.networkChanged();
+        updateConnectionType.startCheck();
+        wifiStatusProcess.running = true
+        updateNetworkStrength.running = true
+    }
+
+    property bool _destroying: false
+
+    Component.onCompleted: {
+        if (!root._nativeStatus) subscriber.running = true
+        // Prime initial state even when NetworkManager is unavailable.
+        Qt.callLater(() => root.update())
+    }
+
+    Component.onDestruction: {
+        root._destroying = true
+        monitorRetry.stop()
+        subscriber.running = false
+    }
+
+    // A missing or restarting NetworkManager must not cause a tight spawn loop.
+    Timer {
+        id: monitorRetry
+        interval: 1500
+        onTriggered: if (!root._destroying && !root._nativeStatus) subscriber.running = true
+    }
+
+    Process {
+        id: subscriber
+        running: false
+        command: ShellExec.parentBoundArgs(["nmcli", "monitor"])
+        onStarted: root.update()
+        onRunningChanged: if (!running && !root._destroying && !root._nativeStatus) monitorRetry.restart()
+        stdout: SplitParser {
+            onRead: root.update()
+        }
+    }
+
+    Process {
+        id: updateConnectionType
+        property string buffer
+        // LANG=C: nmcli localizes device STATE ("connected" → "conectado" etc.), and the
+        // parser below matches English keywords. Without this, wifi state detection silently
+        // fails on non-English desktops — indicator shows disconnected while actually connected.
+        environment: ({
+            LANG: "C",
+            LC_ALL: "C"
+        })
+        command: ["sh", "-c", "nmcli -t -f TYPE,STATE d status && nmcli -t -f CONNECTIVITY g; busctl --system get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager org.freedesktop.NetworkManager PrimaryConnectionType 2>/dev/null || echo unknown"]
+        running: false
+        function startCheck() {
+            buffer = "";
+            updateConnectionType.running = true;
+        }
+        stdout: SplitParser {
+            onRead: data => {
+                updateConnectionType.buffer += data + "\n";
+            }
+        }
+        onExited: (exitCode, exitStatus) => {
+            if (root._nativeStatus || root.simulatedLink.length > 0)
+                return;
+            const lines = updateConnectionType.buffer.trim().split('\n');
+            const primary = (lines.pop() ?? "").split('"')[1] ?? ""
+            const connectivity = (lines.pop() ?? "").trim()
+            let hasEthernet = false;
+            let hasWifi = false;
+            let wifiStatus = "disconnected";
+            lines.forEach(line => {
+                if (line.startsWith("ethernet:") && line.slice(9) === "connected")
+                    hasEthernet = true;
+                else if (line.includes("wifi:")) {
+                    if (line.includes("disconnected")) {
+                        wifiStatus = "disconnected"
+                    }
+                    else if (line.includes("connected")) {
+                        hasWifi = true;
+                        wifiStatus = "connected"
+
+                        if (connectivity === "limited") {
+                            hasWifi = false;
+                            wifiStatus = "limited"
+                        }
+                    }
+                    else if (line.includes("connecting")) {
+                        wifiStatus = "connecting"
+                    }
+                    else if (line.includes("unavailable")) {
+                        wifiStatus = "disabled"
+                    }
+                }
+            });
+            root.connectivity = ["full", "limited", "portal", "none"].includes(connectivity) ? connectivity : "unknown";
+            root.wifiStatus = wifiStatus;
+            root.ethernet = hasEthernet && primary !== "802-11-wireless";
+            updateNetworkName.primary = primary
+            updateNetworkName.running = true
+            root.wifi = hasWifi;
+            root.wifiDevice = lines.some(line => line.startsWith("wifi:"));
+            // No active AP means no signal line. Clear the last reading here.
+            if (wifiStatus !== "connected" && wifiStatus !== "limited")
+                root._cachedStrength = 0;
+        }
+    }
+
+    Process {
+        id: updateNetworkName
+        property string primary
+        command: ["nmcli", "-t", "-f", "NAME,TYPE", "c", "show", "--active"]
+        running: false
+        stdout: StdioCollector {
+            onStreamFinished: {
+                // A VPN is an active connection too, and it often sorts first, which used
+                // to make the bar show the VPN profile's name instead of the network's.
+                const carriers = ["802-11-wireless", "802-3-ethernet"];
+                const skipped = ["vpn", "wireguard", "tun", "tap", "bridge", "loopback"];
+                let carrier = "";
+                let fallback = "";
+                for (const line of text.split("\n")) {
+                    if (line.trim().length === 0) continue;
+                    const parts = line.replace(/\\:/g, "\u0000").split(":").map(part => part.replace(/\u0000/g, ":"));
+                    if (parts.length < 2) continue;
+                    const name = parts[0];
+                    const type = parts[parts.length - 1];
+                    if (carriers.includes(type)) {
+                        if (type === updateNetworkName.primary) { carrier = name; break; }
+                        if (!carrier) carrier = name
+                    }
+                    if (fallback.length === 0 && !skipped.includes(type)) fallback = name;
+                }
+                if (!root._nativeStatus && root.simulatedLink.length === 0)
+                    root.networkName = carrier || fallback;
+            }
+        }
+    }
+
+    Process {
+        id: updateNetworkStrength
+        running: false
+        environment: ({ LC_ALL: "C" })
+        command: ["nmcli", "-t", "-f", "ACTIVE,SIGNAL", "device", "wifi", "list", "--rescan", "no"]
+        stdout: SplitParser {
+            onRead: data => {
+                if (root.simulatedLink.length === 0 && (!root._nativeStatus || !Number.isFinite(NativeNetwork.Networking.linkState.strength)) && /^yes:\d+$/.test(data))
+                    root._cachedStrength = Number(data.slice(4))
+            }
+        }
+    }
+
+    // NetworkManager's nmcli strength comes from the last scan and lags behind;
+    // /proc/net/wireless exposes the live connection RSSI.
+    FileView {
+        id: wirelessStrength
+        path: root._wifiConnected && !root.simulatedLink && !root._procWirelessUnavailable ? "/proc/net/wireless" : ""
+        preload: true
+        onLoaded: {
+            if (!path) return
+            // With several radios we cannot reliably identify the active interface here.
+            const rows = text().split("\n").filter(l => /^\s*\S+:\s+\S+\s+\S+\s+-\d/.test(l))
+            const dbm = rows.length === 1 ? parseFloat(rows[0].trim().split(/\s+/)[3]) : NaN
+            root._smoothedDbm = dbm < 0 && dbm >= -120
+                ? (Number.isFinite(root._smoothedDbm) ? root._smoothedDbm * 0.65 + dbm * 0.35 : dbm)
+                : NaN
+        }
+        onLoadFailed: {
+            if (!path) return
+            root._smoothedDbm = NaN
+            root._procWirelessUnavailable = true
+        }
+    }
+
+    Timer {
+        interval: 4000
+        running: wirelessStrength.path.length > 0
+        repeat: true
+        onTriggered: wirelessStrength.reload()
+    }
+
+    Process {
+        id: wifiStatusProcess
+        command: ["nmcli", "radio", "wifi"]
+        Component.onCompleted: running = !root._nativeStatus
+        environment: ({
+            LANG: "C",
+            LC_ALL: "C"
+        })
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (!root._nativeStatus && root.simulatedLink.length === 0)
+                    root.wifiEnabled = text.trim() === "enabled";
+            }
+        }
     }
 
     Process {
@@ -263,7 +509,7 @@ Singleton {
                         active: net[0] === "yes",
                         strength: parseInt(net[1]),
                         frequency: parseInt(net[2]),
-                        ssid: net[3],
+                        ssid: net[3]?.replace(rep2, ":"),
                         bssid: net[4]?.replace(rep2, ":") ?? "",
                         security: net[5] || "",
                         rate: net[6] || ""
@@ -318,9 +564,14 @@ Singleton {
         onExited: root.update()
     }
 
+    /// Whether the shell can reach the internet, as NetworkManager sees it. Surfaces that show online content
+    /// (wallpaper sources, news, anime, weather, calendars, lyrics) read this to say why they are empty instead of
+    /// failing quietly.
     IpcHandler {
         target: "network"
 
+        /// Print the state as JSON: `online`, `connectivity` (`full`, `limited`, `portal`, `none`, `unknown`),
+        /// connection name
         function status(): string {
             return JSON.stringify({
                 online: root.online,
@@ -332,15 +583,20 @@ Singleton {
                 name: root.networkName
             });
         }
+        /// Ask NetworkManager to check connectivity again, for example after signing in to a captive portal
         function check(): void {
             connectivityCheck.running = true;
         }
+        /// Pretend the connectivity is `none`, `limited`, `portal` or `full` until the shell restarts; any other
+        /// value clears it. For testing
         function simulate(state: string): string {
             const s = (state ?? "").trim();
             root.simulatedConnectivity = ["full", "limited", "portal", "none"].includes(s) ? s : "";
             return root.effectiveConnectivity;
         }
         // "wifi 40", "searching", "connecting", "radio off", "ethernet", "none" (no adapter) or "off".
+        /// Pretend the link is `"wifi 40"` (a signal strength), `searching`, `connecting`, `"radio off"`, `ethernet`
+        /// or `none` (no adapter) until `off` or a restart. For testing
         function simulateLink(spec: string): string {
             const words = String(spec ?? "").trim().toLowerCase().split(/\s+/).filter(w => w.length > 0);
             const kind = words[0] ?? "off";
@@ -350,9 +606,14 @@ Singleton {
                 return status();
             }
             root.simulatedLink = kind;
-            root.simulatedStrength = kind === "wifi"
-                ? Math.max(0, Math.min(100, parseInt(words[1] ?? "80") || 0))
-                : 0;
+            root.ethernet = kind === "ethernet";
+            root.wifiEnabled = kind === "wifi" || kind === "searching" || kind === "connecting";
+            root.wifiStatus = kind === "wifi" ? "connected" : kind === "connecting" ? "connecting"
+                : kind === "searching" ? "disconnected" : "disabled";
+            root.wifi = kind === "wifi";
+            root.wifiDevice = kind !== "none";
+            root._cachedStrength = kind === "wifi" ? Math.max(0, Math.min(100, parseInt(words[1] ?? "80") || 0)) : 0;
+            root.networkName = kind === "wifi" ? "Simulated Wi-Fi" : kind === "ethernet" ? "Simulated cable" : "";
             return status();
         }
     }

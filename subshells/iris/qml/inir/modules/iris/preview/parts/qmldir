@@ -1,6 +1,7 @@
 module inir.modules.iris.preview.parts
 PreviewScene 1.0 PreviewScene.qml
 Plate 1.0 Plate.qml
+PreviewLens 1.0 PreviewLens.qml
 Caption 1.0 Caption.qml
 OffState 1.0 OffState.qml
 IslandPill 1.0 IslandPill.qml

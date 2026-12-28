@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Effects
 import Quickshell.Widgets
 import inir.services
+import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
@@ -87,7 +88,8 @@ PreviewScene {
             // Only the picture under this tile, with the blur's reach around it: ten tiles never blur ten scenes.
             ShaderEffectSource {
                 id: frostSource
-                readonly property real reach: IrisStyle.glassBlurMax
+                readonly property real reach: IrisStyle.glassBlurMax + (IrisStyle.liquidGlass ? Math.ceil(LiquidStyle.throwOf(tile.width, tile.height)) : 0)
+                mipmap: IrisStyle.liquidGlass
                 x: -frostSource.reach; y: -frostSource.reach
                 width: tile.width + 2 * frostSource.reach; height: tile.height + 2 * frostSource.reach
                 visible: false
@@ -97,14 +99,21 @@ PreviewScene {
             }
             MultiEffect {
                 anchors.fill: frostSource
-                visible: tile.glass
+                visible: tile.glass && !IrisStyle.liquidGlass
                 source: frostSource
                 blurEnabled: true
                 blur: IrisStyle.glassBlurAmount
                 blurMax: IrisStyle.glassBlurMax
                 saturation: IrisStyle.glassSaturation
             }
-            Rectangle { anchors.fill: parent; visible: tile.glass; color: ColorUtils.applyAlpha(IrisStyle.surfaceOpaque, IrisStyle.glassTint) }
+            PreviewLens {
+                anchors.fill: parent
+                backdrop: tile.glass && IrisStyle.liquidGlass ? frostSource : null
+                radius: plate.radius
+                screenX: frostSource.reach
+                screenY: frostSource.reach
+            }
+            Rectangle { anchors.fill: parent; visible: tile.glass && !IrisStyle.liquidGlass; color: ColorUtils.applyAlpha(IrisStyle.surfaceOpaque, IrisStyle.glassTint) }
             IrisGlassEdge { anchors.fill: parent; visible: (tile.glass || IrisStyle.edgeLit) && shown; radius: plate.radius }
             IrisText {
                 anchors.centerIn: parent

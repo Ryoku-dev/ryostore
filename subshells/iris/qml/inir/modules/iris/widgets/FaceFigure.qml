@@ -7,6 +7,17 @@ StyledText {
     id: root
     required property var face
     property real size: 40
+    // The width it has: a longer figure (a 12 h time, three digits) is set smaller, by its widest digits so it does not jump
+    // as they change. 0: as large as asked.
+    property real room: 0
+    readonly property int pixel: {
+        const asked = root.face.px(root.size)
+        if (!(root.room > 0)) return asked
+        const text = String(root.text).replace(/[0-9]/g, "0")
+        const taken = Math.ceil(ruler.advanceWidth(text)) - Math.round(asked * 0.03) * text.length
+        return taken <= root.room ? asked : Math.max(root.face.px(12), Math.floor(asked * root.room / taken))
+    }
+    FontMetrics { id: ruler; font.family: root.font.family; font.weight: root.font.weight; font.features: root.font.features; font.pixelSize: root.face.px(root.size) }
     // The figure's ink. While a change rolls, the text keeps its metrics and the cells below draw the glyphs.
     property color tone: face.ink
     // A changed digit rolls: the old one leaves upward as the new one rises into its place (Apple's numeric text,
@@ -79,10 +90,10 @@ StyledText {
         }
     }
     font.family: face.fontNumbers
-    font.pixelSize: face.px(size)
+    font.pixelSize: root.pixel
     font.weight: face.figureWeight
     font.features: ({ "tnum": 1 })
-    font.letterSpacing: Math.round(-face.px(size) * 0.03)
+    font.letterSpacing: Math.round(-root.pixel * 0.03)
     maximumLineCount: 1
     // Whole-pixel size: a text's fractional natural size puts every neighbour after it off the pixel grid.
     width: Math.ceil(implicitWidth)

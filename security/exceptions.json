@@ -227,51 +227,9 @@
     },
     {
       "rule": "edition.distro_tool",
-      "path": "subshells/iris/qml/inir/modules/common/functions/Session.qml",
-      "sha256": "cde1b92f9d46788d164dbdc9dcfa76b74664ae98c9da7c3669ac0f700dc1d17f",
-      "reason": "The explicit session action uses systemctl on a systemd host and falls back to loginctl otherwise.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/iris/qml/inir/modules/common/functions/ShellExec.qml",
-      "sha256": "ee53b8a16185acc04004ef844d63642776169c8ba7f1ffc6e8bdb032e3c448a1",
-      "reason": "This constant supplies the optional systemd-run tool name to the launch adapter.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/iris/qml/inir/scripts/capture-windows.sh",
-      "sha256": "c4358cc5e46c74d9d6b0c42f3936119170ce02c7d39ec3a3a312458d29bfe7ea",
-      "reason": "A bounded user-manager availability probe selects the supported capture path.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
       "path": "subshells/iris/qml/inir/scripts/clipboard-copy.sh",
       "sha256": "f07322c56b3ee1fb3653b8cd74f67a89bd4cd0ceb27363d905211e3b7675f850",
       "reason": "The clipboard owner uses a transient user service only after availability checks and falls back to wl-copy.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/iris/qml/inir/services/GameMode.qml",
-      "sha256": "596b87769692a08dbf3dc5296781f0b07fa008de6d2aa799c0a8a8ee71438a4f",
-      "reason": "The game switch records whether an active user overlay was stopped, and restores only that user service.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/iris/qml/inir/services/Updates.qml",
-      "sha256": "ac3229a31e0024d9d4630ac2a258d4fb119664562bfc2553aaadd0d85143dd14",
-      "reason": "The package check probes the available backend and runs its query or dry-run operation.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/iris/qml/inir/services/deferred/PackageSearch.qml",
-      "sha256": "d28e9dff50f1055feffb9f511b7f5faf08c2602de5bf7969d4e1ae85b1d0e3cf",
-      "reason": "The user chooses a package operation. The detected backend selects the command and package names are positional arguments.",
       "expires": "2027-06-13"
     },
     {
@@ -552,6 +510,97 @@
       "path": "subshells/nomarchy/tests/host-seam.sh",
       "sha256": "8f7767c391035bf527d947c701aa469a9464ec5d6643ac7abcdb613a0bd16b50",
       "reason": "The isolated test replaces privilege and power tools with logging stubs in a temporary PATH.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/modules/ansi/modules/JournalPane.qml",
+      "sha256": "af41296ebb562c394f9342f2f9460cd87402726c09b145c0f31bdd92f55fd6df",
+      "reason": "ANSi's journal pane reads journalctl when a person opens it; where there is no journal it has nothing to show. ryoku-host has no log reader.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/modules/ii/sidebarLeft/SoftwareView.qml",
+      "sha256": "46508f553777e2a91522f552cbafca47bc681e666780886156905205e8991609",
+      "reason": "Labels naming the package manager the helper detected; nothing is run.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.download_run",
+      "path": "subshells/iris/qml/inir/modules/shared/regionSelector/RegionSelection.qml",
+      "sha256": "19f3f9e11d18db18863fdfae754b58b3dd8f1ef4a9ff8e983a991b6622c97119",
+      "reason": "Image search: curl uploads the picture the person chose and its answer is only an address handed to xdg-open; nothing downloaded is run.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "exec.os_system",
+      "path": "subshells/iris/qml/inir/scripts/shima/core.py",
+      "sha256": "e0c424023eb60c0952fd09449c2c14dfe48a9ef50cb80ceb909f17f9d2b642d0",
+      "reason": "The helper becomes the program it was asked for, with an argument list and no shell, so signals and exit codes reach the caller.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/scripts/shima/store.py",
+      "sha256": "2fc83ac380cd17d4bda53a7902fad952c46053e4ff8d4bd2a9e2eb553d8304b3",
+      "reason": "Read-only package queries of whichever manager ryoku-host names; every install and removal goes through ryoku-host.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/AppCatalog.qml",
+      "sha256": "28e5c3cc942a57c9c79d4dd3e9b4d05f70af7ab97a743279c59a7aef0bfd50cb",
+      "reason": "Names of the detected manager compared as data; installs go through the helper and ryoku-host.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/GameMode.qml",
+      "sha256": "a2d73e8f1397a272b84dcd27e6d6bd88b86f01a8e07966ef39f03dccc6b31c67",
+      "reason": "Stops and restarts a discover-overlay user service only after checking that systemd runs; otherwise it uses pkill.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/GlobalActions.qml",
+      "sha256": "e6106bf138762742fc752494ab0fab103b7ef0d2091eac8e565fd5e72cf71653",
+      "reason": "Search keywords of the package actions; nothing is run.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/Updates.qml",
+      "sha256": "ca5c368823a7373ce5c1f8fdcdebc7cbbd8e6379a6a73f4d9bf8f5dc27919035",
+      "reason": "The update count probes which package manager exists and runs only its query.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/deferred/PackageSearch.qml",
+      "sha256": "2c5b06b60e0d8702eaafb4e8401cf53f0994c4101af424470eac572a2f698dd5",
+      "reason": "Recognises an old default command string and replaces it with the system's update.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/services/deferred/SessionWarnings.qml",
+      "sha256": "3c617aaa795055f180cc3c0b0c796798b93c74b42d496f34335f945f016fe9b6",
+      "reason": "Process names given to pidof to warn before a logout during a package operation; none is run.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/tests/test_helper.py",
+      "sha256": "174b3e1809608af533a8d9f9bde85ff455a1db8338e01b1a0764eefb966a8446",
+      "reason": "The test's fake package managers and the calls it expects from them.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/tests/test_modular.py",
+      "sha256": "6e882f417fd055e173616732e41517fcb1c7d0d91af373d585345dba7c2c8fa5",
+      "reason": "A test string naming a package manager; nothing is run.",
       "expires": "2027-06-13"
     }
   ]

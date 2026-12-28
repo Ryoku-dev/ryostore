@@ -7,10 +7,12 @@ import inir.services
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "WallpaperSources.js" as Sources
 
 /**
  * Wallpaper browser request owner. Wallhaven is handled natively; curated anime
- * sources reuse the existing Booru provider URL and mapping contracts.
+ * sources reuse the existing Booru provider URL and mapping contracts. Live catalogs beside
+ * MotionBGs (MoeWalls, LiveWallpapers4Free) are read in WallpaperSources.js.
  */
 QtObject {
     id: root
@@ -54,7 +56,46 @@ QtObject {
     property string _lastTagSuggestionProvider: "wallhaven"
     property var _lastTagSuggestions: ([])
 
-    readonly property var wallpaperProviderIds: ["wallhaven", "commons", "konachan", "yandere", "motionbgs"]
+    readonly property var wallpaperProviderIds: ["wallhaven", "commons", "konachan", "yandere", "safebooru", "danbooru", "motionbgs", "moewalls", "lw4f", "desktophut", "sakuga", "commonsvideo"]
+    // Sources whose results are video loops, in the order pickers offer them.
+    readonly property var liveProviderIds: ["motionbgs", "moewalls", "lw4f", "desktophut", "sakuga", "commonsvideo"]
+    readonly property var pictureProviderIds: ["wallhaven", "commons", "konachan", "yandere", "safebooru", "danbooru"]
+    // What `wallhaven.sources` picks, as provider ids in catalog order; `browse` still opens any source.
+    readonly property var pickedProviderIds: {
+        const asked = Array.from(Config.options?.wallhaven?.sources ?? ["wallhaven", "live"]).map(id => String(id) === "live" ? "motionbgs" : String(id))
+        return root.wallpaperProviderIds.filter(id => asked.includes(id))
+    }
+    // Settings write the picked ids back: MotionBGs as "live", the others as themselves.
+    function setPicked(providerId, picked): void {
+        const id = String(providerId) === "motionbgs" ? "live" : String(providerId)
+        const now = root.pickedProviderIds.map(each => each === "motionbgs" ? "live" : each).filter(each => each !== id)
+        Config.setNestedValue("wallhaven.sources", picked ? now.concat([id]) : now)
+    }
+    function isLive(providerId): bool {
+        return root.liveProviderIds.includes(String(providerId))
+    }
+
+    // The wider gallery (OnlineWallpapers.qml): every source, a larger grid and a preview. Made when first asked for,
+    // destroyed when it closes; one at a time.
+    property var browser: null
+    function openBrowser(id = "wallhaven", query = "", monitor = "", destination = ""): void {
+        if (!(Config.options?.wallhaven?.enable ?? true)) return
+        if (!browser) {
+            const component = Qt.createComponent(Qt.resolvedUrl("../modules/shared/wallpaperSelector/OnlineWallpapers.qml"))
+            if (component.status !== Component.Ready) {
+                console.warn("[Wallhaven]", component.errorString())
+                return
+            }
+            browser = component.createObject(root)
+            if (!browser) return
+        }
+        const target = destination || Wallpapers.currentSelectionTarget()
+        GlobalStates.wallpaperSelectorOpen = false
+        GlobalStates.wallpaperLauncherOpen = false
+        GlobalStates.coverflowSelectorOpen = false
+        Wallpapers.cancelWallpaperPreview()
+        browser.openSource(id === "live" ? "motionbgs" : id, query, monitor, target)
+    }
 
     function _normalizedProvider(providerId): string {
         return root.wallpaperProviderIds.includes(providerId) ? providerId : "wallhaven"
@@ -65,7 +106,7 @@ QtObject {
     property real rateLimitedUntilMs: 0
     readonly property bool isRateLimited: nowMs < rateLimitedUntilMs
 
-    readonly property bool _active: (Config.options?.sidebar?.wallhaven?.enable ?? true) && (GlobalStates?.sidebarLeftOpen ?? false)
+    readonly property bool _active: (Config.options?.wallhaven?.enable ?? true) && (GlobalStates?.sidebarLeftOpen ?? false)
 
     property Timer wallhavenClock: Timer {
         // Removed: nowMs is updated on-demand in handlers that need it
@@ -122,6 +163,8 @@ QtObject {
     // Tag fetch queue
     property var tagQueue: ([])
     property var wallpaperTagCache: ({})
+    // What a wallpaper's own page adds to a search result: tags with their category and the uploader.
+    property var wallpaperDetails: ({})
     property var _wallpaperTagCacheKeys: []
     readonly property int wallpaperTagCacheLimit: 256
     property var wallpaperTagRequests: ({})
@@ -130,6 +173,65 @@ QtObject {
     readonly property string apiBase: "https://wallhaven.cc/api/v1"
     readonly property string apiSearchEndpoint: apiBase + "/search"
 
+    readonly property string catalogUserAgent: "iNiR/3.2.1 (https://github.com/snowarch/iNiR)"
+    // Donmai requires an identifying agent for its media CDN too. Qt Image
+    // cannot attach that header per request; share a bounded, lazy local
+    // download queue across every picker instead of retrying rejected URLs.
+    signal catalogImageFinished(string remote, string local)
+    property var _catalogImages: ({})
+    property var _catalogQueue: []
+    property int _catalogRunning: 0
+    property var _catalogPending: ({})
+    function catalogNeedsAgent(remote): bool {
+        return /^https:\/\/cdn\.donmai\.us\/[A-Za-z0-9_./-]+$/.test(String(remote ?? ""))
+    }
+    function catalogCachedImage(remote): string {
+        return root._catalogImages[String(remote ?? "")] ?? ""
+    }
+    function requestCatalogImage(remote): void {
+        const url = String(remote ?? "")
+        if (!root.catalogNeedsAgent(url) || root._catalogImages[url] || root._catalogPending[url]) return
+        root._catalogPending[url] = true
+        root._catalogQueue.push(url)
+        root._pumpCatalogImages()
+    }
+    function _pumpCatalogImages(): void {
+        while (root._catalogRunning < 4 && root._catalogQueue.length > 0) {
+            const url = root._catalogQueue.shift()
+            const path = Directories.booruPreviews + "/donmai/" + Qt.md5(url)
+            const worker = root.catalogImageWorker.createObject(root, {remote:url, targetPath:path})
+            if (!worker) {
+                delete root._catalogPending[url]
+                root.catalogImageFinished(url, "")
+                continue
+            }
+            ++root._catalogRunning
+            worker.running = true
+        }
+    }
+    property Component catalogImageWorker: Component {
+        Process {
+            id: worker
+            required property string remote
+            required property string targetPath
+            command: ["sh", "-c",
+                "out=\"$1\"; if [ -s \"$out\" ]; then exit 0; fi; mkdir -p -- \"${out%/*}\" || exit 1; tmp=\"$out.part.$$\"; trap 'rm -f -- \"$tmp\"' EXIT; curl -fsS --proto \"=https\" --connect-timeout 5 --max-time 25 --max-filesize 33554432 -A \"$2\" -o \"$tmp\" \"$3\" && [ -s \"$tmp\" ] && file -b --mime-type \"$tmp\" | grep -q \"^image/\" && mv -f -- \"$tmp\" \"$out\"",
+                "catalog-image", targetPath, root.catalogUserAgent, remote]
+            onExited: code => {
+                const local = code === 0 ? Qt.resolvedUrl(worker.targetPath).toString() : ""
+                if (local) {
+                    root._catalogImages[worker.remote] = local
+                    const keys = Object.keys(root._catalogImages)
+                    if (keys.length > 512) delete root._catalogImages[keys[0]]
+                }
+                delete root._catalogPending[worker.remote]
+                --root._catalogRunning
+                root.catalogImageFinished(worker.remote, local)
+                worker.destroy()
+                Qt.callLater(root._pumpCatalogImages)
+            }
+        }
+    }
     property string defaultUserAgent: Config.options?.networking?.userAgent || "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
 
     property string tagSuggestionBase: "https://wallhaven.cc/tag/search"
@@ -567,6 +669,13 @@ QtObject {
             }
             root._storeWallpaperTags(id, joined)
             _applyTagsToResponses(id, joined)
+            const details = Object.assign({}, root.wallpaperDetails)
+            details[id] = {
+                tags: tags.map(t => ({ name: String(t.name ?? ""), category: String(t.category ?? "") })),
+                uploader: String(data.uploader?.username ?? ""),
+                origin: String(data.source ?? "")
+            }
+            root.wallpaperDetails = details
         } catch (e) {
             console.log("[Wallhaven] Failed to parse detail response:", e)
             root._storeWallpaperTags(id, "")
@@ -581,8 +690,8 @@ QtObject {
     }
 
     // Config-driven options
-    property string apiKey: (Config.options?.sidebar?.wallhaven?.apiKey ?? "").trim()
-    property int defaultLimit: Config.options?.sidebar?.wallhaven?.limit ?? 24
+    property string apiKey: (Config.options?.wallhaven?.apiKey ?? "").trim()
+    property int defaultLimit: Config.options?.wallhaven?.limit ?? 24
     property bool allowNsfw: Persistent.states?.booru?.allowNsfw ?? false
     property string sortingMode: "toplist"
     property string topRange: "1w"
@@ -634,6 +743,10 @@ QtObject {
         params.push("categories=" + requestedCategory)
 
         const fit = fitProfile ?? root.activeFitProfile
+        if (fit?.colors)
+            params.push("colors=" + encodeURIComponent(String(fit.colors).replace(/^#/, "")))
+        if (fit?.mode === "any" && fit?.ratios)
+            params.push("ratios=" + encodeURIComponent(fit.ratios))
         if (fit?.mode !== "any") {
             if (fit?.ratioCode)
                 params.push("ratios=" + encodeURIComponent(fit.ratioCode))
@@ -690,6 +803,7 @@ QtObject {
     }
 
     readonly property string motionBgsBase: "https://motionbgs.com"
+    property var _motionBgsTagOf: ({})
 
     function _buildMotionBgsUrl(tags, page) {
         const words = (tags || []).map(tag => String(tag).trim()).filter(tag => tag.length > 0)
@@ -701,6 +815,9 @@ QtObject {
         const query = words.join(" ")
         if (query.length === 0)
             return root.motionBgsBase + "/tag:anime/" + (pageNumber > 1 ? pageNumber + "/" : "")
+        const tag = root._motionBgsTagOf[query.toLowerCase()]
+        if (tag)
+            return root.motionBgsBase + "/tag:" + tag + "/" + (pageNumber > 1 ? pageNumber + "/" : "")
         return root.motionBgsBase + "/search?q=" + encodeURIComponent(query) + (pageNumber > 1 ? "&page=" + pageNumber : "")
     }
 
@@ -735,7 +852,7 @@ QtObject {
                 "is_nsfw": false,
                 "md5": Qt.md5("motionbgs:" + id),
                 "preview_url": root.motionBgsBase + "/i/c/546x308/media/" + id + "/" + file,
-                "sample_url": motion,
+                "sample_url": root.motionBgsBase + "/i/c/960x540/media/" + id + "/" + file,
                 "motion_url": motion,
                 "file_url": root.motionBgsBase + "/dl/hd/" + id + "/",
                 "file_url_4k": is4k ? root.motionBgsBase + "/dl/4k/" + id + "/" : "",
@@ -764,6 +881,7 @@ QtObject {
     }
     function providerName(providerId): string {
         return ({ wallhaven: "Wallhaven", commons: "Wikimedia Commons", motionbgs: "MotionBGs" })[providerId]
+            ?? (Sources.supports(providerId) ? Sources.names[providerId] : undefined)
             ?? Booru.providers[providerId]?.name ?? String(providerId)
     }
 
@@ -823,6 +941,8 @@ QtObject {
                 ? root._buildCommonsUrl(requestedTags, providerLimit, page)
             : requestedProvider === "motionbgs"
                 ? root._buildMotionBgsUrl(requestedTags, page)
+            : Sources.supports(requestedProvider)
+                ? Sources.uri(requestedProvider, requestedTags, page, 24)
                 : Booru.constructRequestUrlForProvider(requestedProvider,
                     ["konachan", "yandere"].includes(requestedProvider) ? root._booruSortTags(requestedTags, sorting) : requestedTags,
                     nsfw, providerLimit, page || 1)
@@ -848,8 +968,13 @@ QtObject {
         runningRequests += 1
 
         const command = root._curlGetArgs(20)
-        command.push("-w", "\n__HTTP__%{http_code}")
-        if (requestedProvider === "wallhaven" || requestedProvider === "motionbgs")
+        if (requestedProvider === "motionbgs")
+            command.push("-L", "-w", "\n__URL__%{url_effective}\n__HTTP__%{http_code}")
+        else
+            command.push("-L", "-w", "\n__HTTP__%{http_code}")
+        if (["safebooru", "danbooru", "sakuga", "commonsvideo"].includes(requestedProvider))
+            command.push("-H", "User-Agent: " + root.catalogUserAgent)
+        else if (requestedProvider === "wallhaven" || root.isLive(requestedProvider))
             command.push("-H", "User-Agent: " + defaultUserAgent)
         else if (requestedProvider === "waifu.im")
             command.push("-H", "Accept-Version: v7")
@@ -898,6 +1023,7 @@ QtObject {
         if (!text || text.length === 0) {
             _log("[Wallhaven] Request failed: empty response")
             newResponse.message = root.unreachableMessage(root._currentSearchProvider)
+            newResponse.failed = true
             root._appendResponse(newResponse)
             root.responseFinished()
             if (root._currentSearchResponse === newResponse)
@@ -920,19 +1046,35 @@ QtObject {
                 httpStatus = parseInt(text.substring(altIdx + 8), 10) || 0
             }
         }
-        if (root._currentSearchProvider !== "motionbgs")
+        if (["moewalls", "desktophut"].includes(root._currentSearchProvider)) {
+            // HTML pages; nothing to cut out.
+        } else if (root._currentSearchProvider !== "motionbgs") {
             body = root._extractJsonPayload(body)
+        } else {
+            const urlIdx = body.lastIndexOf("\n__URL__")
+            if (urlIdx >= 0) {
+                const landed = /\/tag:([^\/?#]+)\//.exec(body.substring(urlIdx + 8))
+                const asked = (newResponse.tags ?? []).map(tag => String(tag).trim()).filter(tag => tag.length > 0).join(" ").toLowerCase()
+                if (landed && asked.length > 0 && !asked.startsWith("tag:"))
+                    root._motionBgsTagOf[asked] = landed[1]
+                body = body.substring(0, urlIdx)
+            }
+        }
 
         if (httpStatus === 429) {
-            root.rateLimitedUntilMs = Date.now() + 30000
-            newResponse.message = Translation.tr("Wallhaven rate limit reached. Wait a moment and try again.")
+            if (root._currentSearchProvider === "wallhaven") root.rateLimitedUntilMs = Date.now() + 30000
+            newResponse.message = Translation.tr("%1 rate limit reached. Wait a moment and try again.").arg(root.providerName(root._currentSearchProvider))
+            newResponse.failed = true
             root._appendResponse(newResponse)
             root.responseFinished()
             root._currentSearchResponse = null
             root._processPendingSearch()
             return
         }
-        if (root._currentSearchProvider === "motionbgs" && httpStatus === 404 && (newResponse.page || 1) > 1) {
+        // Past the last page the HTML catalogs answer 404 and WordPress's API 400.
+        if (["motionbgs", "moewalls", "lw4f"].includes(root._currentSearchProvider)
+                && (httpStatus === 404 || (httpStatus === 400 && root._currentSearchProvider === "lw4f"))
+                && (newResponse.page || 1) > 1) {
             newResponse.message = Translation.tr("No more results for this search.")
             root._appendResponse(newResponse)
             root.responseFinished()
@@ -942,13 +1084,15 @@ QtObject {
         }
         if (httpStatus > 0 && httpStatus !== 200) {
             _log("[Wallhaven] HTTP", httpStatus)
-            if (httpStatus === 401)
+            newResponse.failed = true
+            if (httpStatus === 401 && root._currentSearchProvider === "wallhaven")
                 newResponse.message = Translation.tr("Wallhaven rejected your API key. Check the key in settings and that your account allows NSFW.")
             else if ([502, 503, 504].includes(httpStatus))
                 newResponse.message = Translation.tr("%1 is temporarily unavailable (HTTP %2).")
-                    .arg("Wallhaven").arg(httpStatus)
+                    .arg(root.providerName(root._currentSearchProvider)).arg(httpStatus)
             else
-                newResponse.message = Translation.tr("Wallhaven request failed (HTTP %1).").arg(httpStatus)
+                newResponse.message = Translation.tr("%1 request failed (HTTP %2).")
+                    .arg(root.providerName(root._currentSearchProvider)).arg(httpStatus)
             root._appendResponse(newResponse)
             root.responseFinished()
             root._currentSearchResponse = null
@@ -965,6 +1109,7 @@ QtObject {
                     newResponse.message = apiError.toLowerCase().includes("unauthor")
                         ? Translation.tr("Wallhaven rejected your API key. Check the key in settings and that your account allows NSFW.")
                         : Translation.tr("Wallhaven API error: %1").arg(apiError)
+                    newResponse.failed = true
                     console.log("[Wallhaven] API error:", apiError)
                     root._appendResponse(newResponse)
                     root.responseFinished()
@@ -973,6 +1118,8 @@ QtObject {
                     return
                 }
                 var list = payload.data || []
+                newResponse.lastPage = Number(payload.meta?.last_page ?? 0)
+                newResponse.total = Number(payload.meta?.total ?? 0)
                 images = list.map(function(item) {
                     var path = item.path || ""
                     var thumbs = item.thumbs || {}
@@ -1000,7 +1147,16 @@ QtObject {
                         "sample_url": sample,
                         "file_url": path,
                         "file_ext": fileExt,
-                        "source": item.url
+                        "source": item.url,
+                        "page_url": item.url ?? "",
+                        "origin_url": item.source ?? "",
+                        "views": Number(item.views ?? 0),
+                        "favorites": Number(item.favorites ?? 0),
+                        "colors": Array.isArray(item.colors) ? item.colors : [],
+                        "category": item.category ?? "",
+                        "file_size": Number(item.file_size ?? 0),
+                        "file_type": item.file_type ?? "",
+                        "created_at": item.created_at ?? ""
                     }
                 })
             } else if (root._currentSearchProvider === "commons") {
@@ -1031,6 +1187,9 @@ QtObject {
                 })
             } else if (root._currentSearchProvider === "motionbgs") {
                 images = root._parseMotionBgs(body)
+            } else if (Sources.supports(root._currentSearchProvider)) {
+                images = Sources.parse(root._currentSearchProvider, body)
+                    .map(image => Object.assign(image, { "md5": Qt.md5(image.md5) }))
             } else if (root._currentSearchProvider === "picsum") {
                 const payload = JSON.parse(body)
                 const fit = root._currentSearchFitProfile
@@ -1084,6 +1243,7 @@ QtObject {
         } catch (e) {
             console.log("[Wallhaven] Failed to parse response:", e)
             newResponse.message = failMessage
+            newResponse.failed = true
         }
 
         root._appendResponse(newResponse)
@@ -1128,7 +1288,157 @@ QtObject {
                 return
             root.pendingSearch = null
             Qt.callLater(() => root.makeRequest(next.tags, next.nsfw, next.limit,
-                next.page, next.category, next.generation, next.provider, next.fitProfile))
+                next.page, next.category, next.generation, next.provider, next.fitProfile, next.sorting))
         }
     }
+
+    readonly property var wallhavenExclusions: ["-bikini", "-swimwear", "-lingerie", "-underwear", "-cleavage", "-ecchi",
+        "-panties", "-ass", "-boobs", "-nude"]
+    readonly property var suggestivePattern: /(^|[\s_,.-])(bikinis?|swimsuits?|swimwear|lingerie|panties|pantsu|underwear|bra|cleavage|breasts?|boobs?|nipples?|nude|naked|topless|bottomless|ecchi|thong|sideboob|underboob|see[_-]through|bunny[_ ]girl|undressing|towel|onsen|bathing|ass|butt|sexy|seductive|lewd|erotic|sensual)([\s_,.-]|$)/i
+    function suggestiveImage(image): bool {
+        return root.suggestivePattern.test(String(image?.tags ?? "") + " " + String(image?.title ?? "") + " " + String(image?.slug ?? ""))
+    }
+    // Pages overlap when a catalog adds posts between two requests: each wallpaper shows once.
+    function safeImages(provider: string, suggestive: bool): var {
+        const seen = new Set()
+        return (root.responses ?? []).filter(response => response && response.provider === provider)
+            .reduce((all, response) => all.concat((response.images ?? []).filter(image => {
+                if (!image || image.is_nsfw || !image.file_url || (!suggestive && root.suggestiveImage(image)))
+                    return false
+                const id = String(image.id ?? image.file_url)
+                if (seen.has(id))
+                    return false
+                seen.add(id)
+                return true
+            })), [])
+    }
+
+    property string fetchingKey: ""
+    property real fetchProgress: 0
+    signal fetched(string key, string path)
+    signal fetchFailed(string key)
+
+    function fetchPath(entry, sharp: bool): string {
+        const clean = text => String(text ?? "").replace(/[^A-Za-z0-9._-]/g, "").replace(/^\.+/, "")
+        const ext = clean(String(entry.ext || String(entry.file ?? "").split("?")[0].split(".").pop() || "jpg").toLowerCase()) || "jpg"
+        // Loops keep MotionBGs' old names, so a download from before is still found.
+        const name = entry.video === true
+            ? clean(root.isLive(entry.provider) ? entry.provider : "motionbgs") + "-" + clean(entry.slug || entry.id) + (sharp ? "-4k" : "") + (ext === "webm" ? ".webm" : ".mp4")
+            : clean(entry.provider + "-" + entry.id) + "." + ext
+        return String(Directories.booruDownloads).replace(/\/+$/, "") + "/" + name
+    }
+    function fetch(entry, sharp: bool): void {
+        if (!entry?.file || root.fetchingKey.length > 0)
+            return
+        const useSharp = sharp && entry.video === true && String(entry.file4k ?? "").length > 0
+        root.fetchingKey = String(entry.key ?? "")
+        root.fetchProgress = 0
+        root.fetchCheck.path = root.fetchPath(entry, useSharp)
+        root.fetchCheck.url = useSharp ? String(entry.file4k) : String(entry.file)
+        // MoeWalls signs each download on the wallpaper's page: that page is read first, then sent as the referrer.
+        root.fetchCheck.video = entry.video === true
+        root.fetchCheck.page = (entry.provider === "moewalls" && /^https:\/\/moewalls\.com\//.test(String(entry.file)))
+            || (entry.provider === "desktophut" && /^https:\/\/www\.desktophut\.com\/[\w-]+$/.test(String(entry.file))) ? String(entry.file) : ""
+        root.fetchCheck.running = true
+    }
+    function _fetchDone(path: string): void {
+        const key = root.fetchingKey
+        root.fetchingKey = ""
+        root.fetchProgress = 0
+        if (path.length > 0) {
+            Wallpapers.favoriteLanded(key, path)
+            root.fetched(key, path)
+        } else {
+            root.fetchFailed(key)
+        }
+    }
+    function _fetchStart(url: string, referer: string): void {
+        const command = ["curl", "-fL", "-#", "--proto", "=https", "--max-filesize", "209715200", "--create-dirs", "-A", url.startsWith("https://cdn.donmai.us/") ? root.catalogUserAgent : root.defaultUserAgent]
+        if (referer.length > 0)
+            command.push("-e", referer)
+        command.push("-o", root.fetchCheck.path + ".part", url)
+        root.fetchGet.command = command
+        root.fetchGet.running = true
+    }
+    property Process fetchCheck: Process {
+        property string path: ""
+        property string url: ""
+        property string page: ""
+        property bool video: false
+        command: ["stat", "-c", "%s", root.fetchCheck.path]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (Number(text.trim()) > 0) {
+                    root._fetchDone(root.fetchCheck.path)
+                    return
+                }
+                if (root.fetchCheck.page.length > 0) {
+                    root.fetchPage.command = root._curlGetArgs(20).concat(["-L", "--proto", "=https",
+                        "-H", "User-Agent: " + root.defaultUserAgent, root.fetchCheck.page])
+                    root.fetchPage.running = true
+                    return
+                }
+                root._fetchStart(root.fetchCheck.url, "")
+            }
+        }
+    }
+    property Process fetchPage: Process {
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const link = root.fetchCheck.page.startsWith("https://www.desktophut.com/") ? Sources.desktopMovie(text) : Sources.moeWallsDownload(text)
+                if (link.length === 0) {
+                    console.warn("[Wallhaven] No download link on", root.fetchCheck.page)
+                    root._fetchDone("")
+                    return
+                }
+                root._fetchStart(link, root.fetchCheck.page)
+            }
+        }
+    }
+    property Process fetchGet: Process {
+        stderr: SplitParser {
+            splitMarker: "\r"
+            onRead: line => {
+                const found = /([0-9.]+)%\s*$/.exec(line)
+                if (found) root.fetchProgress = Math.min(1, Number(found[1]) / 100)
+            }
+        }
+        onExited: exitCode => {
+            if (exitCode !== 0) {
+                root.fetchClean.command = ["rm", "-f", root.fetchCheck.path + ".part"]
+                root.fetchClean.running = true
+                root._fetchDone("")
+                return
+            }
+            if (root.fetchCheck.video) {
+                root.fetchSniff.command = ["head", "-c", "16", root.fetchCheck.path + ".part"]
+                root.fetchSniff.running = true
+                return
+            }
+            root._fetchLand()
+        }
+    }
+    function _fetchLand(): void {
+        root.fetchLand.command = ["mv", "-f", root.fetchCheck.path + ".part", root.fetchCheck.path]
+        root.fetchLand.running = true
+    }
+    // A catalog that loses a file answers with a page, not an error: only a real MP4 or WebM lands as a loop.
+    property Process fetchSniff: Process {
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (/ftyp/.test(text) || text.charCodeAt(0) === 0x1A) {
+                    root._fetchLand()
+                    return
+                }
+                console.warn("[Wallhaven] Download is not a video:", root.fetchCheck.url)
+                root.fetchClean.command = ["rm", "-f", root.fetchCheck.path + ".part"]
+                root.fetchClean.running = true
+                root._fetchDone("")
+            }
+        }
+    }
+    property Process fetchLand: Process {
+        onExited: exitCode => root._fetchDone(exitCode === 0 ? root.fetchCheck.path : "")
+    }
+    property Process fetchClean: Process {}
 }

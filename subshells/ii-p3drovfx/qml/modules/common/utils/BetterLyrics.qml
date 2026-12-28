@@ -26,6 +26,7 @@ Item {
     readonly property bool hasWordLines: root.hasSyncedLines && root.lines.some(l => (l.words?.length ?? 0) > 0)
     // Done with the current track, found or not (or not asked to look).
     readonly property bool settled: !root.enabled || root.loadedKey === root.fetchKey
+    property var _cache: ({})
     property var _negativeCache: ({})
 
     property string loadedKey: ""
@@ -154,121 +155,11 @@ Item {
             .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
     }
 
-    function _normalizeTtmlAgent(rawAgent, agentOrder) {
-        if (!rawAgent)
-            return "";
-        const id = String(rawAgent).trim();
-        if (!id)
-            return "";
-        const lower = id.toLowerCase();
-        if (lower === "v1000" || lower === "all" || lower === "both" || lower === "group" || lower === "chorus")
-            return "both";
-        if (lower === "v1")
-            return "v1";
-        if (lower === "v2")
-            return "v2";
-        if (!(id in agentOrder)) {
-            const idx = Object.keys(agentOrder).length;
-            agentOrder[id] = idx === 0 ? "v1" : (idx === 1 ? "v2" : "both");
-        }
-        return agentOrder[id];
-    }
-
-    function _extractTtmlWords(htmlFragment, defaultEndTime) {
-        const words = [];
-        const spanRegex = /<span\b([^>]*)>([\s\S]*?)<\/span>(\s*)/gi;
-        let spanMatch;
-        while ((spanMatch = spanRegex.exec(htmlFragment)) !== null) {
-            const spanAttrs = spanMatch[1];
-            const spanContent = spanMatch[2];
-            const trailingSpace = spanMatch[3] !== undefined ? spanMatch[3] : " ";
-            const spanBegin = /\bbegin=["']([^"']+)["']/i.exec(spanAttrs);
-            const spanEnd = /\bend=["']([^"']+)["']/i.exec(spanAttrs);
-            const spanText = decodeXmlEntities(spanContent.replace(/<[^>]+>/g, ""));
-
-            if (spanBegin && spanText) {
-                const bTime = parseTime(spanBegin[1]);
-                const eTime = spanEnd ? parseTime(spanEnd[1]) : 0;
-                words.push({
-                    text: spanText,
-                    trailingSpace: trailingSpace,
-                    begin: bTime,
-                    end: eTime > 0 ? eTime : 0,
-                    startTime: bTime,
-                    endTime: eTime > 0 ? eTime : 0
-                });
-            }
-        }
-        for (let w = 0; w < words.length; w++) {
-            if (words[w].end <= words[w].begin) {
-                const nextBegin = (w + 1 < words.length)
-                    ? words[w + 1].begin
-                    : (defaultEndTime > words[w].begin ? defaultEndTime : words[w].begin + 0.35);
-                words[w].end = Math.max(words[w].begin + 0.1, nextBegin);
-                words[w].endTime = words[w].end;
-            }
-        }
-        return words;
-    }
-
-    // Extract <span ... role="x-bg">...</span> using balanced tag depth so nested
-    // word-level <span> elements inside background vocals are never cut at the first </span>.
-    function _extractBgSpans(content) {
-        const bgFragments = [];
-        const openBgRegex = /<span\b[^>]*\b(?:ttm:)?role=["']x-bg["'][^>]*>/gi;
-        const tagRegex = /<\/?span\b[^>]*>/gi;
-        let mainParts = [];
-        let cursor = 0;
-        let openMatch;
-
-        while ((openMatch = openBgRegex.exec(content)) !== null) {
-            if (openMatch.index < cursor)
-                continue;
-            mainParts.push(content.slice(cursor, openMatch.index));
-            const innerStart = openMatch.index + openMatch[0].length;
-            tagRegex.lastIndex = innerStart;
-            let depth = 1;
-            let innerEnd = -1;
-            let afterEnd = innerStart;
-            let tagMatch;
-
-            while ((tagMatch = tagRegex.exec(content)) !== null) {
-                const tag = tagMatch[0];
-                if (tag.startsWith("</")) {
-                    depth--;
-                    if (depth === 0) {
-                        innerEnd = tagMatch.index;
-                        afterEnd = tagMatch.index + tag.length;
-                        break;
-                    }
-                } else if (!tag.endsWith("/>")) {
-                    depth++;
-                }
-            }
-
-            if (innerEnd >= 0) {
-                bgFragments.push(content.slice(innerStart, innerEnd));
-                mainParts.push(" ");
-                cursor = afterEnd;
-                openBgRegex.lastIndex = afterEnd;
-            } else {
-                // Unclosed tag fallback: treat rest as background fragment
-                bgFragments.push(content.slice(innerStart));
-                cursor = content.length;
-                break;
-            }
-        }
-
-        mainParts.push(content.slice(cursor));
-        return { mainContent: mainParts.join(""), bgFragments: bgFragments };
-    }
-
     function parseTtmlLyrics(ttmlText) {
         if (!ttmlText)
             return [];
 
         const parsed = [];
-        const agentOrder = {};
         const pRegex = /<p\b([^>]*)>([\s\S]*?)<\/p>/gi;
         let match;
 
@@ -278,55 +169,58 @@ Item {
 
             const beginMatch = /\bbegin=["']([^"']+)["']/i.exec(attrs);
             const endMatch = /\bend=["']([^"']+)["']/i.exec(attrs);
-            const agentMatch = /\b(?:ttm:)?agent=["']([^"']+)["']/i.exec(attrs);
-            const pIsBg = /\b(?:ttm:)?role=["']x-bg["']/i.test(attrs);
-            const voice = root._normalizeTtmlAgent(agentMatch ? agentMatch[1] : "", agentOrder);
-
             let time = beginMatch ? parseTime(beginMatch[1]) : 0;
             let endTime = endMatch ? parseTime(endMatch[1]) : 0;
 
-            // Extract nested background vocal spans (<span ttm:role="x-bg">...</span>)
-            // separately when mixed with lead vocals, so they render as right-aligned
-            // tertiary background lines with their own word timing.
-            const extracted = pIsBg
-                ? { mainContent: content, bgFragments: [] }
-                : root._extractBgSpans(content);
-            const mainContent = extracted.mainContent;
-            const bgFragments = extracted.bgFragments;
+            const words = [];
+            const spanRegex = /<span\b([^>]*)>([\s\S]*?)<\/span>(\s*)/gi;
+            let spanMatch;
 
-            const words = root._extractTtmlWords(mainContent, endTime);
+            while ((spanMatch = spanRegex.exec(content)) !== null) {
+                const spanAttrs = spanMatch[1];
+                const spanContent = spanMatch[2];
+                const trailingSpace = spanMatch[3] !== undefined ? spanMatch[3] : " ";
+                const spanBegin = /\bbegin=["']([^"']+)["']/i.exec(spanAttrs);
+                const spanEnd = /\bend=["']([^"']+)["']/i.exec(spanAttrs);
+                const spanText = decodeXmlEntities(spanContent.replace(/<[^>]+>/g, ""));
+
+                if (spanBegin && spanText) {
+                    const bTime = parseTime(spanBegin[1]);
+                    const eTime = spanEnd ? parseTime(spanEnd[1]) : 0;
+                    words.push({
+                        text: spanText,
+                        trailingSpace: trailingSpace,
+                        begin: bTime,
+                        end: eTime > 0 ? eTime : 0,
+                        startTime: bTime,
+                        endTime: eTime > 0 ? eTime : 0
+                    });
+                }
+            }
+
+            // Ensure positive duration for every word/syllable
+            for (let w = 0; w < words.length; w++) {
+                if (words[w].end <= words[w].begin) {
+                    const nextBegin = (w + 1 < words.length)
+                        ? words[w + 1].begin
+                        : (endTime > words[w].begin ? endTime : words[w].begin + 0.35);
+                    words[w].end = Math.max(words[w].begin + 0.1, nextBegin);
+                    words[w].endTime = words[w].end;
+                }
+            }
+
             if (!beginMatch && words.length > 0)
                 time = words[0].begin;
             if (!endMatch && words.length > 0)
                 endTime = words[words.length - 1].end;
 
-            const text = decodeXmlEntities(mainContent.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+            const text = decodeXmlEntities(content.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
             if (text) {
                 parsed.push({
                     time,
                     endTime,
                     text,
-                    words,
-                    voice,
-                    isBackground: pIsBg
-                });
-            }
-
-            for (let b = 0; b < bgFragments.length; b++) {
-                const frag = bgFragments[b];
-                const bgWords = root._extractTtmlWords(frag, endTime);
-                const bgText = decodeXmlEntities(frag.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
-                if (!bgText)
-                    continue;
-                const bgStart = bgWords.length > 0 ? bgWords[0].begin : (time + 0.01 * (b + 1));
-                const bgEnd = bgWords.length > 0 ? bgWords[bgWords.length - 1].end : endTime;
-                parsed.push({
-                    time: bgStart,
-                    endTime: bgEnd,
-                    text: bgText,
-                    words: bgWords,
-                    voice,
-                    isBackground: true
+                    words
                 });
             }
         }
@@ -441,7 +335,12 @@ Item {
 
     function retryFetch() {
         const key = root.queryKey;
-        cache.remove(key);
+        if (root._cache[key]) {
+            const next = Object.assign({}, root._cache);
+            delete next[key];
+            root._cache = next;
+            root.saveCache();
+        }
         delete root._negativeCache[key];
 
         root.resetState();
@@ -451,8 +350,8 @@ Item {
 
     function ensureFetched() {
         // Defer fetching until the initial cache load finishes so we neither
-        // miss cache hits over the network nor write before the cache is ready.
-        if (!root.enabled || !cache.ready)
+        // miss cache hits over the network nor write before _cache is loaded.
+        if (!root.enabled || lyricFileView.isInitialLoad)
             return;
 
         if (!root.queryTitle || !root.queryArtist) {
@@ -521,30 +420,81 @@ Item {
     onFetchKeyChanged: {
         root.resetState();
 
-        if (!cache.ready)
-            return;
-        if (!root.applyCached() && root.enabled)
+        if (lyricFileView.isInitialLoad) {
             fetchDebounce.restart();
+            return;
+        }
+
+        const cached = getCached(root.queryKey);
+        if (cached) {
+            root.fetchedLines = cached.lines || [];
+            root.plainLyricsText = cached.plainLyrics || "";
+            root.loading = false;
+            root.error = "";
+            root.loadedKey = root.fetchKey;
+        } else if (root.enabled) {
+            fetchDebounce.restart();
+        }
     }
 
-    function applyCached() {
-        const cached = cache.get(root.queryKey);
-        if (!cached)
-            return false;
-        root.fetchedLines = cached.lines || [];
-        root.plainLyricsText = cached.plainLyrics || "";
-        root.loading = false;
-        root.error = "";
-        root.loadedKey = root.fetchKey;
-        return true;
+    function getCached(key) {
+        return root._cache[key] || null;
     }
 
-    LyricsCache {
-        id: cache
-        source: "betterlyrics"
+    function setCache(key, data) {
+        if (lyricFileView.isInitialLoad || !PanelSchedule.bootSettled)
+            return;
+        root._cache[key] = data;
+        saveCache();
+    }
+
+    function saveCache() {
+        if (lyricFileView.isInitialLoad || !PanelSchedule.bootSettled)
+            return;
+        lyricFileView.setText(JSON.stringify(root._cache, null, 2));
+    }
+
+    FileView {
+        id: lyricFileView
+        // Defer opening/parsing the multi-MB cache until startup panels settle.
+        path: PanelSchedule.bootSettled ? Directories.betterlyricsCachePath : ""
+        property bool isInitialLoad: true
+
         onLoaded: {
-            if (!root.applyCached())
-                root.ensureFetched();
+            if (!PanelSchedule.bootSettled)
+                return;
+            if (isInitialLoad) {
+                try {
+                    const loaded = JSON.parse(lyricFileView.text() || "{}");
+                    root._cache = loaded;
+                } catch (e) {
+                    root._cache = {};
+                }
+                isInitialLoad = false;
+
+                if (root.fetchKey) {
+                    const cached = getCached(root.queryKey);
+                    if (cached) {
+                        root.fetchedLines = cached.lines || [];
+                        root.plainLyricsText = cached.plainLyrics || "";
+                        root.loading = false;
+                        root.error = "";
+                        root.loadedKey = root.fetchKey;
+                        return;
+                    }
+                }
+                if (root.enabled)
+                    root.ensureFetched();
+            }
+        }
+        onLoadFailed: {
+            if (!PanelSchedule.bootSettled)
+                return;
+            if (isInitialLoad) {
+                isInitialLoad = false;
+                if (root.enabled)
+                    root.ensureFetched();
+            }
         }
     }
 
@@ -603,7 +553,7 @@ Item {
                                 root.error = "";
                                 root.loadedKey = requestKey;
 
-                                cache.put(root.queryKey, {
+                                root.setCache(root.queryKey, {
                                     lines: parsedLines,
                                     plainLyrics: root.plainLyricsText
                                 });

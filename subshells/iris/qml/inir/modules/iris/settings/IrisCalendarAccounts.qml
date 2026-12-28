@@ -96,9 +96,9 @@ ColumnLayout {
             Rectangle {
                 anchors.fill: parent
                 radius: IrisStyle.radiusRow
-                color: feed.containsMouse ? IrisStyle.fillQuiet : "transparent"
+                color: feed.containsMouse ? IrisStyle.quietHover : "transparent"
                 Behavior on color {
-                    enabled: IrisStyle.motionEnabled
+                    enabled: !Recolour.moving && (IrisStyle.motionEnabled)
                     ColorAnimation { duration: IrisStyle.duration(110) }
                 }
             }

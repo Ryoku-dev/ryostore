@@ -9,7 +9,7 @@ import inir.modules.iris.style
 IrisWidgetFace {
     id: root
     readonly property bool weekStyle: String(root.widget.familyOption("face", "month")) === "week"
-    designFace: root.weekStyle ? "" : IrisDesign.skin("widgetCalendar")
+    designFace: root.weekStyle ? "" : root.printFor("widgetCalendar")
 
     readonly property var today: DateTime.clock.date
     readonly property var viewing: root.widget.viewingDate
@@ -17,7 +17,8 @@ IrisWidgetFace {
     readonly property bool adjacent: root.widget.showAdjacentDays
     readonly property var upcoming: IrisFaceData.upcomingEvents(root.today, 7)
     // Only the weeks the month reaches (the engine drops the rest).
-    readonly property var cells: root.widget.monthCells()
+    // Medium has the height for the whole month; two weeks of it stood far apart in the same room.
+    readonly property var cells: root.medium ? Array.from(root.widget.weeks).filter(week => week.some(cell => cell.currentMonth)).reduce((all, week) => all.concat(week), []) : root.widget.monthCells()
     // A picked day (click it in the month) takes the place of today in the readout; click it again, or the big day,
     // to let go. The wheel over the month turns the page.
     property var picked: null
@@ -39,8 +40,8 @@ IrisWidgetFace {
     }
     // Today as Apple marks it, in the person's accent: a solid fill with its own ink (a pale bubble with dark ink read
     // as chosen, not as today). Under Nothing it is the signal.
-    readonly property color todayFill: root.nothing ? root.signal : IrisStyle.accentFill
-    readonly property color todayInk: root.nothing ? IrisStyle.onTintFor(root.signal) : IrisStyle.inkOnAccentFill
+    readonly property color todayFill: root.nothing ? root.signal : root.accent
+    readonly property color todayInk: root.onFill(root.todayFill)
     readonly property string monthName: IrisFaceData.capitalized(Translation.locale.standaloneMonthName(root.viewing.getMonth()))
 
     component MonthHead: Row {
@@ -56,7 +57,7 @@ IrisWidgetFace {
         }
         FaceText {
             face: root
-            visible: root.viewing.getFullYear() !== root.today.getFullYear() || head.size > 14
+            visible: root.viewing.getFullYear() !== root.today.getFullYear() || root.large
             text: root.viewing.getFullYear()
             color: root.inkTertiary
             size: head.size
@@ -84,7 +85,7 @@ IrisWidgetFace {
         MonthHead {
             id: gridHead
             visible: grid.header
-            size: 12
+            size: root.album ? 14.5 : 12
         }
         WheelHandler {
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
@@ -135,8 +136,6 @@ IrisWidgetFace {
                     radius: IrisStyle.capsule(width)
                     visible: cell.modelData.isToday || cell.chosen || (dayHover.hovered && cell.modelData.currentMonth && grid.picks)
                     color: cell.modelData.isToday ? root.todayFill : cell.chosen ? root.fillActive : root.fillHover
-                    border.width: cell.chosen && !cell.modelData.isToday ? 1 : 0
-                    border.color: root.accent
                 }
                 HoverHandler { id: dayHover; cursorShape: grid.picks || !cell.modelData.currentMonth ? Qt.PointingHandCursor : Qt.ArrowCursor }
                 TapHandler {
@@ -183,6 +182,7 @@ IrisWidgetFace {
                 face: root
                 width: lineText.width
                 text: IrisFaceData.eventTitle(line.event)
+                CalendarEventTip { entry: line.event ?? null }
                 size: 12.5
                 weight: Font.DemiBold
             }
@@ -235,6 +235,7 @@ IrisWidgetFace {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignRight
                 text: root.nextEvent ? IrisFaceData.eventTitle(root.nextEvent) + " · " + IrisFaceData.eventWhen(root.nextEvent, root.today) : root.emptyLine
+                CalendarEventTip { entry: root.nextEvent ?? null }
                 color: root.nextEvent ? root.inkSecondary : root.inkTertiary
                 size: 12
             }
@@ -361,7 +362,7 @@ IrisWidgetFace {
                 width: dayColumn.width
                 text: root.weekday
                 color: root.accent
-                size: 12
+                size: root.album ? 14.5 : 12
                 weight: Font.Bold
             }
             FaceFigure {
@@ -438,7 +439,7 @@ IrisWidgetFace {
                     Layout.preferredWidth: root.dp(28)
                     Layout.preferredHeight: root.dp(28)
                     radius: IrisStyle.capsule(width)
-                    color: navHover.hovered ? root.fillHover : root.fillQuiet
+                    color: navHover.hovered ? root.fillHover : root.album ? Qt.alpha(root.fillQuiet, 0) : root.fillQuiet
                     MaterialSymbol {
                         anchors.centerIn: parent
                         text: navButton.modelData.glyph

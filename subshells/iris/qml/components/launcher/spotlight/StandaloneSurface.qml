@@ -62,7 +62,6 @@ Variants {
             anchors.fill: parent
             anchors.margins: IrisFrame.band
             screen: win.modelData
-            standalone: true
         }
     }
 }

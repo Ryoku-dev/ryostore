@@ -7,15 +7,14 @@ import Quickshell.Io
 import "../modules/common"
 
 /**
- * Slim PhoneContactsService stand-in for standalone apps: reads the snapshot
- * ii tools keeps of the phone's contacts (`{ hash, list }`, photos beside it)
- * and forwards calls and messages to the shell, which owns the phone link.
+ * Slim PhoneContactsService stand-in for standalone apps: reads the iilink
+ * contacts snapshot only when birthdays are enabled.
  */
 Singleton {
     id: root
 
+    readonly property bool _wanted: Config.options?.calendar?.timetable?.birthdays?.enable ?? false
     property var contacts: []
-    readonly property var favoriteIds: Array.from(Config.options?.phone?.contacts?.favoriteIds ?? [])
 
     function contactById(id) {
         const target = String(id ?? "");
@@ -24,41 +23,24 @@ Singleton {
         return root.contacts.find(c => String(c?.id ?? "") === target) ?? null;
     }
 
-    function phoneOf(contact): string {
-        const phones = Array.from(contact?.phones ?? []);
-        const first = phones.find(phone => phone?.primary) ?? phones[0];
-        return String(first?.value ?? first ?? "");
-    }
-
     function openDialer(number) {
-        root._ipc("dial", number);
-    }
-
-    function composeSms(number) {
-        root._ipc("sms", number);
-    }
-
-    function _ipc(fn, number) {
         const clean = String(number ?? "").trim();
-        if (clean)
-            Quickshell.execDetached(["qs", "-c", "ii", "ipc", "call", "phoneContacts", fn, clean]);
+        if (!clean)
+            return;
+        Quickshell.execDetached(["xdg-open", "tel:" + clean]);
     }
 
     FileView {
         id: contactsFile
-        path: Directories.phoneContactsPath
+        path: root._wanted ? Directories.phoneContactsPath : ""
         watchChanges: true
-        printErrors: false
         onFileChanged: reload()
         onLoaded: {
             try {
-                const dir = Directories.phoneContactsPath.replace(/\.json$/, "");
-                root.contacts = (JSON.parse(contactsFile.text())?.list ?? []).map(c => Object.assign({}, c, {
-                    avatarPath: c.photo ? `${dir}/${c.photo}.jpg` : "",
-                    nameless: !c.displayName
-                }));
+                const parsed = JSON.parse(contactsFile.text());
+                root.contacts = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.contacts) ? parsed.contacts : []);
             } catch (e) {
-                // The shell is mid-write: the next change brings the full file.
+                root.contacts = [];
             }
         }
         onLoadFailed: root.contacts = []

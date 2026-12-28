@@ -18,7 +18,6 @@ Item {
     property real buttonSize: Appearance.sizes.dockButtonSize
     property real dotMargin: Math.max(1, Math.round(preview.buttonSize / 0.85 * 0.2) - 2)
     property bool interactive: false
-    property bool asynchronous: true
 
     // Host contract read by UtilityTile.
     readonly property bool isVertical: false
@@ -34,7 +33,7 @@ Item {
         : (Appearance.rounding.windowRounding + 12)
     readonly property real bodyRadius: preview.wide
         ? preview.widgetRadius
-        : Math.min(preview.widgetRadius, (Config.options?.dock?.widgetRadius ?? -1) >= 0 ? preview.buttonSize / 2 : Math.round(preview.buttonSize * 0.3))
+        : Math.min(preview.widgetRadius, Math.round(preview.buttonSize * 0.3))
     readonly property Item tile: tileLoader.item
     function openPanel() {}
     function closePanel() {}
@@ -49,7 +48,7 @@ Item {
     Loader {
         id: tileLoader
         anchors.fill: parent
-        asynchronous: preview.asynchronous
+        asynchronous: false
         enabled: preview.interactive
         function load() {
             if (!preview.info) {

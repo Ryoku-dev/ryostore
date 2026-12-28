@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Controls
 import inir.modules.common
 import inir.modules.common.widgets
@@ -10,6 +9,7 @@ import inir.modules.iris.style
 MaterialTextField {
     cursorDelegate: TextCursor { accent: IrisStyle.accent }
     id: root
+    readonly property bool albumed: IrisDesign.albumAt(root)
 
     enableSettingsSearch: false
     placeholderTextColor: "transparent"
@@ -17,8 +17,8 @@ MaterialTextField {
     selectedTextColor: IrisStyle.inkOnAccentContainer
     font.family: IrisStyle.fontTitle
     font.pixelSize: IrisStyle.typeHeadline
-    leftPadding: 14 * IrisStyle.density
-    rightPadding: 14 * IrisStyle.density
+    leftPadding: root.albumed ? 0 : 14 * IrisStyle.density
+    rightPadding: root.albumed ? 0 : 14 * IrisStyle.density
     // Material insets the background for a floating label iRiS never shows, which drops the box below its text.
     topInset: 0
     bottomInset: 0
@@ -38,7 +38,7 @@ MaterialTextField {
         anchors.right: parent.right
         anchors.rightMargin: root.rightPadding
         anchors.verticalCenter: parent.verticalCenter
-        visible: root.clipped || (root.text.length === 0 && root.placeholderText.length > 0)
+        visible: root.clipped || (root.text.length === 0 && !root.inputMethodComposing && root.placeholderText.length > 0)
         text: root.clipped ? root.text : root.placeholderText
         font.family: root.font.family
         font.pixelSize: root.font.pixelSize
@@ -47,10 +47,18 @@ MaterialTextField {
         elide: /^~?\//.test(text) ? Text.ElideMiddle : Text.ElideRight
     }
 
-    background: PlatformShape.StyleRect {
+    background: Rectangle {
         radius: IrisStyle.radiusSmall
-        color: IrisStyle.field
-        border.width: root.activeFocus ? 1 : 0
+        // Album writes on a line of the page, in full ink while it is written on.
+        color: root.albumed ? "transparent" : IrisStyle.field
+        border.width: root.activeFocus && !root.albumed ? 1 : 0
         border.color: IrisStyle.hairlineStrong
+        Rectangle {
+            visible: root.albumed
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 1
+            color: root.activeFocus ? IrisStyle.text : IrisTone.line
+        }
     }
 }

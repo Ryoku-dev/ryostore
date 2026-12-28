@@ -3,16 +3,17 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import inir.modules.common.widgets
 import inir.modules.iris.style
-import Ryoku.Ui.Singletons
 
 IrisButton {
     id: chip
+    bare: IrisDesign.albumAt(chip) && !chip.emphasized && !chip.skinned
+    quiet: chip.bare
     property string glyph: ""
     property string label: ""
     property int order: -1
     property string artwork: ""
     readonly property real d: IrisStyle.density
-    readonly property real inset: Math.round(12 * chip.d)
+    readonly property real inset: Math.round((chip.bare ? 6 : 12) * chip.d)
     property real labelCap: Math.round(200 * chip.d)
     property string labelFamily: ""
 
@@ -23,6 +24,16 @@ IrisButton {
     buttonRadius: chip.skinned ? 0 : IrisStyle.controlPlated ? IrisStyle.pieceRadius(height) : height / 2
     buttonRadiusPressed: buttonRadius
     Accessible.name: chip.label
+
+    // A bare word chosen stands over a line of its own ink.
+    Rectangle {
+        visible: chip.bare && chip.selected
+        x: chip.inset
+        y: chipRow.y + chipRow.height + Math.round(2 * chip.d)
+        width: parent.width - 2 * x
+        height: Math.max(1, Math.round(2 * chip.d))
+        color: chip.foreground
+    }
 
     Row {
         id: chipRow
@@ -67,7 +78,7 @@ IrisButton {
                 + (chipGlyph.visible ? chipGlyph.implicitWidth + chipRow.spacing : 0)
             width: Math.max(0, Math.min(implicitWidth, chip.labelCap, chip.width - chip.inset * 2 - lead))
             elide: Text.ElideRight
-            text: I18n.tr(chip.label)
+            text: chip.label
             color: chip.foreground
             // Under a Design's skin a chip is a tab of its form, in the Design's own face and in sentence case: mono
             // capitals read as the costume every "tech" design wears, never as a label.

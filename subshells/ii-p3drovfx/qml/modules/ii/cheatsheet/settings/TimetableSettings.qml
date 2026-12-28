@@ -10,7 +10,6 @@ import "../../../../services/outlookCalendarImport"
 import "../../../../services/outlookIcsImport"
 import "../../../../services/calendarSubscriptions"
 import "../../../../services/outlookService"
-import "../../../../services/calendarImports"
 
 /**
  * The Timetable tab's settings: display, reminders, birthdays, calendar and

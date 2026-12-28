@@ -20,8 +20,6 @@ import "UtilityFiles.js" as UtilityFiles
 UtilityTile {
     id: tile
 
-    plated: true
-
     readonly property string folder: {
         const chosen = String(Config.options?.dock?.utilities?.files?.folder ?? "").trim();
         return FileUtils.trimFileProtocol(chosen.length > 0 ? chosen : Directories.downloads);
@@ -56,8 +54,8 @@ UtilityTile {
         limit: 9
     }
 
-    originalSurface: tile.fresh ? ClockStyle.colPrimaryContainer : ClockStyle.colSurfaceHigh
-    originalContent: tile.fresh ? ClockStyle.colOnPrimaryContainer : ClockStyle.colOnSurface
+    surfaceColor: tile.fresh ? ClockStyle.colPrimaryContainer : ClockStyle.colSurfaceHigh
+    contentColor: tile.fresh ? ClockStyle.colOnPrimaryContainer : ClockStyle.colOnSurface
 
     tooltipText: tile.latest
         ? Translation.tr("%1 · newest: %2").arg(tile.folderName).arg(tile.latest.name)
@@ -82,14 +80,12 @@ UtilityTile {
 
         TileBadge {
             anchors.centerIn: parent
-            width: tile.plateSize(0.74)
-            outlined: tile.outlined
+            width: Math.round(tile.side * 0.74)
             height: width
             renderScale: tile.renderScale
-            shapeName: tile.widgetShape
             shape: tile.fresh ? MaterialShape.Shape.Cookie9Sided : MaterialShape.Shape.Cookie4Sided
-            color: tile.theme.plate(tile.fresh ? ClockStyle.colPrimary : ClockStyle.colSecondaryContainer)
-            colSymbol: tile.theme.ink(ClockStyle.colOnSecondaryContainer)
+            color: tile.fresh ? ClockStyle.colPrimary : ClockStyle.colSecondaryContainer
+            colSymbol: ClockStyle.colOnSecondaryContainer
             text: tile.fresh ? "" : (tile.isDownloads ? "download" : "folder")
             iconScale: 0.5
         }
@@ -97,7 +93,7 @@ UtilityTile {
             anchors.centerIn: parent
             visible: tile.fresh
             text: tile.newCount > 99 ? "99+" : String(tile.newCount)
-            color: tile.theme.ink(ClockStyle.colOnPrimary)
+            color: ClockStyle.colOnPrimary
             font.pixelSize: Math.round(tile.side * (text.length > 2 ? 0.26 : 0.34))
         }
     }
@@ -114,23 +110,21 @@ UtilityTile {
             implicitWidth: tile.badgeSize
             implicitHeight: tile.badgeSize
             FileThumb {
-                shapeName: tile.widgetShape
                 anchors.fill: parent
                 visible: tile.latest !== null
                 path: tile.latest?.path ?? ""
                 radius: Math.max(4, tile.radius - tile.pad)
                 renderScale: tile.renderScale
-                colPlate: tile.theme.plate(tile.fresh ? ClockStyle.colPrimary : ClockStyle.colSecondaryContainer)
-                colSymbol: tile.theme.ink(tile.fresh ? ClockStyle.colOnPrimary : ClockStyle.colOnSecondaryContainer)
+                colPlate: tile.fresh ? ClockStyle.colPrimary : ClockStyle.colSecondaryContainer
+                colSymbol: tile.fresh ? ClockStyle.colOnPrimary : ClockStyle.colOnSecondaryContainer
             }
             TileBadge {
                 anchors.fill: parent
                 visible: tile.latest === null
                 renderScale: tile.renderScale
-                shapeName: tile.widgetShape
                 shape: MaterialShape.Shape.Cookie4Sided
-                color: tile.theme.plate(ClockStyle.colSecondaryContainer)
-                colSymbol: tile.theme.ink(ClockStyle.colOnSecondaryContainer)
+                color: ClockStyle.colSecondaryContainer
+                colSymbol: ClockStyle.colOnSecondaryContainer
                 text: tile.isDownloads ? "download" : "folder"
             }
         }

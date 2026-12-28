@@ -8,6 +8,7 @@ import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
+import inir.modules.iris.album.kit
 import inir.modules.iris.pieces
 
 Item {
@@ -45,7 +46,11 @@ Item {
 
     readonly property string appName: AppSearch.cleanAppName(root.desktopEntry?.name) || (root.appId.length > 0 ? root.appId : Translation.tr("this app"))
 
+    // Album: the picture opens it, the question stands at the left and one key is solid.
+    readonly property bool flat: IrisDesign.wears("cards")
+
     IrisSurface {
+        id: plate
         anchors.centerIn: parent
         opacity: Math.min(1, root.shown * 1.6)
         scale: 1.08 - 0.08 * root.shown
@@ -54,6 +59,7 @@ Item {
         radius: IrisStyle.radiusPlate
         raised: true
         MouseArea { anchors.fill: parent }
+        Loader { width: parent.width; height: parent.height; active: root.flat; sourceComponent: Item { AlbumHead { corner: plate.radius } } }
 
         ColumnLayout {
             id: alert
@@ -65,7 +71,7 @@ Item {
             spacing: 0
 
             SmartAppIcon {
-                Layout.alignment: Qt.AlignHCenter
+                Layout.alignment: root.flat ? Qt.AlignLeft : Qt.AlignHCenter
                 icon: IrisPieces.appIcon(root.appId)
                 fallback: "application-x-executable"
                 iconSize: Math.round(52 * IrisStyle.density)
@@ -73,16 +79,17 @@ Item {
             IrisText {
                 Layout.fillWidth: true
                 Layout.topMargin: 14 * IrisStyle.density
-                horizontalAlignment: Text.AlignHCenter
+                horizontalAlignment: root.flat ? Text.AlignLeft : Text.AlignHCenter
                 text: Translation.tr("Close “%1”?").arg(root.appName)
-                font.pixelSize: IrisStyle.typeHeadline
-                font.weight: IrisStyle.weight(Font.DemiBold)
+                font.family: root.flat ? IrisStyle.fontTitle : IrisStyle.fontMain
+                font.pixelSize: root.flat ? IrisStyle.typeTitle : IrisStyle.typeHeadline
+                font.weight: IrisStyle.weight(root.flat ? Font.Bold : Font.DemiBold)
                 wrapMode: Text.Wrap
             }
             IrisText {
                 Layout.fillWidth: true
                 Layout.topMargin: 6 * IrisStyle.density
-                horizontalAlignment: Text.AlignHCenter
+                horizontalAlignment: root.flat ? Text.AlignLeft : Text.AlignHCenter
                 text: root.titleText.length > 0
                     ? Translation.tr("“%1” will close. Unsaved changes may be lost.").arg(root.titleText)
                     : Translation.tr("Unsaved changes may be lost.")
@@ -108,13 +115,15 @@ Item {
                 IrisButton {
                     Layout.fillWidth: true
                     implicitHeight: Math.round(32 * IrisStyle.density)
-                    buttonRadius: IrisStyle.radiusRow
+                    buttonRadius: root.flat ? IrisStyle.capsule(height) : IrisStyle.radiusRow
+                    buttonRadiusPressed: buttonRadius
                     emphasized: true
-                    danger: true
+                    danger: !root.flat
                     text: Translation.tr("Close")
                     onClicked: root.confirm()
                 }
             }
         }
     }
+
 }

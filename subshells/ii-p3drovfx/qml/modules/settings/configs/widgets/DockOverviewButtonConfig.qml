@@ -20,7 +20,6 @@ import "../../../ii/dock"
  */
 UtilityConfigPage {
     id: page
-    nativeKind: "overview"
     title: Translation.tr("Overview button")
 
     readonly property var cfg: Config.options.dock.overviewButton

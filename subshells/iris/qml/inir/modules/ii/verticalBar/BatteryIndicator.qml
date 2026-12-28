@@ -1,0 +1,65 @@
+import inir.modules.common
+import inir.modules.common.widgets
+import inir.modules.ii.kit
+import inir.services
+import QtQuick
+import QtQuick.Layouts
+import inir.modules.ii.bar as Bar
+
+MouseArea {
+    id: root
+    property bool borderless: Config.options.material.bar.borderless
+    readonly property var chargeState: Battery.chargeState
+    readonly property bool isCharging: Battery.isCharging
+    readonly property bool isPluggedIn: Battery.isPluggedIn
+    readonly property real percentage: Battery.percentage
+    readonly property bool isLow: percentage <= Config.options.battery.low / 100
+
+    implicitHeight: batteryProgress.implicitHeight
+    hoverEnabled: true
+
+    ClippedProgressBar {
+        id: batteryProgress
+        anchors.centerIn: parent
+        vertical: true
+        valueBarWidth: 21
+        valueBarHeight: 40
+        value: percentage
+        highlightColor: (isLow && !isCharging) ? Appearance.colors.colError : Appearance.colors.colOnLayer0
+
+        font {
+            pixelSize: text.length > 2 ? 11 : 13
+            weight: text.length > 2 ? Font.Medium : Font.DemiBold
+        }
+
+        textMask: Item {
+            anchors.centerIn: parent
+            width: batteryProgress.valueBarWidth
+            height: batteryProgress.valueBarHeight
+
+            ColumnLayout {
+                anchors.centerIn: parent
+                spacing: 0
+
+                MaterialSymbol {
+                    id: boltIcon
+                    Layout.alignment: Qt.AlignHCenter
+                    fill: 1
+                    text: isCharging ? "bolt" : "battery_android_full"
+                    iconSize: Appearance.font.pixelSize.normal
+                    animateChange: true
+                }
+                StyledText {
+                    Layout.alignment: Qt.AlignHCenter
+                    font: batteryProgress.font
+                    text: batteryProgress.text
+                }
+            }
+        }
+    }
+
+    Bar.BatteryPopup {
+        id: batteryPopup
+        hoverTarget: root
+    }
+}

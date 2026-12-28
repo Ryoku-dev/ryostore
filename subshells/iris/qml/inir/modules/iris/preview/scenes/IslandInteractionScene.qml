@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Ryoku.Ui.Singletons as RyokuUi
 import inir.services
 import inir.modules.common.widgets
 import inir.modules.iris.style
@@ -102,7 +101,7 @@ PreviewScene {
             opacity: actRoot.expanded ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(200); easing.type: IrisStyle.feedbackEasing } }
             IrisText { font.pixelSize: Math.round((voiceSize) / Math.max(1, IrisStyle.typeScale)); text: Translation.locale.toString(DateTime.clock.date, "dddd d MMMM"); color: IrisStyle.secondaryAccent; font.weight: IrisStyle.weight(Font.DemiBold) }
-            IrisText { text: RyokuUi.TimeFormat.format(DateTime.clock.date); font.family: IrisStyle.fontDot; font.weight: IrisStyle.figureWeight; font.pixelSize: Math.round((IrisStyle.typeDotL) / Math.max(1, IrisStyle.typeScale))}
+            IrisText { text: Translation.locale.toString(DateTime.clock.date, "hh:mm"); font.family: IrisStyle.fontDot; font.weight: IrisStyle.figureWeight; font.pixelSize: Math.round((IrisStyle.typeDotL) / Math.max(1, IrisStyle.typeScale))}
             Item { Layout.fillHeight: true }
             Level { value: 0.6 }
         }

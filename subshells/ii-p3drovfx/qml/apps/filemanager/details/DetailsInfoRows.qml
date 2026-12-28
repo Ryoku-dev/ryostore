@@ -47,7 +47,7 @@ ColumnLayout {
 
             Layout.fillWidth: true
             implicitHeight: Math.max(54, rowContent.implicitHeight + 16)
-            color: FileManagerStyle.colLayer2
+            color: FileManagerStyle.colSurfaceHighest
             topLeftRadius: isFirst ? rOuter : rInner
             topRightRadius: topLeftRadius
             bottomLeftRadius: isLast ? rOuter : rInner

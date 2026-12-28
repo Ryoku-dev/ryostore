@@ -4,13 +4,6 @@
     {
       "item": "subshells/iris",
       "check": "compositor",
-      "file": "bin/runtime-wanted",
-      "key": "niri",
-      "reason": "Reads NIRI_SOCKET to decide whether the pinned upstream runtime applies; it calls nothing."
-    },
-    {
-      "item": "subshells/iris",
-      "check": "compositor",
       "file": "qml/inir/scripts/niri-config.py",
       "key": "niri",
       "reason": "Run only from IrisCompositorBlur.reload(), which is gated on CompositorService.compositorBlur (false in this port)."
@@ -38,10 +31,290 @@
     },
     {
       "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/common/Persistent.qml",
+      "key": "hyprland",
+      "reason": "Upstream reads the Hyprland signature from the environment to tell a new session from a reload; elsewhere it is an empty string."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/common/widgets/CompositorFocusGrab.qml",
+      "key": "hyprland",
+      "reason": "The grab is active only when CompositorService.isHyprland."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/ShellIiPanelsImpl.qml",
+      "key": "hyprland",
+      "reason": "Every Hyprland-only loader is active only when CompositorService.isHyprland."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/bar/Bar.qml",
+      "key": "hyprland",
+      "reason": "The Hyprland focus grab is in a loader active only when CompositorService.isHyprland."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/bar/UtilButtons.qml",
+      "key": "niri",
+      "reason": "The screen cast buttons show only under niri or Umbriel and call the one that runs."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/onScreenDisplay/OnScreenDisplay.qml",
+      "key": "hyprland",
+      "reason": "The Hyprland focus grab is in a loader active only when CompositorService.isHyprland."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/settings/AppRulesCard.qml",
+      "key": "niri",
+      "reason": "A placeholder text naming the command; the card shows only under niri or Umbriel."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/settings/BarConfig.qml",
+      "key": "niri",
+      "reason": "A help text naming the command; nothing is run."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/sidebarLeft/ToolsView.qml",
+      "key": "niri",
+      "reason": "The niri tiles show only when CompositorService.niriNative."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/sidebarRight/CompactSidebarRightContent.qml",
+      "key": "hyprland",
+      "reason": "The reload button calls hyprctl only when isHyprland and niri only when isNiri."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/sidebarRight/CompactSidebarRightContent.qml",
+      "key": "niri",
+      "reason": "The reload button calls hyprctl only when isHyprland and niri only when isNiri."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/sidebarRight/SidebarRightContent.qml",
+      "key": "hyprland",
+      "reason": "The reload button calls hyprctl only when isHyprland and niri only when isNiri."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/sidebarRight/SidebarRightContent.qml",
+      "key": "niri",
+      "reason": "The reload button calls hyprctl only when isHyprland and niri only when isNiri."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/ii/verticalBar/VerticalBar.qml",
+      "key": "hyprland",
+      "reason": "The Hyprland focus grab is in a loader active only when CompositorService.isHyprland."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/iris/settings/IrisWindowRules.qml",
+      "key": "niri",
+      "reason": "A placeholder text naming the command; nothing is run."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/shared/closeConfirm/CloseConfirm.qml",
+      "key": "niri",
+      "reason": "Asks niri for the focused window only when CompositorService.niriNative."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/shared/lock/Lock.qml",
+      "key": "niri",
+      "reason": "Reads NIRI_SOCKET only when CompositorService.niriNative."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/shared/regionSelector/RegionSelectorRouter.qml",
+      "key": "niri",
+      "reason": "Uses niri's window shot only when CompositorService.niriNative."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorRouter.qml",
+      "key": "niri",
+      "reason": "Asks niri for the focused output only under niri itself."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/modules/waffle/settings/WAppRulesCard.qml",
+      "key": "niri",
+      "reason": "A placeholder text naming the command; nothing is run."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/scripts/shima/capture.py",
+      "key": "niri",
+      "reason": "The niri path runs only when the caller passes `niri`, which WindowPreviewService does under niri."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/scripts/shima/media.py",
+      "key": "niri",
+      "reason": "The niri path runs only when the caller passes `niri`; other compositors pass `socket`."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/services/CompositorService.qml",
+      "key": "hyprland",
+      "reason": "This is the compositor detection: it reads the sockets' variables to learn which one runs."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/services/CompositorService.qml",
+      "key": "niri",
+      "reason": "This is the compositor detection: it reads the sockets' variables to learn which one runs."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/services/NiriService.qml",
+      "key": "hyprland",
+      "reason": "One window model for niri, Umbriel and Hyprland: each call is chosen by the compositor that runs."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "compositor",
+      "file": "qml/inir/services/NiriService.qml",
+      "key": "niri",
+      "reason": "One window model for niri, Umbriel and Hyprland: each call is chosen by the compositor that runs."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/ShimaShell.qml",
+      "key": "Timer@7",
+      "reason": "A 50 ms tick only while a family switch is settling (family.settling); it stops itself."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/dots/sddm/pixel/LoginCore.qml",
+      "key": "Timer@1",
+      "reason": "The login picture's clock: it exists only while a login preview is drawn, ticking once a minute unless seconds are shown."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/ansi/modules/CityPane.qml",
+      "key": "Timer@1",
+      "reason": "Animation tick only while the pane is live, visible, motion is on and no game mode (root.moves)."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/ii/barM3/ClockWidget.qml",
+      "key": "Timer@1",
+      "reason": "One minute date refresh of the Material bar's clock widget; it exists only while that widget is shown; no process."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/iris/bar/IrisIsland.qml",
+      "key": "Timer@1",
+      "reason": "One second tick only while a job without a percentage, or a live microphone tile, shows its elapsed time."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/iris/bar/IrisIsland.qml",
+      "key": "Timer@2",
+      "reason": "One second tick only while a job without a percentage, or a live microphone tile, shows its elapsed time."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/shared/lock/LockSurface.qml",
+      "key": "Timer@1",
+      "reason": "One minute date refresh inside a lock surface, which exists only while a lock or its preview is drawn."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/shared/lock/LockSurface.qml",
+      "key": "Timer@2",
+      "reason": "One minute date refresh inside a lock surface, which exists only while a lock or its preview is drawn."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/waffle/lock/WaffleLockSurface.qml",
+      "key": "Timer@1",
+      "reason": "One minute date refresh inside a lock surface, which exists only while a lock or its preview is drawn."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/waffle/lock/WaffleLockSurface.qml",
+      "key": "Timer@2",
+      "reason": "One minute date refresh inside a lock surface, which exists only while a lock or its preview is drawn."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/waffle/lock/WaffleLockSurfaceSafe.qml",
+      "key": "Timer@1",
+      "reason": "One minute date refresh inside a lock surface, which exists only while a lock or its preview is drawn."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/modules/waffle/lock/WaffleLockSurfaceSafe.qml",
+      "key": "Timer@2",
+      "reason": "One minute date refresh inside a lock surface, which exists only while a lock or its preview is drawn."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/services/MemoryPressureService.qml",
+      "key": "Timer@2",
+      "reason": "Reads /proc/meminfo every 15 s to warn when memory runs low; no process."
+    },
+    {
+      "item": "subshells/iris",
       "check": "timer",
       "file": "qml/inir/services/YtMusic.qml",
-      "key": "Timer@3",
+      "key": "Timer@4",
       "reason": "500 ms playback-position read from the in-process mpv player; runs only while a YouTube Music track is loaded."
+    },
+    {
+      "item": "subshells/iris",
+      "check": "timer",
+      "file": "qml/inir/services/ryoku/RyokuStore.qml",
+      "key": "Timer@2",
+      "reason": "Reconnects Ryoku's daemon sockets once a second, only while one of them is down."
     },
     {
       "item": "subshells/karuma",

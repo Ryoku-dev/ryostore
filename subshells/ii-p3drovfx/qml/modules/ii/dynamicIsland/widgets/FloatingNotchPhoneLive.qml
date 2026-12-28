@@ -25,17 +25,16 @@ Item {
         return node && node.controller ? node.controller.sources.phoneLive : null;
     }
     readonly property var live: root.source ? root.source.current : null
-    readonly property var view: root.live ? KdeConnectService.liveView(root.live) : null
-    readonly property string headline: root.view ? (root.view.chipValue || root.view.status || "") : ""
+    readonly property string headline: root.live ? (root.live.critical || root.live.text || root.live.title) : ""
     readonly property string caption: {
-        if (!root.view)
+        if (!root.live)
             return "";
-        const parts = [root.view.appName];
-        if (root.view.status && root.view.status !== root.headline)
-            parts.push(root.view.status);
+        const parts = [root.live.appName];
+        if (root.live.title && root.live.title !== root.headline)
+            parts.push(root.live.title);
         return parts.join(" · ");
     }
-    readonly property string detail: root.view?.detail ?? ""
+    readonly property string detail: root.live ? ((root.live.lines ?? [])[0] ?? root.live.sub ?? "") : ""
 
     MouseArea {
         anchors.fill: parent

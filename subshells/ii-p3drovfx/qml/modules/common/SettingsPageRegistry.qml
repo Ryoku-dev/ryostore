@@ -130,8 +130,7 @@ Singleton {
             "aliases": ["Overlays & OSD", "System Overlays", "Media overlay", "Game overlay", "Performance HUD", "FPS counter", "MangoHud", "RivaTuner",
                 "OSD", "On-screen display", "On-screen keyboard", "Notes app", "Clock app", "EasyEffects app", "Live draw",
                 "App Usage", "Usage stats", "Screen time", "Digital wellbeing", "Sampler",
-                "Modes & Routines", "Modes", "Routines", "Automation", "Focus mode",
-                "System Health", "Health", "ii Vitals", "Vitals"]
+                "Modes & Routines", "Modes", "Routines", "Automation", "Focus mode"]
         },
         {
             "id": "modes",
@@ -272,7 +271,7 @@ Singleton {
                 "Thermals", "Turbo boost", "TCC offset", "Throttling", "Power mode", "Power profile",
                 "Power saver", "Performance", "Keep awake", "Battery history", "Battery usage by app",
                 "Keyboard backlight", "Low battery", "Critical battery", "Battery warning", "Automatic suspend",
-                "Charge limit", "Charge threshold", "Conservation mode", "Battery care", "Charge to 80%", "Battery full notification", "Battery health"]
+                "Charge limit", "Charge threshold", "Battery full notification", "Battery health"]
         },
         {
             "id": "usageStats",
@@ -363,7 +362,7 @@ Singleton {
         {
             "id": "modules",
             "name": "Modules",
-            "pageIds": ["tablet", "sidebars", "dock", "dynamicIsland", "overlays"]
+            "pageIds": ["tablet", "sidebars", "dock", "dynamicIsland"]
         },
         {
             "id": "desktopWindows",
@@ -373,7 +372,7 @@ Singleton {
         {
             "id": "tools",
             "name": "Tools",
-            "pageIds": ["launcher", "dictation", "screenCapture", "notifications", "cheatSheet"]
+            "pageIds": ["launcher", "dictation", "screenCapture", "notifications", "overlays", "cheatSheet"]
         },
         {
             "id": "servicesIntegrations",

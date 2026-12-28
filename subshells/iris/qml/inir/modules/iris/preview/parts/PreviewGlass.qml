@@ -21,16 +21,21 @@ Item {
     ShaderEffectSource {
         id: sharp
         anchors.fill: parent
-        sourceItem: glass.source
+        sourceItem: glass.ready ? glass.source : null
+        // A borrowed full-output texture is sampled at the size of the preview, never copied at output size.
+        textureSize: Qt.size(Math.max(1, Math.round(glass.width)), Math.max(1, Math.round(glass.height)))
         hideSource: false
     }
     MultiEffect {
         id: blurred
         anchors.fill: parent
+        visible: glass.ready
         layer.enabled: glass.ready
+        layer.mipmap: IrisStyle.liquidGlass
+        layer.smooth: true
         source: sharp
         autoPaddingEnabled: false
-        blurEnabled: true
+        blurEnabled: IrisStyle.glassBlurAmount > 0
         blur: IrisStyle.glassBlurAmount
         blurMax: Math.max(4, Math.round(IrisStyle.glassBlurMax * Math.min(1, glass.k)))
         saturation: Math.max(-1, Math.min(1, IrisStyle.glassSaturation + Wallpapers.desktopSaturation))

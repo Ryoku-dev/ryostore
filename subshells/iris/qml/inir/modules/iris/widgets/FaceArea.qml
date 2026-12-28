@@ -23,30 +23,34 @@ Item {
     readonly property real pad: area.face.dp(4)
     readonly property real base: area.height - area.face.dp(1)
 
-    function yAt(t: real): real {
-        return area.base - Math.max(0, Math.min(1, area.curve(t))) * (area.base - area.pad)
+    // Read once per pass, not once per point: a binding keeps a record of every property read inside it.
+    function heights(): var {
+        const base = area.base, room = base - area.pad, curve = area.curve
+        return t => base - Math.max(0, Math.min(1, curve(t))) * room
     }
+    function yAt(t: real): real { return area.heights()(t) }
     // The fade starts at the shape's own top, not the box's: a low line had almost none under it.
     readonly property real crest: {
+        const yAt = area.heights(), from = area.from, span = area.to - from
         let top = area.base
-        for (let i = 0; i <= 48; i++) {
-            const t = area.from + (area.to - area.from) * i / 48
-            top = Math.min(top, area.yAt(t))
-        }
+        for (let i = 0; i <= 48; i++) top = Math.min(top, yAt(from + span * i / 48))
         return top
     }
     function trace(a: real, b: real): string {
-        if (area.width <= 0 || b <= a)
+        const width = area.width
+        if (width <= 0 || b <= a)
             return ""
+        const yAt = area.heights()
         const steps = Math.max(2, Math.ceil((b - a) * 96))
         let d = ""
         for (let i = 0; i <= steps; i++) {
             const t = a + (b - a) * i / steps
-            d += (i === 0 ? "M " : " L ") + (t * area.width) + " " + area.yAt(t)
+            d += (i === 0 ? "M " : " L ") + (t * width) + " " + yAt(t)
         }
         return d
     }
 
+    readonly property string line: area.trace(area.from, Math.min(area.to, area.upTo))
     Rectangle {
         visible: area.guide
         width: parent.width
@@ -66,7 +70,7 @@ Item {
             }
             PathSvg {
                 path: {
-                    const d = area.trace(area.from, area.to)
+                    const d = area.upTo >= area.to ? area.line : area.trace(area.from, area.to)
                     return d.length > 0 ? d + " L " + area.to * area.width + " " + area.base + " L " + area.from * area.width + " " + area.base + " Z" : ""
                 }
             }
@@ -85,7 +89,7 @@ Item {
             capStyle: ShapePath.RoundCap
             joinStyle: ShapePath.RoundJoin
             fillColor: "transparent"
-            PathSvg { path: area.trace(area.from, Math.min(area.to, area.upTo)) }
+            PathSvg { path: area.line }
         }
     }
 }

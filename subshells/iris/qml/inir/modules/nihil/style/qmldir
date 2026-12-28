@@ -1,0 +1,38 @@
+module inir.modules.nihil.style
+singleton NihilStyle 1.0 NihilStyle.qml
+NGlass 1.0 NGlass.qml
+NPattern 1.0 NPattern.qml
+NText 1.0 NText.qml
+NIcon 1.0 NIcon.qml
+NAppIcon 1.0 NAppIcon.qml
+NButton 1.0 NButton.qml
+NSwitch 1.0 NSwitch.qml
+NSlider 1.0 NSlider.qml
+NDial 1.0 NDial.qml
+NRing 1.0 NRing.qml
+NRuler 1.0 NRuler.qml
+NLevel 1.0 NLevel.qml
+NHead 1.0 NHead.qml
+NTile 1.0 NTile.qml
+NKey 1.0 NKey.qml
+NLine 1.0 NLine.qml
+NSegmented 1.0 NSegmented.qml
+NField 1.0 NField.qml
+NFocusRing 1.0 NFocusRing.qml
+NScroller 1.0 NScroller.qml
+NPopup 1.0 NPopup.qml
+NLabel 1.0 NLabel.qml
+NDisplay 1.0 NDisplay.qml
+NLogo 1.0 NLogo.qml
+NInset 1.0 NInset.qml
+NEmpty 1.0 NEmpty.qml
+NSpring 1.0 NSpring.qml
+NFold 1.0 NFold.qml
+NihilShared 1.0 NihilShared.qml
+
+NPieces 1.0 NPieces.qml
+NWallpaperPreview 1.0 NWallpaperPreview.qml
+NWash 1.0 NWash.qml
+NRule 1.0 NRule.qml
+NPicture 1.0 NPicture.qml
+NLight 1.0 NLight.qml
