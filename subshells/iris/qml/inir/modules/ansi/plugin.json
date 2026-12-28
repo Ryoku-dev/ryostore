@@ -1,0 +1,334 @@
+{
+  "id": "ansi",
+  "kind": "family",
+  "name": "ANSi",
+  "summary": "Your desktop as a terminal: status lines, a tiled board of modules and a command line, all on one grid of characters.",
+  "tagline": "The whole desktop on one grid of characters, in the colours of your terminal.",
+  "icon": "terminal",
+  "art": "cells",
+  "glyph": "type",
+  "version": "1.0.10",
+  "provides": "modules/ansi",
+  "parts": {
+    "critical": "critical/ShellAnsiCriticalPanels.qml",
+    "panels": "ShellAnsiPanelsImpl.qml",
+    "style": "AnsiFamilyStyle.qml",
+    "config": "AnsiConfigSchema.qml",
+    "layout": "AnsiLayout.qml",
+    "familyTransition": "AnsiFamilyTransition.qml",
+    "greeting": "welcome/AnsiGreeting.qml",
+    "welcome": "welcome/AnsiWizard.qml",
+    "control.switch": "style/TSwitch.qml",
+    "control.glyph": "style/TGlyph.qml",
+    "control.scrubber": "style/TSlider.qml",
+    "control.segmented": "style/TSegmented.qml",
+    "control.pieces": "style/TPieces.qml",
+    "lockSurface": "lock/AnsiLockSurface.qml",
+    "desktopMenu": "background/AnsiDesktopMenu.qml",
+    "closeConfirm": "closeConfirm/AnsiCloseConfirm.qml",
+    "regionToolbar": "regionSelector/AnsiRegionToolbar.qml",
+    "wallpaper.cells": "background/AnsiWallpaper.qml",
+    "wallpaper.backdrop": "background/AnsiBackdrop.qml",
+    "settingsApp": "settings/AnsiSettingsApp.qml",
+    "settingsHost": "settings/AnsiSettingsHost.qml",
+    "widgetLook": "widgets/AnsiWidgetLook.qml",
+    "widgetOutfit": "edit/WidgetOutfit.qml",
+    "editStage": "edit/AnsiEditStage.qml",
+    "widgetFace.agenda": "widgets/AnsiAgendaFace.qml",
+    "widgetFace.battery": "widgets/AnsiBatteryFace.qml",
+    "widgetFace.calendar": "widgets/AnsiCalendarFace.qml",
+    "widgetFace.clock": "widgets/AnsiClockFace.qml",
+    "widgetFace.controls": "widgets/AnsiControlsFace.qml",
+    "widgetFace.date": "widgets/AnsiDateFace.qml",
+    "widgetFace.day": "widgets/AnsiDayFace.qml",
+    "widgetFace.editorial": "widgets/AnsiEditorialFace.qml",
+    "widgetFace.imageConverter": "widgets/AnsiImageConverterFace.qml",
+    "widgetFace.lyrics": "widgets/AnsiLyricsFace.qml",
+    "widgetFace.news": "widgets/AnsiNewsFace.qml",
+    "widgetFace.notes": "widgets/AnsiNotesFace.qml",
+    "widgetFace.nowPlaying": "widgets/AnsiNowPlayingFace.qml",
+    "widgetFace.palette": "widgets/AnsiPaletteFace.qml",
+    "widgetFace.photo": "widgets/AnsiPhotoFace.qml",
+    "widgetFace.profile": "widgets/AnsiProfileFace.qml",
+    "widgetFace.screenTime": "widgets/AnsiScreenTimeFace.qml",
+    "widgetFace.shape": "widgets/AnsiShapeFace.qml",
+    "widgetFace.timer": "widgets/AnsiTimerFace.qml",
+    "widgetFace.todo": "widgets/AnsiTodoFace.qml",
+    "widgetFace.uptime": "widgets/AnsiUptimeFace.qml",
+    "widgetFace.visualizer": "widgets/AnsiVisualizerFace.qml",
+    "widgetFace.vitals": "widgets/AnsiVitalsFace.qml",
+    "widgetFace.cards": "widgets/AnsiCardsFace.qml",
+    "widgetFace.weather": "widgets/AnsiWeatherFace.qml",
+    "widgetFace.worldClock": "widgets/AnsiWorldClockFace.qml"
+  },
+  "configKey": "ansi",
+  "loginScreen": {
+    "look": "ansi",
+    "reads": [
+      "ansi.look.font",
+      "ansi.look.frame",
+      "ansi.look.digits",
+      "ansi.look.letterCase"
+    ]
+  },
+  "settings": {
+    "loginLook": {
+      "key": "ansi.look",
+      "fallback": {}
+    },
+    "settingsOverlay": {
+      "key": "ansi.settings.overlay",
+      "fallback": true
+    },
+    "scheme": {
+      "key": "ansi.look.scheme",
+      "fallback": "auto"
+    },
+    "barAutoHide": {
+      "key": "ansi.bar.visibility",
+      "fallback": "always",
+      "on": "hover",
+      "off": "always"
+    },
+    "dockEnabled": {
+      "key": "ansi.dock.enable",
+      "fallback": true
+    }
+  },
+  "enabledPanels": [
+    "aBar",
+    "aBackground",
+    "aOsd",
+    "aNotices",
+    "aPower",
+    "aPolkit",
+    "aLock",
+    "iiBootGreeting",
+    "iiCheatsheet",
+    "iiOnScreenKeyboard",
+    "iiOverlay",
+    "iiRegionSelector",
+    "iiRecordingOsd",
+    "iiShellUpdate",
+    "iiMascotCompanion"
+  ],
+  "flags": {
+    "sharedDesktop": true,
+    "widgetFreeSize": true
+  },
+  "switch": {
+    "name": "Switch to ANSi Panel Family",
+    "description": "The desktop as a terminal, on one grid of characters",
+    "icon": "terminal",
+    "keywords": [
+      "family",
+      "panel",
+      "ansi",
+      "tui",
+      "terminal",
+      "tiling",
+      "console"
+    ]
+  },
+  "widgetDesign": {
+    "key": "ansi.design",
+    "shared": "ansi.widgets.design",
+    "prefix": "ansi",
+    "face": "ansi",
+    "faceLabel": "ANSi",
+    "plain": "material",
+    "choices": [
+      "ansi",
+      "iris",
+      "prism",
+      "material",
+      "instrument",
+      "readout"
+    ],
+    "ignores": [
+      "borderOpacity",
+      "borderWidth",
+      "cornerRadius",
+      "vizType",
+      "preset",
+      "paletteMode",
+      "barsOrigin",
+      "waveMode",
+      "barCount",
+      "barSpacing",
+      "barRadius",
+      "barMinHeight",
+      "barOpacity",
+      "waveOpacity",
+      "lineWidth",
+      "frequencyProfile",
+      "accentStrength",
+      "smoothing",
+      "organicSensitivity",
+      "organicPulse",
+      "organicCompression",
+      "organicMotionSpeed",
+      "organicIdleMotion",
+      "organicOpacity",
+      "organicGlow",
+      "organicCoverSize",
+      "organicRange",
+      "fillRatio",
+      "edgeInset",
+      "edgeSoftness"
+    ],
+    "faces": [
+      {
+        "value": "iris",
+        "label": "Shima",
+        "glyph": "blur_on",
+        "family": "iris",
+        "part": "widgetFace",
+        "ignores": [
+          "borderOpacity",
+          "borderWidth"
+        ]
+      },
+      {
+        "value": "prism",
+        "label": "Prism",
+        "glyph": "flare",
+        "family": "iris",
+        "part": "widgetPrism",
+        "ignores": [
+          "showBorder",
+          "borderOpacity",
+          "borderWidth",
+          "showWeather"
+        ]
+      }
+    ]
+  },
+  "widgetOptions": {
+    "*": [
+      {
+        "key": "ansi.module",
+        "label": "Shows",
+        "type": "choice",
+        "default": "",
+        "when": {
+          "wears": "ansi"
+        },
+        "choicesFrom": "ansiModules",
+        "keywords": ["module", "command", "módulo", "comando"]
+      }
+    ],
+    "clock": [
+      {
+        "key": "ansi.clock",
+        "label": "Clock",
+        "type": "choice",
+        "default": "auto",
+        "when": {
+          "wears": "ansi"
+        },
+        "choices": [
+          [
+            "auto",
+            "Same as every widget"
+          ],
+          [
+            "digits",
+            "Digits"
+          ],
+          [
+            "binary",
+            "Binary"
+          ],
+          [
+            "bars",
+            "Bars"
+          ]
+        ],
+        "keywords": [
+          "digits",
+          "binary",
+          "bars",
+          "reloj",
+          "binario"
+        ]
+      },
+      {
+        "key": "ansi.seconds",
+        "label": "Seconds",
+        "type": "switch",
+        "default": false,
+        "when": {
+          "wears": "ansi"
+        }
+      },
+      {
+        "key": "ansi.date",
+        "label": "Date",
+        "type": "switch",
+        "default": true,
+        "when": {
+          "wears": "ansi"
+        }
+      }
+    ],
+    "visualizer": [
+      {
+        "key": "ansi.graph",
+        "label": "Graphs",
+        "type": "choice",
+        "default": "auto",
+        "when": {
+          "wears": "ansi"
+        },
+        "choices": [
+          [
+            "auto",
+            "Same as every widget"
+          ],
+          [
+            "braille",
+            "Braille"
+          ],
+          [
+            "blocks",
+            "Blocks"
+          ],
+          [
+            "line",
+            "Line"
+          ],
+          [
+            "bars",
+            "Bars"
+          ]
+        ]
+      }
+    ],
+    "palette": [
+      {
+        "key": "ansi.source",
+        "label": "Colours from",
+        "type": "choice",
+        "default": "wallpaper",
+        "when": {
+          "wears": "ansi"
+        },
+        "choices": [
+          [
+            "wallpaper",
+            "Wallpaper"
+          ],
+          [
+            "music",
+            "Music"
+          ],
+          [
+            "random",
+            "Random"
+          ]
+        ]
+      }
+    ]
+  }
+}

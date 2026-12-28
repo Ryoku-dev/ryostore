@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""cliphist's commands (list, decode, delete, wipe, store) over Ryoku's clipboard history."""
+import json
+import os
+import socket
+import subprocess
+import sys
+from pathlib import Path
+
+
+def history():
+    state = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "ryoku/clipboard"
+    try:
+        return state, json.loads((state / "index.json").read_text()).get("entries") or []
+    except FileNotFoundError:
+        return state, []
+
+
+def line(entry):
+    if entry["kind"] == "text":
+        # cliphist's preview: one line, cut at the 100 characters upstream's pins count on.
+        shown = " ".join(str(entry.get("preview") or "").split())[:100]
+    else:
+        kind = str(entry.get("mime", "")).split("/")[-1]
+        size = f" {entry['w']}x{entry['h']}" if entry.get("w") else ""
+        shown = f"[[ binary data {entry.get('size', 0)} B {kind}{size} ]]"
+    return f"{entry['id']}\t{shown}"
+
+
+def call(method, args):
+    with socket.socket(socket.AF_UNIX) as bus:
+        bus.settimeout(5)
+        bus.connect(os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "ryoku-shell.sock"))
+        bus.sendall(f"call {method} {json.dumps(args)}\n".encode())
+        if not json.loads(bus.makefile().readline()).get("ok"):
+            raise OSError(f"ryoku-shell refused {method}")
+
+
+def named(argv):
+    """The id of the entry given as an argument or as a cliphist line on stdin."""
+    text = argv[0] if argv else sys.stdin.readline()
+    return int(text.split("\t", 1)[0])
+
+
+def main(argv):
+    command, rest = (argv[0] if argv else ""), argv[1:]
+    if command == "list":
+        for entry in history()[1]:
+            print(line(entry))
+    elif command == "decode":
+        wanted = named(rest)
+        state, entries = history()
+        entry = next(e for e in entries if e["id"] == wanted)
+        sys.stdout.buffer.write((state / "data" / f"{entry['hash']:016x}.bin").read_bytes())
+    elif command == "delete":
+        call("clipboard.delete", {"entry": named(rest)})
+    elif command == "wipe":
+        call("clipboard.clear", {})
+    elif command == "store":
+        # The daemon records what becomes the selection; it has no other way in.
+        sys.exit(subprocess.run(["wl-copy"]).returncode)
+    else:
+        sys.exit("usage: ryoku-cliphist list|decode|delete|wipe|store")
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (OSError, ValueError, KeyError, StopIteration) as error:
+        sys.exit(f"ryoku-cliphist: {error!r}")

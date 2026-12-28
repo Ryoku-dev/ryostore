@@ -16,9 +16,11 @@ Loader {
     readonly property var voiced: ({ folio: ["groupHeader"] })
     readonly property string voiceUrl: (root.voiced[root.voice] ?? []).includes(root.part)
         ? Qt.resolvedUrl("../settings/layouts/" + root.voice + "/" + root.part.charAt(0).toUpperCase() + root.part.slice(1) + ".qml") : ""
+    // A widget wears its own Design, not the shell's: its face says whether that is Album; null follows the surface.
+    property var album: null
     // What the owner draws with when the Design has no anatomy of its own for the part (Settings' layouts).
     property string fallback: ""
-    readonly property string url: !root.wanted ? "" : IrisDesign.skin(root.part) || root.voiceUrl || root.fallback
+    readonly property string url: !root.wanted ? "" : root.album !== null ? IrisDesign.widgetSkin(root.part, root.album) : IrisDesign.skin(root.part) || root.voiceUrl || root.fallback
     anchors.fill: parent
     active: root.url.length > 0
     source: root.url

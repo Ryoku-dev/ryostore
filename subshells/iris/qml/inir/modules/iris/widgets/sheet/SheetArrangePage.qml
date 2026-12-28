@@ -36,7 +36,7 @@ ColumnLayout {
             anchors.fill: parent
             radius: height / 2
             color: choice.chosen ? PrismTheme.solid : choiceArea.pressed ? PrismTheme.fillPress : choiceArea.containsMouse ? PrismTheme.fillHover : PrismTheme.fill
-            Behavior on color { ColorAnimation { duration: PrismTheme.ms(140); easing.type: Easing.OutCubic } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: PrismTheme.ms(140); easing.type: Easing.OutCubic } }
         }
         Row {
             anchors.left: parent.left
@@ -73,7 +73,8 @@ ColumnLayout {
         SheetCaption {
             text: Translation.tr("Position")
             note: page.strategy === "free" ? Translation.tr("Free position")
-                : page.strategy === "leastBusy" ? Translation.tr("Quietest spot") : ""
+                : page.strategy === "leastBusy" ? Translation.tr("Quietest spot")
+                : page.strategy === "mostBusy" ? Translation.tr("Busiest spot") : ""
         }
         RowLayout {
             Layout.fillWidth: true
@@ -91,7 +92,7 @@ ColumnLayout {
                         height: PrismTheme.dp(30)
                         radius: PrismTheme.dp(10)
                         color: zone.chosen ? PrismTheme.solid : zoneArea.pressed ? PrismTheme.fillPress : zoneArea.containsMouse ? PrismTheme.fillHover : PrismTheme.fill
-                        Behavior on color { ColorAnimation { duration: PrismTheme.ms(140); easing.type: Easing.OutCubic } }
+                        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: PrismTheme.ms(140); easing.type: Easing.OutCubic } }
                         PrismGlyph {
                             anchors.centerIn: parent
                             text: page.zoneGlyphs[zone.modelData] ?? "circle"
@@ -121,6 +122,12 @@ ColumnLayout {
                     label: Translation.tr("Quietest spot")
                     chosen: page.strategy === "leastBusy"
                     onPicked: page.widget._setOutputValue("placementStrategy", "leastBusy")
+                }
+                Choice {
+                    glyph: "texture"
+                    label: Translation.tr("Busiest spot")
+                    chosen: page.strategy === "mostBusy"
+                    onPicked: page.widget._setOutputValue("placementStrategy", "mostBusy")
                 }
             }
         }
@@ -169,7 +176,7 @@ ColumnLayout {
             onTapped: {
                 const widget = page.widget
                 const onLock = page.controls.onLock
-                page.controls.close()
+                page.controls.closeRequested()
                 if (onLock) widget._setOutputValue("enable", false)
                 else widget.takeAway()
             }

@@ -6,15 +6,10 @@ import "../../../../Core/Components"
 import "../../../../Core/Services"
 import "."
 import "../../../Dashboard"
-import "../../../../Core/Windows"
-import "../../../Calendar"
 
 Item {
     id: root
 
-    readonly property Item leftBlurItem: calendar.item?._visible ? calendar.item.blurItem : sidebarDashboard.blurItem
-    readonly property alias rightBlurItem: rightHost.blurItem
-    readonly property alias bottomBlurItem: bottomDrawer.blurItem
     required property int barHeight
     required property int bezelSize
     required property var notificationService
@@ -22,11 +17,10 @@ Item {
     property alias controlCenterWidget: rightHost.controlCenterWidget
     property alias notificationsCenterWidget: rightHost.notificationsCenterWidget
     property alias activeTrayMenu: rightHost.activeTrayMenu
-    readonly property bool hasAnySidebarOpen: !!calendar.item?._visible || (sidebarDashboard && (sidebarDashboard.isOpen || sidebarDashboard._visible)) || (rightHost && (rightHost.isOpen || rightHost._visible))
-    readonly property string drawerWidget: bottomDrawer.activeWidgetId
+    readonly property bool hasAnySidebarOpen: (sidebarDashboard && (sidebarDashboard.isOpen || sidebarDashboard._visible)) || (rightHost && (rightHost.isOpen || rightHost._visible))
     readonly property bool hasAnyDrawerOpen: bottomDrawer && (bottomDrawer.isOpen || bottomDrawer._visible)
     readonly property bool hasAnyPanelOpen: hasAnyDrawerOpen || hasAnySidebarOpen
-    readonly property bool isConvexCenterOpen: SettingsService.barConvexMode && (AppState.isWidgetOpen("music") || AppState.isWidgetOpen("calendar"))
+    readonly property bool isConvexCenterOpen: SettingsService.barConvexMode && (AppState.isWidgetOpen("music") || AppState.isWidgetOpen("calendar") || AppState.isWidgetOpen("systemUsage"))
 
     anchors.fill: parent
 
@@ -44,27 +38,7 @@ Item {
         id: sidebarDashboard
 
         anchors.fill: parent
-        isOpen: root.enabled && AppState.isWidgetOpen("dashboard")
-    }
-
-    Loader {
-        id: calendar
-        anchors.fill: parent
-        active: root.enabled && SettingsService.barEdgeMode
-        sourceComponent: SidebarWindow {
-            id: calendarPanel
-            widgetId: "calendar"
-            isOpen: AppState.isWidgetOpen(widgetId)
-            convexShadow: true
-            positionAtLeft: true
-            contentWidth: month.implicitWidth
-            contentHeight: month.implicitHeight
-
-            CalendarWidget {
-                id: month
-                widget: calendarPanel
-            }
-        }
+        isOpen: AppState.isWidgetOpen("dashboard")
     }
 
     // Unified Right Sidebar: Control Center, Notification Center & System Tray

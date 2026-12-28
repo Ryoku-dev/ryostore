@@ -75,7 +75,7 @@ MouseArea {
         color: fill
         border.width: root.activeFocus ? 1 : 0
         border.color: IrisStyle.tintBorder(IrisStyle.accent)
-        Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
         IrisGlassPlate {
             anchors.fill: parent
             z: -1

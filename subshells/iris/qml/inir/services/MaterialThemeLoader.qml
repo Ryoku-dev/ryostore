@@ -2,94 +2,101 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import inir.modules.common
+import inir.services
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import shell.services as Ryoku
 
 /**
- * Retains terminal swatches for code/data displays. UI roles bind to the
- * canonical Theme in Appearance; a legacy generated file must not replace
- * those live bindings or the desktop's selected light/dark mode.
+ * The palette on Appearance, from Ryoku. Ryoku's theme daemon is the one author of colour: it writes the roles for the
+ * wallpaper or the chosen scheme, previews included, and themes the apps itself. This copies them onto upstream's
+ * Appearance.m3colors and hands light, dark and the scheme variant back to the daemon.
  */
 Singleton {
     id: root
-    property string filePath: Directories.generatedMaterialThemePath
     property bool ready: false
-    property string committedContent: ""
-    property string previewContent: ""
-    function refresh(): void {
-        root.applyColors(root.previewContent || root.committedContent)
-    }
+    signal recoloured()
 
-    function _log(...args): void {
-        if (Quickshell.env("QS_DEBUG") === "1") console.log(...args);
-    }
+    // Ryoku keeps the login screen and themes apps on its own, so upstream's login editor and accent trade are off.
+    readonly property var loginEditor: null
+    readonly property bool loginScreenInstalled: false
+    readonly property bool swapAccents: false
+    function swappedAccents(colors: var): var { return Object.assign({}, colors) }
 
     function colorToHex(c: color): string {
         return "#" + ((1 << 24) | (Math.round(c.r * 255) << 16) | Math.round(c.g * 255) << 8 | Math.round(c.b * 255)).toString(16).slice(1)
     }
 
+    readonly property var roles: Ryoku.Scheme.roles
+    onRolesChanged: root.applyColors(root.roles)
+    Component.onCompleted: root.applyColors(root.roles)
+
+    function applyColors(roles: var): void {
+        if (!roles || !roles.background)
+            return
+        const colours = Appearance.m3colors
+        let changed = false
+        const wear = (key, value) => {
+            if (colours[key] === undefined || Qt.colorEqual(colours[key], value)) return
+            colours[key] = value
+            changed = true
+        }
+        const dark = Qt.color(roles.background).hslLightness < 0.5
+        // What Ryoku's palette leaves out: unset, these keep a dark desktop's values, and ANSi's ink is onBackground.
+        const top = roles.surfaceContainerHighest
+        const all = Object.assign({
+            onBackground: roles.onSurface, surfaceDim: dark ? roles.surface : top, surfaceBright: dark ? top : roles.surface,
+            success: dark ? "#b5ccba" : "#4f6354", onSuccess: dark ? "#213528" : "#ffffff",
+            successContainer: dark ? "#374b3e" : "#d1e8d5", onSuccessContainer: dark ? "#d1e9d6" : "#0c1f13"
+        }, roles)
+        for (const key in all) {
+            if (all[key] === undefined) continue
+            const terminal = /^color(\d+)$/.exec(key)
+            wear(terminal ? "term" + terminal[1] : "m3" + key, all[key])
+        }
+        if (colours.darkmode !== dark) {
+            colours.darkmode = dark
+            changed = true
+        }
+        root.ready = true
+        if (changed) root.recoloured()
+    }
+
     function reapplyTheme(): void {
-        themeFileView.reload()
+        Ryoku.Scheme.reload()
+        root.applyColors(root.roles)
+    }
+    // The daemon themes the apps on every palette change; there is nothing to ask for.
+    function requestExternalApply(): void {}
+
+    function setDarkMode(dark: bool): void {
+        if ((Config.options?.appearance?.customTheme?.darkmode ?? true) !== dark)
+            Config.setNestedValue("appearance.customTheme.darkmode", dark)
+        // As upstream: the family's own scheme goes along, or the shell would stay in the other mode than the apps.
+        const schemeKey = Plugins.settingKey(Plugins.active, "scheme")
+        const scheme = String(Plugins.setting(Plugins.active, "scheme", "auto"))
+        if (schemeKey.length > 0 && (scheme !== "auto" || ThemeService.familyMode.length > 0))
+            Config.setNestedValue(schemeKey, ThemeService.followedScheme = dark ? "dark" : scheme === "dark" ? "light" : scheme)
+        root.askMode(dark)
+    }
+    function askMode(dark: bool): void {
+        Quickshell.execDetached(["ryoku-hub", "matugen", "set", JSON.stringify({ mode: dark ? "dark" : "light" })])
     }
 
-    function applyColors(fileContent): void {
-        if (!fileContent || fileContent.trim().length === 0) {
-            _log("[MaterialThemeLoader] keeping defaults — empty palette file")
-            return
-        }
-
-        let json
-        try {
-            json = JSON.parse(fileContent)
-        } catch (e) {
-            _log("[MaterialThemeLoader] palette file unreadable:", e)
-            return
-        }
-
-        if (!json || typeof json !== "object" || !json.background) {
-            _log("[MaterialThemeLoader] invalid palette structure (no background key)")
-            return
-        }
-
-        _log("[MaterialThemeLoader] Applying", Object.keys(json).length, "color keys")
-        for (const key in json) {
-            if (json.hasOwnProperty(key) && /^term\d+$/.test(key)) {
-                if (Appearance.m3colors[key] === undefined)
-                    continue
-                Appearance.m3colors[key] = json[key]
-            }
-        }
+    // The daemon picks the source colour from the wallpaper (Ryoku Settings holds which one), so a seed is not taken.
+    function applySchemeVariant(seedColor: string, variant: string, mode: string): void {
+        const fields = { schemeType: variant.startsWith("scheme-") ? variant : "scheme-tonal-spot" }
+        if (mode === "dark" || mode === "light") fields.mode = mode
+        Quickshell.execDetached(["ryoku-hub", "matugen", "set", JSON.stringify(fields)])
     }
 
-    FileView {
-        id: themeFileView
-        path: Qt.resolvedUrl(root.filePath)
-        watchChanges: true
-        onFileChanged: reload()
-        onLoaded: {
-            root.committedContent = text()
-            root.refresh()
-            root.ready = true
-        }
-        onLoadFailed: root._log("[MaterialThemeLoader] palette file not present yet")
+    function editLogin(): void {
+        Quickshell.execDetached(["ryoku-shell", "hub", "open", "lock"])
     }
-    FileView {
-        id: previewFileView
-        path: (Quickshell.env("XDG_RUNTIME_DIR") || "/dev/null") + "/ryoku-wall-preview.json"
-        blockLoading: true
-        watchChanges: true
-        printErrors: false
-        onFileChanged: reload()
-        onLoaded: {
-            const content = text()
-            try {
-                const parsed = JSON.parse(content || "{}")
-                root.previewContent = parsed && parsed.background ? content : ""
-            } catch (e) {
-                root.previewContent = ""
-            }
-            root.refresh()
-        }
+    IpcHandler {
+        target: "loginScreen"
+        /// Ryoku keeps the login screen: this opens its page.
+        function edit(): void { root.editLogin() }
     }
 }

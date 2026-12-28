@@ -20,8 +20,8 @@ import Quickshell.Io
  * Status is verified by parsing the active connection list, not just exit codes.
  *
  * Config keys read:
- *   hotspot.ssid     — broadcast network name (default: "Ryoku Hotspot")
- *   hotspot.password — WPA2 passphrase        (default: "inirhotspot")
+ *   hotspot.ssid     — broadcast network name (default: "iNiR Hotspot")
+ *   hotspot.password — WPA2 passphrase generated during installation
  *   hotspot.band     — "bg" (2.4GHz) or "a" (5GHz) (default: "bg")
  */
 QuickToggleModel {
@@ -34,7 +34,7 @@ QuickToggleModel {
     hasMenu: true
     hasStatusText: true
     statusText: root.toggled
-        ? (Config.options?.hotspot?.ssid ?? "Ryoku Hotspot")
+        ? (Config.options?.hotspot?.ssid ?? "Shima Hotspot")
         : Translation.tr("Off")
 
     tooltipText: Translation.tr("Personal Wi-Fi Hotspot")
@@ -42,20 +42,17 @@ QuickToggleModel {
     function refreshStatus(): void {
         checkStatus.running = false
         checkStatus.running = true
+        Config.readHotspot()
     }
 
     mainAction: () => {
         if (root.toggled) {
             stopProc.running = true
         } else {
-            const ssid = Config.options?.hotspot?.ssid ?? "Ryoku Hotspot"
-            const password = Config.options?.hotspot?.password ?? "inirhotspot"
+            const ssid = Config.options?.hotspot?.ssid ?? "Shima Hotspot"
+            const password = Config.options?.hotspot?.password ?? ""
             const band = Config.options?.hotspot?.band ?? "bg"
-            // Delete any stale "Hotspot" profile first, then create fresh.
-            // Uses sh positional params to safely pass user-configured values.
-            startProc.exec(["sh", "-c",
-                'nmcli connection delete id Hotspot 2>/dev/null; exec nmcli dev wifi hotspot con-name Hotspot ssid "$1" band "$2" password "$3"',
-                "sh", ssid, band, password])
+            startProc.exec([Directories.inir, "hotspot", "start", ssid, band, password])
         }
     }
 
@@ -76,7 +73,7 @@ QuickToggleModel {
                     return
                 }
                 const lines = out.split("\n")
-                root.toggled = lines.some(line => line.trim() === "Hotspot")
+                root.toggled = lines.some(line => line.trim() === "RyokuHotspot")
             }
         }
 
@@ -104,7 +101,7 @@ QuickToggleModel {
                     errMsg.length > 0
                         ? errMsg
                         : Translation.tr("Failed to start hotspot. Ensure your Wi-Fi adapter supports AP mode."),
-                    "-a", "Ryoku"
+                    "-a", "Shima"
                 ])
             }
             root.refreshStatus()
@@ -115,7 +112,7 @@ QuickToggleModel {
     Process {
         id: stopProc
         running: false
-        command: ["nmcli", "connection", "down", "Hotspot"]
+        command: ["nmcli", "connection", "down", "RyokuHotspot"]
 
         stderr: StdioCollector {
             id: stopErrCollector
@@ -130,7 +127,7 @@ QuickToggleModel {
                     errMsg.length > 0
                         ? errMsg
                         : Translation.tr("Failed to stop hotspot."),
-                    "-a", "Ryoku"
+                    "-a", "Shima"
                 ])
             }
             root.refreshStatus()

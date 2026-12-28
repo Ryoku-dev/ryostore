@@ -8,11 +8,15 @@ Item {
     id: root
     required property string text
     property bool shown: false
+    property bool compositorBacked: false
+    property alias blurSurface: backgroundRectangle
     property string position: "bottom" // "bottom", "top", "left", "right"
     property real horizontalPadding: 10
     property real verticalPadding: 5
     property alias font: tooltipTextObject.font
-    implicitWidth: tooltipTextObject.implicitWidth + 2 * root.horizontalPadding
+    property real maxTextWidth: Number.POSITIVE_INFINITY
+    property bool plainText: false
+    implicitWidth: Math.min(root.maxTextWidth, tooltipTextObject.implicitWidth) + 2 * root.horizontalPadding
     implicitHeight: tooltipTextObject.implicitHeight + 2 * root.verticalPadding
 
     property bool isVisible: backgroundRectangle.implicitHeight > 0
@@ -26,11 +30,13 @@ Item {
         y: root.position === "top" ? root.implicitHeight - implicitHeight
          : root.position === "bottom" ? 0
          : (root.implicitHeight - implicitHeight) / 2
-        color: Appearance.regaliaEverywhere ? "transparent"
+        readonly property color surfaceColor: Appearance.regaliaEverywhere ? "transparent"
              : Appearance.angelEverywhere ? Appearance.angel.colGlassTooltip
              : Appearance.inirEverywhere ? Appearance.inir.colLayer2
              : Appearance.auroraEverywhere ? Appearance.aurora.colTooltipSurface
              : Appearance.colors.colLayer3
+        color: Appearance.glassTint(surfaceColor, root.compositorBacked)
+        antialiasing: true
         radius: Appearance.regaliaEverywhere ? Appearance.regalia.roundSmall
              : Appearance.angelEverywhere ? Appearance.angel.roundingSmall
              : Appearance.inirEverywhere ? Appearance.inir.roundingNormal
@@ -47,7 +53,7 @@ Item {
                        : root.position === "left" ? Item.Right
                        : root.position === "right" ? Item.Left
                        : Item.Top
-        implicitWidth: shown ? (tooltipTextObject.implicitWidth + 2 * root.horizontalPadding) : 0
+        implicitWidth: shown ? root.implicitWidth : 0
         implicitHeight: shown ? (tooltipTextObject.implicitHeight + 2 * root.verticalPadding) : 0
         clip: true
 
@@ -85,6 +91,8 @@ Item {
         StyledText {
             id: tooltipTextObject
             anchors.centerIn: parent
+            width: Math.min(root.maxTextWidth, implicitWidth)
+            textFormat: root.plainText ? Text.PlainText : Text.AutoText
             text: root.text
             font.pixelSize: Appearance.font.pixelSize.smaller
             font.hintingPreference: Font.PreferNoHinting // Prevent shaky text

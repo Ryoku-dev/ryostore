@@ -16,9 +16,10 @@ FRAME = {
                 "uvIndex": 3, "wind": "12", "windUnits": " kmh winds", "windDir": "SW", "precip": "0.4 mm",
                 "visibility": "12 km", "pressure": "1012 hPa", "sunrise": "06:40", "sunset": "19:05",
                 "high": "23°C", "low": "14°C"},
-    "hourly": [{"hour": "15", "code": 0, "isDay": True, "temp": 21}, {"hour": "16", "code": 3, "isDay": True, "temp": 22}],
+    "hourly": [{"hour": "15", "code": 0, "isDay": True, "temp": 21, "precip": 40}, {"hour": "16", "code": 3, "isDay": True, "temp": 22}],
     "daily": [{"code": 61, "hi": 23, "lo": 14, "high": "23°C", "low": "14°C"},
               {"code": 0, "hi": 25, "lo": 15, "high": "25°C", "low": "15°C"}],
+    "air": {"available": True, "eaqi": 35, "pm25": "7", "pm10": "12", "ozone": "60"},
 }
 
 
@@ -32,7 +33,7 @@ class WeatherSourceTest(unittest.TestCase):
 
 @unittest.skipUnless(QS, "weather runtime tests need Quickshell")
 class WeatherBridgeTest(unittest.TestCase):
-    def run_weather(self):
+    def run_weather(self, weather="enable: true", has_data=True):
         with tempfile.TemporaryDirectory(prefix="shima-weather-") as directory:
             root = Path(directory)
             for path in ("home", "runtime"):
@@ -44,13 +45,13 @@ class WeatherBridgeTest(unittest.TestCase):
                     "DateTime": "property var clock: ({ date: new Date() })",
                     "Translation": 'readonly property var locale: Qt.locale("C"); function tr(text) { return text; }',
                 },
-                "inir/modules/common": {"Config": "property var options: ({ bar: { weather: { enable: true } } })"},
+                "inir/modules/common": {"Config": "property var options: ({ weather: { " + weather + " } })"},
                 "Ryoku/Ui/Singletons": {"TimeFormat": 'function format(date) { return Qt.formatTime(date, "HH:mm"); }'},
                 "shell/services": {"Weather": "property var current: FRAME.current; property string location: FRAME.location; "
-                                   "property string city: FRAME.city; property bool hasData: true; property string status: FRAME.status; "
+                                   "property string city: FRAME.city; property bool hasData: HASDATA; property string status: FRAME.status; "
                                    "property string updatedAt: FRAME.updatedAt; property var hourly: FRAME.hourly; "
-                                   "property var daily: FRAME.daily; property int retries: 0; function retry() { retries++; }"
-                                   .replace("FRAME", "(" + json.dumps(FRAME, ensure_ascii=False) + ")")},
+                                   "property var daily: FRAME.daily; property var air: FRAME.air; property int retries: 0; function retry() { retries++; }"
+                                   .replace("FRAME", "(" + json.dumps(FRAME, ensure_ascii=False) + ")").replace("HASDATA", json.dumps(has_data))},
             }
             for module, singletons in modules.items():
                 (root / module).mkdir(parents=True)
@@ -71,8 +72,9 @@ import shell.services as ShellServices
 ShellRoot {
     Timer { interval: 100; running: true; onTriggered: {
         Weather.forceRefresh();
-        console.log("WEATHER_RESULT " + JSON.stringify({data: Weather.data, city: Weather.visibleCity,
-            night: Weather.isNightNow(), retries: ShellServices.Weather.retries}));
+        Weather.getData();
+        console.log("WEATHER_RESULT " + JSON.stringify({data: Weather.data, city: Weather.visibleCity, word: Weather.describeWeather(Weather.data?.wCode ?? "113"),
+            on: Weather.enabled, night: Weather.isNightNow(), rain: Weather.withRain("Fixture", true), air: Weather.airQuality, retries: ShellServices.Weather.retries}));
         Qt.quit();
     } }
 }
@@ -103,7 +105,19 @@ ShellRoot {
         self.assertEqual((data["forecast"][1]["code"], data["forecast"][1]["hiVal"]), ("113", 25))
         self.assertEqual(result["city"], "Fixture")
         self.assertFalse(result["night"])
-        self.assertEqual(result["retries"], 1)
+        self.assertEqual(result["rain"], "Fixture · 40%")
+        self.assertEqual((result["air"]["aqi"], result["air"]["scale"], result["air"]["label"]), ("35", "EAQI", "Fair"))
+        self.assertEqual(result["retries"], 2)
+
+    def test_the_weather_switches_are_the_ones_settings_write(self):
+        # The pages write weather.enable and weather.hideLocation; reading the old keys left both switches dead.
+        result = self.run_weather("enable: true, hideLocation: true")
+        self.assertEqual((result["on"], result["city"]), (True, ""))
+        self.assertFalse(self.run_weather("enable: false")["on"])
+
+    def test_offline_no_face_calls_it_sunny(self):
+        result = self.run_weather(has_data=False)
+        self.assertEqual((result["word"], result["data"]["temp"]), ("No weather", "--°C"))
 
 
 if __name__ == "__main__":

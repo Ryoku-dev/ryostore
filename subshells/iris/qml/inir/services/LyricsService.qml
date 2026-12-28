@@ -7,13 +7,18 @@ import Quickshell.Io
 import Quickshell.Services.Mpris
 import inir.modules.common
 import inir.services
+import "../modules/common/functions/LyricsMath.js" as LyricsMath
 
 Singleton {
     id: root
 
     readonly property MprisPlayer activePlayer: MprisController.activePlayer
 
-    property int subscribers: 0
+    // Who holds it, not how many: across a reload the old holder's release reached the new instance and dropped the
+    // new holder's claim (ResourceUsage froze every reading that way).
+    property var _holders: []
+    property int _anonymousHolders: 0
+    readonly property int subscribers: root._holders.length + root._anonymousHolders
     readonly property bool active: root.subscribers > 0
 
     property var lyricsLines: []
@@ -33,21 +38,18 @@ Singleton {
     property string _runningRequestId: ""
     property string _runningTrackKey: ""
 
-    property var _owners: []
-    function subscribe(owner: var): void {
-        if (owner !== undefined && owner !== null) {
-            if (root._owners.includes(owner)) return
-            root._owners = root._owners.concat([owner])
-        }
-        root.subscribers++
+    function subscribe(holder: var): void {
+        if (!holder)
+            root._anonymousHolders++;
+        else if (!root._holders.includes(holder))
+            root._holders = root._holders.concat([holder]);
     }
 
-    function unsubscribe(owner: var): void {
-        if (owner !== undefined && owner !== null) {
-            if (!root._owners.includes(owner)) return
-            root._owners = root._owners.filter(item => item !== owner)
-        }
-        root.subscribers = Math.max(0, root.subscribers - 1)
+    function unsubscribe(holder: var): void {
+        if (!holder)
+            root._anonymousHolders = Math.max(0, root._anonymousHolders - 1);
+        else
+            root._holders = root._holders.filter(other => other !== holder);
     }
 
     function buildSlots(idx: int): var {
@@ -79,7 +81,6 @@ Singleton {
         const duration = MprisController.lengthOf(player);
         const key = JSON.stringify([
             player?.dbusName ?? "",
-            player?.uniqueId ?? 0,
             title,
             artist,
             album,
@@ -174,8 +175,8 @@ Singleton {
         root._runningRequestId = request.requestId;
         root._runningTrackKey = request.trackKey;
         lyricsProc.command = [
-            "python3",
-            `${Directories.scriptsPath}/lyrics/lyrics.py`,
+            `${Directories.scriptsPath}/lib/accel-run`,
+            "lyrics",
             request.title,
             request.artist,
             request.album,
@@ -217,8 +218,18 @@ Singleton {
         }
     }
 
-    onActiveChanged: root.scheduleRefresh()
-    onActivePlayerChanged: root.scheduleRefresh()
+    // The controller can release a held browser title without a player signal.
+    // Observe the resolved lookup inputs only while there is a visible consumer.
+    readonly property string trackKey: root.active ? root._snapshot().key : ""
+    onTrackKeyChanged: {
+        if (root.active && root.trackKey !== root._latestTrackKey) {
+            root._invalidateRequests();
+            root._latestTrackKey = "";
+            root._clearPublished();
+            root.status = "loading";
+        }
+        root.scheduleRefresh();
+    }
 
     Timer {
         id: refreshTimer
@@ -230,18 +241,58 @@ Singleton {
     property real _anchorPos: 0
     property real _anchorMs: 0
     property real _lastReported: -1
+    // The last readings as position minus wall time, and one far behind the clock waiting to be believed.
+    property var _readings: []
+    property var _behind: null
 
     readonly property bool _playing: root.activePlayer?.isPlaying ?? false
-    readonly property bool playing: root._playing
+    // The song's clock for faces that move with it: `clockPos` seconds at wall time `clockMs`, running while `playing`.
     readonly property real clockPos: root._anchorPos
     readonly property real clockMs: root._anchorMs
-    function clockAt(now: real): real {
-        return root.clockPos + (root.playing ? Math.max(0, now - root.clockMs) / 1000 : 0)
+    readonly property bool playing: root._playing
+    function clockAt(nowMs: real): real {
+        return root._playing ? root._anchorPos + (nowMs - root._anchorMs) / 1000 : root._anchorPos;
     }
 
     function _reanchor(pos: real): void {
+        root._readings = [];
+        root._behind = null;
         root._anchorPos = pos;
         root._anchorMs = Date.now();
+    }
+
+    // A reading is only ever older than the truth, never newer: the clock follows the best of the last ten (SekaiPop's
+    // LyricsMath.observe), not their average, which sagged and swung early, late, early with a slow player.
+    function _observe(polled: real): void {
+        const now = Date.now();
+        if (!root._playing || root._readings.length === 0) {
+            root._reanchor(polled);
+            root._readings = [polled - now / 1000];
+            return;
+        }
+        const o = polled - now / 1000;
+        const d = o - (root._anchorPos - root._anchorMs / 1000);
+        if (Math.abs(d) >= 1.5) {
+            root._reanchor(polled);
+            root._readings = [o];
+            return;
+        }
+        if (d < -0.35) {
+            // Behind: a late reading, or a seek back when enough in a row agree.
+            const n = root._behind && Math.abs(o - root._behind.o) < 0.12 ? root._behind.n + 1 : 1;
+            if (n >= (d > -0.8 ? 8 : 3)) {
+                root._reanchor(polled);
+                root._readings = [o];
+            } else {
+                root._behind = { o: o, n: n };
+            }
+            return;
+        }
+        const next = root._readings.concat([o]).slice(-10);
+        root._readings = next;
+        root._behind = null;
+        root._anchorPos = Math.max(...next) + now / 1000;
+        root._anchorMs = now;
     }
 
     function _estimatedPosition(): real {
@@ -250,34 +301,32 @@ Singleton {
         return root._anchorPos + (Date.now() - root._anchorMs) / 1000;
     }
 
+    // Pausing holds where the player says it stopped, not where the last reading left the clock.
     on_PlayingChanged: {
-        const now = Date.now()
-        const position = root._playing ? root._anchorPos : root._anchorPos + Math.max(0, now - root._anchorMs) / 1000
-        root._reanchor(position)
+        root.activePlayer?.positionChanged();
+        const reported = MprisController.positionOf(root.activePlayer);
+        root._lastReported = reported;
+        root._reanchor(reported > 0 ? reported : root._anchorPos);
     }
 
     Timer {
         id: syncTimer
         interval: 300
         repeat: true
-        running: root.active && root.status === "ok" && root.lyricsLines.length > 0
+        // Paused, nothing moves: the clock holds and the index with it.
+        running: root.active && root._playing && root.status === "ok" && root.lyricsLines.length > 0
+        triggeredOnStart: true
         onTriggered: {
             root.activePlayer?.positionChanged();
             const reported = MprisController.positionOf(root.activePlayer);
             if (reported !== root._lastReported) {
                 root._lastReported = reported;
                 if (reported > 0 || root._anchorPos === 0)
-                    root._reanchor(reported);
+                    root._observe(reported);
             }
 
             const pos = root._estimatedPosition();
-            let idx = -1;
-            for (let i = 0; i < root.lyricsLines.length; i++) {
-                if (root.lyricsLines[i].time <= pos)
-                    idx = i;
-                else
-                    break;
-            }
+            const idx = LyricsMath.indexAt(root.lyricsLines, pos);
             if (idx !== root.activeIndex) {
                 root.activeIndex = idx;
                 root.slots = root.buildSlots(idx);
@@ -302,7 +351,7 @@ Singleton {
                 } catch (e) {
                     if (root._runningRequestId !== ""
                             && root._runningRequestId === root._latestRequestId)
-                        console.log("LyricsService: unparseable output from lyrics.py:", raw.slice(0, 200));
+                        console.log("LyricsService: unparseable lyrics output:", raw.slice(0, 200));
                     return;
                 }
 
@@ -322,10 +371,11 @@ Singleton {
 
                 const lines = (payload.lines ?? [])
                     .filter(line => typeof line.t === "number")
-                    .map(line => ({
-                        time: line.t,
-                        text: line.text ?? ""
-                    }));
+                    .map(line => {
+                        // Enhanced LRC keeps its word stamps out of the text.
+                        const words = LyricsMath.readWords(line.text ?? "");
+                        return { time: line.t, text: words.text, marks: words.marks };
+                    });
 
                 if (lines.length === 0) {
                     root._publishFailure(requestId, "not_found");
@@ -340,30 +390,6 @@ Singleton {
             root._runningRequestId = "";
             root._runningTrackKey = "";
             Qt.callLater(root._startPendingRequest);
-        }
-    }
-
-    Connections {
-        target: root.activePlayer
-
-        function onPostTrackChanged(): void {
-            root.scheduleRefresh();
-        }
-
-        function onTrackTitleChanged(): void {
-            root.scheduleRefresh();
-        }
-
-        function onTrackArtistChanged(): void {
-            root.scheduleRefresh();
-        }
-
-        function onTrackAlbumChanged(): void {
-            root.scheduleRefresh();
-        }
-
-        function onLengthChanged(): void {
-            root.scheduleRefresh();
         }
     }
 }

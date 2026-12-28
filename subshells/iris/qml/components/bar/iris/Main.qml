@@ -10,7 +10,7 @@ Item {
     Component.onCompleted: if (primary) RyokuRuntime.acquire("bar")
     Component.onDestruction: if (primary) RyokuRuntime.release("bar")
     Loader {
-        active: parent.primary
+        active: parent.primary && !RyokuRuntime.fullActive
         sourceComponent: ShellIrisCriticalPanels {}
     }
 }

@@ -15,12 +15,12 @@ from ..keybindings import item_keybinding_problems
 from .apply import apply_plan
 from .extractors.model import DeriveError
 from .generate import GenerateError, generate
-from .github import GitHub
+from .github import GitHub, PullRequestRefused
 from .merge import plan_update
 from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, Integration, UpstreamError, glob_match,
                     json_bytes, load_conflicts, load_lock, local_path, lock_value, safe_glob)
 from .report import STORE_CHECK, local_commits, markdown, record
-from .repository import advance_branch, check_policy, commit_candidate, preflight_outputs, publication_pending
+from .repository import advance_branch, check_policy, commit_candidate, git, preflight_outputs, publication_pending
 from .source import GitSource
 
 
@@ -63,18 +63,21 @@ def write_item(item: Path, relative: str, data: bytes | None) -> None:
     path.write_bytes(data)
 
 
-def derive_inputs(entries, paths) -> set[str]:
+def derive_inputs(entries, paths, repo: str = "") -> set[str]:
     """The upstream files the extractors may read: every path an entry string names exactly or by glob, everything
     under a named folder, and, for a named file, everything beside and below it (extractors check sibling faces,
-    widget folders and manifests). `paths` are item-relative upstream paths."""
+    widget folders and manifests). `paths` are item-relative upstream paths; `repo` names a second upstream, whose
+    entries read `owner/name:path`."""
     paths = set(paths)
     every = {d for p in paths for d in _parents(p)}
     globs, prefixes = [], []
     for entry in entries if isinstance(entries, list) else []:
         for value in entry.values() if isinstance(entry, dict) else ():
-            if not isinstance(value, str) or ":" in value or not safe_glob(value.rstrip("/")):
+            if not isinstance(value, str) or value.rpartition(":")[0] != repo:
                 continue
-            value = value.rstrip("/")
+            value = value.rpartition(":")[2].rstrip("/")
+            if not safe_glob(value):
+                continue
             if "*" in value:
                 globs.append(value)
             elif value in paths:
@@ -92,26 +95,28 @@ def _parents(path: str):
 
 
 def upstream_new(item: Path, integration: Integration, sources: dict) -> tuple[list[str], list[str]]:
-    """Run the static extractors on the primary upstream's head, for the PR's "New: ..." list."""
+    """Run the static extractors on every upstream's head, for the PR's "New: ..." list."""
     entries = integration.raw.get("derive")
     if not entries:
         return [], []
     from .derive import derive
-    primary = integration.primary
-    source = sources[primary.repo]
-    tree = {primary.item_path(p): p for p in source.files(source.head)}
-    tree.pop(None, None)
-    wanted = {tree[p] for p in derive_inputs(entries, tree)}
     with tempfile.TemporaryDirectory(prefix="ryoku-upstream-tree-") as folder:
-        root = Path(folder)
-        source.extract(source.head, root, wanted)
-        if primary.subdir:
-            root = root / primary.subdir
+        roots = {}
+        for number, upstream in enumerate(integration.upstreams):
+            source, root = sources[upstream.repo], Path(folder) / str(number)
+            root.mkdir()
+            tree = {upstream.item_path(p): p for p in source.files(source.head)}
+            tree.pop(None, None)
+            wanted = {tree[p] for p in derive_inputs(entries, tree, upstream.repo if number else "")}
+            source.extract(source.head, root, wanted)
+            roots[upstream.repo] = root / upstream.subdir if upstream.subdir else root
         try:
-            result = derive(item, integration.raw, root, write=False)
+            result = derive(item, integration.raw, roots[integration.primary.repo], others=roots, write=False)
+            known = set(derive(item, integration.raw, write=False)["warnings"])  # the merged revision had these already
         except (UpstreamError, ValueError, OSError, KeyError) as error:
             return [], [f"Derive on upstream head failed: {error}"]
-    return list(result.get("new", [])), [f"Derive on upstream head: {w}" for w in result.get("warnings", [])]
+    return list(result.get("new", [])), [f"Derive on upstream head: {w}" for w in result.get("warnings", [])
+                                           if w not in known and "identityExclusions" not in w]
 
 
 class OpenWork(Exception):
@@ -140,7 +145,11 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
     if args.command == "publish":
         body = (item / ANNOUNCEMENT).read_text()
         client = GitHub(os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN", ""))
-        pr = client.publish(root, item.name, f"upstream/{item.name}", args.base, body)
+        try:
+            pr = client.publish(root, item.name, f"upstream/{item.name}", args.base, body)
+        except PullRequestRefused as error:
+            print(str(error))
+            return 0
         print(pr["html_url"])
         return 0
     merge_problem = None
@@ -154,16 +163,21 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
         integration = Integration.load(item)
         check_policy(root, f"origin/{args.base}", item.name, integration)
         preflight_outputs(root)
+    if args.command == "merge":
+        if dirty := git(root, "status", "--porcelain", "--", f"subshells/{item.name}").stdout.splitlines():
+            raise UpstreamError(f"merge works in your checkout and refuses uncommitted changes under subshells/{item.name}: "
+                                + ", ".join(line[3:] for line in dirty[:5]) + (" ..." if len(dirty) > 5 else ""))
     sources = open_sources(args, integration)
     plan = plan_update(item, integration, sources)
     if merge_problem:
         plan.blockers.append(merge_problem)
     relevant = plan.blockers or plan.writes or plan.conflicts or plan.warnings or any(r["local"] for r in plan.changes)
     unchanged = all(plan.heads.get(repo) == pin for repo, pin in plan.pins.items())
-    if args.command == "prepare" and ((unchanged and not merge_problem) or not relevant):
+    if args.command in ("prepare", "merge") and ((unchanged and not merge_problem) or not relevant):
         print(f"{item.name}: no port update")
-        output("changed", "false")
-        output("publish", "true" if publication_pending(root, f"origin/{args.base}", item.name) else "false")
+        if args.command == "prepare":
+            output("changed", "false")
+            output("publish", "true" if publication_pending(root, f"origin/{args.base}", item.name) else "false")
         return 0
     new, notes = upstream_new(item, integration, sources)
     if debt := item_keybinding_problems(item, acceptance=True):
@@ -214,6 +228,10 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
             plan.revisions = dict(plan.pins)
             plan.revision = plan.previous
             report = apply_plan(root, item, integration, plan, *steps)
+    if args.command == "merge":
+        print(json.dumps({"item": item.name, "files": len(plan.writes), "conflicts": len(report["conflicts"]),
+                          "toFix": len(report["todo"]), "blockers": len(report["blockers"]), "pinAdvanced": plan.advanced}))
+        return 0
     changed = commit_candidate(root, item.name, plan.candidate, bool(plan.blockers or plan.conflicts or plan.todo))
     output("changed", "true" if changed else "false")
     output("publish", "true" if publication_pending(root, f"origin/{args.base}", item.name) else "false")
@@ -312,8 +330,9 @@ def run(args) -> int:
         if args.command == "publish":
             raise UpstreamError("Disabled integration: " + integration.raw["reason"])
         print(f"{item.name}: disabled — {integration.raw['reason']}")
-        output("changed", "false")
-        output("publish", "false")
+        if args.command != "merge":
+            output("changed", "false")
+            output("publish", "false")
         return 0
     if not integration.enabled:
         integration = Integration.parse(dict(integration.raw, enabled=True))
@@ -322,7 +341,7 @@ def run(args) -> int:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Maintain faithful upstream ports without running upstream code")
-    parser.add_argument("command", choices=("list", "status", "inspect", "prepare", "publish", "resolve", "adopt", "discover-pin", "derive", "notice"))
+    parser.add_argument("command", choices=("list", "status", "inspect", "prepare", "merge", "publish", "resolve", "adopt", "discover-pin", "derive", "notice"))
     parser.add_argument("item", nargs="?")
     parser.add_argument("paths", nargs="*", help="resolve: the resolved local files (or upstream paths)")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[3]))

@@ -13,6 +13,7 @@ derives its colour schemes and theme presets from its own theme files.
 python3 -B tools/upstream.py list                 # items the bot tracks
 python3 -B tools/upstream.py status python        # offline divergence report
 python3 -B tools/upstream.py inspect python --out /tmp/python-upstream
+python3 -B tools/upstream.py merge python        # apply an update in your own checkout
 ```
 
 ## The integration file
@@ -33,6 +34,7 @@ Each port has `data/upstream/integration.json` (schema 2):
   "adapters": [{"target": "qml/inir/GlobalStates.qml", "reason": "Routes panels through Ryoku's bus."}],
   "identityExclusions": {"mascot": "Kira is not licensed for redistribution."},
   "bindingSources": ["defaults/niri/config.d/70-binds.kdl"],
+  "watch": [{"watch": "folders", "path": "snowarch/inir-hub:families/*", "known": ["ii", "iris"]}],
   "budget": {"maxPatchedLines": 4000},
   "derive": []
 }
@@ -60,13 +62,48 @@ Each port has `data/upstream/integration.json` (schema 2):
   - `imports:drop-same-folder-qml` removes a quoted import of one `.qml` file in
     the same folder, such as `import "./Card.qml"`. Same-folder types resolve
     on their own, and such an import fails when Ryoku loads the file.
+  - `names:Quickshell.shellPath->Host.shellPath@inir.host` replaces a whole name
+    (single or dotted) in a `.qml` file — never in a string, a comment or a
+    regex literal — and, where it replaced something, adds `import inir.host`
+    after the last import line unless the module is imported already. A `.js`
+    file is left alone.
+  - `words:iNiR->Shima` renames a whole word in what a person reads: string
+    literals of `.qml` and `.js`, and lines of `.json`. Paths, ids, longer names
+    and strings that name the author (`snowarch`) keep it.
+  - `imports:root-uri->inir:qml/inir` turns imports of upstream's shell root
+    (`"root:services"`) into the payload's module, or a relative path for a `.js`.
+  - `ipc:hub->shimaHub` renames `target: "hub"` written directly inside an
+    `IpcHandler` object; qualified names and wrapper types ending in
+    `IpcHandler` count, the target of any other object does not.
 - `adapters` are port files that Ryoku owns, such as entry points, service
-  bridges and `qmldir` files. `target` is a glob. An upstream change to an
-  adapter's source is a PR warning; the adapter is never merged. An adapter may
-  live under the item's `adapters/` folder, and the bot then copies it over its
+  bridges and `qmldir` files. `target` is a glob. The adapter is never merged.
+  When upstream changes an adapter's source, the update lists a `carry` entry
+  with upstream's own diff since the adapter was last looked at, says how many
+  of the added lines the adapter already has, and repeats the entry every run
+  until someone runs `resolve` for it. An adapter whose text equals upstream's
+  after transforms is reported as "could be a merged file". An adapter may live
+  under the item's `adapters/` folder, and the bot then copies it over its
   target.
 - `bindingSources` names upstream shortcut files that the keybinding ledger
   tracks.
+- `watch` lists name sets the bot reads at upstream's head and compares with a
+  ledger the item keeps. Names upstream has and the ledger lacks become one
+  conflict per watch, with each name and the file that brings it; a ledger row
+  upstream no longer has is a warning, unless the row says `"ours": true` (Ryoku added
+  it). Settled by adding the row. The readers:
+  - `inir-options` reads the option paths of `ConfigOptions.qml` and of each
+    family's `*ConfigSchema.qml` (the family's slot name comes from its
+    `plugin.json` `configKey`), against `data/settings-map.json` (`rows[].path`;
+    a path may end in `**`).
+  - `inir-helper-verbs` reads the first word after `Directories.inir`,
+    `Directories.accelPath`, `accel-run` and `ShellExec.inir([` in the mapped
+    upstream QML and JS, against `data/helper-contract.json` (`verbs[].program`,
+    `verbs[].verb`). A verb given by a variable is listed as "computed in
+    <file>" until the ledger's `computed` list has it (`in`, `calls` as the
+    number of such calls, `reason`).
+  - `folders` lists the names directly under `path` (an upstream glob ending in
+    `*`); its ledger is the `known` list inside the entry itself, so a new
+    upstream family asks for a decision.
 - `budget.maxPatchedLines` caps the lines the port changes after transforms;
   `status --fetch` exits non-zero above it.
 - `generate` names the generators that write whole port files from sources the
@@ -103,6 +140,10 @@ ship with the item, so run `python3 tools/build.py` before committing them.
 | `licence` | The upstream licence or notice changed. Read it first. |
 | `shortcut` | New shortcut or IPC names, all in one entry. Record a command or a reason for each in `data/keybindings.json`. |
 | `adapter` | A file Ryoku owns lacks `items` that the merged files now use. |
+| `carry` | Upstream changed what a Ryoku adapter is made from. Read `diff`, carry over what matters, then resolve. |
+| `inir-options` | Upstream option paths with no row in `data/settings-map.json`. |
+| `inir-helper-verbs` | Upstream helper verbs with no row in `data/helper-contract.json`. |
+| `folders` | Upstream folders the watch does not list. Add them to `known`, or exclude them. |
 | `removed` | Upstream removed a file Ryoku had edited. Drop it, or keep it as Ryoku's own. |
 | `broken` | A file uses a type that upstream removed or moved. |
 | `link` | Upstream links to a folder. Add a rule for the files behind it, or exclude it. |
@@ -150,10 +191,13 @@ For every upstream commit range the bot:
    purpose stays out when upstream edits it;
 7. keeps Ryoku's `qmldir` files in step with the files that were added, moved or
    removed beside them, and lists a file that used a type which is now gone;
-8. warns when the source of an adapter changes, and lists a conflict on the
-   adapter when merged files start using properties, functions or signals that
-   upstream has and the adapter lacks. Such a file parses and then fails while
-   the shell runs, so add the members to the adapter before resolving it;
+8. lists a `carry` entry with upstream's own diff when the source of an adapter
+   changes, kept on every run until someone resolves it, and lists a conflict on
+   the adapter when merged files start using properties, functions or signals
+   that upstream has and the adapter lacks. Such a file parses and then fails
+   while the shell runs, so add the members to the adapter before resolving it;
+   a watch pass (see the integration file) compares upstream's lists with the
+   ledgers the item keeps;
 9. updates the keybinding ledger. Decisions follow a shortcut by name, and only
    new names wait for one;
 10. looks for things a fresh Ryoku does not have (next section);
@@ -260,11 +304,17 @@ report to a folder without touching the repository, and also runs on a
 disabled integration. It does not run the catalogue checks, so `prepare` can list
 more `store` entries.
 
-A run that fails for any item opens one issue, "The upstream update bot is
-failing". It groups the items by reason. When only the pull request was refused,
-it links each prepared branch so a person can open the pull request. Later runs
-rewrite the issue, comment when another item starts to fail, and close it after a
-run that is green for every item. Runs for one item or another base leave it alone.
+When GitHub only refuses to open the pull request itself (the repository setting
+below), the branch is pushed, the run ends green, and one issue, "Upstream
+updates ready to open", keeps one row per item: one line of counts (commits,
+files, conflicts, problems to fix), the branch, and a link that opens the pull
+request with title and base filled in. The bot rewrites that issue in place after
+every full run, says once which setting lets it open them itself, and closes it
+when no row is left. A real failure opens one issue, "The upstream update bot is
+failing", which groups the items by reason; later runs rewrite it, comment when
+another item starts to fail, and close it after a run that is green for every
+item. Any other refusal stays a failure. Runs for one item or another base leave
+both issues alone.
 
 After resolving a PR, run independent/full/mixed/unload checks, both desktop
 design sources and palette modes, new native images for changed UI and current
@@ -335,7 +385,8 @@ this workflow/tooling there to activate daily runs. A manual trial can choose th
 implementation branch as both workflow ref and base. Under repository Settings >
 Actions > General, turn on "Allow GitHub Actions to create and approve pull
 requests"; an organization can force it off. Without it the branch is still
-pushed and the run fails with a link that opens the PR by hand. The maintenance job
+pushed, the run ends green, and the "Upstream updates ready to open" issue links
+each one so a person can open the PR. The maintenance job
 uses contents, pull-request and workflow-dispatch write permissions, with no
 automatic approval or merge. The setting also lets workflows approve pull
 requests, but `unstable-dev` needs a code owner's approval, which a workflow
@@ -377,7 +428,7 @@ files stay as they are until the bot materialises it.
 | --- | --- | --- |
 | `ii-widgets-registry` | ii `WidgetsRegistry.qml` `builtinWidgets` (`widgetId`, `name`, `category`, `qmlPath`, `icon`, `configPage`) | roster |
 | `serpantinum-widget-registry` | `WidgetRegistry.qml` `types`; one size per variant; `translations` resolves `I18n.t` keys | roster |
-| `inir-widgets-list` | iNiR `widgets.list`, one widget folder per id | roster |
+| `inir-widgets-list` | iNiR `widgets.list`, one widget folder per id; name, icon and sizes from its `widget.json` | roster |
 | `macshell-widgets` | MacShell `MacWidgets.qml` `typeNames` and `sizeNames` | roster |
 | `macshell-accents` | MacShell `MacDock.qml` `accentChoices` and the System Settings tones (`contentSolid`, `card`, `text` as `dark ? ... : ...`); one scheme per accent with a dark and a light palette | `data/colorschemes/<id>.json` |
 | `json-palettes` | Serpantinum theme JSON, Omarchy `colors.toml` | `data/colorschemes/<id>.json` |
@@ -385,7 +436,7 @@ files stay as they are until the bot materialises it.
 | `caelestia-schemes` | Caelestia CLI `data/schemes/<name>/<flavour>/<mode>.txt`; one scheme per name and flavour, the base flavour (`default`, `medium`, `main`) or a single one left out of the id | `data/colorschemes/<id>.json` |
 | `scheme-presets` | the source of the colour scheme extractor `schemes` names; one preset per palette that wears that scheme in its mode (`system.mode`, `system.colorscheme`), a scheme's light palette under `<name>-light`. `windows` adds one `system.windows` block to every preset (an upstream whose themes put the accent on window borders); `schemeOptions` passes the scheme extractor its own entry keys | `data/presets/<id>.json` |
 | `omarchy-themes` | Omarchy `themes/<name>/colors.toml` (mode, colour scheme) and the window look picking the theme gives: the theme's `hyprland.lua`, else the borders `template` (`default/themed/hyprland.lua.tpl`) renders, over `looknfeel` (`default/hypr/looknfeel.lua`); every preset carries the borders and each window key some theme changes. Other Lua calls are left out with a warning | `data/presets/<id>.json` |
-| `iris-looks` | iNiR `IrisThemes.qml` `curated` with `extraPaths`, `excludedPaths`, `dockPaths` and the fallbacks of `IrisOptions.qml` (`options`) `studioRows`; `prefix` is the store prefix, `design` the dock design, `drop` names paths left out with a reason | `data/presets/<id>.json` |
+| `iris-looks` | iNiR `IrisThemes.qml` `curated` with `extraPaths`, `excludedPaths` and the fallbacks of `IrisOptions.qml` (`options`) `studioRows`; `prefix` is the store prefix, `design` the dock design, `dock` each dock path's key in it, `drop` names paths left out with a reason | `data/presets/<id>.json` |
 | `component-folders` | the folders under `from`; `folders` maps names to kinds, `ignore` gives reasons, `manifest` names a file holding `name` and `description` | component candidates |
 
 The roster goes to the file of the item's `[[provides.desktopWidgets]]` row

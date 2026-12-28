@@ -6,20 +6,16 @@ import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
+import inir.modules.iris.widgets
 import inir.modules.iris.bar.island
 
 // Lumen: the Island's rim lit from below in two colours, as a lamp under glass, and a little of that light pooled at
 // its foot. The light says something: the battery (its colour, and how far up the sides it climbs), the hour's sky,
 // or a palette. Under the pointer, and once when the charger goes in, it climbs the whole rim (iris.bar.faces.lumen).
-Item {
+IslandFace {
     id: root
-    property var island: null
-    readonly property var modes: ["idle", "clock"]
-    // The rim is the body's edge: a song's wings ride inside it (IrisIsland.faceWings).
-    readonly property bool edge: true
-    readonly property real d: IrisStyle.density
-    readonly property real contentWidth: clock.implicitWidth + Math.round(30 * root.d)
-    readonly property real line: Math.max(1.5, Math.round(2 * root.d))
+    edge: true
+    contentWidth: root.upright ? clock.implicitHeight + Math.round(18 * root.d) : clock.implicitWidth + Math.round(16 * root.d)
     readonly property var options: Config.options?.iris?.bar?.faces?.lumen ?? ({})
     readonly property string light: {
         const asked = String(root.options.light ?? "battery")
@@ -48,38 +44,39 @@ Item {
     readonly property bool charging: Battery.isCharging
     onChargingChanged: if (root.charging && root.light === "battery" && IrisStyle.motionEnabled) surge.restart()
     PauseAnimation { id: surge; duration: IrisStyle.duration(900) }
-    readonly property color foot: Qt.tint(root.pair[0], Qt.alpha(root.pair[1], 0.5))
+    readonly property color lamp: Qt.tint(root.pair[0], Qt.alpha(root.pair[1], 0.5))
+    readonly property bool lengthways: root.foot === "top" || root.foot === "bottom"
+    readonly property bool turned: root.foot === "top" || root.foot === "left"
 
     HoverHandler { id: hover }
 
     // The light pooled at the foot, inside the body.
     Rectangle {
         anchors.fill: parent
-        anchors.margins: Math.round(2 * root.d)
-        radius: height / 2
+        readonly property real inset: Math.round(2 * root.d)
+        anchors.leftMargin: root.weld.includes("left") ? 0 : inset
+        anchors.rightMargin: root.weld.includes("right") ? 0 : inset
+        anchors.topMargin: root.weld.includes("top") ? 0 : inset
+        anchors.bottomMargin: root.weld.includes("bottom") ? 0 : inset
+        radius: Math.max(0, root.corner - inset)
         visible: root.options.pool !== false
         gradient: Gradient {
-            GradientStop { position: 0.0; color: "transparent" }
-            GradientStop { position: 0.5; color: "transparent" }
-            GradientStop { position: 1.0; color: Qt.alpha(root.foot, 0.24) }
+            orientation: root.lengthways ? Gradient.Vertical : Gradient.Horizontal
+            GradientStop { position: 0.0; color: Qt.alpha(root.lamp, root.turned ? 0.24 : 0) }
+            GradientStop { position: 0.5; color: Qt.alpha(root.lamp, 0) }
+            GradientStop { position: 1.0; color: Qt.alpha(root.lamp, root.turned ? 0 : 0.24) }
         }
     }
     IslandRim {
         anchors.fill: parent
-        line: root.line
+        corner: root.corner
+        weld: root.weld
         halo: 0.32
-        // From the foot (270 degrees) round by the right side, the top, the left side and home.
-        angle: 270
-        stops: [[0, root.foot], [Math.max(0.01, root.shownReach * 0.55), Qt.alpha(root.pair[1], 0.85)],
+        // From the foot round by one side, the edge, the other side and home.
+        angle: ({ bottom: 270, top: 90, right: 0, left: 180 })[root.foot]
+        stops: [[0, root.lamp], [Math.max(0.01, root.shownReach * 0.55), Qt.alpha(root.pair[1], 0.85)],
             [Math.min(0.499, root.shownReach), Qt.alpha(root.pair[1], 0)], [Math.max(0.501, 1 - root.shownReach), Qt.alpha(root.pair[0], 0)],
-            [Math.min(0.99, 1 - root.shownReach * 0.55), Qt.alpha(root.pair[0], 0.85)], [1, root.foot]]
+            [Math.min(0.99, 1 - root.shownReach * 0.55), Qt.alpha(root.pair[0], 0.85)], [1, root.lamp]]
     }
-    IrisClock {
-        id: clock
-        anchors.centerIn: parent
-        family: IrisStyle.figureFace(pixelSize)
-        minorFamily: family
-        pixelSize: root.island?.figureSize ?? IrisStyle.typeHeadline
-        separatorColor: root.island?.clockAccent ?? IrisStyle.accent
-    }
+    IslandFaceClock { id: clock; anchors.centerIn: parent; face: root }
 }

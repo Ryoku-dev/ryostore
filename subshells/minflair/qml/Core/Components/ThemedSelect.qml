@@ -18,18 +18,10 @@ SettingRowTemplate {
     })
     property var textMap: ({
     })
-    property bool squareCorners: false
-    property bool compact: false
-    property string leadingIcon: ""
-    readonly property bool popupVisible: internalCombo.popup.visible
     property bool searchable: false
     property var _filteredModel: root.model
 
     signal activated(int index)
-
-    function openPopup() {
-        internalCombo.popup.open();
-    }
 
     function closePopup() {
         if (internalCombo && internalCombo.popup && internalCombo.popup.visible)
@@ -60,7 +52,7 @@ SettingRowTemplate {
         opacity: root.enabled ? 1 : 0.5
         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
         implicitWidth: root.comboWidth
-        implicitHeight: root.compact ? Constants.size4Xl : Constants.size3Xl
+        implicitHeight: Constants.size3Xl
         model: root.searchable ? root._filteredModel : root.model
         onActivated: (index) => {
             if (root.searchable) {
@@ -73,7 +65,6 @@ SettingRowTemplate {
                 root.activated(index);
             }
         }
-        focusPolicy: root.compact ? Qt.NoFocus : Qt.StrongFocus
         Keys.onUpPressed: (event) => {
             event.accepted = true;
         }
@@ -126,7 +117,7 @@ SettingRowTemplate {
             Behavior on rotation {
                 NumberAnimation {
                     duration: Constants.animNormal
-                    easing.type: root.compact ? Easing.OutCubic : Easing.OutBack
+                    easing.type: Easing.OutBack
                 }
 
             }
@@ -146,21 +137,10 @@ SettingRowTemplate {
             anchors.rightMargin: 30
             spacing: Constants.sizeXs
 
-            SvgIcon {
-                visible: root.leadingIcon !== ""
-                icon: root.leadingIcon
-                flat: true
-                iconSize: Constants.sizeLg
-                iconColor: Theme.fg
-            }
-
             ThemedText {
                 Layout.fillWidth: true
                 text: {
                     let txt = root.searchable && root.model ? root.model[root.currentIndex] : internalCombo.displayText;
-                    if (root.compact && root.textMap[txt] !== undefined)
-                        return root.textMap[txt];
-
                     if (!txt)
                         return root.fallbackText;
 
@@ -190,7 +170,7 @@ SettingRowTemplate {
 
         background: Rectangle {
             color: internalCombo.down || internalCombo.hovered || internalCombo.popup.visible ? Theme.bgTertiary : Theme.bgSecondary
-            radius: root.squareCorners ? 0 : Constants.sizeXs
+            radius: Constants.sizeXs
             border.width: 1
             border.color: internalCombo.popup.visible ? Theme.accent : Theme.border
 
@@ -211,16 +191,7 @@ SettingRowTemplate {
         }
 
         popup: Popup {
-            width: root.compact ? Math.max(internalCombo.width, Constants.size5Xl * 3) : internalCombo.width
-            y: root.compact ? -height - Constants.sizeXs : 0
-            dim: false
-            modal: root.compact
-            focus: root.compact
-            onOpened: {
-                if (root.compact)
-                    popupListView.forceActiveFocus();
-
-            }
+            width: internalCombo.width
             implicitHeight: Math.min(contentItem.implicitHeight + (padding * 2), 200)
             padding: Constants.sizeXs
             onAboutToShow: {
@@ -235,7 +206,7 @@ SettingRowTemplate {
                     root._filteredModel = root.model;
 
             }
-            transformOrigin: root.compact ? Item.Bottom : Item.Top
+            transformOrigin: Item.Top
 
             enter: Transition {
                 NumberAnimation {
@@ -250,7 +221,7 @@ SettingRowTemplate {
                     from: 0.95
                     to: 1
                     duration: Constants.animNormal
-                    easing.type: root.compact ? Easing.OutCubic : Easing.OutBack
+                    easing.type: Easing.OutBack
                 }
 
             }
@@ -327,7 +298,7 @@ SettingRowTemplate {
 
                     background: Rectangle {
                         color: Theme.bgSecondary
-                        radius: root.squareCorners ? 0 : Constants.sizeXs
+                        radius: Constants.sizeXs
                     }
 
                 }
@@ -351,20 +322,6 @@ SettingRowTemplate {
                     clip: true
                     spacing: Constants.size3Xs
                     model: internalCombo.delegateModel
-                    Keys.onPressed: (event) => {
-                        if (!root.compact)
-                            return ;
-
-                        if (event.key === Qt.Key_Up || event.key === Qt.Key_Down) {
-                            currentIndex = (currentIndex + count + (event.key === Qt.Key_Up ? -1 : 1)) % count;
-                        } else if ([Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space].includes(event.key)) {
-                            root.activated(currentIndex);
-                            root.closePopup();
-                        } else if (event.key === Qt.Key_Escape) {
-                            root.closePopup();
-                        }
-                        event.accepted = true;
-                    }
 
                     ScrollIndicator.vertical: ScrollIndicator {
                     }
@@ -377,7 +334,7 @@ SettingRowTemplate {
                 color: Theme.bg
                 border.width: 1
                 border.color: Theme.border
-                radius: root.squareCorners ? 0 : Constants.sizeSm
+                radius: Constants.sizeSm
             }
 
         }
@@ -394,7 +351,7 @@ SettingRowTemplate {
 
             background: Rectangle {
                 anchors.fill: parent
-                radius: root.squareCorners ? 0 : Constants.sizeXs
+                radius: Constants.sizeXs
                 color: popupListView.currentIndex === index || delegateItem.hovered || delegateItem.down ? Theme.bgSecondary : "transparent"
 
                 Behavior on color {
@@ -412,15 +369,6 @@ SettingRowTemplate {
                 anchors.rightMargin: Constants.sizeMd
                 spacing: Constants.sizeXs
 
-                SvgIcon {
-                    visible: root.compact
-                    opacity: index === root.currentIndex ? 1 : 0
-                    icon: "check"
-                    flat: true
-                    iconSize: Constants.sizeMd
-                    iconColor: Theme.accent
-                }
-
                 ThemedText {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -428,7 +376,7 @@ SettingRowTemplate {
                         if (typeof modelData !== "string")
                             return "";
 
-                        if (!root.compact && root.textMap && root.textMap[modelData] !== undefined)
+                        if (root.textMap && root.textMap[modelData] !== undefined)
                             return root.textMap[modelData];
 
                         return modelData.split('-').map((word) => {

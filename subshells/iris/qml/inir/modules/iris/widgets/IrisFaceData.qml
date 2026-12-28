@@ -2,12 +2,11 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Ryoku.Ui.Singletons as RyokuUi
 import Quickshell
 import inir.services
 import inir.modules.common
 import inir.modules.iris.style
-import inir.modules.background.widgets
+import inir.modules.shared.background.widgets
 
 Singleton {
     id: root
@@ -16,7 +15,7 @@ Singleton {
     // draws its own way.
     readonly property var order: ["clock", "weather", "mediaControls", "controls", "monthCalendar", "calendarUpcoming", "todo",
         "notes", "timers", "screenTime", "systemMonitor", "battery", "worldClock", "dayProgress", "dateBadge", "userCard",
-        "uptime", "newsTicker", "palette", "lyrics", "visualizer", "editorial", "japaneseTypography", "customImage",
+        "uptime", "newsTicker", "palette", "lyrics", "visualizer", "editorial", "mascot", "japaneseTypography", "customImage",
         "imageConverter", "shape"]
     readonly property var ordered: root.order.filter(key => DesktopWidgetRegistry.has(key))
         .concat(DesktopWidgetRegistry.keys.filter(key => !root.order.includes(key)))
@@ -186,9 +185,9 @@ Singleton {
         return root.capitalized(Translation.locale.toString(when, days < 7 ? "dddd" : "ddd d")) + " · " + time
     }
 
-    // A time as the shell writes it (12 or 24 h): Ryoku's one wall-clock preference.
+    // A time as the shell writes it (12 or 24 h).
     function clockText(when: var): string {
-        return RyokuUi.TimeFormat.format(when)
+        return Translation.locale.toString(when, String(Config.options?.time?.format ?? "hh:mm").replace(/:ss/, ""))
     }
     // Any locale's clock in its parts: "08:12", "8.12", "8:12:05 PM", "8:12 a. m.".
     function clockParts(text: var): var {

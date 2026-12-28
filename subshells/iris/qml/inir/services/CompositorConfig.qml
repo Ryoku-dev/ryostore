@@ -457,6 +457,47 @@ Singleton {
         }
     }
 
+    // ---- what upstream's pages read beyond this ----
+    // Jay is not a Ryoku compositor, and no file of niri's or Umbriel's is read or written here.
+    readonly property bool jayActive: false
+    readonly property string jayCompatibility: ""
+    readonly property var shipped: ({})
+    readonly property var own: ({})
+    // What `layout:mode` can write; `has` hides the row where the provider models no layout.
+    readonly property var layoutModes: ["dwindle", "master", "scrolling"]
+    // Per-app rules would mean writing a compositor file: with none, the pages and search hide the section.
+    readonly property var appRules: null
+    function openJayControlCenter(): void {}
+    function readUmbriel(): void {}
+    // Keys are Ryoku Settings' to keep: the Shortcuts page opens and nothing is claimed as written.
+    function bind(combo: string, action: var): bool {
+        Spawn.run(["ryoku-shell", "hub", "open", "shortcuts"])
+        return false
+    }
+    function lookup(section: string, path: string, from: var): var {
+        let at = from[section] ?? {}
+        for (const part of path.split(".")) {
+            if (at === undefined || at === null) return undefined
+            at = at[part]
+        }
+        return at
+    }
+    readonly property int watchEvery: 2500
+    function watchDisplays(): void { root.askOutputs() }
+    function displayFacts(out: var): var {
+        root.revision
+        if (!out || out.enabled === false) return []
+        const fact = (key, label, value) => ({ key: key, label: label, value: value, state: "", status: "", note: "" })
+        const facts = [
+            fact("resolution", Translation.tr("Resolution"), root.resolutionLabel(out)),
+            fact("rate", Translation.tr("Refresh rate"), root.rateLabel(out.current_rate)),
+            fact("scale", Translation.tr("Scale"), `${Math.round(Number(out.scale) * 100)} %`)
+        ]
+        if (out.vrr_supported) facts.push(fact("vrr", Translation.tr("Variable refresh"), out.vrr_enabled ? Translation.tr("On") : Translation.tr("Off")))
+        if (out.hdr_supported) facts.push(fact("hdr", Translation.tr("HDR"), out.hdr_active ? Translation.tr("On") : Translation.tr("Off")))
+        return facts
+    }
+
     // ---- choices ----
     // What a hot corner can do, in the shell's words (the reference's list; its corners are not Ryoku's to set).
     readonly property var cornerActions: [

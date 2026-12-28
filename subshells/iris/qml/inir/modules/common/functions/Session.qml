@@ -16,6 +16,13 @@ Singleton {
     readonly property bool showHibernateAction: !hibernateCapabilityKnown || canHibernate
 
     Timer {
+        id: _hibernateMonitorsOffTimer
+        interval: 450
+        repeat: false
+        onTriggered: CompositorService.powerOffMonitors()
+    }
+
+    Timer {
         id: _hibernateTimer
         interval: 900
         repeat: false
@@ -33,13 +40,9 @@ Singleton {
         }
     }
 
-    // systemd's loginctl has no power verbs; elogind's (Void) has them and spells -i as --ignore-inhibitors.
-    // /run/systemd/system exists only when systemd is init (sd_booted).
-    readonly property string powerActionScript:
-        'if [ -d /run/systemd/system ]; then exec systemctl "$@" -i; fi; exec loginctl --ignore-inhibitors "$@"'
-
+    // The native CLI chooses the power verbs of systemd or elogind.
     function powerAction(args: var): void {
-        Quickshell.execDetached(["sh", "-c", root.powerActionScript, "sh"].concat(args))
+        Quickshell.execDetached([Directories.inir, "__power", ...args])
     }
 
     function _parseLogin1Capability(text: string): string {
@@ -64,12 +67,8 @@ Singleton {
         ])
     }
 
-    function closeAllWindows() {
-        CompositorService.closeAllWindows();
-    }
-
     function lock() {
-        Quickshell.execDetached(["ryoku-shell", "lock"]);
+        ShellExec.ipc("lock", "activate");
     }
 
     function suspend() {
@@ -82,9 +81,7 @@ Singleton {
     }
 
     function logout() {
-        // The shell's session-actions bridge asks the daemon to end the
-        // session through the display-manager contract, identically on every
-        // compositor.
+        // Ryoku ends the session through its display manager, the same on every compositor.
         Ryoku.SessionActions.run("logout");
     }
 
@@ -100,21 +97,19 @@ Singleton {
         }
 
         lock();
+        _hibernateMonitorsOffTimer.restart()
         _hibernateTimer.restart()
     }
 
     function poweroff() {
-        closeAllWindows();
         powerAction(["poweroff"])
     }
 
     function reboot() {
-        closeAllWindows();
         powerAction(["reboot"])
     }
 
     function rebootToFirmware() {
-        closeAllWindows();
         powerAction(["reboot", "--firmware-setup"])
     }
 

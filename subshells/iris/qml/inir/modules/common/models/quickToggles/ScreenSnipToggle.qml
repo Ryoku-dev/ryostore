@@ -12,17 +12,10 @@ QuickToggleModel {
     toggled: false
     icon: "screenshot_region"
 
+    // Ryoku: a panel that closes on the tap takes this model with it, so the wait cannot be a Timer here.
     mainAction: () => {
         GlobalStates.sidebarRightOpen = false;
-        delayedActionTimer.start();
-    }
-    Timer {
-        id: delayedActionTimer
-        interval: 300
-        repeat: false
-        onTriggered: {
-            GlobalStates.launchRegionCapture("");
-        }
+        Quickshell.execDetached(["sh", "-c", "sleep 0.3; exec ryoku-cmd-ryoshot"]);
     }
 
     tooltipText: Translation.tr("Screen snip")

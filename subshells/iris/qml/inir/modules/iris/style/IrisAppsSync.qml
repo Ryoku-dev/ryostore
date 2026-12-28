@@ -6,24 +6,27 @@ import Quickshell.Io
 import inir.modules.common
 import inir.services
 
-// Hands the shell's own surface and accent to the colour pipeline, so terminals and apps match the shell.
+// Publish one complete app-role generation before asking the palette generator
+// to consume it. Manual presets retain their own palette.
 Item {
     id: root
     visible: false
 
     readonly property string path: `${Directories.stateUserPath}/generated/iris-surface.json`
-    // The wallpaper colour theme only: a preset is its own palette. The Theme material reads the scheme's own background
-    // from iris-seeds.json (IrisWashi), not the paper handed over here, so it wears the person's choices like any other.
-    readonly property bool wanted: ThemeService.familyAppsSurface && ThemeService.isAutoTheme
+    readonly property bool active: ThemeService.panelFamily === "iris" && ThemeService.isAutoTheme
+    readonly property bool wanted: root.active && ThemeService.familyAppsSurface
+    readonly property bool accentWanted: root.active && IrisStyle.appsShareAccent
     readonly property string seed: root.wanted ? root.hex(IrisStyle.appsSurface) : ""
-    readonly property bool accentWanted: ThemeService.panelFamily === "iris" && ThemeService.isAutoTheme && IrisStyle.appsShareAccent
     readonly property string accent: root.accentWanted ? root.hex(IrisStyle.appsAccent) : ""
-    // The palette's own app roles (IrisWashi): with them the apps wear the shell's paper, ink and accent exactly.
-    readonly property string roles: root.wanted ? JSON.stringify(IrisStyle.washi?.apps ?? ({})) : "{}"
-    readonly property string key: root.seed + "|" + root.accent + "|" + root.roles
-    // Glass waits for the wallpaper to be read: until then the seed is only the bare material.
-    readonly property bool ready: !root.wanted || IrisStyle.appsSurfaceReady
+    readonly property var roles: root.wanted ? (IrisStyle.washi?.apps ?? ({})) : ({})
+    readonly property string mode: IrisStyle.scheme === "dark" ? "dark" : "light"
+    readonly property string key: Qt.md5(JSON.stringify({ seed: root.seed, accent: root.accent, roles: root.roles, mode: root.mode }))
+    // A cached/fallback solve can dress the shell, but cannot publish stale app
+    // roles while the current wallpaper or appearance is still being solved.
+    readonly property bool ready: (!root.wanted && !root.accentWanted)
+        || (IrisStyle.appsSurfaceReady && IrisWashi.data?.request === IrisWashi.requestJson)
     property string applied: ""
+    property string saving: ""
     property bool loaded: false
 
     function hex(c: color): string {
@@ -31,42 +34,54 @@ Item {
         return "#" + part(c.r) + part(c.g) + part(c.b)
     }
 
-    // A slider or a scheme switch settles before the pipeline runs once: the apps are recoloured by a full generation.
     Timer {
         id: settle
         interval: 350
         onTriggered: root.push()
     }
+
     function push(): void {
-        if (!root.loaded || !root.ready || root.key === root.applied) return
-        root.applied = root.key
-        const body = JSON.stringify({ seed: root.seed, accent: root.accent, roles: JSON.parse(root.roles) })
-        // The handover is the item's own state file, written in place (no shell); ThemeService is Ryoku's seam and
-        // only re-reads the palette Ryoku's theme daemon wrote.
-        surfaceFile.setText(body + "\n")
-        ThemeService.regenerateAutoTheme()
+        if (!root.active || !root.loaded || !root.ready || root.key === root.applied || root.saving.length > 0) return
+        root.saving = root.key
+        surfaceFile.setText(JSON.stringify({ generation: root.saving, mode: root.mode, seed: root.seed, accent: root.accent, roles: root.roles }))
     }
+
     onKeyChanged: if (root.loaded) settle.restart()
     onReadyChanged: if (root.loaded && root.ready) settle.restart()
-    // What the apps wait for (MaterialThemeLoader holds them until a generation carries it); "pending" never matches.
-    Binding { target: ThemeService; property: "appsSurfaceSeed"; value: root.ready ? root.seed : "pending" }
+    onActiveChanged: if (root.active) settle.restart()
+
+    Binding { target: ThemeService; property: "familyMode"; value: root.active ? IrisTone.mode : "" }
+    Binding { target: ThemeService; property: "appsSurfaceSeed"; value: root.active && root.ready ? root.seed : root.active ? "pending" : "" }
+    Binding { target: ThemeService; property: "appsRoleGeneration"; value: root.active ? (root.ready ? root.key : "pending") : "" }
 
     FileView {
         id: surfaceFile
         path: root.path
+        atomicWrites: true
         printErrors: false
         onLoaded: {
             try {
                 const saved = JSON.parse(text())
-                root.applied = String(saved.seed ?? "") + "|" + String(saved.accent ?? "") + "|" + JSON.stringify(saved.roles ?? {})
+                root.applied = String(saved.generation ?? "")
             } catch (e) { root.applied = "" }
             root.loaded = true
             if (root.key !== root.applied) settle.restart()
+            else if (root.active && root.ready) ThemeService.regenerateAutoTheme()
         }
         onLoadFailed: {
             root.applied = ""
             root.loaded = true
-            if (root.key !== "||{}") settle.restart()
+            settle.restart()
+        }
+        onSaved: {
+            root.applied = root.saving
+            root.saving = ""
+            if (root.active && root.ready && root.key === root.applied) ThemeService.regenerateAutoTheme()
+            else if (root.key !== root.applied) settle.restart()
+        }
+        onSaveFailed: error => {
+            root.saving = ""
+            console.warn("[IrisAppsSync] Could not publish app roles:", error)
         }
     }
 }

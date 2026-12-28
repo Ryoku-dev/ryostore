@@ -5,42 +5,40 @@ import Quickshell
 import Quickshell.Io
 import "../../Core"
 import "../../Core/Components"
-import "../../Core/Services"
 import "../../Core/Windows"
 import "Components"
 
 AppWindow {
     id: root
 
-    property var keybindData: []
-    property string keybindError: ""
+    property var hyprlandData: []
     property string searchText: ""
     property string selectedCategory: "All"
-    readonly property alias searchField: sidebar.searchField
+    readonly property alias searchField: keybindsHeader.searchField
     property var categories: {
         let cats = ["All"];
-        for (let i = 0; i < keybindData.length; i++) {
-            if (cats.indexOf(keybindData[i].section) === -1)
-                cats.push(keybindData[i].section);
+        for (let i = 0; i < hyprlandData.length; i++) {
+            if (cats.indexOf(hyprlandData[i].section) === -1)
+                cats.push(hyprlandData[i].section);
 
         }
         return cats;
     }
     property int totalKeybinds: {
         let count = 0;
-        for (let i = 0; i < keybindData.length; i++) {
-            count += keybindData[i].bindCount || 0;
+        for (let i = 0; i < hyprlandData.length; i++) {
+            count += hyprlandData[i].bindCount || 0;
         }
         return count;
     }
     property var computedBinds: {
-        if (keybindData.length === 0)
+        if (hyprlandData.length === 0)
             return [];
 
         let matches = [];
         let lowerSearch = searchText.toLowerCase();
-        for (let i = 0; i < keybindData.length; i++) {
-            let cat = keybindData[i];
+        for (let i = 0; i < hyprlandData.length; i++) {
+            let cat = hyprlandData[i];
             if (selectedCategory !== "All" && cat.section !== selectedCategory)
                 continue;
 
@@ -104,9 +102,9 @@ AppWindow {
     }
 
     function categoryBindCount(catName) {
-        for (let i = 0; i < keybindData.length; i++) {
-            if (keybindData[i].section === catName)
-                return keybindData[i].bindCount || 0;
+        for (let i = 0; i < hyprlandData.length; i++) {
+            if (hyprlandData[i].section === catName)
+                return hyprlandData[i].bindCount || 0;
 
         }
         return 0;
@@ -148,9 +146,8 @@ AppWindow {
     }
 
     function loadKeybinds() {
-        keybindData = [];
-        keybindError = "";
-        keybindProcess.running = true;
+        hyprlandData = [];
+        hyprProc.running = true;
     }
 
     function processKeybindData(rawData) {
@@ -234,7 +231,6 @@ AppWindow {
     widgetId: "minflair_keybinds"
     windowTitle: "Minflair Keybinds Cheat Sheet"
     contentPadding: 0
-    searchInput: sidebar.searchField.textField
     onIsOpenChanged: {
         if (isOpen)
             root.loadKeybinds();
@@ -242,6 +238,16 @@ AppWindow {
     }
     onWindowReadyForFocus: {
         searchField.textField.forceActiveFocus();
+    }
+
+    Shortcut {
+        sequence: "/"
+        onActivated: {
+            if (!searchField.textField.activeFocus) {
+                searchField.textField.forceActiveFocus();
+                searchField.textField.selectAll();
+            }
+        }
     }
 
     Shortcut {
@@ -277,7 +283,7 @@ AppWindow {
     }
 
     Process {
-        id: keybindProcess
+        id: hyprProc
 
         command: ["ryoku-hub", "keybinds"]
         onExited: function(exitCode) {
@@ -292,11 +298,7 @@ AppWindow {
         }
 
         stdout: StdioCollector {
-            id: keybindOutput
-        }
-
-        stderr: StdioCollector {
-            id: keybindStderr
+            id: hyprOutput
         }
 
     }
@@ -326,14 +328,6 @@ AppWindow {
                 keybindsRoot: root
             }
 
-            ThemedText {
-                Layout.fillWidth: true
-                Layout.margins: Constants.sizeLg
-                text: root.keybindError
-                visible: text !== ""
-                wrapMode: Text.Wrap
-            }
-
             Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -348,7 +342,6 @@ AppWindow {
                         id: bindsList
 
                         anchors.fill: parent
-                        searching: root.searchText !== ""
                         currentBinds: root.displayedBinds
                     }
 

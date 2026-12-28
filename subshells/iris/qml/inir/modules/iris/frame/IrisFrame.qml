@@ -4,22 +4,13 @@ import QtQuick
 import Quickshell
 import inir.modules.common
 import inir.modules.iris.style
-import shell.services as Ryoku
 import inir.services
 
 QtObject {
     id: root
 
     readonly property var bar: Config.options?.iris?.bar ?? ({})
-    readonly property var dock: ({
-        enable: Ryoku.Dock.cfg("enabled", false) && Ryoku.Dock.design === "shima",
-        position: Ryoku.Dock.cfg("edge", "auto"),
-        autoHide: Ryoku.Dock.cfg("autohide", false),
-        iconSize: Ryoku.Dock.cfg("size", 44),
-        magnification: Ryoku.Dock.cfg("magnify", true),
-        notch: Ryoku.Dock.designCfg("shima", "notch", true),
-        reserveSpace: Ryoku.Dock.designCfg("shima", "reserveSpace", true)
-    })
+    readonly property var dock: Config.options?.iris?.dock ?? ({})
     readonly property var surround: Config.options?.iris?.surround ?? ({})
     readonly property real d: IrisStyle.density
 
@@ -97,11 +88,10 @@ QtObject {
         }
         return out
     }
-    // Ryoku hosts no Organic Edge widget, so Music on the edges has one thing it
-    // can move: the frame itself.
     readonly property bool musicActive: {
         Config.revision
         return root.framed && Boolean(Config.options?.background?.edgeWidgets?.organic?.enable ?? false)
+            && String(root.surround?.music ?? "widget") === "frame"
     }
     function musicReach(edge: string): real {
         Config.revision
@@ -133,6 +123,8 @@ QtObject {
         ? Math.max(1, Math.round(Number(root.surround?.thickness ?? 10) * root.d)) : 0
     readonly property real cornerRadius: root.framed
         ? Math.max(0, Math.round(Number(root.surround?.radius ?? 22) * root.d)) : 0
+    // The outer corner of a framed desktop shown as a card, concentric with the one the frame draws inside.
+    readonly property real cardCorner: root.cornerRadius + root.band
 
     readonly property var edges: ["top", "bottom", "left", "right"]
     function opposite(edge: string): string {
@@ -156,15 +148,25 @@ QtObject {
     readonly property string dockEdge: {
         if (root.rail) return root.railEdge
         const wanted = String(root.dock?.position ?? "auto")
-        return root.edges.includes(wanted) ? wanted : root.opposite(root.islandEdge)
+        return root.edges.includes(wanted) && wanted !== root.islandEdge ? wanted : root.opposite(root.islandEdge)
     }
     readonly property string wantedIsland: String(root.bar?.position ?? "top")
     readonly property string wantedDock: String(root.dock?.position ?? "auto")
     property string settledIsland: ""
     property string settledDock: ""
-    Component.onCompleted: root.settle()
-    onWantedIslandChanged: root.settle()
-    onWantedDockChanged: root.settle()
+    Component.onCompleted: { root.settledIsland = root.islandEdge; root.settledDock = root.dockEdge }
+    onWantedIslandChanged: {
+        if (root.edges.includes(root.wantedIsland) && root.wantedIsland === root.wantedDock
+                && root.settledIsland.length > 0 && root.settledIsland !== root.wantedIsland)
+            Config.setNestedValue("iris.dock.position", root.settledIsland)
+        root.settle()
+    }
+    onWantedDockChanged: {
+        if (root.edges.includes(root.wantedDock) && root.wantedDock === root.islandEdge
+                && root.settledDock.length > 0 && root.settledDock !== root.wantedDock)
+            Config.setNestedValue("iris.bar.position", root.settledDock)
+        root.settle()
+    }
     function settle(): void {
         Qt.callLater(() => { root.settledIsland = root.islandEdge; root.settledDock = root.dockEdge })
     }
@@ -211,22 +213,19 @@ QtObject {
     readonly property string pieceJoin: root.piecesAttached ? String(root.bubbles?.join ?? "notch") : "float"
     readonly property bool piecesMelt: root.pieceJoin === "notch" || root.pieceJoin === "weld"
     readonly property real pieceGap: root.pieceJoin === "gap" ? Math.max(root.islandMargin, Math.round(8 * root.d)) : 0
-    // A melted bubble's circle would otherwise sit flush on the band, leaving its
-    // ring a hair off the frame's edge; seat it a little inward so the ring
-    // keeps even air on every side.
-    readonly property real pieceSeat: root.piecesMelt ? Math.round(4 * root.d) : 0
-    readonly property real pieceInset: root.band + root.pieceGap + root.pieceSeat
+    readonly property real pieceInset: root.band + root.pieceGap
     readonly property real pieceScale: Math.max(0.6, Math.min(1.4, Number(root.bubbles?.scale ?? 100) / 100))
     readonly property real pieceBand: Math.round(root.islandBand * root.pieceScale)
-    readonly property real pieceDepth: root.pieceGap + root.pieceSeat + root.pieceBand
+    readonly property real pieceDepth: root.pieceGap + root.pieceBand
     // How pieces meet a given edge. On the Island's own edge they meet it the way the Island does: melted with it,
     // or floating at its margin when it floats (two grammars on one edge read as parts from different kits). A corner
     // plate takes its edge's join on both walls (IrisStage.zones): floating, it keeps that margin from the frame's side
     // too, never floating off one wall and welded to the other.
-    readonly property bool islandSpans: ["full", "pods"].includes(String(root.bar?.layout ?? "island")) || root.islandMenubar
+    // With no frame there is nothing on the other edges to melt into either: a floating Island floats its pieces everywhere.
+    readonly property bool islandFloats: !root.notch && root.islandMargin > 0
     function joinOn(side: string): string {
         if (!root.piecesAttached) return "float"
-        if (side === root.islandEdge && !root.notch && !root.islandSpans && root.pieceJoin !== "gap") return "gap"
+        if (root.islandFloats && (!root.framed || side === root.islandEdge)) return "gap"
         return root.pieceJoin
     }
     function meltsOn(side: string): bool { const join = root.joinOn(side); return join === "notch" || join === "weld" }
@@ -282,6 +281,32 @@ QtObject {
     readonly property real bodyAir: Math.round(Math.max(0, Math.min(40, Number(root.theme?.air ?? 8))) * root.d)
     readonly property real bodyMargin: Math.round(8 * root.d)
     readonly property string placementMode: String(root.theme?.placement ?? "auto")
+
+    function feedbackPlacement(card, width, height, screenWidth, screenHeight, screen) {
+        const gap = Math.max(root.bodyAir, root.bodyMargin)
+        const left = root.safeInset("left", screen) + gap
+        const top = root.safeInset("top", screen) + gap
+        const right = screenWidth - root.safeInset("right", screen) - gap
+        const bottom = screenHeight - root.safeInset("bottom", screen) - gap
+        if (width <= 0 || height <= 0 || right - left < width || bottom - top < height) return null
+        const obstacles = (root.surfaces[screen] ?? []).concat(Object.keys(root.openBodies)
+            .filter(key => key !== "card:" + screen && root.openBodies[key].screen === screen)
+            .map(key => root.openBodies[key]), [card])
+        const clamp = (v, lo, hi) => Math.round(Math.max(lo, Math.min(hi, v)))
+        const cx = card.x + card.width / 2, cy = card.y + card.height / 2
+        const x = clamp(cx - width / 2, left, right - width)
+        const y = clamp(cy - height / 2, top, bottom - height)
+        const below = { x, y: Math.ceil(card.y + card.height + gap), side: "below" }
+        const above = { x, y: Math.floor(card.y - height - gap), side: "above" }
+        const after = { x: Math.ceil(card.x + card.width + gap), y, side: "right" }
+        const before = { x: Math.floor(card.x - width - gap), y, side: "left" }
+        const candidates = (cy <= screenHeight / 2 ? [below, above] : [above, below])
+            .concat(cx <= screenWidth / 2 ? [after, before] : [before, after])
+        return candidates.find(p => p.x >= left && p.y >= top && p.x + width <= right && p.y + height <= bottom
+            && !obstacles.some(b => b && b.width > 0 && b.height > 0
+                && p.x < b.x + b.width + gap && p.x + width + gap > b.x
+                && p.y < b.y + b.height + gap && p.y + height + gap > b.y)) ?? null
+    }
 
     function place(origin: var, width: real, height: real, screenWidth: real, screenHeight: real, radius: real, avoid: var, air: real, screen: string): var {
         if (!origin) return { sideways: false, towardsLeft: false, towardsUp: false, x: (screenWidth - width) / 2, y: (screenHeight - height) / 2 }

@@ -12,8 +12,8 @@ AppContainer {
     id: appearanceRoot
 
     property bool showingDark: true
-    property var availableFonts: fontList("", currentFontName, ["Geist"])
-    property var availableMonoFonts: fontList("", SettingsService.kittyFontFamily, [SettingsService.kittyFontFamily])
+    property var availableFonts: ["Geist"]
+    property var availableMonoFonts: [SettingsService.kittyFontFamily]
     property string currentFontName: SettingsService.fontFamily || "Geist"
     property int currentFontSize: Math.round(10 * SettingsService.fontScale) || 10
 
@@ -43,22 +43,14 @@ AppContainer {
         }
     }
 
-    function fontList(output, current, defaults) {
-        const fonts = new Set(defaults);
-        for (const line of output.split("\n")) {
-            const family = line.trim();
-            if (family)
-                fonts.add(family);
-
+    Component.onCompleted: {
+        showingDark = ColorUtils.isDark(Theme.bg);
+        if (appearanceRoot.availableFonts.indexOf(appearanceRoot.currentFontName) === -1) {
+            let arr = appearanceRoot.availableFonts.slice();
+            arr.unshift(appearanceRoot.currentFontName);
+            appearanceRoot.availableFonts = arr;
         }
-        const result = Array.from(fonts);
-        if (current && !fonts.has(current))
-            result.unshift(current);
-
-        return result;
     }
-
-    Component.onCompleted: showingDark = ColorUtils.isDark(Theme.bg)
 
     Connections {
         function onBgChanged() {
@@ -113,13 +105,12 @@ AppContainer {
     }
 
     AppGroup {
-        sentenceCaseTitle: true
         title: "Color Theme"
         icon: "color-palette"
 
         SettingToggle {
             label: "Dynamic Colors"
-            description: "Use colors from your wallpaper"
+            description: "Generate color scheme from current wallpaper"
             bindTarget: Theme
             bindProperty: "generateFromWallpaper"
             onToggled: (checked) => {
@@ -147,8 +138,8 @@ AppContainer {
 
         ColorVariantPicker {
             visible: Theme.generateFromWallpaper && Theme.wallpaperVariants.length > 1
-            label: "Accent Color"
-            description: "Choose an accent from the wallpaper"
+            label: "Wallpaper Color"
+            description: "Accent color taken from the current wallpaper"
             variants: Theme.wallpaperVariants
             currentIndex: Theme.wallpaperVariant
             onActivated: (index) => {
@@ -158,7 +149,9 @@ AppContainer {
 
         ThemedSelect {
             label: "Static Theme"
-            visible: !Theme.generateFromWallpaper
+            description: "Color scheme when dynamic colors are off"
+            enabled: !Theme.generateFromWallpaper
+            opacity: enabled ? 1 : 0.5
             model: {
                 let m = [];
                 for (let i = 0; i < Theme.themes.length; i++) {
@@ -186,6 +179,7 @@ AppContainer {
 
         SettingToggle {
             label: "Dark Mode"
+            description: "Use dark variant of the selected theme"
             bindTarget: appearanceRoot
             bindProperty: "showingDark"
             onToggled: (checked) => {
@@ -197,7 +191,6 @@ AppContainer {
     }
 
     AppGroup {
-        sentenceCaseTitle: true
         title: "Fonts"
         icon: "font"
         enabled: false
@@ -216,7 +209,7 @@ AppContainer {
             }
 
             label: "System Font"
-            description: "Quickshell, GTK and Qt"
+            description: "Global font for GTK, Qt and Shell"
             comboWidth: 260
             searchable: true
             model: appearanceRoot.availableFonts
@@ -280,7 +273,7 @@ AppContainer {
 
         SettingSpinBox {
             label: "Global Font Scale"
-            description: "Adjust text size across apps and terminals"
+            description: "Scales fonts across Quickshell, GTK, Qt and the terminals"
             from: 0.7
             to: 2.5
             stepSize: 0.05

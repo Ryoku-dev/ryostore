@@ -23,7 +23,7 @@ Item {
 
     ColumnLayout {
         anchors.fill: parent
-        spacing: view.face.dp(view.face.large ? 14 : 8)
+        spacing: view.face.dp(view.face.large ? 12 : 2)
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: false
@@ -39,7 +39,7 @@ Item {
                 face: view.face
                 Layout.alignment: Qt.AlignVCenter
                 text: view.face.widget.temperatureText
-                size: view.face.small ? 38 : view.face.large ? 60 : 50
+                size: view.face.small ? 38 : view.face.large ? 60 : 42
             }
             ColumnLayout {
                 visible: !view.face.small
@@ -79,9 +79,45 @@ Item {
         }
         Item { Layout.fillHeight: true }
         Row {
+            visible: view.face.large && view.face.hours.length > 0
+            Layout.fillWidth: true
+            spacing: 0
+            Repeater {
+                model: view.face.large ? view.face.hours : []
+                ColumnLayout {
+                    id: hour
+                    required property var modelData
+                    width: parent.width / Math.max(1, view.face.hours.length)
+                    spacing: view.face.dp(3)
+                    FaceText {
+                        face: view.face
+                        Layout.alignment: Qt.AlignHCenter
+                        text: hour.modelData.label
+                        color: view.face.inkSecondary
+                        size: 11
+                    }
+                    MaterialSymbol {
+                        Layout.alignment: Qt.AlignHCenter
+                        text: Icons.getWeatherIcon(hour.modelData.code, hour.modelData.isNight) ?? "cloud"
+                        iconSize: view.face.px(17)
+                        fill: 1
+                        color: view.skyOf(text)
+                    }
+                    FaceText {
+                        face: view.face
+                        Layout.alignment: Qt.AlignHCenter
+                        text: Weather.probability(hour.modelData)
+                        visible: text.length > 0
+                        size: 11
+                        weight: Font.DemiBold
+                    }
+                }
+            }
+        }
+        Row {
             id: strip
             Layout.fillWidth: true
-            Layout.preferredHeight: view.face.dp(view.face.large ? 104 : view.face.small ? 74 : 82)
+            Layout.preferredHeight: view.face.dp(view.face.large ? 132 : 88)
             readonly property real column: strip.width / Math.max(1, view.days.length)
             Repeater {
                 model: view.days
@@ -102,7 +138,7 @@ Item {
                     }
                     Column {
                         anchors.centerIn: parent
-                        spacing: view.face.dp(view.face.large ? 8 : 5)
+                        spacing: view.face.dp(view.face.large ? 7 : 1)
                         FaceText {
                             face: view.face
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -118,8 +154,16 @@ Item {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: day.glyph
                             fill: 1
-                            iconSize: view.face.px(view.face.large ? 26 : 22)
+                            iconSize: view.face.px(view.face.large ? 26 : 18)
                             color: view.skyOf(day.glyph)
+                        }
+                        FaceText {
+                            face: view.face
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: Weather.probability(day.modelData) || "—"
+                            color: view.face.inkSecondary
+                            size: view.face.large ? 13 : 10.5
+                            font.family: view.face.fontNumbers
                         }
                         FaceText {
                             face: view.face

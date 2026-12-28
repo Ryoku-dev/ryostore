@@ -110,7 +110,7 @@ IrisWidgetFace {
         return d
     }
     // How strong a line is `d` lines from the middle (negative: sung already).
-    function strength(d: real): real {
+    function strengthAt(d: real): real {
         const a = Math.abs(d)
         const s = LyricsMath.smooth
         if (root.small)
@@ -180,7 +180,7 @@ IrisWidgetFace {
         // Nothing is ever cut by the face's edge: a line fades out over the last `edgeReach` before it would touch it.
         readonly property real placedAt: stack.y + line.y
         readonly property real edgeRoom: Math.min(line.placedAt, stage.height - line.placedAt - line.body) / root.edgeReach
-        opacity: line.entry ? root.strength(line.vd) * line.presence * LyricsMath.smooth(line.edgeRoom) : 0
+        opacity: line.entry ? root.strengthAt(line.vd) * line.presence * LyricsMath.smooth(line.edgeRoom) : 0
         // Never hidden: the column skips hidden slots, and opacity follows the place, so hiding moved the place.
 
         LineText {
@@ -249,7 +249,7 @@ IrisWidgetFace {
     FaceHeader {
         id: header
         // with nothing playing it still names the face, so the empty state below has a head to wait under
-        visible: root.large
+        visible: root.large && (root.singing || !root.album)
         width: root.contentWidth
         face: root
         glyph: "lyrics"
@@ -292,9 +292,10 @@ IrisWidgetFace {
 
     FaceBlank {
         visible: !root.singing
+        marked: true
         // a large face would lose it in the middle: it waits under the head, where the first line goes
         x: Math.round((parent.width - width) / 2)
-        y: root.large ? header.height + root.dp(24) : Math.round((parent.height - height) / 2)
+        y: restY(parent.height, root.large ? header.height + root.dp(24) : Math.round((parent.height - height) / 2))
         width: root.contentWidth
         face: root
         glyph: root.mode === "offline" ? "wifi_off" : root.mode === "instrumental" ? "music_note"

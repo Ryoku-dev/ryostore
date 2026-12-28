@@ -3,10 +3,12 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.common.functions
 import inir.services
+import inir.host
 
 // On-screen keyboard for lock screen password entry.
 // Designed for touch and tablet users. Connects via signals -- the lock surface
@@ -28,9 +30,9 @@ Rectangle {
     property bool showSymbols: false
     property bool isShifted: false
 
-    // The session's keyboard layout labelled by xkbcommon in iNiR (its `accel-run osk-layout-labels` helper).
-    // Ryoku: that helper isn't shipped and Ryoku's keyboard-layout seam carries no key labels, so the keys keep the
-    // US letters and the ?123 symbols below; the xkb tables stay empty and every key types its US label.
+    // The session's keyboard layout (synced from the compositor), labelled by xkbcommon: the keys type
+    // the letters the person's own keyboard types, and a layout's extra letters (ñ, ü, ج…) get keys.
+    readonly property string xkbLayout: Config.options?.osk?.layout ?? ""
     property var xkbKeys: ({})
     property var xkbCombine: ({})
     property var xkbLetters: []
@@ -74,6 +76,42 @@ Rectangle {
             return
         }
         kbd.keyClicked(text)
+    }
+
+    onXkbLayoutChanged: loadLayout()
+    Component.onCompleted: loadLayout()
+    function loadLayout(): void {
+        kbd.xkbKeys = ({})
+        kbd.xkbCombine = ({})
+        kbd.xkbLetters = []
+        kbd.xkbLayoutShort = ""
+        kbd.pendingMark = ""
+        if (kbd.xkbLayout.length === 0)
+            return
+        labelProc.running = false
+        labelProc.command = [Host.shellPath("scripts/lib/accel-run"), "osk-layout-labels", kbd.xkbLayout]
+        labelProc.running = true
+    }
+
+    Process {
+        id: labelProc
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (text.trim().length === 0)
+                    return // stopped for a newer layout
+                try {
+                    const labels = JSON.parse(text)
+                    if (!labels.keys)
+                        return
+                    kbd.xkbKeys = labels.keys
+                    kbd.xkbCombine = labels.combine ?? ({})
+                    kbd.xkbLetters = labels.letters ?? []
+                    kbd.xkbLayoutShort = String(labels.layout ?? "").toUpperCase()
+                } catch (e) {
+                    console.warn("[LockKeyboard] could not read key labels for", kbd.xkbLayout, e)
+                }
+            }
+        }
     }
 
     // Theme properties — defaults are ii (Appearance). Override for waffle (Looks).

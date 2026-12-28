@@ -13,32 +13,40 @@ Item {
     property var currentTime
     property bool expanded: false
     readonly property int notificationCount: groupData && groupData.items ? groupData.items.length : 0
-    readonly property int remainingCount: notificationCount - 1
+    readonly property bool isGroup: notificationCount > 1
     readonly property var latest: groupData ? groupData.latest : null
     readonly property var latestParsed: NotificationUtils.parse(latest)
-    // Keep the rows alive until the collapse animation has finished.
-    readonly property bool showRemaining: expanded || restWrapper.height > 0
-    readonly property var restItems: groupData && showRemaining ? groupData.items.filter((item, index) => {
-        return index !== groupData.latestIndex;
+    readonly property var restItems: isGroup ? groupData.items.filter(function(n) {
+        return n !== latest;
     }) : []
 
     signal toggleRequested()
     signal clearGroupRequested()
 
     width: ListView.view ? ListView.view.width : 400
-    implicitHeight: card.implicitHeight
+    implicitHeight: root.isGroup ? card.implicitHeight : singleDelegate.height
     height: implicitHeight
+
+    NotificationItemDelegate {
+        id: singleDelegate
+
+        width: root.width
+        visible: !root.isGroup
+        currentTime: root.currentTime
+        itemIndex: -1
+        notifData: root.isGroup ? null : (root.groupData ? root.groupData.items[0] : null)
+        notificationService: root.notificationService
+    }
 
     Rectangle {
         id: card
 
         width: root.width
+        visible: root.isGroup
         implicitHeight: cardColumn.implicitHeight
         height: implicitHeight
-        border.color: Theme.border
-        border.width: Constants.hairline
         color: Theme.bgTertiary
-        radius: Constants.panelCardRadius
+        radius: Constants.sizeXl
         clip: true
 
         Column {
@@ -50,13 +58,13 @@ Item {
                 id: cover
 
                 width: cardColumn.width
-                implicitHeight: coverLayout.implicitHeight + Constants.panelCardPadding * 2
+                implicitHeight: coverLayout.implicitHeight + Constants.sizeLg * 2
                 height: implicitHeight
 
                 Rectangle {
                     anchors.fill: parent
-                    color: coverHover.hovered ? Theme.bgSecondary : Qt.alpha(Theme.bg, 0)
-                    radius: Constants.panelCardRadius
+                    color: coverHover.hovered ? Theme.bgSecondary : "transparent"
+                    radius: Constants.sizeXl
 
                     Behavior on color {
                         ColorAnimation {
@@ -85,7 +93,7 @@ Item {
                     anchors.top: parent.top
                     anchors.left: parent.left
                     anchors.right: parent.right
-                    anchors.margins: Constants.panelCardPadding
+                    anchors.margins: Constants.sizeLg
                     spacing: Constants.size2Xs
 
                     RowLayout {
@@ -96,7 +104,7 @@ Item {
                             Layout.alignment: Qt.AlignVCenter
                             Layout.preferredHeight: Constants.size2Xl
                             Layout.preferredWidth: Constants.size2Xl
-                            bgColor: Qt.alpha(Theme.bg, 0)
+                            bgColor: "transparent"
                             notifData: root.groupData ? root.groupData.iconData : null
                         }
 
@@ -104,16 +112,18 @@ Item {
                             Layout.fillWidth: true
                             Layout.alignment: Qt.AlignVCenter
                             color: Theme.accent
-                            customSize: Constants.captionSize
+                            customSize: Constants.sizeXs + 2
                             elide: Text.ElideRight
+                            font.capitalization: Font.AllUppercase
+                            font.letterSpacing: 0.5
                             font.weight: Font.DemiBold
                             text: root.groupData ? root.groupData.appName : ""
                         }
 
                         ThemedText {
                             Layout.alignment: Qt.AlignVCenter
-                            color: Qt.alpha(Theme.fg, Constants.secondaryTextOpacity)
-                            customSize: Constants.captionSize
+                            color: Theme.muted
+                            customSize: Constants.sizeXs + 2
                             text: root.latest ? TimeUtils.timeAgo(root.latest.timestamp, root.currentTime) : ""
                         }
 
@@ -121,7 +131,7 @@ Item {
                             id: clearButton
 
                             Layout.alignment: Qt.AlignVCenter
-                            color: Qt.alpha(Theme.bg, 0)
+                            color: "transparent"
                             implicitHeight: Constants.size2Xl
                             implicitWidth: Constants.size2Xl
                             opacity: coverHover.hovered ? 1 : 0
@@ -161,7 +171,7 @@ Item {
                         color: Theme.fg
                         elide: Text.ElideRight
                         font.weight: Font.Medium
-                        maximumLineCount: root.expanded ? 100 : 2
+                        maximumLineCount: 2
                         text: root.latestParsed.title
                         visible: text !== ""
                         wrapMode: Text.Wrap
@@ -169,10 +179,10 @@ Item {
 
                     ThemedText {
                         Layout.fillWidth: true
-                        color: Qt.alpha(Theme.fg, Constants.secondaryTextOpacity)
-                        customSize: Constants.sizeSm
+                        color: Theme.muted
+                        customSize: Constants.sizeXs + 2
                         elide: Text.ElideRight
-                        maximumLineCount: root.expanded ? 100 : 2
+                        maximumLineCount: 2
                         text: root.latestParsed.message
                         visible: text !== ""
                         wrapMode: Text.Wrap
@@ -186,9 +196,9 @@ Item {
                         ThemedText {
                             Layout.alignment: Qt.AlignVCenter
                             color: Theme.accent
-                            customSize: Constants.captionSize
+                            customSize: Constants.sizeXs + 2
                             font.weight: Font.Medium
-                            text: root.expanded ? "Show less" : (root.remainingCount + (root.remainingCount === 1 ? " more notification" : " more notifications"))
+                            text: root.expanded ? "Show less" : (root.restItems.length + (root.restItems.length === 1 ? " more notification" : " more notifications"))
                         }
 
                         SvgIcon {
@@ -196,7 +206,7 @@ Item {
                             flat: true
                             icon: "chevron-down"
                             iconColor: Theme.accent
-                            iconSize: Constants.captionSize
+                            iconSize: Constants.sizeXs + 2
                             rotation: root.expanded ? 180 : 0
 
                             Behavior on rotation {
@@ -238,9 +248,9 @@ Item {
                             width: restColumn.width
 
                             Rectangle {
-                                x: Constants.panelCardPadding
-                                width: parent.width - Constants.panelCardPadding * 2
-                                height: Constants.hairline
+                                x: Constants.sizeLg
+                                width: parent.width - Constants.sizeLg * 2
+                                height: 1
                                 color: Theme.border
                             }
 

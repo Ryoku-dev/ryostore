@@ -123,6 +123,9 @@ Region {
     // without the compositor hearing of it) and null before the window goes, so no blur outlives
     // the body it belonged to.
     property var window: null
+    // Hyprland clips protocol regions to the scaled buffer before scaling them again.
+    // Its normal window blur follows alpha at every scale. Keep explicit masks on layers.
+    readonly property bool nativeWindowBlur: CompositorService.isHyprland && root.window instanceof FloatingWindow
     // ext-background-effect is double-buffered: polish updates its pending region,
     // but a settled/empty scene may not draw another frame to commit that change.
     // Request a frame only at publication boundaries, never continuously.
@@ -131,12 +134,12 @@ Region {
         if (root.window?.visible && quickWindow) quickWindow.update()
     }
     function apply(): void {
-        if (!root.window || !CompositorService.blurRegions) return
+        if (!root.window || root.nativeWindowBlur || !CompositorService.blurRegions) return
         root.window.BackgroundEffect.blurRegion = root.empty || !root.window.visible ? null : root.target
         root.commitFrame()
     }
     function kick(): void {
-        if (!root.window || root.empty || !root.window.visible || !CompositorService.blurRegions) return root.apply()
+        if (!root.window || root.nativeWindowBlur || root.empty || !root.window.visible || !CompositorService.blurRegions) return root.apply()
         root.window.BackgroundEffect.blurRegion = null
         root.window.BackgroundEffect.blurRegion = root.target
         root.commitFrame()
@@ -152,7 +155,11 @@ Region {
         if (root.nativeRaster) root.nativeRegion = Qt.createComponent("IrisFieldRegion.qml").createObject(root, { owner: root })
         root.apply()
     }
-    Component.onDestruction: if (root.window && CompositorService.blurRegions) root.window.BackgroundEffect.blurRegion = null
+    // The window can go first: its attached effect is gone with it, and so is the region.
+    Component.onDestruction: {
+        const effect = root.nativeWindowBlur ? null : root.window?.BackgroundEffect
+        if (effect && CompositorService.blurRegions) effect.blurRegion = null
+    }
 
     // The field's own distances (IrisField.frag), so a join is measured on the shape it draws.
     function boxDistance(s: var, x: real, y: real): real {
@@ -472,7 +479,8 @@ Region {
         width: piece.p ? Math.max(0, root.hi(piece.p.x + piece.p.width) - root.lo(piece.p.x)) : 0
         height: piece.p ? Math.max(0, root.hi(piece.p.y + piece.p.height) - root.lo(piece.p.y)) : 0
         // A disc (a bubble, a satellite) is an ellipse: as a rounded box of odd size its radius truncates and bulges.
-        readonly property bool disc: piece.p !== null && Math.abs(piece.p.width - piece.p.height) < 1
+        readonly property bool disc: piece.p !== null
+            && Math.abs(piece.p.width - piece.p.height) < 1
             && piece.p.radius >= piece.p.width / 2 - 0.5
         shape: piece.disc ? RegionShape.Ellipse : RegionShape.Rect
         radius: piece.p && !piece.disc ? Math.ceil(piece.p.radius) : 0

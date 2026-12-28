@@ -189,9 +189,9 @@ Button {
 
         color: buttonBackground.cookieFace || Appearance.regaliaEverywhere
             ? "transparent" : root.color
-        border.width: Appearance.editorialEverywhere ? (root.visualFocus ? 2 : 1) : 0
+        border.width: Appearance.editorialEverywhere ? (root.focusRingShown ? 2 : 1) : 0
         border.color: Appearance.editorialEverywhere
-            ? (root.visualFocus ? Appearance.editorial.focusRing
+            ? (root.focusRingShown ? Appearance.editorial.focusRing
                 : root.hovered || root.down ? Appearance.editorial.edge : "transparent")
             : "transparent"
         scale: Appearance.regaliaEverywhere && root.down ? Appearance.regalia.pressScale : 1
@@ -200,7 +200,7 @@ Button {
             NumberAnimation { duration: Appearance.regalia.pressDuration; easing.type: Easing.OutCubic }
         }
         Behavior on color {
-            enabled: Appearance.animationsEnabled
+            enabled: Appearance.colourFades
             animation: ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
 
@@ -210,7 +210,7 @@ Button {
             fillColor: root.color
             radius: root.radius
             selected: root.toggled
-            focused: root.visualFocus
+            focused: root.focusRingShown
         }
 
         // The face carries the toggled state as topology (pill → cookie), so the
@@ -223,8 +223,8 @@ Button {
                 role: "control"
                 selected: root.toggled
                 color: root.color
-                strokeColor: root.visualFocus ? Appearance.colors.colPrimary : "transparent"
-                strokeWidth: root.visualFocus ? 2 : 0
+                strokeColor: root.focusRingShown ? Appearance.colors.colPrimary : "transparent"
+                strokeWidth: root.focusRingShown ? 2 : 0
             }
         }
     }
@@ -238,12 +238,12 @@ Button {
         color: Appearance.regaliaEverywhere
             ? (root.toggled ? Appearance.regalia.primaryPlateInk : Appearance.regalia.onColor)
             : Appearance.zzzEverywhere
-                ? (root.toggled ? Appearance.zzz.onSticker : Appearance.zzz.ink)
+                ? (root.toggled ? Appearance.zzz.inkOnSticker : Appearance.zzz.ink)
                 : Appearance.editorialEverywhere
                     ? (root.toggled ? Appearance.editorial.accentInk : Appearance.editorial.ink)
                 : Appearance.colors.colOnLayer0
         Behavior on color {
-            enabled: Appearance.animationsEnabled
+            enabled: Appearance.colourFades
             ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
     }

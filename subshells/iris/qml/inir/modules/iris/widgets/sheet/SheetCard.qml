@@ -1,4 +1,5 @@
 import QtQuick
+import inir.services
 import QtQuick.Layouts
 import inir.modules.iris.prism.core
 import inir.modules.iris.prism.controls
@@ -25,7 +26,7 @@ Item {
         anchors.fill: parent
         radius: PrismTheme.dp(14)
         color: root.chosen ? PrismTheme.solid : area.pressed ? PrismTheme.fillPress : area.containsMouse ? PrismTheme.fillHover : PrismTheme.fill
-        Behavior on color { ColorAnimation { duration: PrismTheme.ms(160); easing.type: Easing.OutCubic } }
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: PrismTheme.ms(160); easing.type: Easing.OutCubic } }
     }
     Item {
         id: artBox

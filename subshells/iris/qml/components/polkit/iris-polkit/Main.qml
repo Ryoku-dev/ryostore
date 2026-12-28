@@ -12,10 +12,10 @@ import inir.modules.iris.polkit
 Scope {
     id: root
 
-    readonly property bool panelSetShows: RyokuRuntime.fullActive && Config.ready && Directories.ready
-        && GlobalStates.deferredPanelsReady
+    readonly property bool panelSetShows: RyokuRuntime.fullActive || (RyokuRuntime.barActive && Config.ready
+        && Directories.ready && GlobalStates.deferredPanelsReady
         && (Config.options?.enabledPanels ?? []).includes("irisPolkit")
-        && (Config.options?.iris?.modules?.polkit ?? true)
+        && (Config.options?.iris?.modules?.polkit ?? true))
 
     Component.onCompleted: RyokuRuntime.acquire("polkit")
     Component.onDestruction: RyokuRuntime.release("polkit")

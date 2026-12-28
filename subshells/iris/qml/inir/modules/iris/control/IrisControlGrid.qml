@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
@@ -12,12 +11,10 @@ import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.models.quickToggles
 import inir.modules.common.widgets
-import inir.modules.mediaControls.components
+import inir.modules.shared.mediaControls.components
 import inir.modules.iris.components
 import inir.modules.iris.pieces
 import inir.modules.iris.style
-import shell.services as Ryoku
-import Ryoku.Ui.Singletons
 import inir.modules.iris.state
 
 Item {
@@ -49,7 +46,9 @@ Item {
 
     readonly property int columns: IrisControlOptions.columns
     readonly property real gap: Math.round(8 * root.d)
-    readonly property real unit: Math.round((IrisControlOptions.labelled ? 70 : 64) * root.d)
+    // Album sets its controls a size smaller: the keys are drops of colour, not buttons.
+    readonly property real unit: Math.round((root.leaf ? (IrisControlOptions.labelled ? 62 : 54) : IrisControlOptions.labelled ? 70 : 64) * root.d)
+    readonly property real discMost: Math.round((root.leaf ? 40 : 46) * root.d)
     readonly property real cell: Math.max(1, (root.width - (root.columns - 1) * root.gap) / root.columns)
     // Set by the panel: the tiles are concentric with the body they lie in.
     property real plateRadius: IrisStyle.radiusTile
@@ -57,6 +56,17 @@ Item {
     // A Design that draws the controls itself (AIRISU: boxes on a printed form) gets each one's state; the grid keeps
     // the clicks, the lists, the carrying and the sizes.
     readonly property bool designed: IrisDesign.has("controlTile")
+    // Worn with Album's look: no boxes, smaller marks.
+    readonly property bool leaf: IrisDesign.wears("controls")
+    // The solid accent belongs to a disc: a whole tile that is on wears its wash, so two lit tiles never outweigh the
+    // rest of the panel. The looks whose lit plate is their own matter (Prism's white, Gel, Synth, Nothing) keep it.
+    readonly property bool washed: !root.designed && IrisStyle.wornAt("control") === "apple"
+    // On is a state, not a fill: it stays readable however faint Fills makes the resting plates.
+    function litWash(tint: color, level: real): color { return ColorUtils.applyAlpha(tint, level) }
+    // Where a wide tile's disc stands and its name starts; the platter's lines keep to the same two columns.
+    readonly property real keySide: Math.round(Math.min((root.leaf ? 34 : 38) * root.d, root.unit - 16 * root.d))
+    readonly property real keyInset: Math.round((root.unit - root.keySide) / 2)
+    readonly property real keyGap: Math.round(10 * root.d)
 
     property string carrying: ""
     property bool carryingNew: false
@@ -180,28 +190,15 @@ Item {
         else IrisControlOptions.move(id, modulesIndex)
     }
 
-    ColumnLayout {
+    IrisEmpty {
         id: empty
         anchors.centerIn: parent
         width: parent.width
         visible: root.layout.rows === 0
-        spacing: Math.round(6 * root.d)
-        MaterialSymbol {
-            Layout.alignment: Qt.AlignHCenter
-            text: "dashboard_customize"
-            iconSize: Math.round(26 * root.d)
-            color: IrisStyle.muted
-        }
-        IrisText {
-            Layout.alignment: Qt.AlignHCenter
-            Layout.maximumWidth: parent.width
-            text: root.editing ? Translation.tr("Drag controls in from the side")
-                : Translation.tr("Nothing here yet. Arrange it from the header.")
-            horizontalAlignment: Text.AlignHCenter
-            wrapMode: Text.WordWrap
-            color: IrisStyle.muted
-            font.pixelSize: IrisStyle.typeMeta
-        }
+        extent: Math.round(64 * root.d)
+        glyph: "dashboard_customize"
+        text: root.editing ? Translation.tr("Drag controls in from the side")
+            : Translation.tr("Nothing here yet. Arrange it from the header.")
     }
 
     Rectangle {
@@ -214,9 +211,8 @@ Item {
         width: landing.area.width
         height: landing.area.height
         radius: IrisControlOptions.roundControls ? Math.min(width, height) / 2 : root.tileRadius
-        color: IrisStyle.fillQuiet
-        border.width: Math.max(1, Math.round(1.5 * root.d))
-        border.color: IrisStyle.tintBorder(IrisStyle.accent)
+        color: IrisStyle.tintFillHover(IrisStyle.accent)
+        border.width: 0
     }
 
     Repeater {
@@ -389,24 +385,13 @@ Item {
         readonly property string detail: ctl.quiets ? (Notifications.silent ? Translation.tr("On") : Translation.tr("Off"))
             : ctl.moduleId === "devices" ? Audio.friendlyDeviceName(Audio.defaultSink)
             : ctl.moduleId === "record" ? (ctl.recording ? Translation.tr("Recording") : Translation.tr("With sound"))
-            : ctl.moduleId === "equalizer" ? ctl.eqDetail
             : String(ctl.model?.statusText ?? "")
-        readonly property bool eqShaped: {
-            if (!Ryoku.Equalizer.on) return false
-            for (const gain of Array.from(Ryoku.Equalizer.gains ?? []))
-                if (Math.abs(Number(gain) || 0) > 0.05) return true
-            return false
-        }
-        readonly property string eqDetail: !Ryoku.Equalizer.on ? Translation.tr("Off")
-            : !Ryoku.Equalizer.running ? Translation.tr("Starting")
-            : Ryoku.Equalizer.presetLabel(Ryoku.Equalizer.preset)
         readonly property bool lit: ctl.quiets ? Notifications.silent
             : ctl.moduleId === "record" ? ctl.recording
             : ctl.moduleId === "devices" ? root.picker === "devices"
-            : ctl.moduleId === "equalizer" ? ctl.eqShaped
             : Boolean(ctl.model?.toggled ?? false)
         readonly property bool ready: ctl.moduleId === "record" || ctl.moduleId === "devices"
-            || ctl.moduleId === "equalizer" || Boolean(ctl.model?.available ?? true)
+            || Boolean(ctl.model?.available ?? true)
         readonly property color tint: IrisControlOptions.tintFor(ctl.moduleId)
         readonly property color ink: !ctl.ready ? IrisStyle.textTertiary
             : ctl.lit ? IrisStyle.onTintFor(ctl.tint) : IrisStyle.text
@@ -421,28 +406,26 @@ Item {
         // A connection's name when it says something: a cable's is NetworkManager's generic "Wired connection 1",
         // so a wired network reads Ethernet.
         readonly property string caption: ctl.moduleId === "network" && Network.ethernet && !Network.wifi ? Translation.tr("Ethernet")
-            : ["network", "bluetooth", "vpn", "hotspot"].includes(ctl.moduleId) && ctl.lit && ctl.detail.length > 0 ? I18n.tr(ctl.detail) : I18n.tr(ctl.label)
+            : ["network", "bluetooth", "vpn", "hotspot"].includes(ctl.moduleId) && ctl.lit && ctl.detail.length > 0 ? ctl.detail : ctl.label
         function activate(): void {
             if (!ctl.ready || root.editing) return
             if (ctl.moduleId === "devices") { root.picker = root.picker === "devices" ? "" : "devices"; return }
-            if (ctl.moduleId === "equalizer") {
-                GlobalStates.openIrisEqualizer(root.targetScreen?.name ?? "")
-                GlobalStates.controlPanelOpen = false
-                return
-            }
             if (ctl.moduleId === "record") {
-                Quickshell.execDetached(ctl.recording
-                    ? ["ryoku-shell", "record", "stop"]
-                    : ["ryoku-shell", "record", "start", "--fullscreen"])
+                const args = Directories.recordCommand.slice()
+                args.push(...(ctl.recording ? ["--stop"] : ["--fullscreen", "--sound"]))
+                Quickshell.execDetached(args)
                 RecorderStatus.scheduleQuickCheck()
                 if (!ctl.recording) GlobalStates.controlPanelOpen = false
                 return
             }
             if (ctl.moduleId === "snip" || ctl.moduleId === "colorPicker") GlobalStates.controlPanelOpen = false
+            Audio.playEvent(ctl.lit ? "toggleOff" : "toggleOn")
             ctl.model?.mainAction()
         }
+        readonly property string said: ctl.label + (ctl.detail.length > 0 ? " · " + ctl.detail : "")
+        onSaidChanged: if (root.hint.startsWith(ctl.label + " · ")) root.hint = ctl.said
         function hover(on: bool): void {
-            root.hint = on ? ctl.label + (ctl.detail.length > 0 ? " · " + ctl.detail : "")
+            root.hint = on ? ctl.said
                 : (root.hint.startsWith(ctl.label) ? "" : root.hint)
         }
     }
@@ -450,18 +433,19 @@ Item {
     component Disc: IrisButton {
         id: discButton
         required property var control
-        property real size: Math.round(46 * root.d)
+        property bool loose: false
+        property real size: root.discMost
         implicitWidth: discButton.size
         implicitHeight: discButton.size
         // Control shape names every switch, the platter's too: tiles and discs never mix.
-        readonly property real shape: IrisControlOptions.roundControls ? IrisStyle.capsule(height) : IrisStyle.formOf(discButton.size)
+        readonly property real shape: IrisControlOptions.roundControls || root.leaf ? IrisStyle.capsule(height) : IrisStyle.formOf(discButton.size)
         buttonRadius: discButton.shape
         buttonRadiusPressed: discButton.shape
         colBackground: discButton.skinned ? "transparent" : discButton.control.lit ? discButton.control.tint : IrisStyle.fill
         colBackgroundHover: discButton.skinned || !discButton.control.ready ? discButton.colBackground
             : discButton.control.lit ? ColorUtils.mix(discButton.control.tint, IrisStyle.text, 0.85) : IrisStyle.fillHover
         skinPart: root.designed ? "controlTile" : "button"
-        skinData: ({ control: discButton.control, shape: "disc" })
+        skinData: ({ control: discButton.control, shape: "disc", panel: true, loose: discButton.loose })
         gloss: discButton.control.lit
         Accessible.name: discButton.control.label
         Accessible.checkable: true
@@ -484,7 +468,7 @@ Item {
     component DiscCaption: IrisText {
         property var control
         visible: IrisControlOptions.labelled
-        text: I18n.tr(control?.caption ?? "")
+        text: control?.caption ?? ""
         horizontalAlignment: Text.AlignHCenter
         elide: Text.ElideRight
         color: !(control?.ready ?? false) ? IrisStyle.textTertiary : control.lit ? IrisStyle.text : IrisStyle.textSecondary
@@ -503,7 +487,8 @@ Item {
         Disc {
             visible: face.disc
             control: faceState
-            size: Math.round(Math.min(46 * root.d, face.width - 8 * root.d, face.height - face.labelHeight - 6 * root.d))
+            loose: true
+            size: Math.round(Math.min(root.discMost, face.width - 8 * root.d, face.height - face.labelHeight - 6 * root.d))
             anchors.horizontalCenter: parent.horizontalCenter
             y: Math.round((face.height - height - face.labelHeight) / 2)
         }
@@ -522,14 +507,15 @@ Item {
             anchors.fill: parent
             buttonRadius: IrisControlOptions.roundControls ? Math.min(width, height) / 2 : root.tileRadius
             buttonRadiusPressed: button.buttonRadius
-            gloss: faceState.lit && !face.wide
-            colBackground: button.skinned ? "transparent" : faceState.lit && !face.wide ? faceState.tint
-                : faceState.lit ? IrisStyle.tintFill(faceState.tint) : IrisStyle.fillQuiet
+            readonly property bool solid: faceState.lit && !face.wide && !root.washed
+            gloss: button.solid
+            colBackground: button.skinned ? "transparent" : button.solid ? faceState.tint
+                : faceState.lit ? (root.washed ? root.litWash(faceState.tint, 0.2) : IrisStyle.tintFill(faceState.tint)) : IrisStyle.fillQuiet
             colBackgroundHover: button.skinned || !faceState.ready ? button.colBackground
-                : faceState.lit && !face.wide ? ColorUtils.mix(faceState.tint, IrisStyle.text, 0.85)
-                : faceState.lit ? IrisStyle.tintFillHover(faceState.tint) : IrisStyle.fillHover
+                : button.solid ? ColorUtils.mix(faceState.tint, IrisStyle.text, 0.85)
+                : faceState.lit ? (root.washed ? root.litWash(faceState.tint, 0.27) : IrisStyle.tintFillHover(faceState.tint)) : IrisStyle.fillHover
             skinPart: root.designed ? "controlTile" : "button"
-            skinData: ({ control: faceState, shape: face.wide ? "wide" : "tile",
+            skinData: ({ control: faceState, shape: face.wide ? "wide" : "tile", named: IrisControlOptions.labelled,
                 open: faceState.expands.length > 0 && root.picker === faceState.expands,
                 key: face.wide ? wideDisc.size : 0, chevron: face.wide && faceState.expands.length > 0 && faceState.ready && face.width >= Math.round(170 * root.d) })
             Accessible.name: faceState.label
@@ -553,20 +539,20 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 text: faceState.glyph
                 fill: faceState.lit ? 1 : 0
-                iconSize: Math.round(21 * root.d)
-                color: faceState.ink
+                iconSize: Math.round((root.washed ? 23 : 21) * root.d)
+                color: faceState.lit && root.washed ? faceState.tint : faceState.ink
             }
             IrisText {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.maximumWidth: face.width - Math.round(8 * root.d)
                 visible: IrisControlOptions.labelled
-                text: I18n.tr(faceState.label)
+                text: faceState.label
                 horizontalAlignment: Text.AlignHCenter
                 // A long name fits by one step of the ladder before it elides.
                 fontSizeMode: Text.HorizontalFit
                 minimumPixelSize: IrisStyle.typeCaption
                 elide: Text.ElideRight
-                color: faceState.lit ? faceState.ink : faceState.ready ? IrisStyle.textSecondary : IrisStyle.textTertiary
+                color: faceState.lit ? (root.washed ? IrisStyle.text : faceState.ink) : faceState.ready ? IrisStyle.textSecondary : IrisStyle.textTertiary
                 font.pixelSize: IrisStyle.typeFootnote
                 font.weight: IrisStyle.weight(faceState.lit ? Font.DemiBold : Font.Medium)
             }
@@ -583,7 +569,7 @@ Item {
             Disc {
                 id: wideDisc
                 control: faceState
-                size: Math.round(Math.min(38 * root.d, face.height - 16 * root.d))
+                size: Math.min(root.keySide, Math.round(face.height - 16 * root.d))
             }
             ColumnLayout {
                 Layout.fillWidth: true
@@ -595,10 +581,15 @@ Item {
                     // Its room is the column's, never its own width: IrisText binds that to its text (a loop on a font change).
                     Layout.preferredWidth: 0
                     readonly property real room: parent?.width ?? 0
-                    text: I18n.tr(faceState.label)
-                    // A long name takes two lines, as Apple's "Screen Mirroring" does; one word too long steps down.
-                    readonly property real longestWord: nameMetrics.font.pixelSize > 0
-                        ? Math.max(0, ...String(wideName.text).split(/\s+/).map(word => nameMetrics.advanceWidth(word))) : 0
+                    text: faceState.label
+                    // A name that fits one line a step down takes it; a longer one takes two, as Apple's "Screen
+                    // Mirroring" does; one word too long steps down.
+                    readonly property real longestWord: {
+                        if (nameMetrics.font.pixelSize <= 0) return 0
+                        const whole = nameMetrics.advanceWidth(wideName.text)
+                        if (whole * IrisStyle.typeMeta <= wideName.room * IrisStyle.typeLabel) return whole
+                        return Math.max(0, ...String(wideName.text).split(/\s+/).map(word => nameMetrics.advanceWidth(word)))
+                    }
                     wrapMode: Text.WordWrap
                     maximumLineCount: 2
                     lineHeight: 0.9
@@ -618,7 +609,7 @@ Item {
                 IrisText {
                     Layout.fillWidth: true
                     visible: text.length > 0
-                    text: faceState.ready ? I18n.tr(faceState.detail) : Translation.tr("Unavailable")
+                    text: faceState.ready ? faceState.detail : Translation.tr("Unavailable")
                     // A device or network name fits by one step of the ladder before it elides, as the 1×1 names do.
                     fontSizeMode: Text.HorizontalFit
                     minimumPixelSize: IrisStyle.typeCaption
@@ -650,18 +641,25 @@ Item {
 
     Component {
         id: platterModule
-        PlatformShape.StyleRect {
+        Rectangle {
             id: platter
             property string moduleId: "platter"
             readonly property bool inRow: platter.width > platter.height * 1.8
+            // Named tiles: each connection is a line, its disc and its name beside it, so no name is cut under a disc.
+            readonly property bool lines: !platter.inRow && !root.designed && IrisControlOptions.labelled && !IrisControlOptions.roundControls
             readonly property int count: Math.max(1, IrisControlOptions.platterIds.length)
-            readonly property real pad: Math.round(8 * root.d)
+            // Album lays no plate, so its keys stand on the grid's own cells, set left like everything on the page.
+            readonly property bool open: root.leaf && !platter.inRow
+            readonly property real pad: root.leaf ? 0 : Math.round(8 * root.d)
             // Names follow the panel's own switch: a platter beside unnamed tiles is only its discs.
             readonly property real captionHeight: IrisControlOptions.labelled ? Math.round(14 * root.d) : 0
-            readonly property real rowGap: Math.round(4 * root.d)
-            readonly property real slotWidth: platter.inRow ? (platter.width - 2 * platter.pad) / platter.count
+            readonly property real rowGap: platter.open ? root.gap : Math.round(4 * root.d)
+            readonly property real slotWidth: platter.open ? (platter.width - root.gap) / 2 : platter.lines ? platter.width - 2 * platter.pad : platter.inRow ? (platter.width - 2 * platter.pad) / platter.count
                 : (platter.width - 2 * platter.pad) / 2
-            readonly property real discSize: Math.round(Math.min(46 * root.d, platter.slotWidth - 12 * root.d,
+            readonly property real discSize: platter.lines
+                ? Math.round(Math.min(root.keySide, (platter.height - 2 * platter.pad - (platter.count - 1) * platter.rowGap) / platter.count))
+                : platter.open ? Math.round(Math.min(36 * root.d, root.unit - platter.captionHeight - 6 * root.d))
+                : Math.round(Math.min(root.discMost, platter.slotWidth - 12 * root.d,
                 platter.inRow ? platter.height - 2 * platter.pad - platter.captionHeight
                     : (platter.height - 2 * platter.pad - platter.rowGap) / 2 - platter.captionHeight))
             readonly property string plateKind: "group"
@@ -670,26 +668,44 @@ Item {
             IrisSkin { id: platterPlate; part: "controlPlate"; host: platter; z: -1 }
             Grid {
                 anchors.centerIn: parent
-                columns: platter.inRow ? platter.count : 2
-                rowSpacing: platter.rowGap
+                columns: platter.lines ? 1 : platter.inRow ? platter.count : 2
+                columnSpacing: platter.open ? root.gap : 0
+                rowSpacing: platter.lines && platter.count > 1
+                    ? Math.min(Math.round(12 * root.d), (platter.height - 2 * platter.pad - platter.count * platter.discSize) / (platter.count - 1)) : platter.rowGap
                 Repeater {
                     model: IrisControlOptions.platterIds
                     delegate: Item {
                         id: platterSlot
                         required property string modelData
                         width: platter.slotWidth
-                        height: platter.discSize + platter.captionHeight
+                        height: platter.open ? root.unit : platter.discSize + (platter.lines ? 0 : platter.captionHeight)
+                        readonly property real lead: platter.open ? Math.round((height - platter.discSize - platter.captionHeight - Math.round(3 * root.d)) / 2) : 0
                         ControlState { id: slotControl; moduleId: platterSlot.modelData }
+                        // The name acts as its disc does; the disc is the one the keyboard reaches.
+                        MouseArea {
+                            anchors.fill: parent
+                            enabled: platter.lines && !root.editing && slotControl.ready
+                            hoverEnabled: enabled
+                            acceptedButtons: Qt.LeftButton | Qt.RightButton
+                            cursorShape: Qt.PointingHandCursor
+                            onContainsMouseChanged: slotControl.hover(containsMouse)
+                            onClicked: mouse => mouse.button === Qt.RightButton ? root.togglePicker(slotControl.expands) : slotControl.activate()
+                        }
                         Disc {
+                            id: slotDisc
                             control: slotControl
                             size: platter.discSize
-                            anchors.horizontalCenter: parent.horizontalCenter
+                            y: platterSlot.lead
+                            x: platter.open ? 0 : platter.lines ? root.keyInset - platter.pad + Math.round((root.keySide - width) / 2) : Math.round((parent.width - width) / 2)
                         }
                         DiscCaption {
                             control: slotControl
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.bottom: parent.bottom
-                            width: Math.min(implicitWidth, platterSlot.width - 4 * root.d)
+                            x: platter.lines ? root.keyInset - platter.pad + root.keySide + root.keyGap : 0
+                            y: platter.lines ? Math.round((parent.height - height) / 2) : parent.height - height - platterSlot.lead
+                            // Never its own implicitWidth: fitting changes that, and the width would chase itself.
+                            width: platterSlot.width - x
+                            horizontalAlignment: platter.lines || platter.open ? Text.AlignLeft : Text.AlignHCenter
+                            font.pixelSize: platter.lines ? IrisStyle.typeMeta : IrisStyle.typeFootnote
                             fontSizeMode: Text.HorizontalFit
                             minimumPixelSize: IrisStyle.typeCaption
                         }
@@ -727,8 +743,8 @@ Item {
             : level.moduleId === "microphone" ? Audio.source !== null : true
         vertical: level.height > level.width
         readout: level.ready && level.span >= Math.round(96 * root.d)
-        fillColor: IrisControlOptions.accentSliders ? IrisStyle.accent : IrisStyle.fillStrong
-        cornerCap: level.thickness / 2
+        fillColor: IrisControlOptions.sliderFill
+        cornerCap: level.vertical && level.thickness > root.capsule && !IrisControlOptions.roundControls ? root.tileRadius : level.thickness / 2
         enabled: level.ready && !root.editing
         opacity: level.ready ? 1 : 0.45
         muted: level.moduleId === "volume" ? (Audio.sink?.audio?.muted ?? false)
@@ -751,8 +767,8 @@ Item {
         }
     }
 
-    readonly property real capsule: Math.round(46 * root.d)
-    readonly property real bar: Math.round(44 * root.d)
+    readonly property real capsule: root.discMost
+    readonly property real bar: Math.round((root.leaf ? 38 : 44) * root.d)
 
     Component {
         id: levelModule
@@ -766,41 +782,6 @@ Item {
                 width: single.upright ? Math.min(single.width, Math.round(56 * root.d)) : single.width
                 height: single.upright ? single.height : Math.min(single.height, Math.round(48 * root.d))
             }
-            Item {
-                visible: single.moduleId === "volume" && !root.editing
-                anchors.top: parent.top
-                anchors.right: parent.right
-                anchors.topMargin: Math.round(2 * root.d)
-                anchors.rightMargin: Math.round(2 * root.d)
-                width: Math.round(28 * root.d)
-                height: width
-
-                MaterialSymbol {
-                    anchors.centerIn: parent
-                    text: "equalizer"
-                    fill: Ryoku.Equalizer.on ? 1 : 0
-                    iconSize: Math.round(16 * root.d)
-                    color: eqTap.containsMouse || eqTap.pressed ? IrisStyle.accent : IrisStyle.textSecondary
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: IrisStyle.duration(120)
-                            easing.type: IrisStyle.feedbackEasing
-                        }
-                    }
-                }
-                MouseArea {
-                    id: eqTap
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: {
-                        GlobalStates.openIrisEqualizer(root.targetScreen?.name ?? "")
-                        GlobalStates.controlPanelOpen = false
-                    }
-                }
-                Accessible.role: Accessible.Button
-                Accessible.name: Translation.tr("Open equalizer")
-            }
         }
     }
 
@@ -811,10 +792,11 @@ Item {
             property string moduleId: "levels"
             readonly property var ids: IrisControlOptions.levelIds.filter(id => id !== "microphone" || Audio.source !== null)
             readonly property int count: Math.max(1, group.ids.length)
-            readonly property real space: Math.round(10 * root.d)
+            readonly property real space: IrisControlOptions.roundControls && !root.leaf ? Math.round(10 * root.d) : root.gap
             readonly property bool upright: group.height >= group.width * 0.6
             readonly property bool stacked: !group.upright && group.height >= group.count * Math.round(30 * root.d) + (group.count - 1) * group.space
-            readonly property real along: group.upright ? Math.min(root.capsule, (group.width - (group.count - 1) * group.space) / group.count)
+            // Beside tiles a level is as wide as they are; beside discs it stays a slim capsule.
+            readonly property real along: group.upright ? Math.min(IrisControlOptions.roundControls ? (root.leaf ? root.cell : root.capsule) : root.cell, (group.width - (group.count - 1) * group.space) / group.count)
                 : group.stacked ? Math.min(root.bar, (group.height - (group.count - 1) * group.space) / group.count)
                 : (group.width - (group.count - 1) * group.space) / group.count
             Grid {
@@ -838,7 +820,7 @@ Item {
 
     Component {
         id: mediaModule
-        PlatformShape.StyleRect {
+        Rectangle {
             id: nowPlaying
             property string moduleId: "media"
             readonly property bool strip: nowPlaying.height < root.unit * 1.5
@@ -848,14 +830,19 @@ Item {
             // Nothing playing: the whole tile is a button for the music app you use most.
             readonly property bool offersMusic: !nowPlaying.hasPlayer && IrisPieces.musicAppName.length > 0
             readonly property string plateKind: "media"
+            // A Design may draw the whole tile (`controlMedia`); it reads the player and its state from here.
+            readonly property alias playback: media
+            readonly property bool live: !root.editing
+            readonly property bool drawn: songSkin.active
             radius: nowPlaying.strip && IrisControlOptions.roundControls ? height / 2 : root.tileRadius
-            color: nowPlaying.hasPlayer && !mediaPlate.active ? IrisStyle.fillQuiet : "transparent"
+            color: nowPlaying.hasPlayer && !nowPlaying.drawn && !mediaPlate.active ? IrisStyle.fillQuiet : "transparent"
             clip: true
-            IrisSkin { id: mediaPlate; part: "controlPlate"; host: nowPlaying; visible: nowPlaying.hasPlayer; z: -1 }
+            IrisSkin { id: mediaPlate; part: "controlPlate"; host: nowPlaying; wanted: !nowPlaying.drawn; visible: nowPlaying.hasPlayer; z: -1 }
+            IrisSkin { id: songSkin; part: "controlMedia"; host: nowPlaying; z: 1 }
             PlayerBase { id: media; player: MprisController.activePlayer; positionUpdatesActive: nowPlaying.visible }
             Loader {
                 anchors.fill: parent
-                active: nowPlaying.hasPlayer && (Config.options?.iris?.player?.artworkBackground ?? true)
+                active: nowPlaying.hasPlayer && !nowPlaying.drawn && (Config.options?.iris?.player?.artworkBackground ?? true)
                     && MediaArtwork.displaySource.length > 0
                 sourceComponent: IrisMediaBackdrop { source: MediaArtwork.displaySource; radius: nowPlaying.radius }
             }
@@ -865,7 +852,7 @@ Item {
                 visible: !nowPlaying.hasPlayer
                 buttonRadius: nowPlaying.radius
                 buttonRadiusPressed: nowPlaying.radius
-                colBackground: IrisStyle.fillQuiet
+                colBackground: nowPlaying.drawn ? "transparent" : IrisStyle.fillQuiet
                 readonly property bool live: nowPlaying.offersMusic && !root.editing && IrisPieces.musicLaunch !== "opening"
                 colBackgroundHover: openMusic.live ? IrisStyle.fillHover : openMusic.colBackground
                 pointingHandCursor: openMusic.live
@@ -881,7 +868,7 @@ Item {
                 readonly property real side: nowPlaying.strip ? Math.min(nowPlaying.height - 2 * nowPlaying.pad, Math.round(44 * root.d))
                     : Math.round((nowPlaying.wide ? 60 : 52) * root.d)
                 readonly property real room: nowPlaying.width - 2 * nowPlaying.pad - (idle.across ? idle.side + idle.columnSpacing : 0)
-                visible: !nowPlaying.hasPlayer
+                visible: !nowPlaying.hasPlayer && !nowPlaying.drawn
                 anchors.centerIn: parent
                 flow: idle.across ? GridLayout.LeftToRight : GridLayout.TopToBottom
                 columns: idle.across ? 2 : 1
@@ -917,35 +904,51 @@ Item {
                     }
                 }
             }
+            // The cover as the tile's light: from its left side in a row, from its top in a square, gone where the words start.
+            IrisArtwork {
+                id: leadCover
+                readonly property bool leads: IrisStyle.coverMelts && !nowPlaying.drawn && nowPlaying.hasPlayer && !recordSkin.active && coverSlot.source.toString().length > 0
+                visible: leadCover.leads
+                source: leadCover.leads ? coverSlot.source : ""
+                width: playing.across ? Math.round(nowPlaying.height * 1.3) : nowPlaying.width
+                // On a square tile the last points stop where the title starts, however many lines it takes.
+                height: playing.across ? nowPlaying.height : Math.round(playing.y + words.y + title.y)
+                radius: nowPlaying.radius
+                melt: 1
+                way: playing.across ? 0 : 90
+                start: playing.across ? 0.5 : 0.34
+                end: 1
+            }
             // A strip and a wide tile set the cover, the words and the keys in one row. A square tile sets the cover as
             // large as the keys under it leave room for, with the title beside it, so no corner of the tile stays empty.
             GridLayout {
                 id: playing
                 readonly property bool across: nowPlaying.strip || nowPlaying.wide
                 readonly property real keysHeight: Math.round(30 * root.d)
-                visible: nowPlaying.hasPlayer
+                visible: nowPlaying.hasPlayer && !nowPlaying.drawn
                 anchors.fill: parent
                 anchors.margins: nowPlaying.pad
                 flow: GridLayout.LeftToRight
-                columns: playing.across ? 3 : 2
+                columns: playing.across ? 3 : leadCover.leads ? 1 : 2
                 columnSpacing: Math.round((playing.across ? 12 : 10) * root.d)
                 rowSpacing: Math.round(6 * root.d)
                 // A Design that prints a record its own way (IrisDesign part `recordCover`) draws the cover; it reads
                 // `source`, `artist` and `circular` from here.
                 Item {
                     id: coverSlot
+                    visible: playing.across || !leadCover.leads
                     readonly property real side: playing.across ? nowPlaying.height - 2 * nowPlaying.pad
                         : Math.max(Math.round(40 * root.d), Math.min(Math.round(playing.width * 0.5),
                             playing.height - playing.keysHeight - playing.rowSpacing))
                     readonly property url source: MediaArtwork.displaySource
-                    readonly property bool circular: (Config.options?.iris?.player?.roundCover ?? false) && !nowPlaying.wide
+                    readonly property bool circular: IrisStyle.coverRound && !nowPlaying.wide
                     readonly property string artist: String(media.effectiveArtist ?? "")
-                    Layout.preferredWidth: side
+                    Layout.preferredWidth: leadCover.leads ? leadCover.width - nowPlaying.pad - playing.columnSpacing : side
                     Layout.preferredHeight: side
                     Layout.alignment: playing.across ? Qt.AlignVCenter : Qt.AlignLeft | Qt.AlignTop
                     IrisArtwork {
                         anchors.fill: parent
-                        visible: !recordSkin.active
+                        visible: !recordSkin.active && !leadCover.leads
                         source: coverSlot.source
                         circular: coverSlot.circular
                         radius: circular ? width / 2 : IrisStyle.radiusTile
@@ -953,6 +956,7 @@ Item {
                     IrisSkin { id: recordSkin; part: "recordCover"; host: coverSlot }
                 }
                 ColumnLayout {
+                    id: words
                     Layout.fillWidth: true
                     Layout.fillHeight: !nowPlaying.strip
                     Layout.maximumWidth: Number.POSITIVE_INFINITY
@@ -960,6 +964,7 @@ Item {
                     spacing: 0
                     Item { Layout.fillHeight: true; visible: !nowPlaying.strip }
                     IrisText {
+                        id: title
                         Layout.fillWidth: true
                         text: media.effectiveTitle
                         font.pixelSize: nowPlaying.wide ? IrisStyle.typeBody : IrisStyle.typeLabel
@@ -983,7 +988,7 @@ Item {
                         player: media
                         live: true
                     }
-                    Item { Layout.fillHeight: true; visible: !playing.across }
+                    Item { Layout.fillHeight: true; visible: !playing.across && !leadCover.leads }
                 }
                 Transport {
                     visible: nowPlaying.strip
@@ -993,7 +998,7 @@ Item {
                 }
                 Transport {
                     visible: !playing.across
-                    Layout.columnSpan: 2
+                    Layout.columnSpan: playing.columns
                     Layout.fillWidth: true
                     player: media
                     live: true

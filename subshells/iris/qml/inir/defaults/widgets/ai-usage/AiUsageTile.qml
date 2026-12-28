@@ -8,7 +8,7 @@ import inir.services
 import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.common.functions
-import inir.modules.background.widgets
+import inir.modules.shared.background.widgets
 import "components"
 
 AbstractBackgroundWidget {

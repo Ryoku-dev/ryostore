@@ -50,6 +50,6 @@ Rectangle {
     }
     Text {
         x: 6 * root.u; anchors.bottom: parent.bottom; anchors.bottomMargin: 5 * root.u
-        text: "iRiS"; color: "#f2f2f7"; font.family: IrisStyle.fontRead; font.weight: Font.DemiBold; font.pixelSize: 11 * root.u // iris-literal: iRiS ink
+        text: "Shima"; color: "#f2f2f7"; font.family: IrisStyle.fontRead; font.weight: Font.DemiBold; font.pixelSize: 11 * root.u // iris-literal: iRiS ink
     }
 }

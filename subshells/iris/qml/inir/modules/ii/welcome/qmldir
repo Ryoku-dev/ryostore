@@ -1,0 +1,4 @@
+module inir.modules.ii.welcome
+MaterialWelcome 1.0 MaterialWelcome.qml
+MaterialDesktop 1.0 MaterialDesktop.qml
+MaterialWelcomeShell 1.0 MaterialWelcomeShell.qml

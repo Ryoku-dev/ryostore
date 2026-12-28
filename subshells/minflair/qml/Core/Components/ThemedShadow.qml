@@ -8,8 +8,8 @@ RectangularShadow {
 
     property bool active: true
 
-    visible: active && CompositorService.shellShadow && !DisplayProfileService.gameModeActive && (SystemInfoService.powerProfile !== "power-saver")
-    blur: CompositorService.shellShadowRange
-    spread: CompositorService.shellShadowSpread
+    visible: active && HyprlandService.hyprShadow && !DisplayProfileService.gameModeActive && (SystemInfoService.powerProfile !== "power-saver")
+    blur: HyprlandService.hyprShadowRange
+    spread: HyprlandService.hyprShadowRenderPower
     color: Theme.shadow
 }

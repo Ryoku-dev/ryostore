@@ -72,11 +72,15 @@ DECISIONS = {
     "licence": "The upstream licence or notice changed",
     "shortcut": "New shortcut and IPC names: record a command or a reason in `data/keybindings.json`",
     "adapter": "Ryoku's own files lack something the merged files now use",
+    "carry": "Upstream changed what a Ryoku adapter is made from: carry over what matters, then run resolve",
     "removed": "Upstream removed a file Ryoku had edited: drop it, or keep it as Ryoku's own",
     "broken": "A type these files use was removed or moved",
     "link": "Upstream links to a folder: add an import rule, or exclude it",
     "store": "Not allowed by the store's checks",
     "source": "Files the bot could not read or place",
+    "inir-options": "New option paths: give each a row in `data/settings-map.json`",
+    "inir-helper-verbs": "New helper verbs: give each a row in `data/helper-contract.json`",
+    "folders": "Upstream has folders the watch does not list yet: add them to the watch or decide on them",
     "other": "Other",
 }
 # A missing module takes a whole component down, so those come first.
@@ -111,7 +115,7 @@ def _decisions(conflicts: list[dict]) -> list[str]:
         for row in rows:
             if "items" not in row:
                 same.setdefault(_short(row["reason"]), []).append(row.get("target") or row["path"])
-        if kind not in ("shortcut", "adapter", "removed", "link"):
+        if kind not in ("shortcut", "adapter", "removed", "link", "inir-options", "inir-helper-verbs", "folders"):
             lines += _listed(list(same.items()), 40, lambda g: f"- [ ] {', '.join(f'`{inline(name)}`' for name in g[1][:10])}" + (f" and {len(g[1]) - 10} more" if len(g[1]) > 10 else "") + f": {inline(g[0])}")
             lines.append("")
             continue
@@ -123,6 +127,8 @@ def _decisions(conflicts: list[dict]) -> list[str]:
                 lines += [f"- [ ] {inline(item)}" for item in items]
             elif kind == "adapter":
                 lines.append(f"- [ ] `{inline(name)}` lacks {inline(', '.join(item.split()[0] for item in items[:15]))}{more}")
+            elif kind in ("inir-options", "inir-helper-verbs", "folders"):
+                lines.append(f"- [ ] `{inline(name)}`: " + ", ".join(inline(item) for item in items[:15]) + more)
             else:
                 lines.append(f"- [ ] `{inline(name)}`")
         if len(rows) > 40:
@@ -145,6 +151,22 @@ def _places(rows: list[dict], room: int) -> list[str]:
         size += sum(map(len, block))
         if size > room:
             return lines + ["The other places are in `data/upstream/conflicts.json`."]
+        lines += block
+    return lines
+
+
+def _carries(rows: list[dict], room: int) -> list[str]:
+    """Upstream's own change to each adapter's source, shortened here and whole in `data/upstream/report.json`."""
+    lines, size = [], 0
+    for row in rows:
+        block = [f"`{inline(row['target'])}` ({inline(row.get('since', ''))[:12]})", ""]
+        diff = row.get("diff", []) + (["..."] * row.get("diffMore", 0))
+        text = "\n".join(line[:200] for line in diff[:40]) + ("\n..." if len(diff) > 40 else "")
+        fence = "`" * max(3, 1 + max(map(len, re.findall(r"`+", text)), default=0))
+        block += [fence + "diff", text, fence, ""]
+        size += sum(map(len, block))
+        if size > room:
+            return lines + [f"The other adapter changes are in `data/upstream/report.json`."]
         lines += block
     return lines
 
@@ -172,7 +194,7 @@ def _body(item_id: str, report: dict, room: int) -> str:
     merges = [c for c in conflicts if c.get("kind") == "merge"]
     decisions = [c for c in conflicts if c.get("kind") != "merge"]
     places = sum(len(c.get("places") or c.get("kept") or [0]) for c in merges)
-    waiting = sum(len(c.get("items", [])) if c.get("kind") == "shortcut" else 1 for c in decisions)
+    waiting = sum(len(c.get("items", [])) if c.get("kind") in ("shortcut", "inir-options", "inir-helper-verbs", "folders") else 1 for c in decisions)
     lines = [f"## Upstream update: {item_id}", ""]
     for row in report["upstreams"]:
         lines.append(f"- [{row['repo']}](https://github.com/{row['repo']}): "
@@ -206,6 +228,8 @@ def _body(item_id: str, report: dict, room: int) -> str:
                   f"When a file is right, run `python3 tools/upstream.py resolve {item_id} <file>`; it takes the paths of the decisions too.", ""]
         lines += _listed(merges, 100, lambda c: f"- [ ] `{inline(c.get('target') or c['path'])}`: " + (f"line {', '.join(str(p['line']) for p in c['places'])}" if c.get("places") else inline(c["reason"])))
         lines += ["", *_folded("What upstream changed at each place", _places([c for c in merges if c.get("places") or c.get("kept")], room))]
+    if carries := [c for c in decisions if c.get("kind") == "carry"]:
+        lines += ["", *_folded("What upstream changed behind each adapter", _carries(carries, room))]
     if report["todo"]:
         lines += ["### To fix before this can merge", "", "`build.py --check` fails until these are gone.", "", *_listed(report["todo"], 60, lambda t: f"- [ ] {inline(_short(t))}"), ""]
     if report["warnings"]:

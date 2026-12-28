@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -69,7 +68,7 @@ Item {
             radius: IrisStyle.capsule(height)
             color: row.chosen ? IrisStyle.tintFill(IrisStyle.accent) : row.pressed ? IrisStyle.fillActive
                 : row.containsMouse ? IrisStyle.fillHover : ColorUtils.applyAlpha(IrisStyle.fillHover, 0)
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
         }
         MaterialSymbol {
             id: rowGlyph
@@ -200,8 +199,10 @@ Item {
             }
             ColumnLayout {
                 Layout.fillWidth: true
+                Layout.maximumWidth: Math.ceil(Math.max(title.implicitWidth, where.implicitWidth))
                 spacing: 0
                 IrisText {
+                    id: title
                     Layout.fillWidth: true
                     text: root.engine.source === "library" ? root.engine.folderName : root.engine.sourceInfo.label
                     elide: Text.ElideRight
@@ -210,9 +211,10 @@ Item {
                     font.weight: IrisStyle.weight(Font.DemiBold)
                 }
                 IrisText {
+                    id: where
                     Layout.fillWidth: true
                     visible: text.length > 0
-                    text: root.engine.source === "library" ? root.engine.folderPath.replace(root.engine.homePath, "~")
+                    text: root.engine.source === "library" ? Directories.shortHomePath(root.engine.folderPath)
                         : root.engine.online && root.engine.onlineTotal > 0 ? Translation.tr("%1 wallpapers").arg(root.engine.compact(root.engine.onlineTotal)) : ""
                     elide: Text.ElideMiddle
                     color: IrisStyle.subtext
@@ -226,13 +228,25 @@ Item {
                 Accessible.name: root.engine.pinned ? Translation.tr("Unpin this folder") : Translation.tr("Pin this folder")
                 onClicked: root.engine.togglePin()
             }
+            Item { Layout.fillWidth: true }
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Math.round(8 * root.d)
             WallpaperSearch {
                 id: search
-                Layout.preferredWidth: Math.round(260 * root.d)
+                Layout.fillWidth: true
                 engine: root.engine
                 navigate: event => root.navigate(event)
             }
             WallpaperOrder { engine: root.engine }
+            WallpaperGlyphButton {
+                visible: root.engine.onlineEnabled
+                glyph: "travel_explore"
+                Accessible.name: Translation.tr("Online wallpapers")
+                onClicked: Wallhaven.openBrowser(root.engine.online ? root.engine.provider : "wallhaven",
+                    root.engine.online ? root.engine.query : "", root.engine.targetMonitor, root.engine.selectionTarget)
+            }
             WallpaperGlyphButton {
                 glyph: "grid_on"
                 implicitWidth: Math.round(36 * root.d)
@@ -309,7 +323,7 @@ Item {
                 opacity: ring.at !== null && root.engine.count > 0 ? 1 : 0
                 Behavior on x { enabled: ring.travels; NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
                 Behavior on y { enabled: ring.travels; NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
-                PlatformShape.StyleRect {
+                Rectangle {
                     anchors.fill: parent
                     anchors.margins: Math.round(2 * root.d)
                     radius: root.innerRadius + Math.round(4 * root.d)
@@ -421,10 +435,8 @@ Item {
                     color: IrisStyle.muted
                     font.pixelSize: IrisStyle.typeMeta
                 }
-                Rectangle {
+                IrisHairline {
                     Layout.fillWidth: true
-                    implicitHeight: 1
-                    color: IrisStyle.hairline
                     visible: details.visible
                 }
                 WallpaperDetails {
