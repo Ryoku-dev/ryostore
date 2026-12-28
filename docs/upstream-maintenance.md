@@ -179,15 +179,27 @@ For every upstream commit range the bot:
    - both sides changed the imports. The changes of both stay, unless they want
      two versions of one module;
    - upstream now has the lines Ryoku had added;
-   - upstream edited lines Ryoku had removed. They stay out;
+   - upstream edited lines Ryoku had removed. They stay out. In code this also
+     holds when Ryoku wrote other, shorter lines there, none like the old ones,
+     and upstream added nothing;
+   - in code, upstream only added lines before or after the ones Ryoku changed.
+     Both stay. Two additions at the same point stay open;
+   - in code, upstream only dropped `typeof X !== "undefined" &&` guards.
+     Ryoku's lines stay;
+   - a `.json` file whose two sides changed different keys is merged key by key,
+     in Ryoku's order and layout;
 3. leaves every other overlap open. The file takes all other upstream changes,
    keeps Ryoku's text at the open places and its `since`, and becomes one
-   `merge` entry;
+   `merge` entry. A merged file that would declare an id, property or function
+   twice, or has a bracket too many, is not written;
 4. moves the `since` of each clean file forward;
 5. follows upstream renames, moving the port file when a rule places it
    elsewhere. A file deleted in one place but present at another path, in the
    same upstream or another one, that maps onto the same port file is a move: the
-   port file stays and is merged against its old content;
+   port file stays and is merged against its old content. Relative imports
+   Ryoku added to a moved file follow it. A file upstream removed, that no file
+   in the item names and where Ryoku changed only imports, indentation or how a
+   character is written, is removed too;
 6. adopts new upstream files that match a rule. A mapped file Ryoku dropped on
    purpose stays out when upstream edits it;
 7. keeps Ryoku's `qmldir` files in step with the files that were added, moved or

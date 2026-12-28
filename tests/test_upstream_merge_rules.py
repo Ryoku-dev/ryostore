@@ -6,8 +6,11 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from ryostore_tools.upstream import jsonkeys, loads
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ryostore_tools.upstream import jsonkeys, loads, moves
 from ryostore_tools.upstream.merge import merge_bytes
+import test_upstream
+from test_upstream import Source
 
 
 class JsonKeys(unittest.TestCase):
@@ -93,6 +96,44 @@ class Gone(unittest.TestCase):
         base = b"Item {\n    color: Appearance.colors.colLayer0\n    visible: true\n}\n"
         ours = b"Item {\n    color: Theme.base\n}\n"
         self.assertEqual(len(merge_bytes(base, ours, base.replace(b"colLayer0", b"colLayer1"), "a.qml").places), 1)
+
+
+class Removed(unittest.TestCase):
+    # ii-p3drovfx settings tabs: upstream removed them and Ryoku had only added imports
+    setUp = test_upstream.UpstreamTests.setUp
+    plan = test_upstream.UpstreamTests.plan
+    write_json = test_upstream.UpstreamTests.write_json
+    OLD = b'Item {\n    text: "a \xe2\x80\x94 b"\n}\n'
+
+    def removed(self, ours: bytes, user: bytes = b""):
+        (self.item / "qml/User.qml").write_bytes(user or b"Item {}\n")
+        return self.plan(Source({"src/Clock.qml": self.OLD}, {}), ours)
+
+    def test_a_removed_file_with_only_imports_and_escapes_of_ryokus_goes(self):
+        result = self.removed(b'import "../x"\n' + self.OLD.replace(b"\xe2\x80\x94", b"\\u2014"))
+        self.assertEqual((result.conflicts, result.writes["qml/Clock.qml"]), ([], None))
+        self.assertIn("is gone", result.settled[0]["how"])
+
+    def test_a_removed_file_something_still_uses_stays(self):
+        result = self.removed(b'import "../x"\n' + self.OLD, b"Item {\n    Clock {}\n}\n")
+        self.assertNotIn("qml/Clock.qml", result.writes)
+        self.assertIn("removed", [row["kind"] for row in result.conflicts])
+
+    def test_a_removed_file_with_an_edit_of_ryokus_stays(self):
+        result = self.removed(self.OLD.replace(b"a ", b"Ryoku "))
+        self.assertEqual([row["kind"] for row in result.conflicts], ["removed"])
+
+
+class Moved(unittest.TestCase):
+    def test_imports_ryoku_added_follow_a_moved_file(self):
+        base = b'import "../modules/common"\nItem {}\n'
+        ours = b'import "../modules/common"\nimport "."\nimport "./emailService"\nItem {}\n'
+        moved = moves.rebase_imports(ours, base, "qml/services/A.qml", "qml/services/calendar/A.qml", lambda place: True)
+        self.assertEqual(moved, b'import "../modules/common"\nimport ".."\nimport "../emailService"\nItem {}\n')
+
+    def test_an_import_that_names_nothing_is_left_alone(self):
+        ours = b'import "./gone"\nItem {}\n'
+        self.assertEqual(moves.rebase_imports(ours, b"Item {}\n", "qml/a/A.qml", "qml/b/A.qml", lambda place: False), ours)
 
 
 if __name__ == "__main__":
