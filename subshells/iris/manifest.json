@@ -1102,8 +1102,8 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "038b03bebf66bb741aea630e349b836fc75122e0e8dea49cde2e4313947eeef3",
-      "size": 767387,
+      "sha256": "d278308dd8be3d011fbafb4d3833e4d95a66bd47baae9438e7093a097c474567",
+      "size": 766795,
       "source": "data/upstream/divergence.json"
     },
     {
@@ -38517,7 +38517,7 @@
       ]
     },
     "desktop": {
-      "bytes": 83762717,
+      "bytes": 83762125,
       "files": [
         "data/KEYBINDINGS.md",
         "data/SETTINGS.md",

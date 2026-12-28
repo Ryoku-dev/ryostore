@@ -17101,24 +17101,6 @@
     "qml/inir/scripts/shima/__init__.py": {
       "class": "adapter"
     },
-    "qml/inir/scripts/shima/__pycache__/__init__.cpython-314.pyc": {
-      "class": "adapter"
-    },
-    "qml/inir/scripts/shima/__pycache__/accel.cpython-314.pyc": {
-      "class": "adapter"
-    },
-    "qml/inir/scripts/shima/__pycache__/cli.cpython-314.pyc": {
-      "class": "adapter"
-    },
-    "qml/inir/scripts/shima/__pycache__/core.cpython-314.pyc": {
-      "class": "adapter"
-    },
-    "qml/inir/scripts/shima/__pycache__/devices.cpython-314.pyc": {
-      "class": "adapter"
-    },
-    "qml/inir/scripts/shima/__pycache__/plugins.cpython-314.pyc": {
-      "class": "adapter"
-    },
     "qml/inir/scripts/shima/accel.py": {
       "class": "adapter"
     },
@@ -17862,7 +17844,7 @@
   },
   "schema": 1,
   "summary": {
-    "adapter": 156,
+    "adapter": 150,
     "identical": 1506,
     "patched": 162,
     "ryoku-only": 141,

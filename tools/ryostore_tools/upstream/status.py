@@ -22,7 +22,7 @@ def local_files(item: Path) -> list[str]:
             continue
         for path in folder.rglob("*"):
             relative = path.relative_to(item).as_posix()
-            if path.is_file() and not path.is_symlink() and not relative.startswith(SKIPPED):
+            if path.is_file() and not path.is_symlink() and "__pycache__" not in path.parts and not relative.startswith(SKIPPED):
                 result.append(relative)
     return sorted(result)
 
