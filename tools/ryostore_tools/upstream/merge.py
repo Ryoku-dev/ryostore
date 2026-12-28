@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import tomllib
 
-from . import causes, follow, hunks
+from . import causes, follow, hunks, jsonkeys
 from .folders import broken, listings
 from .gaps import adapter_gaps
 from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
@@ -60,7 +60,7 @@ class Merge:
     settled: list[dict] = field(default_factory=list)
 
 
-def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None) -> Merge:
+def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None, path: str = "") -> Merge:
     if ours == theirs or base == theirs:
         return Merge(ours)
     if base == ours:
@@ -77,6 +77,8 @@ def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None) ->
         content, places, settled = hunks.merge(base, ours, theirs)
     except ValueError as error:
         return Merge(problem=f"overlapping upstream and local edits ({error})")
+    if path.endswith(".json") and (places or settled) and (keyed := jsonkeys.merge(base, ours, theirs)) is not None:
+        return Merge(keyed, settled=[{"line": 0, "how": "both sides' keys are in, merged key by key"}])
     return Merge(content, None, places, settled)
 
 
@@ -366,7 +368,7 @@ class _Planner:
         ours = path_old.read_bytes() if path_old is not None and path_old.exists() else None
         if ours is None and target_old not in self.lock:
             base = None  # never shipped, so there is nothing of Ryoku's to merge with
-        merge = merge_bytes(transform(transforms, target_old or target, base), ours, transform(transforms, target, theirs))
+        merge = merge_bytes(transform(transforms, target_old or target, base), ours, transform(transforms, target, theirs), target)
         merged, problem = merge.content, merge.problem
         if merge.places and target != target_old:
             problem = f"{len(merge.places)} overlapping edit(s) in a file upstream also moved to {target}"
