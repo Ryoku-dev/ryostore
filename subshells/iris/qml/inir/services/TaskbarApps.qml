@@ -9,24 +9,29 @@ import inir.services
 Singleton {
     id: root
 
-    readonly property bool sortingEnabled:
-        (Config.options?.panelFamily ?? "ii") === "waffle"
+    readonly property bool sortingEnabled: Plugins.flag(Plugins.active, "taskbarSorting")
+    property int _identityRulesRevision: 0
     readonly property var apps: _apps
     property var _apps: []
 
-    // The config mirror is a plain JSON object: it has no per-key change
-    // signals, so every write lands through the singleton's configChanged.
-    // Watching that is what keeps pins, ignores and identity rules live.
     Connections {
-        target: Config
-        function onConfigChanged() { root.scheduleAppsRebuild() }
+        target: Config.options?.windows
+        function onAppIdentityRulesChanged() {
+            root._identityRulesRevision++
+            root.scheduleAppsRebuild()
+        }
+    }
+
+    Connections {
+        target: Config.options?.apps
+        function onPinnedChanged() { root.scheduleAppsRebuild() }
+        function onIgnoredRegexesChanged() { root.scheduleAppsRebuild() }
     }
 
     Connections {
         target: CompositorService
         function onSortedToplevelsChanged() { root.scheduleAppsRebuild() }
-        function onWindowOrderChanged() { root.scheduleAppsRebuild() }
-        function onActionReadyChanged() { root.scheduleAppsRebuild() }
+        function onIsNiriChanged() { root.scheduleAppsRebuild() }
     }
 
     Connections {
@@ -70,40 +75,31 @@ Singleton {
         if (id.length === 0)
             return
         const lower = id.toLowerCase()
-        const pinned = Config.options?.dock?.pinnedApps ?? []
+        const pinned = Config.options?.apps?.pinned ?? []
         const exists = pinned.some(p => String(p).toLowerCase() === lower)
         const next = exists ? pinned.filter(p => String(p).toLowerCase() !== lower)
             : pinned.concat([AppSearch.lookupDesktopEntry(id)?.id || id])
-        Config.setNestedValue(["dock", "pinnedApps"], next)
+        Config.setNestedValue(["apps", "pinned"], next)
     }
 
-    function _providerToplevel(window): var {
-        const handle = window?.toplevel ?? null
-        const id = String(window?.nativeWindowId ?? window?.id ?? "")
-        return {
-            appId: handle?.appId || String(window?.app_id ?? ""),
-            app_id: String(window?.app_id ?? ""),
-            title: handle?.title || String(window?.title ?? ""),
-            activated: window?.is_active === true || handle?.activated === true,
-            minimized: window?.is_minimized === true || handle?.minimized === true,
-            urgent: window?.is_urgent === true || handle?.urgent === true,
-            fullscreen: window?.is_fullscreen === true || handle?.fullscreen === true,
-            maximized: handle?.maximized === true,
-            screens: handle?.screens ?? [],
-            nativeWindowId: id,
-            nativeWorkspaceId: String(window?.workspace_id ?? ""),
-            _sourceKey: "wm:" + id,
-            _sourceToplevel: handle,
-            activate: () => CompositorService.focusWindow(id),
-            close: () => CompositorService.closeWindow(id)
-        }
+    // Puts a pinned app before another pinned one, or after them all when `beforeId` is empty.
+    function movePin(appId: string, beforeId: string): void {
+        const pinned = Array.from(Config.options?.apps?.pinned ?? [])
+        const find = id => pinned.findIndex(p => String(p).toLowerCase() === id.toLowerCase())
+        const from = find(appId)
+        if (from < 0) return
+        const moved = pinned.splice(from, 1)[0]
+        const to = beforeId.length > 0 ? find(beforeId) : -1
+        pinned.splice(to < 0 ? pinned.length : to, 0, moved)
+        Config.setNestedValue(["apps", "pinned"], pinned)
     }
 
     function _buildApps(): var {
+        const identityRulesRevision = root._identityRulesRevision;
         var map = new Map();
 
         // Pinned apps
-        const pinnedApps = Config.options?.dock?.pinnedApps ?? [];
+        const pinnedApps = Config.options?.apps?.pinned ?? [];
         for (const appId of pinnedApps) {
             // Skip pinned apps with no desktop entry installed
             if (!AppSearch.lookupDesktopEntry(appId))
@@ -120,7 +116,7 @@ Singleton {
         }
 
         // Ignored apps
-        const ignoredRegexStrings = Config.options?.dock?.ignoredAppRegexes ?? [];
+        const ignoredRegexStrings = Config.options?.apps?.ignoredRegexes ?? [];
         const systemIgnored = [
             "^$", "^portal$", "^x-run-dialog$", "^kdialog$",
             "^xembedsniproxy$",
@@ -129,12 +125,15 @@ Singleton {
         const ignoredRegexes = ignoredRegexStrings.concat(systemIgnored)
             .map(pattern => new RegExp(pattern, "i"));
 
-        // Provider rows are authoritative and remain actionable without a
-        // foreign-toplevel handle. Protocol rows are startup fallback only.
-        const providerWindows = CompositorService.windows ?? [];
-        const sourceToplevels = CompositorService.actionReady
-            ? providerWindows.map(window => root._providerToplevel(window))
-            : (ToplevelManager.toplevels?.values ?? []);
+        // Niri's event stream is authoritative. CompositorService enriches
+        // live foreign-toplevel handles with exact Niri ids and drops stale
+        // handles instead of letting ghost apps survive in the taskbar.
+        const sorted = CompositorService.sortedToplevels ?? [];
+        const sourceToplevels = CompositorService.isNiri
+            ? sorted
+            : (sorted.length > 0
+                ? sorted
+                : (ToplevelManager.toplevels?.values ?? []));
 
         // Open windows
         for (const toplevel of sourceToplevels) {

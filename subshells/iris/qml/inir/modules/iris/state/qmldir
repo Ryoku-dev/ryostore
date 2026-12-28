@@ -1,3 +1,4 @@
 module inir.modules.iris.state
 singleton IrisState 1.0 IrisState.qml
 singleton AnimeWatch 1.0 AnimeWatch.qml
+singleton IrisArrangement 1.0 IrisArrangement.qml

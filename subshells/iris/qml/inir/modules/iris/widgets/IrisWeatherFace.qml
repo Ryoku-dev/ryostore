@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import inir.services
 import inir.modules.common
+import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 
@@ -11,14 +12,13 @@ IrisWidgetFace {
     id: root
     // A second reading (Poster, Week) draws its own face; the Design's print steps aside for it.
     readonly property string faceChoice: String(root.widget.familyOption("face", "classic"))
-    designFace: root.faceChoice === "classic" ? IrisDesign.skin("widgetWeather") : ""
+    designFace: root.faceChoice === "classic" ? root.printFor("widgetWeather") : ""
 
     readonly property bool ready: Weather.enabled && !String(Weather.data?.temp ?? "--").startsWith("--")
     readonly property string glyph: Icons.getWeatherIcon(Weather.data?.wCode, Weather.isNightNow()) ?? "cloud"
     readonly property color sky: root.skyOf(root.glyph)
-    // The town, not its province: "Avellaneda, Bueno…" told less than "Avellaneda". Large has the room for both.
-    readonly property string city: Weather.showVisibleCity
-        ? (root.large ? Weather.visibleCity : String(Weather.visibleCity).split(",")[0].trim()) : ""
+    // The town, not its province: "Avellaneda, Bueno…" told less than "Avellaneda", in every size.
+    readonly property string city: Weather.showVisibleCity ? String(Weather.visibleCity).split(",")[0].trim() : ""
     readonly property string condition: IrisFaceData.capitalized(String(Weather.data?.description ?? ""))
     readonly property string range: {
         const high = root.degrees(Weather.data?.tempMax)
@@ -33,6 +33,7 @@ IrisWidgetFace {
     readonly property real weekHigh: root.highs.length > 0 ? Math.max(...root.highs) : 1
     // Pointing at an hour reads it out where the conditions are ("" = the conditions).
     property string readout: ""
+    property string hourChance: ""
     readonly property real humidity: Math.max(0, Math.min(100, parseFloat(String(Weather.data?.humidity ?? "0")) || 0))
     readonly property string wind: String(Weather.data?.wind ?? "").trim()
     // Where the wind goes, clockwise from up (the reading names where it comes from).
@@ -83,12 +84,24 @@ IrisWidgetFace {
         // medium reads it on the right, under nothing, as Apple's medium weather does
         property bool trailing: false
         spacing: root.dp(1)
-        MaterialSymbol {
+        RowLayout {
             Layout.alignment: parent.trailing ? Qt.AlignRight : Qt.AlignLeft
-            text: root.glyph
-            fill: 1
-            iconSize: root.px(20)
-            color: root.sky
+            spacing: root.dp(5)
+            MaterialSymbol {
+                text: root.glyph
+                fill: 1
+                iconSize: root.px(20)
+                color: root.sky
+            }
+            FaceText {
+                face: root
+                text: root.readout ? root.hourChance : Weather.rainChance
+                Accessible.name: Translation.tr("Rain") + " " + text
+                visible: text.length > 0
+                size: 12
+                weight: Font.DemiBold
+                color: root.ink
+            }
         }
         FaceText {
             face: root
@@ -192,8 +205,7 @@ IrisWidgetFace {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     horizontalAlignment: Text.AlignHCenter
-                    text: hour.index === 0 ? Translation.tr("Now")
-                        : Weather.displayTime(hour.modelData.label, hour.modelData.minuteOfDay)
+                    text: hour.index === 0 ? Translation.tr("Now") : String(hour.modelData.label).slice(0, 5)
                     color: hour.index === 0 ? root.ink : root.inkTertiary
                     size: 10.5
                     weight: hour.index === 0 ? Font.DemiBold : Font.Medium
@@ -216,12 +228,13 @@ IrisWidgetFace {
                     HoverHandler {
                         id: hourHover
                         onHoveredChanged: {
-                            if (hourHover.hovered)
-                                root.readout = Translation.tr("%1 · %2 · %3").arg(zone.index === 0 ? Translation.tr("Now")
-                                        : Weather.displayTime(zone.modelData.label, zone.modelData.minuteOfDay))
+                            if (hourHover.hovered) {
+                                root.hourChance = Weather.probability(zone.modelData)
+                                root.readout = Translation.tr("%1 · %2 · %3").arg(zone.index === 0 ? Translation.tr("Now") : String(zone.modelData.label).slice(0, 5))
                                     .arg(root.degrees(zone.modelData.temp)).arg(IrisFaceData.capitalized(Weather.describeWeather(zone.modelData.code, zone.modelData.isNight)))
-                            else if (root.readout.length > 0)
+                            } else {
                                 root.readout = ""
+                            }
                         }
                     }
                 }
@@ -294,7 +307,7 @@ IrisWidgetFace {
             Layout.fillWidth: true
             spacing: root.dp(12)
             Now { Layout.fillWidth: true; Layout.alignment: Qt.AlignTop }
-            Condition { Layout.preferredWidth: root.contentWidth * 0.42; Layout.alignment: Qt.AlignBottom }
+            Condition { trailing: true; Layout.preferredWidth: root.contentWidth * 0.42; Layout.alignment: Qt.AlignTop }
         }
         Hours { Layout.fillWidth: true }
         // The air as three facts: humidity, the wind with an arrow to where it goes, the UV index in a word.
@@ -363,6 +376,15 @@ IrisWidgetFace {
                 }
                 FaceText {
                     face: root
+                    Layout.preferredWidth: root.dp(36)
+                    horizontalAlignment: Text.AlignRight
+                    text: Weather.probability(day.modelData) || "—"
+                    size: 11.5
+                    color: root.inkSecondary
+                    font.family: root.fontNumbers
+                }
+                FaceText {
+                    face: root
                     Layout.preferredWidth: root.px(30)
                     horizontalAlignment: Text.AlignRight
                     text: root.degrees(day.modelData.lo)
@@ -383,7 +405,7 @@ IrisWidgetFace {
                         radius: IrisStyle.capsule(height)
                         gradient: Gradient {
                             orientation: Gradient.Horizontal
-                            GradientStop { position: 0; color: root.accent }
+                            GradientStop { position: 0; color: ColorUtils.mix(root.accent, root.inkSecondary, 0.62) }
                             GradientStop { position: 1; color: root.warm }
                         }
                     }
@@ -500,7 +522,7 @@ IrisWidgetFace {
     ColumnLayout {
         visible: root.ready && root.poster
         anchors.fill: parent
-        spacing: root.dp(root.small ? 6 : 12)
+        spacing: root.dp(root.small ? 4 : 6)
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: root.small
@@ -512,7 +534,7 @@ IrisWidgetFace {
                 color: root.ink
                 font.family: root.condensed
                 font.variableAxes: ({ "wdth": 25, "wght": 820, "opsz": 144 })
-                font.pixelSize: Math.round(root.px(root.small ? 66 : root.large ? 96 : 84))
+                font.pixelSize: Math.round(root.px(root.small ? 50 : root.large ? 78 : 62))
                 lineHeight: 0.78
                 renderType: Text.QtRendering
                 font.features: ({ "tnum": 1 })
@@ -530,7 +552,7 @@ IrisWidgetFace {
                     color: root.inkSecondary
                     size: root.small ? 9.5 : 11
                     weight: Font.Medium
-                    font.letterSpacing: root.dp(2.2)
+                    font.letterSpacing: root.dp(1.2)
                 }
                 Text {
                     Layout.fillWidth: true
@@ -541,9 +563,18 @@ IrisWidgetFace {
                     elide: Text.ElideRight
                     font.family: root.condensed
                     font.variableAxes: ({ "wdth": 30, "wght": 780, "opsz": 48 })
-                    font.pixelSize: root.px(root.small ? 17 : root.large ? 30 : 26)
+                    font.pixelSize: root.px(root.small ? 14 : root.large ? 21 : 18)
                     lineHeight: 0.9
                     renderType: Text.QtRendering
+                }
+                FaceText {
+                    face: root
+                    text: Weather.rainChance
+                    Accessible.name: Weather.rainLabel
+                    visible: text.length > 0
+                    size: root.small ? 11 : 13
+                    weight: Font.DemiBold
+                    color: root.sky
                 }
             }
             MaterialSymbol {
@@ -582,6 +613,15 @@ IrisWidgetFace {
                     fill: 1
                     iconSize: root.px(17)
                     color: root.nothing ? root.ink : root.skyOf(text)
+                }
+                FaceText {
+                    face: root
+                    Layout.preferredWidth: root.dp(36)
+                    horizontalAlignment: Text.AlignRight
+                    text: Weather.probability(posterDay.modelData) || "—"
+                    size: 11.5
+                    color: root.inkSecondary
+                    font.family: root.fontNumbers
                 }
                 Rectangle {
                     Layout.fillWidth: true

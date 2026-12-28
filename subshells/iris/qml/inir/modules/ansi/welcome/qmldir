@@ -1,0 +1,5 @@
+module inir.modules.ansi.welcome
+AnsiDesktop 1.0 AnsiDesktop.qml
+AnsiGreeting 1.0 AnsiGreeting.qml
+AnsiWelcomeShell 1.0 AnsiWelcomeShell.qml
+AnsiWizard 1.0 AnsiWizard.qml

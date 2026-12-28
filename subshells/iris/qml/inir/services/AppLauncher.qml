@@ -67,10 +67,10 @@ Singleton {
             label: Translation.tr("Network manager (TUI)"),
             description: Translation.tr("Used by Wi-Fi details shortcuts when a text-mode network tool is preferred."),
             defaultCommand: "nm-connection-editor",
-            placeholder: "kitty -1 nmtui",
+            placeholder: "kitty -1 fish -c nmtui",
             presets: [
                 { id: "nm-editor", label: "NetworkManager GUI", command: "nm-connection-editor" },
-                { id: "nmtui-kitty", label: "nmtui in Kitty", command: "kitty -1 nmtui" },
+                { id: "nmtui-kitty", label: "nmtui in Kitty", command: "kitty -1 fish -c nmtui" },
                 { id: "nmtui-foot", label: "nmtui in Foot", command: "foot -e nmtui" },
                 { id: "kcm-network", label: "KDE Network", command: "kcmshell6 kcm_networkmanagement" }
             ]
@@ -235,11 +235,11 @@ Singleton {
             "nm-connection-editor",
             "kcmshell6 kcm_networkmanagement",
             "gnome-control-center network",
-            "kitty -1 nmtui",
+            "kitty -1 fish -c nmtui",
             "foot -e nmtui"
         ]
         const chain = [command].concat(fallbacks.filter(c => c.split(" ")[0] !== command.split(" ")[0]))
-        // Keep each fallback a plain command so the command shell can short-circuit it.
+        // No brace grouping: the string runs under fish when available.
         const sh = chain
             .filter(c => c.length > 0)
             .map(c => `command -v ${c.split(" ")[0]} >/dev/null 2>&1 && exec ${c}`)

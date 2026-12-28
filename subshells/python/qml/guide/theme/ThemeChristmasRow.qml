@@ -13,11 +13,9 @@ Item {
     implicitHeight: row.implicitHeight
 
     function s(v) { return row.s(v); }
-    property Flickable scrollView: null
-    readonly property bool onScreen: !scrollView || (y + height >= scrollView.contentY && y <= scrollView.contentY + scrollView.height)
     readonly property real radius: ThemeBackend.borderRadius
     readonly property bool lit: tab.currentChristmasDecorations
-    readonly property bool running: lit && visible && tab.visible && onScreen
+    readonly property bool running: lit && visible && tab.visible
 
     property bool armed: false
     Timer {

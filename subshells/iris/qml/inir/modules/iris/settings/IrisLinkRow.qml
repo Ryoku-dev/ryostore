@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
+import inir.services
 import inir.modules.common.widgets
 import inir.modules.iris.components
 import inir.modules.iris.style
@@ -12,6 +12,8 @@ MouseArea {
     property var entry: ({})
     property bool tinted: true
     property bool last: true
+    // Straight on a page: the mark and the arrow stand on its edges, and the hover runs past them.
+    property bool flush: false
 
     width: parent ? parent.width : 0
     height: Math.round(46 * IrisStyle.settingsDensity)
@@ -22,14 +24,16 @@ MouseArea {
     onClicked: root.entry.action()
 
     // Concentric with the card it lies in; cut like it under a chamfer.
-    PlatformShape.StyleRect {
+    Rectangle {
         id: plate
         anchors.fill: parent
         anchors.margins: 3 * IrisStyle.settingsDensity
-        radius: IrisStyle.concentric(IrisStyle.radiusTile, plate.anchors.margins, IrisStyle.radiusRow)
-        color: root.containsMouse ? IrisStyle.fillQuiet : "transparent"
+        anchors.leftMargin: (root.flush ? -10 : 3) * IrisStyle.settingsDensity
+        anchors.rightMargin: anchors.leftMargin
+        radius: root.flush ? IrisStyle.radiusRow : IrisStyle.concentric(IrisStyle.radiusTile, plate.anchors.margins, IrisStyle.radiusRow)
+        color: root.containsMouse ? IrisStyle.quietHover : "transparent"
         Behavior on color {
-            enabled: IrisStyle.motionEnabled
+            enabled: !Recolour.moving && (IrisStyle.motionEnabled)
             ColorAnimation { duration: IrisStyle.duration(110) }
         }
     }
@@ -39,7 +43,7 @@ MouseArea {
         id: mark
         visible: !plateMark.visible
         anchors.left: parent.left
-        anchors.leftMargin: 14 * IrisStyle.settingsDensity
+        anchors.leftMargin: (root.flush ? -3 : 14) * IrisStyle.settingsDensity
         anchors.verticalCenter: parent.verticalCenter
         width: Math.round(26 * IrisStyle.settingsDensity)
         horizontalAlignment: Text.AlignHCenter
@@ -84,18 +88,16 @@ MouseArea {
     MaterialSymbol {
         id: chevron
         anchors.right: parent.right
-        anchors.rightMargin: 12 * IrisStyle.settingsDensity
+        anchors.rightMargin: (root.flush ? -5 : 12) * IrisStyle.settingsDensity
         anchors.verticalCenter: parent.verticalCenter
         text: "chevron_right"
         iconSize: Math.round(18 * IrisStyle.settingsDensity)
         color: IrisStyle.textTertiary
     }
-    Rectangle {
+    IrisHairline {
         anchors.left: label.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        height: 1
         visible: !root.last
-        color: IrisStyle.hairline
     }
 }

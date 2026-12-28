@@ -117,6 +117,7 @@ Item {
         if (!card) return
         root.selectedWsId = card.ws.id
         root.cursorId = cursor !== undefined && cursor >= 0 ? cursor : root.defaultCursor(card)
+        previewTimer.restart()
     }
 
     // ---- Finding ------------------------------------------------------------------------------------------------------
@@ -264,6 +265,21 @@ Item {
         event.accepted = true
     }
 
+    // ---- Pictures -----------------------------------------------------------------------------------------------------
+    // Niri's own screenshot of a window is all a shell can get of one (its overview draws the live windows itself), so
+    // Orbit asks for the ones it is about to show, the strip in the middle first, and shows the picture it has meanwhile.
+    function syncPreviews(): void {
+        if (!root.wanted || !root.previewsOn) return
+        const core = root.selectedCard ? root.selectedCard.ids.slice() : []
+        const near = []
+        for (const offset of [-1, 1]) for (const id of root.cards[root.selectedIndex + offset]?.ids ?? []) near.push(id)
+        for (const id of root.recentIds.concat(root.stashedIds)) if (!core.includes(id)) near.push(id)
+        const age = Math.max(1, Number(root.options?.previewAge ?? 10)) * 1000
+        if (core.length > 0) WindowPreviewService.captureForTaskView(core, age)
+        if (near.length > 0) WindowPreviewService.captureForTaskView(near, age * 4)
+    }
+    Timer { id: previewTimer; interval: 60; onTriggered: root.syncPreviews() }
+    onCardsChanged: if (root.wanted) previewTimer.restart()
 
     function opened(): void {
         root.query = IrisState.orbitQuery
@@ -272,6 +288,7 @@ Item {
         root.select(active >= 0 ? active : 0, -1)
         if (root.searching) root.focusMatch(root.bestMatch())
         root.focusInput()
+        previewTimer.restart()
     }
     function focusInput(): void { Qt.callLater(() => content.item?.focusInput()) }
 
@@ -282,13 +299,12 @@ Item {
     onVisibleChanged: if (!visible) root.query = ""
     Component.onCompleted: if (root.wanted) root.opened()
 
-    Shortcut {
-        sequence: "Escape"
-        enabled: root.wanted
-        onActivated: {
-            if (root.query.length > 0) root.query = ""
-            else root.close()
-        }
+    // Escape, from the chassis's one Shortcut: the words first, then Orbit.
+    function escapeKey(): bool {
+        if (!root.wanted) return false
+        if (root.query.length > 0) root.query = ""
+        else root.close()
+        return true
     }
     MouseArea {
         anchors.fill: parent
@@ -297,10 +313,18 @@ Item {
         onClicked: root.close()
     }
 
+    // The stage is built on open and kept two minutes after the close, then let go; the model above stays built.
+    KeepWarm {
+        id: keep
+        wanted: root.wanted
+        busy: (content.item?.progress ?? 0) > 0
+    }
     Loader {
         id: content
         anchors.fill: parent
         focus: true
+        active: keep.warm
+        onLoaded: if (root.wanted) root.focusInput()
         sourceComponent: stageComponent
     }
 
@@ -326,18 +350,6 @@ Item {
             readonly property alias settled: surface.settled
             function focusInput(): void { input.forceActiveFocus() }
 
-            IrisBodyShadow {
-                x: surface.x + surface.lerp(surface.from.x, 0)
-                y: surface.y + surface.lerp(surface.from.y, 0) + 8 * root.d * surface.progress
-                width: surface.lerp(surface.from.width, surface.width)
-                height: surface.lerp(surface.from.height, surface.height)
-                radius: Math.min(width / 2, height / 2, surface.lerp(surface.fromRadius, surface.radius))
-                blur: 32 * root.d
-                spread: -6 * root.d
-                color: IrisStyle.shadow
-                visible: !root.fromIsland
-                opacity: IrisStyle.shadowAt(surface.progress)
-            }
 
             IrisMorphSurface {
                 id: surface
@@ -385,6 +397,22 @@ Item {
                     return root.height - y - bottom
                 }
                 onSettledChanged: if (surface.settled && surface.open) stage.focusInput()
+                // Album: the page opens on the picture, out of focus, and thins into its own body.
+                Loader {
+                    width: parent.width
+                    height: Math.min(parent.height, Math.round(200 * root.d))
+                    active: IrisDesign.album && (root.wanted || surface.progress > 0)
+                    opacity: surface.dissolve
+                    sourceComponent: IrisMelt {
+                        art: IrisTone.wallpaper
+                        open: true
+                        grain: 0.25
+                        from: 0
+                        to: 1
+                        least: Math.round(40 * root.d)
+                        wash: IrisTone.light ? 0.7 : 0.64 // iris-literal: the page over its picture
+                    }
+                }
                 Behavior on height {
                     enabled: surface.settled
                     NumberAnimation { duration: IrisStyle.duration(150); easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve }
@@ -483,7 +511,7 @@ Item {
                             text: "search"
                             iconSize: Math.round(22 * root.d)
                             color: root.searching ? IrisStyle.accent : IrisStyle.subtext
-                            Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                         }
                         TextInput {
                             cursorDelegate: TextCursor { accent: IrisStyle.accent }
@@ -505,7 +533,7 @@ Item {
                             Keys.onPressed: event => root.handleKey(event)
                             IrisText {
                                 anchors.verticalCenter: parent.verticalCenter
-                                visible: input.text.length === 0
+                                visible: input.text.length === 0 && !input.inputMethodComposing
                                 text: Translation.tr("Find a window")
                                 color: IrisStyle.muted
                                 font.pixelSize: input.font.pixelSize
@@ -542,12 +570,10 @@ Item {
                             }
                         }
                     }
-                    Rectangle {
+                    IrisHairline {
                         x: scene.pad
                         y: scene.fieldLast ? scene.headerY - 1 : scene.headerH
                         width: scene.width - scene.pad * 2
-                        height: 1
-                        color: IrisStyle.hairline
                     }
 
                     // ---- The stage: one strip per workspace, stacked the way Niri stacks them, the one you are on in the middle.

@@ -18,7 +18,7 @@ Item {
     property real maxAspect: 2.5
     property bool isRound: false
 
-    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
+    readonly property bool christmasRunning: Festive.decorations && root.visible
 
     readonly property real areaTop: height * 0.03
     readonly property real areaWidth: width * 0.94
@@ -97,20 +97,19 @@ Item {
         spacing: root.gap
 
         Repeater {
-            model: root.chars.length
+            model: root.chars
 
             Item {
                 id: cell
-                required property int index
-                readonly property string ch: index < root.chars.length ? root.chars[index] : ""
-                readonly property bool isColon: ch === ":"
+                required property string modelData
+                readonly property bool isColon: modelData === ":"
                 width: isColon ? root.colonW : root.cw
                 height: root.areaHeight
 
                 Shape {
                     anchors.fill: parent
                     visible: !cell.isColon
-                    rotation: cell.ch === "9" ? 180 : 0
+                    rotation: cell.modelData === "9" ? 180 : 0
                     preferredRendererType: Shape.CurveRenderer
 
                     ShapePath {
@@ -120,7 +119,7 @@ Item {
                         capStyle: ShapePath.FlatCap
                         joinStyle: ShapePath.RoundJoin
                         PathSvg {
-                            path: root.glyphPath(cell.ch, cell.width, cell.height, root.stroke)
+                            path: root.glyphPath(cell.modelData, cell.width, cell.height, root.stroke)
                         }
                     }
                 }
@@ -152,7 +151,7 @@ Item {
         Glyphs {
             col: ThemeBackend.text
             opacity: root.fillOpacity
-            layer.enabled: root.visible && digits.width > 0 && digits.height > 0
+            layer.enabled: true
             layer.smooth: true
         }
     }

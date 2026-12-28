@@ -102,37 +102,48 @@ function pinnedForSleep(existingPinned, connectedNames, alreadyAsleep) {
     return outputsToPinOff(connectedNames)
 }
 
-function sleepCommandQueue(connectedNames) {
+function sleepCommandQueue(connectedNames, umbriel) {
     const pin = outputsToPinOff(connectedNames)
     const cmds = []
     for (let i = 0; i < pin.length; ++i)
-        cmds.push(niriOutputOffArgs(pin[i]))
-    cmds.push(niriPowerOffMonitorsArgs())
+        cmds.push(niriOutputOffArgs(pin[i], umbriel))
+    cmds.push(niriPowerOffMonitorsArgs(umbriel))
     return cmds
 }
 
-function wakeCommandQueue(pinnedNames) {
-    const cmds = [niriPowerOnMonitorsArgs()]
+function wakeCommandQueue(pinnedNames, umbriel) {
+    const cmds = [niriPowerOnMonitorsArgs(umbriel)]
     const pin = pinnedNames || []
     for (let i = 0; i < pin.length; ++i)
-        cmds.push(niriOutputOnArgs(pin[i]))
+        cmds.push(niriOutputOnArgs(pin[i], umbriel))
     return cmds
 }
 
-function niriPowerOffMonitorsArgs() {
-    return ["niri", "msg", "action", "power-off-monitors"]
+// The same four acts on Umbriel (`umbriel msg`) or Niri (`niri msg`).
+// Accepts either a compositor name ("umbriel" | "niri") or legacy boolean `umbriel`.
+function _dpmsBackend(target) {
+    if (target === "umbriel" || target === true) return "umbriel"
+    return "niri"
 }
 
-function niriPowerOnMonitorsArgs() {
-    return ["niri", "msg", "action", "power-on-monitors"]
+function niriPowerOffMonitorsArgs(target) {
+    const b = _dpmsBackend(target)
+    return b === "umbriel" ? ["umbriel", "msg", "dpms-off"] : ["niri", "msg", "action", "power-off-monitors"]
 }
 
-function niriOutputOffArgs(name) {
-    return ["niri", "msg", "output", String(name), "off"]
+function niriPowerOnMonitorsArgs(target) {
+    const b = _dpmsBackend(target)
+    return b === "umbriel" ? ["umbriel", "msg", "dpms-on"] : ["niri", "msg", "action", "power-on-monitors"]
 }
 
-function niriOutputOnArgs(name) {
-    return ["niri", "msg", "output", String(name), "on"]
+function niriOutputOffArgs(name, target) {
+    const b = _dpmsBackend(target)
+    return b === "umbriel" ? ["umbriel", "msg", "output-disable", String(name)] : ["niri", "msg", "output", String(name), "off"]
+}
+
+function niriOutputOnArgs(name, target) {
+    const b = _dpmsBackend(target)
+    return b === "umbriel" ? ["umbriel", "msg", "output-enable", String(name)] : ["niri", "msg", "output", String(name), "on"]
 }
 
 function wakeOutputRetryLimit() {

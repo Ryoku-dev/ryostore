@@ -5,11 +5,11 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Widgets
 import inir.services
-import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.preview.parts
+import inir.host
 
 PreviewScene {
     id: glassRoot
@@ -72,28 +72,36 @@ PreviewScene {
             x: -pane.x; y: -pane.y
             width: glassRoot.width; height: glassRoot.height
             visible: false
+            mipmap: IrisStyle.liquidGlass
             sourceItem: !IrisStyle.glassy ? null : glassRoot.viaNiri ? behind : glassRoot.wallpaperView.textureItem
             live: true
         }
         MultiEffect {
             anchors.fill: paneSource
-            visible: IrisStyle.glassy
+            visible: IrisStyle.glassy && !IrisStyle.liquidGlass
             source: paneSource
             blurEnabled: glassRoot.viaNiri ? glassRoot.niriBlur : true
             blur: glassRoot.viaNiri ? glassRoot.niriAmount : IrisStyle.glassBlurAmount
             blurMax: IrisStyle.glassBlurMax
             saturation: glassRoot.viaNiri ? (glassRoot.niriBlur ? glassRoot.niriSaturation : 0) : IrisStyle.glassSaturation
         }
+        PreviewLens {
+            anchors.fill: parent
+            backdrop: IrisStyle.liquidGlass ? paneSource : null
+            radius: pane.radius
+            screenX: pane.x
+            screenY: pane.y
+        }
         // Niri's grain: one noise cell, tiled.
         Image {
             anchors.fill: parent
             visible: glassRoot.niriBlur && IrisCompositorBlur.noise > 0
             opacity: Math.min(1, IrisCompositorBlur.noise * 5)
-            source: visible ? "file://" + Directories.payloadPath("assets/textures/grain.png") : ""
+            source: visible ? Host.shellPath("assets/textures/grain.png") : ""
             fillMode: Image.Tile
             smooth: false
         }
-        Rectangle { anchors.fill: parent; visible: IrisStyle.glassy; color: IrisStyle.bodyTint }
+        Rectangle { anchors.fill: parent; visible: IrisStyle.glassy && !IrisStyle.liquidGlass; color: IrisStyle.bodyTint }
         Column {
             x: IrisStyle.concentricPad(pane.radius, 14 * glassRoot.d)
             y: x
@@ -132,6 +140,7 @@ PreviewScene {
                 : IrisStyle.edgeStyle === "line" ? Translation.tr("No line: Lines is at 0 %")
                 : Translation.tr("No edge line"))
             : glassRoot.viaNiri ? Translation.tr("Blur over your windows")
+            : IrisStyle.liquidGlass ? Translation.tr("A lens over the wallpaper")
             : IrisStyle.glassy ? Translation.tr("Glass over your wallpaper") : Translation.tr("Solid")
     }
 }

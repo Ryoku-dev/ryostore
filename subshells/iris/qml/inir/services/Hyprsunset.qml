@@ -28,6 +28,9 @@ Singleton {
         }
         Ryoku.Nightlight.setEnabled(next, root.colorTemperature)
     }
+    // Upstream's callers ask for a read; the daemon streams the state already.
+    function load(): void {}
+    function fetchState(): void {}
     function enable(): void { root.toggle(true) }
     function disable(): void { root.toggle(false) }
     function setColorTemperature(kelvin: int): void { Ryoku.Nightlight.setTemperature(kelvin) }

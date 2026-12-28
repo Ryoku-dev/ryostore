@@ -6,13 +6,12 @@ import QtQuick.Shapes
 import inir.services
 import inir.modules.common.functions
 import inir.modules.iris.style
-import Ryoku.Ui.Singletons
 
 IrisWidgetFace {
     id: root
     // A Design may print its own vitals (AIRISU's chart recorder).
     readonly property bool barsStyle: String(root.widget.familyOption("face", "trend")) === "bars"
-    designFace: root.barsStyle ? "" : IrisDesign.skin("widgetVitals")
+    designFace: root.barsStyle ? "" : root.printFor("widgetVitals")
 
     readonly property var resources: Array.from(root.widget._resourceModel ?? [])
     readonly property var loads: root.resources.filter(entry => ["cpu", "mem", "gpu"].includes(entry.key))
@@ -43,7 +42,7 @@ IrisWidgetFace {
             : entry.key === "gpuTemp" ? Translation.tr("GPU heat")
             : entry.key === "mem" ? Translation.tr("Memory")
             : entry.key === "cpu" ? Translation.tr("Processor")
-            : entry.key === "gpu" ? Translation.tr("Graphics") : I18n.tr(entry.label)
+            : entry.key === "gpu" ? Translation.tr("Graphics") : entry.label
     }
     function figure(key: string): string {
         return String(root.widget._getDisplayText(key)).replace(/[%°C]/g, "")
@@ -150,6 +149,8 @@ IrisWidgetFace {
             text: root.figure(reading.key)
             size: reading.figureSize
             tone: root.level(reading.key) >= 0.85 ? root.danger : root.ink
+            // Like the lead: a reading sampled every few seconds would roll the whole desktop at rest.
+            rolls: false
         }
         FaceText {
             face: root
@@ -193,9 +194,15 @@ IrisWidgetFace {
                 Layout.preferredHeight: root.dp(22)
                 stroke: root.dp(1.5)
             }
-            Reading {
-                key: line.entry.key
-                figureSize: root.large ? 17 : 15
+            Item {
+                Layout.preferredWidth: line.traced ? Math.max(reading.implicitWidth, root.px(46)) : reading.implicitWidth
+                Layout.preferredHeight: reading.implicitHeight
+                Reading {
+                    id: reading
+                    x: parent.width - width
+                    key: line.entry.key
+                    figureSize: root.large ? 17 : 15
+                }
             }
         }
     }
@@ -226,34 +233,36 @@ IrisWidgetFace {
     }
 
     // Small: the lead reading over its trend, the next one beside its name at the foot.
-    ColumnLayout {
-        visible: root.small && root.leadEntry !== null && !root.barsStyle
+    Loader {
         anchors.fill: parent
-        spacing: root.dp(2)
-        FaceHeader {
-            face: root
-            Layout.fillWidth: true
-            glyph: "monitor_heart"
-            text: root.leadEntry ? root.name(root.leadEntry) : ""
-        }
-        Reading { key: root.leadEntry?.key ?? "cpu"; figureSize: 34 }
-        Trace {
-            visible: root.leadTrends
-            key: root.leadEntry?.key ?? "cpu"
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.topMargin: root.dp(6)
-        }
-        Capacity { visible: !root.leadTrends; Layout.fillWidth: true; Layout.topMargin: root.dp(8) }
-        Item { visible: !root.leadTrends; Layout.fillHeight: true }
-        FaceAside {
-            face: root
-            visible: root.rest.length > 0
-            Layout.topMargin: root.dp(6)
-            label: root.rest.length > 0 ? root.short(root.rest[0]) : ""
-            value: root.rest.length > 0 ? root.figure(root.rest[0].key) : ""
-            unit: root.rest.length > 0 ? root.unit(root.rest[0].key) : ""
-            tone: root.rest.length > 0 && root.level(root.rest[0].key) >= 0.85 ? root.danger : root.ink
+        active: root.small && root.leadEntry !== null && !root.barsStyle
+        sourceComponent: ColumnLayout {
+            spacing: root.dp(2)
+            FaceHeader {
+                face: root
+                Layout.fillWidth: true
+                glyph: "monitor_heart"
+                text: root.leadEntry ? root.name(root.leadEntry) : ""
+            }
+            Reading { key: root.leadEntry?.key ?? "cpu"; figureSize: 34 }
+            Trace {
+                visible: root.leadTrends
+                key: root.leadEntry?.key ?? "cpu"
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.topMargin: root.dp(6)
+            }
+            Capacity { visible: !root.leadTrends; Layout.fillWidth: true; Layout.topMargin: root.dp(8) }
+            Item { visible: !root.leadTrends; Layout.fillHeight: true }
+            FaceAside {
+                face: root
+                visible: root.rest.length > 0
+                Layout.topMargin: root.dp(6)
+                label: root.rest.length > 0 ? root.short(root.rest[0]) : ""
+                value: root.rest.length > 0 ? root.figure(root.rest[0].key) : ""
+                unit: root.rest.length > 0 ? root.unit(root.rest[0].key) : ""
+                tone: root.rest.length > 0 && root.level(root.rest[0].key) >= 0.85 ? root.danger : root.ink
+            }
         }
     }
 
@@ -347,7 +356,7 @@ IrisWidgetFace {
                         width: parent.width
                         horizontalAlignment: Text.AlignHCenter
                         // The engine calls the heats CPU and GPU too: the degree tells them from the loads.
-                        text: meter.key === "temp" || meter.key === "gpuTemp" ? I18n.tr(meter.modelData.label) + "°" : I18n.tr(meter.modelData.label)
+                        text: meter.key === "temp" || meter.key === "gpuTemp" ? meter.modelData.label + "°" : meter.modelData.label
                         color: root.inkTertiary
                         size: 10.5
                         weight: Font.Medium
@@ -373,49 +382,51 @@ IrisWidgetFace {
         }
     }
 
-    GridLayout {
-        visible: !root.small && root.leadEntry !== null && !root.barsStyle
+    Loader {
         anchors.fill: parent
-        columns: root.medium ? 2 : 1
-        columnSpacing: root.dp(18)
-        rowSpacing: root.dp(10)
-        ColumnLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.preferredWidth: 1
-            spacing: root.dp(2)
-            FaceHeader {
-                face: root
-                Layout.fillWidth: true
-                glyph: "monitor_heart"
-                text: root.leadEntry ? root.name(root.leadEntry) : ""
-            }
-            Reading { key: root.leadEntry?.key ?? "cpu"; figureSize: root.large ? 44 : 36 }
-            Trace {
-                visible: root.leadTrends
-                key: root.leadEntry?.key ?? "cpu"
+        active: !root.small && root.leadEntry !== null && !root.barsStyle
+        sourceComponent: GridLayout {
+            columns: root.medium ? 2 : 1
+            columnSpacing: root.dp(18)
+            rowSpacing: root.dp(10)
+            ColumnLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                Layout.topMargin: root.dp(6)
-            }
-            Capacity { visible: !root.leadTrends; Layout.fillWidth: true; Layout.topMargin: root.dp(8) }
-            Item { visible: !root.leadTrends; Layout.fillHeight: true }
-        }
-        ColumnLayout {
-            Layout.fillWidth: true
-            Layout.preferredWidth: 1
-            Layout.alignment: root.medium ? Qt.AlignVCenter : Qt.AlignBottom
-            spacing: root.dp(root.large ? 8 : 4)
-            Repeater {
-                model: root.small ? [] : root.rest.slice(0, root.medium ? 5 : 6)
-                Line {
-                    required property var modelData
-                    required property int index
+                Layout.preferredWidth: 1
+                spacing: root.dp(2)
+                FaceHeader {
+                    face: root
                     Layout.fillWidth: true
-                    Layout.fillHeight: false
-                    entry: modelData
-                    rule: root.large || index > 0
-                    traced: root.large && ["cpu", "mem", "gpu", "temp", "gpuTemp"].includes(modelData.key)
+                    glyph: "monitor_heart"
+                    text: root.leadEntry ? root.name(root.leadEntry) : ""
+                }
+                Reading { key: root.leadEntry?.key ?? "cpu"; figureSize: root.large ? 44 : 36 }
+                Trace {
+                    visible: root.leadTrends
+                    key: root.leadEntry?.key ?? "cpu"
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    Layout.topMargin: root.dp(6)
+                }
+                Capacity { visible: !root.leadTrends; Layout.fillWidth: true; Layout.topMargin: root.dp(8) }
+                Item { visible: !root.leadTrends; Layout.fillHeight: true }
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.alignment: root.medium ? Qt.AlignVCenter : Qt.AlignBottom
+                spacing: root.dp(root.large ? 8 : 4)
+                Repeater {
+                    model: root.small ? [] : root.rest.slice(0, root.medium ? 5 : 6)
+                    Line {
+                        required property var modelData
+                        required property int index
+                        Layout.fillWidth: true
+                        Layout.fillHeight: false
+                        entry: modelData
+                        rule: root.large || index > 0
+                        traced: root.large && ["cpu", "mem", "gpu", "temp", "gpuTemp"].includes(modelData.key)
+                    }
                 }
             }
         }

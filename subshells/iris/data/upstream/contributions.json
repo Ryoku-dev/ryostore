@@ -28,7 +28,11 @@
       "controls",
       "screenTime",
       "palette",
-      "lyrics"
+      "lyrics",
+      "nowCards",
+      "recentCards",
+      "wallCards",
+      "typeCards"
     ]
   },
   "colorscheme": [
@@ -64,7 +68,7 @@
     },
     {
       "id": "iris-iris-ink",
-      "name": "iRiS Ink",
+      "name": "Shima Ink",
       "file": "data/colorschemes/iris-iris-ink.json"
     },
     {
@@ -312,9 +316,9 @@
     },
     {
       "id": "iris-ink",
-      "name": "iRiS Ink",
+      "name": "Shima Ink",
       "file": "data/presets/iris-ink.json",
-      "description": "The iRiS Ink theme in light mode: its colours across the desktop."
+      "description": "The Shima Ink theme in light mode: its colours across the desktop."
     },
     {
       "id": "iris-material-black",
@@ -566,163 +570,163 @@
       "id": "iris-shima",
       "name": "Shima",
       "file": "data/presets/iris-shima.json",
-      "description": "The signature: black objects that melt into the frame they grow from, direct motion, lit by what things are. By snowarch."
+      "description": "Wallpaper, direct. By iNiR."
     },
     {
       "id": "iris-liquid-glass",
       "name": "Liquid Glass",
       "file": "data/presets/iris-liquid-glass.json",
-      "description": "Glass, round, springy. By snowarch."
+      "description": "Glass, round, springy. By Shima."
     },
     {
       "id": "iris-frost",
       "name": "Frost",
       "file": "data/presets/iris-frost.json",
-      "description": "Glass, bar, calm. By snowarch."
+      "description": "Glass, bar, calm. By Shima."
     },
     {
       "id": "iris-obsidian",
       "name": "Obsidian",
       "file": "data/presets/iris-obsidian.json",
-      "description": "Sharp, technical. By snowarch."
+      "description": "Sharp, technical. By Shima."
     },
     {
       "id": "iris-aurora",
       "name": "Aurora",
       "file": "data/presets/iris-aurora.json",
-      "description": "Wallpaper, vivid, soft. By snowarch."
+      "description": "Wallpaper, vivid, soft. By Shima."
     },
     {
       "id": "iris-terminal",
       "name": "Terminal",
       "file": "data/presets/iris-terminal.json",
-      "description": "Mono, brutalist, bar. By snowarch."
+      "description": "Mono, brutalist, bar. By Shima."
     },
     {
       "id": "iris-neo-tokyo",
       "name": "Neo Tokyo",
       "file": "data/presets/iris-neo-tokyo.json",
-      "description": "Anime, neon, glass, sci-fi. By snowarch."
+      "description": "Anime, neon, glass, sci-fi. By Shima."
     },
     {
       "id": "iris-afterglow",
       "name": "Afterglow",
       "file": "data/presets/iris-afterglow.json",
-      "description": "Retro, amber, chrome, bloom, crt. By snowarch."
+      "description": "Retro, amber, chrome, bloom, crt. By Shima."
     },
     {
       "id": "iris-y2k",
       "name": "Y2K",
       "file": "data/presets/iris-y2k.json",
-      "description": "Retro, ice, lime, chrome, glass. By snowarch."
+      "description": "Retro, ice, lime, chrome, glass. By Shima."
     },
     {
       "id": "iris-faded-light",
       "name": "Faded Light",
       "file": "data/presets/iris-faded-light.json",
-      "description": "Analog, film, prism, grain, mono. By snowarch."
+      "description": "Analog, film, prism, grain, mono. By Shima."
     },
     {
       "id": "iris-film-burn",
       "name": "Film Burn",
       "file": "data/presets/iris-film-burn.json",
-      "description": "Analog, film, ember, streaks, warm. By snowarch."
+      "description": "Analog, film, ember, streaks, warm. By Shima."
     },
     {
       "id": "iris-grain-orb",
       "name": "Grain Orb",
       "file": "data/presets/iris-grain-orb.json",
-      "description": "Analog, grain, gradient, pink, soft. By snowarch."
+      "description": "Analog, grain, gradient, pink, soft. By Shima."
     },
     {
       "id": "iris-polaroid",
       "name": "Polaroid",
       "file": "data/presets/iris-polaroid.json",
-      "description": "Analog, film, flash, beam, mono. By snowarch."
+      "description": "Analog, film, flash, beam, mono. By Shima."
     },
     {
       "id": "iris-twilight",
       "name": "Twilight",
       "file": "data/presets/iris-twilight.json",
-      "description": "Anime, dusk, glass, menu bar. By snowarch."
+      "description": "Anime, dusk, glass, menu bar. By Shima."
     },
     {
       "id": "iris-daybreak",
       "name": "Daybreak",
       "file": "data/presets/iris-daybreak.json",
-      "description": "Glass, calm, menu bar. By snowarch."
+      "description": "Glass, calm, menu bar. By Shima."
     },
     {
       "id": "iris-horizon",
       "name": "Horizon",
       "file": "data/presets/iris-horizon.json",
-      "description": "Dark, bar, direct. By snowarch."
+      "description": "Dark, bar, direct. By Shima."
     },
     {
       "id": "iris-monolith",
       "name": "Monolith",
       "file": "data/presets/iris-monolith.json",
-      "description": "Minimal, quiet. By snowarch."
+      "description": "Minimal, quiet. By Shima."
     },
     {
       "id": "iris-sakura-look",
       "name": "Sakura",
       "file": "data/presets/iris-sakura-look.json",
-      "description": "Anime, pink, round, playful. By snowarch."
+      "description": "Anime, pink, round, playful. By Shima."
     },
     {
       "id": "iris-meadow",
       "name": "Meadow",
       "file": "data/presets/iris-meadow.json",
-      "description": "Warm, soft, organic. By snowarch."
+      "description": "Warm, soft, organic. By Shima."
     },
     {
       "id": "iris-airisu",
       "name": "AIRISU",
       "file": "data/presets/iris-airisu.json",
-      "description": "Japanese, sticker, sharp, vermilion. By snowarch."
+      "description": "Japanese, sticker, sharp, vermilion. By Shima."
     },
     {
       "id": "iris-unit-01",
       "name": "Unit-01",
       "file": "data/presets/iris-unit-01.json",
-      "description": "Anime, mecha, hard, violet. By snowarch."
+      "description": "Anime, mecha, hard, violet. By Shima."
     },
     {
       "id": "iris-magical-girl",
       "name": "Magical Girl",
       "file": "data/presets/iris-magical-girl.json",
-      "description": "Anime, rose, gold, playful. By snowarch."
+      "description": "Anime, rose, gold, playful. By Shima."
     },
     {
       "id": "iris-spirit-forest",
       "name": "Spirit Forest",
       "file": "data/presets/iris-spirit-forest.json",
-      "description": "Anime, green, amber, organic. By snowarch."
+      "description": "Anime, green, amber, organic. By Shima."
     },
     {
       "id": "iris-signal",
       "name": "Signal",
       "file": "data/presets/iris-signal.json",
-      "description": "Contrast, legible. By snowarch."
+      "description": "Contrast, legible. By Shima."
     },
     {
       "id": "iris-inir",
-      "name": "Material Theme",
+      "name": "Shima Theme",
       "file": "data/presets/iris-inir.json",
-      "description": "System. By snowarch."
+      "description": "System. By iNiR."
     },
     {
       "id": "iris-lume",
       "name": "Lume",
       "file": "data/presets/iris-lume.json",
-      "description": "Wallpaper, clear, instrument, menu bar. By snowarch."
+      "description": "Wallpaper, clear, instrument, menu bar. By Shima."
     },
     {
       "id": "iris-adaptive",
       "name": "Adaptive",
       "file": "data/presets/iris-adaptive.json",
-      "description": "Wallpaper, automatic. By snowarch."
+      "description": "Wallpaper, automatic. By Shima."
     }
   ],
   "settings": [],

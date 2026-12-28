@@ -42,7 +42,6 @@ FocusPanel {
     Connections {
         target: FocusTimer
         function onStateLoadedChanged() { root.syncFromBackend(); }
-        function onTimerPresetMsChanged() { root.presetMs = FocusTimer.timerPresetMs; }
     }
 
     Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: "Return"; onActivated: root.toggle() }

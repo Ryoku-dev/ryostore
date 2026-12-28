@@ -22,15 +22,12 @@ Item {
     readonly property string screenName: root.screenData?.name ?? ""
     readonly property var options: Config.options?.iris?.controlCenter ?? ({})
     readonly property var barOptions: Config.options?.iris?.bar ?? ({})
-    // Ryoku hosts the Control Center on its own as the `sidebar` part (components/sidebar/iris-control-center) when
-    // Shima's bar and Island aren't running: it opens as a panel and hangs from the top edge, with no Island to weld to.
-    property bool standalone: false
     readonly property string islandEdge: IrisFrame.islandEdge
-    readonly property bool barBottom: !root.standalone && root.islandEdge === "bottom"
-    readonly property bool islandSide: !root.standalone && (root.islandEdge === "left" || root.islandEdge === "right")
+    readonly property bool barBottom: root.islandEdge === "bottom"
+    readonly property bool islandSide: root.islandEdge === "left" || root.islandEdge === "right"
     readonly property bool morphOpen: GlobalStates.controlPanelOpen
         && root.screenName === (GlobalStates.focusedScreen?.name ?? "")
-        && (root.standalone || IrisDesign.has("controlCenter") || String(Config.options?.iris?.controlCenter?.opens ?? "island") !== "island" || IrisState.morphOwner === "stage")
+        && (IrisDesign.has("controlCenter") || String(Config.options?.iris?.controlCenter?.opens ?? "island") !== "island" || IrisState.morphOwner === "stage")
     readonly property bool armed: root.morphOpen && panel.armed
     readonly property bool present: root.morphOpen || panel.progress > 0
     readonly property alias body: panel
@@ -50,7 +47,7 @@ Item {
                 : root.islandBody && root.scene.length === 0 ? "island" : "" }]
         return shapes
     }
-    readonly property var islandBody: root.standalone ? null : (IrisState.islandGeometry?.[root.screenName] ?? null)
+    readonly property var islandBody: IrisState.islandGeometry?.[root.screenName] ?? null
 
     visible: root.present
     readonly property real edgeGap: IrisFrame.islandVisualDepth + 8 * IrisStyle.density
@@ -78,7 +75,12 @@ Item {
     readonly property real edgeRight: Math.round(8 * IrisStyle.density) + IrisFrame.safeInset("right", root.screenName)
 
     MouseArea { anchors.fill: parent; onClicked: GlobalStates.controlPanelOpen = false }
-    Shortcut { sequence: "Escape"; onActivated: GlobalStates.controlPanelOpen = false }
+    // Escape, from the chassis's one Shortcut (it lives on built: a Shortcut of its own silenced every other one there).
+    function escapeKey(): bool {
+        if (!root.morphOpen) return false
+        GlobalStates.controlPanelOpen = false
+        return true
+    }
 
     property bool engaged: false
     property real heldTop: 0

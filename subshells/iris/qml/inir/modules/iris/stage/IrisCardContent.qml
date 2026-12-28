@@ -1,10 +1,10 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Layouts
 import QtQuick.Shapes
 import Quickshell
+import Quickshell.Services.SystemTray
 import Quickshell.Bluetooth
 import Quickshell.Widgets
 import inir
@@ -19,8 +19,6 @@ import inir.modules.iris.pieces
 import inir.modules.iris.bar
 import inir.modules.iris.bar.island
 import inir.modules.iris.sidebar
-import shell.services as Ryoku
-import Ryoku.Ui.Singletons
 import inir.modules.iris.state
 
 Item {
@@ -29,17 +27,24 @@ Item {
     property string kind: ""
     property string screenName: ""
     property bool contentActive: true
+    property date initialCalendarDate: DateTime.clock.date
+    signal calendarDateSelected(date value)
     readonly property real d: IrisStyle.density
     // The card's body (IrisStage sets both): every plate on its edge rounds by what the inset leaves of the body's corner,
     // so the band between them is as wide round the curve as along the sides (DI29).
     property real bodyRadius: IrisStyle.radiusSheet
     property real bodyInset: IrisStyle.cardPad
-    readonly property real edgeInset: root.bleeds ? 0 : root.bodyInset
+    // The holder already keeps bodyInset round what would otherwise reach the body's edge (an Island page).
+    property bool inset: false
+    readonly property real edgeInset: root.bleeds && !root.inset ? 0 : root.bodyInset
     readonly property real plateRadius: IrisStyle.concentric(root.bodyRadius, root.edgeInset, IrisStyle.radiusRow)
     // The pickers' rows reach 6 px past the content's edge.
     readonly property real listRadius: IrisStyle.concentric(root.bodyRadius, root.edgeInset - 6 * root.d, IrisStyle.radiusRow)
-    readonly property bool bleeds: ["weather", "notifications", "media", "visualizer"].includes(root.kind)
-        || root.kind === "media" || root.kind === "calendar"
+    // Album sets a card on the page: no plate in it, lines between its parts.
+    readonly property bool flat: IrisDesign.wears("cards")
+    // A card drawn by the Design keeps no room of its own, so the body keeps it.
+    readonly property bool bleeds: body.designUrl.length === 0 && (["weather", "notifications", "media", "visualizer"].includes(root.kind)
+        || root.kind === "media" || root.kind === "calendar")
     readonly property real contentHeight: body.item?.implicitHeight ?? 0
     readonly property color light: {
         switch (root.kind) {
@@ -72,7 +77,10 @@ Item {
         id: body
         width: root.width
         active: root.kind.length > 0
+        // A Design may draw a whole card its own way (its part `cardWeather`, `cardVitals`…); it reads `card`.
+        readonly property string designUrl: root.kind.length > 0 ? IrisDesign.skin("card" + root.kind.charAt(0).toUpperCase() + root.kind.slice(1)) : ""
         sourceComponent: {
+            if (body.designUrl.length > 0) return designCard
             switch (root.kind) {
             case "weather": return weatherCard
             case "notifications": return notificationsCard
@@ -97,6 +105,15 @@ Item {
         }
     }
 
+    // In a Loader of its own: one that has both a `source` and a `sourceComponent` empties itself when both turn at once.
+    Component {
+        id: designCard
+        Loader {
+            source: body.designUrl
+            onLoaded: item.card = root
+        }
+    }
+
     component VpnRow: MouseArea {
         id: vpnRow
         property string label: ""
@@ -111,11 +128,11 @@ Item {
         Accessible.name: vpnRow.label
         Accessible.checked: vpnRow.on
         onClicked: vpnRow.toggled()
-        PlatformShape.StyleRect {
+        Rectangle {
             anchors.fill: parent
             radius: root.plateRadius
             color: vpnRow.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
         }
         RowLayout {
             anchors.fill: parent
@@ -127,7 +144,7 @@ Item {
                 spacing: 0
                 IrisText {
                     Layout.fillWidth: true
-                    text: I18n.tr(vpnRow.label)
+                    text: vpnRow.label
                     elide: Text.ElideRight
                     // On, the connection's name reads first; off, it steps back (SYSTEM.md §4). Green stays on the switch.
                     color: vpnRow.on ? IrisStyle.text : IrisStyle.textSecondary
@@ -137,87 +154,17 @@ Item {
                 IrisText {
                     Layout.fillWidth: true
                     visible: vpnRow.detail.length > 0
-                    text: I18n.tr(vpnRow.detail)
+                    text: vpnRow.detail
                     color: IrisStyle.textSecondary
                     elide: Text.ElideRight
                     font.pixelSize: IrisStyle.typeFootnote
                 }
             }
-            Rectangle {
-                implicitWidth: Math.round(38 * root.d)
-                implicitHeight: Math.round(22 * root.d)
-                radius: IrisStyle.capsule(height)
-                color: vpnRow.on ? IrisStyle.identity.green : IrisStyle.fillHover
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
-                Rectangle {
-                    y: Math.round(3 * root.d)
-                    x: vpnRow.on ? parent.width - width - Math.round(3 * root.d) : Math.round(3 * root.d)
-                    width: parent.height - Math.round(6 * root.d)
-                    height: width
-                    radius: IrisStyle.capsule(width)
-                    color: IrisStyle.onTint
-                    Behavior on x { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
-                }
-            }
-        }
-    }
-
-    component EqDoor: MouseArea {
-        id: door
-        property string detail: ""
-        property string outputName: ""
-        implicitHeight: Math.round(44 * root.d)
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        Accessible.role: Accessible.Button
-        Accessible.name: Translation.tr("Open equalizer")
-        onClicked: GlobalStates.openIrisEqualizer(door.outputName)
-
-        PlatformShape.StyleRect {
-            anchors.fill: parent
-            radius: IrisStyle.radiusTile
-            color: door.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet
-            Behavior on color {
-                ColorAnimation {
-                    duration: IrisStyle.duration(120)
-                    easing.type: IrisStyle.feedbackEasing
-                }
-            }
-        }
-        RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: Math.round(12 * root.d)
-            anchors.rightMargin: Math.round(10 * root.d)
-            spacing: Math.round(10 * root.d)
-            MaterialSymbol {
-                Layout.alignment: Qt.AlignVCenter
-                text: "equalizer"
-                iconSize: Math.round(20 * root.d)
-                color: Ryoku.Equalizer.on ? IrisStyle.accent : IrisStyle.text
-            }
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 0
-                IrisText {
-                    Layout.fillWidth: true
-                    text: Translation.tr("Equalizer")
-                    elide: Text.ElideRight
-                    font.pixelSize: IrisStyle.typeLabel
-                    font.weight: IrisStyle.weight(Font.DemiBold)
-                }
-                IrisText {
-                    Layout.fillWidth: true
-                    text: I18n.tr(door.detail)
-                    color: IrisStyle.muted
-                    elide: Text.ElideRight
-                    font.pixelSize: IrisStyle.typeFootnote
-                }
-            }
-            MaterialSymbol {
-                Layout.alignment: Qt.AlignVCenter
-                text: "chevron_right"
-                iconSize: Math.round(18 * root.d)
-                color: IrisStyle.textSecondary
+            IrisSwitch {
+                on: vpnRow.on
+                name: vpnRow.label
+                enabled: vpnRow.enabled
+                onToggled: vpnRow.toggled()
             }
         }
     }
@@ -237,11 +184,11 @@ Item {
         onClicked: fact.copy(fact.value)
         Accessible.role: Accessible.Button
         Accessible.name: fact.label + " " + fact.shown
-        PlatformShape.StyleRect {
+        Rectangle {
             anchors.fill: parent
             radius: IrisStyle.concentric(root.plateRadius, 4 * root.d, IrisStyle.radiusChip)
             color: fact.containsMouse ? IrisStyle.fillHover : ColorUtils.applyAlpha(IrisStyle.fillHover, 0)
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
         }
         RowLayout {
             anchors.fill: parent
@@ -249,7 +196,7 @@ Item {
             anchors.rightMargin: Math.round(8 * root.d)
             spacing: Math.round(8 * root.d)
             IrisText {
-                text: I18n.tr(fact.label)
+                text: fact.label
                 color: IrisStyle.muted
                 font.pixelSize: IrisStyle.typeMeta
             }
@@ -272,7 +219,7 @@ Item {
         }
     }
     // A connection's facts rest on one quiet fill under its row.
-    component VpnFacts: PlatformShape.StyleRect {
+    component VpnFacts: Rectangle {
         default property alias facts: factColumn.data
         implicitHeight: factColumn.implicitHeight + Math.round(8 * root.d)
         radius: root.plateRadius
@@ -288,6 +235,7 @@ Item {
     component SectionCard: IrisSidebarSection {
         bare: true
         plateRadius: root.plateRadius
+        pad: root.inset && root.bleeds ? 0 : Math.round(14 * root.d)
         expanded: true
         contentActive: root.contentActive
         onNavigate: root.close()
@@ -299,39 +247,74 @@ Item {
         id: level
         property bool input: false
         readonly property bool muted: level.input ? Audio.micMuted : (Audio.sink?.audio?.muted ?? false)
-        readonly property real value: Math.min(1, (level.input ? Audio.micVolume : Audio.value) ?? 0)
-        spacing: 12 * root.d
+        readonly property real value: Math.max(0, Math.min(1, (level.input ? Audio.micVolume : Audio.value) ?? 0))
+        readonly property string device: Audio.friendlyDeviceName(level.input ? Audio.source : Audio.defaultSink)
+        readonly property string name: level.input ? Translation.tr("Microphone") : Translation.tr("Sound")
+        readonly property string glyph: level.input ? (level.muted ? "mic_off" : "mic")
+            : level.muted ? "volume_off" : level.value < 0.34 ? "volume_mute" : level.value < 0.67 ? "volume_down" : "volume_up"
+        spacing: Math.round(12 * root.d)
         CardHeader {
             visible: root.cardOptions?.header ?? true
             glyph: level.input ? "mic" : "volume_up"
-            tint: level.input ? IrisStyle.identity.orange : IrisStyle.identity.indigo
-            title: level.input ? Translation.tr("Microphone") : Translation.tr("Sound")
-            detail: Audio.friendlyDeviceName(level.input ? Audio.source : Audio.defaultSink)
-            IrisNumber {
-                text: Math.round(level.value * 100) + "%"
-                // The level is the head's figure: it reads before the device under the title.
-                color: level.muted ? IrisStyle.textTertiary : IrisStyle.text
-                pixelSize: IrisStyle.typeHeadline
-                weight: IrisStyle.figureWeight
-            }
+            tint: IrisStyle.accent
+            title: level.name
+            detail: level.device
         }
-        IrisCapsuleSlider {
+        IrisPlate {
             Layout.fillWidth: true
-            implicitHeight: Math.round(48 * root.d)
-            muted: level.muted
-            icon: level.input ? (level.muted ? "mic_off" : "mic")
-                : level.muted ? "volume_off" : level.value < 0.34 ? "volume_mute" : level.value < 0.67 ? "volume_down" : "volume_up"
-            value: level.value
-            Accessible.name: level.input ? Translation.tr("Microphone") : Translation.tr("Volume")
-            onMoved: next => level.input ? Audio.setSourceVolume(next) : Audio.setSinkVolume(next)
-            onIconClicked: level.input ? Audio.toggleMicMute() : Audio.toggleMute()
+            implicitHeight: levelContent.implicitHeight + (root.flat ? 0 : Math.round(24 * root.d))
+            radius: root.plateRadius
+            color: root.flat ? "transparent" : IrisStyle.fillQuiet
+            ColumnLayout {
+                id: levelContent
+                anchors.fill: parent
+                anchors.margins: root.flat ? 0 : Math.round(12 * root.d)
+                spacing: Math.round(10 * root.d)
+                RowLayout {
+                    Layout.fillWidth: true
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: Math.round(2 * root.d)
+                        IrisText {
+                            text: level.input ? Translation.tr("Microphone") : Translation.tr("Volume")
+                            role: IrisText.Meta
+                        }
+                        IrisNumber {
+                            text: Math.round(level.value * 100) + "%"
+                            pixelSize: Math.round(IrisStyle.typeTitleLarge * 1.5)
+                            weight: IrisStyle.figureWeight
+                            color: level.muted ? IrisStyle.textTertiary : IrisStyle.text
+                        }
+                    }
+                    IrisIconButton {
+                        // On the page the line under it carries the same key.
+                        visible: !root.flat
+                        materialIcon: level.glyph
+                        selected: !level.muted
+                        implicitWidth: Math.round(44 * root.d)
+                        implicitHeight: implicitWidth
+                        Accessible.name: level.input ? Translation.tr("Microphone") : Translation.tr("Volume")
+                        tooltip: Accessible.name
+                        onClicked: level.input ? Audio.toggleMicMute() : Audio.toggleMute()
+                    }
+                }
+                IrisCapsuleSlider {
+                    Layout.fillWidth: true
+                    implicitHeight: Math.round(38 * root.d)
+                    muted: level.muted
+                    icon: level.glyph
+                    value: level.value
+                    Accessible.name: level.input ? Translation.tr("Microphone") : Translation.tr("Volume")
+                    onMoved: next => level.input ? Audio.setSourceVolume(next) : Audio.setSinkVolume(next)
+                    onIconClicked: level.input ? Audio.toggleMicMute() : Audio.toggleMute()
+                }
+            }
         }
         IrisDeviceList {
             rowRadius: root.listRadius
             visible: root.cardOptions?.devices ?? true
             Layout.fillWidth: true
-            Layout.leftMargin: -6 * root.d
-            Layout.rightMargin: -6 * root.d
+            headings: true
             outputs: !level.input
             inputs: level.input
         }
@@ -347,7 +330,11 @@ Item {
     }
     Component {
         id: calendarCard
-        SectionCard { kind: "calendar" }
+        SectionCard {
+            kind: "calendar"
+            initialCalendarDate: root.initialCalendarDate
+            onCalendarDateSelected: value => root.calendarDateSelected(value)
+        }
     }
     Component {
         id: soundCard
@@ -390,7 +377,7 @@ Item {
         ColumnLayout {
             id: tray
             readonly property var items: SystemTray.items.values.filter(item => item && item.id
-                && (!(Config.options?.iris?.tray?.hidePassive ?? false) || item.status !== Status.passive))
+                && (!(Config.options?.iris?.tray?.hidePassive ?? false) || item.status !== Status.Passive))
             spacing: 12 * root.d
             CardHeader {
                 glyph: "apps"
@@ -449,7 +436,7 @@ Item {
                     selected: BluetoothStatus.enabled
                     enabled: BluetoothStatus.available
                     Accessible.name: Translation.tr("Bluetooth")
-                    onClicked: BluetoothStatus.toggle()
+                    onClicked: if (Bluetooth.defaultAdapter) Bluetooth.defaultAdapter.enabled = !Bluetooth.defaultAdapter.enabled
                 }
             }
             // What is connected and has a battery, as a headset's controllers show theirs: an open gauge each, the
@@ -529,33 +516,32 @@ Item {
             spacing: 12 * root.d
             ResourceUsageMonitor { target: vitalsBody; active: root.contentActive }
             CardHeader {
-                glyph: "monitoring"
-                tint: IrisStyle.identity.teal
+                glyph: "monitor_heart"
+                tint: IrisStyle.accent
                 title: Translation.tr("Vitals")
-                detail: ResourceUsage.cpuFrequencyGhz > 0 && ResourceUsage.cpuCoreCount > 0
-                    ? Translation.tr("%1 cores · %2 GHz").arg(ResourceUsage.cpuCoreCount).arg(ResourceUsage.cpuFrequencyGhz.toFixed(1))
+                detail: ResourceUsage.cpuFrequencyMhz > 0
+                    ? Translation.tr("%1 cores · %2 GHz").arg(ResourceUsage.cpuCoreUsage.length).arg((ResourceUsage.cpuFrequencyMhz / 1000).toFixed(1))
                     : Translation.tr("What this machine is doing")
             }
             // The processor over the last minute (Stats' and iStat's way): the figure large, its average beside it in
-            // grey, one line in one colour over its own glow, the average dashed. Red only past its warning.
+            // grey, one line in the accent over its own glow, the average dashed. Red only past its warning.
             Item {
                 id: chart
                 readonly property var history: Array.from(ResourceUsage.cpuUsageHistory ?? [])
                 readonly property real now: Math.round(ResourceUsage.cpuUsage * 100)
                 readonly property real average: chart.history.length > 0 ? chart.history.reduce((a, b) => a + b, 0) / chart.history.length : 0
-                readonly property color ink: ResourceUsage.cpuUsage >= 0.85 ? IrisStyle.danger : IrisStyle.identity.teal
+                readonly property color ink: ResourceUsage.cpuUsage >= 0.85 ? IrisStyle.danger : IrisStyle.accent
                 Layout.fillWidth: true
-                implicitHeight: Math.round(104 * root.d)
+                implicitHeight: chartHead.implicitHeight + (chart.history.length > 2 ? Math.round(68 * root.d) : 0)
                 RowLayout {
                     id: chartHead
                     width: parent.width
                     spacing: 10 * root.d
-                    Tabular {
+                    IrisNumber {
                         Layout.alignment: Qt.AlignBaseline
                         text: chart.now + "%"
-                        color: IrisStyle.text
-                        font.pixelSize: IrisStyle.typeTitleLarge
-                        font.weight: IrisStyle.weight(Font.DemiBold)
+                        pixelSize: IrisStyle.typeTitleLarge * 1.35
+                        weight: IrisStyle.figureWeight
                     }
                     IrisText {
                         Layout.alignment: Qt.AlignBaseline
@@ -580,7 +566,7 @@ Item {
                     anchors.top: chartHead.bottom
                     anchors.topMargin: 6 * root.d
                     width: parent.width
-                    height: parent.height - chartHead.height - 6 * root.d
+                    height: Math.max(0, parent.height - chartHead.height - 6 * root.d)
                     preferredRendererType: Shape.CurveRenderer
                     function px(i: int): real { return i / Math.max(1, chart.history.length - 1) * line.width }
                     // Scaled to the minute's own peak (never under a quarter), so a quiet machine still draws its shape.
@@ -620,107 +606,70 @@ Item {
                     }
                 }
             }
-            // The rest as four quiet tiles (Apple's Control Center grammar): the name small, the reading large, what it
-            // is out of under it, one thin bar in the vital's colour; past its warning the tile turns red.
-            GridLayout {
+            ColumnLayout {
                 id: meters
+                readonly property bool gpu: ResourceUsage.gpuPollingAllowed && ResourceUsage.gpuDevicePath.length > 0
+                readonly property var vitals: [
+                    { label: Translation.tr("Memory"), glyph: "memory_alt", level: ResourceUsage.memoryUsedPercentage, value: Math.round(ResourceUsage.memoryUsedPercentage * 100), unit: "%",
+                        detail: ResourceUsage.kbToGbString(ResourceUsage.memoryUsed) + " / " + ResourceUsage.maxAvailableMemoryString, warn: 0.85 },
+                    { label: Translation.tr("Heat"), glyph: "device_thermostat", level: ResourceUsage.tempPercentage, value: ResourceUsage.maxTemp, unit: "°C",
+                        detail: Translation.tr("Warns at %1°").arg(ResourceUsage.tempWarningThreshold), warn: ResourceUsage.tempWarningThreshold / 100 },
+                    { label: Translation.tr("Disk"), glyph: "hard_drive", level: ResourceUsage.diskUsedPercentage, value: Math.round(ResourceUsage.diskUsedPercentage * 100), unit: "%",
+                        detail: Translation.tr("%1 GB free").arg(Math.round((ResourceUsage.diskTotal - ResourceUsage.diskUsed) / 1e9)), warn: 0.9 },
+                    meters.gpu
+                        ? { label: Translation.tr("Graphics"), glyph: "developer_board", level: ResourceUsage.gpuUsage, value: Math.round(ResourceUsage.gpuUsage * 100), unit: "%",
+                            detail: ResourceUsage.gpuTemp > 0 ? ResourceUsage.gpuTemp + "°C" : "", warn: 0.9 }
+                        : { label: Translation.tr("Swap"), glyph: "swap_horiz", level: ResourceUsage.swapUsedPercentage, value: Math.round(ResourceUsage.swapUsedPercentage * 100), unit: "%",
+                            detail: ResourceUsage.kbToGbString(ResourceUsage.swapUsed) + " / " + ResourceUsage.maxAvailableSwapString, warn: 0.85 }
+                ]
                 Layout.fillWidth: true
-                columns: 2
-                rowSpacing: 8 * root.d
-                columnSpacing: 8 * root.d
+                spacing: 0
                 Repeater {
-                    // Keep delegates alive as readings change, so each bar retains its current fill.
-                    model: ["memory", "heat", "disk", "secondary"]
-                    Rectangle {
+                    model: meters.vitals
+                    ColumnLayout {
                         id: meter
-                        required property string modelData
-                        readonly property var reading: {
-                            switch (meter.modelData) {
-                            case "memory":
-                                return { label: Translation.tr("Memory"), glyph: "memory_alt", level: ResourceUsage.memoryUsedPercentage, value: Math.round(ResourceUsage.memoryUsedPercentage * 100), unit: "%",
-                                    detail: ResourceUsage.kbToGbString(ResourceUsage.memoryUsed) + " / " + ResourceUsage.maxAvailableMemoryString, warn: 0.85, tint: IrisStyle.identity.yellow }
-                            case "heat":
-                                return { label: Translation.tr("Heat"), glyph: "device_thermostat", level: ResourceUsage.tempPercentage, value: ResourceUsage.maxTemp, unit: "°C",
-                                    detail: Translation.tr("Warns at %1°").arg(ResourceUsage.tempWarningThreshold), warn: ResourceUsage.tempWarningThreshold / 100, tint: IrisStyle.identity.orange }
-                            case "disk":
-                                return { label: Translation.tr("Disk"), glyph: "hard_drive", level: ResourceUsage.diskUsedPercentage, value: ResourceUsage.diskAvailable ? Math.round(ResourceUsage.diskUsedPercentage * 100) : "--", unit: "%",
-                                    detail: ResourceUsage.diskAvailable ? Translation.tr("%1 GB free").arg(Math.round(ResourceUsage.diskFreeGiB * 1024 ** 3 / 1e9)) : "--", warn: 0.9, tint: IrisStyle.identity.blue }
-                            default:
-                                return ResourceUsage.gpuAvailable
-                                    ? { label: Translation.tr("Graphics"), glyph: "developer_board", level: ResourceUsage.gpuUsage, value: Math.round(ResourceUsage.gpuUsage * 100), unit: "%",
-                                        detail: ResourceUsage.gpuTemp > 0 ? ResourceUsage.gpuTemp + "°C" : "", warn: 0.9, tint: IrisStyle.identity.purple }
-                                    : { label: Translation.tr("Swap"), glyph: "swap_horiz", level: ResourceUsage.swapUsedPercentage, value: Math.round(ResourceUsage.swapUsedPercentage * 100), unit: "%",
-                                        detail: ResourceUsage.kbToGbString(ResourceUsage.swapUsed) + " / " + ResourceUsage.maxAvailableSwapString, warn: 0.85, tint: IrisStyle.identity.purple }
-                            }
-                        }
-                        readonly property real level: Math.max(0, Math.min(1, Number(meter.reading.level) || 0))
-                        property real displayedLevel: meter.level
-                        Behavior on displayedLevel {
-                            enabled: root.contentActive && meter.visible && IrisStyle.motionEnabled
-                            NumberAnimation { duration: IrisStyle.duration(360); easing.type: Easing.OutCubic }
-                        }
-                        readonly property bool warned: meter.level >= meter.reading.warn
-                        readonly property color tint: meter.warned ? IrisStyle.danger : meter.reading.tint
+                        required property var modelData
+                        required property int index
+                        readonly property color ink: meter.modelData.level >= meter.modelData.warn ? IrisStyle.danger : IrisStyle.accent
                         Layout.fillWidth: true
-                        Layout.preferredWidth: 1
-                        implicitHeight: meterBody.implicitHeight + Math.round(24 * root.d)
-                        radius: root.plateRadius
-                        color: meter.warned ? IrisStyle.tintFill(IrisStyle.danger) : IrisStyle.fillQuiet
-                        Accessible.name: meter.reading.label + ", " + meter.reading.value + meter.reading.unit
-                        ColumnLayout {
-                            id: meterBody
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            anchors.margins: Math.round(12 * root.d)
-                            spacing: Math.round(4 * root.d)
-                            RowLayout {
-                                spacing: Math.round(6 * root.d)
-                                MaterialSymbol {
-                                    text: meter.reading.glyph
-                                    fill: 1
-                                    iconSize: Math.round(15 * root.d)
-                                    color: meter.tint
+                        spacing: 0
+                        IrisHairline {
+                            visible: meter.index > 0
+                            Layout.fillWidth: true
+                        }
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Layout.topMargin: IrisStyle.spaceSmall
+                            Layout.bottomMargin: IrisStyle.spaceSmall
+                            spacing: IrisStyle.spaceSmall
+                            MaterialSymbol {
+                                text: meter.modelData.glyph
+                                color: meter.ink
+                                iconSize: IrisStyle.typeTitle
+                            }
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 0
+                                IrisText {
+                                    Layout.fillWidth: true
+                                    text: meter.modelData.label
+                                    font.pixelSize: IrisStyle.typeLabel
+                                    elide: Text.ElideRight
                                 }
                                 IrisText {
                                     Layout.fillWidth: true
-                                    text: meter.reading.label
+                                    visible: text.length > 0
+                                    text: meter.modelData.detail
                                     color: IrisStyle.textSecondary
                                     font.pixelSize: IrisStyle.typeFootnote
-                                    font.weight: IrisStyle.weight(Font.Medium)
                                     elide: Text.ElideRight
                                 }
                             }
-                            RowLayout {
-                                spacing: Math.round(6 * root.d)
-                                Tabular {
-                                    Layout.alignment: Qt.AlignBaseline
-                                    text: meter.reading.value + meter.reading.unit
-                                    color: IrisStyle.text
-                                    font.pixelSize: IrisStyle.typeHeadline
-                                    font.weight: IrisStyle.weight(Font.DemiBold)
-                                }
-                                IrisText {
-                                    Layout.alignment: Qt.AlignBaseline
-                                    Layout.fillWidth: true
-                                    text: meter.reading.detail
-                                    color: IrisStyle.textTertiary
-                                    font.pixelSize: IrisStyle.typeCaption
-                                    elide: Text.ElideRight
-                                }
-                            }
-                            Rectangle {
-                                Layout.fillWidth: true
-                                Layout.topMargin: Math.round(2 * root.d)
-                                implicitHeight: Math.max(3, Math.round(4 * root.d))
-                                radius: height / 2
-                                color: IrisStyle.fill
-                                Rectangle {
-                                    height: parent.height
-                                    radius: parent.radius
-                                    width: Math.max(parent.height, parent.width * meter.displayedLevel)
-                                    color: meter.tint
-                                }
+                            IrisNumber {
+                                text: meter.modelData.value + meter.modelData.unit
+                                pixelSize: IrisStyle.typeTitle
+                                weight: IrisStyle.figureWeight
+                                color: meter.modelData.level >= meter.modelData.warn ? IrisStyle.danger : IrisStyle.text
                             }
                         }
                     }
@@ -732,10 +681,10 @@ Item {
         id: workspacesCard
         ColumnLayout {
             id: workspaceBody
-            readonly property var workspaces: (WorkspaceService.allWorkspaces ?? [])
+            readonly property var workspaces: (NiriService.allWorkspaces ?? [])
                 .filter(ws => ws.output === root.screenName && !MinimizedWindows.isStashWorkspace(ws.id))
                 .slice().sort((a, b) => Number(a.idx ?? 0) - Number(b.idx ?? 0))
-            readonly property var windows: (WorkspaceService.windows ?? [])
+            readonly property var windows: (NiriService.windows ?? [])
                 .filter(window => workspaceBody.workspaces.some(ws => ws.id === window.workspace_id))
             spacing: 10 * root.d
             CardHeader {
@@ -746,7 +695,7 @@ Item {
                 IrisIconButton {
                     materialIcon: "space_dashboard"
                     Accessible.name: Translation.tr("Open overview")
-                    onClicked: { root.close(); WorkspaceService.toggleOverview() }
+                    onClicked: { root.close(); NiriService.toggleOverview() }
                 }
             }
             Repeater {
@@ -761,8 +710,6 @@ Item {
                         Layout.preferredHeight: Layout.preferredWidth
                         radius: IrisStyle.tileRadius(width)
                         color: workspaceRow.modelData.is_active ? IrisStyle.tintFill(IrisStyle.accent) : IrisStyle.fillQuiet
-                        border.width: workspaceRow.modelData.is_active ? 0 : 1
-                        border.color: IrisStyle.border
                         IrisText {
                             anchors.centerIn: parent
                             text: workspaceRow.modelData.idx ?? "–"
@@ -777,7 +724,7 @@ Item {
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
                                 root.close()
-                                WorkspaceService.switchToWorkspaceById(workspaceRow.modelData.id)
+                                NiriService.switchToWorkspaceById(workspaceRow.modelData.id)
                             }
                         }
                     }
@@ -788,7 +735,7 @@ Item {
                         windows: workspaceBody.windows
                         outputName: root.screenName
                         active: workspaceRow.modelData.is_active ?? false
-                        onWindowActivated: windowId => { root.close(); WorkspaceService.focusWindow(windowId) }
+                        onWindowActivated: windowId => { root.close(); NiriService.focusWindow(windowId) }
                     }
                 }
             }
@@ -958,11 +905,11 @@ Item {
                         onClicked: vpn.copy(device.modelData.address)
                         Accessible.role: Accessible.Button
                         Accessible.name: device.modelData.name
-                        PlatformShape.StyleRect {
+                        Rectangle {
                             anchors.fill: parent
                             radius: root.plateRadius
                             color: device.containsMouse ? IrisStyle.fillHover : ColorUtils.applyAlpha(IrisStyle.fillHover, 0)
-                            Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                         }
                         RowLayout {
                             anchors.fill: parent
@@ -1127,7 +1074,7 @@ Item {
                 glyph: "rocket_launch"
                 tint: IrisStyle.secondaryAccent
                 title: ShellUpdates.remoteVersion.length > 0
-                    ? Translation.tr("Ryoku %1").arg(ShellUpdates.remoteVersion) : Translation.tr("Ryoku update")
+                    ? "Ryoku " + ShellUpdates.remoteVersion : Translation.tr("New Ryoku version")
                 detail: ShellUpdates.repoDiverged
                     ? Translation.tr("Upstream history changed; your local work is kept")
                     : ShellUpdates.commitsBehind > 0
@@ -1206,11 +1153,11 @@ Item {
                     Accessible.checked: showRow.followed
                     Accessible.name: Translation.tr("Follow %1").arg(showRow.modelData.title)
                     onClicked: IrisPieces.animeToggleFollow(showRow.modelData.id)
-                    PlatformShape.StyleRect {
+                    Rectangle {
                         anchors.fill: parent
                         radius: root.plateRadius
                         color: showRow.containsMouse ? IrisStyle.fillHover : "transparent"
-                        Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     }
                     RowLayout {
                         anchors.fill: parent
@@ -1224,7 +1171,7 @@ Item {
                             color: IrisStyle.fillQuiet
                             IrisImage {
                                 anchors.fill: parent
-                                source: String(showRow.modelData.imageSmall ?? showRow.modelData.image ?? "")
+                                source: typeof AnimeService.coverSource === "function" ? AnimeService.coverSource(String(showRow.modelData.imageSmall || showRow.modelData.image || "")) : ""
                             }
                         }
                         ColumnLayout {
@@ -1296,13 +1243,9 @@ Item {
             readonly property color tint: IrisStyle.artTintOf(tintQuantizer.colors)
             // The artwork is the card's material, edge to edge in its own contour; the player sits on it at the card's margin.
             readonly property real inset: Math.max(0, IrisStyle.cardPad - Math.round(14 * root.d))
-            readonly property string eqDetail: !Ryoku.Equalizer.on ? Translation.tr("Off")
-                : Ryoku.Equalizer.running
-                    ? Ryoku.Equalizer.presetLabel(Ryoku.Equalizer.preset)
-                    : Translation.tr("Starting")
             // Without artwork the card's own body is the material (solid, glass or blur, one silhouette when it joins the
             // Island): a lighter plate here was a second material, a seam against the Island and the frame.
-            implicitHeight: mediaColumn.implicitHeight + player.inset * 2
+            implicitHeight: card.implicitHeight + player.inset * 2
             Loader {
                 id: artLoader
                 anchors.fill: parent
@@ -1320,26 +1263,16 @@ Item {
                     }
                 }
             }
-            ColumnLayout {
-                id: mediaColumn
+            IrisMediaCard {
+                id: card
+                bleed: card.contentPadding + player.inset
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.top: parent.top
                 anchors.margins: player.inset
-                spacing: Math.round(10 * root.d)
-                IrisMediaCard {
-                    id: card
-                    Layout.fillWidth: true
-                    showBackground: false
-                    active: root.contentActive
-                    tint: player.tint
-                }
-                EqDoor {
-                    Layout.fillWidth: true
-                    Layout.bottomMargin: Math.round(14 * root.d)
-                    detail: player.eqDetail
-                    outputName: root.screenName
-                }
+                showBackground: false
+                active: root.contentActive
+                tint: player.tint
             }
         }
     }

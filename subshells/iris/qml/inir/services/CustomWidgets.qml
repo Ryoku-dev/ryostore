@@ -4,109 +4,123 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Ryoku.Ui.Singletons
 import inir.modules.common
 import inir.modules.common.functions
+import inir.host
 
 Singleton {
     id: root
 
-    // Discovered custom widgets: [{ id, name, icon, qmlPath, dirPath, ... }]
     property list<var> widgets: []
-    // Bundled manifests used to expose built-in Island modules.
-    property list<var> shippedWidgets: []
-    // User copies take precedence; bundled modules remain available after updates.
-    readonly property var irisModules: {
-        const seen = new Set();
-        return root.widgets.concat(root.shippedWidgets.filter(widget => widget.irisBuiltin))
-            .filter(widget => {
-                if (!String(widget.irisQmlPath || "").length || seen.has(widget.id)) return false;
-                seen.add(widget.id);
-                return true;
-            });
-    }
     readonly property bool ready: _scanDone
     readonly property string widgetsDir: `${Directories.configPath}/inir/widgets`
-    readonly property string shippedWidgetsDir: FileUtils.trimFileProtocol(Directories.payloadPath("defaults/widgets"))
-
+    readonly property bool standalone: Quickshell.env("INIR_STANDALONE_WINDOW") === "1"
+    property string scanError: ""
+    property string operationError: ""
     property bool _scanDone: false
-    // Qt caches a component by URL for the engine lifetime. Reload through a fresh path so an updated widget compiles again.
-    property int _generation: 0
+    property bool _native: false
+    property bool _checked: false
+    property bool _scanBusy: false
+    property bool _queued: true
+    property bool _forceQueued: false
+    readonly property string _session: String(Date.now())
 
-    Component.onCompleted: {
-        _scan();
-        _scanShipped();
+    Component.onCompleted: capability.running = true
+
+    Instantiator {
+        model: ScriptModel {
+            objectProp: "servicePath"
+            values: root.standalone ? [] : root.widgets.filter(w => w.servicePath.length > 0)
+        }
+        delegate: Loader {
+            required property var modelData
+            source: modelData.servicePath
+        }
     }
+
     Connections {
         target: Config
-        function onReadyChanged() {
-            root._seedMissingConfig();
-        }
-        function onCustomWidgetDataSyncedChanged() {
-            root._seedMissingConfig();
-        }
+        function onReadyChanged() { root._seedMissingConfig() }
+        function onCustomWidgetDataSyncedChanged() { root._seedMissingConfig() }
     }
 
     function reload(): void {
-        root._generation += 1;
-        root._scanDone = false;
-        root.widgets = [];
-        _scan();
+        root._requestScan(true)
+        if (root.standalone) ShellExec.ipc("customWidgets", "reload")
     }
 
-    function _scanShipped(): void {
-        _shippedScan.running = false;
-        _shippedScan.running = true;
+    function refresh(): void { root._requestScan(false) }
+
+    function _requestScan(force: bool): void {
+        root._queued = true
+        root._forceQueued = root._forceQueued || force
+        root._nextScan()
     }
 
-    function _parseShipped(output: string): void {
-        try {
-            const entries = JSON.parse(output || "[]");
-            const list = [];
-            for (const entry of entries) {
-                const manifest = entry.manifest || {};
-                if (!manifest.name)
-                    continue;
-                const iris = manifest.iris && typeof manifest.iris === "object" ? manifest.iris : {};
-                const irisFile = typeof iris.main === "string" ? iris.main.trim() : "";
-                list.push({
-                    id: entry.id,
-                    name: manifest.name,
-                    icon: manifest.icon || "widgets",
-                    description: manifest.description || "",
-                    irisBuiltin: iris.builtin === true,
-                    irisQmlPath: irisFile.length > 0 ? `file://${entry.dir}/${irisFile}` : ""
-                });
-            }
-            root.shippedWidgets = list;
-        } catch (e) {
-            console.warn("[CustomWidgets] Failed to parse shipped manifests:", e);
+    function _nextScan(): void {
+        if (!root._checked || root._scanBusy || !root._queued) return
+        root._queued = false
+        const force = root._forceQueued
+        root._forceQueued = false
+        root._scanBusy = true
+        _scanProcess.command = [Directories.inir, "cli", "widgets", "scan", String(Quickshell.processId), root._session, force ? "reload" : "refresh"]
+        _scanProcess.running = true
+    }
+
+    function _scanFinished(): void {
+        root._scanBusy = false
+        Qt.callLater(root._nextScan)
+    }
+
+    Process {
+        id: capability
+        command: [Directories.inir, "cli", "widgets", "--probe"]
+        stdout: StdioCollector { id: capabilityOut }
+        onExited: code => {
+            root._native = code === 0 && capabilityOut.text.trim() === "widgets-v1"
+            root._checked = true
+            root._nextScan()
+            root._nextMutation()
         }
     }
 
-    function _scan(): void {
-        _scanProcess.running = true;
-    }
-
-    // Single process that finds and reads all manifests, outputs JSON array
     Process {
         id: _scanProcess
-        command: [Directories.scriptsPath + "/scan-widgets.sh", root.widgetsDir, String(root._generation)]
-        running: false
-
-        stdout: StdioCollector {
-            id: _scanCollector
-            onStreamFinished: {
-                const output = (_scanCollector.text ?? "").trim();
-                root._parseResults(output || "[]");
+        stdout: StdioCollector { id: _scanCollector }
+        stderr: StdioCollector { id: _scanStderr }
+        onExited: code => {
+            if (code !== 0) {
+                root.scanError = _scanStderr.text.trim() || "Widget discovery failed"
+                root._scanFinished()
+                return
+            }
+            try {
+                const reply = JSON.parse(_scanCollector.text)
+                const entries = reply.entries
+                if (!Array.isArray(entries)) throw new Error("Invalid widget catalogue")
+                const next = root._parseResults(entries)
+                root.scanError = (reply.issues ?? []).join("\n")
+                root._publish(next)
+            } catch (e) {
+                root.scanError = String(e)
+                root._scanFinished()
             }
         }
+    }
 
-        onExited: (exitCode, exitStatus) => {
-            if (exitCode !== 0 && !root._scanDone) {
-                root._scanDone = true;
-            }
-        }
+    function _publish(next: var): void {
+        const kept = root.widgets.filter(w => next.some(n => n.id === w.id && n.qmlPath === w.qmlPath && n.servicePath === w.servicePath))
+        if (kept.length !== root.widgets.length) {
+            root.widgets = kept
+            Qt.callLater(() => root._completeScan(next))
+        } else root._completeScan(next)
+    }
+
+    function _completeScan(next: var): void {
+        root._scanDone = true
+        root._seedMissingConfig(next)
+        if (JSON.stringify(root.widgets) !== JSON.stringify(next)) root.widgets = next
+        root._scanFinished()
     }
 
     // Validate manifest fields, returns array of warning strings (empty = valid)
@@ -114,59 +128,75 @@ Singleton {
         const warnings = [];
         if (!m.name) warnings.push(`${id}: missing "name" field`);
         if (!m.version) warnings.push(`${id}: missing "version" field`);
+        if (m.keyboardFocus !== undefined && typeof m.keyboardFocus !== "boolean")
+            warnings.push(`${id}: "keyboardFocus" must be true or false`);
         const qmlFile = m.main || (id.charAt(0).toUpperCase() + id.slice(1) + ".qml");
         // configKeys type validation
         if (m.configKeys && typeof m.configKeys === "object") {
             for (const key in m.configKeys) {
                 const spec = m.configKeys[key];
                 const validTypes = ["int", "real", "bool", "string"];
-                if (spec.type && validTypes.indexOf(spec.type) < 0)
+                if (spec?.type && validTypes.indexOf(spec.type) < 0)
                     warnings.push(`${id}: configKey "${key}" has unknown type "${spec.type}"`);
             }
         }
         return warnings;
     }
 
-    function _parseResults(jsonStr: string): void {
-        try {
-            const entries = JSON.parse(jsonStr);
-            const result = [];
-            for (const entry of entries) {
-                const m = entry.manifest;
-                const warnings = root._validateManifest(entry.id, m, entry.dir);
-                if (warnings.length > 0)
-                    console.warn("[CustomWidgets]", warnings.join("; "));
-                const qmlFile = m.main || (entry.id.charAt(0).toUpperCase() + entry.id.slice(1) + ".qml");
-                const iris = m.iris && typeof m.iris === "object" ? m.iris : {};
-                const irisFile = typeof iris.main === "string" ? iris.main.trim() : "";
-                const load = entry.load || entry.dir;
-                result.push({
-                    id: entry.id,
-                    name: m.name || entry.id,
-                    icon: m.icon || "widgets",
-                    version: m.version || "1.0",
-                    author: m.author || "",
-                    description: m.description || "",
-                    category: m.category || "",
-                    qmlPath: `file://${load}/${qmlFile}`,
-                    irisQmlPath: irisFile.length > 0 ? `file://${load}/${irisFile}` : "",
-                    irisSlots: Array.isArray(iris.slots) ? iris.slots : [],
-                    dirPath: entry.dir,
-                    configKeys: m.configKeys || {},
-                    resizableAxes: m.resizableAxes || {},
-                    defaultSize: m.defaultSize || { width: 200, height: 100 },
-                    defaultConfig: m.defaultConfig || {},
-                    valid: warnings.length === 0,
-                    warnings: warnings
-                });
+    function _parseResults(entries: var): var {
+        const result = [];
+        for (const entry of entries) {
+            if (typeof entry.id !== "string" || entry.id.startsWith(".") || !entry.manifest || typeof entry.manifest !== "object" || Array.isArray(entry.manifest)) continue
+            const m = entry.manifest;
+            const warnings = root._validateManifest(entry.id, m, entry.dir);
+            if (warnings.length > 0)
+                console.warn("[CustomWidgets]", warnings.join("; "));
+            const qmlFile = m.main || (entry.id.charAt(0).toUpperCase() + entry.id.slice(1) + ".qml");
+            const load = entry.load || entry.dir;
+            // A face per family, under the family's id: { main, slots, desktop }, `main` or `desktop` at least. `desktop` names the widget's own
+            // drawing for each of that family's widget designs ({ "<design>": "File.qml" }): worn on the desktop
+            // in place of `main`'s card while the person has that design.
+            const faces = {};
+            for (const key of Object.keys(m)) {
+                const face = m[key];
+                const file = face && typeof face === "object" && typeof face.main === "string" ? face.main.trim() : "";
+                const desktop = {};
+                const drawn = face && typeof face === "object" && !Array.isArray(face) && face.desktop && typeof face.desktop === "object" ? face.desktop : {};
+                for (const design of Object.keys(drawn)) {
+                    if (typeof drawn[design] === "string" && drawn[design].trim().length > 0)
+                        desktop[design] = `file://${load}/${drawn[design].trim()}`;
+                }
+                if (file.length > 0 || Object.keys(desktop).length > 0)
+                    faces[key] = { path: file.length > 0 ? `file://${load}/${file}` : "", slots: Array.isArray(face.slots) ? face.slots : [], desktop: desktop };
             }
-            root.widgets = result;
-        } catch (e) {
-            console.warn("[CustomWidgets] Failed to parse manifests:", e);
+            result.push({
+                id: entry.id,
+                managed: entry.managed === true,
+                name: m.name || entry.id,
+                icon: m.icon || "widgets",
+                version: m.version || "1.0",
+                author: m.author || "",
+                description: m.description || "",
+                category: m.category || "",
+                qmlPath: `file://${load}/${qmlFile}`,
+                servicePath: typeof m.service === "string" && m.service.trim().length > 0 ? `file://${load}/${m.service.trim()}` : "",
+                faces: faces,
+                dirPath: entry.dir,
+                configKeys: m.configKeys || {},
+                options: Array.isArray(m.options) ? m.options : [],
+                conditions: m.conditions || {},
+                resizableAxes: m.resizableAxes || {},
+                defaultSize: m.defaultSize || { width: 200, height: 100 },
+                sizes: Array.isArray(m.sizes) ? m.sizes : [],
+                defaultConfig: m.defaultConfig || {},
+                keyboardFocus: m.keyboardFocus === true,
+                valid: warnings.length === 0,
+                warnings: warnings
+            });
         }
-        root._scanDone = true;
-        root._seedMissingConfig();
+        return result;
     }
+
 
     function _readCustomConfig(widgetId: string, key: string): var {
         return Config.getNestedValue("background.widgets.custom." + widgetId + "." + key, undefined);
@@ -214,15 +244,17 @@ Singleton {
         const configKeys = widget.configKeys || {};
         for (const key in configKeys)
             defaults[key] = root._defaultForSpec(configKeys[key]);
+        for (const option of widget.options || [])
+            if (option?.key && option.default !== undefined && !option.shell) defaults[option.key] = option.default;
         return defaults;
     }
 
-    function _seedMissingConfig(): void {
-        if (!Config.ready || !Config.customWidgetDataSynced || !root._scanDone || root.widgets.length === 0)
+    function _seedMissingConfig(entries = root.widgets): void {
+        if (!Config.ready || !Config.customWidgetDataSynced || !root._scanDone || entries.length === 0)
             return;
         let updates = {};
-        for (let i = 0; i < root.widgets.length; i++) {
-            const widget = root.widgets[i];
+        for (let i = 0; i < entries.length; i++) {
+            const widget = entries[i];
             const defaults = root._widgetDefaults(widget, i);
             for (const key in defaults) {
                 if (root._readCustomConfig(widget.id, key) === undefined)
@@ -244,72 +276,41 @@ Singleton {
     }
 
     // Create a new widget from template
-    function create(name: string): void {
-        if (!name || name.length === 0) return;
-        _createProcess.widgetName = name;
-        _createProcess.running = true;
-    }
-
-    // Delete a widget by removing its directory
-    function remove(widgetId: string): void {
-        if (!widgetId || widgetId.length === 0) return;
-        _removeProcess.widgetId = widgetId;
-        _removeProcess.running = true;
-    }
-
-    // Install the built-in example widget
-    function installExample(): void {
-        _installExampleProcess.running = true;
-    }
-
-    // Open widget directory in file manager
-    function openWidgetDir(widgetId: string): void {
-        const dirPath = widgetId ? `${root.widgetsDir}/${widgetId}` : root.widgetsDir;
-        Spawn.runApp(["xdg-open", "file://" + dirPath], { label: "folder" });
-    }
-
-    // Widget template generator — creates scaffold with all imports, services, and patterns
-    Process {
-        id: _createProcess
-        property string widgetName: ""
-        property string _pascalName: widgetName.charAt(0).toUpperCase() + widgetName.slice(1).replace(/-([a-z])/g, (_, c) => c.toUpperCase())
-        running: false
-        command: ["bash", "-c", `
-            dir="${root.widgetsDir}/${_createProcess.widgetName}"
-            mkdir -p "$dir"
-            cat > "$dir/widget.json" << 'MANIFEST'
-{
-    "name": "${_createProcess._pascalName}",
-    "icon": "widgets",
-    "version": "1.0",
-    "author": "",
-    "description": "Custom desktop widget",
-    "category": "custom",
-    "main": "${_createProcess._pascalName}.qml",
-    "iris": {
-        "main": "IrisCompact.qml",
-        "slots": ["island.desktop"]
-    },
-    "defaultConfig": {
-        "placementStrategy": "free",
-        "widgetScale": 100,
-        "widgetOpacity": 100,
-        "colorMode": "auto",
-        "dim": 0,
-        "x": 200,
-        "y": 200
-    },
-    "configKeys": {
-        "label": { "type": "string", "default": "${_createProcess._pascalName}", "label": "Widget label" },
-        "showIcon": { "type": "bool", "default": true, "label": "Show icon" }
-    },
-    "resizableAxes": { "uniform": "widgetScale" },
-    "defaultSize": { "width": 200, "height": 80 }
-}
-MANIFEST
-            cat > "$dir/${_createProcess._pascalName}.qml" << 'QML'
-// ${_createProcess._pascalName} — custom iNiR desktop widget
-// Full SDK reference: defaults/widgets/WIDGET-SDK.md
+    function create(name: string): bool {
+        if (!/^[a-z][a-z0-9-]{0,63}$/.test(name) || name === "constructor" || name === "prototype") {
+            root.operationError = "Widget name must start with a letter and contain lowercase letters, digits and dashes"
+            return false
+        }
+        const pascal = name.charAt(0).toUpperCase() + name.slice(1).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+        // Each installed plugin that offers a face for custom widgets hands its template over (plugin.json `customWidget`).
+        const faces = {};
+        const templates = [];
+        for (const id of Object.keys(Plugins.manifests).sort()) {
+            const offer = Plugins.manifests[id]?.customWidget;
+            const template = Plugins.path(id, String(offer?.face ?? ""));
+            if (template.length === 0) continue;
+            faces[id] = Object.assign({ main: template.split("/").pop() }, Array.isArray(offer.slots) ? { slots: offer.slots } : {});
+            templates.push(template);
+        }
+        const manifest = Object.assign({
+            name: pascal,
+            icon: "widgets",
+            version: "1.0",
+            author: "",
+            description: "Custom desktop widget",
+            category: "custom",
+            main: `${pascal}.qml`
+        }, faces, {
+            defaultConfig: { placementStrategy: "free", widgetScale: 100, widgetOpacity: 100, colorMode: "auto", dim: 0, x: 200, y: 200 },
+            configKeys: {
+                label: { type: "string", default: pascal, label: "Widget label" },
+                showIcon: { type: "bool", default: true, label: "Show icon" }
+            },
+            resizableAxes: { uniform: "widgetScale" },
+            defaultSize: { width: 200, height: 80 }
+        });
+        const source = `// ${pascal} — custom Shima desktop widget
+// Full SDK reference: inir-hub guides/widgets.md
 // Example widget: defaults/widgets/example-widget/
 
 import QtQuick
@@ -317,16 +318,16 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import inir
-import inir.services
+import inir.services              // Audio, Battery, DateTime, Network, Weather, ResourceUsage, MprisController, Notifications
 import inir.modules.common        // Config, Appearance, Directories, GlobalStates
 import inir.modules.common.functions // ColorUtils, StringUtils, DateUtils, FileUtils
 import inir.modules.common.widgets   // 130+ components (StyledText, MaterialSymbol, RippleButton, CircularProgress, Graph, CavaVisualizer...)
-import inir.modules.background.widgets // AbstractBackgroundWidget base class
+import inir.modules.shared.background.widgets // AbstractBackgroundWidget base class
 
 AbstractBackgroundWidget {
     id: root
 
-    configEntryName: "custom.${_createProcess.widgetName}"
+    configEntryName: "custom.${name}"
     defaultConfig: ({
         placementStrategy: "free", widgetScale: 100, widgetOpacity: 100,
         colorMode: "auto", dim: 0, x: 200, y: 200
@@ -341,7 +342,7 @@ AbstractBackgroundWidget {
     // Read your widget's config keys with null-safe access:
     //   _readConfigKey("label") ?? "fallback"
     // Write config:
-    //   Config.setNestedValue("background.widgets.custom.${_createProcess.widgetName}.label", value)
+    //   Config.setNestedValue("background.widgets.custom.${name}.label", value)
 
     // Card background using inherited appearance controls
     Rectangle {
@@ -376,7 +377,7 @@ AbstractBackgroundWidget {
             }
         }
         StyledText {
-            text: root._readConfigKey("label") ?? "${_createProcess._pascalName}"
+            text: root._readConfigKey("label") ?? "${pascal}"
             font.pixelSize: Math.round(Appearance.font.pixelSize.small * root.scaleFactor)
             color: ColorUtils.applyAlpha(root.colText, 0.6)
             anchors.horizontalCenter: parent.horizontalCenter
@@ -393,7 +394,7 @@ AbstractBackgroundWidget {
     //   MprisController.titleOf(MprisController.activePlayer), MprisController.displayPlayers
     //   Notifications.unread, Notifications.list
 
-    // Available components (import inir.modules.common.widgets):
+    // Available components (import qs.modules.common.widgets):
     //   Text:     StyledText, MaterialSymbol (icon font — "wifi", "battery_full", "volume_up", etc)
     //   Buttons:  RippleButton, FloatingActionButton, MenuButton, GroupButton
     //   Progress: CircularProgress, StyledProgressBar, Graph (line chart)
@@ -408,84 +409,82 @@ AbstractBackgroundWidget {
     //   Fonts:    Appearance.font.pixelSize.{small,normal,large,huge}, .family.{main,numbers,monospace}
     //   Rounding: Appearance.rounding.{small,normal,large,full}
     //   root.colText adapts to wallpaper brightness automatically
-}
-QML
-            cat > "$dir/IrisCompact.qml" << 'IRIS_QML'
-import QtQuick
-import QtQuick.Layouts
-import inir.services
-import inir.modules.iris.style
-import inir.modules.iris.components
-
-Item {
-    id: root
-    property string irisSlot: ""
-    property var targetScreen
-    implicitWidth: compactRow.implicitWidth
-    implicitHeight: Math.round(28 * IrisStyle.density)
-
-    RowLayout {
-        id: compactRow
-        anchors.centerIn: parent
-        spacing: IrisStyle.spaceSmall
-
-        IrisMark { implicitSize: Math.round(14 * IrisStyle.density) }
-        IrisText {
-            text: DateTime.timeDisplay
-            role: IrisText.Meta
-            font.family: IrisStyle.fontNumbers
-            color: IrisStyle.text
-        }
-    }
-}
-IRIS_QML
-            echo "done"
-        `]
-        stdout: StdioCollector {
-            onStreamFinished: root.reload()
-        }
+}`;
+        root._enqueue({ verb: "create", id: name, args: [name, JSON.stringify(manifest, null, 4), source, ...templates] })
+        return true
     }
 
-    // Remove a widget directory
+    function remove(widgetId: string): bool {
+        if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(widgetId)) {
+            root.operationError = "Invalid widget id"
+            return false
+        }
+        root._enqueue({ verb: "remove", id: widgetId, args: [widgetId] })
+        return true
+    }
+
+    function installExample(): void {
+        root._enqueue({ verb: "example", id: "example-widget", args: [root._exampleWidgetPath] })
+    }
+
+    function openWidgetDir(widgetId: string): void {
+        const dirPath = widgetId ? `${root.widgetsDir}/${widgetId}` : root.widgetsDir
+        Qt.openUrlExternally("file://" + dirPath)
+    }
+
+    readonly property string _exampleWidgetPath: FileUtils.trimFileProtocol(Host.shellPath("defaults/widgets/example-widget"))
+    property var _mutations: []
+    property var _current: null
+
+    function _enqueue(job: var): void {
+        root._mutations = root._mutations.concat([job])
+        root._nextMutation()
+    }
+
+    function _nextMutation(): void {
+        if (!root._checked || root._current !== null || root._mutations.length === 0) return
+        root._current = root._mutations[0]
+        root._mutations = root._mutations.slice(1)
+        root.operationError = ""
+        const job = root._current
+        mutation.command = [Directories.inir, "cli", "widgets", job.verb, ...job.args]
+        mutation.running = true
+    }
+
+    function _changed(): void {
+        root.refresh()
+        if (root.standalone) ShellExec.ipc("shimaHub", "changed", ["widget"])
+        else Hub.refreshCached()
+    }
+
     Process {
-        id: _removeProcess
-        property string widgetId: ""
-        running: false
-        command: ["bash", "-c", `rm -rf "${root.widgetsDir}/${_removeProcess.widgetId}" && echo "removed"`]
-        stdout: StdioCollector {
-            onStreamFinished: root.reload()
+        id: mutation
+        stdout: StdioCollector { id: mutationOut }
+        stderr: StdioCollector { id: mutationError }
+        onExited: code => {
+            const job = root._current
+            if (code !== 0) {
+                root.operationError = mutationError.text.trim() || ("Widget " + job.verb + " failed")
+                console.warn("[CustomWidgets]", root.operationError)
+            } else {
+                if (job.verb !== "discard") root._changed()
+                if (job.verb === "remove") {
+                    try {
+                        const reply = JSON.parse(mutationOut.text)
+                        if (reply.undo) {
+                            const args = [job.id, String(reply.undo)]
+                            Undo.offer(Translation.tr("Removed %1").arg(job.id),
+                                () => root._enqueue({ verb: "restore", id: job.id, args: args }),
+                                () => root._enqueue({ verb: "discard", id: job.id, args: args }))
+                        }
+                    } catch (e) {
+                        root.operationError = String(e)
+                    }
+                }
+            }
+            root._current = null
+            Qt.callLater(root._nextMutation)
         }
     }
 
-    // Shipped widget manifests, read from the same scanner as the user widget dir
-    Process {
-        id: _shippedScan
-        running: false
-        command: [Directories.scriptsPath + "/scan-widgets.sh", root.shippedWidgetsDir]
-        stdout: StdioCollector {
-            id: _shippedScanCollector
-            onStreamFinished: root._parseShipped(_shippedScanCollector.text ?? "")
-        }
-    }
-
-    // Path to shipped example widget
-    readonly property string _exampleWidgetPath: FileUtils.trimFileProtocol(Directories.payloadPath("defaults/widgets/example-widget"))
-
-    // Copy example widget from defaults
-    Process {
-        id: _installExampleProcess
-        running: false
-        command: ["bash", "-c", `
-            src="${root._exampleWidgetPath}"
-            dest="${root.widgetsDir}/example-widget"
-            [ -d "$src" ] || { echo "fail"; exit 1; }
-            [ -e "$dest" ] && { echo "exists"; exit 0; }
-            mkdir -p "$dest"
-            cp -r "$src"/* "$dest"/
-            echo "done"
-        `]
-        stdout: StdioCollector {
-            onStreamFinished: root.reload()
-        }
-    }
 }

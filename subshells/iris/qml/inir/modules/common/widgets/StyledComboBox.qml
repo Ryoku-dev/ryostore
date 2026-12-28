@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import inir.modules.common
 import inir.modules.common.functions
+import inir.modules.common.widgets
 
 ComboBox {
     id: root
@@ -13,6 +14,13 @@ ComboBox {
     property string settingsSearchLabel: ""
     property string settingsSearchDescription: ""
     property list<string> settingsSearchKeywords: []
+
+    // The option it sets, and the way back to its factory value: marked by the title over it (ContentSubsection).
+    property var setting: ""
+    // Ryoku: gone where its option is Ryoku's or does nothing here.
+    readonly property RyokuGate ryoku: RyokuGate { setting: root.setting; row: root }
+    readonly property SettingDefault factoryState: SettingDefault { setting: root.setting }
+    readonly property bool resetByTitle: true
 
     property real baseHeight: Appearance.regaliaEverywhere ? Appearance.regalia.controlHeight : 38
     property real radius: Appearance.regaliaEverywhere ? Appearance.regalia.roundSmall
@@ -101,7 +109,7 @@ ComboBox {
         }
         Behavior on radius { enabled: Appearance.animationsEnabled; NumberAnimation { duration: Appearance.animation.elementResize.duration; easing.type: Appearance.animation.elementResize.type; easing.bezierCurve: Appearance.animation.elementResize.bezierCurve } }
         Behavior on border.width { enabled: Appearance.animationsEnabled; NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
-        Behavior on border.color { enabled: Appearance.animationsEnabled; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
+        Behavior on border.color { enabled: Appearance.colourFades; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
     }
 
     contentItem: RowLayout {
@@ -199,9 +207,9 @@ ComboBox {
             }
 
             Behavior on radius { enabled: Appearance.animationsEnabled; NumberAnimation { duration: Appearance.animation.elementResize.duration; easing.type: Appearance.animation.elementResize.type; easing.bezierCurve: Appearance.animation.elementResize.bezierCurve } }
-            Behavior on color { enabled: Appearance.animationsEnabled; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
+            Behavior on color { enabled: Appearance.colourFades; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
             Behavior on border.width { enabled: Appearance.animationsEnabled; NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
-            Behavior on border.color { enabled: Appearance.animationsEnabled; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
+            Behavior on border.color { enabled: Appearance.colourFades; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
         }
 
         contentItem: ListView {

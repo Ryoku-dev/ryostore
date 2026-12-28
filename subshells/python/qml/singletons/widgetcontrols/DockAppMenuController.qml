@@ -11,7 +11,6 @@ Item {
     signal requestUnpin(string desktopId)
 
     property bool isVisible: false
-    property string source: "dock"
     property var screen: null
     property var owner: null
     property real targetX: 0
@@ -27,7 +26,9 @@ Item {
     function isSameApp(idA, idB) {
         if (!idA || !idB) return false;
         if (idA === idB) return true;
-        return AppMatcher.canonicalId(idA) === AppMatcher.canonicalId(idB);
+        if (typeof AppMatcher !== "undefined") {
+            return AppMatcher.canonicalId(idA) === AppMatcher.canonicalId(idB);
+        }
         let a = String(idA).toLowerCase().replace(/\.desktop$/, "");
         let b = String(idB).toLowerCase().replace(/\.desktop$/, "");
         return a === b;

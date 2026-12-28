@@ -1,12 +1,12 @@
 pragma Singleton
 
 import inir.modules.common
-import inir.modules.common.functions
 import inir.services
 import inir.services.deferred
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.SystemTray
 import Quickshell.Wayland
 
 Singleton {
@@ -14,16 +14,7 @@ Singleton {
 
     property bool _xembedProxyStartRequested: false
     property bool _xembedProxyCheckedOnce: false
-    readonly property string _xembedStartScript: `
-        xembed_bin="$(command -v xembedsniproxy 2>/dev/null || true)"
-        [ -n "$xembed_bin" ] || exit 0
-        exec ryoku-host transient start inir-xembedsniproxy \
-            --prop Type=exec --prop BindsTo=inir.service \
-            --prop After=inir.service --prop Restart=on-failure \
-            --prop RestartSec=1s --env QT_NO_XDG_DESKTOP_PORTAL=1 \
-            --env QT_QPA_PLATFORM=xcb -- "$xembed_bin"
-    `
-
+    readonly property string _xembedServicePath: `${Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config"}/service/inir-xembedsniproxy`
     property bool smartTray: Config.options?.tray?.filterPassive ?? true
     
     // Apps that don't implement DBus Activate properly (libappindicator issue)
@@ -80,86 +71,35 @@ Singleton {
         return false;
     }
     
-    // Smart activate: tries to focus existing window or launch app
-    // Returns true if handled, false if should fall back to item.activate()
-    function smartActivate(item): bool {
-        if (!item) return false;
-        
-        const appInfo = getProblematicAppInfo(item);
-        if (!appInfo) return false;  // Not a problematic app, use normal activate
-        
-        // Try to find and focus existing window using ToplevelManager
-        let toplevel = null;
-        for (const tl of ToplevelManager.toplevels.values) {
-            const appId = (tl.appId ?? "").toLowerCase();
-            const tlTitle = (tl.title ?? "").toLowerCase();
-            if (matchesApp(appId, appInfo) || matchesApp(tlTitle, appInfo)) {
-                toplevel = tl;
-                break;
-            }
-        }
-        
-        if (toplevel) {
-            toplevel.activate();
-            return true;
-        }
-        
-        // No window found - launch app (use login shell for proper PATH including ~/.local/bin)
-        ShellExec.execCmd(appInfo.launch);
-        return true;
+    // An item's own window, by its app id. A title only speaks for a window without one (any browser tab can name an
+    // app), and the games Steam starts, steam_app_N, are not Steam.
+    function _windowOf(item, app): var {
+        const id = String(item.id ?? "").toLowerCase();
+        return Array.from(ToplevelManager.toplevels.values).find(tl => {
+            const appId = String(tl.appId ?? "").toLowerCase();
+            if (appId.length === 0) return app ? matchesApp(tl.title, app) : String(tl.title ?? "").toLowerCase().includes(id);
+            if (appId.startsWith("steam_app_")) return false;
+            return app ? matchesApp(appId, app) : appId.includes(id) || appId.length > 2 && id.includes(appId);
+        }) ?? null;
     }
-    
-    // Smart toggle: click to focus existing window or launch app
-    // Always focuses/activates, never closes (user expectation for tray click)
+
+    // A click on an item: its window comes up, or an app that answers no Activate is opened again.
+    // False leaves it to item.activate().
     function smartToggle(item): bool {
         if (!item) return false;
-        
-        const id = (item.id ?? "").toLowerCase();
-        root._log(`[TrayService] smartToggle called for: ${id}`);
-        const appInfo = getProblematicAppInfo(item);
-        
-        // Find window using ToplevelManager
-        let toplevel = null;
-        for (const tl of ToplevelManager.toplevels.values) {
-            const appId = (tl.appId ?? "").toLowerCase();
-            const tlTitle = (tl.title ?? "").toLowerCase();
-            
-            let isMatch = false;
-            if (appInfo) {
-                isMatch = matchesApp(appId, appInfo) || matchesApp(tlTitle, appInfo);
-            } else {
-                isMatch = appId.includes(id) || id.includes(appId) || 
-                          tlTitle.includes(id) || appId === id;
-            }
-            
-            if (isMatch) {
-                root._log(`[TrayService] Match found for ${id}: ${appId} / ${tlTitle}`);
-                toplevel = tl;
-                break;
-            }
-        }
-        
+        const app = getProblematicAppInfo(item);
+        const toplevel = root._windowOf(item, app);
         if (toplevel) {
-            toplevel.activate();
+            const window = CompositorService.isNiri ? NiriService.findNiriWindow(toplevel)?.niriWindow : null;
+            if (window) MinimizedWindows.reach(window.id);
+            else toplevel.activate();
             return true;
         }
-        
-        // No window found
-        if (appInfo) {
-            if (appInfo.focusOnly) {
-                root._log(`[TrayService] Window not found for ${id}, but focusOnly is true. Falling back to item.activate().`);
-                return false; // Fallback to item.activate()
-            }
-            
-            // For harmless apps (like Spotify usually), try launching to restore
-            root._log(`[TrayService] Window not found for ${id}, executing launch: ${appInfo.launch}`);
-            ShellExec.execCmd(appInfo.launch);
-            return true;
-        }
-        
-        return false;
+        if (!app || app.focusOnly) return false;
+        const entry = [app.launch].concat(app.matches).map(name => AppSearch.lookupDesktopEntry(name)).find(found => !!found);
+        return entry ? AppSearch.launchEntry(entry) : false;
     }
-    
+
     // Filter out invalid items (null or missing id)
     function isValidItem(item) {
         return item && item.id;
@@ -167,7 +107,7 @@ Singleton {
     
     property var _pinnedItems: Config.options?.tray?.pinnedItems ?? []
     property list<var> itemsInUserList: SystemTray.items.values.filter(i => (isValidItem(i) && _pinnedItems.includes(i.id)))
-    property list<var> itemsNotInUserList: SystemTray.items.values.filter(i => (isValidItem(i) && !_pinnedItems.includes(i.id) && (!smartTray || i.status !== Status.passive)))
+    property list<var> itemsNotInUserList: SystemTray.items.values.filter(i => (isValidItem(i) && !_pinnedItems.includes(i.id) && (!smartTray || i.status !== Status.Passive)))
 
     property bool invertPins: Config.options?.tray?.invertPinnedItems ?? false
     property list<var> pinnedItems: invertPins ? itemsNotInUserList : itemsInUserList
@@ -175,14 +115,9 @@ Singleton {
 
     function getSafeIcon(item): string {
         if (!item) return "";
-        const icon = String(item.icon ?? "");
         // An XEmbed client without an icon of its own reaches us as the proxy's name, which no theme has.
-        if (icon.length > 0 && !/(^|[\/])xembedsniproxy(\?|$)/.test(icon)) {
-            if (icon.startsWith("/")) return "file://" + icon;
-            if (/^[a-z][a-z0-9+.-]*:/i.test(icon)) return icon;
-            return Quickshell.iconPath(icon, true);
-        }
-        if (icon.length > 0) return Quickshell.iconPath("application-x-executable", true);
+        if (item.icon && !/(^|[\/])xembedsniproxy(\?|$)/.test(String(item.icon))) return item.icon;
+        if (item.icon) return Quickshell.iconPath("application-x-executable", true);
         const app = getProblematicAppInfo(item);
         return app?.fixedIcon ? Quickshell.iconPath(app.fixedIcon, true) : "";
     }
@@ -226,13 +161,13 @@ Singleton {
     }
 
     function requestXembedProxyIfNeeded(): void {
-        if (!CompositorService.nativeOverview)
+        if (!CompositorService.isNiri)
             return;
         root.ensureXembedSniProxy();
     }
 
     function ensureXembedSniProxy(): void {
-        if (!CompositorService.nativeOverview)
+        if (!CompositorService.isNiri)
             return;
         if (root._xembedProxyStartRequested)
             return;
@@ -274,7 +209,7 @@ Singleton {
         stderr: SplitParser {
             onRead: (line) => root._log("[xembedsniproxy]", line)
         }
-        command: ["bash", "-lc", root._xembedStartScript]
+        command: [Directories.inir, "__xembed-proxy", root._xembedServicePath]
         onExited: (exitCode, exitStatus) => {
             root._log("[xembedsniproxy] exited", exitCode, exitStatus)
         }
@@ -284,7 +219,7 @@ Singleton {
         target: Config
         function onReadyChanged() {
             if (Config.ready) {
-                // Defer proxy startup through the timer to keep shell startup smooth.
+                // Core behavior: start on Niri, but defer via timer to keep startup smooth.
                 root.requestXembedProxyIfNeeded();
             }
         }
@@ -292,9 +227,8 @@ Singleton {
 
     Connections {
         target: CompositorService
-        function onActionReadyChanged() {
-            if (CompositorService.actionReady)
-                root.requestXembedProxyIfNeeded();
+        function onIsNiriChanged() {
+            root.requestXembedProxyIfNeeded();
         }
     }
 

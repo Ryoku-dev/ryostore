@@ -1,166 +1,90 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Shapes
-import Quickshell
-import Quickshell.Io
-import Quickshell.Widgets
 import inir.services
 import inir.modules.common
-import inir.modules.common.widgets
-import inir.modules.common.functions
 import inir.modules.common.welcome
 import inir.modules.iris.style
-import inir.modules.iris.settings
-import inir.modules.iris.preview
 import inir.modules.iris.components as Iris
 
 Flickable {
+    id: page
     Iris.IrisScrollFeel {}
     readonly property var root: WelcomeHost.wizard
-    id: irisStartFlickable
+    readonly property bool narrow: width < 760
+    readonly property int gap: root.compact ? 12 : 14
     width: root.stepWidth
-    contentHeight: irisStartGrid.implicitHeight
+    contentHeight: column.implicitHeight
     clip: true
     interactive: contentHeight > height
-    bottomMargin: 24
-    topMargin: Math.max(root.compact ? 8 : 12,
-        Math.min(root.compact ? 20 : 28,
-            Math.round((height - irisStartGrid.implicitHeight - bottomMargin) / 2)))
+    topMargin: root.compact ? 8 : 12
+    bottomMargin: 8
 
-    GridLayout {
-        id: irisStartGrid
+    ColumnLayout {
+        id: column
         width: parent.width
-        columns: irisStartFlickable.width < 760 ? 1 : 2
-        columnSpacing: root.compact ? 22 : 30
-        rowSpacing: 16
+        spacing: root.compact ? 12 : 16
 
-        ColumnLayout {
+        GridLayout {
             Layout.fillWidth: true
-            Layout.preferredWidth: irisStartFlickable.width < 760
-                ? irisStartFlickable.width : (irisStartFlickable.width - (root.compact ? 22 : 30)) * 0.42
-            Layout.alignment: Qt.AlignTop
-            spacing: 7
-
-            RowLayout {
-                spacing: 8
-                MaterialSymbol { text: "view_compact"; iconSize: 18; color: root.welcomeAccent }
-                WelcomeText {
-                    text: Translation.tr("iRiS layout")
-                    font.family: root.welcomeFontTitle
-                    font.pixelSize: root.welcomeFontSection
-                    font.weight: Font.Bold
-                    color: root.welcomeOnSurface
-                }
-            }
-
-            WelcomeText {
-                Layout.fillWidth: true
-                text: Translation.tr("Start with an Island or a full bar. Adjust its position next.")
-                font.pixelSize: root.welcomeFontCaption
-                color: root.welcomeSecondaryText
-                wrapMode: Text.WordWrap
-            }
+            columns: page.narrow ? 1 : 3
+            columnSpacing: page.gap
+            rowSpacing: page.gap
+            uniformCellWidths: true
 
             Repeater {
                 model: root.familyWelcome?.irisArrangements
-                WelcomeChoiceRow {
+                WelcomePoster {
+                    id: choice
                     required property var modelData
+                    Layout.preferredHeight: page.narrow ? 270 : Math.max(290, page.height - page.topMargin
+                        - page.bottomMargin - effects.implicitHeight - column.spacing)
                     title: modelData.name
                     detail: modelData.description
-                    symbol: modelData.icon
                     badge: modelData.badge ?? ""
                     selected: root.familyWelcome?.effectiveIrisArrangement === modelData.id
                     onClicked: root.familyWelcome.applyIrisArrangement(modelData.id)
+                    art: Component {
+                        IrisArrangementArt {
+                            values: choice.modelData.values
+                            radius: choice.buttonRadius
+                            head: page.headRoom
+                            screen: page.root.focusedScreen
+                        }
+                    }
+                    onWordsBottomChanged: page.measure()
+                    Component.onCompleted: page.measure()
                 }
+                onItemAdded: page.measure()
+                id: choices
             }
         }
 
-        PanelSurface {
+        RowLayout {
+            id: effects
             Layout.fillWidth: true
-            Layout.fillHeight: true
-            Layout.preferredWidth: irisStartFlickable.width < 760
-                ? irisStartFlickable.width : (irisStartFlickable.width - (root.compact ? 22 : 30)) * 0.58
-            Layout.alignment: Qt.AlignTop
-            implicitHeight: Math.max(irisStartPreviewColumn.implicitHeight + 28, root.compact ? 310 : 350)
-            surfaceDialect: "material"
-            elevation: 2
-            borderless: true
-            outlined: false
-            radiusOverride: IrisStyle.radiusPlate
-
-            WelcomeFill {}
-
-            ColumnLayout {
-                id: irisStartPreviewColumn
-                anchors.fill: parent
-                anchors.margins: 14
-                spacing: 12
-
-                RowLayout {
-                    Layout.fillWidth: true
-                    MaterialSymbol { text: "desktop_windows"; iconSize: 18; color: root.welcomeAccent }
-                    WelcomeText {
-                        text: root.familyWelcome?.effectiveIrisArrangement === "custom"
-                            ? Translation.tr("Custom layout") : root.familyWelcome?.currentIrisArrangement?.name
-                        font.family: root.welcomeFontTitle
-                        font.pixelSize: root.welcomeFontSection
-                        font.weight: Font.Bold
-                        color: root.welcomeOnSurface
-                    }
-                    Item { Layout.fillWidth: true }
-                    WelcomeText {
-                        text: root.familyTitle
-                        font.pixelSize: root.welcomeFontMeta
-                        font.weight: Font.Bold
-                        color: root.welcomeAccent
-                    }
-                }
-
-                Item {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: width / root.screenAspect
-                    IrisScreenPreview {
-                        anchors.fill: parent
-                        screen: root.focusedScreen
-                        maxScale: 1
-                    }
-                }
-
-                Rectangle {
-                    Layout.fillWidth: true
-                    implicitHeight: 1
-                    color: IrisStyle.hairline
-                }
-
-                RowLayout {
-                    Layout.fillWidth: true
-                    MaterialSymbol { text: "speed"; iconSize: 17; color: root.welcomeAccent }
-                    WelcomeText {
-                        text: Translation.tr("Effects")
-                        font.family: root.welcomeFontTitle
-                        font.pixelSize: root.welcomeFontBody
-                        font.weight: Font.Bold
-                        color: root.welcomeOnSurface
-                    }
-                    Item { Layout.fillWidth: true }
-                    WelcomeText {
-                        text: root.effectivePerformancePreset === "custom"
-                            ? Translation.tr("Custom") : root.currentPerformancePreset.name
-                        font.pixelSize: root.welcomeFontMeta
-                        color: root.welcomeSecondaryText
-                    }
-                }
-
-                WelcomeSegmentedControl {
-                    Layout.fillWidth: true
-                    currentValue: root.effectivePerformancePreset
-                    options: root.performancePresets.map(preset => ({
-                        displayName: preset.name, icon: preset.icon, value: preset.id
-                    }))
-                    onSelected: value => root.applyPerformancePreset(value)
-                }
+            spacing: 16
+            WelcomeText {
+                text: Translation.tr("Effects")
+                font.pixelSize: root.welcomeFontBody
+                font.weight: Font.DemiBold
+                color: root.welcomeOnSurface
+            }
+            WelcomeSegmentedControl {
+                Layout.fillWidth: true
+                currentValue: root.effectivePerformancePreset
+                options: root.performancePresets.map(preset => ({
+                    displayName: preset.name, icon: preset.icon, value: preset.id
+                }))
+                onSelected: value => root.applyPerformancePreset(value)
             }
         }
+    }
+
+    property real headRoom: 104
+    function measure(): void {
+        let most = 0
+        for (let i = 0; i < choices.count; i++)
+            most = Math.max(most, choices.itemAt(i)?.wordsBottom ?? 0)
+        if (most > 0) page.headRoom = Math.round(most + 18)
     }
 }

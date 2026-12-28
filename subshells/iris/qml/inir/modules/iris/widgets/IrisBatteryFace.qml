@@ -11,7 +11,7 @@ IrisWidgetFace {
     id: root
     // Cells: the battery drawn as one, its charge the figure above it (his 11-06 references). The Design's print steps aside.
     readonly property bool cellsStyle: String(root.widget.familyOption("face", "classic")) === "cells"
-    designFace: root.cellsStyle ? "" : IrisDesign.skin("widgetBattery")
+    designFace: root.cellsStyle ? "" : root.printFor("widgetBattery")
 
     readonly property var glyphs: ({
         mouse: "mouse", keyboard: "keyboard", headset: "headset_mic", headphones: "headphones",
@@ -308,7 +308,7 @@ IrisWidgetFace {
             // Large: right under the head, where the first device would be; smaller faces have no room to spare.
             FaceBlank {
                 face: root
-                y: root.large ? root.dp(28) : Math.round((parent.height - height) / 2)
+                y: restY(parent.height, root.large ? root.dp(28) : Math.round((parent.height - height) / 2))
                 width: parent.width
                 glyph: "power"
                 glyphFill: true

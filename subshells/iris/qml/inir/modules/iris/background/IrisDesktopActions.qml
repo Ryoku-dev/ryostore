@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Ryoku.Ui.Singletons
 import inir
 import inir.services
 import inir.modules.common
@@ -34,39 +33,53 @@ Singleton {
         { id: "nextWallpaper", group: 0, label: Translation.tr("Next wallpaper"), glyph: "shuffle", tint: "pink",
             run: screen => Wallpapers.nextWallpaper(Appearance.m3colors.darkmode, screen) },
         { id: "screenshot", group: 1, label: Translation.tr("Screenshot"), glyph: "screenshot_region", tint: "blue",
-            run: screen => GlobalStates.launchRegionCapture("") },
+            run: screen => ShellExec.ipc("region", "screenshot") },
         { id: "record", group: 1, label: Translation.tr("Record screen"), glyph: "screen_record", tint: "red",
-            run: screen => GlobalStates.launchRegionCapture("record") },
+            run: screen => ShellExec.ipc("region", "record") },
         { id: "colorPicker", group: 1, label: Translation.tr("Pick a colour"), glyph: "colorize", tint: "orange",
-            run: screen => Quickshell.execDetached(["ryoku-cmd-color-picker"]) },
+            run: screen => ShellExec.inir(["colorpicker"]) },
         { id: "terminal", group: 1, label: Translation.tr("Terminal"), glyph: "terminal", tint: "gray",
-            run: screen => Spawn.runApp(["ryoku-app", "terminal"], { label: "terminal" }) },
+            run: screen => ShellExec.inir(["terminal"]) },
         { id: "files", group: 1, label: Translation.tr("Files"), glyph: "folder", tint: "sky",
-            run: screen => Spawn.runApp(["xdg-open", Quickshell.env("HOME") ?? "/"], { label: "files" }) },
+            run: screen => ShellExec.execDetachedArgs(["xdg-open", Quickshell.env("HOME") ?? "/"], "Open home folder") },
         { id: "settings", group: 2, label: Translation.tr("Settings"), glyph: "settings", tint: "gray",
-            run: screen => GlobalStates.openSettings() },
+            run: screen => ShellExec.ipc("iris", "settings", [""]) },
         { id: "restart", group: 2, label: Translation.tr("Restart shell"), glyph: "restart_alt", tint: "gray",
-            run: screen => Quickshell.execDetached(["ryoku-shell", "reload"]) }
+            run: screen => ShellExec.inir(["restart"]) },
+        { id: "poweroff", group: 3, label: Translation.tr("Shut Down"), glyph: "power_settings_new", tint: "gray",
+            enabled: root.sessionAvailable, run: screen => root.requestSession("poweroff") },
+        { id: "reboot", group: 3, label: Translation.tr("Restart"), glyph: "restart_alt", tint: "gray",
+            enabled: root.sessionAvailable, run: screen => root.requestSession("reboot") },
+        { id: "logout", group: 3, label: Translation.tr("Log Out"), glyph: "logout", tint: "gray",
+            enabled: root.sessionAvailable, run: screen => root.requestSession("logout") }
     ]
-    readonly property var defaultItems: ["widgets", "customize", "screenshot", "terminal", "settings", "restart"]
+    readonly property var defaultItems: ["widgets", "customize", "screenshot", "terminal", "settings", "restart", "poweroff", "reboot", "logout"]
 
     readonly property var options: Config.options?.iris?.desktopMenu ?? ({})
+    readonly property bool sessionAvailable: (Config.options?.iris?.modules?.sessionScreen ?? true)
+        && (Config.options?.enabledPanels ?? []).includes("irisSessionScreen")
     readonly property bool showWallpaper: root.options.wallpaper ?? true
     readonly property var chosen: {
         const list = Array.from(root.options.items ?? root.defaultItems)
         return list.filter(id => root.catalogue.some(entry => entry.id === id))
     }
 
+    function requestSession(action: string): void {
+        if (!root.sessionAvailable) return
+        IrisState.sessionActionRequest = action
+        GlobalStates.sessionOpen = true
+    }
+
     function menu(screenName: string, wallpaper: string, preview: string): var {
         const out = []
         if (root.showWallpaper)
-            out.push({ type: "hero", text: Translation.tr("Wallpaper"), detail: Translation.tr("Change"), image: preview,
+            out.push({ type: "hero", id: "wallpaper", text: Translation.tr("Wallpaper"), detail: Translation.tr("Change"), image: preview,
                 iconName: "chevron_right",
                 action: () => {
                     GlobalStates.wallpaperSelectorTargetMonitor = screenName
                     GlobalActions.runLauncher(["wallpaperSelector", "toggle"])
                 },
-                secondary: { iconName: "shuffle", text: Translation.tr("Next wallpaper"),
+                secondary: { id: "wallpaperNext", iconName: "shuffle", text: Translation.tr("Next wallpaper"),
                     action: () => Wallpapers.nextWallpaper(Appearance.m3colors.darkmode, screenName) } })
         const groupOf = id => root.catalogue.find(item => item.id === id).group
         const ordered = root.chosen.map((id, index) => ({ id: id, index: index }))
@@ -77,8 +90,20 @@ Singleton {
             if (group >= 0 ? entry.group !== group : out.length > 0)
                 out.push({ type: "separator" })
             group = entry.group
-            out.push({ text: entry.label, iconName: entry.glyph, tint: entry.tint, action: () => entry.run(screenName) })
+            out.push({ id: entry.id, text: entry.label, iconName: entry.glyph, tint: entry.tint, enabled: entry.enabled !== false, action: () => entry.run(screenName) })
         }
         return out
+    }
+
+    function run(id: string, screenName: string): string {
+        const shown = root.menu(screenName, "", "")
+        for (const item of shown) {
+            if (item.id === id && item.action) { item.action(); return id }
+            if (item.secondary?.id === id) { item.secondary.action(); return id }
+        }
+        const entry = root.catalogue.find(item => item.id === id)
+        if (!entry) return "Unknown action: wallpaper, wallpaperNext or " + root.catalogue.map(item => item.id).join(", ")
+        entry.run(screenName)
+        return id
     }
 }

@@ -7,26 +7,15 @@ import QtCore
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import inir.modules.common
+import inir.host
 
-// Vendored iRiS path contract, retargeted into Ryoku's storage. The family
-// keeps its per-feature state, themes and caches under the Ryoku namespaces
-// instead of the upstream ones. Wallpaper, recording and screenshot are owned
-// by Ryoku's own services, so nothing here points at an upstream script tree.
 Singleton {
     id: root
-    property bool ready: false
-    Process {
-        command: ["python3", root.payloadPath("../../bin/migrate-settings")]
-        running: true
-        onExited: (code, status) => root.ready = code === 0
-    }
 
     // XDG Dirs, with "file://"
     readonly property string home: StandardPaths.standardLocations(StandardPaths.HomeLocation)[0]
     readonly property string config: StandardPaths.standardLocations(StandardPaths.ConfigLocation)[0]
-    // Qt's StateLocation adds /quickshell; private state belongs at the XDG root.
-    readonly property string state: Quickshell.env("XDG_STATE_HOME") || (root.homePath + "/.local/state")
+    readonly property string state: StandardPaths.standardLocations(StandardPaths.StateLocation)[0]
     readonly property string cache: StandardPaths.standardLocations(StandardPaths.CacheLocation)[0]
     readonly property string genericCache: StandardPaths.standardLocations(StandardPaths.GenericCacheLocation)[0]
     readonly property string documents: StandardPaths.standardLocations(StandardPaths.DocumentsLocation)[0]
@@ -34,10 +23,19 @@ Singleton {
     readonly property string pictures: StandardPaths.standardLocations(StandardPaths.PicturesLocation)[0]
     readonly property string music: StandardPaths.standardLocations(StandardPaths.MusicLocation)[0]
     readonly property string videos: StandardPaths.standardLocations(StandardPaths.MoviesLocation)[0]
+    readonly property string genericData: StandardPaths.standardLocations(StandardPaths.GenericDataLocation)[0]
     readonly property string homePath: FileUtils.trimFileProtocol(home)
     readonly property string configPath: FileUtils.trimFileProtocol(config)
-    readonly property string statePath: FileUtils.trimFileProtocol(state)
-    readonly property string cachePath: FileUtils.trimFileProtocol(cache)
+    // Shima is one item inside Ryoku's shell: its state, cache and settings have folders of its own.
+    readonly property string statePath: `${Quickshell.env("XDG_STATE_HOME") || (root.homePath + "/.local/state")}/ryoku/subshells/iris`
+    readonly property string cachePath: `${FileUtils.trimFileProtocol(cache)}/ryoku/subshells/iris`
+    // Private files of earlier Shima versions are copied into those folders before any part loads.
+    property bool ready: false
+    Process {
+        running: true
+        command: ["python3", `${root.shellRootPath}/../../bin/migrate-settings`]
+        onExited: code => root.ready = code === 0
+    }
     readonly property string genericCachePath: FileUtils.trimFileProtocol(genericCache)
     readonly property string documentsPath: FileUtils.trimFileProtocol(documents)
     readonly property string downloadsPath: FileUtils.trimFileProtocol(downloads)
@@ -45,40 +43,38 @@ Singleton {
     readonly property string musicPath: FileUtils.trimFileProtocol(music)
     readonly property string videosPath: FileUtils.trimFileProtocol(videos)
 
-    // Vendored payload: the assets, scripts, translations and defaults that
-    // ship at the root of this config component, two levels above this file.
-    readonly property string modulePath: FileUtils.trimFileProtocol(Qt.resolvedUrl("../.."))
-    function payloadPath(sub: string): string {
-        return `${root.modulePath}/${sub}`
-    }
-    property string assetsPath: root.payloadPath("assets")
-    property string scriptPath: root.payloadPath("scripts")
+    // Other dirs used by the shell, without "file://"
+    property string assetsPath: Host.shellPath("assets")
+    property string scriptPath: Host.shellPath("scripts")
+    // The inir binary (inir-cli), required (docs/adr/0007). The launcher that starts the shell names it (INIR_CLI); a
+    // shell started any other way reaches it through this tree's launcher, which hands over to it.
+    readonly property string inir: Quickshell.env("INIR_CLI") || Host.shellPath("scripts/inir")
     property string scriptsPath: FileUtils.trimFileProtocol(scriptPath)
-
-    // Private preferences use the subshell identity; the daemon still owns inir.* keys.
-    property string stateUserPath: `${root.statePath}/ryoku/subshells/iris`
-    property string wallpapersPath: `${root.picturesPath}/Wallpapers`
-    property string screenshotsPath: `${root.picturesPath}/Screenshots`
-    property string persistentStatesPath: `${root.stateUserPath}/states.json`
+    property string stateUserPath: Directories.statePath
+    property string wallpapersPath: Config.options?.wallpapers?.directory || `${Directories.picturesPath}/Wallpapers`
+    property string screenshotsPath: root.expandHome(Config.options?.regionSelector?.savePath || `${Directories.picturesPath}/Screenshots`)
+    // Your own sound packs, one folder each (Audio.qml)
+    readonly property string soundPacksPath: `${FileUtils.trimFileProtocol(genericData)}/inir/sounds`
+    property string persistentStatesPath: `${Directories.statePath}/states.json`
     // A plugin that is not a family keeps its own options here, never in config.json: removing it leaves the person's
     // settings as they were, and installing it again finds its options where it left them.
     function pluginFile(id: string): string {
-        return `${root.shellConfig}/plugins/${id}.json`
+        return `${Directories.shellConfig}/plugins/${id}.json`
     }
-    property string eventsPath: `${root.stateUserPath}/events.json`
-    property string screenTimePath: `${root.stateUserPath}/screentime`
-    property string favicons: `${root.cachePath}/ryoku/inir/media/favicons`
+    property string eventsPath: `${Directories.stateUserPath}/events.json`
+    property string screenTimePath: `${Directories.stateUserPath}/screentime`
+    property string generatedMaterialScssPath: `${Directories.stateUserPath}/generated/material_colors.scss`
+    property string favicons: `${Directories.cachePath}/media/favicons`
     // User avatar paths
     property string userAvatarPathAccountsService: FileUtils.trimFileProtocol(`/var/lib/AccountsService/icons/${SystemInfo.username}`)
-    property string userAvatarPathRicersAndWeirdSystems: `${root.homePath}/.face`
-    property string userAvatarPathRicersAndWeirdSystems2: `${root.homePath}/.face.icon`
+    property string userAvatarPathRicersAndWeirdSystems: `${Directories.homePath}/.face`
+    property string userAvatarPathRicersAndWeirdSystems2: `${Directories.homePath}/.face.icon`
     property int userAvatarRevision: 0
 
     FileView {
         id: avatarAccountsProbe
         path: root.userAvatarPathAccountsService
         watchChanges: true
-        // Most accounts never set an avatar; a missing file is the common case.
         printErrors: false
         onFileChanged: root.userAvatarRevision++
     }
@@ -111,29 +107,53 @@ Singleton {
         avatarFaceProbe.reload()
         avatarFaceIconProbe.reload()
     }
-    property string coverArt: `${root.cachePath}/ryoku/inir/media/coverart`
-    // The live wallpaper palette the daemon publishes; the family's theme
-    // loader reads this M3 role file exactly as it read the generated one.
-    property string generatedMaterialThemePath: `${root.cachePath}/ryoku/colors.json`
-    property string tempImages: `${root.cachePath}/ryoku/subshells/iris/media/images`
-    property string booruPreviews: `${root.cachePath}/ryoku/inir/media/boorus`
-    property string booruDownloads: `${root.wallpapersPath}`
-    property string booruDownloadsNsfw: `${root.wallpapersPath}/nsfw`
-    property string latexOutput: `${root.cachePath}/ryoku/inir/media/latex`
-    property string shellConfig: `${root.configPath}/ryoku/subshells/iris`
-    property string shellConfigName: "iris.json"
-    property string shellConfigPath: `${root.shellConfig}/${root.shellConfigName}`
-    property string todoPath: `${root.stateUserPath}/todo.json`
-    property string todoTxtPath: `${root.stateUserPath}/todo.txt`
-    property string notepadPath: `${root.stateUserPath}/notepad.txt`
-    property string notesPath: `${root.stateUserPath}/notes.txt`
-    property string notificationsPath: `${root.stateUserPath}/notifications.json`
-    property string calendarSyncCachePath: `${root.stateUserPath}/calendar-sync-cache.json`
-    property string weatherCachePath: `${root.stateUserPath}/weather-cache.json`
-    property string screenshotTemp: `${root.cachePath}/ryoku/subshells/iris/media/screenshot`
-    // Ryoku-owned surfaces; the family routes through its services, not scripts.
-    property string wallpaperSwitchScriptPath: ""
-    property string userActions: FileUtils.trimFileProtocol(`${root.shellConfig}/actions`)
+    property string coverArt: `${Directories.cachePath}/media/coverart`
+    property string tempImages: "/tmp/quickshell/media/images"
+    property string booruPreviews: `${Directories.cachePath}/media/boorus`
+    property string booruDownloads: Config.options?.booru?.downloadPath?.sfw || Directories.wallpapersPath
+    property string booruDownloadsNsfw: Config.options?.booru?.downloadPath?.nsfw || `${Directories.wallpapersPath}/🌶️`
+    property string latexOutput: `${Directories.cachePath}/media/latex`
+    property string shellConfig: `${Directories.configPath}/ryoku/subshells/iris`
+    property string shellConfigName: "config.json"
+    property string shellConfigPath: `${Directories.shellConfig}/${Directories.shellConfigName}`
+    property string updateLogPath: `${Directories.stateUserPath}/update.log`
+    property string updateStatusPath: `${Directories.stateUserPath}/update-status`
+    property string todoPath: `${Directories.stateUserPath}/todo.json`
+    property string todoTxtPath: `${Directories.stateUserPath}/todo.txt`
+    property string notepadPath: `${Directories.stateUserPath}/notepad.txt`
+    property string notesPath: `${Directories.stateUserPath}/notes.txt`
+    property string conflictCachePath: `${Directories.cachePath}/conflict-killer`
+    property string notificationsPath: `${Directories.stateUserPath}/notifications.json`
+    property string calendarSyncCachePath: `${Directories.stateUserPath}/calendar-sync-cache.json`
+    property string weatherCachePath: `${Directories.stateUserPath}/weather-cache.json`
+    property string generatedMaterialThemePath: `${Directories.stateUserPath}/generated/colors.json`
+    property string generatedPalettePath: `${Directories.stateUserPath}/generated/palette.json`
+    property string generatedAppPalettePath: `${Directories.stateUserPath}/generated/app-palette.json`
+    property string generatedAppLookPath: `${Directories.stateUserPath}/generated/app-look.json`
+    property string generatedTerminalPalettePath: `${Directories.stateUserPath}/generated/terminal.json`
+    property string generatedThemeMetaPath: `${Directories.stateUserPath}/generated/theme-meta.json`
+    property string generatedChromiumThemePath: `${Directories.stateUserPath}/generated/chromium.theme`
+    property string generatedWallpaperCategoryPath: `${Directories.stateUserPath}/generated/wallpaper/category.txt`
+    property string cliphistDecode: FileUtils.trimFileProtocol(`/tmp/quickshell/media/cliphist`)
+    property string screenshotTemp: "/tmp/quickshell/media/screenshot"
+    readonly property string shellRootPath: FileUtils.trimFileProtocol(Host.shellPath(""))
+    readonly property string colorsPath: `${shellRootPath}/defaults/colors`
+    // No compiled program ships here: Shima's own helper answers inir-accel's calls.
+    readonly property string accelPath: Quickshell.env("INIR_ACCEL") || Host.shellPath("scripts/inir-accel")
+    readonly property var wallpaperSwitchCommand: [accelPath, "switchwall-native", shellRootPath]
+    // Compatibility for already-installed Hub components; built-in callers use the native command.
+    readonly property string wallpaperSwitchScriptPath: `${scriptsPath}/lib/switchwall`
+    property string defaultAiPrompts: Host.shellPath("defaults/ai/prompts")
+    property string userAiPrompts: FileUtils.trimFileProtocol(`${Directories.shellConfig}/ai/prompts`)
+    property string userActions: FileUtils.trimFileProtocol(`${Directories.shellConfig}/actions`)
+    property string aiChats: `${Directories.stateUserPath}/ai/chats`
+    readonly property var recordCommand: [Directories.inir, "__record-gsr"]
+    readonly property var recorderPidsCommand: [Directories.inir, "__recorder-gsr-pids"]
+
+    // A folder typed as ~/Pictures: quoted in a command, the shell would take the ~ as a folder's name.
+    function expandHome(path: string): string {
+        return FileUtils.trimFileProtocol(path).replace(/^~(?=\/|$)/, () => root.homePath)
+    }
 
     function shortHomePath(path: string): string {
         const cleaned = FileUtils.trimFileProtocol(path)
@@ -149,31 +169,34 @@ Singleton {
             return ""
 
         const path = String(userAvatarPaths[index] ?? "").trim()
-        return path.length > 0 ? `file://${path}?ryoku-inir-avatar=${root.userAvatarRevision}` : ""
+        return path.length > 0 ? `file://${path}?inir-avatar=${root.userAvatarRevision}` : ""
     }
 
     function nextAvatarSource(currentSource: string): string {
         const normalized = String(currentSource ?? "")
             .replace(/^file:\/\//, "")
-            .replace(/\?ryoku-inir-avatar=\d+$/, "")
+            .replace(/\?inir-avatar=\d+$/, "")
 
-        for (let i = 0; i < root.userAvatarPaths.length; ++i) {
-            if (String(root.userAvatarPaths[i] ?? "") === normalized)
+        for (let i = 0; i < userAvatarPaths.length; ++i) {
+            if (String(userAvatarPaths[i] ?? "") === normalized)
                 return avatarSourceAt(i + 1)
         }
 
-        return root.userAvatarSourcePrimary
+        return userAvatarSourcePrimary
     }
     // Cleanup on init
     Component.onCompleted: {
-        Quickshell.execDetached(["mkdir", "-p", `${root.favicons}`])
-        Quickshell.execDetached(["mkdir", "-p", `${root.coverArt}`])
+        Quickshell.execDetached(["mkdir", "-p", `${shellConfig}`])
+        Quickshell.execDetached(["mkdir", "-p", `${stateUserPath}`])
+        Quickshell.execDetached(["mkdir", "-p", `${favicons}`])
+        Quickshell.execDetached(["mkdir", "-p", `${coverArt}`])
         // Emptied and made again in one process: as two detached ones the mkdir could run before the rm, which left the
         // folder gone and every clipboard image after it blank.
-        for (const dir of [root.booruPreviews])
+        for (const dir of [booruPreviews, latexOutput, cliphistDecode])
             Quickshell.execDetached(["bash", "-c", 'rm -rf -- "$1" && mkdir -p -- "$1"', "fresh", dir])
-        Quickshell.execDetached(["mkdir", "-p", `${root.latexOutput}`])
-        Quickshell.execDetached(["rm", "-rf", `${root.tempImages}`])
-        Quickshell.execDetached(["mkdir", "-p", `${root.tempImages}`])
+        Quickshell.execDetached(["mkdir", "-p", `${aiChats}`])
+        Quickshell.execDetached(["mkdir", "-p", `${screenTimePath}`])
+        Quickshell.execDetached(["mkdir", "-p", `${userActions}`])
+        Quickshell.execDetached(["rm", "-rf", `${tempImages}`])
     }
 }

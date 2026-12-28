@@ -11,7 +11,7 @@ import inir.modules.common.widgets
 import inir.modules.common.functions
 import inir.modules.iris.style
 import inir.modules.iris.components
-import inir.modules.mediaControls.components
+import inir.modules.shared.mediaControls.components
 
 // Apple's Island when several things live at once (his 11-04 reference 3): each its own tile. What is counted is a
 // pill (a recording, a timer, a job, an accessory's charge) with its figure and its one control; the song runs the
@@ -56,7 +56,7 @@ GridLayout {
         implicitHeight: grid.pillHeight
         radius: IrisStyle.capsule(height)
         color: pillTap.hovered ? IrisStyle.fillHover : IrisStyle.fill
-        Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
         HoverHandler { id: pillTap; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: pill.tapped() }
         RowLayout {
@@ -209,7 +209,7 @@ GridLayout {
             tint: IrisStyle.danger
             Accessible.name: Translation.tr("Stop")
             onClicked: {
-                Quickshell.execDetached(["ryoku-shell", "record", "stop"])
+                Quickshell.execDetached(Directories.recordCommand.concat(["--stop"]))
                 RecorderStatus.scheduleQuickCheck()
             }
         }
@@ -267,7 +267,7 @@ GridLayout {
         implicitHeight: songColumn.implicitHeight + Math.round(24 * grid.d)
         radius: Math.round(22 * grid.d)
         color: songHover.hovered ? IrisStyle.fillHover : IrisStyle.fill
-        Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
         HoverHandler { id: songHover }
         TapHandler { onTapped: grid.island.page = "media" }
         PlayerBase {
@@ -291,7 +291,7 @@ GridLayout {
                     Layout.preferredWidth: Math.round(52 * grid.d)
                     Layout.preferredHeight: Layout.preferredWidth
                     source: MediaArtwork.displaySource
-                    circular: Config.options?.iris?.player?.roundCover ?? false
+                    circular: IrisStyle.coverRound
                     radius: circular ? width / 2 : Math.round(11 * grid.d)
                 }
                 ColumnLayout {
@@ -323,7 +323,7 @@ GridLayout {
                 Layout.fillWidth: true
                 visible: song.length > 0
                 spacing: Math.round(8 * grid.d)
-                Tabular { text: grid.island.durationText(song.position); color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeFootnote }
+                Tabular { text: grid.island.clockText(song.position); color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeFootnote }
                 Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: Math.round(5 * grid.d)
@@ -336,7 +336,7 @@ GridLayout {
                         color: IrisStyle.text
                     }
                 }
-                Tabular { text: "-" + grid.island.durationText(song.length - song.position); color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeFootnote }
+                Tabular { text: "-" + grid.island.clockText(song.length - song.position); color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeFootnote }
             }
             RowLayout {
                 Layout.alignment: Qt.AlignHCenter

@@ -1,29 +1,41 @@
 id = "iris"
 name = "Shima"
-version = "3.0.6"
-summary = "Island bar, Shima dock, Spotlight and widgets for Ryoku"
-description = "Shima adapts iNiR 3's iRiS family as a modular subshell: the Island bar with its designs, notice cards and widget shelf, Prism Settings and Studio, and independently selectable dock, Spotlight, Orbit overview, wallpaper picker, Control Center, desktop widgets, OSD, session screen, shortcuts sheet and password prompt."
+version = "4.0.0"
+summary = "The iNiR shell by snowarch, all five families, running on Ryoku"
+description = "iNiR, its iRiS family and the Material, Waffle, NiHiL and ANSi families are made by snowarch and the iNiR contributors. Shima is their shell, changed only so it runs on top of Ryoku. Choose one family as your whole desktop, or take single iRiS parts: the Island bar, the dock, Spotlight, the Orbit overview, the wallpaper picker, the Control Center, desktop widgets, the volume and brightness display, the session screen, the shortcuts sheet or the password prompt."
 license = "GPL-3.0-only"
-authors = ["snowarch and iNiR contributors"]
+authors = ["snowarch and the iNiR contributors"]
 porters = ["Ryoku Team"]
-tags = ["panels", "widgets", "music", "visualizer"]
+tags = ["panels", "widgets", "music", "visualizer", "families"]
 upstream = "https://github.com/snowarch/iNiR"
 origin = "upstream"
 accent = "#c75a2b"
 surface = "#000000"
 preview = "preview.webp"
 official = true
-screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/subshell/widgets.png", "screenshots/widgets/clocks.png", "screenshots/widgets/tools.png", "screenshots/widgets/typography.png", "screenshots/extras/notification.png", "screenshots/extras/cheatsheet.png"]
+screenshots = ["screenshots/families/iris.png", "screenshots/families/material.png", "screenshots/families/waffle.png", "screenshots/families/nihil.png", "screenshots/families/ansi.png", "screenshots/subshell/welcome.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/subshell/widgets.png", "screenshots/extras/notification.png", "screenshots/extras/clipboard.png", "screenshots/extras/cheatsheet.png"]
+
+[access]
+network = "Panels you open fetch from the net: wallpaper sites, news, anime, lyrics, music and video search, and the AI chat with your own keys."
+commands = "Runs Ryoku's commands and, for single features, programs you may have installed: mpv, yt-dlp, ani-cli, flatpak, whisper, tailscale, trans, qalc, fastfetch, ydotool, hyprlock or swaylock."
+browser = "Can read media titles from your browser's Plasma integration and open web apps you add, when Qt WebEngine is installed."
+files = "Keeps its own settings, notes, tasks and caches in Ryoku's folders for this item, and saves screenshots and recordings you take."
+settings = "Changes its own settings and, from its settings pages, the Ryoku settings they share."
+clipboard = "Shows your clipboard history and copies what you pick or capture."
+microphone = "Listens only when you start voice search or song recognition."
+screen = "Reads the screen for previews, screenshots, region search and recording."
+passwords = "Draws the password prompt when selected, and keeps the service keys you type in your keyring."
 
 [requires]
-qmlModules = ["QtCore", "QtMultimedia", "QtQml", "Qt.labs.folderlistmodel", "Qt5Compat.GraphicalEffects"]
+qmlModules = ["QtCore", "QtMultimedia", "QtQml", "Qt.labs.folderlistmodel", "Qt5Compat.GraphicalEffects", "QtWebEngine", "org.kde.layershell"]
 
 [shell]
 entry = "qml/Scene.qml"
+settingsWindow = "qml/settings/Main.qml"
 barEntry = "qml/components/bar/iris/Main.qml"
 barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/today.png", "screenshots/bar/island.png"]
 standaloneBar = true
-subshellOwns = ["notifications", "osd", "polkit", "cheatsheet", "windowClose"]
+subshellOwns = ["notifications", "osd", "polkit", "cheatsheet", "windowClose", "dock", "widgets"]
 frameHost = "primary"
 # The island in the bar shows a running capture (dot, time, stop), so the bar
 # owns the recording surface as well.
@@ -40,27 +52,41 @@ barInclude = [
   "qml/inir/assets/fonts",
   "qml/inir/defaults/widgets",
 ]
-# Directories runs bin/migrate-settings before any face loads; the [runtime]
-# scripts in core read data/runtime and put bin/ryoku-shima-wallpaper on PATH.
+# Directories runs bin/migrate-settings before any face loads.
 shared = [
   "bin/migrate-settings",
-  "bin/ryoku-shima-wallpaper",
-  "data/runtime",
   "qml/inir/scripts",
   "qml/inir/assets/fonts",
   "qml/inir/assets/textures",
   "qml/inir/defaults",
   "qml/inir/modules/iris/bar/island/designs",
   "qml/inir/modules/iris/assets/fonts",
-  "qml/inir/modules/iris/settings/SettingsPageHost.qml",
   "qml/inir/modules/iris/field",
   "qml/inir/modules/iris/settings/layouts",
   "qml/inir/modules/iris/designs",
   "qml/inir/modules/iris/plugin.json",
   "qml/inir/modules/iris/IrisFamilyStyle.qml",
   "qml/inir/modules/iris/IrisFamilyTransition.qml",
-  "qml/inir/modules/background/widgets/widgets.list",
-  "qml/inir/modules/background/widgets/*/widget.json",
+  "qml/inir/modules/shared/background/Backdrop.qml",
+  "qml/inir/modules/shared/background/WebWallpaperHost.qml",
+  "qml/inir/modules/shared/overlay/Overlay.qml",
+  "qml/inir/modules/shared/regionSelector/RegionSelector.qml",
+  "qml/inir/modules/shared/wallpaperSelector/WallpaperSelector.qml",
+  "qml/inir/modules/shared/wallpaperSelector/WallpaperCoverflow.qml",
+  "qml/inir/modules/shared/wallpaperLauncher/WallpaperLauncher.qml",
+  "qml/inir/modules/shared/recordingOsd/RecordingOsd.qml",
+  "qml/inir/modules/shared/tilingOverlay/TilingOverlay.qml",
+  "qml/inir/modules/shared/cheatsheet/CheatsheetPeriodicTable.qml",
+  "qml/inir/modules/iris/album",
+  "qml/inir/modules/iris/prism/parts",
+  "qml/inir/dots/sddm/pixel",
+  "qml/inir/modules/common/widgets/wallpaperTransitions",
+  "qml/inir/modules/common/widgets/shapes/StandaloneShape.qml",
+  "qml/inir/assets/icons/illogical-impulse.svg",
+  "qml/inir/modules/*/preview.webp",
+  "qml/inir/modules/ii/sidebarLeft/plugins/defaults/*/manifest.json",
+  "qml/inir/modules/shared/background/widgets/widgets.list",
+  "qml/inir/modules/shared/background/widgets/*/widget.json",
 ]
 
 [shell.preset]
@@ -70,11 +96,18 @@ launcher = "spotlight"
 [shell.ownsSetting]
 notifications = "inir.iris.modules.notificationPopup"
 osd = "inir.iris.modules.osd"
+dock = "inir.iris.dock.enable"
+widgets = "inir.ownDesktop"
 
 [shell.settings]
 ipc = "iris"
 call = "settings"
 args = []
+
+[[provides.settings]]
+id = "shima-settings"
+name = "Shima"
+file = "data/settings/shima.json"
 
 [[provides.dock]]
 id = "shima"
@@ -139,6 +172,11 @@ id = "iris-cheatsheet"
 name = "Shima Shortcuts"
 entry = "qml/components/cheatsheet/iris-cheatsheet/Main.qml"
 
+[[provides.clipboard]]
+id = "iris-clipboard"
+name = "Shima Clipboard"
+entry = "qml/components/clipboard/iris-clipboard/Main.qml"
+
 [[provides.polkit]]
 id = "iris-polkit"
 name = "Shima Authentication"
@@ -156,15 +194,13 @@ include = [
   "qml/inir/scripts",
   "qml/inir/assets/fonts",
   "qml/inir/defaults/widgets",
+  "qml/inir/modules/shared/background/widgets",
+  "qml/inir/modules/iris/widgets",
+  "qml/inir/modules/iris/style",
 ]
 
 [[provides.preset]]
 id = "iris-default"
 name = "Shima"
-description = "The complete Shima desktop: its bar, dock, Spotlight, Orbit, wallpaper picker, Control Center, OSD, session screen, shortcuts sheet and password prompt."
+description = "The complete Shima desktop: its bar, dock, Spotlight, Orbit, wallpaper picker, Control Center, OSD, clipboard, session screen, shortcuts sheet and password prompt."
 file = "data/presets/iris-default.json"
-
-[runtime]
-check = "bin/runtime-wanted"
-install = "bin/runtime-install"
-start = "bin/runtime-start"

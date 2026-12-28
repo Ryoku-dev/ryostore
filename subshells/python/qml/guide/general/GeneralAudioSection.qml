@@ -24,7 +24,9 @@ SettingsBlob {
             handleColor: ThemeBackend.crust
             handleOffColor: ThemeBackend.text
             onToggled: function(c) {
-                Sounds.generalSettings = Object.assign({}, Sounds.generalSettings || {}, { "muteSfx": c });
+                if (typeof Sounds !== "undefined") {
+                    Sounds.generalSettings = Object.assign({}, Sounds.generalSettings || {}, { "muteSfx": c });
+                }
                 section.tab.setGeneralSetting("muteSfx", c);
             }
         }
@@ -57,7 +59,9 @@ SettingsBlob {
             onMoved: function(val) {
                 let rounded = Math.round(val);
                 if (section.tab.sfxVolume !== rounded) {
-                    Sounds.generalSettings = Object.assign({}, Sounds.generalSettings || {}, { "sfxVolume": rounded });
+                    if (typeof Sounds !== "undefined") {
+                        Sounds.generalSettings = Object.assign({}, Sounds.generalSettings || {}, { "sfxVolume": rounded });
+                    }
                     section.tab.setGeneralSettingDebounced("sfxVolume", rounded);
                 }
             }

@@ -9,6 +9,7 @@ import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.preview.scenes
 import inir.modules.iris.preview.parts
+import "IrisSceneMap.js" as SceneMap
 
 // The live preview a Settings group shows above its rows: picks the group's scene (preview/scenes, built from the parts
 // in preview/parts), decodes the wallpaper once for it and scales it to the frame.
@@ -23,19 +24,33 @@ ClippingRectangle {
     // Awake for a few seconds after it appears, after any change and while the pointer is on it; then every scene rests on
     // what it shows. Settings left open stops drawing (measured 2026-10-11: a scene looping in an idle Settings cost the
     // shell 16-18 % CPU, closed 1.4 %).
-    readonly property bool awake: wakeTimer.running || sceneHover.hovered
-    function wake(): void { wakeTimer.restart() }
-    Timer { id: wakeTimer; interval: 9000; running: true }
+    readonly property bool awake: root.visible && root.playing && root.animated && (wakeTimer.running || sceneHover.hovered)
+    function wake(): void { if (root.visible && root.playing && root.animated) wakeTimer.restart() }
+    Timer { id: wakeTimer; interval: 9000; running: root.visible && root.playing && root.animated }
     HoverHandler { id: sceneHover }
     Connections {
         target: Config
         function onRevisionChanged(): void { root.wake() }
     }
-    onPlayingChanged: if (root.playing) root.wake()
+    onPlayingChanged: {
+        if (root.playing) root.wake()
+        else wakeTimer.stop()
+    }
+    onVisibleChanged: {
+        if (root.visible) root.wake()
+        else {
+            wakeTimer.stop()
+            crossMotion.stop()
+            root.cross = 1
+            root.dropHidden()
+        }
+    }
     property bool compact: false
     property string caption: ""
     // The host prints the caption beside the stage: inside it a chip would sit on what it describes.
     property bool captionOutside: false
+    // The hairline round the scene; a host whose plate already frames it (Prism's stage card) leaves it off.
+    property bool framed: true
     // Niri's values for the scenes that draw them (windows, keyboard, the screen); Settings passes its reader in.
     property var niriValue: null
     property int niriRevision: 0
@@ -44,7 +59,7 @@ ClippingRectangle {
     property bool standIn: false
     readonly property string scene: root.sceneFor(root.section, root.group)
         || (root.standIn ? root.sceneFor(root.section, "") : "")
-    readonly property bool available: (Config.options?.iris?.appearance?.previews ?? true) && root.scene.length > 0
+    readonly property bool available: (root.animated || root.holdsStill) && root.scene.length > 0
     readonly property real wantedHeight: Math.round(Math.min(420 * root.d, Math.max(260 * root.d, Number(root.sceneItem?.naturalHeight ?? 0))))
     // Another group's scene takes the last one's place (DI48-R2): the old one leaves in the first 40 % (fading as it
     // settles back a little), and only then the new one, loaded in the free slot, grows in from just under its size: two
@@ -57,11 +72,27 @@ ClippingRectangle {
     readonly property real leaving: Math.min(1, root.cross / 0.4)
     readonly property real arriving: 1 - Math.pow(1 - Math.max(0, (root.cross - 0.4) / 0.6), 3)
     readonly property Item sceneItem: root.onB ? loaderB.item : loaderA.item
+    readonly property real cardHeight: Number(root.sceneItem?.cardHeight ?? 0)
     // The scene's subject in this preview's frame (the world is scaled from its top left).
     readonly property rect subject: {
         const r = root.sceneItem?.subject ?? Qt.rect(0, 0, 0, 0)
         return r.width > 0 && r.height > 0 ? Qt.rect(r.x * world.k, r.y * world.k, r.width * world.k, r.height * world.k) : Qt.rect(0, 0, 0, 0)
     }
+    // The scene's pointable parts (PreviewScene.spots) in this frame; none while two scenes cross.
+    readonly property var spots: {
+        const k = world.k
+        if (root.cross < 1 || !Array.isArray(root.sceneItem?.spots)) return []
+        return root.sceneItem.spots.filter(spot => spot && String(spot.group ?? "").length > 0).map(spot => {
+            const r = spot.part
+            const has = r !== undefined && r !== null && r.width > 0 && r.height > 0
+            return { group: String(spot.group), x: spot.x * k, y: spot.y * k, radius: Number(spot.radius ?? 0) * k,
+                part: has ? Qt.rect(r.x * k, r.y * k, r.width * k, r.height * k) : null }
+        })
+    }
+    // A host whose page opens on its scene (Prism's stage) draws it with the animated previews off too, held still:
+    // what moves costs, a scene at rest does not, and the page's parts are pointed at on it.
+    property bool holdsStill: false
+    readonly property bool animated: Config.options?.iris?.appearance?.previews ?? true
     onSceneChanged: {
         root.wake()
         const showing = root.onB ? root.sceneB : root.sceneA
@@ -97,47 +128,7 @@ ClippingRectangle {
 
     // Two sizes, never one per width: a page settling passes its scene through several widths, and each asked for a decode.
     function decodeFor(width: real): size { return Qt.size(width * 2 <= 1024 ? 1024 : 2048, 0) }
-    function sceneFor(section: string, group: string): string {
-        if (group.length === 0)
-            return ({ dock: "dock", player: "player", desktop: "widgets", widgets: "widgets", sidebars: "panels", controlCenter: "controlCenter", spotlight: "spotlight", bubbles: "bubbles",
-                bar: "islandEdge", appearance: "fusion", colour: "palette", wallpaper: "gallery", login: "login", motion: "motion", lock: "lock", notifications: "feedback",
-                windows: "windows", orbit: "orbit", general: "general", capture: "capture", sound: "sound", display: "display",
-                keyboard: "keyboard", battery: "battery", gaming: "gaming", anime: "anime", sources: "sources", system: "hub" })[section] ?? ""
-        const key = section + "/" + group
-        return ({
-            "sidebars/Focus": "panels", "sidebars/Today": "panels", "sidebars/Panel look": "panels",
-            "bar/Visibility": "islandReserve", "bar/Interaction": "islandInteraction",
-            "bar/Shape": "islandEdge", "bar/Layout": "islandEdge", "bar/Bar": "barZones",
-            "appearance/Light": "light", "appearance/Shape": "shapes", "appearance/Corners per surface": "surfaces", "appearance/Glass": "glass", "appearance/Edges": "glass",
-            "appearance/Menus": "menus", "appearance/Settings": "settings",
-            "appearance/Texture": "texture", "appearance/Material": "material", "appearance/Material per surface": "surfaces", "appearance/Design": "fusion",
-            "appearance/Adaptive": "fusion",
-            "appearance/Faces": "typography", "appearance/Text": "typography", "appearance/Frame": "frame",
-            "colour/Colour theme": "palette", "colour/Scheme": "palette", "colour/Accent": "palette", "colour/Highlight": "highlight",
-            "colour/App colours": "palette", "colour/Dark look": "palette", "colour/Ink look": "palette", "colour/Light look": "palette",
-            "colour/Wallpaper tint": "palette",
-            "login/Login Screen": "login",
-            // Ryoku's Settings keeps the colour groups on Appearance and the gallery/backdrop on Desktop.
-            "appearance/Colour theme": "palette", "appearance/Scheme": "palette", "appearance/Accent": "palette", "appearance/Highlight": "highlight",
-            "appearance/Dark look": "palette", "appearance/Ink look": "palette", "appearance/Light look": "palette", "appearance/Look": "fusion",
-            "desktop/Overview backdrop": "backdrop", "desktop/Wallpaper gallery": "gallery", "notifications/Notifications": "feedback",
-            "desktop/Desktop menu": "menus",
-            "motion/Motion": "motion", "motion/Curve": "motion", "motion/Timing": "motion",
-            "motion/Per surface": "motion", "motion/Style per surface": "motion", "motion/Touch": "motion",
-            "player/Frame music": "frame", "player/Frame response": "frame", "player/Frame finish": "frame",
-            "lock/Scene": "lock", "lock/Type": "lock", "lock/Clock": "lock", "lock/At a glance": "lock",
-            "lock/Now playing": "lock", "lock/Activity": "lock", "lock/Sign in": "lock", "lock/Status": "lock",
-            "bar/Desktop page": "islandPage", "bar/Pages": "islandPage", "bar/Player page": "islandPage",
-            "bubbles/Behaviour": "bubbles", "bubbles/Floating": "bubbles", "bubbles/On the contour": "bubbles", "bubbles/Size": "bubbles",
-            "bubbles/Cards": "cards", "bubbles/Card contents": "cards", "bubbles/Joining": "joining", "bubbles/Tray": "tray",
-            "dock/Visibility": "dock", "dock/Icons": "dock", "dock/Look": "dock",
-            "desktop/Widgets": "widgets", "wallpaper/Overview backdrop": "backdrop", "wallpaper/Wallpaper gallery": "gallery",
-            "spotlight/Spotlight": "spotlight", "controlCenter/Control Center": "controlCenter",
-            "sidebars/Panel look": "panels",
-            "notifications/Banners": "feedback", "sound/Feedback": "feedback",
-            "player/Player": "player", "player/Bubble": "player",
-        })[key] ?? ""
-    }
+    function sceneFor(section: string, group: string): string { return SceneMap.sceneFor(section, group) }
 
     function componentFor(name: string): var {
         return ({
@@ -150,7 +141,7 @@ ClippingRectangle {
                 islandInteraction: islandInteractionScene, islandPage: islandPageScene, bubbles: bubblesScene,
                 highlight: highlightScene, login: loginScene, material: materialScene, surfaces: surfacesScene,
                 windows: windowsScene, orbit: orbitScene, general: generalScene, capture: captureScene, sound: soundScene,
-                display: displayScene, keyboard: keyboardScene, battery: batteryScene, gaming: gamingScene, anime: animeScene,
+                display: displayScene, keyboard: keyboardScene, pointer: pointerScene, battery: batteryScene, gaming: gamingScene, anime: animeScene,
                 sources: sourcesScene, hub: hubScene
         })[name] ?? null
     }
@@ -158,6 +149,7 @@ ClippingRectangle {
     color: IrisStyle.surfaceHigh
 
     IrisWallpaperView {
+        reuseBackdrop: true
         live: false
         id: wallpaperImage
         anchors.fill: parent
@@ -226,6 +218,7 @@ ClippingRectangle {
         radius: root.radius
         color: "transparent"
         // A chamfered Design cuts the frame with its own die; this rule would run on through the cut corners.
+        visible: root.framed
         border.width: 1
         border.color: IrisStyle.border
     }
@@ -271,6 +264,7 @@ ClippingRectangle {
     Component { id: soundScene; SoundScene { preview: root } }
     Component { id: displayScene; DisplayScene { preview: root } }
     Component { id: keyboardScene; KeyboardScene { preview: root } }
+    Component { id: pointerScene; PointerScene { preview: root } }
     Component { id: batteryScene; BatteryScene { preview: root } }
     Component { id: gamingScene; GamingScene { preview: root } }
     Component { id: animeScene; AnimeScene { preview: root } }

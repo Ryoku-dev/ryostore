@@ -18,7 +18,8 @@ Singleton {
     readonly property bool available: true
     readonly property bool enabled: Config.options?.shellUpdates?.enabled ?? true
     readonly property bool hasUpdate: root.enabled && Ryoku.Updates.ryokuAvailable
-    readonly property int commitsBehind: Ryoku.Updates.ryokuPending
+    // Ryoku counts packages, not commits: at 0 every surface says that an update is ready.
+    readonly property int commitsBehind: 0
     readonly property int commitsAhead: 0
     // Ryoku's channels only move forward; there is no local history to diverge from.
     readonly property bool repoDiverged: false
@@ -54,6 +55,30 @@ Singleton {
     function openOverlay(): void { root.overlayOpen = true }
     function closeOverlay(): void { root.overlayOpen = false }
 
+    // What upstream reads from its git checkout. Ryoku's updater owns the files, the log and the steps, and its
+    // Settings page shows them, so these stay empty.
+    readonly property string installedCommit: root.localCommit
+    readonly property string installedDate: ""
+    readonly property string remoteChangelog: ""
+    readonly property string recentLocalLog: ""
+    readonly property var localModifications: []
+    readonly property string localModificationsError: ""
+    readonly property string lastError: ""
+    readonly property int updateStep: 0
+    readonly property int updateTotalSteps: 0
+    readonly property string updateStepMessage: ""
+    readonly property bool isFetchingDetails: false
+    readonly property bool waitingForNetwork: false
+    readonly property bool initialAvailabilityChecked: true
+    readonly property string unavailableTitle: Translation.tr("Updates come from Ryoku")
+    readonly property string unavailableMessage: Translation.tr("Shima is updated by Ryoku and RyoStore.")
+    readonly property string unavailableHint: Translation.tr("Open Ryoku Settings to update.")
+    function fetchDetails(): void {}
+    function getDiagnostics(): string {
+        return JSON.stringify({ channel: root.currentBranch, installed: root.localVersion, latest: root.remoteVersion,
+            pending: Ryoku.Updates.ryokuPending, phase: root.runPhase })
+    }
+
     function check(): void { Ryoku.Updates.check() }
     // Ryoku's update runs from Ryoku Settings, which authorises it and shows each step.
     function performUpdate(): void {
@@ -81,5 +106,16 @@ Singleton {
             catch (e) { root.runPhase = "idle" }
         }
         onLoadFailed: root.runPhase = "idle"
+    }
+
+    /// Ryoku's updates, as this shell shows them.
+    IpcHandler {
+        target: "shellUpdate"
+        /// Open the update overlay
+        function open(): void { root.openOverlay() }
+        /// Close the update overlay
+        function close(): void { root.closeOverlay() }
+        /// Check for updates now
+        function check(): void { root.check() }
     }
 }

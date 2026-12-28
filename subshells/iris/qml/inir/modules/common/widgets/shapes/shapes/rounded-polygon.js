@@ -245,7 +245,7 @@ class RoundedPolygon {
 
         const tempFeatures = []
         for (let i = 0; i < n; i++) {
-            // These indices are for pairs of values (points); they need to be
+            // Note that these indices are for pairs of values (points), they need to be
             // doubled to access the xy values in the vertices float array
             const prevVtxIndex = (i + n - 1) % n
             const nextVtxIndex = (i + 1) % n

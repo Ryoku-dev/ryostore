@@ -57,8 +57,8 @@ DATA_FOLDERS = ("data/colorschemes/", "data/presets/", "data/settings/")
 class Source:
     """Resolves the paths an extractor reads, in the upstream tree or the item."""
 
-    def __init__(self, item_dir: Path, integration: dict, upstream_tree: Path | None):
-        self.item, self.raw, self.tree = item_dir, integration, upstream_tree
+    def __init__(self, item_dir: Path, integration: dict, upstream_tree: Path | None, others: dict[str, Path] | None = None):
+        self.item, self.raw, self.tree, self.others = item_dir, integration, upstream_tree, others or {}
         self._integration: Integration | None = None
 
     def _missing(self, message: str) -> DeriveError:
@@ -66,11 +66,12 @@ class Source:
 
     def _resolve(self, path: str, local: str | None) -> tuple[Path, str]:
         if self.tree is not None:
-            if ":" in path:
-                raise DeriveError(f"{path}: sources from a second upstream are read offline only")
-            if not safe_path(path):
+            repo, _, rest = path.rpartition(":")
+            if repo and repo not in self.others:
+                raise DeriveError(f"{path}: {repo} is not one of this item's upstreams")
+            if not safe_path(rest):
                 raise DeriveError(f"unsafe upstream path {path!r}")
-            return self.tree, path
+            return self.others[repo] if repo else self.tree, rest
         if local is None:
             if self._integration is None:
                 self._integration = Integration.parse(self.raw)
@@ -227,7 +228,8 @@ def _selection(entry: dict, label: str) -> dict[str, str]:
     return dict(table)
 
 
-def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None, *, write: bool = True) -> dict:
+def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None, *, others: dict[str, Path] | None = None,
+           write: bool = True) -> dict:
     """Regenerate the derived contributions. Returns `roster` (records or None),
     `colorschemes`, `presets`, `settings`, `components` (rows), `new`, `warnings`
     and `changed` (item paths that differ, or would differ, from disk)."""
@@ -249,7 +251,7 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
     if not isinstance(previous, dict):
         raise DeriveError(f"{CONTRIBUTIONS}: expected an object")
     overrides = _overrides(item_dir)
-    source = Source(item_dir, integration, upstream_tree)
+    source = Source(item_dir, integration, upstream_tree, others)
 
     widgets: list[tuple] = []
     palettes, presets, settings, components = [], [], [], []

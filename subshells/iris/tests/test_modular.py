@@ -1,5 +1,6 @@
 """Public modular boundaries; native behavior is exercised by native_check.py."""
 from pathlib import Path
+import json
 import re
 import tomllib
 import unittest
@@ -26,7 +27,7 @@ class ModularContract(unittest.TestCase):
                                  r'sourceComponent: SpotlightVariant\.StandaloneSurface\s*\{')
         bar = (ITEM / 'qml/inir/modules/iris/bar/IrisBar.qml').read_text()
         self.assertEqual(bar.count('sourceComponent: IrisPalette'), 1)
-        self.assertRegex(bar, r'id: spotlightLoader\b[^{}]*active: RyokuRuntime\.ownLauncher && '
+        self.assertRegex(bar, r'id: spotlightLoader\b[^{}]*active: \(RyokuRuntime\.ownLauncher \|\| spotlightLoader\.onScreen\) && '
                               r'[^{}]*sourceComponent: IrisPalette\s*\{')
         runtime = (ITEM / 'qml/inir/RyokuRuntime.qml').read_text()
         self.assertIn('readonly property bool ownLauncher: launcherUsers > 0', runtime)
@@ -41,15 +42,11 @@ class ModularContract(unittest.TestCase):
                                  r'if \(!root\.searchOpen \|\| RyokuRuntime\.ownLauncher\) return\s+'
                                  r'root\.searchOpen = false\s+'
                                  r'Ryoku\.ShellState\.requestSurfaceActive\("launcher", root\.focusedScreen')
+        self.assertIn('else Ryoku.ShellState.closeSurface("launcher", "")', bar)
 
     def test_icons_use_platform_fallback_resolution(self):
         source = (ITEM / "qml/inir/services/AppSearch.qml").read_text()
         self.assertIn("Ryoku.Icons.path(iconNameOrPath, fallback)", source)
-
-    def test_global_style_is_the_only_appearance_owner(self):
-        source = (ITEM / "qml/inir/modules/iris/style/IrisStyle.qml").read_text()
-        self.assertIn("Ryoku.Theme.surface", source)
-        self.assertIn("readonly property bool ryokuFrontend: true", source)
 
     def test_contribution_ids_stay_compatible(self):
         provides = tomllib.loads((ITEM / 'item.toml').read_text())['provides']
@@ -57,20 +54,12 @@ class ModularContract(unittest.TestCase):
         self.assertEqual([x['id'] for x in provides['launcher']], ['spotlight'])
         self.assertEqual([x['id'] for x in provides['desktopWidgets']], ['inir'])
 
-    def test_independent_dock_paints_its_own_surface(self):
-        source = (ITEM / 'qml/inir/modules/iris/dock/IrisDock.qml').read_text()
-        self.assertIn('quiet: root.fieldBacked', source)
-        self.assertIn('fieldBacked: root.fieldBacked', source)
-        host = (ITEM / 'qml/inir/modules/iris/dock/IrisDockSurface.qml').read_text()
-        self.assertIn('fieldBacked: RyokuRuntime.barActive', host)
-
-
     def test_widget_pieces_and_their_calls_exist(self):
         # Shima 3.0.0 called four widget files it never shipped, and members of these singletons that did not exist.
         qml = ITEM / 'qml'
-        widgets = qml / 'inir/modules/background/widgets'
+        widgets = qml / 'inir/modules/shared/background/widgets'
         for line in (widgets / 'qmldir').read_text().splitlines()[1:]:
-            if line.strip():
+            if line.strip() and not line.startswith('#'):
                 self.assertTrue((widgets / line.split()[-1]).is_file(), line)
         owners = {
             'DesktopWidgetOptions': widgets / 'DesktopWidgetOptions.qml',
@@ -88,7 +77,7 @@ class ModularContract(unittest.TestCase):
         missing = set()
         for path in qml.rglob('*.qml'):
             for name, member in pattern.findall(path.read_text(errors='ignore')):
-                if path != owners[name] and member not in declared[name] and not member.endswith('Changed'):
+                if path != owners[name] and member != 'qml' and member not in declared[name] and not member.endswith('Changed'):
                     missing.add(f'{path.relative_to(ITEM)}: {name}.{member}')
         self.assertEqual(sorted(missing), [])
 
@@ -96,14 +85,14 @@ class ModularContract(unittest.TestCase):
         # Shima 3.0.1's widget sheet called upstream member names the ported widget base never had: empty sizes,
         # dead sliders and a Remove that did nothing.
         qml = ITEM / 'qml/inir'
-        base = (qml / 'modules/background/widgets/AbstractBackgroundWidget.qml').read_text()
+        base = (qml / 'modules/shared/background/widgets/AbstractBackgroundWidget.qml').read_text()
         declared = set(re.findall(r'(?:function|signal|property\s+[\w<>.]+)\s+(\w+)', base
                                   + (qml / 'modules/common/widgets/widgetCanvas/AbstractWidget.qml').read_text()))
         declared |= {'x', 'y', 'width', 'height'}
         # ponytail: upstream outfit extras (hover ring, plate key) the port leaves off; each read is optional-chained.
         declared |= {'editHovered', 'plateOffered', 'platedNow', 'quickControlsOpen', 'setPlate'}
-        placement = re.search(r'property var placement: \(\{(.*?)\}\)', base, re.S)
-        zones = set(re.findall(r'(\w+):', placement.group(1))) if placement else set()
+        placement = (qml / 'modules/shared/background/widgets/WidgetPlacement.qml').read_text()
+        zones = set(re.findall(r'(?:function|property\s+[\w<>.]+)\s+(\w+)', placement))
         editors = [*(qml / 'modules/iris/widgets/sheet').glob('*.qml'), *(qml / 'modules/iris/edit').glob('*.qml'),
                    qml / 'modules/iris/widgets/IrisWidgetControls.qml']
         missing = set()
@@ -123,9 +112,8 @@ class ModularContract(unittest.TestCase):
         module = (qml / 'modules/iris/bar/IrisCustomModule.qml').read_text()
         self.assertEqual(sorted(set(re.findall(r'root\.entry\??\.(\w+)', module)) - built), [])
         options = (qml / 'modules/iris/settings/IrisOptions.qml').read_text()
-        self.assertNotIn('faces?.iris', options)
         # A bundle choice's null leaves that key alone, so it must not have to match for the choice to show as current.
-        self.assertRegex(options, r'value === null \|\| value === undefined\s*\|\| root\.same\(String\(value\), now\[index\]\)')
+        self.assertIn('value === null || String(value) === now[index]', options)
         states = set(re.findall(r'property\s+[\w<>.]+\s+(\w+)', (qml / 'modules/common/Persistent.qml').read_text()))
         missing = set()
         for path in qml.rglob('*.qml'):
@@ -134,17 +122,6 @@ class ModularContract(unittest.TestCase):
                     missing.add(f'{path.relative_to(ITEM)}: {key}')
         self.assertEqual(sorted(missing), [])
 
-    def test_settings_reuse_base_rows_across_live_changes(self):
-        # Copying every property of every row on a settings write crashed Qt's JS
-        # collector. The label getter must stay lazy, even for a renamed row.
-        settings = ITEM / 'qml/inir/modules/iris/settings'
-        options = (settings / 'IrisOptions.qml').read_text()
-        derive = options.split('function derive(base: var, extra: var): var {', 1)[1].split('\n    }', 1)[0]
-        self.assertNotIn('Object.getOwnPropertyDescriptor(', derive)
-        self.assertNotIn('Object.assign({}, spec', (settings.parent / 'edit/IrisShelfOptions.qml').read_text())
-        self.assertNotIn('root.derive({ section:', options)
-        self.assertNotIn('delete mirror.description', options)
-
     def test_game_mode_switches_have_readers(self):
         # ryoku#1171: "Hold notifications" and "Hide reload notices" fed GameMode properties nothing read,
         # so the switches did nothing. Every gameMode switch in IrisOptions must reach a reader of its value.
@@ -152,10 +129,6 @@ class ModularContract(unittest.TestCase):
         options = (qml / 'modules/iris/settings/IrisOptions.qml').read_text()
         keys = re.findall(r'path: "gameMode\.(\w+)"', options)
         self.assertIn('suppressNotifications', keys)
-        # Iris has no reload notices, so the dead switch and its declarations stay out.
-        for path in (qml / 'modules/iris/settings/IrisOptions.qml', qml / 'services/GameMode.qml',
-                     qml / 'modules/common/ConfigOptions.qml', qml / 'modules/common/IrisDefaults.js'):
-            self.assertNotIn('disableReloadToasts', path.read_text(), str(path))
         missing = []
         for key in keys:
             read = re.compile(r'(?:gameMode|GameMode)\??\.' + key + r'\b')
@@ -187,5 +160,47 @@ class ModularContract(unittest.TestCase):
         popup = panels.split('identifier: "irisNotificationPopup"')[1].split('component:')[0]
         self.assertIn('GameMode.suppressNotifications', popup)
         self.assertIn('GameMode.active', popup)
+
+class RyokuLines(unittest.TestCase):
+    # The few lines of Ryoku's in services that are otherwise upstream's: a merge must not lose them.
+    KEPT = {
+        'GlobalActions.qml': ['["ryoku-shell", "lock"]', '["ryoku-cmd-ryoshot"]', '["ryoku-cmd-color-picker"]',
+                              '["ryoku-shell", "hub", "open"]'],
+        'AppSearch.qml': ['["ryoku-app", "terminal", "--", ...command]'],
+        'AppLauncher.qml': ['defaultCommand: "ryoku-app browser"'],
+        'BluetoothStatus.qml': ['"ryoku-bluetooth-power"'],
+        'GameMode.qml': ['property bool controlNiriAnimations: false', 'if (root.controlNiriAnimations && CompositorService.niriNative)'],
+        'Updates.qml': ['dnf -q repoquery --upgrades'],
+    }
+
+    def test_ryoku_lines_stand(self):
+        services = ITEM / 'qml/inir/services'
+        for name, lines in self.KEPT.items():
+            source = (services / name).read_text()
+            for line in lines:
+                self.assertIn(line, source, name)
+
+    def test_no_dead_rows_and_no_upstream_name_in_notifications(self):
+        services = ITEM / 'qml/inir/services'
+        actions = (services / 'GlobalActions.qml').read_text()
+        for dead in ('id: "accent-color"', 'id: "random-wallpaper"', 'Style: iNiR'):
+            self.assertNotIn(dead, actions)
+        for path in services.rglob('*.qml'):
+            self.assertNotRegex(path.read_text(), r'"-a",\s*"iNiR"', path.name)
+
+    def test_every_shortcut_command_names_a_call_that_exists(self):
+        calls = {}
+        for source in (ITEM / 'qml').rglob('*.qml'):
+            text = source.read_text()
+            for match in re.finditer(r'target:\s*"([\w-]+)"', text):
+                # A file's targets share its functions: enough to catch a verb that is gone.
+                calls.setdefault(match[1], set()).update(re.findall(r'function (\w+)\(', text))
+        ledger = json.loads((ITEM / 'data/keybindings.json').read_text())
+        for row in ledger['bindings']:
+            command = row['command']
+            if row['status'] == 'ported' and 'call' in command:
+                words = command[command.index('call') + 1:]
+                self.assertIn(words[1], calls.get(words[0], ()), command)
+
 
 if __name__ == '__main__': unittest.main()

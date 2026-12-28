@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import "../../../"
-import "../../../reusables"
 import "../christmas"
 
 Item {
@@ -142,46 +141,36 @@ Item {
         }
     }
 
-    readonly property var lightPalette: [Festive.red, Festive.gold, Festive.green, Festive.blue]
-    readonly property int baseLightCount: (!decor.continuous && decor.width >= 60) ? Math.max(3, Math.min(12, Math.floor(decor.width / Math.max(40, 75 * decor.u)))) : 0
-
-    FestiveTimeline {
-        id: baseLightTimeline
-        running: decor.running && decor.visible && decor.baseLightCount > 0
-    }
-
     Repeater {
-        model: decor.baseLightCount
+        model: (!decor.continuous && decor.width >= 60) ? Math.max(3, Math.min(12, Math.floor(decor.width / Math.max(40, 75 * decor.u)))) : 0
         delegate: Item {
             id: baseLight
             required property int index
-            readonly property color lightColor: decor.lightPalette[index % decor.lightPalette.length]
+            readonly property int total: Math.max(3, Math.min(12, Math.floor(decor.width / Math.max(40, 75 * decor.u))))
+            readonly property var colors: [Festive.red, Festive.gold, Festive.green, Festive.blue]
+            readonly property color lightColor: colors[index % colors.length]
             readonly property real dotSize: Math.max(2.0, Math.min(4.0, 2.8 * decor.u))
-            readonly property real delayMs: (index * 330) % 1400
-            readonly property real halfMs: 850 + index * 85
-            readonly property real totalMs: delayMs + halfMs * 2
-            readonly property real glow: {
-                if (!baseLightTimeline.running) return 1.0;
-                let t = (baseLightTimeline.elapsed * 1000) % baseLight.totalMs;
-                if (t < baseLight.delayMs) return 1.0;
-                t -= baseLight.delayMs;
-                if (t < baseLight.halfMs) return 1.0 - 0.72 * (0.5 - 0.5 * Math.cos(Math.PI * (t / baseLight.halfMs)));
-                t -= baseLight.halfMs;
-                return 0.28 + 0.72 * (0.5 - 0.5 * Math.cos(Math.PI * (t / baseLight.halfMs)));
-            }
+            property real glow: 1.0
 
             width: dotSize * 3.0
             height: width
-            x: decor.width * ((index + 0.5) / decor.baseLightCount) - width / 2
+            x: decor.width * ((index + 0.5) / total) - width / 2
             y: decor.height - dotSize * 1.8 - height / 2
+
+            SequentialAnimation on glow {
+                running: decor.running && decor.visible
+                loops: Animation.Infinite
+                PauseAnimation { duration: (baseLight.index * 330) % 1400 }
+                NumberAnimation { to: 0.28; duration: 850 + baseLight.index * 85; easing.type: Easing.InOutSine }
+                NumberAnimation { to: 1.0; duration: 850 + baseLight.index * 85; easing.type: Easing.InOutSine }
+            }
 
             Rectangle {
                 anchors.centerIn: parent
                 width: parent.width
                 height: width
                 radius: width / 2
-                color: baseLight.lightColor
-                opacity: 0.28 * baseLight.glow
+                color: Qt.rgba(baseLight.lightColor.r, baseLight.lightColor.g, baseLight.lightColor.b, 0.28 * baseLight.glow)
             }
 
             Rectangle {
@@ -194,17 +183,14 @@ Item {
         }
     }
 
-    Loader {
-        active: decor.continuous
+    WidgetSnowDrift {
+        visible: decor.continuous
         anchors.fill: parent
-        sourceComponent: WidgetSnowDrift {
-            anchors.fill: parent
-            u: decor.u
-            running: decor.running
-            count: 3
-            maxOpacity: 0.28
-            minFaceSize: 90
-            seed: 561
-        }
+        u: decor.u
+        running: decor.running && decor.continuous
+        count: 3
+        maxOpacity: 0.28
+        minFaceSize: 90
+        seed: 561
     }
 }

@@ -9,7 +9,6 @@ import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
-import Ryoku.Ui.Singletons
 
 IrisWidgetFace {
     id: root
@@ -46,8 +45,7 @@ IrisWidgetFace {
         Layout.fillWidth: root.tiles
         Layout.preferredWidth: root.tiles ? 1 : root.cell
         Layout.preferredHeight: root.tiles ? root.dp(root.large ? 46 : 40) : root.disc + root.nameHeight
-        opacity: toggle.available || discSkinned ? 1 : 0.4
-        readonly property bool discSkinned: IrisDesign.has("controlTile")
+        readonly property bool discSkinned: IrisDesign.has("controlTile") && (root.album || !IrisDesign.album)
 
         // The tile behind a wide control: the whole of it is the key.
         Rectangle {
@@ -56,14 +54,14 @@ IrisWidgetFace {
             anchors.fill: parent
             radius: Math.min(root.innerRadius, height / 2)
             // a chamfered Design cuts the tile with its die, as every plate on its bodies
-            readonly property color fill: tap.pressed ? root.fillActive : hover.hovered ? root.fillHover : root.fillQuiet
+            readonly property color fill: root.album ? "transparent" : tap.pressed ? root.fillActive : hover.hovered ? root.fillHover : root.fillQuiet
             color: tilePlate.fill
             scale: tap.pressed ? IrisStyle.pressScale(0.97) : 1
-            Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
             Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
             ColumnLayout {
                 anchors.left: parent.left
-                anchors.leftMargin: disc.width + root.dp(14)
+                anchors.leftMargin: disc.x + disc.width + root.dp(8)
                 anchors.right: parent.right
                 anchors.rightMargin: root.dp(8)
                 anchors.verticalCenter: parent.verticalCenter
@@ -71,17 +69,17 @@ IrisWidgetFace {
                 FaceText {
                     face: root
                     Layout.fillWidth: true
-                    text: I18n.tr(toggle.label)
+                    text: toggle.label
                     size: 12
                     weight: Font.DemiBold
-                    color: toggle.available ? root.ink : root.inkTertiary
+                    color: toggle.available ? root.ink : root.inkSecondary
                 }
                 FaceText {
                     face: root
                     Layout.fillWidth: true
                     text: toggle.available ? toggle.status : Translation.tr("Unavailable")
                     size: 10.5
-                    color: toggle.on ? root.inkSecondary : root.inkTertiary
+                    color: root.inkSecondary
                 }
             }
         }
@@ -90,9 +88,11 @@ IrisWidgetFace {
             id: disc
             width: root.tiles ? parent.height - root.dp(12) : root.disc
             height: width
-            x: root.tiles ? root.dp(6) : Math.round((parent.width - width) / 2)
+            // Bare, a tile's disc stands on the margin; on its plate it keeps the plate's own.
+            x: root.tiles ? (root.album ? 0 : root.dp(6)) : Math.round((parent.width - width) / 2)
             y: root.tiles ? Math.round((parent.height - height) / 2) : 0
             radius: IrisStyle.capsule(height)
+            opacity: toggle.available || disc.skinned ? 1 : 0.45
             color: disc.skinned ? "transparent" : toggle.on ? toggle.tint : tap.pressed ? root.fillActive : hover.hovered ? root.fillHover : root.fill
             scale: tap.pressed && !disc.skinned ? IrisStyle.pressScale(0.94) : 1
             // A Design's control key (IrisDesign part `controlTile`) draws it, as it draws the Control Center's.
@@ -102,8 +102,8 @@ IrisWidgetFace {
             readonly property bool visualFocus: false
             readonly property var skinData: ({ shape: "disc", control: ({ lit: toggle.on, ready: toggle.available, glyph: toggle.glyph,
                 label: toggle.label, tint: toggle.tint }) })
-            IrisSkin { id: discSkin; part: "controlTile"; host: disc }
-            Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
+            IrisSkin { id: discSkin; part: toggle.discSkinned ? "controlTile" : ""; host: disc }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
             Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
 
             MaterialSymbol {
@@ -121,10 +121,10 @@ IrisWidgetFace {
             y: disc.height + root.dp(6)
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
-            text: I18n.tr(toggle.label)
+            text: toggle.label
             size: 10.5
             weight: Font.DemiBold
-            color: toggle.available ? (toggle.on ? root.ink : root.inkSecondary) : root.inkTertiary
+            color: toggle.on ? root.ink : root.inkSecondary
         }
         // On the whole control, not the disc: a tap on a tile's name did nothing.
         HoverHandler { id: hover; enabled: toggle.available; cursorShape: Qt.PointingHandCursor }
@@ -165,7 +165,7 @@ IrisWidgetFace {
                 on: BluetoothStatus.enabled
                 available: BluetoothStatus.available
                 tint: root.accent
-                onToggled: BluetoothStatus.toggle()
+                onToggled: { if (Bluetooth.defaultAdapter) Bluetooth.defaultAdapter.enabled = !Bluetooth.defaultAdapter.enabled }
             }
             Toggle {
                 visible: root.shows("focus")
@@ -219,27 +219,29 @@ IrisWidgetFace {
         }
 
         IrisCapsuleSlider {
+            album: root.album
             visible: !root.small && root.sliders
             Layout.fillWidth: true
             Layout.preferredHeight: root.dp(34)
             muted: Audio.sink?.audio?.muted ?? false
             icon: muted ? "volume_off" : (Audio.value ?? 0) < 0.34 ? "volume_mute" : (Audio.value ?? 0) < 0.67 ? "volume_down" : "volume_up"
             value: Math.min(1, Audio.value ?? 0)
-            // the level wears the person's accent, as the discs that are on do (Apple); Nothing keeps its ink
-            fillColor: IrisStyle.wearsNothing(root) ? IrisStyle.text : IrisStyle.appleAccentFill
-            inkOnFill: IrisStyle.wearsNothing(root) ? IrisStyle.surface : IrisStyle.appleInkOnAccentFill
+            // the level wears the widget's accent, as the discs that are on do; Nothing keeps its ink
+            fillColor: root.nothing ? root.ink : root.accent
+            inkOnFill: root.nothing ? root.knockout : root.onFill(root.accent)
             Accessible.name: Translation.tr("Volume")
             onMoved: next => Audio.setSinkVolume(next)
             onIconClicked: Audio.toggleMute()
         }
         IrisCapsuleSlider {
+            album: root.album
             visible: root.large && root.monitor !== null && root.sliders
             Layout.fillWidth: true
             Layout.preferredHeight: root.dp(34)
             icon: "light_mode"
             value: root.monitor?.brightness ?? 0
-            fillColor: IrisStyle.wearsNothing(root) ? IrisStyle.text : IrisStyle.appleAccentFill
-            inkOnFill: IrisStyle.wearsNothing(root) ? IrisStyle.surface : IrisStyle.appleInkOnAccentFill
+            fillColor: root.nothing ? root.ink : root.accent
+            inkOnFill: root.nothing ? root.knockout : root.onFill(root.accent)
             Accessible.name: Translation.tr("Brightness")
             onMoved: next => root.monitor?.setBrightness(next)
         }

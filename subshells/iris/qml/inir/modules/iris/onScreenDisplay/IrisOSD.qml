@@ -15,7 +15,6 @@ import inir.modules.iris.style
 import inir.modules.iris.field as Field
 import inir.modules.iris.components
 import inir.modules.iris.bar.island
-import shell.services as Ryoku
 
 Scope {
     id: root
@@ -34,8 +33,8 @@ Scope {
         live: root.presentationVisible
     }
     readonly property var brightnessMonitor: Brightness.getMonitorForScreen(root.screen)
-    readonly property bool fullscreen: GameMode.hasFullscreenOnOutput(root.screen?.name ?? "")
-        && !WorkspaceService.inOverview
+    readonly property bool fullscreen: (CompositorService.fullscreenStateSupported ?? CompositorService.isNiri)
+        && GameMode.hasFullscreenOnOutput(root.screen?.name ?? "") && !NiriService.inOverview
     readonly property var prefs: Config.options?.iris?.osd
     readonly property bool atTop: root.prefs?.position === "top"
     readonly property real edgeMargin: Math.max(0, Math.min(240, Number(root.prefs?.offset ?? 18))) * IrisStyle.density
@@ -56,11 +55,10 @@ Scope {
         if (root.gameRule === "quiet") return nextKind !== "media" && nextKind !== "keyboard" && nextKind !== "connection"
         return nextKind !== "keyboard" || (root.prefs?.keyboard ?? true)
     }
-    function showLevel(nextKind: string, volumeChange = false, muteChange = false): void {
+    function showLevel(nextKind: string): void {
         if (root.levelsMode === "off") return
-        if (nextKind === "mic" && volumeChange && !Ryoku.OsdFeed.acceptsMicVolume(Audio.micVolume)) return
         const touched = nextKind === "brightness" ? Brightness.lastUserChange : Audio.lastUserChange
-        if (nextKind !== "volume" && !muteChange && root.levelsMode === "yours" && Date.now() - touched > 1200) return
+        if (root.levelsMode === "yours" && Date.now() - touched > 1200) return
         root.show(nextKind, root.holdMs)
     }
 
@@ -87,7 +85,7 @@ Scope {
     }
 
     readonly property real value: root.kind === "brightness"
-        ? (root.brightnessMonitor?.brightness ?? 0)
+        ? (root.brightnessMonitor?.ready ? root.brightnessMonitor.brightness : NaN)
         : root.kind === "mic"
             ? Math.max(0, Math.min(1, Audio.micVolume ?? 0))
             : Math.max(0, Math.min(1, Audio.value ?? 0))
@@ -150,12 +148,12 @@ Scope {
     Connections {
         target: Audio.sink?.audio ?? null
         function onVolumeChanged(): void { root.showLevel("volume") }
-        function onMutedChanged(): void { root.showLevel("volume", false, true) }
+        function onMutedChanged(): void { root.showLevel("volume") }
     }
     Connections {
         target: Audio
-        function onMicVolumeChanged(): void { root.showLevel("mic", true) }
-        function onMicMutedChanged(): void { root.showLevel("mic", false, true) }
+        function onMicVolumeChanged(): void { root.showLevel("mic") }
+        function onMicMutedChanged(): void { root.showLevel("mic") }
         function onSinkProtectionTriggered(reason: string): void {
             root.warningText = reason
             root.show("warning", root.holdMs + 1100)

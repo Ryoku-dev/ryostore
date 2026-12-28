@@ -1,73 +1,89 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Controls
 import QtQuick.Layouts
-import Quickshell.Io
-import Ryoku.Ui.Singletons
 import inir
 import inir.services
+import inir.services.deferred
 import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.iris.components
 import inir.modules.iris.style
+import "IrisBinds.js" as IrisBinds
 
-// Ryoku: the shortcuts are Ryoku's keybind catalogue (`ryoku-hub keybinds`), one legend for every compositor Ryoku
-// drives, instead of a parse of the niri config. A rebind goes through Ryoku's single writer
-// (`ryoku-hub desktop set-rebind <default> <chosen>`), which applies it on Hyprland and niri alike; new custom
-// shortcuts are made in Ryoku Settings › Keybinds, where their action picker lives.
 Flickable {
     IrisScrollFeel {}
     id: root
 
     readonly property real d: IrisStyle.settingsDensity
+    readonly property bool isNiri: CompositorService.isNiri
+    readonly property bool hasEnriched: NiriKeybinds.enrichedCategories.length > 0
+    readonly property bool canEdit: false // Ryoku writes the keys
     readonly property int markInset: Math.round(52 * root.d)
     property string query: ""
     property var open: ({})
     property string statusMsg: ""
     property string statusType: "saved"
+    property bool adding: false
 
     clip: true
     contentHeight: pageColumn.implicitHeight + 40 * root.d
     ScrollBar.vertical: IrisScrollBar {}
 
     function displayCategoryName(name: string): string {
-        return I18n.tr(name)
+        return name === "ii Shell" ? Translation.tr("Shima Shell") : Translation.tr(name)
     }
-    function categoryGlyph(name: string): string {
-        const glyphs = {
-            "Windows": "web_asset", "Focus": "center_focus_strong", "Move": "open_with", "Resize": "photo_size_select_large",
-            "Workspaces": "grid_view", "Displays": "monitor", "Apps": "apps", "Shell": "auto_awesome", "Media": "volume_up",
-            "Hardware": "settings_power", "Mouse": "mouse", "Custom": "add_circle", "Screenshots": "screenshot_region"
-        }
-        return glyphs[name] ?? "keyboard"
+    function categoryGlyph(name: string): string { return IrisBinds.glyphOf(name) }
+    // A host may print each category's mark its own way (Prism: a cover of its art); iRiS's squircle otherwise. The
+    // delegate reads `glyph` and `name` from its Loader.
+    property Component markDelegate: null
+    // How wide the column reads; a host with its own measure (Prism) sets it, so the page runs under its head.
+    property Component pageHeading: null
+    property real measure: 820 * root.d
+    // A host that boxes nothing (Prism) sets it: the list and the inspector stand on its page, ruled by hairlines alone.
+    property bool bare: false
+    function categoryTint(name: string): color { return IrisStyle.identityColor(IrisBinds.tintOf(name)) }
+    function parseCombo(combo: string): var {
+        if (!combo || combo.length === 0) return { mods: [], key: "" }
+        const parts = combo.split("+")
+        if (parts.length === 1) return { mods: [], key: parts[0] }
+        return { mods: parts.slice(0, parts.length - 1), key: parts[parts.length - 1] }
     }
-    function categoryTint(name: string): color {
-        const tints = {
-            "Windows": "sky", "Focus": "teal", "Move": "green", "Resize": "red", "Workspaces": "indigo", "Displays": "blue",
-            "Apps": "blue", "Shell": "purple", "Media": "pink", "Hardware": "gray", "Mouse": "lavender", "Custom": "orange",
-            "Screenshots": "orange"
-        }
-        return IrisStyle.identityColor(tints[name] ?? "gray")
+    readonly property var keySubstitutions: ({
+        "Mod": "Super", "Slash": "/", "Comma": ",", "Period": ".", "Minus": "−", "Equal": "=",
+        "Return": "Enter", "Escape": "Esc", "Left": "←", "Right": "→", "Up": "↑", "Down": "↓",
+        "Page_Up": "PgUp", "Page_Down": "PgDn", "BackSpace": "⌫", "Print": "PrtSc", "Delete": "Del", "Insert": "Ins",
+        "WheelScrollUp": "Scroll ↑", "WheelScrollDown": "Scroll ↓", "WheelScrollLeft": "Scroll ←", "WheelScrollRight": "Scroll →"
+    })
+    // Named keys read as the keyboard above names them (Shift → Mayús, Space → Espacio); letters and marks stay.
+    readonly property var capWords: ["Shift", "Ctrl", "Alt", "Super", "Space", "Esc", "PrtSc", "Home", "End", "PgUp", "PgDn", "Del", "Ins"]
+    function capText(key: string): string {
+        const name = root.keySubstitutions[key] ?? key
+        return root.capWords.includes(name) ? Translation.tr(name) : name
     }
-    readonly property var allCategories: KeybindCatalogue.categories.map(category => ({
-        name: category.name,
-        binds: (category.binds ?? []).map(bind => {
-            const keys = KeybindCatalogue.keysOf(bind)
-            return { mods: keys.slice(0, -1), key: keys[keys.length - 1] ?? "", action: String(bind.label ?? bind.desc ?? ""),
-                hint: String(bind.hint ?? ""), unhonored: String(bind.unhonored ?? ""), disabled: String(bind.unhonored ?? "").length > 0,
-                keyCombo: String(bind.chord ?? bind.combo ?? ""), defaultCombo: String(bind.default ?? bind.combo ?? ""),
-                rebindable: bind.rebindable === true && bind.locked !== true }
-        })
-    }))
+    readonly property var allCategories: {
+        const source = root.hasEnriched ? NiriKeybinds.enrichedCategories : (NiriKeybinds.keybinds?.children ?? [])
+        return source.map(category => ({
+            name: category.name,
+            binds: root.hasEnriched
+                ? (category.binds ?? []).map(i => {
+                    const b = NiriKeybinds.allBinds[i] ?? {}
+                    const parsed = root.parseCombo(b.key_combo ?? "")
+                    return { mods: parsed.mods, key: parsed.key, action: Translation.trLabel(b.description ?? b.action ?? ""), disabled: b.commented ?? false,
+                        keyCombo: b.key_combo ?? "", actionRaw: b.action_raw ?? b.action ?? "", optionsStr: b.options ?? "" }
+                })
+                : (category.children?.[0]?.keybinds ?? []).map(item => ({ mods: item.mods ?? [], key: item.key ?? "", action: Translation.trLabel(item.comment ?? ""),
+                    disabled: false, keyCombo: "", actionRaw: "", optionsStr: "" }))
+        }))
+    }
     readonly property var shownCategories: {
         const terms = root.query.toLowerCase().split(/\s+/).filter(term => term.length > 0)
         if (terms.length === 0) return root.allCategories
         return root.allCategories.map(category => ({
             name: category.name,
             binds: category.binds.filter(bind => {
-                const text = [bind.action, bind.hint, bind.keyCombo, ...bind.mods, bind.key, root.displayCategoryName(category.name)].join(" ").toLowerCase()
+                const text = [bind.action, bind.keyCombo, ...bind.mods, bind.key, root.displayCategoryName(category.name)].join(" ").toLowerCase()
                 return terms.every(term => text.includes(term))
             })
         })).filter(category => category.binds.length > 0)
@@ -77,77 +93,72 @@ Flickable {
         next[name] = !next[name]
         root.open = next
     }
-    // Ryoku chords read "SUPER + SHIFT + E"; typed as "Super+Shift+E" they mean the same.
-    function normChord(chord: string): string {
-        return String(chord).split("+").map(part => part.trim()).filter(part => part.length > 0)
-            .map(part => /^(super|mod|ctrl|control|alt|shift)$/i.test(part) ? part.toUpperCase().replace(/^MOD$/, "SUPER").replace(/^CONTROL$/, "CTRL") : part)
-            .join(" + ")
-    }
-    function bindUsing(chord: string): var {
-        const wanted = root.normChord(chord).toLowerCase()
-        for (const category of root.allCategories)
-            for (const bind of category.binds)
-                if (root.normChord(bind.keyCombo).toLowerCase() === wanted) return bind
-        return null
-    }
-
-    // One rebind at a time through Ryoku's writer; the catalogue reloads once it lands.
-    property var pendingEditor: null
-    function rebind(defaultCombo: string, chosen: string, editor: var): bool {
-        if (rebindProc.running) return false
-        root.pendingEditor = editor
-        rebindProc.chosen = chosen
-        rebindProc.command = ["ryoku-hub", "desktop", "set-rebind", defaultCombo, chosen]
-        rebindProc.running = true
-        return true
-    }
-    Process {
-        id: rebindProc
-        property string chosen: ""
-        stderr: StdioCollector { id: rebindErr }
-        onExited: code => {
-            const editor = root.pendingEditor
-            root.pendingEditor = null
-            if (code === 0) {
-                root.statusType = rebindProc.chosen.length > 0 ? "saved" : "removed"
-                root.statusMsg = rebindProc.chosen.length > 0 ? Translation.tr("Saved:") + " " + rebindProc.chosen : Translation.tr("Back to its default")
-                statusTimer.restart()
-                KeybindCatalogue.reload()
-                if (editor) editor.done()
-            } else {
-                const message = rebindErr.text.trim() || Translation.tr("Ryoku could not save that shortcut")
-                root.statusType = "error"
-                root.statusMsg = message
-                statusTimer.stop()
-                if (editor) { editor.saving = false; editor.error = message }
-            }
-        }
-    }
 
     Timer {
         id: statusTimer
         interval: 3000
         onTriggered: root.statusMsg = ""
     }
+    Connections {
+        target: NiriKeybinds
+        function onBindSaved(keyCombo) {
+            root.statusType = "saved"
+            root.statusMsg = Translation.tr("Saved:") + " " + keyCombo
+            statusTimer.restart()
+        }
+        function onBindRemoved(keyCombo) {
+            root.statusType = "removed"
+            root.statusMsg = Translation.tr("Removed:") + " " + keyCombo
+            statusTimer.restart()
+        }
+        function onBindError(message) {
+            root.statusType = "error"
+            root.statusMsg = message
+            statusTimer.stop()
+        }
+    }
 
     ColumnLayout {
         id: pageColumn
-        width: Math.min(root.width - 32 * root.d, 820 * root.d)
+        width: Math.min(root.width - 32 * root.d, root.measure)
         x: Math.round((root.width - width) / 2)
-        y: Math.round(6 * root.d)
+        y: Math.round((root.pageHeading !== null ? 18 : 6) * root.d)
         spacing: 14 * root.d
+        Loader {
+            Layout.fillWidth: true
+            active: root.pageHeading !== null
+            visible: active
+            sourceComponent: root.pageHeading
+        }
+
+        // The keyboard first, on what Mod does: every key's bind at a glance, changed where it sits.
+        IrisKeyboardMap {
+            Layout.fillWidth: true
+            Layout.bottomMargin: Math.round(6 * root.d)
+            visible: root.hasEnriched
+            startHeld: ["Mod"]
+            choosing: false
+            bare: root.bare
+        }
 
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: Math.round(36 * root.d)
             radius: IrisStyle.capsule(height)
-            color: filter.activeFocus ? IrisStyle.fill : IrisStyle.readingCard
-            border.width: filter.activeFocus ? 1 : 0
+            color: IrisDesign.wears("settings") ? "transparent" : filter.activeFocus ? IrisStyle.fill : IrisStyle.readingCard
+            border.width: filter.activeFocus && !IrisDesign.wears("settings") ? 1 : 0
             border.color: IrisStyle.tintBorder(IrisStyle.accent)
+            Rectangle {
+                visible: IrisDesign.wears("settings")
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: 1
+                color: filter.activeFocus ? IrisStyle.text : IrisTone.line
+            }
             MaterialSymbol {
                 id: filterGlyph
                 anchors.left: parent.left
-                anchors.leftMargin: 14 * root.d
+                anchors.leftMargin: IrisDesign.wears("settings") ? 0 : 14 * root.d
                 anchors.verticalCenter: parent.verticalCenter
                 text: "search"
                 iconSize: Math.round(17 * root.d)
@@ -171,7 +182,7 @@ Flickable {
                 Keys.onEscapePressed: event => { if (text.length > 0) { text = ""; event.accepted = true } else event.accepted = false }
                 IrisText {
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: filter.text.length === 0
+                    visible: filter.text.length === 0 && !filter.inputMethodComposing
                     text: Translation.tr("Search an action or a key")
                     color: IrisStyle.muted
                     font.pixelSize: filter.font.pixelSize
@@ -181,22 +192,23 @@ Flickable {
 
         IrisText {
             Layout.fillWidth: true
-            Layout.leftMargin: 16 * root.d
+            Layout.leftMargin: IrisDesign.wears("settings") ? 0 : 16 * root.d
             Layout.topMargin: -6 * root.d
             text: root.statusMsg.length > 0 ? root.statusMsg
-                : !KeybindCatalogue.loaded ? Translation.tr("Loading shortcuts…")
-                : KeybindCatalogue.error.length > 0 ? Translation.tr("Could not read Ryoku's keybinds: %1").arg(KeybindCatalogue.error)
-                : Translation.tr("Ryoku's keybinds, the same on every compositor it drives")
+                : !root.isNiri ? Translation.tr("Shortcuts are only available on Niri.")
+                : NiriKeybinds.loaded ? Translation.tr("From %1").arg(NiriKeybinds.configPath)
+                : CompositorService.isUmbriel ? Translation.tr("Could not read your Umbriel config, showing the defaults")
+                : Translation.tr("Could not read your Niri config, showing the defaults")
             color: root.statusMsg.length > 0 ? (root.statusType === "error" ? IrisStyle.danger : IrisStyle.success) : IrisStyle.muted
             font.pixelSize: IrisStyle.typeMeta
             elide: Text.ElideMiddle
         }
 
-        PlatformShape.StyleRect {
+        Rectangle {
             Layout.fillWidth: true
             implicitHeight: categoryList.implicitHeight
             radius: IrisStyle.radiusTile
-            color: IrisStyle.readingCard
+            color: root.bare ? "transparent" : IrisStyle.readingCard
             visible: root.shownCategories.length > 0
             Column {
                 id: categoryList
@@ -209,62 +221,77 @@ Flickable {
         }
 
         IrisText {
-            visible: root.query.length > 0 && root.shownCategories.length === 0
+            visible: commands.any
+            Layout.leftMargin: root.bare ? 0 : 16 * root.d
+            Layout.topMargin: 8 * root.d
+            text: Translation.tr("Everything the shell can do, to try and to put on a key")
+            color: IrisStyle.muted
+            font.pixelSize: IrisStyle.typeMeta
+        }
+        IrisCommandList {
+            id: commands
+            Layout.fillWidth: true
+            visible: commands.any
+            query: root.query
+            bare: root.bare
+            markInset: root.markInset
+            capText: key => root.capText(key)
+        }
+
+        IrisText {
+            visible: root.query.length > 0 && root.shownCategories.length === 0 && !commands.any
             Layout.alignment: Qt.AlignHCenter
             Layout.topMargin: 18 * root.d
             text: Translation.tr("No shortcut matches “%1”").arg(root.query)
             color: IrisStyle.muted
         }
 
-        // A custom shortcut needs Ryoku's action picker: it is made in Ryoku Settings › Keybinds.
-        PlatformShape.StyleRect {
-            visible: KeybindCatalogue.loaded && root.query.length === 0
+        Rectangle {
+            visible: root.canEdit && root.query.length === 0
             Layout.fillWidth: true
-            implicitHeight: addHeader.height
+            implicitHeight: addColumn.implicitHeight
             radius: IrisStyle.radiusTile
-            color: IrisStyle.readingCard
-            MouseArea {
-                id: addHeader
+            color: root.bare ? "transparent" : IrisStyle.readingCard
+            Column {
+                id: addColumn
                 width: parent.width
-                height: Math.round(46 * root.d)
-                hoverEnabled: true
-                cursorShape: Qt.PointingHandCursor
-                Accessible.role: Accessible.Button
-                Accessible.name: Translation.tr("Add a shortcut")
-                onClicked: Spawn.run(["ryoku-shell", "hub", "open", "keybinds"])
-                Rectangle {
-                    anchors.fill: parent
-                    anchors.margins: 3 * root.d
-                    radius: IrisStyle.radiusRow
-                    color: addHeader.containsMouse ? IrisStyle.fillQuiet : "transparent"
+                MouseArea {
+                    id: addHeader
+                    width: parent.width
+                    height: Math.round(46 * root.d)
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.adding = !root.adding
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.margins: 3 * root.d
+                        radius: IrisStyle.radiusRow
+                        color: addHeader.containsMouse ? IrisStyle.quietHover : "transparent"
+                    }
+                    MaterialSymbol {
+                        anchors.left: parent.left
+                        anchors.leftMargin: 17 * root.d
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: root.adding ? "remove" : "add"
+                        iconSize: Math.round(20 * root.d)
+                        color: IrisStyle.accent
+                    }
+                    IrisText {
+                        anchors.left: parent.left
+                        anchors.leftMargin: root.markInset
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: Translation.tr("Add a shortcut")
+                        color: IrisStyle.accent
+                        font.pixelSize: IrisStyle.typeLabel
+                    }
                 }
-                MaterialSymbol {
-                    anchors.left: parent.left
-                    anchors.leftMargin: 17 * root.d
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "add"
-                    iconSize: Math.round(20 * root.d)
-                    color: IrisStyle.accent
-                }
-                IrisText {
-                    anchors.left: parent.left
-                    anchors.leftMargin: root.markInset
-                    anchors.right: addOut.left
-                    anchors.rightMargin: 8 * root.d
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: Translation.tr("Add a shortcut")
-                    color: IrisStyle.accent
-                    font.pixelSize: IrisStyle.typeLabel
-                    elide: Text.ElideRight
-                }
-                MaterialSymbol {
-                    id: addOut
-                    anchors.right: parent.right
-                    anchors.rightMargin: 12 * root.d
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "open_in_new"
-                    iconSize: Math.round(16 * root.d)
-                    color: addHeader.containsMouse ? IrisStyle.text : IrisStyle.textTertiary
+                Loader {
+                    width: parent.width
+                    active: root.adding
+                    visible: active
+                    sourceComponent: BindEditor {
+                        onDone: root.adding = false
+                    }
                 }
             }
         }
@@ -278,13 +305,11 @@ Flickable {
         width: parent ? parent.width : 0
         implicitHeight: categoryColumn.implicitHeight
 
-        Rectangle {
+        IrisHairline {
             visible: category.index > 0
             anchors.left: parent.left
             anchors.leftMargin: root.markInset
             anchors.right: parent.right
-            height: 1
-            color: IrisStyle.hairline
         }
         Column {
             id: categoryColumn
@@ -303,12 +328,13 @@ Flickable {
                     anchors.fill: parent
                     anchors.margins: 3 * root.d
                     radius: IrisStyle.radiusRow
-                    color: header.containsMouse ? IrisStyle.fillQuiet : "transparent"
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+                    color: header.containsMouse ? IrisStyle.quietHover : "transparent"
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                 }
                 IrisSquircle {
                     plain: IrisStyle.settingsPlainMarks
                     id: mark
+                    visible: root.markDelegate === null
                     anchors.left: parent.left
                     anchors.leftMargin: 14 * root.d
                     anchors.verticalCenter: parent.verticalCenter
@@ -316,6 +342,13 @@ Flickable {
                     height: width
                     tint: root.categoryTint(category.modelData.name)
                     glyph: root.categoryGlyph(category.modelData.name)
+                }
+                Loader {
+                    readonly property string glyph: root.categoryGlyph(category.modelData.name)
+                    readonly property string name: String(category.modelData.name)
+                    anchors.centerIn: mark
+                    active: root.markDelegate !== null
+                    sourceComponent: root.markDelegate
                 }
                 IrisText {
                     anchors.left: parent.left
@@ -361,13 +394,11 @@ Flickable {
         implicitHeight: Math.round(40 * root.d) + (editorLoader.active ? editorLoader.implicitHeight : 0)
 
         HoverHandler { id: rowHover }
-        Rectangle {
+        IrisHairline {
             anchors.left: parent.left
             anchors.leftMargin: root.markInset
             anchors.right: parent.right
             anchors.top: parent.top
-            height: 1
-            color: IrisStyle.hairline
         }
         IrisText {
             anchors.left: parent.left
@@ -375,7 +406,7 @@ Flickable {
             anchors.right: tools.left
             anchors.rightMargin: 10 * root.d
             y: Math.round((Math.round(40 * root.d) - height) / 2)
-            text: bindRow.modelData.action + (bindRow.modelData.disabled ? "  " + Translation.tr("(not on this compositor)") : "")
+            text: bindRow.modelData.action + (bindRow.modelData.disabled ? "  " + Translation.tr("(off)") : "")
             color: bindRow.modelData.disabled ? IrisStyle.muted : IrisStyle.text
             font.pixelSize: IrisStyle.typeLabel
             elide: Text.ElideRight
@@ -386,7 +417,7 @@ Flickable {
             anchors.rightMargin: 8 * root.d
             y: Math.round((Math.round(40 * root.d) - height) / 2)
             spacing: 0
-            visible: bindRow.modelData.rebindable && bindRow.modelData.keyCombo.length > 0
+            visible: root.canEdit && bindRow.modelData.keyCombo.length > 0
             opacity: rowHover.hovered || bindRow.editing ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
             IrisIconButton {
@@ -395,13 +426,12 @@ Flickable {
                 onClicked: bindRow.editing = !bindRow.editing
                 Accessible.name: Translation.tr("Edit")
             }
-            // A shipped shortcut is never deleted, only taken back to its default keys.
             IrisIconButton {
-                visible: root.normChord(bindRow.modelData.keyCombo) !== root.normChord(bindRow.modelData.defaultCombo)
-                materialIcon: "restart_alt"
+                materialIcon: "delete"
                 iconSize: Math.round(16 * root.d)
-                onClicked: root.rebind(bindRow.modelData.defaultCombo, "", null)
-                Accessible.name: Translation.tr("Reset to default")
+                danger: true
+                onClicked: NiriKeybinds.removeBind(bindRow.modelData.keyCombo)
+                Accessible.name: Translation.tr("Delete")
             }
         }
         Row {
@@ -423,8 +453,8 @@ Flickable {
             active: bindRow.editing
             sourceComponent: BindEditor {
                 combo: bindRow.modelData.keyCombo
-                defaultCombo: bindRow.modelData.defaultCombo
-                action: bindRow.modelData.action
+                action: bindRow.modelData.actionRaw
+                options: bindRow.modelData.optionsStr
                 onDone: bindRow.editing = false
             }
         }
@@ -433,21 +463,33 @@ Flickable {
     component BindEditor: ColumnLayout {
         id: editor
         property string combo: ""
-        property string defaultCombo: ""
         property string action: ""
-        // Stays open until Ryoku accepts the keys, so rejected ones keep what was typed.
+        property string options: ""
+        // Stays open until niri accepts the bind, so a rejected one keeps what was typed.
         property bool saving: false
         property string error: ""
         signal done()
+        Connections {
+            target: NiriKeybinds
+            enabled: editor.saving
+            function onBindSaved(keyCombo) {
+                editor.saving = false
+                // New keys on an existing bind move it instead of leaving a copy behind.
+                if (editor.combo.length > 0 && keyCombo !== editor.combo)
+                    NiriKeybinds.removeBindQuietly(editor.combo)
+                editor.done()
+            }
+            function onBindError(message) { editor.saving = false; editor.error = message }
+        }
         readonly property string conflict: {
             const v = comboField.text.trim()
-            if (!v || root.normChord(v) === root.normChord(editor.combo)) return ""
-            const found = root.bindUsing(v)
-            return found ? found.action : ""
+            if (!v || v === editor.combo) return ""
+            const found = (NiriKeybinds.allBinds ?? []).find(b => b.key_combo === v && !b.commented)
+            return found ? Translation.trLabel(found.description ?? found.action ?? v) : ""
         }
         spacing: 8 * root.d
         Item { implicitHeight: 2 * root.d }
-        EditorField { id: comboField; label: Translation.tr("Keys"); text: editor.combo; placeholder: "SUPER + SHIFT + E" }
+        EditorField { id: comboField; label: Translation.tr("Keys"); text: editor.combo; placeholder: "Mod+Shift+E" }
         IrisText {
             visible: editor.conflict.length > 0
             Layout.leftMargin: root.markInset
@@ -458,7 +500,8 @@ Flickable {
             font.pixelSize: IrisStyle.typeMeta
             wrapMode: Text.WordWrap
         }
-        EditorField { id: actionField; label: Translation.tr("Action"); text: editor.action; readOnly: true }
+        EditorField { id: actionField; label: Translation.tr("Action"); text: editor.action; placeholder: "toggle-overview · firefox" }
+        EditorField { id: optionsField; label: Translation.tr("Options"); text: editor.options; placeholder: "repeat=false" }
         IrisText {
             visible: editor.error.length > 0
             Layout.leftMargin: root.markInset
@@ -479,10 +522,10 @@ Flickable {
             IrisButton {
                 text: Translation.tr("Save")
                 emphasized: true
-                enabled: !editor.saving && comboField.text.trim().length > 0 && editor.conflict.length === 0
+                enabled: !editor.saving && comboField.text.trim().length > 0 && actionField.text.trim().length > 0
                 onClicked: {
                     editor.error = ""
-                    editor.saving = root.rebind(editor.defaultCombo, root.normChord(comboField.text), editor)
+                    editor.saving = NiriKeybinds.setBind(comboField.text.trim(), actionField.text.trim(), optionsField.text.trim())
                 }
             }
         }
@@ -493,7 +536,6 @@ Flickable {
         property string label: ""
         property alias text: input.text
         property string placeholder: ""
-        property alias readOnly: input.readOnly
         Layout.fillWidth: true
         Layout.leftMargin: root.markInset
         Layout.rightMargin: 14 * root.d
@@ -508,7 +550,7 @@ Flickable {
             Layout.fillWidth: true
             implicitHeight: Math.round(32 * root.d)
             radius: IrisStyle.radiusRow
-            color: input.readOnly ? IrisStyle.fillQuiet : IrisStyle.fill
+            color: IrisStyle.fill
             border.width: input.activeFocus ? 1 : 0
             border.color: IrisStyle.tintBorder(IrisStyle.accent)
             TextInput {
@@ -527,7 +569,7 @@ Flickable {
                 clip: true
                 IrisText {
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: input.text.length === 0
+                    visible: input.text.length === 0 && !input.inputMethodComposing
                     text: field.placeholder
                     color: IrisStyle.textTertiary
                     font.pixelSize: input.font.pixelSize
@@ -536,8 +578,7 @@ Flickable {
         }
     }
 
-    component KeyCap: PlatformShape.StyleRect {
-        id: cap
+    component KeyCap: Rectangle {
         property string keyText: ""
         implicitWidth: Math.max(capLabel.width + Math.round(12 * root.d), Math.round(24 * root.d))
         implicitHeight: Math.round(22 * root.d)
@@ -548,7 +589,7 @@ Flickable {
         IrisText {
             id: capLabel
             anchors.centerIn: parent
-            text: cap.keyText
+            text: root.capText(parent.keyText)
             font.pixelSize: IrisStyle.typeMeta
             font.weight: IrisStyle.weight(Font.Medium)
         }

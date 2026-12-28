@@ -1,0 +1,42 @@
+{
+  "name": "Shape",
+  "group": "Decorative shape",
+  "main": "ShapeWidget.qml",
+  "icon": "category",
+  "tint": "#bf5af2",
+  "category": "decor",
+  "about": "A plain shape of colour",
+  "keywords": "decoration decorative",
+  "sizes": ["small", "medium", "large"],
+  "freeShape": true,
+  "palette": true,
+  "face": "shape",
+  "defaultConfig": {
+    "placementStrategy": "free",
+    "shape": "Flower",
+    "treatment": "flat",
+    "outline": false,
+    "angle": 0,
+    "strokeWidth": 3,
+    "widgetScale": 100,
+    "widgetOpacity": 100,
+    "colorMode": "auto",
+    "dim": 0,
+    "backgroundOpacity": 0,
+    "borderWidth": 0,
+    "borderOpacity": 0.2,
+    "cornerRadius": -1,
+    "useBlur": false,
+    "x": 80,
+    "y": 240
+  },
+  "bare": true,
+  "plate": false,
+  "options": [
+    {"key":"shape","page":"look","label":"Shape","type":"choice","default":"Flower","scope":"instance","choicesFrom":"shapes"},
+    {"key":"outline","page":"look","label":"Fill","type":"choice","default":false,"scope":"instance","choices":[[false,"Filled"],[true,"Outline"]]},
+    {"key":"strokeWidth","page":"look","label":"Stroke width","type":"range","default":3,"scope":"instance","when":{"outline":true},"min":1,"max":16,"step":1,"unit":" px","tune":true},
+    {"key":"treatment","page":"look","label":"Treatment","type":"choice","default":"flat","scope":"instance","when":{"not":{"outline":true}},"choices":[["flat","Solid"],["inset","Inset"],["duotone","Duotone"]]},
+    {"key":"angle","page":"look","label":"Rotation","type":"range","default":0,"scope":"instance","min":0,"max":360,"step":15,"unit":"°"}
+  ]
+}

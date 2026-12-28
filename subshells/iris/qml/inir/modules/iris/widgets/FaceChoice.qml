@@ -1,9 +1,9 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import inir.services
 import inir.modules.common.widgets
 import inir.modules.iris.style
-import Ryoku.Ui.Singletons
 
 Rectangle {
     id: root
@@ -16,13 +16,9 @@ Rectangle {
     implicitWidth: row.implicitWidth + Math.round(20 * IrisStyle.density)
     implicitHeight: Math.round(34 * IrisStyle.density)
     radius: height / 2
-    color: root.selected ? IrisStyle.selectionFill
-        : hover.hovered ? IrisStyle.fillHover : IrisStyle.fillQuiet
-    border.width: root.selected && !IrisStyle.plateSelection ? 1 : 0
-    border.color: IrisStyle.tintBorder(IrisStyle.accent)
-    scale: tap.pressed ? IrisStyle.pressScale(0.97) : 1
-    Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
-    Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
+    color: tap.pressed ? IrisStyle.fillActive : root.selected ? IrisStyle.selectionFill
+        : hover.hovered || root.activeFocus ? IrisStyle.fillHover : IrisStyle.fillQuiet
+    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
 
     Row {
         id: row
@@ -38,7 +34,7 @@ Rectangle {
         }
         StyledText {
             anchors.verticalCenter: parent.verticalCenter
-            text: I18n.tr(root.label)
+            text: root.label
             color: root.selected ? IrisStyle.selectionLabel : IrisStyle.textSecondary
             font.family: IrisStyle.fontMain
             font.pixelSize: IrisStyle.typeLabel
@@ -47,8 +43,12 @@ Rectangle {
     }
 
     HoverHandler { id: hover; cursorShape: Qt.PointingHandCursor }
-    TapHandler { id: tap; onTapped: root.clicked() }
+    TapHandler { id: tap; gesturePolicy: TapHandler.WithinBounds; onTapped: root.clicked() }
     Accessible.role: Accessible.Button
     Accessible.name: root.label
     Accessible.checked: root.selected
+    activeFocusOnTab: enabled
+    Keys.onSpacePressed: root.clicked()
+    Keys.onReturnPressed: root.clicked()
+    Accessible.onPressAction: root.clicked()
 }

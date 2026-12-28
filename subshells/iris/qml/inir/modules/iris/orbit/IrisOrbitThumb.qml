@@ -34,7 +34,7 @@ Item {
     // Title strip over the bottom of the picture (the keyboard's tile and the hovered one).
     property bool titled: !root.shelved && (root.cursor || hover.hovered)
     readonly property alias hovered: hover.hovered
-    readonly property bool ready: liveShot.streaming
+    readonly property bool ready: shot.status === Image.Ready
     readonly property real d: IrisStyle.density
 
     HoverHandler { id: hover }
@@ -59,6 +59,23 @@ Item {
         opacity: root.dimmed ? root.dimOpacity : 1
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
 
+        IrisImage {
+            id: shot
+            anchors.fill: parent
+            source: root.previews && root.windowId >= 0 ? WindowPreviewService.getPreviewUrl(root.windowId) : ""
+            fillMode: Image.PreserveAspectCrop
+            asynchronous: true
+            smooth: true
+            // A screenshot is small text and hard edges: decoded at the size it is drawn, mipmaps only soften it.
+            mipmap: false
+            retainWhileLoading: true
+            sourceSize: root.decodeSize
+            // Under a stream the still steps aside: a translucent window would show both.
+            opacity: shot.painted && !liveShot.streaming ? (root.minimised ? 0.55 : 1) : 0
+            visible: opacity > 0.001
+            Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
+        }
+        // The window itself, streamed over the still while Orbit is open.
         LiveWindowCapture {
             id: liveShot
             anchors.fill: parent
@@ -71,7 +88,7 @@ Item {
             icon: IrisPieces.appIcon(root.appId)
             fallback: "application-x-executable"
             iconSize: Math.max(16, Math.min(56, Math.round(Math.min(root.width, root.height) * 0.36)))
-            opacity: root.ready ? 0 : 1
+            opacity: liveShot.streaming ? 0 : 1 - shot.opacity
             visible: opacity > 0.001
         }
 

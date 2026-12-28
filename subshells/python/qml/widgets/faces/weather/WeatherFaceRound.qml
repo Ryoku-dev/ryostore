@@ -2,6 +2,7 @@ import QtQuick
 import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import "../../../reusables"
 import "../../../"
 
@@ -11,7 +12,6 @@ Item {
     clip: true
 
     property bool previewMode: false
-    property real surfaceOpacity: 1.0
 
     property real minWidth: 90
     property real minHeight: 90
@@ -30,6 +30,8 @@ Item {
     property real pillRadius: root.pillWidth / 2
     property real iconHorizontalOffset: -12
 
+    property var weatherData: Weather.data
+    property bool hasLoadedOnce: Weather.isReady
     property bool isLoading: Weather.isLoading || !Weather.isReady
 
     property string currentHex: Weather.currentHex
@@ -48,7 +50,8 @@ Item {
         return String(num);
     }
 
-    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
+    property string formattedTemp: root.tempNumber + "°"
+    readonly property bool christmasRunning: Festive.decorations && root.visible
 
     HyperionShape.StyleRect {
         id: pillBackground
@@ -57,12 +60,11 @@ Item {
         height: root.pillLength
         radius: root.pillRadius
         rotation: 45
-        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         antialiasing: true
 
         WallpaperBlur {
             z: -1
-            opacity: root.surfaceOpacity
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare
@@ -78,24 +80,22 @@ Item {
                     faceSize: root.faceSize
                     pillRadius: root.pillRadius
                     running: root.christmasRunning
-                    surfaceOpacity: root.surfaceOpacity
                 }
             }
         }
 
-        Loader {
-            active: root.isLoading
+        Item {
             anchors.fill: parent
-            sourceComponent: Item {
-                anchors.fill: parent
-                rotation: -45
-                LoaderIcon {
-                    anchors.centerIn: parent
-                    width: root.pillWidth * 0.45
-                    height: width
-                    accentColor: ThemeBackend.mauve
-                    running: root.isLoading
-                }
+            rotation: -45
+            visible: root.isLoading
+
+            LoaderIcon {
+                anchors.centerIn: parent
+                width: root.pillWidth * 0.45
+                height: width
+                accentColor: ThemeBackend.mauve
+                running: root.isLoading
+                visible: root.isLoading
             }
         }
 

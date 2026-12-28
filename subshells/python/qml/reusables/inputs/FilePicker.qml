@@ -53,12 +53,12 @@ Popup {
     onClosed: _decrementModalCount()
     Component.onDestruction: _decrementModalCount()
     property var nameFilters: ["*"]
-    property string titleText: I18n.t("guide.file_picker.title")
-    property string doneButtonText: I18n.t("guide.file_picker.done")
+    property string titleText: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.title") : ""
+    property string doneButtonText: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.done") : "Done"
     property string fileIcon: "󰈔"
     readonly property var defaultPlaces: [
-        { name: I18n.t("guide.file_picker.places.home", "Home"), icon: "󰋜", path: "file://" + Caching.home },
-        { name: I18n.t("guide.file_picker.places.downloads", "Downloads"), icon: "󰇚", path: "file://" + Caching.home + "/Downloads" }
+        { name: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.places.home", "Home") : "Home", icon: "󰋜", path: "file://" + Caching.home },
+        { name: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.places.downloads", "Downloads") : "Downloads", icon: "󰇚", path: "file://" + Caching.home + "/Downloads" }
     ]
     property var places: defaultPlaces
     property var extraPlaces: []
@@ -151,7 +151,11 @@ Popup {
                     pickerRoot.gotoFolder(fp);
                 } else {
                     pickerRoot.selectedFilePath = pickerRoot.getAbsolutePath(fp);
-                    pickerRoot.selectedFileName = fn;
+                    try {
+                        pickerRoot.selectedFileName = decodeURIComponent(fn);
+                    } catch (e) {
+                        pickerRoot.selectedFileName = fn;
+                    }
                     pickerRoot.confirmSelection();
                 }
             } else if (pickerRoot.saveMode || pickerRoot.selectedFilePath !== "") {
@@ -178,8 +182,9 @@ Popup {
     function getAbsolutePath(pathStr) {
         if (!pathStr) return "";
         let str = pathStr.toString();
-        if (!str.startsWith("file://")) return str;
-        str = str.substring(7);
+        if (str.startsWith("file://")) {
+            str = str.substring(7);
+        }
         try {
             return decodeURIComponent(str);
         } catch (e) {
@@ -190,7 +195,7 @@ Popup {
     function openSave(initialDir, initialName) {
         saveMode = true;
         saveFileName = initialName || "";
-        if (initialDir) lastVisitedFolder = Caching.fileUrl(initialDir);
+        if (initialDir) lastVisitedFolder = "file://" + initialDir;
         openWithOptionalPath("");
         saveFileName = initialName || "";
     }
@@ -201,16 +206,26 @@ Popup {
             searchInput.clear();
         }
 
-        let p = getAbsolutePath(initialPath);
+        let p = initialPath ? initialPath.toString() : "";
+        if (p.startsWith("file://")) {
+            p = p.substring(7);
+        }
+        try {
+            p = decodeURIComponent(p);
+        } catch (e) {}
 
         if (p !== "") {
             selectedFilePath = p;
             let parts = p.split("/");
-            selectedFileName = parts[parts.length - 1];
+            try {
+                selectedFileName = decodeURIComponent(parts[parts.length - 1]);
+            } catch (e) {
+                selectedFileName = parts[parts.length - 1];
+            }
 
             let dir = parts.slice(0, -1).join("/");
             if (dir !== "") {
-                lastVisitedFolder = Caching.fileUrl(dir);
+                lastVisitedFolder = "file://" + dir;
             }
         } else {
             selectedFilePath = "";
@@ -218,7 +233,7 @@ Popup {
             if (lastVisitedFolder === "") {
                 let home = Caching.home;
                 if (home !== "") {
-                    lastVisitedFolder = Caching.fileUrl(home);
+                    lastVisitedFolder = "file://" + home;
                 }
             }
         }
@@ -235,7 +250,10 @@ Popup {
     }
 
     function gotoFolder(path) {
-        let normalizedPath = Caching.fileUrl(path);
+        let normalizedPath = path.toString();
+        if (!normalizedPath.startsWith("file://")) {
+            normalizedPath = "file://" + normalizedPath;
+        }
         folderModel.folder = normalizedPath;
         lastVisitedFolder = normalizedPath;
         selectedFilePath = "";
@@ -493,11 +511,11 @@ Popup {
                                         let rawPath = folderModel.folder.toString().replace("file://", "");
                                         try {
                                             rawPath = decodeURIComponent(rawPath);
-                                        } catch (e) { console.warn("FilePicker: decoding the folder path failed", e); }
+                                        } catch (e) {}
                                         let parts = rawPath.split("/").filter(p => p !== "");
-                                        let rootName = I18n.t("guide.file_picker.root");
+                                        let rootName = typeof I18n !== "undefined" ? I18n.t("guide.file_picker.root") : "Root";
                                         let arr = [{ name: rootName, path: "file:///" }];
-                                        let cp = "";
+                                        let cp = "file://";
                                         for (let i = 0; i < parts.length; i++) {
                                             cp += "/" + parts[i];
                                             arr.push({ name: parts[i], path: cp });
@@ -587,7 +605,7 @@ Popup {
                         leadingIcon: "󰍉"
                         showClearButton: true
                         placeholderText: {
-                            let raw = I18n.t("guide.file_picker.input_placeholder");
+                            let raw = typeof I18n !== "undefined" ? I18n.t("guide.file_picker.input_placeholder") : "Search...";
                             let cleaned = raw.replace(/^[\uE000-\uF8FF\s]+/g, "").trim();
                             return cleaned !== "" ? cleaned : "Search...";
                         }
@@ -621,7 +639,7 @@ Popup {
 
                     Text {
                         anchors.centerIn: parent
-                        text: I18n.t("guide.file_picker.not_found")
+                        text: typeof I18n !== "undefined" ? I18n.t("guide.file_picker.not_found") : "No files found"
                         color: ThemeBackend.subtext0
                         font.pixelSize: Scaler.s(14)
                         font.family: ThemeBackend.fontFamily
@@ -674,7 +692,13 @@ Popup {
                                 }
 
                                 Text {
-                                    text: fileName
+                                    text: {
+                                        try {
+                                            return decodeURIComponent(fileName);
+                                        } catch (e) {
+                                            return fileName;
+                                        }
+                                    }
                                     font.family: ThemeBackend.fontFamily
                                     font.pixelSize: Scaler.s(13)
                                     color: ThemeBackend.text
@@ -695,7 +719,11 @@ Popup {
                                         pickerRoot.gotoFolder(filePath);
                                     } else {
                                         pickerRoot.selectedFilePath = pickerRoot.getAbsolutePath(filePath);
-                                        pickerRoot.selectedFileName = fileName;
+                                        try {
+                                            pickerRoot.selectedFileName = decodeURIComponent(fileName);
+                                        } catch (e) {
+                                            pickerRoot.selectedFileName = fileName;
+                                        }
                                     }
                                 }
                                 onDoubleClicked: {
@@ -741,7 +769,16 @@ Popup {
             Text {
                 Layout.fillWidth: true
                 visible: !pickerRoot.saveMode
-                text: pickerRoot.selectedFileName !== "" ? pickerRoot.selectedFileName : I18n.t("guide.file_picker.no_file_selected")
+                text: {
+                    if (pickerRoot.selectedFileName !== "") {
+                        try {
+                            return decodeURIComponent(pickerRoot.selectedFileName);
+                        } catch (e) {
+                            return pickerRoot.selectedFileName;
+                        }
+                    }
+                    return typeof I18n !== "undefined" ? I18n.t("guide.file_picker.no_file_selected") : "No file selected";
+                }
                 color: pickerRoot.selectedFileName !== "" ? ThemeBackend.text : ThemeBackend.subtext0
                 font.pixelSize: Scaler.s(14)
                 font.family: ThemeBackend.fontFamily

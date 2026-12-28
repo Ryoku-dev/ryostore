@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 import inir.services
 import inir.modules.common
@@ -81,7 +82,7 @@ ColumnLayout {
                         border.width: button.activeFocus ? 2 : 0
                         border.color: IrisStyle.accent
                         color: (button.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet)
-                        Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+                        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                     }
                     IrisTrayIcon {
                         anchors.centerIn: parent
@@ -89,7 +90,7 @@ ColumnLayout {
                         source: entry.modelData ? TrayService.getSafeIcon(entry.modelData) : ""
                     }
                     Rectangle {
-                        visible: entry.modelData?.status === Status.needsAttention
+                        visible: entry.modelData?.status === Status.NeedsAttention
                         anchors.right: parent.right
                         width: 8 * root.d; height: width; radius: width / 2
                         color: IrisStyle.danger

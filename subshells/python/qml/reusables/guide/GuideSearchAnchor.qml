@@ -174,19 +174,15 @@ Item {
         }
     }
 
-    property bool _regQueued: false
-    property bool _destroyed: false
-
-    function _flushRegister() {
-        if (!anchor || _destroyed) return;
-        _regQueued = false;
-        if (typeof anchor.registerWithSearch === "function") anchor.registerWithSearch();
+    function scheduleRegister() {
+        if (autoRegister) regTimer.restart();
     }
 
-    function scheduleRegister() {
-        if (!autoRegister || _regQueued || _destroyed) return;
-        _regQueued = true;
-        Qt.callLater(_flushRegister);
+    Timer {
+        id: regTimer
+        interval: 10
+        repeat: false
+        onTriggered: anchor.registerWithSearch()
     }
 
     onTitleChanged: scheduleRegister()
@@ -198,19 +194,6 @@ Item {
     onSettingIdChanged: scheduleRegister()
     onUnavailableChanged: scheduleRegister()
 
-    function detachFromSearch() {
-        let r = effectiveRootObj;
-        if (r && typeof r.detachSearchTarget === "function" && anchor.registeredSearchKey !== "") {
-            r.detachSearchTarget(anchor.registeredSearchKey, anchor.targetItem || anchor.parent);
-            return;
-        }
-        unregisterFromSearch();
-    }
-
     Component.onCompleted: scheduleRegister()
-    Component.onDestruction: {
-        _destroyed = true;
-        _regQueued = false;
-        detachFromSearch();
-    }
+    Component.onDestruction: unregisterFromSearch()
 }
