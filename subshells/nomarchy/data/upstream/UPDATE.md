@@ -1,44 +1,18 @@
 ## Upstream update: nomarchy
 
-- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → 670fc1ab39b4](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...670fc1ab39b4b154a2bcdaece454ced909f670c4)
+- [basecamp/omarchy](https://github.com/basecamp/omarchy): [670fc1ab39b4 → 26ff9e7d0cbc](https://github.com/basecamp/omarchy/compare/670fc1ab39b4b154a2bcdaece454ced909f670c4...26ff9e7d0cbc7108170fa62ffe2b78c5b4405a8a)
 
-**12 things Ryoku does not ship, 111 decisions, 80 places to merge by hand in 40 files.** 385 port files touched, 23 overlaps settled by the bot.
-
-50 new files, most of them in `qml/plugins/panels` (13), `qml/plugins/bar` (7), `qml/plugins/services` (6), `qml/plugins/voice` (4), `qml/nomarchy/Ui` (3), `qml/plugins/agents` (3). Leave out what Ryoku does not want with `excluded` in `data/upstream/integration.json`.
+**2 things Ryoku does not ship, 111 decisions, 80 places to merge by hand in 40 files.** 8 port files touched, 0 overlaps settled by the bot.
 
 ### Needs something Ryoku does not ship
 
 Ryoku's packages do not install these, so a fresh install can lack them. Leave the part out, make it work without (`docs/shells.md`), or ask for the package in the desktop first.
 
-- [ ] programs `omamox`, `omamox-app`, used by qml/plugins/panels/vm/Service.qml
-- [ ] program `omarchy-agent-desktop`, used by qml/plugins/agents/Panel.qml
-- [ ] program `omarchy-audio-airpods`, used by qml/plugins/panels/audio/Panel.qml
-- [ ] program `omarchy-network-suggest-timezone`, used by qml/plugins/panels/clock/BarWidget.qml
-- [ ] program `omarchy-security-passwordless-login`, used by qml/plugins/bar/indicators/PasswordlessLogin.qml
 - [ ] programs `omarchy-sleep-disabled`, `omarchy-toggle-enabled`, used by qml/plugins/bar/widgets/MenuBar.qml
-- [ ] program `omarchy-tailscale-bridge`, used by qml/plugins/panels/tailscale/Service.qml
-- [ ] program `omarchy-theme-bg-boot-intro`, used by qml/plugins/image-picker/ImagePicker.qml
-- [ ] program `omarchy-version`, used by qml/plugins/bar/widgets/ScreenTitle.qml
-- [ ] program `omarchy-voice`, used by qml/plugins/voice/Voice.qml, qml/plugins/voice/effects/HaloEffect.qml, qml/plugins/voice/effects/RibbonsEffect.qml
 
 ### What changes for people
 
-- Run Omarchy Dictation on the NPU on Panther Lake (#25318)
-- Update translations (#25322)
-- Browse and install themes from themes.omarchy.org in the theme picker (#12287)
-- Shrink the dock to fit a short screen edge (#20995)
-- Make the dictation glass move more with the voice (#25315)
-- Port the agent&#x27;s browser, email and web tasks to Go (#25209)
-- Configure ThinkPad T14s Gen 7 boot display, webcam, audio, and s2idle power (#25219)
-- Keep the clipboard when dictating (#25207)
-- Update translations (#25208)
-- Show fluted glass on the window you dictate into (#25201)
-- Update translations (#25205)
-- Update translations (#25202)
-- End Omarchy Dictation with a space (#25191)
-- Let themes style the shell&#x27;s edges, dock and titlebar font (#25197)
-- Update translations (#25199)
-- ... and 961 more. The full list is in `data/upstream/report.json`.
+- Update translations (#25324)
 
 ### Decide
 
@@ -426,6 +400,446 @@ Line 53:
 +    root.bar.run("omarchy-launch-floating-terminal-with-presentation omarchy-security-passwordless-login --disable")
 ```
 
+`qml/plugins/bar/indicators/PasswordlessSudo.qml`
+
+Line 31:
+
+```diff
+   // No polling: each probe is a hardened script plus sudo calls that can log.
+-  // omarchy-sudo-passwordless refreshes omarchy.indicators on enable, disable
+-  // and expiry instead.
++  // omarchy-sudo-passwordless refreshes omarchy.indicators on enable and
++  // disable instead.
+```
+
+Line 50:
+
+```diff
+       if ((exitCode !== 0 || exitStatus !== 0) && root.bar)
+-        Util.execArgv(["omarchy-notification-send", I18n.t("bar.passwordlessSudoDisableFailed"), I18n.t("bar.passwordlessSudoDisableFailedBody")])
++        Util.notify(I18n.t("bar.passwordlessSudoDisableFailed"), I18n.t("bar.passwordlessSudoDisableFailedBody"))
+       if (root.indicatorHost) root.indicatorHost.refresh()
+```
+
+`qml/plugins/bar/widgets/Indicators.manifest.json`
+
+Line 45:
+
+```diff
++            "value": "Dictation",
++            "label": "Dictation",
++            "description": "Shows while dictation is listening"
++          },
++          {
+             "value": "RemoteSession",
+```
+
+`qml/plugins/bar/widgets/Indicators.qml`
+
+Line 9:
+
+```diff
+-  readonly property var defaultIndicatorEntries: [ "PasswordlessSudo", "PasswordlessLogin", "ScreenRecording", "RemoteSession", "Reminder", "NightLight", "Dnd", "StayAwake" ]
++  readonly property var defaultIndicatorEntries: [ "PasswordlessSudo", "PasswordlessLogin", "ScreenRecording", "Dictation", "RemoteSession", "Reminder", "NightLight", "Dnd", "StayAwake" ]
+```
+
+`qml/plugins/bar/widgets/KeyboardLayout.qml`
+
+Line 35:
+
+```diff
+     root.bar.run(root.syncNames.map(name =>
+-      "hyprctl switchxkblayout " + Util.shellQuote(name) + " " + next).join("; "))
++      "hyprctl switchxkblayout -- " + Util.shellQuote(name) + " " + next).join("; "))
+     refreshTimer.restart()
+```
+
+`qml/plugins/bar/widgets/Tray.qml`
+
+Line 686:
+
+```diff
+-          Rectangle {
++          CornerRectangle {
+```
+
+Line 808:
+
+```diff
+-              Rectangle {
++              CornerRectangle {
+```
+
+`qml/plugins/bar/widgets/Workspaces.qml`
+
+Line 69:
+
+```diff
+     var id = root.activeWorkspaceId()
+-    if (id === -1) return
++    if (id < 1) return
+     root.modeProcWorkspace = id
+```
+
+`qml/plugins/clipboard/Clipboard.qml`
+
+Line 203:
+
+```diff
+ 
++  function sendSelected(row) {
++    if (!row || row.entryType === "file" || sendProc.running) return
++    var entry = root.history[row.historyIndex]
++    if (!entry) return
++    var command = [root.omarchyPath + "/bin/omarchy-clipboard-send"]
++    if (row.entryType === "image") {
++      command.push("image", row.mime, row.path)
++    } else {
++      command.push("text")
++      sendProc.payload = entry.text
++      sendProc.stdinEnabled = true
++    }
++    root.close()
++    sendProc.command = command
++    sendProc.running = true
++  }
++
+   function openSelected(row) {
+     root.opened = false
+-    Quickshell.execDetached([root.omarchyPath + "/bin/omarchy-clipboard-open", "--history-index", String(row.historyIndex)])
++    Util.execArgv([root.omarchyPath + "/bin/omarchy-clipboard-open", "--history-index", String(row.historyIndex)])
+```
+
+Line 225:
+
+```diff
+ 
++  Process {
++    id: sendProc
++    property string payload: ""
++    onStarted: {
++      if (stdinEnabled) {
++        write(payload)
++        payload = ""
++        stdinEnabled = false
++      }
++    }
++  }
++
+   // Re-offers the dropped selection via persist.sh after the source app exits,
+```
+
+Line 558:
+
+```diff
+                 }
++
++                PreviewAction {
++                  id: sendAction
++                  visible: previewPane.activeRow !== null && previewPane.activeRow.entryType !== "file"
++                  enabled: !sendProc.running
++                  iconText: "󰒊"
++                  text: Commons.I18n.t("clipboard.send")
++                  onClicked: root.sendSelected(previewPane.activeRow)
++                }
+```
+
+`qml/plugins/dock/Dock.qml`
+
+Line 272:
+
+```diff
+ 
+-  // A window the dock brings forward lands on top of the others, focused; a
+-  // minimized one first comes back to the workspace in front of the user.
++  // A minimized window first comes back to the workspace in front of the user.
+```
+
+Line 287:
+
+```diff
+     Hyprland.dispatch("hl.dsp.focus({ " + target + " })")
+-    Hyprland.dispatch("hl.dsp.window.alter_zorder({ mode = \"top\", " + target + " })")
++    // Raising a tiled window also changes the order cycle_next walks.
++    Hyprland.dispatch(`function()
++      local window = hl.get_window("address:${address}")
++      if window and window.floating then
++        hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top", window = window }))
++      end
++    end`)
+```
+
+Line 372:
+
+```diff
+     syncItemModel()
++    Util.execDetached("omarchy-dock sync-glass")
+   }
+```
+
+`qml/plugins/dock/DockMovePreview.qml`
+
+Line 49:
+
+```diff
+     readonly property real keepBottom: preview.reserved[3] || 0
++    // As many slots as the dock has, as large as they fit along this edge.
++    readonly property int slots: preview.dock ? preview.dock.itemModel.count + 1 : 1
++    readonly property real room: (preview.vertical ? preview.height - keepTop - keepBottom : preview.width - keepLeft - keepRight) - gap * 2
++    readonly property int thickness: DockModel.slotSize(preview.dock ? preview.dock.moveSlotSize : 0, room, slots)
+```
+
+`qml/plugins/dock/DockWindow.qml`
+
+Line 29:
+
+```diff
++  property string surfaceEdge: position
++  readonly property bool surfaceVertical: surfaceEdge === "left" || surfaceEdge === "right"
+   readonly property var monitor: Hyprland.monitorFor(screen)
+```
+
+Line 61:
+
+```diff
+-  readonly property bool backdrop: !!dock && dock.backdrop
+-  readonly property bool present: !!dock && dock.visibility !== "off" && (floating || !!workspace)
++  // An auto dock is glassy once its workspace has a window, and clear on
++  // the wallpaper of an empty one.
++  readonly property bool glassy: !!dock && (dock.background === "glassy" || (dock.background === "auto" && occupied))
++  // Off, it still comes out for minimized windows nothing else brings back.
++  readonly property bool present: !!dock && (dock.visibility !== "off" || MinimizedWindows.needDock) && (floating || !!workspace)
+   readonly property bool shown: present && fullscreenMode < 2
+```
+
+Line 267:
+
+```diff
+-  Component.onCompleted: if (dock) dock.readMode(workspaceId)
++  Component.onCompleted: {
++    if (window.visible) window.surfaceEdge = window.position
++    if (dock) dock.readMode(workspaceId)
++  }
+```
+
+Line 420:
+
+```diff
+   HyprlandFocusGrab {
+-    active: window.menuOpen
++    active: window.menuOpen && window.visible
+     windows: [window]
+-    onCleared: window.closeMenu()
++    onCleared: if (!window.reanchoring) window.closeMenu()
+```
+
+Line 468:
+
+```diff
+-  // The dock's icons stand bare on whatever is under them, unless the
+-  // backdrop is on: a see-through shelf of the theme's background, which
+-  // Hyprland blurs behind (the dock-glassy toggle, as for a glassy bar). The
+-  // dock does not put one there by what it is over: any choice it made was
+-  // wrong on some window.
++  // A glassy dock stands its icons on a see-through shelf of the theme's
++  // background, which Hyprland blurs behind (the dock-glassy toggle, as for a
++  // glassy bar); a clear one leaves them bare on whatever is under them. An
++  // auto dock goes by its workspace having a window and not by what the
++  // dock is over: any choice made by that was wrong on some window.
+```
+
+`qml/plugins/emojis/Emojis.qml`
+
+Line 249:
+
+```diff
+-        Rectangle {
++        CornerRectangle {
+```
+
+Line 296:
+
+```diff
+-            delegate: Rectangle {
++            delegate: CornerRectangle {
+```
+
+`qml/plugins/image-picker/ImagePicker.qml`
+
+Line 16:
+
+```diff
+   property string omarchyPath: Quickshell.env("OMARCHY_PATH")
++  property var shell: null
+   property string stateHome: Quickshell.env("HOME") + "/.local/state"
+```
+
+Line 400:
+
+```diff
+     onTriggered: {
+-      if (root.opened && root.themeMode && !introPrepare.running) {
++      if (root.opened && root.themeMode && !introPrepare.running && !ImagePickerModel.isMore(root.currentPath())) {
+         introPrepare.theme = root.nameForPath(root.currentPath())
+```
+
+Line 770:
+
+```diff
+     var filter = args.filterable === true || args.filterable === "true"
+-    openSelector(dirs, rows, sel, selFile, doneF, labels, filter)
++    var themes = args.themeDelete === true || args.themeDelete === "true"
++    openSelector(dirs, themes ? withMoreThemes(rows) : rows, sel, selFile, doneF, labels, filter)
++    if (themes) {
++      themeDeleteMode = true
++      refreshExtraThemes()
++      refreshStockThemes()
++    }
+```
+
+`qml/plugins/menu/BarWidget.qml`
+
+Line 39:
+
+```diff
+-    onPressed: function(button) {
+-      if (!root.bar) return
+-      if (button === Qt.RightButton) root.bar.run("xdg-terminal-exec")
+-      else if (!root.bar.shell || typeof root.bar.shell.toggle !== "function" || !root.bar.shell.toggle("omarchy.menu", JSON.stringify({ menu: "root" })))
+-        root.bar.run("omarchy-shell shell toggle omarchy.menu '{\"menu\":\"root\"}'")
+-    }
++    onPressed: function(button) { root.press(button) }
++  }
++
++  WidgetButton {
++    id: word
++    anchors.left: button.right
++    anchors.leftMargin: -Style.space(4)
++    height: parent.height
++    bar: root.bar
++    text: root.label
++    fixedWidth: Math.ceil(labelWidth + Style.space(10))
++    onPressed: function(button) { root.press(button) }
+```
+
+`qml/plugins/menu/Menu.qml`
+
+Line 377:
+
+```diff
++    },
++    // Terminal Effects is the screensaver Omarchy draws itself; the rest are
++    // named after their folders, as themes are.
++    "screensavers": {
++      script: "current=$(omarchy-screensaver-current); omarchy-screensaver-list | while read -r s; do printf '%s\\t%s\\t%s\\n' \"$s\" \"$s\" \"$current\"; done",
++      icon: "\udb84\udd04",
++      volatile: true,
++      labelFor: function(value) {
++        if (value === "terminal-effects") return Commons.I18n.t("menu.screensaverTerminalEffects")
++        return value.split("-").map(function(word) { return word.charAt(0).toUpperCase() + word.slice(1) }).join(" ")
++      },
++      actionFor: function(value) { return "omarchy-screensaver-set " + Util.shellQuote(value) }
+     },
+```
+
+Line 1581:
+
+```diff
+-        Rectangle {
++        CornerRectangle {
+```
+
+Line 1711:
+
+```diff
+-              Rectangle {
++              CornerRectangle {
+```
+
+`qml/plugins/notifications/Service.qml`
+
+Line 1100:
+
+```diff
+         var row = at >= 0 ? toasts.get(at) : {}
+-        raiseFor = { pid: Number(row.senderPid || 0), source: String(row.source || ""), app: String(row.app || "") }
++        raiseFor = {
++          pid: Number(row.senderPid || 0),
++          source: String(row.source || ""),
++          app: String(row.app || ""),
++          desktopEntry: desktopEntry
++        }
+         raiseUntil = Date.now() + 3000
+```
+
+Line 1106:
+
+```diff
+     var pid = raiseFor.pid
+-    var own = windowsForSource(raiseFor.source).concat(windowsForSource(raiseFor.app))
+-    if (pid) own = own.concat(openWindows().filter(function(w) { return w.pid === pid }))
++    var own = pid ? openWindows().filter(function(w) { return w.pid === pid }) : []
++    if (!own.length) {
++      own = windowsForSource(raiseFor.source).concat(windowsForSource(raiseFor.app))
++      if (raiseFor.desktopEntry)
++        own = own.concat(openWindows().filter(function(w) { return w.wmClass === raiseFor.desktopEntry }))
++    }
+     for (var i = 0; i < own.length; i++) {
+```
+
+`qml/plugins/panels/bluetooth/Panel.qml`
+
+Line 863:
+
+```diff
+-                height: visible ? implicitHeight : 0
+                 foreground: root.bar.foreground
+```
+
+`qml/plugins/panels/clock/Panel.qml`
+
+Line 587:
+
+```diff
+-                Rectangle {
++                CornerRectangle {
+```
+
+Line 675:
+
+```diff
+-                    Rectangle {
++                    CornerRectangle {
+```
+
+`qml/plugins/panels/dropbox/Service.qml`
+
+Line 148:
+
+```diff
+     // Files opens a file's folder with the file selected.
+-    Quickshell.execDetached(["uwsm-app", "--", "folio", String(file.path)])
++    Util.execArgv(["omarchy-launch-app", "--", "folio", String(file.path)])
+```
+
+`qml/plugins/panels/elsewhen/CityRow.qml`
+
+Line 14:
+
+```diff
+-Rectangle {
++CornerRectangle {
+```
+
+`qml/plugins/panels/elsewhen/Globe.qml`
+
+Line 670:
+
+```diff
+-  Rectangle {
++  CornerRectangle {
+```
+
 The other places are in `data/upstream/conflicts.json`.
 
 </details>
@@ -716,6 +1130,375 @@ The other places are in `data/upstream/conflicts.json`.
  
 ```
 
+`bin/omarchy-agent-account-state` (9bc01e7ce6f1)
+
+```diff
+@@ -1,6 +1,6 @@
+ #!/usr/bin/python3
+-# omarchy:summary=Read and change the registry of Claude, Codex, and Grok subscription accounts
+-# omarchy:args=<registry|home|homes|list|refresh|begin|register|relogin|recover|use|rename|remove|threshold|link|alert> [provider] [args...]
++# omarchy:summary=Read and change the registry of Claude, Codex, Grok, and Gemini subscription accounts
++# omarchy:args=<registry|home|homes|desktop|list|refresh|begin|register|relogin|recover|use|rename|remove|threshold|link|alert> [provider] [args...]
+ # omarchy:hidden=true
+ """The account registry behind `omarchy agent account`.
+ 
+@@ -19,6 +19,12 @@
+ Claude sessions all start in ~/.claude, which holds the login of the seated
+ account; every other Claude login waits in its own home. Switching moves the
+ chosen login into ~/.claude, and running sessions follow on their next message.
++
++Gemini (agy) has one sign-in per machine, in the keyring and
++~/.gemini/antigravity-cli, and no way to start it elsewhere, so every account
++but the seated one waits in a home of its own laid out as a HOME, and switching
++moves the chosen sign-in into place. A running agy reads its sign-in only when
++it starts, so it keeps the account it started on until it's restarted.
+ """
+ 
+ from __future__ import annotations
+@@ -64,18 +70,40 @@
+     "shared_files": ["config.toml", "AGENTS.md", "settings.json", "lsp.json", "pager.toml", "sandbox.toml", "trusted_folders.toml", "statusline.sh", "worktrees.db"],
+     "carried_keys": [],
+   },
++  # agy has no home of its own to point elsewhere: an added account signs in
++  # and is probed with HOME set to its home and the keyring out of reach,
++  # where agy keeps its sign-in in a file instead.
++  "agy": {
++    "name": "Gemini",
++    "home_env": "HOME",
++    "shared_dirs": [],
++    "shared_files": [],
++    "carried_keys": [],
++  },
+ }
+ 
+ DEFAULT_THRESHOLD = 95
+ # Ids an account can't take because something else already answers to them:
+...
+```
+
+`bin/omarchy-agent-account-use` (9bc01e7ce6f1)
+
+```diff
+@@ -1,24 +1,25 @@
+ #!/bin/bash
+ 
+-# omarchy:summary=Choose which Claude, Codex, or Grok account sessions use
+-# omarchy:args=[claude|codex|grok] [account|next]
++# omarchy:summary=Choose which Claude, Codex, Grok, or Gemini account sessions use
++# omarchy:args=[claude|codex|grok|agy] [account|next]
+ # omarchy:examples=omarchy agent account use work | omarchy agent account use main | omarchy agent account use codex next
+ 
+ set -uo pipefail
+ 
+ # The provider can be left out when it's your default agent:
+ # `omarchy agent account use work`.
+-if [[ ${1:-} != "claude" && ${1:-} != "codex" && ${1:-} != "grok" ]]; then
++if [[ ${1:-} != "claude" && ${1:-} != "codex" && ${1:-} != "grok" && ${1:-} != "agy" ]]; then
+   default=$(omarchy-default-agent)
+-  [[ $default == "claude" || $default == "codex" || $default == "grok" ]] && set -- "$default" "$@"
++  [[ $default == "claude" || $default == "codex" || $default == "grok" || $default == "agy" ]] && set -- "$default" "$@"
+ fi
+ 
+ case "${1:-}" in
+ claude) name="Claude" ;;
+ codex) name="Codex" ;;
+ grok) name="Grok" ;;
++agy) name="Gemini" ;;
+ *)
+-  echo "Usage: omarchy-agent-account-use [claude|codex|grok] [account|next]" >&2
++  echo "Usage: omarchy-agent-account-use [claude|codex|grok|agy] [account|next]" >&2
+   exit 1
+   ;;
+ esac
+@@ -39,11 +40,22 @@
+ 
+ if [[ $(jq -r .previous.id <<<"$result") == "$(jq -r .active.id <<<"$result")" && $moved != "true" ]]; then
+   echo "New $name sessions already use $active."
++elif [[ $1 == "agy" ]]; then
++  # A running agy read its sign-in when it started and stays on that account,
++  # which may be one switched away from earlier, so none is named.
++  if [[ $(jq -r '.staying // false' <<<"$result") == "true" ]]; then
++    echo "New $name sessions now use $active. $(omarchy-i18n agents.runningKeepTheirs)"
+...
+```
+
+`bin/omarchy-agent-instructions` (9bc01e7ce6f1)
+
+```diff
+@@ -88,16 +88,34 @@
+   echo "Linked $target"
+ }
+ 
++targets=()
++if (($#)); then
++  failed=0
++  for harness in "$@"; do
++    case "$harness" in
++    omp | kimi | dsh | devin | muse | openclaw | hermes | cursor-agent | ori | local) ;;
++    crush | amp) targets+=("${links[config]}") ;;
++    *)
++      if [[ -n $harness && $harness != "config" && -n ${links[$harness]:-} ]]; then
++        targets+=("${links[$harness]}")
++      else
++        echo "Unknown harness: $harness" >&2
++        failed=1
++      fi
++      ;;
++    esac
++  done
++  if ((failed)); then
++    exit 1
++  fi
++fi
++
+ mkdir -p "$(dirname "$canonical")"
+ blank && printf '%s\n' "$header" >"$canonical"
+ 
+ if (($#)); then
+-  for harness in "$@"; do
+-    case "$harness" in
+-    omp | kimi | dsh) ;;
+-    crush | amp) link "${links[config]}" ;;
+-    *) [[ -n ${links[$harness]:-} ]] && link "${links[$harness]}" ;;
+-    esac
++  for target in "${targets[@]}"; do
++    link "$target"
+   done
+ else
+...
+```
+
+`bin/omarchy-agent-launcher` (9bc01e7ce6f1)
+
+```diff
+@@ -8,11 +8,14 @@
+ # starts that harness in a terminal of its own, whatever the default agent is.
+ # Each one ships in default/applications with its icon in the icon sets.
+ # Hermes and OpenClaw are apps that bring launchers of their own, which one for
+-# the terminal would only shadow, so they have none here.
++# the terminal would only shadow, so they have none here. Nor does a harness
++# whose desktop app is installed: that app is its launcher.
+ 
+ agent=${1:?Usage: omarchy-agent-launcher <agent>}
+ entry="omarchy-agent-$agent.desktop"
+ applications="$HOME/.local/share/applications"
++
++omarchy-agent-app-id "$agent" >/dev/null && exit 0
+ 
+ if [[ $agent =~ ^[a-z0-9-]+$ && -f $OMARCHY_PATH/default/applications/$entry ]]; then
+   # A launcher that couldn't be written fails, so the migration adding one
+```
+
+`bin/omarchy-agent-make` (9bc01e7ce6f1)
+
+```diff
+@@ -1,50 +0,0 @@
+-#!/bin/bash
+-
+-# omarchy:summary=Have an agent make a new theme, plugin, app, or game
+-# omarchy:args=[--agent <id> | --provider <id> | --local-model <model>] <theme|plugin|app|game>
+-# omarchy:examples=omarchy agent make theme | omarchy agent make --agent claude app | omarchy agent make --local-model qwen3.8-27b-gufo game
+-
+-# A few ways into making Omarchy your own, shared by the agents panel's starter
+-# tiles and the make icons on each of its lines. The task goes to the default agent, or to the agent, provider, or
+-# local model named first.
+-
+-target=()
+-case "${1:-}" in
+---agent | --provider | --local-model)
+-  target=("$1" "${2:?$1 needs a value}")
+-  shift 2
+-  ;;
+-esac
+-
+-case "${1:-}" in
+-theme) prompt="Make me a new Omarchy theme. Ask me what look or inspiration I have in mind, then build it following the omarchy-make-theme skill and switch to it." ;;
+-plugin) prompt="Make me a new Omarchy shell plugin. Ask me what I'd like it to do, then build it following the omarchy-make-plugin skill and enable it." ;;
+-app) prompt="Make me a new app for my Omarchy desktop. Ask me what it should do, then build it following the omarchy-make-app skill and install it so it shows up in the app launcher." ;;
+-game)
+-  # Launch straight into Game Vibes Studio's New Game deck for agents Studio
+-  # streams directly, with the requested agent and model pre-selected.
+-  studio_args=()
+-  if (( ${#target[@]} == 0 )); then
+-    studio_args=(--new)
+-  elif [[ ${target[0]} == "--local-model" ]]; then
+-    studio_args=(--new --agent local --model "${target[1]}")
+-  elif [[ ${target[0]} == "--agent" ]]; then
+-    case "${target[1]}" in
+-    agy | claude | codex | opencode | pi | local)
+-      studio_args=(--new --agent "${target[1]}")
+-      ;;
+-    esac
+-  fi
+-  if (( ${#studio_args[@]} > 0 )); then
+-    exec omarchy-games-vibes-launch "${studio_args[@]}"
+...
+```
+
+`bin/omarchy-agent-usage-update` (9bc01e7ce6f1)
+
+```diff
+@@ -96,7 +96,7 @@
+ done
+ 
+ # Fresh limits are when an account near a limit gets announced.
+-for agent in claude codex grok; do
++for agent in claude codex grok agy; do
+   if wanted "$agent" && [[ -f $accounts_dir/$agent.json ]]; then
+     "$OMARCHY_PATH/bin/omarchy-agent-account-state" alert "$agent"
+   fi
+```
+
+`bin/omarchy-audio-output-volume` (9bc01e7ce6f1)
+
+```diff
+@@ -6,8 +6,8 @@
+ 
+ action="${1:-}"
+ 
+-if [[ -z $action ]]; then
+-  echo "Usage: omarchy-audio-output-volume <raise|lower|mute-toggle|+N|-N>"
++if (( $# != 1 )) || [[ -z $action ]]; then
++  echo "Usage: omarchy-audio-output-volume <raise|lower|mute-toggle|+N|-N>" >&2
+   exit 1
+ fi
+ 
+@@ -20,14 +20,26 @@
+   exit 1
+ fi
+ 
+-# pactl reports the same percentage scale wpctl does (both are the raw volume
+-# over PA_VOLUME_NORM), so the OSD reads identically either way.
+ # pactl translates its labels and yes/no; parse them in the C locale.
+-volume_percent() {
+-  local line
++read_volume() {
++  local line channel raw
++  local -a channels
+   line=$(LC_ALL=C pactl get-sink-volume "$sink" 2>/dev/null) || return
+   line=${line%%$'\n'*}
+-  [[ $line =~ ([0-9]+)% ]] && printf '%s\n' "${BASH_REMATCH[1]}"
++  IFS=, read -r -a channels <<<"${line#Volume:}"
++
++  channel_volumes=()
++  peak=-1
++  for channel in "${channels[@]}"; do
++    [[ $channel =~ ^[[:space:]]*[^:]+:[[:space:]]+([0-9]+)[[:space:]]+/[[:space:]]+([0-9]+)% ]] || return 1
++    raw=${BASH_REMATCH[1]}
++    channel_volumes+=("$raw")
++    if ((raw > peak)); then
++      peak=$raw
++      percent=${BASH_REMATCH[2]}
++    fi
++  done
++  ((peak >= 0))
+...
+```
+
+`bin/omarchy-bar` (9bc01e7ce6f1)
+
+```diff
+@@ -173,7 +173,6 @@
+   else
+     commit "$NORMALIZE | .bar.id = \$plugin" --arg plugin "$plugin"
+   fi
+-  echo "Using $plugin as the active bar"
+ }
+ 
+ cmd_defaults() {
+@@ -193,7 +192,7 @@
+ 
+   # This remains one file mutation so it also works during the headless
+   # Quattro upgrade and cannot race the shell's in-memory config.
+-  commit "$NORMALIZE
++  commit_defaults bar "$NORMALIZE
+     | .bar = \$defaults[0].bar
+     | def entry_id: if type == \"object\" then (.id // \"\" | tostring) else tostring end;
+       def anchor_for(\$section): { left: \"omarchy.workspaces\", centerEnd: \"omarchy.weather\", right: \"omarchy.tray\" }[\$section];
+@@ -211,12 +210,11 @@
+     --slurpfile defaults "$DEFAULTS_FILE" \
+     --argjson widgets "$optional_widgets"
+   sync_glass || fail "could not change the blur behind the bar"
+-  echo "Restored the default Omarchy bar"
+ }
+ 
+ cmd_position() {
+   if (( $# == 0 )); then
+-    jq -r '.bar.position // "top"' "$(source_file)"
++    jq -r '.bar.position // "top"' <(shown_config)
+     return
+   fi
+ 
+@@ -224,14 +222,13 @@
+   (( $# == 1 )) || fail "position takes a single value"
+   [[ $position =~ ^(top|bottom|left|right)$ ]] || fail "position must be top, bottom, left, or right"
+   commit "$NORMALIZE | .bar.position = \$position" --arg position "$position"
+-  echo "Bar position set to $position"
+ }
+ 
+ # The bar background is opaque, glassy, or none. A shell.json from before it
+ # had one says transparent instead, which is none when true and opaque when
+...
+```
+
+`bin/omarchy-battery-low` (9bc01e7ce6f1)
+
+```diff
+@@ -13,5 +13,5 @@
+ 
+ level=$1
+ 
+-omarchy-notification-send -g 󱐋 -u normal "$(omarchy-i18n battery.lowTitle)" "$(omarchy-i18n battery.lowBody "$level")" -i battery-caution -t 30000
++omarchy-notification-send -g 󱐋 "$(omarchy-i18n battery.lowTitle)" "$(omarchy-i18n battery.lowBody "$level")" -i battery-caution
+ omarchy-hook battery-low "$level"
+```
+
+`bin/omarchy-battery-status` (9bc01e7ce6f1)
+
+```diff
+@@ -6,7 +6,9 @@
+ shell_output=false
+ power_supply_path="${OMARCHY_POWER_SUPPLY_PATH:-/sys/class/power_supply}"
+ sleep_run_dir="${OMARCHY_SLEEP_RUN_DIR:-/run/omarchy}"
++sleep_state_dir="${OMARCHY_SLEEP_STATE_DIR:-/var/lib/omarchy}"
+ battery_state_dir="${OMARCHY_BATTERY_STATE_DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/battery}"
++surface_battery_dir="${OMARCHY_SURFACE_BATTERY_DIR:-/run/surface-pro-11-battery}"
+ 
+ case "${1:-}" in
+   "")
+@@ -154,14 +156,29 @@
+ 
+ ac_online=false
+ for supply in "$power_supply_path"/*; do
+-  [[ -r $supply/type ]] || continue
+-  [[ $(<"$supply/type") == "Mains" ]] || continue
+-  [[ -r $supply/online ]] || continue
+-
+-  if [[ $(<"$supply/online") == "1" ]]; then
+-    ac_online=true
+-    break
+-  fi
++  [[ -r $supply/type && -r $supply/online ]] || continue
++  supply_type=$(<"$supply/type")
++  supply_online=$(<"$supply/online")
++  case "$supply_type" in
++    Mains)
++      if [[ $supply_online == "1" ]]; then
++        ac_online=true
++        break
++      fi
++      ;;
++    USB | USB_*)
++      if [[ ( $supply_online == "1" || $supply_online == "2" ) && $state != "discharging" ]] && [[ ! -r $supply/scope || $(<"$supply/scope") != "Device" ]]; then
++        ac_online=true
++        break
++      fi
++      ;;
++    Wireless)
++      if [[ $supply_online == "1" && $state != "discharging" ]] && [[ ! -r $supply/scope || $(<"$supply/scope") != "Device" ]]; then
+...
+```
+
 The other adapter changes are in `data/upstream/report.json`.
 
 </details>
@@ -723,116 +1506,6 @@ The other adapter changes are in `data/upstream/report.json`.
 ### Warnings
 
 - Derive on upstream head failed: default/hypr/looknfeel.lua: unrecognised Lua
-
-<details>
-<summary>23 overlaps settled by the bot</summary>
-
-**both sides&#x27; import changes are in**
-
-- qml/nomarchy/Ui/BorderSurface.qml:2
-- qml/plugins/menu/BarWidget.qml:2
-- qml/plugins/menu/Menu.qml:5
-- qml/plugins/panels/fingerprint/Panel.qml:13
-- qml/plugins/services/battery/Service.qml:29
-
-**upstream edited lines Ryoku had removed; they stay out**
-
-- qml/nomarchy/Ui/PopupCard.qml:84
-- qml/plugins/services/battery/Service.qml:74
-- qml/covers/ShutdownCover.qml:61
-- qml/covers/ShutdownCover.qml:73
-
-**both sides changed different words**
-
-- qml/plugins/agents/Panel.qml:1087
-- qml/plugins/agents/Panel.qml:1227
-- qml/plugins/agents/Panel.qml:1437
-- qml/plugins/bar/Bar.qml:2114
-- qml/plugins/bar/README.md:173
-- qml/plugins/clipboard/Clipboard.qml:299
-- qml/plugins/dock/DockMovePreview.qml:50
-- qml/plugins/panels/audio/Panel.qml:1089
-- qml/plugins/panels/audio/Panel.qml:1199
-- qml/plugins/panels/audio/Panel.qml:1373
-- qml/plugins/panels/bluetooth/Panel.qml:945
-- qml/plugins/panels/bluetooth/Panel.qml:1019
-- qml/plugins/panels/monitor/Panel.qml:66
-
-**Ryoku had only changed the spacing**
-
-- qml/plugins/bar/Bar.qml:2304
-
-
-</details>
-
-<details>
-<summary>50 new files</summary>
-
-- qml/nomarchy/Commons/Shadow.qml
-- qml/nomarchy/Commons/ShadowGeometry.js
-- qml/nomarchy/Ui/BarChip.qml
-- qml/nomarchy/Ui/CornerRectangle.qml
-- qml/nomarchy/Ui/SurfaceShadow.qml
-- qml/plugins/agents/assets/meta-light.svg
-- qml/plugins/agents/assets/meta.svg
-- qml/plugins/agents/assets/mistral.svg
-- qml/plugins/bar/indicators/Dictation.qml
-- qml/plugins/bar/indicators/RemoteSession.qml
-- qml/plugins/bar/widgets/MenuBar.manifest.json
-- qml/plugins/bar/widgets/ScreenTitle.manifest.json
-- qml/plugins/bar/widgets/ScreenTitle.qml
-- qml/plugins/bar/widgets/WindowList.manifest.json
-- qml/plugins/bar/widgets/WindowList.qml
-- qml/plugins/desktop-icons/DesktopIcons.qml
-- qml/plugins/desktop-icons/manifest.json
-- qml/plugins/dictation/glass.frag
-- qml/plugins/dictation/glass.frag.qsb
-- qml/plugins/dictation/manifest.json
-- qml/plugins/image-picker/more-themes.webp
-- qml/plugins/panels/disklock/Bond.qml
-- qml/plugins/panels/disklock/Panel.qml
-- qml/plugins/panels/disklock/manifest.json
-- qml/plugins/panels/recoverykey/Panel.qml
-- qml/plugins/panels/recoverykey/manifest.json
-- qml/plugins/panels/vm/Model.js
-- qml/plugins/panels/vm/OmamoxIcon.qml
-- qml/plugins/panels/vm/Panel.qml
-- qml/plugins/panels/vm/Service.qml
-- qml/plugins/panels/vm/manifest.json
-- qml/plugins/services/system-update/BarWidget.qml
-- qml/plugins/services/system-update/Service.qml
-- qml/plugins/services/system-update/manifest.json
-- qml/plugins/theme-browser/ThemeBrowser.qml
-- qml/plugins/theme-browser/ThemeBrowserModel.js
-- qml/plugins/theme-browser/manifest.json
-- qml/plugins/voice/Voice.qml
-- qml/plugins/voice/VoiceModel.js
-- qml/plugins/voice/effects/Mist.qml
-- qml/plugins/voice/manifest.json
-- data/themes/afterglow/preview.png
-- qml/plugins/dock/manifest.json
-- qml/plugins/local-models/manifest.json
-- qml/plugins/panels/camera/manifest.json
-- qml/plugins/panels/fingerprint/manifest.json
-- qml/plugins/panels/mv7plus/manifest.json
-- qml/plugins/services/remote-session/RemoteSessionModel.js
-- qml/plugins/services/remote-session/manifest.json
-- qml/plugins/services/remote-session/probe.sh
-
-</details>
-
-<details>
-<summary>Files with changed shortcut definitions</summary>
-
-- default/hypr/bindings/clipboard.lua: 5 added or changed, 0 removed or changed
-- default/hypr/bindings/dictation.lua: 1 added or changed, 0 removed or changed
-- default/hypr/bindings/media.lua: 33 added or changed, 0 removed or changed
-- default/hypr/bindings/tiling.lua: 79 added or changed, 0 removed or changed
-- default/hypr/bindings/utilities.lua: 67 added or changed, 0 removed or changed
-- shell/services/PluginRegistry.qml: 0 added or changed, 9 removed or changed
-- test/shell.d/shell-shortcuts-test.sh: 14 added or changed, 0 removed or changed
-
-</details>
 
 ### Before accepting
 
@@ -844,59 +1517,9 @@ The other adapter changes are in `data/upstream/report.json`.
 The steps are in `docs/upstream-maintenance.md`.
 
 <details>
-<summary>Contributor credit: 1118 upstream commits</summary>
+<summary>Contributor credit: 1 upstream commit</summary>
 
-- [f7d6bb0ca45a](https://github.com/basecamp/omarchy/commit/f7d6bb0ca45aeb47ceeaa536a16bc72fa58613fc) — sanjyay: Keep notification image effects alive during reloads
-- [da326ec0b4f9](https://github.com/basecamp/omarchy/commit/da326ec0b4f979cacb72616604f93fc2f5910c7a) — sanjyay: Always resize the notification test image
-- [683050018b45](https://github.com/basecamp/omarchy/commit/683050018b45a19b1a2a73cd1267e31ffcfef669) — sanjyay: Isolate notification reload test from desktop rounding
-- [84bb7a82051b](https://github.com/basecamp/omarchy/commit/84bb7a82051b8c6849b4a5ede85348c450a8302d) — sanjyay: Give duplicate Kimchi test messages the same timestamp
-- [ef1c2cd9efad](https://github.com/basecamp/omarchy/commit/ef1c2cd9efad7248614e6c7a33fb11dc26238cd6) — z8: Stop a screen recording whose output folder is gone
-- [b3530f7b3850](https://github.com/basecamp/omarchy/commit/b3530f7b3850477a8adb45460a1ea52be5629809) — Omarchybot: Merge quattro into the notification image fix
-- [1ab63cd096a2](https://github.com/basecamp/omarchy/commit/1ab63cd096a2f2274f2bed9e9579370f210664f6) — Yuri Trukhin: Bring each monitor&#x27;s workspaces back on Hyprland 0.57
-- [263b01d615ce](https://github.com/basecamp/omarchy/commit/263b01d615cec814d8e6da523cde3d32f657635e) — Scott Jones: Keep EDID color to Apple displays on Apple Silicon
-- [85425688da28](https://github.com/basecamp/omarchy/commit/85425688da280d9134d52fae144aea859694e5b8) — Scott Jones: Recheck Apple port rules on hotplug and keep a global cm
-- [c98497f78768](https://github.com/basecamp/omarchy/commit/c98497f78768469169bf0e02ac834cb46298cb8c) — Scott Jones: Give description rules EDID color and keep merged rules intact
-- [644be5d99088](https://github.com/basecamp/omarchy/commit/644be5d99088b3c23b7ac6f455419483b3573437) — Scott Jones: Keep one display&#x27;s cm off a broader description rule
-- [931a4be0b0e3](https://github.com/basecamp/omarchy/commit/931a4be0b0e315f32200799a59eb1096939ea1bb) — Scott Jones: Test the description-rule recheck on hotplug
-- [e74d5af5819b](https://github.com/basecamp/omarchy/commit/e74d5af5819bd6c6749499f1aedf1ed3ece14dea) — Scott Jones: Name Hyprland&#x27;s default sRGB instead of a PC
-- [c42f5a83b4e7](https://github.com/basecamp/omarchy/commit/c42f5a83b4e76f5231b5628ecbea7b14a6921463) — Omarchybot: Cover saved-PID recording stops after the output directory disappears
-- [319332736e1c](https://github.com/basecamp/omarchy/commit/319332736e1c4c1507fd37f49570ec8ed2c9da41) — Andreas Adi: Lift a video-to-video switch&#x27;s cover once OWE shows the new video
-- [18641b6e6ecc](https://github.com/basecamp/omarchy/commit/18641b6e6ecc56f85d9e9f36f4cab0e63ea0c33d) — Anandakrishnan CV: Give a session&#x27;s own outputs a block, and hand it back at the next start
-- [ecd4804dcdf6](https://github.com/basecamp/omarchy/commit/ecd4804dcdf68fb5bebda4a167ead43d232f9094) — Omarchybot: Clear temporary workspace marks when a physical monitor is recognised
-- [6f8c649b13b4](https://github.com/basecamp/omarchy/commit/6f8c649b13b4bc739d144b611840c1e6e99109da) — Mikhail Turov: Fix OverlayWindow scaleReady binding loop
-- [52032c820a84](https://github.com/basecamp/omarchy/commit/52032c820a84c59f9a2aec57d551f21394f26eed) — sanjyay: Merge branch &#x27;quattro&#x27; of https://github.com/omacom/omarchy into HEAD
-- [aa116846a4f6](https://github.com/basecamp/omarchy/commit/aa116846a4f6de4c662989bc1a88e91eb53dfc0e) — Scott Jones: Keep a rule for every monitor a fallback for the panel
-- [3989b9894114](https://github.com/basecamp/omarchy/commit/3989b9894114b1a9685c7d4ca08836b07308d0b0) — Scott Jones: Give the Studio XDR EDID color too
-- [840caacc4f22](https://github.com/basecamp/omarchy/commit/840caacc4f22f06651584e14dc0745dec878cc46) — Scott Jones: Keep EDID color from signalling a wide gamut
-- [fad5e8629f07](https://github.com/basecamp/omarchy/commit/fad5e8629f07e8ecd1d30562adaaa12da9134cc3) — Scott Jones: Read a spaced desc: rule as Hyprland does
-- [7d04ac682094](https://github.com/basecamp/omarchy/commit/7d04ac6820944cf8b54fb3ba5281952988047710) — Scott Jones: Keep user desc: rules off the copies&#x27; names
-- [80d88d53c86a](https://github.com/basecamp/omarchy/commit/80d88d53c86af26582562923fc387c9be05fe257) — Emir Beganović: Insert Secure Boot kernel switches before -- (#21252)
-- [c663ef47a39c](https://github.com/basecamp/omarchy/commit/c663ef47a39c1cfab841ae44f09cbdede913bbba) — Scott Jones: Cite how the panel gets its copy at startup
-- [fee8d50faca6](https://github.com/basecamp/omarchy/commit/fee8d50faca6a896e2f52b0ccc25eeff502abb6d) — Scott Jones: Cite Hyprland&#x27;s auto default and unescape test comments
-- [76f4d033440e](https://github.com/basecamp/omarchy/commit/76f4d033440e1649cff1f537a11fc1b6a495f7cf) — Scott Jones: Pin a description rule that matches mixed monitors
-- [f0dc841c9926](https://github.com/basecamp/omarchy/commit/f0dc841c9926b495d07fe6abfa725425179f903f) — Emir Beganović: Keep trial entry in BootOrder and finalize on stale BootCurrent (#21261)
-- [3563cc9e028f](https://github.com/basecamp/omarchy/commit/3563cc9e028fa088c5b4e2b8931abb2ac52429ca) — Marcelo Alcantara: Enable Apple Silicon GPU support in btop (#21186)
-- [d6497e8f1dc4](https://github.com/basecamp/omarchy/commit/d6497e8f1dc4cfefe5936dc11dd6d138c5592fc6) — Omarchybot: Dual boot Windows on systemd-boot with Omarchy&#x27;s images on an XBOOTLDR partition (#21250)
-- [35a994f32124](https://github.com/basecamp/omarchy/commit/35a994f32124d84be5633a7d731f96bc94daebfb) — Yinan Zhou: Fix boot-sync signing with ukify 262 (#21084)
-- [8210b67b7f0d](https://github.com/basecamp/omarchy/commit/8210b67b7f0d59d8944e60382fe652d77dcd9061) — Omarchybot: Make the dock glassy by default, set like the bar&#x27;s background (#21224)
-- [952b9dd31159](https://github.com/basecamp/omarchy/commit/952b9dd3115968358154d1a0ed71a9eb24c6c8e2) — David Heinemeier Hansson: Tag Proton games launched outside Steam, and keep every game from idling (#21283)
-- [be7119ce1966](https://github.com/basecamp/omarchy/commit/be7119ce19664c8fbd5dee17afb709d0c775c479) — Omarchybot: Update translations (#21297)
-- [765a40cc43b6](https://github.com/basecamp/omarchy/commit/765a40cc43b69d7ce83683554e7511097a32d6e3) — Omarchybot: Give a KEYMAP-only console its XKB layout while the splash&#x27;s hooks wait on a .pacnew (#21290)
-- [b918a78db076](https://github.com/basecamp/omarchy/commit/b918a78db0764ee1d215d66a609f8bc3df49517e) — David Heinemeier Hansson: Quit Steam before removing it (#21309)
-- [b1170260ce80](https://github.com/basecamp/omarchy/commit/b1170260ce80826fc8287bd02dd5d77a404a82d3) — Omarchybot: Call the Cursor editor Grok Build, with Grok&#x27;s mark (#21307)
-- [e6079f6725af](https://github.com/basecamp/omarchy/commit/e6079f6725aff883ffec14d965e3b0b9c6da476c) — Omarchybot: Update translations (#21317)
-- [a900c1f706e4](https://github.com/basecamp/omarchy/commit/a900c1f706e4b87bc901044e5e15c02fd521e720) — David Heinemeier Hansson: Make agent notifications consistent: ready again, title and description, agent logos (#21128)
-- [5742de23cc30](https://github.com/basecamp/omarchy/commit/5742de23cc307c79b37f25e5b6b5134882035ba3) — David Heinemeier Hansson: Add Auto Dock: a glassy shelf only once the workspace has a window (#21145)
-- [b6127f6c0914](https://github.com/basecamp/omarchy/commit/b6127f6c0914cd48a83ccea000af2d5e72c39332) — Emir Beganović: Fix T2 repo migration for providers and included files (#21281)
-- [70a06cf45b6b](https://github.com/basecamp/omarchy/commit/70a06cf45b6b4d53529478ea4b0d7a40aaeb8ebb) — Emir Beganović: Quiet T2 Mac fan curve under bursty loads (#21316)
-- [639b13a5c1b6](https://github.com/basecamp/omarchy/commit/639b13a5c1b6359f8f79316d705ed2de5ec7aed3) — Omarchybot: Update translations (#21318)
-- [b06379149f71](https://github.com/basecamp/omarchy/commit/b06379149f71ddf04210418c4128732a5d282b4a) — Emir Beganović: Keep agent dispatchers out of the package tree (#21109)
-- [10fd49cba371](https://github.com/basecamp/omarchy/commit/10fd49cba37102cd8daf991ccd5ad0e17fa20dc6) — Emir Beganović: Skip NVIDIA DRM devices in omarchy-splash-hold (#21280)
-- [10fcf81879d6](https://github.com/basecamp/omarchy/commit/10fcf81879d6a640bc28c5fbad7100c3f0a7e2d5) — Jaša Šonc: Retry mounting a freshly unlocked drive until UDisks2 allows it (#21151)
-- [ead317fb5461](https://github.com/basecamp/omarchy/commit/ead317fb5461efe10f349606b6c7ed85fc0181d5) — Omarchybot: Update translations (#21319)
-- [4ec0b8c8dc51](https://github.com/basecamp/omarchy/commit/4ec0b8c8dc510fccbce3af9c4033d4dedfa225ba) — Emir Beganović: Wait for a connected native display before leaving firmware splash (#21279)
-- [a072450ce493](https://github.com/basecamp/omarchy/commit/a072450ce49391bfbdcfd0a609c99dca1fd8e207) — Birk Skyum: Keep KillMode=process intact and wait for network in omarchy-agent-resume (#21296)
-- ... and 1068 more. The full list is in `data/upstream/report.json`.
+- [26ff9e7d0cbc](https://github.com/basecamp/omarchy/commit/26ff9e7d0cbc7108170fa62ffe2b78c5b4405a8a) — Omarchybot: Update translations (#25324)
 
 </details>
 

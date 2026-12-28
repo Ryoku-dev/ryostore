@@ -6958,7 +6958,7 @@
       "id": "nomarchy",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "9d3f7c4c3ba2b3e4ea3f586597b5ec437853238abcada390ba42642d7abb736f",
+      "manifestSha256": "96da43830c2cd422aa71ba2a31e0da947bf56e161144184ac4e79b65a82fde54",
       "metadata": {
         "standaloneBar": true
       },
@@ -7092,7 +7092,7 @@
           "name": "White"
         },
         "desktop": {
-          "bytes": 30138952,
+          "bytes": 28165801,
           "files": 766,
           "name": "Nomarchy"
         },
