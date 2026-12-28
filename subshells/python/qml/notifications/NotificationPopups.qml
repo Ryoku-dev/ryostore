@@ -229,6 +229,9 @@ PanelWindow {
                         onTriggered: popupWindow.removeNotif(delegateWrapper.popupUid)
                     }
 
+                    property real updatedAt: model.timestamp
+                    onUpdatedAtChanged: if (dismissTimer.running) dismissTimer.restart()
+
                     function removeThisNotif() {
                         popupWindow.removeNotif(delegateWrapper.popupUid);
                     }
@@ -236,6 +239,7 @@ PanelWindow {
                     Loader {
                         id: typeLoader
                         width: parent.width
+                        active: !delegateWrapper.isSuppressedByDnd
                         source: delegateWrapper.resolvedType.componentUrl
                         onLoaded: {
                             if (item) {

@@ -1,8 +1,10 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 import shell.services as Ryoku
+import "../"
 
 // Ryoku seam: the notification server is the shell's own (shell.services
 // Notifs); a bar style never claims the D-Bus name twice. This keeps the
@@ -15,8 +17,8 @@ Item {
     property var liveNotifs: ({})
     property bool isStartup: true
     property bool sysPanelOpen: false
-    property real lastNotifTime: 0
     property bool _isBatchUpdating: false
+    readonly property int maxHistory: 150
 
     ListModel { id: historyModel }
     ListModel { id: popupsModel }
@@ -38,7 +40,8 @@ Item {
         { id: "weather", file: "Weather.qml", minTimeoutMs: 0, appNames: ["weather"], imagePattern: /weather-kind-/ },
         { id: "battery", file: "Battery.qml", minTimeoutMs: 10000, appNames: [], imagePattern: /battery-kind-/ },
         { id: "screenshot", file: "Screenshot.qml", minTimeoutMs: 0, appNames: ["screenshot", "screen recorder"], imagePattern: null },
-        { id: "update", file: "Update.qml", minTimeoutMs: 0, appNames: ["update", "updater", "serpantinum updater"], imagePattern: null }
+        { id: "update", file: "Update.qml", minTimeoutMs: 0, appNames: ["update", "updater", "serpantinum updater"], imagePattern: null },
+        { id: "bluetooth", file: "Bluetooth.qml", minTimeoutMs: 0, appNames: ["bluetooth"], imagePattern: null }
     ]
 
     function resolveType(notif, basePrefix) {
@@ -93,13 +96,14 @@ Item {
     function resolveApp(n) {
         if (!n) return { groupKey: "system", displayName: "System", icon: "", desktopEntry: null };
 
+        let withIcon = app => Object.assign({}, app, { icon: n.appIcon || n.iconPath || app.icon });
         let rawAppName = n.appName || "";
         let appName = rawAppName.toLowerCase().trim();
         appName = appName.replace(/\s*(canary|beta|nightly|-git|git|dev|development)\s*$/g, "");
 
         let desktopEntry = (n.desktopEntry || "").trim();
         let key = (desktopEntry + "|" + appName);
-        if (_resolveCache[key] !== undefined) return _resolveCache[key];
+        if (_resolveCache[key] !== undefined) return withIcon(_resolveCache[key]);
 
         let entry = null;
         if (desktopEntry) {
@@ -117,11 +121,11 @@ Item {
         let resolved = {
             groupKey: entry ? entry.id : (appName || "system"),
             displayName: entry ? entry.name : (rawAppName || "System"),
-            icon: n.appIcon || (entry ? entry.icon : ""),
+            icon: entry ? entry.icon : "",
             desktopEntry: entry
         };
         _resolveCache[key] = resolved;
-        return resolved;
+        return withIcon(resolved);
     }
 
     function extractActions(n) {
@@ -349,7 +353,6 @@ Item {
                 "actionsJson": nData.actionsJson,
                 "hasActions": nData.hasActions,
                 "uid": nData.uid,
-                "notif": nData.notif,
                 "timestamp": ts,
                 "urgency": nData.urgency,
                 "read": nData.read
@@ -463,6 +466,116 @@ Item {
         rebuildGroups();
     }
 
+    function invokeAction(n, identifier) {
+        if (!n || !n.actions) return;
+        let id = String(identifier || "");
+        for (let i = 0; i < n.actions.length; i++) {
+            if (n.actions[i].identifier === id) {
+                n.actions[i].invoke();
+                break;
+            }
+        }
+        if (id.startsWith("open-folder:")) {
+            let dir = "";
+            try {
+                dir = decodeURIComponent(id.substring(12));
+            } catch (e) { console.warn("NotificationManager: decoding folder path failed", e); }
+            if (dir !== "") {
+                AppMatcher.execDetached(["bash", "-c", "if command -v ski >/dev/null 2>&1; then exec ski \"$1\"; else exec xdg-open \"$1\"; fi", "_", dir + "/"]);
+            }
+        } else if (id.startsWith("open-settings:")) {
+            Quickshell.execDetached(["bash", Caching.serpantinumDir + "/scripts/settings.sh", "open", id.substring(14)]);
+        }
+    }
+
+    function notificationData(n, uid) {
+        let extractedActions = [];
+        if (n.actions) {
+            for (let i = 0; i < n.actions.length; i++) {
+                extractedActions.push({
+                    "id": n.actions[i].identifier || "",
+                    "text": n.actions[i].text || n.actions[i].name || I18n.t("notifications.types.default.action", "Action")
+                });
+            }
+        }
+
+        let imageVal = (n.image ? n.image.toString() : "") || (n.imagePath ? n.imagePath.toString() : "") || (n.appIcon ? n.appIcon.toString() : "");
+
+        return {
+            "appName":     n.appName !== "" ? n.appName : "System",
+            "summary":     n.summary !== "" ? n.summary : I18n.t("notifications.types.default.fallback_summary", "Notification"),
+            "body":        n.body !== "" ? n.body : "",
+            "iconPath":    n.appIcon !== "" ? n.appIcon : "",
+            "image":       imageVal,
+            "imagePath":   imageVal,
+            "actionsJson": JSON.stringify(extractedActions),
+            "hasActions":  extractedActions.length > 0,
+            "uid":         uid,
+            "notif":       n,
+            "timestamp":   Date.now(),
+            "urgency":     n.urgency,
+            "read":        false
+        };
+    }
+
+    function popupData(notifData) {
+        let resolved = resolveApp(notifData.notif);
+        return {
+            "uid":           notifData.uid,
+            "latestUid":     notifData.uid,
+            "uidsJson":      JSON.stringify([notifData.uid]),
+            "groupKey":      resolved.groupKey,
+            "appName":       resolved.displayName,
+            "displayName":   resolved.displayName,
+            "icon":          resolved.icon || notifData.iconPath,
+            "image":         notifData.image,
+            "imagePath":     notifData.imagePath,
+            "summary":       notifData.summary,
+            "body":          notifData.body,
+            "combinedBody":  notifData.body,
+            "messagesJson":  JSON.stringify(notifData.body !== "" ? [notifData.body] : []),
+            "messagesCount": 1,
+            "iconPath":      notifData.iconPath,
+            "actionsJson":   notifData.actionsJson,
+            "hasActions":    notifData.hasActions,
+            "notif":         notifData.notif,
+            "urgency":       notifData.urgency,
+            "timestamp":     notifData.timestamp
+        };
+    }
+
+    function showPopup(notifData) {
+        if (root.isStartup || root.sysPanelOpen) return;
+        popupsModel.insert(0, root.popupData(notifData));
+        root.popupAdded(notifData.uid, notifData.notif);
+    }
+
+    function indexOfUid(model, uid) {
+        for (let i = 0; i < model.count; i++) {
+            if (model.get(i).uid === uid) return i;
+        }
+        return -1;
+    }
+
+    function refreshNotification(uid) {
+        let n = root.liveNotifs[uid];
+        let index = root.indexOfUid(historyModel, uid);
+        if (!n || index === -1) return;
+
+        let notifData = root.notificationData(n, uid);
+        let textChanged = historyModel.get(index).summary !== notifData.summary || historyModel.get(index).body !== notifData.body;
+        historyModel.set(index, notifData);
+        historyModel.move(index, 0, 1);
+        root.rebuildGroups();
+
+        let popupIndex = root.indexOfUid(popupsModel, uid);
+        if (popupIndex !== -1) {
+            popupsModel.set(popupIndex, root.popupData(notifData));
+        } else if (textChanged) {
+            root.showPopup(notifData);
+        }
+    }
+
     function removePopup(uid) {
         if (!popupsModel || popupsModel.count === 0) return;
         for (let i = popupsModel.count - 1; i >= 0; i--) {
@@ -475,7 +588,7 @@ Item {
                     if (Array.isArray(uList) && uList.indexOf(uid) !== -1) {
                         matches = true;
                     }
-                } catch (e) {}
+                } catch (e) { console.warn("NotificationManager: parsing grouped notification ids failed", e); }
             }
             if (matches) {
                 if (i < popupsModel.count) {

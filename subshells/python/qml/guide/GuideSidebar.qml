@@ -75,7 +75,7 @@ Rectangle {
 
             Text {
                 visible: !popup.compact
-                text: I18n.t("guide.tabs." + (subRow.entry.key || subRow.entry.id).toLowerCase(), subRow.entry.name || subRow.entry.id)
+                text: popup.tabTitle(subRow.entry)
                 font.family: ThemeBackend.fontFamily
                 font.weight: Font.Medium
                 font.pixelSize: popup.s(13)
@@ -255,16 +255,16 @@ Rectangle {
 
                 Repeater {
                     id: tabsRepeater
-                    model: popup.tabsModel
+                    model: popup.tabsDefinition.length
                     delegate: ColumnLayout {
                         id: tabDelegate
-                        required property var modelData
                         required property int index
 
+                        readonly property var modelData: popup.tabsModel[index]
                         readonly property int tabIndex: index
                         opacity: popup.getTabOpacity(tabIndex)
                         transform: Translate { x: (I18n.rtl ? popup.s(24) : popup.s(-24)) * (1.0 - popup.getTabProgress(tabIndex)) }
-                        readonly property bool hasSubtabs: Boolean(modelData.subtabs && modelData.subtabs.length > 0)
+                        readonly property bool hasSubtabs: Boolean(modelData.subtabs && modelData.subtabs.length > 1)
                         readonly property bool isExpanded: hasSubtabs && sidebar.expTab === tabIndex
                         readonly property var topSubs: hasSubtabs ? modelData.subtabs.filter(st => st.groupIndex < 0) : []
                         readonly property real fullSubtabsHeight: hasSubtabs ? subCol.implicitHeight + popup.s(8) : 0
@@ -345,7 +345,7 @@ Rectangle {
 
                                 Text {
                                     visible: !popup.compact
-                                    text: I18n.t("guide.tabs." + (tabDelegate.modelData.key || tabDelegate.modelData.id).toLowerCase(), tabDelegate.modelData.name || tabDelegate.modelData.id)
+                                    text: popup.tabTitle(tabDelegate.modelData)
                                     font.family: ThemeBackend.fontFamily
                                     font.weight: Font.Medium
                                     font.pixelSize: popup.s(13)
@@ -492,15 +492,28 @@ Rectangle {
         }
 
         ClickButton {
-            visible: Updater.updateAvailable
+            visible: Updater.state === "available"
+                || Updater.state === "downloading"
+                || Updater.state === "ready"
+                || Updater.state === "needs_system"
+                || Updater.state === "error"
             Layout.fillWidth: true
             implicitHeight: popup.s(38)
             cornerRadius: ThemeBackend.borderRadius
-            buttonText: popup.compact ? "" : I18n.t("guide.update_available")
-            buttonIcon: "󰚰"
+            buttonText: {
+                if (popup.compact) return "";
+                if (Updater.state === "downloading") {
+                    return I18n.t("updater.sidebar.downloading", { pct: Math.round(Updater.progress * 100) }) || ("Downloading update… " + Math.round(Updater.progress * 100) + "%");
+                }
+                if (Updater.state === "ready") return I18n.t("updater.sidebar.ready") || "Restart to update";
+                if (Updater.state === "needs_system") return I18n.t("updater.sidebar.needs_system") || "Update needs your password";
+                if (Updater.state === "error") return I18n.t("updater.sidebar.failed") || "Update failed";
+                return I18n.t("guide.update_available") || "Update available";
+            }
+            buttonIcon: Updater.state === "error" ? "󰀨" : (Updater.state === "needs_system" ? "󰌋" : "󰚰")
             iconFontSize: popup.s(16)
             textFontSize: popup.s(13)
-            accentColor: ThemeBackend.green
+            accentColor: Updater.state === "error" ? ThemeBackend.red : (Updater.state === "needs_system" ? ThemeBackend.peach : (Updater.state === "downloading" ? ThemeBackend.mauve : ThemeBackend.green))
             textColor: ThemeBackend.crust
             onClicked: popup.gotoTab("about")
         }
