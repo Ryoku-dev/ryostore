@@ -10,11 +10,11 @@ import nomarchy.Commons as Commons
 // sudo, polkit and the lock screen) after one authorization prompt, which is
 // asked before the panel shows so the two never share the screen. Once a
 // finger is registered it signs off and closes by itself; dismissing it
-// earlier stops a run in flight. omarchy-setup-security-fingerprint summons it.
 // Ryoku: the setup asks for each privileged step through Ryoku's host seams
 // (packages, sudo and polkit sign-in) and fprintd's own check, and the panel
 // steps aside while any of those prompts is up; the lock screen is Ryoku's,
 // whose fingerprint unlock follows Ryoku Settings.
+// earlier stops a run in flight. omarchy-security-fingerprint summons it.
 //
 // A failure the status line can't explain closes the panel and opens what the
 // commands said in a floating terminal.
