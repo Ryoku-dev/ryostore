@@ -529,7 +529,7 @@
     {
       "rule": "exec.download_run",
       "path": "subshells/iris/qml/inir/modules/shared/regionSelector/RegionSelection.qml",
-      "sha256": "19f3f9e11d18db18863fdfae754b58b3dd8f1ef4a9ff8e983a991b6622c97119",
+      "sha256": "e3a9ceccaa3aca7069e2e3d2fd1457568fd50396dccbfda0cf617a85ee142ba3",
       "reason": "Image search: curl uploads the picture the person chose and its answer is only an address handed to xdg-open; nothing downloaded is run.",
       "expires": "2027-06-13"
     },
