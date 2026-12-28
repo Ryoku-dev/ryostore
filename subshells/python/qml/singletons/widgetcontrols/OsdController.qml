@@ -52,18 +52,19 @@ Item {
     property bool isInitialized: false
 
     function readWantsKeyboardLayout() {
+        if (typeof Config === "undefined") return false;
         let osd = (Config.rawSettings && Config.rawSettings.osd) ? Config.rawSettings.osd : null;
         if (!osd && typeof Config.getSetting === "function") {
             osd = Config.getSetting("osd", null);
         }
-        return Boolean(osd) && osd.showKeyboardLayout === true;
+        if (!osd || osd.showKeyboardLayout !== true) return false;
+        return osd.orientation !== "vertical";
     }
 
     function syncKeyboardLayoutSetting() {
         let enabled = readWantsKeyboardLayout();
         if (enabled === controller.wantsKeyboardLayout) return;
         if (enabled) {
-            let wasInactive = !KeyboardLayout.active;
             controller.kbLayoutInitialized = false;
             controller.lastKeyboardLayout = "";
             controller.wantsKeyboardLayout = true;
@@ -109,7 +110,7 @@ Item {
     }
 
     Connections {
-        target: Config
+        target: (typeof Config !== "undefined") ? Config : null
         function onSettingsLoaded() { controller.syncKeyboardLayoutSetting(); }
         function onRawSettingsChanged() { controller.syncKeyboardLayoutSetting(); }
     }

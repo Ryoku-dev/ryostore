@@ -70,7 +70,7 @@ HyperionShape.StyleRect {
                 id: avatarImage
                 anchors.fill: parent
                 visible: false
-                source: Caching.fileUrl(avatarPreviewRect.tab.currentAvatarSourcePath)
+                source: avatarPreviewRect.tab.currentAvatarSourcePath !== "" ? "file://" + avatarPreviewRect.tab.currentAvatarSourcePath : ""
                 fillMode: Image.PreserveAspectCrop
                 cache: false
                 asynchronous: true
@@ -82,8 +82,6 @@ HyperionShape.StyleRect {
                 source: avatarImage
                 maskEnabled: true
                 maskSource: maskRect
-                maskThresholdMin: 0.5
-                maskSpreadAtMin: 1.0
             }
         }
     }

@@ -10,16 +10,15 @@ ColumnLayout {
     property string value: ""
     property string detail: ""
     property string iconSource: ""
-    property real valueSize: rootObj.s(20)
-    property real minimumValueSize: rootObj.s(13)
+    property real valueSize: rootObj.s(22)
 
-    spacing: rootObj.s(4)
+    spacing: rootObj.s(2)
 
     Text {
         Layout.fillWidth: true
         elide: Text.ElideRight
         font.family: ThemeBackend.fontFamily
-        font.weight: Font.Medium
+        font.weight: Font.DemiBold
         font.pixelSize: rootObj.s(12)
         color: metric.tab.textSub
         text: metric.caption
@@ -46,9 +45,6 @@ ColumnLayout {
             font.family: ThemeBackend.fontFamily
             font.weight: Font.Bold
             font.pixelSize: metric.valueSize
-            fontSizeMode: Text.HorizontalFit
-            minimumPixelSize: metric.minimumValueSize
-            font.features: ({ "tnum": 1 })
             color: metric.tab.textMain
             text: metric.value
         }
@@ -60,8 +56,8 @@ ColumnLayout {
         elide: Text.ElideRight
         font.family: ThemeBackend.fontFamily
         font.weight: Font.Medium
-        font.pixelSize: rootObj.s(12)
-        color: metric.tab.textSub
+        font.pixelSize: rootObj.s(11)
+        color: metric.tab.textDim
         text: metric.detail
     }
 }

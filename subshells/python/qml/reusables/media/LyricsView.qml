@@ -8,7 +8,7 @@ Item {
     visible: Lyrics.hasLyrics
 
     function s(val) {
-        return Scaler.s(val);
+        return (typeof Scaler !== "undefined") ? Scaler.s(val) : val;
     }
 
     property bool animate: false
@@ -104,22 +104,16 @@ Item {
     }
 
     function seekToTimestamp(t) {
-        let p = Lyrics.player ? Lyrics.player : (MprisController.activePlayer ? MprisController.activePlayer : null);
+        let p = (typeof Lyrics !== "undefined" && Lyrics.player) ? Lyrics.player : ((typeof MprisController !== "undefined" && MprisController.activePlayer) ? MprisController.activePlayer : null);
         if (p && p.canSeek) {
             p.position = t;
-            Lyrics.noteSeek(t);
-            MprisController.livePosition = t;
+            if (typeof Lyrics !== "undefined") {
+                Lyrics.noteSeek(t);
+            }
+            if (typeof MprisController !== "undefined") {
+                MprisController.livePosition = t;
+            }
         }
-    }
-
-    function hitLineAt(mx, my) {
-        let localY = my - scrollContainer.y;
-        let item = lyricsColumn.childAt(mx, localY);
-        if (!item || !item.lineTextItem) return null;
-        let lt = item.lineTextItem;
-        if (!lt.visible) return null;
-        if (mx >= lt.x && mx <= lt.x + lt.width) return item;
-        return null;
     }
 
     Timer {
@@ -220,14 +214,8 @@ Item {
                     id: lineDelegate
                     width: lyricsColumn.width
                     height: Math.max(root.lineHeight, lineText.implicitHeight)
-                    readonly property alias lineTextItem: lineText
-                    readonly property var lineData: modelData
 
-                    readonly property bool inViewport: {
-                        let screenY = y + scrollContainer.y;
-                        let margin = root.s(120);
-                        return screenY + height >= -margin && screenY <= root.height + margin;
-                    }
+                    readonly property bool isCurrent: index === Lyrics.currentIndex
 
                     readonly property bool isWithinRange: {
                         if (root.userScrolling) return true;
@@ -235,7 +223,7 @@ Item {
                         let after = root.effectiveLinesAfter;
                         if (behind < 0 && after < 0) return true;
 
-                        let cur = (Lyrics.currentIndex >= 0) ? Lyrics.currentIndex : 0;
+                        let cur = (typeof Lyrics !== "undefined" && Lyrics.currentIndex >= 0) ? Lyrics.currentIndex : 0;
                         let diff = index - cur;
                         if (diff < 0) {
                             return behind < 0 || (-diff) <= behind;
@@ -246,19 +234,25 @@ Item {
                     }
 
                     Component.onCompleted: {
-                        if (index === Lyrics.currentIndex && (index === 0 || y > 0)) {
+                        if (isCurrent && (index === 0 || y > 0)) {
+                            root.activeItemCenterY = y + height / 2;
+                        }
+                    }
+
+                    onIsCurrentChanged: {
+                        if (isCurrent && (index === 0 || y > 0)) {
                             root.activeItemCenterY = y + height / 2;
                         }
                     }
 
                     onYChanged: {
-                        if (index === Lyrics.currentIndex && (index === 0 || y > 0)) {
+                        if (isCurrent && (index === 0 || y > 0)) {
                             root.activeItemCenterY = y + height / 2;
                         }
                     }
 
                     onHeightChanged: {
-                        if (index === Lyrics.currentIndex && (index === 0 || y > 0)) {
+                        if (isCurrent && (index === 0 || y > 0)) {
                             root.activeItemCenterY = y + height / 2;
                         }
                     }
@@ -286,7 +280,7 @@ Item {
                             if (!lineDelegate.isWithinRange) return 0.0;
                             if (index === Lyrics.currentIndex) return 1.0;
                             if (root.inactiveOpacity >= 0) return root.inactiveOpacity;
-                            return (typeof Lyrics.getLineOpacity === "function") ? Lyrics.getLineOpacity(index, Lyrics.currentIndex) : 0.4;
+                            return (typeof Lyrics !== "undefined" && typeof Lyrics.getLineOpacity === "function") ? Lyrics.getLineOpacity(index, Lyrics.currentIndex) : 0.4;
                         }
                         visible: opacity > 0.0
                         scale: {
@@ -307,7 +301,6 @@ Item {
                         }
 
                         Behavior on color {
-                            enabled: lineDelegate.inViewport
                             ColorAnimation {
                                 duration: 650
                                 easing.type: Easing.OutCubic
@@ -315,7 +308,6 @@ Item {
                         }
 
                         Behavior on opacity {
-                            enabled: lineDelegate.inViewport
                             NumberAnimation {
                                 duration: 650
                                 easing.type: Easing.OutCubic
@@ -323,89 +315,73 @@ Item {
                         }
 
                         Behavior on scale {
-                            enabled: lineDelegate.inViewport
                             NumberAnimation {
                                 duration: 650
                                 easing.type: Easing.OutCubic
                             }
                         }
+
+                        MouseArea {
+                            id: lineMouseArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: (modelData && modelData.time !== undefined) ? Qt.PointingHandCursor : Qt.ArrowCursor
+                            acceptedButtons: Qt.LeftButton
+                            preventStealing: isDragging
+
+                            property real startY: 0
+                            property bool isDragging: false
+
+                            onPressed: mouse => {
+                                let p = mapToItem(root, mouse.x, mouse.y);
+                                startY = p.y;
+                                root.dragStartY = scrollContainer.y;
+                                isDragging = false;
+                            }
+
+                            onPositionChanged: mouse => {
+                                if (pressed) {
+                                    let p = mapToItem(root, mouse.x, mouse.y);
+                                    let dy = p.y - startY;
+                                    if (!isDragging && Math.abs(dy) > root.s(4)) {
+                                        isDragging = true;
+                                        root.userScrolling = true;
+                                        userScrollTimer.stop();
+                                        root.animate = false;
+                                    }
+                                    if (isDragging) {
+                                        let newY = root.clampY(root.dragStartY + dy);
+                                        scrollContainer.y = newY;
+                                        root.targetY = newY;
+                                    }
+                                }
+                            }
+
+                            onReleased: mouse => {
+                                if (isDragging) {
+                                    isDragging = false;
+                                    root.animate = true;
+                                    userScrollTimer.restart();
+                                    root.targetY = root.clampY(scrollContainer.y);
+                                } else {
+                                    if (modelData && modelData.time !== undefined && !isNaN(modelData.time)) {
+                                        root.seekToTimestamp(modelData.time);
+                                    }
+                                }
+                            }
+
+                            onCanceled: {
+                                if (isDragging) {
+                                    isDragging = false;
+                                    root.animate = true;
+                                    userScrollTimer.restart();
+                                    root.targetY = root.clampY(scrollContainer.y);
+                                }
+                            }
+                        }
                     }
                 }
             }
-        }
-    }
-
-    MouseArea {
-        id: viewportMouseArea
-        anchors.fill: parent
-        hoverEnabled: true
-        acceptedButtons: Qt.LeftButton
-        preventStealing: isDragging
-        cursorShape: hoverSeekable ? Qt.PointingHandCursor : Qt.ArrowCursor
-
-        property real startY: 0
-        property bool isDragging: false
-        property bool hoverSeekable: false
-        property var pressedItem: null
-
-        function updateHoverCursor(mx, my) {
-            let item = root.hitLineAt(mx, my);
-            hoverSeekable = Boolean(item && item.lineData && item.lineData.time !== undefined);
-        }
-
-        onEntered: updateHoverCursor(mouseX, mouseY)
-        onExited: hoverSeekable = false
-
-        onPressed: mouse => {
-            pressedItem = root.hitLineAt(mouse.x, mouse.y);
-            if (!pressedItem) {
-                mouse.accepted = false;
-                return;
-            }
-            startY = mouse.y;
-            root.dragStartY = scrollContainer.y;
-            isDragging = false;
-        }
-
-        onPositionChanged: mouse => {
-            if (pressed) {
-                let dy = mouse.y - startY;
-                if (!isDragging && Math.abs(dy) > root.s(4)) {
-                    isDragging = true;
-                    root.userScrolling = true;
-                    userScrollTimer.stop();
-                    root.animate = false;
-                }
-                if (isDragging) {
-                    let newY = root.clampY(root.dragStartY + dy);
-                    scrollContainer.y = newY;
-                    root.targetY = newY;
-                }
-            } else {
-                updateHoverCursor(mouse.x, mouse.y);
-            }
-        }
-
-        onReleased: mouse => {
-            if (isDragging) {
-                isDragging = false;
-                root.animate = true;
-                userScrollTimer.restart();
-                root.targetY = root.clampY(scrollContainer.y);
-            } else if (pressedItem && pressedItem.lineData && pressedItem.lineData.time !== undefined && !isNaN(pressedItem.lineData.time)) {
-                root.seekToTimestamp(pressedItem.lineData.time);
-            }
-            pressedItem = null;
-        }
-
-        onCanceled: {
-            if (isDragging) {
-                isDragging = false;
-                root.animate = true;
-                userScrollTimer.restart();
-                root.targetY = root.clampY(scrollContainer.y);
-            }
-            pressedItem = null;
         }
     }
 }

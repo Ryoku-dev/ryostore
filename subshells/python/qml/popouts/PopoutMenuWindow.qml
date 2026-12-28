@@ -2,7 +2,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import "../"
-import "../reusables"
 
 PanelWindow {
     id: popoutWin
@@ -45,7 +44,6 @@ PanelWindow {
 
     function restartOpenAnim() {
         closeAnim.stop();
-        if (openAnim.running && menuContainer.animProgress < 0.05) return;
         openAnim.restart();
     }
 
@@ -71,13 +69,6 @@ PanelWindow {
     Item {
         id: rootContainer
         anchors.fill: parent
-        readonly property Item glassWallpaperProvider: wallpaperProvider
-
-        WallpaperLayerProvider {
-            id: wallpaperProvider
-            hostScreen: popoutWin.screen
-            active: popoutWin.visible
-        }
 
         Item {
             id: maskTarget
@@ -90,8 +81,6 @@ PanelWindow {
         Item {
             id: menuContainer
 
-            readonly property Item glassCoordSpace: menuContainer
-            readonly property point glassCoordOffset: Qt.point(popoutWin.menuX, popoutWin.menuY)
             property real animProgress: 0.0
 
             NumberAnimation {

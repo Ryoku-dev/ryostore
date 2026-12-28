@@ -19,7 +19,8 @@ Scope {
     property int configRevision: 0
 
     Connections {
-        target: Config
+        target: (typeof Config !== "undefined") ? Config : null
+        function onSettingsLoaded() { barScope.configRevision++; }
         function onDataReadyChanged() { barScope.configRevision++; }
         function onRawSettingsChanged() { barScope.configRevision++; }
     }
@@ -76,8 +77,8 @@ Scope {
                 readonly property string screenName: (screenBarScope.modelData && screenBarScope.modelData.name) ? screenBarScope.modelData.name : ""
                 readonly property bool monitorEnabled: {
                     let dummy = barScope.configRevision;
-                    if (Config.dataReady === false) return false;
-                    return (typeof Config.isBarEnabledOnScreen === "function")
+                    if (typeof Config !== "undefined" && Config.dataReady === false) return false;
+                    return (typeof Config !== "undefined" && typeof Config.isBarEnabledOnScreen === "function")
                         ? Config.isBarEnabledOnScreen(screenBarScope.screenName)
                         : true;
                 }
@@ -96,7 +97,7 @@ Scope {
                         // redactor"); the redactor is Ryoku's Stage Editor arranging widgets.
                         property bool hideBarInRedactor: {
                             let dummy = configRevision;
-                            if (Config.rawSettings && Config.rawSettings.widgets && Config.rawSettings.widgets.hideBarInRedactor !== undefined) {
+                            if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.widgets && Config.rawSettings.widgets.hideBarInRedactor !== undefined) {
                                 return Config.rawSettings.widgets.hideBarInRedactor;
                             }
                             return true;
@@ -114,7 +115,10 @@ Scope {
                         property int configRevision: 0
 
                         Connections {
-                            target: Config
+                            target: (typeof Config !== "undefined") ? Config : null
+                            function onSettingsLoaded() {
+                                barWindowRoot.configRevision++;
+                            }
                             function onDataReadyChanged() {
                                 barWindowRoot.configRevision++;
                             }
@@ -124,7 +128,7 @@ Scope {
                         }
 
                         Component.onCompleted: {
-                            if (Config.dataReady) {
+                            if (typeof Config !== "undefined" && Config.dataReady) {
                                 barWindowRoot.configRevision++;
                             }
                             let name = (barWindowRoot.modelData && barWindowRoot.modelData.name) ? barWindowRoot.modelData.name : (barWindowRoot.screen ? barWindowRoot.screen.name : "");
@@ -150,26 +154,27 @@ Scope {
                         property bool isSolid: barStyle === "solid" || barStyle === "fill"
                         property bool distinctPills: {
                             let dummy = configRevision;
-                            return (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.distinctPills !== undefined) ? Config.rawSettings.bar.distinctPills : false;
+                            return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.distinctPills !== undefined) ? Config.rawSettings.bar.distinctPills : false;
                         }
                         property bool centerByEdges: {
                             let dummy = configRevision;
-                            return (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.centerByEdges !== undefined) ? Config.rawSettings.bar.centerByEdges : true;
+                            return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.centerByEdges !== undefined) ? Config.rawSettings.bar.centerByEdges : true;
                         }
 
                         property bool barConfigReady: {
                             let dummy = configRevision;
+                            if (typeof Config === "undefined") return true;
                             if (Config.dataReady !== undefined) return Config.dataReady;
                             return true;
                         }
 
                         property bool autohide: {
                             let dummy = configRevision;
-                            return (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.autohide !== undefined) ? Config.rawSettings.bar.autohide : false;
+                            return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.autohide !== undefined) ? Config.rawSettings.bar.autohide : false;
                         }
                         property int autohideTimeout: {
                             let dummy = configRevision;
-                            return (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.autohideTimeout !== undefined) ? Config.rawSettings.bar.autohideTimeout : 1000;
+                            return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.autohideTimeout !== undefined) ? Config.rawSettings.bar.autohideTimeout : 1000;
                         }
                         property real barOpacity: {
                             let dummy = configRevision;
@@ -201,7 +206,6 @@ Scope {
                         }
 
                         readonly property bool isRevealed: autohideCtrl.isRevealed
-                        readonly property bool contentShown: isRevealed || barLayout.opacity > 0
                         readonly property bool positionChanging: autohideCtrl.positionChanging
 
                         function toggleUpdate() {
@@ -215,14 +219,14 @@ Scope {
 
                         property string barPosition: {
                             let dummy = configRevision;
-                            return (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.position !== undefined) ? Config.rawSettings.bar.position : "top";
+                            return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.position !== undefined) ? Config.rawSettings.bar.position : "top";
                         }
 
                         onBarPositionChanged: autohideCtrl.triggerPositionChange()
 
                         property real barWidthPercent: {
                             let dummy = configRevision;
-                            return (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.width !== undefined) ? Config.rawSettings.bar.width : 100;
+                            return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.width !== undefined) ? Config.rawSettings.bar.width : 100;
                         }
                         property real edgePadding: (autohide && !isFill) ? s(4) : 0
                         // The bar lays out in the framed layer's rest strip, not the whole
@@ -258,7 +262,7 @@ Scope {
                         readonly property real maxThickness: 48
                         property real thicknessSetting: {
                             let dummy = configRevision;
-                            let v = (Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.height !== undefined) ? Number(Config.rawSettings.bar.height) : baseThickness;
+                            let v = (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.height !== undefined) ? Number(Config.rawSettings.bar.height) : baseThickness;
                             if (isNaN(v)) v = baseThickness;
                             return Math.max(minThickness, Math.min(maxThickness, v));
                         }
