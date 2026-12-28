@@ -41,7 +41,7 @@ def record(plan: UpdatePlan, integration: Integration, contributors: list[dict])
             "candidate": plan.candidate, "acceptedRevision": plan.revision,
             "upstreams": [{"repo": u.repo, "previous": u.revision, "candidate": plan.heads.get(u.repo, u.revision),
                            "accepted": plan.revisions.get(u.repo, u.revision)} for u in integration.upstreams],
-            "disabled": plan.disabled, "needs": plan.needs, "settled": plan.settled, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
+            "disabled": plan.disabled, "needs": plan.needs, "settled": plan.settled, "uncarried": plan.uncarried, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
             "warnings": plan.warnings, "adopted": plan.adopted, "new": plan.new, "changes": [_slim(row) for row in plan.changes],
             "upstreamCommits": plan.commits, "localCommits": contributors,
             "keybindingChanges": [_binding_change(row) for row in plan.binding_changes], "automaticMerge": False,
@@ -252,6 +252,9 @@ def _body(item_id: str, report: dict, room: int) -> str:
         how.setdefault(row["how"], []).append(row["file"] + (f":{row['line']}" if row["line"] else ""))
     lines += _folded(f"{_many(len(settled), 'overlap')} settled by the bot", [line for reason, files in how.items() for line in (f"**{inline(reason)}**", "", *_listed(files, 60), "")])
     lines += _folded(_many(len(report["adopted"]), "new file"), _listed(report["adopted"], 60))
+    if uncarried := report.get("uncarried", []):
+        lines += _folded(_many(len(uncarried), "new upstream file") + " not carried",
+                         ["They are new in a folder Ryoku owns, and nothing Ryoku has or gets names them.", "", *_listed(uncarried, 60)])
     if shortcuts := [row for row in report["keybindingChanges"] if row["added"] or row["removed"]]:
         lines += _folded("Files with changed shortcut definitions", _listed(shortcuts, 60, lambda row: f"- {inline(row['new'])}: {len({r['definition'] for r in row['added']})} added or changed, {len({r['definition'] for r in row['removed']})} removed or changed"))
     lines += ["### Before accepting", "",

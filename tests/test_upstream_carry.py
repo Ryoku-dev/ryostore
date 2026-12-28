@@ -26,6 +26,33 @@ for name in [name for name in dir(Base) if name.startswith("test_")]:
     setattr(CarryTests, name, None)
 
 
+class UncarriedRules(CarryTests):
+    def test_a_new_script_nothing_names_is_listed_and_not_asked_about(self):
+        after = {"src/scripts/update/cli.py": b"import engine\n", "src/scripts/update/engine.py": b"x = 1\n", "src/scripts/qmldir": b"Gone 1.0 Gone.qml\n"}
+        result = self.run_plan({}, after, ["qml/scripts/**"])
+        self.assertEqual(result.uncarried, ["qml/scripts/update/cli.py", "qml/scripts/update/engine.py"])
+        self.assertEqual([row["target"] for row in result.conflicts], ["qml/scripts/qmldir"])  # qmldirs are exempt
+        body = markdown("test-shell", record(result, Integration.parse(self.config), []))
+        self.assertIn("2 new upstream files not carried", body)
+        self.assertIn("qml/scripts/update/engine.py", body)
+
+    def test_a_new_script_that_something_names_stays_a_row(self):
+        after = {"src/Privacy.qml": b'Process { command: ["python3", dir + "/camera_watch.py"] }\n',
+                 "src/scripts/camera_watch.py": b"import procs\n", "src/scripts/procs.py": b"x = 1\n"}
+        result = self.run_plan({}, after, ["qml/scripts/**"])
+        self.assertEqual(result.uncarried, [])
+        self.assertEqual(sorted(row["target"] for row in result.conflicts), ["qml/scripts/camera_watch.py", "qml/scripts/procs.py"])
+
+    def test_a_script_the_port_runs_by_a_computed_name_stays_a_row(self):
+        self.put("qml/Updater.qml", b'command: ["bash", root + "/migrations/" + name]\n')
+        result = self.run_plan({}, {"src/scripts/migrations/one.sh": b"true\n"}, ["qml/scripts/**"])
+        self.assertEqual(result.uncarried, [])
+
+    def test_a_new_file_ryoku_names_as_its_adapter_stays_a_row(self):
+        result = self.run_plan({}, {"src/Weather.qml": b"Item {}\n"}, ["qml/Weather.qml"])
+        self.assertEqual([row["target"] for row in result.conflicts], ["qml/Weather.qml"])
+
+
 class BrokenRule(CarryTests):
     def setUp(self):
         super().setUp()

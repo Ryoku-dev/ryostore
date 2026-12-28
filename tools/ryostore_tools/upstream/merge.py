@@ -5,10 +5,11 @@ import difflib
 import hashlib
 import json
 from pathlib import Path
+import posixpath
 import re
 import tomllib
 
-from . import causes, follow, hunks, jsonkeys, loads, moves
+from . import carry, causes, follow, hunks, jsonkeys, loads, moves
 from ..imports import _COMMENTS
 from .folders import _entry, broken, listings
 from .gaps import adapter_gaps
@@ -46,6 +47,7 @@ class UpdatePlan:
     binding_changes: list[dict] = field(default_factory=list)
     settled: list[dict] = field(default_factory=list)
     needs: list[dict] = field(default_factory=list)
+    uncarried: list[str] = field(default_factory=list)
 
     @property
     def advanced(self) -> bool:
@@ -118,6 +120,7 @@ class _Planner:
         toml = local_path(item, "item.toml")
         self.modules = tomllib.loads(toml.read_text()).get("shell", {}).get("modules", []) if toml.is_file() else []
         self.resolved: set[str] = set()
+        self.candidates: dict[str, tuple] = {}
         self.by_path = {(row["upstream"], row["path"]): target for target, row in self.lock.items()}
         self.pins = {u.repo: u.revision for u in integration.upstreams}
         self.links = follow.links(integration, sources)
@@ -341,7 +344,13 @@ class _Planner:
         if adapter:
             row["disposition"] = "Ryoku adapter"
             if base != theirs:
-                self.adapter_carry(target, key_new, ref, base, theirs)
+                seen = (target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
+                is_qmldir = target.endswith("qmldir")
+                if (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
+                        and not local_path(self.item, target).exists() and not local_path(self.item, f"{ADAPTERS}/{target}").exists()):
+                    self.candidates[target] = (key_new, base, theirs, row)
+                else:
+                    self.adapter_carry(target, key_new, ref, base, theirs)
                 return
             if owner in (None, (repo, new)):
                 self.record(target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
@@ -422,6 +431,24 @@ class _Planner:
             row["disposition"] = "merged; local changes preserved"
         self.resolved.update({target, target_old or target})
         self.record(target_old, target, upstream, source, new, theirs, transforms)
+
+    def uncarried(self) -> None:
+        """A new file in a folder Ryoku owns, that nothing Ryoku has or gets would load, is listed and not asked about."""
+        if not self.candidates:
+            return
+        texts = [path.read_text(errors="replace") for path in self.item.rglob("*") if path.is_file() and not path.is_symlink()
+                 and path.stat().st_size < 1 << 20 and "data/upstream" not in path.as_posix()]
+        texts += [data.decode(errors="replace") for data in list(self.result.writes.values()) + list(self.refused.values()) if data]
+        for row in self.result.conflicts:
+            texts += [place["upstream"] for place in row.get("places", []) + row.get("kept", [])]
+            texts += [line[1:] for line in row.get("diff", []) if line.startswith("+") and not str(row["target"]).endswith("qmldir")]
+        skipped = carry.unnamed({target: found[2] for target, found in self.candidates.items()}, texts)
+        for target, (key, base, theirs, row) in sorted(self.candidates.items()):
+            if target in skipped:
+                row["disposition"] = "not carried"
+                self.result.uncarried.append(target)
+            else:
+                self.adapter_carry(target, key, None, base, theirs)
 
     def adapter_carry(self, target, key, ref, base, theirs) -> None:
         """Upstream changed a file's text while Ryoku owns the port copy: list the change every run until a
@@ -676,6 +703,7 @@ def plan_update(item: Path, integration: Integration, sources: dict, held: dict[
     planner.adapters()
     planner.drops()
     planner.folders()
+    planner.uncarried()
     planner.shortcuts()
     planner.needs()
     planner.adapter_gaps()
