@@ -75,6 +75,16 @@ AppContainer {
             bindProperty: "hyprBlur"
         }
 
+        SettingSegmented {
+            label: "Blur Quality"
+            enabled: HyprlandService.hyprPrefsLoaded && !HyprlandService.effectsSuspended
+            model: HyprlandService.blurProfiles
+            currentValue: HyprlandService.blurProfile
+            onActivated: (value) => {
+                return HyprlandService.selectBlurProfile(value);
+            }
+        }
+
         ColumnLayout {
             Layout.fillWidth: true
             spacing: Constants.sizeMd
@@ -87,8 +97,9 @@ AppContainer {
                 to: 15
                 stepSize: 1
                 value: HyprlandService.hyprBlurSize
-                defaultValue: 6
+                defaultValue: 4
                 onMoved: (val) => {
+                    HyprlandService.customBlur = true;
                     HyprlandService.hyprBlurSize = Math.round(val);
                 }
             }
@@ -99,8 +110,9 @@ AppContainer {
                 to: 10
                 stepSize: 1
                 value: HyprlandService.hyprBlurPasses
-                defaultValue: 4
+                defaultValue: 2
                 onMoved: (val) => {
+                    HyprlandService.customBlur = true;
                     HyprlandService.hyprBlurPasses = Math.round(val);
                 }
             }
