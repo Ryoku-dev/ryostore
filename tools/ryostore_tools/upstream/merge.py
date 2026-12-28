@@ -120,6 +120,7 @@ class _Planner:
         toml = local_path(item, "item.toml")
         self.modules = tomllib.loads(toml.read_text()).get("shell", {}).get("modules", []) if toml.is_file() else []
         self.resolved: set[str] = set()
+        self.carried_qmldirs: dict[str, tuple] = {}
         self.candidates: dict[str, tuple] = {}
         self.by_path = {(row["upstream"], row["path"]): target for target, row in self.lock.items()}
         self.pins = {u.repo: u.revision for u in integration.upstreams}
@@ -346,7 +347,9 @@ class _Planner:
             if base != theirs:
                 seen = (target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
                 is_qmldir = target.endswith("qmldir")
-                if (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
+                if is_qmldir and theirs is not None:
+                    self.carried_qmldirs[target] = (key_new, ref, base, seen)
+                elif (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
                         and not local_path(self.item, target).exists() and not local_path(self.item, f"{ADAPTERS}/{target}").exists()):
                     self.candidates[target] = (key_new, base, theirs, row)
                 elif not self.already_carried(base, seen):
@@ -458,6 +461,35 @@ class _Planner:
         """Whether the port holds `path` once this update is written."""
         return self.result.writes[path] is not None if path in self.result.writes else (self.item / path).is_file()
 
+    def current(self, path: str) -> str | None:
+        if not self.present(path):
+            return None
+        data = self.result.writes.get(path)
+        return (data if data is not None else local_path(self.item, path).read_bytes()).decode()
+
+    def qmldirs(self) -> None:
+        """Upstream's new `qmldir` lines for files the port holds. Runs after the bot's own upkeep of those files."""
+        for target, (key, ref, base, seen) in sorted(self.carried_qmldirs.items()):
+            _, _, upstream, _, new, theirs, transforms = seen
+            folder, there = posixpath.dirname(target), posixpath.dirname(new)
+
+            def excluded(file, upstream=upstream, folder=folder, there=there):
+                path = posixpath.normpath(posixpath.join(there, posixpath.relpath(file, folder or ".")))
+                return not self.present(file) and self.integration.excluded(self.integration.key(upstream.repo, path)) is not None
+
+            ours = self.current(target)
+            done = carry.qmldir(None if base is None else transform(transforms, target, base), transform(transforms, target, theirs),
+                                ours, folder, self.present, excluded)
+            if done and done[0] != ours:
+                self.result.writes[target] = done[0].encode()
+            if not done or done[3] or self.listed_before(target):
+                self.adapter_carry(target, key, ref, base, theirs)
+                if done and done[1]:
+                    self.result.settled.append({"file": target, "line": 0, "how": "upstream's new qmldir lines for files the port has were added; the rest is listed"})
+                continue
+            left = f"; left out with their excluded files: {', '.join(carry.type_name(line) for line in done[2])}" if done[2] else ""
+            self.settle(seen, "the qmldir has upstream's new lines" + left)
+
     def uncarried(self) -> None:
         """A new file in a folder Ryoku owns, that nothing Ryoku has or gets would load, is listed and not asked about."""
         if not self.candidates:
@@ -483,7 +515,8 @@ class _Planner:
         diff = [line for line in difflib.unified_diff(lines(base), lines(theirs), lineterm="", n=3)][2:]
         added = [line[1:].strip().rstrip(",") for line in diff if line.startswith("+") and not line.startswith("+++")]
         path = local_path(self.item, target)
-        ours = path.read_bytes().decode(errors="replace") if path.is_file() else ""
+        ours = self.current(target) if target.endswith("qmldir") else path.read_bytes().decode(errors="replace") if path.is_file() else None
+        ours = ours or ""
         has = [line for line in added if line and line in ours]
         merged = theirs is not None and transform(self.integration.transforms(key), target, theirs) == (path.read_bytes() if path.is_file() else None)
         note = (f"upstream changed the source of Ryoku adapter {target} since {ref[1][:12] if ref else 'the first look'}: "
@@ -593,6 +626,7 @@ class _Planner:
     def folders(self) -> None:
         """Ryoku's `qmldir` files follow the types that came, moved and went; a file that lost one is a conflict."""
         self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path)), self.owned_listings))
+        self.qmldirs()
         for path, name, place in broken(self.item, self.result.writes, self.modules):
             if self.type_dropped(path, name):
                 self.result.settled.append({"file": path, "line": 0, "how": f"uses {name}, which upstream {'moved' if place else 'removed'}; "

@@ -26,6 +26,44 @@ for name in [name for name in dir(Base) if name.startswith("test_")]:
     setattr(CarryTests, name, None)
 
 
+class QmldirRules(CarryTests):
+    def test_new_lines_are_added_for_files_the_port_has(self):
+        self.put("qml/qmldir", b"HostedPanel 1.0 HostedPanel.qml\n")
+        self.put("qml/singletons/Privacy.qml", b"pragma Singleton\n")
+        self.put("qml/popouts/PrivacyPopout.qml", b"Item {}\n")
+        upstream = b"HostedPanel 1.0 HostedPanel.qml\nPrivacyPopout 1.0 popouts/PrivacyPopout.qml\nsingleton Privacy 1.0 singletons/Privacy.qml\n"
+        result = self.run_plan({"src/qmldir": b"HostedPanel 1.0 HostedPanel.qml\n"}, {"src/qmldir": upstream}, ["qml/qmldir"])
+        self.assertEqual(result.conflicts, [])
+        self.assertEqual(result.writes["qml/qmldir"], upstream)
+        self.assertEqual([row["file"] for row in result.settled], ["qml/qmldir"])
+        self.assertIn("qml/qmldir", json.loads(result.writes[LOCK])["files"])
+
+    def test_a_line_whose_file_is_missing_keeps_the_row(self):
+        self.put("qml/qmldir", b"")
+        self.put("qml/Osd.qml", b"Item {}\n")
+        upstream = b"Osd 1.0 Osd.qml\nsingleton PluginManager 1.0 plugins/PluginManager.qml\n"
+        result = self.run_plan({"src/qmldir": b""}, {"src/qmldir": upstream}, ["qml/qmldir"])
+        self.assertEqual(result.writes["qml/qmldir"], b"Osd 1.0 Osd.qml\n")
+        self.assertEqual([row["kind"] for row in result.conflicts], ["carry"])
+
+    def test_a_changed_line_ryoku_still_has_is_left_alone(self):
+        self.put("qml/qmldir", b"Section 1.0 Section.qml\n")
+        self.put("qml/Section.qml", b"Item {}\n")
+        result = self.run_plan({"src/qmldir": b"Section 1.0 Section.qml\n"}, {"src/qmldir": b"singleton Section 1.0 Section.qml\n"}, ["qml/qmldir"])
+        self.assertNotIn("qml/qmldir", result.writes)
+        self.assertEqual([row["kind"] for row in result.conflicts], ["carry"])
+
+    def test_a_held_file_that_lands_later_reaches_every_qmldir(self):
+        self.put("qml/qmldir", b"module port\n")
+        upstream = b"singleton PluginManager 1.0 plugins/PluginManager.qml\n"
+        before = {"src/qmldir": upstream}
+        after = {"src/qmldir": upstream, "src/plugins/PluginManager.qml": b"pragma Singleton\nimport QtQuick\nQtObject {}\n"}
+        result = self.run_plan(before, after, ["qml/**/qmldir", "qml/qmldir"])
+        self.assertEqual(result.writes["qml/qmldir"], b"module port\n" + upstream)
+        held = self.run_plan(before, after, ["qml/**/qmldir", "qml/qmldir"], {"qml/plugins/PluginManager.qml": "refused"})
+        self.assertNotIn("qml/qmldir", held.writes)
+
+
 class UncarriedRules(CarryTests):
     def test_a_new_script_nothing_names_is_listed_and_not_asked_about(self):
         after = {"src/scripts/update/cli.py": b"import engine\n", "src/scripts/update/engine.py": b"x = 1\n", "src/scripts/qmldir": b"Gone 1.0 Gone.qml\n"}
