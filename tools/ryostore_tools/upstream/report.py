@@ -9,7 +9,7 @@ import subprocess
 
 from .merge import UpdatePlan
 from .model import STORE_CHECK, UNMERGED, Integration
-from .needs import MODULE, PROGRAM, PYTHON, SERVICE
+from .needs import CONFIGURATION, MODULE, PROGRAM, PYTHON, SERVICE
 
 
 def local_commits(root: Path, item: Path) -> list[dict]:
@@ -84,7 +84,7 @@ DECISIONS = {
     "other": "Other",
 }
 # A missing module takes a whole component down, so those come first.
-NEED_ORDER = (MODULE, PYTHON, SERVICE, PROGRAM)
+NEED_ORDER = (MODULE, CONFIGURATION, PYTHON, SERVICE, PROGRAM)
 FULL = "The full list is in `data/upstream/report.json`."
 # GitHub refuses a body over 65536 characters. Room for the open places and the credit is cut first.
 BODY_LIMIT, ROOM = 60000, (24000, 12000, 4000, 0)
@@ -226,7 +226,7 @@ def _body(item_id: str, report: dict, room: int) -> str:
         lines += _listed(sorted(grouped.items(), key=lambda g: NEED_ORDER.index(g[0][0])), 60, lambda g: f"- [ ] {_many(len(g[1]), g[0][0]).split(' ', 1)[1]} "
                          f"{', '.join(f'`{inline(name)}`' for name in g[1])}, used by {inline(', '.join(g[0][1:4]))}" + (f" and {len(g[0]) - 4} more" if len(g[0]) > 4 else ""))
     else:
-        lines.append("Nothing new: no QML module, program, Python package or service this port did not already use.")
+        lines.append("Nothing new: no QML module, Quickshell configuration, program, Python package or service this port did not already use.")
     lines.append("")
     if report["blockers"]:
         lines += ["### Blockers", "", *_listed(report["blockers"], 30), ""]
