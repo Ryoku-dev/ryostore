@@ -1,0 +1,52 @@
+module inir.modules.ii.kit
+ArrangeChip 1.0 ArrangeChip.qml
+ArrangeDropSlot 1.0 ArrangeDropSlot.qml
+ClippedFilledCircularProgress 1.0 ClippedFilledCircularProgress.qml
+ClippedOutlineCircularProgress 1.0 ClippedOutlineCircularProgress.qml
+ClippedProgressBar 1.0 ClippedProgressBar.qml
+ConfigRow 1.0 ConfigRow.qml
+ConfigSpinBox 1.0 ConfigSpinBox.qml
+ConfigSwitch 1.0 ConfigSwitch.qml
+ConfigTimeInput 1.0 ConfigTimeInput.qml
+ContentPage 1.0 ContentPage.qml
+ContentSubsection 1.0 ContentSubsection.qml
+ContentSubsectionLabel 1.0 ContentSubsectionLabel.qml
+CustomIcon 1.0 CustomIcon.qml
+DatePicker 1.0 DatePicker.qml
+DialogListItem 1.0 DialogListItem.qml
+DotGridCanvas 1.0 DotGridCanvas.qml
+DragAutoScroll 1.0 DragAutoScroll.qml
+EdgeReveal 1.0 EdgeReveal.qml
+FilterChip 1.0 FilterChip.qml
+FlowButtonGroup 1.0 FlowButtonGroup.qml
+FluidRipple 1.0 FluidRipple.qml
+FontSelector 1.0 FontSelector.qml
+IconThemeSelector 1.0 IconThemeSelector.qml
+InputChip 1.0 InputChip.qml
+MaterialTextArea 1.0 MaterialTextArea.qml
+NoticeBox 1.0 NoticeBox.qml
+ResourceCard 1.0 ResourceCard.qml
+SelectionDialog 1.0 SelectionDialog.qml
+RyokuLinkRow 1.0 RyokuLinkRow.qml
+SettingsCardSection 1.0 SettingsCardSection.qml
+SettingsDivider 1.0 SettingsDivider.qml
+SettingsFold 1.0 SettingsFold.qml
+SettingsGroup 1.0 SettingsGroup.qml
+SettingsNote 1.0 SettingsNote.qml
+SettingsPageLoadingOverlay 1.0 SettingsPageLoadingOverlay.qml
+SettingsSwitch 1.0 SettingsSwitch.qml
+SettingsTaskLoader 1.0 SettingsTaskLoader.qml
+SettingsTaskLoadingState 1.0 SettingsTaskLoadingState.qml
+SettingsTaskNavigator 1.0 SettingsTaskNavigator.qml
+ShellEditResizeHandle 1.0 ShellEditResizeHandle.qml
+singleton SidebarGeometry 1.0 SidebarGeometry.qml
+singleton SidebarStyle 1.0 SidebarStyle.qml
+StyleArt 1.0 StyleArt.qml
+singleton StyleChoices 1.0 StyleChoices.qml
+singleton StylePresets 1.0 StylePresets.qml
+StyledComboBox 1.0 StyledComboBox.qml
+StyledRadioButton 1.0 StyledRadioButton.qml
+WindowDialogSectionHeader 1.0 WindowDialogSectionHeader.qml
+WindowDialogSeparator 1.0 WindowDialogSeparator.qml
+WindowDialogSlider 1.0 WindowDialogSlider.qml
+ZzzStatBar 1.0 ZzzStatBar.qml

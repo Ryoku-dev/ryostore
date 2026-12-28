@@ -5,11 +5,10 @@ import Quickshell
 import Quickshell.Io
 import inir.modules.common
 import inir.services
-import Ryoku.Ui.Singletons
 
 /**
- * Service to manage stashed windows for providers without native minimize.
- * Stashed windows share an otherwise empty workspace on their original output.
+ * Minimized windows.
+ * Niri has no minimize: stashed windows share an otherwise empty workspace on their original output.
  */
 Singleton {
     id: root
@@ -20,8 +19,7 @@ Singleton {
     // List of minimized window IDs for easy iteration
     property list<int> minimizedIds: []
     property bool recoveredPersistentState: false
-    readonly property bool windowWorkspaceMap: Wm.caps.windowWorkspaceMap === true
-    readonly property bool actionReady: root.windowWorkspaceMap && Persistent.ready && WorkspaceService.actionReady
+    readonly property bool actionReady: CompositorService.isNiri && Persistent.ready && NiriService.actionReady
 
     function persistState() {
         if (!Persistent.ready) return;
@@ -39,11 +37,11 @@ Singleton {
     }
 
     function recoverPersistentState() {
-        if (recoveredPersistentState || !Persistent.ready || !root.windowWorkspaceMap) return;
+        if (!NiriService.modelReady || recoveredPersistentState || !Persistent.ready || !CompositorService.isNiri) return;
         const entries = Persistent.states.orbit.stashEntries ?? [];
-        if (entries.length > 0 && (WorkspaceService.windows ?? []).length === 0) return;
+        if (entries.length > 0 && (NiriService.windows ?? []).length === 0) return;
 
-        const liveIds = new Set((WorkspaceService.windows ?? []).map(window => window.id));
+        const liveIds = new Set((NiriService.windows ?? []).map(window => window.id));
         const restored = {};
         const ids = [];
         for (const raw of entries) {
@@ -71,11 +69,12 @@ Singleton {
     }
 
     function pruneMissingWindows() {
+        if (!NiriService.modelReady) return;
         if (!recoveredPersistentState) {
             recoverPersistentState();
             return;
         }
-        const liveIds = new Set((WorkspaceService.windows ?? []).map(window => window.id));
+        const liveIds = new Set((NiriService.windows ?? []).map(window => window.id));
         const nextIds = minimizedIds.filter(id => liveIds.has(id));
         if (nextIds.length === minimizedIds.length) return;
         const next = {};
@@ -101,7 +100,7 @@ Singleton {
     
     // A workspace that holds only stashed windows is the stash, not somewhere a person works.
     function isStashWorkspace(workspaceId) {
-        const held = (WorkspaceService.windows ?? []).filter(window => window.workspace_id === workspaceId);
+        const held = (NiriService.windows ?? []).filter(window => window.workspace_id === workspaceId);
         return held.length > 0 && held.every(window => minimizedIds.includes(window.id));
     }
 
@@ -112,28 +111,28 @@ Singleton {
 
     function stashWorkspaceForOutput(outputName) {
         const output = String(outputName ?? "");
-        const liveWindows = WorkspaceService.windows ?? [];
+        const liveWindows = NiriService.windows ?? [];
         for (const id of getMinimizedForOutput(output)) {
             const window = liveWindows.find(w => w.id === id);
             const workspace = window
-                ? (WorkspaceService.workspaces?.[window.workspace_id]
-                    ?? (WorkspaceService.allWorkspaces ?? []).find(ws => ws.id === window.workspace_id))
+                ? (NiriService.workspaces?.[window.workspace_id]
+                    ?? (NiriService.allWorkspaces ?? []).find(ws => ws.id === window.workspace_id))
                 : null;
             if (workspace)
                 return workspace;
         }
 
         const occupied = new Set(liveWindows.map(window => window.workspace_id));
-        const workspaces = (WorkspaceService.allWorkspaces ?? [])
+        const workspaces = (NiriService.allWorkspaces ?? [])
             .filter(workspace => workspace.output === output && !occupied.has(workspace.id))
             .sort((a, b) => b.idx - a.idx);
         return workspaces[0] ?? null;
     }
 
     function restoreWorkspace(info, originalWorkspace) {
-        const allWorkspaces = WorkspaceService.allWorkspaces ?? [];
+        const allWorkspaces = NiriService.allWorkspaces ?? [];
         if (!originalWorkspace) {
-            return allWorkspaces.find(workspace => String(workspace.id) === String(WorkspaceService.focusedWorkspaceId)) ?? null;
+            return allWorkspaces.find(workspace => String(workspace.id) === String(NiriService.focusedWorkspaceId)) ?? null;
         }
 
         const exact = allWorkspaces.find(workspace => workspace.id === info.originalWorkspaceId);
@@ -159,9 +158,9 @@ Singleton {
         // Get window info
         let targetWindow;
         if (windowId) {
-            targetWindow = WorkspaceService.windows?.find(w => w.id === windowId);
+            targetWindow = NiriService.windows?.find(w => w.id === windowId);
         } else {
-            targetWindow = WorkspaceService.activeWindow;
+            targetWindow = NiriService.activeWindow;
             windowId = targetWindow?.id;
         }
         
@@ -173,8 +172,8 @@ Singleton {
         // Already minimized?
         if (isMinimized(windowId)) return false;
         
-        const sourceWorkspace = WorkspaceService.workspaces?.[targetWindow.workspace_id]
-            ?? (WorkspaceService.allWorkspaces ?? []).find(ws => ws.id === targetWindow.workspace_id);
+        const sourceWorkspace = NiriService.workspaces?.[targetWindow.workspace_id]
+            ?? (NiriService.allWorkspaces ?? []).find(ws => ws.id === targetWindow.workspace_id);
         if (!sourceWorkspace) return false;
 
         const stashWorkspace = stashWorkspaceForOutput(sourceWorkspace.output);
@@ -188,7 +187,7 @@ Singleton {
             originalOutput: sourceWorkspace.output || ""
         };
 
-        if (!WorkspaceService.moveWindowToWorkspaceById(windowId, stashWorkspace.id, false))
+        if (!NiriService.moveWindowToWorkspaceById(windowId, stashWorkspace.id, false))
             return false;
 
         minimizedWindows[windowId] = info;
@@ -201,17 +200,25 @@ Singleton {
     function restore(windowId) {
         if (!root.actionReady) return;
         if (!isMinimized(windowId)) return;
-        
+
         const info = minimizedWindows[windowId];
         if (!info) return;
         
         const targetWorkspace = restoreWorkspace(info, false);
-        if (!targetWorkspace || !WorkspaceService.moveWindowToWorkspaceById(windowId, targetWorkspace.id, true))
+        if (!targetWorkspace || !NiriService.moveWindowToWorkspaceById(windowId, targetWorkspace.id, true))
             return;
+        // Niri's move only takes the focus along when the window already had it.
+        NiriService.focusWindow(windowId);
 
         delete minimizedWindows[windowId];
         minimizedIds = minimizedIds.filter(id => id !== windowId);
         persistState();
+    }
+
+    // Goes to a window wherever it is: one that was put away comes back first.
+    function reach(windowId) {
+        if (isMinimized(windowId)) restore(windowId);
+        else NiriService.focusWindow(windowId);
     }
 
     function restoreOriginal(windowId) {
@@ -222,8 +229,10 @@ Singleton {
         if (!info) return;
 
         const targetWorkspace = restoreWorkspace(info, true);
-        if (!targetWorkspace || !WorkspaceService.moveWindowToWorkspaceById(windowId, targetWorkspace.id, true))
+        if (!targetWorkspace || !NiriService.moveWindowToWorkspaceById(windowId, targetWorkspace.id, true))
             return;
+        // Niri's move only takes the focus along when the window already had it.
+        NiriService.focusWindow(windowId);
 
         delete minimizedWindows[windowId];
         minimizedIds = minimizedIds.filter(id => id !== windowId);
@@ -282,30 +291,38 @@ Singleton {
     }
 
     Connections {
-        target: WorkspaceService
+        target: NiriService
         function onWindowsChanged() {
             root.pruneMissingWindows();
+        }
+        function onModelReadyChanged() {
+            if (NiriService.modelReady) root.pruneMissingWindows();
         }
     }
 
     Component.onCompleted: recoverPersistentState()
     
     // IPC handler for external control
+    /// Window minimization: the window moves to a hidden workspace.
     IpcHandler {
         target: "minimize"
         
+        /// Minimize focused window
         function minimize(): void {
             root.minimize();
         }
 
+        /// Minimize a window by Niri window ID
         function minimizeId(windowId: int): void {
             root.minimize(windowId);
         }
         
+        /// Restore a minimized window by ID
         function restore(windowId: int): void {
             root.restore(windowId);
         }
 
+        /// Restore a minimized window to the workspace it came from
         function restoreOriginal(windowId: int): void {
             root.restoreOriginal(windowId);
         }

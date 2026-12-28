@@ -12,6 +12,7 @@ Item {
 
     // What the grade is laid over: Background's wallpaper container. It is hidden from the scene and drawn here.
     property Item source: null
+    property string picture: ""
     // A video or GIF changes every frame: the cache would only add a pass, so the grade is drawn directly.
     property bool live: false
     // The size the frame is captured and kept at (0: the item's own). A glass copy grades at its blur's half resolution.

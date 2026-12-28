@@ -1,0 +1,152 @@
+{
+  "id": "nihil",
+  "kind": "family",
+  "name": "NiHiL",
+  "summary": "A floating glass bar on any edge and one dashboard that holds every page.",
+  "tagline": "Panes of glass in front of your wallpaper: a bar on any edge, one dashboard for every page and the compositor's own overview.",
+  "icon": "blur_circular",
+  "art": "eclipse",
+  "glyph": "dash",
+  "version": "1.4.15",
+  "versionEpoch": 1,
+  "provides": "modules/nihil",
+  "loginScreen": { "look": "nihil", "reads": [] },
+  "parts": {
+    "critical": "critical/ShellNihilCriticalPanels.qml",
+    "panels": "ShellNihilPanelsImpl.qml",
+    "greeting": "welcome/NihilWelcome.qml",
+    "welcome": "welcome/NihilWizard.qml",
+    "style": "NihilFamilyStyle.qml",
+    "config": "NihilConfigSchema.qml",
+    "layout": "NihilLayout.qml",
+    "familyTransition": "NihilFamilyTransition.qml",
+    "control.glyph": "style/NIcon.qml",
+    "control.pieces": "style/NPieces.qml",
+    "control.switch": "style/NSwitch.qml",
+    "control.scrubber": "style/NSlider.qml",
+    "control.segmented": "style/NSegmented.qml",
+    "lockSurface": "lock/NihilLockSurface.qml",
+    "settingsApp": "settings/NihilSettingsApp.qml",
+    "settingsHost": "settings/NihilSettingsHost.qml",
+    "editStage": "edit/NihilEditStage.qml",
+    "widgetLook": "widgets/NihilWidgetLook.qml",
+    "widgetOutfit": "edit/NihilWidgetOutfit.qml",
+    "desktopMenu": "background/NihilDesktopMenu.qml",
+    "widgetFace.agenda": "widgets/NihilAgendaFace.qml",
+    "widgetFace.battery": "widgets/NihilBatteryFace.qml",
+    "widgetFace.calendar": "widgets/NihilCalendarFace.qml",
+    "widgetFace.clock": "widgets/NihilClockFace.qml",
+    "widgetFace.controls": "widgets/NihilControlsFace.qml",
+    "widgetFace.date": "widgets/NihilDateFace.qml",
+    "widgetFace.day": "widgets/NihilDayFace.qml",
+    "widgetFace.editorial": "widgets/NihilEditorialFace.qml",
+    "widgetFace.imageConverter": "widgets/NihilImageConverterFace.qml",
+    "widgetFace.lyrics": "widgets/NihilLyricsFace.qml",
+    "widgetFace.news": "widgets/NihilNewsFace.qml",
+    "widgetFace.notes": "widgets/NihilNotesFace.qml",
+    "widgetFace.nowPlaying": "widgets/NihilNowPlayingFace.qml",
+    "widgetFace.palette": "widgets/NihilPaletteFace.qml",
+    "widgetFace.photo": "widgets/NihilPhotoFace.qml",
+    "widgetFace.profile": "widgets/NihilProfileFace.qml",
+    "widgetFace.screenTime": "widgets/NihilScreenTimeFace.qml",
+    "widgetFace.shape": "widgets/NihilShapeFace.qml",
+    "widgetFace.timer": "widgets/NihilTimerFace.qml",
+    "widgetFace.todo": "widgets/NihilTodoFace.qml",
+    "widgetFace.uptime": "widgets/NihilUptimeFace.qml",
+    "widgetFace.visualizer": "widgets/NihilVisualizerFace.qml",
+    "widgetFace.vitals": "widgets/NihilVitalsFace.qml",
+    "widgetFace.cards": "widgets/NihilWidgetFace.qml",
+    "widgetFace.weather": "widgets/NihilWeatherFace.qml",
+    "widgetFace.worldClock": "widgets/NihilWorldClockFace.qml"
+  },
+  "configKey": "nihil",
+  "settings": {
+    "settingsOverlay": {
+      "key": "nihil.settings.overlay",
+      "fallback": false
+    },
+    "scheme": {
+      "key": "nihil.look.scheme",
+      "fallback": "dark"
+    },
+    "barAutoHide": {
+      "key": "nihil.panel.visibility",
+      "fallback": "always",
+      "on": "desktop",
+      "off": "always"
+    }
+  },
+  "enabledPanels": [
+    "nBar",
+    "nBackground",
+    "nOverview",
+    "nControl",
+    "nToday",
+    "nPower",
+    "nClipboard",
+    "nWallpapers",
+    "nOsd",
+    "nNotificationPopup",
+    "nLock",
+    "nPolkit",
+    "iiBootGreeting",
+    "iiCheatsheet",
+    "iiOnScreenKeyboard",
+    "iiOverlay",
+    "iiRegionSelector",
+    "iiRecordingOsd",
+    "iiShellUpdate",
+    "iiMascotCompanion"
+  ],
+  "widgetDesign": {
+    "key": "nihil.design",
+    "shared": "nihil.widgets.design",
+    "prefix": "nihil",
+    "face": "nihil",
+    "faceLabel": "NiHiL",
+    "plain": "material",
+    "choices": [
+      "nihil",
+      "iris",
+      "prism",
+      "material",
+      "instrument",
+      "readout"
+    ],
+    "faces": [
+      { "value": "iris", "label": "Shima", "glyph": "blur_on", "family": "iris", "part": "widgetFace", "ignores": ["borderOpacity", "borderWidth"] },
+      { "value": "prism", "label": "Prism", "glyph": "flare", "family": "iris", "part": "widgetPrism",
+        "ignores": ["showBorder", "borderOpacity", "borderWidth", "showWeather"] }
+    ]
+  },
+  "widgetOptions": {
+    "palette": [
+      { "key": "nihil.source", "label": "Colours from", "type": "choice", "default": "wallpaper",
+        "when": { "wears": "nihil" }, "choices": [["wallpaper", "Wallpaper"], ["music", "Music"], ["random", "Random"]] }
+    ],
+    "*": [
+      { "key": "nihil.material", "label": "Surface", "type": "choice", "default": "auto", "page": "look", "tune": true,
+        "when": [{ "wears": "nihil" }, { "showBackground": true }],
+        "choices": [["auto", "Same as every widget"], ["glass", "Glass", "blur_circular"], ["tinted", "Tinted", "format_color_fill"], ["solid", "Solid", "square"]],
+        "keywords": ["glass", "tinted", "solid", "material", "background", "plate", "fondo", "vidrio"] }
+    ]
+  },
+  "flags": {
+    "sharedDesktop": true,
+    "widgetFreeSize": false
+  },
+  "switch": {
+    "name": "Switch to NiHiL Panel Family",
+    "description": "Vertical workspaces, a full overview and procedural glass",
+    "icon": "blur_circular",
+    "keywords": [
+      "family",
+      "panel",
+      "nihil",
+      "glass",
+      "overview",
+      "workspaces",
+      "vertical"
+    ]
+  }
+}

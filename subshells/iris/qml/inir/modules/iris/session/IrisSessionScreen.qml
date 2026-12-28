@@ -8,12 +8,13 @@ import Quickshell
 import Quickshell.Wayland
 import inir
 import inir.services
+import inir.services.deferred
 import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
-import Ryoku.Ui.Singletons
+import inir.modules.iris.state
 
 Variants {
     id: root
@@ -23,14 +24,16 @@ Variants {
         id: window
         required property var modelData
         property bool presentationVisible: GlobalStates.sessionOpen
-        property bool presentationShown: false
+        readonly property bool presentationShown: GlobalStates.sessionOpen && entrance.entered
+        IrisEntrance { id: entrance; open: GlobalStates.sessionOpen; progress: closePresentation.running ? 1 : 0 }
         visible: window.presentationVisible
         screen: modelData
         color: "transparent"
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "quickshell:iris-session"
-        WlrLayershell.keyboardFocus: GlobalStates.sessionOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        // iris-menus: none. Its keys are its own: lock, sleep, restart, no menu over them.
+        WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : GlobalStates.sessionOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         anchors { top: true; bottom: true; left: true; right: true }
 
         function runAction(action: string): void {
@@ -38,15 +41,11 @@ Variants {
             switch (action) {
             case "lock": Session.lock(); break
             case "suspend": Session.suspend(); break
+            case "hibernate": Session.hibernate(); break
             case "logout": Session.logout(); break
             case "reboot": Session.reboot(); break
             case "poweroff": Session.poweroff(); break
             }
-        }
-
-        Component.onCompleted: {
-            if (GlobalStates.sessionOpen)
-                Qt.callLater(() => window.presentationShown = true)
         }
 
         Connections {
@@ -55,9 +54,7 @@ Variants {
                 if (GlobalStates.sessionOpen) {
                     closePresentation.stop()
                     window.presentationVisible = true
-                    Qt.callLater(() => window.presentationShown = true)
                 } else if (window.presentationVisible) {
-                    window.presentationShown = false
                     closePresentation.restart()
                 }
             }
@@ -91,12 +88,18 @@ Variants {
                 id: stage
                 readonly property real d: IrisStyle.density
                 readonly property var actions: [
-                    { id: "suspend", icon: "bedtime", label: Translation.tr("Sleep"), confirm: false },
+                    { id: "suspend", icon: "bedtime", label: Translation.tr("Sleep"), confirm: false }
+                ].concat(Session.showHibernateAction ? [{ id: "hibernate", icon: "mode_cool", label: Translation.tr("Hibernate"), confirm: false }] : [], [
                     { id: "reboot", icon: "restart_alt", label: Translation.tr("Restart"), confirm: true },
                     { id: "poweroff", icon: "power_settings_new", label: Translation.tr("Shut Down"), confirm: true },
                     { id: "lock", icon: "lock", label: Translation.tr("Lock"), confirm: false },
                     { id: "logout", icon: "logout", label: Translation.tr("Log Out"), confirm: true }
-                ]
+                ])
+                // The quiet line: the wait for a second press, then what leaving now would cut short, then the uptime.
+                readonly property string warning: SessionWarnings.packageManagerRunning ? Translation.tr("Your package manager is running")
+                    : SessionWarnings.downloadRunning ? Translation.tr("There might be a download in progress") : ""
+                readonly property string line: stage.pendingAction ? Translation.tr("Press %1 again to continue").arg(stage.pendingAction.label)
+                    : stage.warning || Translation.tr("Up %1").arg(DateTime.uptimeDisplay ?? DateTime.uptime)
                 // Lume reads the wallpaper where the clock and the row sit: a bright one gets a thicker veil.
                 readonly property var backdropSample: Lume.read(String(window.modelData?.name ?? ""),
                     stage.width * 0.3, stage.height * 0.3, stage.width * 0.4, stage.height * 0.4)
@@ -120,6 +123,16 @@ Variants {
                     window.runAction(action.id)
                 }
 
+                function selectRequestedAction(): void {
+                    SessionWarnings.refresh()
+                    const index = stage.actions.findIndex(action => action.id === IrisState.sessionActionRequest)
+                    stage.focusIndex = Math.max(0, index)
+                    stage.keyboardNavigation = false
+                    stage.pending = index >= 0 ? stage.actions[index].id : ""
+                    if (index >= 0) pendingExpiry.restart()
+                    else pendingExpiry.stop()
+                }
+
                 // A Design that confirms its own way (AIRISU seals by holding) runs the action once it has confirmed.
                 function commit(index: int): void {
                     stage.focusIndex = index
@@ -129,7 +142,20 @@ Variants {
                 Timer { id: pendingExpiry; interval: 5000; onTriggered: stage.pending = "" }
 
                 focus: true
-                Component.onCompleted: Qt.callLater(() => stage.forceActiveFocus())
+                Component.onCompleted: {
+                    stage.selectRequestedAction()
+                    Qt.callLater(() => stage.forceActiveFocus())
+                }
+                Connections {
+                    target: GlobalStates
+                    function onSessionOpenChanged(): void {
+                        if (GlobalStates.sessionOpen) stage.selectRequestedAction()
+                        else {
+                            stage.pending = ""
+                            pendingExpiry.stop()
+                        }
+                    }
+                }
                 Keys.onPressed: event => {
                     const count = stage.actions.length
                     if (event.key === Qt.Key_Right || event.key === Qt.Key_Tab || (stage.scene.length > 0 && event.key === Qt.Key_Down)) {
@@ -161,14 +187,14 @@ Variants {
                     opacity: 0
                     screen: window.modelData
                     // The window maps at height 0: decoding before it has its size read the picture at 1×1 and 480×1 first.
-                    active: stage.width > 0 && stage.height > 0
+                    active: stage.width > 0 && stage.height > 0 && !IrisDesign.wears("session") // Album's scene brings its own picture
                     live: window.presentationShown
                     provideTexture: true
                     decodeSize: Qt.size(Math.max(1, Math.round(stage.width / 4)), Math.max(1, Math.round(stage.height / 4)))
                 }
                 Item {
                     anchors.fill: parent
-                    opacity: window.presentationShown ? 1 : 0
+                    opacity: window.presentationShown ? 1 : entrance.unseen
                     Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
                     Rectangle { anchors.fill: parent; color: IrisStyle.sceneSurface }
                     MultiEffect {
@@ -212,7 +238,7 @@ Variants {
                     anchors.centerIn: parent
                     visible: stage.scene.length === 0
                     spacing: 0
-                    opacity: window.presentationShown ? 1 : 0
+                    opacity: window.presentationShown ? 1 : entrance.unseen
                     scale: window.presentationShown ? 1 : 0.96
                     Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
                     Behavior on scale { NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
@@ -256,7 +282,7 @@ Variants {
                                         : pointer.containsMouse || action.focused ? IrisStyle.onSceneFillHover
                                         : IrisStyle.onSceneFill
                                     scale: pointer.pressed ? IrisStyle.pressScale(0.93) : 1
-                                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                                     Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
 
                                     Rectangle {
@@ -283,7 +309,13 @@ Variants {
                                     anchors.top: disc.bottom
                                     anchors.topMargin: 10 * stage.d
                                     anchors.horizontalCenter: parent.horizontalCenter
-                                    text: action.armed ? Translation.tr("Confirm") : I18n.tr(action.modelData.label)
+                                    // Its share of the row: a long name takes two lines, never its neighbour's room.
+                                    width: Math.round(action.width + 28 * stage.d)
+                                    horizontalAlignment: Text.AlignHCenter
+                                    wrapMode: Text.WordWrap
+                                    maximumLineCount: 2
+                                    elide: Text.ElideRight
+                                    text: action.armed ? Translation.tr("Confirm") : action.modelData.label
                                     color: action.armed ? IrisStyle.dangerOnScene : IrisStyle.onScene
                                     font.pixelSize: IrisStyle.typeLabel
                                     font.weight: IrisStyle.weight(Font.Medium)
@@ -305,10 +337,8 @@ Variants {
                     IrisText {
                         Layout.alignment: Qt.AlignHCenter
                         Layout.topMargin: 22 * stage.d
-                        text: stage.pendingAction
-                            ? Translation.tr("Press %1 again to continue").arg(stage.pendingAction.label)
-                            : Translation.tr("Up %1").arg(DateTime.uptime)
-                        color: stage.pendingAction ? IrisStyle.onScene : IrisStyle.onSceneTertiary
+                        text: stage.line
+                        color: stage.pendingAction || stage.warning ? IrisStyle.onScene : IrisStyle.onSceneSecondary
                         font.pixelSize: IrisStyle.typeLabel
                     }
                 }

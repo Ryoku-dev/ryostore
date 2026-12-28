@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Layouts
 import Quickshell.Widgets
 import inir
@@ -118,11 +117,11 @@ ColumnLayout {
                 Accessible.role: Accessible.Button
                 Accessible.name: AnimeWatch.pickLabel(showPick.modelData)
                 onClicked: AnimeWatch.choose(AnimeWatch.pickValue(showPick.modelData))
-                PlatformShape.StyleRect {
+                Rectangle {
                     anchors.fill: parent
                     radius: continuing.plateRadius
                     color: showPick.containsMouse ? IrisStyle.fillHover : "transparent"
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                 }
                 IrisText {
                     anchors.fill: parent
@@ -156,13 +155,13 @@ ColumnLayout {
                     Accessible.role: Accessible.Button
                     Accessible.name: actionLabel.text
                     onClicked: AnimeWatch.choose(actionChip.action)
-                    PlatformShape.StyleRect {
+                    Rectangle {
                         anchors.fill: parent
                         radius: IrisStyle.radiusChip
                         color: actionChip.primary
                             ? (actionChip.containsMouse ? IrisStyle.tintFillHover(IrisStyle.identity.pink) : IrisStyle.tintFill(IrisStyle.identity.pink))
                             : (actionChip.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet)
-                        Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     }
                     IrisText {
                         id: actionLabel
@@ -193,11 +192,11 @@ ColumnLayout {
                     Accessible.role: Accessible.Button
                     Accessible.name: Translation.tr("Episode %1").arg(epLabel.text)
                     onClicked: AnimeWatch.choose(AnimeWatch.pickValue(epPick.modelData))
-                    PlatformShape.StyleRect {
+                    Rectangle {
                         anchors.fill: parent
                         radius: IrisStyle.radiusChip
                         color: epPick.containsMouse ? IrisStyle.tintFill(IrisStyle.identity.pink) : IrisStyle.fillQuiet
-                        Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     }
                     IrisText {
                         id: epLabel
@@ -242,12 +241,12 @@ ColumnLayout {
                 Accessible.checked: subChip.active
                 Accessible.name: subLabel.text
                 onClicked: AnimeWatch.selectSubtitle(subChip.trackId)
-                PlatformShape.StyleRect {
+                Rectangle {
                     anchors.fill: parent
                     radius: IrisStyle.radiusChip
                     color: subChip.active ? IrisStyle.tintFill(IrisStyle.identity.pink)
                         : subChip.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                 }
                 IrisText {
                     id: subLabel
@@ -280,11 +279,11 @@ ColumnLayout {
             Accessible.role: Accessible.Button
             Accessible.name: Translation.tr("Resume %1 episode %2").arg(watchRow.modelData.title).arg(watchRow.targetEpisode)
             onClicked: AnimeWatch.resume(watchRow.modelData)
-            PlatformShape.StyleRect {
+            Rectangle {
                 anchors.fill: parent
                 radius: continuing.plateRadius
                 color: watchRow.pressed ? IrisStyle.fillActive : watchRow.containsMouse ? IrisStyle.fillHover : "transparent"
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
             }
             RowLayout {
                 anchors.fill: parent
@@ -300,7 +299,7 @@ ColumnLayout {
                     radius: IrisStyle.tileRadius(width)
                     color: watchRow.mine || watchRow.containsMouse
                         ? IrisStyle.tintFill(IrisStyle.identity.pink) : IrisStyle.fillQuiet
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     IrisImage {
                         id: poster
                         anchors.fill: parent

@@ -23,8 +23,31 @@ Singleton {
     Timer { id: askLater; interval: 90; onTriggered: root.asked = root.query }
     // The green light: the panel takes the whole room instead of its resting size.
     property bool wide: false
+    // A look pointed in Style's gallery, worn by the page's stage alone while it is pointed.
+    property var triedLook: null
     // The group a long page shows, by page: a long page is read one group at a time.
     property var groupOf: ({})
+    // The sidebar's chapters folded open or shut by hand (caption → bool): a chapter not named here is open while it
+    // holds the page on screen. `everyPage` opens them all. Both last as long as the shell, like the page.
+    property var unfolded: ({})
+    property bool everyPage: false
+    function fold(caption: string, open: bool): void {
+        const next = Object.assign({}, root.unfolded)
+        next[caption] = open
+        root.unfolded = next
+    }
+    // A chapter shut by hand opens again when a page inside it is opened from elsewhere (search, a link, Back).
+    function unshut(caption: string): void {
+        if (root.unfolded[caption] !== false) return
+        const next = Object.assign({}, root.unfolded)
+        delete next[caption]
+        root.unfolded = next
+    }
+
+    // The section Home's cards last opened, and how far down Home stood then: the way back returns to that card.
+    property real homeAt: 0
+    // Said before the page changes, while what is on screen can still be measured.
+    signal leaving(string next, bool back)
 
     readonly property bool canBack: root.back.length > 0
     readonly property bool canForward: root.forward.length > 0
@@ -33,6 +56,7 @@ Singleton {
     function go(id: string): void {
         const next = String(id ?? "")
         if (next.length === 0 || next === root.page) { root.query = ""; return }
+        root.leaving(next, false)
         root.back = root.back.concat([root.page]).slice(-30)
         root.forward = []
         root.page = next
@@ -40,12 +64,14 @@ Singleton {
     }
     function goBack(): void {
         if (!root.canBack) return
+        root.leaving(root.back[root.back.length - 1], true)
         root.forward = [root.page].concat(root.forward)
         root.page = root.back[root.back.length - 1]
         root.back = root.back.slice(0, -1)
     }
     function goForward(): void {
         if (!root.canForward) return
+        root.leaving(root.forward[0], false)
         root.back = root.back.concat([root.page])
         root.page = root.forward[0]
         root.forward = root.forward.slice(1)

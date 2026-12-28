@@ -1,0 +1,36 @@
+module inir.modules.waffle.settings.pages
+
+WQuickPage 1.0 WQuickPage.qml
+WWidgetsPage 1.0 WWidgetsPage.qml
+WGeneralPage 1.0 WGeneralPage.qml
+WBarPage 1.0 WBarPage.qml
+WBackgroundPage 1.0 WBackgroundPage.qml
+WThemesPage 1.0 WThemesPage.qml
+WInterfacePage 1.0 WInterfacePage.qml
+WModulesPage 1.0 WModulesPage.qml
+WWaffleStylePage 1.0 WWaffleStylePage.qml
+WAboutPage 1.0 WAboutPage.qml
+WAiPage 1.0 WAiPage.qml
+WAutostartPage 1.0 WAutostartPage.qml
+WEffectsPage 1.0 WEffectsPage.qml
+WGowallPage 1.0 WGowallPage.qml
+WHubPage 1.0 WHubPage.qml
+WMascotPage 1.0 WMascotPage.qml
+WMonitorVisibilityPage 1.0 WMonitorVisibilityPage.qml
+WShellLayoutPage 1.0 WShellLayoutPage.qml
+WShortcutsPage 1.0 WShortcutsPage.qml
+WWorkspaceStripPage 1.0 WWorkspaceStripPage.qml
+WGlyphArtSettings 1.0 WGlyphArtSettings.qml
+WDisplayPage 1.0 WDisplayPage.qml
+WWindowsPage 1.0 WWindowsPage.qml
+WDevicesPage 1.0 WDevicesPage.qml
+WTodayPage 1.0 WTodayPage.qml
+WAppColorsPage 1.0 WAppColorsPage.qml
+WColorsPage 1.0 WColorsPage.qml
+WFontsPage 1.0 WFontsPage.qml
+WNetworkPage 1.0 WNetworkPage.qml
+WNotificationsPage 1.0 WNotificationsPage.qml
+WPowerPage 1.0 WPowerPage.qml
+WSoundPage 1.0 WSoundPage.qml
+WStartPage 1.0 WStartPage.qml
+WTimePage 1.0 WTimePage.qml

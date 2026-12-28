@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Effects
 import inir.services
 import inir.modules.common.functions
@@ -12,8 +11,9 @@ import inir.modules.iris.style
 // (ink fill, paper word) that slides on a spring and keeps its velocity when the choice changes mid-flight.
 // options: [{ value, label, glyph?, swatch? }]. `pictured` stacks glyph over label in a taller
 // tile; `glyphOnly` draws square glyph segments sized by the track height.
-PlatformShape.StyleRect {
+Rectangle {
     id: root
+    readonly property bool albumed: IrisDesign.albumAt(root)
 
     property var options: []
     property var current
@@ -30,7 +30,9 @@ PlatformShape.StyleRect {
     readonly property bool synth: root.look === "synth" && !root.skinned
     readonly property bool gel: root.look === "gel" && !root.skinned
     // Prism: the chosen part is the white solid with its reverse printed on it, never a raised or outlined thumb.
-    readonly property bool prism: root.look === "prism" && !root.skinned
+    readonly property bool prism: (root.look === "prism" || root.albumed) && !root.skinned
+    // Album: words on the page, the chosen one in full ink over a line that travels to it; no track and no thumb.
+    readonly property bool words: root.albumed && !root.skinned
     readonly property int inset: 2
     readonly property int count: Math.max(1, root.options.length)
     readonly property int selectedIndex: root.options.findIndex(option => option.value === root.current)
@@ -89,18 +91,18 @@ PlatformShape.StyleRect {
     readonly property real thumbRadius: root.pictured ? IrisStyle.radiusTile - root.inset
         : IrisStyle.controlPlated ? IrisStyle.pieceRadius(root.height - 2 * root.inset) : (root.height - 2 * root.inset) / 2
     radius: root.pictured ? IrisStyle.radiusTile : IrisStyle.controlPlated ? root.thumbRadius + root.inset : height / 2
-    color: root.skinned || root.synth ? "transparent" : IrisStyle.controlPlated ? IrisStyle.plateFillFor(IrisStyle.controlPlate) : IrisStyle.fillQuiet
+    color: root.skinned || root.synth || root.words ? "transparent" : IrisStyle.controlPlated ? IrisStyle.plateFillFor(IrisStyle.controlPlate) : IrisStyle.quietHover
 
     IrisSkin { id: skin; part: "segmented"; voice: root.voice }
     IrisGlassPlate {
         anchors.fill: parent
         z: -1
-        visible: !root.skinned && !root.synth && !root.pictured && IrisStyle.controlPlate === "glass"
+        visible: !root.skinned && !root.synth && !root.words && !root.pictured && IrisStyle.controlPlate === "glass"
         radius: root.radius
     }
     IrisGlassEdge {
         anchors.fill: parent
-        visible: !root.skinned && IrisStyle.controlPlate !== "glass" && IrisStyle.controlPlated && IrisStyle.edgeLit && shown
+        visible: !root.skinned && !root.words && IrisStyle.controlPlate !== "glass" && IrisStyle.controlPlated && IrisStyle.edgeLit && shown
         radius: root.radius
     }
 
@@ -130,9 +132,21 @@ PlatformShape.StyleRect {
     }
     // How chosen a segment reads (0..1) while the thumb travels: its word inverts as the capsule passes under it.
     function chosenness(index: int): real { return root.selectedIndex < 0 ? 0 : Math.max(0, 1 - Math.abs(root.thumbAt - index)) }
+    // Where the line under a word starts and ends: as wide as the word, or as its glyph.
+    function wordWide(index: int): real {
+        const room = root.slotX(index + 1) - root.slotX(index)
+        const own = root.glyphOnly ? 16 * root.d : root.pictured || root.squeezed || root.needs.length === 0 ? room - 12 * root.d : root.needs[index] - 24 * root.d
+        return Math.max(0, Math.min(room, own))
+    }
+    function lineAt(position: real, end: bool): real {
+        const base = Math.max(0, Math.min(root.count - 1, Math.floor(position)))
+        const at = index => (root.slotX(index) + root.slotX(index + 1) + (end ? 1 : -1) * root.wordWide(index)) / 2
+        return base >= root.count - 1 ? at(base) : at(base) + (at(base + 1) - at(base)) * (position - base)
+    }
     function inkFor(index: int): color {
+        if (root.words) return ColorUtils.mix(IrisStyle.text, root.hoveredIndex === index ? IrisStyle.text : IrisStyle.subtext, root.chosenness(index))
         return ColorUtils.mix(root.nothing ? IrisStyle.selectionLabel : root.synth ? IrisStyle.synthInkOnCap
-            : root.gel ? IrisStyle.inkOnGel : root.prism ? IrisStyle.inkOnPrism : IrisStyle.appleAccent, IrisStyle.subtext, root.chosenness(index))
+            : root.gel ? IrisStyle.inkOnGel : root.prism ? (root.albumed && IrisTone.live ? IrisTone.ink : IrisStyle.inkOnPrism) : IrisStyle.appleAccent, IrisStyle.subtext, root.chosenness(index))
     }
     RectangularShadow {
         visible: thumb.visible && !root.nothing && !root.gel && !root.prism
@@ -144,13 +158,13 @@ PlatformShape.StyleRect {
     }
     Rectangle {
         id: thumb
-        visible: root.selectedIndex >= 0 && !root.skinned && !root.synth
+        visible: root.selectedIndex >= 0 && !root.skinned && !root.synth && !root.words
         y: root.inset
         height: root.height - 2 * root.inset
         x: Math.round(root.edgeAt(root.thumbAt))
         width: Math.round(root.edgeAt(root.thumbAt + 1)) - x
         radius: root.thumbRadius
-        color: root.nothing ? IrisStyle.selectionFill : root.prism ? IrisStyle.prismSolid : IrisStyle.raised
+        color: root.nothing ? IrisStyle.selectionFill : root.prism ? (root.albumed && IrisTone.live ? IrisTone.thumb : IrisStyle.prismSolid) : IrisStyle.raised
         Loader {
             active: root.gel
             anchors.fill: parent
@@ -176,6 +190,16 @@ PlatformShape.StyleRect {
         }
     }
 
+    Rectangle {
+        visible: root.words && root.selectedIndex >= 0
+        readonly property real at: Math.max(0, Math.min(root.count - 1, root.thumbAt))
+        x: Math.round(root.lineAt(at, false))
+        width: Math.round(root.lineAt(at, true)) - x
+        y: root.height - height
+        height: Math.max(1, Math.round(2 * root.d))
+        color: IrisStyle.text
+    }
+
     // One Tab stop for the whole choice, on the chosen segment (a radio group): ← → pick the neighbour and the focus
     // goes with it. A stop per segment made Screen edge alone five Tabs.
     function stepFrom(index: int, delta: int): void {
@@ -198,7 +222,7 @@ PlatformShape.StyleRect {
             height: root.height - 2 * root.inset
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            activeFocusOnTab: segment.selected || (root.selectedIndex < 0 && segment.index === 0)
+            activeFocusOnTab: activeFocus || segment.selected || (root.selectedIndex < 0 && segment.index === 0)
             Accessible.role: Accessible.RadioButton
             Accessible.name: (root.accessibleName.length > 0 ? root.accessibleName + ": " : "") + Translation.tr(String(segment.modelData.label ?? ""))
             Accessible.checked: segment.selected
@@ -241,12 +265,12 @@ PlatformShape.StyleRect {
             Rectangle {
                 visible: !root.synth
                 anchors.fill: parent
-                radius: thumb.radius
+                radius: root.words ? IrisStyle.radiusChip : thumb.radius
                 // Under a skin the hover and the focus are the skin's to draw.
-                color: !segment.selected && segment.containsMouse && !root.skinned ? IrisStyle.fillQuiet : "transparent"
+                color: !segment.selected && segment.containsMouse && !root.skinned && !root.words ? IrisStyle.quietHover : "transparent"
                 border.width: segment.activeFocus && !root.skinned ? 1 : 0
                 border.color: root.nothing ? IrisStyle.text : IrisStyle.appleAccent
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
             }
             MaterialSymbol {
                 visible: root.glyphOnly && !root.skinned

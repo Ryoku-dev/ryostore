@@ -1,0 +1,200 @@
+{
+  "id": "waffle",
+  "kind": "family",
+  "name": "Waffle",
+  "summary": "Windows 11 for people who want it: taskbar, Start, Action Center.",
+  "tagline": "Taskbar, Start menu, Action Center and notification center.",
+  "icon": "grid_view",
+  "art": "panes",
+  "glyph": "tile",
+  "version": "2.34.64",
+  "provides": "modules/waffle",
+  "parts": {
+    "critical": "critical/ShellWaffleCriticalPanels.qml",
+    "panels": "ShellWafflePanelsImpl.qml",
+    "greeting": "screens/WaffleGreeting.qml",
+    "closeConfirm": "closeConfirm/WCloseConfirmContent.qml",
+    "lockSurface": "lock/WaffleLockSurfaceSafe.qml",
+    "lockSurface.hyprland": "lock/WaffleLockSurface.qml",
+    "style": "WaffleFamilyStyle.qml",
+    "control.glyph": "looks/LGlyph.qml",
+    "control.pieces": "looks/LPieces.qml",
+    "control.switch": "looks/LSwitch.qml",
+    "control.scrubber": "looks/LSlider.qml",
+    "control.segmented": "looks/LSegmented.qml",
+    "regionToolbar": "regionSelector/WOptionsToolbar.qml",
+    "familyTransition": "WaffleFamilyTransition.qml",
+    "settingsApp": "settings/WaffleSettingsApp.qml",
+    "config": "WaffleConfigSchema.qml",
+    "layout": "WaffleLayout.qml",
+    "welcome": "welcome/WaffleWelcome.qml",
+    "widgetFace.agenda": "widgets/fluent/WaffleAgendaFace.qml",
+    "widgetFace.battery": "widgets/fluent/WaffleBatteryFace.qml",
+    "widgetFace.calendar": "widgets/fluent/WaffleCalendarFace.qml",
+    "widgetFace.clock": "widgets/fluent/WaffleClockFace.qml",
+    "widgetFace.controls": "widgets/fluent/WaffleControlsFace.qml",
+    "widgetFace.date": "widgets/fluent/WaffleDateFace.qml",
+    "widgetFace.day": "widgets/fluent/WaffleDayFace.qml",
+    "widgetFace.editorial": "widgets/fluent/WaffleEditorialFace.qml",
+    "widgetFace.imageConverter": "widgets/fluent/WaffleImageConverterFace.qml",
+    "widgetFace.lyrics": "widgets/fluent/WaffleLyricsFace.qml",
+    "widgetFace.news": "widgets/fluent/WaffleNewsFace.qml",
+    "widgetFace.notes": "widgets/fluent/WaffleNotesFace.qml",
+    "widgetFace.nowPlaying": "widgets/fluent/WaffleNowPlayingFace.qml",
+    "widgetFace.palette": "widgets/fluent/WafflePaletteFace.qml",
+    "widgetFace.photo": "widgets/fluent/WafflePhotoFace.qml",
+    "widgetFace.profile": "widgets/fluent/WaffleProfileFace.qml",
+    "widgetFace.screenTime": "widgets/fluent/WaffleScreenTimeFace.qml",
+    "widgetFace.shape": "widgets/fluent/WaffleShapeFace.qml",
+    "widgetFace.timer": "widgets/fluent/WaffleTimerFace.qml",
+    "widgetFace.todo": "widgets/fluent/WaffleTodoFace.qml",
+    "widgetFace.uptime": "widgets/fluent/WaffleUptimeFace.qml",
+    "widgetFace.visualizer": "widgets/fluent/WaffleVisualizerFace.qml",
+    "widgetFace.vitals": "widgets/fluent/WaffleVitalsFace.qml",
+    "widgetFace.cards": "widgets/fluent/WaffleWidgetFace.qml",
+    "widgetFace.weather": "widgets/fluent/WaffleWeatherFace.qml",
+    "widgetFace.worldClock": "widgets/fluent/WaffleWorldClockFace.qml",
+    "widgetFace.japaneseTypography": "widgets/fluent/WaffleTypographyFace.qml",
+    "widgetFace.mascot": "widgets/fluent/WaffleMascotFace.qml",
+    "widgetLook": "widgets/fluent/WaffleWidgetLook.qml",
+    "widgetOutfit": "widgets/fluent/WaffleWidgetOutfit.qml"
+  },
+  "settingsFrom": {
+    "family": "ii",
+    "when": "waffles.settings.useMaterialStyle"
+  },
+  "customWidget": {
+    "face": "widgets/templates/WaffleCard.qml"
+  },
+  "widgetDesign": {
+    "key": "waffle.design",
+    "shared": "waffles.widgets.design",
+    "face": "waffle",
+    "faceLabel": "Waffle",
+    "plain": "material",
+    "choices": ["waffle", "material", "instrument", "readout"]
+  },
+  "configKey": "waffles",
+  "loginScreen": {
+    "look": "waffle",
+    "reads": [
+      "waffles.lock.blur",
+      "waffles.lock.dim",
+      "waffles.lock.clock",
+      "waffles.theming.font.family",
+      "waffles.theming.font.scale",
+      "waffles.background.useMainWallpaper",
+      "waffles.background.wallpaperPath"
+    ]
+  },
+  "enabledPanels": [
+    "wBar",
+    "wBackground",
+    "wBackdrop",
+    "wStartMenu",
+    "wActionCenter",
+    "wNotificationCenter",
+    "wNotificationPopup",
+    "wOnScreenDisplay",
+    "wWidgets",
+    "wTaskView",
+    "wLock",
+    "wPolkit",
+    "wSessionScreen",
+    "iiBootGreeting",
+    "iiCheatsheet",
+    "iiOnScreenKeyboard",
+    "iiOverlay",
+    "iiOverview",
+    "iiRegionSelector",
+    "iiScreenCorners",
+    "iiWallpaperSelector",
+    "iiWallpaperLauncher",
+    "iiCoverflowSelector",
+    "iiClipboard",
+    "iiShellUpdate",
+    "iiMascotCompanion"
+  ],
+  "flags": {
+    "verbs": true,
+    "taskbarSorting": true
+  },
+  "settings": {
+    "loginClock": {
+      "key": "waffles.lock.clock"
+    },
+    "loginBlur": {
+      "key": "waffles.lock.blur"
+    },
+    "loginDim": {
+      "key": "waffles.lock.dim"
+    },
+    "loginFontScale": {
+      "key": "waffles.theming.font.scale"
+    },
+    "wallpaper": {
+      "key": "waffles.background"
+    },
+    "font": {
+      "key": "waffles.theming.font.family",
+      "fallback": "Noto Sans"
+    },
+    "globalStyle": {
+      "key": "material.style",
+      "when": "waffles.theming.styleFromMaterial"
+    }
+  },
+  "devDestinations": [
+    {
+      "id": "waffle/start",
+      "surface": "waffle-search",
+      "view": "start",
+      "settleMs": 350
+    },
+    {
+      "id": "waffle/all-apps",
+      "surface": "waffle-search",
+      "view": "all-apps",
+      "settleMs": 350
+    },
+    {
+      "id": "waffle/search",
+      "surface": "waffle-search",
+      "view": "search",
+      "settleMs": 450
+    },
+    {
+      "id": "waffle/action-center",
+      "surface": "waffle-action-center",
+      "settleMs": 350
+    },
+    {
+      "id": "waffle/notification-center",
+      "surface": "waffle-notification-center",
+      "settleMs": 350
+    },
+    {
+      "id": "waffle/widgets",
+      "surface": "waffle-widgets",
+      "settleMs": 350
+    },
+    {
+      "id": "waffle/taskview",
+      "surface": "waffle-taskview",
+      "settleMs": 450
+    }
+  ],
+  "switch": {
+    "name": "Switch to Waffle Panel Family",
+    "description": "Use the Windows 11 / Waffle panel layout",
+    "icon": "grid_view",
+    "keywords": [
+      "family",
+      "panel",
+      "waffle",
+      "win11",
+      "windows",
+      "layout"
+    ]
+  }
+}

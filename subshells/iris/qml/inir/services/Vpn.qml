@@ -4,8 +4,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Ryoku.Ui as RyokuUi
 import inir.modules.common
+import inir.modules.common.functions
+import inir.modules.common.widgets
 import inir.services
 
 /**
@@ -13,8 +14,8 @@ import inir.services
  * connection profiles (OpenVPN, WireGuard, IPSec, anything with an NM plugin)
  * and Tailscale, which runs beside NetworkManager rather than inside it.
  *
- * There is no background polling: refreshes follow the daemon network topic
- * through Network.networkChanged and callers asking; a timer runs only while a surface holds
+ * There is no background polling: refreshes follow nmcli monitor through
+ * Network.networkChanged and callers asking; a timer runs only while a surface holds
  * the service alive, because Tailscale changes do not reach NetworkManager.
  */
 Singleton {
@@ -151,20 +152,20 @@ Singleton {
     function newProfile(kind: string): void {
         if (!root.canCreate) return
         root.handOff()
-        if (root.hasEditor) RyokuUi.Spawn.runApp(["nm-connection-editor", "--create", "--type=" + (kind === "vpn" ? "vpn" : "wireguard")], { label: "nm-connection-editor" })
+        if (root.hasEditor) ShellExec.execDetachedArgs(["nm-connection-editor", "--create", "--type=" + (kind === "vpn" ? "vpn" : "wireguard")], "New VPN profile")
         else root.inTerminal(["nmtui", "edit"])
     }
     function editProfile(uuid: string): void {
         const entry = root.profiles.find(item => item.uuid === uuid)
         if (!entry || !root.canCreate) return
         root.handOff()
-        if (root.hasEditor) RyokuUi.Spawn.runApp(["nm-connection-editor", "--edit=" + uuid], { label: "nm-connection-editor" })
+        if (root.hasEditor) ShellExec.execDetachedArgs(["nm-connection-editor", "--edit=" + uuid], "Edit VPN profile")
         else root.inTerminal(["nmtui", "edit", entry.name])
     }
     function inTerminal(command: var): void {
         const configured = String(Config.options?.apps?.terminal ?? "kitty").trim()
         const terminal = /^[A-Za-z0-9._+-]+$/.test(configured) ? configured : "kitty"
-        RyokuUi.Spawn.runApp(terminal === "wezterm" ? [terminal, "start", "--", ...command] : [terminal, "-e", ...command], { label: terminal })
+        ShellExec.execDetachedArgs(terminal === "wezterm" ? [terminal, "start", "--", ...command] : [terminal, "-e", ...command], "VPN in terminal")
     }
     // Tailscale's own login: it prints a URL and waits; the URL reaches `status --json` and the browser opens on it.
     function signInTailscale(): void {
@@ -278,12 +279,12 @@ Singleton {
             }
         }
     }
-    RyokuUi.FileDialogHost {
+    FilePickerDialog {
         id: importDialog
         title: Translation.tr("Import a VPN profile")
         currentFolder: "file://" + Directories.homePath
         nameFilters: [Translation.tr("WireGuard or OpenVPN") + " (*.conf *.ovpn)", Translation.tr("All files") + " (*)"]
-        onAccepted: root.importProfile(String(importDialog.selectedFile))
+        onAccepted: root.importProfile(String(selectedFile))
     }
     Process {
         id: loginProc
@@ -303,7 +304,7 @@ Singleton {
         repeat: true
         onTriggered: tailscaleProc.running = true
     }
-    onTailscaleAuthUrlChanged: if (root.signingIn && root.tailscaleAuthUrl.length > 0) RyokuUi.Spawn.runApp(["xdg-open", root.tailscaleAuthUrl], { label: "browser" })
+    onTailscaleAuthUrlChanged: if (root.signingIn && root.tailscaleAuthUrl.length > 0) Qt.openUrlExternally(root.tailscaleAuthUrl)
 
     Process {
         id: profilesProc
@@ -335,7 +336,8 @@ Singleton {
     Process {
         id: tailscaleProc
         running: false
-        command: ["tailscale", "status", "--json"]
+        // Asked through sh so a machine without Tailscale answers 127 quietly instead of a failed start in the log
+        command: ["sh", "-c", "command -v tailscale >/dev/null || exit 127; exec tailscale status --json"]
         stdout: StdioCollector {
             onStreamFinished: {
                 if (text.trim().length === 0) return
@@ -368,24 +370,39 @@ Singleton {
         onExited: exitCode => { if (exitCode !== 0 && exitCode !== 1) root.tailscaleInstalled = false }
     }
 
+    /// NetworkManager VPN profiles (OpenVPN, WireGuard, anything with an NM plugin) and Tailscale, as the VPN piece
+    /// and its card show them.
+    ///
+    /// ```kdl
+    /// Super+Alt+V { spawn "inir" "vpn" "toggle"; }
+    /// ```
     IpcHandler {
         target: "vpn"
+        /// Print the state as JSON: connected, through what, Tailscale's state, its devices and how many are online,
+        /// your profiles
         function status(): string {
             return JSON.stringify({ connected: root.connected, through: root.activeName, details: root.details,
                 tailscale: root.tailscaleInstalled ? root.tailscaleState : "", devices: root.tailscaleDevices.length,
                 online: root.tailscaleOnline, profiles: root.profiles.map(entry => entry.name + (entry.active ? " (on)" : "")) })
         }
+        /// Turn every active VPN off, or connect Tailscale (else your first profile) when none is on
         function toggle(): string { root.toggle(); return root.connected ? "disconnecting" : "connecting" }
+        /// `on`, `off` or `toggle` the card's details: addresses, name, account, exit node, devices and live traffic
         function details(state: string): string {
             root.setDetails(state === "toggle" ? !root.details : state === "on")
             return state === "toggle" ? (!root.details ? "on" : "off") : state
         }
+        /// Read profiles and Tailscale again
         function refresh(): void { root.refresh() }
+        /// Add a WireGuard `.conf` or OpenVPN `.ovpn` file as a NetworkManager profile; with no path, open the file
+        /// chooser (*Import a file…* in the card)
         function importFile(path: string): string {
             if (String(path ?? "").length === 0) { root.chooseProfileFile(); return "choosing" }
             root.importProfile(path)
             return "importing " + path
         }
+        /// Create a VPN in NetworkManager's connection editor: `wireguard`, or `vpn` for the installed plugins
+        /// (OpenVPN, L2TP…); `nmtui` in your terminal when the editor is not installed
         function add(kind: string): string {
             if (!root.canCreate) return root.missingEditorText
             root.newProfile(kind)

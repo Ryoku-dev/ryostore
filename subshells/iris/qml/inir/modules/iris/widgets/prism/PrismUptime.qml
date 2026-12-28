@@ -44,7 +44,7 @@ PrismFolder {
                     id: figure
                     face: root
                     text: part.modelData.value
-                    size: root.type(36, 50, 72)
+                    size: root.type(34, 46, 68)
                 }
                 FaceText {
                     face: root
@@ -74,14 +74,14 @@ PrismFolder {
         face: root
         x: root.inset
         width: root.innerWidth
-        y: root.footTop + root.pick(14, 10, 30)
-        height: root.pick(22, 22, 72)
+        y: root.footTop + root.pick(4, 4, 20)
+        height: Math.min(root.pick(20, 20, 62), Math.max(root.dp(14), root.footHeight - root.dp(26)))
         from: root.bootAt
         to: root.nowAt
-        tint: root.folded ? root.shelf : root.ink
+        tint: root.ink
         curve: t => 0.8
-        // A slab: the time on runs through the spectrum, white where it began.
-        layer.enabled: !root.folded
+        // Split light: the time on runs through the spectrum, white where it began.
+        layer.enabled: root.spectrum
         layer.smooth: true
         layer.effect: PrismSpectrum { mono: root.nothing; white: 0.18; from: 0.1; to: 0.9 }
     }
@@ -93,7 +93,7 @@ PrismFolder {
             required property int index
             face: root
             x: Math.round(session.x + session.width * mark.index / 4 - (mark.index === 0 ? 0 : mark.index === 4 ? width : width / 2))
-            y: session.y + session.height + root.dp(4)
+            y: session.y + session.height + root.dp(2)
             text: String(mark.modelData)
             color: root.inkTertiary
             size: root.type(10, 10.5, 12)

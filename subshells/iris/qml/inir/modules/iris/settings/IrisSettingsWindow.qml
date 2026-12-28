@@ -3,13 +3,15 @@ import QtQuick
 import Quickshell
 import inir
 import inir.services
+import inir.modules.common
+import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.field as Field
 
 FloatingWindow {
     id: root
-    // Untranslated, like Material's and Waffle's: a window rule that sizes it matches this title, and a translated one
-    // opened it at half the screen, where every layout falls back to Classic's page.
+    // Untranslated, like Material's and Waffle's: niri's rule that opens it at two thirds of the screen matches this
+    // title, and "Configuración de iNiR" opened it at half, where every layout falls back to Classic's page.
     title: "Shima Settings"
     // A Binding, not `visible:`: closed from outside (Niri's close-window) the window turns its own `visible` false,
     // which would cut a plain binding and leave Settings unable to open again.
@@ -23,33 +25,29 @@ FloatingWindow {
     minimumSize: Qt.size(Math.round(560 * IrisStyle.density), Math.round(420 * IrisStyle.density))
     onClosed: GlobalStates.settingsOverlayOpen = false
 
-    readonly property var settingsWindow: {
-        const list = WorkspaceService.windows ?? []
-        return list.find(window => window.title === root.title) ?? null
+    readonly property var niriWindow: {
+        const list = NiriService.windows ?? []
+        return list.find(w => w.title === root.title && w.pid === Quickshell.processId) ?? null
     }
-
     Binding {
         target: GlobalStates
         property: "settingsWindowBehind"
-        value: root.visible && root.settingsWindow !== null && !root.settingsWindow.is_active
+        value: root.visible && root.niriWindow !== null && !root.niriWindow.is_focused
     }
-
-    // IPC opens have no compositor activation token, so ask the neutral window-manager seam once the window appears.
+    // Opened over IPC it carries no activation token, so Niri maps it without focus.
     property bool focusedOnce: false
-    onSettingsWindowChanged: if (root.settingsWindow && !root.focusedOnce) {
+    onNiriWindowChanged: if (root.niriWindow && !root.focusedOnce) {
         root.focusedOnce = true
-        WorkspaceService.focusWindow(root.settingsWindow.id)
+        NiriService.focusWindow(root.niriWindow.id)
     }
     onVisibleChanged: if (!root.visible) root.focusedOnce = false
     Component.onDestruction: GlobalStates.settingsWindowBehind = false
-
     Connections {
         target: GlobalStates
         function onSettingsRaiseRequestChanged(): void {
-            // The neutral window-manager seam (WorkspaceService), as the first open does, not Niri's own IPC.
-            if (!root.settingsWindow) return
-            if (MinimizedWindows.isMinimized(root.settingsWindow.id)) MinimizedWindows.restore(root.settingsWindow.id)
-            WorkspaceService.focusWindow(root.settingsWindow.id)
+            if (!root.niriWindow) return
+            if (MinimizedWindows.isMinimized(root.niriWindow.id)) MinimizedWindows.restore(root.niriWindow.id)
+            NiriService.focusWindow(root.niriWindow.id)
         }
     }
 

@@ -20,11 +20,11 @@ PreviewScene {
     // The real menu's numbers (IrisDesktopMenu): Menus › Size moves every one of them.
     readonly property bool compact: IrisStyle.menuCompact
     readonly property int pad: Math.round((menuRoot.compact ? 4 : 6) * menuRoot.d)
-    readonly property real rowHeight: Math.round((menuRoot.compact ? 28 : 34) * menuRoot.d)
-    readonly property real sepHeight: Math.round((menuRoot.compact ? 9 : 13) * menuRoot.d)
+    readonly property real rowHeight: Math.round((menuRoot.compact ? (IrisDesign.album ? 24 : 28) : 30) * menuRoot.d)
+    readonly property real sepHeight: Math.round((menuRoot.compact ? 9 : 11) * menuRoot.d)
     readonly property real markSize: Math.round((menuRoot.compact ? 18 : 20) * menuRoot.d)
-    readonly property real glyphSize: Math.round((menuRoot.compact ? 15 : 17) * menuRoot.d)
-    readonly property int textSize: menuRoot.compact ? IrisStyle.typeLabel : IrisStyle.typeBody
+    readonly property real glyphSize: Math.round((menuRoot.compact ? 15 : 16) * menuRoot.d)
+    readonly property int textSize: IrisDesign.album && menuRoot.compact ? IrisStyle.typeLabel - 1 : IrisStyle.typeBody
     Plate {
         id: menuPlate
         surface: "menus"

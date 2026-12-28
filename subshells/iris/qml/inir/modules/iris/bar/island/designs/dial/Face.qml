@@ -7,21 +7,13 @@ import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.widgets
+import inir.modules.iris.bar.island
 
 // Dial · Watch: a watch with real hands, the minute in the accent, stepping when it turns; the day beside it. The marks
 // and what sits beside the dial are the person's (iris.bar.faces.dial).
-Item {
+IslandFace {
     id: root
-    property var island: null
-    readonly property var modes: ["idle", "clock"]
-    readonly property real d: IrisStyle.density
-    readonly property real h: root.island?.compactHeight ?? 42
-    readonly property date now: DateTime.clock.date
-    readonly property color mark: root.island?.clockAccent ?? IrisStyle.accent
-    readonly property int minute: Math.floor(root.now.getTime() / 60000)
-    readonly property real figure: root.island?.figureSize ?? IrisStyle.typeHeadline
-    readonly property string face: root.island?.nothingLook ? IrisStyle.fontDot : IrisStyle.figureFace(root.figure)
-    readonly property real contentWidth: row.implicitWidth
+    contentWidth: row.along
     readonly property var options: Config.options?.iris?.bar?.faces?.dial ?? ({})
     readonly property string marks: ["hours", "quarters", "none"].includes(String(root.options.marks)) ? String(root.options.marks) : "hours"
     readonly property string beside: ["day", "time", "none"].includes(String(root.options.beside)) ? String(root.options.beside) : "day"
@@ -30,13 +22,11 @@ Item {
     // Local minutes since the epoch: the hands only ever go forward, so a turn past midnight never unwinds.
     readonly property int localMinute: root.minute - root.now.getTimezoneOffset()
 
-    Row {
+    IslandFaceLine {
         id: row
-        anchors.centerIn: parent
-        spacing: Math.round(10 * root.d)
+        face: root
         Item {
             id: dial
-            anchors.verticalCenter: parent.verticalCenter
             width: root.size
             height: root.size
             readonly property real c: root.size / 2
@@ -101,34 +91,7 @@ Item {
                 color: root.mark
             }
         }
-        IrisClock {
-            visible: root.beside === "time"
-            anchors.verticalCenter: parent.verticalCenter
-            family: root.face
-            minorFamily: family
-            pixelSize: root.figure
-            separatorColor: root.mark
-        }
-        Row {
-            visible: root.beside === "day"
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: Math.round(4 * root.d)
-            IrisText {
-                anchors.baseline: dayNumber.baseline
-                text: Translation.locale.toString(root.now, "ddd").replace(/\./g, "")
-                font.pixelSize: IrisStyle.typeLabel
-                font.weight: IrisStyle.weight(Font.Medium)
-                color: IrisStyle.textSecondary
-            }
-            IrisText {
-                id: dayNumber
-                text: Translation.locale.toString(root.now, "d")
-                font.pixelSize: IrisStyle.typeLabel
-                font.family: root.face
-                font.weight: IrisStyle.weight(Font.Bold)
-                font.features: ({ "tnum": 1 })
-                color: IrisStyle.text
-            }
-        }
+        IslandFaceClock { visible: root.beside === "time"; face: root }
+        IslandFaceStamp { visible: root.beside === "day"; face: root }
     }
 }

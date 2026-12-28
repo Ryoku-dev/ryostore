@@ -1,13 +1,13 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Controls as QQC
+import QtQuick.Effects
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Shapes
 import Quickshell
-import Ryoku.Ui.Singletons as RyokuUi
+import Quickshell.Services.Notifications
 import inir
 import inir.services
 import inir.modules.common
@@ -22,12 +22,18 @@ Loader {
     property bool contentActive: true
     property bool expanded: false
     property bool bare: false
+    property date initialCalendarDate: DateTime.clock.date
+    signal calendarDateSelected(date value)
     property bool morphing: false
     // The card's corner; a side panel sets it concentric with its own.
     property real plateRadius: IrisStyle.radiusCard
+    // The room the section keeps round its content; none where its holder already keeps it.
+    property real pad: Math.round(14 * root.d)
     // Notices lie at the section's pad inside that corner (bare, the corner of the body the section fills).
-    readonly property real noticeRadius: IrisStyle.concentric(root.plateRadius, Math.round(14 * root.d), IrisStyle.radiusRow)
+    readonly property real noticeRadius: IrisStyle.concentric(root.plateRadius, root.pad, IrisStyle.radiusRow)
     readonly property real d: IrisStyle.density
+    // Album's sections lie on the page: no plate, a line between one and the next.
+    readonly property bool flat: IrisDesign.wears("cards")
     signal navigate()
     signal toggleRequested()
     sourceComponent: {
@@ -52,7 +58,7 @@ Loader {
         font.pixelSize: IrisStyle.typeMeta
     }
 
-    component Section: PlatformShape.StyleRect {
+    component Section: Rectangle {
         id: section
         property string title
         property string detail: ""
@@ -64,7 +70,8 @@ Loader {
         default property alias content: body.data
         property alias summary: summaryColumn.data
         property alias actions: actionRow.data
-        readonly property real pad: Math.round(14 * root.d)
+        readonly property real pad: root.pad
+        readonly property real side: root.flat && !root.bare ? 0 : root.pad
         readonly property real gap: Math.round(10 * root.d)
         readonly property real innerHeight: section.open ? body.implicitHeight : summaryColumn.implicitHeight
         property real shownHeight: header.height + section.pad * 2 + (section.innerHeight > 0 ? section.gap + section.innerHeight : 0)
@@ -77,14 +84,15 @@ Loader {
         Binding { target: root; property: "morphing"; value: morph.running }
         implicitHeight: section.shownHeight
         radius: root.bare ? 0 : root.plateRadius
-        color: root.bare ? "transparent" : IrisStyle.surfaceHigh
+        color: root.bare || root.flat ? "transparent" : IrisStyle.surfaceHigh
         clip: true
+        Rectangle { visible: root.flat && !root.bare; width: parent.width; height: 1; color: IrisStyle.hairline }
 
         MouseArea {
             id: header
-            x: section.pad
+            x: section.side
             y: section.pad
-            width: section.width - section.pad * 2
+            width: section.width - section.side * 2
             height: Math.round(26 * root.d)
             enabled: section.expandable && !root.bare
             cursorShape: section.expandable && !root.bare ? Qt.PointingHandCursor : Qt.ArrowCursor
@@ -102,16 +110,15 @@ Loader {
                     antialiasing: false
                 }
                 Rectangle {
-                    visible: section.glyph.length > 0 && !IrisStyle.lineSections
+                    visible: section.glyph.length > 0 && !IrisStyle.lineSections && !root.flat
                     implicitWidth: Math.round(24 * root.d)
                     implicitHeight: implicitWidth
                     radius: IrisStyle.iconRadius(width)
-                    // A glyph-mark Design (AIRISU) keeps the glyph in its line weight and no tinted plate; so does Ryoku's
-                    // frontend, whose marks are drawn in the section's ink.
+                    // A glyph-mark Design (AIRISU) keeps the glyph in its line weight and no tinted plate.
                     color: "transparent"
                     Rectangle {
                         anchors.fill: parent
-                        visible: !IrisStyle.plainMarks && !IrisStyle.ryokuFrontend
+                        visible: !IrisStyle.plainMarks
                         radius: parent.radius
                         gradient: Gradient {
                             GradientStop { position: 0; color: IrisStyle.tileTop(IrisStyle.iconHue(section.tint)) }
@@ -121,10 +128,10 @@ Loader {
                     MaterialSymbol {
                         anchors.centerIn: parent
                         text: section.glyph
-                        fill: IrisStyle.ryokuFrontend ? 0 : IrisStyle.iconFill(IrisStyle.lineMarks ? 0 : 1)
+                        fill: IrisStyle.iconFill(IrisStyle.lineMarks ? 0 : 1)
                         glyphWeight: IrisStyle.iconWeight
-                        iconSize: Math.round((IrisStyle.ryokuFrontend ? 17 : IrisStyle.plainMarks ? 18 : 15) * root.d)
-                        color: IrisStyle.ryokuFrontend ? section.ink : !IrisStyle.plainMarks ? IrisStyle.onTint : IrisStyle.iconColour === "mono" ? IrisStyle.secondaryOf(section.ink) : IrisStyle.iconHue(section.tint)
+                        iconSize: Math.round((IrisStyle.plainMarks ? 18 : 15) * root.d)
+                        color: !IrisStyle.plainMarks ? IrisStyle.onTint : IrisStyle.iconColour === "mono" ? IrisStyle.secondaryOf(section.ink) : IrisStyle.iconHue(section.tint)
                     }
                 }
                 IrisText {
@@ -141,7 +148,7 @@ Loader {
                 }
                 IrisText {
                     visible: text.length > 0
-                    text: RyokuUi.I18n.tr(section.detail)
+                    text: section.detail
                     color: IrisStyle.secondaryOf(section.ink)
                     font.family: IrisStyle.monoCaptions || IrisStyle.lineSections ? IrisStyle.fontMono : IrisStyle.fontNumbers
                     font.capitalization: IrisStyle.monoCaptions || IrisStyle.lineSections ? Font.AllUppercase : Font.MixedCase
@@ -164,9 +171,9 @@ Loader {
         }
         ColumnLayout {
             id: summaryColumn
-            x: section.pad
+            x: section.side
             y: header.y + header.height + section.gap
-            width: section.width - section.pad * 2
+            width: section.width - section.side * 2
             spacing: 6 * root.d
             opacity: section.open ? 0 : 1
             visible: opacity > 0
@@ -174,9 +181,9 @@ Loader {
         }
         ColumnLayout {
             id: body
-            x: section.pad
+            x: section.side
             y: header.y + header.height + section.gap
-            width: section.width - section.pad * 2
+            width: section.width - section.side * 2
             spacing: 10 * root.d
             opacity: section.open ? 1 : 0
             visible: opacity > 0
@@ -185,7 +192,7 @@ Loader {
         }
     }
 
-    component NoticeCard: PlatformShape.StyleRect {
+    component NoticeCard: Rectangle {
         id: notice
         required property var notification
         property int hidden: 0
@@ -194,19 +201,18 @@ Loader {
         readonly property bool skinned: noticeSkin.active
         function dismiss(): void { Notifications.discardNotification(notice.notification.notificationId) }
         function invoke(identifier: string): void { Notifications.attemptInvokeAction(notice.notification.notificationId, identifier); root.navigate() }
+        function open(): void { Notifications.open(notice.notification.notificationId); root.navigate() }
         implicitHeight: notice.skinned ? (noticeSkin.item?.implicitHeight ?? 0) : noticeBody.implicitHeight + 20 * root.d
         radius: root.noticeRadius
-        color: notice.skinned ? "transparent" : IrisStyle.surfaceHighest
+        color: notice.skinned || root.flat ? "transparent" : IrisStyle.surfaceHighest
+        Rectangle { visible: root.flat && !notice.skinned; width: parent.width; height: 1; color: IrisStyle.hairline }
         IrisSkin { id: noticeSkin; part: "noticeCard"; host: notice; z: 1 }
 
         TapHandler {
-            enabled: notice.hidden > 0
-            onTapped: notice.unfold()
+            acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+            onTapped: (eventPoint, button) => button === Qt.MiddleButton ? notice.dismiss() : notice.open()
         }
-        HoverHandler {
-            enabled: notice.hidden > 0
-            cursorShape: Qt.PointingHandCursor
-        }
+        HoverHandler { cursorShape: Qt.PointingHandCursor }
 
         ColumnLayout {
             id: noticeBody
@@ -215,6 +221,8 @@ Loader {
             anchors.right: parent.right
             anchors.top: parent.top
             anchors.margins: 10 * root.d
+            anchors.leftMargin: root.flat ? 0 : 10 * root.d
+            anchors.rightMargin: root.flat ? 0 : 10 * root.d
             spacing: 3 * root.d
             RowLayout {
                 Layout.fillWidth: true
@@ -225,7 +233,7 @@ Loader {
                     appName: String(notice.notification?.appName ?? "")
                     appIcon: String(notice.notification?.appIcon ?? "")
                     summary: String(notice.notification?.summary ?? "")
-                    critical: String(notice.notification?.urgency ?? "") === "critical"
+                    critical: notice.notification?.urgency === NotificationUrgency.Critical
                 }
                 IrisText { Layout.fillWidth: true; text: String(notice.notification?.appName ?? ""); role: IrisText.Meta; elide: Text.ElideRight }
                 Rectangle {
@@ -233,7 +241,12 @@ Loader {
                     implicitHeight: Math.round(20 * root.d)
                     implicitWidth: Math.max(implicitHeight, moreLabel.implicitWidth + Math.round(12 * root.d))
                     radius: IrisStyle.capsule(height)
-                    color: IrisStyle.fillHover
+                    color: moreHover.hovered || moreTap.pressed ? IrisStyle.fillActive : IrisStyle.fillHover
+                    Accessible.role: Accessible.Button
+                    Accessible.name: Translation.tr("Show all")
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                    HoverHandler { id: moreHover; cursorShape: Qt.PointingHandCursor }
+                    TapHandler { id: moreTap; gesturePolicy: TapHandler.WithinBounds; onTapped: notice.unfold() }
                     IrisText {
                         id: moreLabel
                         anchors.centerIn: parent
@@ -254,13 +267,14 @@ Loader {
             IrisText { Layout.fillWidth: true; visible: text.length > 0; text: String(notice.notification?.body ?? ""); textFormat: Text.PlainText; wrapMode: Text.Wrap; maximumLineCount: 4; elide: Text.ElideRight; role: IrisText.Meta }
             Flow {
                 Layout.fillWidth: true
-                visible: (notice.notification?.actions ?? []).length > 0
+                readonly property var actions: (notice.notification?.actions ?? []).filter(action => action.identifier !== "default")
+                visible: actions.length > 0
                 spacing: 4 * root.d
                 Repeater {
-                    model: notice.notification?.actions ?? []
+                    model: parent.actions
                     IrisButton {
                         required property var modelData
-                        text: modelData.identifier === "default" ? Translation.tr("Open") : modelData.text
+                        text: modelData.text
                         implicitHeight: 30 * root.d
                         onClicked: notice.invoke(modelData.identifier)
                     }
@@ -313,12 +327,12 @@ Loader {
         // Only what shows below the card is drawn: under a translucent material a plate tucked behind
         // the card reads through it and the stack looks mixed into the card.
         Item {
-            visible: stack.folded
+            visible: stack.folded && !root.flat
             clip: true
             Layout.fillWidth: true
             Layout.topMargin: -stack.spacing
             implicitHeight: Math.round((stack.count > 2 ? 12 : 6) * root.d)
-            PlatformShape.StyleRect {
+            Rectangle {
                 visible: stack.count > 2
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
@@ -327,7 +341,7 @@ Loader {
                 radius: IrisStyle.radiusRow
                 color: ColorUtils.mix(IrisStyle.surfaceHighest, IrisStyle.surfaceHigh, 0.7)
             }
-            PlatformShape.StyleRect {
+            Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: stack.count > 2 ? Math.round(6 * root.d) : 0
@@ -338,6 +352,23 @@ Loader {
             }
             TapHandler { onTapped: stack.toggle() }
             HoverHandler { cursorShape: Qt.PointingHandCursor }
+        }
+    }
+
+    // A level as Album writes it: a thin line filling under its figure.
+    component LevelLine: Rectangle {
+        id: levelLine
+        property real level: 0
+        property color ink: IrisStyle.text
+        implicitHeight: Math.round(2 * root.d)
+        radius: height / 2
+        color: IrisStyle.hairline
+        Rectangle {
+            width: Math.round(parent.width * Math.max(0, Math.min(1, levelLine.level)))
+            height: parent.height
+            radius: height / 2
+            color: levelLine.ink
+            Behavior on width { enabled: root.contentActive; NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.OutCubic } }
         }
     }
 
@@ -369,7 +400,7 @@ Loader {
             id: mediaHost
             property bool animate: false
             Component.onCompleted: Qt.callLater(() => mediaHost.animate = true)
-            implicitHeight: mediaCard.implicitHeight
+            implicitHeight: mediaCard.implicitHeight + (root.flat ? Math.round(16 * root.d) : 0)
             Behavior on implicitHeight {
                 enabled: mediaHost.animate
                 NumberAnimation { id: mediaMorph; duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve }
@@ -381,7 +412,9 @@ Loader {
                 width: parent.width
                 plateRadius: root.plateRadius
                 active: root.contentActive
-                showBackground: true
+                showBackground: !root.flat
+                contentPadding: root.flat ? 0 : Math.round(14 * root.d)
+                bleed: root.flat ? 0 : contentPadding
                 compact: !root.expanded
             }
             MouseArea {
@@ -402,7 +435,7 @@ Loader {
                 anchors.right: parent.right
                 // The glyph sits on the card's own 14·d padding, level with the artwork's top edge, not in a tighter
                 // corner of its own.
-                anchors.margins: Math.round(14 * root.d - (compactToggle.height - compactToggle.iconSize) / 2)
+                anchors.margins: Math.round(mediaCard.contentPadding - (compactToggle.height - compactToggle.iconSize) / 2)
                 materialIcon: "unfold_less"
                 iconSize: Math.round(16 * root.d)
                 Accessible.name: root.expanded ? Translation.tr("Compact player") : Translation.tr("Full player")
@@ -444,7 +477,7 @@ Loader {
                             radius: IrisStyle.capsule(width)
                             color: "transparent"
                             border.width: Math.max(1, Math.round(1.5 * root.d))
-                            border.color: IrisStyle.identity.orange
+                            border.color: IrisStyle.iconHue(IrisStyle.identity.orange)
                         }
                         IrisText { Layout.fillWidth: true; text: pendingRow.modelData.task.content; textFormat: Text.PlainText; elide: Text.ElideRight; font.pixelSize: IrisStyle.typeLabel }
                     }
@@ -479,6 +512,7 @@ Loader {
                     Layout.fillWidth: true
                     spacing: 8 * root.d
                     IrisIconButton {
+                        Layout.leftMargin: root.flat ? -Math.round((width - iconSize) / 2) : 0
                         materialIcon: taskRow.modelData.task.done ? "check_circle" : "radio_button_unchecked"
                         selected: taskRow.modelData.task.done
                         Accessible.name: taskRow.modelData.task.content
@@ -518,6 +552,7 @@ Loader {
                 function onCurrentTabChanged(): void { notes.loadTab() }
                 function onTabsChanged(): void { if (noteEditor.text !== Notepad.text) notes.loadTab() }
             }
+            readonly property real inset: root.flat ? 0 : 12 * root.d
             title: Translation.tr("Notes")
             glyph: "sticky_note_2"
             tint: IrisStyle.identity.yellow
@@ -569,12 +604,12 @@ Loader {
                     }
                 }
             }
-            PlatformShape.StyleRect {
+            Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: noteSheet.implicitHeight
                 radius: IrisStyle.radiusRow
-                color: IrisStyle.field
-                border.width: noteTitle.activeFocus || noteEditor.activeFocus ? 1 : 0
+                color: root.flat ? "transparent" : IrisStyle.field
+                border.width: !root.flat && (noteTitle.activeFocus || noteEditor.activeFocus) ? 1 : 0
                 border.color: IrisStyle.hairlineStrong
                 ColumnLayout {
                     id: noteSheet
@@ -585,9 +620,9 @@ Loader {
                         cursorDelegate: TextCursor { accent: IrisStyle.accent }
                         id: noteTitle
                         Layout.fillWidth: true
-                        Layout.topMargin: 11 * root.d
-                        Layout.leftMargin: 12 * root.d
-                        Layout.rightMargin: 12 * root.d
+                        Layout.topMargin: (root.flat ? 2 : 11) * root.d
+                        Layout.leftMargin: notes.inset
+                        Layout.rightMargin: notes.inset
                         Layout.bottomMargin: 8 * root.d
                         color: IrisStyle.text
                         selectionColor: IrisStyle.accentContainer
@@ -600,21 +635,36 @@ Loader {
                         onEditingFinished: if (text.trim()) Notepad.setTabTitle(Notepad.currentTab, text.trim())
                         IrisText {
                             anchors.verticalCenter: parent.verticalCenter
-                            visible: noteTitle.text.length === 0
+                            visible: noteTitle.text.length === 0 && !noteTitle.inputMethodComposing
                             text: Translation.tr("Title")
                             color: IrisStyle.muted
                             font: noteTitle.font
                         }
                     }
-                    Rectangle {
+                    IrisHairline {
                         Layout.fillWidth: true
-                        Layout.leftMargin: 12 * root.d
-                        implicitHeight: 1
-                        color: IrisStyle.hairline
+                        Layout.leftMargin: notes.inset
+                        tone: root.flat && (noteTitle.activeFocus || noteEditor.activeFocus) ? IrisStyle.text : IrisStyle.hairline
                     }
                     ScrollView {
+                        id: noteScroll
                         Layout.fillWidth: true
-                        implicitHeight: 150 * root.d
+                        // The sheet grows with the note up to a comfortable height; past it the lines scroll and fade at
+                        // the edges, all but the one the caret is on: the line being written stays whole.
+                        implicitHeight: Math.round(Math.max(110 * root.d, Math.min(240 * root.d, noteEditor.implicitHeight)))
+                        layer.enabled: noteEdge.active
+                        layer.effect: MultiEffect { maskEnabled: true; maskSource: noteEdge.mask; maskThresholdMin: 0.5; maskSpreadAtMin: 1 }
+                        IrisScrollEdge {
+                            id: noteEdge
+                            parent: noteScroll
+                            flick: noteScroll.contentItem
+                            anchors.fill: parent
+                            readonly property real soft: Math.round(26 * root.d)
+                            readonly property real caret: noteEditor.cursorRectangle.y - (noteScroll.contentItem?.contentY ?? 0)
+                            reach: noteEditor.activeFocus && noteEdge.caret + noteEditor.cursorRectangle.height > noteScroll.height - noteEdge.soft ? 1 : noteEdge.soft
+                            headReach: noteEditor.activeFocus && noteEdge.caret < noteEdge.soft ? 1 : noteEdge.soft
+                            blurs: false
+                        }
                         // The note wraps to the view, never widens it: its width read the view's (a loop at large sizes).
                         contentWidth: availableWidth
                         TextArea {
@@ -631,8 +681,8 @@ Loader {
                             font.pixelSize: IrisStyle.typeLabel
                             wrapMode: TextEdit.Wrap
                             textFormat: TextEdit.PlainText
-                            leftPadding: 12 * root.d
-                            rightPadding: 12 * root.d
+                            leftPadding: notes.inset
+                            rightPadding: notes.inset
                             topPadding: 9 * root.d
                             bottomPadding: 10 * root.d
                             background: null
@@ -648,34 +698,37 @@ Loader {
         id: calendarComponent
         Section {
             id: calendar
-            property date selectedDate: DateTime.clock.date
+            property date selectedDate: root.initialCalendarDate
+            function selectDate(value): void {
+                calendar.selectedDate = value
+                root.calendarDateSelected(value)
+            }
             property bool composing: false
             readonly property date month: new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1)
-            readonly property int weekStart: Qt.locale().firstDayOfWeek % 7
-            readonly property int offset: (month.getDay() - calendar.weekStart + 7) % 7
+            readonly property int weekStart: IrisStyle.weekStart
             function eventsOn(date): var {
                 Events.list; CalendarSync.events
                 return Events.getAllEventsForDate(date)
-                    .concat(CalendarSync.getEventsForDate(date))
+                    .concat(CalendarSync.enabled ? CalendarSync.getEventsForDate(date) : [])
                     .sort((a, b) => new Date(a.dateTime ?? a.startDate) - new Date(b.dateTime ?? b.startDate))
             }
             function timeOf(entry): string {
-                return entry.allDay ? Translation.tr("All day") : RyokuUi.TimeFormat.format(new Date(entry.dateTime ?? entry.startDate))
+                return entry.allDay ? Translation.tr("All day") : Qt.formatTime(new Date(entry.dateTime ?? entry.startDate), "hh:mm")
             }
             readonly property var entries: calendar.eventsOn(calendar.selectedDate)
             readonly property var todayEntries: calendar.eventsOn(DateTime.clock.date)
             function moveMonth(delta: int): void {
-                calendar.selectedDate = new Date(calendar.month.getFullYear(), calendar.month.getMonth() + delta, 1)
+                calendar.selectDate(new Date(calendar.month.getFullYear(), calendar.month.getMonth() + delta, 1))
             }
             onOpenChanged: if (!open) calendar.composing = false
 
             title: Translation.locale.toString(calendar.open ? calendar.month : DateTime.clock.date, "MMMM yyyy")
-            glyph: "calendar_month"
+            glyph: IrisDesign.album ? "" : "calendar_month"
             tint: IrisStyle.identity.red
             detail: !calendar.open && calendar.todayEntries.length > 0 ? String(calendar.todayEntries.length) : ""
             actions: [
                 IrisIconButton { materialIcon: "chevron_left"; Accessible.name: Translation.tr("Previous month"); onClicked: calendar.moveMonth(-1) },
-                IrisIconButton { materialIcon: "today"; Accessible.name: Translation.tr("Today"); onClicked: calendar.selectedDate = DateTime.clock.date },
+                IrisIconButton { materialIcon: "today"; Accessible.name: Translation.tr("Today"); onClicked: calendar.selectDate(DateTime.clock.date) },
                 IrisIconButton { materialIcon: "chevron_right"; Accessible.name: Translation.tr("Next month"); onClicked: calendar.moveMonth(1) }
             ]
 
@@ -700,7 +753,7 @@ Loader {
                             IrisText {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: Translation.locale.dayName(stripDay.date.getDay(), Locale.ShortFormat).slice(0, 2)
-                                color: stripDay.today ? IrisStyle.identity.red : IrisStyle.muted
+                                color: !stripDay.today ? IrisStyle.muted : root.flat ? IrisStyle.text : IrisStyle.iconHue(IrisStyle.identity.red)
                                 font.pixelSize: IrisStyle.typeFootnote
                                 font.weight: stripDay.today ? IrisStyle.weight(Font.DemiBold) : IrisStyle.weight(Font.Normal)
                             }
@@ -709,11 +762,11 @@ Loader {
                                 width: Math.round(28 * root.d)
                                 height: width
                                 radius: IrisStyle.capsule(width)
-                                color: stripDay.today ? IrisStyle.identity.red : "transparent"
+                                color: !stripDay.today ? "transparent" : root.flat ? IrisTone.spark : IrisStyle.iconHue(IrisStyle.identity.red)
                                 IrisText {
                                     anchors.centerIn: parent
                                     text: String(stripDay.date.getDate())
-                                    color: stripDay.today ? IrisStyle.onTint : IrisStyle.text
+                                    color: !stripDay.today ? IrisStyle.text : root.flat ? IrisTone.solidInk : IrisStyle.onTint
                                     font.family: IrisStyle.fontNumbers
                                     font.pixelSize: IrisStyle.typeLabel
                                     font.weight: stripDay.today ? IrisStyle.weight(Font.Bold) : IrisStyle.weight(Font.Medium)
@@ -732,84 +785,19 @@ Loader {
                 IrisText {
                     Layout.fillWidth: true
                     text: calendar.todayEntries.length === 0 ? Translation.tr("Nothing scheduled today")
-                        : calendar.timeOf(calendar.todayEntries[0]) + "  ·  " + (calendar.todayEntries[0].title ?? "")
+                        : calendar.timeOf(calendar.todayEntries[0]) + "  ·  " + (calendar.todayEntries[0].title || calendar.todayEntries[0].summary || "")
+                    textFormat: Text.PlainText
+                    CalendarEventTip { entry: calendar.todayEntries[0] ?? null }
                     color: calendar.todayEntries.length === 0 ? IrisStyle.muted : IrisStyle.subtext
                     font.pixelSize: IrisStyle.typeMeta
                     elide: Text.ElideRight
                 }
             ]
 
-            GridLayout {
-                id: monthGrid
+            IrisMonthGrid {
                 Layout.fillWidth: true
-                columns: 7
-                columnSpacing: 0
-                rowSpacing: 2 * root.d
-                Repeater {
-                    model: 7
-                    Item {
-                        id: weekday
-                        required property int index
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 1
-                        implicitHeight: weekdayLabel.implicitHeight
-                        IrisText {
-                            id: weekdayLabel
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            text: Translation.locale.dayName((calendar.weekStart + weekday.index) % 7, Locale.ShortFormat).slice(0, 2)
-                            color: IrisStyle.muted
-                            font.pixelSize: IrisStyle.typeFootnote
-                        }
-                    }
-                }
-                Repeater {
-                    model: 42
-                    MouseArea {
-                        id: day
-                        required property int index
-                        readonly property date date: new Date(calendar.month.getFullYear(), calendar.month.getMonth(), day.index - calendar.offset + 1)
-                        readonly property bool today: day.date.toDateString() === DateTime.clock.date.toDateString()
-                        readonly property bool chosen: day.date.toDateString() === calendar.selectedDate.toDateString()
-                        readonly property bool inMonth: day.date.getMonth() === calendar.month.getMonth()
-                        readonly property bool hasEvents: day.inMonth && calendar.eventsOn(day.date).length > 0
-                        Layout.fillWidth: true
-                        Layout.preferredWidth: 1
-                        Layout.preferredHeight: Math.round(34 * root.d)
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        Accessible.role: Accessible.Button
-                        Accessible.name: Translation.locale.toString(day.date, "dddd, d MMMM yyyy")
-                        onClicked: calendar.selectedDate = day.date
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: Math.round(30 * root.d)
-                            height: width
-                            radius: IrisStyle.capsule(width)
-                            color: day.today ? IrisStyle.identity.red
-                                : day.chosen ? IrisStyle.tintFillHover(IrisStyle.accent)
-                                : day.containsMouse ? IrisStyle.fillHover : "transparent"
-                            Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
-                        }
-                        IrisText {
-                            anchors.centerIn: parent
-                            text: String(day.date.getDate())
-                            color: day.today ? IrisStyle.onTint : day.chosen ? IrisStyle.accent : IrisStyle.text
-                            opacity: day.inMonth ? 1 : 0.32
-                            font.family: IrisStyle.fontNumbers
-                            font.pixelSize: IrisStyle.typeLabel
-                            font.weight: day.today || day.chosen ? IrisStyle.weight(Font.Bold) : IrisStyle.weight(Font.Medium)
-                        }
-                        Rectangle {
-                            visible: day.hasEvents && !day.today
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.bottom: parent.bottom
-                            width: Math.round(4 * root.d)
-                            height: width
-                            radius: IrisStyle.capsule(width)
-                            color: IrisStyle.secondaryAccent
-                        }
-                    }
-                }
+                selectedDate: calendar.selectedDate
+                onDateSelected: value => calendar.selectDate(value)
             }
 
             Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: IrisStyle.hairline }
@@ -829,7 +817,10 @@ Loader {
                     role: IrisText.Meta
                 }
                 IrisButton {
+                    id: newEvent
                     visible: !calendar.composing
+                    // A bare word ends where the row does, not a pad before it.
+                    Layout.rightMargin: newEvent.bare ? -Math.round(6 * root.d) : 0
                     text: Translation.tr("New event")
                     implicitHeight: Math.round(28 * root.d)
                     buttonRadius: IrisStyle.capsule(height)
@@ -846,7 +837,8 @@ Loader {
                     && new Date(entry.dateTime ?? entry.startDate) >= DateTime.clock.date) ?? null
                 readonly property int minutes: nextBand.next
                     ? Math.max(0, Math.round((new Date(nextBand.next.dateTime ?? nextBand.next.startDate) - DateTime.clock.date) / 60000)) : 0
-                visible: nextBand.next !== null && calendar.selectedDate.toDateString() === DateTime.clock.date.toDateString()
+                // Album says it in the list itself.
+                visible: !root.flat && nextBand.next !== null && calendar.selectedDate.toDateString() === DateTime.clock.date.toDateString()
                 Layout.fillWidth: true
                 implicitHeight: Math.round(44 * root.d)
                 radius: height / 2
@@ -859,7 +851,9 @@ Loader {
                     MaterialSymbol { text: "schedule"; fill: 1; iconSize: Math.round(18 * root.d); color: IrisStyle.onTintFor(IrisStyle.accent) }
                     IrisText {
                         Layout.fillWidth: true
-                        text: nextBand.next?.title ?? ""
+                        text: nextBand.next?.title || nextBand.next?.summary || ""
+                        textFormat: Text.PlainText
+                        CalendarEventTip { entry: nextBand.next ?? null }
                         color: IrisStyle.onTintFor(IrisStyle.accent)
                         font.pixelSize: IrisStyle.typeBody
                         font.weight: IrisStyle.weight(Font.DemiBold)
@@ -897,22 +891,25 @@ Loader {
                         width: parent.width
                         spacing: 10 * root.d
                         Rectangle {
-                            implicitWidth: Math.round(26 * root.d)
-                            implicitHeight: implicitWidth
+                            implicitWidth: Math.round((root.flat ? 3 : 26) * root.d)
+                            implicitHeight: Math.round(26 * root.d)
                             radius: width / 2
-                            color: IrisStyle.tintFill(entryRow.ink)
-                            MaterialSymbol { anchors.centerIn: parent; text: entryRow.modelData.allDay ? "event" : "schedule"; fill: 1; iconSize: Math.round(15 * root.d); color: entryRow.ink }
+                            color: root.flat ? entryRow.modelData.color || IrisTone.ink : IrisStyle.tintFill(entryRow.ink)
+                            MaterialSymbol { visible: !root.flat; anchors.centerIn: parent; text: entryRow.modelData.allDay ? "event" : "schedule"; fill: 1; iconSize: Math.round(15 * root.d); color: entryRow.ink }
                         }
                         IrisText {
                             Layout.fillWidth: true
-                            text: entryRow.modelData.title ?? ""
+                            text: entryRow.modelData.title || entryRow.modelData.summary || ""
+                            textFormat: Text.PlainText
+                            CalendarEventTip { entry: entryRow.modelData ?? null }
                             elide: Text.ElideRight
                             font.pixelSize: IrisStyle.typeBody
                             font.weight: IrisStyle.weight(Font.Medium)
                         }
                         IrisText {
                             text: entryRow.soon ? (entryRow.minutes < 60 ? Translation.tr("%1m").arg(entryRow.minutes)
-                                : Translation.tr("%1h").arg(Math.floor(entryRow.minutes / 60))) : calendar.timeOf(entryRow.modelData)
+                                : Translation.tr("%1h").arg(Math.floor(entryRow.minutes / 60))
+                                    + (root.flat && entryRow.minutes % 60 > 0 ? " " + Translation.tr("%1m").arg(entryRow.minutes % 60) : "")) : calendar.timeOf(entryRow.modelData)
                             color: entryRow.soon ? IrisStyle.text : IrisStyle.subtext
                             font.family: IrisStyle.fontNumbers
                             font.pixelSize: IrisStyle.typeBody
@@ -971,7 +968,7 @@ Loader {
                     onAccepted: eventSheet.add()
                     IrisText {
                         anchors.centerIn: parent
-                        visible: eventTitle.text.length === 0
+                        visible: eventTitle.text.length === 0 && !eventTitle.inputMethodComposing
                         text: Translation.tr("Event name")
                         color: IrisStyle.muted
                         font.pixelSize: IrisStyle.typeBody
@@ -995,7 +992,7 @@ Loader {
                         model: eventSheet.reminders
                         IrisButton {
                             required property var modelData
-                            text: RyokuUi.I18n.tr(modelData.label)
+                            text: modelData.label
                             selected: eventSheet.reminder === modelData.minutes
                             quiet: !selected
                             implicitHeight: Math.round(28 * root.d)
@@ -1045,7 +1042,7 @@ Loader {
                 : weather.night ? IrisStyle.identity.indigo : IrisStyle.identity.blue
             ink: IrisStyle.text
             title: Weather.showVisibleCity && Weather.visibleCity ? Weather.visibleCity : Translation.tr("Weather")
-            detail: !weather.open && weather.hasData ? Weather.data.temp : ""
+            detail: !weather.open && weather.hasData ? Weather.withRain(Weather.data.temp, true) : ""
             actions: IrisIconButton {
                 materialIcon: "refresh"
                 enabled: Weather.enabled && !Weather.hasRunningRequests()
@@ -1055,185 +1052,132 @@ Loader {
             summary: IrisText {
                 Layout.fillWidth: true
                 text: !Weather.enabled ? Translation.tr("Weather is off")
-                    : weather.hasData ? RyokuUi.I18n.tr(Weather.data.description) + "  ·  " + Translation.tr("Feels like %1").arg(Weather.data.tempFeelsLike)
+                    : weather.hasData ? Weather.data.description + "  ·  " + Translation.tr("Feels like %1").arg(Weather.data.tempFeelsLike)
                     : Translation.tr("Fetching your forecast…")
                 color: IrisStyle.strongOf(weather.ink)
                 font.pixelSize: IrisStyle.typeLabel
                 elide: Text.ElideRight
             }
-            // The hour as a home-screen weather widget sets it: the temperature as one tall condensed figure, the
-            // place in spaced capitals over the sky in heavy condensed capitals, the sky's glyph at the end; then the
-            // next hours on one capsule with the low and the high where they fall, and each hour as a bar in the
-            // colour of how warm it is.
             RowLayout {
                 id: weatherHero
                 readonly property var hours: Array.from(Weather.data.hourly ?? [])
-                readonly property var temps: weatherHero.hours.map(hour => parseInt(String(hour.temp)))
-                    .map(value => isNaN(value) ? 0 : value)
-                readonly property real low: weatherHero.temps.length > 0 ? Math.min(...weatherHero.temps) : 0
-                readonly property real high: weatherHero.temps.length > 0 ? Math.max(...weatherHero.temps) : 0
                 visible: Weather.enabled && weather.hasData
                 Layout.fillWidth: true
                 spacing: 12 * root.d
-                Text {
+                IrisNumber {
                     Layout.alignment: Qt.AlignVCenter
-                    text: String(Math.round(parseFloat(String(Weather.data.temp))))
-                    color: IrisStyle.text
-                    font.family: "Google Sans Flex" // iris-literal: the condensed figure needs a width axis
-                    font.variableAxes: ({ "wdth": 25, "wght": 760, "opsz": 144 })
-                    font.pixelSize: Math.round(88 * root.d)
-                    font.features: ({ "tnum": 1 })
-                    lineHeight: 0.8
-                    renderType: Text.QtRendering
+                    text: Weather.data.temp
+                    pixelSize: IrisStyle.typeTitleLarge * 1.8
+                    weight: IrisStyle.figureWeight
                 }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignVCenter
-                    spacing: 0
-                    IrisText {
-                        Layout.fillWidth: true
-                        visible: text.length > 0
-                        text: (Weather.showVisibleCity ? Weather.visibleCity : "").toUpperCase()
-                        color: IrisStyle.textTertiary
-                        font.pixelSize: IrisStyle.typeMeta
-                        font.weight: IrisStyle.weight(Font.Medium)
-                        font.letterSpacing: 1.6 * root.d
-                        elide: Text.ElideRight
-                    }
-                    Text {
-                        Layout.fillWidth: true
-                        text: String(RyokuUi.I18n.tr(Weather.data.description)).toUpperCase()
-                        color: IrisStyle.text
-                        font.family: "Google Sans Flex" // iris-literal: the condensed figure needs a width axis
-                        font.variableAxes: ({ "wdth": 38, "wght": 780, "opsz": 48 })
-                        font.pixelSize: Math.round(30 * root.d)
-                        lineHeight: 0.88
-                        wrapMode: Text.WordWrap
-                        maximumLineCount: 2
-                        elide: Text.ElideRight
-                        renderType: Text.QtRendering
-                    }
-                }
+                Item { Layout.fillWidth: true }
                 MaterialSymbol {
                     Layout.alignment: Qt.AlignVCenter
                     text: Icons.getWeatherIcon(Weather.data.wCode, Weather.isNightNow()) ?? "cloud"
                     fill: 1
-                    iconSize: 64 * root.d
+                    iconSize: IrisStyle.typeTitleLarge * 1.6
                     color: weather.condition.length > 0 ? IrisStyle.skyLight(weather.condition) : IrisStyle.text
                 }
             }
-            Item {
-                id: dayBar
-                readonly property int count: weatherHero.hours.length
-                readonly property real slot: dayBar.width / Math.max(1, dayBar.count)
-                function centerOf(index: int): real { return (index + 0.5) * dayBar.slot }
-                function hourOf(index: int): int { return parseInt(String(weatherHero.hours[index]?.label ?? "").split(":")[0]) }
-                function warmth(value: real): color {
-                    return value < 5 ? IrisStyle.identity.blue : value < 12 ? IrisStyle.identity.teal
-                        : value < 18 ? IrisStyle.identity.green : value < 24 ? IrisStyle.identity.yellow
-                        : value < 30 ? IrisStyle.identity.orange : value < 35 ? IrisStyle.identity.red : IrisStyle.identity.purple
-                }
-                visible: Weather.enabled && weather.hasData && dayBar.count > 1
-                Layout.fillWidth: true
-                Layout.topMargin: 6 * root.d
-                implicitHeight: capsule.height + bars.height + labels.height + 14 * root.d
-                Rectangle {
-                    id: capsule
-                    width: parent.width
-                    height: Math.round(38 * root.d)
-                    radius: height / 2
-                    color: IrisStyle.fillHover
-                    clip: true
-                    MaterialSymbol {
-                        x: dayBar.centerOf(0) - width / 2
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: weather.night ? "bedtime" : "contrast"
-                        fill: 1
-                        iconSize: 17 * root.d
-                        color: IrisStyle.text
-                    }
-                    // Midnight, where the day turns.
-                    Repeater {
-                        model: dayBar.count
-                        Rectangle {
-                            required property int index
-                            visible: index > 0 && dayBar.hourOf(index) === 0
-                            x: index * dayBar.slot - width / 2
-                            width: Math.round(5 * root.d)
-                            height: parent.height
-                            color: IrisStyle.textStrong
-                        }
-                    }
-                    Repeater {
-                        model: dayBar.count
-                        Text {
-                            required property int index
-                            readonly property real value: weatherHero.temps[index] ?? 0
-                            readonly property int lowAt: weatherHero.temps.indexOf(weatherHero.low)
-                            readonly property int highAt: weatherHero.temps.lastIndexOf(weatherHero.high)
-                            visible: index > 0 && (index === lowAt || index === highAt) && weatherHero.low !== weatherHero.high
-                            x: dayBar.centerOf(index) - width / 2
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: String(value)
-                            color: IrisStyle.text
-                            font.family: "Google Sans Flex" // iris-literal: the condensed figure needs a width axis
-                            font.variableAxes: ({ "wdth": 25, "wght": 720, "opsz": 36 })
-                            font.pixelSize: Math.round(26 * root.d)
-                            renderType: Text.QtRendering
-                        }
-                    }
-                }
-                Item {
-                    id: bars
-                    anchors.top: capsule.bottom
-                    anchors.topMargin: 10 * root.d
-                    width: parent.width
-                    height: Math.round(46 * root.d)
-                    Repeater {
-                        model: dayBar.count
-                        Rectangle {
-                            required property int index
-                            readonly property real value: weatherHero.temps[index] ?? 0
-                            readonly property real share: weatherHero.high > weatherHero.low
-                                ? (value - weatherHero.low) / (weatherHero.high - weatherHero.low) : 0.5
-                            width: Math.round(Math.min(14 * root.d, dayBar.slot * 0.42))
-                            height: Math.max(width, bars.height * (0.22 + 0.78 * share))
-                            x: dayBar.centerOf(index) - width / 2
-                            y: bars.height - height
-                            radius: width / 2
-                            color: dayBar.warmth(value)
-                            opacity: index === 0 ? 1 : 0.92
-                            Behavior on height { NumberAnimation { duration: IrisStyle.duration(420); easing.type: Easing.OutCubic } }
-                        }
-                    }
-                }
-                Item {
-                    id: labels
-                    anchors.top: bars.bottom
-                    anchors.topMargin: 4 * root.d
-                    width: parent.width
-                    height: Math.round(16 * root.d)
-                    Repeater {
-                        model: dayBar.count
-                        IrisText {
-                            required property int index
-                            x: dayBar.centerOf(index) - width / 2
-                            text: index === 0 ? Translation.tr("Now").toUpperCase() : String(dayBar.hourOf(index))
-                            color: IrisStyle.textTertiary
-                            font.pixelSize: IrisStyle.typeFootnote
-                            font.weight: IrisStyle.weight(Font.Medium)
-                            font.features: ({ "tnum": 1 })
-                        }
-                    }
-                }
-            }
-            RowLayout {
+            ColumnLayout {
                 visible: Weather.enabled && weather.hasData
                 Layout.fillWidth: true
-                IrisText { text: Translation.tr("Feels like %1").arg(Weather.data.tempFeelsLike); color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeMeta }
-                Item { Layout.fillWidth: true }
-                MaterialSymbol { text: "humidity_percentage"; fill: 1; iconSize: 14 * root.d; color: IrisStyle.textTertiary }
-                IrisText { text: Weather.data.humidity; color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeMeta }
+                spacing: Math.round(2 * root.d)
+                IrisText {
+                    Layout.fillWidth: true
+                    text: Weather.withRain(Weather.data.description)
+                    color: IrisStyle.text
+                    font.pixelSize: IrisStyle.typeHeadline
+                    font.weight: IrisStyle.weight(Font.DemiBold)
+                    elide: Text.ElideRight
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: IrisStyle.spaceSmall
+                    IrisText {
+                        Layout.fillWidth: true
+                        text: Translation.tr("Feels like %1").arg(Weather.data.tempFeelsLike)
+                        color: IrisStyle.textSecondary
+                        font.pixelSize: IrisStyle.typeMeta
+                        elide: Text.ElideRight
+                    }
+                    IrisText {
+                        readonly property string high: String(Weather.data.tempMax ?? "").replace(/°[CF]$/, "°")
+                        readonly property string low: String(Weather.data.tempMin ?? "").replace(/°[CF]$/, "°")
+                        visible: /[0-9]/.test(high) && /[0-9]/.test(low)
+                        text: Translation.tr("H:%1  L:%2").arg(high).arg(low)
+                        color: IrisStyle.textSecondary
+                        font.pixelSize: IrisStyle.typeMeta
+                        font.features: { "tnum": 1 }
+                    }
+                    MaterialSymbol { Layout.leftMargin: IrisStyle.spaceSmall; text: "humidity_percentage"; fill: 1; iconSize: 14 * root.d; color: IrisStyle.textTertiary }
+                    IrisText { text: Weather.data.humidity; color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeMeta }
+                }
+            }
+            Flickable {
+                id: forecast
+                // Whole hours only: as many as fit, the rest a scroll away.
+                readonly property int shown: Math.max(1, Math.min(weatherHero.hours.length, Math.floor(forecast.width / (48 * root.d))))
+                visible: Weather.enabled && weather.hasData && weatherHero.hours.length > 0
+                Layout.fillWidth: true
+                implicitHeight: hours.implicitHeight
+                contentWidth: hours.implicitWidth
+                contentHeight: hours.implicitHeight
+                flickableDirection: Flickable.HorizontalFlick
+                boundsBehavior: Flickable.StopAtBounds
+                clip: true
+                layer.enabled: hoursEdge.active
+                layer.effect: MultiEffect { maskEnabled: true; maskSource: hoursEdge.mask; maskThresholdMin: 0.5; maskSpreadAtMin: 1 }
+                Row {
+                    id: hours
+                    Repeater {
+                        model: weatherHero.hours
+                        Column {
+                            id: hour
+                            required property var modelData
+                            required property int index
+                            readonly property string glyph: Icons.getWeatherIcon(modelData.code, modelData.isNight) ?? "cloud"
+                            width: forecast.width / forecast.shown
+                            spacing: IrisStyle.spaceSmall
+                            Accessible.name: hour.modelData.label + ", " + hour.modelData.temp
+                            IrisText {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: hour.index === 0 ? Translation.tr("Now") : hour.modelData.label
+                                color: hour.index === 0 ? IrisStyle.text : IrisStyle.textSecondary
+                                font.pixelSize: IrisStyle.typeFootnote
+                                font.weight: IrisStyle.weight(hour.index === 0 ? Font.DemiBold : Font.Normal)
+                            }
+                            MaterialSymbol {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: hour.glyph
+                                iconSize: IrisStyle.typeTitle
+                                color: IrisStyle.skyLight(hour.glyph)
+                            }
+                            IrisText {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: Weather.probability(hour.modelData)
+                                visible: text.length > 0
+                                color: IrisStyle.textSecondary
+                                font.pixelSize: IrisStyle.typeFootnote
+                            }
+                            IrisNumber {
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                text: hour.modelData.temp
+                                pixelSize: IrisStyle.typeLabel
+                                weight: IrisStyle.figureWeight
+                            }
+                        }
+                    }
+                }
+                IrisScrollEdge {
+                    id: hoursEdge
+                    parent: forecast
+                    flick: forecast
+                    anchors.fill: parent
+                    horizontal: true
+                    reach: Math.round(24 * root.d)
+                    blurs: false
+                }
             }
             EmptyLabel { visible: !Weather.enabled; text: Translation.tr("Enable weather in Settings to see your forecast.") }
             EmptyLabel {
@@ -1318,7 +1262,7 @@ Loader {
             readonly property string clock: Math.floor(focusTimer.secondsLeft / 60) + ":" + String(focusTimer.secondsLeft % 60).padStart(2, "0")
             readonly property string phase: TimerService.pomodoroLongBreak ? Translation.tr("Long break")
                 : TimerService.pomodoroBreak ? Translation.tr("Break") : Translation.tr("Focus")
-            readonly property color phaseTint: TimerService.pomodoroBreak ? IrisStyle.success : IrisStyle.secondaryAccent
+            readonly property color phaseTint: root.flat ? IrisStyle.text : TimerService.pomodoroBreak ? IrisStyle.success : IrisStyle.secondaryAccent
             title: Translation.tr("Focus timer")
             glyph: "timer"
             tint: IrisStyle.identity.orange
@@ -1327,6 +1271,7 @@ Loader {
                 Layout.fillWidth: true
                 spacing: 10 * root.d
                 GaugeRing {
+                    visible: !root.flat
                     Layout.preferredWidth: Math.round(26 * root.d)
                     Layout.preferredHeight: Layout.preferredWidth
                     stroke: Math.round(3 * root.d)
@@ -1350,8 +1295,10 @@ Loader {
             }
             Item {
                 Layout.fillWidth: true
-                implicitHeight: Math.round(132 * root.d)
+                implicitHeight: Math.round((root.flat ? 72 : 132) * root.d)
+                LevelLine { visible: root.flat; anchors.bottom: parent.bottom; width: parent.width; level: focusTimer.progress }
                 GaugeRing {
+                    visible: !root.flat
                     anchors.centerIn: parent
                     width: Math.round(128 * root.d)
                     height: width
@@ -1360,9 +1307,10 @@ Loader {
                     progress: focusTimer.progress
                 }
                 Column {
-                    anchors.centerIn: parent
+                    x: root.flat ? 0 : Math.round((parent.width - width) / 2)
+                    y: root.flat ? 0 : Math.round((parent.height - height) / 2)
                     IrisText {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        x: root.flat ? 0 : Math.round((parent.width - width) / 2)
                         text: focusTimer.clock
                         // While it runs the figure is what is read, in the phase's tint; the phase's name steps back.
                         color: focusTimer.ticking ? focusTimer.phaseTint : IrisStyle.text
@@ -1371,11 +1319,11 @@ Loader {
                         font.pixelSize: IrisStyle.typeDisplay
                         font.weight: IrisStyle.figureWeight
                     }
-                    IrisText { anchors.horizontalCenter: parent.horizontalCenter; text: focusTimer.phase; color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeMeta; font.weight: IrisStyle.weight(Font.Medium) }
+                    IrisText { x: root.flat ? 0 : Math.round((parent.width - width) / 2); text: focusTimer.phase; color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeMeta; font.weight: IrisStyle.weight(Font.Medium) }
                 }
             }
             Row {
-                Layout.alignment: Qt.AlignHCenter
+                Layout.alignment: root.flat ? Qt.AlignLeft : Qt.AlignHCenter
                 spacing: 6 * root.d
                 Repeater {
                     model: TimerService.cyclesBeforeLongBreak
@@ -1384,7 +1332,7 @@ Loader {
                         width: Math.round(6 * root.d)
                         height: width
                         radius: IrisStyle.capsule(width)
-                        color: index < TimerService.pomodoroCycle % TimerService.cyclesBeforeLongBreak ? IrisStyle.secondaryAccent : IrisStyle.fillHover
+                        color: index < TimerService.pomodoroCycle % TimerService.cyclesBeforeLongBreak ? (root.flat ? IrisStyle.text : IrisStyle.secondaryAccent) : IrisStyle.fillHover
                     }
                 }
             }
@@ -1451,6 +1399,8 @@ Loader {
                     IrisImage {
                         Layout.preferredWidth: Math.round(26 * root.d)
                         Layout.preferredHeight: Layout.preferredWidth
+                        decodeWidth: Layout.preferredWidth
+                        decodeHeight: Layout.preferredWidth
                         source: stream.modelData ? MprisController.streamIconSource(stream.modelData, "audio-x-generic") : ""
                         opacity: stream.muted ? 0.45 : 1
                     }
@@ -1466,7 +1416,7 @@ Loader {
                         }
                         IrisScrubber {
                             Layout.fillWidth: true
-                            fillColor: stream.muted ? IrisStyle.muted : IrisStyle.fillStrong
+                            fillColor: stream.muted ? IrisStyle.fillStrong : IrisStyle.accent
                             value: Math.min(1, Number(stream.modelData?.audio?.volume ?? 0) || 0)
                             onMoved: next => { if (stream.modelData?.audio) stream.modelData.audio.volume = next }
                         }
@@ -1501,25 +1451,42 @@ Loader {
             Component.onDestruction: if (systemCard.holding) ResourceUsage.releaseKeepAlive(systemCard)
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 4 * root.d
+                spacing: (root.flat ? 16 : 4) * root.d
                 Repeater {
-                    model: [
-                        { label: Translation.tr("CPU"), level: ResourceUsage.cpuUsage, value: Math.round(ResourceUsage.cpuUsage * 100) + "%", warn: 0.85 },
-                        { label: Translation.tr("Memory"), level: ResourceUsage.memoryUsedPercentage, value: Math.round(ResourceUsage.memoryUsedPercentage * 100) + "%", warn: 0.85 },
-                        { label: Translation.tr("Heat"), level: ResourceUsage.tempPercentage, value: ResourceUsage.maxTemp + "°", warn: ResourceUsage.tempWarningThreshold / 100 },
-                        { label: Translation.tr("Disk"), level: ResourceUsage.diskUsedPercentage, value: Math.round(ResourceUsage.diskUsedPercentage * 100) + "%", warn: 0.9 }
-                    ]
+                    model: ["cpu", "memory", "heat", "disk"]
                     ColumnLayout {
                         id: gauge
-                        required property var modelData
-                        readonly property real level: Math.max(0, Math.min(1, Number(gauge.modelData.level) || 0))
-                        readonly property color tint: gauge.level >= gauge.modelData.warn ? IrisStyle.danger : IrisStyle.accent
+                        required property string modelData
+                        readonly property real rawLevel: modelData === "cpu" ? ResourceUsage.cpuUsage
+                            : modelData === "memory" ? ResourceUsage.memoryUsedPercentage
+                            : modelData === "heat" ? ResourceUsage.tempPercentage : ResourceUsage.diskUsedPercentage
+                        readonly property real level: Math.max(0, Math.min(1, rawLevel || 0))
+                        readonly property real warn: modelData === "heat" ? ResourceUsage.tempWarningThreshold / 100
+                            : modelData === "disk" ? 0.9 : 0.85
+                        readonly property string reading: modelData === "heat" ? ResourceUsage.maxTemp + "°" : Math.round(rawLevel * 100) + "%"
+                        readonly property string label: modelData === "cpu" ? Translation.tr("CPU")
+                            : modelData === "memory" ? Translation.tr("Memory") : modelData === "heat" ? Translation.tr("Heat") : Translation.tr("Disk")
+                        readonly property color tint: gauge.level >= gauge.warn ? IrisStyle.danger : IrisStyle.accent
                         // Four equal columns, each ring centred in its own: a layout with no filling child stops at its implicit width.
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
                         Layout.maximumWidth: Number.POSITIVE_INFINITY
                         spacing: 4 * root.d
+                        IrisNumber {
+                            visible: root.flat
+                            text: gauge.reading
+                            pixelSize: IrisStyle.typeTitleLarge
+                            weight: Font.Bold
+                            color: gauge.level >= gauge.warn ? IrisStyle.danger : IrisStyle.text
+                        }
+                        LevelLine {
+                            visible: root.flat
+                            Layout.fillWidth: true
+                            level: gauge.level
+                            ink: gauge.level >= gauge.warn ? IrisStyle.danger : IrisStyle.text
+                        }
                         Item {
+                            visible: !root.flat
                             Layout.alignment: Qt.AlignHCenter
                             implicitWidth: Math.round(52 * root.d)
                             implicitHeight: implicitWidth
@@ -1530,13 +1497,13 @@ Loader {
                             }
                             IrisText {
                                 anchors.centerIn: parent
-                                text: gauge.modelData.value
+                                text: gauge.reading
                                 font.family: IrisStyle.fontNumbers
                                 font.pixelSize: IrisStyle.typeLabel
                                 font.weight: IrisStyle.weight(Font.Bold)
                             }
                         }
-                        IrisText { Layout.alignment: Qt.AlignHCenter; text: RyokuUi.I18n.tr(gauge.modelData.label); color: IrisStyle.muted; font.pixelSize: IrisStyle.typeFootnote }
+                        IrisText { Layout.alignment: root.flat ? Qt.AlignLeft : Qt.AlignHCenter; text: gauge.label; color: IrisStyle.muted; font.pixelSize: IrisStyle.typeFootnote }
                     }
                 }
             }

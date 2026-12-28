@@ -34,7 +34,7 @@ QtObject {
         {
             id: "frame-music",
             name: Translation.tr("Frame Music"),
-            description: Translation.tr("Toggle music on the iRiS frame"),
+            description: Translation.tr("Toggle music on the Shima frame"),
             icon: "graphic_eq",
             category: "appearance",
             keywords: ["iris", "frame", "chassis", "music", "visualizer"],
@@ -72,7 +72,8 @@ QtObject {
                 case "iris-session": GlobalStates.sessionOpen = true; return true
                 }
                 return false
-            }
+            },
+            close: () => { IrisState.orbitOpen = false }
         },
         sidebar: {
             opens: side => Config.options?.iris?.sidebars?.[side]?.enable ?? true
@@ -107,7 +108,8 @@ QtObject {
         clipboard: {
             open: () => root._spotlight(root._clipboardPrefix),
             close: () => { GlobalStates.searchOpen = false },
-            toggle: () => { if (GlobalStates.searchOpen) GlobalStates.searchOpen = false; else root._spotlight(root._clipboardPrefix) }
+            toggle: () => { if (GlobalStates.searchOpen) GlobalStates.searchOpen = false; else root._spotlight(root._clipboardPrefix) },
+            shown: () => GlobalStates.searchOpen
         }
     })
 

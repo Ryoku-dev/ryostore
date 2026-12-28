@@ -21,7 +21,7 @@ Item {
     function u(n: real): int { return Math.round(n * root.d) }
     readonly property bool open: IrisOptions.homeEditing
     readonly property var pinned: Array.from(Config.options?.iris?.appearance?.settingsHome ?? IrisOptions.homeDefault).map(entry => String(entry))
-    readonly property var candidates: IrisOptions.homeCandidates
+    readonly property var candidates: IrisOptions.homeCandidates()
     function entryOf(value: string): var { return root.candidates.find(entry => entry.value === value) ?? null }
     readonly property var matches: {
         const words = query.text.trim().toLowerCase().split(/\s+/).filter(word => word.length > 0)
@@ -179,7 +179,7 @@ Item {
                         Keys.onReturnPressed: if (root.matches.length > 0) root.write(root.pinned.concat([root.matches[0].value]))
                         IrisText {
                             anchors.verticalCenter: parent.verticalCenter
-                            visible: query.text.length === 0
+                            visible: query.text.length === 0 && !query.inputMethodComposing
                             text: Translation.tr("Search to add")
                             color: IrisStyle.muted
                             font.pixelSize: query.font.pixelSize
@@ -231,14 +231,12 @@ Item {
             anchors.margins: line.u(3)
             radius: line.u(12)
             color: line.containsMouse ? IrisStyle.fillHover : "transparent"
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
         }
-        Rectangle {
+        IrisHairline {
             visible: line.pinnedLine && !line.first
             x: tile.x
             width: parent.width - x - line.u(12)
-            height: 1
-            color: IrisStyle.hairline
         }
         Rectangle {
             id: tile

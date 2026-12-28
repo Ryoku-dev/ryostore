@@ -13,7 +13,7 @@ Row {
     property real pixelSize: IrisStyle.typeHeadline
     property int weight: IrisStyle.figureWeight
     property color color: IrisStyle.text
-    property color separatorColor: IrisStyle.frameAccent
+    property color separatorColor: IrisStyle.secondaryAccent
     property string family: IrisStyle.figureFace(root.pixelSize)
     property real minorScale: 0.58
     // AM/PM beside Dot digits reads in the Label voice, not as more dots.

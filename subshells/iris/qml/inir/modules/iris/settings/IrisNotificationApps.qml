@@ -61,6 +61,16 @@ ColumnLayout {
 
     spacing: 0
 
+    IrisText {
+        visible: root.apps.length === 0
+        Layout.fillWidth: true
+        Layout.preferredHeight: Math.round(48 * root.d)
+        verticalAlignment: Text.AlignVCenter
+        text: Translation.tr("No app has sent a notification yet.")
+        color: IrisStyle.muted
+        font.pixelSize: IrisStyle.typeBody
+    }
+
     Repeater {
         model: root.apps
         Item {
@@ -111,14 +121,12 @@ ColumnLayout {
                 accessibleName: appRow.modelData.name
                 onPicked: value => root.setMode(appRow.modelData.key, String(value))
             }
-            Rectangle {
+            IrisHairline {
                 visible: appRow.index < root.apps.length - 1
                 anchors.left: parent.left
                 anchors.leftMargin: mark.width + Math.round(12 * root.d)
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                height: 1
-                color: IrisStyle.hairline
             }
         }
     }

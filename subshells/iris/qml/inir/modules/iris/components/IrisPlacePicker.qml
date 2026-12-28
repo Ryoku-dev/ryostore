@@ -1,13 +1,12 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import inir.services
 import inir.modules.common
 import inir.modules.iris.style
 import inir.modules.iris.pieces
 
-PlatformShape.StyleRect {
+Rectangle {
     id: root
 
     property string place: "island"
@@ -72,7 +71,7 @@ PlatformShape.StyleRect {
             color: islandMark.selected ? IrisStyle.accent
                 : !islandMark.enabled ? IrisStyle.fillHover
                 : islandMark.containsMouse || islandMark.activeFocus ? IrisStyle.text : IrisStyle.textTertiary
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
         }
     }
 
@@ -103,7 +102,7 @@ PlatformShape.StyleRect {
                 radius: IrisStyle.capsule(width)
                 color: marker.selected ? IrisStyle.accent : marker.containsMouse || marker.activeFocus ? IrisStyle.text : IrisStyle.textTertiary
                 Behavior on width { NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
             }
         }
     }

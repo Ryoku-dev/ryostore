@@ -51,7 +51,7 @@ Item {
         IrisText {
             anchors.horizontalCenter: parent.horizontalCenter
             role: IrisText.Display
-            text: "iRiS"
+            text: "Shima"
             color: IrisStyle.onMedia
         }
     }

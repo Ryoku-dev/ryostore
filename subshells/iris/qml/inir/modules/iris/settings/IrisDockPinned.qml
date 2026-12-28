@@ -40,12 +40,14 @@ Item {
         const next = root.pinned.slice()
         const moved = next.splice(from, 1)[0]
         next.splice(to, 0, moved)
+        DesktopEditHistory.trackBasePaths(["apps.pinned"])
         Config.setNestedValue("apps.pinned", next)
         root.refocus(moved)
     }
     function unpin(id: string): void {
         const at = root.pinned.indexOf(id)
         const rest = root.pinned.filter(value => value !== id)
+        DesktopEditHistory.trackBasePaths(["apps.pinned"])
         Config.setNestedValue("apps.pinned", rest)
         if (root.keyed === id) root.refocus(rest[Math.min(at, rest.length - 1)] ?? "")
     }
@@ -122,14 +124,12 @@ Item {
                 border.width: 1
                 border.color: IrisStyle.appleAccent
             }
-            Rectangle {
+            IrisHairline {
                 visible: !row.dragged && root.dragFrom < 0 && row.index < root.pinned.length - 1
                 anchors.left: mark.left
                 anchors.leftMargin: mark.width + Math.round(12 * root.d)
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                height: 1
-                color: IrisStyle.hairline
             }
 
             MaterialSymbol {

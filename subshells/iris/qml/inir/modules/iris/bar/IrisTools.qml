@@ -10,7 +10,6 @@ import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
-import Ryoku.Ui.Singletons
 
 ColumnLayout {
     id: root
@@ -165,7 +164,7 @@ ColumnLayout {
             id: label
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
-            text: I18n.tr(dial.caption)
+            text: dial.caption
             color: IrisStyle.textSecondary
             font.pixelSize: IrisStyle.typeFootnote
             font.weight: IrisStyle.weight(Font.Medium)
@@ -277,11 +276,5 @@ ColumnLayout {
                 onMoved: (column, index) => column === 0 ? custom.hours = index : column === 1 ? custom.minutes = index : custom.seconds = index
             }
         }
-    }
-    IrisButton {
-        Layout.fillWidth: true
-        visible: LivePins.supported
-        text: Translation.tr("Pin a live window")
-        onClicked: LivePins.frame()
     }
 }

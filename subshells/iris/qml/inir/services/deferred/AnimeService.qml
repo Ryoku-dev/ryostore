@@ -1,9 +1,10 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 import QtQuick
-import Ryoku.Ui.Singletons as RyokuUi
 import Quickshell
+import Quickshell.Io
 import inir.modules.common
+import inir
 import inir.services
 
 /**
@@ -79,6 +80,49 @@ Singleton {
     property bool loadingTop: false
     property bool loading: loadingSchedule || loadingSeasonal || loadingTop
     property string lastError: ""
+
+    // Never hand an unbounded remote cover to Qt's shared pixmap decoder.
+    // One worker serves all cards/bubbles; pending and failed covers use a
+    // placeholder, and successful ones are small, locally decoded PNGs.
+    property var _coverSources: ({})
+    property var _coverQueue: []
+    property string _coverActive: ""
+    function coverSource(url: string): string {
+        if (!url || !url.startsWith("https://")) return ""
+        if (Object.prototype.hasOwnProperty.call(root._coverSources, url))
+            return root._coverSources[url]
+        Qt.callLater(() => root._requestCover(url))
+        return ""
+    }
+    function _requestCover(url: string): void {
+        if (Object.prototype.hasOwnProperty.call(root._coverSources, url)
+            || root._coverActive === url || root._coverQueue.includes(url)
+            || root._coverQueue.length >= 64) return
+        root._coverQueue.push(url)
+        root._nextCover()
+    }
+    function _nextCover(): void {
+        if (coverWorker.running || root._coverActive || !root._coverQueue.length) return
+        root._coverActive = root._coverQueue.shift()
+        coverWorker.command = [Directories.inir, "__anime-cover",
+            root._coverActive, Directories.cachePath + "/anime-covers-v1"]
+        coverWorker.running = true
+    }
+    Process {
+        id: coverWorker
+        stdout: StdioCollector { id: coverOutput }
+        onExited: code => {
+            const url = root._coverActive
+            const path = coverOutput.text.trim()
+            const sources = Object.assign({}, root._coverSources)
+            sources[url] = code === 0 && path.startsWith(Directories.cachePath + "/anime-covers-v1/") && path.endsWith(".png")
+                ? Qt.resolvedUrl("file://" + path).toString() : ""
+            root._coverSources = sources
+            root._coverActive = ""
+            Qt.callLater(root._nextCover)
+        }
+    }
+
     
     property var _cacheTimestamps: ({})
     property var _scheduleCache: ({})
@@ -193,7 +237,7 @@ Singleton {
         root.lastError = ""
         
         const dayNum = root._dayToNum[targetDay] ?? 1
-        const isAdult = Config.options?.sidebar?.animeSchedule?.showNsfw ?? false
+        const isAdult = Config.options?.animeSchedule?.showNsfw ?? false
         
         // Get current airing anime that air on this day
         const query = `
@@ -281,7 +325,7 @@ Singleton {
         
         const season = selectedSeason
         const year = selectedYear
-        const isAdult = Config.options?.sidebar?.animeSchedule?.showNsfw ?? false
+        const isAdult = Config.options?.animeSchedule?.showNsfw ?? false
         
         const query = `
             query ($season: MediaSeason, $year: Int, $isAdult: Boolean) {
@@ -326,7 +370,7 @@ Singleton {
         root.loadingTop = true
         root.lastError = ""
         
-        const isAdult = Config.options?.sidebar?.animeSchedule?.showNsfw ?? false
+        const isAdult = Config.options?.animeSchedule?.showNsfw ?? false
         
         const query = `
             query ($isAdult: Boolean) {
@@ -368,7 +412,7 @@ Singleton {
         let broadcast = ""
         if (nextEp?.airingAt) {
             const d = new Date(nextEp.airingAt * 1000)
-            broadcast = Translation.locale.toString(d, "ddd") + " " + RyokuUi.TimeFormat.format(d) + " (Ep " + nextEp.episode + ")"
+            broadcast = Translation.locale.toString(d, "ddd hh:mm") + " (Ep " + nextEp.episode + ")"
         }
         
         return {
@@ -415,7 +459,7 @@ Singleton {
     }
     
     Component.onCompleted: {
-        if (Config.options?.sidebar?.animeSchedule?.enable) {
+        if (Config.options?.animeSchedule?.enable) {
             Qt.callLater(() => root.fetchSchedule("today"))
         }
     }

@@ -40,7 +40,7 @@ PreviewScene {
                 { glyph: "partly_cloudy_day", name: Translation.tr("Weather"), on: sourcesRoot.weather, tint: IrisStyle.identity.sky },
                 { glyph: "event", name: Translation.tr("Calendar"), on: true, tint: IrisStyle.identity.red },
                 { glyph: "memory", name: Translation.tr("Readings"), on: true, tint: IrisStyle.identity.green },
-                { glyph: "system_update_alt", name: Translation.tr("New Ryoku"), on: sourcesRoot.updates, tint: IrisStyle.identity.yellow }
+                { glyph: "system_update_alt", name: Translation.tr("New Shima"), on: sourcesRoot.updates, tint: IrisStyle.identity.yellow }
             ]
             Plate {
                 id: source
@@ -119,6 +119,6 @@ PreviewScene {
     Caption {
         glyph: "cloud_sync"
         text: [sourcesRoot.weather ? Translation.tr("Weather on") : Translation.tr("Weather off"), sourcesRoot.vpn ? Translation.tr("VPN in quick controls") : "",
-            sourcesRoot.updates ? Translation.tr("watching for new Ryoku") : ""].filter(part => part.length > 0).join(" · ")
+            sourcesRoot.updates ? Translation.tr("watching for new Shima") : ""].filter(part => part.length > 0).join(" · ")
     }
 }

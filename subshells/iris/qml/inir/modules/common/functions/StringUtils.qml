@@ -7,7 +7,7 @@ Singleton {
     /**
      * Formats a string according to the args that are passed inc
      * @param { string } str
-     * @param  Object.assign({}, any) args
+     * @param  {...any} args
      * @returns { string }
      */
     function format(str, ...args) {
@@ -240,6 +240,45 @@ Singleton {
     }
 
     /**
+     * Cleans a cliphist entry by removing leading digits and tab.
+     * @param { string } str
+     * @returns { string }
+     */
+    function cleanCliphistEntry(str: string): string {
+        return str.replace(/^\d+\t/, "");
+    }
+
+    /**
+     * Strips HTML tags from a string, returning plain text content.
+     * Also decodes common HTML entities.
+     */
+    function stripHtmlTags(str: string): string {
+        return str.replace(/<[^>]*>/g, "")
+            .replace(/&nbsp;/gi, " ")
+            .replace(/&amp;/gi, "&")
+            .replace(/&lt;/gi, "<")
+            .replace(/&gt;/gi, ">")
+            .replace(/&quot;/gi, '"')
+            .replace(/&#39;/gi, "'")
+    }
+
+    /**
+     * Turns a cliphist list preview that holds browser markup into readable text.
+     * Returns the input untouched when it is not markup, and "" when the markup
+     * carries no text: cliphist truncates its preview at 100 characters, which
+     * usually cuts the first tag in half, so callers need their own label for the
+     * empty case rather than falling back to raw tags.
+     * @param { string } str
+     * @returns { string }
+     */
+    function cliphistMarkupPreview(str: string): string {
+        if (!/^\s*<(!|\/?[a-zA-Z])/.test(str))
+            return str;
+        const stripped = str.replace(/<!--[\s\S]*?(-->|$)/g, "").replace(/<[^>]*$/, "");
+        return root.stripHtmlTags(stripped).replace(/\s+/g, " ").trim();
+    }
+
+    /**
      * Replaces common invisible Unicode characters for cleaner display.
      */
     function sanitizeDisplayText(str: string): string {
@@ -275,6 +314,30 @@ Singleton {
             return str.slice(prefix.length);
         }
         return str;
+    }
+
+    // The command that works a sum out, from the words as people write them: "15% of 240", "2.5" where the comma is the
+    // decimal, the signs a calculator shows. qalc names units in the person's language only, and reads "miles" as a
+    // product of letters in another one: an answer like that is asked again in English.
+    function sumCommand(words: string): var {
+        let sum = words.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/%\s*(?:of|de)\s+/gi, "% * ")
+        if (Qt.locale().decimalPoint === "," && !sum.includes(","))
+            sum = sum.replace(/\d+(?:\.\d+)+/g, figure => /^\d{1,3}(?:\.\d{3})+$/.test(figure) ? figure : figure.replace(".", ","))
+        return ["sh", "-c", 'a=$(qalc -t "$1"); [ $? = 127 ] && exit 127; case "$a" in *·*) b=$(LC_MESSAGES=C LANGUAGE=en qalc -t "$1"); case "$b" in *·*) ;; *) a=$b ;; esac ;; esac; printf "%s\\n" "$a"', "sum", sum]
+    }
+
+    // qalc treats arbitrary app names as products of units. Only an explicit
+    // math prefix should opt a query without numbers into calculation.
+    function launcherExpression(text: string, prefixes: var): string {
+        const math = prefixes?.math ?? "="
+        if (math && text.startsWith(math))
+            return text.slice(math.length).trim()
+        if (!/\d/.test(text))
+            return ""
+        const commands = [prefixes?.action ?? "/", prefixes?.app ?? ">",
+            prefixes?.clipboard ?? ";", prefixes?.emojis ?? ":",
+            prefixes?.shellCommand ?? "$", prefixes?.webSearch ?? "?"]
+        return commands.some(p => p && text.startsWith(p)) ? "" : text.trim()
     }
 
     /**

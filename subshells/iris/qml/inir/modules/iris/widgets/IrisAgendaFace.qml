@@ -8,7 +8,7 @@ import inir.modules.iris.style
 
 IrisWidgetFace {
     id: root
-    designFace: IrisDesign.skin("widgetAgenda")
+    designFace: root.printFor("widgetAgenda")
 
     readonly property var today: DateTime.clock.date
     readonly property var events: Array.from(root.widget.upcomingEvents ?? [])
@@ -16,8 +16,8 @@ IrisWidgetFace {
     readonly property var shown: root.events.slice(0, root.capacity)
 
     // Today as the month calendar marks it: the accent's solid fill under its own ink.
-    readonly property color todayFill: root.nothing ? root.signal : IrisStyle.accentFill
-    readonly property color todayInk: root.nothing ? IrisStyle.onTintFor(root.signal) : IrisStyle.inkOnAccentFill
+    readonly property color todayFill: root.nothing ? root.signal : root.accent
+    readonly property color todayInk: root.onFill(root.todayFill)
     readonly property var next: root.shown[0] ?? null
     readonly property var nextTime: root.next && !root.next.allDay ? IrisFaceData.timeParts(IrisFaceData.clockText(IrisFaceData.eventDate(root.next))) : null
     // An all-day event has no hour to lead with: its date does, the head keeps only the day's name (10-25: small sat
@@ -81,6 +81,7 @@ IrisWidgetFace {
                 face: root
                 Layout.fillWidth: true
                 text: IrisFaceData.eventTitle(row.event)
+                CalendarEventTip { entry: row.event ?? null }
                 size: 13
                 weight: Font.DemiBold
             }
@@ -115,7 +116,7 @@ IrisWidgetFace {
     readonly property var week: {
         const first = new Date(root.today)
         first.setHours(0, 0, 0, 0)
-        const lead = (first.getDay() - Translation.locale.firstDayOfWeek + 7) % 7
+        const lead = (first.getDay() - IrisStyle.weekStart + 7) % 7
         first.setDate(first.getDate() - lead)
         const days = []
         for (let i = 0; i < 7; ++i) {
@@ -294,7 +295,7 @@ IrisWidgetFace {
                 face: root
                 // Large has room to lose it in: there it waits right under its head, where the first row would be.
                 // Placed by y, never by anchors switched per size (they left faces at the old size, 10-23).
-                y: root.large ? root.dp(24) : Math.round((parent.height - height) / 2)
+                y: restY(parent.height, root.large ? root.dp(24) : Math.round((parent.height - height) / 2))
                 width: parent.width
                 glyph: "event_available"
                 title: Translation.tr("Nothing scheduled")
