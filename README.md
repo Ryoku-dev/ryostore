@@ -2,6 +2,8 @@
 
 The subshell catalogue for Ryoku v2 Hyperion. Every item is one folder with its source, metadata, licence, preview, tests and a generated manifest. Ryoku itself ships only the Orpheus and Kairos subshells; everything else lives here.
 
+Ryoku is created and led by [neur0map](https://github.com/neur0map), and [dodo986](https://github.com/dodo986) is the top contributor to this store. Each item names the people who made it.
+
 | Branch | What it is | Who gets it |
 |---|---|---|
 | `unstable-dev` | where every pull request goes, tried here first | Ryoku on the unstable channel |
