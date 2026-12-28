@@ -9,11 +9,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/appearanceconfig.hpp": {
-      "blob": "3167a1a85f8f4bf67d2eb5f5f7ad2972dab91d8b",
+      "blob": "4eda5c109e4afc53f0311dce681fb8e16249b744",
       "path": "plugin/src/Caelestia/Config/appearanceconfig.hpp",
-      "sha256": "14e3f80de247250b5e245e7152db3aad4231b69a7137fd738f1bb7858f14206d",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "14e3f80de247250b5e245e7152db3aad4231b69a7137fd738f1bb7858f14206d",
+      "sha256": "1641b2af1b757ba00bf78c512523ad8ec4ddcc851f6fa62836a2b7fba4b48bd3",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "1641b2af1b757ba00bf78c512523ad8ec4ddcc851f6fa62836a2b7fba4b48bd3",
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/backgroundconfig.hpp": {
@@ -97,11 +97,19 @@
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/launcherconfig.hpp": {
-      "blob": "1e00ec8e7f29fa19b10087e8ec0a40b334a8f484",
+      "blob": "36cb61c7be74f72c83521266bedea7fe0722cd8c",
       "path": "plugin/src/Caelestia/Config/launcherconfig.hpp",
-      "sha256": "be2aaa7eb7bb60b64ea32e3ce0a1cca03a4f3c0c21a091474bbd239ba4e45dcc",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "be2aaa7eb7bb60b64ea32e3ce0a1cca03a4f3c0c21a091474bbd239ba4e45dcc",
+      "sha256": "f8ef79e849a149763feba9039795af83a3b32366ceedb44bec34b0636383c63e",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "f8ef79e849a149763feba9039795af83a3b32366ceedb44bec34b0636383c63e",
+      "upstream": "caelestia-dots/shell"
+    },
+    "data/source/plugin/Config/libconfig.hpp": {
+      "blob": "20f07fe8afdf13f1a90ef62cfbd3d069f2e6364e",
+      "path": "plugin/src/Caelestia/Config/libconfig.hpp",
+      "sha256": "7a37b772a3a75d2440165f4546d98ff6e81a17e76438ac9f24e86d11eca2f656",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "7a37b772a3a75d2440165f4546d98ff6e81a17e76438ac9f24e86d11eca2f656",
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/lockconfig.hpp": {
@@ -121,11 +129,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/notifsconfig.hpp": {
-      "blob": "344a2d5b629be709e04889c4abe867d9503c5e46",
+      "blob": "d1b2486ea33e29f62d52bea17696605581ae61fc",
       "path": "plugin/src/Caelestia/Config/notifsconfig.hpp",
-      "sha256": "2115bd4445f11a6ea8f93217538b4261bc6d1d43da0a9eb548dc6bd29913d24c",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "2115bd4445f11a6ea8f93217538b4261bc6d1d43da0a9eb548dc6bd29913d24c",
+      "sha256": "a2b8b7f56194dbfbb827e6173a8b088adc0efc1fd633f8878e0f981fe4274138",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "a2b8b7f56194dbfbb827e6173a8b088adc0efc1fd633f8878e0f981fe4274138",
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/osdconfig.hpp": {
@@ -137,11 +145,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/rootnodes.cpp": {
-      "blob": "9f7b0ed11f57ead109787e496f8de16f3f2979be",
+      "blob": "380bcbe5019163aa9bcc975670f4b0f29d703cb3",
       "path": "plugin/src/Caelestia/Config/rootnodes.cpp",
-      "sha256": "43548d2adb87469be24ef33b5d97bdc098382e751a06300b0816a29faac8b2bd",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "43548d2adb87469be24ef33b5d97bdc098382e751a06300b0816a29faac8b2bd",
+      "sha256": "4eae88cc6c1163ae4e5453300996d9d2541df58919c99412320354674770a1d9",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "4eae88cc6c1163ae4e5453300996d9d2541df58919c99412320354674770a1d9",
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/rootnodes.hpp": {
@@ -153,11 +161,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/serviceconfig.hpp": {
-      "blob": "5f415a17117092216961e279b55781a427cf64c3",
+      "blob": "a686f6f574796caae76bb9d7caf7119e8601ec27",
       "path": "plugin/src/Caelestia/Config/serviceconfig.hpp",
-      "sha256": "631a1f379b1fce98a5b27bfdd356c74591e687aeb217bf66a0b07dfe0000c251",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "631a1f379b1fce98a5b27bfdd356c74591e687aeb217bf66a0b07dfe0000c251",
+      "sha256": "30745d8310b3442ee620606e9bfddf973cf40f49db9f7d2f48ee53c769919e06",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "30745d8310b3442ee620606e9bfddf973cf40f49db9f7d2f48ee53c769919e06",
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/sessionconfig.hpp": {
@@ -177,11 +185,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/tokens.hpp": {
-      "blob": "a0f537134ffb7285486f3b2e95795bd0d4a6b143",
+      "blob": "7cc39179a24f298ea61e1b80f573b85e64b2ca83",
       "path": "plugin/src/Caelestia/Config/tokens.hpp",
-      "sha256": "32e7e8e8fb0af416605513f5c2e2b16c8cc5096e44d99b1a281748c639126b72",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "32e7e8e8fb0af416605513f5c2e2b16c8cc5096e44d99b1a281748c639126b72",
+      "sha256": "52b9f1d748007118df16355e76cca40b8ff947d9baf42cba9fbd939160342e56",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "52b9f1d748007118df16355e76cca40b8ff947d9baf42cba9fbd939160342e56",
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/tokensattached.hpp": {
@@ -193,252 +201,20 @@
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/userpaths.hpp": {
-      "blob": "628bc0230b89f01c49fd7896d2926a456e121e0d",
+      "blob": "919916f430d90ef90d2491931094799c5dc7de21",
       "path": "plugin/src/Caelestia/Config/userpaths.hpp",
-      "sha256": "1d229dbe70362006d56c337f8375881c8f774e46c6044c3aa30a6536ac490042",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "1d229dbe70362006d56c337f8375881c8f774e46c6044c3aa30a6536ac490042",
+      "sha256": "07e490b6d5c76b1376411a16de3fb0bb98beb6e2679f229eb0b97aa16c90272c",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "07e490b6d5c76b1376411a16de3fb0bb98beb6e2679f229eb0b97aa16c90272c",
       "upstream": "caelestia-dots/shell"
     },
     "data/source/plugin/Config/utilitiesconfig.hpp": {
-      "blob": "4b09b17ccba28f42ecf2435eb54ae1d36c08aec8",
+      "blob": "d580b92a09fb42960bcca1fbbf8bf607899fc68a",
       "path": "plugin/src/Caelestia/Config/utilitiesconfig.hpp",
-      "sha256": "6c829f348557977f7f44cd5e033b8d70477e4390edf8932047544f79752fd344",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "6c829f348557977f7f44cd5e033b8d70477e4390edf8932047544f79752fd344",
+      "sha256": "3f4beebfefb016700f58b1bce6e284d25741ca32c5112c92dbae395fea5f482d",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "3f4beebfefb016700f58b1bce6e284d25741ca32c5112c92dbae395fea5f482d",
       "upstream": "caelestia-dots/shell"
-    },
-    "data/source/schemes/caelestia/default/dark.txt": {
-      "blob": "26c30dcd8d8e1318d80ee04e88ff40522e6d3975",
-      "path": "src/caelestia/data/schemes/caelestia/default/dark.txt",
-      "sha256": "7d3caea361fe814936f6253596f6cd6aeee9b18d0f69d0b35f5043631b11c802",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "7d3caea361fe814936f6253596f6cd6aeee9b18d0f69d0b35f5043631b11c802",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/caelestia/default/light.txt": {
-      "blob": "9e2a5b9d299fffb1052f829a3d5007e4f2bf47bd",
-      "path": "src/caelestia/data/schemes/caelestia/default/light.txt",
-      "sha256": "5af50994a4911658a5bf1ccbd5a7c04b582bef3e721f7b9cf76e0adc6fc07364",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "5af50994a4911658a5bf1ccbd5a7c04b582bef3e721f7b9cf76e0adc6fc07364",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/catppuccin/frappe/dark.txt": {
-      "blob": "43d2d5d215fe66838f8fd51744d69b533f81f9b3",
-      "path": "src/caelestia/data/schemes/catppuccin/frappe/dark.txt",
-      "sha256": "1096988ae95b2851ca5a7f4dc13130ef04d8af42d723ab9c8ef3e53bd1fdf4d7",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "1096988ae95b2851ca5a7f4dc13130ef04d8af42d723ab9c8ef3e53bd1fdf4d7",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/catppuccin/latte/light.txt": {
-      "blob": "87b73536a91818ba218c28429bddb8e02ad16763",
-      "path": "src/caelestia/data/schemes/catppuccin/latte/light.txt",
-      "sha256": "fc49d79b71d33ea21fe40db2550a5f068533d39cedf1c22249b808da390449e2",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "fc49d79b71d33ea21fe40db2550a5f068533d39cedf1c22249b808da390449e2",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/catppuccin/macchiato/dark.txt": {
-      "blob": "cdc64d3135568ef6033f74e30768bf4baf0042af",
-      "path": "src/caelestia/data/schemes/catppuccin/macchiato/dark.txt",
-      "sha256": "93b69120f77b08d7d0272d35f73d3a32a2185ff7cfc3f8af33d754fb42f49a71",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "93b69120f77b08d7d0272d35f73d3a32a2185ff7cfc3f8af33d754fb42f49a71",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/catppuccin/mocha/dark.txt": {
-      "blob": "089a739393ecb672727bd7917a67042884f5c8f6",
-      "path": "src/caelestia/data/schemes/catppuccin/mocha/dark.txt",
-      "sha256": "330b0311894108a7ac52789b5ae5eac5d4dc520785354ab8fdd17243ca8c44ea",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "330b0311894108a7ac52789b5ae5eac5d4dc520785354ab8fdd17243ca8c44ea",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/darkgreen/hard/dark.txt": {
-      "blob": "dea54c486f274861496022e7f3ef8d1d14297a8d",
-      "path": "src/caelestia/data/schemes/darkgreen/hard/dark.txt",
-      "sha256": "b67cb37a20047df9dea4e84076e0a087d99b02d6957b4bbe3c6bb602a6089e3d",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "b67cb37a20047df9dea4e84076e0a087d99b02d6957b4bbe3c6bb602a6089e3d",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/darkgreen/medium/dark.txt": {
-      "blob": "1caff9e465082fe08ee282059f47b09d6f228cda",
-      "path": "src/caelestia/data/schemes/darkgreen/medium/dark.txt",
-      "sha256": "632db88254aafc8964f38fecf16ae25bcbc804f10a4af0367399bdfa9613469b",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "632db88254aafc8964f38fecf16ae25bcbc804f10a4af0367399bdfa9613469b",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/dracula/medium/dark.txt": {
-      "blob": "4195f4527851426eb54a36785dbd94ff7023e04e",
-      "path": "src/caelestia/data/schemes/dracula/medium/dark.txt",
-      "sha256": "be8b909d1784e40c0d0139c035533fe5bcf2e294b4928b093e8686118a9dc03f",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "be8b909d1784e40c0d0139c035533fe5bcf2e294b4928b093e8686118a9dc03f",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/everblush/medium/dark.txt": {
-      "blob": "fefd5ac4342caace1350c8da08ace45c104c535a",
-      "path": "src/caelestia/data/schemes/everblush/medium/dark.txt",
-      "sha256": "46cd80717fb37a9aa46fc0cefa35c10c73c444d77f8b58b6b1bdecaee81a67b3",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "46cd80717fb37a9aa46fc0cefa35c10c73c444d77f8b58b6b1bdecaee81a67b3",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/everforest/hard/dark.txt": {
-      "blob": "d482350428c484fa7e1c1bbe694c1d5c7b194c37",
-      "path": "src/caelestia/data/schemes/everforest/hard/dark.txt",
-      "sha256": "8ac998c220465b550a1e828cf343ecd5e39230333f63626535957960ffc6a681",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "8ac998c220465b550a1e828cf343ecd5e39230333f63626535957960ffc6a681",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/everforest/medium/dark.txt": {
-      "blob": "861674363514577c0b097ee33a8da4557ade1300",
-      "path": "src/caelestia/data/schemes/everforest/medium/dark.txt",
-      "sha256": "bdf79cd39d828657357878ddedc2bd1606b08e50d52a4bd29f03a20239695492",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "bdf79cd39d828657357878ddedc2bd1606b08e50d52a4bd29f03a20239695492",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/everforest/medium/light.txt": {
-      "blob": "92fd1dc163be2ce2828b9dd40feb6385605d661e",
-      "path": "src/caelestia/data/schemes/everforest/medium/light.txt",
-      "sha256": "9c69dbcadb1e95149fa70128839825c9e3eec4fd0171d3b6f4db703375a76974",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "9c69dbcadb1e95149fa70128839825c9e3eec4fd0171d3b6f4db703375a76974",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/everforest/soft/dark.txt": {
-      "blob": "817425b6a13df0dd7b42b81e1647d68caa67c3f6",
-      "path": "src/caelestia/data/schemes/everforest/soft/dark.txt",
-      "sha256": "0a2a44d022ac6b00ab36144450129ac921cdb5db9f669b5a1f28a48db98ecba6",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "0a2a44d022ac6b00ab36144450129ac921cdb5db9f669b5a1f28a48db98ecba6",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/gruvbox/hard/dark.txt": {
-      "blob": "4b63ec9ec4dc8288d4f1741ec82d8728bd89eee6",
-      "path": "src/caelestia/data/schemes/gruvbox/hard/dark.txt",
-      "sha256": "04e9f4506d3dc9782be1f68f65dc6568c579fa2175fbc4efb512062b4c47192f",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "04e9f4506d3dc9782be1f68f65dc6568c579fa2175fbc4efb512062b4c47192f",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/gruvbox/hard/light.txt": {
-      "blob": "3ca88658e7858ca460609d423188cb37666b5176",
-      "path": "src/caelestia/data/schemes/gruvbox/hard/light.txt",
-      "sha256": "723f915d7148bd83ff028c8bdd3add5928c35cecb9297d483129bae2d9c3eaeb",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "723f915d7148bd83ff028c8bdd3add5928c35cecb9297d483129bae2d9c3eaeb",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/gruvbox/medium/dark.txt": {
-      "blob": "65681fbe21b013079b80bf681a93acd7e3590f80",
-      "path": "src/caelestia/data/schemes/gruvbox/medium/dark.txt",
-      "sha256": "d023d621c8e74c260b51c9dee63b0418ef52714de6004b757968653387dcc77f",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "d023d621c8e74c260b51c9dee63b0418ef52714de6004b757968653387dcc77f",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/gruvbox/medium/light.txt": {
-      "blob": "62a2878d7bc26b245235b90f2551bf944ed4d10a",
-      "path": "src/caelestia/data/schemes/gruvbox/medium/light.txt",
-      "sha256": "3445e13466ef4fd9722af33094a37e07767ccb64fff2a5d30c8682f30b3e6cee",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "3445e13466ef4fd9722af33094a37e07767ccb64fff2a5d30c8682f30b3e6cee",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/gruvbox/soft/dark.txt": {
-      "blob": "8c69979317c78101306f0f555ecfd69254c006b7",
-      "path": "src/caelestia/data/schemes/gruvbox/soft/dark.txt",
-      "sha256": "2c4cc93f43b74966c3f930d731646dd4b8a205b38497c08af8e6434216ceae33",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "2c4cc93f43b74966c3f930d731646dd4b8a205b38497c08af8e6434216ceae33",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/gruvbox/soft/light.txt": {
-      "blob": "e57eb7da96e33970936caa750a7ab4fb60b64abf",
-      "path": "src/caelestia/data/schemes/gruvbox/soft/light.txt",
-      "sha256": "82dc1bed46a40139a1d98c7fe9aea07cd874e1578188bc4dddec5c174cb50628",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "82dc1bed46a40139a1d98c7fe9aea07cd874e1578188bc4dddec5c174cb50628",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/nord/medium/dark.txt": {
-      "blob": "9e0cc02dc98107b7dd8a1013b43031bde149699f",
-      "path": "src/caelestia/data/schemes/nord/medium/dark.txt",
-      "sha256": "9c123d41d7eff939d2553a37707d2417c73286821c871bf857573364bf0921ae",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "9c123d41d7eff939d2553a37707d2417c73286821c871bf857573364bf0921ae",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/oldworld/default/dark.txt": {
-      "blob": "9059dfce78498f231897f0e99b6820e7e7f1913f",
-      "path": "src/caelestia/data/schemes/oldworld/default/dark.txt",
-      "sha256": "e7055327e7391b624789a9bd0d6cddd44e7f81cebd3a3b984afca3d7e6709c49",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "e7055327e7391b624789a9bd0d6cddd44e7f81cebd3a3b984afca3d7e6709c49",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/onedark/default/dark.txt": {
-      "blob": "f30019801cb8d9867477384005111bb23201c88e",
-      "path": "src/caelestia/data/schemes/onedark/default/dark.txt",
-      "sha256": "9f1d465ae05869f35b5cdc0dbf37e2490f8b65507c8f3af2448f6844dada7e0d",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "9f1d465ae05869f35b5cdc0dbf37e2490f8b65507c8f3af2448f6844dada7e0d",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/rosepine/dawn/light.txt": {
-      "blob": "d564a5d5b1f670516065bbb741f250d26ef2546b",
-      "path": "src/caelestia/data/schemes/rosepine/dawn/light.txt",
-      "sha256": "07fd0b2f782d0da790de5bd1ebc58a1c343396db5188a6d80261f69da3e089cf",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "07fd0b2f782d0da790de5bd1ebc58a1c343396db5188a6d80261f69da3e089cf",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/rosepine/main/dark.txt": {
-      "blob": "e5e5adb6a77d461f9f868f9636881c4095fc2c34",
-      "path": "src/caelestia/data/schemes/rosepine/main/dark.txt",
-      "sha256": "55526c9288495dd63703746e22d7bad52cbc9ee29103a1c4f794f0548f695c7a",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "55526c9288495dd63703746e22d7bad52cbc9ee29103a1c4f794f0548f695c7a",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/rosepine/moon/dark.txt": {
-      "blob": "4686ac92dde9dc5bc6a7871ccc3880485c40063d",
-      "path": "src/caelestia/data/schemes/rosepine/moon/dark.txt",
-      "sha256": "e8baa7b7aff8f593c5114a62a9801f78c52786a31b21a191be59bdb759a06e4e",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "e8baa7b7aff8f593c5114a62a9801f78c52786a31b21a191be59bdb759a06e4e",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/shadotheme/default/dark.txt": {
-      "blob": "a249d7b7f06e4c1c034c500813f3f784394dc1da",
-      "path": "src/caelestia/data/schemes/shadotheme/default/dark.txt",
-      "sha256": "19636f0ed6359e22e680fd59e13e3becad7ca8e69fba11f895e3960b209cfeed",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "19636f0ed6359e22e680fd59e13e3becad7ca8e69fba11f895e3960b209cfeed",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/solarized/medium/dark.txt": {
-      "blob": "7000788f42123e0944eabbe1fa03f3df24a4ab6b",
-      "path": "src/caelestia/data/schemes/solarized/medium/dark.txt",
-      "sha256": "816dd8fd5099ee34baf1bbffcdb8e564f28284625fb4ad6c2b8d1f24753de1f3",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "816dd8fd5099ee34baf1bbffcdb8e564f28284625fb4ad6c2b8d1f24753de1f3",
-      "upstream": "caelestia-dots/cli"
-    },
-    "data/source/schemes/tokyonight/medium/dark.txt": {
-      "blob": "0fbb87ac4aeb5a996bd134a3bde5505fb7722947",
-      "path": "src/caelestia/data/schemes/tokyonight/medium/dark.txt",
-      "sha256": "e211c881a1606bd7e6d1a1b47f8f563b44725a6fcb4c449b660394a6b3014569",
-      "since": "0a835419036758daa3600c50a52f38f2a4136e80",
-      "transformed": "e211c881a1606bd7e6d1a1b47f8f563b44725a6fcb4c449b660394a6b3014569",
-      "upstream": "caelestia-dots/cli"
     },
     "qml/assets/bongocat.gif": {
       "blob": "f960fecd7d91c028506ddf7a7ace5bcb84c473bd",
@@ -505,11 +281,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/components/AnimLoader.qml": {
-      "blob": "a3ef4ddc6c58fd907220cb822bb0c3a24c593d2e",
+      "blob": "9af22c04ed772aa407c6a8309c89f7eac2fd12ab",
       "path": "components/AnimLoader.qml",
-      "sha256": "5621670b4f2d97711571d842ae09da861f871e644b9afe5941b05384c8ae5c8f",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "5621670b4f2d97711571d842ae09da861f871e644b9afe5941b05384c8ae5c8f",
+      "sha256": "00d5c6aee5abb263dff89f7de42ac4f8833c36c5f9a4dd9a54c20ad7072630c3",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "00d5c6aee5abb263dff89f7de42ac4f8833c36c5f9a4dd9a54c20ad7072630c3",
       "upstream": "caelestia-dots/shell"
     },
     "qml/components/CAnim.qml": {
@@ -785,11 +561,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/components/effects/ColouredIcon.qml": {
-      "blob": "f5556be7b50a6d3fde8c1cca0b1529d0233a0e30",
+      "blob": "29aa14641faff246a6f999209d9bdcde5f126b95",
       "path": "components/effects/ColouredIcon.qml",
-      "sha256": "9904403fa23b2ab0d310f0f355ac6c964f413c2c817548a8295fcc85a804c105",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "634bcf8886a4fe7ec0afc5f90a190603c9ab26221f477ad6222c408777a29a27",
+      "sha256": "b0b98e1e17f4b0fbc83768cc4788e335707440bd1589135c278752f76d832cee",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "02e3e1f081b84f4d514e60a1ee1a89a8e8462a4606a25300c14354a62090dc87",
       "upstream": "caelestia-dots/shell"
     },
     "qml/components/effects/Colouriser.qml": {
@@ -801,11 +577,19 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/components/effects/Elevation.qml": {
-      "blob": "9b8822c5a12fbfde4a43b0b048c71649313eae33",
+      "blob": "49e6ce3438311cb7db04defab741eae596d40897",
       "path": "components/effects/Elevation.qml",
-      "sha256": "1b10528634ae9c5397da7f6f60d155b18e0b7276fd8cb9554b9aad87775d5645",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "0f41efce848c6cf407d2fa34bb2e94e6543290b48cfb0719f711950975db19b2",
+      "sha256": "3e181d5b661d29b32b4289fa7b19f8e255c11ffb832de221dd63a4c20112167b",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "206a38ce865bea4005837e4feaf79f52eaa78eb74fd3c259096de8f1cb05db0a",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/components/effects/InvertedCorners.qml": {
+      "blob": "bcc324a34ea736ee7633824a6b88b489f65fc7f1",
+      "path": "components/effects/InvertedCorners.qml",
+      "sha256": "5d5d7d4ac0888ce8de7e8435036a79be7e7d11ba0b929d77eacbcbaa3b565424",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "cdb7dfb779b0daf643f00fa304fd1c9d21351e3e660cf778993cc6847f4c7f0c",
       "upstream": "caelestia-dots/shell"
     },
     "qml/components/effects/Mask.qml": {
@@ -816,20 +600,20 @@
       "transformed": "3b3c61882775eaf6b1d79d054b0d81da0fcb8f9a280f35fa43b28886070d1624",
       "upstream": "caelestia-dots/shell"
     },
-    "qml/components/filedialog/CurrentItem.qml": {
-      "blob": "6f1753115d8e0276411ebd6bf7678c03c71af67c",
-      "path": "components/filedialog/CurrentItem.qml",
-      "sha256": "4865e66d600dcdfe70d91a56dbc625714c73b1d20d57e1ae3de009de5c7c256d",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "07a3313de3747bfffdfdeeab84173d03170a2246b3c6f89ac5581a4a41febfab",
-      "upstream": "caelestia-dots/shell"
-    },
     "qml/components/filedialog/DialogButtons.qml": {
       "blob": "35b425ffea394983662cdd954a33dad180c68314",
       "path": "components/filedialog/DialogButtons.qml",
       "sha256": "7eeb4e0565c2a5e0b8c77ae0a49b5f9b5bd4de5535610878da8545019c3b4efe",
       "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
       "transformed": "8358b6f824bf64a3ca1a3178b091a1fa62b454ca6324edb6e4a7b0538e53cc08",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/components/filedialog/DialogState.qml": {
+      "blob": "1ee65da28e32edfe89d1af109d95cfdca3cb7f30",
+      "path": "components/filedialog/DialogState.qml",
+      "sha256": "8b61f9191f9be646753664cf43bd8f02509aedf8380e8727574913ec0f3d025c",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "e85af780495e0351a6fa7994895087531f682399e0855194a37f5564be271146",
       "upstream": "caelestia-dots/shell"
     },
     "qml/components/filedialog/FileDialog.qml": {
@@ -848,6 +632,14 @@
       "transformed": "1651562bfde550acb72cbaa6420eb5dc4ab8390ceb123dd73376d98e585ad2c1",
       "upstream": "caelestia-dots/shell"
     },
+    "qml/components/filedialog/FooterSearch.qml": {
+      "blob": "f3ba3a3a5bbdf2aeb4a3ae69cf77d6231428f340",
+      "path": "components/filedialog/FooterSearch.qml",
+      "sha256": "38bba00eaa9570a4b216b7f8d45ecaa1c50373172deca7878dc194c386fe2510",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "f171d130eaae4daf887790e45e702dd3b0912645cb516f1b0357b134575139a5",
+      "upstream": "caelestia-dots/shell"
+    },
     "qml/components/filedialog/HeaderBar.qml": {
       "blob": "19cb75a5f51aad21dfebda44d70ecd7ee195382f",
       "path": "components/filedialog/HeaderBar.qml",
@@ -864,30 +656,6 @@
       "transformed": "8f7c2dc53efb2b3fc13039b61d2ab583c512deebd3dbbc1ae7b729bf385e3f9c",
       "upstream": "caelestia-dots/shell"
     },
-    "qml/components/filedialog/Sizes.qml": {
-      "blob": "c75202e3d13826f9c673c7f52a2cee163d209c03",
-      "path": "components/filedialog/Sizes.qml",
-      "sha256": "fd3637d2c748ba04d4e119df7d054d96fe2a7b54d59c9f2c9f45d4cc0d0b0663",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "fd3637d2c748ba04d4e119df7d054d96fe2a7b54d59c9f2c9f45d4cc0d0b0663",
-      "upstream": "caelestia-dots/shell"
-    },
-    "qml/components/images/FadeImage.qml": {
-      "blob": "a397863b57c402c3c65d47dad9786ccd5b4952ca",
-      "path": "components/images/FadeImage.qml",
-      "sha256": "0508b06456979d969c854ea21ed58ae83f625da0cbd71e2c399cbc243d40f57e",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "63f4aba8f34193ee3ae4b722c266ba9aca3dc91347bd2bd9e1195182ad84310c",
-      "upstream": "caelestia-dots/shell"
-    },
-    "qml/components/misc/Ref.qml": {
-      "blob": "0a694a472d54939142a17c6be34a010605312e70",
-      "path": "components/misc/Ref.qml",
-      "sha256": "9d00330ddda0749f754260f0340dc59532051243a419a0e507e0f4a103104cd5",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "9d00330ddda0749f754260f0340dc59532051243a419a0e507e0f4a103104cd5",
-      "upstream": "caelestia-dots/shell"
-    },
     "qml/components/widgets/CoverArt.qml": {
       "blob": "1c7fbdb0264f0406717bdb67877be4da3cf002e5",
       "path": "components/widgets/CoverArt.qml",
@@ -896,12 +664,12 @@
       "transformed": "2258680186504259b74b2681478114311ecab4d78e76771aea697cf0d053c193",
       "upstream": "caelestia-dots/shell"
     },
-    "qml/components/widgets/ExtraIndicator.qml": {
-      "blob": "995c3733d21d25779e0f5228590ad45ef3b52ac1",
-      "path": "components/widgets/ExtraIndicator.qml",
-      "sha256": "3407c0e07d0dbac09875045acd427fb89d6d4c1996ca6e11dd39f122cec84fa6",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "02e128a942477625e41394a504d625f23d4737477088ba16b70881ac4edd28b0",
+    "qml/components/widgets/FadeImage.qml": {
+      "blob": "a397863b57c402c3c65d47dad9786ccd5b4952ca",
+      "path": "components/widgets/FadeImage.qml",
+      "sha256": "0508b06456979d969c854ea21ed58ae83f625da0cbd71e2c399cbc243d40f57e",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "63f4aba8f34193ee3ae4b722c266ba9aca3dc91347bd2bd9e1195182ad84310c",
       "upstream": "caelestia-dots/shell"
     },
     "qml/components/widgets/WallpaperImpl.qml": {
@@ -920,6 +688,22 @@
       "transformed": "9e258c11a4776e3dcff82370e01873c5c7f4dbd835f0f6ab50126895021a4251",
       "upstream": "caelestia-dots/shell"
     },
+    "qml/components/widgets/notifs/NotifGroupList.qml": {
+      "blob": "49aaaa2e53ca7d15168152eaade0be28492ca935",
+      "path": "components/widgets/notifs/NotifGroupList.qml",
+      "sha256": "b9440201bb27461ef96f83f66974210d4d4ca4de1c3ed77c004d78c2d5e90c95",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "1058bfe51f7895ccd0efd7451738647645b6cde5dacf972988a2c831a44c5b88",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/components/widgets/notifs/NotifSwipeArea.qml": {
+      "blob": "43e8dec5cb5a62cc7765dc48765bdb7009e4cc30",
+      "path": "components/widgets/notifs/NotifSwipeArea.qml",
+      "sha256": "e6f6abeef5df133195cc4fa621ceb561f2fc1f070bad75778cf01fe554540ea2",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "7db519727a1b18f8051986df19cb2bfc32eca59f16b38eee15e984a8fd30b414",
+      "upstream": "caelestia-dots/shell"
+    },
     "qml/daemons/BatteryMonitor.qml": {
       "blob": "f6ff35ade4d2e84a7a00bd427185cafbca0eeeee",
       "path": "daemons/BatteryMonitor.qml",
@@ -928,12 +712,20 @@
       "transformed": "13080821b303ae90447c6c2384436b364f50084b7988d2f883653fdd197fd48f",
       "upstream": "caelestia-dots/shell"
     },
+    "qml/daemons/BlurController.qml": {
+      "blob": "e52c4096879af7b49043e2e0511c5124a670108b",
+      "path": "daemons/BlurController.qml",
+      "sha256": "1d8dc5eb6c710fe8c79631ab6482238d106aeec65f23c6a16b964c4ebbbde4e0",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "da2d8655256e58d93b14f4587b09f7c52a0813ec916b590b0c8b8b17d15ecaae",
+      "upstream": "caelestia-dots/shell"
+    },
     "qml/daemons/GameMode.qml": {
-      "blob": "d9c8d5cb19adaf5fa401cd6fe2b5a22ccea7a985",
+      "blob": "7e236b9c7560b554a7552d3bd90911af1bceb7de",
       "path": "daemons/GameMode.qml",
-      "sha256": "6e54279084ecf250e0f884e8d26301f6dcfab2d523defbdb5a2612a64282b790",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "65be850cd0d6c6038542747c833c0c487b6f689a3e79ed832985b4118dc0eda5",
+      "sha256": "b78b0f98093438070f81e39f694cc36ec6b8ea34c098cc3e1d06861b8ac2d2bf",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "dc996f5d46c58ba791a6958a550cefe9b7a2def8d4ed98d45472f244943f7ca9",
       "upstream": "caelestia-dots/shell"
     },
     "qml/daemons/Shortcuts.qml": {
@@ -1257,11 +1049,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/dashboard/Wrapper.qml": {
-      "blob": "ecb2d2449948047f1fe1fab13f64bdb1b7f9d82b",
+      "blob": "d3f2dc414567053dc5417f666c7be5c492210236",
       "path": "modules/dashboard/Wrapper.qml",
-      "sha256": "1d3d1bb6641c9baa223a821e7dbca68d7aebb363575e6691ae42d132f9753d0c",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "b35642caefe1dfa2e75e2ed1d1d1c09a40b2da7815f6ed6384c0b0502cba2c4e",
+      "sha256": "b2562e297f4d9d62a10c32c9e9e4aa584c67012e3ceff80bffda84c4f7a31290",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "95e26f330331318ea86aecaeead9d6036daa14f28063c364c48a04f8c6989561",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/dashboard/dash/Calendar.qml": {
@@ -1417,11 +1209,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/drawers/Exclusions.qml": {
-      "blob": "fe72730c3e9a2f3efa755ce227cf078f1fff2f20",
+      "blob": "80496dd2f693cdce3e9f7421769759282557df33",
       "path": "modules/drawers/Exclusions.qml",
-      "sha256": "5ef6e34905a6034b7e9901b0e7d159fc337c27d3458dc08a1e5ff51481715764",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "93969a82918fbcda1728e14422a6d0d8137065d72782d5029b61c949e288b806",
+      "sha256": "acd7d0447be213b25f40379db99d951e68d8f1de06715001bf5989f5bc4f99f9",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "ae38762b264e6d393f991ef65fbdc4d1b88b6b8415091d9727f30a9101180f6d",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/drawers/Interactions.qml": {
@@ -1432,12 +1224,20 @@
       "transformed": "302b9259e610d61d04f3187d7eb3e9bcfeeae0b7e1e6b6f878575613ebb1687a",
       "upstream": "caelestia-dots/shell"
     },
+    "qml/modules/drawers/PanelBlobs.qml": {
+      "blob": "b109f09eebf61200c6061ab5268aa3a506221bcb",
+      "path": "modules/drawers/PanelBlobs.qml",
+      "sha256": "179834ae4ba1ffda8567e90297f484477b6cf9675a2aebda0fa21929d6eb2c54",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "7b78b2d59ae1601d7240fc4b02b398ddaff20b67d6286114752fec5d92a09644",
+      "upstream": "caelestia-dots/shell"
+    },
     "qml/modules/drawers/Panels.qml": {
-      "blob": "28a03564fe2325e85af25d6a573777207e70a831",
+      "blob": "214e6d581e9dcaf51bdd8c6c9c97bcf125d8b337",
       "path": "modules/drawers/Panels.qml",
-      "sha256": "1166d39de4ee9d40ce4a19e189d7c162743c5ab954174ae5844ba42adca5e6fe",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "ecda7e6877c1badf819676b6f46c25b04dc0b5363fcf8c20265b46fc98168353",
+      "sha256": "f4867fb32a8b86753e51e3133c0b7df9fab1eb8098b8ac047c7c2fd20f5dd0b5",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "ee5346fac0821c3d37c34198d03c28d399194e3f0d28254e1691bbf926a0c0f1",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/drawers/Regions.qml": {
@@ -1446,14 +1246,6 @@
       "sha256": "a7da0518d8f8d9fcabcb90101e082baba1550395dffef5e6957edfc19bd0d675",
       "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
       "transformed": "e33627dd1dd2393c387e796b0332c1c0ac0efe0c88b93f204a4a661d50a5dee3",
-      "upstream": "caelestia-dots/shell"
-    },
-    "qml/modules/drawers/ScreenCorners.qml": {
-      "blob": "e4e7c939cc38253842431e7bb196105469dcd190",
-      "path": "modules/drawers/ScreenCorners.qml",
-      "sha256": "17761da20fa06891bc305050bd9ec53a2e24ba7a59ea4347792194686ce20c15",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "17761da20fa06891bc305050bd9ec53a2e24ba7a59ea4347792194686ce20c15",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/launcher/AppList.qml": {
@@ -1526,14 +1318,6 @@
       "sha256": "a99363cdfdfb7612f9af26decf49af860bbc15034c0ba5aac9710dc4bf607bb2",
       "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
       "transformed": "ee279f8b5ec7dcb94472bb1ef05f7a3cb048e4dc92f2af663e219fc622ab7769",
-      "upstream": "caelestia-dots/shell"
-    },
-    "qml/modules/launcher/items/VariantItem.qml": {
-      "blob": "fa3fb25919f37f163584651fb354d4f68c9ffbde",
-      "path": "modules/launcher/items/VariantItem.qml",
-      "sha256": "1edab66efbef98b56a304372ffb65f1eaf9c3d71eabbf44bcb78b585018d9dfe",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "38db90b3726fc5bfa139daed83459b9c69d67bb3804211656097efe62d6691cb",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/launcher/items/WallpaperItem.qml": {
@@ -2009,11 +1793,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/nexus/pages/ServicesPage.qml": {
-      "blob": "c9f94362e65f7d0982a56c2de0dfe4d72b234cd6",
+      "blob": "295bfc926c9cbefe5cd4fe359e8066e56d951f26",
       "path": "modules/nexus/pages/ServicesPage.qml",
-      "sha256": "44f095513785ef5906459fb6229ae204f1ac2aedd8eec017de82a908bb1bbfdc",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "53937ced52caca60e4474e05ff2d66eba7aaaa22a05920c9209621ba8c6e6ee9",
+      "sha256": "7fd202ab5044e0c3a4445e0bcf7d9577deac96641b47d199b0a4b262f68cd009",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "3087e15305dada021987dc899d86c6289be56750002a5e96b268912b9b05f4ce",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/nexus/pages/WallpaperAndStyle.qml": {
@@ -2121,11 +1905,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/nexus/pages/panels/LauncherPanel.qml": {
-      "blob": "169e6f738705270ac99efabf1b81a3dd45039adf",
+      "blob": "824db6b15de55b461035307d1752522d59127c0f",
       "path": "modules/nexus/pages/panels/LauncherPanel.qml",
-      "sha256": "24dc1599c4d329bb942882379237a578839c6a61e9fe7ae0728ad416079e2e93",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "1dd821c8426ac12c1326971fb72236384bb582a9c11839b9042104f921825b6c",
+      "sha256": "a5daad3b288fefbf61e777f64453cb01eb943b2d8208b6de1a49a333e4029ade",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "649c31114c37ea437b2f52e265d900bfb837f2f2cfbf590b13499a2337d5eb3b",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/nexus/pages/panels/OsdPanel.qml": {
@@ -2225,27 +2009,19 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/notifications/Content.qml": {
-      "blob": "94d7ea303823bf7c051628e9690bc06f1ee4a80d",
+      "blob": "58d580858a4d269364a9ef7b45a54a966ae0148c",
       "path": "modules/notifications/Content.qml",
-      "sha256": "ae676c3b1d96fa7fc6d49aa66ceb5eab0f79b945d57a2072fad55bfdc757e625",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "57dfe958dc78ed114ada706a648296f832c08fec40eef90b371ed7b9d9ac7dda",
-      "upstream": "caelestia-dots/shell"
-    },
-    "qml/modules/notifications/Notification.qml": {
-      "blob": "118cdbe2275aad7b09a8bd79a8222da95f591b47",
-      "path": "modules/notifications/Notification.qml",
-      "sha256": "67498664df4e2e5415d44e76654ba7fbe96bf71d25923d831669710c2b0ff56f",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "412e8631036ba8fe7f5bc72b4dc381726d72c72a8450f6eca132fad9f57202df",
+      "sha256": "77de784ae91adc4dbcef695dea6dafb14707743e757c58a36a79d95e49800ac4",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "1702cefec9b591a19227de936900e54f0ea6c91195237fd18c6c315f04816b4e",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/notifications/Wrapper.qml": {
-      "blob": "c048e764b585051557d106f336c459e826dc7262",
+      "blob": "8fe23ce6b59af2559902a65aadddebf8243800a6",
       "path": "modules/notifications/Wrapper.qml",
-      "sha256": "7495ed90d38509005f013684acb8535823787c99d215b0c75e020c4268dfed39",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "c71ec2557dff6acde55e7dae8f39a142e8dadf4eecd5fa7b4587476b1b12c6e9",
+      "sha256": "937d112ea007bc4ca144b13fb9aee748c2af0dec2d494a7e62e1e8e65741f39c",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "b358dad96af8462d0069c91678a887497963bb8bab3b6f23282ec8a9de6fee08",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/osd/Content.qml": {
@@ -2262,6 +2038,22 @@
       "sha256": "aac845d3e40dc1dfa0cf5be87a817ac6eae4495864cd44b8c156b532eb76789e",
       "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
       "transformed": "79d58b8bdf97b8dbfbf27cb6885e87475ffa6268129331dc34ece0e44eb07b2b",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/modules/overlays/RegionSelectOverlay.qml": {
+      "blob": "f30b1eb90f1b419891f8005532d89aa5ff546c71",
+      "path": "modules/overlays/RegionSelectOverlay.qml",
+      "sha256": "43c14f73276ad2b73ea6c8422b10a8d0e681a957f42f85fd787c36b13220439f",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "5d3407605ac8f621d4e4259fe368dcd8757661bbae7eb021261bcb52b9471e8b",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/modules/overlays/RegionState.qml": {
+      "blob": "01c5e6e3c6c3f3d614a7890ed6f6fe01b1ae2065",
+      "path": "modules/overlays/RegionState.qml",
+      "sha256": "5ff30f48f537ed36d8184aaed3ffe6e3011dd7d765c4e13f21e715f7766932f4",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "5ff30f48f537ed36d8184aaed3ffe6e3011dd7d765c4e13f21e715f7766932f4",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/session/Content.qml": {
@@ -2288,22 +2080,6 @@
       "transformed": "a9ed2b8ffa82f1a313b3431b51f5a229590dabbcec092dec948b18bec53f07de",
       "upstream": "caelestia-dots/shell"
     },
-    "qml/modules/sidebar/Notif.qml": {
-      "blob": "0f94f24e93bf191d0806478cb123592782ef69eb",
-      "path": "modules/sidebar/Notif.qml",
-      "sha256": "c986d1ca73004a068c1eb55400c9b33af2b167f5efb9c47ca73a6fba4e9e59ad",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "3e5eb3bbba1d8ffd530d3bc71e515d8cbc1293517177f768cc9503ebef6aa372",
-      "upstream": "caelestia-dots/shell"
-    },
-    "qml/modules/sidebar/NotifActionList.qml": {
-      "blob": "8c7a8b1ce5201628c987be79ecd780aed6fb3c2e",
-      "path": "modules/sidebar/NotifActionList.qml",
-      "sha256": "3d6d2ca5305ef7839961b22984db65fa343ec31f2c0dbf7191d4be391342ea59",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "7ab4f997d745adbd23824e62a56b1fe8df6fbcd8f27ab9df4369f3ea5d127868",
-      "upstream": "caelestia-dots/shell"
-    },
     "qml/modules/sidebar/NotifDock.qml": {
       "blob": "8f013f896f809df64e34bd8c99a40405b8d6b148",
       "path": "modules/sidebar/NotifDock.qml",
@@ -2318,14 +2094,6 @@
       "sha256": "46170b47c05aea5b78e7b40a50f016e3afe6c9389d461b21c734c7dabeda6582",
       "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
       "transformed": "9d06c84941857db5476d0e6c1da2ba14bff29b9607d01757bbd7ca3c38913cde",
-      "upstream": "caelestia-dots/shell"
-    },
-    "qml/modules/sidebar/NotifGroup.qml": {
-      "blob": "b2ac4ab671377f86d260c1a0d61c2b1c5991f4c7",
-      "path": "modules/sidebar/NotifGroup.qml",
-      "sha256": "ffb760f61c4ffc76cffa805d5888b35efc116f389ecba04d1bf330c5f5732ba7",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "2813c3ab0c95e7f18a244fea178cf0382e844ea4e58d8b570c53e89ad2789a7a",
       "upstream": "caelestia-dots/shell"
     },
     "qml/modules/sidebar/NotifGroupList.qml": {
@@ -2465,11 +2233,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/services/Audio.qml": {
-      "blob": "c83d80ab0b3966c9fd3bccc4dd33600bcf1bca5e",
+      "blob": "8ba6c2366dff07304d9b21f550d34c000be531b5",
       "path": "services/Audio.qml",
-      "sha256": "d45d8f0c572d8c5b26a1fd8a890e331444136edee10c5c7fa80dfd66f33af3ce",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "86b13c4df6e9efa645e5c3525dbf945c6f46db849bdbd35922741034eccda05f",
+      "sha256": "84b52d592f1e72c02461152fa0e8c5ffc4734890877860af547fb6679b82738a",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "e07353502ab929a1c35ec4b0cedf3247f86ca27602177e839016590187602d67",
       "upstream": "caelestia-dots/shell"
     },
     "qml/services/Colours.qml": {
@@ -2481,11 +2249,19 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/services/Hypr.qml": {
-      "blob": "4c955984799c5d1574589da95bdcc477b3fd06fb",
+      "blob": "3019998eb250dd3a57beb64623be1ea77ffd6674",
       "path": "services/Hypr.qml",
-      "sha256": "848651824179cb63a47649de06b32c1c173302663bbb5a09733bc38f660ef859",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "93715dc9884548f4ccfa196d005b6dbe41e685ff446b09b644a220b5b95c5cf1",
+      "sha256": "32c29a115140c184f3d263ee4584bab955a8a7893ec5150e0b9c1d75613b0b7f",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "22dd7a1be2de540a3ae8e9bef4c3b53fb5dca72831476d11c45abf32e5ef19e3",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/services/InternalIpc.qml": {
+      "blob": "ca00b404b89fa5e89b5d651510a427a9517c632a",
+      "path": "services/InternalIpc.qml",
+      "sha256": "2a48db71980730bfdccce83bdfe2fd81013b8a9a2094c3564dc99a860690c3c2",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "79cbe0fb37b617405cd85ff37cd20137099f6c9b3b597df7840cd286ba8fbf16",
       "upstream": "caelestia-dots/shell"
     },
     "qml/services/Nmcli.qml": {
@@ -2496,28 +2272,20 @@
       "transformed": "f5b2beb12373a1ce29312577460c8ea820185a489711b3495c206a4d61bb7dd2",
       "upstream": "caelestia-dots/shell"
     },
-    "qml/services/NotifData.qml": {
-      "blob": "6f5a86018399c62d5bbc7a2e765b471b3dfb260e",
-      "path": "services/NotifData.qml",
-      "sha256": "892f8078d5af0032eaf551db07c67b7cbd861fd43ecadb99e5c7984eae562208",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "95db384f60de6a4beff87b7010d18dc91e3cac90e18b0aa0fcc1ed388d9cd08d",
-      "upstream": "caelestia-dots/shell"
-    },
     "qml/services/Notifs.qml": {
-      "blob": "cc17da20968d6b86a0a7d5d4b9adbabc1af5baff",
+      "blob": "ea395e1ad5816aed8995b637d56bc8acf5e3287f",
       "path": "services/Notifs.qml",
-      "sha256": "ff217cf9cac443ce565d0f8c89c1834af8ed7f36786b9a2f68743ec2af31a3be",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "ceacd13755dc7800c57647a982f70abcbe3f353efd9c1868987485de26b24fe1",
+      "sha256": "aaf7c25918d99e1dbf70a22b6ee52c76445a32e945bf4671b991ed7401506e90",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "6fa289ad9ca5bd44764cf5a37a15864d842406a7454e70200ccf67014985429f",
       "upstream": "caelestia-dots/shell"
     },
     "qml/services/Players.qml": {
-      "blob": "020d6579b634b34cf8cc380acdb0e4a5d95379f9",
+      "blob": "54a43c9d797025ab1563dd552e6f3778eb9f1cd1",
       "path": "services/Players.qml",
-      "sha256": "6f30a04d038d6e6a4e92f789f7bf6aea19792202dae06388f5967c412044844d",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "52b991c8219b9122623a258aa24a4bcec3edf817fa3d9e51b9e2e20e3deb0778",
+      "sha256": "3a5e8fa39c102ed8cded2c74ca08418de4df35ef993da7033b31ddd55ca792fe",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "916315f4194007a22a697224ed7f873bc9271aa16fb96d9ecdb565e8c2c2a001",
       "upstream": "caelestia-dots/shell"
     },
     "qml/services/Screens.qml": {
@@ -2561,11 +2329,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/utils/Icons.qml": {
-      "blob": "a86f6620043e93452e3fe47d6c592775952e58ab",
+      "blob": "800e1971b221ab2c70e307f6cecc607a8c866285",
       "path": "utils/Icons.qml",
-      "sha256": "5a2e6a5aa5d88e9ef956ab1bc09dd1d097bc123a635aa923d60016180c823b7e",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "f2dc58a2e83356d5503939aaf9c08317f8b5503b57e131416da0a924e2817459",
+      "sha256": "f5ac37951139d28bd35bdd28908c23184c4f63afb8a3eaa72919c65f7338cbe5",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "1d5562ad7b3361bdc83763f867660c0ed039c160e6819385993583d287dd7c7a",
       "upstream": "caelestia-dots/shell"
     },
     "qml/utils/Images.qml": {
@@ -2585,11 +2353,11 @@
       "upstream": "caelestia-dots/shell"
     },
     "qml/utils/Paths.qml": {
-      "blob": "97f6448a5763bc4c74864cbcb1938fbcafd836f1",
+      "blob": "5c621f1743a91b236973a89907c509a122e41b7f",
       "path": "utils/Paths.qml",
-      "sha256": "8717c6e48cf9ffd7c3dc8233e687f83652aa59ee59b031d289bc58e4885b7844",
-      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
-      "transformed": "dc2cb568945a0c191f12b7d2a4ae84c2afc6b1de89554277a3cc16574ff5a8ba",
+      "sha256": "dba9089ea835fd1ff0ed0535d97225ff5791b31cf292012775e8992c256831ed",
+      "since": "d7c301193da93492cb016e5e591cff1c64150c0a",
+      "transformed": "30d01cfa5a8f4caee5b68f7c0b0a943cc4670923609ddc20e958a1bfbad996d9",
       "upstream": "caelestia-dots/shell"
     },
     "qml/utils/Searcher.qml": {
