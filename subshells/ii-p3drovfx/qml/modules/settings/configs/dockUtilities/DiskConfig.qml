@@ -14,6 +14,7 @@ import "../../../common/widgets"
  */
 UtilityConfigPage {
     id: page
+    utilityKind: "disk"
     title: Translation.tr("Disk usage")
 
     property var mounts: []

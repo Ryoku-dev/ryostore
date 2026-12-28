@@ -9,7 +9,8 @@ import "."
  * Material 3 Expressive multi-group stacked context / dropdown menu.
  *
  * Groups stack with a 3px gap; outer group corners use 22px radius and inner
- * joins use 8px radius (matching Expressive File Manager's menu.tsx).
+ * joins use 8px radius (matching Expressive File Manager's menu.tsx). Row
+ * corners that meet a group corner are concentric with it (radius − 6px pad).
  * Lazily mounted via an internal Loader so it keeps 0 scene-graph overhead when closed.
  * Zero shell-service dependencies (safe for standalone apps/ processes).
  */
@@ -21,7 +22,12 @@ Item {
     property real anchorY: 0
     property string align: "left"     // "left" | "right"
     property real menuWidth: 240
+    // The group surface. Hosts that open the menu over a surface of the same
+    // colour (a side sheet on surfaceContainerHigh) raise it one step.
+    property color surfaceColor: Appearance.m3colors.m3surfaceContainerHigh
     property var groups: []           // array of arrays: [[{ icon, label, shortcut, checked, danger, disabled, onClick }]]
+    // Bottom edge for the menu when it has no room below its item; -1 = never flip.
+    property real flipY: -1
     property var _onCloseCallback: null
 
     signal closed()
@@ -38,6 +44,7 @@ Item {
         }
         root.anchorX = x;
         root.anchorY = y;
+        root.flipY = -1;
         root.groups = Array.isArray(menuGroups) ? menuGroups : [];
         root.align = (opts && opts.align) ? String(opts.align) : "left";
         root.menuWidth = (opts && opts.width) ? Number(opts.width) : 240;
@@ -51,6 +58,7 @@ Item {
         const alignMode = (opts && opts.align) ? String(opts.align) : "left";
         const pt = targetItem.mapToItem(root, alignMode === "right" ? targetItem.width : 0, targetItem.height + 6);
         root.openAtPoint(pt.x, pt.y, menuGroups, opts);
+        root.flipY = targetItem.mapToItem(root, 0, -6).y;
     }
 
     function close(): void {
@@ -91,7 +99,12 @@ Item {
                 const raw = root.align === "right" ? (root.anchorX - root.menuWidth) : root.anchorX;
                 return Math.max(12, Math.min(raw, overlay.width - root.menuWidth - 12));
             }
-            readonly property real clampedY: Math.max(12, Math.min(root.anchorY, overlay.height - menuCol.implicitHeight - 12))
+            readonly property real clampedY: {
+                const h = menuCol.implicitHeight;
+                if (root.anchorY + h > overlay.height - 12 && root.flipY - h >= 12)
+                    return root.flipY - h;
+                return Math.max(12, Math.min(root.anchorY, overlay.height - h - 12));
+            }
 
             Column {
                 id: menuCol
@@ -144,10 +157,18 @@ Item {
                         readonly property bool isLast: index === (root.groups.length - 1)
                         readonly property real rOuter: Math.round(22 * Appearance.rounding.scale)
                         readonly property real rInner: Math.round(8 * Appearance.rounding.scale)
+                        // Rows sit `pad` inside the group, so a row corner that meets a group corner
+                        // is concentric with it (group radius − pad); corners between rows have no
+                        // container corner to follow and keep a medium radius.
+                        readonly property real pad: 6
+                        readonly property real rRowMin: Math.round(4 * Appearance.rounding.scale)
+                        readonly property real rRowTop: Math.max(rRowMin, (isFirst ? rOuter : rInner) - pad)
+                        readonly property real rRowBottom: Math.max(rRowMin, (isLast ? rOuter : rInner) - pad)
+                        readonly property real rRowMid: Math.round(12 * Appearance.rounding.scale)
 
                         width: menuCol.width
                         height: groupCol.implicitHeight + 12
-                        color: Appearance.m3colors.m3surfaceContainerHigh
+                        color: root.surfaceColor
                         topLeftRadius: isFirst ? rOuter : rInner
                         topRightRadius: isFirst ? rOuter : rInner
                         bottomLeftRadius: isLast ? rOuter : rInner
@@ -169,7 +190,7 @@ Item {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.top: parent.top
-                            anchors.margins: 6
+                            anchors.margins: groupBox.pad
                             spacing: 2
 
                             Repeater {
@@ -178,6 +199,9 @@ Item {
                                 delegate: RippleButton {
                                     id: rowBtn
                                     required property var modelData
+                                    required property int index
+                                    readonly property bool firstRow: index === 0
+                                    readonly property bool lastRow: index === groupBox.modelData.length - 1
                                     readonly property bool isDanger: !!modelData.danger
                                     readonly property bool isChecked: !!modelData.checked
                                     readonly property bool isDisabled: !!modelData.disabled
@@ -187,7 +211,11 @@ Item {
                                     padding: 0
                                     enabled: !isDisabled
                                     opacity: isDisabled ? 0.35 : 1.0
-                                    buttonRadius: Math.round(14 * Appearance.rounding.scale)
+                                    buttonRadius: groupBox.rRowMid
+                                    topLeftRadius: firstRow ? groupBox.rRowTop : groupBox.rRowMid
+                                    topRightRadius: firstRow ? groupBox.rRowTop : groupBox.rRowMid
+                                    bottomLeftRadius: lastRow ? groupBox.rRowBottom : groupBox.rRowMid
+                                    bottomRightRadius: lastRow ? groupBox.rRowBottom : groupBox.rRowMid
 
                                     colBackground: isChecked
                                         ? Appearance.colors.colSecondaryContainer
@@ -201,11 +229,15 @@ Item {
                                         ? Appearance.colors.colErrorContainer
                                         : Qt.alpha(Appearance.colors.colOnSurface, 0.14)
 
+                                    Accessible.name: String(modelData.label ?? "")
                                     onClicked: {
                                         const fn = rowBtn.modelData.onClick;
-                                        root.close();
-                                        if (fn)
-                                            fn();
+                                        // Closing unloads this delegate. Let RippleButton finish releasing first.
+                                        Qt.callLater(() => {
+                                            root.close();
+                                            if (fn)
+                                                fn();
+                                        });
                                     }
 
                                     readonly property color fgColor: (isDanger && rowBtn.hovered)

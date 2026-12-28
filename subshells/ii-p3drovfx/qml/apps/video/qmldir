@@ -1,0 +1,4 @@
+VideoAudioOutputs 1.0 VideoAudioOutputs.qml
+singleton VideoLibrary 1.0 VideoLibrary.qml
+singleton VideoQueue 1.0 VideoQueue.qml
+singleton VideoStore 1.0 VideoStore.qml

@@ -1,0 +1,11 @@
+CompactControls 1.0 CompactControls.qml
+QtEngine 1.0 QtEngine.qml
+singleton VideoEngineSetup 1.0 VideoEngineSetup.qml
+VideoIconButton 1.0 VideoIconButton.qml
+VideoOsd 1.0 VideoOsd.qml
+VideoPlayButton 1.0 VideoPlayButton.qml
+VideoPlayer 1.0 VideoPlayer.qml
+VideoSeekBar 1.0 VideoSeekBar.qml
+singleton VideoStyle 1.0 VideoStyle.qml
+VideoToolTip 1.0 VideoToolTip.qml
+VideoVolume 1.0 VideoVolume.qml

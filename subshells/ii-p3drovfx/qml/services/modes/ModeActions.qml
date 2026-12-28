@@ -6,6 +6,7 @@ import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import "../.."
 import ".."
+import "../desktopTools"
 import "../../modules/common"
 import "../../modules/common/functions"
 import "../../modules/common/models/hyprland"
