@@ -157,13 +157,16 @@ class GitHub:
                 raise
             if not isinstance(compare, dict) or not compare.get("ahead_by"):
                 continue
-            row = {"item": name, "branch": branch, "commits": compare["ahead_by"], "files": 0, "conflicts": 0, "todo": 0}
+            row = {"item": name, "branch": branch}
             try:
+                # The contents answer of a file over 1 MB is empty; its blob is not.
                 raw = self.request("GET", f"/repos/{self.repository}/contents/subshells/{name}/data/upstream/report.json?ref={branch}")
+                raw = self.request("GET", f"/repos/{self.repository}/git/blobs/{raw['sha']}")
                 report = json.loads(base64.b64decode(raw["content"]))
-                row.update(files=len({c["local"] for c in report["changes"] if c.get("local")}), conflicts=len(report["conflicts"]), todo=len(report["todo"]))
+                row.update(commits=len(report["upstreamCommits"]), files=len({c["local"] for c in report["changes"] if c.get("local")}),
+                           conflicts=len(report["conflicts"]), todo=len(report["todo"]))
             except (GitHubError, KeyError, ValueError, TypeError):
-                row["commits"] = -1
+                pass
             rows.append(row)
         return rows
 
@@ -184,8 +187,9 @@ class GitHub:
                  "| Subshell | What comes | Branch | Open it |", "| --- | --- | --- | --- |"]
         for row in rows:
             link = f"{page}/compare/{urllib.parse.quote(base, safe='./')}...{row['branch']}?expand=1&title={urllib.parse.quote('[upstream] Update ' + row['item'])}"
-            lines.append(f"| {inline(row['item'])} | {_many(row['commits'], 'commit') if row['commits'] >= 0 else 'branch ready'}, {_many(row['files'], 'port file')} touched, "
-                         f"{_many(row['conflicts'], 'conflict')}, {_many(row['todo'], 'problem')} to fix | `{row['branch']}` | [open pull request]({link}) |")
+            what = (f"{_many(row['commits'], 'commit')}, {_many(row['files'], 'port file')} touched, {_many(row['conflicts'], 'conflict')}, "
+                    f"{_many(row['todo'], 'problem')} to fix" if "commits" in row else "its report could not be read")
+            lines.append(f"| {inline(row['item'])} | {what} | `{row['branch']}` | [open pull request]({link}) |")
         body = "\n".join(lines) + "\n"
         if not open_issues:
             return self.request("POST", issues, {"title": title, "body": body})["html_url"]
