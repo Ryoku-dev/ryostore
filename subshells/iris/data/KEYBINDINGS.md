@@ -736,7 +736,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/Brightness.qml
 
-- L749 `+ &#x27; &amp;&amp; grim -o &#x27;${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}&#x27; -&#x27;`; keys: dynamic (bea1dba9649b43b5)
+- L749 `+ &#x27; &amp;&amp; grim -t ppm -o &#x27;${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}&#x27; -&#x27;`; keys: dynamic (f95f3ecb42425c3e)
 - L766 `IpcHandler {`; keys: dynamic (2bfa4257f07eda2e)
 
 ### qml/inir/services/DesktopWidgetStacks.qml
@@ -1137,7 +1137,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/shared/regionSelector/RegionSelection.qml
 
-- L360 `+ (root.shotWindow ? &quot;&quot; : &#x27;-crop ${rw}x${rh}+${rx}+${ry}&#x27;)`; keys: dynamic (ae6df26b22e0014c)
+- L367 `+ (root.shotWindow ? &quot;&quot; : &#x27;-crop ${rw}x${rh}+${rx}+${ry}&#x27;)`; keys: dynamic (ae6df26b22e0014c)
 
 ### qml/inir/modules/shared/regionSelector/RegionSelectorRouter.qml
 

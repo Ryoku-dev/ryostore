@@ -1611,9 +1611,9 @@
     {
       "chord": "",
       "command": [],
-      "id": "upstream-bea1dba9649b43b5",
+      "id": "upstream-f95f3ecb42425c3e",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "bea1dba9649b43b5",
+      "sourceId": "f95f3ecb42425c3e",
       "status": "excluded"
     },
     {
@@ -5849,8 +5849,8 @@
       "inventory": [
         {
           "chord": "",
-          "definition": "+ ` && grim -o '${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}' -`",
-          "id": "bea1dba9649b43b5",
+          "definition": "+ ` && grim -t ppm -o '${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}' -`",
+          "id": "f95f3ecb42425c3e",
           "line": 749,
           "source": "qml/inir/services/Brightness.qml"
         },
@@ -5864,7 +5864,7 @@
         }
       ],
       "path": "qml/inir/services/Brightness.qml",
-      "sha256": "c01bede970b4ba4b95c049cc53148253ab7302b856e50b718632971d35a71739"
+      "sha256": "2cdeac2fce0e0d0ece810518f186f917a98e3adcfc184f071398202481441a4d"
     },
     {
       "inventory": [
@@ -7847,12 +7847,12 @@
           "chord": "",
           "definition": "+ (root.shotWindow ? \"\" : `-crop ${rw}x${rh}+${rx}+${ry}`)",
           "id": "ae6df26b22e0014c",
-          "line": 360,
+          "line": 367,
           "source": "qml/inir/modules/shared/regionSelector/RegionSelection.qml"
         }
       ],
       "path": "qml/inir/modules/shared/regionSelector/RegionSelection.qml",
-      "sha256": "19f3f9e11d18db18863fdfae754b58b3dd8f1ef4a9ff8e983a991b6622c97119"
+      "sha256": "e3a9ceccaa3aca7069e2e3d2fd1457568fd50396dccbfda0cf617a85ee142ba3"
     },
     {
       "inventory": [
