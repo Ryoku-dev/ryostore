@@ -1,7 +1,9 @@
 name: Iris upstream pin
 
+# Not on main: it is a generated copy, and it can hold an older Shima than the one checked here.
 on:
   push:
+    branches-ignore: [main]
     paths:
       - 'subshells/iris/**'
       - '.github/workflows/iris-upstream-pin.yml'
