@@ -32,7 +32,7 @@ QtObject {
         { id: "audio", label: "Output", glyph: "volume_off", category: "sound", description: "Mute the speakers.", kind: "toggle", shapes: ["1x1", "2x1"] },
         { id: "mic", label: "Mute mic", glyph: "mic_off", category: "sound", description: "Mute the input.", kind: "toggle", shapes: ["1x1", "2x1"] },
         { id: "devices", label: "Devices", glyph: "speaker", category: "sound", description: "The output and input list.", kind: "action", shapes: ["1x1", "2x1"] },
-        { id: "easyEffects", label: "Effects", glyph: "graphic_eq", category: "sound", description: "The audio effects chain.", kind: "toggle", shapes: ["1x1", "2x1"] },
+        { id: "easyEffects", label: "Equalizer", glyph: "graphic_eq", category: "sound", description: "Ryoku's 10-band equalizer.", kind: "toggle", shapes: ["1x1", "2x1"] },
         { id: "musicRecognition", label: "Name song", glyph: "music_cast", category: "sound", description: "Listens and tells you what is playing.", kind: "toggle", shapes: ["1x1", "2x1"] },
         { id: "media", label: "Now playing", glyph: "play_circle", category: "sound", description: "Cover, title and transport.", kind: "media", shapes: ["2x2", "Fx1", "Fx2"] },
         { id: "snip", label: "Capture", glyph: "screenshot_region", category: "tools", description: "Pick a region to screenshot.", kind: "toggle", shapes: ["1x1", "2x1"] },

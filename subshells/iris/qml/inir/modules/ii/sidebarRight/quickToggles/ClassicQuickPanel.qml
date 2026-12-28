@@ -46,7 +46,7 @@ AbstractQuickPanel {
         }
         
         EasyEffectsToggle {
-            altAction: () => ShellExec.execDetachedArgs(["easyeffects"], "Open EasyEffects")
+            altAction: () => GlobalStates.openEqualizer("")
         }
         
         IdleInhibitor {}

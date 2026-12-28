@@ -138,6 +138,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | ALT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | clipboard IPC. Ryoku routes clipboard requests to the selected provider with Super+V. |
 | dynamic / unnamed | ryoku-shell ipc call welcome toggle | ported | The shell&#x27;s &#x27;welcome&#x27; calls over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
+| dynamic / unnamed | ryoku-shell ipc call equalizer toggle | ported | The shell&#x27;s &#x27;equalizer&#x27; calls over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | ryoku-shell ipc call iris toggle | ported | The shell&#x27;s &#x27;iris&#x27; calls over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | qs -c shell ipc call zoom zoomIn | ported | The loaded component exposes zoom.zoomIn() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
@@ -625,8 +626,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/FullPanels.qml
 
-- L54 `IpcHandler {`; keys: dynamic (ec79026ad1b00ce1)
 - L64 `component: IpcHandler {`; keys: dynamic (f1e1a412b49055e0)
+- L75 `IpcHandler {`; keys: dynamic (ec79026ad1b00ce1)
+- L85 `component: IpcHandler {`; keys: dynamic (1b20fb69798f3c35)
 
 ### qml/inir/GlobalStates.qml
 

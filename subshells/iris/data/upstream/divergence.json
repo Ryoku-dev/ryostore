@@ -1,6 +1,6 @@
 {
   "budget": {
-    "maxPatchedLines": 1220,
+    "maxPatchedLines": 1240,
     "over": false
   },
   "files": {
@@ -492,7 +492,7 @@
     },
     "qml/inir/GlobalStates.qml": {
       "class": "patched",
-      "lines": 35,
+      "lines": 37,
       "upstream": "GlobalStates.qml"
     },
     "qml/inir/LICENSE": {
@@ -6534,7 +6534,8 @@
       "upstream": "snowarch/inir-hub:families/ii/pill/qmldir"
     },
     "qml/inir/modules/ii/plugin.json": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 1,
       "upstream": "snowarch/inir-hub:families/ii/plugin.json"
     },
     "qml/inir/modules/ii/preview.webp": {
@@ -7369,7 +7370,8 @@
       "upstream": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/AndroidQuickPanel.qml"
     },
     "qml/inir/modules/ii/sidebarRight/quickToggles/ClassicQuickPanel.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 2,
       "upstream": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/ClassicQuickPanel.qml"
     },
     "qml/inir/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidAntiFlashbangToggle.qml": {
@@ -9121,7 +9123,8 @@
       "upstream": "snowarch/inir-hub:families/iris/control/IrisControlMark.qml"
     },
     "qml/inir/modules/iris/control/IrisControlOptions.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 2,
       "upstream": "snowarch/inir-hub:families/iris/control/IrisControlOptions.qml"
     },
     "qml/inir/modules/iris/control/IrisQuickPanel.qml": {
@@ -9179,7 +9182,7 @@
     },
     "qml/inir/modules/iris/dock/IrisDock.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 8,
       "upstream": "snowarch/inir-hub:families/iris/dock/IrisDock.qml"
     },
     "qml/inir/modules/iris/dock/IrisDockOrder.qml": {
@@ -9363,7 +9366,8 @@
       "upstream": "snowarch/inir-hub:families/iris/frame/IrisEdgeGlow.qml"
     },
     "qml/inir/modules/iris/frame/IrisFrame.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 3,
       "upstream": "snowarch/inir-hub:families/iris/frame/IrisFrame.qml"
     },
     "qml/inir/modules/iris/frame/IrisFramePulse.qml": {
@@ -10265,7 +10269,8 @@
       "upstream": "snowarch/inir-hub:families/iris/settings/IrisOrderedPieces.qml"
     },
     "qml/inir/modules/iris/settings/IrisSearch.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 2,
       "upstream": "snowarch/inir-hub:families/iris/settings/IrisSearch.qml"
     },
     "qml/inir/modules/iris/settings/IrisSetting.qml": {
@@ -11163,7 +11168,8 @@
       "upstream": "snowarch/inir-hub:families/nihil/clipboard/qmldir"
     },
     "qml/inir/modules/nihil/control/ControlList.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 5,
       "upstream": "snowarch/inir-hub:families/nihil/control/ControlList.qml"
     },
     "qml/inir/modules/nihil/control/NihilControl.qml": {
@@ -17217,7 +17223,7 @@
     },
     "qml/inir/services/Audio.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 6,
       "upstream": "services/Audio.qml"
     },
     "qml/inir/services/Autostart.qml": {
@@ -17516,7 +17522,8 @@
       "upstream": "services/Todo.qml"
     },
     "qml/inir/services/Translation.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 3,
       "upstream": "services/Translation.qml"
     },
     "qml/inir/services/TrayService.qml": {
@@ -17654,8 +17661,7 @@
       "upstream": "services/deferred/Cliphist.qml"
     },
     "qml/inir/services/deferred/EasyEffects.qml": {
-      "class": "transformed-only",
-      "upstream": "services/deferred/EasyEffects.qml"
+      "class": "adapter"
     },
     "qml/inir/services/deferred/Emojis.qml": {
       "class": "transformed-only",
@@ -17710,7 +17716,7 @@
     },
     "qml/inir/services/deferred/ShellCommands.qml": {
       "class": "patched",
-      "lines": 17,
+      "lines": 19,
       "upstream": "services/deferred/ShellCommands.qml"
     },
     "qml/inir/services/deferred/SongRec.qml": {
@@ -17755,6 +17761,9 @@
       "class": "adapter"
     },
     "qml/inir/services/ryoku/RyokuStore.qml": {
+      "class": "adapter"
+    },
+    "qml/inir/services/ryoku/RyokuWords.js": {
       "class": "adapter"
     },
     "qml/inir/services/ryoku/SettingsBridge.js": {
@@ -17837,17 +17846,17 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1203,
+  "patchedLines": 1231,
   "revisions": {
     "snowarch/iNiR": "bf81547cc7a32647b3c70413cd02b5e53b5e751b",
     "snowarch/inir-hub": "934a56fa572e5b8dd3864fa8a251a85bea2f5325"
   },
   "schema": 1,
   "summary": {
-    "adapter": 150,
+    "adapter": 152,
     "identical": 1506,
-    "patched": 162,
+    "patched": 169,
     "ryoku-only": 141,
-    "transformed-only": 2531
+    "transformed-only": 2523
   }
 }
