@@ -38,8 +38,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a4a3f08f8199df648a0575406ae74adf4ab3e2088c190d7006fa716bed2671cf",
-      "size": 22939,
+      "sha256": "e1486aeabd76f36d12660eb75082e05ca80ef1e79cb3702b062c183190852cf0",
+      "size": 19648,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -238,8 +238,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c09a79df9fc17e745d63dd9c02c3db21cb558096a9dfa265514f52eafe2c6e74",
-      "size": 53398,
+      "sha256": "1896879f9f1f72bc9ac205a50af2541e39b5f503d82f7deadd27bdaf4abcae72",
+      "size": 46235,
       "source": "data/keybindings.json"
     },
     {
@@ -494,8 +494,8 @@
       "destination": "data/source/plugin/Config/appearanceconfig.hpp",
       "install": true,
       "mode": "0644",
-      "sha256": "14e3f80de247250b5e245e7152db3aad4231b69a7137fd738f1bb7858f14206d",
-      "size": 11580,
+      "sha256": "1641b2af1b757ba00bf78c512523ad8ec4ddcc851f6fa62836a2b7fba4b48bd3",
+      "size": 11611,
       "source": "data/source/plugin/Config/appearanceconfig.hpp"
     },
     {
@@ -582,9 +582,17 @@
       "destination": "data/source/plugin/Config/launcherconfig.hpp",
       "install": true,
       "mode": "0644",
-      "sha256": "be2aaa7eb7bb60b64ea32e3ce0a1cca03a4f3c0c21a091474bbd239ba4e45dcc",
-      "size": 6117,
+      "sha256": "f8ef79e849a149763feba9039795af83a3b32366ceedb44bec34b0636383c63e",
+      "size": 5733,
       "source": "data/source/plugin/Config/launcherconfig.hpp"
+    },
+    {
+      "destination": "data/source/plugin/Config/libconfig.hpp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7a37b772a3a75d2440165f4546d98ff6e81a17e76438ac9f24e86d11eca2f656",
+      "size": 1430,
+      "source": "data/source/plugin/Config/libconfig.hpp"
     },
     {
       "destination": "data/source/plugin/Config/lockconfig.hpp",
@@ -606,8 +614,8 @@
       "destination": "data/source/plugin/Config/notifsconfig.hpp",
       "install": true,
       "mode": "0644",
-      "sha256": "2115bd4445f11a6ea8f93217538b4261bc6d1d43da0a9eb548dc6bd29913d24c",
-      "size": 774,
+      "sha256": "a2b8b7f56194dbfbb827e6173a8b088adc0efc1fd633f8878e0f981fe4274138",
+      "size": 820,
       "source": "data/source/plugin/Config/notifsconfig.hpp"
     },
     {
@@ -622,8 +630,8 @@
       "destination": "data/source/plugin/Config/rootnodes.cpp",
       "install": true,
       "mode": "0644",
-      "sha256": "43548d2adb87469be24ef33b5d97bdc098382e751a06300b0816a29faac8b2bd",
-      "size": 3273,
+      "sha256": "4eae88cc6c1163ae4e5453300996d9d2541df58919c99412320354674770a1d9",
+      "size": 3302,
       "source": "data/source/plugin/Config/rootnodes.cpp"
     },
     {
@@ -638,8 +646,8 @@
       "destination": "data/source/plugin/Config/serviceconfig.hpp",
       "install": true,
       "mode": "0644",
-      "sha256": "631a1f379b1fce98a5b27bfdd356c74591e687aeb217bf66a0b07dfe0000c251",
-      "size": 1884,
+      "sha256": "30745d8310b3442ee620606e9bfddf973cf40f49db9f7d2f48ee53c769919e06",
+      "size": 1832,
       "source": "data/source/plugin/Config/serviceconfig.hpp"
     },
     {
@@ -662,8 +670,8 @@
       "destination": "data/source/plugin/Config/tokens.hpp",
       "install": true,
       "mode": "0644",
-      "sha256": "32e7e8e8fb0af416605513f5c2e2b16c8cc5096e44d99b1a281748c639126b72",
-      "size": 9437,
+      "sha256": "52b9f1d748007118df16355e76cca40b8ff947d9baf42cba9fbd939160342e56",
+      "size": 9906,
       "source": "data/source/plugin/Config/tokens.hpp"
     },
     {
@@ -678,249 +686,33 @@
       "destination": "data/source/plugin/Config/userpaths.hpp",
       "install": true,
       "mode": "0644",
-      "sha256": "1d229dbe70362006d56c337f8375881c8f774e46c6044c3aa30a6536ac490042",
-      "size": 914,
+      "sha256": "07e490b6d5c76b1376411a16de3fb0bb98beb6e2679f229eb0b97aa16c90272c",
+      "size": 768,
       "source": "data/source/plugin/Config/userpaths.hpp"
     },
     {
       "destination": "data/source/plugin/Config/utilitiesconfig.hpp",
       "install": true,
       "mode": "0644",
-      "sha256": "6c829f348557977f7f44cd5e033b8d70477e4390edf8932047544f79752fd344",
-      "size": 3329,
+      "sha256": "3f4beebfefb016700f58b1bce6e284d25741ca32c5112c92dbae395fea5f482d",
+      "size": 3351,
       "source": "data/source/plugin/Config/utilitiesconfig.hpp"
     },
     {
-      "destination": "data/source/schemes/caelestia/default/dark.txt",
+      "destination": "data/upstream/UPDATE.md",
       "install": true,
       "mode": "0644",
-      "sha256": "7d3caea361fe814936f6253596f6cd6aeee9b18d0f69d0b35f5043631b11c802",
-      "size": 2367,
-      "source": "data/source/schemes/caelestia/default/dark.txt"
+      "sha256": "060278a4e96c3339b301d9790e5e1d988c74f37d1afe5fe114d929d78e7e9ece",
+      "size": 35468,
+      "source": "data/upstream/UPDATE.md"
     },
     {
-      "destination": "data/source/schemes/caelestia/default/light.txt",
+      "destination": "data/upstream/conflicts.json",
       "install": true,
       "mode": "0644",
-      "sha256": "5af50994a4911658a5bf1ccbd5a7c04b582bef3e721f7b9cf76e0adc6fc07364",
-      "size": 2367,
-      "source": "data/source/schemes/caelestia/default/light.txt"
-    },
-    {
-      "destination": "data/source/schemes/catppuccin/frappe/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "1096988ae95b2851ca5a7f4dc13130ef04d8af42d723ab9c8ef3e53bd1fdf4d7",
-      "size": 2105,
-      "source": "data/source/schemes/catppuccin/frappe/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/catppuccin/latte/light.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fc49d79b71d33ea21fe40db2550a5f068533d39cedf1c22249b808da390449e2",
-      "size": 2105,
-      "source": "data/source/schemes/catppuccin/latte/light.txt"
-    },
-    {
-      "destination": "data/source/schemes/catppuccin/macchiato/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "93b69120f77b08d7d0272d35f73d3a32a2185ff7cfc3f8af33d754fb42f49a71",
-      "size": 2105,
-      "source": "data/source/schemes/catppuccin/macchiato/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/catppuccin/mocha/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "330b0311894108a7ac52789b5ae5eac5d4dc520785354ab8fdd17243ca8c44ea",
-      "size": 2105,
-      "source": "data/source/schemes/catppuccin/mocha/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/darkgreen/hard/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "b67cb37a20047df9dea4e84076e0a087d99b02d6957b4bbe3c6bb602a6089e3d",
-      "size": 2105,
-      "source": "data/source/schemes/darkgreen/hard/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/darkgreen/medium/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "632db88254aafc8964f38fecf16ae25bcbc804f10a4af0367399bdfa9613469b",
-      "size": 2105,
-      "source": "data/source/schemes/darkgreen/medium/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/dracula/medium/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "be8b909d1784e40c0d0139c035533fe5bcf2e294b4928b093e8686118a9dc03f",
-      "size": 2106,
-      "source": "data/source/schemes/dracula/medium/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/everblush/medium/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "46cd80717fb37a9aa46fc0cefa35c10c73c444d77f8b58b6b1bdecaee81a67b3",
-      "size": 2106,
-      "source": "data/source/schemes/everblush/medium/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/everforest/hard/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "8ac998c220465b550a1e828cf343ecd5e39230333f63626535957960ffc6a681",
-      "size": 2106,
-      "source": "data/source/schemes/everforest/hard/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/everforest/medium/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "bdf79cd39d828657357878ddedc2bd1606b08e50d52a4bd29f03a20239695492",
-      "size": 2106,
-      "source": "data/source/schemes/everforest/medium/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/everforest/medium/light.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "9c69dbcadb1e95149fa70128839825c9e3eec4fd0171d3b6f4db703375a76974",
-      "size": 2106,
-      "source": "data/source/schemes/everforest/medium/light.txt"
-    },
-    {
-      "destination": "data/source/schemes/everforest/soft/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "0a2a44d022ac6b00ab36144450129ac921cdb5db9f669b5a1f28a48db98ecba6",
-      "size": 2106,
-      "source": "data/source/schemes/everforest/soft/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/gruvbox/hard/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "04e9f4506d3dc9782be1f68f65dc6568c579fa2175fbc4efb512062b4c47192f",
-      "size": 2105,
-      "source": "data/source/schemes/gruvbox/hard/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/gruvbox/hard/light.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "723f915d7148bd83ff028c8bdd3add5928c35cecb9297d483129bae2d9c3eaeb",
-      "size": 2105,
-      "source": "data/source/schemes/gruvbox/hard/light.txt"
-    },
-    {
-      "destination": "data/source/schemes/gruvbox/medium/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "d023d621c8e74c260b51c9dee63b0418ef52714de6004b757968653387dcc77f",
-      "size": 2105,
-      "source": "data/source/schemes/gruvbox/medium/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/gruvbox/medium/light.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "3445e13466ef4fd9722af33094a37e07767ccb64fff2a5d30c8682f30b3e6cee",
-      "size": 2105,
-      "source": "data/source/schemes/gruvbox/medium/light.txt"
-    },
-    {
-      "destination": "data/source/schemes/gruvbox/soft/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "2c4cc93f43b74966c3f930d731646dd4b8a205b38497c08af8e6434216ceae33",
-      "size": 2105,
-      "source": "data/source/schemes/gruvbox/soft/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/gruvbox/soft/light.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "82dc1bed46a40139a1d98c7fe9aea07cd874e1578188bc4dddec5c174cb50628",
-      "size": 2105,
-      "source": "data/source/schemes/gruvbox/soft/light.txt"
-    },
-    {
-      "destination": "data/source/schemes/nord/medium/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "9c123d41d7eff939d2553a37707d2417c73286821c871bf857573364bf0921ae",
-      "size": 2106,
-      "source": "data/source/schemes/nord/medium/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/oldworld/default/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "e7055327e7391b624789a9bd0d6cddd44e7f81cebd3a3b984afca3d7e6709c49",
-      "size": 2105,
-      "source": "data/source/schemes/oldworld/default/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/onedark/default/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "9f1d465ae05869f35b5cdc0dbf37e2490f8b65507c8f3af2448f6844dada7e0d",
-      "size": 2105,
-      "source": "data/source/schemes/onedark/default/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/rosepine/dawn/light.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "07fd0b2f782d0da790de5bd1ebc58a1c343396db5188a6d80261f69da3e089cf",
-      "size": 2105,
-      "source": "data/source/schemes/rosepine/dawn/light.txt"
-    },
-    {
-      "destination": "data/source/schemes/rosepine/main/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "55526c9288495dd63703746e22d7bad52cbc9ee29103a1c4f794f0548f695c7a",
-      "size": 2105,
-      "source": "data/source/schemes/rosepine/main/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/rosepine/moon/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "e8baa7b7aff8f593c5114a62a9801f78c52786a31b21a191be59bdb759a06e4e",
-      "size": 2105,
-      "source": "data/source/schemes/rosepine/moon/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/shadotheme/default/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "19636f0ed6359e22e680fd59e13e3becad7ca8e69fba11f895e3960b209cfeed",
-      "size": 2105,
-      "source": "data/source/schemes/shadotheme/default/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/solarized/medium/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "816dd8fd5099ee34baf1bbffcdb8e564f28284625fb4ad6c2b8d1f24753de1f3",
-      "size": 2106,
-      "source": "data/source/schemes/solarized/medium/dark.txt"
-    },
-    {
-      "destination": "data/source/schemes/tokyonight/medium/dark.txt",
-      "install": true,
-      "mode": "0644",
-      "sha256": "e211c881a1606bd7e6d1a1b47f8f563b44725a6fcb4c449b660394a6b3014569",
-      "size": 2106,
-      "source": "data/source/schemes/tokyonight/medium/dark.txt"
+      "sha256": "59cba5c664b7125a7a389a803a2cf666a08c7e3ffbffa7b41195e51fff95f635",
+      "size": 105304,
+      "source": "data/upstream/conflicts.json"
     },
     {
       "destination": "data/upstream/contributions.json",
@@ -929,6 +721,14 @@
       "sha256": "5aa57751347e6ea07437e83742cb742186e9b7fccefd6c30d2014b4ecc5a250e",
       "size": 11328,
       "source": "data/upstream/contributions.json"
+    },
+    {
+      "destination": "data/upstream/credits.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2230db8beba2bc0c119588b0ab9ccdf61e68360b1797711dc6afb1b151ab5614",
+      "size": 14781,
+      "source": "data/upstream/credits.json"
     },
     {
       "destination": "data/upstream/divergence.json",
@@ -942,7 +742,7 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "9fe43ab6bd26bb37a8ded1f2a839ad7b06155de697f348c78f2986159aea8b88",
+      "sha256": "ad68d402ddd2cd8350bd07f272cc3931f454ac291ac500cabd5d3e195653038f",
       "size": 15234,
       "source": "data/upstream/integration.json"
     },
@@ -950,16 +750,24 @@
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "27591c0df6b5882a82065bd623c56ca9c5e1ef7472d012af4e1fd471109d1caf",
-      "size": 144916,
+      "sha256": "4785dbd58e63af10fddadd8fea5b5eb912cdcf04f7780978c447803848409e08",
+      "size": 131677,
       "source": "data/upstream/lock.json"
+    },
+    {
+      "destination": "data/upstream/report.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e1489907be6d03474be2bccca8cb5c1627f8788afd041f16895c7b9f0a7fab5d",
+      "size": 335149,
+      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "cf2d6136e45b11f5710b867a8ea2df82389016695714a97671607a074359dd4d",
-      "size": 1488,
+      "sha256": "aa2f83657f354d30924b2b2078dcf43afe0de8bac615e09134a26fcfd9007ab0",
+      "size": 1597,
       "source": "item.toml"
     },
     {
@@ -1054,8 +862,8 @@
       "destination": "qml/components/AnimLoader.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5621670b4f2d97711571d842ae09da861f871e644b9afe5941b05384c8ae5c8f",
-      "size": 845,
+      "sha256": "00d5c6aee5abb263dff89f7de42ac4f8833c36c5f9a4dd9a54c20ad7072630c3",
+      "size": 886,
       "source": "qml/components/AnimLoader.qml"
     },
     {
@@ -1142,8 +950,8 @@
       "destination": "qml/components/containers/StyledWindow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7e52c1d1bdb5725c87de3d8491a830f90f0aa343d4733bbccf55d0d9d59389f5",
-      "size": 267,
+      "sha256": "15b9fd9e6ec591a96da9ce448c7e78efab388867624bbf6e2ecce439efbd73f5",
+      "size": 408,
       "source": "qml/components/containers/StyledWindow.qml"
     },
     {
@@ -1366,8 +1174,8 @@
       "destination": "qml/components/effects/ColouredIcon.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "634bcf8886a4fe7ec0afc5f90a190603c9ab26221f477ad6222c408777a29a27",
-      "size": 658,
+      "sha256": "02e3e1f081b84f4d514e60a1ee1a89a8e8462a4606a25300c14354a62090dc87",
+      "size": 433,
       "source": "qml/components/effects/ColouredIcon.qml"
     },
     {
@@ -1382,9 +1190,17 @@
       "destination": "qml/components/effects/Elevation.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0f41efce848c6cf407d2fa34bb2e94e6543290b48cfb0719f711950975db19b2",
-      "size": 396,
+      "sha256": "206a38ce865bea4005837e4feaf79f52eaa78eb74fd3c259096de8f1cb05db0a",
+      "size": 355,
       "source": "qml/components/effects/Elevation.qml"
+    },
+    {
+      "destination": "qml/components/effects/InvertedCorners.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cdb7dfb779b0daf643f00fa304fd1c9d21351e3e660cf778993cc6847f4c7f0c",
+      "size": 1427,
+      "source": "qml/components/effects/InvertedCorners.qml"
     },
     {
       "destination": "qml/components/effects/Mask.qml",
@@ -1398,17 +1214,9 @@
       "destination": "qml/components/effects/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "4714943bdae000dc2ee383716a161793227330f79375222018e884259d68b6ee",
-      "size": 110,
+      "sha256": "4832ca59312ee7e3b1639926dee4861d86c770b59e192d3ba5b985928e2771f9",
+      "size": 150,
       "source": "qml/components/effects/qmldir"
-    },
-    {
-      "destination": "qml/components/filedialog/CurrentItem.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "07a3313de3747bfffdfdeeab84173d03170a2246b3c6f89ac5581a4a41febfab",
-      "size": 3109,
-      "source": "qml/components/filedialog/CurrentItem.qml"
     },
     {
       "destination": "qml/components/filedialog/DialogButtons.qml",
@@ -1417,6 +1225,14 @@
       "sha256": "8358b6f824bf64a3ca1a3178b091a1fa62b454ca6324edb6e4a7b0538e53cc08",
       "size": 2783,
       "source": "qml/components/filedialog/DialogButtons.qml"
+    },
+    {
+      "destination": "qml/components/filedialog/DialogState.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e85af780495e0351a6fa7994895087531f682399e0855194a37f5564be271146",
+      "size": 1988,
+      "source": "qml/components/filedialog/DialogState.qml"
     },
     {
       "destination": "qml/components/filedialog/FileDialog.qml",
@@ -1435,6 +1251,14 @@
       "source": "qml/components/filedialog/FolderContents.qml"
     },
     {
+      "destination": "qml/components/filedialog/FooterSearch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f171d130eaae4daf887790e45e702dd3b0912645cb516f1b0357b134575139a5",
+      "size": 1785,
+      "source": "qml/components/filedialog/FooterSearch.qml"
+    },
+    {
       "destination": "qml/components/filedialog/HeaderBar.qml",
       "install": true,
       "mode": "0644",
@@ -1451,35 +1275,19 @@
       "source": "qml/components/filedialog/Sidebar.qml"
     },
     {
-      "destination": "qml/components/filedialog/Sizes.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fd3637d2c748ba04d4e119df7d054d96fe2a7b54d59c9f2c9f45d4cc0d0b0663",
-      "size": 118,
-      "source": "qml/components/filedialog/Sizes.qml"
-    },
-    {
       "destination": "qml/components/filedialog/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "5e7fedcf3a99a70c9d5aa5dbff6d8327d3cf4cf46c7334e8c2d1670359306e12",
-      "size": 218,
+      "sha256": "61b7269b7efcd2b52798062a72c62a98132987ea1ffb80f6a5466416917d5b23",
+      "size": 222,
       "source": "qml/components/filedialog/qmldir"
-    },
-    {
-      "destination": "qml/components/images/FadeImage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "63f4aba8f34193ee3ae4b722c266ba9aca3dc91347bd2bd9e1195182ad84310c",
-      "size": 1853,
-      "source": "qml/components/images/FadeImage.qml"
     },
     {
       "destination": "qml/components/images/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "6c0555ee2ced1f71f190e0985c12e1be8236811d4ad65dd1067b9ee9464418b2",
-      "size": 28,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
       "source": "qml/components/images/qmldir"
     },
     {
@@ -1531,19 +1339,11 @@
       "source": "qml/components/misc/FocusGrab.qml"
     },
     {
-      "destination": "qml/components/misc/Ref.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "9d00330ddda0749f754260f0340dc59532051243a419a0e507e0f4a103104cd5",
-      "size": 158,
-      "source": "qml/components/misc/Ref.qml"
-    },
-    {
       "destination": "qml/components/misc/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "e11fb0ed305db38c7fedc9bac401230fc9212deb798fff4b9f10890f1608ac9a",
-      "size": 82,
+      "sha256": "b61b64d2c0baad8055fec596f7e3866c7794d1cf0036a6208f103d28a0e5d027",
+      "size": 66,
       "source": "qml/components/misc/qmldir"
     },
     {
@@ -1579,12 +1379,12 @@
       "source": "qml/components/widgets/CoverArt.qml"
     },
     {
-      "destination": "qml/components/widgets/ExtraIndicator.qml",
+      "destination": "qml/components/widgets/FadeImage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "02e128a942477625e41394a504d625f23d4737477088ba16b70881ac4edd28b0",
-      "size": 1073,
-      "source": "qml/components/widgets/ExtraIndicator.qml"
+      "sha256": "63f4aba8f34193ee3ae4b722c266ba9aca3dc91347bd2bd9e1195182ad84310c",
+      "size": 1853,
+      "source": "qml/components/widgets/FadeImage.qml"
     },
     {
       "destination": "qml/components/widgets/WallpaperImpl.qml",
@@ -1603,11 +1403,35 @@
       "source": "qml/components/widgets/WavyTopRect.qml"
     },
     {
+      "destination": "qml/components/widgets/notifs/NotifGroupList.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1058bfe51f7895ccd0efd7451738647645b6cde5dacf972988a2c831a44c5b88",
+      "size": 4714,
+      "source": "qml/components/widgets/notifs/NotifGroupList.qml"
+    },
+    {
+      "destination": "qml/components/widgets/notifs/NotifSwipeArea.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7db519727a1b18f8051986df19cb2bfc32eca59f16b38eee15e984a8fd30b414",
+      "size": 2141,
+      "source": "qml/components/widgets/notifs/NotifSwipeArea.qml"
+    },
+    {
+      "destination": "qml/components/widgets/notifs/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7832ac57480477dd8fa4810f3de302d0897af701cb6cd235c8296572f471eb9",
+      "size": 76,
+      "source": "qml/components/widgets/notifs/qmldir"
+    },
+    {
       "destination": "qml/components/widgets/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "a0f8d87b114e34e6a749aacb7ca2d4fda7ed0a0370dc5cf3f4f2de5d60e07b8a",
-      "size": 132,
+      "sha256": "3924833290290b851ea51bfc06d591e2b622fca7371a0ebdae4c4d9dfdb462ef",
+      "size": 122,
       "source": "qml/components/widgets/qmldir"
     },
     {
@@ -1694,8 +1518,8 @@
       "destination": "qml/config/GlobalConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3ed9825efb604b7ee28b7079c39addc1644f09489fbadf5ea46bd189a017fa25",
-      "size": 71665,
+      "sha256": "e6b3921b83568492808fe73fea78098d7b2de174e3aaba3d8d017f892f6af31b",
+      "size": 71315,
       "source": "qml/config/GlobalConfig.qml"
     },
     {
@@ -1734,8 +1558,8 @@
       "destination": "qml/config/TokenConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "07c0fa16eedf88d4f690bdafc4722072c8cddf9286d9faddfee0f016843f9474",
-      "size": 24997,
+      "sha256": "2a03877d0aeac6d1992d01c3ec42ca2283fccb730a1269835acd2157f558e1d7",
+      "size": 26319,
       "source": "qml/config/TokenConfig.qml"
     },
     {
@@ -1771,11 +1595,19 @@
       "source": "qml/daemons/BatteryMonitor.qml"
     },
     {
+      "destination": "qml/daemons/BlurController.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da2d8655256e58d93b14f4587b09f7c52a0813ec916b590b0c8b8b17d15ecaae",
+      "size": 2037,
+      "source": "qml/daemons/BlurController.qml"
+    },
+    {
       "destination": "qml/daemons/GameMode.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "32d7287bd123a11d309f5601b15d804959e655fd6521c8831a03613b4a27d7aa",
-      "size": 1667,
+      "sha256": "78bd9c23f587dfaa29658554710f5baedeb1220eff1f3d9b8d31893c569dd538",
+      "size": 1655,
       "source": "qml/daemons/GameMode.qml"
     },
     {
@@ -1790,8 +1622,8 @@
       "destination": "qml/daemons/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "33479364d49c8549c0645b80ccaa8d8d206450d2b8c0d93676d3966f1cdfe047",
-      "size": 92,
+      "sha256": "f2958d0fd8da0ff2995e22b77b5bcddecf4ba669454a09279a090a75e5b7d2f3",
+      "size": 130,
       "source": "qml/daemons/qmldir"
     },
     {
@@ -2174,8 +2006,8 @@
       "destination": "qml/modules/dashboard/Wrapper.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b35642caefe1dfa2e75e2ed1d1d1c09a40b2da7815f6ed6384c0b0502cba2c4e",
-      "size": 2051,
+      "sha256": "95e26f330331318ea86aecaeead9d6036daa14f28063c364c48a04f8c6989561",
+      "size": 2056,
       "source": "qml/modules/dashboard/Wrapper.qml"
     },
     {
@@ -2366,8 +2198,8 @@
       "destination": "qml/modules/drawers/Exclusions.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "93969a82918fbcda1728e14422a6d0d8137065d72782d5029b61c949e288b806",
-      "size": 765,
+      "sha256": "ae38762b264e6d393f991ef65fbdc4d1b88b6b8415091d9727f30a9101180f6d",
+      "size": 803,
       "source": "qml/modules/drawers/Exclusions.qml"
     },
     {
@@ -2379,11 +2211,19 @@
       "source": "qml/modules/drawers/Interactions.qml"
     },
     {
+      "destination": "qml/modules/drawers/PanelBlobs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7b78b2d59ae1601d7240fc4b02b398ddaff20b67d6286114752fec5d92a09644",
+      "size": 3974,
+      "source": "qml/modules/drawers/PanelBlobs.qml"
+    },
+    {
       "destination": "qml/modules/drawers/Panels.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ecda7e6877c1badf819676b6f46c25b04dc0b5363fcf8c20265b46fc98168353",
-      "size": 4171,
+      "sha256": "ee5346fac0821c3d37c34198d03c28d399194e3f0d28254e1691bbf926a0c0f1",
+      "size": 4245,
       "source": "qml/modules/drawers/Panels.qml"
     },
     {
@@ -2395,19 +2235,11 @@
       "source": "qml/modules/drawers/Regions.qml"
     },
     {
-      "destination": "qml/modules/drawers/ScreenCorners.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "17761da20fa06891bc305050bd9ec53a2e24ba7a59ea4347792194686ce20c15",
-      "size": 1171,
-      "source": "qml/modules/drawers/ScreenCorners.qml"
-    },
-    {
       "destination": "qml/modules/drawers/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "3ba8bec9a61c62f936f9325c3bfb414bef8ef3b6f424c79094c84277043a7066",
-      "size": 170,
+      "sha256": "0fd9da61e6cebdcf6fcdcfd7d79690c645e35f261338fc6e3fc74dc8c391cce1",
+      "size": 200,
       "source": "qml/modules/drawers/qmldir"
     },
     {
@@ -2483,14 +2315,6 @@
       "source": "qml/modules/launcher/items/SchemeItem.qml"
     },
     {
-      "destination": "qml/modules/launcher/items/VariantItem.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "38db90b3726fc5bfa139daed83459b9c69d67bb3804211656097efe62d6691cb",
-      "size": 2094,
-      "source": "qml/modules/launcher/items/VariantItem.qml"
-    },
-    {
       "destination": "qml/modules/launcher/items/WallpaperItem.qml",
       "install": true,
       "mode": "0644",
@@ -2502,8 +2326,8 @@
       "destination": "qml/modules/launcher/items/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "7d420cb29e699c95275594c1cf17a03284280a26916b1b7dfd39fe8481aeeea6",
-      "size": 178,
+      "sha256": "586d77184a9c787ee5ec191c0c79bb7ae9599e7543d6b9924a89ecfb18c9f08a",
+      "size": 146,
       "source": "qml/modules/launcher/items/qmldir"
     },
     {
@@ -3054,8 +2878,8 @@
       "destination": "qml/modules/nexus/pages/ServicesPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "53937ced52caca60e4474e05ff2d66eba7aaaa22a05920c9209621ba8c6e6ee9",
-      "size": 7084,
+      "sha256": "3087e15305dada021987dc899d86c6289be56750002a5e96b268912b9b05f4ce",
+      "size": 7314,
       "source": "qml/modules/nexus/pages/ServicesPage.qml"
     },
     {
@@ -3206,8 +3030,8 @@
       "destination": "qml/modules/nexus/pages/panels/LauncherPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1dd821c8426ac12c1326971fb72236384bb582a9c11839b9042104f921825b6c",
-      "size": 4788,
+      "sha256": "649c31114c37ea437b2f52e265d900bfb837f2f2cfbf590b13499a2337d5eb3b",
+      "size": 4587,
       "source": "qml/modules/nexus/pages/panels/LauncherPanel.qml"
     },
     {
@@ -3366,32 +3190,24 @@
       "destination": "qml/modules/notifications/Content.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "57dfe958dc78ed114ada706a648296f832c08fec40eef90b371ed7b9d9ac7dda",
-      "size": 6448,
+      "sha256": "1702cefec9b591a19227de936900e54f0ea6c91195237fd18c6c315f04816b4e",
+      "size": 7064,
       "source": "qml/modules/notifications/Content.qml"
-    },
-    {
-      "destination": "qml/modules/notifications/Notification.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "412e8631036ba8fe7f5bc72b4dc381726d72c72a8450f6eca132fad9f57202df",
-      "size": 19242,
-      "source": "qml/modules/notifications/Notification.qml"
     },
     {
       "destination": "qml/modules/notifications/Wrapper.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c71ec2557dff6acde55e7dae8f39a142e8dadf4eecd5fa7b4587476b1b12c6e9",
-      "size": 605,
+      "sha256": "b358dad96af8462d0069c91678a887497963bb8bab3b6f23282ec8a9de6fee08",
+      "size": 770,
       "source": "qml/modules/notifications/Wrapper.qml"
     },
     {
       "destination": "qml/modules/notifications/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "10571bb47bfb3cd0639fadd71a99cfa066ff08330f30a1387ff13c8c4d1e7419",
-      "size": 82,
+      "sha256": "af54e17ce7673432026a6df7d2b3e918230dd4ec4cf891e04af6fdf6d56b9f08",
+      "size": 48,
       "source": "qml/modules/notifications/qmldir"
     },
     {
@@ -3417,6 +3233,30 @@
       "sha256": "af54e17ce7673432026a6df7d2b3e918230dd4ec4cf891e04af6fdf6d56b9f08",
       "size": 48,
       "source": "qml/modules/osd/qmldir"
+    },
+    {
+      "destination": "qml/modules/overlays/RegionSelectOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5d3407605ac8f621d4e4259fe368dcd8757661bbae7eb021261bcb52b9471e8b",
+      "size": 2342,
+      "source": "qml/modules/overlays/RegionSelectOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/overlays/RegionState.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ff30f48f537ed36d8184aaed3ffe6e3011dd7d765c4e13f21e715f7766932f4",
+      "size": 460,
+      "source": "qml/modules/overlays/RegionState.qml"
+    },
+    {
+      "destination": "qml/modules/overlays/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "402f4ca5ed462408945d2f8bcf9cc1357d81fd2ec8bd3082e7c7389c1f2dfd03",
+      "size": 80,
+      "source": "qml/modules/overlays/qmldir"
     },
     {
       "destination": "qml/modules/session/Content.qml",
@@ -3451,22 +3291,6 @@
       "source": "qml/modules/sidebar/Content.qml"
     },
     {
-      "destination": "qml/modules/sidebar/Notif.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "3e5eb3bbba1d8ffd530d3bc71e515d8cbc1293517177f768cc9503ebef6aa372",
-      "size": 5766,
-      "source": "qml/modules/sidebar/Notif.qml"
-    },
-    {
-      "destination": "qml/modules/sidebar/NotifActionList.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "7ab4f997d745adbd23824e62a56b1fe8df6fbcd8f27ab9df4369f3ea5d127868",
-      "size": 6088,
-      "source": "qml/modules/sidebar/NotifActionList.qml"
-    },
-    {
       "destination": "qml/modules/sidebar/NotifDock.qml",
       "install": true,
       "mode": "0644",
@@ -3478,17 +3302,9 @@
       "destination": "qml/modules/sidebar/NotifDockList.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1a2d1f5b99aad659145bc6c3686f6ab855670a285c05105967b9c943d3b2eb02",
-      "size": 4401,
+      "sha256": "0da1fc554a3c9c6c99643d2a1f2da25978abefe8ce42b9ddc9c55665b03a0fd5",
+      "size": 4104,
       "source": "qml/modules/sidebar/NotifDockList.qml"
-    },
-    {
-      "destination": "qml/modules/sidebar/NotifGroup.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "2813c3ab0c95e7f18a244fea178cf0382e844ea4e58d8b570c53e89ad2789a7a",
-      "size": 9806,
-      "source": "qml/modules/sidebar/NotifGroup.qml"
     },
     {
       "destination": "qml/modules/sidebar/NotifGroupList.qml",
@@ -3518,8 +3334,8 @@
       "destination": "qml/modules/sidebar/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "d93af4460f6134af67d57f47cd7cbb21e7dd035bd645599283f44bf991fcd1f3",
-      "size": 260,
+      "sha256": "9505b78ac1aab0fd5ab7d6ab54ba5f552218cb02a8bb58ed00f9546d26e9c5e5",
+      "size": 170,
       "source": "qml/modules/sidebar/qmldir"
     },
     {
@@ -4374,8 +4190,8 @@
       "destination": "qml/services/Audio.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c7d8fe8bfc729ce866bcd716ce59927a1b4ee96a4d89c6578ac1c7c81e9e8d27",
-      "size": 6193,
+      "sha256": "c7ab8bf3f143ff392aac253ae9417cb88eac21bf9a54ef91cc186345009d3f82",
+      "size": 6181,
       "source": "qml/services/Audio.qml"
     },
     {
@@ -4398,9 +4214,17 @@
       "destination": "qml/services/Hypr.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "569352850f0b99f5607ba0572b75f68821b7b00ccd05d7c21eb86b3cf2ee18d0",
-      "size": 8824,
+      "sha256": "7e2359fd01a56312180fef83f4078d6e1bd212c2f11fb80dbdffe11e950a7373",
+      "size": 8698,
       "source": "qml/services/Hypr.qml"
+    },
+    {
+      "destination": "qml/services/InternalIpc.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79cbe0fb37b617405cd85ff37cd20137099f6c9b3b597df7840cd286ba8fbf16",
+      "size": 1343,
+      "source": "qml/services/InternalIpc.qml"
     },
     {
       "destination": "qml/services/Nmcli.qml",
@@ -4411,27 +4235,19 @@
       "source": "qml/services/Nmcli.qml"
     },
     {
-      "destination": "qml/services/NotifData.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "95db384f60de6a4beff87b7010d18dc91e3cac90e18b0aa0fcc1ed388d9cd08d",
-      "size": 8109,
-      "source": "qml/services/NotifData.qml"
-    },
-    {
       "destination": "qml/services/Notifs.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ceacd13755dc7800c57647a982f70abcbe3f353efd9c1868987485de26b24fe1",
-      "size": 5053,
+      "sha256": "6fa289ad9ca5bd44764cf5a37a15864d842406a7454e70200ccf67014985429f",
+      "size": 2844,
       "source": "qml/services/Notifs.qml"
     },
     {
       "destination": "qml/services/Players.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "52b991c8219b9122623a258aa24a4bcec3edf817fa3d9e51b9e2e20e3deb0778",
-      "size": 5220,
+      "sha256": "916315f4194007a22a697224ed7f873bc9271aa16fb96d9ecdb565e8c2c2a001",
+      "size": 5208,
       "source": "qml/services/Players.qml"
     },
     {
@@ -4494,8 +4310,8 @@
       "destination": "qml/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "0df8f082e45fcd882eb1c4acc0e74bc19c4240e22bbe9e8bf80bf0ab694dbd65",
-      "size": 494,
+      "sha256": "5b4e75b3c32ebe34053d9f18e4b8be18c58552f498e37082dd59a50b297c0450",
+      "size": 508,
       "source": "qml/services/qmldir"
     },
     {
@@ -4510,7 +4326,7 @@
       "destination": "qml/utils/Icons.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f2dc58a2e83356d5503939aaf9c08317f8b5503b57e131416da0a924e2817459",
+      "sha256": "1d5562ad7b3361bdc83763f867660c0ed039c160e6819385993583d287dd7c7a",
       "size": 7467,
       "source": "qml/utils/Icons.qml"
     },
@@ -4534,8 +4350,8 @@
       "destination": "qml/utils/Paths.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "05d558016d509b43c85de2dd4a6b05a4cc3f94bac527ac1f6127d6c0ab88cad1",
-      "size": 1782,
+      "sha256": "3e3101e8f3ab72c59b8285d6e7054bfb4f3d0c2dd9170c4e71acae05ffc3ab40",
+      "size": 1343,
       "source": "qml/utils/Paths.qml"
     },
     {
@@ -4630,151 +4446,151 @@
   "id": "caelestia",
   "parts": {
     "colorscheme/caelestia-catppuccin-frappe": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-catppuccin-frappe.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-latte": {
-      "bytes": 58629,
+      "bytes": 58738,
       "files": [
         "data/colorschemes/caelestia-catppuccin-latte.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-macchiato": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-catppuccin-macchiato.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-mocha": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-catppuccin-mocha.json"
       ]
     },
     "colorscheme/caelestia-darkgreen": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-darkgreen.json"
       ]
     },
     "colorscheme/caelestia-darkgreen-hard": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-darkgreen-hard.json"
       ]
     },
     "colorscheme/caelestia-dracula": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-dracula.json"
       ]
     },
     "colorscheme/caelestia-everblush": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-everblush.json"
       ]
     },
     "colorscheme/caelestia-everforest": {
-      "bytes": 59050,
+      "bytes": 59159,
       "files": [
         "data/colorschemes/caelestia-everforest.json"
       ]
     },
     "colorscheme/caelestia-everforest-hard": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-everforest-hard.json"
       ]
     },
     "colorscheme/caelestia-everforest-soft": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-everforest-soft.json"
       ]
     },
     "colorscheme/caelestia-gruvbox": {
-      "bytes": 59050,
+      "bytes": 59159,
       "files": [
         "data/colorschemes/caelestia-gruvbox.json"
       ]
     },
     "colorscheme/caelestia-gruvbox-hard": {
-      "bytes": 59050,
+      "bytes": 59159,
       "files": [
         "data/colorschemes/caelestia-gruvbox-hard.json"
       ]
     },
     "colorscheme/caelestia-gruvbox-soft": {
-      "bytes": 59050,
+      "bytes": 59159,
       "files": [
         "data/colorschemes/caelestia-gruvbox-soft.json"
       ]
     },
     "colorscheme/caelestia-nord": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-nord.json"
       ]
     },
     "colorscheme/caelestia-oldworld": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-oldworld.json"
       ]
     },
     "colorscheme/caelestia-onedark": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-onedark.json"
       ]
     },
     "colorscheme/caelestia-rosepine": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-rosepine.json"
       ]
     },
     "colorscheme/caelestia-rosepine-dawn": {
-      "bytes": 58629,
+      "bytes": 58738,
       "files": [
         "data/colorschemes/caelestia-rosepine-dawn.json"
       ]
     },
     "colorscheme/caelestia-rosepine-moon": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-rosepine-moon.json"
       ]
     },
     "colorscheme/caelestia-shadotheme": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-shadotheme.json"
       ]
     },
     "colorscheme/caelestia-signature": {
-      "bytes": 59050,
+      "bytes": 59159,
       "files": [
         "data/colorschemes/caelestia-signature.json"
       ]
     },
     "colorscheme/caelestia-solarized": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-solarized.json"
       ]
     },
     "colorscheme/caelestia-tokyonight": {
-      "bytes": 58628,
+      "bytes": 58737,
       "files": [
         "data/colorschemes/caelestia-tokyonight.json"
       ]
     },
     "core": {
-      "bytes": 58204,
+      "bytes": 58313,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -4785,7 +4601,7 @@
       ]
     },
     "desktop": {
-      "bytes": 6904624,
+      "bytes": 7275866,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/caelestia-catppuccin-frappe.json",
@@ -4856,6 +4672,7 @@
         "data/source/plugin/Config/fontbuilder.hpp",
         "data/source/plugin/Config/generalconfig.hpp",
         "data/source/plugin/Config/launcherconfig.hpp",
+        "data/source/plugin/Config/libconfig.hpp",
         "data/source/plugin/Config/lockconfig.hpp",
         "data/source/plugin/Config/nexusconfig.hpp",
         "data/source/plugin/Config/notifsconfig.hpp",
@@ -4869,39 +4686,14 @@
         "data/source/plugin/Config/tokensattached.hpp",
         "data/source/plugin/Config/userpaths.hpp",
         "data/source/plugin/Config/utilitiesconfig.hpp",
-        "data/source/schemes/caelestia/default/dark.txt",
-        "data/source/schemes/caelestia/default/light.txt",
-        "data/source/schemes/catppuccin/frappe/dark.txt",
-        "data/source/schemes/catppuccin/latte/light.txt",
-        "data/source/schemes/catppuccin/macchiato/dark.txt",
-        "data/source/schemes/catppuccin/mocha/dark.txt",
-        "data/source/schemes/darkgreen/hard/dark.txt",
-        "data/source/schemes/darkgreen/medium/dark.txt",
-        "data/source/schemes/dracula/medium/dark.txt",
-        "data/source/schemes/everblush/medium/dark.txt",
-        "data/source/schemes/everforest/hard/dark.txt",
-        "data/source/schemes/everforest/medium/dark.txt",
-        "data/source/schemes/everforest/medium/light.txt",
-        "data/source/schemes/everforest/soft/dark.txt",
-        "data/source/schemes/gruvbox/hard/dark.txt",
-        "data/source/schemes/gruvbox/hard/light.txt",
-        "data/source/schemes/gruvbox/medium/dark.txt",
-        "data/source/schemes/gruvbox/medium/light.txt",
-        "data/source/schemes/gruvbox/soft/dark.txt",
-        "data/source/schemes/gruvbox/soft/light.txt",
-        "data/source/schemes/nord/medium/dark.txt",
-        "data/source/schemes/oldworld/default/dark.txt",
-        "data/source/schemes/onedark/default/dark.txt",
-        "data/source/schemes/rosepine/dawn/light.txt",
-        "data/source/schemes/rosepine/main/dark.txt",
-        "data/source/schemes/rosepine/moon/dark.txt",
-        "data/source/schemes/shadotheme/default/dark.txt",
-        "data/source/schemes/solarized/medium/dark.txt",
-        "data/source/schemes/tokyonight/medium/dark.txt",
+        "data/upstream/UPDATE.md",
+        "data/upstream/conflicts.json",
         "data/upstream/contributions.json",
+        "data/upstream/credits.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
+        "data/upstream/report.json",
         "preview.webp",
         "qml/Scene.qml",
         "qml/assets/bongocat.gif",
@@ -4954,17 +4746,17 @@
         "qml/components/effects/ColouredIcon.qml",
         "qml/components/effects/Colouriser.qml",
         "qml/components/effects/Elevation.qml",
+        "qml/components/effects/InvertedCorners.qml",
         "qml/components/effects/Mask.qml",
         "qml/components/effects/qmldir",
-        "qml/components/filedialog/CurrentItem.qml",
         "qml/components/filedialog/DialogButtons.qml",
+        "qml/components/filedialog/DialogState.qml",
         "qml/components/filedialog/FileDialog.qml",
         "qml/components/filedialog/FolderContents.qml",
+        "qml/components/filedialog/FooterSearch.qml",
         "qml/components/filedialog/HeaderBar.qml",
         "qml/components/filedialog/Sidebar.qml",
-        "qml/components/filedialog/Sizes.qml",
         "qml/components/filedialog/qmldir",
-        "qml/components/images/FadeImage.qml",
         "qml/components/images/qmldir",
         "qml/components/launcher/caelestia-launcher/Main.qml",
         "qml/components/launcher/caelestia-launcher/component.toml",
@@ -4972,15 +4764,17 @@
         "qml/components/lockscreen/caelestia-lock/component.toml",
         "qml/components/misc/CustomShortcut.qml",
         "qml/components/misc/FocusGrab.qml",
-        "qml/components/misc/Ref.qml",
         "qml/components/misc/qmldir",
         "qml/components/qmldir",
         "qml/components/recording/caelestia-recording/Main.qml",
         "qml/components/recording/caelestia-recording/component.toml",
         "qml/components/widgets/CoverArt.qml",
-        "qml/components/widgets/ExtraIndicator.qml",
+        "qml/components/widgets/FadeImage.qml",
         "qml/components/widgets/WallpaperImpl.qml",
         "qml/components/widgets/WavyTopRect.qml",
+        "qml/components/widgets/notifs/NotifGroupList.qml",
+        "qml/components/widgets/notifs/NotifSwipeArea.qml",
+        "qml/components/widgets/notifs/qmldir",
         "qml/components/widgets/qmldir",
         "qml/config/BarWorkspaceCapitalisation.qml",
         "qml/config/BarWorkspaceDisplay.qml",
@@ -5002,6 +4796,7 @@
         "qml/config/WallpaperTransition.qml",
         "qml/config/qmldir",
         "qml/daemons/BatteryMonitor.qml",
+        "qml/daemons/BlurController.qml",
         "qml/daemons/GameMode.qml",
         "qml/daemons/Shortcuts.qml",
         "qml/daemons/qmldir",
@@ -5078,9 +4873,9 @@
         "qml/modules/drawers/Drawers.qml",
         "qml/modules/drawers/Exclusions.qml",
         "qml/modules/drawers/Interactions.qml",
+        "qml/modules/drawers/PanelBlobs.qml",
         "qml/modules/drawers/Panels.qml",
         "qml/modules/drawers/Regions.qml",
-        "qml/modules/drawers/ScreenCorners.qml",
         "qml/modules/drawers/qmldir",
         "qml/modules/launcher/AppList.qml",
         "qml/modules/launcher/Content.qml",
@@ -5091,7 +4886,6 @@
         "qml/modules/launcher/items/AppItem.qml",
         "qml/modules/launcher/items/CalcItem.qml",
         "qml/modules/launcher/items/SchemeItem.qml",
-        "qml/modules/launcher/items/VariantItem.qml",
         "qml/modules/launcher/items/WallpaperItem.qml",
         "qml/modules/launcher/items/qmldir",
         "qml/modules/launcher/qmldir",
@@ -5202,21 +4996,20 @@
         "qml/modules/nexus/pages/wallandstyle/qmldir",
         "qml/modules/nexus/qmldir",
         "qml/modules/notifications/Content.qml",
-        "qml/modules/notifications/Notification.qml",
         "qml/modules/notifications/Wrapper.qml",
         "qml/modules/notifications/qmldir",
         "qml/modules/osd/Content.qml",
         "qml/modules/osd/Wrapper.qml",
         "qml/modules/osd/qmldir",
+        "qml/modules/overlays/RegionSelectOverlay.qml",
+        "qml/modules/overlays/RegionState.qml",
+        "qml/modules/overlays/qmldir",
         "qml/modules/session/Content.qml",
         "qml/modules/session/Wrapper.qml",
         "qml/modules/session/qmldir",
         "qml/modules/sidebar/Content.qml",
-        "qml/modules/sidebar/Notif.qml",
-        "qml/modules/sidebar/NotifActionList.qml",
         "qml/modules/sidebar/NotifDock.qml",
         "qml/modules/sidebar/NotifDockList.qml",
-        "qml/modules/sidebar/NotifGroup.qml",
         "qml/modules/sidebar/NotifGroupList.qml",
         "qml/modules/sidebar/Props.qml",
         "qml/modules/sidebar/Wrapper.qml",
@@ -5331,8 +5124,8 @@
         "qml/services/Brightness.qml",
         "qml/services/Colours.qml",
         "qml/services/Hypr.qml",
+        "qml/services/InternalIpc.qml",
         "qml/services/Nmcli.qml",
-        "qml/services/NotifData.qml",
         "qml/services/Notifs.qml",
         "qml/services/Players.qml",
         "qml/services/Recorder.qml",
@@ -5362,7 +5155,7 @@
       ]
     },
     "desktopWidgets/caelestia-widgets": {
-      "bytes": 4514823,
+      "bytes": 4506204,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5386,7 +5179,6 @@
         "qml/config/GlobalConfig.qml",
         "qml/config/GpuType.qml",
         "qml/config/LyricsBackend.qml",
-        "qml/config/NotifsFullscreen.qml",
         "qml/config/TemperatureUnit.qml",
         "qml/config/TokenConfig.qml",
         "qml/config/Tokens.qml",
@@ -5446,8 +5238,8 @@
         "qml/services/Brightness.qml",
         "qml/services/Colours.qml",
         "qml/services/Hypr.qml",
+        "qml/services/InternalIpc.qml",
         "qml/services/Nmcli.qml",
-        "qml/services/NotifData.qml",
         "qml/services/Notifs.qml",
         "qml/services/Players.qml",
         "qml/services/Recorder.qml",
@@ -5471,7 +5263,7 @@
       ]
     },
     "launcher/caelestia-launcher": {
-      "bytes": 4591565,
+      "bytes": 4580960,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5509,7 +5301,6 @@
         "qml/config/GlobalConfig.qml",
         "qml/config/GpuType.qml",
         "qml/config/LyricsBackend.qml",
-        "qml/config/NotifsFullscreen.qml",
         "qml/config/TemperatureUnit.qml",
         "qml/config/TokenConfig.qml",
         "qml/config/Tokens.qml",
@@ -5524,7 +5315,6 @@
         "qml/modules/launcher/items/AppItem.qml",
         "qml/modules/launcher/items/CalcItem.qml",
         "qml/modules/launcher/items/SchemeItem.qml",
-        "qml/modules/launcher/items/VariantItem.qml",
         "qml/modules/launcher/items/WallpaperItem.qml",
         "qml/modules/launcher/items/qmldir",
         "qml/modules/launcher/qmldir",
@@ -5590,8 +5380,8 @@
         "qml/services/Brightness.qml",
         "qml/services/Colours.qml",
         "qml/services/Hypr.qml",
+        "qml/services/InternalIpc.qml",
         "qml/services/Nmcli.qml",
-        "qml/services/NotifData.qml",
         "qml/services/Notifs.qml",
         "qml/services/Players.qml",
         "qml/services/Recorder.qml",
@@ -5615,7 +5405,7 @@
       ]
     },
     "lockscreen/caelestia-lock": {
-      "bytes": 4711632,
+      "bytes": 4700978,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -5639,7 +5429,6 @@
         "qml/components/effects/Colouriser.qml",
         "qml/components/effects/Mask.qml",
         "qml/components/effects/qmldir",
-        "qml/components/images/FadeImage.qml",
         "qml/components/images/qmldir",
         "qml/components/lockscreen/caelestia-lock/Main.qml",
         "qml/components/misc/CustomShortcut.qml",
@@ -5658,7 +5447,6 @@
         "qml/config/GlobalConfig.qml",
         "qml/config/GpuType.qml",
         "qml/config/LyricsBackend.qml",
-        "qml/config/NotifsFullscreen.qml",
         "qml/config/TemperatureUnit.qml",
         "qml/config/TokenConfig.qml",
         "qml/config/Tokens.qml",
@@ -5757,8 +5545,8 @@
         "qml/services/Brightness.qml",
         "qml/services/Colours.qml",
         "qml/services/Hypr.qml",
+        "qml/services/InternalIpc.qml",
         "qml/services/Nmcli.qml",
-        "qml/services/NotifData.qml",
         "qml/services/Notifs.qml",
         "qml/services/Players.qml",
         "qml/services/Recorder.qml",
@@ -5782,187 +5570,187 @@
       ]
     },
     "preset/caelestia-catppuccin-frappe": {
-      "bytes": 58333,
+      "bytes": 58442,
       "files": [
         "data/presets/caelestia-catppuccin-frappe.json"
       ]
     },
     "preset/caelestia-catppuccin-latte": {
-      "bytes": 58333,
+      "bytes": 58442,
       "files": [
         "data/presets/caelestia-catppuccin-latte.json"
       ]
     },
     "preset/caelestia-catppuccin-macchiato": {
-      "bytes": 58336,
+      "bytes": 58445,
       "files": [
         "data/presets/caelestia-catppuccin-macchiato.json"
       ]
     },
     "preset/caelestia-catppuccin-mocha": {
-      "bytes": 58332,
+      "bytes": 58441,
       "files": [
         "data/presets/caelestia-catppuccin-mocha.json"
       ]
     },
     "preset/caelestia-darkgreen": {
-      "bytes": 58325,
+      "bytes": 58434,
       "files": [
         "data/presets/caelestia-darkgreen.json"
       ]
     },
     "preset/caelestia-darkgreen-hard": {
-      "bytes": 58330,
+      "bytes": 58439,
       "files": [
         "data/presets/caelestia-darkgreen-hard.json"
       ]
     },
     "preset/caelestia-default": {
-      "bytes": 58361,
+      "bytes": 58470,
       "files": [
         "data/presets/caelestia-default.json"
       ]
     },
     "preset/caelestia-dracula": {
-      "bytes": 58323,
+      "bytes": 58432,
       "files": [
         "data/presets/caelestia-dracula.json"
       ]
     },
     "preset/caelestia-everblush": {
-      "bytes": 58325,
+      "bytes": 58434,
       "files": [
         "data/presets/caelestia-everblush.json"
       ]
     },
     "preset/caelestia-everforest": {
-      "bytes": 58326,
+      "bytes": 58435,
       "files": [
         "data/presets/caelestia-everforest.json"
       ]
     },
     "preset/caelestia-everforest-hard": {
-      "bytes": 58331,
+      "bytes": 58440,
       "files": [
         "data/presets/caelestia-everforest-hard.json"
       ]
     },
     "preset/caelestia-everforest-light": {
-      "bytes": 58327,
+      "bytes": 58436,
       "files": [
         "data/presets/caelestia-everforest-light.json"
       ]
     },
     "preset/caelestia-everforest-soft": {
-      "bytes": 58331,
+      "bytes": 58440,
       "files": [
         "data/presets/caelestia-everforest-soft.json"
       ]
     },
     "preset/caelestia-gruvbox": {
-      "bytes": 58323,
+      "bytes": 58432,
       "files": [
         "data/presets/caelestia-gruvbox.json"
       ]
     },
     "preset/caelestia-gruvbox-hard": {
-      "bytes": 58328,
+      "bytes": 58437,
       "files": [
         "data/presets/caelestia-gruvbox-hard.json"
       ]
     },
     "preset/caelestia-gruvbox-hard-light": {
-      "bytes": 58329,
+      "bytes": 58438,
       "files": [
         "data/presets/caelestia-gruvbox-hard-light.json"
       ]
     },
     "preset/caelestia-gruvbox-light": {
-      "bytes": 58324,
+      "bytes": 58433,
       "files": [
         "data/presets/caelestia-gruvbox-light.json"
       ]
     },
     "preset/caelestia-gruvbox-soft": {
-      "bytes": 58328,
+      "bytes": 58437,
       "files": [
         "data/presets/caelestia-gruvbox-soft.json"
       ]
     },
     "preset/caelestia-gruvbox-soft-light": {
-      "bytes": 58329,
+      "bytes": 58438,
       "files": [
         "data/presets/caelestia-gruvbox-soft-light.json"
       ]
     },
     "preset/caelestia-nord": {
-      "bytes": 58320,
+      "bytes": 58429,
       "files": [
         "data/presets/caelestia-nord.json"
       ]
     },
     "preset/caelestia-oldworld": {
-      "bytes": 58324,
+      "bytes": 58433,
       "files": [
         "data/presets/caelestia-oldworld.json"
       ]
     },
     "preset/caelestia-onedark": {
-      "bytes": 58323,
+      "bytes": 58432,
       "files": [
         "data/presets/caelestia-onedark.json"
       ]
     },
     "preset/caelestia-rosepine": {
-      "bytes": 58324,
+      "bytes": 58433,
       "files": [
         "data/presets/caelestia-rosepine.json"
       ]
     },
     "preset/caelestia-rosepine-dawn": {
-      "bytes": 58330,
+      "bytes": 58439,
       "files": [
         "data/presets/caelestia-rosepine-dawn.json"
       ]
     },
     "preset/caelestia-rosepine-moon": {
-      "bytes": 58329,
+      "bytes": 58438,
       "files": [
         "data/presets/caelestia-rosepine-moon.json"
       ]
     },
     "preset/caelestia-shadotheme": {
-      "bytes": 58326,
+      "bytes": 58435,
       "files": [
         "data/presets/caelestia-shadotheme.json"
       ]
     },
     "preset/caelestia-signature": {
-      "bytes": 58325,
+      "bytes": 58434,
       "files": [
         "data/presets/caelestia-signature.json"
       ]
     },
     "preset/caelestia-signature-light": {
-      "bytes": 58326,
+      "bytes": 58435,
       "files": [
         "data/presets/caelestia-signature-light.json"
       ]
     },
     "preset/caelestia-solarized": {
-      "bytes": 58325,
+      "bytes": 58434,
       "files": [
         "data/presets/caelestia-solarized.json"
       ]
     },
     "preset/caelestia-tokyonight": {
-      "bytes": 58326,
+      "bytes": 58435,
       "files": [
         "data/presets/caelestia-tokyonight.json"
       ]
     },
     "recording/caelestia-recording": {
-      "bytes": 5578721,
+      "bytes": 5519326,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -6010,24 +5798,22 @@
         "qml/components/effects/Elevation.qml",
         "qml/components/effects/Mask.qml",
         "qml/components/effects/qmldir",
-        "qml/components/filedialog/CurrentItem.qml",
         "qml/components/filedialog/DialogButtons.qml",
         "qml/components/filedialog/FileDialog.qml",
         "qml/components/filedialog/FolderContents.qml",
         "qml/components/filedialog/HeaderBar.qml",
         "qml/components/filedialog/Sidebar.qml",
-        "qml/components/filedialog/Sizes.qml",
         "qml/components/filedialog/qmldir",
-        "qml/components/images/FadeImage.qml",
         "qml/components/images/qmldir",
         "qml/components/misc/CustomShortcut.qml",
-        "qml/components/misc/Ref.qml",
         "qml/components/misc/qmldir",
         "qml/components/qmldir",
         "qml/components/recording/caelestia-recording/Main.qml",
         "qml/components/widgets/CoverArt.qml",
-        "qml/components/widgets/ExtraIndicator.qml",
+        "qml/components/widgets/FadeImage.qml",
         "qml/components/widgets/WallpaperImpl.qml",
+        "qml/components/widgets/notifs/NotifSwipeArea.qml",
+        "qml/components/widgets/notifs/qmldir",
         "qml/components/widgets/qmldir",
         "qml/config/BarWorkspaceCapitalisation.qml",
         "qml/config/BarWorkspaceDisplay.qml",
@@ -6041,7 +5827,6 @@
         "qml/config/GlobalConfig.qml",
         "qml/config/GpuType.qml",
         "qml/config/LyricsBackend.qml",
-        "qml/config/NotifsFullscreen.qml",
         "qml/config/TemperatureUnit.qml",
         "qml/config/TokenConfig.qml",
         "qml/config/Tokens.qml",
@@ -6117,7 +5902,6 @@
         "qml/modules/drawers/Interactions.qml",
         "qml/modules/drawers/Panels.qml",
         "qml/modules/drawers/Regions.qml",
-        "qml/modules/drawers/ScreenCorners.qml",
         "qml/modules/drawers/qmldir",
         "qml/modules/launcher/AppList.qml",
         "qml/modules/launcher/Content.qml",
@@ -6128,7 +5912,6 @@
         "qml/modules/launcher/items/AppItem.qml",
         "qml/modules/launcher/items/CalcItem.qml",
         "qml/modules/launcher/items/SchemeItem.qml",
-        "qml/modules/launcher/items/VariantItem.qml",
         "qml/modules/launcher/items/WallpaperItem.qml",
         "qml/modules/launcher/items/qmldir",
         "qml/modules/launcher/qmldir",
@@ -6218,7 +6001,6 @@
         "qml/modules/nexus/pages/wallandstyle/qmldir",
         "qml/modules/nexus/qmldir",
         "qml/modules/notifications/Content.qml",
-        "qml/modules/notifications/Notification.qml",
         "qml/modules/notifications/Wrapper.qml",
         "qml/modules/notifications/qmldir",
         "qml/modules/osd/Content.qml",
@@ -6228,12 +6010,8 @@
         "qml/modules/session/Wrapper.qml",
         "qml/modules/session/qmldir",
         "qml/modules/sidebar/Content.qml",
-        "qml/modules/sidebar/Notif.qml",
-        "qml/modules/sidebar/NotifActionList.qml",
         "qml/modules/sidebar/NotifDock.qml",
         "qml/modules/sidebar/NotifDockList.qml",
-        "qml/modules/sidebar/NotifGroup.qml",
-        "qml/modules/sidebar/NotifGroupList.qml",
         "qml/modules/sidebar/Props.qml",
         "qml/modules/sidebar/Wrapper.qml",
         "qml/modules/sidebar/qmldir",
@@ -6341,8 +6119,8 @@
         "qml/services/Brightness.qml",
         "qml/services/Colours.qml",
         "qml/services/Hypr.qml",
+        "qml/services/InternalIpc.qml",
         "qml/services/Nmcli.qml",
-        "qml/services/NotifData.qml",
         "qml/services/Notifs.qml",
         "qml/services/Players.qml",
         "qml/services/Recorder.qml",
@@ -7504,5 +7282,5 @@
     },
     "settingsWindow": "qml/settings/Main.qml"
   },
-  "version": "2.5.1"
+  "version": "2.5.2"
 }
