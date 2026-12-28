@@ -1,2 +1,12 @@
 module inir.modules.shared.lock
+LockContext 1.0 LockContext.qml
 LockKeyboard 1.0 LockKeyboard.qml
+LockMediaWidget 1.0 LockMediaWidget.qml
+Lock 1.0 Lock.qml
+LockSurface 1.0 LockSurface.qml
+PasswordChars 1.0 PasswordChars.qml
+
+LoginEditor 1.0 LoginEditor.qml
+LoginTools 1.0 LoginTools.qml
+LoginInspector 1.0 LoginInspector.qml
+LoginStage 1.0 LoginStage.qml

@@ -5,11 +5,10 @@ import QtQuick.Layouts
 import inir.services
 import inir.modules.common.widgets
 import inir.modules.iris.style
-import Ryoku.Ui.Singletons
 
 IrisWidgetFace {
     id: root
-    designFace: IrisDesign.skin("widgetTimers")
+    designFace: root.printFor("widgetTimers")
 
     readonly property var timers: [
         {
@@ -22,7 +21,7 @@ IrisWidgetFace {
             paused: TimerService.pomodoroPaused,
             progress: 1 - TimerService.pomodoroSecondsLeft / Math.max(1, TimerService.pomodoroLapDuration),
             tint: root.nothing ? (TimerService.pomodoroRunning && !TimerService.pomodoroPaused ? root.signal : root.ink)
-                : TimerService.pomodoroBreak ? root.accent2 : root.highlight
+                : TimerService.pomodoroBreak ? root.accent2 : root.accent
         },
         {
             key: "stopwatch",
@@ -43,14 +42,22 @@ IrisWidgetFace {
             paused: TimerService.countdownPaused,
             progress: 1 - TimerService.countdownSecondsLeft / Math.max(1, TimerService.countdownDuration),
             // Nothing: a timer is ink until it runs; running, it is the one live thing and wears the signal.
-            tint: root.nothing ? (TimerService.countdownRunning && !TimerService.countdownPaused ? root.signal : root.ink) : root.highlight
+            tint: root.nothing ? (TimerService.countdownRunning && !TimerService.countdownPaused ? root.signal : root.ink) : root.accent
         }
     ]
-    readonly property var lead: {
+    // The one that leads: running, then held, then the countdown. It changes once the pointer is off the widget: starting
+    // one moved it from under the finger, and a second press fell on another timer.
+    readonly property string due: {
         const active = root.timers.filter(timer => timer.running && !timer.paused)
         const held = root.timers.filter(timer => timer.running || timer.paused)
-        return active[0] ?? held[0] ?? root.timers[2]
+        return (active[0] ?? held[0] ?? root.timers[2]).key
     }
+    property string leading: "countdown"
+    readonly property var lead: root.timers.find(timer => timer.key === root.leading) ?? root.timers[2]
+    function follow(): void { if (!root.pointed) root.leading = root.due }
+    onDueChanged: root.follow()
+    onPointedChanged: root.follow()
+    Component.onCompleted: root.follow()
 
     function toggle(key: string): void {
         if (key === "focus") TimerService.togglePomodoro()
@@ -75,10 +82,10 @@ IrisWidgetFace {
         radius: IrisStyle.capsule(width)
         scale: keyTap.pressed ? IrisStyle.pressScale(0.92) : 1
         color: root.live(key.timer) ? IrisStyle.tintFill(key.timer.tint) : keyHover.hovered ? root.fillHover : root.fill
-        Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
         Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
         Accessible.role: Accessible.Button
-        Accessible.name: I18n.tr(key.timer.label) + ", " + key.timer.value
+        Accessible.name: key.timer.label + ", " + key.timer.value
         MaterialSymbol {
             anchors.centerIn: parent
             text: root.live(key.timer) ? "pause" : "play_arrow"
@@ -94,9 +101,10 @@ IrisWidgetFace {
             onTapped: (point, button) => button === Qt.RightButton ? root.reset(key.timer.key) : root.toggle(key.timer.key)
         }
         WheelHandler {
-            enabled: key.timer.key === "countdown" && !key.timer.running
+            enabled: key.timer.key !== "stopwatch" && !key.timer.running
             acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-            onWheel: event => TimerService.adjustCountdownDuration(event.angleDelta.y > 0 ? 60 : -60)
+            onWheel: event => key.timer.key === "focus" ? TimerService.adjustPomodoroLap(event.angleDelta.y > 0 ? 60 : -60)
+                : TimerService.adjustCountdownDuration(event.angleDelta.y > 0 ? 60 : -60)
         }
     }
 
@@ -120,7 +128,7 @@ IrisWidgetFace {
                 face: root
                 Layout.fillWidth: true
                 glyph: root.lead.glyph
-                text: I18n.tr(root.lead.label)
+                text: root.lead.label
                 tint: root.lead.tint
             }
             FaceFigure {
@@ -165,11 +173,12 @@ IrisWidgetFace {
             Layout.preferredWidth: 1
             Layout.fillHeight: true
             Repeater {
-                model: root.medium ? root.others : []
+                // By place, not by value: the values tick, and a list of them made every key anew each second, under the press.
+                model: root.medium ? root.others.length : 0
                 Item {
                     id: other
-                    required property var modelData
                     required property int index
+                    readonly property var modelData: root.others[other.index] ?? root.lead
                     readonly property real pitch: otherColumn.height / Math.max(1, root.others.length)
                     y: Math.round(other.index * other.pitch)
                     width: otherColumn.width
@@ -187,7 +196,7 @@ IrisWidgetFace {
                         FaceText {
                             face: root
                             width: Math.min(implicitWidth, otherText.width)
-                            text: I18n.tr(other.modelData.label)
+                            text: other.modelData.label
                             color: root.live(other.modelData) ? other.modelData.tint : root.inkSecondary
                             size: 12
                             weight: Font.DemiBold
@@ -222,14 +231,14 @@ IrisWidgetFace {
             Layout.bottomMargin: root.dp(4)
             glyph: "timer"
             text: Translation.tr("Timers")
-            tint: root.highlight
+            tint: root.accent
         }
         Repeater {
-            model: root.large ? root.timers : []
+            model: root.large ? root.timers.length : 0
             ColumnLayout {
                 id: row
-                required property var modelData
                 required property int index
+                readonly property var modelData: root.timers[row.index]
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 spacing: 0
@@ -250,7 +259,7 @@ IrisWidgetFace {
                         FaceText {
                             face: root
                             Layout.fillWidth: true
-                            text: row.modelData.paused ? I18n.tr(row.modelData.label) + " · " + Translation.tr("Paused") : I18n.tr(row.modelData.label)
+                            text: row.modelData.paused ? row.modelData.label + " · " + Translation.tr("Paused") : row.modelData.label
                             color: root.live(row.modelData) ? row.modelData.tint : root.inkSecondary
                             size: 12.5
                             weight: Font.DemiBold

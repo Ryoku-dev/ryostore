@@ -74,22 +74,23 @@ ColumnLayout {
         font.pixelSize: IrisStyle.typeMeta
         color: IrisStyle.subtext
         text: !Autostart.isNiri ? Translation.tr("Apps start from the compositor's startup file, so this works only under Niri or Umbriel.")
-            : Translation.tr("The compositor's startup file is missing. Run iNiR's setup again to bring it back.")
+            : Translation.tr("The compositor's startup file is missing. Run Shima's setup again to bring it back.")
     }
 
     Rectangle {
         id: plate
         visible: Autostart.isNiri && Autostart.status !== "missing"
         Layout.fillWidth: true
-        implicitHeight: strip.implicitHeight + Math.round(24 * root.d)
+        readonly property int inset: IrisDesign.wears("settings") ? 0 : Math.round(12 * root.d)
+        implicitHeight: strip.implicitHeight + 2 * plate.inset
         radius: IrisStyle.radiusCard
-        color: IrisStyle.fillQuiet
+        color: IrisDesign.wears("settings") ? "transparent" : IrisStyle.fillQuiet
 
         Flow {
             id: strip
-            x: Math.round(12 * root.d)
-            y: Math.round(12 * root.d)
-            width: plate.width - Math.round(24 * root.d)
+            x: plate.inset
+            y: plate.inset
+            width: plate.width - 2 * plate.inset
             spacing: Math.round(4 * root.d)
 
             Repeater {
@@ -190,7 +191,7 @@ ColumnLayout {
             radius: IrisStyle.radiusTile
             color: piece.containsMouse && piece.editable ? IrisStyle.fillHover : "transparent"
             Behavior on color {
-                enabled: IrisStyle.motionEnabled
+                enabled: !Recolour.moving && (IrisStyle.motionEnabled)
                 ColorAnimation { duration: IrisStyle.duration(110) }
             }
         }
@@ -301,7 +302,7 @@ ColumnLayout {
         Rectangle {
             anchors.fill: parent
             radius: IrisStyle.radiusRow
-            color: row.containsMouse ? IrisStyle.fillQuiet : "transparent"
+            color: row.containsMouse ? IrisStyle.quietHover : "transparent"
         }
         Item {
             id: rowMark

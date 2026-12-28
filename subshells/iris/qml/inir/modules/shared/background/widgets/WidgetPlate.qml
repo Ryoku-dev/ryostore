@@ -1,0 +1,213 @@
+import QtQuick
+import QtQuick.Effects
+import Qt5Compat.GraphicalEffects as GE
+import Quickshell
+import inir
+import inir.modules.common
+import inir.modules.common.functions
+import inir.modules.common.widgets
+import inir.services
+
+Rectangle {
+    id: root
+
+    required property var surface
+
+    readonly property real strength: Math.max(0, Math.min(1, Number(root.surface.surfaceOpacity) || 0))
+    readonly property bool backed: root.strength > 0.001
+
+    readonly property real solidAlpha: root.strength <= 0.16 ? 0.86 + root.strength * 0.6
+        : 0.956 + (root.strength - 0.16) / 0.84 * 0.044
+    property real plateAlpha: root.backed ? root.solidAlpha : 0
+    readonly property color plateDark: {
+        const accent = Qt.color(root.surface.surfaceAccent)
+        return Qt.hsla(accent.hslHue, Math.min(0.22, accent.hslSaturation), 0.11, 1.0)
+    }
+    readonly property color plateLight: {
+        const accent = Qt.color(root.surface.surfaceAccent)
+        return Qt.hsla(accent.hslHue, Math.min(0.20, accent.hslSaturation), 0.93, 1.0)
+    }
+    readonly property bool plateIsDark: root.surface.colorMode === "light" ? true
+        : root.surface.colorMode === "dark" ? false
+        : ColorUtils.relativeLuminance(root.surface.surfaceFill) < 0.38
+    readonly property color polarPlate: root.plateIsDark ? root.plateDark : root.plateLight
+    readonly property color baseFill: root.surface.colorMode === "auto" ? root.surface.surfaceFill : root.polarPlate
+    readonly property color flatFill: ColorUtils.applyAlpha(root.baseFill, root.plateAlpha)
+
+    property bool rimShown: true
+    property color rimColor: ColorUtils.applyAlpha(ColorUtils.ensureReadable(root.surface.surfaceAccent, root.flatFill, 3),
+        Math.min(1, root.surface.surfaceBorderOpacity * 2))
+
+    property bool glass: false
+    property bool liquid: false
+    property color liquidTint: root.baseFill
+    property real liquidOpacity: LiquidStyle.tint
+    readonly property bool frosted: root.glass && !root.liquid && root.visible
+    property bool masked: root.frosted
+    property real glassSaturation: 0.15
+    property real glassBlur: 0.8
+    readonly property real _glassAmount: Math.max(0, root.glassBlur * (root.surface.widget?.blurStrength ?? 1))
+    readonly property real _glassReach: Math.max(1, root._glassAmount)
+    readonly property real _blurScale: 0.5
+
+    property int moveDuration: FamilyStyle.revealDuration
+    property int moveType: Easing.BezierSpline
+    property var moveCurve: FamilyStyle.morphCurve
+
+    radius: root.surface.surfaceRadius
+    color: root.backed ? root.flatFill : "transparent"
+    clip: true
+
+    Behavior on radius {
+        enabled: FamilyStyle.motionEnabled
+        NumberAnimation { duration: root.moveDuration; easing.type: root.moveType; easing.bezierCurve: root.moveCurve }
+    }
+    Behavior on color {
+        enabled: FamilyStyle.motionEnabled
+        ColorAnimation { duration: root.moveDuration; easing.type: root.moveType; easing.bezierCurve: root.moveCurve }
+    }
+
+    Rectangle {
+        z: 1
+        anchors.fill: parent
+        radius: root.radius
+        color: "transparent"
+        visible: root.rimShown && root.surface.surfaceBorderWidth > 0 && root.surface.surfaceBorderOpacity > 0
+        border.width: root.surface.surfaceBorderWidth
+        border.color: root.rimColor
+    }
+
+    readonly property var _host: QsWindow.window ?? root.QsWindow?.window ?? null
+
+    layer.enabled: root.masked
+    layer.effect: GE.OpacityMask {
+        maskSource: Rectangle {
+            width: root.width
+            height: root.height
+            radius: root.radius
+        }
+    }
+
+    readonly property Item _layer: root._host?.wallpaperLayer ?? null
+    Loader {
+        active: root.frosted && root._layer !== null
+        sourceComponent: ShaderEffectSource {
+            id: frosted
+            readonly property int revision: root._host?.wallpaperLayerRevision ?? 0
+            readonly property int frame: root._host?.wallpaperLayerFrame ?? 0
+            readonly property point at: {
+                void (root.surface.screenX + root.surface.screenY + root.width + root.height)
+                return root.mapToItem(root._layer, 0, 0)
+            }
+            readonly property real margin: Math.round(40 * root._glassReach)
+            x: -margin
+            y: -margin
+            width: root.width + margin * 2
+            height: root.height + margin * 2
+            sourceItem: root._layer
+            live: Boolean(root.surface.widget?._shelfMoving)
+            sourceRect: Qt.rect(at.x - margin, at.y - margin, width, height)
+            textureSize: Qt.size(Math.max(1, Math.round(width * root._blurScale)), Math.max(1, Math.round(height * root._blurScale)))
+            smooth: true
+            onRevisionChanged: scheduleUpdate()
+            onFrameChanged: scheduleUpdate()
+            onAtChanged: scheduleUpdate()
+            onSourceRectChanged: scheduleUpdate()
+            onTextureSizeChanged: scheduleUpdate()
+            onSourceItemChanged: if (sourceItem) scheduleUpdate()
+            layer.enabled: true
+            layer.textureSize: frosted.textureSize
+            layer.effect: MultiEffect {
+                saturation: root.glassSaturation
+                blurEnabled: true
+                blurMax: Math.max(1, Math.round(64 * root._glassReach * root._blurScale))
+                blur: Math.min(1, root._glassAmount)
+            }
+        }
+    }
+    Loader {
+        active: root.frosted && root._layer === null
+        sourceComponent: Image {
+            id: blurredWallpaper
+            x: -root.surface.screenX
+            y: -root.surface.screenY
+            width: root.surface.screenWidth
+            height: root.surface.screenHeight
+            visible: status === Image.Ready
+            source: WallpaperListener.wallpaperUrlForScreen(root.QsWindow?.window?.screen ?? null)
+            fillMode: Image.PreserveAspectCrop
+            cache: true
+            asynchronous: true
+            sourceSize.width: Math.round(root.surface.screenWidth * root._blurScale)
+            sourceSize.height: Math.round(root.surface.screenHeight * root._blurScale)
+
+            layer.enabled: true
+            layer.smooth: true
+            layer.textureSize: Qt.size(Math.round(width * root._blurScale), Math.round(height * root._blurScale))
+            layer.effect: MultiEffect {
+                source: blurredWallpaper
+                anchors.fill: source
+                saturation: root.glassSaturation
+                blurEnabled: true
+                blurMax: Math.max(1, Math.round(64 * root._glassReach * root._blurScale))
+                blur: Math.min(1, root._glassAmount)
+            }
+        }
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: root.glass && root.liquid && root.visible
+        sourceComponent: Item {
+            id: lens
+            readonly property real reach: Math.round(glass.blur + glass.depth * Math.min(1, 0.5 * Math.min(root.width, root.height) / glass.bevel) * 0.6 * (1 + glass.dispersion) + 8)
+            readonly property Item directTexture: root._host?.wallpaperTexture ?? null
+            readonly property point directAt: {
+                void (root.surface.screenX + root.surface.screenY + root.width + root.height)
+                return lens.directTexture ? root.mapToItem(lens.directTexture, 0, 0) : Qt.point(0, 0)
+            }
+            Loader {
+                id: scene
+                active: lens.directTexture === null && root._layer !== null
+                sourceComponent: ShaderEffectSource {
+                    readonly property int revision: root._host?.wallpaperLayerRevision ?? 0
+                    readonly property int frame: root._host?.wallpaperLayerFrame ?? 0
+                    readonly property point at: {
+                        void (root.surface.screenX + root.surface.screenY + root.width + root.height)
+                        return root.mapToItem(root._layer, 0, 0)
+                    }
+                    readonly property real scale: glass.blur < 8 ? 1 : 0.5
+                    visible: false
+                    width: root.width + lens.reach * 2
+                    height: root.height + lens.reach * 2
+                    sourceItem: root._layer
+                    live: Boolean(root.surface.widget?._shelfMoving)
+                    sourceRect: Qt.rect(at.x - lens.reach, at.y - lens.reach, width, height)
+                    textureSize: Qt.size(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)))
+                    mipmap: true
+                    smooth: true
+                    onRevisionChanged: scheduleUpdate()
+                    onFrameChanged: scheduleUpdate()
+                    onAtChanged: scheduleUpdate()
+                    onSourceRectChanged: scheduleUpdate()
+                    onTextureSizeChanged: scheduleUpdate()
+                    onSourceItemChanged: if (sourceItem) scheduleUpdate()
+                }
+            }
+            LiquidGlass {
+                id: glass
+                anchors.fill: parent
+                radius: root.radius
+                backdrop: lens.directTexture ?? scene.item
+                screenX: lens.directTexture ? lens.directAt.x : scene.item ? lens.reach : root.surface.screenX
+                screenY: lens.directTexture ? lens.directAt.y : scene.item ? lens.reach : root.surface.screenY
+                screenWidth: lens.directTexture?.width ?? scene.item?.width ?? root.surface.screenWidth
+                screenHeight: lens.directTexture?.height ?? scene.item?.height ?? root.surface.screenHeight
+                readable: false
+                blur: Math.min(64, LiquidStyle.blur * (root.surface.widget?.blurStrength ?? 1))
+                tint: root.liquidTint
+                tintOpacity: root.liquidOpacity
+            }
+        }
+    }
+}

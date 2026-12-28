@@ -75,7 +75,7 @@ Singleton {
 
     /// Takes back the last removal (a clock, a preset, a clipboard entry, an autostart entry...) while its notice is up.
     IpcHandler {
-        target: "iris-undo"
+        target: "undo"
 
         /// Undo the last removal; returns what came back, or "nothing to undo".
         function undo(): string {

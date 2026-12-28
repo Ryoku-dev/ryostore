@@ -1,0 +1,5280 @@
+{
+ "schema": 1,
+ "converters": {
+  "clock24": {
+   "rule": "A format without am/pm is 24 hour. Ryoku holds only that: \"h:mm AP\" reads back as \"h:mm ap\", other patterns become one of the two.",
+   "examples": [
+    [
+     "hh:mm",
+     true
+    ],
+    [
+     "h:mm ap",
+     false
+    ]
+   ]
+  },
+  "tempUnit": {
+   "rule": "US units are fahrenheit. Ryoku's \"auto\" reads as the region's unit (the seam passes context.fahrenheit) and is never written back.",
+   "examples": [
+    [
+     true,
+     "fahrenheit"
+    ],
+    [
+     false,
+     "celsius"
+    ]
+   ]
+  },
+  "language": {
+   "rule": "Upstream locale to Ryoku language code, by exact name then by its language part; a language Ryoku lacks (kl_GL) becomes \"auto\". A Ryoku language upstream has no file for passes through and upstream shows English.",
+   "examples": [
+    [
+     "auto",
+     "auto"
+    ],
+    [
+     "en_US",
+     "en"
+    ],
+    [
+     "es_419",
+     "es"
+    ],
+    [
+     "pt_BR",
+     "pt_BR"
+    ],
+    [
+     "zh_CN",
+     "zh_CN"
+    ],
+    [
+     "de_DE",
+     "de"
+    ]
+   ]
+  },
+  "negate": {
+   "rule": "The opposite boolean.",
+   "examples": [
+    [
+     true,
+     false
+    ],
+    [
+     false,
+     true
+    ]
+   ]
+  },
+  "screenEdge": {
+   "rule": "Same names; Ryoku's \"auto\" reads as \"bottom\" for a family without auto.",
+   "examples": [
+    [
+     "top",
+     "top"
+    ],
+    [
+     "bottom",
+     "bottom"
+    ],
+    [
+     "left",
+     "left"
+    ],
+    [
+     "right",
+     "right"
+    ]
+   ]
+  },
+  "dockIconSize": {
+   "rule": "Pixels; Ryoku allows 28..72, upstream's docks 28..64, so a larger Ryoku size reads as 64.",
+   "examples": [
+    [
+     40,
+     40
+    ],
+    [
+     64,
+     64
+    ],
+    [
+     28,
+     28
+    ]
+   ]
+  },
+  "warningPercent": {
+   "rule": "Clamped to Ryoku's 5..50.",
+   "examples": [
+    [
+     20,
+     20
+    ],
+    [
+     50,
+     50
+    ]
+   ]
+  },
+  "criticalPercent": {
+   "rule": "Clamped to Ryoku's 1..49; a patch that is not below the warning level is refused by the daemon and the row keeps the old value.",
+   "examples": [
+    [
+     5,
+     5
+    ],
+    [
+     10,
+     10
+    ]
+   ]
+  },
+  "soundPercent": {
+   "rule": "Upstream 0..1, Ryoku 0..100 whole percent.",
+   "examples": [
+    [
+     0.5,
+     50
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     100
+    ]
+   ]
+  },
+  "soundFile": {
+   "rule": "Ryoku holds an absolute sound file or \"\" (its own cue). A pack name cannot be held and becomes \"\".",
+   "examples": [
+    [
+     "",
+     ""
+    ],
+    [
+     "/usr/share/sounds/a.oga",
+     "/usr/share/sounds/a.oga"
+    ]
+   ]
+  },
+  "idleSeconds": {
+   "rule": "Both in seconds, but Ryoku takes whole minutes: other values round up; 0 stays off.",
+   "examples": [
+    [
+     0,
+     0
+    ],
+    [
+     300,
+     300
+    ],
+    [
+     600,
+     600
+    ]
+   ]
+  },
+  "nightSchedule": {
+   "rule": "On is Ryoku's \"clock\" schedule with the from and to times; Ryoku's \"sun\" also reads as on, and switching it off and on again gives \"clock\".",
+   "examples": [
+    [
+     true,
+     "clock"
+    ],
+    [
+     false,
+     "off"
+    ]
+   ]
+  },
+  "minutesOfDay": {
+   "rule": "\"HH:mm\" and minutes after midnight.",
+   "examples": [
+    [
+     "19:00",
+     1140
+    ],
+    [
+     "06:30",
+     390
+    ],
+    [
+     "00:00",
+     0
+    ]
+   ]
+  },
+  "screenList": {
+   "rule": "Ryoku holds one output or \"all\": several outputs keep the first, \"focused\" reads as every output.",
+   "examples": [
+    [
+     [],
+     "all"
+    ],
+    [
+     [
+      "DP-1"
+     ],
+     "DP-1"
+    ]
+   ]
+  },
+  "videoCodec": {
+   "rule": "Ryoku holds h264, hevc or av1: \"auto\" and encoder names become their codec and never read back as \"auto\".",
+   "examples": [
+    [
+     "h264",
+     "h264"
+    ],
+    [
+     "hevc",
+     "hevc"
+    ],
+    [
+     "av1",
+     "av1"
+    ]
+   ]
+  },
+  "bitrateMode": {
+   "rule": "Upstream \"qp\" is Ryoku's \"quality\".",
+   "examples": [
+    [
+     "qp",
+     "quality"
+    ],
+    [
+     "cbr",
+     "cbr"
+    ]
+   ]
+  },
+  "videoBitrate": {
+   "rule": "Kbps, clamped to Ryoku's 500..200000.",
+   "examples": [
+    [
+     12000,
+     12000
+    ]
+   ]
+  },
+  "recordEncoder": {
+   "rule": "\"software\" is the CPU; \"auto\" and \"gpu\" are the GPU and read back as \"auto\".",
+   "examples": [
+    [
+     "auto",
+     "gpu"
+    ],
+    [
+     "software",
+     "cpu"
+    ]
+   ]
+  },
+  "audioBitrate": {
+   "rule": "Kbps; Ryoku's 0 (recorder default) reads as 192.",
+   "examples": [
+    [
+     128,
+     128
+    ],
+    [
+     192,
+     192
+    ]
+   ]
+  },
+  "program": {
+   "rule": "Ryoku keeps a command line; the option is the terminal's name, kitty when none is chosen, as `ryoku-app` does.",
+   "examples": [
+    [
+     "kitty",
+     "kitty"
+    ],
+    [
+     "foot",
+     "foot"
+    ]
+   ]
+  }
+ },
+ "ryokuKeys": [
+  {
+   "name": "general.clock_format_24_h",
+   "type": "bool",
+   "default": false,
+   "source": "ryoku/shell/ipc/settings.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "language",
+   "type": "string",
+   "default": "auto",
+   "source": "ryoku/ui/Singletons/I18n.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "weatherLocation",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "weatherUnit",
+   "type": "string",
+   "default": "auto",
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "fontFamily",
+   "type": "string",
+   "default": "Geologica",
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "terminalFontFamily",
+   "type": "string",
+   "default": "JetBrainsMono Nerd Font",
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "theme.motion.reduce",
+   "type": "bool",
+   "default": false,
+   "source": "ryoku/shell/ipc/settings.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "theme.effects.glass",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/ipc/settings.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "state:dock.pinned",
+   "type": "list",
+   "default": [],
+   "source": "ryoku/shell/quickshell/shell/services/Dock.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.edge",
+   "type": "string",
+   "default": "auto",
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.autohide",
+   "type": "bool",
+   "default": false,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.size",
+   "type": "int",
+   "default": 44,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.magnify",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.shima.shape",
+   "type": "string",
+   "default": "auto",
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.shima.notch",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.shima.material",
+   "type": "string",
+   "default": "inherit",
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.shima.magnifySize",
+   "type": "int",
+   "default": 150,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.shima.launcher",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.shima.reserveSpace",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.shima.revealOnEmpty",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "dock.shima.badges",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/quickshell/shell/services/Config.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "batteryAlerts.warningPercent",
+   "type": "int",
+   "default": 25,
+   "source": "ryoku/shell/ipc/settings.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "batteryAlerts.criticalPercent",
+   "type": "int",
+   "default": 10,
+   "source": "ryoku/shell/ipc/settings.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "notifications.screen",
+   "type": "string",
+   "default": "all",
+   "source": "ryoku/shell/ipc/settings.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "notifications.show_images",
+   "type": "bool",
+   "default": false,
+   "source": "ryoku/shell/ipc/settings.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.volume",
+   "type": "int",
+   "default": 100,
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.notification.enabled",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.battery-low.enabled",
+   "type": "bool",
+   "default": true,
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.notification.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.notification-critical.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.battery-low.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.battery-full.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.power-plug.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.power-unplug.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.device-added.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.device-removed.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.shutter.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "sounds.events.volume-change.file",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/sounds.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "hub:idle.battery.lockSec",
+   "type": "int",
+   "default": 300,
+   "source": "system/hardware/power/ryoku-power",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "hub:idle.battery.screenOffSec",
+   "type": "int",
+   "default": 330,
+   "source": "system/hardware/power/ryoku-power",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "hub:idle.battery.suspendSec",
+   "type": "int",
+   "default": 900,
+   "source": "system/hardware/power/ryoku-power",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "hub:idle.ac.lockSec",
+   "type": "int",
+   "default": 600,
+   "source": "system/hardware/power/ryoku-power",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "hub:idle.ac.screenOffSec",
+   "type": "int",
+   "default": 660,
+   "source": "system/hardware/power/ryoku-power",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "hub:idle.ac.suspendSec",
+   "type": "int",
+   "default": 1800,
+   "source": "system/hardware/power/ryoku-power",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:nightlight.on",
+   "type": "bool",
+   "default": false,
+   "source": "ryoku/shell/ipc/nightlight.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:nightlight.schedule",
+   "type": "string",
+   "default": "off",
+   "source": "ryoku/shell/ipc/nightlight.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:nightlight.startAt",
+   "type": "int",
+   "default": 1320,
+   "source": "ryoku/shell/ipc/nightlight.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:nightlight.stopAt",
+   "type": "int",
+   "default": 420,
+   "source": "ryoku/shell/ipc/nightlight.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:nightlight.temperature",
+   "type": "int",
+   "default": 4000,
+   "source": "ryoku/shell/ipc/nightlight.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.directory",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.fps",
+   "type": "int",
+   "default": 60,
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.framerateMode",
+   "type": "string",
+   "default": "cfr",
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.quality",
+   "type": "string",
+   "default": "very_high",
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.bitrateMode",
+   "type": "string",
+   "default": "quality",
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.bitrate",
+   "type": "int",
+   "default": 20000,
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.codec",
+   "type": "string",
+   "default": "h264",
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.encoder",
+   "type": "string",
+   "default": "gpu",
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.audioCodec",
+   "type": "string",
+   "default": "opus",
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "daemon:record.audioBitrate",
+   "type": "int",
+   "default": 0,
+   "source": "ryoku/shell/ipc/record.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "hub:icon-theme",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/hub/backend/desktop.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "state:flags.dnd",
+   "type": "bool",
+   "default": false,
+   "source": "ryoku/shell/quickshell/shell/services/Flags.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "file:ryoshot.saveDir",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/hub/quickshell/components/screen-capture/RyoshotStore.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "file:desktop.terminal",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/scripts/ryoku-app",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "file:ryogami.perScreen",
+   "type": "bool",
+   "default": false,
+   "source": "ryoku/shell/ryogami/daemon/restore_watch.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "state:session.wallpaper",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/quickshell/shell/services/Session.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "file:ryogami.screens",
+   "type": "list",
+   "default": [],
+   "source": "ryoku/shell/ryogami/daemon/restore_watch.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "nm:hotspot.band",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/hub/quickshell/components/wifi/WifiStore.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "nm:hotspot.password",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/hub/quickshell/components/wifi/WifiStore.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "nm:hotspot.ssid",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/hub/quickshell/components/wifi/WifiStore.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "state:perf.lowPower",
+   "type": "bool",
+   "default": false,
+   "source": "ryoku/shell/quickshell/shell/services/Perf.qml",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  },
+  {
+   "name": "file:ryogami.library",
+   "type": "string",
+   "default": "",
+   "source": "ryoku/shell/ryogami/daemon/config.go",
+   "commit": "85713af00314034c9a414066e9d85b802acbab44"
+  }
+ ],
+ "rows": [
+  {
+   "path": "ai.extraModels",
+   "kind": "own",
+   "reason": "Shima's own assistant panel"
+  },
+  {
+   "path": "ai.systemPrompt",
+   "kind": "own",
+   "reason": "Shima's own assistant panel"
+  },
+  {
+   "path": "ai.tool",
+   "kind": "own",
+   "reason": "Shima's own assistant panel"
+  },
+  {
+   "path": "altSwitcher.animationDurationMs",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.autoHideDelayMs",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.backgroundOpacity",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.blurAmount",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.compactStyle",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.enableAnimation",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.enableBlurGlass",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.monochromeIcons",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.noVisualUi",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.panelAlignment",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.preset",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.scrimDim",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.showOverviewWhileSwitching",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.useM3Layout",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "altSwitcher.useMostRecentFirst",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "animeSchedule.enable",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "animeSchedule.showNsfw",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "animeSchedule.watchSite",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ansi.**",
+   "kind": "own",
+   "reason": "ANSi's own look and behaviour"
+  },
+  {
+   "path": "ansi.bar.bottom.**",
+   "kind": "own",
+   "reason": "Edge of the family's own bar; Ryoku has no edge setting for it"
+  },
+  {
+   "path": "ansi.dock.edge",
+   "kind": "shared",
+   "ryoku": "dock.edge",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "screenEdge",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "ansi.dock.enable",
+   "kind": "own",
+   "reason": "Whether this family draws its dock; Ryoku's \"Show the dock\" is for the dock chosen there"
+  },
+  {
+   "path": "ansi.lock.**",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock screen; ANSi's lock is not ported"
+  },
+  {
+   "path": "ansi.look.clock",
+   "kind": "own",
+   "reason": "How the family draws its clock; 12 or 24 hours follows Ryoku"
+  },
+  {
+   "path": "ansi.look.clockSeconds",
+   "kind": "own",
+   "reason": "How the family draws its clock; 12 or 24 hours follows Ryoku"
+  },
+  {
+   "path": "ansi.look.font",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "ansi.look.fontSize",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "ansi.look.scheme",
+   "kind": "own",
+   "reason": "The family's own light or dark override; \"auto\" follows Ryoku"
+  },
+  {
+   "path": "ansi.look.wallpaper",
+   "kind": "own",
+   "reason": "How ANSi redraws the picture Ryogami shows"
+  },
+  {
+   "path": "ansi.notifications.pictures",
+   "kind": "shared",
+   "ryoku": "notifications.show_images",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "notifications",
+   "reason": "Ryoku's \"Show images\""
+  },
+  {
+   "path": "ansi.notifications.position",
+   "kind": "own",
+   "reason": "Where the family draws its own banners; Ryoku's page has no position row"
+  },
+  {
+   "path": "appearance.cava.background",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.barSpacing",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.barWidth",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.bars",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.blockedApps",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.colorSource",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.foreground",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.framerate",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.gradientCount",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.sensitivity",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.stereo",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.cava.waveOpacity",
+   "kind": "own",
+   "reason": "Shima's visualizers"
+  },
+  {
+   "path": "appearance.colorInvert",
+   "kind": "none",
+   "reason": "No reader; the palette is Ryoku's"
+  },
+  {
+   "path": "appearance.customTheme.darkmode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3background",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3error",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3errorContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3inverseOnSurface",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3inversePrimary",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3inverseSurface",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onBackground",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onError",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onErrorContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onPrimary",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onPrimaryContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onPrimaryFixed",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onPrimaryFixedVariant",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onSecondary",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onSecondaryContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onSecondaryFixed",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onSecondaryFixedVariant",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onSuccess",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onSuccessContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onSurface",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onSurfaceVariant",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onTertiary",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onTertiaryContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onTertiaryFixed",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3onTertiaryFixedVariant",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3outline",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3outlineVariant",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3primary",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3primaryContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3primaryFixed",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3primaryFixedDim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3scrim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3secondary",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3secondaryContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3secondaryFixed",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3secondaryFixedDim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3shadow",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3success",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3successContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surface",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceBright",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceContainerHigh",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceContainerHighest",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceContainerLow",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceContainerLowest",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceDim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceTint",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3surfaceVariant",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3tertiary",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3tertiaryContainer",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3tertiaryFixed",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.customTheme.m3tertiaryFixedDim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.dockIconTheme",
+   "kind": "none",
+   "reason": "No reader: Ryoku has one icon theme"
+  },
+  {
+   "path": "appearance.fakeScreenRounding",
+   "kind": "own",
+   "reason": "How Shima's own surfaces are drawn"
+  },
+  {
+   "path": "appearance.favoriteThemes",
+   "kind": "own",
+   "reason": "Shima's colour preset list; picking one goes through Ryoku's shells apply"
+  },
+  {
+   "path": "appearance.glyph.**",
+   "kind": "own",
+   "reason": "Shima's glyph surfaces"
+  },
+  {
+   "path": "appearance.iconTheme",
+   "kind": "shared",
+   "ryoku": "hub:icon-theme",
+   "via": "read: `ryoku-hub desktop icon-theme`; write: `ryoku-hub desktop icon-theme set <theme>`",
+   "page": "fonts-icons",
+   "reason": "Ryoku writes the system icon theme"
+  },
+  {
+   "path": "appearance.imageDust",
+   "kind": "own",
+   "reason": "How Shima's own surfaces are drawn"
+  },
+  {
+   "path": "appearance.liquid.**",
+   "kind": "own",
+   "reason": "Shima's liquid glass"
+  },
+  {
+   "path": "appearance.palette.accentColor",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.palette.harmony",
+   "kind": "none",
+   "reason": "Ryoku makes the palette; nothing reads it here"
+  },
+  {
+   "path": "appearance.palette.swapAccents",
+   "kind": "none",
+   "reason": "Ryoku keeps its roles as they are, so upstream's accent trade is off"
+  },
+  {
+   "path": "appearance.palette.type",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.recentThemes",
+   "kind": "own",
+   "reason": "Shima's colour preset list; picking one goes through Ryoku's shells apply"
+  },
+  {
+   "path": "appearance.shellScale",
+   "kind": "none",
+   "reason": "Upstream's legacy key; Ryoku scales the shell"
+  },
+  {
+   "path": "appearance.softenColors",
+   "kind": "own",
+   "reason": "How Shima's own surfaces are drawn"
+  },
+  {
+   "path": "appearance.theme",
+   "kind": "own",
+   "reason": "Shima's colour preset list; picking one goes through Ryoku's shells apply"
+  },
+  {
+   "path": "appearance.themeSchedule.dayStart",
+   "kind": "own",
+   "reason": "Shima puts on one of Ryoku's themes at the hour; Ryoku has no such clock"
+  },
+  {
+   "path": "appearance.themeSchedule.dayTheme",
+   "kind": "own",
+   "reason": "Shima puts on one of Ryoku's themes at the hour; Ryoku has no such clock"
+  },
+  {
+   "path": "appearance.themeSchedule.enabled",
+   "kind": "own",
+   "reason": "Shima puts on one of Ryoku's themes at the hour; Ryoku has no such clock"
+  },
+  {
+   "path": "appearance.themeSchedule.nightStart",
+   "kind": "own",
+   "reason": "Shima puts on one of Ryoku's themes at the hour; Ryoku has no such clock"
+  },
+  {
+   "path": "appearance.themeSchedule.nightTheme",
+   "kind": "own",
+   "reason": "Shima puts on one of Ryoku's themes at the hour; Ryoku has no such clock"
+  },
+  {
+   "path": "appearance.typography.mainFont",
+   "kind": "shared",
+   "ryoku": "fontFamily",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "fonts-icons",
+   "reason": "The interface font is set once, for apps and shell"
+  },
+  {
+   "path": "appearance.typography.monospaceFont",
+   "kind": "shared",
+   "ryoku": "terminalFontFamily",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "fonts-icons",
+   "reason": "One monospace font for terminals and code"
+  },
+  {
+   "path": "appearance.typography.sizeScale",
+   "kind": "own",
+   "reason": "Text in Shima's own surfaces"
+  },
+  {
+   "path": "appearance.typography.syncWithSystem",
+   "kind": "none",
+   "reason": "Ryoku's font settings already are the system's"
+  },
+  {
+   "path": "appearance.typography.titleFont",
+   "kind": "own",
+   "reason": "Text in Shima's own surfaces"
+  },
+  {
+   "path": "appearance.typography.variableAxes.grad",
+   "kind": "own",
+   "reason": "Text in Shima's own surfaces"
+  },
+  {
+   "path": "appearance.typography.variableAxes.wdth",
+   "kind": "own",
+   "reason": "Text in Shima's own surfaces"
+  },
+  {
+   "path": "appearance.typography.variableAxes.wght",
+   "kind": "own",
+   "reason": "Text in Shima's own surfaces"
+  },
+  {
+   "path": "appearance.wallpaperTheming.autoDarkLightMode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.colorStrength",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.colorsOnlyMode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableAppsAndShell",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableCava",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableChrome",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableClaudeCode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableFirefox",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableLimusic",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableNeovim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableOpenCode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enablePearDesktop",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableQtApps",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableSpicetify",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableSteam",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableTerminal",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableVSCode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableVesktop",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.enableZed",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.previewSourcePath",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.spicetifyTheme",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminalColorAdjustments.backgroundBrightness",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminalColorAdjustments.brightness",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminalColorAdjustments.harmony",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminalColorAdjustments.saturation",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminalGenerationProps.forceDarkMode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminalGenerationProps.harmonizeThreshold",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminalGenerationProps.harmony",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminalGenerationProps.termFgBoost",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.alacritty",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.btop",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.foot",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.ghostty",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.kitty",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.konsole",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.lazygit",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.omp",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.starship",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.wezterm",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.terminals.yazi",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.useBackdropForColors",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.aide",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.antigravity",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.code",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.codeInsiders",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.codeOss",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.codium",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.cursor",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.melty",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.pearai",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.positron",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.qoder",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.voidEditor",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.windsurf",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "appearance.wallpaperTheming.vscodeEditors.windsurfNext",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryoku makes the palette and themes the apps"
+  },
+  {
+   "path": "apps.bluetooth",
+   "kind": "ryoku",
+   "page": "bluetooth",
+   "reason": "Ryoku has the Bluetooth page"
+  },
+  {
+   "path": "apps.browser",
+   "kind": "ryoku",
+   "page": "default-apps",
+   "reason": "Ryoku's default apps"
+  },
+  {
+   "path": "apps.discord",
+   "kind": "own",
+   "reason": "Which apps Shima's buttons open and its dock ignores"
+  },
+  {
+   "path": "apps.ignoredRegexes",
+   "kind": "own",
+   "reason": "Which apps Shima's buttons open and its dock ignores"
+  },
+  {
+   "path": "apps.manageUser",
+   "kind": "ryoku",
+   "page": "users",
+   "reason": "Ryoku has the Users page"
+  },
+  {
+   "path": "apps.network",
+   "kind": "ryoku",
+   "page": "wifi",
+   "reason": "Ryoku has the network page"
+  },
+  {
+   "path": "apps.networkEthernet",
+   "kind": "ryoku",
+   "page": "ethernet",
+   "reason": "Ryoku has the Ethernet page"
+  },
+  {
+   "path": "apps.pinned",
+   "kind": "shared",
+   "ryoku": "state:dock.pinned",
+   "via": "read shell.services Ryoku.Dock.pinnedOrStarter(); write settings.patch dock.pinned and dock.pinnedConfigured",
+   "page": "dock",
+   "reason": "One pinned apps list for every dock, with Ryoku's starter apps until a person picks; `ryoku-shell dock pin` edits it too"
+  },
+  {
+   "path": "apps.taskManager",
+   "kind": "own",
+   "reason": "Which apps Shima's buttons open and its dock ignores"
+  },
+  {
+   "path": "apps.terminal",
+   "kind": "ryoku",
+   "ryoku": "file:desktop.terminal",
+   "convert": "program",
+   "page": "default-apps",
+   "reason": "Ryoku's default apps"
+  },
+  {
+   "path": "apps.update",
+   "kind": "ryoku",
+   "page": "updates",
+   "reason": "Ryoku runs updates"
+  },
+  {
+   "path": "apps.volumeMixer",
+   "kind": "own",
+   "reason": "Which apps Shima's buttons open and its dock ignores"
+  },
+  {
+   "path": "audio.protection.enable",
+   "kind": "own",
+   "reason": "Shima's volume guard"
+  },
+  {
+   "path": "audio.protection.maxAllowed",
+   "kind": "own",
+   "reason": "Shima's volume guard"
+  },
+  {
+   "path": "audio.protection.maxAllowedIncrease",
+   "kind": "own",
+   "reason": "Shima's volume guard"
+  },
+  {
+   "path": "background.autoWallpaper.**",
+   "kind": "own",
+   "reason": "Shima rotates wallpapers through ryogami"
+  },
+  {
+   "path": "background.backdrop.auroraOverlayOpacity",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.blurRadius",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.contrast",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.dim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.enable",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.enableAnimatedBlur",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.enableAnimation",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.fillMode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.hideWallpaper",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.saturation",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.thumbnailPath",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.useAuroraStyle",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.useMainWallpaper",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.vignetteEnabled",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.vignetteIntensity",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.vignetteRadius",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backdrop.wallpaperPath",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backend.awww.simpleStep",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backend.awww.spatialStep",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backend.awww.transitionFps",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backend.provider",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backend.web.interactive",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.backend.web.source",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.edgeWidgets.**",
+   "kind": "own",
+   "reason": "Shima's edge visualizers"
+  },
+  {
+   "path": "background.effects.blurRadius",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.effects.dim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.effects.dynamicDim",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.effects.enableAnimatedBlur",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.effects.enableBlur",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.effects.glyphs.**",
+   "kind": "own",
+   "reason": "Shima's glyph picture over the wallpaper"
+  },
+  {
+   "path": "background.effects.ripple.**",
+   "kind": "own",
+   "reason": "Shima's ripple"
+  },
+  {
+   "path": "background.effects.thumbnailBlurStrength",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.enableAnimation",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.fillMode",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.hideUpscaleNotification",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.hideWhenFullscreen",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.multiMonitor.enable",
+   "kind": "ryoku",
+   "ryoku": "file:ryogami.perScreen",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.pan.x",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.pan.y",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.pan.zoom",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.autoVertical",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.axis",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.enable",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.enableSidebar",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.enableWorkspace",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.panelShift",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.pauseDuringTransitions",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.transitionSettleMs",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.vertical",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.widgetDepth",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.widgetsFactor",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.workspaceShift",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.workspaceZoom",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.parallax.zoom",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.pauseAnimationOnBattery",
+   "kind": "ryoku",
+   "page": "performance",
+   "reason": "When live wallpapers pause is Ryoku's setting"
+  },
+  {
+   "path": "background.thumbnailPath",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.transition.bezier",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.transition.direction",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.transition.duration",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.transition.enable",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.transition.factoryLook",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.transition.type",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.videoPause",
+   "kind": "ryoku",
+   "page": "performance",
+   "reason": "When live wallpapers pause is Ryoku's setting"
+  },
+  {
+   "path": "background.wallpaperPath",
+   "kind": "ryoku",
+   "ryoku": "state:session.wallpaper",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.wallpapersByMonitor",
+   "kind": "ryoku",
+   "ryoku": "file:ryogami.screens",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "background.widgets.**",
+   "kind": "own",
+   "reason": "Shima's desktop widgets"
+  },
+  {
+   "path": "battery.automaticSuspend",
+   "kind": "own",
+   "reason": "Shima's own battery notices and last-resort suspend; Ryoku has no such setting"
+  },
+  {
+   "path": "battery.chargeLimit.enable",
+   "kind": "ryoku",
+   "page": "power",
+   "reason": "The charge limit needs Ryoku's privileged helper"
+  },
+  {
+   "path": "battery.chargeLimit.threshold",
+   "kind": "ryoku",
+   "page": "power",
+   "reason": "The charge limit needs Ryoku's privileged helper"
+  },
+  {
+   "path": "battery.critical",
+   "kind": "shared",
+   "ryoku": "batteryAlerts.criticalPercent",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "criticalPercent",
+   "page": "power",
+   "reason": "One critical level; Ryoku keeps it below the warning level"
+  },
+  {
+   "path": "battery.full",
+   "kind": "own",
+   "reason": "Shima's own battery notices and last-resort suspend; Ryoku has no such setting"
+  },
+  {
+   "path": "battery.low",
+   "kind": "shared",
+   "ryoku": "batteryAlerts.warningPercent",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "warningPercent",
+   "page": "power",
+   "reason": "One battery warning level"
+  },
+  {
+   "path": "battery.notifyFull",
+   "kind": "none",
+   "reason": "No reader"
+  },
+  {
+   "path": "battery.suspend",
+   "kind": "own",
+   "reason": "Shima's own battery notices and last-resort suspend; Ryoku has no such setting"
+  },
+  {
+   "path": "booru.allowNsfw",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "booru.defaultProvider",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "booru.downloadPath.nsfw",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "booru.downloadPath.sfw",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "booru.gelbooru.apiKey",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "booru.gelbooru.userId",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "booru.limit",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "booru.zerochan.username",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "bootGreeting.autoDismissDelay",
+   "kind": "own",
+   "reason": "Shima's greeting"
+  },
+  {
+   "path": "bootGreeting.enable",
+   "kind": "own",
+   "reason": "Shima's greeting"
+  },
+  {
+   "path": "bootGreeting.showDate",
+   "kind": "own",
+   "reason": "Shima's greeting"
+  },
+  {
+   "path": "bootGreeting.showWeather",
+   "kind": "own",
+   "reason": "Shima's greeting"
+  },
+  {
+   "path": "calendar.externalSync.enable",
+   "kind": "own",
+   "reason": "Shima's calendar"
+  },
+  {
+   "path": "calendar.externalSync.refreshMinutes",
+   "kind": "own",
+   "reason": "Shima's calendar"
+  },
+  {
+   "path": "calendar.externalSync.sources",
+   "kind": "own",
+   "reason": "Shima's calendar"
+  },
+  {
+   "path": "calendar.showUpcoming",
+   "kind": "own",
+   "reason": "Shima's calendar"
+  },
+  {
+   "path": "calendar.upcomingDays",
+   "kind": "own",
+   "reason": "Shima's calendar"
+  },
+  {
+   "path": "clipboard.pinned",
+   "kind": "own",
+   "reason": "Shima's shelf and clipboard pins"
+  },
+  {
+   "path": "closeConfirm.enabled",
+   "kind": "own",
+   "reason": "Shima's close confirmation"
+  },
+  {
+   "path": "compositor.autoExpandSingleTilingWindow",
+   "kind": "ryoku",
+   "page": "window-behaviour",
+   "reason": "Window behaviour is Ryoku's"
+  },
+  {
+   "path": "conflictKiller.autoKillNotificationDaemons",
+   "kind": "none",
+   "reason": "Upstream's conflict killer does not run here"
+  },
+  {
+   "path": "conflictKiller.autoKillTrays",
+   "kind": "none",
+   "reason": "Upstream's conflict killer does not run here"
+  },
+  {
+   "path": "cornerOpen.bottom",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "cornerOpen.clickless",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "cornerOpen.clicklessCornerEnd",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "cornerOpen.clicklessCornerVerticalOffset",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "cornerOpen.cornerRegionHeight",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "cornerOpen.cornerRegionWidth",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "cornerOpen.enable",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "cornerOpen.valueScroll",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "cornerOpen.visualize",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "crosshair.code",
+   "kind": "own",
+   "reason": "Shima's crosshair overlay"
+  },
+  {
+   "path": "display.limitedRange",
+   "kind": "ryoku",
+   "page": "displays",
+   "reason": "Displays are Ryoku's"
+  },
+  {
+   "path": "display.primaryMonitor",
+   "kind": "ryoku",
+   "page": "displays",
+   "reason": "Displays are Ryoku's"
+  },
+  {
+   "path": "enabledPanels",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "factoryPanels",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "familyCycle",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "familyTransitionAnimation",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "gameMode.autoDetect",
+   "kind": "own",
+   "reason": "What Shima does while a game runs"
+  },
+  {
+   "path": "gameMode.disableAnimations",
+   "kind": "own",
+   "reason": "What Shima does while a game runs"
+  },
+  {
+   "path": "gameMode.disableDiscoverOverlay",
+   "kind": "own",
+   "reason": "What Shima does while a game runs"
+  },
+  {
+   "path": "gameMode.disableEffects",
+   "kind": "own",
+   "reason": "What Shima does while a game runs"
+  },
+  {
+   "path": "gameMode.disableNiriAnimations",
+   "kind": "none",
+   "reason": "Shima writes no compositor file"
+  },
+  {
+   "path": "gameMode.disableReloadToasts",
+   "kind": "none",
+   "reason": "Shima shows no reload notices here"
+  },
+  {
+   "path": "gameMode.disableVisualizers",
+   "kind": "own",
+   "reason": "What Shima does while a game runs"
+  },
+  {
+   "path": "gameMode.minimalMode",
+   "kind": "own",
+   "reason": "What Shima does while a game runs"
+  },
+  {
+   "path": "gameMode.niriWindowListUpdateIntervalMs",
+   "kind": "own",
+   "reason": "What Shima does while a game runs"
+  },
+  {
+   "path": "gameMode.niriWindowListUpdateIntervalMsGameMode",
+   "kind": "own",
+   "reason": "What Shima does while a game runs"
+  },
+  {
+   "path": "gameMode.suppressNotifications",
+   "kind": "none",
+   "reason": "Ryoku's game mode always holds notifications"
+  },
+  {
+   "path": "hacks.arbitraryRaceConditionDelay",
+   "kind": "own",
+   "reason": "Internal timing"
+  },
+  {
+   "path": "hotspot.band",
+   "kind": "ryoku",
+   "ryoku": "nm:hotspot.band",
+   "page": "wifi",
+   "reason": "The hotspot is set on Ryoku's Wi-Fi page"
+  },
+  {
+   "path": "hotspot.password",
+   "kind": "ryoku",
+   "ryoku": "nm:hotspot.password",
+   "page": "wifi",
+   "reason": "The hotspot is set on Ryoku's Wi-Fi page"
+  },
+  {
+   "path": "hotspot.ssid",
+   "kind": "ryoku",
+   "ryoku": "nm:hotspot.ssid",
+   "page": "wifi",
+   "reason": "The hotspot is set on Ryoku's Wi-Fi page"
+  },
+  {
+   "path": "hub.social.items",
+   "kind": "own",
+   "reason": "The person's own votes, kept on this computer"
+  },
+  {
+   "path": "hub.social.share",
+   "kind": "none",
+   "reason": "Votes and reactions are never published"
+  },
+  {
+   "path": "hub.sort",
+   "kind": "own",
+   "reason": "How the Hub page sorts"
+  },
+  {
+   "path": "hub.sources",
+   "kind": "none",
+   "reason": "The sources are RyoStore's"
+  },
+  {
+   "path": "hub.view",
+   "kind": "own",
+   "reason": "The Hub page's list or grid"
+  },
+  {
+   "path": "idle.lockBeforeSleep",
+   "kind": "ryoku",
+   "page": "power",
+   "reason": "Ryoku's idle policy and lock decide this"
+  },
+  {
+   "path": "idle.lockTimeout",
+   "kind": "shared",
+   "ryoku": "hub:idle.ac.lockSec",
+   "via": "read: `ryoku-hub cpu caps` (.idle.ac.lockSec, seconds); write: `ryoku-hub cpu set idle ac.lockSec <minutes>` (the value / 60)",
+   "convert": "idleSeconds",
+   "page": "power",
+   "reason": "ryoku-idle runs the timeouts; this is the plugged-in one"
+  },
+  {
+   "path": "idle.onBattery.enable",
+   "kind": "none",
+   "reason": "Ryoku always keeps separate battery and plugged-in times"
+  },
+  {
+   "path": "idle.onBattery.lockTimeout",
+   "kind": "shared",
+   "ryoku": "hub:idle.battery.lockSec",
+   "via": "read: `ryoku-hub cpu caps` (.idle.battery.lockSec, seconds); write: `ryoku-hub cpu set idle battery.lockSec <minutes>` (the value / 60)",
+   "convert": "idleSeconds",
+   "page": "power",
+   "reason": "ryoku-idle runs the timeouts; this is the battery one"
+  },
+  {
+   "path": "idle.onBattery.screenOffTimeout",
+   "kind": "shared",
+   "ryoku": "hub:idle.battery.screenOffSec",
+   "via": "read: `ryoku-hub cpu caps` (.idle.battery.screenOffSec, seconds); write: `ryoku-hub cpu set idle battery.screenOffSec <minutes>` (the value / 60)",
+   "convert": "idleSeconds",
+   "page": "power",
+   "reason": "ryoku-idle runs the timeouts; this is the battery one"
+  },
+  {
+   "path": "idle.onBattery.suspendTimeout",
+   "kind": "shared",
+   "ryoku": "hub:idle.battery.suspendSec",
+   "via": "read: `ryoku-hub cpu caps` (.idle.battery.suspendSec, seconds); write: `ryoku-hub cpu set idle battery.suspendSec <minutes>` (the value / 60)",
+   "convert": "idleSeconds",
+   "page": "power",
+   "reason": "ryoku-idle runs the timeouts; this is the battery one"
+  },
+  {
+   "path": "idle.restMedia",
+   "kind": "own",
+   "reason": "The family's rest screen"
+  },
+  {
+   "path": "idle.restTimeout",
+   "kind": "own",
+   "reason": "The family's rest screen"
+  },
+  {
+   "path": "idle.screenOffTimeout",
+   "kind": "shared",
+   "ryoku": "hub:idle.ac.screenOffSec",
+   "via": "read: `ryoku-hub cpu caps` (.idle.ac.screenOffSec, seconds); write: `ryoku-hub cpu set idle ac.screenOffSec <minutes>` (the value / 60)",
+   "convert": "idleSeconds",
+   "page": "power",
+   "reason": "ryoku-idle runs the timeouts; this is the plugged-in one"
+  },
+  {
+   "path": "idle.suspendTimeout",
+   "kind": "shared",
+   "ryoku": "hub:idle.ac.suspendSec",
+   "via": "read: `ryoku-hub cpu caps` (.idle.ac.suspendSec, seconds); write: `ryoku-hub cpu set idle ac.suspendSec <minutes>` (the value / 60)",
+   "convert": "idleSeconds",
+   "page": "power",
+   "reason": "ryoku-idle runs the timeouts; this is the plugged-in one"
+  },
+  {
+   "path": "interactions.deadPixelWorkaround.enable",
+   "kind": "own",
+   "reason": "Scrolling inside Shima's own surfaces"
+  },
+  {
+   "path": "interactions.scrolling.fasterTouchpadScroll",
+   "kind": "own",
+   "reason": "Scrolling inside Shima's own surfaces"
+  },
+  {
+   "path": "interactions.scrolling.invertWorkspaces",
+   "kind": "own",
+   "reason": "Scrolling inside Shima's own surfaces"
+  },
+  {
+   "path": "interactions.scrolling.mouseScrollDeltaThreshold",
+   "kind": "own",
+   "reason": "Scrolling inside Shima's own surfaces"
+  },
+  {
+   "path": "interactions.scrolling.mouseScrollFactor",
+   "kind": "own",
+   "reason": "Scrolling inside Shima's own surfaces"
+  },
+  {
+   "path": "interactions.scrolling.touchpadScrollFactor",
+   "kind": "own",
+   "reason": "Scrolling inside Shima's own surfaces"
+  },
+  {
+   "path": "iris.**",
+   "kind": "own",
+   "reason": "iRiS's own look and behaviour"
+  },
+  {
+   "path": "iris.appearance.fontFamily",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "iris.appearance.numbersFontFamily",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "iris.appearance.scheme",
+   "kind": "own",
+   "reason": "The family's own light or dark override; \"auto\" follows Ryoku"
+  },
+  {
+   "path": "iris.appearance.titleFontFamily",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "iris.bar.clockStyle",
+   "kind": "own",
+   "reason": "How the family draws its clock; 12 or 24 hours follows Ryoku"
+  },
+  {
+   "path": "iris.bar.position",
+   "kind": "own",
+   "reason": "Edge of the family's own bar; Ryoku has no edge setting for it"
+  },
+  {
+   "path": "iris.dock.autoHide",
+   "kind": "shared",
+   "ryoku": "dock.autohide",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "iris.dock.badges",
+   "kind": "shared",
+   "ryoku": "dock.shima.badges",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "The Stage Editor writes dock.shima.*; the Shima dock must read the same value"
+  },
+  {
+   "path": "iris.dock.enable",
+   "kind": "own",
+   "reason": "Whether this family draws its dock; Ryoku's \"Show the dock\" is for the dock chosen there"
+  },
+  {
+   "path": "iris.dock.iconSize",
+   "kind": "shared",
+   "ryoku": "dock.size",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "dockIconSize",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "iris.dock.launcher",
+   "kind": "shared",
+   "ryoku": "dock.shima.launcher",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "The Stage Editor writes dock.shima.*; the Shima dock must read the same value"
+  },
+  {
+   "path": "iris.dock.magnification",
+   "kind": "shared",
+   "ryoku": "dock.magnify",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "iris.dock.magnifySize",
+   "kind": "shared",
+   "ryoku": "dock.shima.magnifySize",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "The Stage Editor writes dock.shima.*; the Shima dock must read the same value"
+  },
+  {
+   "path": "iris.dock.material",
+   "kind": "shared",
+   "ryoku": "dock.shima.material",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "The Stage Editor writes dock.shima.*; the Shima dock must read the same value"
+  },
+  {
+   "path": "iris.dock.notch",
+   "kind": "shared",
+   "ryoku": "dock.shima.notch",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "The Stage Editor writes dock.shima.*; the Shima dock must read the same value"
+  },
+  {
+   "path": "iris.dock.position",
+   "kind": "shared",
+   "ryoku": "dock.edge",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "iris.dock.reserveSpace",
+   "kind": "shared",
+   "ryoku": "dock.shima.reserveSpace",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "The Stage Editor writes dock.shima.*; the Shima dock must read the same value"
+  },
+  {
+   "path": "iris.dock.revealOnEmpty",
+   "kind": "shared",
+   "ryoku": "dock.shima.revealOnEmpty",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "The Stage Editor writes dock.shima.*; the Shima dock must read the same value"
+  },
+  {
+   "path": "iris.dock.shape",
+   "kind": "shared",
+   "ryoku": "dock.shima.shape",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "dock",
+   "reason": "The Stage Editor writes dock.shima.*; the Shima dock must read the same value"
+  },
+  {
+   "path": "iris.lock.**",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock screen; iRiS's lock is not ported"
+  },
+  {
+   "path": "iris.looks.lock",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock screen"
+  },
+  {
+   "path": "iris.modules.lock",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock screen"
+  },
+  {
+   "path": "iris.modules.notificationPopup",
+   "kind": "own",
+   "reason": "Hands the surface back to Ryoku (item.toml ownsSetting)"
+  },
+  {
+   "path": "iris.modules.osd",
+   "kind": "own",
+   "reason": "Hands the surface back to Ryoku (item.toml ownsSetting)"
+  },
+  {
+   "path": "iris.notifications.duration",
+   "kind": "own",
+   "reason": "iRiS banner time, handed to Ryoku's notification service"
+  },
+  {
+   "path": "iris.notifications.position",
+   "kind": "own",
+   "reason": "Where the family draws its own banners; Ryoku's page has no position row"
+  },
+  {
+   "path": "keyboardIndicators.panel.caps",
+   "kind": "own",
+   "reason": "Shima's keyboard popups"
+  },
+  {
+   "path": "keyboardIndicators.panel.layout",
+   "kind": "own",
+   "reason": "Shima's keyboard popups"
+  },
+  {
+   "path": "keyboardIndicators.panel.num",
+   "kind": "own",
+   "reason": "Shima's keyboard popups"
+  },
+  {
+   "path": "keyboardIndicators.popup.caps",
+   "kind": "own",
+   "reason": "Shima's keyboard popups"
+  },
+  {
+   "path": "keyboardIndicators.popup.layout",
+   "kind": "own",
+   "reason": "Shima's keyboard popups"
+  },
+  {
+   "path": "keyboardIndicators.popup.num",
+   "kind": "own",
+   "reason": "Shima's keyboard popups"
+  },
+  {
+   "path": "keyboardIndicators.showPanel",
+   "kind": "own",
+   "reason": "Shima's keyboard popups"
+  },
+  {
+   "path": "keyboardIndicators.showPopup",
+   "kind": "own",
+   "reason": "Shima's keyboard popups"
+  },
+  {
+   "path": "knownPanels",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "language.translator.engine",
+   "kind": "own",
+   "reason": "Shima's translator panel"
+  },
+  {
+   "path": "language.translator.sourceLanguage",
+   "kind": "own",
+   "reason": "Shima's translator panel"
+  },
+  {
+   "path": "language.translator.targetLanguage",
+   "kind": "own",
+   "reason": "Shima's translator panel"
+  },
+  {
+   "path": "language.ui",
+   "kind": "shared",
+   "ryoku": "language",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "language",
+   "page": "time-language",
+   "reason": "One interface language for Ryoku and Shima"
+  },
+  {
+   "path": "light.antiFlashbang.enable",
+   "kind": "own",
+   "reason": "Shima's flash guard"
+  },
+  {
+   "path": "light.night.automatic",
+   "kind": "shared",
+   "ryoku": "daemon:nightlight.schedule",
+   "via": "read: the daemon topic \"nightlight\" (.schedule); write: Ryoku.Ui.Singletons Bus.call(\"nightlight.set\", {schedule}); Ryoku.Nightlight covers on and temperature",
+   "convert": "nightSchedule",
+   "page": "displays",
+   "reason": "Ryoku runs the one night light"
+  },
+  {
+   "path": "light.night.colorTemperature",
+   "kind": "shared",
+   "ryoku": "daemon:nightlight.temperature",
+   "via": "read: the daemon topic \"nightlight\" (.temperature); write: Ryoku.Ui.Singletons Bus.call(\"nightlight.set\", {temperature}); Ryoku.Nightlight covers on and temperature",
+   "page": "displays",
+   "reason": "Ryoku runs the one night light"
+  },
+  {
+   "path": "light.night.enabled",
+   "kind": "shared",
+   "ryoku": "daemon:nightlight.on",
+   "via": "read: the daemon topic \"nightlight\" (.on); write: Ryoku.Ui.Singletons Bus.call(\"nightlight.set\", {on}); Ryoku.Nightlight covers on and temperature",
+   "page": "displays",
+   "reason": "Ryoku runs the one night light"
+  },
+  {
+   "path": "light.night.from",
+   "kind": "shared",
+   "ryoku": "daemon:nightlight.startAt",
+   "via": "read: the daemon topic \"nightlight\" (.startAt); write: Ryoku.Ui.Singletons Bus.call(\"nightlight.set\", {startAt}); Ryoku.Nightlight covers on and temperature",
+   "convert": "minutesOfDay",
+   "page": "displays",
+   "reason": "Ryoku runs the one night light"
+  },
+  {
+   "path": "light.night.to",
+   "kind": "shared",
+   "ryoku": "daemon:nightlight.stopAt",
+   "via": "read: the daemon topic \"nightlight\" (.stopAt); write: Ryoku.Ui.Singletons Bus.call(\"nightlight.set\", {stopAt}); Ryoku.Nightlight covers on and temperature",
+   "convert": "minutesOfDay",
+   "page": "displays",
+   "reason": "Ryoku runs the one night light"
+  },
+  {
+   "path": "lock.enableAnimation",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock and login screens"
+  },
+  {
+   "path": "lock.launchOnStartup",
+   "kind": "none",
+   "reason": "Ryoku runs the one lock process"
+  },
+  {
+   "path": "lock.loginDesigns",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock and login screens"
+  },
+  {
+   "path": "lock.loginDrafts",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock and login screens"
+  },
+  {
+   "path": "lock.loginPresets",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock and login screens"
+  },
+  {
+   "path": "lock.loginScreen",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock and login screens"
+  },
+  {
+   "path": "lock.loginStyle",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock and login screens"
+  },
+  {
+   "path": "lock.security.requirePasswordToPower",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock and login screens"
+  },
+  {
+   "path": "lock.security.unlockKeyring",
+   "kind": "ryoku",
+   "page": "sign-in",
+   "reason": "The keyring is set in Sign-in & security"
+  },
+  {
+   "path": "lock.useHyprlock",
+   "kind": "none",
+   "reason": "Ryoku runs the one lock process"
+  },
+  {
+   "path": "mascot.**",
+   "kind": "none",
+   "reason": "The mascot does not ship in Shima"
+  },
+  {
+   "path": "material.**",
+   "kind": "own",
+   "reason": "Material's own look and behaviour"
+  },
+  {
+   "path": "material.bar.bottom",
+   "kind": "own",
+   "reason": "Edge of the family's own bar; Ryoku has no edge setting for it"
+  },
+  {
+   "path": "material.bar.pill.clockSeconds",
+   "kind": "own",
+   "reason": "How the family draws its clock; 12 or 24 hours follows Ryoku"
+  },
+  {
+   "path": "material.bar.vertical",
+   "kind": "own",
+   "reason": "Edge of the family's own bar; Ryoku has no edge setting for it"
+  },
+  {
+   "path": "material.dock.enable",
+   "kind": "own",
+   "reason": "Whether this family draws its dock; Ryoku's \"Show the dock\" is for the dock chosen there"
+  },
+  {
+   "path": "material.dock.iconSize",
+   "kind": "shared",
+   "ryoku": "dock.size",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "dockIconSize",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "material.dock.pinnedOnStartup",
+   "kind": "shared",
+   "ryoku": "dock.autohide",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "negate",
+   "page": "dock",
+   "reason": "A pinned dock is one that does not hide"
+  },
+  {
+   "path": "material.dock.position",
+   "kind": "shared",
+   "ryoku": "dock.edge",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "screenEdge",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "material.lock.**",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock screen; Material's lock is not ported"
+  },
+  {
+   "path": "material.notifications.position",
+   "kind": "own",
+   "reason": "Where the family draws its own banners; Ryoku's page has no position row"
+  },
+  {
+   "path": "material.sidebar.widgets.worldClock_settings.use24Hour",
+   "kind": "shared",
+   "ryoku": "general.clock_format_24_h",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "time-language",
+   "reason": "Same clock choice as everywhere"
+  },
+  {
+   "path": "media.filterDuplicatePlayers",
+   "kind": "own",
+   "reason": "Shima's media cards"
+  },
+  {
+   "path": "media.popupMode",
+   "kind": "own",
+   "reason": "Shima's media cards"
+  },
+  {
+   "path": "media.screenList",
+   "kind": "own",
+   "reason": "Shima's media cards"
+  },
+  {
+   "path": "modules.altSwitcher",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.background",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.bar",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.cheatsheet",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.clipboard",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.crosshair",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.dock",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.lock",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock screen"
+  },
+  {
+   "path": "modules.mediaControls",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.notificationPopup",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.onScreenDisplay",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.onScreenKeyboard",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.overlay",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.overview",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.polkit",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.regionSelector",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.reloadPopup",
+   "kind": "none",
+   "reason": "The shell is Ryoku's; Shima never reloads it"
+  },
+  {
+   "path": "modules.screenCorners",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.sessionScreen",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.sidebarLeft",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.sidebarRight",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.verticalBar",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "modules.wallpaperSelector",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "musicRecognition.interval",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "musicRecognition.timeout",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "networking.userAgent",
+   "kind": "own",
+   "reason": "What Shima sends with its own web requests"
+  },
+  {
+   "path": "news.enable",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "news.mode",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "news.topic",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "nihil.**",
+   "kind": "own",
+   "reason": "NiHiL's own look and behaviour"
+  },
+  {
+   "path": "nihil.dock.iconSize",
+   "kind": "shared",
+   "ryoku": "dock.size",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "dockIconSize",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "nihil.dock.position",
+   "kind": "shared",
+   "ryoku": "dock.edge",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "screenEdge",
+   "page": "dock",
+   "reason": "Ryoku's Dock page and Stage Editor edit this; one value for the dock"
+  },
+  {
+   "path": "nihil.lock.**",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock screen; NiHiL's lock is not ported"
+  },
+  {
+   "path": "nihil.look.font",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "nihil.look.scheme",
+   "kind": "own",
+   "reason": "The family's own light or dark override; \"auto\" follows Ryoku"
+  },
+  {
+   "path": "nihil.look.titleFont",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "nihil.notifications.position",
+   "kind": "own",
+   "reason": "Where the family draws its own banners; Ryoku's page has no position row"
+  },
+  {
+   "path": "notifications.blockedApps",
+   "kind": "own",
+   "reason": "Shima filters its own banners and list; Ryoku's cue still plays"
+  },
+  {
+   "path": "notifications.ignoreAppTimeout",
+   "kind": "none",
+   "reason": "Ryoku's notification service times the banners and has one banner time"
+  },
+  {
+   "path": "notifications.maxPopupLifetime",
+   "kind": "none",
+   "reason": "Ryoku's notification service times the banners and has one banner time"
+  },
+  {
+   "path": "notifications.quietHours.enable",
+   "kind": "own",
+   "reason": "Shima holds its own banners back; Ryoku has no quiet hours, and its cue still plays"
+  },
+  {
+   "path": "notifications.quietHours.end",
+   "kind": "own",
+   "reason": "Shima holds its own banners back; Ryoku has no quiet hours, and its cue still plays"
+  },
+  {
+   "path": "notifications.quietHours.start",
+   "kind": "own",
+   "reason": "Shima holds its own banners back; Ryoku has no quiet hours, and its cue still plays"
+  },
+  {
+   "path": "notifications.screenList",
+   "kind": "shared",
+   "ryoku": "notifications.screen",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "screenList",
+   "page": "notifications",
+   "reason": "Where notifications show is one choice"
+  },
+  {
+   "path": "notifications.silent",
+   "kind": "shared",
+   "ryoku": "state:flags.dnd",
+   "via": "read and write shell.services Ryoku.Flags.dnd",
+   "page": "notifications",
+   "reason": "One Do Not Disturb"
+  },
+  {
+   "path": "notifications.silentApps",
+   "kind": "own",
+   "reason": "Shima filters its own banners and list; Ryoku's cue still plays"
+  },
+  {
+   "path": "notifications.timeoutCritical",
+   "kind": "none",
+   "reason": "Ryoku's notification service times the banners and has one banner time"
+  },
+  {
+   "path": "notifications.timeoutLow",
+   "kind": "none",
+   "reason": "Ryoku's notification service times the banners and has one banner time"
+  },
+  {
+   "path": "notifications.timeoutNormal",
+   "kind": "none",
+   "reason": "Ryoku's notification service times the banners and has one banner time"
+  },
+  {
+   "path": "notifications.useLegacyCounter",
+   "kind": "own",
+   "reason": "Shima counts what is unread, or the banners still up"
+  },
+  {
+   "path": "orbit.**",
+   "kind": "own",
+   "reason": "Shima's Orbit overview"
+  },
+  {
+   "path": "osd.connections.audio",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.connections.bluetooth",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.connections.displays",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.connections.drives",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.connections.enable",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.connections.internet",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.connections.network",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.connections.power",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.connections.usb",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.mediaEnabled",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.screenList",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osd.timeout",
+   "kind": "own",
+   "reason": "Shima's on-screen display"
+  },
+  {
+   "path": "osk.keepOnTop",
+   "kind": "own",
+   "reason": "Shima's on-screen keyboard"
+  },
+  {
+   "path": "osk.layout",
+   "kind": "own",
+   "reason": "Shima's on-screen keyboard"
+  },
+  {
+   "path": "osk.pinnedOnStartup",
+   "kind": "own",
+   "reason": "Shima's on-screen keyboard"
+  },
+  {
+   "path": "overlay.animationDurationMs",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.backgroundOpacity",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.clickthroughOpacity",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.clock.date",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.clock.face",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.clock.seconds",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.darkenScreen",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.floatingImage.imageSource",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.gamePerformance.backgroundOpacity",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.gamePerformance.transparentBackground",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.network.target",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.openingZoomAnimation",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.scrimAnimationDurationMs",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overlay.scrimDim",
+   "kind": "own",
+   "reason": "Shima's tools overlay"
+  },
+  {
+   "path": "overview.activeScreenOnly",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.allAppsGrid",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.allAppsGridMode",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.backgroundBlurEnable",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.backgroundBlurRadius",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.backgroundDim",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.bottomMargin",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.centerIcons",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.closeAfterWindowMove",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.columns",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.dashboard.enable",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.dashboard.showMedia",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.dashboard.showSystem",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.dashboard.showToggles",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.dashboard.showVolume",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.dashboard.showWeather",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.enable",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.focusAnimationDurationMs",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.focusAnimationEnable",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.iconMaxSize",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.iconMinSize",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.keepOverviewOpenOnWindowClick",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.maxPanelWidthRatio",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.respectBar",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.rows",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.scale",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.scrimDim",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.scrollWorkspaceSteps",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.showPreviews",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.showWorkspaceNumbers",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.switchToWorkspaceOnOpen",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.switchWorkspaceIndex",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.topMargin",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.windowTileMargin",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "overview.workspaceSpacing",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "ownDesktop",
+   "kind": "own",
+   "ours": true,
+   "reason": "Whether the family's desktop or Ryoku's stage holds the widgets"
+  },
+  {
+   "path": "panelFamily",
+   "kind": "own",
+   "reason": "Which parts and which family Shima draws"
+  },
+  {
+   "path": "performance.blurAreas.bar",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.blurAreas.dock",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.blurAreas.islands",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.blurAreas.panels",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.blurAreas.widgets",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.blurBackend",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.compositorBlur",
+   "kind": "shared",
+   "ryoku": "theme.effects.glass",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "window-style",
+   "reason": "Frosted glass behind panels and the dock is Ryoku's switch"
+  },
+  {
+   "path": "performance.jsgcThreshold",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.lowPower",
+   "kind": "ryoku",
+   "ryoku": "state:perf.lowPower",
+   "page": "performance",
+   "reason": "Low power mode covers the compositor too"
+  },
+  {
+   "path": "performance.memoryMonitoring",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.memoryWarningNotification",
+   "kind": "own",
+   "reason": "How Shima's own surfaces spend memory and blur"
+  },
+  {
+   "path": "performance.reduceAnimations",
+   "kind": "shared",
+   "ryoku": "theme.motion.reduce",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "animations",
+   "reason": "Reduce motion is an accessibility choice for the whole desktop"
+  },
+  {
+   "path": "policies.ai",
+   "kind": "own",
+   "reason": "Shima's own assistant panel"
+  },
+  {
+   "path": "policies.weeb",
+   "kind": "own",
+   "reason": "Shima's own assistant panel"
+  },
+  {
+   "path": "powerProfiles.preferredProfile",
+   "kind": "ryoku",
+   "page": "power",
+   "reason": "Ryoku keeps the power profile across restarts"
+  },
+  {
+   "path": "powerProfiles.restoreOnStart",
+   "kind": "ryoku",
+   "page": "power",
+   "reason": "Ryoku keeps the power profile across restarts"
+  },
+  {
+   "path": "regionSelector.annotation.useNativeEditor",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.annotation.useSatty",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.borderSize",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.circle.padding",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.circle.strokeWidth",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.japaneseLookup.anki.backField",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.japaneseLookup.anki.deck",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.japaneseLookup.anki.enabled",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.japaneseLookup.anki.endpoint",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.japaneseLookup.anki.frontField",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.japaneseLookup.anki.model",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.japaneseLookup.enabled",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.japaneseLookup.translationTarget",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.lastAction",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.lastMode",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.numSize",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.ocrLanguage",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.rect.showAimLines",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.rememberSnipChoice",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.savePath",
+   "kind": "shared",
+   "ryoku": "file:ryoshot.saveDir",
+   "via": "read and write ~/.config/ryoku/ryoshot.json, keeping the other keys",
+   "page": "screen-capture",
+   "reason": "One screenshot folder"
+  },
+  {
+   "path": "regionSelector.saveToDisk",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.screenshotNameFormat",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.targetRegions.content",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.targetRegions.contentRegionOpacity",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.targetRegions.layers",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.targetRegions.opacity",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.targetRegions.selectionPadding",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.targetRegions.showLabel",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "regionSelector.targetRegions.windows",
+   "kind": "own",
+   "reason": "Shima's region selector"
+  },
+  {
+   "path": "reloadToasts.enable",
+   "kind": "none",
+   "reason": "Ryoku reloads niri on every colour change, so the notice stays off; a failed load always shows"
+  },
+  {
+   "path": "resources.cpuWarningThreshold",
+   "kind": "own",
+   "reason": "Shima's system readings"
+  },
+  {
+   "path": "resources.gpuWarningThreshold",
+   "kind": "own",
+   "reason": "Shima's system readings"
+  },
+  {
+   "path": "resources.memoryWarningThreshold",
+   "kind": "own",
+   "reason": "Shima's system readings"
+  },
+  {
+   "path": "resources.monitorGpu",
+   "kind": "own",
+   "reason": "Shima's system readings"
+  },
+  {
+   "path": "resources.swapWarningThreshold",
+   "kind": "own",
+   "reason": "Shima's system readings"
+  },
+  {
+   "path": "resources.tempCautionThreshold",
+   "kind": "own",
+   "reason": "Shima's system readings"
+  },
+  {
+   "path": "resources.tempWarningThreshold",
+   "kind": "own",
+   "reason": "Shima's system readings"
+  },
+  {
+   "path": "resources.updateInterval",
+   "kind": "own",
+   "reason": "Shima's system readings"
+  },
+  {
+   "path": "screenRecord.accelerationMode",
+   "kind": "shared",
+   "ryoku": "daemon:record.encoder",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {encoder: v}})",
+   "convert": "recordEncoder",
+   "page": "screen-capture",
+   "reason": "What encodes: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.audioBitrateKbps",
+   "kind": "shared",
+   "ryoku": "daemon:record.audioBitrate",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {audioBitrate: v}})",
+   "convert": "audioBitrate",
+   "page": "screen-capture",
+   "reason": "Audio bitrate: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.audioCodec",
+   "kind": "shared",
+   "ryoku": "daemon:record.audioCodec",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {audioCodec: v}})",
+   "page": "screen-capture",
+   "reason": "Audio codec: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.audioMode",
+   "kind": "own",
+   "reason": "How Shima shows a recording and whether it asks for sound"
+  },
+  {
+   "path": "screenRecord.audioSource",
+   "kind": "none",
+   "reason": "Ryoku's recorder picks the devices"
+  },
+  {
+   "path": "screenRecord.bitrateMode",
+   "kind": "shared",
+   "ryoku": "daemon:record.bitrateMode",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {bitrateMode: v}})",
+   "convert": "bitrateMode",
+   "page": "screen-capture",
+   "reason": "Size control: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.discordCompress.audioBitrateKbps",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.discordCompress.enabled",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.discordCompress.maxDimension",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.discordCompress.onlyIfNeeded",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.discordCompress.preset",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.discordCompress.safetyMarginMb",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.discordCompress.targetSizeMb",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.enableFallback",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.fps",
+   "kind": "shared",
+   "ryoku": "daemon:record.fps",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {fps: v}})",
+   "page": "screen-capture",
+   "reason": "Frame rate: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.frameRateMode",
+   "kind": "shared",
+   "ryoku": "daemon:record.framerateMode",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {framerateMode: v}})",
+   "page": "screen-capture",
+   "reason": "Frame rate mode: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.microphoneSource",
+   "kind": "none",
+   "reason": "Ryoku's recorder picks the devices"
+  },
+  {
+   "path": "screenRecord.pixelFormat",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.qualityPreset",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.recorderBackendVersion",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.recordingNameFormat",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.recordingOsd.autoHide",
+   "kind": "own",
+   "reason": "How Shima shows a recording and whether it asks for sound"
+  },
+  {
+   "path": "screenRecord.savePath",
+   "kind": "shared",
+   "ryoku": "daemon:record.directory",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {directory: v}})",
+   "page": "screen-capture",
+   "reason": "One recordings folder: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.showNotifications",
+   "kind": "none",
+   "reason": "Ryoku's recorder has no such setting"
+  },
+  {
+   "path": "screenRecord.showOsd",
+   "kind": "own",
+   "reason": "How Shima shows a recording and whether it asks for sound"
+  },
+  {
+   "path": "screenRecord.systemAudioSource",
+   "kind": "none",
+   "reason": "Ryoku's recorder picks the devices"
+  },
+  {
+   "path": "screenRecord.videoBitrateKbps",
+   "kind": "shared",
+   "ryoku": "daemon:record.bitrate",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {bitrate: v}})",
+   "convert": "videoBitrate",
+   "page": "screen-capture",
+   "reason": "Video bitrate: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.videoCodec",
+   "kind": "shared",
+   "ryoku": "daemon:record.codec",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {codec: v}})",
+   "convert": "videoCodec",
+   "page": "screen-capture",
+   "reason": "Video codec: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenRecord.videoQuality",
+   "kind": "shared",
+   "ryoku": "daemon:record.quality",
+   "via": "read: Bus.call(\"record.settings\", {}); write: Bus.call(\"record.settings\", {settings: {quality: v}})",
+   "page": "screen-capture",
+   "reason": "Quality: Shima records with Ryoku's recorder"
+  },
+  {
+   "path": "screenTime.enable",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "screenTime.pollIntervalSeconds",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "screenTime.retentionDays",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "search.engineBaseUrl",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.excludedSites",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.globalActions.enableAppearance",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.globalActions.enableCustom",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.globalActions.enableMedia",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.globalActions.enablePackages",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.globalActions.enableSettings",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.globalActions.enableSetup",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.globalActions.enableSystem",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.globalActions.enableTools",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.imageSearch.fileUploadApiEndpoint",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.imageSearch.fileUploadApiFallback",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.imageSearch.fileUploadApiFallback2",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.imageSearch.imageSearchEngineBaseUrl",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.imageSearch.useCircleSelection",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.nonAppResultDelay",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.prefix.action",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.prefix.app",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.prefix.clipboard",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.prefix.emojis",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.prefix.math",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.prefix.shellCommand",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.prefix.showDefaultActionsWithoutPrefix",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.prefix.webSearch",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.sloppy",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "search.style",
+   "kind": "own",
+   "reason": "Shima's launcher search"
+  },
+  {
+   "path": "shelf.clearOnLogout",
+   "kind": "own",
+   "reason": "Shima's shelf and clipboard pins"
+  },
+  {
+   "path": "shelf.enable",
+   "kind": "own",
+   "reason": "Shima's shelf and clipboard pins"
+  },
+  {
+   "path": "shelf.images",
+   "kind": "own",
+   "reason": "Shima's shelf and clipboard pins"
+  },
+  {
+   "path": "shelf.length",
+   "kind": "own",
+   "reason": "Shima's shelf and clipboard pins"
+  },
+  {
+   "path": "shellUpdates.checkIntervalMinutes",
+   "kind": "ryoku",
+   "page": "updates",
+   "reason": "Ryoku checks for and runs updates"
+  },
+  {
+   "path": "shellUpdates.dismissedAt",
+   "kind": "own",
+   "reason": "Shima's notice about Ryoku updates"
+  },
+  {
+   "path": "shellUpdates.dismissedCommit",
+   "kind": "own",
+   "reason": "Shima's notice about Ryoku updates"
+  },
+  {
+   "path": "shellUpdates.enabled",
+   "kind": "own",
+   "reason": "Shima's notice about Ryoku updates"
+  },
+  {
+   "path": "shellUpdates.lastNotifiedAt",
+   "kind": "none",
+   "reason": "State of upstream's own updater"
+  },
+  {
+   "path": "shellUpdates.lastNotifiedCommit",
+   "kind": "none",
+   "reason": "State of upstream's own updater"
+  },
+  {
+   "path": "shellUpdates.lastNotifiedHub",
+   "kind": "none",
+   "reason": "State of upstream's own updater"
+  },
+  {
+   "path": "shellUpdates.lastNotifiedHubAt",
+   "kind": "none",
+   "reason": "State of upstream's own updater"
+  },
+  {
+   "path": "shellUpdates.openTerminalOnUpdate",
+   "kind": "ryoku",
+   "page": "updates",
+   "reason": "Ryoku checks for and runs updates"
+  },
+  {
+   "path": "shellUpdates.remindDays",
+   "kind": "none",
+   "reason": "State of upstream's own updater"
+  },
+  {
+   "path": "sounds.battery",
+   "kind": "shared",
+   "ryoku": "sounds.events.battery-low.enabled",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "sounds",
+   "reason": "Ryoku plays the battery sounds, so this is its switch"
+  },
+  {
+   "path": "sounds.events.batteryCritical",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.batteryFull",
+   "kind": "shared",
+   "ryoku": "sounds.events.battery-full.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.batteryLow",
+   "kind": "shared",
+   "ryoku": "sounds.events.battery-low.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.boot",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.close",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.deviceAdded",
+   "kind": "shared",
+   "ryoku": "sounds.events.device-added.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.deviceRemoved",
+   "kind": "shared",
+   "ryoku": "sounds.events.device-removed.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.error",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.lock",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.login",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.navigate",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.notification",
+   "kind": "shared",
+   "ryoku": "sounds.events.notification.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.notificationCritical",
+   "kind": "shared",
+   "ryoku": "sounds.events.notification-critical.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.open",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.pomodoroDone",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.powerPlug",
+   "kind": "shared",
+   "ryoku": "sounds.events.power-plug.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.powerUnplug",
+   "kind": "shared",
+   "ryoku": "sounds.events.power-unplug.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.screenshot",
+   "kind": "shared",
+   "ryoku": "sounds.events.shutter.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.events.select",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.timerDone",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.toggleOff",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.toggleOn",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.events.volume",
+   "kind": "shared",
+   "ryoku": "sounds.events.volume-change.file",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundFile",
+   "page": "sounds",
+   "reason": "Ryoku plays this cue; one chosen file"
+  },
+  {
+   "path": "sounds.notifications",
+   "kind": "shared",
+   "ryoku": "sounds.events.notification.enabled",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "sounds",
+   "reason": "Ryoku plays the notification sound, so this is its switch"
+  },
+  {
+   "path": "sounds.pack",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.pomodoro",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.session",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.steps",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.timer",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.ui",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.uiVolume",
+   "kind": "own",
+   "reason": "Sounds only Shima plays"
+  },
+  {
+   "path": "sounds.volume",
+   "kind": "shared",
+   "ryoku": "sounds.volume",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "soundPercent",
+   "page": "sounds",
+   "reason": "One volume for desktop sounds"
+  },
+  {
+   "path": "time.dateFormat",
+   "kind": "own",
+   "reason": "Shima's date text and timers"
+  },
+  {
+   "path": "time.format",
+   "kind": "shared",
+   "ryoku": "general.clock_format_24_h",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "clock24",
+   "page": "time-language",
+   "reason": "The 12 or 24 hour clock is one choice for the desktop"
+  },
+  {
+   "path": "time.pomodoro.breakTime",
+   "kind": "own",
+   "reason": "Shima's date text and timers"
+  },
+  {
+   "path": "time.pomodoro.cyclesBeforeLongBreak",
+   "kind": "own",
+   "reason": "Shima's date text and timers"
+  },
+  {
+   "path": "time.pomodoro.focus",
+   "kind": "own",
+   "reason": "Shima's date text and timers"
+  },
+  {
+   "path": "time.pomodoro.longBreak",
+   "kind": "own",
+   "reason": "Shima's date text and timers"
+  },
+  {
+   "path": "time.secondPrecision",
+   "kind": "own",
+   "reason": "Shima's date text and timers"
+  },
+  {
+   "path": "time.shortDateFormat",
+   "kind": "own",
+   "reason": "Shima's date text and timers"
+  },
+  {
+   "path": "translator.delay",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "translator.enable",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "tray.filterPassive",
+   "kind": "own",
+   "reason": "Shima's tray"
+  },
+  {
+   "path": "tray.invertPinnedItems",
+   "kind": "own",
+   "reason": "Shima's tray"
+  },
+  {
+   "path": "tray.monochromeIcons",
+   "kind": "own",
+   "reason": "Shima's tray"
+  },
+  {
+   "path": "tray.pinnedItems",
+   "kind": "own",
+   "reason": "Shima's tray"
+  },
+  {
+   "path": "tray.showItemId",
+   "kind": "own",
+   "reason": "Shima's tray"
+  },
+  {
+   "path": "updates.adviseUpdateThreshold",
+   "kind": "own",
+   "reason": "When Shima's update badge turns urgent"
+  },
+  {
+   "path": "updates.checkInterval",
+   "kind": "ryoku",
+   "page": "updates",
+   "reason": "Ryoku's automatic update checks"
+  },
+  {
+   "path": "updates.stronglyAdviseUpdateThreshold",
+   "kind": "own",
+   "reason": "When Shima's update badge turns urgent"
+  },
+  {
+   "path": "voiceSearch.duration",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "voiceSearch.geminiModel",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "voiceSearch.groqModel",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "voiceSearch.language",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "voiceSearch.localModelPath",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "voiceSearch.openaiModel",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "voiceSearch.provider",
+   "kind": "own",
+   "reason": "Shima's own tools"
+  },
+  {
+   "path": "vpn.details",
+   "kind": "own",
+   "reason": "Shima's VPN toggle"
+  },
+  {
+   "path": "vpn.quickToggle",
+   "kind": "own",
+   "reason": "Shima's VPN toggle"
+  },
+  {
+   "path": "waffles.**",
+   "kind": "own",
+   "reason": "Waffle's own look and behaviour"
+  },
+  {
+   "path": "waffles.background.backdrop.hideWallpaper",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "waffles.background.backdrop.useMainWallpaper",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "waffles.background.backdrop.wallpaperPath",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "waffles.background.useMainWallpaper",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "waffles.background.wallpaperPath",
+   "kind": "ryoku",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami draws the wallpaper"
+  },
+  {
+   "path": "waffles.background.widgets.clock.timeFormat",
+   "kind": "own",
+   "reason": "\"system\" follows Ryoku's clock; a fixed format is for this one widget"
+  },
+  {
+   "path": "waffles.bar.bottom",
+   "kind": "own",
+   "reason": "Edge of the family's own bar; Ryoku has no edge setting for it"
+  },
+  {
+   "path": "waffles.lock.**",
+   "kind": "ryoku",
+   "page": "lock-screen",
+   "reason": "Ryoku keeps the lock screen; Waffle's lock is not ported"
+  },
+  {
+   "path": "waffles.notifications.position",
+   "kind": "own",
+   "reason": "Where the family draws its own banners; Ryoku's page has no position row"
+  },
+  {
+   "path": "waffles.theming.accent",
+   "kind": "own",
+   "reason": "The family's own accent; \"wallpaper\" follows Ryoku's picture"
+  },
+  {
+   "path": "waffles.theming.customAccent",
+   "kind": "own",
+   "reason": "The family's own accent; \"wallpaper\" follows Ryoku's picture"
+  },
+  {
+   "path": "waffles.theming.font.family",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "waffles.theming.font.scale",
+   "kind": "own",
+   "reason": "The family's own face; Ryoku's font page changes Ryoku's surfaces and apps"
+  },
+  {
+   "path": "wallhaven.apiKey",
+   "kind": "own",
+   "reason": "The online source of Shima's wallpaper picker"
+  },
+  {
+   "path": "wallhaven.enable",
+   "kind": "own",
+   "reason": "The online source of Shima's wallpaper picker"
+  },
+  {
+   "path": "wallhaven.fitMode",
+   "kind": "own",
+   "reason": "The online source of Shima's wallpaper picker"
+  },
+  {
+   "path": "wallhaven.limit",
+   "kind": "own",
+   "reason": "The online source of Shima's wallpaper picker"
+  },
+  {
+   "path": "wallhaven.sources",
+   "kind": "own",
+   "reason": "The online source of Shima's wallpaper picker"
+  },
+  {
+   "path": "wallpaperSelector.coverflowView",
+   "kind": "own",
+   "reason": "Shima's wallpaper picker"
+  },
+  {
+   "path": "wallpaperSelector.pinnedFolders",
+   "kind": "own",
+   "reason": "Shima's wallpaper picker"
+  },
+  {
+   "path": "wallpaperSelector.selectionTarget",
+   "kind": "own",
+   "reason": "Shima's wallpaper picker"
+  },
+  {
+   "path": "wallpaperSelector.style",
+   "kind": "own",
+   "reason": "Shima's wallpaper picker"
+  },
+  {
+   "path": "wallpaperSelector.targetMonitor",
+   "kind": "own",
+   "reason": "Shima's wallpaper picker"
+  },
+  {
+   "path": "wallpaperSelector.useSystemFileDialog",
+   "kind": "own",
+   "reason": "Shima's wallpaper picker"
+  },
+  {
+   "path": "wallpapers.directory",
+   "kind": "ryoku",
+   "ryoku": "file:ryogami.library",
+   "page": "wallpaper-colours",
+   "reason": "Ryogami owns the wallpaper library"
+  },
+  {
+   "path": "weather.city",
+   "kind": "shared",
+   "ryoku": "weatherLocation",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "page": "time-language",
+   "reason": "One place for the weather"
+  },
+  {
+   "path": "weather.enable",
+   "kind": "own",
+   "reason": "Shima's weather cards"
+  },
+  {
+   "path": "weather.enableGPS",
+   "kind": "ryoku",
+   "page": "time-language",
+   "reason": "Ryoku's location setting is a place name or the network address"
+  },
+  {
+   "path": "weather.fetchInterval",
+   "kind": "ryoku",
+   "page": "time-language",
+   "reason": "Ryoku's weather service decides how often it fetches"
+  },
+  {
+   "path": "weather.hideLocation",
+   "kind": "own",
+   "reason": "Shima's weather cards"
+  },
+  {
+   "path": "weather.manualLat",
+   "kind": "ryoku",
+   "page": "time-language",
+   "reason": "Ryoku's location setting is a place name or the network address"
+  },
+  {
+   "path": "weather.manualLon",
+   "kind": "ryoku",
+   "page": "time-language",
+   "reason": "Ryoku's location setting is a place name or the network address"
+  },
+  {
+   "path": "weather.useUSCS",
+   "kind": "shared",
+   "ryoku": "weatherUnit",
+   "via": "settings.patch on ryoku-shell.sock; read Ryoku.Config or the settings frame",
+   "convert": "tempUnit",
+   "page": "time-language",
+   "reason": "One temperature unit"
+  },
+  {
+   "path": "welcomeWizard.completed",
+   "kind": "own",
+   "reason": "Whether Shima's family welcome has been seen"
+  },
+  {
+   "path": "welcomeWizard.performancePreset",
+   "kind": "none",
+   "reason": "Upstream's setup wizard; no reader"
+  },
+  {
+   "path": "welcomeWizard.profile",
+   "kind": "own",
+   "reason": "Whether Shima's family welcome has been seen"
+  },
+  {
+   "path": "welcomeWizard.skipped",
+   "kind": "own",
+   "reason": "Whether Shima's family welcome has been seen"
+  },
+  {
+   "path": "welcomeWizard.stylePreset",
+   "kind": "none",
+   "reason": "Upstream's setup wizard; no reader"
+  },
+  {
+   "path": "windows.appIdentityRules",
+   "kind": "own",
+   "reason": "How Shima names apps"
+  },
+  {
+   "path": "windows.centerTitle",
+   "kind": "none",
+   "reason": "No reader: Shima's windows are drawn by Ryoku's compositor"
+  },
+  {
+   "path": "windows.showTitlebar",
+   "kind": "none",
+   "reason": "No reader: Shima's windows are drawn by Ryoku's compositor"
+  },
+  {
+   "path": "workSafety.enable.clipboard",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "workSafety.enable.wallpaper",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "workSafety.triggerCondition.fileKeywords",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "workSafety.triggerCondition.linkKeywords",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "workSafety.triggerCondition.networkNameKeywords",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "workspaceStrip.closeDelay",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.openDelay",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.panelWidth",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.perMonitor",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.previewSize",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.scrollNavigation",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.scrollNavigationDebounceMs",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.scrollNavigationSwitchWorkspace",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.showAppIcons",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.showMediaPlayer",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.showMetadata",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.showPreviews",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.side",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.style",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "workspaceStrip.triggerWidth",
+   "kind": "own",
+   "reason": "Shima's overview and switchers"
+  },
+  {
+   "path": "ytmusic.audioQuality",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.autoConnect",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.browser",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.connected",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.cookiesPath",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.enable",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.hideSyncBanner",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.normalizeVolume",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.repeatMode",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.shuffleMode",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.suppressUpNextInFullscreen",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.upNextNotifications",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.useManualCookies",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.verbose",
+   "kind": "own",
+   "reason": "Shima's own features"
+  },
+  {
+   "path": "ytmusic.volume",
+   "kind": "own",
+   "reason": "Shima's own features"
+  }
+ ]
+}

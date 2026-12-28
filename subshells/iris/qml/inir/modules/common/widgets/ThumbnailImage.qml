@@ -1,13 +1,12 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import inir.modules.common
 import inir.modules.common.widgets
 import inir.modules.common.functions
 import inir.services
 
 /**
- * Thumbnail image. It currently generates to the right place at the right size, but does not handle metadata/maintenance on modification.
+ * Thumbnail image backed by the shared, batched Freedesktop cache validator.
  * See Freedesktop's spec: https://specifications.freedesktop.org/thumbnail-spec/thumbnail-spec-latest.html
  */
 StyledImage {
@@ -17,44 +16,34 @@ StyledImage {
     required property string sourcePath
     property string thumbnailSizeName: Images.thumbnailSizeNameForDimensions(sourceSize.width, sourceSize.height)
     property bool isVideo: Images.isValidVideoByName(sourcePath)
-    // Videos use iNiR's own still: the shared freedesktop cache may hold a film-strip frame.
+    // Videos use iNiR's own still (Wallpapers.videoFramePath): the shared freedesktop cache may hold a film-strip frame.
     property bool cleanVideoStill: false
     readonly property bool _ownsStill: root.cleanVideoStill && root.isVideo
     property bool thumbnailAvailable: false
     property string resolvedThumbnailSource: ""
-    property string _queuedThumbnailCheck: ""
+    // The thumbnail path this tile asked Wallpapers about and is waiting to hear back on.
+    property string _pendingCheck: ""
+    // A thumbnail that exists but will not decode is made again once, then left alone.
+    property bool _repairTried: false
     property string thumbnailPath: {
         if (sourcePath.length === 0) return ""
-        if (root._ownsStill) return Wallpapers.videoStillPath(sourcePath)
+        if (root._ownsStill) return Wallpapers.videoFramePath(sourcePath)
 
-        let cleanPath = FileUtils.trimFileProtocol(String(sourcePath ?? ""))
-        if (!cleanPath.startsWith("/"))
-            cleanPath = Quickshell.env("PWD") + "/" + cleanPath
-
-        const encodedParts = cleanPath.split("/").map(part => {
-            return encodeURIComponent(part).replace(/[!'()*]/g, function(c) {
-                return '%' + c.charCodeAt(0).toString(16)
-            })
-        })
-
-        const md5Hash = Qt.md5("file://" + encodedParts.join("/"))
-        return `${Directories.genericCache}/thumbnails/${thumbnailSizeName}/${md5Hash}.png`
+        return FileUtils.fileUrl(Wallpapers.getExpectedThumbnailPath(sourcePath, thumbnailSizeName))
     }
-    source: {
-        if (root.resolvedThumbnailSource.length > 0)
-            return root.resolvedThumbnailSource
-        // Ryoku generates no still image thumbnails; show the file itself,
-        // bounded by the caller's sourceSize, rather than an empty tile.
-        if (root._ownsStill || root.sourcePath.length === 0)
-            return ""
-        const clean = FileUtils.trimFileProtocol(String(root.sourcePath))
-        return clean.startsWith("/") ? "file://" + clean : clean
-    }
+    property string _cacheRevision: ""
+    readonly property int sourceRevision: Wallpapers.fileRevisions[FileUtils.trimFileProtocol(root.sourcePath)] ?? 0
+    onSourceRevisionChanged: reloadDelay.restart()
+    Timer { id: reloadDelay; interval: 0; onTriggered: root.reloadThumbnail() }
+    source: resolvedThumbnailSource.length && _cacheRevision.length
+        ? FileUtils.fileUrl(FileUtils.trimFileProtocol(resolvedThumbnailSource)) + "#inir-" + _cacheRevision
+        : resolvedThumbnailSource
 
     asynchronous: true
     smooth: true
     mipmap: false
 
+    // Gated on Ready, not on painted: a reused tile must not show the picture it held before while the new one decodes.
     opacity: status === Image.Ready ? 1 : 0
     Behavior on opacity {
         enabled: Appearance.animationsEnabled
@@ -71,54 +60,54 @@ StyledImage {
     function _ensureThumbnail() {
         if (!root.generateThumbnail) return
         if (!root.sourcePath || root.sourcePath.length === 0) return
-        // Batch generator already running — it will emit thumbnailGeneratedFile
-        if (root._ownsStill) { Wallpapers.ensureVideoStill(root.sourcePath); return }
-        if (Wallpapers.thumbnailGenerationRunning) return
+        if (root._ownsStill) { Wallpapers.ensureVideoThumbnail(FileUtils.trimFileProtocol(root.sourcePath)); return }
+        if (Wallpapers.thumbnailBatchCovers(root.sourcePath, root.thumbnailSizeName)) return
         Wallpapers.ensureThumbnailForPath(root.sourcePath, root.thumbnailSizeName)
+    }
+
+    function _repairThumbnail() {
+        root._repairTried = true
+        Wallpapers.forgetThumbnail(root.thumbnailPath)
+        root._clearResolvedThumbnail()
+        if (!root.generateThumbnail) return
+        if (root._ownsStill) Wallpapers.ensureVideoFirstFrame(FileUtils.trimFileProtocol(root.sourcePath), true)
+        else Wallpapers.ensureThumbnailForPath(root.sourcePath, root.thumbnailSizeName, true)
     }
 
     function _clearResolvedThumbnail() {
         root.thumbnailAvailable = false
         root.resolvedThumbnailSource = ""
-    }
-
-    function _startThumbnailCheck() {
-        if (root._queuedThumbnailCheck.length === 0 || _thumbnailCheckProc.running) return
-        const targetPath = root._queuedThumbnailCheck
-        root._queuedThumbnailCheck = ""
-        _thumbnailCheckProc._targetPath = targetPath
-        _thumbnailCheckProc.command = ["test", "-f", targetPath]
-        _thumbnailCheckProc.running = true
+        root._cacheRevision = ""
     }
 
     function reloadThumbnail() {
         if (!root.sourcePath || root.sourcePath.length === 0 || !root.thumbnailPath || root.thumbnailPath.length === 0) {
-            root._queuedThumbnailCheck = ""
+            root._pendingCheck = ""
             root._clearResolvedThumbnail()
             return
         }
 
         const normalizedThumbnailPath = FileUtils.trimFileProtocol(root.thumbnailPath)
-        if (Wallpapers.hasKnownThumbnail(normalizedThumbnailPath)) {
-            root._queuedThumbnailCheck = ""
-            root.thumbnailAvailable = true
-            root.resolvedThumbnailSource = root.thumbnailPath
-            return
-        }
-
-        root._clearResolvedThumbnail()
-        root._queuedThumbnailCheck = normalizedThumbnailPath
-        root._startThumbnailCheck()
+        if (FileUtils.trimFileProtocol(root.resolvedThumbnailSource) !== normalizedThumbnailPath)
+            root._clearResolvedThumbnail()
+        root._pendingCheck = normalizedThumbnailPath
+        Wallpapers.requestThumbnailCheck(normalizedThumbnailPath, FileUtils.trimFileProtocol(root.sourcePath))
     }
 
     onStatusChanged: {
         if (status === Image.Ready) {
-            Wallpapers.rememberThumbnail(root.thumbnailPath)
+            Wallpapers.rememberThumbnail(root.resolvedThumbnailSource)
         } else if (status === Image.Error && root.resolvedThumbnailSource.length > 0) {
-            Wallpapers.forgetThumbnail(root.thumbnailPath)
-            root.reloadThumbnail()
+            if (root._repairTried) {
+                Wallpapers.forgetThumbnail(root.thumbnailPath)
+                root._clearResolvedThumbnail()
+            } else {
+                root._repairThumbnail()
+            }
         }
     }
+
+    onSourcePathChanged: root._repairTried = false
 
     // Resolved off thumbnailPath itself: a handler on sourcePath runs before that binding follows, and a reused tile
     // showed the thumbnail of the picture it held before.
@@ -129,31 +118,39 @@ StyledImage {
         root.reloadThumbnail()
     }
 
-    Process {
-        id: _thumbnailCheckProc
-        property string _targetPath: ""
-        onExited: (exitCode) => {
-            const currentThumbnailPath = FileUtils.trimFileProtocol(root.thumbnailPath)
-            const checkedPath = _thumbnailCheckProc._targetPath
-
-            if (checkedPath === currentThumbnailPath && exitCode === 0) {
-                Wallpapers.rememberThumbnail(currentThumbnailPath)
+    Connections {
+        target: Wallpapers
+        function onThumbnailGenerated(directory) {
+            if (!root.sourcePath || root.sourcePath.length === 0) return
+            if (FileUtils.parentDirectory(root.sourcePath) !== directory) return
+            root.reloadThumbnail()
+        }
+        function onThumbnailGeneratedFile(filePath) {
+            if (!root.sourcePath || root.sourcePath.length === 0) return
+            if (Qt.resolvedUrl(root.sourcePath) !== Qt.resolvedUrl(filePath)) return
+            root.reloadThumbnail()
+        }
+        function onThumbnailRefreshRequested(): void {
+            if (root.visible && root.sourcePath.length > 0 && root._pendingCheck.length === 0)
+                root.reloadThumbnail()
+        }
+        function onThumbnailsChecked(found) {
+            const checked = root._pendingCheck
+            if (checked.length === 0 || found[checked] === undefined) return
+            root._pendingCheck = ""
+            if (checked !== FileUtils.trimFileProtocol(root.thumbnailPath)) {
+                root.reloadThumbnail()
+                return
+            }
+            if (found[checked]) {
                 root.thumbnailAvailable = true
+                root._cacheRevision = typeof found[checked] === "string" ? found[checked]
+                    : "legacy-" + (root._ownsStill ? Wallpapers.stillRevision(root.sourcePath) : root.sourceRevision)
                 root.resolvedThumbnailSource = root.thumbnailPath
-            } else if (checkedPath === currentThumbnailPath) {
-                Wallpapers.forgetThumbnail(currentThumbnailPath)
+            } else {
                 root._clearResolvedThumbnail()
                 root._ensureThumbnail()
             }
-
-            if (root._queuedThumbnailCheck.length === 0
-                    && currentThumbnailPath.length > 0
-                    && checkedPath !== currentThumbnailPath
-                    && !Wallpapers.hasKnownThumbnail(currentThumbnailPath)) {
-                root._queuedThumbnailCheck = currentThumbnailPath
-            }
-
-            root._startThumbnailCheck()
         }
     }
 }

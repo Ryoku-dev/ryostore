@@ -13,6 +13,7 @@ MouseArea {
     property string screenName: ""
     property real screenOffsetY: 0
     property bool holdLifts: true
+    property bool holdActivates: false
     property int holdDelay: 320
     property int pullDirection: 0
     property bool pullAcross: false
@@ -22,10 +23,12 @@ MouseArea {
     property real slideDistance: 8
     property bool sliding: false
     signal tapped()
+    signal held()
     signal slid(real along)
     signal slideEnded(bool committed)
 
     property bool lifted: false
+    property bool holdConsumed: false
     property point pressScene: Qt.point(0, 0)
     property point lastScene: Qt.point(0, 0)
     property point grabOffset: Qt.point(0, 0)
@@ -51,23 +54,35 @@ MouseArea {
     }
     function lift(): void {
         if (root.lifted || !root.pressed || root.slot.length === 0) return
+        hold.stop()
         root.lifted = true
         root.publish(false)
     }
 
-    Timer { id: hold; interval: root.holdDelay; running: false; onTriggered: root.lift() }
+    Timer {
+        id: hold
+        interval: root.holdDelay
+        onTriggered: {
+            if (!root.pressed) return
+            if (root.holdActivates) {
+                root.holdConsumed = true
+                root.held()
+            } else if (root.holdLifts) root.lift()
+        }
+    }
     readonly property real liftDistance: root.pullDistance > 0 ? root.pullDistance : 10 * (root.width / 40)
 
     onPressed: mouse => {
         root.lifted = false
+        root.holdConsumed = false
         root.pressScene = root.toScreen(mouse.x, mouse.y)
         root.lastScene = root.pressScene
         const centre = root.toScreen(root.width / 2, root.height / 2)
         root.grabOffset = Qt.point(root.pressScene.x - centre.x, root.pressScene.y - centre.y)
-        if (root.holdLifts) hold.restart()
+        if (root.holdLifts || root.holdActivates) hold.restart()
     }
     onPositionChanged: mouse => {
-        if (!root.pressed) return
+        if (!root.pressed || root.holdConsumed) return
         root.lastScene = root.toScreen(mouse.x, mouse.y)
         if (!root.lifted) {
             const dx = root.lastScene.x - root.pressScene.x
@@ -95,7 +110,8 @@ MouseArea {
         running: root.lifted
         onTriggered: if (root.pending) { root.pending = false; root.publish(false) }
     }
-    onReleased: {
+    onReleased: mouse => {
+        root.lastScene = root.toScreen(mouse.x, mouse.y)
         hold.stop()
         if (root.sliding) {
             root.sliding = false
@@ -104,7 +120,7 @@ MouseArea {
             root.lifted = false
             root.pending = false
             root.publish(true)
-        } else {
+        } else if (!root.holdConsumed) {
             root.tapped()
         }
     }
@@ -112,12 +128,13 @@ MouseArea {
         hold.stop()
         if (root.sliding) {
             root.sliding = false
-            root.slideEnded(true)
+            root.slideEnded(false)
         }
         if (root.lifted) {
             root.lifted = false
             root.pending = false
-            root.publish(true)
+            if (IrisState.bubbleDrag?.slot === root.slot && IrisState.bubbleDrag?.screen === root.screenName)
+                IrisState.bubbleDrag = null
         }
     }
 }

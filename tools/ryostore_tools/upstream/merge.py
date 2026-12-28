@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import difflib
 import hashlib
 import json
 from pathlib import Path
@@ -9,7 +10,8 @@ import tomllib
 from . import hunks
 from .folders import broken, listings
 from .gaps import adapter_gaps
-from .model import ADAPTERS, CONFLICTS, LOCK, Integration, UpstreamError, json_bytes, load_conflicts, load_lock, local_path, lock_value
+from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
+                    local_path, lock_value)
 from .needs import new_needs
 from .shortcuts import OUTSIDE, describe, label, refresh, undecided
 from .transform import apply as transform
@@ -17,6 +19,8 @@ from .transform import apply as transform
 
 LEDGER = "data/keybindings.json"
 LEDGER_NOTES = "data/KEYBINDINGS.md"
+CARRY_DIFF = 400
+CARRY_HAS = 20
 
 
 @dataclass
@@ -323,7 +327,9 @@ class _Planner:
         adapter = integration.adapter(target)
         if adapter:
             row["disposition"] = "Ryoku adapter"
-            result.warnings.append(f"Upstream changed the source of Ryoku adapter {target}: {key_new} ({adapter['reason']})")
+            if base != theirs:
+                self.adapter_carry(target, key_new, ref, base, theirs)
+                return
             if owner in (None, (repo, new)):
                 self.record(target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
             return
@@ -390,6 +396,26 @@ class _Planner:
             row["disposition"] = "merged; local changes preserved"
         self.resolved.update({target, target_old or target})
         self.record(target_old, target, upstream, source, new, theirs, transforms)
+
+    def adapter_carry(self, target, key, ref, base, theirs) -> None:
+        """Upstream changed a file's text while Ryoku owns the port copy: list the change every run until a
+        person runs resolve, and say which of the added lines the adapter already has."""
+        lines = lambda data: (data or b"").decode(errors="replace").splitlines()
+        diff = [line for line in difflib.unified_diff(lines(base), lines(theirs), lineterm="", n=3)][2:]
+        added = [line[1:].strip().rstrip(",") for line in diff if line.startswith("+") and not line.startswith("+++")]
+        path = local_path(self.item, target)
+        ours = path.read_bytes().decode(errors="replace") if path.is_file() else ""
+        has = [line for line in added if line and line in ours]
+        merged = theirs is not None and transform(self.integration.transforms(key), target, theirs) == (path.read_bytes() if path.is_file() else None)
+        note = (f"upstream changed the source of Ryoku adapter {target} since {ref[1][:12] if ref else 'the first look'}: "
+                f"{_count(len(added), 'line')} added, {_count(sum(1 for line in diff if line.startswith('-') and not line.startswith('---')), 'line')} removed; "
+                f"the adapter already has {len(has)} of the added lines")
+        if merged:
+            note += "; its text equals upstream's after transforms, so it could be a merged file"
+        details = {"since": ref[1] if ref else "", "diff": diff[:CARRY_DIFF], "has": has[:CARRY_HAS], "added": len(added)}
+        if len(diff) > CARRY_DIFF:
+            details["diffMore"] = len(diff) - CARRY_DIFF
+        self.conflict(key, target, note, "carry", **details)
 
     def record(self, target_old, target, upstream, source, new, theirs, transforms) -> None:
         if target_old:
@@ -471,6 +497,25 @@ class _Planner:
             self.conflict(self.integration.key(*self.after[target]), target, f"the Ryoku adapter lacks {len(members)} member(s) that merged files now use", "adapter",
                           items=[f"{member} (used by {', '.join(sorted(paths)[:3])}{' and more' if len(paths) > 3 else ''})" for member, paths in sorted(members.items())])
 
+    def watches(self) -> None:
+        """Upstream's watch lists against the ledgers the item keeps: one conflict per watch for names without a
+        row, warnings for rows upstream no longer has. The scans read upstream text at head; nothing runs."""
+        entries = self.integration.raw.get("watch", [])
+        if not entries:
+            return
+        from . import watchers
+        self.result.conflicts = [c for c in self.result.conflicts if c.get("kind") not in WATCH_READERS]
+        self.previous_conflicts = [c for c in self.previous_conflicts if c.get("kind") not in WATCH_READERS]
+        mapped = sorted(set(self.after.values()))
+        for entry in entries:
+            reader = entry["watch"]
+            found, warns = (watchers.scan_options(self.integration, self.sources, self.item) if reader == "inir-options" else
+                            watchers.scan_helper_verbs(self.integration, self.sources, self.item, mapped) if reader == "inir-helper-verbs" else
+                            watchers.scan_folders(self.integration, self.sources, entry))
+            for row in found:
+                self.conflict(row["ledger"], None, row["reason"], reader, items=row["items"])
+            self.result.warnings += warns
+
     def finish(self) -> None:
         result = self.result
         # A new row says how the file stands now, so it replaces the one an earlier update left.
@@ -486,6 +531,10 @@ class _Planner:
             from ..keybinding_review import render_ledger
             result.writes[LEDGER] = json_bytes(self.ledger)
             result.writes[LEDGER_NOTES] = render_ledger(self.ledger).encode()
+
+
+def _count(n: int, one: str) -> str:
+    return f"{n} {one if n == 1 else one + 's'}"
 
 
 def plan_update(item: Path, integration: Integration, sources: dict, held: dict[str, str] | None = None) -> UpdatePlan:
@@ -507,6 +556,7 @@ def plan_update(item: Path, integration: Integration, sources: dict, held: dict[
     planner.shortcuts()
     planner.needs()
     planner.adapter_gaps()
+    planner.watches()
     planner.finish()
     result.revision = result.revisions[integration.repository]
     return result

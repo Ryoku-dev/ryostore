@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 import inir.modules.iris.style
-import Ryoku.Ui.Singletons
 
 Item {
     id: root
@@ -20,9 +19,9 @@ Item {
     readonly property real r: Math.min(width, height) / 2
     readonly property real cx: width / 2
     readonly property real cy: height / 2
-    readonly property color ink: root.disc && root.daylight ? IrisStyle.surface : root.face.ink
+    readonly property color ink: root.disc && root.daylight ? IrisStyle.inkOnAccent : root.face.ink
     readonly property color inkQuiet: IrisStyle.tertiaryOf(root.ink)
-    readonly property color hand: root.face.highlight
+    readonly property color hand: root.face.accent
     readonly property real hours: (root.time.getHours() % 12) + root.time.getMinutes() / 60
     readonly property real minutes: root.time.getMinutes() + (root.seconds ? root.time.getSeconds() / 60 : 0)
     readonly property real secondsValue: root.time.getSeconds()
@@ -102,7 +101,7 @@ Item {
         visible: root.caption.length > 0
         anchors.horizontalCenter: parent.horizontalCenter
         y: Math.round(root.cy + (root.hourUp ? 0.38 : -0.38) * root.r - height / 2)
-        text: I18n.tr(root.caption)
+        text: root.caption
         color: IrisStyle.secondaryOf(root.ink)
         font.family: root.face.fontMain
         font.pixelSize: Math.max(8, Math.round(root.r * 0.15))

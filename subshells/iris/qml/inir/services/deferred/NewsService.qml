@@ -2,7 +2,6 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
-import Ryoku.Ui.Singletons
 import inir.modules.common
 import inir.services
 import inir
@@ -42,6 +41,9 @@ Singleton {
         const name = Weather.location?.name ?? ""
         return (Weather.location?.valid ?? false) ? name.split(",")[0].trim() : ""
     }
+
+    // What a surface may print: the place stays off screen under weather.hideLocation.
+    readonly property string localCityShown: Weather.hideLocation ? "" : root.localCity
 
     function feedUrl(mode, topic) {
         if (mode === "local" && root.localCity.length > 0)
@@ -156,17 +158,17 @@ Singleton {
 
     function openArticle(article) {
         // Focus an existing browser window first so the link doesn't open unseen.
-        if (typeof WorkspaceService !== "undefined" && WorkspaceService.windows) {
+        if (typeof NiriService !== "undefined" && NiriService.windows) {
             const browserPatterns = ["firefox", "chromium", "chrome", "brave", "zen", "librewolf", "vivaldi", "opera"]
-            const windows = WorkspaceService.windows ?? []
+            const windows = NiriService.windows ?? []
             for (let i = 0; i < windows.length; i++) {
                 const appId = (windows[i].app_id ?? "").toLowerCase()
                 if (browserPatterns.some(p => appId.includes(p))) {
-                    WorkspaceService.focusWindow(windows[i].id)
+                    NiriService.focusWindow(windows[i].id)
                     break
                 }
             }
         }
-        Spawn.runApp(["xdg-open", article.url], { label: "browser" })
+        Qt.openUrlExternally(article.url)
     }
 }

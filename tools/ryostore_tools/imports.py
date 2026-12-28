@@ -18,6 +18,12 @@ _QUALIFIER = re.compile(r"\bas\s+(?P<alias>[A-Za-z_][A-Za-z0-9_]*)")
 _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 # An item's tests/ run in a checkout, never on a user's desktop.
 _TEST_MODULES = frozenset({"QtTest"})
+# Such files do not load. They were there before the check; fix one, then drop its row.
+_KNOWN_DEAD = frozenset({
+    ("qml/modules/ii/background/BackgroundRoot.qml", "wallpaper"),
+    ("qml/modules/ii/background/BackgroundWidgetsWindow.qml", "wallpaper"),
+    ("qml/modules/tansu/desktopWidgets/PaletteWidget.qml", "../palette"),
+})
 _COMMENTS = re.compile(r"//[^\n]*|/\*.*?\*/", re.DOTALL)
 
 
@@ -80,6 +86,9 @@ def qmldir_import(line: str) -> str | None:
     return match.group("uri") if match is not None else None
 
 
+DEAD = "points at nothing in the item, so this file cannot load"
+
+
 class ImportGate:
     def __init__(self, item_dir: Path, modules: list[str], extra_modules: list[str]) -> None:
         self.item_dir = item_dir
@@ -98,11 +107,18 @@ class ImportGate:
     def _relative(self, source: Path, target: str, kind: str) -> str | None:
         if target.startswith("/") or _SCHEME.match(target):
             return f"{kind} {target!r} must be relative to the item"
+        path = source.parent / target
         try:
-            (source.parent / target).resolve(strict=False).relative_to(self.item_root)
+            path.resolve(strict=False).relative_to(self.item_root)
         except ValueError:
             return f"{kind} {target!r} leaves the item folder"
-        return None
+        inside = source.relative_to(self.item_dir)
+        # adapters/ is copied to its place first, and tests/ may import what they build.
+        # Git keeps no empty folder: one left behind by a removed file is nothing.
+        there = path.is_file() or path.is_dir() and any(entry.is_file() for entry in path.rglob("*"))
+        if there or kind == "JavaScript import" or inside.parts[0] in ("adapters", "tests") or (inside.as_posix(), target) in _KNOWN_DEAD:
+            return None
+        return f"{kind} {target!r} {DEAD}"
 
     def _collisions(self, label: str, source: Path, text: str, imports: list[QmlImport]) -> list[str]:
         unqualified = [entry for entry in imports if entry.uri in PLATFORM_EXPORTS and not entry.qualified]

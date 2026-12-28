@@ -67,11 +67,11 @@ Switch {
             animation: NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
         Behavior on color {
-            enabled: Appearance.animationsEnabled
+            enabled: Appearance.colourFades
             animation: ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
         Behavior on border.color {
-            enabled: Appearance.animationsEnabled
+            enabled: Appearance.colourFades
             animation: ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
         Behavior on border.width {
@@ -98,7 +98,7 @@ Switch {
                 : Appearance.regalia.onMuted)
             : root.checked
                 ? (Appearance.editorialEverywhere ? Appearance.editorial.accentInk
-                    : Appearance.zzzEverywhere ? Appearance.zzz.onSticker
+                    : Appearance.zzzEverywhere ? Appearance.zzz.inkOnSticker
                     : Appearance.angelEverywhere ? Appearance.angel.colOnPrimary
                     : Appearance.colors.colOnPrimary)
                 : (Appearance.editorialEverywhere ? Appearance.editorial.muted : Appearance.colors.colOutline)
@@ -186,7 +186,7 @@ Switch {
             animation: NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
         Behavior on color {
-            enabled: Appearance.animationsEnabled
+            enabled: Appearance.colourFades
             animation: ColorAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
         }
     }

@@ -6,7 +6,6 @@ import inir.modules.common.functions
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Ryoku.Ui.Singletons
 import inir.services
 
 Singleton {
@@ -16,17 +15,23 @@ Singleton {
 
     property string query: ""
     property string _debouncedQuery: ""
-    // The query after the debounce interval, matching the query that produced results.
     readonly property string settledQuery: root._debouncedQuery
     
     // Debounce timer for search - prevents lag while typing
     Timer {
         id: debounceTimer
         interval: 80  // 80ms debounce - fast enough to feel responsive
-        onTriggered: root._debouncedQuery = root.query
+        onTriggered: {
+            root._debouncedQuery = root.query
+            if (StringUtils.launcherExpression(root.query, Config.options?.search?.prefix ?? {}))
+                mathTimer.restart()
+        }
     }
     
     onQueryChanged: {
+        mathTimer.stop()
+        mathProc.running = false
+        mathResult = ""
         // Immediate update for empty query (instant clear)
         if (query === "") {
             _debouncedQuery = ""
@@ -63,26 +68,23 @@ Singleton {
         id: mathTimer
         interval: Config.options?.search?.nonAppResultDelay ?? 150
         onTriggered: {
-            let expr = root._debouncedQuery
-            const mathPrefix = Config.options?.search?.prefix?.math ?? "="
-            if (expr.startsWith(mathPrefix)) {
-                expr = expr.slice(mathPrefix.length)
-            }
-            mathProc.calculateExpression(expr)
+            const expr = StringUtils.launcherExpression(root._debouncedQuery, Config.options?.search?.prefix ?? {})
+            if (expr)
+                mathProc.calculateExpression(expr)
         }
     }
 
     Process {
         id: mathProc
-        property list<string> baseCommand: ["qalc", "-t"]
+        property string query: ""
         function calculateExpression(expression: string): void {
-            mathProc.running = false
-            mathProc.command = baseCommand.concat(expression)
+            query = root._debouncedQuery
+            mathProc.command = StringUtils.sumCommand(expression)
             mathProc.running = true
         }
         stdout: SplitParser {
             onRead: data => {
-                root.mathResult = data
+                if (mathProc.query === root.query) root.mathResult = data
             }
         }
     }
@@ -102,17 +104,17 @@ Singleton {
         // Clipboard search
         if (q.startsWith(clipboardPrefix)) {
             const searchStr = StringUtils.cleanPrefix(q, clipboardPrefix)
-            return Cliphist.fuzzyQuery(searchStr).map(entry => ({
-                rawValue: entry,
-                name: entry.kind === "text" ? String(entry.preview ?? "").replace(/\s+/g, " ").trim().slice(0, 100)
-                    : entry.kind === "image" ? Translation.tr("Image")
-                    : String(entry.mime ?? Translation.tr("Binary data")),
-                verb: Translation.tr("Copy"),
-                type: Translation.tr("Clipboard"),
-                iconName: "content_copy",
-                iconType: LauncherSearchResult.IconType.Material,
-                execute: () => Cliphist.copy(entry)
-            })).filter(result => result.name.length > 0)
+            return Cliphist.fuzzyQuery(searchStr).map(entry => {
+                return ({
+                    rawValue: entry,
+                    name: StringUtils.cleanCliphistEntry(entry),
+                    verb: Translation.tr("Copy"),
+                    type: Translation.tr("Clipboard"),
+                    iconName: "content_copy",
+                    iconType: LauncherSearchResult.IconType.Material,
+                    execute: () => Cliphist.copy(entry)
+                })
+            }).filter(Boolean)
         }
 
         // Emoji search
@@ -132,13 +134,10 @@ Singleton {
             }).filter(Boolean)
         }
 
-        // Start math calculation
-        mathTimer.restart()
-
         // Build results
         let result = []
         const startsWithNumber = /^\d/.test(q)
-        const startsWithMath = q.startsWith(mathPrefix)
+        const startsWithMath = mathPrefix.length > 0 && q.startsWith(mathPrefix)
         const startsWithShell = q.startsWith(shellPrefix)
         const startsWithWeb = q.startsWith(webPrefix)
 
@@ -153,7 +152,7 @@ Singleton {
             execute: () => { Quickshell.clipboardText = root.mathResult }
         })
 
-        if (startsWithNumber || startsWithMath) {
+        if (root.mathResult && (startsWithNumber || startsWithMath)) {
             result.push(mathObj)
         }
 
@@ -186,7 +185,7 @@ Singleton {
             execute: () => {
                 const searchQuery = StringUtils.cleanPrefix(q, webPrefix)
                 const baseUrl = Config.options?.search?.engineBaseUrl ?? "https://www.google.com/search?q="
-                Spawn.runApp(["xdg-open", baseUrl + encodeURIComponent(searchQuery)], { label: "browser" })
+                Qt.openUrlExternally(baseUrl + encodeURIComponent(searchQuery))
             }
         })
 
@@ -250,7 +249,7 @@ Singleton {
         const showDefaults = Config.options?.search?.prefix?.showDefaultActionsWithoutPrefix ?? true
         if (showDefaults) {
             if (!startsWithShell) result.push(cmdObj)
-            if (!startsWithNumber && !startsWithMath) result.push(mathObj)
+            if (!startsWithNumber && !startsWithMath && /\d/.test(q) && root.mathResult.length > 0) result.push(mathObj)
             if (!startsWithWeb) result.push(webObj)
         }
 

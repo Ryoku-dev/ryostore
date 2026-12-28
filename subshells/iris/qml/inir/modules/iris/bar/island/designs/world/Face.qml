@@ -7,25 +7,16 @@ import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.widgets
+import inir.modules.iris.bar.island
 
 // World: the time here and a city's beside it, as the Clock app keeps them: a small watch, light by day and dark by night,
 // the city's name over its time, how far ahead or behind it is and a +1 when it is already tomorrow there. A second city
 // sits beside the first when the person picks one (iris.bar.faces.world). It moves with the minute clock; the shell
 // reads each zone's offset every few minutes while the face shows; the hands spring to each new minute. Short of room it
 // lets go of how far apart, then the watches, then the second city: the Island never cuts a name or a time.
-Item {
+IslandFace {
     id: root
-    property var island: null
-    readonly property var modes: ["idle", "clock"]
-    readonly property real d: IrisStyle.density
-    readonly property real h: root.island?.compactHeight ?? 42
-    readonly property date now: DateTime.clock.date
-    readonly property color mark: root.island?.clockAccent ?? IrisStyle.accent
-    readonly property real figure: root.island?.figureSize ?? IrisStyle.typeHeadline
-    readonly property string face: root.island?.nothingLook ? IrisStyle.fontDot : IrisStyle.figureFace(root.figure)
-    readonly property real contentWidth: row.implicitWidth
-    // A slim strip lays each city on one line.
-    readonly property bool stacks: root.h >= Math.round(34 * root.d)
+    contentWidth: row.along
 
     readonly property var options: Config.options?.iris?.bar?.faces?.world ?? ({})
     readonly property string zone: String(root.options.zone ?? "").length > 0 ? String(root.options.zone) : "Asia/Tokyo"
@@ -36,14 +27,14 @@ Item {
     readonly property bool two: root.shown.length > 1
     readonly property int here: -root.now.getTimezoneOffset()
 
-    // What the Island gives the face, and what of it the cities keep: both with everything, without how far apart, without
+    // What of the room the Island gives the face of it the cities keep: both with everything, without how far apart, without
     // the watches, then the first city alone. A name is never cut.
-    readonly property real room: root.island?.faceRoom ?? Math.round(291 * root.d)
     readonly property real lead: clock.implicitWidth + 2 * row.spacing + 1
     function needAt(count: int, apart: bool, watch: bool): real {
         return root.lead + first.need(apart, watch) + (count > 1 ? cities.spacing + other.need(apart, watch) : 0)
     }
     readonly property var plan: {
+        if (root.upright) return { count: root.two ? 2 : 1, apart: false, watch: root.watch }
         const steps = [[root.apart, root.watch], [false, root.watch], [false, false]]
         for (const count of root.two ? [2, 1] : [1])
             for (const step of steps)
@@ -77,7 +68,7 @@ Item {
         return (minutes > 0 ? "+" : "−") + Translation.tr("%1 h").arg(span)
     }
 
-    component City: Row {
+    component City: Grid {
         id: city
         required property string tz
         readonly property var offset: WorldClock.offsetOf(city.tz)
@@ -94,7 +85,10 @@ Item {
         readonly property string time: city.known ? IrisFaceData.clockText(city.at) : "--:--"
         readonly property string apartText: city.known ? root.gap(city.shift) : ""
         readonly property bool apartShown: root.showApart && city.apartText.length > 0
-        spacing: Math.round(6 * root.d)
+        columns: root.upright || !root.showWatch ? 1 : 2
+        spacing: Math.round((root.upright ? 4 : 6) * root.d)
+        horizontalItemAlignment: Grid.AlignHCenter
+        verticalItemAlignment: Grid.AlignVCenter
 
         // Its width with or without each extra, from what each text measures alone (never from the row it lays out).
         function need(apart: bool, watch: bool): real {
@@ -110,7 +104,6 @@ Item {
         Item {
             id: dial
             visible: root.showWatch
-            anchors.verticalCenter: parent.verticalCenter
             readonly property real s: Math.round(Math.min(root.h - 16 * root.d, 24 * root.d))
             readonly property real c: dial.s / 2
             readonly property color plate: city.daylight ? (IrisStyle.light ? IrisStyle.surfaceHighOpaque : IrisStyle.text)
@@ -126,7 +119,7 @@ Item {
                 // A white face on a light Island keeps its rim.
                 border.width: IrisStyle.light && city.daylight ? 1 : 0
                 border.color: IrisStyle.hairlineStrong
-                Behavior on color { enabled: IrisStyle.motionEnabled; ColorAnimation { duration: IrisStyle.duration(600) } }
+                Behavior on color { enabled: !Recolour.moving && (IrisStyle.motionEnabled); ColorAnimation { duration: IrisStyle.duration(600) } }
             }
             Rectangle {
                 x: dial.c - width / 2
@@ -163,8 +156,8 @@ Item {
         }
         Grid {
             id: textGrid
-            anchors.verticalCenter: parent.verticalCenter
-            columns: root.stacks ? 1 : 2
+            columns: root.stacks || root.upright ? 1 : 2
+            horizontalItemAlignment: root.upright ? Grid.AlignHCenter : Grid.AlignLeft
             columnSpacing: Math.round(5 * root.d)
             rowSpacing: 0
             verticalItemAlignment: Grid.AlignVCenter
@@ -174,6 +167,8 @@ Item {
                 IrisText {
                     id: nameText
                     text: city.name
+                    width: root.upright ? Math.min(implicitWidth, Math.round(root.h - 6 * root.d)) : implicitWidth
+                    elide: Text.ElideRight
                     font.pixelSize: IrisStyle.typeCaption
                     font.weight: IrisStyle.weight(Font.DemiBold)
                     color: IrisStyle.textSecondary
@@ -194,7 +189,7 @@ Item {
                 IrisText {
                     id: cityTime
                     text: city.time
-                    font.pixelSize: root.stacks ? IrisStyle.typeMeta : IrisStyle.typeFootnote
+                    font.pixelSize: root.stacks && !root.upright ? IrisStyle.typeMeta : IrisStyle.typeFootnote
                     font.weight: IrisStyle.weight(Font.DemiBold)
                     font.features: ({ "tnum": 1 })
                     color: IrisStyle.text
@@ -202,7 +197,7 @@ Item {
                 // Tomorrow or yesterday there, the way a flight's arrival says it.
                 IrisText {
                     id: dayMark
-                    visible: city.dayShift !== 0
+                    visible: city.dayShift !== 0 && !root.upright
                     anchors.top: cityTime.top
                     text: (city.dayShift > 0 ? "+" : "−") + Math.abs(city.dayShift)
                     font.pixelSize: Math.max(8, IrisStyle.typeCaption - 2)
@@ -223,27 +218,17 @@ Item {
         }
     }
 
-    Row {
+    IslandFaceLine {
         id: row
-        anchors.centerIn: parent
-        spacing: Math.round(10 * root.d)
-        IrisClock {
-            id: clock
-            anchors.verticalCenter: parent.verticalCenter
-            pixelSize: root.figure
-            family: root.face
-            separatorColor: root.mark
-        }
-        Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 1
-            height: Math.round(root.h * 0.46)
-            color: IrisStyle.hairlineStrong
-        }
-        Row {
+        face: root
+        IslandFaceClock { id: clock; face: root }
+        IslandFaceRule { face: root }
+        Grid {
             id: cities
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: Math.round(14 * root.d)
+            columns: root.upright || !other.visible ? 1 : 2
+            spacing: Math.round((root.upright ? 8 : 14) * root.d)
+            horizontalItemAlignment: Grid.AlignHCenter
+            verticalItemAlignment: Grid.AlignVCenter
             City { id: first; tz: root.zone }
             City { id: other; visible: root.two && root.plan.count > 1; tz: root.two ? root.shown[1] : "" }
         }

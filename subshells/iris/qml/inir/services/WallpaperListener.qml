@@ -2,17 +2,11 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+
 import inir.modules.common
 import inir.modules.common.functions
 import inir.services
-import shell.services as Ryoku
 
-// Wallpaper bridge for the vendored frame. Ryoku owns the wallpaper: the
-// daemon publishes the active file (a still or a clip) and the live poster it
-// extracts for the palette. The frame's glass surfaces sample that same file,
-// so the bar, the island and the desktop always agree with what Ryoku paints.
-// The reference kept a per-monitor wallpaper map; Ryoku's is global, so the
-// multi-monitor branches fold to the single active path.
 Singleton {
     id: root
 
@@ -20,14 +14,14 @@ Singleton {
         if (Quickshell.env("QS_DEBUG") === "1") console.log(...args);
     }
 
-    // The reference modelled per-monitor wallpapers; Ryoku publishes one
-    // active wallpaper for the session, so the map collapses to it.
-    readonly property bool multiMonitorEnabled: false
-    readonly property var wallpapersByMonitorRef: ({})
-    readonly property string globalWallpaperPath: Ryoku.Session.wallpaper
-    readonly property bool globalAnimationEnabled: true
-    readonly property string globalFillMode: "fill"
+    // Reactive properties that trigger refresh
+    readonly property bool multiMonitorEnabled: Config.options?.background?.multiMonitor?.enable ?? false
+    readonly property var wallpapersByMonitorRef: Config.options?.background?.wallpapersByMonitor ?? []
+    readonly property string globalWallpaperPath: Config.options?.background?.wallpaperPath ?? ""
+    readonly property bool globalAnimationEnabled: Config.options?.background?.enableAnimation ?? true
+    readonly property string globalFillMode: Config.options?.background?.fillMode ?? "fill"
 
+    // Screen info
     readonly property int screenCount: Quickshell.screens.length
     readonly property var screenNames: {
         const names = []
@@ -37,27 +31,11 @@ Singleton {
         return names
     }
 
-    // Output: effective wallpaper map per monitor, kept in the reference shape
-    // ({ path, isVideo, isGif, ... }) so consumers read one structure.
-    readonly property var effectivePerMonitor: {
-        const map = {}
-        const path = root.globalWallpaperPath
-        const video = root.isVideoPath(path)
-        const gif = root.isGifPath(path)
-        for (const name of root.screenNames) {
-            map[name] = {
-                path: path,
-                isVideo: video,
-                isGif: gif,
-                isAnimated: gif,
-                hasCustomWallpaper: false,
-                workspaceFirst: 1,
-                workspaceLast: 1
-            }
-        }
-        return map
-    }
+    // Output: effective wallpaper map per monitor
+    // Format: { "HDMI-A-1": { path: "...", isVideo: false, isGif: false, isAnimated: false, hasCustomWallpaper: false, workspaceFirst: 1, workspaceLast: 5 }, ... }
+    property var effectivePerMonitor: ({})
 
+    // Media type detection helpers
     function isVideoPath(path: string): bool {
         if (!path) return false
         const lower = path.toLowerCase()
@@ -69,31 +47,146 @@ Singleton {
         return path.toLowerCase().endsWith(".gif")
     }
 
-    // Monitor name for a screen: Quickshell names are the compositor names.
-    function getMonitorName(screen: ShellScreen): string {
-        return screen?.name ?? ""
+    function isAnimatedPath(path: string): bool {
+        return isVideoPath(path) || isGifPath(path)
     }
 
-    // The monitor holding focus, through the window-manager seam.
+    function mediaTypeLabel(path: string): string {
+        if (isVideoPath(path)) return "Video"
+        if (isGifPath(path)) return "GIF"
+        if (!path) return ""
+        return "Image"
+    }
+
+    function mediaTypeIcon(path: string): string {
+        if (isVideoPath(path)) return "movie"
+        if (isGifPath(path)) return "gif"
+        if (!path) return "image_not_supported"
+        return "image"
+    }
+
+    // Resolve the effective wallpaper URL for a screen (for Aurora blur, etc.)
+    // Returns file:// URL suitable for Image.source; uses thumbnail for videos.
+    function wallpaperUrlForScreen(screen): string {
+        if (multiMonitorEnabled && screen) {
+            const monName = getMonitorName(screen)
+            const data = effectivePerMonitor[monName]
+            if (data && data.path) {
+                const p = data.path
+                // For videos, return image-safe URL (consumers are Image/ColorQuantizer)
+                return Wallpapers.stillUrlFor(p)
+            }
+        }
+        return Wallpapers.effectiveWallpaperUrl
+    }
+
+    // Get focused monitor name from compositor
     function getFocusedMonitor(): string {
         return String(CompositorService.currentOutput ?? "")
     }
 
-    function refresh(): void {
-        // The bridge mirrors daemon state; nothing cached to invalidate.
+    // Refresh the effective per-monitor map
+    function refresh() {
+        const result = {}
+        const screens = Quickshell.screens
+
+        if (!multiMonitorEnabled) {
+            for (const screen of screens) {
+                const monitorName = getMonitorName(screen)
+                if (monitorName) {
+                    result[monitorName] = {
+                        path: globalWallpaperPath,
+                        isVideo: isVideoPath(globalWallpaperPath),
+                        isGif: isGifPath(globalWallpaperPath),
+                        isAnimated: isAnimatedPath(globalWallpaperPath),
+                        hasCustomWallpaper: false
+                    }
+                }
+            }
+        } else {
+            const byMonitorMap = {}
+            for (const entry of wallpapersByMonitorRef) {
+                if (entry && entry.monitor) {
+                    const p = entry.path ?? ""
+                    byMonitorMap[entry.monitor] = {
+                        path: p,
+                        isVideo: isVideoPath(p),
+                        isGif: isGifPath(p),
+                        isAnimated: isAnimatedPath(p),
+                        hasCustomWallpaper: true,
+                        workspaceFirst: entry.workspaceFirst,
+                        workspaceLast: entry.workspaceLast,
+                        backdropPath: entry.backdropPath ?? ""
+                    }
+                }
+            }
+
+            for (const screen of screens) {
+                const monitorName = getMonitorName(screen)
+                if (monitorName) {
+                    result[monitorName] = byMonitorMap[monitorName] ?? {
+                        path: globalWallpaperPath,
+                        isVideo: isVideoPath(globalWallpaperPath),
+                        isGif: isGifPath(globalWallpaperPath),
+                        isAnimated: isAnimatedPath(globalWallpaperPath),
+                        hasCustomWallpaper: false
+                    }
+                }
+            }
+        }
+
+        const newStr = JSON.stringify(result)
+        if (JSON.stringify(effectivePerMonitor) === newStr) return
+        effectivePerMonitor = result
+        _log("[WallpaperListener] Refreshed effective per-monitor map:", newStr)
     }
 
-    // The file a glass surface should sample for this screen.
-    function wallpaperUrlForScreen(screen: ShellScreen): string {
-        const path = root.globalWallpaperPath
-        if (path.length === 0)
-            return ""
-        if (root.isVideoPath(path))
-            return "file://" + Ryoku.Session.livePoster
-        return "file://" + (path.startsWith("/") ? path : FileUtils.trimFileProtocol(path))
+    // Get monitor name for a screen (compositor-agnostic)
+    function getMonitorName(screen: ShellScreen): string {
+        return screen?.name ?? ""
     }
 
     Component.onCompleted: {
-        _log("[WallpaperListener] bridged to ryoku-shell wallpaper state")
+        _log("[WallpaperListener] Service initialized")
+        refresh()
+    }
+
+    onMultiMonitorEnabledChanged: {
+        _log("[WallpaperListener] Multi-monitor mode changed:", multiMonitorEnabled)
+        refresh()
+    }
+
+    onWallpapersByMonitorRefChanged: {
+        _log("[WallpaperListener] Wallpapers by monitor config changed")
+        refresh()
+    }
+
+    onGlobalWallpaperPathChanged: {
+        _log("[WallpaperListener] Global wallpaper path changed:", globalWallpaperPath)
+        refresh()
+    }
+
+    Connections {
+        target: Quickshell
+        function onScreensChanged() {
+            _log("[WallpaperListener] Screens changed, refreshing...")
+            root.refresh()
+        }
+    }
+
+    // Safety net: Config.configChanged fires on every setNestedValue call.
+    // This guarantees we pick up wallpapersByMonitor changes even if the
+    // list<var> property assignment doesn't propagate through the binding chain.
+    // Debounced to avoid redundant refreshes when multiple values change at once.
+    Timer {
+        id: configChangeDebounce
+        interval: 80
+        onTriggered: root.refresh()
+    }
+    Connections {
+        target: Config
+        function onConfigChanged() {
+            configChangeDebounce.restart()
+        }
     }
 }

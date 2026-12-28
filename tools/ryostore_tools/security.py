@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 
-from .imports import ImportGate
+from .imports import DEAD, ImportGate
 
 
 MAX_FILES = 8192
@@ -99,8 +99,9 @@ def payload_files(item_dir: Path, label: str) -> list[tuple[str, Path]]:
     return sorted(files)
 
 
-def screen_item(item_dir: Path, label: str, files: list[tuple[str, Path]], modules: tuple[list[str], list[str]] | None) -> None:
-    """`modules` is (shell modules, requires.qmlModules) for shell items."""
+def screen_item(item_dir: Path, label: str, files: list[tuple[str, Path]], modules: tuple[list[str], list[str]] | None,
+                draft: list[str] | None = None) -> None:
+    """`modules` is (shell modules, requires.qmlModules) for shell items. An import of a file that is gone goes to `draft` when given: it breaks one file, not the item."""
     gate = ImportGate(item_dir, *modules) if modules is not None else None
     problems: list[str] = []
     for relative, path in files:
@@ -123,6 +124,7 @@ def screen_item(item_dir: Path, label: str, files: list[tuple[str, Path]], modul
         if is_script and _PRIVILEGE.search(text):
             problems.append(f"{display}: item scripts may not escalate privileges")
         if gate is not None:
-            problems.extend(gate.problems(display, path, text))
+            for problem in gate.problems(display, path, text):
+                (draft if draft is not None and problem.endswith(DEAD) else problems).append(problem)
     if problems:
         raise SecurityError("\n".join(problems))

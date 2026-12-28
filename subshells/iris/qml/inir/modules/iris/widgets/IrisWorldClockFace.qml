@@ -8,17 +8,20 @@ IrisWidgetFace {
     id: root
     // Offset (his 11-06 reference): its own face over the same cities; the Design's print steps aside for it.
     readonly property bool offsetStyle: String(root.widget.familyOption("face", "classic")) === "offset"
-    designFace: root.offsetStyle ? "" : IrisDesign.skin("widgetWorldClock")
+    designFace: root.offsetStyle ? "" : root.printFor("widgetWorldClock")
 
     readonly property var cities: Array.from(root.widget.cities ?? []).slice(0, 4)
     readonly property int localOffset: -WorldClock.now.getTimezoneOffset()
 
-    function shift(index: int): string {
+    function shift(index: int): string { return root.shiftOf(index, false) }
+    // `brief`: how far it is alone, where a column has no room for the day's word (its band shows which day it is).
+    function shiftOf(index: int, brief: bool): string {
         const delta = ((WorldClock.offsetsMinutes[index] ?? 0) - root.localOffset) / 60
         const hours = Math.abs(delta) % 1 === 0 ? Math.abs(delta) : Math.abs(delta).toFixed(1)
         const day = root.widget.cityDayDelta(index)
         const dayWord = day > 0 ? Translation.tr("Tomorrow") : day < 0 ? Translation.tr("Yesterday") : Translation.tr("Today")
-        return delta === 0 ? dayWord : dayWord + ", " + (delta > 0 ? "+" : "−") + hours + " h"
+        const away = (delta > 0 ? "+" : "−") + hours + " h"
+        return delta === 0 ? dayWord : brief ? away : dayWord + ", " + away
     }
 
     // A city's day: the 24 hours around now, daylight in the warm fade (brightest at noon, as the Day's sun peaks),
@@ -32,7 +35,7 @@ IrisWidgetFace {
         readonly property var days: [-24, 0, 24].map(shift => ({ from: Math.max(6 + shift, band.hour - 12),
             to: Math.min(18 + shift, band.hour + 12), noon: 12 + shift })).filter(span => span.to - span.from > 0.05)
         function glow(at: real, noon: real): color {
-            return Qt.alpha(root.warm, 0.3 + 0.55 * (1 - Math.min(1, Math.abs(at - noon) / 6)))
+            return root.stockInk ? root.warm : Qt.alpha(root.warm, 0.3 + 0.55 * (1 - Math.min(1, Math.abs(at - noon) / 6)))
         }
         height: root.dp(6)
         Rectangle {
@@ -84,7 +87,7 @@ IrisWidgetFace {
         id: columns
         visible: !root.large && !root.rows && !root.offsetStyle
         readonly property int count: Math.max(1, root.cities.length)
-        readonly property real gap: root.dp(root.small ? 14 : 18)
+        readonly property real gap: root.dp(root.small || columns.count > 3 ? 14 : 18)
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width
         spacing: columns.gap
@@ -94,6 +97,7 @@ IrisWidgetFace {
                 id: city
                 required property var modelData
                 required property int index
+                readonly property var parts: IrisFaceData.timeParts(city.modelData.time)
                 width: (columns.width - (columns.count - 1) * columns.gap) / columns.count
                 spacing: root.dp(2)
                 FaceText {
@@ -107,15 +111,16 @@ IrisWidgetFace {
                 }
                 FaceFigure {
                     face: root
-                    text: city.modelData.time
+                    text: city.parts.main
+                    room: city.width
                     size: columns.count === 1 ? (root.small ? 46 : 52) : columns.count === 2 ? (root.small ? 30 : 40) : columns.count === 3 ? 32 : 26
                     tone: city.modelData.isDay ? root.ink : root.inkSecondary
                 }
                 FaceText {
                     face: root
                     width: Math.min(implicitWidth, city.width)
-                    visible: root.widget.showOffsets
-                    text: root.shift(city.index)
+                    visible: text.length > 0
+                    text: [city.parts.suffix, root.widget.showOffsets ? root.shiftOf(city.index, columns.count > 3 || city.parts.suffix.length > 0) : ""].filter(part => part.length > 0).join(" · ")
                     color: root.inkTertiary
                     size: 11
                 }

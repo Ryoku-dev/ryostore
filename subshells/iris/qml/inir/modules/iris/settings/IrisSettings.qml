@@ -1,11 +1,11 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Shapes
 import Quickshell
+import Quickshell.Wayland
 import Quickshell.Widgets
 import inir
 import inir.services
@@ -29,9 +29,13 @@ Item {
     readonly property string irisPlace: "settings"
     // Hosted by IrisSettingsOverlay (a layer over the desktop) or IrisSettingsWindow (a Niri window).
     property bool windowed: false
+    visible: GlobalStates.settingsOverlayOpen || (!root.windowed && frame.progress > 0)
+    readonly property bool active: GlobalStates.settingsOverlayOpen && root.visible
     readonly property alias frame: frame
     readonly property var screen: root.QsWindow.window?.screen ?? null
     property string section: "general"
+    // The main-list row that holds the selection, for the travelling wash in the sidebar.
+    property Item travelRow: null
     property int advancedPage: -1
     property string query: ""
     property string group: ""
@@ -133,8 +137,11 @@ Item {
     // An auto-hidden Island or Dock that stays up on an empty workspace keeps its edge out of the room.
     readonly property bool workspaceEmpty: {
         const out = root.screen?.name ?? ""
-        if (root.windowed || out === "" || !CompositorService.isNiri) return false
-        const active = (NiriService.allWorkspaces ?? []).find(ws => ws.output === out && ws.is_active)
+        if (root.windowed || out === "") return false
+        if (typeof CompositorService.workspaceEmptyOnOutput === "function")
+            return CompositorService.workspaceEmptyOnOutput(out)
+        if (!CompositorService.isNiri) return false
+        const active = (NiriService.allWorkspaces ?? []).find(ws => ws.output === (out) && ws.is_active)
         return active !== undefined && !(NiriService.windows ?? []).some(w => w.workspace_id === active.id)
     }
     // The overlay's free box: clear of the band, the Island, the Dock and the pieces on their edges.
@@ -145,18 +152,20 @@ Item {
         const left = side("left"), right = side("right"), top = side("top"), bottom = side("bottom")
         return { x: left, y: top, width: Math.max(0, root.width - left - right), height: Math.max(0, root.height - top - bottom) }
     }
-    // The clusters the areas are kept in, named for a layout that prints them (Folio's ruler).
-    readonly property var clusterNames: ["Look", "Desktop", "Tools", "System", "More"]
     // Every area's notes (IrisOptions.notesBySection), taken when Settings has opened and after each config change.
     property var notes: ({})
     readonly property var noteCounts: { const out = {}; for (const id in root.notes) out[id] = root.notes[id].length; return out }
     readonly property var notesHere: root.notes[root.section] ?? []
-    Timer { id: notesLater; interval: 300; onTriggered: root.notes = IrisOptions.notesBySection() }
-    Connections { target: Config; function onRevisionChanged(): void { notesLater.restart() } }
+    Timer { id: notesLater; interval: 300; onTriggered: if (root.active) root.notes = IrisOptions.notesBySection() }
+    Connections { target: Config; function onRevisionChanged(): void { if (root.active) notesLater.restart() } }
+    onActiveChanged: {
+        if (root.active && frame.settled) notesLater.restart()
+        else notesLater.stop()
+    }
     // Read once the body has landed: a 30 ms pass mid-morph is a dropped frame.
     // the body has finished opening: a layout holds its extras until then
     readonly property bool bodySettled: frame.settled
-    Connections { target: frame; function onSettledChanged(): void { if (frame.settled) root.notes = IrisOptions.notesBySection() } }
+    Connections { target: frame; function onSettledChanged(): void { if (root.active && frame.settled) root.notes = IrisOptions.notesBySection() } }
     // Takes you to the first note of the area, or of the next area that has one.
     function openNote(): void {
         const here = root.notesHere
@@ -212,25 +221,25 @@ Item {
     // Every row's words by where they sit (translated and English), built the first time a search runs after the rows or
     // the language changed. As a binding it was rebuilt with the rows on every colour change, Settings closed or not.
     // Filled in place, never reassigned: a write here would wake the very binding (matches) that asked for it.
-    readonly property var searchCache: ({ rows: null, language: "", index: [], areaWords: new Set() })
+    readonly property var searchCache: ({ rows: null, translations: null, index: [], areaWords: new Set() })
     function searchIndex(): var {
-        const rows = root.specifications, language = Translation.languageCode
-        if (root.searchCache.rows === rows && root.searchCache.language === language) return root.searchCache.index
+        const rows = root.specifications, translations = Translation.activeTranslations
+        if (root.searchCache.rows === rows && root.searchCache.translations === translations) return root.searchCache.index
         const index = rows.filter(spec => !spec.mirror).map(spec => {
             const section = IrisOptions.sectionById(spec.section)
             const sectionTitle = Translation.tr(section.title)
             const words = text => IrisSearch.tokens(text)
             return { spec: spec,
-                fields: { label: words(Translation.tr(spec.label) + " " + spec.label), keys: words((spec.keywords ?? []).join(" ")),
+                fields: { label: words(Translation.tr(spec.label) + " " + spec.label), keys: words((spec.keywords ?? []).concat((spec.keywords ?? []).map(k => Translation.tr(k.charAt(0).toUpperCase() + k.slice(1)))).join(" ")),
                     group: words(Translation.tr(spec.group ?? "") + " " + (spec.group ?? "")), section: words(sectionTitle + " " + section.title),
                     desc: words(Translation.tr(spec.description ?? "") + " " + (spec.description ?? "")) },
                 loose: IrisSearch.prepare({ name: Translation.tr(spec.label), english: spec.label, detail: Translation.tr(spec.group ?? ""), areaName: sectionTitle,
-                    words: [spec.group ?? ""].concat(spec.keywords ?? []).join(" ") }) }
+                    words: [spec.group ?? ""].concat(spec.keywords ?? [], (spec.keywords ?? []).map(k => Translation.tr(k.charAt(0).toUpperCase() + k.slice(1)))).join(" "), description: Translation.tr(spec.description ?? "") }) }
         })
         // Every word an area's title is made of: a query that names an area keeps the rows of other areas behind its own.
         const areaWords = new Set()
         for (const entry of index) for (const word of entry.fields.section) areaWords.add(word)
-        Object.assign(root.searchCache, { rows: rows, language: language, index: index, areaWords: areaWords })
+        Object.assign(root.searchCache, { rows: rows, translations: translations, index: index, areaWords: areaWords })
         return index
     }
     // What people mean first (IrisSearch.intent: filler words out, the words Settings uses for theirs, the area they
@@ -416,6 +425,7 @@ Item {
         model: [1, 1024]
         IrisWallpaperView {
             required property int modelData
+            glyphBackdrop: false
             visible: false
             live: false
             screen: GlobalStates.focusedScreen
@@ -427,10 +437,10 @@ Item {
     readonly property var moreGroups: [...new Set(root.morePages.map(entry => Translation.tr(entry.group)))]
     // iRiS's own pages (General's links) are found by search as the shared ones are.
     readonly property var ownPages: [
-        { key: "about", home: "general", label: "About iNiR", detail: "Version, updates and the people behind it", icon: "info",
+        { key: "about", home: "general", label: "About Shima", detail: "Version, updates and the people behind it", icon: "info",
             get tint() { return IrisStyle.identity.lavender }, keywords: ["about", "version", "update", "credits", "acerca"] },
         { key: "shortcuts", home: "general", label: "Keyboard shortcuts", detail: "Every keybind, searchable", icon: "keyboard",
-            get tint() { return IrisStyle.identity.indigo }, keywords: ["shortcuts", "keybinds", "hotkeys", "binds", "atajos"] }
+            get tint() { return IrisStyle.identity.indigo }, keywords: ["shortcuts", "keybinds", "hotkeys", "binds", "commands", "ipc", "terminal", "record", "atajos", "comandos"] }
     ].filter(entry => root.pages.some(page => page.key === entry.key))
     readonly property var pageMatches: {
         const terms = root.query.toLowerCase().split(/\s+/).filter(term => term.length > 0)
@@ -489,7 +499,7 @@ Item {
     function close(): void { GlobalStates.settingsOverlayOpen = false }
     readonly property var editTargets: ({ bar: "island", player: "bodies", bubbles: "pieces", dock: "dock", appearance: "material", colour: "colour",
         motion: "motion", desktop: "desktop", sidebars: "places", spotlight: "places", controlCenter: "bodies" })
-    readonly property var studioTargets: ({ bar: "island", bubbles: "pieces", dock: "dock", appearance: "material", motion: "motion",
+    readonly property var studioTargets: ({ bar: "island", bubbles: "pieces", dock: "dock", appearance: "material", colour: "colour", motion: "motion",
         desktop: "desktop", sidebars: "places", controlCenter: "bodies", spotlight: "places", sound: "transients", notifications: "transients", player: "bodies" })
 
     function here(): var { return { section: root.section, group: root.group, advancedPage: root.advancedPage } }
@@ -527,10 +537,7 @@ Item {
         root.forwardStack = root.forwardStack.slice(0, -1)
         root.arrive(place)
     }
-    function selectSection(id: string): void {
-        if (id === "appearance") { Spawn.run(["ryoku-shell", "hub", "open", "style"]); return }
-        root.go({ section: id, group: "", advancedPage: -1 })
-    }
+    function selectSection(id: string): void { root.go({ section: id, group: "", advancedPage: -1 }) }
     function openGroupNamed(title: string): void { root.go({ section: root.section, group: title, advancedPage: -1 }) }
     function leaveGroup(): void {
         if (root.group.length > 0) root.go({ section: root.section, group: "", advancedPage: -1 })
@@ -638,6 +645,10 @@ Item {
         if (request.length > 1) {
             root.requestedGroup = request.slice(1).join("/")
             groupRequest.restart()
+        } else if (request[0].length > 0) {
+            // A new place without a group drops a group still waiting from the last request.
+            groupRequest.stop()
+            root.requestedGroup = ""
         }
         root.followMovedGroup()
         root.requestedSection = IrisOptions.retiredAreas[root.requestedSection] ?? root.requestedSection
@@ -966,7 +977,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: parent.width
                                 elide: Text.ElideRight
-                                visible: searchField.text.length === 0
+                                visible: searchField.text.length === 0 && !searchField.inputMethodComposing
                                 text: String(root.scene?.searchHint ?? "") || Translation.tr("Search settings")
                                 color: searchSkin.item?.placeholderColour ?? IrisStyle.muted
                                 font.pixelSize: searchField.font.pixelSize
@@ -1046,7 +1057,7 @@ Item {
                             Behavior on y { enabled: travelWash.travels; NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
                             Behavior on height { enabled: travelWash.travels; NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
                             Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
-                            Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+                            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                         }
 
                         // Where you are stays in the list: a section opened from search, a link or the CLI below the fold
@@ -1097,12 +1108,10 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    IrisHairline {
                         Layout.preferredWidth: sidebarLayout.width - 4 * root.d
                         Layout.topMargin: 4 * root.d
                         Layout.bottomMargin: 4 * root.d
-                        implicitHeight: 1
-                        color: IrisStyle.hairline
                     }
 
                     Column {
@@ -1206,7 +1215,7 @@ Item {
                         }
                     ToolbarAction {
                         id: rehearseAction
-                        readonly property bool rehearses: root.section === "lock"
+                        readonly property bool rehearses: false // Ryoku keeps the lock screen: nothing of this one to rehearse
                         readonly property bool arranges: root.section === "controlCenter"
                         shown: !root.searching && root.advancedPage < 0 && (rehearses || arranges)
                         glyph: rehearses ? "visibility" : "dashboard_customize"
@@ -1242,6 +1251,7 @@ Item {
                         shown: !root.searching && root.advancedPage < 0 && modified
                         glyph: "restart_alt"
                         label: Translation.tr("Restore defaults")
+                        accented: true
                         // Act first, one Undo on the island for the lot (no confirm).
                         onClicked: IrisOptions.restore(resettable)
                     }
@@ -1496,6 +1506,8 @@ Item {
         property string glyph: ""
         property string label: ""
         property bool shown: true
+        // The way back to iNiR's values: its glyph and words in the accent, seen at once (Folio's title line too).
+        property bool accented: false
         visible: action.shown
         // When the page's name would lose its room, actions fold to their glyphs one at a time (toolbarActions.folded).
         readonly property bool folded: toolbarActions.folded.includes(action)
@@ -1521,12 +1533,13 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 text: action.glyph
                 iconSize: Math.round(16 * root.d)
-                color: IrisStyle.subtext
+                color: action.accented && !action.skinned ? IrisStyle.accent : IrisStyle.subtext
             }
             IrisText {
                 visible: !action.folded
                 anchors.verticalCenter: parent.verticalCenter
                 text: action.label
+                color: action.accented && !action.skinned ? IrisStyle.accent : IrisStyle.text
                 font.family: IrisStyle.monoCaptions ? IrisStyle.fontMono : IrisStyle.fontMain
                 font.capitalization: IrisStyle.monoCaptions ? Font.AllUppercase : Font.MixedCase
                 font.letterSpacing: IrisStyle.monoCaptions ? Math.round(IrisStyle.typeMeta * 0.12) : 0
@@ -1596,8 +1609,8 @@ Item {
             radius: sectionRow.washRadius
             color: sectionRow.selected && !sectionRow.travels ? (IrisStyle.plateSelection ? IrisStyle.selectionFill : "transparent")
                 : sectionRow.selected ? "transparent"
-                : sectionRow.containsMouse ? IrisStyle.fillQuiet : "transparent"
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+                : sectionRow.containsMouse ? IrisStyle.quietHover : "transparent"
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
             Rectangle {
                 anchors.fill: parent
                 visible: sectionRow.selected && !sectionRow.travels && !IrisStyle.plateSelection
@@ -1645,7 +1658,7 @@ Item {
                 // Where you are takes the area's colour, lifted to read on the wash; on a plate (AIRISU) the plate's ink.
                 color: sectionRow.selected && IrisStyle.plateSelection ? IrisStyle.selectionLabel
                     : sectionRow.selected ? root.tintInk(sectionRow.own) : IrisStyle.text
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
+                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                 font.weight: IrisStyle.weight(sectionRow.selected ? Font.Bold : Font.DemiBold)
                 elide: Text.ElideRight
             }

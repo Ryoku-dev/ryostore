@@ -1,11 +1,10 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
+import inir.services
 import QtQuick.Layouts
 import inir.modules.common.widgets
 import inir.modules.iris.style
-import Ryoku.Ui.Singletons
 
 // One row of a Control Center expansion: glyph, name, a quiet detail and a switch. Tapping anywhere toggles.
 Item {
@@ -25,11 +24,11 @@ Item {
     implicitHeight: Math.round(44 * row.d)
     opacity: row.available ? 1 : 0.45
 
-    PlatformShape.StyleRect {
+    Rectangle {
         anchors.fill: parent
         radius: row.plateRadius
-        color: tap.pressed ? IrisStyle.fillActive : hover.hovered && row.available ? IrisStyle.fillQuiet : "transparent"
-        Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+        color: tap.pressed ? IrisStyle.fillActive : hover.hovered && row.available ? IrisStyle.quietHover : "transparent"
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
     }
     RowLayout {
         anchors.fill: parent
@@ -41,7 +40,7 @@ Item {
             implicitHeight: implicitWidth
             radius: IrisStyle.capsule(height)
             color: row.on ? row.tint : IrisStyle.fill
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
             MaterialSymbol {
                 anchors.centerIn: parent
                 text: row.glyph
@@ -55,14 +54,14 @@ Item {
             spacing: 0
             IrisText {
                 Layout.fillWidth: true
-                text: I18n.tr(row.label)
+                text: row.label
                 font.pixelSize: IrisStyle.typeLabel
                 elide: Text.ElideRight
             }
             IrisText {
                 Layout.fillWidth: true
                 visible: text.length > 0
-                text: I18n.tr(row.detail)
+                text: row.detail
                 role: IrisText.Meta
                 elide: Text.ElideRight
             }

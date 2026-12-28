@@ -1,0 +1,8 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Shima"
+description = "iNiR's clipboard history, or the clipboard of the Shima family that is on."
+include = [
+  "qml/inir/scripts",
+  "qml/inir/assets/fonts",
+  "qml/inir/defaults/widgets",
+]

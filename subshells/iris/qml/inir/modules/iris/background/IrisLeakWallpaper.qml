@@ -15,6 +15,8 @@ Item {
     property Item source: null
     // A video or GIF changes every frame: the cache would only add a pass, so the exposure is drawn directly.
     property bool live: false
+    // The light alone never shows the picture: a video under it needs no redraw.
+    readonly property bool flows: root.live && IrisStyle.leakWallpaperMix.x > 0
     // The size the frame is captured and kept at (0: the item's own). A glass copy grades at its blur's half resolution.
     property size textureSize: Qt.size(0, 0)
     // The graded frame as a texture an effect reads (IrisGlassSource blurs it).
@@ -106,9 +108,9 @@ Item {
         // Hiding the exposure is how the cache stands in for it; a live wallpaper draws it itself and the cache rests.
         // (`visible: false` on it would leave the cache an empty texture.)
         sourceItem: graded
-        hideSource: !root.live
-        visible: !root.live
-        live: !root.live
+        hideSource: !root.flows
+        visible: !root.flows
+        live: !root.flows
         textureSize: root.textureSize
     }
 }

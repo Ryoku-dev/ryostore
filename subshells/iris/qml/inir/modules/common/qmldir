@@ -1,15 +1,23 @@
 module inir.modules.common
 
+singleton AiProviderPresets 1.0 AiProviderPresets.qml
 singleton Appearance 1.0 Appearance.qml
 singleton Config 1.0 Config.qml
-singleton Directories 1.0 Directories.qml
-singleton Icons 1.0 Icons.qml
-singleton Images 1.0 Images.qml
-singleton MediaArtworkCache 1.0 MediaArtworkCache.qml
-singleton Persistent 1.0 Persistent.qml
+singleton ConfigFactory 1.0 ConfigFactory.qml
 ConfigOptions 1.0 ConfigOptions.qml
+singleton LiquidStyle 1.0 LiquidStyle.qml
+singleton Directories 1.0 Directories.qml
 singleton FamilyStyle 1.0 FamilyStyle.qml
 singleton TextEditMenu 1.0 TextEditMenu.qml
 FamilyTransitionOverlay 1.0 FamilyTransitionOverlay.qml
 FamilyPartLoader 1.0 FamilyPartLoader.qml
+singleton Icons 1.0 Icons.qml
+singleton Images 1.0 Images.qml
+singleton MediaArtworkCache 1.0 MediaArtworkCache.qml
+singleton MascotCatalog 1.0 MascotCatalog.qml
+singleton Persistent 1.0 Persistent.qml
+singleton ThemePresets 1.0 ThemePresets.qml
 singleton Voice 1.0 Voice.qml
+ToastManager 1.0 ToastManager.qml
+KeepWarm 1.0 KeepWarm.qml
+NetworkTraffic 1.0 NetworkTraffic.qml

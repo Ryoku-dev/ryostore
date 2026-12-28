@@ -1214,7 +1214,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/ScreenTimeLimits.qml
 
-- L904 `IpcHandler {`; keys: dynamic (583c9c1beed01ab4)
+- L908 `IpcHandler {`; keys: dynamic (583c9c1beed01ab4)
 
 ### qml/services/ShellUpdates.qml
 

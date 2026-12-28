@@ -61,8 +61,8 @@ Rectangle {
                 Rectangle {
                     anchors.fill: parent
                     radius: IrisStyle.capsule(height)
-                    color: key.on ? IrisStyle.fill : key.containsMouse ? IrisStyle.fillQuiet : "transparent"
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
+                    color: key.on ? IrisStyle.fill : key.containsMouse ? IrisStyle.quietHover : "transparent"
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                 }
                 Row {
                     id: keyContent
