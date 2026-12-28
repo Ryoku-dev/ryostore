@@ -6,13 +6,10 @@
   "author": "Omarchy",
   "description": "Indicates available Omarchy updates",
   "kinds": [
-    "service",
     "bar-widget"
   ],
-  "keepLoaded": true,
   "entryPoints": {
-    "service": "Service.qml",
-    "barWidget": "BarWidget.qml"
+    "barWidget": "SystemUpdate.qml"
   },
   "barWidget": {
     "displayName": "Omarchy update",

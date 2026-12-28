@@ -86,6 +86,17 @@ class PayloadTest(unittest.TestCase):
         presets = {path.stem: json.loads(path.read_text())["components"] for path in (INIR.parents[1] / "data/presets").glob("*.json")}
         self.assertEqual({name for name, parts in presets.items() if parts != presets["iris-default"]}, set())
 
+    def test_a_part_installed_alone_holds_the_family_files_it_loads(self):
+        """plugin.json names them, and the Store's build follows no name inside JSON."""
+        parts = json.loads((INIR.parents[1] / "manifest.json").read_text())["parts"]
+        core = set(parts["core"]["files"])
+        family = json.loads((INIR / "modules/iris/plugin.json").read_text())["parts"]
+        held = lambda name, files: f"qml/inir/modules/iris/{family[name]}" in files
+        self.assertEqual([name for name in ("config", "layout", "style") if not held(name, core)], [])
+        # the bar runs the family's panels, which load the rest
+        self.assertEqual([name for name in family if not held(name, core | set(parts["bar"]["files"]))], [])
+        self.assertTrue(any(path.startswith("qml/inir/translations/") for path in core))
+
     def test_no_string_calls_the_product_inir(self):
         found = []
         for path in sorted(QML.rglob("*")):

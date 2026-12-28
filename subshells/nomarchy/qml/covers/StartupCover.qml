@@ -31,16 +31,9 @@ Item {
   property real coverOpacity: 1
   property int readyFrames: 0
 
-  Socket {
-    id: oweIntroPlaySocket
-    path: (Quickshell.env("XDG_RUNTIME_DIR") || "") + "/owe/owed.sock"
-    onConnectedChanged: {
-      if (connected) {
-        write("{\"cmd\":\"intro-play\"}\n")
-        flush()
-        connected = false
-      }
-    }
+  FrameAnimation {
+    id: clock
+    running: !Style.reduceMotion
   }
 
   // Two frames after the desktop is ready, so the bar has painted under it.
@@ -67,7 +60,7 @@ Item {
       target: root
       property: "coverOpacity"
       to: 0
-      duration: Style.duration(280)
+      duration: Style.duration(420)
       easing.type: Easing.OutCubic
     }
 

@@ -1,6 +1,7 @@
 import QtQuick 6.11
 import Quickshell.Io
 import nomarchy.Commons
+import nomarchy.Commons as Commons
 import nomarchy.Ui
 
 BarIndicator {
@@ -13,6 +14,7 @@ BarIndicator {
   activeText: ""
   activeTooltipText: I18n.t("bar.disablePasswordlessLogin")
   useActiveColor: true
+  activeColor: Commons.Color.urgent
   revealWhenInactive: false
 
   function refresh() {

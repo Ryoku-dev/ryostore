@@ -47,6 +47,27 @@ Scope {
         part: "settingsApp"
         when: GlobalStates.settingsWindowOpen && Config.ready && Translation.ready
     }
+    // Ryoku's service puts the curve left on back when it starts; under a complete subshell nothing else starts it.
+    readonly property bool equalizerOn: Ryoku.Equalizer.on
+    // Upstream's equalizer belongs to Material, whose own list loads it. Ryoku's is the desktop's: every family opens it.
+    LazyLoader {
+        active: Plugins.ready && Plugins.active !== "ii" && (GlobalStates.equalizerOpen || equalizerClosing.running)
+        source: Plugins.baseUrl("modules/ii/equalizer/EqualizerPanel.qml")
+    }
+    Timer { id: equalizerClosing; interval: 260 }
+    Connections {
+        target: GlobalStates
+        function onEqualizerOpenChanged(): void { if (!GlobalStates.equalizerOpen) equalizerClosing.restart() }
+    }
+    LazyLoader {
+        active: Config.ready && Plugins.ready && Plugins.active !== "ii"
+        component: IpcHandler {
+            target: "equalizer"
+            function toggle(): void { GlobalStates.toggleEqualizer("") }
+            function open(): void { GlobalStates.openEqualizer("") }
+            function close(): void { GlobalStates.closeEqualizer() }
+        }
+    }
     LazyLoader {
         active: GlobalStates.welcomeOpen && Config.ready && Plugins.ready
         source: Qt.resolvedUrl("ShimaWelcome.qml")

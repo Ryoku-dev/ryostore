@@ -32,8 +32,11 @@ class Desktop:
         inherited = os.environ.copy()
         host_runtime = inherited.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
         self.host_display = str(Path(host_runtime) / inherited.get("WAYLAND_DISPLAY", "wayland-0"))
+        # A shell that finds the live compositor's socket or name drives the person's own screen from in here.
         self.env = {k: v for k, v in inherited.items() if not k.startswith(
-            ("RYOKU_", "RYOSTORE_", "QS_", "__QUICKSHELL_", "NIRI_", "HYPRLAND_", "PULSE_", "PIPEWIRE_"))}
+            ("RYOKU_", "RYOSTORE_", "QS_", "__QUICKSHELL_", "NIRI_", "HYPRLAND_", "UMBRIEL_", "ZEN_", "SWAYSOCK",
+             "XDG_SESSION_", "DESKTOP_SESSION", "PULSE_", "PIPEWIRE_"))}
+        self.env["XDG_CURRENT_DESKTOP"] = "niri"
         modules = Path.home() / ".local/lib/qt6/qml"
         imports = self.root / "imports/qml"
         (imports / "Ryoku").mkdir(parents=True)

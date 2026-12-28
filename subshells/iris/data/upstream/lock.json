@@ -25121,11 +25121,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/regionSelector/RegionSelection.qml": {
-      "blob": "af6e2bd3c4b06674cdd53916cc7aa3eb27064272",
+      "blob": "312d1e1e0cb69c90c1c7eacbf3c35917aeb827d2",
       "path": "modules/shared/regionSelector/RegionSelection.qml",
-      "sha256": "ea4d754badcd00560c8c44ee7043539fe1cb15dfc1957296e325564249dd6f6d",
-      "since": "bf81547cc7a32647b3c70413cd02b5e53b5e751b",
-      "transformed": "19f3f9e11d18db18863fdfae754b58b3dd8f1ef4a9ff8e983a991b6622c97119",
+      "sha256": "0dbfb79a470ec49ef386f33c910a5780d28f8719038d430fe1c64ce99036d99e",
+      "since": "38c686f530695a143e4345338fa119705c1bbfd0",
+      "transformed": "e3a9ceccaa3aca7069e2e3d2fd1457568fd50396dccbfda0cf617a85ee142ba3",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/regionSelector/RegionSelector.qml": {
@@ -25217,11 +25217,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/shellUpdate/ShellUpdateOverlay.qml": {
-      "blob": "397f85aa1454ce20d98bcdc886902b39265f3002",
+      "blob": "d11e60725caf6a3e6a1d364b83d13f3d32f7b08a",
       "path": "modules/shared/shellUpdate/ShellUpdateOverlay.qml",
-      "sha256": "2e6e60bd254a3eaa36f2bdcbe9f0a0a04d4f6e9f4279ebeb61269667371f55d6",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "ef1c0ce6eee219534a0fb78a6a2a129e9c62e1c8ed3965427fec2b3f83510bca",
+      "sha256": "4cf49d7b4148be28c0cc455fa105fffe06b05cd1bc29fd337830c7706a7e97fa",
+      "since": "38c686f530695a143e4345338fa119705c1bbfd0",
+      "transformed": "a1884963352e4f0f5963971631c137aa99019ba387fdf6683e6fe94c030a5236",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/shellUpdate/qmldir": {
@@ -32657,11 +32657,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/Brightness.qml": {
-      "blob": "df9ffc8af450c6edf0620f11134c6120dd2086ca",
+      "blob": "36c57796f1026b7181f3d6f2031f7fc71da7d329",
       "path": "services/Brightness.qml",
-      "sha256": "7e70e6434011ce8c64152066b69d97988b01ee4e27ede84cf926337a9ab107de",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "c01bede970b4ba4b95c049cc53148253ab7302b856e50b718632971d35a71739",
+      "sha256": "8d96e19e2d6764ece1f7511fa9300c615ea0f232622888002408f30a63300fa4",
+      "since": "38c686f530695a143e4345338fa119705c1bbfd0",
+      "transformed": "2cdeac2fce0e0d0ece810518f186f917a98e3adcfc184f071398202481441a4d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/CalendarSync.qml": {
@@ -33161,11 +33161,8 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/ShellUpdates.qml": {
-      "blob": "0fa2fa63032ff865946bbeedabc7976928d1892d",
       "path": "services/ShellUpdates.qml",
-      "sha256": "a754fac110c9710b23dd5a15cf95b176d1d5a3cbb014992759ceca7d217339e1",
-      "since": "3e49a31bd70d98a3ec6b51361070ee8bce2db90d",
-      "transformed": "4260ca9164ecbbcac4fe660e18394ad667ad01526f6f3b0405b6fb427f05ee4b",
+      "since": "38c686f530695a143e4345338fa119705c1bbfd0",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/SystemInfo.qml": {

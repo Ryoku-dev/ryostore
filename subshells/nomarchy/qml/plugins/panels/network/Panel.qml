@@ -508,37 +508,8 @@ Panel {
   // NetworkManager's first probe is in flight. Wait that out rather than flash
   // the outage warning on every connect.
   readonly property bool nativeLimited: Networking.connectivity === NetworkConnectivity.Limited
-  readonly property bool nativeFull: Networking.connectivity === NetworkConnectivity.Full
   property bool limitedSettled: false
-  property string portalIface: ""
-  property int detailsGeneration: 0
-  property int detailsRequest: -1
-  readonly property string connectedLinksKey: {
-    var devices = networkDevices || []
-    var names = []
-    for (var i = 0; i < devices.length; i++) {
-      var device = devices[i]
-      if (device && device.connected && device.name) names.push(device.name)
-    }
-    return names.sort().join(",")
-  }
   onNativeLimitedChanged: if (!nativeLimited) limitedSettled = false
-  onNativeFullChanged: if (nativeFull) resetPortalIface()
-  onConnectedLinksKeyChanged: resetPortalIface()
-
-  function resetPortalIface() {
-    detailsGeneration++
-    var gen = detailsGeneration
-    Qt.callLater(function() {
-      if (detailsGeneration === gen && portalIface !== "") portalIface = ""
-    })
-  }
-
-  function startDetailsRead() {
-    if (detailsProc.running) return
-    detailsRequest = detailsGeneration
-    detailsProc.running = true
-  }
   Timer {
     id: limitedSettle
     interval: 3000
@@ -554,14 +525,8 @@ Panel {
     ? kind + ":" + RyokuNet.Network.activeSsid
     : (kind === "ethernet" ? kind : "")
 
-  onConnectionKeyChanged: {
-    resetPortalIface()
-    Qt.callLater(checkConnectivity)
-  }
-  onConnectivityChecksEnabledChanged: {
-    if (!connectivityChecksEnabled) resetPortalIface()
-    Qt.callLater(checkConnectivity)
-  }
+  onConnectionKeyChanged: Qt.callLater(checkConnectivity)
+  onConnectivityChecksEnabledChanged: Qt.callLater(checkConnectivity)
   onHasCaptivePortalChanged: {
     if (hasCaptivePortal && opened && passwordSsid === "") {
       focusSection = "portal"
@@ -617,7 +582,7 @@ Panel {
   function refresh(scanWifi) {
     checkConnectivity()
     if (scanWifi === undefined) scanWifi = false
-    startDetailsRead()
+    if (!detailsProc.running) detailsProc.running = true
     if (!dnsProc.running) {
       // Ryoku: no install region, so the DNS choices stay the global ones.
       dnsProc.command = ["bash", "-c", root.dnsCommand("")]
@@ -655,11 +620,6 @@ Panel {
 
   function updateDetails(raw) {
     var next = Model.parseKeyValue(raw)
-    if (detailsRequest === detailsGeneration) {
-      portalIface = connectivityChecksEnabled && kind !== "disconnected" && !nativeFull
-        ? (next.portal_iface || "")
-        : ""
-    }
 
     // A band change tears the link down and brings it back, and the status
     // command reports nothing at all while there is no route. Publishing that
@@ -817,10 +777,6 @@ Panel {
   function summonSpeedTest() {
     controller.hide()
     cancelPasswordPrompt()
-    // Release the periodic scanner immediately rather than waiting for the
-    // close fade, so Quickshell cannot arm a fresh scan after the speed test
-    // launcher aborts the in-flight one.
-    releaseScanner()
     var connection = ""
     if (info.type === "wifi") connection = info.ssid || "Wi-Fi"
     else if (info.type === "ethernet") connection = Commons.I18n.t("network.ethernet")
@@ -1154,7 +1110,7 @@ Panel {
     interval: 1500
     repeat: true
     running: root.opened
-    onTriggered: root.startDetailsRead()
+    onTriggered: if (!detailsProc.running) detailsProc.running = true
   }
 
   Timer {

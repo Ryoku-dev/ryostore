@@ -1,0 +1,180 @@
+{
+  "local": [
+    {
+      "author": "carlos",
+      "sha": "b86e9b7d29df0541e26577d71ee8ba5df19a0cca",
+      "subject": "[subshells] Shima 4.0.3: the equalizer and the dock's edge gap are Ryoku's"
+    },
+    {
+      "author": "carlos",
+      "sha": "4d9c3d84a18b72602b314e350f90a20708bb0989",
+      "subject": "[subshells] Shima 4.0.2: no sign at every niri reload"
+    },
+    {
+      "author": "carlos",
+      "sha": "460bcdbc604b89e678ea2e53e7918bf070c780db",
+      "subject": "[subshells] Shima 4.0.1: a part installed alone brings all it loads"
+    },
+    {
+      "author": "carlos",
+      "sha": "14965236cd28c2ef6c0bf74e2a53ac8eebd7c4d0",
+      "subject": "[tooling] Check Shima against its upstream commit on every push"
+    },
+    {
+      "author": "carlos",
+      "sha": "53c281009af6e52b42cb13697ebe1a885fe1d36e",
+      "subject": "[subshells] Shima 4.0.0: the whole of iNiR, with all five families"
+    },
+    {
+      "author": "Sayan Pal",
+      "sha": "fcf93bda01c5365453213b50e01308fa27c542b3",
+      "subject": "[subshells] Shima 3.0.6: make Wi-Fi network list scrollable (#287)"
+    },
+    {
+      "author": "methos28",
+      "sha": "7a3c61363808d507d8602f7c22eb66695f91578e",
+      "subject": "[subshells] Shima 3.0.5: style-switch-safe artwork masks"
+    },
+    {
+      "author": "methos28",
+      "sha": "595e60719e5ae7640726a80a007324bb981be5a2",
+      "subject": "[subshells] Fix Shima Vitals updates and media artwork"
+    },
+    {
+      "author": "carlos",
+      "sha": "daa45dbed75bbcda5d0eaf9463c048c0e05b9abf",
+      "subject": "[subshells] Shima 3.0.4: stop Settings crashing on live changes"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c760d9fe8a92b6dc892a3e6ce6cafd8c39e9f48",
+      "subject": "[subshells] Iris: game mode really holds banners; drop the dead reload switch"
+    },
+    {
+      "author": "carlos",
+      "sha": "c6bcee1a41f64c87a99fb9bf27ebb106fbea3697",
+      "subject": "[subshells] Update Shima's shortcut ledger for the media service"
+    },
+    {
+      "author": "carlos",
+      "sha": "c3833a6f9d44ef4c26cbc3abcea69f63a379bbf2",
+      "subject": "[subshells] Fix Shima's widget sheet, Island modules and last played"
+    },
+    {
+      "author": "carlos",
+      "sha": "9c6df1b874aeff72bd62eecd064c6104695fe914",
+      "subject": "[subshells] Restore Shima's widget plate, look and options"
+    },
+    {
+      "author": "carlos",
+      "sha": "8cf8641bac2b3b01ac910f09abd3ededf1b1a2ba",
+      "subject": "[catalogue] Credit upstream authors and recognize team submissions"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "73d8c239484a079332050e2e4836a8e3fb23421d",
+      "subject": "Record the shortcut sources the upstream updates changed"
+    },
+    {
+      "author": "carlos",
+      "sha": "ab77cba546362fa712f42882989a4990ad07c951",
+      "subject": "Shima: take iNiR 3.1.1's shared modules"
+    },
+    {
+      "author": "carlos",
+      "sha": "b76003b5df0635f2c5db0b7c8830bc0c62482844",
+      "subject": "Check shortcut announcements by content, refresh four ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "1b9c2544e1fc858981176ca440f221dec410fa7f",
+      "subject": "Open Imi and ii-p3drovfx to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "bebf0883e472042d25d4dc74371236f54bc821fb",
+      "subject": "Let items offer every part on its own and follow upstream per file"
+    },
+    {
+      "author": "carlos",
+      "sha": "ee113a416e3cf2e25e444ae4d20e40d7e13a347b",
+      "subject": "Bring Python and Shima desktop widgets up to upstream and Ryoku styles"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c6dfe7f009e2fbcd82448eb735574915023b7c3",
+      "subject": "[tooling] Add protected upstream subshell maintenance"
+    },
+    {
+      "author": "carlos",
+      "sha": "eb7cd8e894c8ba7bc3840ba2f153ea87f141b063",
+      "subject": "[ryoku] Modularize Hyperion subshells and desktop designs"
+    }
+  ],
+  "schema": 1,
+  "upstream": [
+    {
+      "author": "snowarch",
+      "sha": "dfdaadae4af14122fc03b008ebeb5a6cbd810897",
+      "subject": "fix(update): show only the releases that are new",
+      "url": "https://github.com/snowarch/iNiR/commit/dfdaadae4af14122fc03b008ebeb5a6cbd810897"
+    },
+    {
+      "author": "snowarch",
+      "sha": "3278dfffa1615812a0ade1fe749cff8e1ae01411",
+      "subject": "build(prebuilt): pin cli 0.2.35",
+      "url": "https://github.com/snowarch/iNiR/commit/3278dfffa1615812a0ade1fe749cff8e1ae01411"
+    },
+    {
+      "author": "snowarch",
+      "sha": "38c686f530695a143e4345338fa119705c1bbfd0",
+      "subject": "perf(capture): the region selector opens at once",
+      "url": "https://github.com/snowarch/iNiR/commit/38c686f530695a143e4345338fa119705c1bbfd0"
+    }
+  ]
+}
