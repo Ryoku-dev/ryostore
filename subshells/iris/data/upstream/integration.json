@@ -41,6 +41,10 @@
       "reason": "Ryoku owns global shortcuts: this lists the keys Ryoku says are bound and changes none."
     },
     {
+      "target": "qml/inir/services/deferred/EasyEffects.qml",
+      "reason": "Ryoku has an equalizer of its own; upstream's EasyEffects controls drive that one."
+    },
+    {
       "target": "qml/inir/defaults/widgets/ai-usage/**",
       "reason": "Ryoku's AI usage widget, made with upstream's widget kit."
     },
@@ -126,7 +130,7 @@
     }
   ],
   "budget": {
-    "maxPatchedLines": 1220
+    "maxPatchedLines": 1240
   },
   "bindingSources": [
     "defaults/niri/config.d/70-binds.kdl"

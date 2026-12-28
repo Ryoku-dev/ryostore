@@ -1,6 +1,6 @@
 id = "iris"
 name = "Shima"
-version = "4.0.0"
+version = "4.0.3"
 summary = "The iNiR shell by snowarch, all five families, running on Ryoku"
 description = "iNiR, its iRiS family and the Material, Waffle, NiHiL and ANSi families are made by snowarch and the iNiR contributors. Shima is their shell, changed only so it runs on top of Ryoku. Choose one family as your whole desktop, or take single iRiS parts: the Island bar, the dock, Spotlight, the Orbit overview, the wallpaper picker, the Control Center, desktop widgets, the volume and brightness display, the session screen, the shortcuts sheet or the password prompt."
 license = "GPL-3.0-only"
@@ -45,8 +45,7 @@ modules = ["inir"]
 # settings pages, VERSION, scripts, IrisStyle's bundled fonts and the shipped
 # custom widgets. Each part that runs iNiR's services declares them.
 barInclude = [
-  "qml/inir/modules/iris/settings/IrisShortcutsPage.qml",
-  "qml/inir/modules/iris/settings/IrisAboutPage.qml",
+  "qml/inir/modules/iris",
   "qml/inir/VERSION",
   "qml/inir/scripts",
   "qml/inir/assets/fonts",
@@ -59,13 +58,16 @@ shared = [
   "qml/inir/assets/fonts",
   "qml/inir/assets/textures",
   "qml/inir/defaults",
+  "qml/inir/translations",
   "qml/inir/modules/iris/bar/island/designs",
   "qml/inir/modules/iris/assets/fonts",
   "qml/inir/modules/iris/field",
   "qml/inir/modules/iris/settings/layouts",
   "qml/inir/modules/iris/designs",
   "qml/inir/modules/iris/plugin.json",
+  "qml/inir/modules/iris/IrisConfigSchema.qml",
   "qml/inir/modules/iris/IrisFamilyStyle.qml",
+  "qml/inir/modules/iris/IrisLayout.qml",
   "qml/inir/modules/iris/IrisFamilyTransition.qml",
   "qml/inir/modules/shared/background/Backdrop.qml",
   "qml/inir/modules/shared/background/WebWallpaperHost.qml",

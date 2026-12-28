@@ -52,7 +52,7 @@ Item {
     }
     // In the frame's rail the Dock is the wide side of the frame itself: always there, top to bottom, melted in.
     readonly property bool rail: IrisFrame.rail
-    readonly property bool notch: root.rail || (root.options?.notch ?? false)
+    readonly property bool notch: root.rail || (root.options?.notch ?? false) && IrisFrame.dockMargin <= 0 // lifted off the edge it floats
     readonly property bool autoHide: !root.rail && (root.options?.autoHide ?? true)
     readonly property bool reserveSpace: root.rail || (root.options?.reserveSpace ?? true)
     // Album's Dock is a shelf of covers: every app on the plate Home shows it on, one size, close together.
@@ -304,7 +304,7 @@ Item {
             readonly property real dockHeight: root.iconSize + 18 * root.d
             // Notch: the body rests on the band's inner line and melts into it.
             // Plain: it floats, keeping its own air above the band.
-            readonly property real bodyAir: root.notch ? 0 : 10 * root.d
+            readonly property real bodyAir: IrisFrame.dockMargin
             readonly property real edgeGap: IrisFrame.band + window.bodyAir
             readonly property real headroom: root.magnify ? root.iconSize * root.magnifyGain + 30 * root.d : 30 * root.d
             readonly property string material: {
