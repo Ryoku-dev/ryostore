@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import nomarchy.Commons
 import nomarchy.Commons as Commons
+import nomarchy.Ui
 import "GlobeModel.js" as Solar
 import "Model.js" as Model
 

@@ -1,6 +1,6 @@
 import QtQuick 6.11
-import Quickshell
 import Quickshell.Io
+import nomarchy.Commons
 import nomarchy.Ui
 
 BarIndicator {
@@ -20,7 +20,7 @@ BarIndicator {
   }
 
   function openReminderFlow() {
-    Quickshell.execDetached(["omarchy-reminder", "-i"])
+    Util.execArgv(["omarchy-reminder", "-i"])
   }
 
   function update(raw) {
@@ -53,7 +53,7 @@ BarIndicator {
   }
 
   onPressed: function() {
-    if (root.reminderCount > 0) Quickshell.execDetached(["omarchy-reminder", "show"])
+    if (root.reminderCount > 0) Util.execArgv(["omarchy-reminder", "show"])
     else root.openReminderFlow()
   }
 }
