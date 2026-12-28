@@ -11,7 +11,6 @@ import Quickshell.Wayland
 
 LockScreen {
     id: root
-    animateLockEdges: true
 
     // Monitor name -> workspace id to restore on unlock (set when locking)
     property var savedWorkspaces: ({})
@@ -155,7 +154,7 @@ LockScreen {
                     monitors: monitorsToAlloc,
                     windowList: HyprlandData.windowList || [],
                     allMonitors: HyprlandData.monitors || [],
-                    useWorkspaceMap: HyprlandData.workspaceMapActive,
+                    useWorkspaceMap: Config.options?.bar?.workspaces?.useWorkspaceMap ?? false,
                     workspaceMap: Config.options?.bar?.workspaces?.workspaceMap ?? [],
                     workspacesShown: Config.options?.bar?.workspaces?.shown || 10
                 });
@@ -237,7 +236,7 @@ LockScreen {
                     monitors: [{ name: mon, activeWorkspaceId: saved[mon], index: HyprlandData.workspaceMapIndex(mon) }],
                     windowList: HyprlandData.windowList || [],
                     allMonitors: HyprlandData.monitors || [],
-                    useWorkspaceMap: HyprlandData.workspaceMapActive,
+                    useWorkspaceMap: Config.options?.bar?.workspaces?.useWorkspaceMap ?? false,
                     workspaceMap: Config.options?.bar?.workspaces?.workspaceMap ?? [],
                     workspacesShown: Config.options?.bar?.workspaces?.shown || 10
                 });

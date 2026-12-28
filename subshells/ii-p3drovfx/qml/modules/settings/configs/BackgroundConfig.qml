@@ -74,7 +74,7 @@ Item {
     readonly property string previewTransition: transitionTry ?? transitionValue
     readonly property string heroCaption: previewMode === "parallax" ? Translation.tr("Zoom %1%").arg(zoomPercent)
         : previewMode === "blur" ? Translation.tr("Blur %1%").arg(blurPercent)
-        : animateChanges ? nameOf(allTransitions, previewTransition) : Translation.tr("Changes instantly")
+        : animateChanges ? nameOf(transitions, previewTransition) : Translation.tr("Changes instantly")
 
     readonly property var transitions: [
         { "value": "", "name": Translation.tr("Crossfade"), "icon": "blur_on" },
@@ -85,39 +85,10 @@ Item {
         { "value": "Peel", "name": Translation.tr("Peel"), "icon": "sticky_note_2" },
         { "value": "transition", "name": Translation.tr("Transition"), "icon": "swap_horiz" },
         { "value": "pixelate", "name": Translation.tr("Pixelate"), "icon": "grid_on" },
-        { "value": "stripes", "name": Translation.tr("Stripes"), "icon": "view_column" },
-        { "value": "voronoiShatter", "name": Translation.tr("Voronoi Shatter"), "icon": "broken_image" },
-        { "value": "inkSplash", "name": Translation.tr("Ink Splash"), "icon": "water_drop" },
-        { "value": "inkwellDrop", "name": Translation.tr("Inkwell Drop"), "icon": "waves" },
-        { "value": "smoke", "name": Translation.tr("Smoke"), "icon": "cloud" },
-        { "value": "plasmaFlow", "name": Translation.tr("Plasma Flow"), "icon": "fluid" },
-        { "value": "chromaticBloom", "name": Translation.tr("Chromatic Bloom"), "icon": "flare" },
-        { "value": "zoomBlurPull", "name": Translation.tr("Zoom Blur"), "icon": "zoom_out_map" },
-        { "value": "heatMelt", "name": Translation.tr("Heat Melt"), "icon": "local_fire_department" },
-        { "value": "pixelfadeWave", "name": Translation.tr("Pixelfade Wave"), "icon": "gradient" },
-        { "value": "glitchDisplace", "name": Translation.tr("Glitch"), "icon": "bolt" }
+        { "value": "stripes", "name": Translation.tr("Stripes"), "icon": "view_column" }
     ]
-    readonly property var sandTransitions: [
-        { "value": "sand-bloom", "name": Translation.tr("Sand Bloom"), "icon": "grain" },
-        { "value": "sand-maelstrom", "name": Translation.tr("Sand Maelstrom"), "icon": "cyclone" },
-        { "value": "sand-murmuration", "name": Translation.tr("Sand Murmuration"), "icon": "air" },
-        { "value": "sand-donut", "name": Translation.tr("Sand Donut"), "icon": "donut_large" },
-        { "value": "sand-globe", "name": Translation.tr("Sand Globe"), "icon": "public" },
-        { "value": "sand-helix", "name": Translation.tr("Sand Helix"), "icon": "genetics" },
-        { "value": "sand-galaxy", "name": Translation.tr("Sand Galaxy"), "icon": "flare" },
-        { "value": "sand-mobius", "name": Translation.tr("Sand Möbius"), "icon": "all_inclusive" },
-        { "value": "sand-tornado", "name": Translation.tr("Sand Tornado"), "icon": "tornado" }
-    ]
-    readonly property var allTransitions: transitions.concat(sandTransitions)
-    readonly property bool sandPluginLoaded: sandPluginProbe.status === Loader.Ready
     readonly property string transitionValue: background.wallpaperAnimation ?? ""
-    readonly property string transitionName: nameOf(allTransitions, transitionValue)
-
-    Loader {
-        id: sandPluginProbe
-        visible: false
-        source: Qt.resolvedUrl("../../ii/background/wallpaper/SandTransitionProbe.qml")
-    }
+    readonly property string transitionName: nameOf(transitions, transitionValue)
 
     readonly property var overviewStyles: [
         {
@@ -218,13 +189,15 @@ Item {
     }
 
     function openPage(pageId, section) {
-        const window = backgroundRoot.QsWindow.window?.settingsController;
+        const window = backgroundRoot.QsWindow.window;
         if (!window || window.pageIndexById === undefined)
             return;
         const index = window.pageIndexById(pageId);
         if (index < 0)
             return;
-        window.openDestination(index, "", section);
+        if (section !== "")
+            window.pendingSectionHighlight = section;
+        window.currentPage = index;
     }
 
     function columnsFor(width, minimum) {
@@ -412,58 +385,6 @@ Item {
                     }
                 }
             }
-
-            StyledText {
-                Layout.fillWidth: true
-                Layout.topMargin: 6
-                text: Translation.tr("Particle transitions (Sand)")
-                font.pixelSize: Appearance.font.pixelSize.small
-                font.weight: Font.Medium
-                color: Appearance.colors.colSubtext
-            }
-
-            Flow {
-                Layout.fillWidth: true
-                spacing: 8
-                opacity: backgroundRoot.sandPluginLoaded ? 1.0 : 0.65
-
-                Repeater {
-                    model: backgroundRoot.sandTransitions
-
-                    delegate: ColorsChip {
-                        required property var modelData
-
-                        label: modelData.name
-                        symbol: modelData.icon
-                        chosen: backgroundRoot.transitionValue === modelData.value
-                        onHoveredChanged: {
-                            if (backgroundRoot.sandPluginLoaded)
-                                hovered ? backgroundRoot.queueTry(modelData.value) : backgroundRoot.clearTry();
-                        }
-                        onClicked: {
-                            if (!backgroundRoot.sandPluginLoaded) {
-                                backgroundRoot.openSubPage("SandTransitionConfig.qml");
-                                return;
-                            }
-                            backgroundRoot.background.wallpaperAnimation = modelData.value;
-                            hero.play();
-                        }
-                    }
-                }
-            }
-
-            BackgroundLinkRow {
-                Layout.fillWidth: true
-                Layout.topMargin: 4
-                symbol: backgroundRoot.sandPluginLoaded ? "grain" : "build"
-                title: Translation.tr("Particle transitions plugin (Sand)")
-                summary: backgroundRoot.sandPluginLoaded
-                    ? Translation.tr("Loaded · Quality: %1 · %2 ms · Rebuild or tune performance")
-                        .arg(backgroundRoot.background.sandTransitionQuality ?? "auto")
-                        .arg(backgroundRoot.background.sandTransitionDuration ?? 3600)
-                    : Translation.tr("Build the native SandTransition plugin to enable GPU particle transitions")
-                onClicked: backgroundRoot.openSubPage("SandTransitionConfig.qml")
-            }
         }
 
         // ── Overview design ───────────────────────────────────────────────
@@ -568,7 +489,7 @@ Item {
                     Layout.fillWidth: true
                     symbol: "tune"
                     title: Translation.tr("Playback and set-up")
-                    summary: Translation.tr("When the video pauses, its size on screen, the efficient player and the color frame")
+                    summary: Translation.tr("When the video pauses, its size on screen, the libmpv player and the color frame")
                     onClicked: backgroundRoot.openSubPage("VideoWallpaperConfig.qml")
                 }
             }

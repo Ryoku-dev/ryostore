@@ -85,8 +85,7 @@ PanelWindow {
     // stroke would land wherever the animation happened to have put the canvas.
     readonly property bool drawing: root.active && (LiveDraw.drawing || root.boardHere) && !root.sliding
         && !root.presenting
-    readonly property bool shown: (root.active || (LiveDraw.inkVisible && (root.hasInk || root.sliding))
-        || root.presenting || root.boardHere)
+    readonly property bool shown: (root.active || root.hasInk || root.sliding || root.presenting || root.boardHere)
         && !root.coveredByShell
 
     // ── Sliding between workspaces ──────────────────────────────────────────
@@ -136,7 +135,7 @@ PanelWindow {
         // Sheets that do not belong to a workspace do not travel with one.
         if (root.specialName.length > 0 || LiveDraw.boardOn || LiveDraw.sheetMode === "screen")
             return;
-        if (!LiveDraw.inkVisible || !root.parallaxEnabled || !LiveDraw.workspaceSlideEnabled)
+        if (!root.parallaxEnabled || !LiveDraw.workspaceSlideEnabled)
             return;
 
         const previous = LiveDraw.strokesFor(`${root.screenName}:${from}`);
@@ -697,7 +696,7 @@ PanelWindow {
     /// The sheet being left behind, painted only for the length of the transition.
     Loader {
         anchors.fill: parent
-        active: LiveDraw.inkVisible && root.sliding && root.outgoingStrokes.length > 0
+        active: root.sliding && root.outgoingStrokes.length > 0
 
         sourceComponent: DrawCanvas {
             strokes: root.outgoingStrokes
@@ -712,7 +711,6 @@ PanelWindow {
     DrawSurface {
         id: inkSurface
         anchors.fill: parent
-        visible: LiveDraw.inkVisible
 
         opacity: root.sliding && LiveDraw.workspaceSlideFade ? root.slideProgress : 1
         transform: Translate {
@@ -1144,14 +1142,6 @@ PanelWindow {
     readonly property bool flyoutShown: root.flyout.length > 0 && root.trayShown && !LiveDraw.trayCollapsed
     onTrayShownChanged: if (!root.trayShown) root.flyout = ""
 
-    Connections {
-        target: LiveDraw
-        function onTrayCollapsedChanged() {
-            if (LiveDraw.trayCollapsed)
-                root.flyout = "";
-        }
-    }
-
     function toggleFlyout(kind, anchor) {
         if (root.flyout === kind) {
             root.flyout = "";
@@ -1169,13 +1159,9 @@ PanelWindow {
         readonly property point anchorCentre: {
             void tray.x;
             void tray.y;
-            void tray.width;
-            void tray.height;
             const a = root.flyoutAnchor;
             if (!a)
                 return Qt.point(tray.x + tray.width / 2, tray.y + tray.height / 2);
-            void a.x;
-            void a.y;
             return a.mapToItem(root.contentItem, a.width / 2, a.height / 2);
         }
         readonly property bool above: tray.y + tray.height / 2 > root.height / 2

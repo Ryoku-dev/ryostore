@@ -1,3 +1,0 @@
-WallpaperPanel {
-    prioritizeStartup: true
-}

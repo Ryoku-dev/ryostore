@@ -16,11 +16,7 @@ Rectangle {
     property string title: ""
     property string description: ""
     property string help: ""
-    property bool navigation: false
-    /// No surface and no side padding: for a setting that sits directly on a pane.
-    property bool bare: false
-    property bool clickable: navigation
-    readonly property bool navigationHover: navigation && clickable && enabled && rowHover.hovered
+    property bool clickable: false
     default property alias control: controlHolder.data
     property alias below: belowHolder.data
 
@@ -28,24 +24,19 @@ Rectangle {
 
     // Only rows count: a Repeater in the same column is a visible child too.
     readonly property bool isSettingRow: true
-    // The height is read for its change alone: a Repeater moves a new row up to its place after
-    // adding it at the end, and only the layout that follows says so.
-    readonly property var _siblings: parent && parent.height >= 0
-        ? Array.from(parent.visibleChildren).filter(child => child.isSettingRow === true) : []
+    readonly property var _siblings: parent ? Array.from(parent.visibleChildren).filter(child => child.isSettingRow === true) : []
     readonly property bool first: _siblings.length > 0 && _siblings[0] === row
     readonly property bool last: _siblings.length > 0 && _siblings[_siblings.length - 1] === row
     readonly property real _outer: Appearance.rounding.large
     readonly property real _inner: Appearance.rounding.verysmall
 
     Layout.fillWidth: true
-    implicitHeight: row.bare ? content.implicitHeight : Math.max(56, content.implicitHeight + 20)
+    implicitHeight: Math.max(56, content.implicitHeight + 20)
     topLeftRadius: row.first ? row._outer : row._inner
     topRightRadius: row.first ? row._outer : row._inner
     bottomLeftRadius: row.last ? row._outer : row._inner
     bottomRightRadius: row.last ? row._outer : row._inner
-    color: row.bare ? "transparent"
-        : row.navigationHover ? Appearance.colors.colSecondaryContainer
-        : row.clickable && row.enabled && rowHover.hovered ? Appearance.colors.colLayer1Hover : Appearance.colors.colLayer1
+    color: row.clickable && row.enabled && rowHover.hovered ? Appearance.colors.colLayer1Hover : Appearance.colors.colLayer1
     opacity: row.enabled ? 1 : 0.45
 
     Behavior on color {
@@ -71,8 +62,8 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        anchors.leftMargin: row.bare ? 0 : 16
-        anchors.rightMargin: row.bare ? 0 : 14
+        anchors.leftMargin: 16
+        anchors.rightMargin: 14
         spacing: 10
 
         RowLayout {
@@ -85,7 +76,7 @@ Rectangle {
                 visible: row.symbol.length > 0
                 text: row.symbol
                 iconSize: Appearance.font.pixelSize.larger
-                color: row.navigationHover ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnSurfaceVariant
+                color: Appearance.colors.colOnSurfaceVariant
             }
 
             ColumnLayout {
@@ -98,7 +89,7 @@ Rectangle {
                     // Long unbroken names (calendar ids, emails) break anywhere.
                     wrapMode: Text.Wrap
                     font.pixelSize: Appearance.font.pixelSize.normal
-                    color: row.navigationHover ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer1
+                    color: Appearance.colors.colOnLayer1
                 }
                 StyledText {
                     Layout.fillWidth: true
@@ -107,7 +98,7 @@ Rectangle {
                     // Long unbroken names (calendar ids, emails) break anywhere.
                     wrapMode: Text.Wrap
                     font.pixelSize: Appearance.font.pixelSize.smaller
-                    color: row.navigationHover ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colSubtext
+                    color: Appearance.colors.colSubtext
                 }
             }
 
@@ -136,16 +127,6 @@ Rectangle {
                 id: controlHolder
                 Layout.alignment: Qt.AlignVCenter
                 spacing: 4
-            }
-
-            Loader {
-                active: row.navigation
-                visible: active
-                sourceComponent: MaterialSymbol {
-                    text: "chevron_right"
-                    iconSize: 24
-                    color: row.navigationHover ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer1
-                }
             }
         }
 

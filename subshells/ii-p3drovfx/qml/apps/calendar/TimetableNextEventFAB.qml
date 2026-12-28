@@ -2,52 +2,69 @@ import "../modules/common"
 import "../../modules/common/widgets"
 import "../services"
 import QtQuick
+import "."
 import "TimetableHelpers.js" as H
 
 RippleButton {
-    id: root
-
+    id: nextEventIndicator
+    
     property var nextEventData
+    property real headerHeight
+    property int timeColumnWidth
+    property real dayColumnWidth
+    property real itemSpacing
     property real contentY
     property real flickableHeight
+    property real flickableContentHeight
     property real pixelsPerMinute
     property int startHour
     property int startMinute
-    property real cornerInset
     property bool showShortcutHints: false
 
     signal scrollRequested(real targetY)
 
-    readonly property real nextEventY: nextEventData
-        ? H.minutesToY(nextEventData.startMinutes, startHour, startMinute, pixelsPerMinute) : -1
-    readonly property bool isAbove: nextEventData !== null && nextEventY + 20 < contentY
-    readonly property bool isBelow: nextEventData !== null && nextEventY > contentY + flickableHeight - 40
-
-    visible: isAbove || isBelow
-    x: cornerInset
-    y: isAbove ? cornerInset : parent.height - height - cornerInset
-    z: 4
+    readonly property real nextEventY: nextEventData ? H.minutesToY(nextEventData.startMinutes, startHour, startMinute, pixelsPerMinute) : -1
+    readonly property bool isAbove: nextEventData && (nextEventY + 20 < contentY)
+    readonly property bool isBelow: nextEventData && (nextEventY > contentY + flickableHeight - 40)
+    
+    visible: nextEventData !== null && (isAbove || isBelow)
+    
     width: 40
-    height: width
-    buttonRadius: Appearance.rounding.normal
-    colBackground: Appearance.colors.colSecondaryContainer
-    colBackgroundHover: Appearance.colors.colSecondaryContainerHover
-    colBackgroundActive: Appearance.colors.colSecondaryContainerActive
-    Accessible.name: Translation.tr("Jump to event")
-    onClicked: root.scrollRequested(Math.max(0, root.nextEventY - root.flickableHeight / 3))
-
+    height: 40
+    buttonRadius: Appearance.rounding.full
+    colBackground: Appearance.colors.colPrimary
+    colBackgroundHover: Appearance.colors.colPrimaryHover
+    colBackgroundActive: Appearance.colors.colPrimaryActive
+    colRipple: Appearance.colors.colOnPrimary
+    z: 100
+    antialiasing: true
+    
+    x: {
+        if (!nextEventData) return 0;
+        return timeColumnWidth + itemSpacing + (nextEventData.dayIndex * (dayColumnWidth + itemSpacing)) + (dayColumnWidth / 2) - (width / 2);
+    }
+    
+    y: isAbove ? headerHeight + 20 : parent.height - height - 20
+    
     contentItem: TaskShortcutContent {
         anchors.centerIn: parent
-        symbol: root.isAbove ? "arrow_upward" : "arrow_downward"
+        symbol: nextEventIndicator.isAbove ? "arrow_upward" : "arrow_downward"
         shortcut: "Ctrl\nJ"
-        showHint: root.showShortcutHints
-        iconSize: Appearance.font.pixelSize.large
-        color: Appearance.colors.colOnSecondaryContainer
+        showHint: nextEventIndicator.showShortcutHints
+        iconSize: Appearance.font.pixelSize.larger
+        color: Appearance.colors.colOnPrimary
     }
 
     StyledToolTip {
-        requireOverlay: false
-        extraVisibleCondition: root.hovered
+        extraVisibleCondition: nextEventIndicator.hovered
         text: Translation.tr("Jump to event") + " (Ctrl+J)"
+    }
+
+    onClicked: {
+        if (nextEventData) {
+            let targetY = nextEventIndicator.nextEventY - flickableHeight / 3;
+            targetY = Math.max(0, targetY);
+            scrollRequested(targetY);
+        }
     }
 }

@@ -30,7 +30,7 @@ ColumnLayout {
     function navigateToPage(subPageOverride) {
         if (!root.pageId || root.pageId === "")
             return;
-        const win = root.QsWindow.window?.settingsController;
+        const win = root.QsWindow.window;
         if (!win || win.pageIndexById === undefined)
             return;
         const idx = win.pageIndexById(root.pageId);
@@ -50,7 +50,7 @@ ColumnLayout {
     function navigateToLandmark(text) {
         if (!root.pageId || root.pageId === "")
             return;
-        const win = root.QsWindow.window?.settingsController;
+        const win = root.QsWindow.window;
         if (!win || win.pageIndexById === undefined)
             return;
         const idx = win.pageIndexById(root.pageId);

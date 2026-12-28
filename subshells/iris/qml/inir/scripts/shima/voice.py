@@ -35,14 +35,21 @@ def _stoppable() -> None:
 
 
 def _end(child) -> None:
-    """SIGTERM first: a killed recorder never finishes its file."""
-    if child.poll() is None:
-        child.terminate()
-        try:
-            child.wait(timeout=2)
-        except subprocess.TimeoutExpired:
-            child.kill()
-            child.wait()
+    """SIGTERM first: a killed recorder never finishes its file. Not through Popen: a stop that came while Popen took its
+    own lock leaves that lock taken, and its wait() then never returns."""
+    if child.returncode is not None:
+        return
+    try:
+        os.kill(child.pid, signal.SIGTERM)
+        deadline = time.monotonic() + 2
+        while os.waitpid(child.pid, os.WNOHANG)[0] == 0:
+            if time.monotonic() > deadline:
+                os.kill(child.pid, signal.SIGKILL)
+                os.waitpid(child.pid, 0)
+                break
+            time.sleep(0.02)
+    except (ProcessLookupError, ChildProcessError):
+        pass
 
 
 def record_voice(args):

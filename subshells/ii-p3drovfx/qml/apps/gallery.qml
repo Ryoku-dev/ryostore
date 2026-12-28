@@ -11,7 +11,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import "."
@@ -23,18 +22,15 @@ import "./gallery"
 ApplicationWindow {
     id: root
 
-    readonly property real screenWidth: Screen.width || 1920
-    readonly property real screenHeight: Screen.height || 1080
-
     visible: true
-    width: Math.round(Math.min(1320, root.screenWidth * 0.78))
-    height: Math.round(Math.min(820, root.screenHeight * 0.78))
-    minimumWidth: Math.min(820, Math.round(root.screenWidth * 0.65))
-    minimumHeight: Math.min(560, Math.round(root.screenHeight * 0.65))
+    width: Math.min(1320, Math.round((Screen.width || 1920) * 0.78))
+    height: Math.min(820, Math.round((Screen.height || 1080) * 0.78))
+    minimumWidth: 820
+    minimumHeight: 560
     title: "Gallery"
-    color: Appearance.windowColor(Config.options?.appearance?.transparency?.enable
+    color: Config.options?.appearance?.transparency?.enable
         ? Appearance.colors.colLayer0
-        : Appearance.m3colors.m3background)
+        : Appearance.m3colors.m3background
 
     onClosing: Qt.quit()
 
@@ -185,14 +181,8 @@ ApplicationWindow {
         }
     }
 
-    ScreenFitScale {
+    Item {
         anchors.fill: parent
-        focus: true
-        screen: root.screen
-
-        Item {
-            id: gallerySurface
-            anchors.fill: parent
 
         ColumnLayout {
             anchors.fill: parent
@@ -475,25 +465,12 @@ ApplicationWindow {
                                 shape: MaterialShape.Shape.Cookie9Sided
                                 color: Appearance.colors.colPrimaryContainer
 
-                                Image {
-                                    id: defaultPopupLogoSrc
+                                MaterialSymbol {
                                     anchors.centerIn: parent
-                                    width: 30
-                                    height: 30
-                                    source: Config.appIconUrl("gallery") || Qt.resolvedUrl("../assets/icons/ii-gallery-symbolic.svg")
-                                    sourceSize: Qt.size(96, 96)
-                                    fillMode: Image.PreserveAspectFit
-                                    smooth: true
-                                    mipmap: true
-                                    visible: Config.appIconUrl("gallery") !== ""
-                                }
-
-                                MultiEffect {
-                                    anchors.fill: defaultPopupLogoSrc
-                                    visible: !defaultPopupLogoSrc.visible
-                                    source: defaultPopupLogoSrc
-                                    colorization: 1.0
-                                    colorizationColor: Appearance.colors.colOnPrimaryContainer
+                                    text: "photo_library"
+                                    fill: 1
+                                    iconSize: 26
+                                    color: Appearance.colors.colOnPrimaryContainer
                                 }
                             }
 
@@ -582,8 +559,7 @@ ApplicationWindow {
             }
         }
 
-        // Native C++ accelerator popup: gallery_helper is missing or incompatible and the
-        // store's own download of it failed, or there is none for this system.
+        // Native C++ accelerator build popup (shown if gallery_helper is missing/incompatible)
         Loader {
             id: nativeHelperPopupLoader
             anchors.fill: parent
@@ -591,7 +567,6 @@ ApplicationWindow {
             active: galleryStore.helperChecked
                 && !galleryStore.helperReady
                 && !galleryStore.helperPromptDismissed
-                && (galleryStore.helperFetchFailed || !galleryStore.helperCanDownload)
                 && !defaultViewerPopupLoader.active
                 && !galleryStore.viewerOpen
             visible: active
@@ -604,7 +579,7 @@ ApplicationWindow {
                     color: Qt.rgba(0, 0, 0, 0.42)
                     MouseArea {
                         anchors.fill: parent
-                        enabled: !galleryStore.helperBuilding && !galleryStore.helperFetching
+                        enabled: !galleryStore.helperBuilding
                         onClicked: galleryStore.dismissHelperPrompt()
                     }
                 }
@@ -650,7 +625,7 @@ ApplicationWindow {
                                 spacing: 2
                                 StyledText {
                                     Layout.fillWidth: true
-                                    text: Translation.tr("Get the native C++ accelerator?")
+                                    text: Translation.tr("Build native C++ accelerator?")
                                     font.family: Appearance.font.family.main
                                     font.pixelSize: 18
                                     font.variableAxes: ({ "wght": 660, "wdth": 106, "ROND": 100 })
@@ -662,13 +637,9 @@ ApplicationWindow {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: (galleryStore.helperFetchFailed
-                                    ? Translation.tr("The download of the native C++ helper failed, so Gallery is using the slower Python fallback.")
-                                    : Translation.tr("There is no download of the native C++ helper for this system, so Gallery is using the slower Python fallback."))
-                                + " "
-                                + (galleryStore.helperCanBuild
-                                    ? Translation.tr("Building it here takes a few seconds and makes scanning and thumbnails much faster.")
-                                    : Translation.tr("Install g++ and Qt6 development headers (qt6-base / qt6-qtbase-devel) to build it here."))
+                            text: galleryStore.helperCanBuild
+                                ? Translation.tr("The native C++ helper binary is not built for this system yet, so Gallery is using the Python fallback. Building it locally takes a few seconds and makes scanning and thumbnails much faster.")
+                                : Translation.tr("The native C++ helper binary is unavailable on this system (Gallery is using the Python fallback). Install g++ and Qt6 development headers (qt6-base / qt6-qtbase-devel) to build it.")
                             font.family: Appearance.font.family.main
                             font.pixelSize: 13
                             color: Appearance.colors.colOnSurfaceVariant
@@ -677,7 +648,7 @@ ApplicationWindow {
                         }
 
                         Rectangle {
-                            visible: galleryStore.helperError.length > 0
+                            visible: galleryStore.helperBuildError.length > 0
                             Layout.fillWidth: true
                             implicitHeight: errTxt.implicitHeight + 16
                             radius: Appearance.rounding.normal
@@ -686,7 +657,7 @@ ApplicationWindow {
                                 id: errTxt
                                 anchors.fill: parent
                                 anchors.margins: 8
-                                text: galleryStore.helperError
+                                text: galleryStore.helperBuildError
                                 font.family: Appearance.font.family.main
                                 font.pixelSize: 12
                                 color: Appearance.m3colors.m3onErrorContainer
@@ -702,7 +673,7 @@ ApplicationWindow {
                             Item { Layout.fillWidth: true }
 
                             RippleButton {
-                                enabled: !galleryStore.helperBuilding && !galleryStore.helperFetching
+                                enabled: !galleryStore.helperBuilding
                                 implicitHeight: 40
                                 leftPadding: 18
                                 rightPadding: 18
@@ -721,57 +692,26 @@ ApplicationWindow {
                             }
 
                             RippleButton {
-                                visible: galleryStore.helperCanBuild
-                                enabled: !galleryStore.helperBuilding && !galleryStore.helperFetching
-                                implicitHeight: 40
-                                leftPadding: 18
-                                rightPadding: 18
-                                buttonRadius: 20
-                                colBackground: Appearance.colors.colSecondaryContainer
-                                colBackgroundHover: Appearance.colors.colSecondaryContainerHover
-                                onClicked: galleryStore.getNativeHelper("build")
-                                contentItem: RowLayout {
-                                    anchors.centerIn: parent
-                                    spacing: 6
-                                    MaterialSymbol {
-                                        text: galleryStore.helperBuilding ? "hourglass_top" : "construction"
-                                        iconSize: 18
-                                        color: Appearance.colors.colOnSecondaryContainer
-                                    }
-                                    StyledText {
-                                        text: galleryStore.helperBuilding
-                                            ? Translation.tr("Building…")
-                                            : Translation.tr("Build here")
-                                        font.family: Appearance.font.family.main
-                                        font.pixelSize: 14
-                                        font.weight: Font.DemiBold
-                                        color: Appearance.colors.colOnSecondaryContainer
-                                    }
-                                }
-                            }
-
-                            RippleButton {
-                                visible: galleryStore.helperCanDownload
-                                enabled: !galleryStore.helperBuilding && !galleryStore.helperFetching
+                                enabled: !galleryStore.helperBuilding
                                 implicitHeight: 40
                                 leftPadding: 20
                                 rightPadding: 20
                                 buttonRadius: 20
                                 colBackground: Appearance.colors.colPrimary
                                 colBackgroundHover: Appearance.colors.colPrimaryHover
-                                onClicked: galleryStore.getNativeHelper("fetch")
+                                onClicked: galleryStore.buildNativeHelper()
                                 contentItem: RowLayout {
                                     anchors.centerIn: parent
                                     spacing: 6
                                     MaterialSymbol {
-                                        text: galleryStore.helperFetching ? "hourglass_top" : "download"
+                                        text: galleryStore.helperBuilding ? "hourglass_top" : "build"
                                         iconSize: 18
                                         color: Appearance.colors.colOnPrimary
                                     }
                                     StyledText {
-                                        text: galleryStore.helperFetching
-                                            ? Translation.tr("Downloading…")
-                                            : Translation.tr("Download")
+                                        text: galleryStore.helperBuilding
+                                            ? Translation.tr("Building…")
+                                            : Translation.tr("Build now")
                                         font.family: Appearance.font.family.main
                                         font.pixelSize: 14
                                         font.weight: Font.DemiBold
@@ -792,7 +732,7 @@ ApplicationWindow {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: galleryStore.viewerOpen ? 92 : 96
             z: 60
-            implicitWidth: Math.min(gallerySurface.width - 48, snackRow.implicitWidth + 28)
+            implicitWidth: Math.min(root.width - 48, snackRow.implicitWidth + 28)
             implicitHeight: 48
             radius: Appearance.rounding.normal
             color: Appearance.m3colors.m3inverseSurface
@@ -807,7 +747,7 @@ ApplicationWindow {
                     font.pixelSize: 14
                     color: Appearance.m3colors.m3inverseOnSurface
                     elide: Text.ElideRight
-                    Layout.maximumWidth: gallerySurface.width - 160
+                    Layout.maximumWidth: root.width - 160
                 }
 
                 RippleButton {
@@ -828,7 +768,6 @@ ApplicationWindow {
                     }
                 }
             }
-        }
         }
     }
 }

@@ -64,17 +64,6 @@
             ]
         },
         {
-            "id": "music",
-            "tier": "required",
-            "label": "ii Music",
-            "description": "Playing audio, keeping the sign-in in the keyring and reading local files' tags in ii Music.",
-            "packages": [
-                { "name": "mpv", "bin": "mpv" },
-                { "name": "libsecret", "bin": "secret-tool" },
-                { "arch": "python-mutagen", "fedora": "python3-mutagen", "python": "mutagen" }
-            ]
-        },
-        {
             "id": "bluez-utils",
             "tier": "required",
             "label": "bluetoothctl",
@@ -263,15 +252,15 @@
         {
             "id": "rust-helpers",
             "tier": "optional",
-            "label": "Rust helpers from source",
-            "description": "Building the gesture, tray, keyboard and workspace helpers here instead of downloading them.",
+            "label": "Rust helpers",
+            "description": "Compiling the gesture, tray, keyboard and workspace helpers.",
             "packages": [{ "arch": "rust", "fedora": "cargo", "bin": "cargo" }]
         },
         {
             "id": "cpp-helpers",
             "tier": "optional",
             "label": "C++ helpers from source",
-            "description": "Building the Bluetooth, KDE Connect, keypress, privacy and other C++ helpers here instead of downloading them.",
+            "description": "Building the Bluetooth, KDE Connect, keypress, privacy and other C++ helpers here instead of running the committed binaries.",
             "packages": [
                 { "arch": "gcc", "fedora": "gcc-c++", "bin": ["g++", "clang++"] },
                 { "arch": "pkgconf", "fedora": "pkgconf-pkg-config", "bin": "pkg-config" },

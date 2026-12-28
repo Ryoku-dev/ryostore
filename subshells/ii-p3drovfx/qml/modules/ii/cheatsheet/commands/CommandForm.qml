@@ -6,7 +6,6 @@ import QtQuick.Controls
 import "../../../common"
 import "../../../common/widgets"
 import "../../../../services"
-import "../../../../services/desktopTools"
 
 Item {
     id: root

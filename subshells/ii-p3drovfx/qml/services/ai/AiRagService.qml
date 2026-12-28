@@ -5,7 +5,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../../modules/common"
-import ".."
 
 /**
  * Opt-in local retrieval: folders the user named explicitly through

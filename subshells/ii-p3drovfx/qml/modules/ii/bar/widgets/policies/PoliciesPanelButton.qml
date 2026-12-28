@@ -2,7 +2,6 @@ import QtQuick
 import Quickshell
 import "../../../../.."
 import "../../../../../services"
-import "../../../../../services/imageBrowsers"
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../../../services/booru"
@@ -19,12 +18,7 @@ RippleButton {
     // No vertical variant of this one: it is only ever placed in a horizontal bar.
     readonly property real contentScale: Appearance.sizes.barContentScale
 
-    // Round. Its blank sides are declared, so the bar spaces the icon, not the circle.
-    implicitWidth: implicitHeight
-    readonly property real barBearingLeft: (width - (distroIcon.visible ? distroIcon.width : materialIcon.iconSize * 20 / 24)) / 2
-    readonly property real barBearingRight: barBearingLeft
-    readonly property real barBearingTop: (height - (distroIcon.visible ? distroIcon.height : materialIcon.iconSize * 20 / 24)) / 2
-    readonly property real barBearingBottom: barBearingTop
+    implicitWidth: Math.round(42 * leftSidebarButton.contentScale)
     implicitHeight: Math.round(34 * leftSidebarButton.contentScale)
 
     property real startRadius: Appearance.rounding.full
@@ -58,7 +52,7 @@ RippleButton {
     }
 
     Connections {
-        target: PanelSchedule.afterFirstPaint && Config.options.policies.weeb !== 0 ? Booru : null
+        target: Config.options.policies.weeb !== 0 ? Booru : null
         function onResponseFinished() {
             if (GlobalStates.sidebarLeftOpen)
                 return;

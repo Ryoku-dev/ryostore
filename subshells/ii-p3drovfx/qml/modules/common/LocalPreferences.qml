@@ -74,23 +74,15 @@ Singleton {
         "appStats",
         // Modes & Routines (presets_helper.py MODES_PATHS).
         "modes",
-        // Home workspaces (presets_helper.py WORKSPACE_HOMES_PATHS).
-        "bar.workspaces.homes",
         // The Clock app, bedtime (and intrusive mode), reminders, alarms, timers,
         // pomodoro, world clocks and time format (presets_helper.py CLOCK_PATHS).
         "clockApp",
         "time",
-        // ii tools phone link, Tailscale away-from-home, ports and integrations (presets_helper.py II_TOOLS_PATHS).
-        "iiTools",
         "language",
         "policies",
         "workSafety",
         "interactions.touchpadGestures",
         // RAM-for-latency trade-offs (presets_helper.py LOCAL_PREFERENCE_PATHS).
-        // Who owns Hyprland's animations: this machine's own general.lua, or the shell.
-        "appearance.appLaunchAnimation.managed",
-        // The same for window borders.
-        "appearance.bordersManaged",
         "dynamicIsland.behavior.keepDashboardLoaded",
         "sidebar.keepRightSidebarLoaded",
         "sidebar.keepLeftSidebarLoaded",
@@ -106,9 +98,7 @@ Singleton {
         "dock.monitor",
         "background.widgets.showOnlyOnSingleMonitor",
         "background.widgets.targetMonitor",
-        // background.monitorWallpapers is NOT protected: presets_helper.py lets a preset
-        // carry it, and restoring a saved copy over a preset's empty list kept a dead
-        // wallpaper from an older preset on screen after every preset switch.
+        "background.monitorWallpapers",
         "interactions.touchGestures.targetMonitor",
         "notifications.monitor.enable",
         "notifications.monitor.name",
@@ -120,8 +110,6 @@ Singleton {
         "sidebar.dashboardHeader.profileImagePath",
         "background.thumbnailPath",
         "bluetoothDeviceImages",
-        "calendar.timetable.defaultCalendar",
-        "calendar.timetable.subscriptions",
         "soundcore.macAddress",
         // Phone & LocalSend services and toggles (Devices & Phone / Phone settings)
         "phone.service",
@@ -177,7 +165,6 @@ Singleton {
         "dock.monitor",
         "dock.ignoredAppRegexes",
         "dock.livePreviewAppId",
-        "dock.livePreviewFrames",
         "dock.enableMediaWidget",
         "dock.enableWeatherWidget",
         "dock.enableSportsWidget",
@@ -337,17 +324,12 @@ Singleton {
     // is still a pristine default: that is what a deleted (or freshly
     // seeded) config.json looks like, and the no-op for any file that still
     // carries real settings.
-    function restoreIntoConfig(incoming) {
+    function restoreIntoConfig() {
         if (!root.ready || !Config.ready || Config.defaultOptions === null)
             return;
         let restored = 0;
         for (const dotted in root.saved) {
             const keys = dotted.split(".");
-            // A running peer can remove the last widget and restore the default
-            // order. Its config and mirror notifications may arrive in either order.
-            if ((dotted === "dock.utilityWidgets" || dotted === "dock.order")
-                    && Array.isArray(root.getIn(incoming, keys)))
-                continue;
             const value = root.getIn(Config.options, keys);
             if (value === undefined)
                 continue;
@@ -365,8 +347,8 @@ Singleton {
     // The full dance on a config.json load: take the protected values back
     // before handing the (possibly defaulted) state to the mirror, so a
     // deletion can never pull its own defaults into local-preferences.json.
-    function reconcile(incoming) {
-        root.restoreIntoConfig(incoming);
+    function reconcile() {
+        root.restoreIntoConfig();
         root.syncFromConfig();
     }
 
@@ -410,18 +392,14 @@ Singleton {
     FileView {
         id: localPreferencesFileView
         path: root.filePath
-        // Watched so the main shell picks up changes written by the standalone
-        // Settings app before reconcile() runs on the accompanying config.json reload.
-        watchChanges: true
+        // Written only by this singleton; no external editor or script owns
+        // it, so there is nothing to watch, and skipping the watcher is one
+        // less inotify registration on a file nobody else touches.
+        watchChanges: false
         atomicWrites: true
         printErrors: false
-        onFileChanged: localPreferencesFileView.reload()
         onLoaded: {
             root.loadSaved();
-            // A mirror update alone must never push our old adapter back to
-            // disk. Config calls reconcile when the matching config arrives.
-            if (root.ready)
-                return;
             root.ready = true;
             if (Config.ready)
                 Qt.callLater(root.reconcile);

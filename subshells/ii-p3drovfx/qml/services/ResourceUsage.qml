@@ -202,7 +202,9 @@ Singleton {
 	readonly property int popupSampleIntervalMs: 1000
 	readonly property int popupHistoryWindowMs: 12000
 
-	readonly property int effectiveResourceInterval: Config.options?.resources?.updateInterval ?? 1000
+	readonly property int effectiveResourceInterval: resourcePopupMonitoringEnabled
+		? popupSampleIntervalMs
+		: (Config.options?.resources?.updateInterval ?? 1000)
 
 	readonly property int effectiveGpuInterval: resourcePopupMonitoringEnabled
 		? popupSampleIntervalMs
@@ -224,9 +226,6 @@ Singleton {
 		if (gpuMonitoringEnabled) {
 			if (gpuVendor === "unknown" && !gpuModelProc.running)
 				gpuModelProc.running = true;
-			// The AMD sysfs paths are cleared on disable; resolve them again on re-enable
-			if (gpuVendor === "amd" && !amdPathResolveProc.running)
-				amdPathResolveProc.running = true;
 			requestGpuSample()
 		} else {
 			gpuMonitorProc.running = false
@@ -417,12 +416,10 @@ Singleton {
         command: ["bash", "-c",
             "detect_nvidia() { " +
             "  if command -v nvidia-smi >/dev/null 2>&1; then " +
-            "    if out=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null); then " +
-            "      name=$(printf '%s\\n' \"$out\" | head -n1); " +
-            "      if [ -n \"$name\" ] && ! printf '%s' \"$name\" | grep -qi 'failed'; then echo \"NVIDIA|$name\"; return 0; fi; " +
-            "    fi; " +
-            "    if lspci 2>/dev/null | grep -i 'vga\\|3d\\|display' | grep -iq nvidia; then " +
-            "      model=$(lspci 2>/dev/null | grep -i 'vga\\|3d\\|display' | grep -i -m1 nvidia | sed 's/.*: //'); " +
+            "    name=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -n1); " +
+            "    if [ -n \"$name\" ]; then echo \"NVIDIA|$name\"; return 0; fi; " +
+            "    if lspci 2>/dev/null | grep -iq nvidia; then " +
+            "      model=$(lspci 2>/dev/null | grep -i -m1 nvidia | sed 's/.*: //'); " +
             "      echo \"NVIDIA|$model\"; return 0; " +
             "    fi; " +
             "  fi; return 1; " +

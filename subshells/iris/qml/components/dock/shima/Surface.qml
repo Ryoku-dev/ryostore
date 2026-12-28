@@ -7,6 +7,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import inir.modules.iris.dock
+import shell.services as Ryoku
 
 Scope {
     id: root
@@ -16,6 +17,7 @@ Scope {
     readonly property alias surface: surfaceWindow
     // Under the Shima bar style the frame's reservations already count the dock's band; a second zone would stack.
     property bool frameReserves: false
+    readonly property real depth: dock.thickness + Math.round(Number(Ryoku.Dock.cfg("edgeGap", 0)) * dock.d)
 
     PanelWindow {
         id: surfaceWindow
@@ -61,10 +63,10 @@ Scope {
         exclusionMode: ExclusionMode.Normal
         WlrLayershell.namespace: "ryoku-dock-shima-reserve"
         WlrLayershell.layer: WlrLayer.Bottom
-        exclusiveZone: visible ? Math.max(0, dock.thickness) : 0
+        exclusiveZone: visible ? Math.max(0, root.depth) : 0
         mask: Region {}
-        implicitHeight: dock.vertical ? 0 : Math.max(0, dock.thickness)
-        implicitWidth: dock.vertical ? Math.max(0, dock.thickness) : 0
+        implicitHeight: dock.vertical ? 0 : Math.max(0, root.depth)
+        implicitWidth: dock.vertical ? Math.max(0, root.depth) : 0
         anchors {
             left: dock.atLeft || !dock.vertical
             right: dock.atRight || !dock.vertical

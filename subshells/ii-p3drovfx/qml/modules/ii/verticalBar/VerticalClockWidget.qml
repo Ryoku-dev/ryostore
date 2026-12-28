@@ -11,11 +11,7 @@ Item {
     id: root
     property bool isMaterial: Config.options.bar.styles.clock === "material"
     property bool vertical: Config.options.bar.vertical
-    // Tight along the bar: the inset is the bar's (BarWidgetRegistry.widgetInset).
-    implicitHeight: colLoader.item?.height ?? 0
-    // Blank ends along a vertical bar (text line spacing above/below the ink).
-    readonly property real barBearingTop: root.isMaterial ? 0 : Appearance.font.pixelSize.small * 0.4
-    readonly property real barBearingBottom: barBearingTop
+    implicitHeight: (colLoader.item?.height ?? 0) + (root.isMaterial ? 0 : 10)
     implicitWidth: Appearance.sizes.verticalBarWidth
 
     Loader {

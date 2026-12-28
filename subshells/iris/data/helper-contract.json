@@ -495,9 +495,9 @@
       "program": "inir",
       "verb": "__easyeffects-eq",
       "answer": "ryoku",
-      "reason": "Ryoku owns the equalizer: ryoku-eq get|set-band|preset|on|off. The helper passes the verb through, so Shima's slider moves the same filters as Settings.",
+      "reason": "Ryoku owns the equalizer: ryoku-eq get|set-band|preset|on|off. The helper passes the verb through, so a script written for upstream moves the same filters as Settings. The shell itself asks Ryoku's service.",
       "users": [
-        "services/deferred/EasyEffects.qml"
+        "upstream:services/deferred/EasyEffects.qml"
       ]
     },
     {

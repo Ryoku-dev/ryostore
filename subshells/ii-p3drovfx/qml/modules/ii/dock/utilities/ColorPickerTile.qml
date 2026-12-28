@@ -20,8 +20,6 @@ import "../../clock/components"
 UtilityTile {
     id: tile
 
-    plated: true
-
     readonly property var colors: Persistent.ready ? Array.from(Persistent.states.dockUtilities.colors ?? []) : []
     readonly property string latest: tile.colors.length > 0 ? tile.colors[0] : ""
     readonly property bool picking: picker.running
@@ -70,13 +68,15 @@ UtilityTile {
         onTriggered: tile.copied = ""
     }
 
-    warmsPanel: tile.wide
     function activate() {
         if (tile.wide)
             return false;
         tile.pick();
         return true;
     }
+
+    surfaceColor: ClockStyle.colSurfaceHigh
+    contentColor: ClockStyle.colOnSurface
 
     tooltipText: tile.copied !== "" ? Translation.tr("Copied %1").arg(tile.copied)
         : tile.latest !== "" ? Translation.tr("Pick a color · last: %1").arg(tile.latest)
@@ -101,15 +101,13 @@ UtilityTile {
     TileBadge {
         anchors.centerIn: parent
         visible: !tile.wide
-        width: tile.plateSize(0.8)
-        outlined: tile.outlined
+        width: Math.round(tile.side * 0.8)
         height: width
         renderScale: tile.renderScale
         // Picking morphs the swatch; the colour fills it when it lands.
-        shapeName: tile.widgetShape
         shape: tile.picking ? MaterialShape.Shape.Sunny : MaterialShape.Shape.Cookie9Sided
-        color: tile.latest !== "" ? tile.latest : tile.theme.plate(ClockStyle.colSecondaryContainer)
-        colSymbol: tile.latest !== "" ? tile.ink(tile.latest) : tile.theme.ink(ClockStyle.colOnSecondaryContainer)
+        color: tile.latest !== "" ? tile.latest : ClockStyle.colSecondaryContainer
+        colSymbol: tile.latest !== "" ? tile.ink(tile.latest) : ClockStyle.colOnSecondaryContainer
         text: tile.copied !== "" ? "check" : "colorize"
         iconScale: 0.46
     }
@@ -122,14 +120,10 @@ UtilityTile {
         spacing: tile.pad
 
         TileButton {
-            shapeName: tile.widgetShape
-            renderScale: tile.renderScale
             implicitWidth: tile.badgeSize
             implicitHeight: tile.badgeSize
             symbol: "colorize"
             filled: true
-            colFilled: tile.primary
-            colOnFilled: tile.primaryInk
             active: tile.picking
             tip: Translation.tr("Pick a color")
             onClicked: tile.pick()

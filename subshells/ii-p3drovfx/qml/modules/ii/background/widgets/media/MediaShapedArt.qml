@@ -58,7 +58,6 @@ Item {
         color: "black"
         visible: false
         layer.enabled: true
-        layer.smooth: true
     }
 
     MultiEffect {

@@ -130,8 +130,6 @@ Item {
 
     // Optional custom layout for 1x2 (tall) size — set by subclasses to override tallLayout
     property Component tall1x2OverrideComponent: null
-    // Replaces ExpressiveQuickToggleContent when the expressive style is on (any size).
-    property Component expressiveOverrideComponent: null
 
     // Optional background icon for wifi signal effect (ghost behind foreground)
     property string backgroundIcon: ""
@@ -283,9 +281,7 @@ Item {
         readonly property real fullRadius: Math.min(width, height) / 2
         readonly property real squareMorphProgress: Resize.progress(width, root.baseCellHeight, root.baseCellWidth)
         buttonRadius: Config.options.appearance.sharpMode ? 0 : root.expressive ? root.expressiveRadius(width, height) : (
-            !root.toggled && root.effectiveSizeW === 1 && root.effectiveSizeH === 1
-                ? Math.min(fullRadius, root.scaled(Appearance.rounding.normal))
-            : width < root.baseCellWidth
+            width < root.baseCellWidth
                 ? (root.toggled
                     ? Resize.mix(fullRadius, root.scaled(Appearance.rounding.large), squareMorphProgress)
                     : Resize.mix(root.scaled(Appearance.rounding.large), fullRadius, squareMorphProgress))
@@ -355,17 +351,13 @@ Item {
                 directionX: root.resizeDirectionX
                 directionY: root.resizeDirectionY
                 travel: root.scaled(12)
-                Component {
-                    id: expressiveDefaultFace
-                    ExpressiveQuickToggleContent {
-                        tile: root
-                        button: visualButton
-                    }
-                }
                 Loader {
                     anchors.fill: parent
                     active: root.expressive
-                    sourceComponent: root.expressiveOverrideComponent ?? expressiveDefaultFace
+                    sourceComponent: ExpressiveQuickToggleContent {
+                        tile: root
+                        button: visualButton
+                    }
                 }
             }
             Loader {

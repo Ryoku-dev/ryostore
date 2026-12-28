@@ -4,7 +4,6 @@ import "../../../common"
 import "../../../common/widgets"
 
 UtilityConfigPage {
-    utilityKind: "stopwatch"
     title: Translation.tr("Stopwatch")
 
     ContentSection {
