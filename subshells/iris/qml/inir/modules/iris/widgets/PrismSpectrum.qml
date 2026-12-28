@@ -1,10 +1,12 @@
 import QtQuick
 import inir.modules.iris.style
 
-// Prism's spectrum on whatever a face draws: `layer.enabled: true; layer.effect: PrismSpectrum {}` on a trace, a bar or
-// a figure keeps its shape and paints it with the refraction's colours (PrismBands.frag), from IrisStyle.prismStops. `angle` is the run's
-// direction in degrees (0 left to right, -90 bottom to top), `from`/`to` the part of the spectrum it runs through,
-// `white` how much of the run stays white first. Static: it draws again only when its source does.
+// Prism's spectrum on whatever a face draws, while its light splits (PrismFolder.spectrum: the person's Prism light, or
+// the worn Design's): `layer.enabled: root.spectrum; layer.effect: PrismSpectrum {}` on a trace, a bar or a figure keeps
+// its shape and paints it with the refraction's colours (PrismBands.frag), from IrisStyle.prismStops. White light, the
+// factory, leaves the mark in its own ink (his 11-16). `angle` is the run's direction in degrees (0 left to right, -90
+// bottom to top), `from`/`to` the part of the spectrum it runs through, `white` how much of the run stays white first.
+// Static: it draws again only when its source does.
 ShaderEffect {
     id: tint
     property variant source

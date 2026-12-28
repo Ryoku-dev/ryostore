@@ -80,6 +80,6 @@ PreviewScene {
     }
     Caption {
         glyph: "storefront"
-        text: Translation.tr("Shared by people who use iNiR")
+        text: Translation.tr("Shared by people who use Shima")
     }
 }

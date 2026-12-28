@@ -2,31 +2,35 @@ import QtQuick
 import Quickshell.Wayland
 import inir.services
 
-// Capture the foreign toplevel through Ryoku's window model and clip the
-// requested fractions of its surface. No compositor-specific capture API is used.
+// Loaded by LiveWindowCrop only on qs-rs: `niriWindowId`, `toplevelId` and `sourceRect` do not exist in Quickshell.
 Item {
     id: view
     property Item host: null
     readonly property bool streaming: stream.hasContent
-    readonly property rect shownRect: stream.hasContent ? Qt.rect(0, 0,
-        stream.sourceSize.width * view.crop.width / view.base.width,
-        stream.sourceSize.height * view.crop.height / view.base.height) : Qt.rect(0, 0, 0, 0)
-    readonly property rect crop: view.host?.crop ?? Qt.rect(0, 0, 0, 0)
-    readonly property size base: Qt.size(Math.max(1, view.host?.base.width ?? 0), Math.max(1, view.host?.base.height ?? 0))
-    clip: true
+    readonly property rect shownRect: stream.hasContent ? stream.effectiveSourceRect : Qt.rect(0, 0, 0, 0)
+    // Buffer pixels per logical pixel of the window (its output's scale), read off the frame itself.
+    readonly property real scale: {
+        const w = view.host?.windowSize.width ?? 0
+        return stream.sourceSize.width > 0 && w > 0 ? stream.sourceSize.width / w : 1
+    }
+
+    // Umbriel and Hyprland name their windows by their own ids. `toplevelId` exists only on runtimes with
+    // toplevel-image-copy, the only ones that load this view there (CompositorService.windowCapture), so it is set
+    // rather than bound.
+    readonly property string toplevelId: CompositorService.toplevelIds
+        ? String(NiriService.umbrielWindowKey(view.host?.windowId ?? -1) ?? "") : ""
+    onToplevelIdChanged: stream.toplevelId = view.toplevelId
 
     ScreencopyView {
         id: stream
-        readonly property real xFraction: view.crop.x / view.base.width
-        readonly property real yFraction: view.crop.y / view.base.height
-        readonly property real widthFraction: Math.max(0.001, view.crop.width / view.base.width)
-        readonly property real heightFraction: Math.max(0.001, view.crop.height / view.base.height)
-        x: -view.width * xFraction / widthFraction
-        y: -view.height * yFraction / heightFraction
-        width: view.width / widthFraction
-        height: view.height / heightFraction
-        toplevelId: view.host ? NiriService.nativeWindowId(view.host.windowId) : ""
+        anchors.fill: parent
+        niriWindowId: CompositorService.niriNative && view.host ? view.host.windowId : -1
         live: view.host?.effectiveLive ?? false
+        readonly property rect crop: view.host?.crop ?? Qt.rect(0, 0, 0, 0)
+        readonly property size base: view.host?.base ?? Qt.size(0, 0)
+        sourceRect: Qt.rect(stream.crop.x * view.scale, stream.crop.y * view.scale,
+            stream.crop.width * view.scale, stream.crop.height * view.scale)
+        sourceRectBase: Qt.size(stream.base.width * view.scale, stream.base.height * view.scale)
         visible: stream.hasContent
     }
 }

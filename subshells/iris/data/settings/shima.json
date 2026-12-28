@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "store": "shell",
+  "prefix": "inir",
+  "pages": [
+    {
+      "id": "shima",
+      "title": "Shima",
+      "icon": "toast",
+      "rows": [
+        {"id": "family", "label": "Family", "control": "picker", "key": "panelFamily", "default": "iris",
+         "detail": "The desktop Shima draws. Each family keeps its own settings, in Shima's own settings window.",
+         "keywords": ["panels", "material", "waffle", "nihil", "ansi", "terminal", "windows", "settings"],
+         "options": [{"value": "iris", "label": "Shima"}, {"value": "ii", "label": "Material"}, {"value": "waffle", "label": "Waffle"},
+                     {"value": "nihil", "label": "NiHiL"}, {"value": "ansi", "label": "ANSi"}]}
+      ]
+    }
+  ]
+}

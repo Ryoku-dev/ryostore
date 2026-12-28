@@ -9,7 +9,7 @@ import inir.modules.iris.style
 
 IrisWidgetFace {
     id: root
-    designFace: IrisDesign.skin("widgetNews")
+    designFace: root.printFor("widgetNews")
 
     readonly property int capacity: root.small ? 1 : root.medium ? 2 : 4
     readonly property var stories: {
@@ -44,7 +44,7 @@ IrisWidgetFace {
             Layout.fillHeight: true
             FaceBlank {
                 face: root
-                anchors.centerIn: parent
+                y: restY(parent.height, Math.round((parent.height - height) / 2))
                 width: parent.width
                 glyph: blankNews.offline ? "cloud_off" : blankNews.failed ? "sync_problem" : "newspaper"
                 title: blankNews.offline ? Translation.tr("Offline")
@@ -99,7 +99,6 @@ IrisWidgetFace {
                     }
                     RowLayout {
                         Layout.fillHeight: false
-                        visible: root.widget.showMeta || storyHover.hovered
                         Layout.fillWidth: true
                         spacing: root.dp(6)
                         FaceText {
@@ -120,7 +119,8 @@ IrisWidgetFace {
                             size: 10
                         }
                         MaterialSymbol {
-                            visible: storyHover.hovered
+                            opacity: storyHover.hovered ? 1 : 0
+                            Behavior on opacity { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
                             text: "open_in_new"
                             iconSize: root.px(14)
                             color: openHover.hovered ? root.accent : root.inkTertiary

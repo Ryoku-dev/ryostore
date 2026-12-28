@@ -1,29 +1,29 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 
+import inir.modules.common
+import inir.modules.common.functions
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import inir.modules.common
-import inir.modules.common.functions
+import inir.services
+import inir.host
 
 /**
- * The emoji catalogue behind the palette's `:` mode: the vendored emoji data
- * file, fuzzy-searchable by name.
+ * Emojis.
  */
 Singleton {
     id: root
-    property string emojiDataPath: `${Directories.scriptsPath}/emoji/emoji-data.txt`
+    readonly property string emojiDataPath: Host.shellPath("defaults/emoji-data.txt")
+    property var list: []           // not list<var>: reading one element of those copies them all
 
-    property list<var> list
-
+    // Properties for fuzzy search (matching Cliphist.qml pattern)
     property bool sloppySearch: Config.options?.search?.sloppy ?? false
     property real scoreThreshold: 0.2
 
-    readonly property var preparedEntries: list.map(a => ({
-        name: Fuzzy.prepare(`${a}`),
-        entry: a
-    }))
+    // Preparing them all takes a while: the first search pays for it, not whoever only shows the list.
+    readonly property var _prepared: ({ made: null })   // an object: writing in it wakes no binding
+    onListChanged: root._prepared.made = null
 
     function fuzzyQuery(search: string): var {
         if (root.sloppySearch) {
@@ -36,18 +36,29 @@ Singleton {
                 .map(item => item.entry)
         }
 
-        return Fuzzy.go(search, preparedEntries, {
+        if (!root._prepared.made) root._prepared.made = Array.from(root.list).map(a => ({ name: Fuzzy.prepare(`${a}`), entry: a }))
+        return Fuzzy.go(search, root._prepared.made, {
             all: true,
             key: "name"
         }).map(r => {
             return r.obj.entry
-        })
+        });
     }
 
-    FileView {
+    function load() {
+        emojiFileView.reload()
+    }
+
+    function updateEmojis(fileContent) {
+        root.list = fileContent.split("\n").map(line => line.trim()).filter(line => line !== "")
+    }
+
+    FileView { 
         id: emojiFileView
         path: Qt.resolvedUrl(root.emojiDataPath)
-        onLoadedChanged: root.list = emojiFileView.text()
-            .split("\n").filter(line => line.trim() !== "").map(line => line.trim())
+        onLoadedChanged: {
+            const fileContent = emojiFileView.text()
+            root.updateEmojis(fileContent)
+        }
     }
 }

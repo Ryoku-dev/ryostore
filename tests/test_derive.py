@@ -270,6 +270,7 @@ class DeriveTests(unittest.TestCase):
         write(self.item, "qml/widgets/widgets.list", INIR_LIST)
         for folder in ("weather", "clock", "worldClock", "mascot", "instrument"):
             write(self.item, f"qml/widgets/{folder}/Widget.qml")
+        write(self.item, "qml/widgets/weather/widget.json", '{"name": "Sky", "icon": "cloud", "sizes": ["medium", "small"]}')
         write(self.item, "qml/desktop/roster.json", '[{"id":"clock","prefix":"irisClock","label":"Clock","kind":"face","sizes":["small"]}]')
         self.overrides({"desktopWidgets": {"clock": {"prefix": "irisClock", "icon": "schedule", "sizes": ["small", "medium"]}}})
         integration = dict(INTEGRATION, identityExclusions={"mascot": "Kira is not licensed"},
@@ -278,6 +279,7 @@ class DeriveTests(unittest.TestCase):
         ids = [r["id"] for r in result["roster"]]
         self.assertEqual(ids, ["weather", "clock", "worldClock"])
         self.assertEqual(result["roster"][2]["label"], "World clock")
+        self.assertEqual([result["roster"][0][key] for key in ("label", "icon", "sizes")], ["Sky", "cloud", ["medium", "small"]])
         self.assertEqual(result["roster"][1]["sizes"], ["small", "medium"])
         self.assertEqual(result["changed"], ["data/upstream/contributions.json", "qml/desktop/roster.json"])
         warnings = "\n".join(result["warnings"])

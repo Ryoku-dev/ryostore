@@ -11,13 +11,14 @@ import urllib.parse
 import urllib.request
 
 from .model import ANNOUNCEMENT, UpstreamError
-from .report import inline
+from .report import inline, _many
 from .repository import git, publish_scope
 
 
 START = "<!-- ryoku-upstream:start -->"
 END = "<!-- ryoku-upstream:end -->"
 NOTICE = re.compile(r"<!-- ryoku-upstream-notice:(\S*) -->")
+READY = re.compile(r"<!-- ryoku-upstream-ready:(\S*) -->")
 CHECK_STAMP = re.compile(r"(?m)^<!-- ryoku-upstream-ci:[0-9a-f]{40} -->\n?")
 
 
@@ -34,6 +35,10 @@ class GitHubError(UpstreamError):
     def __init__(self, method: str, path: str, code: int, message: str):
         super().__init__(f"GitHub refused {method} {path.split('?')[0]} ({code}): {message}")
         self.code = code
+
+
+class PullRequestRefused(GitHubError):
+    """The branch is pushed and good; only opening the pull request was refused by the repository's Actions setting."""
 
 
 class GitHub:
@@ -78,9 +83,10 @@ class GitHub:
         except GitHubError as error:
             if error.code != 403:
                 raise
-            raise UpstreamError(f"{str(error).rstrip('.')}. The update is ready on {branch}, but this repository does not let workflows open pull requests: "
-                                "turn on Settings > Actions > General > Allow GitHub Actions to create and approve pull requests, "
-                                f"or open it by hand at https://github.com/{self.repository}/compare/{base}...{branch}") from error
+            raise PullRequestRefused("POST", f"/repos/{self.repository}/pulls", 403, str(error).rstrip(".")
+                                     + f". The update is ready on {branch}, but this repository does not let workflows open pull requests: "
+                                     "turn on Settings > Actions > General > Allow GitHub Actions to create and approve pull requests, "
+                                     f"or open it by hand at https://github.com/{self.repository}/compare/{base}...{branch}") from error
 
     def _create(self, item_id: str, branch: str, base: str, body: str) -> dict:
         return self.request("POST", f"/repos/{self.repository}/pulls", {"title": f"[upstream] Update {item_id}", "head": branch, "base": base, "body": body, "draft": True, "maintainer_can_modify": True})
@@ -119,8 +125,8 @@ class GitHub:
             pr = self.request("PATCH", f"/repos/{self.repository}/pulls/{pr['number']}", {"body": rendered + stamp})
         return pr
 
-    def failures(self, run: str) -> tuple[dict[str, dict[str, str]], int]:
-        """What stopped each item in a run, as reason -> item -> job page, and how many jobs the run had."""
+    def failures(self, run: str) -> tuple[dict[str, dict[str, str]], int, list[str]]:
+        """What stopped each item in a run, as reason -> item -> job page, how many jobs it had, and which items ran."""
         jobs = self.request("GET", f"/repos/{self.repository}/actions/runs/{run}/jobs?per_page=100")["jobs"]
         done = [job for job in jobs if job["conclusion"] not in (None, "skipped")]
         found: dict[str, dict[str, str]] = {}
@@ -132,13 +138,68 @@ class GitHub:
             said = [note["message"] for note in notes if (note.get("title") or "").startswith("Upstream ")]
             reason = said[0] if said else f"The job ended as {job['conclusion']} without a word from the bot."
             found.setdefault(re.sub(rf"\b{re.escape(name)}\b", "<id>", reason), {})[name] = job["html_url"]
-        return found, len(done)
+        return found, len(done), sorted(job["name"].removeprefix("update (").removesuffix(")") for job in done if job["name"].startswith("update ("))
+
+    def ready_rows(self, items: list[str], base: str) -> list[dict]:
+        """Items whose pushed branch waits for a pull request the bot was not allowed to open."""
+        listed = self.request("GET", f"/repos/{self.repository}/pulls?state=open&per_page=100")
+        open_heads = {pr.get("head", {}).get("ref") for pr in listed if isinstance(pr, dict)}
+        rows = []
+        for name in items:
+            branch = f"upstream/{name}"
+            if branch in open_heads:
+                continue
+            try:
+                compare = self.request("GET", f"/repos/{self.repository}/compare/{urllib.parse.quote(base, safe='./')}...{branch}")
+            except GitHubError as error:
+                if error.code == 404:
+                    continue
+                raise
+            if not isinstance(compare, dict) or not compare.get("ahead_by"):
+                continue
+            row = {"item": name, "branch": branch, "commits": compare["ahead_by"], "files": 0, "conflicts": 0, "todo": 0}
+            try:
+                raw = self.request("GET", f"/repos/{self.repository}/contents/subshells/{name}/data/upstream/report.json?ref={branch}")
+                report = json.loads(base64.b64decode(raw["content"]))
+                row.update(files=len({c["local"] for c in report["changes"] if c.get("local")}), conflicts=len(report["conflicts"]), todo=len(report["todo"]))
+            except (GitHubError, KeyError, ValueError, TypeError):
+                row["commits"] = -1
+            rows.append(row)
+        return rows
+
+    def ready(self, rows: list[dict], base: str) -> str | None:
+        """Keep one open issue listing updates the bot could not put up as pull requests."""
+        issues = f"/repos/{self.repository}/issues"
+        page = f"https://github.com/{self.repository}"
+        open_issues = [row for row in self.request("GET", issues + "?state=open&creator=github-actions%5Bbot%5D&per_page=100")
+                       if isinstance(row, dict) and "pull_request" not in row and READY.search(row.get("body") or "")]
+        if not rows:
+            for issue in open_issues:
+                self.request("PATCH", f"{issues}/{issue['number']}", {"state": "closed", "state_reason": "completed"})
+            return None
+        title = "Upstream updates ready to open"
+        lines = [f"<!-- ryoku-upstream-ready:{','.join(sorted(row['item'] for row in rows))} -->",
+                 "These upstream updates are on their branches and checked, but this repository does not let the bot open pull requests. "
+                 "Turn on Settings > Actions > General > Allow GitHub Actions to create and approve pull requests and the next run opens them itself.", "",
+                 "| Subshell | What comes | Branch | Open it |", "| --- | --- | --- | --- |"]
+        for row in rows:
+            link = f"{page}/compare/{urllib.parse.quote(base, safe='./')}...{row['branch']}?expand=1&title={urllib.parse.quote('[upstream] Update ' + row['item'])}"
+            lines.append(f"| {inline(row['item'])} | {_many(row['commits'], 'commit') if row['commits'] >= 0 else 'branch ready'}, {_many(row['files'], 'port file')} touched, "
+                         f"{_many(row['conflicts'], 'conflict')}, {_many(row['todo'], 'problem')} to fix | `{row['branch']}` | [open pull request]({link}) |")
+        body = "\n".join(lines) + "\n"
+        if not open_issues:
+            return self.request("POST", issues, {"title": title, "body": body})["html_url"]
+        issue = open_issues[0]
+        if body != issue.get("body"):
+            self.request("PATCH", f"{issues}/{issue['number']}", {"body": body})
+        return issue["html_url"]
 
     def notice(self, run: str, base: str) -> str:
         """Keep one open issue while the scheduled run fails: a red run nobody opens went unseen for two weeks."""
         issues = f"/repos/{self.repository}/issues"
-        failed, total = self.failures(run)
-        names = sorted({name for items in failed.values() for name in items})
+        failed, total, items = self.failures(run)
+        self.ready(self.ready_rows(items, base), base)
+        names = sorted({name for items_by_reason in failed.values() for name in items_by_reason})
         opened = next((row for row in self.request("GET", issues + "?state=open&creator=github-actions%5Bbot%5D&per_page=100")
                        if "pull_request" not in row and NOTICE.search(row.get("body") or "")), None)
         page = f"https://github.com/{self.repository}"
@@ -150,9 +211,9 @@ class GitHub:
         lines = [f"<!-- ryoku-upstream-notice:{','.join(names)} -->",
                  f"[The last upstream run]({page}/actions/runs/{run}) failed in {len(names)} of {total} jobs. Updates for these subshells do not reach review until this is fixed.",
                  "The bot rewrites this issue after every full run and closes it when one is green.", ""]
-        for reason, items in failed.items():
+        for reason, by_item in failed.items():
             lines += [f"**{inline(reason)}**", ""]
-            for name, url in items.items():
+            for name, url in by_item.items():
                 branch = f"upstream/{name}"
                 lines.append(f"- [{inline(name)}]({url})" + (f": [open the pull request by hand]({page}/compare/{base}...{branch}?expand=1) with [this text]({page}/blob/{branch}/subshells/{name}/{ANNOUNCEMENT}?plain=1)"
                                                     if "upstream/<id>" in reason else ""))

@@ -3,15 +3,13 @@ import QtQuick.Window
 import QtQuick.Shapes
 import Quickshell
 import Quickshell.Wayland
-import "base" as Base
-import "../config/UiCatalog.js" as UiCatalog
 import "../services"
 import "sidebar" as Sidebar
 import "motion/PanelRevealGeometry.js" as Reveal
 import "taskmanager" as TaskManager
 import "taskmanager/glassgrid/TaskManagerMotion.js" as Motion
 
-Base.LayerWindow {
+PanelWindow {
     id: root
     // Route this floating utility to exactly one output.
     required property var modelData
@@ -73,7 +71,7 @@ Base.LayerWindow {
     mask: Region { item: root.panelOpen ? card : null; radius: card.radius }
 
     // Keep the input-free attachment below the interactive utility surface.
-    Base.LayerWindow {
+    PanelWindow {
         objectName: "taskManagerFlareLayer"
         screen: root.modelData
         anchors { top: true; bottom: true; left: true; right: true }
@@ -195,8 +193,6 @@ Base.LayerWindow {
         opacity: 1
         enabled: root.interactionReady
         clip: true
-        // Ancestor lookup target for dropdown popups so they stay inside the Wayland input mask.
-        readonly property Item popupHost: popupOverlay
         onXChanged: root.publishRect()
         onYChanged: root.publishRect()
         onWidthChanged: root.publishRect()
@@ -293,7 +289,6 @@ Base.LayerWindow {
                 }
 
                 Sidebar.SidebarMorphButton {
-                    fontFamily: Theme.iconFontFamily
                     objectName: "taskManagerCloseButton"
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -306,9 +301,11 @@ Base.LayerWindow {
                     fontSize: Theme.fontSize - 1
                     idleColor: Theme.surfaceSubtle(1.4)
                     foregroundColor: Theme.fgMuted
+                    hoverColor: Theme.hoverMuted
+                    hoverForegroundColor: Theme.fg
                     focusColor: Theme.hoverMuted
                     focusForegroundColor: Theme.accent
-                    text: UiCatalog.icons.close
+                    text: "×"
                     activeFocusOnTab: true
                     focused: activeFocus
                     Accessible.role: Accessible.Button
@@ -345,8 +342,7 @@ Base.LayerWindow {
                 HoverHandler { cursorShape: Qt.SizeFDiagCursor }
                 Text {
                     anchors.centerIn: parent
-                    text: UiCatalog.icons.resize
-                    font.family: Theme.iconFontFamily
+                    text: "◢"
                     color: Qt.alpha(Theme.fgMuted, 0.55)
                     font.pixelSize: 10
                 }
@@ -368,11 +364,5 @@ Base.LayerWindow {
                 }
             }
         }
-    }
-
-    Item {
-        id: popupOverlay
-        anchors.fill: card
-        z: 1000
     }
 }

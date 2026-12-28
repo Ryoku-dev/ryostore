@@ -4,30 +4,33 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
 import inir.modules.common
 
-// A window region streamed from its foreign-toplevel handle. Pins remember
-// the app and crop so they can follow the window when it reopens.
+// Live snips: a rectangle of one window kept on screen, streamed at display rate (qs-rs on niri and Umbriel). A pin is
+// remembered by app id and crop, not by window id: ids die with the window, so a pin finds its app again when it
+// reopens and waits quietly while it is closed.
 Singleton {
     id: root
 
     readonly property string filePath: `${Directories.stateUserPath}/live-pins.json`
-    // A toplevel handle alone does not imply that the runtime can capture it.
-    readonly property bool supported: root.ready && SystemInfo.runtimeHas(["toplevel-image-copy"])
-        && ToplevelManager.canCaptureWindows === true
-        && (NiriService.windows ?? []).some(window => window.toplevel != null)
+    // The crop (`sourceRect`) exists only on qs-rs; elsewhere nothing offers or draws a pin.
+    readonly property bool supported: CompositorService.windowCapture && SystemInfo.runtimeHas(["screencopy-source-rect"])
     readonly property int minWidth: 120
     readonly property int maxWidth: 960
 
     property bool ready: false
     // The framer is open: pick a window, drag over the part to keep (LivePinFramer).
     property bool framing: false
-    function frame(): void { if (root.supported) root.framing = true }
+    function frame(): void { if (root.supported && NiriService.modelReady) root.framing = true }
+    Connections {
+        target: NiriService
+        function onModelReadyChanged() { if (!NiriService.modelReady) root.framing = false }
+    }
     property var pins: []
     // Pins whose window is open right now, by pin id: { id: window }.
     readonly property var bound: {
         const out = {}
+        if (!NiriService.modelReady) return out
         const wins = NiriService.windows ?? []
         const taken = new Set()
         // A pin keeps the window it was made on while that one lives; then the same app's window with the same
@@ -55,12 +58,11 @@ Singleton {
     function find(pinId: string): var { return root.pins.find(pin => pin.id === pinId) ?? null }
 
     // A rectangle of window `windowId` in logical pixels of that window, shown at (x, y) of `output` `width` wide.
-    function pinWindow(windowId: int, crop: rect, output: string, x: real, y: real, width: real, sourceSize: var): var {
+    function pinWindow(windowId: int, crop: rect, output: string, x: real, y: real, width: real): var {
+        if (!NiriService.modelReady) return null
         const win = (NiriService.windows ?? []).find(w => w.id === windowId)
-        if (!win || !win.toplevel || crop.width < 8 || crop.height < 8) return null
-        const original = sourceSize ?? win.layout?.window_size ?? []
-        const size = [Number(original[0]) > 0 ? Number(original[0]) : crop.x + crop.width,
-            Number(original[1]) > 0 ? Number(original[1]) : crop.y + crop.height]
+        if (!win || crop.width < 8 || crop.height < 8) return null
+        const size = win.layout?.window_size ?? [crop.x + crop.width, crop.y + crop.height]
         const pin = {
             // Two made in one millisecond (a script) still differ.
             id: "pin-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -97,8 +99,9 @@ Singleton {
     }
     // Click: to the window wherever it is; a closed app opens again and its pin finds it.
     function activate(pinId: string): bool {
+        if (!NiriService.actionReady) return false
         const win = root.windowOf(pinId)
-        if (win) { NiriService.focusWindow(win.id); return true }
+        if (win) return NiriService.focusWindow(win.id)
         const pin = root.find(pinId)
         const entry = pin ? AppSearch.lookupDesktopEntry(pin.appId) : null
         return entry ? AppSearch.launchEntry(entry) : false
@@ -148,7 +151,7 @@ Singleton {
     /// Live snips: a part of a window kept on screen, streamed, even when the window is on another workspace (qs-rs
     /// on niri and Umbriel).
     IpcHandler {
-        target: "iris-livepins"
+        target: "livePins"
         /// Every pin as JSON, with `live` when its window is open
         function list(): string { return JSON.stringify(root.pins.map(pin => Object.assign({}, pin, { live: root.windowOf(pin.id) !== null }))) }
         /// Whether this shell can stream windows
@@ -162,7 +165,7 @@ Singleton {
             if (!root.supported) return ""
             const win = (NiriService.windows ?? []).find(item => item.id === windowId)
             const ws = win ? NiriService.workspaces?.[win.workspace_id] : null
-            const made = root.pinWindow(windowId, Qt.rect(x, y, w, h), String(ws?.output ?? ""), 80, 120, w, null)
+            const made = root.pinWindow(windowId, Qt.rect(x, y, w, h), String(ws?.output ?? ""), 80, 120, w)
             return made?.id ?? ""
         }
         /// Remove a pin

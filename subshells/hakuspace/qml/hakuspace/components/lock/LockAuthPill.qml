@@ -1,5 +1,4 @@
 import QtQuick
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 
 Item {
@@ -155,9 +154,9 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                text: UiCatalog.icons.open
+                text: "↗"
                 color: root.submitFgColor
-                font.family: Theme.iconFontFamily
+                font.family: Theme.fontFamily
                 font.pixelSize: Math.round(parent.width * 0.43)
                 font.weight: Font.Medium
             }

@@ -14,9 +14,9 @@ Scope {
     id: root
 
     readonly property bool shown: GlobalStates.sessionOpen
-    readonly property bool panelSetShows: RyokuRuntime.barActive && Config.ready && Directories.ready
+    readonly property bool panelSetShows: RyokuRuntime.fullActive || (RyokuRuntime.barActive && Config.ready && Directories.ready
         && (Config.options?.enabledPanels ?? []).includes("irisSessionScreen")
-        && (Config.options?.iris?.modules?.sessionScreen ?? true)
+        && (Config.options?.iris?.modules?.sessionScreen ?? true))
 
     function show(mon) { GlobalStates.sessionOpen = true; }
     function hide() { GlobalStates.sessionOpen = false; }

@@ -1,5 +1,5 @@
 // Shima is based on iNiR by snowarch and iNiR contributors, GPL-3.0-only.
-// Ryoku adapter: iNiR's cheatsheet (modules/cheatsheet) as Ryoku's shortcuts
+// Ryoku adapter: iNiR's cheatsheet (modules/shared/cheatsheet) as Ryoku's shortcuts
 // sheet (Super+K). The sheet opens on GlobalStates.cheatsheetOpen and lists
 // Ryoku's own key catalogue. While the complete Shima subshell runs, its panel
 // set already holds the sheet, so this only opens it there.
@@ -8,7 +8,7 @@ import Quickshell
 import inir
 import inir.modules.common
 import inir.modules.iris.style
-import inir.modules.cheatsheet
+import inir.modules.shared.cheatsheet
 
 Scope {
     id: root

@@ -5,41 +5,41 @@ import Quickshell
 import inir
 import inir.services
 import inir.modules.common
-import inir.modules.cheatsheet
-import inir.modules.ii.overlay
-import inir.modules.iris.notificationPopup
 import inir.modules.iris.onScreenDisplay
-import inir.modules.iris.session
-import inir.modules.iris.style
-import inir.modules.iris.pieces
-import inir.modules.iris.settings
-import inir.modules.iris.studio
-import inir.modules.iris.equalizer
 import inir.modules.iris.polkit
+import inir.modules.iris.style
 import inir.modules.iris.sidebar
-import inir.modules.iris.lock
 import inir.modules.iris.orbit
-import inir.modules.iris.osk
+import inir.modules.shared.background
+import inir.modules.shared.background.widgets
+import inir.modules.shared.lock
+import inir.modules.shared.overlay
 import inir.modules.iris.state
 import inir.modules.iris.frame
-import inir.modules.iris.prism
-import inir.modules.background.widgets
-import inir.modules.livePins
-import shell.services as Ryoku
 
 Item {
     id: root
-    property bool barPanels: false
-    property bool extraPanels: false
+    // Each face of iRiS brings its own arrangement when it is put on.
+    readonly property bool turning: IrisArrangement.due
 
     component PanelLoader: LazyLoader {
         required property string identifier
         property bool extraCondition: true
-        readonly property bool enabledPanel: Config.ready
+        readonly property bool enabledPanel: Config.ready && IrisGate.official
             && (Config.options?.enabledPanels ?? []).includes(identifier)
             && extraCondition
         loading: enabledPanel
         activeAsync: enabledPanel
+    }
+
+    component DeferredPanelLoader: LazyLoader {
+        required property string identifier
+        property bool extraCondition: true
+        readonly property bool enabledPanel: Config.ready && IrisGate.official
+            && (Config.options?.enabledPanels ?? []).includes(identifier)
+            && extraCondition
+        loading: enabledPanel && GlobalStates.shellEntryReady
+        activeAsync: enabledPanel && GlobalStates.deferredPanelsReady
     }
 
     component OnDemandPanelLoader: LazyLoader {
@@ -50,16 +50,24 @@ Item {
         property bool requireEnabledPanel: true
         property int closeGraceMs: IrisStyle.revealDuration + 30
         // A panel is built when it opens and let go a while after it closes: reopened within `keepMs` it only shows
-        // again. Built at idle and kept for good (10-26), Settings, both sidebars and the overlay held ~16k objects and
+        // again. Each names its file by `source`, never an inline `component:`, so its types compile on first open
+        // rather than with this file. Built at idle and kept for good (10-26), Settings, both sidebars and the overlay held ~16k objects and
         // ~160 MB from start on a shell that never opened them.
         property bool keep: false
         property int keepMs: 60000
         property bool resident: open
         property Timer closeGrace: Timer {
-            interval: loader.keep ? Math.max(loader.closeGraceMs, loader.keepMs) : loader.closeGraceMs
+            interval: loader.keep && !MemoryPressureService.over ? Math.max(loader.closeGraceMs, loader.keepMs) : loader.closeGraceMs
             onTriggered: loader.resident = loader.open
         }
-        readonly property bool enabledPanel: Config.ready
+        // With the system short of memory, a closed panel lets go now rather than after its keep.
+        property Connections pressure: Connections {
+            target: MemoryPressureService
+            function onOverChanged(): void {
+                if (MemoryPressureService.over && !loader.open && loader.resident) loader.closeGrace.restart()
+            }
+        }
+        readonly property bool enabledPanel: Config.ready && IrisGate.official
             && (!requireEnabledPanel || (Config.options?.enabledPanels ?? []).includes(identifier))
             && extraCondition
 
@@ -68,6 +76,8 @@ Item {
                 closeGrace.stop()
                 resident = true
             } else {
+                // Also while a background load is still pending: dropping `resident` then and reopening started a
+                // second load, and the first finished into a window nobody held, shown with every later open.
                 closeGrace.restart()
             }
         }
@@ -96,13 +106,13 @@ Item {
     Binding {
         target: DesktopWidgetDesign
         property: "worn"
-        value: ({ family: "iris", design: IrisDesign.widgets })
+        value: ({ family: "iris", design: IrisDesign.widgets, offered: IrisDesign.album })
         restoreMode: Binding.RestoreNone
     }
 
     // Orbit's hot corner: a few pixels in one screen corner, on Top, only while it is on and something can use it.
     LazyLoader {
-        active: root.barPanels && IrisGate.official && (Config.options?.iris?.orbit?.enable ?? false) && (Config.options?.iris?.orbit?.hotCorner ?? true)
+        active: IrisGate.official && (Config.options?.iris?.orbit?.enable ?? false) && (Config.options?.iris?.orbit?.hotCorner ?? true)
         component: IrisOrbitCorner {}
     }
 
@@ -110,7 +120,7 @@ Item {
     LazyLoader {
         id: edgeGlow
         property bool lit: false
-        active: root.barPanels && IrisGate.official && edgeGlow.lit && !GameMode.active
+        active: IrisGate.official && edgeGlow.lit && !GameMode.active
         component: IrisEdgeGlow {}
         property Connections listens: Connections {
             target: Privacy
@@ -124,115 +134,151 @@ Item {
     }
 
     LazyLoader {
-        active: root.barPanels && IrisGate.official
+        active: IrisGate.official
         component: IrisSidebarEdge { side: "left" }
     }
     LazyLoader {
-        active: root.barPanels && IrisGate.official
+        active: IrisGate.official
         component: IrisSidebarEdge { side: "right" }
     }
 
-    // Ryoku: panels are built on open and let go shortly after they close (no resident keep), so a closed Shima
-    // surface costs nothing.
     OnDemandPanelLoader {
         identifier: "irisSidebarLeft"
         requireEnabledPanel: false
         open: GlobalStates.sidebarLeftOpen
-        extraCondition: root.barPanels && (Config.options?.iris?.sidebars?.left?.enable ?? true)
-        closeGraceMs: IrisStyle.settleDuration + 80
-        component: IrisSidebar { side: "left" }
+        extraCondition: Config.options?.iris?.sidebars?.left?.enable ?? true
+        keep: true
+        source: "./sidebar/IrisSidebarLeft.qml"
     }
 
     OnDemandPanelLoader {
         identifier: "irisSidebarRight"
         requireEnabledPanel: false
         open: GlobalStates.sidebarRightOpen
-        extraCondition: root.barPanels && (Config.options?.iris?.sidebars?.right?.enable ?? true)
-        closeGraceMs: IrisStyle.settleDuration + 80
-        component: IrisSidebar { side: "right" }
+        extraCondition: Config.options?.iris?.sidebars?.right?.enable ?? true
+        keep: true
+        source: "./sidebar/IrisSidebarRight.qml"
     }
 
     OnDemandPanelLoader {
         identifier: "irisNotificationPopup"
         open: (Notifications.popupList?.length ?? 0) > 0
         closeGraceMs: IrisStyle.settleDuration * 2 + 160
-        // Game mode's hold must reach the popup too, or a held game would still show
-        // banners here while the island stays hidden.
         extraCondition: (Config.options?.iris?.modules?.notificationPopup ?? true)
-            && !(GameMode.suppressNotifications && GameMode.active)
-            && (!RyokuRuntime.barActive || !(Config.options?.enabledPanels ?? []).includes("irisBar")
-                || (GameMode.hasFullscreenOnOutput(GlobalStates.focusedScreen?.name ?? "") && !CompositorService.overviewOpen
+            && !(GameMode.active && GameMode.suppressNotifications)
+            && (!(Config.options?.enabledPanels ?? []).includes("irisBar")
+                || ((CompositorService.fullscreenStateSupported ?? CompositorService.isNiri) && GameMode.hasFullscreenOnOutput(GlobalStates.focusedScreen?.name ?? "") && !NiriService.inOverview
                     && (Config.options?.iris?.notifications?.fullscreen ?? true)))
-        component: IrisNotificationPopup {}
+        source: "./notificationPopup/IrisNotificationPopup.qml"
+    }
+
+    // The rest screen: the base says when (Idle), iRiS draws it. The welcome at startup is the plugin.json part
+    // `greeting`: the base builds it first, before these.
+    OnDemandPanelLoader {
+        identifier: "irisRest"
+        requireEnabledPanel: false
+        open: GlobalStates.restOpen
+        closeGraceMs: 260
+        source: "./screens/IrisRest.qml"
     }
 
     OnDemandPanelLoader {
         identifier: "irisStudio"
-        extraCondition: root.barPanels
         requireEnabledPanel: false
         open: IrisState.studioOpen
         closeGraceMs: IrisStyle.settleDuration + 120
-        component: IrisStudio {}
+        source: "./studio/IrisStudio.qml"
     }
 
-    // Prism, iRiS's Settings since 11-06: every area of iRiS Settings is a page of it. Only the host in use is built.
+    OnDemandPanelLoader {
+        identifier: "irisHome"
+        requireEnabledPanel: false
+        open: IrisState.homeOpen
+        closeGraceMs: IrisStyle.settleDuration * 2 + 200
+        keep: true
+        // The launcher, come back to all day: it keeps as long as Settings.
+        keepMs: root.settingsKeepMs
+        source: "./album/home/AlbumHome.qml"
+    }
+
+    // Settings is come back to: let go after a minute it was rebuilt on almost every visit (the wait he felt, 11-11).
+    // Kept for good (11-11 to 11-28) it held ~5700 objects and ~90 MB for the whole session after one visit. Ten minutes
+    // after its close it lets go (at once when the system is short of memory): objects back to idle, measured 11-28,
+    // with ~35 MB of compiled types kept once, not growing over later visits. The palette keeps as long.
+    readonly property int settingsKeepMs: 600000
+    // Prism, iRiS's Settings since 11-06: every area of iRiS Settings is a page of it.
     readonly property bool prismOn: (Config.options?.iris?.appearance?.settingsPanel ?? "prism") === "prism"
-    readonly property bool settingsWindowed: (Config.options?.iris?.appearance?.settingsHost ?? "overlay") === "window"
     OnDemandPanelLoader {
         identifier: "irisPrism"
         requireEnabledPanel: false
         open: GlobalStates.settingsOverlayOpen
-        extraCondition: root.barPanels && root.prismOn && !root.settingsWindowed
-        closeGraceMs: IrisStyle.settleDuration + 120
-        component: PrismWindow {}
+        extraCondition: root.prismOn && !root.settingsWindowed
+        keep: true
+        keepMs: root.settingsKeepMs
+        closeGraceMs: 0
+        source: "./prism/PrismWindow.qml"
     }
+    // Prism as a window of its own; only the host in use is built.
     OnDemandPanelLoader {
         identifier: "irisPrismWindow"
         requireEnabledPanel: false
         open: GlobalStates.settingsOverlayOpen
-        extraCondition: root.barPanels && root.prismOn && root.settingsWindowed
-        closeGraceMs: IrisStyle.settleDuration + 120
-        component: PrismFloating {}
+        extraCondition: root.prismOn && root.settingsWindowed
+        keep: true
+        keepMs: root.settingsKeepMs
+        closeGraceMs: 0
+        source: "./prism/PrismFloating.qml"
     }
+
     OnDemandPanelLoader {
         identifier: "irisSettings"
         requireEnabledPanel: false
         open: GlobalStates.settingsOverlayOpen
-        extraCondition: root.barPanels && !root.prismOn && !root.settingsWindowed
-        closeGraceMs: IrisStyle.settleDuration + 120
-        component: IrisSettingsOverlay {}
+        // Only the host in use is kept: switching hosts builds the other once.
+        extraCondition: !root.prismOn && !root.settingsWindowed
+        keep: true
+        keepMs: root.settingsKeepMs
+        closeGraceMs: 0
+        source: "./settings/IrisSettingsOverlay.qml"
     }
+
+    readonly property bool settingsWindowed: (Config.options?.iris?.appearance?.settingsHost ?? "overlay") === "window"
     OnDemandPanelLoader {
         identifier: "irisSettingsWindow"
         requireEnabledPanel: false
         open: GlobalStates.settingsOverlayOpen
-        extraCondition: root.barPanels && !root.prismOn && root.settingsWindowed
-        closeGraceMs: IrisStyle.settleDuration + 120
-        component: IrisSettingsWindow {}
+        extraCondition: !root.prismOn && root.settingsWindowed
+        keep: true
+        keepMs: root.settingsKeepMs
+        closeGraceMs: 0
+        source: "./settings/IrisSettingsWindow.qml"
     }
 
-    OnDemandPanelLoader {
-        identifier: "irisEqualizer"
-        extraCondition: root.barPanels
-        requireEnabledPanel: false
-        open: GlobalStates.irisEqualizerOpen
-        closeGraceMs: IrisStyle.settleDuration + 120
-        component: IrisEqualizerPanel {
-            open: GlobalStates.irisEqualizerOpen
-            targetOutput: GlobalStates.irisEqualizerTargetOutput
-            onCloseRequested: GlobalStates.closeIrisEqualizer()
-        }
+    // The source comes the first time it's wanted and stays: a LazyLoader compiles its source as soon as it has one,
+    // and dropping it would delete the component under a load still running.
+    LazyLoader {
+        id: backdropLoader
+        readonly property bool wanted: Config.ready && IrisGate.official && GlobalStates.deferredPanelsReady
+            && CompositorService.isNiri && (Config.options?.background?.backdrop?.enable ?? false)
+        property bool used: false
+        onWantedChanged: if (backdropLoader.wanted) backdropLoader.used = true
+        Component.onCompleted: backdropLoader.used = backdropLoader.used || backdropLoader.wanted
+        source: backdropLoader.used ? Plugins.baseUrl("modules/shared/background/Backdrop.qml") : ""
+        activeAsync: backdropLoader.wanted && backdropLoader.source !== ""
     }
 
-    // Ryoku: the desktop (wallpaper, desktop widgets, the niri overview backdrop) is Ryoku's: the widgets are this
-    // item's `desktopWidgets` part on Ryoku's stage and the backdrop is Ryogami's, so iNiR's Background and Backdrop
-    // layers are not built here.
+    LazyLoader {
+        activeAsync: Config.ready && IrisGate.official && GlobalStates.deferredPanelsReady
+            && (Config.options?.enabledPanels ?? []).includes("irisBackground")
+            && (Config.options?.iris?.modules?.desktopWidgets ?? true)
+        component: Background { family: "iris" }
+    }
 
     PanelLoader {
         identifier: "irisOnScreenDisplay"
         extraCondition: (Config.options?.iris?.modules?.osd ?? true)
-            && (!RyokuRuntime.barActive || !GlobalStates.barOpen
-                || (GameMode.hasFullscreenOnOutput(GlobalStates.focusedScreen?.name ?? "") && !CompositorService.overviewOpen)
+            && (!GlobalStates.barOpen
+                || ((CompositorService.fullscreenStateSupported ?? CompositorService.isNiri) && GameMode.hasFullscreenOnOutput(GlobalStates.focusedScreen?.name ?? "") && !NiriService.inOverview)
                 || !(Config.options?.enabledPanels ?? []).includes("irisBar")
                 || ((Config.options?.iris?.bar?.screenList ?? []).length > 0
                     && !(Config.options.iris.bar.screenList).includes(GlobalStates.focusedScreen?.name ?? "")))
@@ -242,81 +288,104 @@ Item {
     OnDemandPanelLoader {
         identifier: "irisSessionScreen"
         open: GlobalStates.sessionOpen
-        extraCondition: root.barPanels && (Config.options?.iris?.modules?.sessionScreen ?? true)
-        component: IrisSessionScreen {}
+        extraCondition: Config.options?.iris?.modules?.sessionScreen ?? true
+        source: "./session/IrisSessionScreen.qml"
     }
 
-    // Ryoku: the session lock is Ryoku's (PAM, suspend protection); Shima's lock look is this item's `lockscreen`
-    // part (qml/components/lockscreen/iris-lock), which Ryoku's lock process loads. The rehearsal below only previews
-    // that look while it is edited; it never locks.
-    OnDemandPanelLoader {
-        identifier: "irisLockRehearsal"
-        extraCondition: root.barPanels
-        open: IrisState.lockEdit
-        requireEnabledPanel: false
-        component: IrisLockRehearsal {}
-    }
-
-    // The daemon is the single PolicyKit agent; this only presents its prompt in
-    // the iRiS look (see IrisPolkit).
-    LazyLoader {
-        activeAsync: root.extraPanels && Config.ready && GlobalStates.deferredPanelsReady
-            && (Config.options?.enabledPanels ?? []).includes("irisPolkit")
-            && (Config.options?.iris?.modules?.polkit ?? true)
+    DeferredPanelLoader {
+        identifier: "irisPolkit"
+        extraCondition: Config.options?.iris?.modules?.polkit ?? true
         component: IrisPolkit {}
     }
 
     OnDemandPanelLoader {
         identifier: "irisOverlay"
-        extraCondition: root.extraPanels
-        requireEnabledPanel: false
+        // A base before the bench has no `wanted`.
         open: OverlayContext.wanted ?? (GlobalStates.overlayOpen || OverlayContext.hasPinnedWidgets || OverlayContext.nativeDialogOpen)
-        closeGraceMs: IrisStyle.settleDuration + 120
-        component: Overlay {}
+        requireEnabledPanel: false
+        keep: true
+        source: Plugins.baseUrl("modules/shared/overlay/Overlay.qml")
     }
 
     OnDemandPanelLoader {
         identifier: "irisCheatsheet"
-        extraCondition: root.extraPanels
-        requireEnabledPanel: false
         open: GlobalStates.cheatsheetOpen
-        closeGraceMs: IrisStyle.settleDuration + 120
-        component: Cheatsheet {}
+        requireEnabledPanel: false
+        keep: true
+        source: "./screens/IrisKeys.qml"
     }
 
     OnDemandPanelLoader {
         identifier: "irisOnScreenKeyboard"
-        extraCondition: root.barPanels
         open: GlobalStates.oskOpen
         requireEnabledPanel: false
         closeGraceMs: IrisStyle.settleDuration + 80
-        component: IrisOnScreenKeyboard {}
+        source: "./osk/IrisOnScreenKeyboard.qml"
     }
 
-    LazyLoader {
-        activeAsync: root.barPanels && LivePins.pins.length > 0
-        component: LivePinLayer {}
-    }
-    LazyLoader {
-        activeAsync: root.barPanels && LivePins.framing
-        component: LivePinFramer {}
+    OnDemandPanelLoader {
+        identifier: "irisRegionSelector"
+        open: GlobalStates.regionSelectorOpen || GlobalStates.annotationEditorOpen
+        requireEnabledPanel: false
+        source: Plugins.baseUrl("modules/shared/regionSelector/RegionSelector.qml")
     }
 
-    // Ryoku: region capture is ryoshot's (FullPanels' RegionSelectorRouter forwards iNiR's `region` IPC), the
-    // recording indicator is the Island's and Ryoku's `recording` surface, and iNiR's tiling picker belongs to its
-    // Material family; none of those base panels is built here.
 
-    // "Picker: Material" in Settings › Desktop names iNiR Material's galleries; on Ryoku that is the wallpaper picker
-    // the person selected in Ryoku (Ryogami's own unless a store picker is chosen), so the request is handed over.
+    OnDemandPanelLoader {
+        identifier: "irisLockRehearsal"
+        open: IrisState.lockEdit
+        requireEnabledPanel: false
+        source: "./lock/IrisLockRehearsal.qml"
+    }
+
+    // Material's pickers, when Settings › Desktop › Picker names one. Whatever opens the gallery directly (Island,
+    // pieces, Settings) lands on the chosen one: the grid answers wallpaperSelectorOpen, the other two take it over.
     readonly property bool materialPicker: String(Config.options?.iris?.wallpaper?.picker ?? "iris") === "material"
-        && !RyokuRuntime.ownPicker
-    readonly property bool galleryAsked: GlobalStates.wallpaperSelectorOpen || GlobalStates.wallpaperLauncherOpen
-        || GlobalStates.coverflowSelectorOpen
+    readonly property bool galleryAsked: GlobalStates.wallpaperSelectorOpen
     onGalleryAskedChanged: {
         if (!root.galleryAsked || !root.materialPicker) return
+        const style = String(Config.options?.wallpaperSelector?.style ?? "grid")
+        if (style !== "coverflow" && style !== "launcher") return
         GlobalStates.wallpaperSelectorOpen = false
-        GlobalStates.wallpaperLauncherOpen = false
-        GlobalStates.coverflowSelectorOpen = false
-        Ryoku.ShellState.requestSurface("wallpaper-picker", GlobalStates.focusedScreen?.name ?? "")
+        if (style === "coverflow") GlobalStates.coverflowSelectorOpen = true
+        else GlobalStates.wallpaperLauncherOpen = true
+    }
+
+    OnDemandPanelLoader {
+        identifier: "irisMaterialWallpaperSelector"
+        open: root.materialPicker && GlobalStates.wallpaperSelectorOpen
+        requireEnabledPanel: false
+        closeGraceMs: 250
+        source: Plugins.baseUrl("modules/shared/wallpaperSelector/WallpaperSelector.qml")
+    }
+
+    OnDemandPanelLoader {
+        identifier: "irisWallpaperLauncher"
+        open: GlobalStates.wallpaperLauncherOpen
+        requireEnabledPanel: false
+        source: Plugins.baseUrl("modules/shared/wallpaperLauncher/WallpaperLauncher.qml")
+    }
+
+    OnDemandPanelLoader {
+        identifier: "irisCoverflowSelector"
+        open: GlobalStates.coverflowSelectorOpen
+        requireEnabledPanel: false
+        source: Plugins.baseUrl("modules/shared/wallpaperSelector/WallpaperCoverflow.qml")
+    }
+
+    OnDemandPanelLoader {
+        identifier: "irisRecordingOsd"
+        open: RecorderStatus.isRecording
+        requireEnabledPanel: false
+        extraCondition: !(GlobalStates.barOpen
+            && (Config.options?.enabledPanels ?? []).includes("irisBar"))
+        source: Plugins.baseUrl("modules/shared/recordingOsd/RecordingOsd.qml")
+    }
+
+    OnDemandPanelLoader {
+        identifier: "irisTilingOverlay"
+        open: GlobalStates.tilingOverlayPickerOpen || GlobalStates.tilingOverlayOsdOpen
+        requireEnabledPanel: false
+        source: Plugins.baseUrl("modules/shared/tilingOverlay/TilingOverlay.qml")
     }
 }

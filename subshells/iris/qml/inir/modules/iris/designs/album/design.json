@@ -1,0 +1,39 @@
+{
+    "$schema": "../design.schema.json",
+    "tokens": {
+        "type": {
+            "text": "",
+            "title": ""
+        },
+        "shape": {
+            "ladder": {
+                "panel": 34,
+                "sheet": 30,
+                "plate": 24,
+                "card": 20,
+                "tile": 16,
+                "row": 13,
+                "chip": 10,
+                "micro": 6
+            },
+            "piece": "circle",
+            "tile": 0.27
+        },
+        "material": {
+            "texture": "flat",
+            "edge": "none",
+            "edgeWidth": 0,
+            "shadow": 1.2
+        },
+        "look": {
+            "look": "apple",
+            "traits": {
+                "marks": "glyph",
+                "selection": "wash",
+                "captions": "plain",
+                "hover": "wash",
+                "sections": "plain"
+            }
+        }
+    }
+}

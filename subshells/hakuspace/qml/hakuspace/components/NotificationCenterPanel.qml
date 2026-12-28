@@ -96,7 +96,7 @@ Item {
         onDismissed: UiState.closeNotifications()
     }
 
-    Base.LayerWindow {
+    PanelWindow {
         id: visualLayer
         screen: root.modelData
         anchors { top: true; bottom: true; left: true; right: true }
@@ -128,7 +128,7 @@ Item {
         }
     }
 
-    Base.LayerWindow {
+    PanelWindow {
         id: contentLayer
         screen: root.modelData
         anchors { top: true; bottom: true; right: true }

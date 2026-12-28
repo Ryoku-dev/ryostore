@@ -7,7 +7,7 @@ import Quickshell.Io
 import inir.modules.common
 import inir.services
 import inir.services.deferred
-import shell.services as Ryoku
+import inir.host
 
 Singleton {
     id: root
@@ -19,14 +19,9 @@ Singleton {
     property string _knownLayoutName: ""
     property string _lockSource: "unknown"
     property bool _destroying: false
-    // The evdev monitor is a singleton's child: a hot style switch unloads
-    // the scene that reads it, the singleton keeps the daemon. Only the
-    // frame family (iris) draws lock and layout indicators, so the daemon
-    // follows the active style and stops when that style does.
-    readonly property bool styleActive: Ryoku.Config.barStyle === "iris"
     property bool _numLockReliable: false
     property var _lastRawNumLockState: null
-    property string lockStateDaemonPath: Directories.payloadPath("scripts/daemon/keyboard_lock_state_daemon.py")
+    property string lockStateDaemonPath: Host.shellPath("scripts/lib/accel-run")
 
     property bool capsLock: false
     property bool numLock: false
@@ -44,9 +39,9 @@ Singleton {
     readonly property bool showLayoutPanel: root.showPanel && (Config.options?.keyboardIndicators?.panel?.layout ?? true)
     readonly property bool showCapsPanel: root.showPanel && (Config.options?.keyboardIndicators?.panel?.caps ?? true)
     readonly property bool showNumPanel: root.showPanel && (Config.options?.keyboardIndicators?.panel?.num ?? false)
-    readonly property bool hasMultipleLayouts: (XkbLayout.layoutCodes?.length ?? 0) > 1
-    readonly property string currentLayoutName: XkbLayout.currentLayoutName ?? ""
-    readonly property string currentLayoutCode: XkbLayout.currentLayoutCode ?? ""
+    readonly property bool hasMultipleLayouts: (HyprlandXkb.layoutCodes?.length ?? 0) > 1
+    readonly property string currentLayoutName: HyprlandXkb.currentLayoutName ?? ""
+    readonly property string currentLayoutCode: HyprlandXkb.currentLayoutCode ?? ""
     readonly property string capsMaterialIcon: "keyboard_capslock"
     readonly property string numMaterialIcon: "dialpad"
     readonly property string capsFluentIcon: "key"
@@ -273,7 +268,7 @@ Singleton {
     Process {
         id: evdevProbeProc
         running: false
-        command: ["python3", root.lockStateDaemonPath, "--once"]
+        command: [root.lockStateDaemonPath, "keyboard-lock-daemon", "--once"]
 
         stdout: SplitParser {
             onRead: line => root._handleEvdevOutput(line)
@@ -284,34 +279,32 @@ Singleton {
         }
 
         onExited: (exitCode, exitStatus) => {
-            // A good probe publishes the state through _handleEvdevOutput,
-            // which flips the source and starts the bound monitor. Anything
-            // else falls back to sysfs.
-            if (exitCode === 0 && root.usingEvdev)
+            if (exitCode === 0) {
+                if (!evdevMonitorProc.running)
+                    evdevMonitorProc.running = true;
                 return;
-            if (exitCode !== 0)
-                root._log("evdev probe exited", exitCode, exitStatus);
+            }
+
+            root._log("evdev probe exited", exitCode, exitStatus);
             root._enableSysfsFallback();
         }
     }
 
-    // The monitor's `running` is bound to style and source, so a crash only
-    // needs a beat before the binding is re-evaluated into a restart.
     Timer {
         id: evdevRestartTimer
         interval: 1000
         running: false
         repeat: false
         onTriggered: {
-            if (!root._destroying && root.styleActive && root.usingEvdev && !evdevMonitorProc.running)
+            if (!root._destroying && root.usingEvdev && !evdevMonitorProc.running)
                 evdevMonitorProc.running = true;
         }
     }
 
     Process {
         id: evdevMonitorProc
-        running: root.styleActive && root.usingEvdev
-        command: ["python3", "-u", root.lockStateDaemonPath]
+        running: false
+        command: [root.lockStateDaemonPath, "keyboard-lock-daemon"]
 
         stdout: SplitParser {
             onRead: line => root._handleEvdevOutput(line)
@@ -322,11 +315,12 @@ Singleton {
         }
 
         onExited: (exitCode, exitStatus) => {
-            if (root._destroying || !root.styleActive)
+            if (root._destroying)
                 return;
 
             root._log("evdev monitor exited", exitCode, exitStatus);
-            if (root.usingEvdev) {
+            // 127: accel-run found no inir-accel, retrying every second won't bring it back
+            if (root.usingEvdev && exitCode !== 127) {
                 evdevRestartTimer.restart();
                 return;
             }
@@ -381,7 +375,7 @@ Singleton {
 
     Timer {
         interval: 8000
-        running: root.styleActive && !root.usingEvdev
+        running: !root.usingEvdev
         repeat: true
         onTriggered: root.refreshLedPaths()
     }
@@ -413,7 +407,7 @@ Singleton {
     }
 
     Connections {
-        target: XkbLayout
+        target: CompositorService.isNiri ? HyprlandXkb : null
         function onCurrentLayoutNameChanged() {
             if (!root.currentLayoutName.length)
                 return;
@@ -432,16 +426,6 @@ Singleton {
     Component.onCompleted: {
         root._knownLayoutName = root.currentLayoutName;
         evdevProbeProc.running = true;
-    }
-
-    onStyleActiveChanged: {
-        if (root.styleActive) {
-            if (!evdevMonitorProc.running && !evdevProbeProc.running)
-                evdevProbeProc.running = true;
-        } else {
-            root.capsLockPaths = [];
-            root.numLockPaths = [];
-        }
     }
 
     Component.onDestruction: root._destroying = true

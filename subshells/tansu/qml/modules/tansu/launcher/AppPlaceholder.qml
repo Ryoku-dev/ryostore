@@ -21,8 +21,10 @@ Item {
     property real size: 72
 
     // First letter or digit of the name (so "(Beta) Foo" is still "B"); "?" when there is none.
+    // Qt never matches \p{L}, so past ASCII a letter is anything outside the punctuation,
+    // symbol, space and surrogate blocks.
     readonly property string letter: {
-        const m = /[\p{L}\p{N}]/u.exec(root.name || "")
+        const m = /[0-9A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u1fff\u2070-\u209f\u20d0-\u218f\u2c00-\u2dff\u2e80-\u2fff\u3040-\ud7ff\ue000-\ufe2f\ufe70-\ufeff\uff10-\uff19\uff21-\uff3a\uff41-\uff5a\uff66-\uffef]/.exec(root.name || "")
         return m ? m[0].toUpperCase() : "?"
     }
 

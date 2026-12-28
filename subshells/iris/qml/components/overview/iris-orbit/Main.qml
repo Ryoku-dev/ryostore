@@ -14,33 +14,74 @@ import inir.modules.common
 import inir.modules.iris.frame
 import inir.modules.iris.orbit
 import inir.modules.iris.state
+import inir.services
 import shell.services as Ryoku
 
 Scope {
     id: root
 
-    readonly property bool shown: IrisState.orbitOpen
     // Shima's bar holds a resident Orbit on its chassis while Orbit is on in its settings.
-    readonly property bool barHosts: RyokuRuntime.barActive && Config.ready
+    readonly property bool barHosts: !root.family && (RyokuRuntime.fullActive || RyokuRuntime.barActive) && Config.ready
         && (Config.options?.iris?.orbit?.enable ?? false)
+    // Under the complete subshell another family shows its own task view, or its overview where it has none.
+    // iRiS's own is Orbit, which is what this part draws.
+    readonly property bool family: RyokuRuntime.fullActive && Plugins.active !== "iris"
+    // NiHiL and ANSi show the windows in the compositor's own overview. Hyprland has none, so Orbit's sheet stands in.
+    readonly property bool standsIn: root.family && (Plugins.active === "nihil" || Plugins.active === "ansi")
+        && !CompositorService.niriNative && !CompositorService.isUmbriel
+    property bool handing: false
+    readonly property bool shown: IrisState.orbitOpen || root.handing
+
+    function familyToggle() {
+        const verb = GlobalStates.familyVerb("taskview", "toggle") ?? GlobalStates.familyVerb("overview", "toggle")
+        if (verb) verb()
+        else GlobalStates.toggleOverview("")
+    }
+    // The family closes its own view (Escape, a click), which Ryoku's open flag never hears of, so the next press
+    // would only close. Showing and leaving at once lowers the flag, so every press reaches show().
+    function handBack() {
+        root.handing = true
+        root.handing = false
+    }
 
     function show(mon) {
+        if (root.family) {
+            root.familyToggle()
+            Qt.callLater(root.handBack)
+            return
+        }
         const name = String(mon ?? "")
         if (name.length > 0) IrisState.openOrbit(name)
         else IrisState.orbitOpen = true
     }
-    function hide() { IrisState.orbitOpen = false }
+    // With the flag lowered, Ryoku only hides a family before the first show, where a toggle would open it.
+    function hide() { if (!root.family || root.standsIn) IrisState.orbitOpen = false }
     function toggle(mon) {
-        if (root.shown) root.hide()
+        if (root.family) root.familyToggle()
+        else if (root.shown) root.hide()
         else root.show(mon)
     }
     function stateDump() {
         return JSON.stringify({ shown: root.shown, output: IrisState.orbitOutput, query: IrisState.orbitQuery, hosted: !root.barHosts })
     }
 
+    Connections {
+        target: GlobalStates
+        enabled: root.standsIn
+        function onOverviewOpenChanged(): void {
+            if (GlobalStates.overviewOpen) IrisState.openOrbit(GlobalStates.overviewPresentationOutput)
+            else IrisState.orbitOpen = false
+        }
+    }
+    Connections {
+        target: IrisState
+        enabled: root.standsIn
+        function onOrbitOpenChanged(): void { if (!IrisState.orbitOpen) GlobalStates.closeOverview() }
+    }
+
     Component.onCompleted: RyokuRuntime.acquire("overview")
     Component.onDestruction: {
-        root.hide()
+        if (!root.barHosts) IrisState.orbitOpen = false
         RyokuRuntime.release("overview")
     }
 
@@ -73,12 +114,27 @@ Scope {
                     right: true
                 }
 
+                Connections {
+                    target: orbit.item
+                    ignoreUnknownSignals: true
+                    function onPresentChanged(): void { orbit.held = orbit.item?.present ?? false }
+                }
+
+                // Escape is the chassis's to hear, and this sheet stands without one.
+                Shortcut {
+                    sequence: "Escape"
+                    enabled: win.here && IrisState.orbitOpen
+                    onActivated: orbit.item?.escapeKey()
+                }
                 // Built on the screen it opens on, released when it has left.
                 Loader {
                     id: orbit
                     anchors.fill: parent
                     anchors.margins: IrisFrame.band
-                    active: win.here && (IrisState.orbitOpen || (orbit.item?.present ?? false))
+                    // Held past the close until it has left; a binding on its own item would loop.
+                    property bool held: false
+                    active: win.here && (IrisState.orbitOpen || orbit.held)
+                    onLoaded: orbit.held = orbit.item?.present ?? false
                     sourceComponent: IrisOrbit { screen: win.modelData }
                 }
             }

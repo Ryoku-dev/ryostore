@@ -40,6 +40,25 @@ Singleton {
     readonly property int updates: root.items.filter(item => item.update && item.compatible).length
 
     signal changed(string kind, string id)
+
+    // RyoStore decides what a new version may do before it installs it, so the pages have no permission review.
+    function reviewOf(item: var): var { return null }
+    function reviewText(item: var): string { return "" }
+    function approveUpdate(item: var): void {}
+    readonly property int readyUpdates: root.updates
+    // RyoStore publishes no install counts; the pages leave the figure out at zero.
+    function installCount(item: var): int { return 0 }
+    function authorLinks(item: var): var {
+        const page = String(item?.page ?? "")
+        return page.length > 0 ? Array.from(item?.authors ?? []).map(author => ({ text: String(author), url: page, icon: "person" })) : []
+    }
+    function supportLinks(item: var): var {
+        const repo = root._repo(item)
+        return repo.length === 0 ? [] : [
+            { text: Translation.tr("Item issues"), icon: "list_alt", url: `${repo}/issues` },
+            { text: Translation.tr("Report a bug"), icon: "bug_report", url: root.reportUrl(item) }
+        ]
+    }
     // An item someone asked to see; the Hub page that is showing takes it and clears it.
     property string requestedId: ""
     // A shelf someone asked to open on (a family's "More in the Hub" for its Designs), taken the same way.
@@ -49,6 +68,14 @@ Singleton {
         const kind = root.requestedKind
         root.requestedKind = ""
         return root.items.some(item => item.kind === kind) ? kind : ""
+    }
+    // A separate Settings window must navigate before its Hub page takes the item.
+    signal navigationRequested()
+    function navigateToItem(id: string): void {
+        root.requestedId = ""
+        root.navigationRequested()
+        root.requestedId = id
+        root.ensureLoaded()
     }
     function takeRequest(): string {
         const id = root.requestedId
@@ -68,7 +95,7 @@ Singleton {
         { id: "fastfetch", label: "Fastfetch", one: "Fastfetch style", icon: "terminal" },
         { id: "fastfetch-emblems", label: "Fastfetch emblems", one: "Emblem", icon: "image" },
         { id: "vesktop-themes", label: "Vesktop themes", one: "Vesktop theme", icon: "forum" },
-        { id: "iris-theme", label: "iRiS themes", one: "iRiS theme", icon: "style" },
+        { id: "iris-theme", label: "Shima themes", one: "Shima theme", icon: "style" },
         { id: "design", label: "Designs", one: "Design", icon: "brush" }
     ]
     readonly property var _kindOf: ({
@@ -487,7 +514,7 @@ Singleton {
 
     /// RyoStore as the running shell's Hub page sees it: these queue the same RyoStore transactions the page does.
     IpcHandler {
-        target: "iris-hub"
+        target: "shimaHub"
         /// Read every source again now
         function refresh(): string {
             root.refresh(true)

@@ -27,10 +27,6 @@ THEMES = '''Singleton {
         { path: "iris.dock.notch", fallback: true },
         { path: "iris.dock.iconSize", fallback: 44 },
     ]
-    readonly property var dockPaths: ({
-        "iris.dock.notch": { scope: "shima", key: "notch" },
-        "iris.dock.iconSize": { scope: "shared", key: "size" }
-    })
     function values(pairs: var): var { return pairs }
     readonly property var curated: [
         { id: "iris", name: "Shima", author: "snowarch", tags: ["dark"], description: "The signature.", values: ({}) },
@@ -167,7 +163,7 @@ class SchemePresetsTest(Base):
 
 class IrisLooksTest(Base):
     ENTRY = {"extractor": "iris-looks", "from": "IrisThemes.qml", "options": "IrisOptions.qml", "prefix": "inir",
-             "design": "shima", "drop": {"iris.dock.iconSize": "The shared dock size."}}
+             "design": "shima", "dock": {"iris.dock.notch": "notch"}, "drop": {"iris.dock.iconSize": "The shared dock size."}}
 
     def extract(self, entry=None, themes=THEMES):
         (self.root / "IrisThemes.qml").write_text(themes)
@@ -199,7 +195,7 @@ class IrisLooksTest(Base):
     def test_shared_dock_paths_need_a_reason(self):
         entry = dict(self.ENTRY)
         entry["drop"] = {}
-        with self.assertRaisesRegex(DeriveError, "shared dock"):
+        with self.assertRaisesRegex(DeriveError, "iris.dock.iconSize is a dock path"):
             self.extract(entry)
 
     def test_unreadable_theme_values_fail(self):

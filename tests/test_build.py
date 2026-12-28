@@ -336,6 +336,13 @@ class ImportGateTests(TreeTest):
         prepend(self.scene, 'import "../../other-bar/qml"\n')
         self.assertFails("subshells", r"Scene.qml:1: relative import '../../other-bar/qml' leaves the item folder")
 
+    def test_relative_imports_that_end_nowhere_fail(self) -> None:
+        prepend(self.scene, 'import "parts"\nimport "lib/util.js" as Util\n')
+        self.assertFails("subshells", r"Scene.qml:1: relative import 'parts' points at nothing in the item")
+        write(self.item / "qml/parts/Dot.qml", "import QtQuick\nItem {}\n")
+        write(self.item / "qml/lib/util.js", ".pragma library\n")
+        self.assertEqual(len(self.registry("subshells")["subshells"]), 1)
+
     def test_url_imports_fail(self) -> None:
         prepend(self.scene, 'import "file:///home/user/qml"\n')
         self.assertFails("subshells", r"Scene.qml:1: relative import 'file:///home/user/qml' must be relative to the item")

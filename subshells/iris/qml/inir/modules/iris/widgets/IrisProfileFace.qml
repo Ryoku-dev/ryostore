@@ -11,7 +11,7 @@ import inir.modules.iris.style
 
 IrisWidgetFace {
     id: root
-    designFace: IrisDesign.skin("widgetProfile")
+    designFace: root.printFor("widgetProfile")
 
     readonly property string name: SystemInfo.displayName || SystemInfo.username || "user"
     readonly property string host: {
@@ -19,13 +19,8 @@ IrisWidgetFace {
         const hostName = root.widget.showHostname ? String(SystemInfo.hostname ?? "") : ""
         return hostName.length > 0 ? hostName : distro.length > 0 && distro !== "unknown" ? distro : ""
     }
-    readonly property string greeting: {
-        const hour = DateTime.clock.date.getHours()
-        return hour < 5 ? Translation.tr("Good night")
-            : hour < 12 ? Translation.tr("Good morning")
-            : hour < 19 ? Translation.tr("Good afternoon") : Translation.tr("Good evening")
-    }
-    readonly property string uptime: Translation.tr("On for %1").arg(DateTime.uptime || "--")
+    readonly property string greeting: DateTime.greeting
+    readonly property string uptime: Translation.tr("On for %1").arg((DateTime.uptimeDisplay ?? DateTime.uptime) || "--")
 
     readonly property string shellName: String(Quickshell.env("SHELL") ?? "").split("/").pop() || "sh"
     readonly property string desktopName: IrisFaceData.capitalized(String(SystemInfo.desktopEnvironment || "Wayland").split(":")[0].toLowerCase())
@@ -123,22 +118,27 @@ IrisWidgetFace {
     }
 
     ColumnLayout {
+        id: smallFace
         visible: root.small
         anchors.fill: parent
         spacing: root.dp(1)
 
-        Item { Layout.fillHeight: true }
+        // Album sets the picture at the head and the words at the foot, on the margin; iRiS centres both.
+        readonly property int side: root.album ? Text.AlignLeft : Text.AlignHCenter
+
+        Item { visible: !root.album; Layout.fillHeight: true }
         FaceAvatar {
-            Layout.alignment: Qt.AlignHCenter
+            Layout.alignment: root.album ? Qt.AlignLeft : Qt.AlignHCenter
             Layout.preferredWidth: root.dp(68)
             Layout.preferredHeight: root.dp(68)
             Layout.bottomMargin: root.dp(8)
             visible: root.widget.showAvatar
         }
+        Item { visible: root.album; Layout.fillHeight: true }
         FaceText {
             face: root
             Layout.fillWidth: true
-            horizontalAlignment: Text.AlignHCenter
+            horizontalAlignment: smallFace.side
             text: root.name
             size: 15
             weight: Font.DemiBold
@@ -146,12 +146,12 @@ IrisWidgetFace {
         FaceText {
             face: root
             Layout.fillWidth: true
-            horizontalAlignment: Text.AlignHCenter
+            horizontalAlignment: smallFace.side
             text: root.host.length > 0 ? root.host : root.uptime
             color: root.inkSecondary
             size: 12
         }
-        Item { Layout.fillHeight: true }
+        Item { visible: !root.album; Layout.fillHeight: true }
     }
 
     // Medium: who, then the keys along the bottom. Large: who, the machine as the Day's fact rows (and the weather,
@@ -169,7 +169,7 @@ IrisWidgetFace {
             Layout.fillHeight: false
             Layout.bottomMargin: root.dp(4)
             spacing: root.dp(8)
-            FaceFact { face: root; Layout.fillWidth: true; rule: false; glyph: "avg_pace"; label: Translation.tr("Uptime"); value: DateTime.uptime || "--" }
+            FaceFact { face: root; Layout.fillWidth: true; rule: false; glyph: "avg_pace"; label: Translation.tr("Uptime"); value: (DateTime.uptimeDisplay ?? DateTime.uptime) || "--" }
             FaceFact { face: root; Layout.fillWidth: true; glyph: "terminal"; label: Translation.tr("Shell"); value: root.shellName }
             FaceFact { face: root; Layout.fillWidth: true; glyph: "desktop_windows"; label: Translation.tr("Desktop"); value: root.desktopName }
             FaceFact {
@@ -179,7 +179,7 @@ IrisWidgetFace {
                 glyph: Icons.getWeatherIcon(Weather.data?.wCode, Weather.isNightNow()) ?? "cloud"
                 tint: root.skyOf(glyph)
                 label: Translation.tr("Weather")
-                value: String(Weather.data?.temp ?? "").replace(/°[CF]$/, "°")
+                value: Weather.withRain(String(Weather.data?.temp ?? "").replace(/°[CF]$/, "°"), true)
             }
         }
         Actions { Layout.fillHeight: false; Layout.fillWidth: true }

@@ -1,0 +1,6 @@
+module inir.modules.ansi
+ShellAnsiPanelsImpl 1.0 ShellAnsiPanelsImpl.qml
+AnsiConfigSchema 1.0 AnsiConfigSchema.qml
+AnsiFamilyStyle 1.0 AnsiFamilyStyle.qml
+AnsiLayout 1.0 AnsiLayout.qml
+AnsiFamilyTransition 1.0 AnsiFamilyTransition.qml

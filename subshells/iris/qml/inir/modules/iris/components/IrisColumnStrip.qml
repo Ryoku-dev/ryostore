@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import inir.services
 import inir.modules.common
 import inir.modules.common.widgets
@@ -16,7 +15,7 @@ import inir.modules.iris.pieces
 Item {
     id: root
 
-    property string workspaceId: ""
+    property var workspaceId: -1
     property var windows: []
     property string outputName: ""
     property bool active: false
@@ -27,13 +26,13 @@ Item {
     // Show every column, narrowed together to fit, instead of sliding a strip wider than this item.
     property bool fit: false
     // The tile the keyboard is on, ringed in the accent (the focused window is tinted).
-    property string cursorWindowId: ""
+    property var cursorWindowId: -1
     readonly property real d: IrisStyle.density
-    readonly property real outputWidth: Math.max(1, Number(WorkspaceService.outputs?.[root.outputName]?.logical?.width ?? 1920))
+    readonly property real outputWidth: Math.max(1, Number(NiriService.outputs?.[root.outputName]?.logical?.width ?? 1920))
     readonly property real unit: root.width / root.outputWidth
     readonly property real gap: Math.round(4 * root.d)
-    // While a card holds the keyboard nothing is focused for the compositor: the workspace's last focused window stands in.
-    readonly property string lastFocusedId: root.active ? String(WorkspaceService.workspaces?.[root.workspaceId]?.active_window_id ?? "") : ""
+    // While a card or Orbit holds the keyboard nothing is focused for Niri: the workspace's last focused window stands in.
+    readonly property var lastFocusedId: root.active ? Number(NiriService.workspaces?.[root.workspaceId]?.active_window_id ?? -1) : -1
 
     readonly property var windowMap: {
         const map = {}
@@ -45,11 +44,10 @@ Item {
     }
     function nameOf(window: var): string {
         const id = String(window?.app_id ?? "")
+        const app = AppSearch.appName(id)
+        if (!root.preferTitles) return app
         const title = String(window?.title ?? "").trim()
-        const app = String(AppSearch.appName(id)).trim()
-        if (root.preferTitles && title.length > 0) return title
-        if (app.length > 0) return app
-        return title.length > 0 ? title : Translation.tr("Window")
+        return title.length > 0 ? title : app
     }
 
     // What decides the shape of the strip: which windows, in which column and row, how wide, who is focused, how wide the item is.
@@ -59,7 +57,7 @@ Item {
             if (window.workspace_id !== root.workspaceId) continue
             const pos = window.layout?.pos_in_scrolling_layout
             const size = window.layout?.tile_size
-            parts.push(window.id + ":" + (Array.isArray(pos) ? pos[0] + "." + pos[1] : "-") + ":" + (Array.isArray(size) ? Math.round(size[0]) : "-")
+            parts.push(window.id + ":" + (window.is_floating ? "floating:" : "tiled:") + (Array.isArray(pos) ? pos[0] + "." + pos[1] : "-") + ":" + (Array.isArray(size) ? Math.round(size[0]) : "-")
                 + (window.is_focused ? "f" : ""))
         }
         return parts.join("|")
@@ -67,8 +65,13 @@ Item {
     property var columns: []
     function rebuild(): void {
         const grouped = {}
+        const floating = []
         for (const window of root.windows) {
             if (window.workspace_id !== root.workspaceId) continue
+            if (window.is_floating) {
+                floating.push({ id: window.id, row: 1, focused: root.isFocused(window) })
+                continue
+            }
             const pos = window.layout?.pos_in_scrolling_layout
             const column = Array.isArray(pos) ? Number(pos[0]) : 1
             if (!grouped[column]) grouped[column] = { index: column, width: 0, tiles: [] }
@@ -77,6 +80,8 @@ Item {
             grouped[column].tiles.push({ id: window.id, row: Array.isArray(pos) ? Number(pos[1]) : 1, focused: root.isFocused(window) })
         }
         const list = Object.values(grouped).sort((a, b) => a.index - b.index)
+        for (const tile of floating)
+            list.push({ index: list.length, width: root.outputWidth / 3, tiles: [tile] })
         const minimum = Math.round(30 * root.d)
         let squeeze = 1
         if (root.fit && list.length > 0) {
@@ -104,12 +109,12 @@ Item {
         return Math.max(0, Math.min(root.total - root.width, focus.x + focus.w - root.width))
     }
 
-    signal windowActivated(string windowId)
-    signal windowMiddleClicked(string windowId)
+    signal windowActivated(var windowId)
+    signal windowMiddleClicked(var windowId)
 
     clip: true
 
-    PlatformShape.StyleRect {
+    Rectangle {
         anchors.fill: parent
         radius: IrisStyle.radiusRow
         color: IrisStyle.fillQuiet
@@ -152,14 +157,14 @@ Item {
                         if (mouse.button === Qt.MiddleButton) root.windowMiddleClicked(tileTap.modelData.id)
                         else root.windowActivated(tileTap.modelData.id)
                     }
-                    PlatformShape.StyleRect {
+                    Rectangle {
                         anchors.fill: parent
                         radius: Math.min(IrisStyle.radiusRow, height / 2)
                         color: tileTap.focused ? IrisStyle.tintFill(IrisStyle.accent)
                             : tileTap.containsMouse || tileTap.cursor ? IrisStyle.fillHover : IrisStyle.fill
                         border.width: tileTap.cursor ? 2 : tileTap.focused ? 1 : 0
                         border.color: IrisStyle.accent
-                        Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+                        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
                         Row {
                             anchors.centerIn: parent
                             spacing: Math.round(6 * root.d)

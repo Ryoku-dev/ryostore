@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
+import inir.modules.iris.album.island as Album
 
 // A notice the Island says by itself, drawn once for every place that shows one: the Island's own body, the body a
 // bar hangs under its strip, and Settings' preview (the live Island sits under its window there).
@@ -22,6 +23,8 @@ Item {
     // The card is up: its ring closes and the face draws.
     property bool live: false
     property bool compact: false
+    // Album says the line as its own face does.
+    readonly property bool album: card.compact && IrisDesign.wears("island")
     // The Island's resting thickness, its corner profile and the room it may take.
     property real band: 42
     property bool notch: false
@@ -45,7 +48,7 @@ Item {
     readonly property real cardRadius: Math.min(Math.round(card.cardHeight * 0.44),
         IrisStyle.profileRadius(IrisStyle.bodyProfile(IrisStyle.barShape, card.notch), card.cardHeight))
     // Unlock is the face alone, in a square; every other card is laid from what it says.
-    readonly property real cardWidth: card.compact ? Math.round(320 * card.d)
+    readonly property real cardWidth: card.album ? line.implicitWidth : card.compact ? Math.round(320 * card.d)
         : card.face ? card.cardHeight
         : Math.round(Math.max((card.trailWidth > 0 ? 300 : 240) * card.d, Math.min(card.maxWidth, 460 * card.d, card.wanted)))
 
@@ -84,9 +87,21 @@ Item {
         live: card.live && card.face
     }
 
+    Album.Notice {
+        id: line
+        visible: card.album
+        x: Math.round((parent.width - width) / 2)
+        anchors.verticalCenter: parent.verticalCenter
+        width: implicitWidth
+        height: card.band
+        maxWidth: card.maxWidth
+        event: card.album ? card.event : ({})
+        live: card.album && card.reveal > 0.5
+    }
+
     // The line a bar hangs under its strip.
     RowLayout {
-        visible: card.compact
+        visible: card.compact && !card.album
         // The capsule sits concentric with the line's round end; the figure keeps a wider margin.
         x: Math.round((parent.width - card.cardWidth) / 2 + 6 * card.d)
         width: card.cardWidth - Math.round(20 * card.d)

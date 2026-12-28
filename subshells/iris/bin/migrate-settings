@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Copy legacy private files without replacing a canonical file or deleting a source."""
+"""Copy legacy private files without replacing a canonical file or deleting a source.
+
+Also decides once, for someone updating, whether their desktop stays Ryoku's stage."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -40,11 +43,63 @@ def copy_file(source, target):
         staging.unlink(missing_ok=True)
 
 
+def read_object(path):
+    try:
+        value = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def keep_desktop(config, state, updating):
+    """Once: whoever had widgets on Ryoku's stage before Shima drew a desktop keeps it."""
+    marker = state / "ryoku/subshells/iris/own-desktop-decided"
+    if marker.exists():
+        return
+    path = config / "ryoku/shell.json"
+    if updating:
+        shell = read_object(path)
+        if path.exists() and not shell:
+            return  # unreadable: decide on a later start rather than overwrite it
+        inir = shell.get("inir") if isinstance(shell.get("inir"), dict) else {}
+        changed = False
+        panels = inir.get("enabledPanels")
+        if isinstance(panels, list) and panels and "irisBackground" not in panels:
+            panels.append("irisBackground")
+            changed = True
+        widgets = read_object(config / "ryoku/widgets.json")
+        if "ownDesktop" not in inir and any(key.endswith("Enabled") and value is True for key, value in widgets.items()):
+            inir["ownDesktop"] = False
+            changed = True
+        # The clipboard became a part of its own: whoever wears the whole set gets it as well.
+        designs = shell.get("designs")
+        if isinstance(designs, dict) and designs.get("cheatsheet") == "iris-cheatsheet" and not designs.get("clipboard"):
+            designs["clipboard"] = "iris-clipboard"
+            changed = True
+        if changed:
+            shell["inir"] = inir
+            path.parent.mkdir(parents=True, exist_ok=True)
+            descriptor, name = tempfile.mkstemp(prefix=".migrate-", dir=path.parent)
+            with os.fdopen(descriptor, "w") as output:
+                json.dump(shell, output, indent=2)
+                output.write("\n")
+            if path.exists():
+                shutil.copymode(path, name)
+            os.replace(name, path.resolve())
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.touch()
+
+
 def main():
     config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
     state = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
+    # Only files are a mark of an earlier Shima: on a new account the shell makes these folders while this runs.
+    updating = any(path.is_file() for root, name in (
+        (config, "ryoku/subshells/iris"), (config, "ryoku/inir"), (state, "ryoku/subshells/iris"),
+        (state, "ryoku/inir"), (state, "quickshell/ryoku/inir")) for path in (root / name).rglob("*"))
     copy_missing(config / "ryoku/inir", config / "ryoku/subshells/iris")
     copy_missing(state / "ryoku/inir", state / "ryoku/subshells/iris")
     copy_missing(state / "quickshell/ryoku/inir", state / "ryoku/subshells/iris")
+    keep_desktop(config, state, updating)
 
 if __name__ == "__main__": main()

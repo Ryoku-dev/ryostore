@@ -1,4 +1,6 @@
 module inir.modules.iris.bar.island
+IslandDashboard 1.0 IslandDashboard.qml
+IslandDashboardNav 1.0 IslandDashboardNav.qml
 Tabular 1.0 Tabular.qml
 DateMark 1.0 DateMark.qml
 Metric 1.0 Metric.qml
@@ -20,4 +22,10 @@ IslandLiveGrid 1.0 IslandLiveGrid.qml
 FaceMark 1.0 FaceMark.qml
 IslandNoticeCard 1.0 IslandNoticeCard.qml
 IslandWorkspaces 1.0 IslandWorkspaces.qml
+DesktopFacts 1.0 DesktopFacts.qml
 IslandRim 1.0 IslandRim.qml
+IslandFace 1.0 IslandFace.qml
+IslandFaceLine 1.0 IslandFaceLine.qml
+IslandFaceClock 1.0 IslandFaceClock.qml
+IslandFaceRule 1.0 IslandFaceRule.qml
+IslandFaceStamp 1.0 IslandFaceStamp.qml

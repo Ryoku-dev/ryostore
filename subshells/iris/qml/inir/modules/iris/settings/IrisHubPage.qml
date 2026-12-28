@@ -30,12 +30,15 @@ Flickable {
     readonly property bool grid: (Config.options?.hub?.view ?? "list") === "grid"
     readonly property bool browsing: root.kind === "" && root.query === "" && root.filter === ""
     readonly property var shown: Hub.sorted(Hub.items.filter(item => Hub.matches(item, root.kind, root.query, root.filter === "installed")
-        && (root.filter !== "updates" || Hub.stateOf(item) === "update")), root.sort)
+        && (root.filter !== "updates" || (Hub.stateOf(item) === "update" || Boolean(item.reachReview)))), root.sort)
     readonly property var listed: root.shown.slice(0, root.shownCount)
     readonly property var opened: root.openId.length > 0 ? Hub.find(root.openId) : null
     readonly property bool hasStats: Hub.items.some(item => item.downloads !== undefined || Hub.votes(item) > 0)
 
-    readonly property real columnWidth: Math.min(root.width - Math.round(32 * root.d), Math.round(900 * root.d))
+    // How wide the column reads; a host with its own measure (Prism) sets it, so the page runs under its head.
+    property Component pageHeading: null
+    property real measure: Math.round(900 * root.d)
+    readonly property real columnWidth: Math.min(root.width - Math.round(32 * root.d), root.measure)
     readonly property bool wide: root.columnWidth >= Math.round(600 * root.d)
     readonly property int gap: Math.round(10 * root.d)
     readonly property int bandColumns: root.columnWidth >= Math.round(720 * root.d) ? 3 : 2
@@ -47,7 +50,9 @@ Flickable {
     }
     readonly property int columns: Math.max(2, Math.floor((root.columnWidth + root.gap) / (Math.round(200 * root.d) + root.gap)))
     readonly property real tileWidth: Math.floor((root.columnWidth - (root.columns - 1) * root.gap) / root.columns)
-    readonly property int listInset: Math.round(4 * root.d)
+    readonly property bool listBoxed: !IrisDesign.wears("settings")
+    readonly property int rowPad: root.listBoxed ? Math.round(10 * root.d) : 0
+    readonly property int listInset: root.listBoxed ? Math.round(4 * root.d) : 0
     readonly property int rowRadius: IrisStyle.concentric(IrisStyle.radiusTile, root.listInset, Math.round(4 * root.d))
 
     readonly property var permissionGlyphs: ({ process: "terminal", network: "public", files: "folder_open", inject: "code" })
@@ -83,6 +88,8 @@ Flickable {
     onQueryChanged: root.shownCount = 40
 
     function actionOf(item: var): var {
+        if (typeof Hub.reviewOf === "function" && Hub.reviewOf(item) && !Hub.busy[item.id])
+            return { text: Translation.tr("Review update"), strong: true, run: () => root.openId = item.id }
         switch (Hub.stateOf(item)) {
         case "installing": return { text: Translation.tr("Installing…"), busy: true }
         case "updating": return { text: Translation.tr("Updating…"), busy: true }
@@ -91,8 +98,9 @@ Flickable {
         case "pulled": return { text: Translation.tr("Remove"), danger: true, run: () => Hub.remove(item.id) }
         case "blocked": return { text: Translation.tr("Pulled") }
         case "update": return { text: Translation.tr("Update"), strong: true, run: () => Hub.update(item.id) }
+        case "offline": return { text: Translation.tr("Offline") }
         case "conflict": return { text: Translation.tr("Name taken") }
-        case "incompatible": return { text: Translation.tr("Needs iNiR %1").arg(item.minInir) }
+        case "incompatible": return { text: item.minInir ? Translation.tr("Needs Shima %1").arg(item.minInir) : Translation.tr("Not for this computer") }
         case "get": return { text: Translation.tr("Get"), strong: true, run: () => Hub.install(item.id) }
         case "active": return { text: Translation.tr("In use") }
         case "present": return { text: Translation.tr("Use"), run: () => Hub.useFamily(item.id) }
@@ -137,6 +145,12 @@ Flickable {
         x: Math.round((root.width - width) / 2)
         y: Math.round(18 * root.d)
         spacing: Math.round(14 * root.d)
+        Loader {
+            Layout.fillWidth: true
+            active: root.pageHeading !== null
+            visible: active
+            sourceComponent: root.pageHeading
+        }
 
         // ── Identity ──────────────────────────────────────────────────
         RowLayout {
@@ -144,6 +158,7 @@ Flickable {
             visible: root.opened === null
             spacing: Math.round(12 * root.d)
             Rectangle {
+                visible: root.pageHeading === null
                 implicitWidth: Math.round(40 * root.d)
                 implicitHeight: implicitWidth
                 radius: IrisStyle.iconRadius(width)
@@ -163,10 +178,11 @@ Flickable {
                 Layout.fillWidth: true
                 spacing: 0
                 IrisText {
+                    visible: root.pageHeading === null
                     Layout.fillWidth: true
                     font.weight: IrisStyle.weight(Font.DemiBold)
                     elide: Text.ElideRight
-                    text: Translation.tr("Made by people who use iNiR")
+                    text: Translation.tr("Made by people who use Shima")
                 }
                 IrisText {
                     Layout.fillWidth: true
@@ -179,9 +195,9 @@ Flickable {
                 }
             }
             IrisButton {
-                visible: Hub.updates > 0
+                visible: (Hub.readyUpdates ?? Hub.updates) > 0
                 emphasized: true
-                text: Translation.tr("Update all (%1)").arg(Hub.updates)
+                text: Translation.tr("Update all (%1)").arg(Hub.readyUpdates ?? Hub.updates)
                 onClicked: Hub.updateAll()
             }
             IrisIconButton {
@@ -200,13 +216,20 @@ Flickable {
                 Layout.fillWidth: true
                 implicitHeight: Math.round(34 * root.d)
                 radius: IrisStyle.capsule(height)
-                color: searchField.activeFocus ? IrisStyle.fill : IrisStyle.fillQuiet
-                border.width: searchField.activeFocus ? 1 : 0
+                color: IrisDesign.wears("settings") ? "transparent" : searchField.activeFocus ? IrisStyle.fill : IrisStyle.fillQuiet
+                border.width: searchField.activeFocus && !IrisDesign.wears("settings") ? 1 : 0
                 border.color: IrisStyle.tintBorder(IrisStyle.accent)
+                Rectangle {
+                    visible: IrisDesign.wears("settings")
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+                    height: 1
+                    color: searchField.activeFocus ? IrisStyle.text : IrisTone.line
+                }
                 MaterialSymbol {
                     id: searchGlyph
                     anchors.left: parent.left
-                    anchors.leftMargin: Math.round(12 * root.d)
+                    anchors.leftMargin: IrisDesign.wears("settings") ? 0 : Math.round(12 * root.d)
                     anchors.verticalCenter: parent.verticalCenter
                     text: "search"
                     iconSize: Math.round(16 * root.d)
@@ -230,7 +253,7 @@ Flickable {
                     Timer { id: searchDelay; interval: 140; onTriggered: root.query = searchField.text }
                     IrisText {
                         anchors.verticalCenter: parent.verticalCenter
-                        visible: searchField.text.length === 0
+                        visible: searchField.text.length === 0 && !searchField.inputMethodComposing
                         text: Hub.items.length > 0 ? Translation.tr("Search %1 items").arg(Hub.items.length) : Translation.tr("Search the hub")
                         color: IrisStyle.muted
                         font.pixelSize: searchField.font.pixelSize
@@ -259,6 +282,8 @@ Flickable {
         // ── Kinds, each with its count ────────────────────────────────
         Flow {
             Layout.fillWidth: true
+            // Bare words: the first one's own air falls outside the margin.
+            Layout.leftMargin: root.listBoxed ? 0 : -Math.round(6 * IrisStyle.density)
             visible: root.opened === null
             spacing: Math.round(6 * root.d)
             IrisChip {
@@ -315,7 +340,7 @@ Flickable {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
                 text: root.query.length > 0 ? Voice.miss(Translation.tr("Nothing matches “%1”").arg(root.query), root.query)
-                    : Hub.cliMissing ? Translation.tr("The hub comes with the inir command: run inir update once to get it")
+                    : Hub.cliMissing ? Translation.tr("RyoStore did not start: run ryoku update in a terminal")
                     : Hub.items.length === 0 ? Translation.tr("The hub didn't answer. Check your connection and try again")
                     : root.filter === "installed" ? Translation.tr("Nothing installed from the hub yet")
                     : Translation.tr("Nothing here yet")
@@ -358,7 +383,7 @@ Flickable {
             visible: root.opened === null && !root.grid && root.listed.length > 0
             implicitHeight: listColumn.implicitHeight + 2 * root.listInset
             radius: IrisStyle.radiusTile
-            color: IrisStyle.readingCard
+            color: root.listBoxed ? IrisStyle.readingCard : "transparent"
             Column {
                 id: listColumn
                 x: root.listInset
@@ -407,7 +432,7 @@ Flickable {
             visible: root.opened === null && Hub.loaded
             implicitHeight: sourceColumn.implicitHeight + Math.round(16 * root.d)
             radius: IrisStyle.radiusTile
-            color: IrisStyle.readingCard
+            color: root.listBoxed ? IrisStyle.readingCard : "transparent"
             ColumnLayout {
                 id: sourceColumn
                 anchors.left: parent.left
@@ -478,7 +503,7 @@ Flickable {
                         onAccepted: addSource.clicked()
                         IrisText {
                             anchors.verticalCenter: parent.verticalCenter
-                            visible: sourceInput.text.length === 0
+                            visible: sourceInput.text.length === 0 && !sourceInput.inputMethodComposing
                             text: Translation.tr("Address of an index.json, or a folder")
                             color: IrisStyle.muted
                             font.pixelSize: sourceInput.font.pixelSize
@@ -566,7 +591,7 @@ Flickable {
         }
     }
 
-    // Liked share, downloads and (unless brief) the last update, as small tabular figures.
+    // Liked share, who has it and (unless brief) the last update, as small tabular figures.
     component Stats: Row {
         id: stats
         property var item
@@ -592,11 +617,12 @@ Flickable {
         }
         Row {
             anchors.verticalCenter: parent.verticalCenter
-            visible: stats.item?.downloads !== undefined
+            visible: Hub.installCount(stats.item) > 0
             spacing: Math.round(2 * root.d)
             MaterialSymbol {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "download"
+                text: "group"
+                fill: 1
                 iconSize: Math.round(13 * root.d)
                 color: IrisStyle.textTertiary
             }
@@ -604,7 +630,7 @@ Flickable {
                 role: IrisText.Meta
                 font.pixelSize: IrisStyle.typeFootnote
                 font.features: { "tnum": 1 }
-                text: Hub.countText(stats.item?.downloads ?? 0)
+                text: Hub.countText(Hub.installCount(stats.item))
             }
         }
         IrisText {
@@ -622,7 +648,9 @@ Flickable {
         property var item
         readonly property var plan: root.actionOf(action.item)
         text: action.plan.text
-        emphasized: Boolean(action.plan.strong)
+        // Album keeps its one solid key for the page of the item; in a list the action is a word.
+        property bool lone: false
+        emphasized: Boolean(action.plan.strong) && (action.lone || !IrisDesign.wears("settings"))
         danger: Boolean(action.plan.danger)
         quiet: typeof action.plan.run !== "function"
         enabled: typeof action.plan.run === "function"
@@ -653,10 +681,12 @@ Flickable {
 
         Rectangle {
             anchors.fill: parent
+            anchors.leftMargin: root.listBoxed ? 0 : -Math.round(10 * root.d)
+            anchors.rightMargin: anchors.leftMargin
             radius: root.rowRadius
-            color: rowHover.hovered ? IrisStyle.fillQuiet : "transparent"
+            color: rowHover.hovered ? IrisStyle.quietHover : "transparent"
             Behavior on color {
-                enabled: IrisStyle.motionEnabled
+                enabled: !Recolour.moving && (IrisStyle.motionEnabled)
                 ColorAnimation { duration: IrisStyle.duration(110) }
             }
         }
@@ -667,8 +697,9 @@ Flickable {
             id: rowLine
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.leftMargin: Math.round(10 * root.d)
-            anchors.rightMargin: Math.round(10 * root.d)
+            anchors.leftMargin: root.rowPad
+            // The action is a bare word there too: its own air falls outside.
+            anchors.rightMargin: root.listBoxed ? root.rowPad : -Math.round(6 * IrisStyle.density)
             anchors.verticalCenter: parent.verticalCenter
             spacing: Math.round(12 * root.d)
             Preview {
@@ -736,15 +767,13 @@ Flickable {
             }
         }
 
-        Rectangle {
+        IrisHairline {
             anchors.left: parent.left
-            anchors.leftMargin: Math.round(10 * root.d) + rowThumb.width + Math.round(12 * root.d)
+            anchors.leftMargin: root.rowPad + rowThumb.width + Math.round(12 * root.d)
             anchors.right: parent.right
-            anchors.rightMargin: Math.round(10 * root.d)
+            anchors.rightMargin: root.rowPad
             anchors.bottom: parent.bottom
-            height: 1
             visible: !row.last && !rowHover.hovered
-            color: IrisStyle.hairline
         }
     }
 
@@ -753,8 +782,8 @@ Flickable {
         required property var modelData
         width: root.tileWidth
         height: cardColumn.implicitHeight
-        radius: IrisStyle.radiusTile
-        color: cardHover.hovered ? IrisStyle.fillHover : IrisStyle.readingCard
+        radius: IrisDesign.wears("settings") ? 0 : IrisStyle.radiusTile
+        color: IrisDesign.wears("settings") ? "transparent" : cardHover.hovered ? IrisStyle.fillHover : IrisStyle.readingCard
 
         HoverHandler { id: cardHover; cursorShape: Qt.PointingHandCursor }
         TapHandler { onTapped: root.openId = card.modelData.id }
@@ -766,11 +795,15 @@ Flickable {
             Preview {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.round(card.width * 10 / 16)
+                radius: IrisDesign.wears("settings") ? IrisStyle.radiusChip : 0
+                opacity: IrisDesign.wears("settings") && cardHover.hovered ? 0.86 : 1
                 item: card.modelData
             }
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.margins: Math.round(10 * root.d)
+                Layout.leftMargin: IrisDesign.wears("settings") ? 0 : Math.round(10 * root.d)
+                Layout.rightMargin: Layout.leftMargin
                 spacing: 0
                 IrisText {
                     Layout.fillWidth: true
@@ -858,6 +891,7 @@ Flickable {
     component ItemPage: ColumnLayout {
         id: page
         property var item
+        readonly property var review: typeof Hub.reviewOf === "function" ? Hub.reviewOf(page.item) : null
         readonly property var permissions: Array.from(page.item?.permissions ?? [])
         readonly property var hosts: Array.from(page.item?.hosts ?? [])
         readonly property var changes: Hub.changesOf(page.item)
@@ -868,6 +902,25 @@ Flickable {
             quiet: true
             text: Translation.tr("‹ Hub")
             onClicked: root.openId = ""
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: page.review !== null
+            IrisText {
+                Layout.fillWidth: true
+                text: typeof Hub.reviewText === "function" ? Hub.reviewText(page.item) : ""
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                color: IrisStyle.textSecondary
+            }
+            IrisButton {
+                visible: Boolean(page.review?.token)
+                enabled: !Hub.busy[page.item?.id]
+                text: Translation.tr("Approve update")
+                emphasized: true
+                onClicked: Hub.approveUpdate(page.item)
+            }
         }
 
         Rectangle {
@@ -925,8 +978,22 @@ Flickable {
                     Layout.fillWidth: true
                     role: IrisText.Meta
                     elide: Text.ElideRight
-                    visible: Array.from(page.item?.authors ?? []).length > 0
+                    visible: typeof Hub.authorLinks !== "function" && Array.from(page.item?.authors ?? []).length > 0
                     text: Translation.tr("By %1").arg(Array.from(page.item?.authors ?? []).join(", "))
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: Math.round(4 * root.d)
+                    Repeater {
+                        model: typeof Hub.authorLinks === "function" ? Hub.authorLinks(page.item) : []
+                        delegate: IrisButton {
+                            required property var modelData
+                            quiet: true
+                            text: modelData.text
+                            Accessible.name: modelData.text
+                            onClicked: Qt.openUrlExternally(modelData.url)
+                        }
+                    }
                 }
                 IrisText {
                     Layout.fillWidth: true
@@ -941,6 +1008,8 @@ Flickable {
                     Layout.topMargin: Math.round(10 * root.d)
                     spacing: Math.round(6 * root.d)
                     ActionButton {
+                        lone: true
+                        visible: page.review === null
                         item: page.item
                     }
                     IrisButton {
@@ -1014,6 +1083,28 @@ Flickable {
             }
         }
 
+        Flow {
+            Layout.fillWidth: true
+            spacing: Math.round(6 * root.d)
+            IrisButton {
+                visible: typeof Hub.supportLinks !== "function" && Hub.reportUrl(page.item).length > 0
+                quiet: true
+                danger: true
+                text: Translation.tr("Report")
+                onClicked: Qt.openUrlExternally(Hub.reportUrl(page.item))
+            }
+            Repeater {
+                model: typeof Hub.supportLinks === "function" ? Hub.supportLinks(page.item) : []
+                delegate: IrisButton {
+                    required property var modelData
+                    quiet: true
+                    text: modelData.text
+                    Accessible.name: modelData.text
+                    onClicked: Qt.openUrlExternally(modelData.url)
+                }
+            }
+        }
+
         // The store's fact strip: a figure over what it counts, split by hairlines.
         Rectangle {
             Layout.fillWidth: true
@@ -1030,8 +1121,8 @@ Flickable {
                     model: [
                         { figure: Hub.liked(page.item) >= 0 ? root.likedText(page.item) : "–", caption: Hub.votes(page.item) > 0
                             ? Translation.tr("%1 of %2 people liked it").arg(Hub.voteCount(page.item, "up")).arg(Hub.votes(page.item)) : Translation.tr("No votes yet") },
-                        { figure: Number(page.item?.installs ?? 0) > 0 ? Hub.countText(page.item.installs) : "", caption: Translation.tr("Have it") },
-                        { figure: page.item?.downloads !== undefined && !(Number(page.item?.installs ?? 0) > 0) ? Hub.countText(page.item.downloads) : "", caption: Translation.tr("Downloads") },
+                        { figure: Hub.installCount(page.item) > 0 ? Hub.countText(Hub.installCount(page.item)) : "", caption: Translation.tr("Have it") },
+                        { figure: page.item?.downloads !== undefined ? Hub.countText(page.item.downloads) : "", caption: Translation.tr("Downloads") },
                         { figure: String(page.item?.version ?? ""), caption: page.item?.installed && page.item.installed !== page.item.version
                             ? Translation.tr("You have %1").arg(page.item.installed) : Translation.tr("Version") },
                         { figure: root.dateText(page.item?.updated ?? ""), caption: Translation.tr("Updated") },
@@ -1228,13 +1319,7 @@ Flickable {
                 text: Translation.tr("See its files")
                 onClicked: Qt.openUrlExternally(page.item.page)
             }
-            IrisButton {
-                visible: Hub.reportUrl(page.item).length > 0
-                quiet: true
-                danger: true
-                text: Translation.tr("Report")
-                onClicked: Qt.openUrlExternally(Hub.reportUrl(page.item))
-            }
+
         }
     }
 
@@ -1306,14 +1391,12 @@ Flickable {
                         font.pixelSize: IrisStyle.typeLabel
                         elide: Text.ElideMiddle
                     }
-                    Rectangle {
+                    IrisHairline {
                         anchors.left: parent.left
                         anchors.leftMargin: Math.round(16 * root.d)
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
-                        height: 1
                         visible: infoRow.index < infoCard.rows.length - 1
-                        color: IrisStyle.hairline
                     }
                 }
             }
@@ -1406,7 +1489,7 @@ Flickable {
                         Keys.onEnterPressed: if (grid.count > 0) chip.pick(grid.model[0])
                         IrisText {
                             anchors.verticalCenter: parent.verticalCenter
-                            visible: search.text.length === 0
+                            visible: search.text.length === 0 && !search.inputMethodComposing
                             text: Translation.tr("Search emoji")
                             color: IrisStyle.muted
                             font.pixelSize: search.font.pixelSize

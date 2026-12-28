@@ -13,8 +13,8 @@ IrisButton {
     quiet: true
     implicitWidth: Math.round(34 * root.d)
     implicitHeight: implicitWidth
-    buttonRadius: IrisStyle.capsule(height)
-    buttonRadiusPressed: IrisStyle.capsule(height)
+    buttonRadius: IrisDesign.album ? Math.round(height * 0.28) : IrisStyle.capsule(height) // iris-literal: a tile's corner in Album
+    buttonRadiusPressed: root.buttonRadius
     colBackground: IrisStyle.fillQuiet
     colBackgroundHover: IrisStyle.fillHover
     MaterialSymbol {
@@ -22,6 +22,6 @@ IrisButton {
         text: root.glyph
         fill: root.filled ? 1 : 0
         iconSize: Math.round(17 * root.d)
-        color: !root.enabled ? IrisStyle.muted : root.selected ? IrisStyle.accent : IrisStyle.text
+        color: !root.enabled ? IrisStyle.muted : root.selected ? (IrisDesign.album ? IrisTone.solidInk : IrisStyle.accent) : IrisStyle.text
     }
 }

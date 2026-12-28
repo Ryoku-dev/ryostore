@@ -10,7 +10,7 @@ Column {
 
     property real pixelSize: IrisStyle.typeBody
     property color color: IrisStyle.text
-    property color accent: IrisStyle.frameAccent
+    property color accent: IrisStyle.secondaryAccent
     property bool showDay: false
 
     readonly property var parts: {
