@@ -1,0 +1,5 @@
+module inir.modules.ii.frame
+singleton MaterialFrame 1.0 MaterialFrame.qml
+MaterialFrameSurface 1.0 MaterialFrameSurface.qml
+MaterialFrameContour 1.0 MaterialFrameContour.qml
+MaterialContourRegion 1.0 MaterialContourRegion.qml

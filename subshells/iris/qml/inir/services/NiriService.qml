@@ -1,376 +1,2063 @@
 pragma Singleton
+
 pragma ComponentBehavior: Bound
 
+import QtCore
 import QtQuick
 import Quickshell
-import Ryoku.Ui.Singletons
+import Quickshell.Io
+import Quickshell.Wayland
+import inir
+import inir.modules.common
+import inir.services
+import "UmbrielModel.js" as UmbrielModel
+import "HyprlandModel.js" as HyprlandModel
 
-// The window, workspace and output model the family reads, in the shapes the reference's compositor service
-// publishes (numeric ids, `workspace_id`, `layout.pos_in_scrolling_layout`, `focus_timestamp`, outputs keyed by
-// name with a `logical` rectangle). Every fact comes from Ryoku's window-manager seam (Wm, through the
-// CompositorService adapter) and every action rides Wm's neutral actions, so the same API serves any compositor
-// Ryoku runs. What the running compositor cannot do is reported by the flags below (Wm.caps), never dropped:
-// a call it cannot honour returns false.
 Singleton {
     id: root
 
-    // The family keeps window and workspace ids in `int` properties. Wm ids are opaque strings: a decimal one
-    // (niri) keeps its number, any other (a Hyprland address) gets a stable number from 2^30 up for the session.
-    // The maps are plain objects filled in place, so a binding that meets a new id never rebinds the others.
-    readonly property var _toInt: ({ next: 1073741824 })
-    readonly property var _toWm: ({})
-    function _intId(kind: string, key: var): int {
-        const text = String(key ?? "")
-        if (text.length === 0) return -1
-        const slot = kind + ":" + text
-        const known = root._toInt[slot]
-        if (known !== undefined) return known
-        const id = /^\d{1,9}$/.test(text) ? Number(text) : root._toInt.next++
-        root._toInt[slot] = id
-        root._toWm[kind + "#" + id] = text
-        return id
-    }
-    function _wmId(kind: string, id: var): string {
-        const back = root._toWm[kind + "#" + Number(id)]
-        return back !== undefined ? back : String(id)
-    }
-    // Wm's own id for a window or workspace of this model, and back: for surfaces that also hold seam rows.
-    function nativeWindowId(windowId: int): string { return root._wmId("w", windowId) }
-    function nativeWorkspaceId(workspaceId: int): string { return root._wmId("s", workspaceId) }
-    function windowIdOf(nativeId: var): int { return root._intId("w", nativeId) }
-    function workspaceIdOf(nativeId: var): int { return root._intId("s", nativeId) }
+    // Niri's socket, Umbriel's or Hyprland's: under Umbriel this service speaks its JSON-lines IPC
+    // and serves the same model (UmbrielModel.js), so surfaces never need to branch on which one runs.
+    readonly property bool umbriel: CompositorService.isUmbriel
+    readonly property bool hyprland: CompositorService.isHyprland
+    readonly property string socketPath: CompositorService.isUmbriel ? CompositorService.umbrielSocket
+        : CompositorService.isHyprland ? CompositorService.hyprlandSocketDir + "/.socket2.sock"
+        : Quickshell.env("NIRI_SOCKET")
 
-    // ---- what the compositor can do (Wm.caps) ----
-    readonly property bool actionReady: Wm.ready
-    readonly property bool overviewAvailable: Wm.caps.nativeOverview === true
-    readonly property bool workspacesAvailable: Wm.caps.workspaces === true
-    readonly property bool floatAvailable: Wm.caps.windowFloat === true
-    readonly property bool keyboardLayoutSwitchAvailable: Wm.caps.keyboardLayoutSwitch === true
-    readonly property bool outputPowerAvailable: Wm.caps.outputPower === true
-    readonly property bool sessionExitAvailable: Wm.caps.sessionExit === true
-    // Screencasts: Ryoku's seam publishes none and cannot stop one (stopCast answers false).
-    readonly property var casts: []
-    readonly property bool castsAvailable: false
-    // The daemon's doctor owns compositor config health, so the model reports loaded.
-    readonly property bool configLoaded: Wm.ready
-    readonly property bool configLoadFailed: false
-    readonly property string configError: ""
+    property var workspaces: ({})
+    property var allWorkspaces: []
+    property int focusedWorkspaceIndex: 0
+    property string focusedWorkspaceId: ""
+    property var currentOutputWorkspaces: []
+    property string currentOutput: ""
+    property bool _workspaceSnapshotReady: false
+    property bool _windowSnapshotReady: false
+    property bool _configSnapshotReady: false
+    property bool _windowSnapshotPending: false
+    // Cached lists remain presentational during a reconnect. No action or
+    // fullscreen decision is based on them until both snapshots are fresh.
+    readonly property bool modelReady: eventStreamSocket.isConnected && _workspaceSnapshotReady && _windowSnapshotReady
+    readonly property bool actionReady: modelReady && (root.umbriel || root.hyprland || requestSocket.socketConnected)
+
+    // Config load status (updated from ConfigLoaded event)
+    property bool configLoaded: false
+    property bool configLoadFailed: false
+    property string configError: ""
+    property var overviewHotCornersGlobal: ["topLeft"]
+    property var overviewHotCornersByOutput: ({})
+    property var overviewHotCornerOverrides: ({})
+    property bool overviewHotCornersReady: false
+    property string overviewHotCornersError: ""
+    property bool _overviewHotCornersRefreshQueued: false
+
     signal configLoadFinished(bool ok, string error)
-    onConfigLoadedChanged: if (root.configLoaded) root.configLoadFinished(true, "")
+    // Not emitted for the ConfigLoaded niri sends with the initial state of every event stream.
+    signal configReloaded()
 
-    // ---- outputs ----
-    // { name: { name, make, model, logical: { x, y, width, height, scale, transform }, modes, current_mode } }.
-    // Modes come from the full output read CompositorConfig keeps (refresh in mHz, as niri gives it).
-    readonly property var outputs: {
-        const out = {}
-        const full = CompositorConfig.outputs
-        for (const o of Wm.outputs) {
-            const read = full.find(entry => entry.name === o.name)
-            const modes = Array.from(read?.resolutions ?? []).reduce((all, res) =>
-                all.concat(Array.from(res.rates ?? []).map(rate => ({ width: res.width, height: res.height,
-                    refresh_rate: Math.round(Number(rate.rate) * 1000), is_preferred: rate.preferred === true }))), [])
-            const current = read ? modes.findIndex(mode => `${mode.width}x${mode.height}` === read.current_resolution
-                && Math.abs(mode.refresh_rate - Math.round(Number(read.current_rate) * 1000)) < 2) : -1
-            out[o.name] = {
-                name: o.name,
-                make: o.make ?? "",
-                model: o.model ?? "",
-                logical: { x: o.x || 0, y: o.y || 0, width: o.width || 0, height: o.height || 0, scale: o.scale || 1,
-                    transform: ["Normal", "90", "180", "270", "Flipped", "Flipped90", "Flipped180", "Flipped270"][o.transform ?? 0] ?? "Normal" },
-                modes: modes,
-                current_mode: current >= 0 ? current : null
-            }
-        }
-        return out
-    }
-    readonly property var displayScales: {
-        const scales = {}
-        for (const name of Object.keys(root.outputs)) scales[name] = root.outputs[name].logical.scale
-        return scales
-    }
-    readonly property string currentOutput: Wm.focusedOutput
-    Component.onCompleted: CompositorConfig.askOutputs()
+    property var outputs: ({})
+    property var windows: []
+    // Live screencasts (niri 26.04 Cast objects); empty on an older niri that never sends them.
+    property var casts: []
+    property var displayScales: ({})
+    property var mruWindowIds: []
+    property var activeWindow: null  // Currently focused window object
 
-    // ---- workspaces ----
-    readonly property var allWorkspaces: {
-        const byOutput = {}
-        const list = []
-        for (const w of Wm.workspaces) {
-            if (w.special) continue
-            const rank = (byOutput[w.output] = (byOutput[w.output] ?? 0) + 1)
-            const activeWindow = (CompositorService.allWorkspaces.find(entry => entry.id === w.id)?.active_window_id) ?? ""
-            list.push({
-                id: root._intId("s", w.id),
-                idx: Number(w.index) > 0 ? Number(w.index) : (/^\d+$/.test(String(w.name)) ? Number(w.name) : rank),
-                name: w.name ?? null,
-                output: w.output || "",
-                is_active: w.active === true,
-                is_focused: w.active === true && (w.output || "") === Wm.focusedOutput,
-                is_urgent: w.urgent === true,
-                is_occupied: w.occupied === true,
-                active_window_id: String(activeWindow).length > 0 ? root._intId("w", activeWindow) : null,
-                canActivate: w.canActivate !== false
-            })
-        }
-        return list
-    }
-    readonly property var workspaces: {
-        const map = {}
-        for (const w of root.allWorkspaces) map[w.id] = w
-        return map
-    }
-    readonly property int focusedWorkspaceIndex: root.allWorkspaces.findIndex(w => w.is_focused)
-    readonly property string focusedWorkspaceId: {
-        const w = root.allWorkspaces[root.focusedWorkspaceIndex]
-        return w ? String(w.id) : ""
-    }
-    readonly property var currentOutputWorkspaces: root.currentOutput.length > 0
-        ? root.allWorkspaces.filter(w => w.output === root.currentOutput) : root.allWorkspaces
+    readonly property int windowListUpdateIntervalMs: (GameMode.active
+        ? (Config.options?.gameMode?.niriWindowListUpdateIntervalMsGameMode ?? 200)
+        : (Config.options?.gameMode?.niriWindowListUpdateIntervalMs ?? 50))
+
+    property bool inOverview: false
+    readonly property bool singleWindowFullWidthEnabled: Config.options?.compositor?.autoExpandSingleTilingWindow ?? false
+
+    property int currentKeyboardLayoutIndex: 0
+    property var keyboardLayoutNames: []
+    readonly property bool hasMultipleKeyboardLayouts: keyboardLayoutNames.length > 1
+    // Tracks which workspaces have their single window auto-maximized
+    property var _autoMaximizedWs: ({})
 
     signal windowUrgentChanged
+    // Emitted only when membership or a spatial/matching key changes. Consumers
+    // that order windows must not rebuild for title-only event-stream churn.
     signal windowOrderChanged
-    signal windowFocusRequested
+    // Note: activeWindowChanged signal is auto-generated by the activeWindow property
 
-    // ---- windows ----
-    // Focus order as time: the seam's focus history where the compositor keeps one, else when this shell saw each
-    // window take focus. Either way the newest focus has the largest stamp.
-    property var _seen: ({})
-    readonly property double _started: Date.now()
-    Connections {
-        target: Wm
-        function onFocusedWindowChanged(): void {
-            const id = String(Wm.focusedWindow?.id ?? "")
-            if (id.length > 0) root._seen[id] = Date.now()
+    onSingleWindowFullWidthEnabledChanged: {
+        if (!singleWindowFullWidthEnabled) {
+            _autoMaximizedWs = ({})
+            return
         }
-        function onWindowsChanged(): void { root.windowOrderChanged() }
-    }
-    function _stamp(w: var): double {
-        const seen = root._seen[String(w.id)]
-        if (seen !== undefined) return seen
-        return typeof w.focusOrder === "number" && w.focusOrder >= 0 ? root._started - 1000 * (w.focusOrder + 1) : 0
     }
 
-    // Columns and rows read from window geometry where the compositor reports it: tiled windows sharing a left edge
-    // are one column, numbered from 1 left to right, their tiles from 1 top to bottom.
-    function _columns(list: var): var {
-        const pos = {}
-        if (Wm.caps.windowGeometry !== true) return pos
-        const byWs = {}
-        for (const w of list) if (!w.is_floating && w.width > 0) (byWs[w.workspace_id] = byWs[w.workspace_id] ?? []).push(w)
-        for (const ws of Object.keys(byWs)) {
-            const xs = [...new Set(byWs[ws].map(w => Math.round(w.x)))].sort((a, b) => a - b)
-            for (const x of xs) {
-                const column = byWs[ws].filter(w => Math.round(w.x) === x).sort((a, b) => a.y - b.y)
-                column.forEach((w, row) => pos[w.id] = [xs.indexOf(x) + 1, row + 1])
+    DankSocket {
+        id: eventStreamSocket
+        path: root.socketPath
+        connected: CompositorService.isNiri
+
+        readonly property bool isConnected: socketConnected
+        onConnectionStateChanged: {
+            if (!socketConnected) {
+                root.invalidateModel()
+                return
+            }
+            if (root.hyprland) {
+                root._hyprRefresh()
+                refreshOverviewHotCorners()
+                return
+            }
+            if (root.umbriel) {
+                // Whole snapshots of each family, now and on every change.
+                send({ cmd: "subscribe", events: ["outputs", "workspaces", "windows", "overview", "keyboard_layout"] })
+                refreshOverviewHotCorners()
+                return
+            }
+            send('"EventStream"')
+            fetchOutputs()
+            refreshOverviewHotCorners()
+        }
+
+        parser: SplitParser {
+            onRead: line => {
+                if (root.hyprland) {
+                    root.handleHyprlandEvent(line)
+                    return
+                }
+                let event
+                try {
+                    event = JSON.parse(line)
+                } catch (e) {
+                    console.warn("NiriService: Failed to parse event:", line, e)
+                    return
+                }
+                if (root.umbriel) root.handleUmbrielEvent(event)
+                else handleNiriEvent(event)
             }
         }
-        return pos
     }
 
-    readonly property var windows: {
-        const list = CompositorService.windows
-        const pos = root._columns(list)
-        return list.map(w => {
-            const ws = Wm.workspaceById(w.workspace_id)
-            const at = pos[w.id] ?? null
-            const ms = root._stamp(w)
-            return {
-                id: root._intId("w", w.id),
-                nativeWindowId: w.id,
-                title: w.title,
-                app_id: w.app_id,
-                pid: null,
-                workspace_id: root._intId("s", w.workspace_id),
-                is_focused: w.is_active === true,
-                is_floating: w.is_floating === true,
-                is_urgent: w.is_urgent === true,
-                is_minimized: w.is_minimized === true,
-                is_visible: w.is_visible === true,
-                scratchpad: ws?.special === true ? String(ws.name ?? "") : "",
-                layout: {
-                    pos_in_scrolling_layout: at,
-                    tile_size: [w.width, w.height],
-                    window_size: [w.width, w.height],
-                    tile_pos_in_workspace_view: at ? [w.x, w.y] : null,
-                    window_offset_in_tile: [0, 0]
-                },
-                focus_timestamp: { secs: Math.floor(ms / 1000), nanos: Math.round(ms % 1000) * 1000000 },
-                toplevel: w.toplevel
+    DankSocket {
+        id: requestSocket
+        path: root.socketPath
+        connected: CompositorService.niriNative
+    }
+
+    function invalidateModel(): void {
+        root._workspaceSnapshotReady = false
+        root._windowSnapshotReady = false
+        root._configSnapshotReady = false
+        root._windowSnapshotPending = false
+        windowsUpdateTimer.stop()
+        root._windowsDirty = false
+        root._windowOrderDirty = false
+        root._pendingWindows = []
+        root._latestFocusedWindowId = undefined
+        root.inOverview = false
+        root.casts = []
+        root._autoMaximizedWs = ({})
+        singleWindowCheckTimer.stop()
+        fetchOutputsDebounce.stop()
+        fetchOutputsProcess.running = false
+        root._umbrielWorkspaces = null
+        root._umbrielQueue = []
+        root._umbrielAcknowledgedFocus = null
+        umbrielRequest.remaining = []
+        umbrielRequest.acknowledged = false
+        umbrielRequestTimeout.stop()
+        umbrielRequest.current = null
+        umbrielRequest.connected = false
+        hyprRefreshTimer.stop()
+        hyprRequestTimeout.stop()
+        const pending = [hyprRequest.current].concat(root._hyprQueue)
+        root._hyprQueue = []
+        hyprRequest.current = null
+        hyprRequest.reply = ""
+        hyprRequest.connected = false
+        root._hyprSnapshotQueued = false
+        root._hyprSnapshotStale = false
+        root._hyprSeen = ({})
+        // Finish outstanding read callbacks, but never replay old actions
+        // or feed a partial snapshot into the next connection.
+        for (const request of pending)
+            if (typeof request?.answer === "function" && request.text === "j/binds")
+                request.answer("")
+    }
+
+    // ── Umbriel ──────────────────────────────────────────────────────────────────────────────────────────────────
+    // Umbriel answers one request per connection and closes it, so actions go out one at a time, in order (a focus
+    // before the move that needs it), each on its own connection.
+    property var _umbrielIds: root.hyprland ? HyprlandModel.newIds() : UmbrielModel.newIds()
+    // Umbriel's own id for one of its window numbers (also its foreign-toplevel identifier, what captures take).
+    function umbrielWindowKey(id: int): var { return root.umbriel || root.hyprland ? UmbrielModel.windowKey(root._umbrielIds, id) ?? null : null }
+    property var _umbrielQueue: []
+    property var _umbrielAcknowledgedFocus: null
+    property var _umbrielUnmapped: ({})
+    property var _umbrielWorkspaces: null
+
+    Socket {
+        id: umbrielRequest
+        path: root.socketPath
+        property var current: null
+        property var remaining: []
+        property bool acknowledged: false
+        onConnectionStateChanged: {
+            if (connected) {
+                write(JSON.stringify(current) + "\n")
+                flush()
+                umbrielRequestTimeout.restart()
+            } else if (current) {
+                // A focused-window action depends on successful prior focus.
+                // A refusal, malformed response or disconnect cancels only
+                // the remainder of this logical request, never later requests.
+                if (!acknowledged) remaining = []
+                else if (current.action === "window-focus")
+                    root._umbrielAcknowledgedFocus = current.window
+                else if (current.action !== "window-move-to-workspace" && current.action !== "window-toggle-fullscreen")
+                    root._umbrielAcknowledgedFocus = null
+                current = null
+                umbrielRequestTimeout.stop()
+                Qt.callLater(root._umbrielNext)
+            }
+        }
+        parser: SplitParser {
+            onRead: line => {
+                try {
+                    const reply = JSON.parse(line)
+                    umbrielRequest.acknowledged = reply !== null
+                        && Object.prototype.hasOwnProperty.call(reply, "ok") && reply.err === undefined
+                    if (!umbrielRequest.acknowledged)
+                        console.warn("NiriService: Umbriel refused", umbrielRequest.current?.action ?? umbrielRequest.current?.cmd, "-", reply?.err ?? "invalid reply")
+                } catch (e) {
+                    console.warn("NiriService: Umbriel returned an invalid reply")
+                }
+                umbrielRequest.connected = false
+            }
+        }
+    }
+
+    Timer {
+        id: umbrielRequestTimeout
+        interval: 2000
+        onTriggered: {
+            console.warn("NiriService: Umbriel did not answer", umbrielRequest.current?.action ?? "")
+            umbrielRequest.connected = false
+        }
+    }
+
+    function _umbrielSend(requests): bool {
+        if (!root.umbriel || !eventStreamSocket.isConnected || requests.length === 0)
+            return false
+        root._umbrielQueue = root._umbrielQueue.concat([requests])
+        if (!umbrielRequest.current)
+            root._umbrielNext()
+        return true
+    }
+
+    function _umbrielNext(): void {
+        if (!eventStreamSocket.isConnected || umbrielRequest.current)
+            return
+        if (umbrielRequest.remaining.length === 0) {
+            while (root._umbrielQueue.length > 0 && umbrielRequest.remaining.length === 0) {
+                const batch = root._umbrielQueue[0]
+                root._umbrielQueue = root._umbrielQueue.slice(1)
+                umbrielRequest.remaining = Array.isArray(batch) ? batch : root._umbrielRequests(batch, true)
+            }
+            if (umbrielRequest.remaining.length === 0) {
+                root._umbrielAcknowledgedFocus = null
+                return
+            }
+        }
+        umbrielRequest.current = umbrielRequest.remaining[0]
+        umbrielRequest.remaining = umbrielRequest.remaining.slice(1)
+        umbrielRequest.acknowledged = false
+        umbrielRequest.connected = true
+    }
+
+    function _umbrielEnqueueAction(request): bool {
+        if (!root.umbriel || !eventStreamSocket.isConnected || root._umbrielRequests(request).length === 0)
+            return false
+        root._umbrielQueue = root._umbrielQueue.concat([request])
+        if (!umbrielRequest.current)
+            root._umbrielNext()
+        return true
+    }
+
+    function _umbrielRequests(request, dispatch = false): var {
+        const requests = UmbrielModel.actionRequests(root._umbrielIds, request, {
+            workspaceRef: id => {
+                const ws = root.workspaces[id]
+                return ws ? { workspace: ws.idx, output: ws.output } : null
+            },
+            currentOutput: () => root.currentOutput,
+            windowWorkspaceRef: key => {
+                const w = root.liveWindows.find(w => UmbrielModel.windowKey(root._umbrielIds, w.id) === key)
+                const ws = w && !w.scratchpad ? root.workspaces[w.workspace_id] : null
+                return ws ? { workspace: ws.idx, output: ws.output } : null
+            },
+            focusedWindowKey: () => {
+                if (dispatch && root._umbrielAcknowledgedFocus !== null)
+                    return root._umbrielAcknowledgedFocus
+                const focused = root.liveWindows.find(w => w.is_focused)
+                return focused ? UmbrielModel.windowKey(root._umbrielIds, focused.id) : null
+            }
+        })
+        if (requests.length === 0) {
+            const name = Object.keys(request?.Action ?? {})[0] ?? JSON.stringify(request)
+            if (!root._umbrielUnmapped[name]) {
+                root._umbrielUnmapped[name] = true
+                console.info("NiriService: Umbriel has no equal for", name)
+            }
+        }
+        return requests
+    }
+
+    function handleUmbrielEvent(event): void {
+        const data = event?.data
+        switch (event?.event) {
+        case "outputs":
+            root.handleOutputsChanged({ outputs: UmbrielModel.outputs(root._umbrielIds, data) })
+            if (root._umbrielWorkspaces)
+                root.handleWorkspacesChanged({ workspaces: UmbrielModel.workspaces(root._umbrielIds, root._umbrielWorkspaces) })
+            break
+        case "workspaces":
+            root._umbrielWorkspaces = data
+            root.handleWorkspacesChanged({ workspaces: UmbrielModel.workspaces(root._umbrielIds, data) })
+            root._umbrielSyncLayout()
+            break
+        case "windows":
+            root._applyWindowSnapshot(UmbrielModel.windows(root._umbrielIds, data, Date.now()))
+            break
+        case "overview":
+            root.handleOverviewChanged({ is_open: !!data?.open })
+            break
+        case "keyboard_layout":
+            root.applyKeyboardLayouts(UmbrielModel.keyboardLayouts(data))
+            break
+        default:
+            if (event?.err !== undefined)
+                console.warn("NiriService: Umbriel refused the subscription:", event.err)
+        }
+    }
+
+    function _applyWindowSnapshot(next): void {
+        const before = new Map((root.liveWindows ?? []).map(w => [w.id, w.workspace_id]))
+        const focusedBefore = root._latestFocusedWindowId
+        if (root.mruWindowIds.length > 0)
+            root.mruWindowIds = root.mruWindowIds.filter(id => next.some(w => w.id === id))
+        root.handleWindowsChanged({ windows: next })
+        // Niri tells focus apart (WindowFocusChanged); here it is read off the snapshot, for the recent order.
+        if (root._latestFocusedWindowId !== null && root._latestFocusedWindowId !== focusedBefore)
+            root.handleWindowFocusChanged({ id: root._latestFocusedWindowId })
+        // A window that came or went changes how many tile its workspace (the single-window policy).
+        const after = new Map(next.map(w => [w.id, w.workspace_id]))
+        const touched = new Set()
+        for (const [id, ws] of before) if (!after.has(id) && ws !== null) touched.add(ws)
+        for (const [id, ws] of after) if (!before.has(id) && ws !== null) touched.add(ws)
+        for (const ws of touched) root._scheduleSingleWindowCheck(ws)
+    }
+
+    property bool hyprlandBlur: false
+    property var _hyprQueue: []
+    property var _hyprUnmapped: ({})
+    property var _hyprSeen: ({})
+    property var _hyprDevices: null
+    property var _hyprLayoutNames: null
+    property int _hyprLayoutCodes: 0
+    property bool _hyprSnapshotQueued: false
+    property bool _hyprSnapshotStale: false
+    readonly property var _hyprModes: ({ "off": "scrolling", "master-left": "master", "master-right": "master",
+                                         "columns": "dwindle", "monocle": "monocle" })
+
+    Socket {
+        id: hyprRequest
+        path: CompositorService.hyprlandSocketDir + "/.socket.sock"
+        property var current: null
+        property string reply: ""
+        onConnectionStateChanged: {
+            if (connected) {
+                write(current.text)
+                flush()
+                hyprRequestTimeout.restart()
+            } else if (current) {
+                root._hyprAnswered()
+            }
+        }
+        parser: SplitParser {
+            splitMarker: ""
+            onRead: chunk => hyprRequest.reply += chunk
+        }
+    }
+
+    Timer {
+        id: hyprRequestTimeout
+        interval: 2000
+        onTriggered: {
+            console.warn("NiriService: Hyprland did not answer", String(hyprRequest.current?.text ?? "").slice(0, 80))
+            hyprRequest.connected = false
+            if (hyprRequest.current)
+                root._hyprAnswered()
+        }
+    }
+
+    Timer {
+        id: hyprRefreshTimer
+        interval: root.windowListUpdateIntervalMs
+        onTriggered: root._hyprSnapshot()
+    }
+
+    FileView {
+        path: root.hyprland && root._hyprLayoutCodes > 1 && root._hyprLayoutNames === null
+            ? (Quickshell.env("XKB_CONFIG_ROOT") || "/usr/share/X11/xkb") + "/rules/base.lst" : ""
+        printErrors: false
+        onLoaded: {
+            root._hyprLayoutNames = HyprlandModel.layoutCatalog(text())
+            root._hyprApplyKeyboard()
+        }
+        onLoadFailed: root._hyprLayoutNames = ({})
+    }
+
+    function readHyprlandBinds(answer): bool {
+        return root._hyprSend("j/binds", answer)
+    }
+
+    function _hyprSend(text: string, answer): bool {
+        if (!root.hyprland || !eventStreamSocket.isConnected || text.length === 0)
+            return false
+        root._hyprQueue = root._hyprQueue.concat([{ text: text, answer: answer ?? null }])
+        if (!hyprRequest.current)
+            root._hyprNext()
+        return true
+    }
+
+    function _hyprNext(): void {
+        if (!eventStreamSocket.isConnected || hyprRequest.current || root._hyprQueue.length === 0)
+            return
+        hyprRequest.current = root._hyprQueue[0]
+        root._hyprQueue = root._hyprQueue.slice(1)
+        hyprRequest.reply = ""
+        hyprRequest.connected = true
+    }
+
+    function _hyprAnswered(): void {
+        const done = hyprRequest.current
+        const text = hyprRequest.reply
+        hyprRequest.current = null
+        hyprRequest.reply = ""
+        hyprRequestTimeout.stop()
+        if (eventStreamSocket.isConnected && typeof done?.answer === "function")
+            done.answer(text)
+        Qt.callLater(root._hyprNext)
+    }
+
+    function _hyprChecked(text: string): void {
+        root._hyprSend(text, reply => {
+            if (!reply.trim().startsWith("ok"))
+                console.warn("NiriService: Hyprland refused", text, "-", reply.trim())
+        })
+    }
+
+    function _hyprAct(request): bool {
+        const requests = HyprlandModel.actionRequests(root._umbrielIds, request, {
+            activeWorkspaceRef: () => root._umbrielIds.workspaceRef[root.allWorkspaces.find(ws => ws.is_focused)?.id]
+        })
+        if (requests.length === 0 || !eventStreamSocket.isConnected) {
+            const name = Object.keys(request?.Action ?? {})[0] ?? JSON.stringify(request)
+            if (requests.length === 0 && !root._hyprUnmapped[name]) {
+                root._hyprUnmapped[name] = true
+                console.info("NiriService: Hyprland has no equal for", name)
+            }
+            return false
+        }
+        for (const text of requests)
+            root._hyprChecked(text)
+        root._hyprRefresh()
+        return true
+    }
+
+    function _hyprRefresh(): void {
+        if (root.hyprland && !hyprRefreshTimer.running)
+            hyprRefreshTimer.start()
+    }
+
+    function _hyprSnapshot(): void {
+        if (root._hyprSnapshotQueued) {
+            root._hyprSnapshotStale = true
+            return
+        }
+        root._hyprSnapshotQueued = root._hyprSend(HyprlandModel.snapshotRequest, text => {
+            root._hyprSnapshotQueued = false
+            root._hyprApply(text)
+            if (root._hyprSnapshotStale) {
+                root._hyprSnapshotStale = false
+                root._hyprRefresh()
             }
         })
     }
-    readonly property var liveWindows: root.windows
-    readonly property var mruWindowIds: root.windows.slice()
-        .sort((a, b) => (b.focus_timestamp.secs * 1e9 + b.focus_timestamp.nanos) - (a.focus_timestamp.secs * 1e9 + a.focus_timestamp.nanos))
-        .map(w => w.id)
-    readonly property var activeWindow: root.windows.find(w => w.is_focused) ?? null
 
-    // ---- overview ----
-    readonly property bool inOverview: Wm.overviewOpen
-
-    // ---- keyboard ----
-    readonly property var keyboardLayoutNames: CompositorService.keyboardLayoutNames
-    readonly property int currentKeyboardLayoutIndex: CompositorService.currentKeyboardLayoutIndex
-    readonly property bool hasMultipleKeyboardLayouts: root.keyboardLayoutNames.length > 1
-
-    // ---- scratchpad: the compositor's scratch workspace (Wm window.hide / special workspaces) ----
-    readonly property bool scratchpadAvailable: Wm.caps.specialWorkspace === true
-    readonly property var scratchpadWindows: root.windows.filter(w => w.scratchpad.length > 0)
-    readonly property bool scratchpadShown: root.scratchpadWindows.some(w => w.is_visible)
-
-    // ---- actions ----
-    // The reference's IPC requests, read and carried out through Wm. Answers false for one the running compositor
-    // cannot do or this seam does not carry.
-    function send(request: var): bool {
-        const action = request?.Action ?? {}
-        const name = Object.keys(action)[0] ?? ""
-        const args = action[name] ?? {}
-        const ref = args.reference ?? {}
-        switch (name) {
-        case "ToggleOverview": return root.toggleOverview()
-        case "FocusWorkspace": return ref.Id !== undefined ? root.switchToWorkspaceById(ref.Id) : root.switchToWorkspace(Number(ref.Index ?? 1))
-        case "FocusWorkspaceUp": return root.focusWorkspaceUp()
-        case "FocusWorkspaceDown": return root.focusWorkspaceDown()
-        case "FocusWindow": return root.focusWindow(args.id)
-        case "CloseWindow": return root.closeWindow(args.id ?? root.activeWindow?.id ?? -1)
-        case "MoveWindowToWorkspace":
-            return ref.Id !== undefined ? root.moveWindowToWorkspaceById(args.window_id ?? root.activeWindow?.id ?? -1, ref.Id, args.focus)
-                : root.moveWindowToWorkspace(args.window_id ?? root.activeWindow?.id ?? -1, Number(ref.Index ?? 1), args.focus)
-        case "ToggleWindowFloating": return root.toggleWindowFloating(args.id ?? root.activeWindow?.id ?? -1)
-        case "MaximizeColumn": return root.maximizeColumn()
-        case "SwitchLayout": return args.layout === "Prev" ? root.switchLayoutPrevious() : root.switchLayout()
-        case "PowerOffMonitors": return root.powerOffMonitors()
-        case "PowerOnMonitors": return root.powerOnMonitors()
-        case "Quit": return root.quit()
-        case "MoveWindowToScratchpad": return root.moveWindowToScratchpad(args.id ?? root.activeWindow?.id ?? -1)
-        case "RestoreWindowFromScratchpad": return root.restoreWindowFromScratchpad(args.id ?? -1)
-        case "ToggleScratchpad": return root.toggleScratchpad(args.scratchpad ?? "")
-        case "StopCast": return root.stopCast(args.session_id)
+    function _hyprApply(text: string): void {
+        const parts = text.split("\n\n\n").map(part => part.trim())
+        let monitors, list, clients, devices, active, blur
+        try {
+            monitors = JSON.parse(parts[0])
+            list = JSON.parse(parts[1])
+            clients = JSON.parse(parts[2])
+            devices = JSON.parse(parts[3])
+            active = JSON.parse(parts[4])
+            blur = JSON.parse(parts[5])
+        } catch (e) {
+            console.warn("NiriService: Hyprland's state is unreadable:", e)
+            return
         }
+        const ids = root._umbrielIds
+        const seen = root._hyprSeen
+        if (seen.monitors !== parts[0]) {
+            seen.monitors = parts[0]
+            root.handleOutputsChanged({ outputs: HyprlandModel.outputs(ids, monitors) })
+        }
+        root.hyprlandBlur = blur?.bool === true || blur?.int === 1
+        const next = HyprlandModel.windows(ids, clients, active?.address ?? "", parts[6] ?? "", Date.now())
+        const nextWorkspaces = HyprlandModel.workspaces(ids, list, monitors, next)
+        const workspacesText = JSON.stringify(nextWorkspaces)
+        if (seen.workspaces !== workspacesText) {
+            seen.workspaces = workspacesText
+            root.handleWorkspacesChanged({ workspaces: nextWorkspaces })
+        }
+        const windowsText = JSON.stringify(next)
+        if (seen.windows !== windowsText) {
+            seen.windows = windowsText
+            root._applyWindowSnapshot(next)
+        }
+        root._hyprDevices = devices
+        root._hyprApplyKeyboard()
+        root._umbrielSyncLayout()
+    }
+
+    function _hyprApplyKeyboard(): void {
+        const layouts = HyprlandModel.keyboardLayouts(root._hyprDevices, root._hyprLayoutNames)
+        root._hyprLayoutCodes = layouts.codes
+        if (layouts.current_idx !== root.currentKeyboardLayoutIndex
+                || JSON.stringify(layouts.names) !== JSON.stringify(root.keyboardLayoutNames))
+            root.applyKeyboardLayouts(layouts)
+    }
+
+    function _hyprRetitle(data: string): void {
+        const comma = data.indexOf(",")
+        const id = comma > 0 ? HyprlandModel.windowAt(root._umbrielIds, data.slice(0, comma)) : null
+        if (id === null)
+            return
+        const title = data.slice(comma + 1)
+        const list = root.liveWindows
+        const index = list.findIndex(w => w.id === id)
+        if (index < 0 || list[index].title === title)
+            return
+        const updated = list.slice()
+        updated[index] = Object.assign({}, list[index], { title: title })
+        root.scheduleWindowsUpdate(updated)
+    }
+
+    function handleHyprlandEvent(line: string): void {
+        const split = line.indexOf(">>")
+        if (split < 0)
+            return
+        const data = line.slice(split + 2)
+        switch (line.slice(0, split)) {
+        case "activewindowv2": {
+            const id = HyprlandModel.windowAt(root._umbrielIds, data)
+            if (id !== null || HyprlandModel.address(data).length === 0)
+                root.handleWindowFocusChanged({ id: id })
+            break
+        }
+        case "windowtitlev2":
+            root._hyprRetitle(data)
+            return
+        case "urgent":
+            HyprlandModel.markUrgent(root._umbrielIds, data)
+            break
+        case "windowtitle":
+        case "activewindow":
+        case "openlayer":
+        case "closelayer":
+        case "screencast":
+        case "screencastv2":
+        case "bell":
+        case "submap":
+            return
+        }
+        root._hyprRefresh()
+    }
+
+    Process {
+        id: fetchOutputsProcess
+        command: ["niri", "msg", "-j", "outputs"]
+
+        stdout: StdioCollector {
+            id: fetchOutputsCollector
+            onStreamFinished: {
+                try {
+                    if (!eventStreamSocket.isConnected) return
+                    const outputsData = JSON.parse(fetchOutputsCollector.text)
+                    if (JSON.stringify(outputsData) === JSON.stringify(outputs))
+                        return
+                    outputs = outputsData
+                    console.info("NiriService: Loaded", Object.keys(outputsData).length, "outputs")
+                    updateDisplayScales()
+                    if (windows.length > 0) {
+                        windows = sortWindowsByLayout(windows)
+                    }
+                    windowOrderChanged()
+                } catch (e) {
+                    console.warn("NiriService: Failed to parse outputs:", e)
+                }
+            }
+        }
+    }
+
+    Process {
+        id: overviewHotCornersProcess
+        environment: ({ INIR_SHELL: Directories.shellRootPath })
+        command: [
+            Directories.accelPath,
+            "niri-config",
+            "get-hot-corners"
+        ]
+
+        stdout: StdioCollector { id: overviewHotCornersCollector }
+
+        onExited: exitCode => {
+            if (exitCode === 0) {
+                try {
+                    const data = JSON.parse(overviewHotCornersCollector.text)
+                    root.overviewHotCornersGlobal = Array.isArray(data.global)
+                        ? data.global : ["topLeft"]
+                    root.overviewHotCornerOverrides = data.overrides ?? ({})
+                    root.overviewHotCornersByOutput = data.effective ?? ({})
+                    root.overviewHotCornersReady = true
+                    root.overviewHotCornersError = ""
+                } catch (e) {
+                    root.overviewHotCornersError = String(e)
+                }
+            } else {
+                root.overviewHotCornersError = "get-hot-corners exited " + exitCode
+            }
+
+            if (root._overviewHotCornersRefreshQueued) {
+                root._overviewHotCornersRefreshQueued = false
+                overviewHotCornersProcess.running = true
+            }
+        }
+    }
+
+
+    // Debounce timer for fetchOutputs
+    Timer {
+        id: fetchOutputsDebounce
+        interval: 200
+        onTriggered: {
+            if (CompositorService.niriNative)
+                fetchOutputsProcess.running = true
+        }
+    }
+
+    Timer {
+        id: singleWindowCheckTimer
+        interval: 150
+        repeat: false
+        property int targetWsId: -1
+        onTriggered: root._applySingleWindowPolicy(targetWsId)
+    }
+
+    Connections {
+        target: Quickshell
+        function onScreensChanged(): void { root.fetchOutputs() }
+    }
+    Variants {
+        model: CompositorService.niriNative ? Quickshell.screens : []
+        QtObject {
+            required property ShellScreen modelData
+            readonly property string shape: [modelData.x, modelData.y, modelData.width, modelData.height, modelData.devicePixelRatio].join(" ")
+            onShapeChanged: root.fetchOutputs()
+        }
+    }
+
+    function fetchOutputs() {
+        // Umbriel sends its outputs as they change.
+        if (!CompositorService.niriNative || !eventStreamSocket.isConnected)
+            return
+        fetchOutputsDebounce.restart()
+    }
+
+    function refreshOverviewHotCorners(): void {
+        if (root.umbriel || root.hyprland) {
+            // Umbriel's hot corners are its own ([hot_corners] in its config, off in iNiR's): none to stay clear of.
+            root.overviewHotCornersGlobal = []
+            root.overviewHotCornersByOutput = ({})
+            root.overviewHotCornerOverrides = ({})
+            root.overviewHotCornersReady = true
+            return
+        }
+        if (!CompositorService.niriNative)
+            return
+        if (overviewHotCornersProcess.running) {
+            root._overviewHotCornersRefreshQueued = true
+            return
+        }
+        overviewHotCornersProcess.running = true
+    }
+
+    function overviewHotCornersForOutput(outputName: string): var {
+        const configured = root.overviewHotCornersByOutput?.[outputName]
+        if (Array.isArray(configured))
+            return configured
+        const exactOverride = root.overviewHotCornerOverrides?.[outputName]
+        if (Array.isArray(exactOverride))
+            return exactOverride
+        return Array.isArray(root.overviewHotCornersGlobal)
+            ? root.overviewHotCornersGlobal : ["topLeft"]
+    }
+
+    function isOverviewHotCornerActive(outputName: string, cornerName: string): bool {
+        return root.overviewHotCornersForOutput(outputName).includes(cornerName)
+    }
+
+    // Schedule a single-window check for a specific workspace after niri settles focus
+    function _scheduleSingleWindowCheck(wsId): void {
+        if (!root.actionReady || !root.singleWindowFullWidthEnabled)
+            return
+        if (GameMode.active || root.inOverview)
+            return
+        singleWindowCheckTimer.targetWsId = wsId
+        singleWindowCheckTimer.restart()
+    }
+
+    // Core logic: count tiling windows on workspace, maximize or un-maximize accordingly
+    function _applySingleWindowPolicy(wsId): void {
+        if (!root.actionReady || !root.singleWindowFullWidthEnabled || wsId < 0)
+            return
+        if (GameMode.active || root.inOverview)
+            return
+
+        // Use the freshest window data available
+        const winList = root._windowsDirty ? root._pendingWindows : root.windows
+        const tilingWins = winList.filter(w => w.workspace_id === wsId && !w.is_floating)
+        const isAutoMaxed = root._autoMaximizedWs[wsId] !== undefined
+
+        if (tilingWins.length === 1) {
+            const win = tilingWins[0]
+            if (GameMode.isWindowFullscreen(win))
+                return
+            if (isAutoMaxed && root._autoMaximizedWs[wsId] === win.id)
+                return
+
+            // Window is already focused by niri (it's the only one), just maximize
+            root.maximizeColumn()
+            const next = Object.assign({}, root._autoMaximizedWs)
+            next[wsId] = win.id
+            root._autoMaximizedWs = next
+        } else if (isAutoMaxed && tilingWins.length > 1) {
+            // Umbriel restores the tiled window when another window joins Dwindle/Master.
+            // Avoid toggling it back to maximized using an asynchronous snapshot.
+            const trackedId = root._autoMaximizedWs[wsId]
+            const trackedWin = tilingWins.find(w => w.id === trackedId)
+            if (!root.umbriel || (trackedWin && trackedWin.is_maximized)) {
+                root.focusWindow(trackedId)
+                root.maximizeColumn()
+            }
+
+            const next = Object.assign({}, root._autoMaximizedWs)
+            delete next[wsId]
+            root._autoMaximizedWs = next
+        } else if (isAutoMaxed && tilingWins.length === 0) {
+            // All windows gone, just clean up tracking
+            const next = Object.assign({}, root._autoMaximizedWs)
+            delete next[wsId]
+            root._autoMaximizedWs = next
+        }
+    }
+
+    function updateDisplayScales() {
+        if (!outputs || Object.keys(outputs).length === 0)
+            return
+
+        const scales = {}
+        for (const outputName in outputs) {
+            const output = outputs[outputName]
+            if (output.logical && output.logical.scale !== undefined) {
+                scales[outputName] = output.logical.scale
+            }
+        }
+
+        displayScales = scales
+    }
+
+    function sortWindowsByLayout(windowList) {
+        const enriched = windowList.map(w => {
+            const ws = workspaces[w.workspace_id]
+            if (!ws) {
+                return {
+                    window: w,
+                    outputX: 999999,
+                    outputY: 999999,
+                    wsIdx: 999999,
+                    col: 999999,
+                    row: 999999
+                }
+            }
+
+            const outputInfo = outputs[ws.output]
+            const outputX = (outputInfo && outputInfo.logical) ? outputInfo.logical.x : 999999
+            const outputY = (outputInfo && outputInfo.logical) ? outputInfo.logical.y : 999999
+
+            const pos = w.layout?.pos_in_scrolling_layout
+            const col = (pos && pos.length >= 2) ? pos[0] : 999999
+            const row = (pos && pos.length >= 2) ? pos[1] : 999999
+
+            return {
+                window: w,
+                outputX: outputX,
+                outputY: outputY,
+                wsIdx: ws.idx,
+                col: col,
+                row: row
+            }
+        })
+
+        enriched.sort((a, b) => {
+            if (a.outputX !== b.outputX) return a.outputX - b.outputX
+            if (a.outputY !== b.outputY) return a.outputY - b.outputY
+            if (a.wsIdx !== b.wsIdx) return a.wsIdx - b.wsIdx
+            if (a.col !== b.col) return a.col - b.col
+            if (a.row !== b.row) return a.row - b.row
+            return a.window.id - b.window.id
+        })
+
+        return enriched.map(e => e.window)
+    }
+
+    function handleNiriEvent(event) {
+        const eventType = Object.keys(event)[0]
+
+        // During GameMode, skip non-essential events to reduce CPU usage.
+        // WindowsChanged and WindowLayoutsChanged MUST remain — they carry the
+        // window size updates that GameMode needs to detect fullscreen exit.
+        if (GameMode.active) {
+            const criticalEvents = [
+                'WindowFocusChanged',
+                'WindowClosed',
+                'WindowOpenedOrChanged',
+                'WindowsChanged',
+                'WindowLayoutsChanged',
+                'WorkspaceActivated',
+                'WorkspaceActiveWindowChanged',
+                'WorkspacesChanged',
+                'OutputsChanged',
+                'ConfigLoaded',
+                'OverviewOpenedOrClosed',
+                'KeyboardLayoutsChanged',
+                'KeyboardLayoutSwitched',
+                'CastsChanged',
+                'CastStartedOrChanged',
+                'CastStopped',
+            ]
+            if (!criticalEvents.includes(eventType)) {
+                return
+            }
+        }
+
+        switch (eventType) {
+        case 'WorkspacesChanged':
+            handleWorkspacesChanged(event.WorkspacesChanged)
+            break
+        case 'WorkspaceActivated':
+            handleWorkspaceActivated(event.WorkspaceActivated)
+            break
+        case 'WorkspaceActiveWindowChanged':
+            handleWorkspaceActiveWindowChanged(event.WorkspaceActiveWindowChanged)
+            break
+        case 'WindowFocusChanged':
+            handleWindowFocusChanged(event.WindowFocusChanged)
+            break
+        case 'WindowsChanged':
+            handleWindowsChanged(event.WindowsChanged)
+            break
+        case 'WindowClosed':
+            handleWindowClosed(event.WindowClosed)
+            break
+        case 'WindowOpenedOrChanged':
+            handleWindowOpenedOrChanged(event.WindowOpenedOrChanged)
+            break
+        case 'WindowLayoutsChanged':
+            handleWindowLayoutsChanged(event.WindowLayoutsChanged)
+            break
+        case 'OutputsChanged':
+            handleOutputsChanged(event.OutputsChanged)
+            break
+        case 'OverviewOpenedOrClosed':
+            handleOverviewChanged(event.OverviewOpenedOrClosed)
+            break
+        case 'ConfigLoaded':
+            handleConfigLoaded(event.ConfigLoaded)
+            break
+        case 'KeyboardLayoutsChanged':
+            handleKeyboardLayoutsChanged(event.KeyboardLayoutsChanged)
+            break
+        case 'KeyboardLayoutSwitched':
+            handleKeyboardLayoutSwitched(event.KeyboardLayoutSwitched)
+            break
+        case 'WorkspaceUrgencyChanged':
+            handleWorkspaceUrgencyChanged(event.WorkspaceUrgencyChanged)
+            break
+        case 'CastsChanged':
+            root.casts = Array.from(event.CastsChanged?.casts ?? [])
+            break
+        case 'CastStartedOrChanged': {
+            const cast = event.CastStartedOrChanged?.cast
+            if (cast) root.casts = root.casts.filter(c => c.stream_id !== cast.stream_id).concat([cast])
+            break
+        }
+        case 'CastStopped':
+            root.casts = root.casts.filter(c => c.stream_id !== event.CastStopped?.stream_id)
+            break
+        }
+    }
+
+    function handleWorkspacesChanged(data) {
+        const newWorkspaces = {}
+
+        for (const ws of data.workspaces) {
+            const oldWs = root._workspaceSnapshotReady ? root.workspaces[ws.id] : null
+            const updatedWs = {}
+            for (const prop in ws)
+                updatedWs[prop] = ws[prop]
+
+            // Current Niri includes active_window_id in WorkspacesChanged and
+            // that snapshot is authoritative. The original integration predates
+            // that field and always copied the cached value over the fresh one;
+            // once the cache held null, fullscreen/output ownership could stay
+            // stale even while `niri msg workspaces` reported the real active
+            // window. Preserve the cached value only for older event payloads
+            // that genuinely omit the field.
+            if (updatedWs.active_window_id === undefined
+                    && oldWs && oldWs.active_window_id !== undefined)
+                updatedWs.active_window_id = oldWs.active_window_id
+
+            newWorkspaces[ws.id] = updatedWs
+        }
+
+        root.workspaces = newWorkspaces
+        allWorkspaces = Object.values(newWorkspaces).sort((a, b) => a.idx - b.idx)
+
+        focusedWorkspaceIndex = allWorkspaces.findIndex(w => w.is_focused)
+        if (focusedWorkspaceIndex >= 0) {
+            const focusedWs = allWorkspaces[focusedWorkspaceIndex]
+            focusedWorkspaceId = focusedWs.id
+            currentOutput = focusedWs.output || ""
+        } else {
+            focusedWorkspaceIndex = 0
+            focusedWorkspaceId = ""
+            currentOutput = ""
+        }
+
+        updateCurrentOutputWorkspaces()
+        root._workspaceSnapshotReady = true
+        windowOrderChanged()
+    }
+
+    function handleWorkspaceActivated(data) {
+        const ws = root.workspaces[data.id]
+        if (!ws) {
+            return
+        }
+        const output = ws.output
+
+        const updatedWorkspaces = {}
+        let hasChanges = false
+
+        for (const id in root.workspaces) {
+            const workspace = root.workspaces[id]
+            const got_activated = workspace.id === data.id
+            const needsUpdate = (workspace.output === output) || data.focused
+
+            if (!needsUpdate) {
+                updatedWorkspaces[id] = workspace
+                continue
+            }
+
+            const updatedWs = {}
+            for (let prop in workspace) {
+                updatedWs[prop] = workspace[prop]
+            }
+
+            if (workspace.output === output) {
+                updatedWs.is_active = got_activated
+            }
+
+            if (data.focused) {
+                updatedWs.is_focused = got_activated
+            }
+
+            updatedWorkspaces[id] = updatedWs
+            hasChanges = true
+        }
+
+        if (!hasChanges) return
+        root.workspaces = updatedWorkspaces
+
+        allWorkspaces = Object.values(updatedWorkspaces).sort((a, b) => a.idx - b.idx)
+
+        focusedWorkspaceIndex = allWorkspaces.findIndex(w => w.is_focused)
+        if (focusedWorkspaceIndex >= 0) {
+            const focusedWs = allWorkspaces[focusedWorkspaceIndex]
+            focusedWorkspaceId = focusedWs.id
+            currentOutput = focusedWs.output || ""
+        } else {
+            focusedWorkspaceIndex = 0
+            focusedWorkspaceId = ""
+        }
+
+        updateCurrentOutputWorkspaces()
+
+        // When switching to a workspace, check single-window policy
+        if (data.focused) {
+            _scheduleSingleWindowCheck(data.id)
+        }
+    }
+
+    function handleWindowFocusChanged(data) {
+        const focusedWindowId = data.id
+        root._latestFocusedWindowId = focusedWindowId
+
+        if (focusedWindowId !== null && focusedWindowId !== undefined) {
+            const newOrder = []
+            for (let i = 0; i < mruWindowIds.length; i++) {
+                const id = mruWindowIds[i]
+                if (id !== focusedWindowId) {
+                    newOrder.push(id)
+                }
+            }
+            newOrder.unshift(focusedWindowId)
+            mruWindowIds = newOrder
+        }
+
+        const currentList = root._windowsDirty ? root._pendingWindows : root.windows
+        scheduleWindowsUpdate(currentList)
+        const focusedWindow = currentList.find(window => window.id === focusedWindowId)
+
+        if (focusedWindow) {
+            const ws = root.workspaces[focusedWindow.workspace_id]
+            if (ws && ws.active_window_id !== focusedWindowId) {
+                const updatedWs = {}
+                for (let prop in ws) {
+                    updatedWs[prop] = ws[prop]
+                }
+                updatedWs.active_window_id = focusedWindowId
+
+                const updatedWorkspaces = {}
+                for (const id in root.workspaces) {
+                    updatedWorkspaces[id] = id === String(focusedWindow.workspace_id) ? updatedWs : root.workspaces[id]
+                }
+                root.workspaces = updatedWorkspaces
+                root.allWorkspaces = Object.values(updatedWorkspaces).sort((a, b) => a.idx - b.idx)
+                root.updateCurrentOutputWorkspaces()
+            }
+        }
+    }
+
+    function handleWorkspaceActiveWindowChanged(data) {
+        const ws = root.workspaces[data.workspace_id]
+        if (!ws)
+            return
+
+        const updatedWs = {}
+        for (let prop in ws)
+            updatedWs[prop] = ws[prop]
+        updatedWs.active_window_id = data.active_window_id
+
+        // for-in keys are strings; Niri's ids are numbers.
+        const updatedWorkspaces = {}
+        for (const id in root.workspaces)
+            updatedWorkspaces[id] = id === String(data.workspace_id) ? updatedWs : root.workspaces[id]
+        root.workspaces = updatedWorkspaces
+        // The lists read the workspace's front window too: a list left behind points at a window that lost it.
+        root.allWorkspaces = Object.values(updatedWorkspaces).sort((a, b) => a.idx - b.idx)
+        root.updateCurrentOutputWorkspaces()
+    }
+
+    function handleWindowsChanged(data) {
+        const focused = (data.windows ?? []).find(window => window.is_focused === true)
+        root._latestFocusedWindowId = focused ? focused.id : null
+        root._windowSnapshotPending = true
+        if (root.mruWindowIds.length > 0) {
+            const ids = new Set((data.windows ?? []).map(window => window.id))
+            root.mruWindowIds = root.mruWindowIds.filter(id => ids.has(id))
+        }
+        scheduleWindowsUpdate(data.windows)
+    }
+
+    function handleWindowClosed(data) {
+        const currentList = _windowsDirty ? _pendingWindows : windows
+        const closedWin = currentList.find(w => w.id === data.id)
+        const closedWsId = closedWin?.workspace_id
+        const updatedWindows = currentList.filter(w => w.id !== data.id)
+        scheduleWindowsUpdate(updatedWindows)
+
+        if (mruWindowIds && mruWindowIds.length > 0) {
+            mruWindowIds = mruWindowIds.filter(id => id !== data.id)
+        }
+
+        // Check if the workspace now has a single tiling window
+        if (closedWsId !== undefined) {
+            _scheduleSingleWindowCheck(closedWsId)
+        }
+    }
+
+    function handleWindowOpenedOrChanged(data) {
+        if (!data.window)
+            return
+
+        const window = data.window
+        // A window opened with focus gets no WindowFocusChanged of its own.
+        if (window.is_focused === true)
+            root._latestFocusedWindowId = window.id
+        const currentList = _windowsDirty ? _pendingWindows : windows
+        const existingIndex = currentList.findIndex(w => w.id === window.id)
+        let updatedWindows
+
+        if (existingIndex >= 0) {
+            updatedWindows = [...currentList]
+            updatedWindows[existingIndex] = window
+        } else {
+            updatedWindows = [...currentList, window]
+        }
+        
+        scheduleWindowsUpdate(updatedWindows)
+
+        // New window opened -- check if workspace needs un-maximize or maximize
+        if (existingIndex < 0 && window.workspace_id !== undefined) {
+            _scheduleSingleWindowCheck(window.workspace_id)
+        }
+    }
+
+    // Batching para actualizaciones de ventanas
+    property bool _windowsDirty: false
+    property var _pendingWindows: []
+    property bool _windowOrderDirty: false
+    property var _latestFocusedWindowId
+
+    // WindowLayoutsChanged is applied to _pendingWindows immediately, while the
+    // public sorted list is intentionally batched for UI consumers. Behavioural
+    // gates such as fullscreen detection must not wait for that presentation
+    // batching or an edge interaction can observe the previous geometry.
+    readonly property var liveWindows: _windowsDirty ? _pendingWindows : windows
+
+    Timer {
+        id: windowsUpdateTimer
+        interval: root.windowListUpdateIntervalMs
+        repeat: false
+        onTriggered: {
+            if (_windowsDirty) {
+                const nextWindows = sortWindowsByLayout(_pendingWindows)
+                const orderChanged = _windowOrderDirty
+                windows = nextWindows
+                const focusedWindow = nextWindows.find(window => window.is_focused) ?? null
+                activeWindow = focusedWindow
+                if (focusedWindow && mruWindowIds[0] !== focusedWindow.id) {
+                    mruWindowIds = [focusedWindow.id,
+                        ...mruWindowIds.filter(id => id !== focusedWindow.id)]
+                }
+                _windowsDirty = false
+                _windowOrderDirty = false
+                if (root._windowSnapshotPending) {
+                    root._windowSnapshotPending = false
+                    root._windowSnapshotReady = true
+                }
+                if (orderChanged)
+                    windowOrderChanged()
+            }
+        }
+    }
+
+    function scheduleWindowsUpdate(newWindowsList) {
+        const normalizedWindows = root._normalizeWindowFocus(newWindowsList)
+        _windowOrderDirty = _windowOrderDirty
+            || _windowOrderDiffers(_windowsDirty ? _pendingWindows : windows, normalizedWindows)
+        _pendingWindows = normalizedWindows
+        _windowsDirty = true
+        if (!windowsUpdateTimer.running) {
+            windowsUpdateTimer.restart()
+        }
+    }
+
+    function _normalizeWindowFocus(windowList) {
+        if (!Array.isArray(windowList) || root._latestFocusedWindowId === undefined)
+            return windowList
+
+        let changed = false
+        const normalizedWindows = windowList.map(window => {
+            const shouldBeFocused = root._latestFocusedWindowId !== null
+                && window.id === root._latestFocusedWindowId
+            if (window.is_focused === shouldBeFocused)
+                return window
+
+            changed = true
+            const normalizedWindow = {}
+            for (const prop in window)
+                normalizedWindow[prop] = window[prop]
+            normalizedWindow.is_focused = shouldBeFocused
+            return normalizedWindow
+        })
+        return changed ? normalizedWindows : windowList
+    }
+
+    function _windowOrderDiffers(previousWindows, nextWindows) {
+        if (!Array.isArray(previousWindows) || !Array.isArray(nextWindows))
+            return true
+        if (previousWindows.length !== nextWindows.length)
+            return true
+
+        const previousById = new Map()
+        for (const window of previousWindows)
+            previousById.set(window.id, window)
+
+        for (const window of nextWindows) {
+            const previous = previousById.get(window.id)
+            if (!previous)
+                return true
+            if (previous.app_id !== window.app_id
+                    || previous.workspace_id !== window.workspace_id
+                    || !!previous.is_floating !== !!window.is_floating)
+                return true
+
+            const previousPos = previous.layout?.pos_in_scrolling_layout
+            const nextPos = window.layout?.pos_in_scrolling_layout
+            const previousColumn = Array.isArray(previousPos) ? previousPos[0] : undefined
+            const previousRow = Array.isArray(previousPos) ? previousPos[1] : undefined
+            const nextColumn = Array.isArray(nextPos) ? nextPos[0] : undefined
+            const nextRow = Array.isArray(nextPos) ? nextPos[1] : undefined
+            if (previousColumn !== nextColumn || previousRow !== nextRow)
+                return true
+        }
+
         return false
     }
 
-    function stopCast(sessionId: var): bool { return false }
+    function handleWindowLayoutsChanged(data) {
+        if (!data.changes)
+            return
 
-    function toggleOverview(): bool {
-        if (!root.overviewAvailable) return false
-        CompositorService.toggleOverview()
+        // Usar _pendingWindows si hay cambios pendientes, o windows actual
+        const currentList = _windowsDirty ? _pendingWindows : windows
+        const updatedWindows = [...currentList]
+        let hasChanges = false
+
+        for (const change of data.changes) {
+            const windowId = change[0]
+            const layoutData = change[1]
+
+            const windowIndex = updatedWindows.findIndex(w => w.id === windowId)
+            if (windowIndex < 0)
+                continue
+
+            const updatedWindow = {}
+            for (var prop in updatedWindows[windowIndex]) {
+                updatedWindow[prop] = updatedWindows[windowIndex][prop]
+            }
+            updatedWindow.layout = layoutData
+            updatedWindows[windowIndex] = updatedWindow
+            hasChanges = true
+        }
+
+        if (!hasChanges)
+            return
+
+        scheduleWindowsUpdate(updatedWindows)
+    }
+
+    function handleOutputsChanged(data) {
+        const nextOutputs = data?.outputs ?? {}
+        outputs = nextOutputs
+        updateDisplayScales()
+
+        const outputNames = Object.keys(nextOutputs)
+        let nextCurrentOutput = ""
+
+        if (focusedWorkspaceIndex >= 0 && focusedWorkspaceIndex < allWorkspaces.length) {
+            nextCurrentOutput = allWorkspaces[focusedWorkspaceIndex]?.output ?? ""
+        }
+
+        if ((!nextCurrentOutput || nextOutputs[nextCurrentOutput] === undefined) && outputNames.length > 0) {
+            nextCurrentOutput = outputNames[0]
+        }
+
+        currentOutput = nextCurrentOutput
+        updateCurrentOutputWorkspaces()
+
+        // Force immediate update for outputs as it affects geometry calculations significantly
+        windows = sortWindowsByLayout(windows)
+        windowOrderChanged()
+        fetchOutputs()
+    }
+
+    function handleOverviewChanged(data) {
+        inOverview = data.is_open
+    }
+
+    function handleConfigLoaded(data) {
+        const failed = data && data.failed
+        configLoaded = !failed
+        configLoadFailed = !!failed
+        configError = (failed && data && data.error) ? data.error : ""
+
+        if (!failed) {
+            refreshOverviewHotCorners()
+            fetchOutputs()
+        }
+
+        const reloaded = root._configSnapshotReady
+        root._configSnapshotReady = true
+        configLoadFinished(!failed, configError)
+        if (reloaded && !failed)
+            configReloaded()
+    }
+
+    function applyKeyboardLayouts(data) {
+        const layouts = data?.keyboard_layouts ?? data
+        const names = Array.isArray(layouts?.names) ? layouts.names : []
+        const index = Number(layouts?.current_idx ?? 0)
+
+        keyboardLayoutNames = names
+        currentKeyboardLayoutIndex = isNaN(index) ? 0 : index
+    }
+
+    function handleKeyboardLayoutsChanged(data) {
+        applyKeyboardLayouts(data)
+    }
+
+    function handleKeyboardLayoutSwitched(data) {
+        currentKeyboardLayoutIndex = data.idx
+    }
+
+    function handleWorkspaceUrgencyChanged(data) {
+        const ws = root.workspaces[data.id]
+        if (!ws)
+            return
+
+        const updatedWs = {}
+        for (let prop in ws) {
+            updatedWs[prop] = ws[prop]
+        }
+        updatedWs.is_urgent = data.urgent
+
+        const updatedWorkspaces = {}
+        for (const id in root.workspaces) {
+            updatedWorkspaces[id] = id === String(data.id) ? updatedWs : root.workspaces[id]
+        }
+        root.workspaces = updatedWorkspaces
+
+        allWorkspaces = Object.values(updatedWorkspaces).sort((a, b) => a.idx - b.idx)
+
+        windowUrgentChanged()
+    }
+
+    function updateCurrentOutputWorkspaces() {
+        if (!currentOutput) {
+            currentOutputWorkspaces = allWorkspaces
+            return
+        }
+
+        const outputWs = allWorkspaces.filter(w => w.output === currentOutput)
+        currentOutputWorkspaces = outputWs
+    }
+
+    function send(request) {
+        if (!root.actionReady) return false
+        if (root.hyprland)
+            return root._hyprAct(request)
+        if (root.umbriel)
+            return root._umbrielEnqueueAction(request)
+        if (!CompositorService.isNiri || !requestSocket.socketConnected)
+            return false
+        requestSocket.send(request)
         return true
     }
-    function switchToWorkspace(workspaceIndex: int): bool {
-        const target = root.currentOutputWorkspaces.find(w => w.idx === workspaceIndex)
-        return target ? root.switchToWorkspaceById(target.id) : false
-    }
-    function switchToWorkspaceById(workspaceId: var): bool {
-        if (!root.workspacesAvailable) return false
-        CompositorService.switchToWorkspaceById(root._wmId("s", workspaceId))
+
+    // Starts a program as the compositor's own child, as a keybind does: the session's environment, the compositor's
+    // transient scope and an activation token. False while no socket is open (the caller starts it itself then).
+    function spawn(command): bool {
+        const argv = Array.from(command ?? []).map(arg => String(arg ?? ""))
+        if (argv.length === 0 || argv[0].length === 0)
+            return false
+        const request = { "Action": { "Spawn": { "command": argv } } }
+        if (root.hyprland)
+            return root._hyprAct(request)
+        if (root.umbriel)
+            return root._umbrielEnqueueAction(request)
+        if (!requestSocket.socketConnected)
+            return false
+        requestSocket.send(request)
         return true
     }
-    function focusWindow(windowId: var): bool {
-        if (Number(windowId) < 0) return false
+
+    // Only PipeWire casts can be stopped; wlr-screencopy ones have no IPC for it.
+    function stopCast(sessionId) {
+        return send({ "Action": { "StopCast": { "session_id": Number(sessionId) } } })
+    }
+
+    function toggleOverview() {
+        if (!root.actionReady) return false
+        if (root.hyprland) {
+            GlobalStates.toggleOverview(root.currentOutput)
+            return true
+        }
+        return send({
+                        "Action": {
+                            "ToggleOverview": {}
+                        }
+                    })
+    }
+
+    function switchToWorkspace(workspaceIndex) {
+        return send({
+                        "Action": {
+                            "FocusWorkspace": {
+                                "reference": {
+                                    "Index": workspaceIndex
+                                }
+                            }
+                        }
+                    })
+    }
+
+    // Focus a workspace by its stable id rather than by per-output index. An
+    // Index reference resolves against the *focused* output, so it cannot
+    // address a workspace on a different monitor; the id reference can. Used by
+    // multi-monitor surfaces (e.g. the workspace strip) to switch to the exact
+    // workspace under the pointer regardless of which output owns it.
+    function switchToWorkspaceById(workspaceId) {
+        return send({
+                        "Action": {
+                            "FocusWorkspace": {
+                                "reference": {
+                                    "Id": workspaceId
+                                }
+                            }
+                        }
+                    })
+    }
+
+    // Emitted before the shell asks Niri to focus a window, so a surface holding
+    // on-demand keyboard focus (the desktop) can yield it to that window.
+    signal windowFocusRequested()
+
+    function focusWindow(windowId) {
+        if (!root.actionReady) return false
         root.windowFocusRequested()
-        CompositorService.focusWindow(root._wmId("w", windowId))
-        return true
+        return send({
+                        "Action": {
+                            "FocusWindow": {
+                                "id": windowId
+                            }
+                        }
+                    })
     }
-    function moveWindowToWorkspace(windowId: var, workspaceIndex: int, focus: var): bool {
-        const target = root.currentOutputWorkspaces.find(w => w.idx === workspaceIndex)
-        return target ? root.moveWindowToWorkspaceById(windowId, target.id, focus) : false
-    }
-    // `focus`: follow the window there; otherwise the view stays where it is.
-    function moveWindowToWorkspaceById(windowId: var, workspaceId: var, focus: var): bool {
-        if (!root.workspacesAvailable || Number(windowId) < 0) return false
-        CompositorService.moveWindowToWorkspaceById(root._wmId("w", windowId), root._wmId("s", workspaceId))
-        if (focus === true) root.switchToWorkspaceById(workspaceId)
-        return true
-    }
-    function toggleWindowFloating(windowId: var): bool {
-        if (!root.floatAvailable || Number(windowId) < 0) return false
-        Wm.floatWindow(root._wmId("w", windowId))
-        return true
-    }
-    function moveWindowToScratchpad(windowId: var): bool {
-        if (!root.scratchpadAvailable || Number(windowId) < 0) return false
-        Wm._act("window.hide", "specialWorkspace", [root._wmId("w", windowId)])
-        return true
-    }
-    // Back onto the workspace in front, focused.
-    function restoreWindowFromScratchpad(windowId: var): bool {
-        const ws = root.allWorkspaces[root.focusedWorkspaceIndex]
-        if (!root.scratchpadAvailable || !ws || Number(windowId) < 0) return false
-        root.moveWindowToWorkspaceById(windowId, ws.id, false)
-        return root.focusWindow(windowId)
-    }
-    function toggleScratchpad(name: string): bool {
-        if (!root.scratchpadAvailable) return false
-        Wm.toggleSpecialWorkspace(name || (root.scratchpadWindows[0]?.scratchpad ?? ""))
-        return true
-    }
-    function closeWindow(windowId: var): bool {
-        if (Number(windowId) < 0) return false
-        CompositorService.closeWindow(root._wmId("w", windowId))
-        return true
-    }
-    function powerOffMonitors(): bool {
-        if (!root.outputPowerAvailable) return false
-        CompositorService.powerOffMonitors()
-        return true
-    }
-    function powerOnMonitors(): bool {
-        if (!root.outputPowerAvailable) return false
-        CompositorService.powerOnMonitors()
-        return true
-    }
-    function quit(): bool {
-        if (!root.sessionExitAvailable) return false
-        CompositorService.quit()
-        return true
-    }
-    function focusWorkspaceUp(): bool {
-        if (!root.workspacesAvailable) return false
-        Wm.cycleWorkspace(-1)
-        return true
-    }
-    function focusWorkspaceDown(): bool {
-        if (!root.workspacesAvailable) return false
-        Wm.cycleWorkspace(1)
-        return true
-    }
-    // The focused window's column fills the screen (Wm window.maximize), and back.
-    function maximizeColumn(): bool {
-        if (!root.floatAvailable) return false
-        Wm._act("window.maximize", "windowFloat", [])
-        return true
-    }
-    function switchLayout(): bool {
-        if (!root.keyboardLayoutSwitchAvailable) return false
-        Wm.cycleKeyboardLayout()
-        return true
-    }
-    // The seam cycles forward only: back one is forward all the way round.
-    function switchLayoutPrevious(): bool {
-        if (!root.keyboardLayoutSwitchAvailable) return false
-        for (let i = 1; i < Math.max(2, root.keyboardLayoutNames.length); i++) Wm.cycleKeyboardLayout()
-        return true
-    }
-    function getCurrentOutputWorkspaceNumbers(): var { return root.currentOutputWorkspaces.map(w => w.idx) }
-    function getCurrentWorkspaceNumber(): int { return root.allWorkspaces[root.focusedWorkspaceIndex]?.idx ?? 1 }
-    function getCurrentKeyboardLayoutName(): string { return root.keyboardLayoutNames[root.currentKeyboardLayoutIndex] ?? "" }
 
-    // A window a toplevel handle belongs to, as { niriIndex, niriWindow }.
-    function findNiriWindow(toplevel: var): var {
-        const at = root.windows.findIndex(w => w.toplevel === toplevel
-            || (w.app_id === toplevel?.appId && (!w.title || w.title === toplevel?.title)))
-        return at >= 0 ? { niriIndex: at, niriWindow: root.windows[at] } : null
+    function moveWindowToWorkspace(windowId, workspaceIndex, focus) {
+        // Target the window directly by id so the move never has to focus it
+        // first. Passing window_id avoids stealing the current view when
+        // focus === false (e.g. reorganizing windows from the workspace strip).
+        return send({
+                        "Action": {
+                            "MoveWindowToWorkspace": {
+                                "window_id": windowId,
+                                "reference": {
+                                    "Index": workspaceIndex
+                                },
+                                "focus": focus === undefined ? false : focus
+                            }
+                        }
+                    })
     }
-    // Umbriel's own window keys: Ryoku runs no Umbriel.
-    function umbrielWindowKey(id: int): var { return null }
 
-    // The compositor's overview hot corner, in the shell's corner names: niri's top-left one while Ryoku's
-    // `wm.niri.hotCorners` is on (CompositorConfig reads it).
-    function overviewHotCornersForOutput(outputName: string): var {
-        return CompositorConfig.cornerTaken(outputName, "topLeft") ? ["topLeft"] : []
+    // Move a window onto a workspace addressed by its stable id. Like
+    // switchToWorkspaceById, this is output-agnostic — an Index reference would
+    // resolve against the focused output and could land the window on the wrong
+    // monitor in a multi-output setup.
+    function moveWindowToWorkspaceById(windowId, workspaceId, focus) {
+        return send({
+                        "Action": {
+                            "MoveWindowToWorkspace": {
+                                "window_id": windowId,
+                                "reference": {
+                                    "Id": workspaceId
+                                },
+                                "focus": focus === undefined ? false : focus
+                            }
+                        }
+                    })
     }
-    function isOverviewHotCornerActive(outputName: string, cornerName: string): bool {
-        return CompositorConfig.cornerTaken(outputName, cornerName)
+
+    // ── Scratchpad (Umbriel's, Hyprland's special workspaces: hidden windows shown over any workspace) ───────────────
+    // Without named pads Umbriel keeps one implicit pad; with them every action names one, so ours names the pad the
+    // window is in, or the one already holding windows.
+    readonly property bool scratchpadAvailable: CompositorService.isUmbriel || CompositorService.isHyprland
+    readonly property var scratchpadWindows: root.scratchpadAvailable ? root.windows.filter(w => w.scratchpad) : []
+    readonly property bool scratchpadShown: root.scratchpadWindows.some(w => w.is_visible)
+
+    function _scratchpadOf(windowId): string {
+        const own = root.windows.find(w => w.id === windowId)?.scratchpad
+        return own || (root.scratchpadWindows[0]?.scratchpad ?? "")
     }
+    function moveWindowToScratchpad(windowId): bool {
+        return (root.umbriel || root.hyprland) && send({ "Action": { "MoveWindowToScratchpad": { "id": windowId, "scratchpad": root._scratchpadOf(-1) } } })
+    }
+    function restoreWindowFromScratchpad(windowId): bool {
+        return (root.umbriel || root.hyprland) && send({ "Action": { "RestoreWindowFromScratchpad": { "id": windowId, "scratchpad": root._scratchpadOf(windowId) } } })
+    }
+    function toggleScratchpad(name): bool {
+        return (root.umbriel || root.hyprland) && send({ "Action": { "ToggleScratchpad": { "scratchpad": name || root._scratchpadOf(-1) } } })
+    }
+
+    function closeWindow(windowId) {
+        return send({
+                        "Action": {
+                            "CloseWindow": {
+                                "id": windowId
+                            }
+                        }
+                    })
+    }
+
+    function powerOffMonitors() {
+        return send({
+                        "Action": {
+                            "PowerOffMonitors": {}
+                        }
+                    })
+    }
+
+    function powerOnMonitors() {
+        return send({
+                        "Action": {
+                            "PowerOnMonitors": {}
+                        }
+                    })
+    }
+
+    function quit() {
+        return send({
+                        "Action": {
+                            "Quit": {
+                                "skip_confirmation": true
+                            }
+                        }
+                    })
+    }
+
+    function setCursorZoom(factor: real): bool {
+        if (!root.hyprland)
+            return false
+        root._hyprChecked(HyprlandModel.cursorZoom(factor))
+        return true
+    }
+
+    function reloadCompositorConfig(): bool {
+        if (root.hyprland) {
+            root._hyprChecked("reload")
+            return true
+        }
+        if (!CompositorService.niriNative)
+            return false
+        Quickshell.execDetached(["niri", "msg", "action", "load-config-file"])
+        return true
+    }
+
+    // ========== WORKSPACE NAVIGATION ==========
+    function focusWorkspaceUp() {
+        return send({ "Action": { "FocusWorkspaceUp": {} } })
+    }
+    function focusWorkspaceDown() {
+        return send({ "Action": { "FocusWorkspaceDown": {} } })
+    }
+
+    // ========== COLUMN/WINDOW FOCUS ==========
+    function focusColumnLeft() {
+        return send({ "Action": { "FocusColumnLeft": {} } })
+    }
+    function focusColumnRight() {
+        return send({ "Action": { "FocusColumnRight": {} } })
+    }
+    function focusColumnFirst() {
+        return send({ "Action": { "FocusColumnFirst": {} } })
+    }
+    function focusColumnLast() {
+        return send({ "Action": { "FocusColumnLast": {} } })
+    }
+
+    // ========== COLUMN MOVEMENT ==========
+    function moveColumnToFirst() {
+        return send({ "Action": { "MoveColumnToFirst": {} } })
+    }
+    function moveColumnToLast() {
+        return send({ "Action": { "MoveColumnToLast": {} } })
+    }
+
+    // ========== COLUMN STATE ==========
+    function maximizeColumn() {
+        return send({ "Action": { "MaximizeColumn": {} } })
+    }
+    function consumeWindowIntoColumn() {
+        return send({ "Action": { "ConsumeWindowIntoColumn": {} } })
+    }
+    function expelWindowFromColumn() {
+        return send({ "Action": { "ExpelWindowFromColumn": {} } })
+    }
+
+    // ========== SIZING ==========
+    function setColumnWidth(change) {
+        return send({ "Action": { "SetColumnWidth": change } })
+    }
+
+    // ========== KEYBOARD ==========
+    function switchLayout() {
+        return send({ "Action": { "SwitchLayout": { "layout": "Next" } } })
+    }
+    function switchLayoutPrevious() {
+        return send({ "Action": { "SwitchLayout": { "layout": "Prev" } } })
+    }
+
+    function getCurrentOutputWorkspaceNumbers() {
+        // Niri workspaces already expose a 1-based idx for their position on the monitor.
+        // Use idx directly as the workspace number for the current output.
+        return currentOutputWorkspaces.map(w => w.idx)
+    }
+
+    function getCurrentWorkspaceNumber() {
+        // Return the 1-based idx of the focused workspace on the current output.
+        if (focusedWorkspaceIndex >= 0 && focusedWorkspaceIndex < allWorkspaces.length) {
+            return allWorkspaces[focusedWorkspaceIndex].idx
+        }
+        // Fallback to the first workspace index if nothing is focused.
+        return 1
+    }
+
+    function getCurrentKeyboardLayoutName() {
+        if (currentKeyboardLayoutIndex >= 0 && currentKeyboardLayoutIndex < keyboardLayoutNames.length) {
+            return keyboardLayoutNames[currentKeyboardLayoutIndex]
+        }
+        return ""
+    }
+
+    function findNiriWindow(toplevel) {
+        if (!toplevel.appId)
+            return null
+
+        for (var j = 0; j < windows.length; j++) {
+            const niriWindow = windows[j]
+            if (niriWindow.app_id === toplevel.appId) {
+                if (!niriWindow.title || niriWindow.title === toplevel.title) {
+                    return {
+                        "niriIndex": j,
+                        "niriWindow": niriWindow
+                    }
+                }
+            }
+        }
+        return null
+    }
+
+    // Map ToplevelManager's wayland-foreign-toplevel handles to Niri's authoritative
+    // window list. Niri's `windows` is the source of truth: if a window isn't in
+    // it, it doesn't exist, even if Wayland still has a stale handle for it (which
+    // happens for apps that don't release the handle cleanly on close — zen,
+    // electron, etc.). Returning the unmatched handles unenriched would surface
+    // those ghosts in the dock/taskbar, which is exactly the persistence bug we
+    // want to avoid.
+    function sortToplevels(toplevels) {
+        if (!toplevels || !CompositorService.isNiri)
+            return toplevels ? [...toplevels] : []
+
+        // Niri authoritative: 0 windows => 0 toplevels, regardless of stale handles.
+        if (windows.length === 0)
+            return []
+
+        const usedToplevels = new Set()
+        const enrichedToplevels = []
+
+        for (const niriWindow of sortWindowsByLayout(windows)) {
+            let bestMatch = null
+            let bestScore = -1
+
+            for (const toplevel of toplevels) {
+                if (usedToplevels.has(toplevel))
+                    continue
+
+                const score = matchToplevelToWindow(toplevel, niriWindow)
+                if (score > bestScore) {
+                    bestScore = score
+                    bestMatch = toplevel
+                    if (score === 3)
+                        break
+                }
+            }
+
+            if (!bestMatch || bestScore <= 0)
+                continue
+
+            usedToplevels.add(bestMatch)
+            enrichedToplevels.push(enrichToplevel(bestMatch, niriWindow))
+        }
+
+        // Intentionally DO NOT append unmatched toplevels: any toplevel without a
+        // Niri window counterpart is a stale Wayland handle (ghost) and including
+        // it would resurrect closed apps in the dock.
+        return enrichedToplevels
+    }
+
+    function matchToplevelToWindow(toplevel, niriWindow) {
+        if (toplevel.appId !== niriWindow.app_id)
+            return 0
+
+        let score = 1
+        if (niriWindow.title && toplevel.title) {
+            if (toplevel.title === niriWindow.title) {
+                score = 3
+            } else if (toplevel.title.includes(niriWindow.title) || niriWindow.title.includes(toplevel.title)) {
+                score = 2
+            }
+        }
+        return score
+    }
+
+    function enrichToplevel(toplevel, niriWindow) {
+        const workspace = workspaces[niriWindow.workspace_id]
+        const isFocused = niriWindow.is_focused ?? (workspace && workspace.active_window_id === niriWindow.id) ?? false
+        const windowId = niriWindow.id
+
+        const enriched = {
+            "appId": toplevel.appId,
+            "title": toplevel.title,
+            "activated": isFocused,
+            "niriWindowId": windowId,
+            "niriWorkspaceId": niriWindow.workspace_id,
+            "_sourceKey": `niri:${windowId}`,
+            "_sourceToplevel": toplevel,
+            "activate": function () {
+                return NiriService.focusWindow(windowId)
+            },
+            "close": function () {
+                if (toplevel.close) {
+                    return toplevel.close()
+                }
+                return false
+            }
+        }
+
+        for (let prop in toplevel) {
+            if (!(prop in enriched)) {
+                enriched[prop] = toplevel[prop]
+            }
+        }
+
+        return enriched
+    }
+
+    function hasWindowsOnActiveWorkspace(outputName: string): bool {
+        if (!root.modelReady) return false
+        const active = Object.values(root.workspaces ?? {}).filter(workspace => workspace?.is_active
+            && (outputName.length === 0 || workspace.output === outputName))
+        if (active.length === 0 || !Array.isArray(root.windows)) return false
+        return root.windows.some(window => !window?.is_minimized
+            && active.some(workspace => workspace.id === window.workspace_id))
+    }
+
+    // True when the output's active workspace hides its wallpaper: tiled columns that span its width, or one floating
+    // window over nearly all of it; only gaps of the wallpaper remain visible.
+    function activeWorkspaceCovers(outputName: string): bool {
+        if (!root.modelReady) return false
+        const workspace = Object.values(root.workspaces ?? {}).find(entry => entry?.is_active && entry.output === outputName)
+        const width = Number(root.outputs?.[outputName]?.logical?.width ?? 0)
+        const height = Number(root.outputs?.[outputName]?.logical?.height ?? 0)
+        if (!workspace || width <= 0 || !Array.isArray(root.windows)) return false
+        const columns = {}
+        for (const window of root.windows) {
+            if (window?.workspace_id !== workspace.id || window.is_minimized) continue
+            const size = window.layout?.tile_size ?? [0, 0]
+            if (window.is_floating) {
+                if (height > 0 && Number(size[0]) >= width * 0.95 && Number(size[1]) >= height * 0.9) return true
+                continue
+            }
+            const pos = window.layout?.pos_in_scrolling_layout
+            if (!pos) continue
+            columns[pos[0]] = Math.max(columns[pos[0]] ?? 0, Number(size[0] ?? 0))
+        }
+        return Object.values(columns).reduce((sum, column) => sum + column, 0) >= width * 0.95
+    }
+
+    function filterCurrentWorkspace(toplevels, screenName) {
+        let currentWorkspaceId = null
+
+        for (const workspace of allWorkspaces) {
+            if (workspace.output === screenName && workspace.is_active) {
+                currentWorkspaceId = workspace.id
+                break
+            }
+        }
+
+        if (currentWorkspaceId === null)
+            return toplevels
+
+        const workspaceWindows = windows.filter(window =>
+            window.workspace_id === currentWorkspaceId)
+        const usedToplevels = new Set()
+        const result = []
+
+        for (const niriWindow of workspaceWindows) {
+            let bestMatch = null
+            let bestScore = -1
+
+            for (const toplevel of toplevels) {
+                if (usedToplevels.has(toplevel))
+                    continue
+
+                const score = matchToplevelToWindow(toplevel, niriWindow)
+                if (score > bestScore) {
+                    bestScore = score
+                    bestMatch = toplevel
+                    if (score === 3)
+                        break
+                }
+            }
+
+            if (!bestMatch || bestScore <= 0)
+                continue
+
+            usedToplevels.add(bestMatch)
+            result.push(enrichToplevel(bestMatch, niriWindow))
+        }
+
+        return result
+    }
+
+    // ========== TILING LAYOUTS ==========
+
+    property string currentLayout: "off"
+    readonly property var layouts: ["off", "master-left", "master-right", "columns", "monocle"]
+    readonly property int tilingWindowCount: _currentWorkspaceWindows.length
+    readonly property var _currentWorkspaceWindows: {
+        const focusedWs = allWorkspaces.find(ws => ws.is_focused)
+        if (!focusedWs) return []
+        return windows.filter(w => w.workspace_id === focusedWs.id && !w.is_floating)
+    }
+
+    signal layoutChanged(string layout)
+    signal layoutApplied(string layout, int windowCount)
+
+    function cycleLayout(): void {
+        const idx = layouts.indexOf(currentLayout)
+        const nextIdx = (idx + 1) % layouts.length
+        applyLayout(layouts[nextIdx])
+    }
+
+    // Umbriel lays a workspace out by itself: these names take its own modes, and the overlay shows what it runs.
+    readonly property var _umbrielModes: ({ "off": "scrolling", "master-left": "master", "master-right": "master",
+                                            "columns": "dwindle", "monocle": "scrolling" })
+
+    function _umbrielSyncLayout(): void {
+        const mode = root.allWorkspaces.find(ws => ws.is_focused)?.layout
+        const name = mode === "master" ? (root.currentLayout === "master-right" ? "master-right" : "master-left")
+            : mode === "dwindle" ? "columns"
+            : mode === "monocle" ? "monocle"
+            : mode === "scrolling" && root.currentLayout === "monocle" ? "monocle"
+            : mode === "scrolling" ? "off" : root.currentLayout
+        if (name !== root.currentLayout) {
+            root.currentLayout = name
+            root.layoutChanged(name)
+        }
+    }
+
+    function applyLayout(layoutName): void {
+        if (!CompositorService.isNiri) return
+        if (root.hyprland) {
+            const mode = root._hyprModes[layoutName] ?? "scrolling"
+            const rule = HyprlandModel.workspaceRule(root._umbrielIds, root.allWorkspaces.find(ws => ws.is_focused)?.id, mode,
+                mode === "master" ? (layoutName === "master-right" ? "right" : "left") : "")
+            if (rule) {
+                root._hyprChecked(rule)
+                root._hyprRefresh()
+            }
+            root.currentLayout = layoutName
+            root.layoutChanged(layoutName)
+            root.layoutApplied(layoutName, root._currentWorkspaceWindows.length)
+            return
+        }
+        if (root.umbriel) {
+            root._umbrielSend([{ cmd: "action", action: "workspace-set-layout", layout: root._umbrielModes[layoutName] ?? "scrolling" }])
+            if (layoutName !== "monocle") {
+                root.currentLayout = layoutName
+                root.layoutChanged(layoutName)
+                root.layoutApplied(layoutName, root._currentWorkspaceWindows.length)
+                return
+            }
+        }
+        const wins = _currentWorkspaceWindows
+        if (wins.length === 0) {
+            currentLayout = layoutName
+            layoutChanged(layoutName)
+            return
+        }
+
+        // Reset: expel all windows to separate columns
+        _resetLayout(wins.length)
+
+        // Apply layout after reset
+        _layoutTimer.layoutName = layoutName
+        _layoutTimer.windowCount = wins.length
+        _layoutTimer.start()
+    }
+
+    function _resetLayout(count): void {
+        focusColumnFirst()
+        for (let i = 0; i < count + 2; i++) {
+            expelWindowFromColumn()
+        }
+    }
+
+    Timer {
+        id: _layoutTimer
+        interval: 100
+        property string layoutName: "off"
+        property int windowCount: 0
+        onTriggered: {
+            switch (layoutName) {
+                case "master-left": root._applyMasterLeft(windowCount); break
+                case "master-right": root._applyMasterRight(windowCount); break
+                case "columns": root._applyColumns(windowCount); break
+                case "monocle": root._applyMonocle(windowCount); break
+                default: break // "off" - already reset
+            }
+            root.currentLayout = layoutName
+            root.layoutChanged(layoutName)
+            root.layoutApplied(layoutName, windowCount)
+        }
+    }
+
+    function _applyMasterLeft(count): void {
+        if (count < 2) return
+        // Master en col 0 (50%), stack en col 1
+        focusColumnFirst()
+        setColumnWidth("50%")
+        focusColumnRight()
+        // Consume todas las ventanas restantes hacia col 1
+        for (let i = 0; i < count - 2; i++) {
+            consumeWindowIntoColumn()
+        }
+    }
+
+    function _applyMasterRight(count): void {
+        if (count < 2) return
+        // Stack en col 0, Master en col 1 (50%)
+        // Primero: consumir todas excepto la última en col 0
+        focusColumnFirst()
+        for (let i = 0; i < count - 2; i++) {
+            consumeWindowIntoColumn()
+        }
+        // Ahora tenemos 2 columnas: stack (col 0) y master (col 1)
+        focusColumnRight()
+        setColumnWidth("50%")
+    }
+
+    function _applyColumns(count): void {
+        if (count < 1) return
+        const width = Math.floor(100 / count) + "%"
+        focusColumnFirst()
+        for (let i = 0; i < count; i++) {
+            setColumnWidth(width)
+            focusColumnRight()
+        }
+    }
+
+    function _applyMonocle(count): void {
+        if (count < 1) return
+        focusColumnFirst()
+        setColumnWidth("100%")
+        for (let i = 0; i < count - 1; i++) {
+            consumeWindowIntoColumn()
+        }
+    }
+
+    function promoteToMaster(): void {
+        if (!CompositorService.isNiri) return
+        if (currentLayout === "master-left") {
+            moveColumnToFirst()
+        } else if (currentLayout === "master-right") {
+            moveColumnToLast()
+        }
+    }
+
+    /// The scratchpad of Umbriel and Hyprland: windows set aside, hidden until shown over whatever workspace is in front.
+    ///
+    /// On Niri every verb does nothing. Without named `[[scratchpad]]` entries Umbriel keeps one implicit pad; with
+    /// them, these act on the pad the window is in or the one already holding windows. On Hyprland the pad is the
+    /// special workspace the window is in, else `special:scratchpad`.
+    ///
+    /// ```kdl
+    /// Mod+Grave { spawn "inir" "scratchpad" "toggle"; }
+    /// ```
+    IpcHandler {
+        target: "scratchpad"
+
+        /// Show or hide the scratchpad
+        function toggle(): void {
+            NiriService.toggleScratchpad("")
+        }
+
+        /// Send the focused window to the scratchpad
+        function send(): void {
+            const focused = NiriService.liveWindows.find(w => w.is_focused)
+            if (focused)
+                NiriService.moveWindowToScratchpad(focused.id)
+        }
+
+        /// Return a scratchpad window to the workspace it came from (0 for the focused one)
+        function restore(windowId: int): void {
+            const id = windowId > 0 ? windowId : (NiriService.liveWindows.find(w => w.is_focused)?.id ?? -1)
+            if (id > 0)
+                NiriService.restoreWindowFromScratchpad(id)
+        }
+
+        /// The windows in the scratchpad (JSON array of id, app_id, title, scratchpad, visible)
+        function list(): string {
+            return JSON.stringify(NiriService.scratchpadWindows.map(w => ({
+                id: w.id, app_id: w.app_id, title: w.title, scratchpad: w.scratchpad, visible: w.is_visible
+            })))
+        }
+    }
+
+    /// Keyboard layout switching under Niri and Hyprland (Umbriel only steps forward). Cycles through the configured
+    /// keyboard layouts and queries layout info.
+    ///
+    /// ```kdl
+    /// Mod+Alt+K { spawn "inir" "keyboard" "switchLayout"; }
+    /// ```
+    IpcHandler {
+        target: "keyboard"
+
+        /// Switch to next keyboard layout
+        function switchLayout(): void {
+            NiriService.switchLayout()
+        }
+
+        /// Switch to previous keyboard layout
+        function switchLayoutPrevious(): void {
+            NiriService.switchLayoutPrevious()
+        }
+
+        /// Get the current layout name
+        function getCurrentLayout(): string {
+            return NiriService.getCurrentKeyboardLayoutName()
+        }
+
+        /// Get all configured layout names (JSON array)
+        function getLayouts(): string {
+            return JSON.stringify(NiriService.keyboardLayoutNames)
+        }
+    }
+
 }

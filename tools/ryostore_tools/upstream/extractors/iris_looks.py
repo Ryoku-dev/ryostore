@@ -9,9 +9,9 @@ leftovers. The owned paths are `extraPaths` plus every row of
 theme's id is recorded in `iris.appearance.themeId`.
 
 Values are written under the entry's shell.json `prefix` (the item's store
-prefix). The paths `dockPaths` hands to the dock go to the item's dock design
-(`dock.<design>.<key>`) when their scope is the item's own; `drop` must name the
-shared ones and every other path left out, each with a reason. A theme value
+prefix). The entry's `dock` names the key each dock path has in the item's dock design
+(`dock.<design>.<key>`); every other `iris.dock.*` path, and any other path left
+out, is named in `drop` with a reason. A theme value
 written with `root.values({...})` takes upstream's short forms (`theme.*`,
 `glass.*` and `surfaces.*` under `iris.appearance.`). Anything the reader cannot
 evaluate statically fails, so a new upstream form is never lost.
@@ -26,7 +26,7 @@ from .model import DeriveError, Extraction, Preset, check_keys, slug, text
 from .presets import SETTING, _table
 
 OUTPUT = "preset"
-ENTRY_KEYS = {"options", "optionsLocal", "prefix", "design", "drop"}
+ENTRY_KEYS = {"options", "optionsLocal", "prefix", "design", "drop", "dock"}
 THEME_KEYS = {"id", "name", "author", "tags", "description", "values"}
 VALUES_CALL = re.compile(r"root\.values\(\s*(\{.*\})\s*\)", re.S)
 EMPTY = re.compile(r"\(\s*\{\s*\}\s*\)")
@@ -167,18 +167,18 @@ def extract(source, entry: dict) -> Extraction:
     if prefix and not SETTING.fullmatch(prefix):
         raise DeriveError(f"derive.prefix: {prefix!r} is not a dotted shell.json key")
     drop = _table(entry, "drop")
+    dock = _table(entry, "dock")
     themes_text = _source_text(source, origin, entry.get("local"))
     options = text(entry.get("options"), "derive.options")
     options_text = _source_text(source, options, entry.get("optionsLocal"))
 
     excluded = _property(themes_text, "excludedPaths", origin)
     extra = _property(themes_text, "extraPaths", origin)
-    dock = _property(themes_text, "dockPaths", origin)
     curated = _property(themes_text, "curated", origin)
     if not isinstance(excluded, list) or not all(isinstance(p, str) for p in excluded):
         raise DeriveError(f"{origin}: excludedPaths must be a list of paths")
-    if not isinstance(extra, list) or not isinstance(dock, dict) or not isinstance(curated, list):
-        raise DeriveError(f"{origin}: extraPaths and curated must be arrays, dockPaths an object")
+    if not isinstance(extra, list) or not isinstance(curated, list):
+        raise DeriveError(f"{origin}: extraPaths and curated must be arrays")
 
     owned: dict[str, object] = {}
     for index, row in enumerate(extra):
@@ -196,10 +196,13 @@ def extract(source, entry: dict) -> Extraction:
             used.add(path)
             continue
         if path in dock:
-            spec = check_keys(dock[path], {"scope", "key"}, f"{origin}: dockPaths.{path}", {"scope", "key"})
-            if not design or spec["scope"] != design:
-                raise DeriveError(f"{origin}: dockPaths.{path} writes the shared dock ({spec['scope']}); drop it with a reason")
-            targets[path] = f"dock.{design}.{text(spec['key'], f'{origin}: dockPaths.{path}.key')}"
+            if not design:
+                raise DeriveError(f"derive.dock.{path}: the entry names no dock design")
+            targets[path] = f"dock.{design}.{text(dock[path], f'derive.dock.{path}')}"
+            used.add(path)
+        elif path.startswith("iris.dock."):
+            # Ryoku's dock holds these, so a value under the item's prefix would be read by nothing.
+            raise DeriveError(f"{origin}: {path} is a dock path; name its key in derive.dock or drop it with a reason")
         else:
             targets[path] = f"{prefix}.{path}" if prefix else path
         if not SETTING.fullmatch(targets[path]) or protected_setting(targets[path]):
@@ -227,6 +230,7 @@ def extract(source, entry: dict) -> Extraction:
         if isinstance(author, str) and author.strip():
             description = f"{description} By {author.strip()}.".strip()
         result.presets.append(Preset(slug(ident), name, dict(sorted(settings.items())), description))
-    for path in sorted(set(drop) - used):
-        result.warnings.append(f"derive.drop.{path}: matches no theme path")
+    for name, table in (("drop", drop), ("dock", dock)):
+        for path in sorted(set(table) - used):
+            result.warnings.append(f"derive.{name}.{path}: matches no theme path")
     return result

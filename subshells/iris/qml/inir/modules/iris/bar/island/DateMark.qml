@@ -10,7 +10,7 @@ import inir.modules.iris.components
 Row {
     id: dateMark
     property real pixelSize: IrisStyle.typeMeta
-    property color dayColor: IrisStyle.frameAccent
+    property color dayColor: IrisStyle.secondaryAccent
     property color inkColor: IrisStyle.muted
     spacing: Math.round(dateMark.pixelSize * 0.3)
     IrisText {

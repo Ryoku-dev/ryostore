@@ -54,8 +54,7 @@ Item {
   readonly property int gridWidth: columns * cellWidth
   readonly property int cardHeight: Math.min(panel.height - screenMargin * 2, inset * 2 + headerHeight + headerSpacing + visibleRows * cellHeight)
 
-  function open(search) {
-    var query = String(search || "")
+  function open() {
     root.selectedIndex = 0
     if (root.appLibrary) {
       root.appLibrary.refreshIcons()
@@ -63,8 +62,8 @@ Item {
     }
     // The cells from last time are reused when nothing changed, so the grid
     // opens with its icons already drawn.
-    if (root.appsStale || root.filterText !== query || root.apps.length === 0) {
-      root.filterText = query
+    if (root.appsStale || root.filterText !== "" || root.apps.length === 0) {
+      root.filterText = ""
       root.rebuild()
     } else {
       grid.positionViewAtBeginning()
@@ -223,8 +222,6 @@ Item {
       anchors.centerIn: parent
       radius: Style.cornerRadius
       color: Commons.Color.menu.background
-      fillGradient: Commons.Color.menu.backgroundGradient
-      shadowSection: "menu"
       borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, root.borderWidth)
       padding: root.contentMargin
       opacity: root.dragging ? 0 : 1
@@ -306,7 +303,7 @@ Item {
         anchors.bottomMargin: card.contentBottomInset
         spacing: root.headerSpacing
 
-        CornerRectangle {
+        Rectangle {
           x: root.cellGutter
           width: parent.width - root.cellGutter * 2
           height: root.headerHeight
@@ -359,6 +356,9 @@ Item {
               required property int index
               required property var modelData
               readonly property bool selected: index === root.selectedIndex
+              property point pressPoint
+              // A press that wanders is a drag in the making, not a click.
+              property bool moved: false
 
               width: root.cellWidth
               height: root.cellHeight
@@ -380,13 +380,12 @@ Item {
               }
 
               // The selection marks the app's name, not the whole cell.
-              CornerRectangle {
+              Rectangle {
                 anchors.centerIn: label
                 width: Math.min(cell.width - root.cellGutter * 2, label.contentWidth + Style.spacing.md * 2)
                 height: label.contentHeight + Style.spacing.xs * 2
                 radius: Style.cornerRadius
                 color: cell.selected ? Commons.Color.menu.selectedBackground : "transparent"
-                fillGradient: cell.selected ? Commons.Color.menu.selectedBackgroundGradient : null
               }
 
               Text {
@@ -424,36 +423,32 @@ Item {
                 elide: Text.ElideRight
               }
 
-              HoverHandler {
-                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+              MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onHoveredChanged: if (hovered && !root.dragging && !root.menuEntry) root.selectedIndex = cell.index
-              }
-
-              DragHandler {
-                // Touch and pen drags belong to the scrolling grid.
-                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                target: null
-                grabPermissions: PointerHandler.CanTakeOverFromItems
-
-                function moveTo(point) {
-                  root.dragTo(cell.modelData, panel.contentItem.mapFromItem(null, point.x, point.y))
-                }
-
-                onCentroidChanged: if (active) moveTo(centroid.scenePosition)
-                onGrabChanged: function(transition, point) {
-                  if (transition === PointerDevice.GrabExclusive) moveTo(point.scenePosition)
-                  else if (transition === PointerDevice.UngrabExclusive && root.dragging) root.dropDrag()
-                  else if (transition === PointerDevice.CancelGrabExclusive && root.dragging) root.close()
-                }
-              }
-
-              TapHandler {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onTapped: function(point, button) {
+                // The grid would otherwise take a dragging press for a scroll.
+                preventStealing: true
+                onContainsMouseChanged: if (containsMouse && !root.dragging && !root.menuEntry) root.selectedIndex = cell.index
+                onPressed: function(event) {
+                  cell.moved = false
+                  cell.pressPoint = Qt.point(event.x, event.y)
+                }
+                onPositionChanged: function(event) {
+                  if (!(pressedButtons & Qt.LeftButton)) return
+                  if (!cell.moved && Math.hypot(event.x - cell.pressPoint.x, event.y - cell.pressPoint.y) > Style.space(4)) cell.moved = true
+                  if (cell.moved) root.dragTo(cell.modelData, cell.mapToItem(panel.contentItem, event.x, event.y))
+                }
+                onReleased: function(event) {
+                  if (root.dragging && event.button === Qt.LeftButton) root.dropDrag()
+                }
+                onCanceled: if (root.dragging) root.close()
+                onClicked: function(event) {
+                  if (cell.moved) return
                   root.selectedIndex = cell.index
-                  if (button === Qt.RightButton) {
-                    root.openMenu(cell.modelData, panel.contentItem.mapFromItem(null, point.scenePosition.x, point.scenePosition.y))
+                  if (event.button === Qt.RightButton) {
+                    root.openMenu(cell.modelData, cell.mapToItem(panel.contentItem, event.x, event.y))
                     return
                   }
                   if (root.menuEntry) {
@@ -468,7 +463,6 @@ Item {
 
           Text {
             anchors.centerIn: parent
-            width: parent.width - Style.spacing.controlPaddingX * 2
             visible: root.apps.length === 0
             textFormat: Text.PlainText
             text: Commons.I18n.t("dock.noAppsMatch").arg(root.filterText)
@@ -476,8 +470,6 @@ Item {
             opacity: 0.7
             font.family: Style.font.menuFamily
             font.pixelSize: Style.font.title
-            horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideMiddle
           }
         }
       }
@@ -514,8 +506,6 @@ Item {
       y: Math.min(root.menuPoint.y, panel.height - height - Style.gapsOut)
       radius: Style.cornerRadius
       color: Commons.Color.popups.background
-      fillGradient: Commons.Color.popups.backgroundGradient
-      shadowSection: "popups"
       borderSpec: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, Style.normalBorderWidth)
       padding: Style.spacing.sm
 
@@ -558,7 +548,7 @@ Item {
     }
   }
 
-  component MenuRow: CornerRectangle {
+  component MenuRow: Rectangle {
     id: row
 
     property string text: ""

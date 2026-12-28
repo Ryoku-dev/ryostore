@@ -1,0 +1,4376 @@
+{
+ "Autostart": {
+  "_appMatchesTokens": [
+   "function",
+   2
+  ],
+  "_applyParsed": [
+   "function",
+   1
+  ],
+  "_basename": [
+   "function",
+   1
+  ],
+  "_comment": [
+   "property",
+   0
+  ],
+  "_escape": [
+   "function",
+   1
+  ],
+  "_hasMarkers": [
+   "property",
+   0
+  ],
+  "_head": [
+   "property",
+   0
+  ],
+  "_log": [
+   "function",
+   1
+  ],
+  "_luaTokens": [
+   "function",
+   1
+  ],
+  "_serialize": [
+   "function",
+   0
+  ],
+  "_spawnTokens": [
+   "function",
+   1
+  ],
+  "_tail": [
+   "property",
+   0
+  ],
+  "_tomlTokens": [
+   "function",
+   1
+  ],
+  "_unescape": [
+   "function",
+   1
+  ],
+  "_write": [
+   "function",
+   0
+  ],
+  "addApp": [
+   "function",
+   1
+  ],
+  "addCommand": [
+   "function",
+   1
+  ],
+  "appEntrySource": [
+   "function",
+   1
+  ],
+  "autostart.addApp": [
+   "ipc",
+   1
+  ],
+  "autostart.addCommand": [
+   "ipc",
+   1
+  ],
+  "autostart.reload": [
+   "ipc",
+   0
+  ],
+  "autostart.removeLast": [
+   "ipc",
+   0
+  ],
+  "autostart.status": [
+   "ipc",
+   0
+  ],
+  "beginMarker": [
+   "property",
+   0
+  ],
+  "endMarker": [
+   "property",
+   0
+  ],
+  "entries": [
+   "property",
+   0
+  ],
+  "externalLines": [
+   "property",
+   0
+  ],
+  "isAppEnabled": [
+   "function",
+   1
+  ],
+  "isAppExternal": [
+   "function",
+   1
+  ],
+  "isAppOn": [
+   "function",
+   1
+  ],
+  "isNiri": [
+   "property",
+   0
+  ],
+  "lua": [
+   "property",
+   0
+  ],
+  "ready": [
+   "property",
+   0
+  ],
+  "reload": [
+   "function",
+   0
+  ],
+  "removeEntry": [
+   "function",
+   1
+  ],
+  "sectionHeader": [
+   "property",
+   0
+  ],
+  "setAppEnabled": [
+   "function",
+   2
+  ],
+  "setEntryEnabled": [
+   "function",
+   2
+  ],
+  "startupDir": [
+   "property",
+   0
+  ],
+  "startupFilePath": [
+   "property",
+   0
+  ],
+  "status": [
+   "property",
+   0
+  ],
+  "toml": [
+   "property",
+   0
+  ]
+ },
+ "AwwwBackend": {
+  "_attempts": [
+   "property",
+   0
+  ],
+  "_configured": [
+   "property",
+   0
+  ],
+  "_durationMs": [
+   "function",
+   0
+  ],
+  "_finish": [
+   "function",
+   1
+  ],
+  "_imgArguments": [
+   "function",
+   1
+  ],
+  "_mappedTransitionAngle": [
+   "function",
+   0
+  ],
+  "_mappedTransitionBezier": [
+   "function",
+   0
+  ],
+  "_mappedTransitionDuration": [
+   "function",
+   0
+  ],
+  "_mappedTransitionStep": [
+   "function",
+   0
+  ],
+  "_mappedTransitionType": [
+   "function",
+   0
+  ],
+  "_override": [
+   "property",
+   0
+  ],
+  "_ownBackground": [
+   "property",
+   0
+  ],
+  "_pending": [
+   "function",
+   0
+  ],
+  "_settleAdoption": [
+   "function",
+   0
+  ],
+  "_shown": [
+   "property",
+   0
+  ],
+  "_stopped": [
+   "property",
+   0
+  ],
+  "_sync": [
+   "function",
+   0
+  ],
+  "_verify": [
+   "property",
+   0
+  ],
+  "active": [
+   "property",
+   0
+  ],
+  "adoptPreview": [
+   "function",
+   2
+  ],
+  "animationEnabled": [
+   "property",
+   0
+  ],
+  "available": [
+   "property",
+   0
+  ],
+  "cancelPreview": [
+   "function",
+   0
+  ],
+  "clearPreview": [
+   "function",
+   0
+  ],
+  "clientAvailable": [
+   "property",
+   0
+  ],
+  "daemonAvailable": [
+   "property",
+   0
+  ],
+  "effectivePerMonitor": [
+   "property",
+   0
+  ],
+  "enabled": [
+   "property",
+   0
+  ],
+  "failed": [
+   "property",
+   0
+  ],
+  "familyWallpaperPath": [
+   "property",
+   0
+  ],
+  "fillMode": [
+   "property",
+   0
+  ],
+  "forceSync": [
+   "function",
+   0
+  ],
+  "globalWallpaperPath": [
+   "property",
+   0
+  ],
+  "hideMainWallpaper": [
+   "property",
+   0
+  ],
+  "internalShaderTransitionActive": [
+   "property",
+   0
+  ],
+  "isAwwwNativeTransitionType": [
+   "function",
+   1
+  ],
+  "isInternalShaderTransitionType": [
+   "function",
+   1
+  ],
+  "isPainted": [
+   "function",
+   2
+  ],
+  "lastError": [
+   "property",
+   0
+  ],
+  "multiMonitorEnabled": [
+   "property",
+   0
+  ],
+  "normalizedAwwwTransitionType": [
+   "function",
+   2
+  ],
+  "painted": [
+   "property",
+   0
+  ],
+  "panelFamily": [
+   "property",
+   0
+  ],
+  "previewActive": [
+   "property",
+   0
+  ],
+  "previewImage": [
+   "function",
+   2
+  ],
+  "provider": [
+   "property",
+   0
+  ],
+  "resizeModeForFillMode": [
+   "function",
+   1
+  ],
+  "scheduleSync": [
+   "function",
+   0
+  ],
+  "shaderHandoffPending": [
+   "property",
+   0
+  ],
+  "simpleStep": [
+   "property",
+   0
+  ],
+  "spatialStep": [
+   "property",
+   0
+  ],
+  "start": [
+   "function",
+   0
+  ],
+  "started": [
+   "property",
+   0
+  ],
+  "supportsFillMode": [
+   "function",
+   1
+  ],
+  "supportsMainWallpaper": [
+   "function",
+   1
+  ],
+  "supportsVisibleMainWallpaper": [
+   "function",
+   5
+  ],
+  "transitionBezier": [
+   "property",
+   0
+  ],
+  "transitionDirection": [
+   "property",
+   0
+  ],
+  "transitionDurationMs": [
+   "property",
+   0
+  ],
+  "transitionFps": [
+   "property",
+   0
+  ],
+  "transitionType": [
+   "property",
+   0
+  ],
+  "transitionsEnabled": [
+   "property",
+   0
+  ],
+  "wanted": [
+   "property",
+   0
+  ]
+ },
+ "CompositorConfig": {
+  "accelRun": [
+   "property",
+   0
+  ],
+  "activeOutputs": [
+   "property",
+   0
+  ],
+  "appRules": [
+   "property",
+   0
+  ],
+  "applyDisplay": [
+   "function",
+   2
+  ],
+  "arrange": [
+   "function",
+   1
+  ],
+  "ask": [
+   "function",
+   0
+  ],
+  "asked": [
+   "property",
+   0
+  ],
+  "aspectOf": [
+   "function",
+   1
+  ],
+  "available": [
+   "property",
+   0
+  ],
+  "below": [
+   "property",
+   0
+  ],
+  "bind": [
+   "function",
+   2
+  ],
+  "brightnessOf": [
+   "function",
+   1
+  ],
+  "builtIn": [
+   "function",
+   1
+  ],
+  "builtin": [
+   "property",
+   0
+  ],
+  "bundledEffects": [
+   "property",
+   0
+  ],
+  "catCommand": [
+   "function",
+   1
+  ],
+  "choicesFor": [
+   "function",
+   1
+  ],
+  "compositorName": [
+   "property",
+   0
+  ],
+  "confirmJayDisplay": [
+   "function",
+   1
+  ],
+  "cornerActions": [
+   "property",
+   0
+  ],
+  "cornerTaken": [
+   "function",
+   2
+  ],
+  "cursorThemes": [
+   "property",
+   0
+  ],
+  "data": [
+   "property",
+   0
+  ],
+  "displayChoices": [
+   "function",
+   1
+  ],
+  "displayFacts": [
+   "function",
+   1
+  ],
+  "displayHas": [
+   "function",
+   2
+  ],
+  "displayValue": [
+   "function",
+   1
+  ],
+  "edidOf": [
+   "function",
+   1
+  ],
+  "edids": [
+   "property",
+   0
+  ],
+  "effectChoices": [
+   "function",
+   2
+  ],
+  "effectWords": [
+   "property",
+   0
+  ],
+  "effective": [
+   "property",
+   0
+  ],
+  "effects": [
+   "property",
+   0
+  ],
+  "ensure": [
+   "function",
+   0
+  ],
+  "entryOf": [
+   "function",
+   2
+  ],
+  "error": [
+   "property",
+   0
+  ],
+  "errorFile": [
+   "property",
+   0
+  ],
+  "factory": [
+   "function",
+   1
+  ],
+  "files": [
+   "property",
+   0
+  ],
+  "followed": [
+   "property",
+   0
+  ],
+  "forget": [
+   "function",
+   1
+  ],
+  "fromUmbriel": [
+   "function",
+   3
+  ],
+  "hardware": [
+   "function",
+   1
+  ],
+  "has": [
+   "function",
+   2
+  ],
+  "hasNvidia": [
+   "property",
+   0
+  ],
+  "hasTablet": [
+   "property",
+   0
+  ],
+  "hasTouch": [
+   "property",
+   0
+  ],
+  "hasTouchpad": [
+   "property",
+   0
+  ],
+  "hasTrackpoint": [
+   "property",
+   0
+  ],
+  "hostOutput": [
+   "function",
+   1
+  ],
+  "hypr": [
+   "property",
+   0
+  ],
+  "hyprland": [
+   "property",
+   0
+  ],
+  "hyprlandOnly": [
+   "property",
+   0
+  ],
+  "inchesOf": [
+   "function",
+   1
+  ],
+  "includesOf": [
+   "function",
+   1
+  ],
+  "jay": [
+   "property",
+   0
+  ],
+  "jayActive": [
+   "property",
+   0
+  ],
+  "jayCompatibility": [
+   "property",
+   0
+  ],
+  "keepDisplay": [
+   "function",
+   0
+  ],
+  "layoutModes": [
+   "property",
+   0
+  ],
+  "limits": [
+   "function",
+   1
+  ],
+  "link": [
+   "function",
+   0
+  ],
+  "linked": [
+   "property",
+   0
+  ],
+  "local": [
+   "property",
+   0
+  ],
+  "logicalRect": [
+   "function",
+   1
+  ],
+  "lookup": [
+   "function",
+   3
+  ],
+  "modeOf": [
+   "function",
+   1
+  ],
+  "neighbour": [
+   "function",
+   1
+  ],
+  "next": [
+   "function",
+   0
+  ],
+  "niri": [
+   "property",
+   0
+  ],
+  "openJayControlCenter": [
+   "function",
+   0
+  ],
+  "output": [
+   "property",
+   0
+  ],
+  "outputConfig": [
+   "function",
+   1
+  ],
+  "outputs": [
+   "property",
+   0
+  ],
+  "overviewTopTakesKeys": [
+   "property",
+   0
+  ],
+  "own": [
+   "property",
+   0
+  ],
+  "ownLine": [
+   "function",
+   3
+  ],
+  "parse": [
+   "function",
+   2
+  ],
+  "pathFrom": [
+   "function",
+   2
+  ],
+  "pending": [
+   "property",
+   0
+  ],
+  "personal": [
+   "property",
+   0
+  ],
+  "place": [
+   "function",
+   1
+  ],
+  "placeOf": [
+   "function",
+   2
+  ],
+  "queue": [
+   "property",
+   0
+  ],
+  "rangeEffect": [
+   "property",
+   0
+  ],
+  "rangeFile": [
+   "property",
+   0
+  ],
+  "rangeMarked": [
+   "function",
+   0
+  ],
+  "rateLabel": [
+   "function",
+   1
+  ],
+  "readFrom": [
+   "function",
+   3
+  ],
+  "readPath": [
+   "function",
+   1
+  ],
+  "readUmbriel": [
+   "function",
+   0
+  ],
+  "reload": [
+   "function",
+   1
+  ],
+  "rereadFiles": [
+   "property",
+   0
+  ],
+  "resolutionLabel": [
+   "function",
+   1
+  ],
+  "revertAfter": [
+   "property",
+   0
+  ],
+  "revertDisplay": [
+   "function",
+   0
+  ],
+  "revision": [
+   "property",
+   0
+  ],
+  "same": [
+   "function",
+   2
+  ],
+  "schema": [
+   "property",
+   0
+  ],
+  "schemaKinds": [
+   "property",
+   0
+  ],
+  "schemaLimits": [
+   "property",
+   0
+  ],
+  "schemaValues": [
+   "property",
+   0
+  ],
+  "screenName": [
+   "function",
+   1
+  ],
+  "secondsLeft": [
+   "property",
+   0
+  ],
+  "selectedOutput": [
+   "property",
+   0
+  ],
+  "sendsLimited": [
+   "function",
+   1
+  ],
+  "set": [
+   "function",
+   2
+  ],
+  "settingsAsked": [
+   "property",
+   0
+  ],
+  "settle": [
+   "function",
+   4
+  ],
+  "shipped": [
+   "property",
+   0
+  ],
+  "stale": [
+   "property",
+   0
+  ],
+  "store": [
+   "function",
+   2
+  ],
+  "styleWords": [
+   "property",
+   0
+  ],
+  "syncRange": [
+   "function",
+   0
+  ],
+  "takeEdid": [
+   "function",
+   2
+  ],
+  "takeFiles": [
+   "function",
+   1
+  ],
+  "takeOutputs": [
+   "function",
+   1
+  ],
+  "tidyLater": [
+   "function",
+   1
+  ],
+  "transformOf": [
+   "function",
+   1
+  ],
+  "umbriel": [
+   "property",
+   0
+  ],
+  "umbrielDir": [
+   "property",
+   0
+  ],
+  "umbrielKeys": [
+   "property",
+   0
+  ],
+  "umbrielMain": [
+   "property",
+   0
+  ],
+  "umbrielOwn": [
+   "property",
+   0
+  ],
+  "umbrielRead": [
+   "property",
+   0
+  ],
+  "value": [
+   "function",
+   1
+  ],
+  "vrrRange": [
+   "function",
+   1
+  ],
+  "vrrState": [
+   "function",
+   1
+  ],
+  "wanted": [
+   "property",
+   0
+  ],
+  "watchDisplays": [
+   "function",
+   0
+  ],
+  "watchEvery": [
+   "property",
+   0
+  ],
+  "watched": [
+   "property",
+   0
+  ],
+  "withEffectFiles": [
+   "function",
+   1
+  ],
+  "withRange": [
+   "function",
+   2
+  ],
+  "writeOwn": [
+   "function",
+   1
+  ],
+  "written": [
+   "signal",
+   1
+  ]
+ },
+ "FontSyncService": {
+  "_doSync": [
+   "function",
+   0
+  ],
+  "_log": [
+   "function",
+   1
+  ],
+  "_pendingSync": [
+   "property",
+   0
+  ],
+  "_queueSync": [
+   "function",
+   0
+  ],
+  "_rerunAfterExit": [
+   "property",
+   0
+  ],
+  "appLook": [
+   "property",
+   0
+  ],
+  "bitmapFamilies": [
+   "property",
+   0
+  ],
+  "familyFont": [
+   "property",
+   0
+  ],
+  "fontSize": [
+   "property",
+   0
+  ],
+  "gtkFontString": [
+   "property",
+   0
+  ],
+  "mainFont": [
+   "property",
+   0
+  ],
+  "monoFont": [
+   "property",
+   0
+  ],
+  "pickableFamilies": [
+   "function",
+   0
+  ],
+  "sizeScale": [
+   "property",
+   0
+  ],
+  "syncEnabled": [
+   "property",
+   0
+  ],
+  "syncNow": [
+   "function",
+   0
+  ]
+ },
+ "Hub": {
+  "_confidence": [
+   "function",
+   1
+  ],
+  "_current": [
+   "property",
+   0
+  ],
+  "_days": [
+   "function",
+   1
+  ],
+  "_enqueue": [
+   "function",
+   3
+  ],
+  "_finish": [
+   "function",
+   2
+  ],
+  "_issueItem": [
+   "function",
+   1
+  ],
+  "_itemIssueUrl": [
+   "function",
+   2
+  ],
+  "_next": [
+   "function",
+   0
+  ],
+  "_others": [
+   "function",
+   4
+  ],
+  "_othersReactions": [
+   "function",
+   1
+  ],
+  "_pickerFirst": [
+   "property",
+   0
+  ],
+  "_popularity": [
+   "function",
+   1
+  ],
+  "_publishSoon": [
+   "property",
+   0
+  ],
+  "_queue": [
+   "property",
+   0
+  ],
+  "_refreshSoon": [
+   "property",
+   0
+  ],
+  "_repo": [
+   "function",
+   1
+  ],
+  "_runChoices": [
+   "function",
+   2
+  ],
+  "_runtimeDir": [
+   "property",
+   0
+  ],
+  "_setAct": [
+   "function",
+   2
+  ],
+  "addSource": [
+   "function",
+   1
+  ],
+  "approveUpdate": [
+   "function",
+   1
+  ],
+  "authorLinks": [
+   "function",
+   1
+  ],
+  "busy": [
+   "property",
+   0
+  ],
+  "canReact": [
+   "function",
+   1
+  ],
+  "canUpdate": [
+   "function",
+   1
+  ],
+  "changed": [
+   "signal",
+   2
+  ],
+  "changesOf": [
+   "function",
+   1
+  ],
+  "changesTitle": [
+   "function",
+   1
+  ],
+  "checkedAt": [
+   "property",
+   0
+  ],
+  "choices": [
+   "property",
+   0
+  ],
+  "choicesTitle": [
+   "function",
+   1
+  ],
+  "cliMissing": [
+   "property",
+   0
+  ],
+  "countText": [
+   "function",
+   1
+  ],
+  "emojiSearch": [
+   "function",
+   1
+  ],
+  "ensureLoaded": [
+   "function",
+   0
+  ],
+  "error": [
+   "property",
+   0
+  ],
+  "extraSources": [
+   "property",
+   0
+  ],
+  "failures": [
+   "property",
+   0
+  ],
+  "familiesOf": [
+   "function",
+   1
+  ],
+  "family": [
+   "property",
+   0
+  ],
+  "familyNames": [
+   "function",
+   1
+  ],
+  "featuredFor": [
+   "function",
+   1
+  ],
+  "find": [
+   "function",
+   1
+  ],
+  "fits": [
+   "function",
+   2
+  ],
+  "inirVersion": [
+   "property",
+   0
+  ],
+  "install": [
+   "function",
+   1
+  ],
+  "installCount": [
+   "function",
+   1
+  ],
+  "items": [
+   "property",
+   0
+  ],
+  "kindLabel": [
+   "function",
+   1
+  ],
+  "kindName": [
+   "function",
+   1
+  ],
+  "kinds": [
+   "property",
+   0
+  ],
+  "launcher": [
+   "property",
+   0
+  ],
+  "liked": [
+   "function",
+   1
+  ],
+  "liveCounts": [
+   "property",
+   0
+  ],
+  "loaded": [
+   "property",
+   0
+  ],
+  "loading": [
+   "property",
+   0
+  ],
+  "matches": [
+   "function",
+   4
+  ],
+  "maxReactions": [
+   "property",
+   0
+  ],
+  "mine": [
+   "function",
+   1
+  ],
+  "navigateToItem": [
+   "function",
+   1
+  ],
+  "navigationRequested": [
+   "signal",
+   0
+  ],
+  "online": [
+   "property",
+   0
+  ],
+  "owned": [
+   "function",
+   1
+  ],
+  "permissionText": [
+   "property",
+   0
+  ],
+  "quickReactions": [
+   "property",
+   0
+  ],
+  "reachText": [
+   "function",
+   1
+  ],
+  "reachTitle": [
+   "function",
+   1
+  ],
+  "react": [
+   "function",
+   2
+  ],
+  "reactionCount": [
+   "function",
+   2
+  ],
+  "reactionsOf": [
+   "function",
+   1
+  ],
+  "readChoices": [
+   "function",
+   1
+  ],
+  "readCounts": [
+   "function",
+   0
+  ],
+  "readyUpdates": [
+   "property",
+   0
+  ],
+  "refresh": [
+   "function",
+   1
+  ],
+  "refreshCached": [
+   "function",
+   0
+  ],
+  "remove": [
+   "function",
+   1
+  ],
+  "removeSource": [
+   "function",
+   1
+  ],
+  "reportUrl": [
+   "function",
+   1
+  ],
+  "requestedId": [
+   "property",
+   0
+  ],
+  "requestedKind": [
+   "property",
+   0
+  ],
+  "reviewOf": [
+   "function",
+   1
+  ],
+  "reviewText": [
+   "function",
+   1
+  ],
+  "setSharing": [
+   "function",
+   1
+  ],
+  "sharing": [
+   "property",
+   0
+  ],
+  "shimaHub.changed": [
+   "ipc",
+   1
+  ],
+  "shimaHub.install": [
+   "ipc",
+   1
+  ],
+  "shimaHub.openItem": [
+   "ipc",
+   1
+  ],
+  "shimaHub.refresh": [
+   "ipc",
+   0
+  ],
+  "shimaHub.remove": [
+   "ipc",
+   1
+  ],
+  "shimaHub.status": [
+   "ipc",
+   0
+  ],
+  "shimaHub.update": [
+   "ipc",
+   1
+  ],
+  "shimaHub.use": [
+   "ipc",
+   1
+  ],
+  "sizeText": [
+   "function",
+   1
+  ],
+  "sorted": [
+   "function",
+   2
+  ],
+  "sorts": [
+   "property",
+   0
+  ],
+  "sources": [
+   "property",
+   0
+  ],
+  "stateOf": [
+   "function",
+   1
+  ],
+  "supportLinks": [
+   "function",
+   1
+  ],
+  "takeKind": [
+   "function",
+   0
+  ],
+  "takeRequest": [
+   "function",
+   0
+  ],
+  "toggleChoice": [
+   "function",
+   2
+  ],
+  "update": [
+   "function",
+   1
+  ],
+  "updateAll": [
+   "function",
+   0
+  ],
+  "updates": [
+   "property",
+   0
+  ],
+  "useFamily": [
+   "function",
+   1
+  ],
+  "useTheme": [
+   "function",
+   1
+  ],
+  "useWidget": [
+   "function",
+   2
+  ],
+  "vote": [
+   "function",
+   2
+  ],
+  "voteCount": [
+   "function",
+   2
+  ],
+  "votes": [
+   "function",
+   1
+  ],
+  "whereOf": [
+   "function",
+   2
+  ],
+  "whereText": [
+   "function",
+   2
+  ],
+  "widgetInUse": [
+   "function",
+   2
+  ]
+ },
+ "Hyprsunset": {
+  "_doEnable": [
+   "function",
+   0
+  ],
+  "_outputs": [
+   "property",
+   0
+  ],
+  "_pendingRestart": [
+   "property",
+   0
+  ],
+  "_pluggedIn": [
+   "property",
+   0
+  ],
+  "active": [
+   "property",
+   0
+  ],
+  "automatic": [
+   "property",
+   0
+  ],
+  "clockHour": [
+   "property",
+   0
+  ],
+  "clockMinute": [
+   "property",
+   0
+  ],
+  "colorTemperature": [
+   "property",
+   0
+  ],
+  "disable": [
+   "function",
+   0
+  ],
+  "enable": [
+   "function",
+   0
+  ],
+  "ensureState": [
+   "function",
+   0
+  ],
+  "fetchState": [
+   "function",
+   0
+  ],
+  "firstEvaluation": [
+   "property",
+   0
+  ],
+  "from": [
+   "property",
+   0
+  ],
+  "fromHour": [
+   "property",
+   0
+  ],
+  "fromMinute": [
+   "property",
+   0
+  ],
+  "inBetween": [
+   "function",
+   3
+  ],
+  "load": [
+   "function",
+   0
+  ],
+  "manualActive": [
+   "property",
+   0
+  ],
+  "manualActiveHour": [
+   "property",
+   0
+  ],
+  "manualActiveMinute": [
+   "property",
+   0
+  ],
+  "manualEnabled": [
+   "property",
+   0
+  ],
+  "reEvaluate": [
+   "function",
+   0
+  ],
+  "shouldBeOn": [
+   "property",
+   0
+  ],
+  "to": [
+   "property",
+   0
+  ],
+  "toHour": [
+   "property",
+   0
+  ],
+  "toMinute": [
+   "property",
+   0
+  ],
+  "toggle": [
+   "function",
+   1
+  ]
+ },
+ "IconThemeService": {
+  "_apply": [
+   "function",
+   2
+  ],
+  "_dark": [
+   "property",
+   0
+  ],
+  "_dockDirs": [
+   "function",
+   1
+  ],
+  "_dockIndex": [
+   "property",
+   0
+  ],
+  "_dockIndexTheme": [
+   "property",
+   0
+  ],
+  "_initialized": [
+   "property",
+   0
+  ],
+  "_log": [
+   "function",
+   1
+  ],
+  "_restartQueued": [
+   "property",
+   0
+  ],
+  "availableThemes": [
+   "property",
+   0
+  ],
+  "currentTheme": [
+   "property",
+   0
+  ],
+  "dockIconCandidates": [
+   "function",
+   1
+  ],
+  "dockTheme": [
+   "property",
+   0
+  ],
+  "ensureInitialized": [
+   "function",
+   0
+  ],
+  "iconRoots": [
+   "property",
+   0
+  ],
+  "queueRestart": [
+   "function",
+   0
+  ],
+  "setDockTheme": [
+   "function",
+   1
+  ],
+  "setTheme": [
+   "function",
+   1
+  ],
+  "smartIconName": [
+   "function",
+   2
+  ]
+ },
+ "Idle": {
+  "_gameDismissed": [
+   "property",
+   0
+  ],
+  "_jayIdleRetries": [
+   "property",
+   0
+  ],
+  "_jayIdleSent": [
+   "property",
+   0
+  ],
+  "_restartSwayidle": [
+   "function",
+   0
+  ],
+  "_startSwayidle": [
+   "function",
+   0
+  ],
+  "_stopSwayidle": [
+   "function",
+   0
+  ],
+  "_syncJayIdle": [
+   "function",
+   0
+  ],
+  "batteryProfileActive": [
+   "property",
+   0
+  ],
+  "hideRest": [
+   "function",
+   0
+  ],
+  "inhibit": [
+   "property",
+   0
+  ],
+  "jayIdleTarget": [
+   "property",
+   0
+  ],
+  "launcherPath": [
+   "property",
+   0
+  ],
+  "lockTimeout": [
+   "property",
+   0
+  ],
+  "notifyResumed": [
+   "function",
+   0
+  ],
+  "rest.hide": [
+   "ipc",
+   0
+  ],
+  "rest.show": [
+   "ipc",
+   0
+  ],
+  "rest.status": [
+   "ipc",
+   0
+  ],
+  "rest.toggle": [
+   "ipc",
+   0
+  ],
+  "restTimeout": [
+   "property",
+   0
+  ],
+  "resumed": [
+   "signal",
+   0
+  ],
+  "screenOffTimeout": [
+   "property",
+   0
+  ],
+  "showRest": [
+   "function",
+   0
+  ],
+  "suspendTimeout": [
+   "property",
+   0
+  ],
+  "toggleInhibit": [
+   "function",
+   1
+  ]
+ },
+ "MaterialThemeLoader": {
+  "_appTargetsKey": [
+   "property",
+   0
+  ],
+  "_appliedAppTargetsKey": [
+   "property",
+   0
+  ],
+  "_applyExternalTheming": [
+   "function",
+   1
+  ],
+  "_applyHeld": [
+   "function",
+   0
+  ],
+  "_commitColors": [
+   "function",
+   2
+  ],
+  "_externalApplyHeld": [
+   "property",
+   0
+  ],
+  "_familyAppPalette": [
+   "property",
+   0
+  ],
+  "_familyTerminal": [
+   "property",
+   0
+  ],
+  "_forceApply": [
+   "property",
+   0
+  ],
+  "_generatedSurfaceSeed": [
+   "property",
+   0
+  ],
+  "_generatedThemeMeta": [
+   "property",
+   0
+  ],
+  "_heldCommand": [
+   "property",
+   0
+  ],
+  "_landed": [
+   "property",
+   0
+  ],
+  "_left": [
+   "property",
+   0
+  ],
+  "_log": [
+   "function",
+   1
+  ],
+  "_loginScreenKey": [
+   "property",
+   0
+  ],
+  "_shown": [
+   "function",
+   0
+  ],
+  "_shq": [
+   "function",
+   1
+  ],
+  "_solid": [
+   "function",
+   2
+  ],
+  "_styleAppPaletteOverlay": [
+   "function",
+   0
+  ],
+  "_surfaceHeld": [
+   "property",
+   0
+  ],
+  "_syncedLoginScreenKey": [
+   "property",
+   0
+  ],
+  "_terminalDocument": [
+   "function",
+   0
+  ],
+  "_wear": [
+   "function",
+   1
+  ],
+  "applyColors": [
+   "function",
+   1
+  ],
+  "applySchemeVariant": [
+   "function",
+   3
+  ],
+  "colorToHex": [
+   "function",
+   1
+  ],
+  "defaultApplyExternal": [
+   "property",
+   0
+  ],
+  "editLogin": [
+   "function",
+   0
+  ],
+  "filePath": [
+   "property",
+   0
+  ],
+  "harmonize": [
+   "function",
+   1
+  ],
+  "harmony": [
+   "property",
+   0
+  ],
+  "isAutoTheme": [
+   "property",
+   0
+  ],
+  "loginEditor": [
+   "property",
+   0
+  ],
+  "loginScreen.edit": [
+   "ipc",
+   0
+  ],
+  "loginScreen.set": [
+   "ipc",
+   1
+  ],
+  "loginScreen.status": [
+   "ipc",
+   0
+  ],
+  "loginScreen.style": [
+   "ipc",
+   1
+  ],
+  "loginScreen.sync": [
+   "ipc",
+   0
+  ],
+  "loginScreenInstalled": [
+   "property",
+   0
+  ],
+  "ready": [
+   "property",
+   0
+  ],
+  "reapplyTheme": [
+   "function",
+   0
+  ],
+  "recoloured": [
+   "signal",
+   0
+  ],
+  "requestExternalApply": [
+   "function",
+   0
+  ],
+  "resetFilePathNextTime": [
+   "function",
+   0
+  ],
+  "scheduleReload": [
+   "function",
+   0
+  ],
+  "seen": [
+   "property",
+   0
+  ],
+  "setDarkMode": [
+   "function",
+   1
+  ],
+  "surfacePending": [
+   "property",
+   0
+  ],
+  "swapAccentRoles": [
+   "function",
+   1
+  ],
+  "swapAccents": [
+   "property",
+   0
+  ],
+  "swappedAccents": [
+   "function",
+   1
+  ]
+ },
+ "Notifications": {
+  "_appNameListForGroups": [
+   "function",
+   1
+  ],
+  "_cachedAppNameList": [
+   "property",
+   0
+  ],
+  "_cachedGroupsByAppName": [
+   "property",
+   0
+  ],
+  "_cachedPopupAppNameList": [
+   "property",
+   0
+  ],
+  "_cachedPopupGroupsByAppName": [
+   "property",
+   0
+  ],
+  "_discardingIds": [
+   "property",
+   0
+  ],
+  "_focusSender": [
+   "function",
+   2
+  ],
+  "_groupsDirty": [
+   "property",
+   0
+  ],
+  "_groupsForListOptimized": [
+   "function",
+   1
+  ],
+  "_ingressAllowed": [
+   "function",
+   1
+  ],
+  "_ingressCountThisSec": [
+   "property",
+   0
+  ],
+  "_initialized": [
+   "property",
+   0
+  ],
+  "_isPreviewNotice": [
+   "function",
+   1
+  ],
+  "_isViewLikeAction": [
+   "function",
+   1
+  ],
+  "_lastIngressSec": [
+   "property",
+   0
+  ],
+  "_log": [
+   "function",
+   1
+  ],
+  "_manualUnreadCounter": [
+   "property",
+   0
+  ],
+  "_normalizeAppKey": [
+   "function",
+   1
+  ],
+  "_notificationBlocked": [
+   "function",
+   1
+  ],
+  "_notificationQuiet": [
+   "function",
+   1
+  ],
+  "_nowSec": [
+   "function",
+   0
+  ],
+  "_parseHourMinute": [
+   "function",
+   1
+  ],
+  "_previewDir": [
+   "property",
+   0
+  ],
+  "_sender": [
+   "function",
+   1
+  ],
+  "_timeoutForNotification": [
+   "function",
+   1
+  ],
+  "_updateGroups": [
+   "function",
+   0
+  ],
+  "_urgencyOf": [
+   "function",
+   1
+  ],
+  "appIconOf": [
+   "function",
+   1
+  ],
+  "appKey": [
+   "function",
+   1
+  ],
+  "appNameList": [
+   "property",
+   0
+  ],
+  "appNamesMatching": [
+   "function",
+   1
+  ],
+  "attemptInvokeAction": [
+   "function",
+   2
+  ],
+  "cancelTimeout": [
+   "function",
+   1
+  ],
+  "configuredSilent": [
+   "property",
+   0
+  ],
+  "countForApp": [
+   "function",
+   1
+  ],
+  "discard": [
+   "signal",
+   1
+  ],
+  "discardAll": [
+   "signal",
+   0
+  ],
+  "discardAllNotifications": [
+   "function",
+   0
+  ],
+  "discardNotification": [
+   "function",
+   1
+  ],
+  "discardNotificationsForApp": [
+   "function",
+   1
+  ],
+  "ensureInitialized": [
+   "function",
+   0
+  ],
+  "filePath": [
+   "property",
+   0
+  ],
+  "gameModeSuppressionActive": [
+   "property",
+   0
+  ],
+  "groupsByAppName": [
+   "property",
+   0
+  ],
+  "idOffset": [
+   "property",
+   0
+  ],
+  "initDone": [
+   "signal",
+   0
+  ],
+  "lastCleared": [
+   "property",
+   0
+  ],
+  "latestTimeForApp": [
+   "property",
+   0
+  ],
+  "list": [
+   "property",
+   0
+  ],
+  "manualDndActive": [
+   "property",
+   0
+  ],
+  "markAllRead": [
+   "function",
+   0
+  ],
+  "markReadForApp": [
+   "function",
+   1
+  ],
+  "maxIngressPerSecond": [
+   "property",
+   0
+  ],
+  "notifServer": [
+   "property",
+   0
+  ],
+  "notifToJSON": [
+   "function",
+   1
+  ],
+  "notifToString": [
+   "function",
+   1
+  ],
+  "notificationPolicyActive": [
+   "property",
+   0
+  ],
+  "notificationPolicyReason": [
+   "property",
+   0
+  ],
+  "notificationSurfaceOpen": [
+   "property",
+   0
+  ],
+  "notifications.clearAll": [
+   "ipc",
+   0
+  ],
+  "notifications.invokeAction": [
+   "ipc",
+   1
+  ],
+  "notifications.test": [
+   "ipc",
+   0
+  ],
+  "notifications.toggleSilent": [
+   "ipc",
+   0
+  ],
+  "notify": [
+   "signal",
+   1
+  ],
+  "open": [
+   "function",
+   1
+  ],
+  "popupAppNameList": [
+   "property",
+   0
+  ],
+  "popupGroupsByAppName": [
+   "property",
+   0
+  ],
+  "popupInhibited": [
+   "property",
+   0
+  ],
+  "popupList": [
+   "property",
+   0
+  ],
+  "quietHoursActive": [
+   "property",
+   0
+  ],
+  "refresh": [
+   "function",
+   0
+  ],
+  "replyTo": [
+   "function",
+   2
+  ],
+  "restoreCleared": [
+   "function",
+   0
+  ],
+  "send": [
+   "function",
+   4
+  ],
+  "sendTestNotifications": [
+   "function",
+   0
+  ],
+  "silent": [
+   "property",
+   0
+  ],
+  "stringifyList": [
+   "function",
+   1
+  ],
+  "timeout": [
+   "signal",
+   1
+  ],
+  "timeoutAll": [
+   "function",
+   0
+  ],
+  "timeoutNotification": [
+   "function",
+   1
+  ],
+  "toggleSilent": [
+   "function",
+   0
+  ],
+  "triggerListChange": [
+   "function",
+   0
+  ],
+  "unread": [
+   "property",
+   0
+  ]
+ },
+ "PolkitService": {
+  "_loadImpl": [
+   "function",
+   0
+  ],
+  "_log": [
+   "function",
+   1
+  ],
+  "actionLabel": [
+   "property",
+   0
+  ],
+  "active": [
+   "property",
+   0
+  ],
+  "agent": [
+   "property",
+   0
+  ],
+  "available": [
+   "property",
+   0
+  ],
+  "batteryChargeLimitRequest": [
+   "property",
+   0
+  ],
+  "cancel": [
+   "function",
+   0
+  ],
+  "cleanMessage": [
+   "property",
+   0
+  ],
+  "cleanPrompt": [
+   "property",
+   0
+  ],
+  "flow": [
+   "property",
+   0
+  ],
+  "impl": [
+   "property",
+   0
+  ],
+  "interactionAvailable": [
+   "property",
+   0
+  ],
+  "rawMessage": [
+   "property",
+   0
+  ],
+  "submit": [
+   "function",
+   1
+  ]
+ },
+ "PowerProfilePersistence": {
+  "_applyPreferredProfile": [
+   "function",
+   0
+  ],
+  "_initialized": [
+   "property",
+   0
+  ],
+  "_legacyAvailable": [
+   "property",
+   0
+  ],
+  "_native": [
+   "property",
+   0
+  ],
+  "_profileToString": [
+   "function",
+   1
+  ],
+  "_remember": [
+   "function",
+   1
+  ],
+  "_stringToProfile": [
+   "function",
+   1
+  ],
+  "available": [
+   "property",
+   0
+  ]
+ },
+ "RecorderStatus": {
+  "activeAudioMode": [
+   "property",
+   0
+  ],
+  "applyQualityPreset": [
+   "function",
+   1
+  ],
+  "audioFallback": [
+   "property",
+   0
+  ],
+  "audioModeFromLegacySource": [
+   "function",
+   1
+  ],
+  "configuredAudioMode": [
+   "property",
+   0
+  ],
+  "configuredMicrophoneSource": [
+   "property",
+   0
+  ],
+  "configuredSystemAudioSource": [
+   "property",
+   0
+  ],
+  "effectiveAudioMode": [
+   "property",
+   0
+  ],
+  "elapsedSeconds": [
+   "property",
+   0
+  ],
+  "hasAudioMetadata": [
+   "property",
+   0
+  ],
+  "hasStoredAudioMode": [
+   "property",
+   0
+  ],
+  "hasStoredMicrophoneSource": [
+   "property",
+   0
+  ],
+  "hasStoredSystemAudioSource": [
+   "property",
+   0
+  ],
+  "isRecording": [
+   "property",
+   0
+  ],
+  "legacyAudioSource": [
+   "property",
+   0
+  ],
+  "loadAudioMetadata": [
+   "function",
+   0
+  ],
+  "normalizeAudioMode": [
+   "function",
+   1
+  ],
+  "parseStoredAudioConfig": [
+   "function",
+   1
+  ],
+  "recorderPid": [
+   "property",
+   0
+  ],
+  "recorderStatusPath": [
+   "property",
+   0
+  ],
+  "recordingCapabilitiesRequested": [
+   "property",
+   0
+  ],
+  "recordingStartTime": [
+   "property",
+   0
+  ],
+  "recordingVideoCodecs": [
+   "property",
+   0
+  ],
+  "refreshStatus": [
+   "function",
+   0
+  ],
+  "refreshStoredAudioConfig": [
+   "function",
+   0
+  ],
+  "replay": [
+   "property",
+   0
+  ],
+  "requestRecordingCapabilities": [
+   "function",
+   0
+  ],
+  "requestedAudioMode": [
+   "property",
+   0
+  ],
+  "resetAudioMetadata": [
+   "function",
+   0
+  ],
+  "resetStoredAudioConfig": [
+   "function",
+   0
+  ],
+  "scheduleQuickCheck": [
+   "function",
+   0
+  ],
+  "setConfiguredAudioMode": [
+   "function",
+   1
+  ],
+  "setConfiguredMicrophoneSource": [
+   "function",
+   1
+  ],
+  "setConfiguredSystemAudioSource": [
+   "function",
+   1
+  ],
+  "statusDir": [
+   "property",
+   0
+  ],
+  "statusDirReady": [
+   "property",
+   0
+  ]
+ },
+ "ShellUpdates": {
+  "_clock": [
+   "property",
+   0
+  ],
+  "_gitCmd": [
+   "property",
+   0
+  ],
+  "_lastWatchdogStatus": [
+   "property",
+   0
+  ],
+  "_openOverlayDelayMs": [
+   "property",
+   0
+  ],
+  "_remoteBranch": [
+   "property",
+   0
+  ],
+  "applyUpdateContext": [
+   "function",
+   1
+  ],
+  "available": [
+   "property",
+   0
+  ],
+  "check": [
+   "function",
+   0
+  ],
+  "checkIntervalMs": [
+   "property",
+   0
+  ],
+  "clearUpdateProgressUi": [
+   "function",
+   0
+  ],
+  "closeOverlay": [
+   "function",
+   0
+  ],
+  "commitLog": [
+   "property",
+   0
+  ],
+  "commitsAhead": [
+   "property",
+   0
+  ],
+  "commitsBehind": [
+   "property",
+   0
+  ],
+  "configDir": [
+   "property",
+   0
+  ],
+  "consecutiveFetchErrors": [
+   "property",
+   0
+  ],
+  "currentBranch": [
+   "property",
+   0
+  ],
+  "dated": [
+   "function",
+   1
+  ],
+  "dismiss": [
+   "function",
+   0
+  ],
+  "dismissedAt": [
+   "property",
+   0
+  ],
+  "dismissedCommit": [
+   "property",
+   0
+  ],
+  "enabled": [
+   "property",
+   0
+  ],
+  "fetchDetails": [
+   "function",
+   0
+  ],
+  "fetchErrorNotificationShown": [
+   "property",
+   0
+  ],
+  "getDiagnostics": [
+   "function",
+   0
+  ],
+  "handleFailedUpdateStatus": [
+   "function",
+   2
+  ],
+  "hasUpdate": [
+   "property",
+   0
+  ],
+  "hubPending": [
+   "property",
+   0
+  ],
+  "initialAvailabilityChecked": [
+   "property",
+   0
+  ],
+  "initialUpdateCheckDone": [
+   "property",
+   0
+  ],
+  "installMode": [
+   "property",
+   0
+  ],
+  "installSource": [
+   "property",
+   0
+  ],
+  "installedCommit": [
+   "property",
+   0
+  ],
+  "installedDate": [
+   "property",
+   0
+  ],
+  "isChecking": [
+   "property",
+   0
+  ],
+  "isDismissed": [
+   "property",
+   0
+  ],
+  "isFetchingDetails": [
+   "property",
+   0
+  ],
+  "isNonMainBranch": [
+   "property",
+   0
+  ],
+  "isUpdating": [
+   "property",
+   0
+  ],
+  "lastError": [
+   "property",
+   0
+  ],
+  "lastNotifiedAt": [
+   "property",
+   0
+  ],
+  "lastNotifiedCommit": [
+   "property",
+   0
+  ],
+  "lastNotifiedHub": [
+   "property",
+   0
+  ],
+  "lastNotifiedHubAt": [
+   "property",
+   0
+  ],
+  "latestMessage": [
+   "property",
+   0
+  ],
+  "localCommit": [
+   "property",
+   0
+  ],
+  "localModifications": [
+   "property",
+   0
+  ],
+  "localModificationsError": [
+   "property",
+   0
+  ],
+  "localVersion": [
+   "property",
+   0
+  ],
+  "managedExternally": [
+   "property",
+   0
+  ],
+  "manifestPath": [
+   "property",
+   0
+  ],
+  "maybeNotifyHub": [
+   "function",
+   0
+  ],
+  "maybeNotifyUpdate": [
+   "function",
+   0
+  ],
+  "nativeUpdateContext": [
+   "property",
+   0
+  ],
+  "openOverlay": [
+   "function",
+   0
+  ],
+  "overlayOpen": [
+   "property",
+   0
+  ],
+  "performUpdate": [
+   "function",
+   0
+  ],
+  "postUpdateNotice": [
+   "function",
+   2
+  ],
+  "readyHubUpdates": [
+   "function",
+   1
+  ],
+  "recentLocalLog": [
+   "property",
+   0
+  ],
+  "remindDays": [
+   "property",
+   0
+  ],
+  "remoteChangelog": [
+   "property",
+   0
+  ],
+  "remoteCommit": [
+   "property",
+   0
+  ],
+  "remoteVersion": [
+   "property",
+   0
+  ],
+  "repoDiverged": [
+   "property",
+   0
+  ],
+  "repoPath": [
+   "property",
+   0
+  ],
+  "repoPathLoaded": [
+   "property",
+   0
+  ],
+  "repoRelation": [
+   "property",
+   0
+  ],
+  "resolveUpdateContext": [
+   "function",
+   0
+  ],
+  "selfUpdateSupported": [
+   "property",
+   0
+  ],
+  "shellUpdate.check": [
+   "ipc",
+   0
+  ],
+  "shellUpdate.close": [
+   "ipc",
+   0
+  ],
+  "shellUpdate.diagnose": [
+   "ipc",
+   0
+  ],
+  "shellUpdate.dismiss": [
+   "ipc",
+   0
+  ],
+  "shellUpdate.open": [
+   "ipc",
+   0
+  ],
+  "shellUpdate.performUpdate": [
+   "ipc",
+   0
+  ],
+  "shellUpdate.simulate": [
+   "ipc",
+   1
+  ],
+  "shellUpdate.toggle": [
+   "ipc",
+   0
+  ],
+  "shellUpdate.undismiss": [
+   "ipc",
+   0
+  ],
+  "showUpdate": [
+   "property",
+   0
+  ],
+  "simulate": [
+   "function",
+   1
+  ],
+  "simulated": [
+   "property",
+   0
+  ],
+  "unavailableHint": [
+   "property",
+   0
+  ],
+  "unavailableMessage": [
+   "property",
+   0
+  ],
+  "unavailableNotificationShown": [
+   "property",
+   0
+  ],
+  "unavailableTitle": [
+   "property",
+   0
+  ],
+  "undismiss": [
+   "function",
+   0
+  ],
+  "updateContextFailed": [
+   "function",
+   1
+  ],
+  "updateFailureMessage": [
+   "function",
+   2
+  ],
+  "updateStep": [
+   "property",
+   0
+  ],
+  "updateStepMessage": [
+   "property",
+   0
+  ],
+  "updateStrategy": [
+   "property",
+   0
+  ],
+  "updateTotalSteps": [
+   "property",
+   0
+  ],
+  "waitingForNetwork": [
+   "property",
+   0
+  ]
+ },
+ "ThemeService": {
+  "_familyMoved": [
+   "property",
+   0
+  ],
+  "_lastLiveRegenSignature": [
+   "property",
+   0
+  ],
+  "_lastPanelFamily": [
+   "property",
+   0
+  ],
+  "_lastRegenTimestamp": [
+   "property",
+   0
+  ],
+  "_log": [
+   "function",
+   1
+  ],
+  "_primeLiveRegen": [
+   "function",
+   0
+  ],
+  "_regenCooldownMs": [
+   "property",
+   0
+  ],
+  "_regenPending": [
+   "property",
+   0
+  ],
+  "_triggerVesktopThemeGeneration": [
+   "function",
+   0
+  ],
+  "_tryLiveRegenerateFromConfig": [
+   "function",
+   0
+  ],
+  "applyCurrentTheme": [
+   "function",
+   1
+  ],
+  "applyCustomColors": [
+   "function",
+   1
+  ],
+  "applyScheduledTheme": [
+   "function",
+   0
+  ],
+  "appsRoleGeneration": [
+   "property",
+   0
+  ],
+  "appsSurfaceSeed": [
+   "property",
+   0
+  ],
+  "autoRegenBlocked": [
+   "property",
+   0
+  ],
+  "colorMode.get": [
+   "ipc",
+   0
+  ],
+  "colorMode.set": [
+   "ipc",
+   1
+  ],
+  "cornerStyleForGlobalStyle": [
+   "function",
+   1
+  ],
+  "currentTheme": [
+   "property",
+   0
+  ],
+  "defaultApplyExternal": [
+   "property",
+   0
+  ],
+  "familyAppsSurface": [
+   "property",
+   0
+  ],
+  "familyMode": [
+   "property",
+   0
+  ],
+  "familySchemeChoice": [
+   "property",
+   0
+  ],
+  "familyUsesMainWallpaper": [
+   "property",
+   0
+  ],
+  "globalStyle.get": [
+   "ipc",
+   0
+  ],
+  "globalStyle.list": [
+   "ipc",
+   0
+  ],
+  "globalStyle.set": [
+   "ipc",
+   1
+  ],
+  "globalStyles": [
+   "property",
+   0
+  ],
+  "isAutoTheme": [
+   "property",
+   0
+  ],
+  "isNightTime": [
+   "function",
+   0
+  ],
+  "isStandaloneSettingsWindow": [
+   "property",
+   0
+  ],
+  "keepSchemePreference": [
+   "function",
+   0
+  ],
+  "liveRegenSignature": [
+   "property",
+   0
+  ],
+  "panelFamily": [
+   "property",
+   0
+  ],
+  "ready": [
+   "property",
+   0
+  ],
+  "regenerateAutoTheme": [
+   "function",
+   0
+  ],
+  "scheduleEnabled": [
+   "property",
+   0
+  ],
+  "setGlobalStyle": [
+   "function",
+   1
+  ],
+  "setTheme": [
+   "function",
+   2
+  ],
+  "terminalAdjCfg": [
+   "property",
+   0
+  ],
+  "vesktopEnabled": [
+   "property",
+   0
+  ],
+  "wallpaperThemingCfg": [
+   "property",
+   0
+  ]
+ },
+ "Wallpapers": {
+  "_adoptVisiblePreview": [
+   "function",
+   2
+  ],
+  "_allMonitorNames": [
+   "function",
+   0
+  ],
+  "_applyInProgress": [
+   "property",
+   0
+  ],
+  "_applyRequestKey": [
+   "function",
+   3
+  ],
+  "_atStart": [
+   "property",
+   0
+  ],
+  "_backdropShadowSyncQueued": [
+   "property",
+   0
+  ],
+  "_beginFolderModelTransition": [
+   "function",
+   0
+  ],
+  "_cacheFirstFrame": [
+   "function",
+   2
+  ],
+  "_cancelDirectoryRequest": [
+   "function",
+   0
+  ],
+  "_cancelObsoleteVideoJob": [
+   "function",
+   1
+  ],
+  "_cancelPick": [
+   "function",
+   0
+  ],
+  "_changedPictures": [
+   "property",
+   0
+  ],
+  "_clearInternalPreview": [
+   "function",
+   0
+  ],
+  "_countUp": [
+   "function",
+   2
+  ],
+  "_cycleAutoWallpaper": [
+   "function",
+   0
+  ],
+  "_debugWallpaperUrls": [
+   "property",
+   0
+  ],
+  "_directoryRequestGeneration": [
+   "property",
+   0
+  ],
+  "_discardVideoJob": [
+   "function",
+   1
+  ],
+  "_existingPlaces": [
+   "property",
+   0
+  ],
+  "_failedThumbnailOutputs": [
+   "property",
+   0
+  ],
+  "_ffFailed": [
+   "property",
+   0
+  ],
+  "_ffPending": [
+   "property",
+   0
+  ],
+  "_ffQueue": [
+   "property",
+   0
+  ],
+  "_finishSingleThumb": [
+   "function",
+   1
+  ],
+  "_folderModelTransitioning": [
+   "property",
+   0
+  ],
+  "_folderScanGeneration": [
+   "property",
+   0
+  ],
+  "_folderScanPending": [
+   "property",
+   0
+  ],
+  "_forgetPickTarget": [
+   "function",
+   0
+  ],
+  "_goneTold": [
+   "property",
+   0
+  ],
+  "_knownThumbnailOutputs": [
+   "property",
+   0
+  ],
+  "_landOnOutputs": [
+   "function",
+   3
+  ],
+  "_lastPreviewAt": [
+   "property",
+   0
+  ],
+  "_leaveWebWallpaper": [
+   "function",
+   0
+  ],
+  "_mainWallpaperPathSetting": [
+   "property",
+   0
+  ],
+  "_ownBackground": [
+   "function",
+   1
+  ],
+  "_pendingDirectoryRequest": [
+   "property",
+   0
+  ],
+  "_pendingPick": [
+   "property",
+   0
+  ],
+  "_pendingThumbnailDir": [
+   "property",
+   0
+  ],
+  "_pendingThumbnailSize": [
+   "property",
+   0
+  ],
+  "_pickGeneration": [
+   "property",
+   0
+  ],
+  "_pickRandomAndApply": [
+   "function",
+   0
+  ],
+  "_pickShuffleFile": [
+   "function",
+   1
+  ],
+  "_pictureGone": [
+   "function",
+   1
+  ],
+  "_placeCandidates": [
+   "property",
+   0
+  ],
+  "_placeGeneration": [
+   "property",
+   0
+  ],
+  "_placePending": [
+   "property",
+   0
+  ],
+  "_placesAsked": [
+   "property",
+   0
+  ],
+  "_previewBudget": [
+   "property",
+   0
+  ],
+  "_previewMatches": [
+   "function",
+   2
+  ],
+  "_previewMatchesPath": [
+   "function",
+   1
+  ],
+  "_processNextFF": [
+   "function",
+   0
+  ],
+  "_processNextSingleThumb": [
+   "function",
+   0
+  ],
+  "_queueWallpaperScript": [
+   "function",
+   3
+  ],
+  "_queuedApplyDarkMode": [
+   "property",
+   0
+  ],
+  "_queuedApplyNoSwitch": [
+   "property",
+   0
+  ],
+  "_queuedApplyPath": [
+   "property",
+   0
+  ],
+  "_remember": [
+   "function",
+   1
+  ],
+  "_requestVideoPlaybackCopy": [
+   "function",
+   1
+  ],
+  "_requeueThumbnailCheck": [
+   "function",
+   1
+  ],
+  "_resolvedMainWallpaperPath": [
+   "property",
+   0
+  ],
+  "_restoreThumbnailChecks": [
+   "function",
+   1
+  ],
+  "_runDirectoryRequest": [
+   "function",
+   0
+  ],
+  "_runFolderScan": [
+   "function",
+   0
+  ],
+  "_runPickProbe": [
+   "function",
+   0
+  ],
+  "_runPlaceCheck": [
+   "function",
+   0
+  ],
+  "_runThumbnailCheck": [
+   "function",
+   0
+  ],
+  "_runVideoChecks": [
+   "function",
+   0
+  ],
+  "_runVideoPlaybackQueue": [
+   "function",
+   0
+  ],
+  "_runWallpaperScript": [
+   "function",
+   3
+  ],
+  "_sameVideoJob": [
+   "function",
+   2
+  ],
+  "_saveFavorites": [
+   "function",
+   1
+  ],
+  "_scheduleBackdropShadowSync": [
+   "function",
+   0
+  ],
+  "_scheduleFolderModelTransitionEnd": [
+   "function",
+   0
+  ],
+  "_setFolderModelDirectory": [
+   "function",
+   1
+  ],
+  "_setVideoPlaybackState": [
+   "function",
+   2
+  ],
+  "_shuffleOutputs": [
+   "function",
+   1
+  ],
+  "_singleThumbPending": [
+   "property",
+   0
+  ],
+  "_singleThumbQueue": [
+   "property",
+   0
+  ],
+  "_startFolderScan": [
+   "function",
+   1
+  ],
+  "_stillsMadeAgain": [
+   "property",
+   0
+  ],
+  "_tell": [
+   "function",
+   2
+  ],
+  "_thumbnailBatchPending": [
+   "property",
+   0
+  ],
+  "_thumbnailCheckQueue": [
+   "property",
+   0
+  ],
+  "_thumbnailCheckRetryMs": [
+   "property",
+   0
+  ],
+  "_thumbnailGalleryOpen": [
+   "property",
+   0
+  ],
+  "_thumbnailSourceStamps": [
+   "property",
+   0
+  ],
+  "_transitionTargetMonitors": [
+   "function",
+   1
+  ],
+  "_videoCheckQueue": [
+   "property",
+   0
+  ],
+  "_videoJobCancelled": [
+   "function",
+   2
+  ],
+  "_videoJobCurrent": [
+   "function",
+   1
+  ],
+  "_videoJobNeeded": [
+   "function",
+   1
+  ],
+  "_videoPlaybackDemand": [
+   "property",
+   0
+  ],
+  "_videoPlaybackDir": [
+   "property",
+   0
+  ],
+  "_videoPlaybackFailures": [
+   "property",
+   0
+  ],
+  "_videoPlaybackHeights": [
+   "property",
+   0
+  ],
+  "_videoPlaybackJob": [
+   "function",
+   4
+  ],
+  "_videoPlaybackQueue": [
+   "property",
+   0
+  ],
+  "_videoThumbDir": [
+   "property",
+   0
+  ],
+  "_wallpaperCacheIndex": [
+   "property",
+   0
+  ],
+  "_wallpaperTransitionSettleMs": [
+   "function",
+   0
+  ],
+  "_watchingSince": [
+   "property",
+   0
+  ],
+  "activeOwnBackground": [
+   "property",
+   0
+  ],
+  "appendWallpapersCacheBatch": [
+   "function",
+   0
+  ],
+  "apply": [
+   "function",
+   3
+  ],
+  "applyColorsOnly": [
+   "function",
+   2
+  ],
+  "applySelectionTarget": [
+   "function",
+   4
+  ],
+  "autoWallpaperEnabled": [
+   "property",
+   0
+  ],
+  "autoWallpaperFolder": [
+   "property",
+   0
+  ],
+  "autoWallpaperGenerateColors": [
+   "property",
+   0
+  ],
+  "autoWallpaperInterval": [
+   "property",
+   0
+  ],
+  "backdropOnlyShadowOverrideWanted": [
+   "property",
+   0
+  ],
+  "backendProvider": [
+   "property",
+   0
+  ],
+  "batteryPauseActive": [
+   "property",
+   0
+  ],
+  "canGoBack": [
+   "property",
+   0
+  ],
+  "canGoForward": [
+   "property",
+   0
+  ],
+  "cancelWallpaperPreview": [
+   "function",
+   0
+  ],
+  "changed": [
+   "signal",
+   0
+  ],
+  "checkPlaces": [
+   "function",
+   0
+  ],
+  "clearGlyphPhase": [
+   "function",
+   2
+  ],
+  "clearVideoSource": [
+   "function",
+   2
+  ],
+  "clearWallpaperPreview": [
+   "function",
+   0
+  ],
+  "configuredTransitionDuration": [
+   "property",
+   0
+  ],
+  "currentFamilyWallpaperPath": [
+   "function",
+   2
+  ],
+  "currentMainWallpaperPath": [
+   "function",
+   1
+  ],
+  "currentSelectionTarget": [
+   "function",
+   0
+  ],
+  "currentThemingWallpaperPath": [
+   "function",
+   1
+  ],
+  "currentWallpaperPathForTarget": [
+   "function",
+   2
+  ],
+  "defaultFolder": [
+   "property",
+   0
+  ],
+  "desktopBackdropOptions": [
+   "property",
+   0
+  ],
+  "desktopContrast": [
+   "property",
+   0
+  ],
+  "desktopDim": [
+   "property",
+   0
+  ],
+  "desktopSaturation": [
+   "property",
+   0
+  ],
+  "desktopShowsBackdrop": [
+   "property",
+   0
+  ],
+  "desktopWallpaperPath": [
+   "function",
+   1
+  ],
+  "detectNiriWorkspaceRange": [
+   "function",
+   1
+  ],
+  "directory": [
+   "property",
+   0
+  ],
+  "effectiveDirectory": [
+   "property",
+   0
+  ],
+  "effectiveWallpaperPath": [
+   "property",
+   0
+  ],
+  "effectiveWallpaperUrl": [
+   "property",
+   0
+  ],
+  "ensureThumbnailForPath": [
+   "function",
+   3
+  ],
+  "ensureVideoFirstFrame": [
+   "function",
+   2
+  ],
+  "ensureVideoThumbnail": [
+   "function",
+   1
+  ],
+  "extensions": [
+   "property",
+   0
+  ],
+  "factoryPicture": [
+   "property",
+   0
+  ],
+  "familyTarget": [
+   "function",
+   0
+  ],
+  "favoriteKeys": [
+   "property",
+   0
+  ],
+  "favoriteLanded": [
+   "function",
+   2
+  ],
+  "favorites": [
+   "property",
+   0
+  ],
+  "fileRevisions": [
+   "property",
+   0
+  ],
+  "fillMode": [
+   "property",
+   0
+  ],
+  "fillModes": [
+   "property",
+   0
+  ],
+  "folderChanged": [
+   "signal",
+   0
+  ],
+  "folderInfo": [
+   "property",
+   0
+  ],
+  "folderModel": [
+   "property",
+   0
+  ],
+  "folderModelReady": [
+   "property",
+   0
+  ],
+  "folderPinned": [
+   "function",
+   1
+  ],
+  "folderSample": [
+   "function",
+   1
+  ],
+  "folders": [
+   "property",
+   0
+  ],
+  "forgetThumbnail": [
+   "function",
+   1
+  ],
+  "generateThumbnail": [
+   "function",
+   1
+  ],
+  "getExpectedThumbnailPath": [
+   "function",
+   2
+  ],
+  "getVideoFirstFramePath": [
+   "function",
+   1
+  ],
+  "glyphPhases": [
+   "property",
+   0
+  ],
+  "glyphs": [
+   "property",
+   0
+  ],
+  "hasKnownThumbnail": [
+   "function",
+   1
+  ],
+  "imageFillFor": [
+   "function",
+   1
+  ],
+  "internalPreviewActive": [
+   "property",
+   0
+  ],
+  "internalPreviewFor": [
+   "function",
+   2
+  ],
+  "internalPreviewMonitor": [
+   "property",
+   0
+  ],
+  "internalPreviewPath": [
+   "property",
+   0
+  ],
+  "isBackdropTarget": [
+   "function",
+   1
+  ],
+  "isCurrentWallpaperPath": [
+   "function",
+   3
+  ],
+  "isFavorite": [
+   "function",
+   1
+  ],
+  "isVideoFile": [
+   "function",
+   1
+  ],
+  "jayGeometryDemand": [
+   "property",
+   0
+  ],
+  "load": [
+   "function",
+   0
+  ],
+  "navigateBack": [
+   "function",
+   0
+  ],
+  "navigateForward": [
+   "function",
+   0
+  ],
+  "navigateUp": [
+   "function",
+   0
+  ],
+  "needsStill": [
+   "function",
+   1
+  ],
+  "nextWallpaper": [
+   "function",
+   2
+  ],
+  "openFallbackPicker": [
+   "function",
+   1
+  ],
+  "pickerDelayFor": [
+   "function",
+   1
+  ],
+  "pickerPreviewDelay": [
+   "property",
+   0
+  ],
+  "pictureUnreadable": [
+   "function",
+   1
+  ],
+  "pinnedFolders": [
+   "property",
+   0
+  ],
+  "places": [
+   "property",
+   0
+  ],
+  "previewConfiguredDuration": [
+   "function",
+   1
+  ],
+  "previewDuration": [
+   "function",
+   2
+  ],
+  "previewHurried": [
+   "property",
+   0
+  ],
+  "previewWallpaper": [
+   "function",
+   2
+  ],
+  "publishGlyphPhase": [
+   "function",
+   9
+  ],
+  "publishVideoSource": [
+   "function",
+   2
+  ],
+  "randomFromCurrentFolder": [
+   "function",
+   3
+  ],
+  "rebuildWallpapersCache": [
+   "function",
+   0
+  ],
+  "recentWallpapers": [
+   "property",
+   0
+  ],
+  "recentWallpapersMost": [
+   "property",
+   0
+  ],
+  "refresh": [
+   "function",
+   0
+  ],
+  "refreshFile": [
+   "function",
+   1
+  ],
+  "rememberThumbnail": [
+   "function",
+   1
+  ],
+  "removeFavorite": [
+   "function",
+   1
+  ],
+  "requestThumbnailCheck": [
+   "function",
+   2
+  ],
+  "requestWallpaperBlurTransition": [
+   "function",
+   1
+  ],
+  "resolveSelectionTarget": [
+   "function",
+   2
+  ],
+  "scanFolders": [
+   "function",
+   0
+  ],
+  "searchQuery": [
+   "property",
+   0
+  ],
+  "select": [
+   "function",
+   4
+  ],
+  "setDirectory": [
+   "function",
+   1
+  ],
+  "setVideoPlaybackDemand": [
+   "function",
+   2
+  ],
+  "shownPictures": [
+   "property",
+   0
+  ],
+  "shownWallpaperUrl": [
+   "property",
+   0
+  ],
+  "shuffleCount": [
+   "property",
+   0
+  ],
+  "shuffleFolder": [
+   "property",
+   0
+  ],
+  "spanArea": [
+   "property",
+   0
+  ],
+  "stillPathFor": [
+   "function",
+   1
+  ],
+  "stillRevision": [
+   "function",
+   1
+  ],
+  "stillRevisions": [
+   "property",
+   0
+  ],
+  "stillUrlFor": [
+   "function",
+   1
+  ],
+  "studioTransition": [
+   "property",
+   0
+  ],
+  "thumbnailBatchCovers": [
+   "function",
+   2
+  ],
+  "thumbnailFailed": [
+   "function",
+   1
+  ],
+  "thumbnailGenerated": [
+   "signal",
+   1
+  ],
+  "thumbnailGeneratedFile": [
+   "signal",
+   1
+  ],
+  "thumbnailGenerationProgress": [
+   "property",
+   0
+  ],
+  "thumbnailGenerationRunning": [
+   "property",
+   0
+  ],
+  "thumbnailRefreshRequested": [
+   "signal",
+   0
+  ],
+  "thumbnailsChecked": [
+   "signal",
+   1
+  ],
+  "toggleFavorite": [
+   "function",
+   1
+  ],
+  "togglePinnedFolder": [
+   "function",
+   1
+  ],
+  "transitionBaseMs": [
+   "property",
+   0
+  ],
+  "transitionEnabled": [
+   "property",
+   0
+  ],
+  "transitionMs": [
+   "property",
+   0
+  ],
+  "transitionType": [
+   "property",
+   0
+  ],
+  "unreadablePictures": [
+   "property",
+   0
+  ],
+  "updatePerMonitorBackdropConfig": [
+   "function",
+   2
+  ],
+  "updatePerMonitorConfig": [
+   "function",
+   2
+  ],
+  "useBackdropForColors": [
+   "property",
+   0
+  ],
+  "useBackdropWallpaper": [
+   "property",
+   0
+  ],
+  "videoFillFor": [
+   "function",
+   1
+  ],
+  "videoFirstFrames": [
+   "property",
+   0
+  ],
+  "videoFramePath": [
+   "function",
+   1
+  ],
+  "videoMotionAllowedOn": [
+   "function",
+   1
+  ],
+  "videoPauseMode": [
+   "property",
+   0
+  ],
+  "videoPlaybackCopies": [
+   "property",
+   0
+  ],
+  "videoPlaybackFailed": [
+   "function",
+   4
+  ],
+  "videoPlaybackPath": [
+   "function",
+   4
+  ],
+  "videoPlaybackRequest": [
+   "function",
+   4
+  ],
+  "videoSources": [
+   "property",
+   0
+  ],
+  "wallpaperBlurTransitionRequested": [
+   "signal",
+   2
+  ],
+  "wallpapers": [
+   "property",
+   0
+  ],
+  "wallpapersHome": [
+   "property",
+   0
+  ]
+ },
+ "Weather": {
+  "_clockTick": [
+   "property",
+   0
+  ],
+  "_dayName": [
+   "function",
+   1
+  ],
+  "_degToCompass": [
+   "function",
+   1
+  ],
+  "_degrees": [
+   "function",
+   2
+  ],
+  "_euAqiLabel": [
+   "function",
+   1
+  ],
+  "_forceRefreshPending": [
+   "property",
+   0
+  ],
+  "_initialized": [
+   "property",
+   0
+  ],
+  "_localMinutes": [
+   "function",
+   0
+  ],
+  "_markAqiUnavailable": [
+   "function",
+   0
+  ],
+  "_retryCount": [
+   "property",
+   0
+  ],
+  "_stamp": [
+   "function",
+   0
+  ],
+  "_timeToMinutes": [
+   "function",
+   1
+  ],
+  "_usAqiLabel": [
+   "function",
+   1
+  ],
+  "_wmoToWttr": [
+   "function",
+   1
+  ],
+  "airQuality": [
+   "property",
+   0
+  ],
+  "configCity": [
+   "property",
+   0
+  ],
+  "configLat": [
+   "property",
+   0
+  ],
+  "configLon": [
+   "property",
+   0
+  ],
+  "countryCode": [
+   "property",
+   0
+  ],
+  "data": [
+   "property",
+   0
+  ],
+  "describeWeather": [
+   "function",
+   2
+  ],
+  "enableGPS": [
+   "property",
+   0
+  ],
+  "enabled": [
+   "property",
+   0
+  ],
+  "fetchAirQuality": [
+   "function",
+   0
+  ],
+  "fetchInterval": [
+   "property",
+   0
+  ],
+  "fetchWeather": [
+   "function",
+   0
+  ],
+  "fetchWttr": [
+   "function",
+   0
+  ],
+  "forceRefresh": [
+   "function",
+   0
+  ],
+  "getData": [
+   "function",
+   0
+  ],
+  "getLocation": [
+   "function",
+   0
+  ],
+  "hasData": [
+   "property",
+   0
+  ],
+  "hasManualCity": [
+   "property",
+   0
+  ],
+  "hasManualCoords": [
+   "property",
+   0
+  ],
+  "hasRunningRequests": [
+   "function",
+   0
+  ],
+  "hideLocation": [
+   "property",
+   0
+  ],
+  "isNightNow": [
+   "function",
+   0
+  ],
+  "lastUpdated": [
+   "property",
+   0
+  ],
+  "location": [
+   "property",
+   0
+  ],
+  "locationChangedByUser": [
+   "function",
+   0
+  ],
+  "moonAge": [
+   "property",
+   0
+  ],
+  "moonIllumination": [
+   "property",
+   0
+  ],
+  "moonPhaseName": [
+   "property",
+   0
+  ],
+  "placeLanguage": [
+   "property",
+   0
+  ],
+  "probability": [
+   "function",
+   1
+  ],
+  "rainChance": [
+   "property",
+   0
+  ],
+  "rainLabel": [
+   "property",
+   0
+  ],
+  "redactedLogCity": [
+   "function",
+   1
+  ],
+  "redactedLogCoordinates": [
+   "function",
+   2
+  ],
+  "redactedLogLocationName": [
+   "function",
+   1
+  ],
+  "refineAirQuality": [
+   "function",
+   1
+  ],
+  "refineData": [
+   "function",
+   1
+  ],
+  "refineOpenMeteoData": [
+   "function",
+   1
+  ],
+  "resolveLocation": [
+   "function",
+   0
+  ],
+  "showVisibleCity": [
+   "property",
+   0
+  ],
+  "stale": [
+   "property",
+   0
+  ],
+  "sunProgress": [
+   "property",
+   0
+  ],
+  "sunState": [
+   "property",
+   0
+  ],
+  "updatedLabel": [
+   "property",
+   0
+  ],
+  "useUSCS": [
+   "property",
+   0
+  ],
+  "validCoords": [
+   "function",
+   2
+  ],
+  "visibleCity": [
+   "property",
+   0
+  ],
+  "withRain": [
+   "function",
+   2
+  ]
+ }
+}

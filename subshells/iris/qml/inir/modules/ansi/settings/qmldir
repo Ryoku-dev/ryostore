@@ -1,0 +1,32 @@
+module inir.modules.ansi.settings
+AboutView 1.0 AboutView.qml
+AnsiSettingsApp 1.0 AnsiSettingsApp.qml
+AnsiSettingsHost 1.0 AnsiSettingsHost.qml
+AnsiSettingsView 1.0 AnsiSettingsView.qml
+BarArrangement 1.0 BarArrangement.qml
+CalendarsEditor 1.0 CalendarsEditor.qml
+Cover 1.0 Cover.qml
+HomeView 1.0 HomeView.qml
+CommandsEditor 1.0 CommandsEditor.qml
+CommandsView 1.0 CommandsView.qml
+Drawn 1.0 Drawn.qml
+HubItem 1.0 HubItem.qml
+HubSources 1.0 HubSources.qml
+HubView 1.0 HubView.qml
+LooksView 1.0 LooksView.qml
+Option 1.0 Option.qml
+OptionRow 1.0 OptionRow.qml
+OptionsHost 1.0 OptionsHost.qml
+OptionsPage 1.0 OptionsPage.qml
+Poster 1.0 Poster.qml
+Tones 1.0 Tones.qml
+WidgetsView 1.0 WidgetsView.qml
+AutostartEditor 1.0 AutostartEditor.qml
+FamilyLine 1.0 FamilyLine.qml
+HomeHead 1.0 HomeHead.qml
+HomeLines 1.0 HomeLines.qml
+HomeOptions 1.0 HomeOptions.qml
+singleton Pins 1.0 Pins.qml
+LiveRows 1.0 LiveRows.qml
+ScreensDesk 1.0 ScreensDesk.qml
+ShortcutsView 1.0 ShortcutsView.qml

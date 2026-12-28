@@ -15,7 +15,7 @@ Item {
     property string mode: "idle"
     property real thickness: 42
     property real clockScale: 1
-    property color clockAccent: IrisStyle.frameAccent
+    property color clockAccent: IrisStyle.secondaryAccent
     property string clockStyle: "dateTime"
 
     readonly property real d: IrisStyle.density
@@ -53,6 +53,14 @@ Item {
             iconSize: 16 * column.d
             color: IrisStyle.subtext
         }
+        IrisNumber {
+            visible: column.clockStyle === "weather" && text.length > 0
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: Weather.rainChance
+            Accessible.name: Weather.rainLabel
+            pixelSize: IrisStyle.typeCaption
+            color: IrisStyle.subtext
+        }
         IslandStackedClock {
             anchors.horizontalCenter: parent.horizontalCenter
             pixelSize: IrisStyle.typeHeadline * column.clockScale
@@ -70,7 +78,7 @@ Item {
             width: Math.round(24 * column.d)
             height: width
             source: MediaArtwork.displaySource
-            circular: Config.options?.iris?.player?.roundCover ?? false
+            circular: IrisStyle.coverRound
             radius: circular ? width / 2 : 6 * column.d
         }
         IrisVisualizer {
@@ -90,6 +98,14 @@ Item {
             fillColor: column.island.playing ? IrisStyle.text : IrisStyle.textSecondary
         }
         // On its side there is room for the time under what plays.
+        IrisNumber {
+            visible: column.clockStyle === "weather" && text.length > 0
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: Weather.rainChance
+            Accessible.name: Weather.rainLabel
+            pixelSize: IrisStyle.typeCaption
+            color: IrisStyle.subtext
+        }
         IslandStackedClock {
             anchors.horizontalCenter: parent.horizontalCenter
             pixelSize: IrisStyle.typeLabel * column.clockScale

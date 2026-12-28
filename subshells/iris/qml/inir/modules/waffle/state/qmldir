@@ -1,0 +1,3 @@
+module inir.modules.waffle.state
+singleton WaffleState 1.0 WaffleState.qml
+singleton Panes 1.0 Panes.qml

@@ -29,15 +29,15 @@ Item {
     // from 0.31 to -0.84 of its peak speed in one frame. A spring never jumps; the old momentum carries it on a bit.
     property real chase: 0
 
-    // The clock is the animation driver's own time (one loop a second), the time the step is drawn for. The wall
+    // The clock is the animation driver's own time (seconds, with a long wrap interval), the time the step is drawn for. The wall
     // clock read inside the tick wandered with whatever ran before it, so a frame could carry half a step and the
     // next one and a half; FrameAnimation.frameTime is that same wall clock.
     property real clock: 0
     NumberAnimation on clock {
         running: root.running
         from: 0
-        to: 1
-        duration: 1000
+        to: 3600
+        duration: 3600000
         loops: Animation.Infinite
     }
 
@@ -104,9 +104,11 @@ Item {
     onClockChanged: {
         if (!root.running) return
         const at = root.clock
-        const ms = root.lastClock < 0 ? Math.min(16, at * 1000) : ((at - root.lastClock + 1) % 1) * 1000
+        const ms = root.lastClock < 0 ? Math.min(16, at * 1000) : (at >= root.lastClock ? at - root.lastClock : at + 3600 - root.lastClock) * 1000
         root.lastClock = at
-        const dt = Math.min(0.034, ms / 1000)
+        // Both the curve age and the analytic spring solution can advance across
+        // a missed frame. Clamping discards time and extends every stalled transition.
+        const dt = ms / 1000
         if (dt <= 0) return
         const p = root.params(root.to >= root.value ? "emerge" : "recede")
         if (p.response <= 0) { root.jump(); return }

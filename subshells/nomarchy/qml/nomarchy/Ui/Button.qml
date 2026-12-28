@@ -154,7 +154,6 @@ BorderSurface {
     delay: 400
     padding: 0
     background: BorderSurface {
-      shadowSection: "tooltip"
       color: root.tooltipBackground
       borderSpec: root._tooltipBorderSpec
       radius: 0

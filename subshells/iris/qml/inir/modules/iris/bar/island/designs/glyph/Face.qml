@@ -8,25 +8,18 @@ import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.widgets
+import inir.modules.iris.bar.island
 
 // Glyph: lamps set into the Island's rim, as on the back of a Nothing Phone, each one a fact you read by how far it
 // is lit. The foot is the battery (or the hour on a machine without one), the left side what waits in your
 // notifications, the right side the next event closing in over its last hour. A lamp that has nothing to say stays
 // dark glass. Plugged in, the foot counts up to the charge and the figure rides beside the time; under the pointer
 // every lamp counts up again (iris.bar.faces.glyph).
-Item {
+IslandFace {
     id: root
-    property var island: null
-    readonly property var modes: ["idle", "clock"]
-    // The lamps are the body's edge: a song's wings ride inside them (IrisIsland.faceWings).
-    readonly property bool edge: true
-    readonly property real d: IrisStyle.density
+    edge: true
     readonly property var options: Config.options?.iris?.bar?.faces?.glyph ?? ({})
     readonly property real line: Math.max(2, Math.round(2.5 * root.d))
-    readonly property real pad: Math.round(16 * root.d)
-    readonly property real gap: Math.round(8 * root.d)
-    readonly property bool flipped: root.island?.bottomEdge ?? false
-    readonly property int minute: Math.floor(DateTime.clock.date.getTime() / 60000)
 
     // The foot: the battery's charge, or the hour gone where there is no battery or the person asked for it.
     readonly property bool battery: String(root.options.foot ?? "battery") === "battery" && Battery.available
@@ -45,11 +38,9 @@ Item {
     readonly property color glass: Qt.alpha(IrisStyle.text, 0.1)
 
     // The charge in figures beside the time, only while charging and only when the Island has room for it.
-    readonly property bool figureWanted: root.battery && Battery.isCharging && root.options.figure !== false
-    readonly property real bare: clock.implicitWidth + 2 * root.pad
-    readonly property bool figureFits: root.bare + root.gap + figure.implicitWidth <= (root.island?.faceRoom ?? Infinity)
-    readonly property bool figureShown: root.figureWanted && root.figureFits
-    readonly property real contentWidth: root.bare + (root.figureShown ? root.gap + figure.implicitWidth : 0)
+    readonly property bool figureShown: root.battery && Battery.isCharging && root.options.figure !== false
+        && (root.upright || clock.implicitWidth + row.spacing + figure.implicitWidth <= root.room)
+    contentWidth: row.along + Math.round((root.upright ? 22 : 12) * root.d)
 
     // Each lamp counts up on a spring: the share it says, from where it stands.
     IrisSpring { id: footSpring; surface: "island"; intent: "move"; to: root.footShare; minimum: 0 }
@@ -108,24 +99,34 @@ Item {
         }
     }
 
-    // The rim's geometry: lamps sit just inside the body's edge.
+    // The lamps sit just inside the body's edge. They are laid along a body lying down with its foot below, then turned
+    // to the side this one looks to: `reach` runs along the edge, `deep` away from it.
     readonly property real inset: Math.round(4 * root.d) + root.line / 2
-    readonly property real radius: root.height / 2 - root.inset
-    readonly property real footY: root.flipped ? root.inset : root.height - root.inset
-    readonly property real cxLeft: root.height / 2
-    readonly property real cxRight: root.width - root.height / 2
-    // Each side spans 150 degrees of its end, leaving glass between it and the foot; it fills from the foot.
-    readonly property real sideSpan: 150 * Math.PI / 180
+    readonly property real reach: root.upright ? root.height : root.width
+    readonly property real deep: root.upright ? root.width : root.height
+    readonly property real bend: Math.min(root.corner, root.deep / 2)
+    readonly property real radius: root.bend - root.inset
+    function turned(u: real, v: real): point {
+        if (root.foot === "bottom") return Qt.point(u, v)
+        if (root.foot === "top") return Qt.point(u, root.height - v)
+        return Qt.point(root.foot === "right" ? v : root.width - v, root.height - u)
+    }
 
-    // A point `t` of the way along a run, from the end it fills from. The sides start near the foot and climb
-    // round their end of the Island; on the bottom edge everything mirrors, the foot being on top.
+    // A point `t` of the way along a run, from the end it fills from. The sides start by the foot and climb round their
+    // end of the Island, up to the weld where the body has one.
     function runAt(run: string, t: real): point {
+        const line = root.deep - root.inset
         if (run === "foot")
-            return Qt.point(root.cxLeft + t * (root.cxRight - root.cxLeft), root.footY)
-        const sign = root.flipped ? -1 : 1
-        const start = (Math.PI - root.sideSpan) / 2
-        const a = run === "left" ? sign * (Math.PI / 2 + start + t * root.sideSpan) : sign * (Math.PI / 2 - start - t * root.sideSpan)
-        return Qt.point((run === "left" ? root.cxLeft : root.cxRight) + root.radius * Math.cos(a), root.height / 2 + root.radius * Math.sin(a))
+            return root.turned(root.bend + t * (root.reach - 2 * root.bend), line)
+        const lead = 15 * Math.PI / 180
+        const welded = root.weld.length > 0
+        const arc = welded ? Math.PI / 2 - lead : 150 * Math.PI / 180
+        const straight = welded ? Math.max(0, root.deep - root.bend) : 0
+        const s = t * (arc * root.radius + straight)
+        const a = Math.min(arc, s / root.radius)
+        const across = root.bend - root.radius * Math.sin(lead + a)
+        const down = root.deep - root.bend + root.radius * Math.cos(lead + a) - Math.max(0, s - arc * root.radius)
+        return root.turned(run === "left" ? across : root.reach - across, down)
     }
 
     Lamp {
@@ -144,24 +145,19 @@ Item {
         share: rightSpring.value
     }
 
-    IrisClock {
-        id: clock
-        x: root.pad
-        anchors.verticalCenter: parent.verticalCenter
-        family: IrisStyle.figureFace(pixelSize)
-        minorFamily: family
-        pixelSize: root.island?.figureSize ?? IrisStyle.typeHeadline
-        separatorColor: root.island?.clockAccent ?? IrisStyle.accent
-    }
-    IrisText {
-        id: figure
-        visible: root.figureShown
-        x: clock.x + clock.implicitWidth + root.gap
-        anchors.verticalCenter: parent.verticalCenter
-        text: Math.round(root.level * 100) + "%"
-        color: IrisStyle.identity.green
-        font.pixelSize: Math.round(13 * root.d)
-        font.weight: IrisStyle.weight(Font.Bold)
-        font.features: ({ "tnum": 1 })
+    IslandFaceLine {
+        id: row
+        face: root
+        spacing: Math.round((root.upright ? 4 : 8) * root.d)
+        IslandFaceClock { id: clock; face: root }
+        IrisText {
+            id: figure
+            visible: root.figureShown
+            text: Math.round(root.level * 100) + "%"
+            color: IrisStyle.identity.green
+            font.pixelSize: root.upright ? IrisStyle.typeCaption : Math.round(13 * root.d)
+            font.weight: IrisStyle.weight(Font.Bold)
+            font.features: ({ "tnum": 1 })
+        }
     }
 }

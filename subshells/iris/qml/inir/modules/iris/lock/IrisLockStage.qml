@@ -19,10 +19,6 @@ Item {
     id: root
     // The place a look is worn by (`iris.appearance.places.lock`).
     readonly property string irisPlace: "lock"
-    // A block the person resized is drawn scaled; native glyphs smear under a transform, curves do not.
-    function renderFor(block: string): int {
-        return Math.abs(IrisLockOptions.scaleOf(block) - 1) < 0.001 ? Text.NativeRendering : Text.CurveRendering
-    }
 
     required property var context
     property Item frost: null
@@ -32,7 +28,15 @@ Item {
     property bool oskVisible: false
     property bool dragging: false
     property bool peeking: false
-    property rect selectedRect: Qt.rect(0, 0, 0, 0)
+    property Item selectedBlock: null
+    readonly property rect selectedRect: {
+        const block = root.selectedBlock
+        if (!block?.picked || !block.parent) return Qt.rect(0, 0, 0, 0)
+        const group = block.parent
+        if (group === root) return Qt.rect(block.x, block.y, block.width, block.height)
+        return Qt.rect(group.x + block.x * group.scale, group.y + block.y * group.scale,
+            block.width * group.scale, block.height * group.scale)
+    }
     readonly property bool arranging: root.editing && !root.peeking
     property bool onCentreX: false
     property bool onCentreY: false
@@ -78,7 +82,7 @@ Item {
         }
         ClippingRectangle {
             anchors.fill: parent
-            visible: !glass.skinned && glass.material === "glass" && root.frost !== null
+            visible: !glass.skinned && glass.material === "glass" && root.frost !== null && !IrisStyle.liquidGlass
             radius: glass.radius
             color: "transparent"
             ShaderEffectSource {
@@ -90,14 +94,29 @@ Item {
                 live: true
             }
         }
+        Loader {
+            anchors.fill: parent
+            active: !glass.skinned && glass.material === "glass" && root.frost !== null && IrisStyle.liquidGlass
+            sourceComponent: LiquidGlass {
+                radius: glass.radius
+                backdrop: root.frost
+                blur: 0
+                screenX: glass.at.x / glass.zoom
+                screenY: glass.at.y / glass.zoom
+                screenWidth: root.width / glass.zoom
+                screenHeight: root.height / glass.zoom
+                readable: false
+                rimStrength: 0
+                tintOpacity: 0
+            }
+        }
         Rectangle {
             anchors.fill: parent
             visible: !glass.skinned && (glass.material !== "none" || glass.outline)
             radius: glass.radius
+            // A plate stands off by its smoke, never a line round it (his 11-16); a field on bare picture by a fill.
             color: glass.material === "glass" ? IrisStyle.mediaGlass
-                : glass.material === "tint" ? IrisStyle.mediaScrim : "transparent"
-            border.width: glass.material !== "tint" && !glass.lit ? 1 : 0
-            border.color: glass.material === "none" ? IrisStyle.onMediaFill : IrisStyle.mediaHairline
+                : glass.material === "tint" ? IrisStyle.mediaScrim : IrisStyle.onMediaFill
         }
         readonly property bool lit: glass.material === "glass" && IrisStyle.edgeLit
         IrisGlassEdge {
@@ -264,9 +283,11 @@ Item {
         visible: body.on || root.arranging
         opacity: body.on || !root.arranging ? 1 : 0.34
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
-        onPickedChanged: if (body.picked) root.selectedRect = Qt.rect(body.x, body.y, body.width, body.height)
-        onXChanged: { root.relayout(); if (body.picked) root.selectedRect = Qt.rect(body.x, body.y, body.width, body.height) }
-        onYChanged: { root.relayout(); if (body.picked) root.selectedRect = Qt.rect(body.x, body.y, body.width, body.height) }
+        function selectBounds(): void { if (body.picked) root.selectedBlock = body }
+        Component.onCompleted: body.selectBounds()
+        onPickedChanged: body.selectBounds()
+        onXChanged: root.relayout()
+        onYChanged: root.relayout()
         onBlockScaleChanged: root.relayout()
 
         Loader {
@@ -288,9 +309,7 @@ Item {
             radius: body.plateRadius > 0 ? Math.round(body.plateRadius * body.blockScale) + Math.round(8 * root.d) : IrisStyle.radiusPlate
             color: body.picked ? IrisStyle.tintFill(IrisStyle.accentOnMedia)
                 : grip.containsMouse ? IrisStyle.onMediaFill : "transparent"
-            border.width: body.picked || grip.containsMouse ? Math.max(1, Math.round(1.5 * root.d)) : 0
-            border.color: body.picked ? IrisStyle.accentOnMedia : IrisStyle.onMediaFillHover
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
         }
         Row {
             id: chrome
@@ -360,12 +379,12 @@ Item {
                 if (!grip.moved && Math.hypot(mouse.x - grip.origin.x, mouse.y - grip.origin.y) < 6) return
                 if (!grip.moved) root.dragging = true
                 grip.moved = true
-                const scene = grip.mapToItem(root, mouse.x, mouse.y)
-                // A block never leaves the screen: the centre is held half a block in.
+                const centre = grip.mapToItem(root, mouse.x - grip.origin.x + grip.width / 2,
+                    mouse.y - grip.origin.y + grip.height / 2)
                 const halfW = body.width / 2
                 const halfH = body.height / 2
-                let cx = Math.max(halfW, Math.min(root.width - halfW, scene.x - grip.origin.x + grip.width / 2))
-                let cy = Math.max(halfH, Math.min(root.height - halfH, scene.y - grip.origin.y + grip.height / 2))
+                let cx = Math.max(halfW, Math.min(root.width - halfW, centre.x))
+                let cy = Math.max(halfH, Math.min(root.height - halfH, centre.y))
                 const pull = (mouse.modifiers & Qt.ShiftModifier) ? 0 : Math.round(10 * root.d)
                 root.onCentreX = Math.abs(cx - root.width / 2) < pull
                 root.onCentreY = Math.abs(cy - root.height / 2) < pull
@@ -387,25 +406,38 @@ Item {
         }
     }
 
-    property var zoneExtents: ({})
-    function noteZone(zone: string, top: real, bottom: real): void {
-        const current = root.zoneExtents[zone]
-        if (current && current.top === top && current.bottom === bottom) return
-        const next = Object.assign({}, root.zoneExtents)
-        next[zone] = { top: top, bottom: bottom }
-        root.zoneExtents = next
+    property var zoneHeights: ({})
+    function noteZone(zone: string, height: real): void {
+        if (root.zoneHeights[zone] === height) return
+        const next = Object.assign({}, root.zoneHeights)
+        next[zone] = height
+        root.zoneHeights = next
     }
-    // A middle zone settles between the zones above and below it instead of running into them.
-    function middleY(zone: string, height: real): real {
-        const above = zone === "left" ? "topLeft" : zone === "right" ? "topRight" : "top"
-        const below = zone === "left" ? "bottomLeft" : zone === "right" ? "bottomRight" : "bottom"
-        const gap = Math.round(24 * root.d)
-        const ceiling = (root.zoneExtents[above]?.bottom ?? 0) + gap
-        const floor = (root.zoneExtents[below]?.top ?? root.height) - gap
-        let y = root.height / 2 - height / 2
-        if (y + height > floor) y = floor - height
-        if (y < ceiling) y = ceiling
-        return y
+    function fitZone(zone: string): var {
+        const side = zone === "left" || zone.endsWith("Left") ? "Left"
+            : zone === "right" || zone.endsWith("Right") ? "Right" : ""
+        const above = "top" + side
+        const below = "bottom" + side
+        const middle = side.toLowerCase() || "center"
+        const topSize = root.zoneHeights[above] ?? 0
+        const middleSize = root.zoneHeights[middle] ?? 0
+        const bottomSize = root.zoneHeights[below] ?? 0
+        const total = topSize + middleSize + bottomSize
+        const joints = Math.max(0, Number(topSize > 0) + Number(middleSize > 0) + Number(bottomSize > 0) - 1)
+        const gap = Math.min(Math.round((root.arranging ? 48 : 24) * root.d), Math.floor(root.height / 8))
+        const edge = Math.min(Math.round(16 * root.d), Math.floor(root.height / 8))
+        const fit = total > 0 ? Math.min(1, Math.max(0, root.height - 2 * edge - gap * joints) / total) : 1
+        const span = total * fit + gap * joints
+        const topSeat = IrisLockOptions.zoneAnchor(above, root.width, root.height, root.margin).y
+        const bottomSeat = IrisLockOptions.zoneAnchor(below, root.width, root.height, root.margin).y
+        const spill = Math.max(0, span - (bottomSeat - topSeat))
+        const top = Math.max(edge, Math.min(topSeat - Math.ceil(spill / 2), root.height - edge - span))
+        const bottom = Math.min(root.height - edge, Math.max(bottomSeat + Math.floor(spill / 2), top + span))
+        const ceiling = topSize > 0 ? top + topSize * fit + gap : edge
+        const floor = bottomSize > 0 ? bottom - bottomSize * fit - gap : root.height - edge
+        const centered = (root.height - middleSize * fit) / 2
+        return { scale: fit, y: zone === above ? top : zone === below ? bottom - bottomSize * fit
+            : Math.max(ceiling, Math.min(centered, floor - middleSize * fit)) }
     }
 
     Repeater {
@@ -413,28 +445,24 @@ Item {
         delegate: Column {
             id: zoneColumn
             required property string modelData
-            readonly property bool middle: ["center", "left", "right"].includes(zoneColumn.modelData)
             readonly property var seat: IrisLockOptions.zoneAnchor(zoneColumn.modelData, root.width, root.height, root.margin)
+            readonly property var fit: root.fitZone(zoneColumn.modelData)
             readonly property var members: {
                 Config.revision
                 return IrisLockOptions.shown(zoneColumn.modelData, root.arranging)
             }
-            spacing: Math.round(18 * root.d)
+            spacing: Math.round((root.arranging && zoneColumn.members.indexOf(root.selected) > 0 ? 42 : 18) * root.d)
+            transformOrigin: Item.TopLeft
+            scale: zoneColumn.fit.scale
             onXChanged: root.relayout()
             onYChanged: root.relayout()
+            onScaleChanged: root.relayout()
             x: Math.round(zoneColumn.seat.align === Qt.AlignLeft ? zoneColumn.seat.x
-                : zoneColumn.seat.align === Qt.AlignRight ? zoneColumn.seat.x - width
-                : zoneColumn.seat.x - width / 2)
-            y: Math.round(zoneColumn.middle ? root.middleY(zoneColumn.modelData, height)
-                : zoneColumn.seat.up ? zoneColumn.seat.y - height : zoneColumn.seat.y)
-            function note(): void {
-                if (zoneColumn.middle) return
-                root.noteZone(zoneColumn.modelData, zoneColumn.members.length > 0 ? zoneColumn.y : root.height,
-                    zoneColumn.members.length > 0 ? zoneColumn.y + zoneColumn.height : 0)
-            }
-            Timer { id: noteLater; interval: 0; onTriggered: zoneColumn.note() }
-            onHeightChanged: noteLater.restart()
-            onMembersChanged: noteLater.restart()
+                : zoneColumn.seat.align === Qt.AlignRight ? zoneColumn.seat.x - width * scale
+                : zoneColumn.seat.x - width * scale / 2)
+            y: Math.round(zoneColumn.fit.y)
+            Timer { id: noteLater; interval: 0; onTriggered: root.noteZone(zoneColumn.modelData, zoneColumn.implicitHeight) }
+            onImplicitHeightChanged: noteLater.restart()
             Component.onCompleted: noteLater.restart()
             Repeater {
                 model: ScriptModel { values: zoneColumn.members }
@@ -524,7 +552,7 @@ Item {
             readonly property string family: IrisLockOptions.clockFamily
             readonly property color colour: IrisLockOptions.accentColour
             readonly property real textScale: IrisLockOptions.typeScale
-            readonly property int renderType: root.renderFor("clock")
+            readonly property int renderType: Text.CurveRendering
             readonly property var context: root.context
             readonly property real unit: root.d
             // When the lock went up, in the clock's own format, and the machine it locked.
@@ -562,7 +590,7 @@ Item {
             spacing: -Math.round(6 * root.d)
             IrisText {
 
-                renderType: root.renderFor("clock")
+                renderType: Text.CurveRendering
                 anchors.horizontalCenter: clockColumn.horizontalCenter
                 visible: clock.showDate
                 text: clock.dateText
@@ -572,7 +600,7 @@ Item {
             }
             IrisText {
 
-                renderType: root.renderFor("clock")
+                renderType: Text.CurveRendering
                 anchors.horizontalCenter: clockColumn.horizontalCenter
                 text: clock.timeText
                 color: clock.colour
@@ -599,12 +627,13 @@ Item {
         property string headline: ""
         readonly property real unit: root.d
         readonly property real textScale: IrisLockOptions.typeScale
-        readonly property int renderType: root.renderFor("glance")
+        readonly property int renderType: Text.CurveRendering
         readonly property bool skinned: chipSkin.active
         implicitWidth: chip.skinned ? (chipSkin.item?.implicitWidth ?? 0) : chipRow.implicitWidth + Math.round(30 * root.d)
         implicitHeight: chip.skinned ? (chipSkin.item?.implicitHeight ?? 0) : Math.round(40 * root.d)
         Glass {
             anchors.fill: parent
+            visible: !IrisDesign.wears("lock") // Album says it on the picture itself
             radius: IrisStyle.capsule(height)
         }
         IrisSkin { id: chipSkin; part: "lockChip"; host: chip }
@@ -631,7 +660,7 @@ Item {
             }
             IrisText {
 
-                renderType: root.renderFor("clock")
+                renderType: Text.CurveRendering
                 anchors.verticalCenter: parent.verticalCenter
                 visible: chip.figure.length > 0
                 text: chip.figure
@@ -643,7 +672,7 @@ Item {
             }
             IrisText {
 
-                renderType: root.renderFor("clock")
+                renderType: Text.CurveRendering
                 anchors.verticalCenter: parent.verticalCenter
                 visible: chip.label.length > 0
                 width: Math.min(implicitWidth, Math.round(220 * root.d))
@@ -676,14 +705,14 @@ Item {
             Chip {
                 visible: Boolean(glance.entry?.weather ?? true) && glance.temperature.length > 0
                 glyph: Icons.getWeatherIcon(Weather.data?.wCode, Weather.isNightNow()) ?? "cloud"
-                figure: glance.temperature
+                figure: Weather.withRain(glance.temperature, true)
                 label: Weather.showVisibleCity ? Weather.visibleCity : ""
                 ruby: Weather.showVisibleCity && Weather.visibleCity.length > 0 ? Weather.visibleCity : Translation.tr("Weather")
             }
             Chip {
                 visible: Boolean(glance.entry?.events ?? true) && glance.nextEvent !== null
                 glyph: "event"
-                tint: IrisStyle.identity.red
+                tint: IrisDesign.wears("lock") ? IrisStyle.onMedia : IrisStyle.identity.red
                 label: glance.nextEvent ? IrisFaceData.eventTitle(glance.nextEvent) + " · "
                     + IrisFaceData.eventWhen(glance.nextEvent, DateTime.clock.date) : ""
                 ruby: glance.nextEvent ? IrisFaceData.eventWhen(glance.nextEvent, DateTime.clock.date) : ""
@@ -710,20 +739,31 @@ Item {
                 Config.revision
                 return String(IrisLockOptions.entry("media")?.style ?? "card") === "bare"
             }
-            implicitWidth: Math.round(380 * root.d)
-            implicitHeight: media.playing || root.editing ? mediaCard.implicitHeight : 0
+            readonly property bool previewing: root.arranging && root.selected === "media"
+            // A Design may set the song its own way (`lockMedia`); the plate is then its own too.
+            readonly property bool wanted: media.playing || media.previewing
+            // What the middle of the screen has left between what stands above and below it.
+            readonly property real roomHeight: root.height - 2 * root.margin - 2 * Math.round(24 * root.d)
+                - (root.zoneHeights["top"] ?? 0) - (root.zoneHeights["bottom"] ?? 0)
+            readonly property bool skinned: mediaSkin.active
+            implicitWidth: media.skinned ? (mediaSkin.item?.implicitWidth ?? 0) : card.active ? Math.round(380 * root.d) : 0
+            implicitHeight: media.skinned ? (mediaSkin.item?.implicitHeight ?? 0) : card.item?.implicitHeight ?? 0
+            IrisSkin { id: mediaSkin; part: "lockMedia"; host: media; wanted: media.wanted && !media.bare }
             Glass {
                 anchors.fill: parent
-                visible: !media.bare
+                visible: card.active && !media.bare
                 radius: IrisStyle.radiusSheet
             }
-            IrisMediaCard {
-                id: mediaCard
+            Loader {
+                id: card
                 anchors.fill: parent
-                active: media.playing
-                showBackground: false
-                overMedia: true
-                offersOpen: false
+                active: media.wanted && !media.skinned
+                sourceComponent: IrisMediaCard {
+                    active: media.playing
+                    showBackground: false
+                    overMedia: true
+                    offersOpen: false
+                }
             }
         }
     }
@@ -823,7 +863,7 @@ Item {
             readonly property bool focused: passwordInput.activeFocus
             readonly property real unit: root.d
             readonly property real textScale: IrisLockOptions.typeScale
-            readonly property int renderType: root.renderFor("session")
+            readonly property int renderType: Text.CurveRendering
             readonly property string displayName: SystemInfo.displayName || SystemInfo.username
             readonly property string userName: SystemInfo.username
             readonly property string hint: root.context.unlockInProgress ? Translation.tr("Unlocking…")
@@ -849,8 +889,6 @@ Item {
                 height: width
                 radius: IrisStyle.capsule(width)
                 color: IrisStyle.mediaGlass
-                border.width: Math.max(1, Math.round(1.5 * root.d))
-                border.color: IrisStyle.mediaHairline
                 ClippingRectangle {
                 id: avatar
                 anchors.centerIn: parent
@@ -872,7 +910,7 @@ Item {
                 }
                 IrisText {
 
-                    renderType: root.renderFor("session")
+                    renderType: Text.CurveRendering
                     anchors.centerIn: parent
                     visible: avatarImage.status !== Image.Ready
                     text: (SystemInfo.displayName || SystemInfo.username || "?").charAt(0).toUpperCase()
@@ -885,7 +923,7 @@ Item {
             Item { width: 1; height: avatar.visible ? Math.round(12 * root.d) : 0 }
             IrisText {
 
-                renderType: root.renderFor("session")
+                renderType: Text.CurveRendering
                 anchors.horizontalCenter: column.horizontalCenter
                 visible: Boolean(session.entry?.name ?? true)
                 height: visible ? implicitHeight : 0
@@ -900,18 +938,29 @@ Item {
                 anchors.horizontalCenter: column.horizontalCenter
                 width: Math.round(Math.max(160, Number(session.entry?.width ?? 248)) * root.d)
                 height: Math.round(44 * root.d)
+                // Album: what is typed stands on a line, red when it was wrong.
+                readonly property bool lined: IrisDesign.wears("lock")
+                Rectangle {
+                    visible: capsule.lined
+                    y: parent.height - height
+                    width: parent.width
+                    height: Math.max(1, Math.round((passwordInput.text.length > 0 || root.context.showFailure ? 2 : 1) * root.d))
+                    color: root.context.showFailure ? IrisStyle.dangerOnMedia : passwordInput.text.length > 0 ? IrisStyle.onMedia : IrisStyle.onMediaSecondary
+                }
                 Glass {
                     anchors.fill: parent
+                    visible: !capsule.lined
                     radius: IrisStyle.capsule(height)
                     outline: true
                 }
                 Rectangle {
                     anchors.fill: parent
+                    visible: !capsule.lined
                     radius: IrisStyle.capsule(height)
                     color: passwordInput.activeFocus ? IrisStyle.onMediaFill : "transparent"
                     border.width: root.context.showFailure ? Math.max(1, Math.round(1.5 * root.d)) : 0
                     border.color: IrisStyle.tintBorder(IrisStyle.dangerOnMedia)
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                 }
 
                 transform: Translate { id: shakeOffset }
@@ -936,8 +985,8 @@ Item {
                     width: Math.round(32 * root.d)
                     height: width
                     radius: IrisStyle.capsule(width)
-                    color: root.oskVisible || keyboardArea.containsMouse ? IrisStyle.onMediaFillHover : IrisStyle.onMediaFill
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                    color: root.oskVisible || keyboardArea.containsMouse ? IrisStyle.onMediaFillHover : capsule.lined ? "transparent" : IrisStyle.onMediaFill
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     MaterialSymbol {
                         anchors.centerIn: parent
                         text: "keyboard"
@@ -989,7 +1038,7 @@ Item {
             Item { width: 1; height: Math.round(10 * root.d) }
             IrisText {
 
-                renderType: root.renderFor("session")
+                renderType: Text.CurveRendering
                 anchors.horizontalCenter: column.horizontalCenter
                 visible: Boolean(session.entry?.hint ?? true)
                 height: visible ? implicitHeight : 0
@@ -1036,9 +1085,9 @@ Item {
 
                 IrisText {
 
-                    renderType: root.renderFor("session")
+                    renderType: Text.CurveRendering
                     anchors.centerIn: parent
-                    visible: !session.skinned && passwordInput.text.length === 0
+                    visible: !session.skinned && passwordInput.text.length === 0 && !passwordInput.inputMethodComposing
                     text: root.context.fingerprintsConfigured ? Translation.tr("Password or fingerprint") : Translation.tr("Enter Password")
                     color: IrisStyle.onMediaSecondary
                     font.pixelSize: root.lockType(IrisStyle.typeLabel)

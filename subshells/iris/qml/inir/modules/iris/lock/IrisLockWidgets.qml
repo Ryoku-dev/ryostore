@@ -4,26 +4,27 @@ import QtQuick
 import inir
 import inir.services
 import inir.modules.common
-import inir.modules.background.widgets
-import inir.modules.background.widgets.clock
-import inir.modules.background.widgets.mediaControls
-import inir.modules.background.widgets.weather
-import inir.modules.background.widgets.systemMonitor
-import inir.modules.background.widgets.battery
-import inir.modules.background.widgets.notes
-import inir.modules.background.widgets.calendar
-import inir.modules.background.widgets.todo
-import inir.modules.background.widgets.timers
-import inir.modules.background.widgets.dateBadge
-import inir.modules.background.widgets.uptime
-import inir.modules.background.widgets.controls
-import inir.modules.background.widgets.screenTime
-import inir.modules.background.widgets.palette
-import inir.modules.background.widgets.lyrics
-import inir.modules.background.widgets.dayProgress
-import inir.modules.background.widgets.worldClock
-import inir.modules.background.widgets.userCard
-import inir.modules.background.widgets.newsTicker
+import inir.modules.shared.background.widgets
+import inir.modules.shared.background.widgets.clock
+import inir.modules.shared.background.widgets.mediaControls
+import inir.modules.shared.background.widgets.weather
+import inir.modules.shared.background.widgets.systemMonitor
+import inir.modules.shared.background.widgets.battery
+import inir.modules.shared.background.widgets.notes
+import inir.modules.shared.background.widgets.calendarUpcoming
+import inir.modules.shared.background.widgets.monthCalendar
+import inir.modules.shared.background.widgets.todo
+import inir.modules.shared.background.widgets.timers
+import inir.modules.shared.background.widgets.dateBadge
+import inir.modules.shared.background.widgets.uptime
+import inir.modules.shared.background.widgets.controls
+import inir.modules.shared.background.widgets.screenTime
+import inir.modules.shared.background.widgets.palette
+import inir.modules.shared.background.widgets.lyrics
+import inir.modules.shared.background.widgets.dayProgress
+import inir.modules.shared.background.widgets.worldClock
+import inir.modules.shared.background.widgets.userCard
+import inir.modules.shared.background.widgets.newsTicker
 import inir.modules.iris.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
@@ -45,7 +46,11 @@ Item {
     // inspector opens its own Look on this scope, so the lock keeps shapes and materials of its own.
     readonly property string selectedKey: IrisState.lockEdit && IrisState.lockSelection.startsWith("widget:")
         ? IrisState.lockSelection.slice(7) : ""
-    readonly property var selectedItem: root.selectedKey.length > 0 ? root.item(root.selectedKey) : null
+    property int slotsRevision: 0
+    readonly property var selectedItem: {
+        root.slotsRevision
+        return root.selectedKey.length > 0 ? root.item(root.selectedKey) : null
+    }
     function showTab(): void {
         if (root.selectedItem && IrisState.lockWidgetTab.length > 0) root.selectedItem._quickTab = IrisState.lockWidgetTab
     }
@@ -84,6 +89,8 @@ Item {
     Repeater {
         id: slots
         model: IrisFaceData.galleryEntries.map(entry => entry.key)
+        onItemAdded: (_, item) => { if (item.modelData === root.selectedKey) root.slotsRevision++ }
+        onItemRemoved: (_, item) => { if (item.modelData === root.selectedKey) root.slotsRevision++ }
         delegate: Loader {
             id: slot
             required property string modelData
@@ -103,24 +110,24 @@ Item {
         }
     }
 
-    Component { id: clockWidget; ClockWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: weatherWidget; WeatherWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: mediaWidget; MediaControlsWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: controlsWidget; ControlsWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: monthWidget; MonthCalendarWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: upcomingWidget; CalendarUpcomingWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: todoWidget; TodoWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: notesWidget; NotesWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: timersWidget; TimerWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: screenTimeWidget; ScreenTimeWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: lyricsWidget; LyricsWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: paletteWidget; PaletteWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: vitalsWidget; SystemMonitorWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: batteryWidget; BatteryWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: worldClockWidget; WorldClockWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: dayWidget; DayProgressWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: dateWidget; DateBadgeWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: profileWidget; UserCardWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: uptimeWidget; UptimeWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
-    Component { id: newsWidget; NewsTickerWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height; wallpaperScale: 1 } }
+    Component { id: clockWidget; ClockWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: weatherWidget; WeatherWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: mediaWidget; MediaControlsWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: controlsWidget; ControlsWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: monthWidget; MonthCalendarWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: upcomingWidget; CalendarUpcomingWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: todoWidget; TodoWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: notesWidget; NotesWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: timersWidget; TimerWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: screenTimeWidget; ScreenTimeWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: lyricsWidget; LyricsWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: paletteWidget; PaletteWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: vitalsWidget; SystemMonitorWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: batteryWidget; BatteryWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: worldClockWidget; WorldClockWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: dayWidget; DayProgressWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: dateWidget; DateBadgeWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: profileWidget; UserCardWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: uptimeWidget; UptimeWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
+    Component { id: newsWidget; NewsTickerWidget { visibleWhenLocked: true; outputName: root.scope; screenWidth: root.width; screenHeight: root.height; scaledScreenWidth: root.width; scaledScreenHeight: root.height } }
 }

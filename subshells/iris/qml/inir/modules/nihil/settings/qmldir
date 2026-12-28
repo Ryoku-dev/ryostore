@@ -1,0 +1,22 @@
+module inir.modules.nihil.settings
+NihilSettingsApp 1.0 NihilSettingsApp.qml
+OptionsPage 1.0 OptionsPage.qml
+SettingRow 1.0 SettingRow.qml
+RowSheet 1.0 RowSheet.qml
+BarArrangement 1.0 BarArrangement.qml
+ChoiceMenu 1.0 ChoiceMenu.qml
+CommandsView 1.0 CommandsView.qml
+ProfilesView 1.0 ProfilesView.qml
+AboutView 1.0 AboutView.qml
+AccentSwatches 1.0 AccentSwatches.qml
+HomeView 1.0 HomeView.qml
+PageBanner 1.0 PageBanner.qml
+NihilSettingsView 1.0 NihilSettingsView.qml
+NihilSettingsHost 1.0 NihilSettingsHost.qml
+WindowGrip 1.0 WindowGrip.qml
+WidgetsView 1.0 WidgetsView.qml
+WidgetPoster 1.0 WidgetPoster.qml
+HubView 1.0 HubView.qml
+HubItemView 1.0 HubItemView.qml
+DrawnChoices 1.0 DrawnChoices.qml
+FamilyTiles 1.0 FamilyTiles.qml

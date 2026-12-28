@@ -1,0 +1,27 @@
+module inir.modules.iris.album.edit
+AlbumBackdrop 1.0 AlbumBackdrop.qml
+AlbumCover 1.0 AlbumCover.qml
+AlbumBars 1.0 AlbumBars.qml
+AlbumDeck 1.0 AlbumDeck.qml
+AlbumDesk 1.0 AlbumDesk.qml
+AlbumGallery 1.0 AlbumGallery.qml
+AlbumHero 1.0 AlbumHero.qml
+AlbumInspector 1.0 AlbumInspector.qml
+AlbumKey 1.0 AlbumKey.qml
+AlbumLine 1.0 AlbumLine.qml
+AlbumOptions 1.0 AlbumOptions.qml
+AlbumPage 1.0 AlbumPage.qml
+AlbumPresets 1.0 AlbumPresets.qml
+AlbumSearch 1.0 AlbumSearch.qml
+AlbumShore 1.0 AlbumShore.qml
+AlbumStage 1.0 AlbumStage.qml
+AlbumTrack 1.0 AlbumTrack.qml
+AlbumStrip 1.0 AlbumStrip.qml
+AlbumTile 1.0 AlbumTile.qml
+AlbumPull 1.0 AlbumPull.qml
+AlbumSleeve 1.0 AlbumSleeve.qml
+AlbumRows 1.0 AlbumRows.qml
+AlbumSizes 1.0 AlbumSizes.qml
+AlbumDiscs 1.0 AlbumDiscs.qml
+AlbumOutfit 1.0 AlbumOutfit.qml
+AlbumWidgetControls 1.0 AlbumWidgetControls.qml

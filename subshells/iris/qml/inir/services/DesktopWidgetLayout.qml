@@ -10,7 +10,21 @@ Singleton {
 
     readonly property int layoutVersion: 1
     readonly property int rememberedSizes: 6
-    readonly property var records: Config.options?.background?.widgets?.outputOverrides ?? []
+    readonly property string recordsPath: "background.widgets.outputOverrides"
+    readonly property string layerOrderPath: "background.widgets.layerOrder"
+    readonly property string familyLayerOrdersPath: "background.widgets.familyLayerOrders"
+    readonly property var familyLayerOrders: Config.options?.background?.widgets?.familyLayerOrders ?? []
+    readonly property var layerOrder: Array.from(root.familyLayerOrders).find(entry => entry?.family === root.family)?.order
+        ?? Config.options?.background?.widgets?.layerOrder ?? []
+    readonly property string familyEnablesPath: "background.widgets.familyEnables"
+    readonly property var familyEnables: Config.options?.background?.widgets?.familyEnables ?? []
+    // Which widgets the active family has out; one it never switched keeps the widget's own `enable`.
+    readonly property var enables: Array.from(root.familyEnables).find(entry => entry?.family === root.family)?.widgets ?? ({})
+    readonly property string family: Config.options?.panelFamily ?? "ii"
+    readonly property var storedRecords: Config.options?.background?.widgets?.outputOverrides ?? []
+    readonly property var records: Array.from(root.storedRecords ?? [], record => root.readRecord(record))
+    readonly property var geometryKeys: ["x", "y", "placementStrategy", "sizeClass", "widgetScale", "freeWidth", "freeHeight", "locked", "enable"]
+    readonly property var outputKeys: ["layouts", "width", "height", "layoutVersion", "arranged"]
 
     function _clone(value): var {
         try {
@@ -18,6 +32,114 @@ Singleton {
         } catch (error) {
             return null
         }
+    }
+
+    function fields(values, keys, include): var {
+        const result = ({})
+        for (const key of Object.keys(values ?? {}))
+            if (keys.includes(key) === include) result[key] = values[key]
+        return result
+    }
+
+    function geometry(record): var {
+        const result = root.fields(record, root.outputKeys, true)
+        result.widgets = ({})
+        for (const key of Object.keys(record?.widgets ?? {})) {
+            const values = root.fields(record.widgets[key], root.geometryKeys, true)
+            if (Object.keys(values).length) result.widgets[key] = values
+        }
+        return result
+    }
+
+    function withGeometry(record, layout): var {
+        const result = Object.assign(root.fields(record, root.outputKeys, false), root.fields(layout, root.outputKeys, true))
+        delete result.familyLayouts
+        result.widgets = ({})
+        const widgets = record?.widgets ?? {}
+        for (const key of new Set([...Object.keys(widgets), ...Object.keys(layout.widgets ?? {})])) {
+            const values = Object.assign(root.fields(widgets[key], root.geometryKeys, false), layout.widgets?.[key] ?? {})
+            if (Object.keys(values).length) result.widgets[key] = values
+        }
+        return result
+    }
+
+    function readRecord(record): var {
+        return record?.familyLayouts && !root.isLockScope(record.output)
+            ? root.withGeometry(record, record.familyLayouts[root.family] ?? root.geometry(record)) : record
+    }
+
+    // Keep the legacy geometry as a seed for families that have not arranged this output yet.
+    // Snapshots only see the active family's geometry; restores cannot overwrite another family's layout.
+    function storeRecords(records): var {
+        const byOutput = new Map(Array.from(records, record => [record.output, record]))
+        const stored = new Map(Array.from(root.storedRecords ?? [], record => [record.output, record]))
+        const result = []
+        for (const output of new Set([...byOutput.keys(), ...stored.keys()])) {
+            const next = byOutput.get(output)
+            if (root.isLockScope(output)) {
+                if (next) result.push(next)
+                continue
+            }
+            const old = stored.get(output)
+            const seed = root.geometry(old)
+            const layout = root.geometry(next)
+            const families = Object.assign({}, old?.familyLayouts ?? {})
+            if (JSON.stringify(layout) !== JSON.stringify(root.geometry(root.readRecord(old))))
+                families[root.family] = layout
+            const record = root.withGeometry(next ?? { output: output }, seed)
+            if (Object.keys(families).length) record.familyLayouts = families
+            if (next || Object.keys(families).length) result.push(record)
+        }
+        return result
+    }
+
+    // The widget whose switch a config path is, or "". A family-owned widget (waffle.clock) keeps its own path.
+    function switchOf(path): string {
+        return String(path).match(/^background\.widgets\.((?:custom\.|mascotInstances\.)?[^.]+)\.enable$/)?.[1] ?? ""
+    }
+
+    function _withEnables(enables): var {
+        const others = Array.from(root.familyEnables).filter(entry => entry?.family !== root.family)
+        return [...others, { family: root.family, widgets: Object.assign({}, root.enables, enables) }]
+    }
+
+    function desktopRecords(): var {
+        return root.records.filter(record => !root.isLockScope(record.output))
+    }
+
+    function restoreSnapshot(snapshot, desktopOnly = false): void {
+        const updates = Object.assign({}, snapshot)
+        const enables = ({})
+        for (const path of Object.keys(updates)) {
+            const widget = root.switchOf(path)
+            if (!widget || widget === "powerSaving") continue
+            if (Boolean(root.baseValue(widget, "enable", false)) !== Boolean(updates[path])) enables[widget] = Boolean(updates[path])
+            delete updates[path]
+        }
+        if (Object.keys(enables).length) updates[root.familyEnablesPath] = root._withEnables(enables)
+        if (root.recordsPath in updates) {
+            const records = updates[root.recordsPath] ?? []
+            updates[root.recordsPath] = root.storeRecords(desktopOnly
+                ? records.filter(record => !root.isLockScope(record.output))
+                    .concat(root.records.filter(record => root.isLockScope(record.output)))
+                : records)
+        }
+        if (!DesktopWidgetStacks.familySupportsStacks) delete updates["background.widgets.stacks"]
+        if (root.layerOrderPath in updates) {
+            const orders = Array.from(root.familyLayerOrders).filter(entry => entry?.family !== root.family)
+            orders.push({ family: root.family, order: updates[root.layerOrderPath] })
+            updates[root.familyLayerOrdersPath] = orders
+            delete updates[root.layerOrderPath]
+        }
+        Config.setNestedValues(updates)
+    }
+
+    function setLayerOrder(order): void {
+        root.restoreSnapshot({ [root.layerOrderPath]: order })
+    }
+
+    function writeRecords(records): void {
+        Config.setNestedValue(root.recordsPath, root.storeRecords(records))
     }
 
     function _outputName(value): string {
@@ -39,8 +161,8 @@ Singleton {
 
     function _basePath(widgetKey): string {
         const key = root._widgetKey(widgetKey)
-        if (key === "waffle.clock")
-            return "waffles.background.widgets.clock"
+        if (["waffle.clock", "waffle.calendar", "waffle.weather"].includes(key))
+            return "waffles.background.widgets." + key.slice(7)
         return key ? "background.widgets." + key : ""
     }
 
@@ -48,7 +170,7 @@ Singleton {
         const name = root._outputName(outputName)
         if (!name)
             return null
-        const list = root.records
+        const list = root.records ?? []
         for (let i = 0; i < list.length; ++i) {
             const record = list[i]
             if (root._outputName(record?.output) === name)
@@ -63,6 +185,11 @@ Singleton {
             && Number(record.layoutVersion ?? 0) >= root.layoutVersion
             && Math.round(Number(record.width ?? 0)) === Math.round(Number(width ?? 0))
             && Math.round(Number(record.height ?? 0)) === Math.round(Number(height ?? 0))
+    }
+
+    // The active family laid this output out itself: until then its faces may not fit the places another family left.
+    function arranged(outputName): bool {
+        return root.outputRecord(outputName)?.arranged === true
     }
 
     function _geometryKey(width, height): string {
@@ -120,6 +247,8 @@ Singleton {
         const valueKey = String(key ?? "")
         if (!path || !valueKey)
             return fallback
+        if (valueKey === "enable" && root.enables[root._widgetKey(widgetKey)] !== undefined)
+            return root.enables[root._widgetKey(widgetKey)]
         return Config.getNestedValue(path + "." + valueKey, fallback)
     }
 
@@ -173,7 +302,7 @@ Singleton {
     function _normalizedRecords(): var {
         const result = []
         const byOutput = ({})
-        for (const rawRecord of root.records) {
+        for (const rawRecord of root.records ?? []) {
             const output = root._outputName(rawRecord?.output)
             if (!output)
                 continue
@@ -229,7 +358,7 @@ Singleton {
             return false
         for (const holder of Object.keys(holders))
             record.widgets[holder] = holders[holder]
-        Config.setNestedValue("background.widgets.outputOverrides", list)
+        root.writeRecords(list)
         return true
     }
 
@@ -242,43 +371,59 @@ Singleton {
         return root.setValues(outputName, widgetKey, values)
     }
 
+    // Only the cells this option touches, not the rest of the desktop record.
+    function optionCells(widgetKey, key, outputName, records): var {
+        const widget = root._widgetKey(widgetKey)
+        const cells = []
+        for (const record of records ?? []) {
+            if (!record?.output || root.isLockScope(record.output) || (outputName && record.output !== outputName))
+                continue
+            for (const holder of new Set([widget, root._holder(record.output, widget, key)])) {
+                const values = record.widgets?.[holder]
+                if (values && Object.prototype.hasOwnProperty.call(values, key))
+                    cells.push({ output: record.output, holder, value: root._clone(values[key]) })
+            }
+        }
+        return cells.sort((a, b) => a.output.localeCompare(b.output) || a.holder.localeCompare(b.holder))
+    }
+
+    function restoreOptionCells(parts, updates): void {
+        const records = root._normalizedRecords()
+        let changed = false
+        for (const part of parts) {
+            const current = root.optionCells(part.widget, part.key, part.output, records)
+            for (const cell of current) {
+                const record = records.find(item => item.output === cell.output)
+                delete record.widgets[cell.holder][part.key]
+                if (Object.keys(record.widgets[cell.holder]).length === 0) delete record.widgets[cell.holder]
+                changed = true
+            }
+            for (const cell of part.cells) {
+                let record = records.find(item => item.output === cell.output)
+                if (!record) {
+                    record = { output: cell.output, widgets: ({}) }
+                    records.push(record)
+                }
+                record.widgets[cell.holder] = Object.assign({}, record.widgets[cell.holder] ?? {}, { [part.key]: cell.value })
+                changed = true
+            }
+        }
+        if (changed)
+            updates[root.recordsPath] = records.filter(record => Object.keys(record.widgets).length > 0 || Number(record.layoutVersion ?? 0) > 0)
+        root.restoreSnapshot(updates)
+    }
+
     function setEnabled(outputName, widgetKey, enabled): bool {
         return root.setValue(outputName, widgetKey, "enable", Boolean(enabled))
     }
 
-    // Settings changes the desktop default and clears per-output copies in one write.
-    // Stack-owned values stay shared: replace their override instead of splitting the pages.
-    function setEverywhereMany(entries: var): void {
-        const updates = ({})
-        const records = root._normalizedRecords()
-        let overridesChanged = false
-        for (const [widget, values] of entries) {
-            const path = root._basePath(widget)
-            if (!path) continue
-            for (const key of Object.keys(values)) {
-                updates[path + "." + key] = values[key]
-                for (const record of records) {
-                    if (root.isLockScope(record.output)) continue
-                    const holderKey = root._holder(record.output, widget, key)
-                    const holder = record.widgets[holderKey]
-                    if (holderKey !== widget) {
-                        if (!holder || holder[key] !== values[key]) {
-                            record.widgets[holderKey] = Object.assign({}, holder ?? {}, { [key]: values[key] })
-                            overridesChanged = true
-                        }
-                    } else if (holder && Object.prototype.hasOwnProperty.call(holder, key)) {
-                        delete holder[key]
-                        overridesChanged = true
-                    }
-                }
-            }
-        }
-        if (overridesChanged) updates["background.widgets.outputOverrides"] = records
-        if (Object.keys(updates).length > 0) Config.setNestedValues(updates)
-    }
-
-    function setEverywhere(widget: string, values: var): void {
-        root.setEverywhereMany([[widget, values]])
+    // Putting a widget on one screen or taking it away there (arranging, a family's gallery). With widgets on a single
+    // screen that is the widget's own switch; with more, that screen's record alone, so the other screens keep theirs.
+    function setEnabledOn(outputName, widgetKey, enabled): bool {
+        if (!root.isLockScope(outputName)
+                && Quickshell.screens.filter(screen => root.outputAllowed(screen?.name)).length <= 1)
+            return root.setGloballyEnabled(widgetKey, enabled)
+        return root.setEnabled(outputName, widgetKey, enabled)
     }
 
     function initializeOutputLayout(outputName, width, height, widgetValues, leaving): bool {
@@ -345,7 +490,8 @@ Singleton {
         record.layoutVersion = root.layoutVersion
         record.width = outputWidth
         record.height = outputHeight
-        Config.setNestedValue("background.widgets.outputOverrides", list)
+        record.arranged = true
+        root.writeRecords(list)
         return true
     }
 
@@ -362,7 +508,7 @@ Singleton {
         if (Object.keys(list[index].widgets).length === 0
                 && Number(list[index].layoutVersion ?? 0) === 0)
             list.splice(index, 1)
-        Config.setNestedValue("background.widgets.outputOverrides", list)
+        root.writeRecords(list)
         return true
     }
 
@@ -393,7 +539,7 @@ Singleton {
         if (Object.keys(list[index].widgets).length === 0
                 && Number(list[index].layoutVersion ?? 0) === 0)
             list.splice(index, 1)
-        Config.setNestedValue("background.widgets.outputOverrides", list)
+        root.writeRecords(list)
         return true
     }
 
@@ -401,14 +547,101 @@ Singleton {
         const path = root._basePath(widgetKey)
         if (!path)
             return false
-        if (!enabled)
+        if (!enabled && DesktopWidgetStacks.familySupportsStacks)
             DesktopWidgetStacks.leave(root._widgetKey(widgetKey))
-        Config.setNestedValue(path + ".enable", Boolean(enabled))
-        root.clearEnableOverrides()
+        if (path.startsWith("background.widgets."))
+            Config.setNestedValue(root.familyEnablesPath, root._withEnables({ [root._widgetKey(widgetKey)]: Boolean(enabled) }))
+        else
+            Config.setNestedValue(path + ".enable", Boolean(enabled))
+        root.clearEnableOverrides(widgetKey)
         return true
     }
 
-    function clearEnableOverrides(): bool {
+    // Settings' truth for a widget option: the base value, with those keys cleared from every screen's own record, so
+    // a value once set from the widget's quick controls cannot silently beat the Settings row. `values` maps key → value.
+    function setEverywhere(widgetKey, values): bool {
+        return root.setEverywhereMany([[widgetKey, values]])
+    }
+
+    // [[widget, values], ...] in one write: every widget's plate off at once was a config write per widget.
+    function setEverywhereMany(entries): bool {
+        const updates = ({})
+        const list = root._normalizedRecords()
+        let cleared = false
+        let wrote = false
+        for (const entry of entries ?? []) {
+            const widgetKey = entry[0]
+            const values = entry[1]
+            const path = root._basePath(widgetKey)
+            const widget = root._widgetKey(widgetKey)
+            const keys = values && typeof values === "object" ? Object.keys(values) : []
+            if (!path || keys.length === 0)
+                continue
+            wrote = true
+            // A key the schema doesn't declare (iris.face, iris.tile.wifi...) has no base to live in: the write was dropped
+            // and its switch did nothing. Those go to every screen's record, where the widget reads them first.
+            // A Hub widget's base (`background.widgets.custom.<id>`) holds any key: its options live there, where
+            // every face reads them (the Island's and Waffle's have no screen); copied per screen, those faces never
+            // saw a change.
+            const declared = key => {
+                if (widget.startsWith("custom."))
+                    return true
+                let node = Config.options?.background?.widgets?.[widget]
+                const parts = String(key).split(".")
+                for (let i = 0; i < parts.length; ++i) {
+                    if (node === null || node === undefined || typeof node !== "object" || !(parts[i] in node))
+                        return false
+                    node = node[parts[i]]
+                }
+                return true
+            }
+            const free = keys.filter(key => !declared(key))
+            for (const key of keys)
+                if (!free.includes(key))
+                    updates[path + "." + key] = values[key]
+            for (const record of list) {
+                if (root.isLockScope(record.output) || !record.widgets[widget])
+                    continue
+                for (const key of keys) {
+                    if (!free.includes(key) && Object.prototype.hasOwnProperty.call(record.widgets[widget], key)) {
+                        delete record.widgets[widget][key]
+                        cleared = true
+                    }
+                }
+                if (Object.keys(record.widgets[widget]).length === 0)
+                    delete record.widgets[widget]
+            }
+            if (free.length > 0) {
+                const outputs = Quickshell.screens.map(screen => root._outputName(screen?.name)).filter(name => name && !root.isLockScope(name))
+                for (const record of list)
+                    if (!root.isLockScope(record.output) && !outputs.includes(record.output))
+                        outputs.push(record.output)
+                for (const output of outputs) {
+                    let record = list.find(item => item.output === output)
+                    if (!record) {
+                        record = { output: output, widgets: ({}) }
+                        list.push(record)
+                    }
+                    for (const key of free) {
+                        const holder = root._holder(output, widget, key)
+                        record.widgets[holder] = Object.assign({}, record.widgets[holder] ?? {}, { [key]: values[key] })
+                    }
+                }
+                cleared = true
+            }
+        }
+        if (!wrote)
+            return false
+        if (cleared)
+            updates[root.recordsPath] = list.filter(record => Object.keys(record.widgets).length > 0
+                || Number(record.layoutVersion ?? 0) > 0)
+        DesktopEditHistory.trackBasePaths(Object.keys(updates))
+        root.restoreSnapshot(updates)
+        return true
+    }
+
+    function clearEnableOverrides(onlyWidget = ""): bool {
+        const only = root._widgetKey(onlyWidget)
         const list = root._normalizedRecords()
         let changed = false
         for (let i = 0; i < list.length; ++i) {
@@ -416,6 +649,8 @@ Singleton {
                 continue
             const widgets = list[i].widgets
             for (const widgetKey of Object.keys(widgets)) {
+                if (only && widgetKey !== only)
+                    continue
                 const override = widgets[widgetKey]
                 if (!Object.prototype.hasOwnProperty.call(override, "enable"))
                     continue
@@ -429,7 +664,7 @@ Singleton {
             return false
         const next = list.filter(record => Object.keys(record.widgets).length > 0
             || Number(record.layoutVersion ?? 0) > 0)
-        Config.setNestedValue("background.widgets.outputOverrides", next)
+        root.writeRecords(next)
         return true
     }
 
@@ -441,7 +676,7 @@ Singleton {
         const next = list.filter(item => item.output !== output)
         if (next.length === list.length)
             return false
-        Config.setNestedValue("background.widgets.outputOverrides", next)
+        root.writeRecords(next)
         return true
     }
 
@@ -460,8 +695,23 @@ Singleton {
         return root.enabled(name, widgetKey, fallback)
     }
 
+    // Read on every widget row's visibility (Settings › Widgets asks per row): computed once per change of the
+    // records instead of deep-cloning every record on each call.
+    readonly property var savedOutputs: {
+        const seen = new Set()
+        const out = []
+        for (const record of root.records ?? []) {
+            const output = root._outputName(record?.output)
+            if (!output || seen.has(output) || root.isLockScope(output))
+                continue
+            seen.add(output)
+            out.push(output)
+        }
+        return out
+    }
+
     function savedOutputNames(): list<string> {
-        return root._normalizedRecords().map(record => record.output).filter(name => !root.isLockScope(name))
+        return root.savedOutputs.slice()
     }
 
     function diagnostics(): string {

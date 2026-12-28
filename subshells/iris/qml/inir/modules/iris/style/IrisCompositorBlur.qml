@@ -3,30 +3,71 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import inir.services
 import inir.modules.common
+import inir.host
 
-// The compositor's blur as the shell reads it. Ryoku owns the compositor's blur settings: they come from Ryoku's desktop
-// store through CompositorConfig (the item's seam), never from parsing or writing the compositor's config here.
 Singleton {
     id: root
 
-    readonly property var state: CompositorConfig.blur ?? ({})
-    readonly property bool available: root.state.available === true
-    readonly property bool enabled: root.state.enabled ?? true
-    readonly property string strength: String(root.state.strength ?? "balanced")
-    readonly property real noise: Number(root.state.noise ?? 0.02)
-    readonly property real saturation: Number(root.state.saturation ?? 1.5)
-    readonly property var elsewhere: root.state.elsewhere ?? []
-    // Ryoku's window-manager seam decides whether compositor blur exists at all; the desktop store refines it.
-    readonly property bool usable: CompositorService.compositorBlur && root.available && root.enabled
-    // Whether the compositor blurs behind the shell at all: only where Ryoku's seam says it can and the shell asks for it.
-    // (Upstream's Umbriel branch wrote a layer rule into Umbriel's generated config; Ryoku has no Umbriel provider and
-    // its providers apply their own layer blur.)
-    readonly property bool active: CompositorService.compositorBlur && Appearance.compositorBlurActive
-
-    function reload(): void {
-        CompositorConfig.reload(["blur"])
+    property bool available: true
+    property bool enabled: true
+    property string strength: "balanced"
+    property real noise: 0.02
+    property real saturation: 1.5
+    property var elsewhere: []
+    readonly property bool usable: root.available && root.enabled
+    // Whether the compositor blurs behind the shell at all: Niri 26.04+ and Hyprland through the background-effect regions
+    // each surface publishes, Umbriel through the layer rule written below (it has no background-effect protocol).
+    readonly property bool active: CompositorService.isUmbriel
+        ? Appearance.effectsEnabled && (Config.options?.performance?.compositorBlur ?? true) && root.umbrielRules
+        : Appearance.compositorBlurActive
+    // The theme module writes Umbriel's blur rules only into a config that is iNiR's (15-umbriel.sh). Under any other
+    // (a first login, a person's own), nothing blurs behind the shell: compositor glass would leave a thin veil over a
+    // sharp desktop, so iRiS stays solid instead.
+    property bool umbrielRules: false
+    FileView {
+        id: umbrielConfig
+        path: CompositorService.isUmbriel ? Directories.configPath + "/umbriel/config.toml" : ""
+        watchChanges: true
+        onFileChanged: umbrielConfig.reload()
+        onLoaded: root.umbrielRules = /^# iNiR — Umbriel configuration/m.test(umbrielConfig.text())
+        onLoadFailed: root.umbrielRules = false
     }
-    Component.onCompleted: CompositorConfig.ensure()
+
+    readonly property bool worn: Plugins.active === "iris"
+    onWornChanged: if (root.worn) root.reload()
+    function reload(): void {
+        if (CompositorService.niriNative && !reader.running) reader.running = true
+    }
+    Component.onCompleted: root.reload()
+
+    // Umbriel blurs layer surfaces by its own layer rules: the theme module writes the one compositor glass asks for
+    // into the generated file Umbriel includes, so picking the mode is all it takes.
+    readonly property string glassMode: String(Config.options?.iris?.appearance?.glass?.mode ?? "off")
+    onGlassModeChanged: if (CompositorService.isUmbriel && Config.ready && !umbrielRules.running) umbrielRules.running = true
+    Process {
+        id: umbrielRules
+        command: [Directories.accelPath, "app-target-native", Directories.colorsPath, "umbriel"]
+    }
+
+    Process {
+        id: reader
+        command: [Host.shellPath("scripts/lib/accel-run"), "niri-config", "get-blur"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const state = JSON.parse(text)
+                    if (state.error) return
+                    root.available = state.available
+                    root.enabled = state.enabled
+                    root.strength = state.strength
+                    root.noise = state.noise
+                    root.saturation = state.saturation
+                    root.elsewhere = state.elsewhere ?? []
+                } catch (e) {}
+            }
+        }
+    }
 }

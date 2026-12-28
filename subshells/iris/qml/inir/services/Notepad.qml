@@ -19,7 +19,7 @@ Singleton {
 
     // Current tab state
     property int currentTab: 0
-    property var tabs: [{ title: "Note 1", text: "" }]
+    property var tabs: [{ title: Translation.tr("Note %1").arg(1), text: "" }]
     // Convenience: current tab text (backward compat)
     readonly property string text: (tabs[currentTab]?.text) ?? ""
 
@@ -41,7 +41,7 @@ Singleton {
 
     function addTab(title) {
         const t = tabs.slice()
-        const name = title || `Note ${t.length + 1}`
+        const name = title || Translation.tr("Note %1").arg(t.length + 1)
         t.push({ title: name, text: "" })
         tabs = t
         currentTab = t.length - 1
@@ -84,6 +84,7 @@ Singleton {
     FileView {
         id: tabsFileView
         path: Qt.resolvedUrl(root.tabsFilePath)
+        printErrors: false
 
         onLoaded: {
             if (root._saving) { root._saving = false; return }
@@ -116,19 +117,22 @@ Singleton {
     // genuinely missing/invalid (path assigned above).
     FileView {
         id: legacyFileView
+        printErrors: false
 
         onLoaded: {
             const content = legacyFileView.text()
-            root.tabs = [{ title: "Note 1", text: content || "" }]
+            root.tabs = [{ title: Translation.tr("Note %1").arg(1), text: content || "" }]
             root.currentTab = 0
             root._save()
         }
 
-        onLoadFailed: {
+        onLoadFailed: error => {
+            if (error !== FileViewError.FileNotFound)
+                console.log("[Notepad] Error loading legacy notepad:", error)
             // No legacy file either — fresh start
             const parentDir = root.tabsFilePath.substring(0, root.tabsFilePath.lastIndexOf('/'))
             Quickshell.execDetached(["mkdir", "-p", parentDir])
-            root.tabs = [{ title: "Note 1", text: "" }]
+            root.tabs = [{ title: Translation.tr("Note %1").arg(1), text: "" }]
             root.currentTab = 0
             root._save()
         }

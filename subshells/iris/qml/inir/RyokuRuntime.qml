@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import inir.modules.common
+import inir.services
 import inir.modules.iris
 import inir.modules.iris.onScreenDisplay
 import shell.services as Ryoku
@@ -26,6 +27,8 @@ Singleton {
     readonly property bool barActive: barUsers > 0
     readonly property bool fullActive: fullUsers > 0
     readonly property bool active: barActive || fullActive
+    // iRiS's frame is up and paints the bodies handed to it.
+    readonly property bool irisFrame: barActive || fullActive && Plugins.active === "iris"
     readonly property bool componentActive: componentUsers > 0
     readonly property bool booted: active || componentActive
 
@@ -49,12 +52,27 @@ Singleton {
             else if (part === "launcher") launcherUsers = Math.max(0, launcherUsers - 1)
         }
     }
+    // A part chosen on its own runs no ShimaShell, which is what fills the panel list for a family.
+    readonly property bool lacksPanels: booted && !fullActive && Config.ready && Plugins.ready
+        && (barActive ? !(Config.options?.enabledPanels ?? []).includes("irisBar")
+            : !Plugins.panels("iris").some(panel => (Config.options?.enabledPanels ?? []).includes(panel)))
+    onLacksPanelsChanged: if (lacksPanels) Qt.callLater(() => Config.setNestedValue("enabledPanels",
+        Array.from(new Set([...(Config.options?.enabledPanels ?? []), ...Plugins.panels("iris")]))))
     onBootedChanged: {
         if (booted && Config.ready) boot.restart()
         else if (!booted) {
             boot.stop()
             GlobalStates.shellEntryReady = false
             GlobalStates.deferredPanelsReady = false
+        }
+    }
+    // A level asked for while the old family could not show it (quick settings open) would stay up in the new one for good.
+    Connections {
+        target: Plugins
+        function onActiveChanged() {
+            GlobalStates.osdVolumeOpen = GlobalStates.osdBrightnessOpen = GlobalStates.osdMicOpen = false
+            GlobalStates.osdMediaOpen = GlobalStates.osdKeyboardLayoutOpen = GlobalStates.osdConnectionOpen = false
+            GlobalStates.pillSurface = ""
         }
     }
     Connections {
@@ -75,16 +93,23 @@ Singleton {
         property: "notificationMs"
         value: Math.round(Math.max(2000, Math.min(12000, Number(Ryoku.Config.inir?.iris?.notifications?.duration ?? 4000))))
     }
+    // iRiS's own panel set, for the bar selected on its own. The complete subshell gets the panel set of
+    // whichever family is on from ShimaShell's family loaders instead, so this stands down then.
     Loader {
-        active: runtime.active && Config.ready && Directories.ready
-        sourceComponent: ShellIrisPanelsImpl {
-            barPanels: runtime.barActive
-            extraPanels: runtime.fullActive
-        }
+        active: runtime.barActive && !runtime.fullActive && Config.ready && Directories.ready
+        sourceComponent: ShellIrisPanelsImpl {}
+    }
+    Loader {
+        active: runtime.fullActive && Config.ready && Directories.ready
+        source: Qt.resolvedUrl("ShimaShell.qml")
     }
     Loader {
         active: runtime.fullActive && Config.ready && Directories.ready
         source: Qt.resolvedUrl("FullPanels.qml")
+    }
+    Loader {
+        active: runtime.fullActive && Config.ready && Directories.ready
+        source: Qt.resolvedUrl("services/ryoku/AppsPalette.qml")
     }
     // The OSD selected on its own. The bar and the complete subshell show
     // their OSD through the panel set (or the Island) instead.

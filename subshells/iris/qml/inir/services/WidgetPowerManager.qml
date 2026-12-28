@@ -48,12 +48,12 @@ Singleton {
     readonly property bool pauseWhenWindowsPresent: Config.options?.background?.widgets?.powerSaving?.pauseWhenWindowsPresent ?? false
 
     function _hasWindowsOnActiveWorkspace(outputName: string): bool {
-        return WorkspaceService.hasWindowsOnActiveWorkspace(outputName);
+        return CompositorService.hasWindowsOnOutput(outputName);
     }
 
     function _fullscreenForOutput(outputName: string): bool {
         const scopedOutput = String(outputName ?? "");
-        if (scopedOutput.length === 0)
+        if (scopedOutput.length === 0 || !CompositorService.fullscreenStateSupported)
             return GameMode.hasVisibleFullscreenWindow;
         return GameMode.hasFullscreenOnOutput(scopedOutput);
     }
@@ -109,9 +109,13 @@ Singleton {
     // IPC HANDLER
     // ══════════════════════════════════════════════════════════════════════
 
+    /// Desktop-widget power management (pauses widget rendering on game mode, fullscreen, present windows, or edit
+    /// mode). Service: `services/WidgetPowerManager.qml`.
     IpcHandler {
         target: "widgetpower"
 
+        /// Returns JSON: `enabled`, `widgetsActive`, `pauseReason`, and the active `triggers` (gameMode, fullscreen,
+        /// windowsPresent, editMode)
         function status(): string {
             const outputs = {};
             const screens = Quickshell.screens ?? [];

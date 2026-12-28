@@ -288,7 +288,7 @@ Item {
                                 anchors.fill: parent
                                 radius: height / 2
                                 color: sizeKey.chosen ? PrismTheme.solid : sizeArea.containsMouse ? PrismTheme.fillHover : "transparent"
-                                Behavior on color { ColorAnimation { duration: PrismTheme.ms(140); easing.type: Easing.OutCubic } }
+                                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: PrismTheme.ms(140); easing.type: Easing.OutCubic } }
                             }
                             Grid {
                                 anchors.centerIn: parent
@@ -356,7 +356,6 @@ Item {
                 }
             }
             PrismRound {
-                visible: !root.locked
                 anchors.verticalCenter: parent.verticalCenter
                 implicitWidth: PrismTheme.dp(30)
                 glyphSize: PrismTheme.dp(16)

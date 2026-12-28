@@ -8,9 +8,8 @@ import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
+import inir.modules.iris.album.kit
 
-// PAM state lives entirely in the Ryoku daemon's `Polkit` view (the item's PolkitService reads it); this only draws
-// it and hands the typed answer back over the daemon socket, so the secret never becomes a process argument.
 Item {
     id: root
     focus: true
@@ -33,7 +32,6 @@ Item {
         }
     }
 
-    // A retry re-prompts in place; clear the stale answer and take focus again.
     Connections {
         target: root.service === PolkitService ? PolkitService : null
         function onInteractionAvailableChanged(): void {
@@ -45,7 +43,7 @@ Item {
     }
 
     property real shown: 0
-    Component.onCompleted: { root.shown = 1; input.forceActiveFocus() }
+    Component.onCompleted: root.shown = 1
     Behavior on shown { NumberAnimation { duration: IrisStyle.emergeDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.emergeCurve } }
 
     Rectangle {
@@ -53,6 +51,10 @@ Item {
         opacity: Math.min(1, root.shown)
         color: IrisStyle.scrim
     }
+
+    // Album: the picture opens it, the request stands at the left and one key is solid.
+    readonly property bool flat: IrisDesign.wears("cards")
+    readonly property bool lined: IrisStyle.plateSelection || root.flat
 
     IrisSurface {
         id: card
@@ -66,6 +68,7 @@ Item {
         // A Design that cuts the dialog its own way (IrisDesign part `authPlate`) draws its plate.
         quiet: authPlate.active
         IrisSkin { id: authPlate; part: "authPlate"; host: card; z: -1 }
+        Loader { width: parent.width; height: parent.height; active: root.flat; sourceComponent: Item { AlbumHead { corner: card.radius } } }
 
         ColumnLayout {
             id: body
@@ -98,36 +101,37 @@ Item {
             }
             Rectangle {
                 visible: !IrisStyle.plateSelection
-                Layout.alignment: Qt.AlignHCenter
-                implicitWidth: Math.round(52 * root.d)
+                Layout.alignment: root.flat ? Qt.AlignLeft : Qt.AlignHCenter
+                implicitWidth: Math.round((root.flat ? 40 : 52) * root.d)
                 implicitHeight: implicitWidth
                 // A glyph-mark Design (AIRISU) shows the key alone, in the seal, on no disc.
                 radius: IrisStyle.capsule(width)
-                color: IrisStyle.lineMarks ? "transparent" : IrisStyle.tintFill(IrisStyle.accent)
+                color: IrisStyle.lineMarks || root.flat ? "transparent" : IrisStyle.tintFill(IrisStyle.accent)
                 MaterialSymbol {
-                    anchors.centerIn: parent
+                    x: root.flat ? 0 : Math.round((parent.width - width) / 2)
+                    anchors.verticalCenter: parent.verticalCenter
                     text: root.service.batteryChargeLimitRequest ? "battery_charging_full" : "lock"
                     fill: 1
-                    iconSize: Math.round(26 * root.d)
-                    color: IrisStyle.accent
+                    iconSize: Math.round((root.flat ? 32 : 26) * root.d)
+                    color: root.flat ? IrisStyle.text : IrisStyle.accent
                 }
             }
             IrisText {
                 Layout.fillWidth: true
                 Layout.topMargin: (IrisStyle.plateSelection ? 6 : 14) * root.d
-                horizontalAlignment: IrisStyle.plateSelection ? Text.AlignLeft : Text.AlignHCenter
+                horizontalAlignment: root.lined ? Text.AlignLeft : Text.AlignHCenter
                 text: root.service.actionLabel !== Translation.tr("Authentication")
                     ? root.service.actionLabel : Translation.tr("Authentication required")
                 font.family: IrisStyle.fontTitle
-                font.pixelSize: IrisStyle.typeHeadline
-                font.weight: IrisStyle.weight(Font.DemiBold)
+                font.pixelSize: root.flat ? IrisStyle.typeTitle : IrisStyle.typeHeadline
+                font.weight: IrisStyle.weight(root.flat ? Font.Bold : Font.DemiBold)
                 wrapMode: Text.Wrap
             }
             IrisText {
                 Layout.fillWidth: true
                 Layout.topMargin: 6 * root.d
                 visible: text.length > 0
-                horizontalAlignment: IrisStyle.plateSelection ? Text.AlignLeft : Text.AlignHCenter
+                horizontalAlignment: root.lined ? Text.AlignLeft : Text.AlignHCenter
                 text: root.service.cleanMessage
                 color: IrisStyle.subtext
                 font.family: IrisStyle.monoCaptions ? IrisStyle.fontMono : IrisStyle.fontMain
@@ -152,31 +156,18 @@ Item {
                 // A plate Design writes on a ruled line, as on a form: the rule in ink, in the seal while it has the keys.
                 background: Rectangle {
                     radius: height / 2
-                    color: IrisStyle.plateSelection ? "transparent" : (input.activeFocus ? IrisStyle.fill : IrisStyle.fillQuiet)
-                    border.width: input.activeFocus ? Math.max(1, Math.round(1.5 * root.d)) : 0
+                    color: root.lined ? "transparent" : (input.activeFocus ? IrisStyle.fill : IrisStyle.fillQuiet)
+                    border.width: input.activeFocus && !root.flat ? Math.max(1, Math.round(1.5 * root.d)) : 0
                     border.color: IrisStyle.tintBorder(IrisStyle.accent)
-                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                     Rectangle {
-                        visible: IrisStyle.plateSelection
+                        visible: root.lined
                         anchors.bottom: parent.bottom
                         width: parent.width
                         height: Math.max(1, Math.round((input.activeFocus ? 2 : 1) * root.d))
-                        color: input.activeFocus ? IrisStyle.accentFill : IrisStyle.text
+                        color: root.flat ? (input.activeFocus ? IrisStyle.text : IrisStyle.hairlineStrong) : input.activeFocus ? IrisStyle.accentFill : IrisStyle.text
                     }
                 }
-            }
-
-            // A rejected attempt: PAM re-prompts in place, so the error sits above
-            // the same field the retry is typed into.
-            IrisText {
-                Layout.fillWidth: true
-                Layout.topMargin: 8 * root.d
-                visible: text.length > 0
-                horizontalAlignment: IrisStyle.plateSelection ? Text.AlignLeft : Text.AlignHCenter
-                text: String(root.service.error ?? "")
-                color: IrisStyle.danger
-                font.pixelSize: 11.5 * IrisStyle.typeScale
-                wrapMode: Text.Wrap
             }
 
             RowLayout {
@@ -201,7 +192,7 @@ Item {
                     buttonRadiusPressed: IrisStyle.capsule(height)
                     emphasized: true
                     enabled: root.service.interactionAvailable
-                    text: (root.service.busy ?? false) ? Translation.tr("Checking…") : Translation.tr("Authenticate")
+                    text: Translation.tr("Authenticate")
                     onClicked: root.submit()
                 }
             }

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# What the QML spawns for the accel verbs: the item's own helper beside this folder.
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
+export INIR_SHELL="${INIR_SHELL:-$(dirname "$here")}"
+exec "$here/inir-accel" "$@"

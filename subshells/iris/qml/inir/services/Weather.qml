@@ -16,8 +16,8 @@ import inir.services
 Singleton {
     id: root
 
-    readonly property bool enabled: Config.options?.bar?.weather?.enable ?? false
-    readonly property bool hideLocation: Config.options?.waffles?.widgetsPanel?.weatherHideLocation ?? false
+    readonly property bool enabled: Config.options?.weather?.enable ?? false
+    readonly property bool hideLocation: Config.options?.weather?.hideLocation ?? false
 
     readonly property var _feed: ShellServices.Weather
     readonly property var _current: root._feed.current
@@ -75,6 +75,7 @@ Singleton {
                 label: RyokuUi.TimeFormat.format(new Date(2000, 0, 1, isNaN(h) ? 0 : h, 0)),
                 minuteOfDay: isNaN(h) ? -1 : h * 60,
                 temp: hour.temp + "°",
+                precipProbability: hour.precip,
                 code: root._wmoToWttr(hour.code),
                 isNight: !hour.isDay
             }
@@ -100,6 +101,42 @@ Singleton {
             forecast: forecast,
             hourly: hourly
         }
+    }
+
+    // Ryoku's frame carries the European index only.
+    readonly property var airQuality: {
+        const air = root._feed.air
+        if (!root.hasData || !air?.available)
+            return ({ available: false, aqi: "", scale: "", label: "", pm25: "", pm10: "", ozone: "" })
+        return {
+            available: true,
+            aqi: String(air.eaqi),
+            scale: "EAQI",
+            label: root._euAqiLabel(air.eaqi),
+            pm25: air.pm25,
+            pm10: air.pm10,
+            ozone: air.ozone
+        }
+    }
+    function _euAqiLabel(v): string {
+        if (v <= 20) return Translation.tr("Good")
+        if (v <= 40) return Translation.tr("Fair")
+        if (v <= 60) return Translation.tr("Moderate")
+        if (v <= 80) return Translation.tr("Poor")
+        if (v <= 100) return Translation.tr("Very poor")
+        return Translation.tr("Extremely poor")
+    }
+
+    function probability(slot): string {
+        const value = slot?.precipProbability
+        return Number.isFinite(value) && value >= 0 && value <= 100 ? Math.round(value) + "%" : ""
+    }
+    readonly property string rainChance: root.enabled ? root.probability(root.data.hourly?.[0]) : ""
+    readonly property string rainLabel: root.rainChance ? Translation.tr("Rain") + " " + root.rainChance : ""
+    function withRain(label, compact = false): string {
+        const chance = compact ? root.rainChance : root.rainLabel
+        if (!chance) return label || ""
+        return label ? label + " · " + chance : chance
     }
 
     readonly property string visibleCity: {
@@ -128,6 +165,7 @@ Singleton {
 
     // Fetching is the daemon's: a refresh asks it to poll again now.
     function hasRunningRequests(): bool { return root._feed.status === "loading" }
+    function getData(): void { root._feed.retry() }
     function forceRefresh(): void { root._feed.retry() }
 
     // Parse "HH:MM", "H:MM", or "hh:MM AM/PM" into minutes-of-day; -1 if unknown.
@@ -190,6 +228,8 @@ Singleton {
     }
 
     function describeWeather(code, night): string {
+        // With no frame a face would name the placeholder code, "Sunny".
+        if (!root.hasData) return Translation.tr("No weather")
         const weatherCode = String(code ?? "113")
         if (weatherCode === "113" && night === true) return Translation.tr("Clear skies")
         const descriptions = {

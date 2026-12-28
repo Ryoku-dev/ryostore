@@ -17,6 +17,10 @@ Singleton {
     // Startup lifecycle — singleton preserves one-shot state across hot reloads.
     property bool bootGreetingOpen: false
     property bool bootGreetingDone: false
+    property bool bootGreetingStill: false // the welcome's entrance played: the shell builds the desktop under it from here
+    property bool desktopReady: false // the chosen family's first surfaces stood once this session: the welcome opens onto them
+    property bool bootChimed: false // the session's boot sound played once (Audio "boot")
+    property bool restOpen: false // the family's rest screen over every screen; Idle opens it, any input closes it
     property bool startupLockDone: false
     property bool barOpen: true
     property bool crosshairOpen: false
@@ -31,28 +35,35 @@ Singleton {
     property bool sidebarRightOpen: false
     property string sidebarRightTargetOutput: ""
     property bool mediaControlsOpen: false
-    // Ryoku: Shima's own equalizer panel (modules/iris/equalizer) over Ryoku's Equalizer service; iNiR's Material
-    // equalizer panel is not part of Shima.
-    property bool irisEqualizerOpen: false
-    property string irisEqualizerTargetOutput: ""
+    property bool equalizerOpen: false
+    property string equalizerTargetOutput: ""
+    readonly property bool equalizerEnabled: (Config.options?.enabledPanels ?? []).includes("iiEqualizer")
 
-    function openIrisEqualizer(outputName): void {
-        irisEqualizerTargetOutput = root.resolveOutputName(outputName, [])
-        irisEqualizerOpen = true
+    function openEqualizer(outputName: string): void {
+        if (!root.equalizerEnabled)
+            return
+        const requested = String(outputName ?? "")
+        equalizerTargetOutput = requested.length > 0
+            ? requested
+            : String(root.focusedScreen?.name ?? root.primaryScreen?.name ?? "")
+        equalizerOpen = true
     }
 
-    function closeIrisEqualizer(): void {
-        irisEqualizerOpen = false
+    function closeEqualizer(): void {
+        equalizerOpen = false
     }
 
-    function toggleIrisEqualizer(outputName): void {
-        if (irisEqualizerOpen)
-            closeIrisEqualizer()
-        else
-            openIrisEqualizer(outputName)
+    function toggleEqualizer(outputName: string): void {
+        if (!root.equalizerEnabled) {
+            closeEqualizer()
+            return
+        }
+        if (equalizerOpen) {
+            closeEqualizer()
+            return
+        }
+        openEqualizer(outputName)
     }
-    property real irisLevelQuietUntil: 0
-    function quietIrisLevels(): void { root.irisLevelQuietUntil = Date.now() + 700 }
     property bool osdBrightnessOpen: false
     property bool osdVolumeOpen: false
     property bool osdMicOpen: false
@@ -73,23 +84,6 @@ Singleton {
     }
 
     property bool osdKeyboardLayoutOpen: false
-    Connections {
-        target: Ryoku.OsdFeed
-        function onPreviewSeqChanged(): void { root.osdVolumeOpen = true }
-        function onVolumeRequested(): void { root.osdVolumeOpen = true }
-        function onBrightnessRequested(): void { root.osdBrightnessOpen = true }
-        function onMicRequested(): void { root.osdMicOpen = true }
-        function onKeyboardRequested(): void { root.osdKeyboardLayoutOpen = true }
-        function onMediaRequested(action: string): void { root.showMediaAction(action) }
-        function onHideRequested(): void {
-            root.osdVolumeOpen = false
-            root.osdBrightnessOpen = false
-            root.osdMicOpen = false
-            root.osdMediaOpen = false
-            root.osdKeyboardLayoutOpen = false
-        }
-    }
-
     property bool osdConnectionOpen: false
     property bool oskOpen: false
     property bool overlayOpen: false
@@ -105,6 +99,7 @@ Singleton {
     property var orbitRuntimeStatus: ({ open: false })
     signal orbitNavigateRequested(int direction)
     signal pillSurfaceCommand(string command, string surface)
+    property string pillSurface: "" // Ryoku: the one that is open
     property bool altSwitcherOpen: false
     signal altSwitcherCommand(string command)
     property int activeContextMenuCount: 0
@@ -147,9 +142,27 @@ Singleton {
         root._openSettings(index, String(root.settingsPageKeys[index] ?? ""), section)
     }
 
-    // Ryoku: Shima's Settings is always the family's own, inside the shell (there is no iNiR settings window or
-    // `inir settings-window`); Ryoku Hub owns every system page and the rows that need one open it.
-    function _settingsInShell(): bool { return true }
+    // Inside the shell when the Settings in use has no window, or brings an overlay (`settingsHost`) and the person
+    // asked for it; its own window otherwise.
+    function _settingsInShell(): bool {
+        const family = Plugins.settingsFamily
+        if (Plugins.part(family, "settingsApp").length === 0) return true
+        return Plugins.part(family, "settingsHost").length > 0 && Boolean(Plugins.setting(family, "settingsOverlay", false))
+    }
+
+    // Upstream starts a second process for the window and the welcome; Ryoku starts none for an item, so both are
+    // windows of this shell (FullPanels loads them while these are true). An open window is rebuilt for a new page.
+    property bool welcomeOpen: false
+    property bool settingsWindowOpen: false
+    property string settingsWindowPage: ""
+    property string settingsWindowSection: ""
+    function openSettingsWindow(page: string, section: string): void {
+        root.settingsWindowOpen = false
+        root.settingsWindowPage = page
+        root.settingsWindowSection = section
+        // Later: closed and opened in one go, the loader saw no change and kept the old page.
+        Qt.callLater(() => root.settingsWindowOpen = true)
+    }
 
     // Overlay or window is the Settings family's own choice (plugin.json `settings.settingsOverlay`).
     function setSettingsOverlay(on: bool): void {
@@ -157,28 +170,39 @@ Singleton {
         if (key.length > 0) Config.setNestedValue(key, on)
     }
 
-    function raiseSettingsIfNeeded(): void {
-        if (root.settingsOverlayOpen && root.settingsWindowBehind)
-            root.settingsRaiseRequest += 1
-    }
-
     function _openSettings(index: int, key: string, section): void {
-        // The name goes last: iRiS Settings acts when it changes, with the section already there.
-        root.settingsOverlayRequestedSection = String(section ?? "")
-        root.settingsOverlayRequestedPage = index
-        root.settingsOverlayRequestedKey = key
-        if (root.settingsOverlayOpen) root.settingsRaiseRequest++
-        root.settingsOverlayOpen = true
+        const requestedSection = String(section ?? "")
+        if (root._settingsInShell()) {
+            // The name goes last: iRiS Settings acts when it changes, with the section already there.
+            root.settingsOverlayRequestedSection = requestedSection
+            root.settingsOverlayRequestedPage = index
+            root.settingsOverlayRequestedKey = key
+            if (root.settingsOverlayOpen) root.settingsRaiseRequest++
+            root.settingsOverlayOpen = true
+        } else {
+            // Each window knows its pages by name; the number is for callers that only have one.
+            root.openSettingsWindow(key.length > 0 ? key : String(index), requestedSection)
+        }
     }
 
     function openSettings(): void {
-        if (root.settingsOverlayOpen) root.settingsRaiseRequest++
-        root.settingsOverlayOpen = true
+        if (root._settingsInShell()) {
+            if (root.settingsOverlayOpen) root.settingsRaiseRequest++
+            root.settingsOverlayOpen = true
+        } else {
+            root.openSettingsWindow("", "")
+        }
     }
 
     function toggleSettings(): void {
-        if (root.settingsOverlayOpen && root.settingsWindowBehind) root.settingsRaiseRequest++
-        else root.settingsOverlayOpen = !root.settingsOverlayOpen
+        if (root._settingsInShell()) {
+            if (root.settingsOverlayOpen && root.settingsWindowBehind) root.settingsRaiseRequest++
+            else root.settingsOverlayOpen = !root.settingsOverlayOpen
+        } else if (root.settingsWindowOpen) {
+            root.settingsWindowOpen = false
+        } else {
+            root.openSettingsWindow("", "")
+        }
     }
 
     function setSettingsNativeDialogVisible(dialogKey: string, visible: bool): void {
@@ -190,21 +214,6 @@ Singleton {
         else
             delete next[key]
         root._settingsNativeDialogs = next
-    }
-
-    // ── Region capture (screenshot / record / OCR / search) ────────────────
-    function launchRegionCapture(action): void {
-        const userModules = Quickshell.env("HOME") + "/.local/lib/qt6/qml"
-        const itemModules = Directories.modulePath + "/.."
-        const importPath = [itemModules, userModules, Quickshell.env("QML_IMPORT_PATH")]
-            .filter(path => path && path.length > 0).join(":")
-        const importPath2 = [itemModules, userModules, Quickshell.env("QML2_IMPORT_PATH")]
-            .filter(path => path && path.length > 0).join(":")
-        const args = ["env", "QML_IMPORT_PATH=" + importPath, "QML2_IMPORT_PATH=" + importPath2]
-        if (action && action.length > 0)
-            args.push("RYOSHOT_ACTION=" + action)
-        args.push("ryoku-cmd-ryoshot")
-        Quickshell.execDetached(args)
     }
 
     property bool regionSelectorOpen: false
@@ -224,16 +233,55 @@ Singleton {
     // Niri binds for screenshot, OCR and visual search are separate contracts;
     // opening one must never inherit state left by another tool.
     function openRegionScreenshot(): void {
-        // Ryoku: region capture is ryoshot's.
-        root.launchRegionCapture("")
+        regionSelectorAction = 0
+        regionSelectorMode = 0
+        regionSelectorWholeScreen = false
+        regionSelectorOpen = true
+    }
+
+    // The focused screen whole (`region screen`, Ctrl+Print on Umbriel): the selector opens on that screen
+    // alone, draws nothing and snips at once, so the shot is saved and copied like any region.
+    property bool regionSelectorWholeScreen: false
+    // The focused window whole (`region window`, Alt+Print): { key, size } of a window grim captures by its
+    // foreign-toplevel identifier, so the shot holds its own pixels and nothing over it.
+    property var regionSelectorWindow: null
+    // Selectors still waiting on their grim: none takes keyboard focus until all of them have the screen.
+    property int regionSelectorCapturing: 0
+    onRegionSelectorOpenChanged: if (!regionSelectorOpen) {
+        regionSelectorWholeScreen = false
+        regionSelectorWindow = null
+    }
+    function openScreenScreenshot(): void {
+        regionSelectorAction = 0
+        regionSelectorMode = 0
+        regionSelectorWindow = null
+        regionSelectorWholeScreen = true
+        regionSelectorOpen = true
+    }
+    function openWindowScreenshot(key: string, size: var): void {
+        regionSelectorAction = 0
+        regionSelectorMode = 0
+        regionSelectorWindow = { key: key, size: size }
+        regionSelectorWholeScreen = true
+        regionSelectorOpen = true
     }
 
     // The unified snip menu may restore the last toolbar choice. Raw ordinals
     // mirror RegionSelection's enums: action 0 Shot, 1 Edit, 2 Search, 3 OCR
     // (record and 6 Pin are never restored); mode 0 rectangle, 1 circle.
     function openRememberedRegionTool(): void {
-        // Ryoku: ryoshot's own snip menu remembers its last tool.
-        root.launchRegionCapture("")
+        let action = 0
+        let mode = 0
+        if (Config.options?.regionSelector?.rememberSnipChoice ?? true) {
+            const savedAction = Config.options?.regionSelector?.lastAction ?? 0
+            const savedMode = Config.options?.regionSelector?.lastMode ?? 0
+            if (savedAction >= 0 && savedAction <= 3) action = savedAction
+            if (savedMode === 1) mode = savedMode
+        }
+        regionSelectorAction = action
+        regionSelectorMode = mode
+        regionSelectorWholeScreen = false
+        regionSelectorOpen = true
     }
     property bool tilingOverlayPickerOpen: false
     property bool tilingOverlayOsdOpen: false
@@ -269,25 +317,45 @@ Singleton {
     property string desktopWidgetQuickControls: ""
     // A shelf page asked for by whoever opens the arranging mode (Settings' Desktops row); the shelf takes it and clears it.
     property string desktopShelfPage: ""
-    // Desktop widget manager toggle routed to the output that should show it.
-    signal desktopWidgetManagerToggleRequested(string outputName)
-    // Which output's desktop is showing the widget manager (Ryoku routes the
-    // toggle per output; the manager surface reads this).
-    property string desktopWidgetManagerOutput: ""
     property bool shellLayoutEditMode: false
 
+    // A desktop selection belongs to an output, not to the fallback screen.
+    // Hot-unplug must not leave the editor handling keys for a missing widget
+    // or restore an old inspector when that monitor is connected again.
+    function reconcileDesktopSelection(): void {
+        if (!root.selectedDesktopWidget && !root.selectedDesktopItem && !root.desktopWidgetQuickControls)
+            return
+        const outputs = root.connectedOutputNames([])
+        const disconnected = key => {
+            const separator = key.indexOf("::")
+            return separator >= 0 && !outputs.includes(key.slice(0, separator))
+        }
+        if (disconnected(root.selectedDesktopWidget)) root.selectedDesktopWidget = ""
+        if (disconnected(root.selectedDesktopItem)) root.selectedDesktopItem = ""
+        if (disconnected(root.desktopWidgetQuickControls)) root.desktopWidgetQuickControls = ""
+    }
+
+    Connections {
+        target: Quickshell
+        function onScreensChanged(): void { root.reconcileDesktopSelection() }
+    }
+
     function setWidgetEditMode(enabled: bool): void {
+        if (enabled && !(Config.options?.ownDesktop ?? true)) return
         if (enabled) {
             shellLayoutEditMode = false
+            settingsOverlayOpen = false
         }
-        else {
+        widgetEditMode = enabled
+        // Leaving lets the selection go after the mode: a desk that saw the selection drop while it still stood
+        // dressed the widget under the pointer on its way out.
+        if (!enabled) {
             selectedDesktopWidget = ""
             selectedDesktopItem = ""
             desktopWidgetQuickControls = ""
             widgetSearchOpen = false
             widgetSearchText = ""
         }
-        widgetEditMode = enabled
     }
 
     function selectDesktopWidget(instanceKey: string): void {
@@ -392,8 +460,7 @@ Singleton {
     property var activeTaskViewMenu: null  // Track which WindowThumbnail has its menu open
     // The palette search (a family's Start or Spotlight).
     property bool searchOpen: false
-    // Ryoku: the launcher Super+Space opens is the one selected in Ryoku. Unless that is Shima's Spotlight, a family
-    // surface that asks for the search (verbs, Orbit, the Island) gets Ryoku's selected launcher instead.
+    // Ryoku: Super+Space opens the launcher selected in Ryoku, so unless that is Shima's, a family's search goes there.
     onSearchOpenChanged: {
         if (!root.searchOpen || RyokuRuntime.ownLauncher) return
         root.searchOpen = false
@@ -426,7 +493,11 @@ Singleton {
     // separate from primaryScreen: the latter is a user fallback, while this
     // follows the compositor and only falls back when focus cannot be resolved.
     readonly property var focusedScreen: {
-        const name = String(CompositorService.currentOutput ?? "")
+        let name = ""
+        if (CompositorService.isNiri)
+            name = NiriService.currentOutput ?? ""
+        else if (CompositorService.isJay)
+            name = CompositorService.jayFocusedOutput
         return Quickshell.screens.find(screen => (screen?.name ?? "") === name)
             ?? root.primaryScreen
             ?? Quickshell.screens[0]
@@ -620,14 +691,7 @@ Singleton {
     }
 
     property real screenZoom: 1
-    // Screen magnification is applied by the window-manager seam's zoom
-    // action; the frame only owns the level and its easing.
-    Behavior on screenZoom {
-        animation: NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve }
-    }
-
-    // Ryoku: the Super-hold workspace-number gesture is Ryoku's (its keybind layer); no compositor shortcut is
-    // registered here, so `superDown` stays false.
+    onScreenZoomChanged: NiriService.setCursorZoom(root.screenZoom)
 
     /// Screen zoom. Accessibility feature, or for reading tiny UI without pretending your monitor is the problem.
     IpcHandler {

@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -14,6 +13,7 @@ import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.field as Field
 import inir.modules.iris.frame
+import inir.modules.iris.state
 
 Loader {
     id: root
@@ -38,10 +38,20 @@ Loader {
         || String(entry?.image ?? "").length > 0 || String(entry?.tint ?? "").length > 0)
     readonly property real d: IrisStyle.density
     readonly property bool compact: IrisStyle.menuCompact
-    readonly property real rowHeight: Math.round((root.compact ? 28 : 34) * root.d)
-    readonly property int textSize: root.compact ? IrisStyle.typeLabel : IrisStyle.typeBody
-    readonly property real glyphSize: Math.round((root.compact ? 15 : 17) * root.d)
+    // Album's menus are a desktop's own: a line of text, never a card (macOS: 13 px on short rows).
+    readonly property bool album: IrisDesign.album
+    readonly property real rowHeight: Math.round((root.compact ? (root.album ? 24 : 28) : 30) * root.d)
+    readonly property int textSize: root.album && root.compact ? IrisStyle.typeLabel - 1 : IrisStyle.typeBody
+    readonly property real glyphSize: Math.round((root.compact ? 15 : 16) * root.d)
     readonly property real pad: Math.round((root.compact ? 4 : 6) * root.d)
+    readonly property real separatorHeight: Math.round((root.compact ? 9 : 11) * root.d)
+    readonly property real headerHeight: Math.round((root.compact ? 34 : 38) * root.d)
+    // A hero's wallpaper decodes at the menu's widest, whatever this menu's width: one size per screen, so a copy kept
+    // warm outside the popup (IrisDesktopMenuPart) is the same cached image, and the hero shows on the menu's first frame.
+    function heroDecodeSize(screen: var, dpr: real): size {
+        const w = Math.round((root.album ? 96 : 320) * root.d * (dpr > 0 ? dpr : 1))
+        return Qt.size(w, Math.round(w * (screen?.height ?? 1080) / Math.max(1, screen?.width ?? 1920)))
+    }
 
     function requestOpen(): void {
         const other = GlobalStates.activeContextMenu
@@ -77,6 +87,11 @@ Loader {
         onTriggered: root.active = false
     }
 
+    // A grabbing popup left open under the region selector steals its input and resizes it.
+    Connections {
+        target: GlobalStates
+        function onRegionSelectorOpenChanged(): void { if (GlobalStates.regionSelectorOpen) root.active = false }
+    }
 
     active: false
     onActiveChanged: {
@@ -107,8 +122,17 @@ Loader {
             windowWidth: popup.width
             windowHeight: popup.height
         }
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+        WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
         anchors { top: true; bottom: true; left: true; right: true }
+        // Counted for as long as the popup exists, so a menu unloaded with its page never keeps a host off the keyboard.
+        Component.onCompleted: IrisState.menusUp++
+        Component.onDestruction: IrisState.menusUp = Math.max(0, IrisState.menusUp - 1)
+        // It goes with the window that opened it: Settings put away by its key left the menu over the desktop.
+        Connections {
+            target: popup.anchorWindow
+            ignoreUnknownSignals: true
+            function onVisibleChanged(): void { if (!popup.anchorWindow.visible) root.close() }
+        }
 
         readonly property real edge: Math.round(8 * root.d)
         readonly property real gap: Math.round(6 * root.d)
@@ -175,8 +199,8 @@ Loader {
             const list = root.shown ?? []
             for (let i = 0; i < Math.min(root.overIndex, list.length); i++) {
                 const type = list[i]?.type
-                top += (type === "separator" ? Math.round((root.compact ? 9 : 13) * root.d)
-                    : type === "header" ? Math.round((root.compact ? 34 : 42) * root.d) : root.rowHeight) + column.spacing
+                top += (type === "separator" ? root.separatorHeight
+                    : type === "header" ? root.headerHeight : root.rowHeight) + column.spacing
             }
             return top
         }
@@ -300,8 +324,8 @@ Loader {
                 : popup.clampY(popup.flipY ? popup.target.y - menu.height : popup.target.y)
             // Long labels (a file name, a tray item) elide inside the cap instead of stretching the menu.
             // Over a pop-up button it is at least as wide as the button, so the button never shows past it.
-            width: Math.round(Math.min((root.compact ? 300 : 360) * root.d,
-                Math.max((root.compact ? 176 : 236) * root.d, column.implicitWidth + 2 * root.pad,
+            width: Math.round(Math.min((root.compact ? 300 : 320) * root.d,
+                Math.max((root.compact ? 176 : 204) * root.d, column.implicitWidth + 2 * root.pad,
                     // The ask, not popup.toward: that one reads this width back through the placement, and only the ask says "over".
                     root.opensToward === "over" ? popup.target.width - root.overTextX + root.pad + popup.textInset : 0)))
             height: Math.round(column.implicitHeight + 2 * root.pad)
@@ -329,7 +353,7 @@ Loader {
                         Layout.fillWidth: true
                         sourceComponent: row.modelData?.type === "separator" ? separatorComponent
                             : row.modelData?.type === "header" ? headerComponent
-                            : row.modelData?.type === "hero" ? heroComponent
+                            : row.modelData?.type === "hero" ? (root.album ? heroRowComponent : heroComponent)
                             : row.modelData?.type === "place" ? placeComponent : itemComponent
 
                         Component {
@@ -353,7 +377,7 @@ Loader {
                         Component {
                             id: headerComponent
                             RowLayout {
-                                implicitHeight: Math.round((root.compact ? 34 : 42) * root.d)
+                                implicitHeight: root.headerHeight
                                 spacing: Math.round(9 * root.d)
                                 Item { implicitWidth: Math.round(4 * root.d) }
                                 IconImage {
@@ -387,13 +411,98 @@ Loader {
                         Component {
                             id: separatorComponent
                             Item {
-                                implicitHeight: Math.round((root.compact ? 9 : 13) * root.d)
+                                implicitHeight: root.separatorHeight
                                 Rectangle {
                                     anchors.verticalCenter: parent.verticalCenter
                                     x: Math.round(12 * root.d)
                                     width: parent.width - Math.round(24 * root.d)
                                     height: 1
-                                    color: IrisStyle.hairlineStrong
+                                    color: root.album ? IrisStyle.hairline : IrisStyle.hairlineStrong
+                                }
+                            }
+                        }
+
+                        // Album says the wallpaper on one line: the picture small, its name, and the way to the next one.
+                        Component {
+                            id: heroRowComponent
+                            MouseArea {
+                                id: heroRow
+                                readonly property bool lit: popup.isStop(row.index, -1)
+                                readonly property var secondary: row.modelData?.secondary ?? null
+                                readonly property real aspect: (popup.screen?.height ?? 1080) / Math.max(1, popup.screen?.width ?? 1920)
+                                implicitWidth: heroThumb.x + heroThumb.width + heroName.implicitWidth + heroNext.width + Math.round(16 * root.d)
+                                implicitHeight: Math.round((root.compact ? 36 : 40) * root.d)
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                Accessible.role: Accessible.Button
+                                Accessible.name: row.modelData?.text ?? ""
+                                onContainsMouseChanged: if (containsMouse) popup.focusStop(row.index, -1)
+                                onClicked: popup.choose(row.modelData)
+                                Rectangle {
+                                    anchors.fill: parent
+                                    radius: IrisStyle.concentric(menu.radius, root.pad, IrisStyle.radiusChip)
+                                    topLeftRadius: row.nestedAt("tl", IrisStyle.radiusChip)
+                                    topRightRadius: row.nestedAt("tr", IrisStyle.radiusChip)
+                                    bottomLeftRadius: row.nestedAt("bl", IrisStyle.radiusChip)
+                                    bottomRightRadius: row.nestedAt("br", IrisStyle.radiusChip)
+                                    color: heroRow.lit ? IrisStyle.tintFill(IrisStyle.accent) : ColorUtils.applyAlpha(IrisStyle.accent, 0)
+                                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(90); easing.type: IrisStyle.feedbackEasing } }
+                                }
+                                ClippingRectangle {
+                                    id: heroThumb
+                                    x: Math.round(6 * root.d)
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    height: heroRow.height - Math.round(12 * root.d)
+                                    width: Math.round(height * Math.min(2, 1 / Math.max(0.42, heroRow.aspect)))
+                                    radius: IrisStyle.radiusMicro
+                                    color: IrisStyle.fillQuiet
+                                    IrisWallpaperView {
+                                        anchors.fill: parent
+                                        glyphBackdrop: false
+                                        screen: popup.screen
+                                        path: String(row.modelData?.image ?? "")
+                                        live: false
+                                        decodeSize: root.heroDecodeSize(popup.screen, heroRow.QsWindow.window?.devicePixelRatio ?? 1)
+                                    }
+                                }
+                                IrisText {
+                                    id: heroName
+                                    anchors.left: heroThumb.right
+                                    anchors.leftMargin: Math.round(8 * root.d)
+                                    anchors.right: heroNext.left
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: row.modelData?.text ?? ""
+                                    font.pixelSize: root.textSize
+                                    font.weight: IrisStyle.weight(Font.Medium)
+                                    elide: Text.ElideRight
+                                }
+                                MouseArea {
+                                    id: heroNext
+                                    readonly property bool lit: popup.isStop(row.index, 0)
+                                    visible: heroRow.secondary !== null
+                                    anchors.right: parent.right
+                                    anchors.rightMargin: Math.round(4 * root.d)
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    width: visible ? Math.round(28 * root.d) : 0
+                                    height: Math.round(28 * root.d)
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onContainsMouseChanged: popup.focusStop(row.index, containsMouse ? 0 : -1)
+                                    onClicked: popup.run(heroRow.secondary?.action)
+                                    Accessible.role: Accessible.Button
+                                    Accessible.name: heroRow.secondary?.text ?? ""
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        radius: width / 2
+                                        color: heroNext.pressed ? IrisStyle.fillHover : heroNext.lit ? IrisStyle.fill : ColorUtils.applyAlpha(IrisStyle.fill, 0)
+                                        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(90); easing.type: IrisStyle.feedbackEasing } }
+                                    }
+                                    MaterialSymbol {
+                                        anchors.centerIn: parent
+                                        text: heroRow.secondary?.iconName ?? ""
+                                        iconSize: root.glyphSize
+                                        color: heroNext.lit ? IrisStyle.text : IrisStyle.subtext
+                                    }
                                 }
                             }
                         }
@@ -407,7 +516,7 @@ Loader {
                                 readonly property var secondary: row.modelData?.secondary ?? null
                                 // Shaped like the screen it shows, so the wallpaper reads as the desktop in miniature.
                                 readonly property real aspect: popup.screen ? popup.screen.height / Math.max(1, popup.screen.width) : 9 / 16
-                                implicitWidth: Math.round((root.compact ? 212 : 248) * root.d)
+                                implicitWidth: Math.round((root.compact ? 212 : 232) * root.d)
                                 implicitHeight: Math.round(width * Math.max(0.42, Math.min(0.75, hero.aspect)))
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
@@ -436,8 +545,7 @@ Loader {
                                         path: hero.image
                                         // A still: the menu is a glance, and a live wallpaper would decode video for it.
                                         live: false
-                                        decodeSize: Qt.size(Math.round(heroWallpaper.width * (hero.QsWindow.window?.devicePixelRatio ?? 1)),
-                                            Math.round(heroWallpaper.height * (hero.QsWindow.window?.devicePixelRatio ?? 1)))
+                                        decodeSize: root.heroDecodeSize(popup.screen, hero.QsWindow.window?.devicePixelRatio ?? 1)
                                     }
                                     Rectangle {
                                         visible: !IrisStyle.plateSelection
@@ -498,7 +606,7 @@ Loader {
                                             radius: width / 2
                                             color: heroButton.lit ? IrisStyle.onSceneFill : IrisStyle.sceneVeil
                                             scale: heroButtonTap.pressed ? IrisStyle.pressScale(0.9) : 1
-                                            Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
+                                            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
                                             Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
                                             MaterialSymbol {
                                                 anchors.centerIn: parent
@@ -550,7 +658,7 @@ Loader {
                                 // A plate-selection Design (AIRISU) lights the row as the solid plate of the accent; its
                                 // ink turns over with it.
                                 readonly property bool plate: IrisStyle.plateSelection && menuItem.lit && !menuItem.danger
-                                PlatformShape.StyleRect {
+                                Rectangle {
                                     visible: !menuItem.skinned
                                     anchors.fill: parent
                                     radius: IrisStyle.concentric(menu.radius, root.pad, IrisStyle.radiusChip)
@@ -561,7 +669,7 @@ Loader {
                                     color: menuItem.plate ? IrisStyle.selectionFill : menuItem.danger
                                         ? (menuItem.lit ? IrisStyle.tintFill(IrisStyle.danger) : ColorUtils.applyAlpha(IrisStyle.danger, 0))
                                         : (menuItem.lit ? IrisStyle.tintFill(IrisStyle.accent) : ColorUtils.applyAlpha(IrisStyle.accent, 0))
-                                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(90); easing.type: IrisStyle.feedbackEasing } }
+                                    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(90); easing.type: IrisStyle.feedbackEasing } }
                                 }
                                 RowLayout {
                                     id: itemRow

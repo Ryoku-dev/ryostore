@@ -1,0 +1,35 @@
+module inir.modules.ansi.style
+TAlive 1.0 TAlive.qml
+TAppIcon 1.0 TAppIcon.qml
+TArrow 1.0 TArrow.qml
+TBacked 1.0 TBacked.qml
+TBig 1.0 TBig.qml
+TBox 1.0 TBox.qml
+TButton 1.0 TButton.qml
+TCheck 1.0 TCheck.qml
+TCursor 1.0 TCursor.qml
+TEmpty 1.0 TEmpty.qml
+TField 1.0 TField.qml
+TFrame 1.0 TFrame.qml
+TGauge 1.0 TGauge.qml
+TGlyph 1.0 TGlyph.qml
+TGraph 1.0 TGraph.qml
+THand 1.0 THand.qml
+THints 1.0 THints.qml
+TList 1.0 TList.qml
+TMenu 1.0 TMenu.qml
+TPieces 1.0 TPieces.qml
+TPicture 1.0 TPicture.qml
+TReveal 1.0 TReveal.qml
+TRow 1.0 TRow.qml
+TScan 1.0 TScan.qml
+TScene 1.0 TScene.qml
+TSegmented 1.0 TSegmented.qml
+TSlider 1.0 TSlider.qml
+TSprite 1.0 TSprite.qml
+TSwitch 1.0 TSwitch.qml
+TText 1.0 TText.qml
+singleton Tui 1.0 Tui.qml
+TuiShared 1.0 TuiShared.qml
+TWheel 1.0 TWheel.qml
+TWindow 1.0 TWindow.qml

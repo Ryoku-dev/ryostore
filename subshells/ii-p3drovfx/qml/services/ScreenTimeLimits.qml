@@ -744,6 +744,10 @@ Singleton {
         return hit(allow).length > 0 ? "" : hit(patterns);
     }
 
+    // Qt throws on \p{L}. So past ASCII, a letter or digit is anything outside the
+    // punctuation, symbol, space and surrogate blocks.
+    readonly property string letters: "0-9A-Za-z\\u00c0-\\u00d6\\u00d8-\\u00f6\\u00f8-\\u1fff\\u2070-\\u209f\\u20d0-\\u218f\\u2c00-\\u2dff\\u2e80-\\u2fff\\u3040-\\ud7ff\\ue000-\\ufe2f\\ufe70-\\ufeff\\uff10-\\uff19\\uff21-\\uff3a\\uff41-\\uff5a\\uff66-\\uffef"
+
     function titleHas(page: string, pattern: string): bool {
         const p = pattern.trim();
         if (!p.length)
@@ -763,7 +767,7 @@ Singleton {
         if (lower.length < 4)
             return false;
         const escaped = lower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        return new RegExp("(^|[^\\p{L}\\p{N}])" + escaped + "($|[^\\p{L}\\p{N}])", "iu").test(page);
+        return new RegExp("(^|[^" + root.letters + "])" + escaped + "($|[^" + root.letters + "])", "i").test(page);
     }
 
     function focusedAddress(): string {

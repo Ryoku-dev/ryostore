@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import inir
 import QtQuick.Shapes
 import Quickshell
 import inir.services
@@ -82,14 +83,12 @@ Column {
                 anchors.margins: Math.max(2, Math.round(3 * root.d))
                 clip: true
 
-                Image {
+                IrisWallpaperView {
+                    reuseBackdrop: true
                     anchors.fill: parent
-                    source: Wallpapers.effectiveWallpaperUrl
-                    sourceSize.width: Math.round(480 * root.d)
-                    fillMode: Image.PreserveAspectCrop
-                    asynchronous: true
-                    cache: true
-                    smooth: true
+                    screen: GlobalStates.focusedScreen
+                    live: false
+                    decodeSize: Qt.size(Math.round(480 * root.d), 0)
                 }
                 Rectangle {
                     anchors.fill: parent
@@ -141,7 +140,7 @@ Column {
                         border.width: 1
                         border.color: root.hovered === "border" || root.open === "border" ? IrisStyle.accent : IrisStyle.hairline
                         clip: true
-                        Behavior on border.color { ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
+                        Behavior on border.color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                         // The window answers the pointer with its own light, the way a raised window does.
                         Rectangle {
                             anchors.fill: parent
@@ -157,14 +156,15 @@ Column {
                             Rectangle { width: Math.round(frame.width * 0.7); height: Math.round(4 * root.d); radius: IrisStyle.capsule(height); color: IrisStyle.textTertiary }
                             Rectangle { width: Math.round(frame.width * 0.56); height: Math.round(4 * root.d); radius: IrisStyle.capsule(height); color: IrisStyle.textTertiary }
                         }
-                        // Scanlines: an old screen's lines across the window.
+                        // Scanlines as Umbriel draws them (effects/window/scanlines): one line in three, 15 % darker.
+                        // Faint on purpose: on a dark window they barely show, and the drawing does not promise more.
                         Column {
                             visible: root.worn("window") === "scanlines"
                             anchors.fill: parent
                             spacing: Math.max(2, Math.round(2 * root.d))
                             Repeater {
                                 model: Math.ceil(frame.height / Math.max(3, Math.round(3 * root.d)))
-                                Rectangle { width: frame.width; height: 1; color: "#000000"; opacity: 0.32 } // iris-literal: the scanline's own black
+                                Rectangle { width: frame.width; height: 1; color: "#000000"; opacity: 0.15 } // iris-literal: the scanline's own black
                             }
                         }
                     }
@@ -281,7 +281,7 @@ Column {
                         color: tag.used ? IrisStyle.accent : "#0b0b0c" // iris-literal: an idle tag is the screen's own dark
                         opacity: tag.used || tag.lit ? 1 : 0.72
                         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
-                        Behavior on color { ColorAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
+                        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(160); easing.type: IrisStyle.feedbackEasing } }
 
                         activeFocusOnTab: true
                         Accessible.role: Accessible.Button

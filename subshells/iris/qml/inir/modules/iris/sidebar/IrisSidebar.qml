@@ -12,6 +12,7 @@ import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.common.widgets
 import inir.modules.iris.components
+import inir.modules.iris.pieces
 import inir.modules.iris.frame
 import inir.modules.iris.style
 import inir.modules.iris.field as Field
@@ -21,6 +22,8 @@ PanelWindow {
     id: root
     required property string side
     readonly property bool left: root.side === "left"
+    readonly property string irisPlace: "sidebar"
+    readonly property bool flat: IrisDesign.wears("cards")
     readonly property var options: Config.options?.iris?.sidebars?.[root.side] ?? ({})
     readonly property bool open: root.left ? GlobalStates.sidebarLeftOpen : GlobalStates.sidebarRightOpen
     readonly property bool pinned: root.options.pinned ?? false
@@ -99,10 +102,21 @@ PanelWindow {
         windowHeight: root.height
     }
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: !root.open ? WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: PolkitService.active || IrisState.menusUp > 0 ? WlrKeyboardFocus.None : !root.open ? WlrKeyboardFocus.None
         : root.pinned || root.peek ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive
     mask: ownMask
-    Region { id: ownMask; item: !root.open || !frame.armed ? frame : root.pinned || root.peek ? peekZone : dismiss }
+    Region {
+        id: ownMask
+        item: !root.open || !frame.armed ? frame : root.pinned || root.peek ? peekZone : dismiss
+        Region { item: edgeHold }
+    }
+    // A peek opened from the edge strip keeps the pointer on this window while it rests on the edge beside the panel.
+    Item {
+        id: edgeHold
+        x: root.left ? 0 : root.width - width
+        width: root.peek ? 1 : 0
+        height: root.height
+    }
     MouseArea { id: dismiss; anchors.fill: parent; enabled: !root.pinned && !root.peek; onClicked: root.close() }
 
     Item {
@@ -184,7 +198,8 @@ PanelWindow {
                     glass: IrisStyle.surfaceGlass("panels") } }
         }
         open: root.open
-        light: IrisStyle.surfaceLight("panels", IrisStyle.wallpaperLight)
+        hazed: !(root.notch && IrisFrame.framed) && height >= 160 * root.d
+        light: root.notch ? "transparent" : IrisStyle.surfaceLight("panels", IrisStyle.wallpaperLight)
         lightFrom: root.left ? "left" : "right"
         contentScaleFrom: 1
         contentFadeStart: 0
@@ -214,6 +229,22 @@ PanelWindow {
         HoverHandler { id: frameHover; onHoveredChanged: if (hovered) root.engaged = true }
         PointHandler { onActiveChanged: if (active && root.peek) IrisState.sidebarPeek = "" }
 
+        // Album: the panel opens on the picture, out of focus, and thins into its own body.
+        Loader {
+            width: parent.width
+            height: Math.min(parent.height, Math.round(220 * root.d))
+            active: root.flat && (root.open || frame.progress > 0)
+            sourceComponent: IrisMelt {
+                art: IrisTone.wallpaper
+                open: true
+                grain: 0.25
+                from: 0
+                to: 1
+                least: Math.round(40 * root.d)
+                wash: IrisTone.light ? 0.7 : 0.64 // iris-literal: the page over its picture
+            }
+        }
+
         ColumnLayout {
             id: panelLayout
             // The cards inside stay concentric with the panel (DI29): a concentric margin, and each card rounds by what it
@@ -232,7 +263,7 @@ PanelWindow {
                     visible: !root.left && !root.editing
                     text: String(DateTime.clock.date.getDate())
                     // Today's head is the day as a figure, in the accent the person chose for the clock.
-                    color: IrisStyle.clockAccent
+                    color: root.flat ? IrisStyle.text : IrisStyle.clockAccent
                     font.family: IrisStyle.fontDot
                     font.pixelSize: IrisStyle.typeDisplay
                     font.weight: IrisStyle.figureWeight
@@ -268,13 +299,10 @@ PanelWindow {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
                     spacing: 1
-                    readonly property int hour: DateTime.clock.date.getHours()
                     IrisText {
                         Layout.fillWidth: true
                         text: root.editing ? Translation.tr("Make it yours")
-                            : root.left ? (parent.hour < 5 ? Translation.tr("Good night")
-                                : parent.hour < 12 ? Translation.tr("Good morning")
-                                : parent.hour < 19 ? Translation.tr("Good afternoon") : Translation.tr("Good evening"))
+                            : root.left ? DateTime.greeting
                             : Translation.locale.toString(DateTime.clock.date, "dddd")
                         font.pixelSize: IrisStyle.typeTitle
                         font.weight: IrisStyle.weight(Font.Bold)
@@ -283,9 +311,9 @@ PanelWindow {
                     IrisText {
                         Layout.fillWidth: true
                         text: root.editing ? Translation.tr("Choose sections and their order")
-                            : root.pinned ? Translation.tr("Kept open")
+                            : (root.pinned ? Translation.tr("Kept open")
                             : root.left ? (SystemInfo.displayName || SystemInfo.username || "")
-                            : Translation.locale.toString(DateTime.clock.date, "MMMM yyyy")
+                            : Translation.locale.toString(DateTime.clock.date, "MMMM yyyy")) + IrisPieces.menuBattery("panels")
                         role: IrisText.Meta
                         elide: Text.ElideRight
                     }
@@ -337,14 +365,14 @@ PanelWindow {
                     width: scroll.width
                     onImplicitHeightChanged: if (!root.contentSettled) settle.restart()
                     Component.onCompleted: settle.restart()
-                    spacing: 14 * root.d
+                    spacing: root.flat ? 0 : 14 * root.d
                     Loader {
                         Layout.fillWidth: true
                         active: root.editing
                         visible: active
                         sourceComponent: ColumnLayout {
                             spacing: 16 * root.d
-                            IrisSidebarEditor { Layout.fillWidth: true; side: root.side; plate: IrisStyle.fillQuiet; radius: panelLayout.cardRadius }
+                            IrisSidebarEditor { Layout.fillWidth: true; side: root.side; inset: root.flat ? 0 : Math.round(14 * root.d); plate: root.flat ? "transparent" : IrisStyle.fillQuiet; radius: panelLayout.cardRadius }
                             IrisButton {
                                 id: layoutButton
                                 Layout.fillWidth: true
@@ -352,7 +380,7 @@ PanelWindow {
                                 onClicked: {
                                     root.settingsOrigin = layoutButton
                                     root.publishSettingsOrigin()
-                                    GlobalStates.openSettingsPage(-1, "sidebars")
+                                    GlobalStates.openSettingsAt("iris", "sidebars")
                                 }
                             }
                         }

@@ -66,7 +66,7 @@ from typing import Iterator, Optional
 # Bounds. Exceeding a whole-scan bound is an infrastructure failure (exit 2);
 # exceeding a per-file bound downgrades that one file to a visible warning.
 # --------------------------------------------------------------------------- #
-MAX_FILES = 20_000
+MAX_FILES = 40_000
 MAX_TOTAL_BYTES = 2 * 1024 * 1024 * 1024
 MAX_FILE_BYTES = 64 * 1024 * 1024          # above this a file is not read at all
 MAX_SCAN_BYTES = 5 * 1024 * 1024           # above this only magic + size are used

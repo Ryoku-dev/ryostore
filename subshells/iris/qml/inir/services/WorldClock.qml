@@ -2,7 +2,6 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Ryoku.Ui.Singletons as RyokuUi
 import Quickshell
 import Quickshell.Io
 import inir.modules.common
@@ -10,8 +9,40 @@ import inir.modules.common
 Singleton {
     id: root
 
-    property int users: 0
-    readonly property bool enabled: root.users > 0 || (Config.options?.background?.widgets?.worldClock?.enable ?? false)
+    readonly property bool widgetOn: DesktopWidgetLayout.effectiveEnabled("worldClock")
+    // Zones another surface shows (an Island face, say), each with how many ask for it: kept fresh while asked, without
+    // the widget's second clock. `want` on show, `release` on hide; `offsetOf` answers once the zone is read.
+    property var _asked: ({})
+    readonly property var askedZones: Object.keys(root._asked).filter(tz => root._asked[tz] > 0)
+    readonly property bool enabled: root.widgetOn || root.askedZones.length > 0
+    // What one refresh reads: the widget's cities while it shows, and every asked zone.
+    readonly property var zones: (root.widgetOn ? root.timezones : []).concat(root.askedZones.filter(tz => !root.widgetOn || !root.timezones.includes(tz)))
+    property var zoneOffsets: ({})
+
+    function want(tz: string): void {
+        const zone = String(tz ?? "")
+        if (zone.length === 0)
+            return
+        const asked = Object.assign({}, root._asked)
+        asked[zone] = (asked[zone] ?? 0) + 1
+        root._asked = asked
+        if (!root.widgetOn)
+            root.now = new Date()
+    }
+    function release(tz: string): void {
+        const zone = String(tz ?? "")
+        if (!(root._asked[zone] > 0))
+            return
+        const asked = Object.assign({}, root._asked)
+        asked[zone] -= 1
+        if (asked[zone] <= 0)
+            delete asked[zone]
+        root._asked = asked
+    }
+    // Minutes east of UTC, or undefined until the zone has been read.
+    function offsetOf(tz: string): var {
+        return root.zoneOffsets[String(tz ?? "")]
+    }
 
     readonly property var fallbackTimezones: ["Pacific/Auckland", "Pacific/Honolulu", "Australia/Sydney", "Australia/Perth", "Asia/Tokyo", "Asia/Seoul", "Asia/Shanghai", "Asia/Hong_Kong", "Asia/Singapore", "Asia/Bangkok", "Asia/Kolkata", "Asia/Dubai", "Asia/Qatar", "Asia/Tehran", "Asia/Jerusalem", "Europe/Moscow", "Europe/Istanbul", "Europe/Athens", "Europe/Warsaw", "Europe/Berlin", "Europe/Paris", "Europe/Madrid", "Europe/Rome", "Europe/London", "Europe/Lisbon", "Africa/Cairo", "Africa/Johannesburg", "Africa/Nairobi", "Africa/Lagos", "America/Sao_Paulo", "America/Argentina/Buenos_Aires", "America/Santiago", "America/Montevideo", "America/La_Paz", "America/Lima", "America/Bogota", "America/Caracas", "America/Mexico_City", "America/New_York", "America/Chicago", "America/Denver", "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "America/Vancouver", "America/Toronto", "UTC"]
 
@@ -71,12 +102,25 @@ Singleton {
         if (root.timezones.length <= 1 || index < 0 || index >= root.timezones.length)
             return;
         const updated = root.timezones.slice();
-        updated.splice(index, 1);
+        const gone = updated.splice(index, 1)[0];
         Config.setNestedValue("background.widgets.worldClock.timezones", updated);
+        Undo.offer(Translation.tr("Removed %1").arg(String(gone).split("/").pop().replace(/_/g, " ")), () => {
+            const back = root.timezones.slice();
+            if (back.includes(gone)) return;
+            back.splice(Math.min(index, back.length), 0, gone);
+            Config.setNestedValue("background.widgets.worldClock.timezones", back);
+        });
     }
 
-    readonly property string ampmToken: RyokuUi.TimeFormat.is24h ? "" : "AP"
-    readonly property bool use24h: RyokuUi.TimeFormat.is24h
+    readonly property string ampmToken: {
+        const fmt = Config.options?.time?.format ?? "HH:mm";
+        if (fmt.includes("AP"))
+            return "AP";
+        if (fmt.includes("ap"))
+            return "ap";
+        return "";
+    }
+    readonly property bool use24h: root.ampmToken === ""
 
     property var now: new Date()
     property var offsetsMinutes: []
@@ -84,79 +128,7 @@ Singleton {
     property var _nextOffsets: []
     property bool _refreshQueued: false
     property string _offsetText: ""
-
-    // Faces ask for the zones they show, independent of the desktop World Clock widget.
-    property var _watchCounts: ({})
-    property var watchedOffsets: ({})
-    property bool _watchRunning: false
-    property bool _watchQueued: false
-    property var _watchKeys: []
-    property int _watchIndex: 0
-    property var _watchNext: ({})
-    property string _watchText: ""
-
-    function want(tz: string): void {
-        const zone = String(tz ?? "")
-        if (zone.length === 0) return
-        const next = Object.assign({}, root._watchCounts)
-        next[zone] = Number(next[zone] ?? 0) + 1
-        root._watchCounts = next
-        root._refreshWatched()
-    }
-    function release(tz: string): void {
-        const zone = String(tz ?? "")
-        if (!(zone in root._watchCounts)) return
-        const next = Object.assign({}, root._watchCounts)
-        if (Number(next[zone] ?? 0) <= 1) delete next[zone]
-        else next[zone] = Number(next[zone]) - 1
-        root._watchCounts = next
-        root._refreshWatched()
-    }
-    function offsetOf(tz: string): var {
-        const zone = String(tz ?? "")
-        if (Object.prototype.hasOwnProperty.call(root.watchedOffsets, zone))
-            return root.watchedOffsets[zone]
-        const index = Array.from(root.timezones).indexOf(zone)
-        return index >= 0 && index < root.offsetsMinutes.length ? root.offsetsMinutes[index] : undefined
-    }
-    function _refreshWatched(): void {
-        const keys = Object.keys(root._watchCounts)
-        if (keys.length === 0) { root.watchedOffsets = ({}); return }
-        if (root._watchRunning) { root._watchQueued = true; return }
-        root._watchRunning = true
-        root._watchQueued = false
-        root._watchKeys = keys
-        root._watchIndex = 0
-        root._watchNext = ({})
-        root._runWatchOffset()
-    }
-    function _runWatchOffset(): void {
-        if (root._watchIndex >= root._watchKeys.length) {
-            root.watchedOffsets = Object.assign({}, root._watchNext)
-            root._watchRunning = false
-            if (root._watchQueued) root._refreshWatched()
-            return
-        }
-        root._watchText = ""
-        watchProc.exec({ command: ["date", "+%z"], environment: ({ TZ: String(root._watchKeys[root._watchIndex] ?? "UTC") }) })
-    }
-    function _applyWatchOffset(): void {
-        const match = root._watchText.match(/^([+-])(\d{2})(\d{2})$/)
-        const offset = match ? (match[1] === "-" ? -1 : 1) * (parseInt(match[2]) * 60 + parseInt(match[3])) : 0
-        const next = Object.assign({}, root._watchNext)
-        next[String(root._watchKeys[root._watchIndex] ?? "UTC")] = offset
-        root._watchNext = next
-        root._watchIndex++
-        Qt.callLater(root._runWatchOffset)
-    }
-    Process {
-        id: watchProc
-        stdout: StdioCollector {
-            id: watchCollector
-            onStreamFinished: root._watchText = watchCollector.text.trim()
-        }
-        onExited: root._applyWatchOffset()
-    }
+    property var _reading: []
 
     function refreshOffsets(): void {
         if (!root.enabled)
@@ -168,6 +140,7 @@ Singleton {
         root._refreshQueued = false;
         root._offsetIndex = 0;
         root._nextOffsets = [];
+        root._reading = root.zones.slice();
         root._runNextOffset();
     }
 
@@ -177,8 +150,11 @@ Singleton {
             root._nextOffsets = [];
             return;
         }
-        if (root._offsetIndex >= root.timezones.length) {
-            root.offsetsMinutes = root._nextOffsets;
+        if (root._offsetIndex >= root._reading.length) {
+            const read = Object.assign({}, root.zoneOffsets);
+            root._reading.forEach((tz, i) => read[tz] = root._nextOffsets[i]);
+            root.zoneOffsets = read;
+            root.offsetsMinutes = root.timezones.map((tz, i) => read[tz] ?? root.offsetsMinutes[i] ?? 0);
             root._offsetIndex = -1;
             if (root._refreshQueued)
                 root.refreshOffsets();
@@ -188,31 +164,26 @@ Singleton {
         root._offsetText = "";
         offsetProc.exec({
             command: ["date", "+%z"],
-            environment: ({ TZ: String(root.timezones[root._offsetIndex] ?? "UTC") })
+            environment: ({ TZ: String(root._reading[root._offsetIndex] ?? "UTC") })
         });
     }
 
-    onTimezonesChanged: root.refreshOffsets()
-    onEnabledChanged: {
-        if (root.enabled) {
-            root.now = new Date();
-            root.refreshOffsets();
-        }
-    }
+    onZonesChanged: root.refreshOffsets()
+    onWidgetOnChanged: if (root.widgetOn) root.now = new Date()
     Component.onCompleted: root.refreshOffsets()
 
     Timer {
         interval: 1000
-        running: root.enabled
+        running: root.widgetOn
         repeat: true
         onTriggered: root.now = new Date()
     }
 
     Timer {
         interval: 5 * 60 * 1000
-        running: root.enabled || Object.keys(root._watchCounts).length > 0
+        running: root.enabled
         repeat: true
-        onTriggered: { root.refreshOffsets(); root._refreshWatched() }
+        onTriggered: root.refreshOffsets()
     }
 
     Process {

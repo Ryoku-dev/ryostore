@@ -53,7 +53,7 @@ PreviewScene {
                 radius: Math.round(16 * batteryRoot.d)
                 color: batteryRoot.alarm === "critical" || batteryRoot.alarm === "sleep" ? IrisStyle.danger
                     : batteryRoot.alarm === "low" ? IrisStyle.identity.orange : IrisStyle.identity.green
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
+                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
             }
             // The marks: low, critical, sleep, and the charge limit.
             Repeater {

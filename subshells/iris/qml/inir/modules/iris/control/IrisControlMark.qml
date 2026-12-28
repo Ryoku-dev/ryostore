@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import inir.services
 import inir.modules.common.widgets
 import inir.modules.iris.style
 
@@ -25,7 +26,7 @@ Rectangle {
     border.width: 1
     border.color: IrisStyle.border
     scale: area.pressed ? IrisStyle.pressScale(0.9) : 1
-    Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
     Behavior on scale { NumberAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
     Accessible.role: Accessible.Button
     Accessible.name: root.label
