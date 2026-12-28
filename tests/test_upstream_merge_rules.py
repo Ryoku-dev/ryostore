@@ -39,6 +39,26 @@ class JsonKeys(unittest.TestCase):
         self.assertEqual(merged, b'{"a": 1, "c": 3}')
 
 
+class Around(unittest.TestCase):
+    def test_lines_added_beside_ryokus_change_come_in(self):
+        base = b"Item {\n    readonly property real barOpacity: ThemeBackend.elementOpacity\n}\n"
+        ours = base.replace(b"ThemeBackend.elementOpacity", b"Theme.opacity")
+        theirs = base.replace(b"    readonly", b"    property real maxLength: Infinity\n    readonly")
+        merged = merge_bytes(base, ours, theirs, "qml/bar/BarModule.qml")
+        self.assertEqual(merged.places, [])
+        self.assertEqual(merged.content, ours.replace(b"    readonly", b"    property real maxLength: Infinity\n    readonly"))
+
+    def test_two_inserts_at_one_point_stay_open(self):
+        base = b"Item {\n}\n"
+        merged = merge_bytes(base, b"Item {\n    property int a: 1\n}\n", b"Item {\n    property int b: 2\n}\n", "a.qml")
+        self.assertEqual(len(merged.places), 1)
+
+    def test_a_dropped_typeof_guard_keeps_ryokus_lines(self):
+        base = b'source: (typeof Caching !== "undefined" && Caching.dir)\n'
+        ours, theirs = base.replace(b"Caching.dir)", b"Paths.dir)"), b"source: (Caching.dir)\n"
+        self.assertEqual(merge_bytes(base, ours, theirs, "a.qml").content, ours)
+
+
 class TwiceDeclared(unittest.TestCase):
     ONE = b"Item {\n    Rectangle {\n        id: btnShape\n    }\n}\n"
 
@@ -50,6 +70,29 @@ class TwiceDeclared(unittest.TestCase):
     def test_an_id_in_another_component_is_fine(self):
         merged = self.ONE.replace(b"}\n}\n", b"}\n    Component {\n        Rectangle {\n            id: btnShape\n        }\n    }\n}\n")
         self.assertEqual(loads.repeats("FlipIcon.qml", merged, self.ONE, self.ONE), [])
+
+
+class Gone(unittest.TestCase):
+    BASE = b'Item {\n    command: ["hyprctl", "switchxkblayout"]\n    running: true\n}\n'
+    OURS = b"Item {\n    onClicked: Wm.cycleKeyboardLayout()\n}\n"
+
+    def test_an_edit_to_a_line_the_port_no_longer_has_stays_out(self):
+        merged = merge_bytes(self.BASE, self.OURS, self.BASE.replace(b'"switchxkblayout"', b'"switchxkblayout", "--"'), "a.qml")
+        self.assertEqual((merged.places, merged.content), ([], self.OURS))
+
+    def test_growth_counts_as_an_insert(self):
+        theirs = self.BASE.replace(b'"switchxkblayout"]\n', b'"switchxkblayout", "--"]\n    onExited: refresh()\n')
+        self.assertEqual(len(merge_bytes(self.BASE, self.OURS, theirs, "a.qml").places), 1)
+
+    def test_an_edit_to_a_line_ryoku_rewrote_stays_open(self):
+        ours = self.BASE.replace(b'"switchxkblayout"', b'"nextlayout"')
+        merged = merge_bytes(self.BASE, ours, self.BASE.replace(b'"switchxkblayout"', b'"switchlayout"'), "a.qml")
+        self.assertEqual(len(merged.places), 1)
+
+    def test_a_rewrite_of_the_same_property_stays_open(self):
+        base = b"Item {\n    color: Appearance.colors.colLayer0\n    visible: true\n}\n"
+        ours = b"Item {\n    color: Theme.base\n}\n"
+        self.assertEqual(len(merge_bytes(base, ours, base.replace(b"colLayer0", b"colLayer1"), "a.qml").places), 1)
 
 
 if __name__ == "__main__":
