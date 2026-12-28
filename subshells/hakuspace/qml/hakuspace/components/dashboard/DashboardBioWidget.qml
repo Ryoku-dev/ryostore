@@ -1,5 +1,6 @@
 import QtQuick
 import "../../services"
+import "../ui" as UI
 import "../editor"
 
 Item {
@@ -69,96 +70,28 @@ Item {
             width: 72
             height: 30
 
-            property bool tooltipShown: false
-
-            Timer {
-                id: saveTooltipTimer
-                interval: 350
-                onTriggered: {
-                    if (saveMouseArea.containsMouse) {
-                        saveButtonHost.tooltipShown = true
-                    }
-                }
-            }
-
-            Rectangle {
+            UI.Button {
                 id: saveButton
                 anchors.fill: parent
-                radius: 6
                 readonly property bool canSave: TextStore.bioDirty && !TextStore.bioSaving
-                color: canSave ? (saveMouseArea.pressed
-                                  ? Qt.darker(Theme.accent, 1.10)
-                                  : (saveMouseArea.containsMouse ? Qt.lighter(Theme.accent, 1.15) : Theme.accent))
-                               : Theme.hoverMuted
-                opacity: canSave ? 1.0 : 0.45
-                scale: saveMouseArea.pressed && canSave ? 0.95 : 1.0
-
-                Behavior on color { ColorAnimation { duration: HAnimation.buttonHoverDuration } }
-                Behavior on scale {
-                    NumberAnimation {
-                        duration: saveMouseArea.pressed ? HAnimation.buttonPressDuration : HAnimation.buttonReleaseDuration
-                        easing.bezierCurve: saveMouseArea.pressed ? HAnimation.buttonPressCurve : HAnimation.buttonReleaseCurve
-                    }
-                }
-
-                Text {
-                    anchors.centerIn: parent
-                    text: TextStore.bioSaving ? "Saving…"
-                                              : (TextStore.bioDirty ? "Save" : "Saved")
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Math.max(12, Theme.fontSize - 1)
-                    font.weight: Font.Bold
-                    color: saveButton.canSave ? Theme.onAccentColor : Theme.fgDim
-                }
-
-                MouseArea {
-                    id: saveMouseArea
-                    anchors.fill: parent
-                    enabled: saveButton.canSave
-                    hoverEnabled: true
-                    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    acceptedButtons: Qt.LeftButton
-                    onEntered: saveTooltipTimer.restart()
-                    onExited: {
-                        saveTooltipTimer.stop()
-                        saveButtonHost.tooltipShown = false
-                    }
-                    onClicked: TextStore.saveBio()
-                }
+                variant: "accent"
+                size: "sm"
+                radius: 6
+                enabled: canSave
+                text: TextStore.bioSaving ? "Saving…" : (TextStore.bioDirty ? "Save" : "Saved")
+                fontSize: Math.max(12, Theme.fontSize - 1)
+                fontWeight: Font.Bold
+                disabledColor: Theme.hoverMuted
+                disabledForegroundColor: Theme.fgDim
+                onClicked: TextStore.saveBio()
             }
 
-            // Save Tooltip bubble
-            Rectangle {
-                id: saveTooltip
-                visible: saveButtonHost.tooltipShown && opacity > 0.01
-                opacity: saveButtonHost.tooltipShown ? 1.0 : 0.0
-                anchors.bottom: parent.top
-                anchors.bottomMargin: 6
-                anchors.right: parent.right
-                width: saveTooltipText.implicitWidth + 14
-                height: saveTooltipText.implicitHeight + 8
-                radius: Theme.radius
-                color: Theme.surface
-                border.width: 1
-                border.color: Theme.surfaceHighlight(1.45)
-                z: 200
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: HAnimation.slow
-                        easing.bezierCurve: HAnimation.tooltipCurve
-                    }
-                }
-
-                Text {
-                    id: saveTooltipText
-                    anchors.centerIn: parent
-                    text: "Save bio (Ctrl+S)"
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Math.max(10, Theme.fontSize - 3)
-                    font.weight: Font.Medium
-                    color: Theme.fg
-                }
+            UI.Tooltip {
+                target: saveButtonHost
+                text: "Save bio (Ctrl+S)"
+                active: saveButton.hovered && saveButton.canSave
+                horizontalAlignment: Qt.AlignRight
+                placement: "top"
             }
         }
     }
