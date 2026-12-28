@@ -119,6 +119,34 @@ class PipelineTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(root, [], check=True)
 
+    def test_a_dead_import_in_an_untouched_file_is_listed_and_the_update_goes_on(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root, upstream, item, args = make_port(Path(folder))
+            write = lambda path, text: (path.parent.mkdir(parents=True, exist_ok=True), path.write_text(text))
+            config = json.loads((item / CONFIG).read_text())
+            config["mappings"]["src/kit/Old.qml"] = "qml/kit/Old.qml"
+            (item / CONFIG).write_text(json.dumps(config))
+            build(root, [], check=False)
+            git(root, "add", "."); git(root, "commit", "-m", "Follow the kit")
+            git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
+            write(upstream / "src/kit/Old.qml", "import QtQuick\nItem {}\n")
+            git(upstream, "add", "."); git(upstream, "commit", "-m", "A kit")
+            with mock.patch.object(cli, "GitSource", side_effect=lambda cache, repo, branch, pins, fetch=True: GitSource(cache, repo, branch, pins, remote=str(upstream))):
+                self.assertEqual(cli.run(args), 0)
+                self.assertTrue((item / "qml/kit/Old.qml").is_file())
+                write(item / "qml/Own.qml", 'import QtQuick\nimport "kit"\nItem {}\n')
+                build(root, [], check=False)
+                git(root, "add", "."); git(root, "commit", "-m", "Ryoku's own file uses the kit")
+                git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
+                (upstream / "src/kit/Old.qml").unlink()
+                write(upstream / "src/Main.qml", (upstream / "src/Main.qml").read_text() + "// newest\n")
+                git(upstream, "add", "-A"); git(upstream, "commit", "-m", "The kit goes")
+                self.assertEqual(cli.run(args), 0)
+            report = json.loads((item / "data/upstream/report.json").read_text())
+            self.assertEqual(report["blockers"], [])
+            self.assertTrue(any("qml/Own.qml:2" in line and "points at nothing" in line for line in report["todo"]), report["todo"])
+            self.assertIn("// newest", (item / "qml/components/bar/new-shell/Main.qml").read_text())
+
     def test_two_real_updates_keep_local_commit_credit_and_third_run_is_noop(self):
         spec = importlib.util.spec_from_file_location("pipeline_scaffold", REPO / "tools/new.py")
         scaffold = importlib.util.module_from_spec(spec)

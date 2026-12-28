@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import difflib
 import hashlib
+import posixpath
 from pathlib import Path
 
 from .model import Integration, UpstreamError, fill, glob_match, load_lock, local_path
@@ -48,6 +49,25 @@ def mapped_files(item: Path, integration: Integration, sources: dict | None = No
                 mapped[target] = integration.split(key)
                 break
     return mapped
+
+
+def _structural(text: bytes) -> bytes:
+    """A `qmldir` without its type-listing lines: only module, import, optional import and depends lines remain."""
+    try:
+        lines = text.decode().splitlines()
+    except UnicodeDecodeError:
+        return text
+    return "\n".join(l for l in lines if not (len(l.split()) > 1 and l.split()[-1].endswith((".qml", ".js", ".mjs")))).encode()
+
+
+def _qmldir_class(target: str, data: bytes, original: bytes, expected: bytes) -> str | None:
+    """For a carried `qmldir`, type-listing lines are Ryoku's own add/remove delta, never a patch; only the module,
+    import and depends lines must match upstream. None for other files, which fall back to a byte comparison."""
+    if posixpath.basename(target) != "qmldir":
+        return None
+    if data == original:
+        return "identical"
+    return "transformed-only" if _structural(data) == _structural(expected) else "patched"
 
 
 def changed_lines(before: bytes, after: bytes) -> int | None:
@@ -105,9 +125,14 @@ def divergence(item: Path, integration: Integration, sources: dict | None = None
                                     "transformed": hashlib.sha256(transform(integration.transforms(key), target, original)).hexdigest()}
             if original is not None:
                 expected = transform(integration.transforms(key), target, original)
-                row["class"] = "identical" if data == original else "transformed-only" if data == expected else "patched"
-                if row["class"] == "patched":
-                    row["lines"] = changed_lines(expected, data)
+                if row_class := _qmldir_class(target, data, original, expected):
+                    row["class"] = row_class
+                    if row_class == "patched":
+                        row["lines"] = changed_lines(_structural(expected), _structural(data))
+                else:
+                    row["class"] = "identical" if data == original else "transformed-only" if data == expected else "patched"
+                    if row["class"] == "patched":
+                        row["lines"] = changed_lines(expected, data)
             elif entry and "sha256" in entry:
                 digest = hashlib.sha256(data).hexdigest()
                 row["class"] = "identical" if digest == entry["sha256"] else "transformed-only" if digest == entry.get("transformed") else "patched"

@@ -87,7 +87,7 @@ class CommittedRegistryTests(unittest.TestCase):
         rows = {row["id"]: row for row in registry["subshells"]}
         for item_id, author in {
             "ii-p3drovfx": "P3DROVFX, Scrimas, vaguesyntax, end-4",
-            "iris": "snowarch and iNiR contributors",
+            "iris": "snowarch and the iNiR contributors",
             "python": "ilyamiro",
         }.items():
             with self.subTest(item=item_id):
