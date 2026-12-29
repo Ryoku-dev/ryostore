@@ -285,6 +285,15 @@ FocusScope {
         ]
     }
 
+    // Discard stale selection and confirmation as soon as a process disappears.
+    onProcessesDataChanged: {
+        if (root.selectedKey && !(root.processesData || []).some(function(row) { return row.key === root.selectedKey })) {
+            root.selectedKey = ""
+            root.killKey = ""
+            root.detailsOpen = false
+        }
+    }
+
     function resetVisualState() {
         carouselAnim.stop()
         root.focusedMetric = "cpu"

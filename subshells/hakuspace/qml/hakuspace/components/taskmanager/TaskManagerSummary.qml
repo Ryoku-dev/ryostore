@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../../services"
-import "../ui" as UI
 import "TaskManagerLogic.js" as Logic
 
 ScrollView {
@@ -92,13 +91,11 @@ ScrollView {
         }
         RowLayout {
             Layout.fillWidth: true
-            UI.Dropdown {
-                Layout.preferredWidth: Math.max(130, Theme.fontSize * 10)
-                compact: true
-                options: root.names
-                value: root.effectiveInterface
+            ComboBox {
+                model: root.names
+                currentIndex: root.names.indexOf(root.effectiveInterface)
                 Accessible.name: "Network interface"
-                onChosen: value => root.interfaceName = String(value)
+                onActivated: root.interfaceName = currentText
             }
             Label {
                 Layout.fillWidth: true

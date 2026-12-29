@@ -1,5 +1,4 @@
 import QtQuick
-import "../../config/UiCatalog.js" as UiCatalog
 import "../"
 import "../base"
 import "../../services"
@@ -15,7 +14,7 @@ HDrawer {
     }
 
     trigger: TopModule {
-        icon: root.open ? (UiCatalog.icons.caretRight + UiCatalog.icons.taskManager) : (UiCatalog.icons.caretLeft + UiCatalog.icons.taskManager)
+        icon: root.open ? "" : ""
         isAccent: true
         tooltip: "System Monitor"
         onClicked: root.open = !root.open
@@ -25,16 +24,19 @@ HDrawer {
         spacing: Theme.gap
         TopModule { 
             text: SysStats.cpu + "%"
-            icon: UiCatalog.icons.cpu
+            icon: ""
+            color: hovered ? Theme.surfaceHi : Theme.surface
         }
         TopModule { 
             text: SysStats.ram + "%"
-            icon: UiCatalog.icons.memory
+            icon: ""
+            color: hovered ? Theme.surfaceHi : Theme.surface
         }
         TopModule { 
             text: SysStats.temp + "°C"
-            icon: UiCatalog.icons.temperature
+            icon: ""
             visible: SysStats.hasTemp
+            color: hovered ? Theme.surfaceHi : Theme.surface
         }
     }
 }

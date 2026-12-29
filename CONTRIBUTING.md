@@ -37,6 +37,22 @@ Only want to share how your desktop looks? That is a rice, and it is [one button
 
 Also: credit the people whose work you used and keep their licence. Nothing 18+. Nothing that changes someone's settings without them turning it on first.
 
+## An original belongs to its maker
+
+An original subshell belongs to the person who made it. If it is yours, do whatever you want with it, inside Ryoku and outside. The same goes for a widget, a bar or anything else you made for Ryoku. Parts you took from other people stay theirs.
+
+Do not take somebody's original and publish it as your own shell or dotfiles. The Store refuses such copies and takes them out. Building on one is welcome when you:
+
+- say so at the top of your README, with the name and a link: `Based on <subshell> by <maker>, made for Ryoku (<link>)`
+- say what you changed
+- keep its licence, and its `NOTICE` if it has one
+
+A port that names its original is fine. So are a similar look, a shared idea and starting from our template.
+
+Is there a copy of your work in the Store? [Open an issue](https://github.com/Ryoku-dev/ryostore/issues/new) with a link to your original, a link to the copy, what is the same, and whether you want credit or want it gone. A maintainer looks at both and asks the other person first. A copy without credit comes out of the Store, and can come back once the credit is there.
+
+This rule covers what is in the Store. Outside it, your licence decides. `ryostore new` gives you the GPL and a `NOTICE` that asks for this credit in your name. Both are your choice: with another licence, delete the `NOTICE`. For a port, delete it too and keep the original's. MIT lets others copy your work with little more than your copyright line, so the GPL with the `NOTICE` protects you better.
+
 ## Used AI?
 
 That's fine. The result has to be good, and nobody should be able to tell. Generated work is usually easy to spot: uneven spacing, icons from three different sets, buttons that do nothing, text that sounds like an advert, features nobody asked for. Finish it by hand. Go over the small things until it looks like someone cared, because reviewers will.
@@ -60,6 +76,7 @@ You get a folder that already runs:
 | `README.md` | fill in the three headings |
 | `preview.webp`, `screenshots/` | your pictures, listed in `item.toml` |
 | `LICENSE` | yours to choose; GPL-3.0 to begin with |
+| `NOTICE` | asks people who build on your work to credit you; [goes with the GPL](#an-original-belongs-to-its-maker) |
 
 Write the description for someone who has never heard of it: what it is, then what it does. 80 to 600 characters.
 

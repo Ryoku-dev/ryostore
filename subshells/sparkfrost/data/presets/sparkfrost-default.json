@@ -1,0 +1,11 @@
+{
+  "components": {
+    "bar": "sparkfrost",
+    "launcher": "sparkfrost",
+    "lockscreen": "sparkfrost-lock",
+    "overview": "sparkfrost-windows",
+    "powerMenu": "sparkfrost-power",
+    "wallpaperPicker": "sparkfrost-walls"
+  },
+  "settings": {}
+}

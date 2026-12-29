@@ -23,4 +23,6 @@ QtObject {
     readonly property string themeDir: root.stateDir + "/theme"
     // Upstream's script folder. The item ships no scripts; nothing under it is run.
     readonly property string binDir: ""
+    // HakuMenu's Theme tab reads the Classic/Hikai backend from here; Ryoku has no Classic mode.
+    readonly property string stateShellBackend: ""
 }

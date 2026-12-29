@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import "../../../services"
 import "../../../config/UiCatalog.js" as UiCatalog
 import ".." as ActionMenu
@@ -9,7 +10,7 @@ ActionMenu.ActionMenuPage {
 
     title: "Screen Recording"
     subtitle: captureTarget === "portal" ? "Select capture mode (screen chooser)" : "Select capture mode"
-    icon: UiCatalog.icons.video
+    icon: "󰕧"
     geometryProfile: "option"
 
     signal pushSubmenu(string pageUrl, var props, var seedGeom, string profile)
@@ -21,7 +22,7 @@ ActionMenu.ActionMenuPage {
 
     // Triggers recording mode launch or pushes the audio source submenu.
     function activateIndex(idx) {
-        if (Recorder.actionBusy || idx < 0 || idx >= modes.length) return;
+        if (idx < 0 || idx >= modes.length) return;
         var mode = modes[idx];
         var btn = modesRepeater.itemAt(idx);
 
