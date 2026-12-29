@@ -61,13 +61,15 @@ Scope {
 
     function put(path, value) {
         if (path in Bridge.shared) return
+        const at = Bridge.moved[path] ?? path
         store.set(store.person, path, store._clone(value))
-        store._queue("inir." + path, "settings.patch", { path: "inir." + path, value: value }, { inir: path, value: value })
+        store._queue("inir." + at, "settings.patch", { path: "inir." + at, value: value }, { inir: at, value: value })
     }
     function drop(path) {
-        if (store.get(store.person, path) === undefined && !store._pending.has("inir." + path)) return
+        const at = Bridge.moved[path] ?? path
+        if (store.get(store.person, path) === undefined && !store._pending.has("inir." + at)) return
         store.set(store.person, path, undefined)
-        store._queue("inir." + path, "settings.reset", { path: "inir." + path }, { inir: path })
+        store._queue("inir." + at, "settings.reset", { path: "inir." + at }, { inir: at })
     }
 
     function putShared(option, value) {
@@ -182,6 +184,7 @@ Scope {
         try { frame = JSON.parse(text) } catch (e) { return }
         if (!store._plainObject(frame)) return
         store._file = frame
+        if (!store.loaded) store._collect(frame.inir)
         store.loaded = true
         store._refresh()
     }
@@ -208,10 +211,11 @@ Scope {
         const shared = {}, stale = []
         for (const option of Object.keys(Bridge.shared)) {
             const [key, converter] = Bridge.shared[option]
-            // An older Shima kept its own copy of what is now Ryoku's: Ryoku's value wins and the copy goes.
+            // An older Shima kept its own copy of what is now Ryoku's: Ryoku's value wins and the copy goes, once
+            // what `_collect` picked is carried over.
             if (store.get(person, option) !== undefined) {
                 store.set(person, option, undefined)
-                if (!store._purged[option]) {
+                if (!store._purged[option] && !(option in store._carrying)) {
                     store._purged[option] = true
                     stale.push(option)
                 }
@@ -220,6 +224,19 @@ Scope {
             if (value === undefined) value = key.includes(":") ? store._other[key] : store.get(store._file, key)
             if (value === undefined && !key.includes(":")) value = Bridge.defaults[key]
             if (value !== undefined) shared[option] = Bridge.fromRyoku(converter, value, { fahrenheit: store.fahrenheit })
+        }
+        for (const option of Object.keys(Bridge.moved)) {
+            const at = Bridge.moved[option], value = store.get(person, at)
+            if (store.get(person, option) !== undefined) {
+                store.set(person, option, undefined)
+                if (!store._purged[option]) {
+                    store._purged[option] = true
+                    stale.push(option)
+                }
+            }
+            if (value === undefined) continue
+            store.set(person, at, undefined)
+            store.set(person, option, value)
         }
         for (const option of stale)
             store._queue("inir." + option, "settings.reset", { path: "inir." + option }, { inir: option })
@@ -300,6 +317,75 @@ Scope {
                 socket.connected = true
             }
         }
+    }
+
+    // ---- what an older Shima leaves to Ryoku --------------------------------------------------------------------
+
+    // Before 4.0 these four worked from Shima's own copy, so an update must not make the desktop louder or livelier.
+    // The copy stays until Ryoku is seen to hold the value; without a copy, as from the second start on, none of this runs.
+    property var _carrying: ({})
+    property int _carryTries: 0
+
+    function _collect(inir) {
+        const own = store._plainObject(inir) ? inir : {}
+        const next = {}
+        for (const option of ["notifications.silent", "performance.lowPower", "performance.reduceAnimations"])
+            if (store.get(own, option) === true) next[option] = true
+        // 3.x stored every default: its 0.5 is a choice only if one of the sounds it was for is on.
+        const volume = store.get(own, "sounds.volume")
+        if (typeof volume === "number"
+            && (volume !== 0.5 || ["timer", "pomodoro", "battery"].some(name => store.get(own, "sounds." + name) === true)))
+            next["sounds.volume"] = volume
+        store._carrying = next
+    }
+
+    function _carried(option) {
+        const [key, converter] = Bridge.shared[option]
+        const saved = file => {
+            file.reload()
+            try { return JSON.parse(file.text()) } catch (e) { return {} }
+        }
+        if (option === "notifications.silent") return saved(flagsFile).dnd === true
+        if (option === "performance.lowPower") return saved(performanceFile).lowPowerMode === true
+        const held = store.get(store._file, key) ?? Bridge.defaults[key]
+        return option === "sounds.volume" ? held <= Bridge.toRyoku(converter, store._carrying[option]) : held === true
+    }
+
+    Timer {
+        interval: 1000
+        repeat: true
+        running: topic.connected && calls.connected && !store.blocked && Object.keys(store._carrying).length > 0
+        onTriggered: {
+            const left = {}
+            for (const option of Object.keys(store._carrying)) {
+                if (store._carried(option)) continue
+                if (store._carryTries < 5) {
+                    left[option] = store._carrying[option]
+                    store.putShared(option, left[option])
+                } else {
+                    store._purged[option] = true
+                    console.warn(`[Config] ${option} could not be carried over; Shima's old value stays in shell.json`)
+                }
+            }
+            store._carryTries++
+            store._carrying = left
+            store._refresh()
+            store.flush()
+        }
+    }
+    FileView {
+        id: flagsFile
+        path: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/ryoku/flags.json"
+        preload: false
+        blockAllReads: true
+        printErrors: false
+    }
+    FileView {
+        id: performanceFile
+        path: store.configHome + "/ryoku/performance.json"
+        preload: false
+        blockAllReads: true
+        printErrors: false
     }
 
     // ---- what Ryoku keeps elsewhere ----------------------------------------------------------------------------

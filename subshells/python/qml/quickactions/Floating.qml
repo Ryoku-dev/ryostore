@@ -184,7 +184,7 @@ Variants {
             property bool isDockActive: dockEnabled && (dockItemCount > 0 || dockEditMode)
 
             property real dockOuterCornerRadius: {
-                let br = (ThemeBackend.borderRadius !== undefined) ? ThemeBackend.borderRadius : 8;
+                let br = (typeof ThemeBackend !== "undefined" && ThemeBackend.borderRadius !== undefined) ? ThemeBackend.borderRadius : 8;
                 return br <= 16 ? br * 2 : Math.min(32, 32 - 16 * Math.exp(-(br - 16) / 12));
             }
 
@@ -330,7 +330,8 @@ Variants {
             }
 
             Connections {
-                target: Config
+                target: (typeof Config !== "undefined") ? Config : null
+                function onSettingsLoaded() { floatingWidget.configRevision++; }
                 function onDataReadyChanged() { floatingWidget.configRevision++; }
                 function onRawSettingsChanged() { floatingWidget.configRevision++; }
             }
@@ -418,9 +419,7 @@ Variants {
 
             property int hoveredBars: 0
 
-            readonly property var tabModules: PluginManager.quickActionTabs.length === 0 ? builtinTabModules : builtinTabModules.concat(PluginManager.quickActionTabs.map(t => ({ id: t.key, source: t.url, name: t.name, icon: t.icon, eager: false, tabId: t.id })))
-
-            readonly property var builtinTabModules: [
+            readonly property var tabModules: [
                 { id: "draw", source: "actions/DrawAction.qml", labelKey: "quickactions.tabs.draw", icon: "󰽉", eager: false },
                 { id: "system", source: "actions/SystemUsage.qml", labelKey: "quickactions.tabs.system", icon: "󰍛", eager: false },
                 { id: "timer", source: "actions/Timer.qml", labelKey: "quickactions.tabs.timer", icon: "󰔛", eager: true },
@@ -430,13 +429,9 @@ Variants {
 
             property int tabCount: Math.max(1, tabModules.length)
 
-            onTabCountChanged: {
-                if (activeIndex >= tabCount) activeIndex = 0;
-            }
-
             function getTabInfo(index) {
                 let mod = (index >= 0 && index < tabModules.length) ? tabModules[index] : null;
-                if (mod) return { name: mod.tabId !== undefined ? mod.name : I18n.t(mod.labelKey), icon: mod.icon };
+                if (mod) return { name: I18n.t(mod.labelKey), icon: mod.icon };
                 return { name: I18n.t("quickactions.tabs.tab"), icon: "󰍜" };
             }
 
@@ -487,7 +482,7 @@ Variants {
                 let tabIndex = fallbackIndex !== undefined ? fallbackIndex : 0;
                 for (let i = 0; i < floatingWidget.tabModules.length; i++) {
                     let mod = floatingWidget.tabModules[i];
-                    if (mod.id === needle || (mod.tabId === undefined && mod.source.toLowerCase().indexOf(needle) !== -1)) {
+                    if (mod.id === needle || mod.source.toLowerCase().indexOf(needle) !== -1) {
                         tabIndex = i;
                         break;
                     }
@@ -1593,32 +1588,18 @@ Variants {
                             delegate: Loader {
                                 id: contentLoader
                                 z: 10
-                                anchors.centerIn: parent
-                                width: (isSideways ? parent.height : parent.width) - floatingWidget.s(8)
-                                height: (isSideways ? parent.width : parent.height) - floatingWidget.s(8)
-                                rotation: isPluginTab ? -floatingWidget.targetRotation : 0
+                                anchors.fill: parent
+                                anchors.topMargin: floatingWidget.s(4)
+                                anchors.bottomMargin: floatingWidget.s(4)
+                                anchors.leftMargin: floatingWidget.s(4)
+                                anchors.rightMargin: floatingWidget.s(4)
 
                                 readonly property bool isEager: Boolean(modelData.eager)
-                                readonly property bool isPluginTab: modelData.tabId !== undefined
-                                readonly property bool isSideways: isPluginTab && (activeEdge === "top" || activeEdge === "bottom")
 
                                 visible: index === floatingWidget.activeIndex && floatingWidget.expandProgress > 0.01
                                 active: isEager || floatingWidget.modulesWarm || (isCurrentTarget && floatingWidget.isExpanded)
-                                source: isPluginTab ? "" : modelData.source
+                                source: modelData.source
                                 asynchronous: !isEager
-
-                                function loadPluginTab() {
-                                    let props = PluginManager.faceProps(modelData.id);
-                                    if (!props) return;
-                                    props.tabId = modelData.tabId;
-                                    setSource(modelData.source, props);
-                                }
-
-                                onActiveChanged: {
-                                    if (!isPluginTab) return;
-                                    if (active) loadPluginTab();
-                                    else source = "";
-                                }
 
                                 property var scaleFunc: floatingWidget.s
                                 property var mochaColors: ThemeBackend
@@ -1626,12 +1607,8 @@ Variants {
 
                                 property bool isCurrentTarget: index === floatingWidget.activeIndex
                                 property bool isExpandedState: floatingWidget.isExpanded
-                                property real itemWidth: (status === Loader.Ready && item && item.preferredWidth !== undefined) ? item.preferredWidth : floatingWidget.baseExpandedWidth
-                                property real itemExt: (status === Loader.Ready && item && item.preferredExtraLength !== undefined) ? item.preferredExtraLength : floatingWidget.baseExpandedExtraLength
-                                property real modWidth: isSideways ? floatingWidget.baseSidebarH + itemExt - floatingWidget.expandedPadding : itemWidth
-                                property real modExt: isSideways ? Math.max(0, itemWidth + floatingWidget.expandedPadding - floatingWidget.baseSidebarH) : itemExt
-                                property real restWidth: floatingWidget.expandProgress < 1 ? modWidth + floatingWidget.expandedPadding - floatingWidget.s(8) : 0
-                                property real restLength: floatingWidget.expandProgress < 1 ? floatingWidget.baseSidebarH + modExt - floatingWidget.s(8) : 0
+                                property real modWidth: (status === Loader.Ready && item && item.preferredWidth !== undefined) ? item.preferredWidth : floatingWidget.baseExpandedWidth
+                                property real modExt: (status === Loader.Ready && item && item.preferredExtraLength !== undefined) ? item.preferredExtraLength : floatingWidget.baseExpandedExtraLength
 
                                 property var modLayout: {
                                     if (status === Loader.Ready && item && item.requestedLayoutTemplate !== undefined) {
@@ -1654,18 +1631,12 @@ Variants {
                                     }
                                 }
 
-                                onLoaded: {
-                                    if (isPluginTab && item.active !== undefined) item.active = Qt.binding(() => contentLoader.visible);
-                                    updateSizes();
-                                }
+                                onLoaded: updateSizes()
                                 onIsCurrentTargetChanged: updateSizes()
                                 onModWidthChanged: updateSizes()
                                 onModExtChanged: updateSizes()
                                 onModLayoutChanged: updateSizes()
-                                Component.onCompleted: {
-                                    if (isPluginTab && active) loadPluginTab();
-                                    updateSizes();
-                                }
+                                Component.onCompleted: updateSizes()
                             }
                         }
 
@@ -2104,7 +2075,6 @@ Variants {
                                         Text {
                                             anchors.centerIn: parent
                                             text: floatingWidget.getTabName(index)
-                                            textFormat: Text.PlainText
                                             font.family: ThemeBackend.fontFamily
                                             font.pixelSize: floatingWidget.s(10)
                                             font.weight: Font.Bold

@@ -1,0 +1,63 @@
+SparkFrost Ryoku bar style
+
+Source: https://github.com/BRSDaniel2/ryoku-subshell-sparkfrost
+Author: BRSDaniel
+License: GNU General Public License version 3; see LICENSE
+
+A top bar and menus in the visual language of Wuthering Waves' menus: four bar
+styles (a resonance line, the Terminal band, crystal shards, an engraved sea), a
+launcher, an animated star
+button that opens a Terminal menu with a customisable profile, a control
+center, a sound panel (now playing, a mixer with per-program volume, meters and
+output device, a 10-band equalizer), network, thermals, storage, GPU, calendar
+with weather, notifications and settings laid out like Ryoku's QS Bar
+Settings. Effects run as shaders and render-thread animators. Interface in
+Romanian, English and Japanese.
+
+SparkFrost is not affiliated with Kuro Games. No game assets are included; the
+palette, proportions and timings were measured from public screenshots and
+publicly datamined configuration, and only described here.
+
+The scenes of the lock screen and of the name (assets/lock) were modelled and
+rendered for SparkFrost.
+
+The pictures of the shell were made in a test bench: the wallpapers, the covers
+and the names in them were made for SparkFrost.
+
+Third-party: the line icons in common/Icons.qml follow the shapes of Lucide
+(https://lucide.dev), under the ISC License:
+
+  ISC License
+
+  Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part
+  of Feather (MIT). All other copyright (c) for Lucide are held by Lucide
+  Contributors 2022.
+
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+  SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER
+  RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF
+  CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
+  CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+The Ryoku edition (Editions.qml, BarEngraved, the engrave shaders) is a fan's
+tribute to Ryoku Linux (https://ryoku.dev/, GPL-3.0), not an official one. Its
+colours follow Ryoku's design tokens; the drawings, the shaders and the shape
+of the sign 力 (common/RyokuMark.qml) were made for SparkFrost.
+
+The fonts in assets/fonts (Kaushan Script, Caveat Brush, Cinzel, Great Vibes, New
+Rocker, Tektur, Bebas Neue, Bungee, Pixelify Sans) are their authors', unchanged,
+under the SIL Open Font License 1.1: see assets/fonts/OFL.txt.
+
+The film (docs/SparkFrost.mp4) and the pictures in docs/images
+  Made with this shell, with invented songs and games and original art. The film
+  was recorded on a real computer; a few of its scenes were rendered in a test
+  bench, like the pictures. The katana scene plays slower there than in use.
+  Music: written for SparkFrost, played with samples from FreePats (Spanish
+  classical guitar, CC0) and VSCO 2 Community Edition (CC0). Sound effects: CC0
+  recordings, and some made in code. Voice: generated with Kokoro.

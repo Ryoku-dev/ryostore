@@ -1,90 +1,88 @@
 import QtQuick
 import "../../"
 
+// Spectrum visualizer drawn by a single ShaderEffect: bars or a wave, horizontal or vertical.
+// The owner subscribes to Spectrum and sets active. Levels are mapped and smoothed here,
+// the shaders in assets/shaders only draw them.
 Item {
     id: root
 
     property bool active: false
     property bool continuous: false
     property bool vertical: false
+    // Where the bars grow from: "start" (top/left), "center" or "end" (bottom/right)
     property string alignment: "end"
     property int count: 16
     property color color: ThemeBackend.mauve
     property real gain: 1.0
 
+    // Frequency mapping: low frequencies first, or in the middle and mirrored to both sides
     property bool mirrored: true
     property real curve: 1.25
     property bool interpolate: true
     property real threshold: 0.03
     property real gamma: 1.15
 
+    // How far a level moves to its target per 16 ms, 1 follows the spectrum directly
     property real rise: 1.0
     property real fall: 1.0
 
     property real maxLength: vertical ? width : height
 
+    // Bars only
     property real spacing: 4
     property real minLength: 2
     property real radiusRatio: 0.5
     property real opacityBase: 1.0
     property real opacityRange: 0.0
     property bool edgeFade: false
+    // Lighten the bars towards white, more towards the end and on loud bars
     property real tintStrength: 0.0
+    // Above 0 the bars stand around a circle of this radius in the middle, bar 0 at the top
     property real ringRadius: 0.0
     property real ringBarWidth: 4
 
+    // Guide previews animate a demo while nothing is playing
     property bool previewDemo: false
 
+    // Average of the drawn levels, for owners that fade the wave with loudness
     property real energy: 0.0
 
     readonly property int levelCount: Math.max(2, Math.min(128, count))
 
+    // Where every level reads the spectrum, rebuilt only when the count or the mapping changes
     readonly property var sourceMap: {
         let n = root.levelCount;
         let srcLen = Spectrum.barCount;
         let half = (n - 1) / 2;
         let ring = root.continuous && root.ringRadius > 0;
-        let map = new Array(n);
+        let map = [];
         for (let i = 0; i < n; i++) {
             let norm = ring ? Math.abs(i - n / 2) / (n / 2) : (root.mirrored ? (half > 0 ? Math.abs(i - half) / half : 0) : i / (n - 1));
             let pos = Math.pow(norm, root.curve) * (srcLen - 1);
             let idx0 = Math.floor(pos);
-            map[i] = { idx0: idx0, idx1: Math.min(srcLen - 1, idx0 + 1), frac: root.interpolate ? pos - idx0 : 0 };
+            map.push({ idx0: idx0, idx1: Math.min(srcLen - 1, idx0 + 1), frac: root.interpolate ? pos - idx0 : 0 });
         }
         return map;
     }
 
+    // Fade towards both ends of the wave
     readonly property var waveEdge: {
         let n = root.levelCount;
-        let edges = new Array(n);
+        let edges = [];
         for (let i = 0; i < n; i++) {
             let edge = Math.min(1.0, Math.sin((i / (n - 1)) * Math.PI) * 2.0);
-            edges[i] = edge * edge * (3.0 - 2.0 * edge);
+            edges.push(edge * edge * (3.0 - 2.0 * edge));
         }
         return edges;
     }
 
-    property var _scratch: ({ map: [], wave: [], cur: [] })
-
-    function _ensureBuf(key, n) {
-        let s = root._scratch;
-        let buf = s[key];
-        if (!buf || buf.length !== n) {
-            buf = new Array(n);
-            for (let i = 0; i < n; i++) buf[i] = 0.0;
-            s[key] = buf;
-        }
-        return buf;
-    }
-
-    function mapLevelsInto(source, out) {
+    function mapLevels(source) {
         let map = root.sourceMap;
-        let n = map.length;
-        if (!source || source.length === 0) {
-            for (let i = 0; i < n; i++) out[i] = 0.0;
-            return out;
-        }
+        let out = new Array(map.length).fill(0.0);
+        if (!source || source.length === 0) return out;
 
+        // Read the properties once, every read inside a binding is tracked
         let threshold = root.threshold;
         let gamma = root.gamma;
         for (let i = 0; i < map.length; i++) {
@@ -92,37 +90,38 @@ Item {
             let v1 = source[map[i].idx1] || 0.0;
             let raw = Math.min(1.0, (v0 + (v1 - v0) * map[i].frac) * root.gain);
 
-            let val = raw < threshold ? 0.0 : Math.pow((raw - threshold) * invRange, gamma);
-            out[i] = val <= 0.0 ? 0.0 : (val >= 1.0 ? 1.0 : val);
+            let val = raw < threshold ? 0.0 : Math.pow((raw - threshold) / (1 - threshold), gamma);
+            out[i] = Math.max(0.0, Math.min(1.0, val));
         }
         return out;
     }
 
-    function demoLevelsInto(n, out) {
+    function demoLevels(n) {
+        let out = [];
         let t = Date.now() / 600;
         let floor = root.continuous ? 0.0 : 0.08;
-        let denom = n - 1;
         for (let i = 0; i < n; i++) {
-            let norm = i / denom;
+            let norm = i / (n - 1);
             let wave1 = Math.sin(norm * Math.PI * 2 + t) * 0.5 + 0.5;
             let wave2 = Math.cos(norm * Math.PI * 3 - t * 0.8) * 0.3 + 0.3;
             let env = Math.sin(norm * Math.PI);
             let val = (wave1 * 0.6 + wave2 * 0.4) * env;
-            out[i] = val < floor ? floor : (val > 1.0 ? 1.0 : val);
+            out.push(Math.max(floor, Math.min(1.0, val)));
         }
         return out;
     }
 
-    function shapeWaveInto(levels, out) {
+    // Light blur between neighbours, then the fade towards the ends
+    function shapeWave(levels) {
         let edges = root.waveEdge;
         let n = levels.length;
         let ring = root.ringRadius > 0;
-        let side = ring ? 0.14 : 0.25;
-        let mid = 1.0 - 2.0 * side;
+        let out = [];
         for (let i = 0; i < n; i++) {
             let prev = i > 0 ? levels[i - 1] : (ring ? levels[n - 1] : levels[i]);
             let next = i < n - 1 ? levels[i + 1] : (ring ? levels[0] : levels[i]);
-            out[i] = (prev * side + levels[i] * mid + next * side) * (ring ? 1.0 : edges[i]);
+            let side = ring ? 0.14 : 0.25;
+            out.push((prev * side + levels[i] * (1 - 2 * side) + next * side) * (ring ? 1.0 : edges[i]));
         }
         return out;
     }
@@ -135,30 +134,16 @@ Item {
         onTriggered: root.demoTick++
     }
 
-    function computeTargets() {
-        let n = root.levelCount;
-        let buf = _ensureBuf("map", n);
-        let source = root.active ? Spectrum.barLevels : null;
-        if (root.previewDemo && root.active && (!source || source.every(v => v === 0))) {
-            demoLevelsInto(n, buf);
-        } else {
-            mapLevelsInto(source, buf);
-        }
-        if (root.continuous) {
-            let wbuf = _ensureBuf("wave", n);
-            return shapeWaveInto(buf, wbuf).slice();
-        }
-        return buf.slice();
-    }
-
     property var targets: {
-        let _active = root.active;
-        let _source = _active ? Spectrum.barLevels : null;
-        let _demo = (root.previewDemo && _active) ? root.demoTick : 0;
-        let _n = root.levelCount;
-        let _cont = root.continuous;
-        let _map = root.sourceMap;
-        return computeTargets();
+        let source = root.active ? Spectrum.barLevels : null;
+        let out;
+        if (root.previewDemo && root.active && (!source || source.every(v => v === 0))) {
+            let dummy = root.demoTick;
+            out = demoLevels(root.levelCount);
+        } else {
+            out = mapLevels(source);
+        }
+        return root.continuous ? shapeWave(out) : out;
     }
 
     property var currentLevels: []
@@ -166,30 +151,21 @@ Item {
 
     onTargetsChanged: settling = true
 
-    function packMatrix(v, o) {
-        return Qt.matrix4x4(
-            v[o] || 0.0, v[o + 1] || 0.0, v[o + 2] || 0.0, v[o + 3] || 0.0,
-            v[o + 4] || 0.0, v[o + 5] || 0.0, v[o + 6] || 0.0, v[o + 7] || 0.0,
-            v[o + 8] || 0.0, v[o + 9] || 0.0, v[o + 10] || 0.0, v[o + 11] || 0.0,
-            v[o + 12] || 0.0, v[o + 13] || 0.0, v[o + 14] || 0.0, v[o + 15] || 0.0
-        );
+    function packLevels(v, o) {
+        let m = [];
+        for (let k = 0; k < 16; k++) m.push(v[o + k] || 0.0);
+        return Qt.matrix4x4(m);
     }
 
+    // The shaders never read past count, so only the used matrices are refreshed
     function uploadLevels(v) {
-        let matrices = Math.ceil(v.length / 16);
-        if (matrices > 0) effect.levels0 = packMatrix(v, 0);
-        if (matrices > 1) effect.levels1 = packMatrix(v, 16);
-        if (matrices > 2) effect.levels2 = packMatrix(v, 32);
-        if (matrices > 3) effect.levels3 = packMatrix(v, 48);
-        if (matrices > 4) effect.levels4 = packMatrix(v, 64);
-        if (matrices > 5) effect.levels5 = packMatrix(v, 80);
-        if (matrices > 6) effect.levels6 = packMatrix(v, 96);
-        if (matrices > 7) effect.levels7 = packMatrix(v, 112);
+        for (let m = 0; m < Math.ceil(v.length / 16); m++) {
+            effect["levels" + m] = packLevels(v, m * 16);
+        }
     }
 
     Component.onCompleted: {
-        let cur = _ensureBuf("cur", root.levelCount);
-        uploadLevels(cur);
+        uploadLevels(new Array(128).fill(0.0));
         settling = true;
     }
 
@@ -204,29 +180,29 @@ Item {
             levelAnimation.pendingTime = 0.0;
 
             let target = root.targets;
-            let n = target.length;
-            let cur = root._ensureBuf("cur", n);
+            let cur = root.currentLevels;
             let rise = 1 - Math.pow(1 - root.rise, elapsed / 0.016);
             let fall = 1 - Math.pow(1 - root.fall, elapsed / 0.016);
+            let next = new Array(target.length);
             let moving = false;
             let sum = 0.0;
 
-            for (let i = 0; i < n; i++) {
+            for (let i = 0; i < target.length; i++) {
                 let t = target[i];
-                let c = cur[i];
+                let c = cur[i] || 0.0;
                 if (Math.abs(t - c) > 0.001) {
                     c += (t - c) * (t > c ? rise : fall);
                     moving = true;
                 } else {
                     c = t;
                 }
-                cur[i] = c;
+                next[i] = c;
                 sum += c;
             }
 
-            root.currentLevels = cur.slice();
-            root.energy = n > 0 ? sum / n : 0.0;
-            root.uploadLevels(cur);
+            root.currentLevels = next;
+            root.energy = next.length > 0 ? sum / next.length : 0.0;
+            root.uploadLevels(next);
             if (!moving) root.settling = false;
         }
     }
@@ -235,6 +211,7 @@ Item {
         id: effect
         anchors.fill: parent
 
+        // Filled by uploadLevels(), 16 levels per matrix
         property matrix4x4 levels0
         property matrix4x4 levels1
         property matrix4x4 levels2

@@ -33,6 +33,67 @@ GuideTab {
         duration: 7000
     }
 
+    component StartButtonContent : Item {
+        id: bRoot
+        property color textColor: ThemeBackend.blue
+        property real fillLevel: 0.0
+        property bool isHovered: false
+
+        RowLayout {
+            anchors.centerIn: parent
+            spacing: rootObj.s(10)
+
+            Text {
+                id: iconText
+                text: "󰐊"
+                font.family: ThemeBackend.iconFont
+                font.pixelSize: rootObj.s(18)
+                color: bRoot.textColor
+                Behavior on color { ColorAnimation { duration: 150 } }
+
+                property real charNorm: 0.15
+                property real bump: bRoot.fillLevel > 0.001 && bRoot.fillLevel < 0.999
+                                    ? Math.exp(-Math.pow((bRoot.fillLevel - charNorm) * 12, 2))
+                                    : 0.0
+
+                transform: [
+                    Translate { y: -iconText.bump * rootObj.s(2.5) },
+                    Scale { origin.x: width / 2; origin.y: height / 2; xScale: 1.0 + iconText.bump * 0.08; yScale: 1.0 + iconText.bump * 0.08 }
+                ]
+            }
+
+            Row {
+                spacing: 0
+                Repeater {
+                    model: Array.from(I18n.t("guide.welcome.start_tutorial"))
+                    Text {
+                        id: charText
+                        required property string modelData
+                        required property int index
+
+                        text: modelData === " " ? "\u00A0" : modelData
+                        font.family: ThemeBackend.fontFamily
+                        font.weight: Font.Bold
+                        font.pixelSize: rootObj.s(14)
+
+                        color: bRoot.textColor
+                        Behavior on color { ColorAnimation { duration: 150 } }
+
+                        property real charNorm: 0.25 + (index / 14) * 0.65
+                        property real bump: bRoot.fillLevel > 0.001 && bRoot.fillLevel < 0.999
+                                            ? Math.exp(-Math.pow((bRoot.fillLevel - charNorm) * 12, 2))
+                                            : 0.0
+
+                        transform: [
+                            Translate { y: -charText.bump * rootObj.s(2.5) },
+                            Scale { origin.x: width / 2; origin.y: height / 2; xScale: 1.0 + charText.bump * 0.08; yScale: 1.0 + charText.bump * 0.08 }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+
     Connections {
         target: rootObj
         function onActivationCounterChanged() {
@@ -73,7 +134,7 @@ GuideTab {
                 id: paddedMaskSource
                 anchors.fill: parent
                 visible: false
-                layer.enabled: welcomeTabRoot.visible
+                layer.enabled: true
                 layer.smooth: true
 
                 Image {
@@ -92,7 +153,7 @@ GuideTab {
                 id: logoColorBlock
                 anchors.fill: parent
                 visible: false
-                layer.enabled: welcomeTabRoot.visible
+                layer.enabled: true
                 layer.smooth: true
 
                 Rectangle { anchors.fill: parent; color: ThemeBackend.text }
@@ -192,110 +253,6 @@ GuideTab {
                 textColor: ThemeBackend.text
 
                 onTriggered: rootObj.gotoTab("About")
-            }
-        }
-    }
-
-    Rectangle {
-        id: pluginsCard
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: rootObj.s(24)
-        width: Math.min(parent.width - rootObj.s(48), pluginsRow.implicitWidth + rootObj.s(32))
-        height: pluginsRow.implicitHeight + rootObj.s(24)
-        radius: Math.min(ThemeBackend.borderRadius, height / 2)
-        color: Qt.alpha(ThemeBackend.mauve, 0.08)
-
-        RowLayout {
-            id: pluginsRow
-            anchors.fill: parent
-            anchors.leftMargin: rootObj.s(16)
-            anchors.rightMargin: rootObj.s(16)
-            spacing: rootObj.s(12)
-            layoutDirection: I18n.layoutDirection
-
-            Item {
-                Layout.preferredWidth: rootObj.s(40)
-                Layout.preferredHeight: rootObj.s(40)
-
-                LoaderIcon {
-                    anchors.centerIn: parent
-                    width: parent.width / 0.72
-                    height: width
-                    accentColor: ThemeBackend.mauve
-                    running: welcomeTabRoot.visible
-                    morphSpeed: 0.3
-                }
-
-                Text {
-                    anchors.centerIn: parent
-                    text: "󰏗"
-                    color: ThemeBackend.crust
-                    font.family: ThemeBackend.iconFont
-                    font.pixelSize: rootObj.s(18)
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: rootObj.s(2)
-
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: rootObj.s(8)
-                    layoutDirection: I18n.layoutDirection
-
-                    Rectangle {
-                        implicitWidth: pluginsNewLabel.implicitWidth + rootObj.s(14)
-                        implicitHeight: pluginsNewLabel.implicitHeight + rootObj.s(4)
-                        radius: height / 2
-                        color: Qt.alpha(ThemeBackend.mauve, 0.22)
-
-                        Text {
-                            id: pluginsNewLabel
-                            anchors.centerIn: parent
-                            text: I18n.t("guide.theme.community_banner.new", "New")
-                            color: ThemeBackend.mauve
-                            font.family: ThemeBackend.fontFamily
-                            font.pixelSize: rootObj.s(10)
-                            font.weight: Font.DemiBold
-                        }
-                    }
-
-                    Text {
-                        Layout.fillWidth: true
-                        text: I18n.t("guide.welcome.plugins.title", "Try community plugins")
-                        color: ThemeBackend.text
-                        font.family: ThemeBackend.fontFamily
-                        font.pixelSize: rootObj.s(15)
-                        font.bold: true
-                        horizontalAlignment: I18n.textAlignment
-                        elide: Text.ElideRight
-                    }
-                }
-
-                Text {
-                    Layout.fillWidth: true
-                    text: I18n.t("guide.welcome.plugins.desc", "Add bar modules, widgets and more made by other people")
-                    color: ThemeBackend.subtext0
-                    font.family: ThemeBackend.fontFamily
-                    font.pixelSize: rootObj.s(12)
-                    horizontalAlignment: I18n.textAlignment
-                    elide: Text.ElideRight
-                }
-            }
-
-            ClickButton {
-                implicitHeight: rootObj.s(32)
-                buttonText: I18n.t("guide.theme.community_banner.website", "Visit website")
-                buttonIcon: "󰏌"
-                accentColor: ThemeBackend.mauve
-                textColor: ThemeBackend.crust
-                cornerRadius: Math.min(ThemeBackend.borderRadius, rootObj.s(8))
-                horizontalPadding: rootObj.s(14)
-                iconFontSize: rootObj.s(13)
-                textFontSize: rootObj.s(12)
-                onTriggered: Qt.openUrlExternally(CommunityPresets.siteBase + "/marketplace")
             }
         }
     }

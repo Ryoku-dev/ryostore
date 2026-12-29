@@ -116,6 +116,7 @@ class CommandTests(unittest.TestCase):
         item = (destination / "item.toml").read_text()
         self.assertIn('upstream = "https://github.com/owner/repo"', item)
         self.assertNotIn("origin =", item)
+        self.assertFalse((destination / "NOTICE").exists())
         Integration.load(destination)
         self.shell(destination)
         with self.assertRaisesRegex(ValueError, "revision"):

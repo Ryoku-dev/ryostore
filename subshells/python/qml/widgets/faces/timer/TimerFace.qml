@@ -29,7 +29,7 @@ Item {
 
     readonly property real baseW: Scaler.s(360)
     readonly property real baseH: Scaler.s(280)
-    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
+    readonly property bool christmasRunning: Festive.decorations && root.visible
 
     Item {
         id: stage
@@ -80,8 +80,7 @@ Item {
         id: timerPanel
         FocusTimerPanel {
             scaleFn: Scaler.s
-            isActiveTab: !root.previewMode && root.Window.active
-            widgetVisible: root.visible && !root.previewMode
+            isActiveTab: root.Window.active
             contentGap: Scaler.s(16)
             persistView: true
         }
@@ -91,8 +90,7 @@ Item {
         id: stopwatchPanel
         FocusStopwatchPanel {
             scaleFn: Scaler.s
-            isActiveTab: !root.previewMode && root.Window.active
-            widgetVisible: root.visible && !root.previewMode
+            isActiveTab: root.Window.active
             contentGap: Scaler.s(16)
         }
     }
@@ -101,8 +99,7 @@ Item {
         id: pomodoroPanel
         FocusPomodoroPanel {
             scaleFn: Scaler.s
-            isActiveTab: !root.previewMode && root.Window.active
-            widgetVisible: root.visible && !root.previewMode
+            isActiveTab: root.Window.active
             contentGap: Scaler.s(16)
         }
     }

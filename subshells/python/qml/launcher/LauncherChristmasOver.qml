@@ -93,12 +93,18 @@ Item {
         height: 20 * decor.u
         property color snow: Festive.snow
         property color shade: Festive.snowShade
+        property color blue: Festive.blue
         property real rTL: decor.rTL
         property real rTR: decor.rTR
+        property real rBL: decor.rBL
+        property real rBR: decor.rBR
         onSnowChanged: requestPaint()
         onShadeChanged: requestPaint()
+        onBlueChanged: requestPaint()
         onRTLChanged: requestPaint()
         onRTRChanged: requestPaint()
+        onRBLChanged: requestPaint()
+        onRBRChanged: requestPaint()
         onPaint: {
             let ctx = getContext("2d");
             ctx.reset();
@@ -107,7 +113,7 @@ Item {
             let u = decor.u;
 
             ctx.save();
-            decor.traceRoundedRect(ctx, 0, 0, w, h, rTL, rTR, 0, 0);
+            decor.traceRoundedRect(ctx, 0, 0, w, h, rTL, rTR, rBR, rBL);
             ctx.clip();
 
             let r = Festive.rng(3167);
@@ -177,6 +183,8 @@ Item {
         property color snow: Festive.snow
         property real rBL: decor.rBL
         property real rBR: decor.rBR
+        property real rTL: decor.rTL
+        property real rTR: decor.rTR
         onSnowChanged: requestPaint()
         onRBLChanged: requestPaint()
         onRBRChanged: requestPaint()
@@ -188,7 +196,7 @@ Item {
             let u = decor.u;
 
             ctx.save();
-            decor.traceRoundedRect(ctx, 0, h - 10000, w, 10000, 0, 0, rBR, rBL);
+            decor.traceRoundedRect(ctx, 0, h - 10000, w, 10000, rTL, rTR, rBR, rBL);
             ctx.clip();
 
             function frostCorner(cx, cy, sx, sy) {
