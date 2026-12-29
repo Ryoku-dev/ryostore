@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.517,
-      "gpuMB": 141.0,
-      "launchesPerMin": 30.0,
+      "cpuPct": 0.367,
+      "gpuMB": 143.0,
+      "launchesPerMin": 20.0,
       "processes": 1,
-      "pssMB": 240.6,
+      "pssMB": 240.9,
       "unseenPidsPerMin": 6.0,
-      "wakeupsPerSec": 123.8
+      "wakeupsPerSec": 147.5
     },
     "item": {
-      "cpuPct": 0.567,
-      "gpuMB": 221.9,
-      "launchesPerMin": 109.0,
+      "cpuPct": 0.517,
+      "gpuMB": 254.0,
+      "launchesPerMin": 65.0,
       "processes": 3,
       "pssMB": 426.4,
-      "unseenPidsPerMin": 12.0,
-      "wakeupsPerSec": 133.9
+      "unseenPidsPerMin": 43.0,
+      "wakeupsPerSec": 169.1
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.05,
-    "gpuMB": 80.9,
-    "launchesPerMin": 79.0,
-    "pssMB": 185.8,
-    "wakeupsPerSec": 10.1
+    "cpuPct": 0.15,
+    "gpuMB": 111.0,
+    "launchesPerMin": 45.0,
+    "pssMB": 185.5,
+    "wakeupsPerSec": 21.6
   },
   "id": "iris",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-29T04:45:55+00:00",
+  "measuredAt": "2026-12-29T07:31:25+00:00",
   "ryoku": "2.1.1.r8835.g056b19d (container without root)",
   "tier": "heavy",
-  "version": "4.0.5",
+  "version": "4.0.6",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,
