@@ -285,6 +285,28 @@ class WelcomeTest(unittest.TestCase):
         self.assertNotIn("Super+/", source)
 
 
+@unittest.skipUnless(QS, "Quickshell is not installed")
+class FrameMusicTest(unittest.TestCase):
+    def test_the_frame_follows_the_sound_and_listens_only_then(self):
+        # A player that says nothing on MPRIS, or hangs, still sounds; one that says "playing" may be silent.
+        _, output = run(
+            {"parts/Pulse": "modules/iris/frame/IrisFramePulse.qml"},
+            {"inir/services/RyokuSound": "property bool playing: false",
+             "inir/services/MprisController": "property var activePlayer: ({ isPlaying: !RyokuSound.playing })",
+             "inir/modules/common/Config": "property var options: ({})",
+             "inir/modules/iris/style/IrisStyle": "property real density: 1",
+             "inir/modules/iris/frame/IrisFrame": ""},
+            " Pulse { id: pulse; active: true }\n"
+            " function report(at) { console.log(at + ' listens=' + pulse.children[0].held + ' moves=' + (pulse.visibleLevel > 0.1)) }\n"
+            " Timer { interval: 100; running: true; onTriggered: { probe.report('SILENT'); RyokuSound.playing = true } }\n"
+            " Timer { interval: 500; running: true; onTriggered: { probe.report('SOUND'); RyokuSound.playing = false; probe.report('STOPPED') } }",
+            types={"inir/modules/common/widgets/CavaProcess":
+                   "import QtQuick\nItem { property bool active; property int sampleCount; readonly property bool held: active\n"
+                   " property var points: active ? [80, 80, 80, 80] : []; property real normalizationCeiling: 100; property bool mirrored: false }"})
+        for line in ("SILENT listens=false moves=false", "SOUND listens=true moves=true", "STOPPED listens=false"):
+            self.assertIn(line, output)
+
+
 class MascotTest(unittest.TestCase):
     def test_the_unshipped_pack_is_neither_read_nor_warned_about(self):
         source = (INIR / "modules/common/MascotCatalog.qml").read_text()
@@ -473,6 +495,37 @@ class DockGapTest(unittest.TestCase):
         self.assertIn('Ryoku.Dock.cfg("edgeGap", 0)', (INIR / "modules/iris/frame/IrisFrame.qml").read_text())
         self.assertIn("bodyAir: IrisFrame.dockMargin", (INIR / "modules/iris/dock/IrisDock.qml").read_text())
         self.assertIn('Ryoku.Dock.cfg("edgeGap", 0)', (INIR.parent / "components/dock/shima/Surface.qml").read_text())
+
+
+class WelcomeEffectsTest(unittest.TestCase):
+    @unittest.skipUnless(QS, "Quickshell is not installed")
+    def test_continuing_never_switches_effects_back_on(self):
+        # An update from 3 opens the welcome once: its recommended effects switched low power off and glass on.
+        source = (INIR / "ShimaWelcome.qml").read_text()
+        step = re.search(r"    function _enterStep\(.*?\n    }\n", source, re.S).group(0)
+        for performance, applied in (("{ compositorBlur: true }", True),
+                                     ("{ compositorBlur: true, lowPower: true }", False),
+                                     ("{ compositorBlur: true, reduceAnimations: true }", False),
+                                     ("{ compositorBlur: false }", False)):
+            with self.subTest(performance):
+                config = {"inir/modules/common/Config": f"property var options: ({{ performance: {performance} }})"}
+                _, output = run({}, config, f"""
+ QtObject {{
+    id: root
+    property bool customSteps: true
+    property bool welcomeProfiles: false
+    property bool initialProfileApplied: false
+    property bool initialPerformanceApplied: false
+    property string selectedPerformancePreset: "balanced"
+    property string family: "iris"
+    property var familyWelcome: null
+    function applyPerformancePreset(id: string): void {{ console.log("applied " + id) }}
+{step}
+ }}
+ Component.onCompleted: {{ root._enterStep(1); console.log("entered") }}
+""")
+                self.assertIn("entered", output)
+                self.assertEqual("applied balanced" in output, applied, output)
 
 
 class PathTest(unittest.TestCase):

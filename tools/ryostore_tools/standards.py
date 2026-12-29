@@ -166,6 +166,7 @@ def readme_problems(item: Path) -> list[str]:
     problems = [f"README.md: add a \"{heading}\" section" for heading in README_HEADINGS if heading.casefold() not in headings]
     # credits belong to other people and may run as long as they need
     body = re.split(r"(?im)^#{1,3}[ \t]+credits\b", text)[0]
+    body = re.sub(r"(?m)^Based on .+ by .+https://.*$", " ", body)
     body = re.sub(r"(?s)```.*?```|!\[[^\]]*\]\([^)]*\)", " ", body)
     if any(line in text.casefold() for line in README_PLACEHOLDERS):
         problems.append("README.md: still has the starter's sentences; write your own")
@@ -182,6 +183,18 @@ def kind_of(metadata: dict[str, Any], provides: dict[str, Any] | None = None) ->
         return "subshell"
     parts = set(metadata.get("provides", {}) if provides is None else provides) - {"settings", "colorscheme", "preset"}
     return "widget" if parts == {"desktopWidgets"} and not shell.get("standaloneBar", False) else "other"
+
+
+def notice_problems(item: Path, licence: str) -> list[str]:
+    """The starter's NOTICE names its maker and adds terms to the GPL, so it needs both to be true."""
+    path = item / "NOTICE"
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    found = []
+    if "Your Name" in text or "/your-github/" in text:
+        found.append("NOTICE: put in your name and your repo")
+    if "GNU GPL version 3, section 7" in text and "GPL-3.0" not in licence:
+        found.append(f"NOTICE: its terms only work with the GPL, and item.toml says {licence}; delete NOTICE or go back to the GPL")
+    return found
 
 
 def problems(item: Path, provides: dict[str, Any] | None = None) -> list[str]:
@@ -216,5 +229,6 @@ def problems(item: Path, provides: dict[str, Any] | None = None) -> list[str]:
         found.extend(f"{where}: takes {chord}, which belongs to Ryoku" for chord in reserved_registrations(where, path.read_bytes()))
     found.extend(interpreter_problems(item))
     found.extend(readme_problems(item))
+    found.extend(notice_problems(item, str(metadata.get("license", ""))))
     found.extend(preview_problems(item, metadata))
     return found

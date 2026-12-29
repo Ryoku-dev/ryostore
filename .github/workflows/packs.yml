@@ -1,0 +1,63 @@
+name: Item archives
+
+# One archive for each item version people can install, on the `packs` release, so the Store
+# fetches an item in one go. Made only here, after a merge, from the merged files. Nothing of
+# an item is run, and a pull request never starts this. The Store checks every file in an
+# archive against the manifest and does without one that is missing.
+
+on:
+  push:
+    branches: [unstable-dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packs
+  cancel-in-progress: false
+
+jobs:
+  packs:
+    if: github.ref == 'refs/heads/unstable-dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.11"
+      - name: List the archives that are there
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view packs --repo "$GITHUB_REPOSITORY" --json id > /dev/null; then
+            gh release create packs --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false --prerelease \
+              --title "Item archives" --notes "The files of each item in one archive, named by the hash of its manifest. Made by packs.yml after a merge; the Store reads them. Nothing here is edited by hand."
+          fi
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/packs" --jq .id)
+          # an upload that broke off is not "uploaded" and is made again
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$release/assets?per_page=100" \
+            --jq '.[] | select(.state == "uploaded") | [.created_at, .name] | @tsv' | sort | cut -f2 > "$RUNNER_TEMP/have"
+      - name: Write the new ones
+        run: |
+          set -euo pipefail
+          python3 tools/packs.py --source "$GITHUB_SHA" --have "$RUNNER_TEMP/have" --spare "$RUNNER_TEMP/spare" "$RUNNER_TEMP/packs" | tee "$RUNNER_TEMP/new"
+          { echo '```'; cat "$RUNNER_TEMP/new"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # first, so there is room
+          while read -r name; do
+            gh release delete-asset packs "$name" --repo "$GITHUB_REPOSITORY" --yes
+          done < "$RUNNER_TEMP/spare"
+          find "$RUNNER_TEMP/packs" -name '*.tar.gz' -print0 | xargs -0 -r -n 5 gh release upload packs --repo "$GITHUB_REPOSITORY" --clobber

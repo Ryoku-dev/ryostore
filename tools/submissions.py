@@ -82,6 +82,7 @@ def main(argv=None) -> int:
     check.add_argument("--author", required=True, help="Your GitHub login, without @")
     check.add_argument("--repository", default="Ryoku-dev/ryostore", help="Repository owning screenshot URLs")
     commands.add_parser("github", help="Handle a metadata event from a trusted base-branch workflow")
+    commands.add_parser("support", help="Judge a pull request's support links with a read-only token, for the github command")
     commands.add_parser("labels", help="Create the repository's submission labels using GH_TOKEN")
     quality = commands.add_parser("standards", help="Check the README, description, previews and [access] of changed items")
     quality.add_argument("--base", default="origin/unstable-dev")
@@ -108,8 +109,16 @@ def main(argv=None) -> int:
                 print("\n".join(Gate(client, repository, "").deadlines()) or "Nothing to do")
                 return 0
             event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+            if args.command == "support":
+                from ryostore_tools.support import judge
+
+                verdict, head, reasons = judge(client, repository, int(event.get("pull_request", {}).get("number") or event["inputs"]["number"]))
+                print("\n".join([f"Support links: {verdict}", *(f"- {reason}" for reason in reasons)]))
+                with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as output:
+                    output.write(f"verdict={verdict}\nhead={head}\n")
+                return 0
             url = "https://github.com/" + repository + "/actions/runs/" + os.environ["GITHUB_RUN_ID"]
-            gate = Gate(client, repository, url)
+            gate = Gate(client, repository, url, (os.environ.get("SUPPORT_VERDICT", ""), os.environ.get("SUPPORT_HEAD", "")))
             decision = gate.run(event)
             if gate.labels_only:
                 print(f"Merged PR labels refreshed ({decision.origin}). Existing reviews and checks are unchanged.")
