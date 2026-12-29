@@ -48,6 +48,16 @@ Use `community` for community maintenance. A Ryoku organization member can submi
 
 The bot also labels added or updated subshells `original` for work created for Ryoku and `upstream` for ports. When a branch adds new items and updates older ones, the origin labels describe the additions. These labels are independent of maintenance.
 
+## Support links
+
+An original subshell may name its author's own Ko-fi or Buy Me a Coffee page ([items.md](items.md#support-link)). When a pull request adds or changes one, the `support` job of `submissions.yml` checks that it comes from the owner of the item's `repo` and that this person's GitHub profile names the same page. The job reads files as data and has a read-only token. Its log says what it found.
+
+- **Proven:** still open the page before you approve. The check compares names, it does not see whose face is on the page.
+- **Refused:** fix it. No approval gets past this, and a maintainer cannot add a link to someone else's item.
+- **A person must look:** GitHub did not answer, or the item in the Store has no `repo`. Rerun **Submission standards** first. If it stays, open the page yourself, ask the author through the account you know, approve the newest commit and rerun it.
+
+The links are checked when they change, not afterwards. If a page is given up or taken over later, remove the link: everybody's Store drops it at the next refresh. Anyone may remove one. A direct push skips this check, so never add a link that way. A hand edit of `support.json` that the items do not say fails `check`.
+
 ## Content
 
 **Nothing 18+**, in the work, its pictures or what they link to. `Adult content: yes` closes the pull request. Adding `declined: adult-content` does the same, and only a maintainer can undo it by removing the label.

@@ -156,6 +156,28 @@
         }
       }
     },
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service",
+        "page"
+      ],
+      "description": "Your own Ko-fi or Buy Me a Coffee page. Only for a complete subshell that is original work, and your GitHub profile has to name the same page",
+      "properties": {
+        "service": {
+          "enum": [
+            "kofi",
+            "buymeacoffee"
+          ]
+        },
+        "page": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{1,49}$",
+          "description": "The name at the end of your page's address, never the address"
+        }
+      }
+    },
     "accent": {
       "$ref": "#/$defs/colour"
     },

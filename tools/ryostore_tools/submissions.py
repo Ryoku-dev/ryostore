@@ -16,6 +16,8 @@ SHELVES = ("subshells", "rices")
 MAINTENANCE = {".github", "docs", "tools", "tests", "schema", "templates"}
 IMAGE_SUFFIXES = {".png", ".webp", ".jpg", ".jpeg"}
 OFFICIAL_CLASS = "Official status needs a Ryoku organization member or maintainer approval. Promoting a community item requires a maintainer."
+SUPPORT_LOOK = "Support link: a person must look, because GitHub did not prove whose page it is. A maintainer checks the page and approves this commit"
+SUPPORT_REFUSED = "Support link: [support] does not follow the rules in docs/items.md#support-link; the log of the support job says why"
 OFFICIAL_CLAIM = "New official = true claims require an authorized Official contribution"
 
 
@@ -150,7 +152,7 @@ def evaluate(
             products.add("/".join(parts[:2]))
         elif len(parts) == 2 and parts[0] == "measurements" and re.fullmatch(r"[a-z][a-z0-9-]{1,30}\.json", parts[1]):
             products.add("subshells/" + PurePosixPath(parts[1]).stem)
-        elif parts and (parts[0] in MAINTENANCE or len(parts) == 1 and (path.endswith(".md") or path in {"LICENSE", "NOTICE", ".gitignore", ".gitattributes"}) or len(parts) == 2 and parts[0] in SHELVES and parts[1] == "registry.json"):
+        elif parts and (parts[0] in MAINTENANCE or len(parts) == 1 and (path.endswith(".md") or path in {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", "support.json"}) or len(parts) == 2 and parts[0] in SHELVES and parts[1] == "registry.json"):
             continue
         else:
             problems.append(f"{path}: an addition goes in one folder, subshells/<id>/, and a rice in rices/<id>/")

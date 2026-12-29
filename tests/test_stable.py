@@ -132,6 +132,14 @@ class StableTests(unittest.TestCase):
         # new clients read tracks.json, which keeps the whole row
         self.assertEqual(self.show(tree, "tracks.json")["subshells"][0]["stable"]["row"]["license"], "MIT")
 
+    def test_support_links_reach_main_beside_the_registry(self):
+        links = {"schema": 1, "subshells": {"clock": {"service": "kofi", "page": "ana"}}}
+        (self.store.root / "support.json").write_bytes(json_bytes(links))
+        head = self.store.item("clock", "1.0.0").commit()
+        tree = self.view(pins({"clock": {"commit": head, "version": "1.0.0"}}))
+        self.assertEqual(self.show(tree, "support.json"), links)
+        self.assertNotIn("support", json.dumps([self.show(tree, "subshells/registry.json"), self.show(tree, "tracks.json")]))
+
     def test_a_pinned_payload_old_clients_would_reject_is_refused(self):
         preset = {"shell": {"provides": {"preset": [{"id": "clock-default", "data": {"components": {}, "system": {"glow": 1}}}]}}}
         head = self.store.item("clock", "1.0.0", manifest={"license": "MIT", **preset}, row={"metadata": {"resourceTier": "light", "score": 1}}).commit()
