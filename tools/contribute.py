@@ -132,6 +132,10 @@ def new(kind: str, name: str, where: Path) -> Path:
         if author:
             text = text.replace('"Your Name"', json.dumps(author, ensure_ascii=False))
         path.write_text(text, encoding="utf-8")
+        notice = made / "NOTICE"
+        text = notice.read_text(encoding="utf-8").replace(f"your-github/{item_id}", f"{owner or 'your-github'}/{target.name}")
+        text = text.replace("(C) 2026", f"(C) {time.localtime().tm_year}")
+        notice.write_text(text.replace("Your Name", author or "Your Name"), encoding="utf-8")
         for path in made.rglob("*.toml"):
             path.write_text(re.sub(r"(?m)^#:schema \S*/schema/", f"#:schema {SCHEMA}", path.read_text(encoding="utf-8")), encoding="utf-8")
         # the shortcut ledger is for ports of other desktops; yours says it under [access]

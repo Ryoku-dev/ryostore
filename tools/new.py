@@ -90,7 +90,7 @@ def scaffold(
 
     # Component folders and data files are named by their contribution ids.
     for path in sorted(destination.rglob("*"), key=lambda path: len(path.parts), reverse=True):
-        if path.is_file() and path.suffix in TEXT_SUFFIXES:
+        if path.is_file() and (path.suffix in TEXT_SUFFIXES or path.name == "NOTICE"):
             path.write_text(identity(path.read_text(encoding="utf-8")), encoding="utf-8")
         renamed = identity(path.name)
         if renamed != path.name:
@@ -123,6 +123,7 @@ def scaffold(
         item_text = re.sub(r'^tags = .*$', f'tags = ["{only}"]', item_text, flags=re.MULTILINE)
     if port is not None:
         item_text = item_text.replace('origin = "ryoku-original"', f'upstream = "https://github.com/{upstream}"')
+        (destination / "NOTICE").unlink()  # it speaks for a maker of an original; a port carries its upstream's
         target = destination / INTEGRATION
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(port, indent=2) + "\n", encoding="utf-8")

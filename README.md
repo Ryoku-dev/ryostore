@@ -24,6 +24,8 @@ needs a fresh review. Reinstall the hooks after reviewing policy changes.
 
 **Made something for Ryoku?** [CONTRIBUTING.md](CONTRIBUTING.md) is the whole guide: the rules, the steps and the three commands (`ryostore new`, `ryostore test`, `ryostore submit`). It also says how to send a rice, which is one button.
 
+**An original belongs to its maker.** Whoever builds on somebody's subshell credits them at the top of the README, and the Store takes no copies passed off as somebody else's own work: [the rule](CONTRIBUTING.md#an-original-belongs-to-its-maker).
+
 To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 
 ## Map
