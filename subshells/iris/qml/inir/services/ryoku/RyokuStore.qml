@@ -61,13 +61,15 @@ Scope {
 
     function put(path, value) {
         if (path in Bridge.shared) return
+        const at = Bridge.moved[path] ?? path
         store.set(store.person, path, store._clone(value))
-        store._queue("inir." + path, "settings.patch", { path: "inir." + path, value: value }, { inir: path, value: value })
+        store._queue("inir." + at, "settings.patch", { path: "inir." + at, value: value }, { inir: at, value: value })
     }
     function drop(path) {
-        if (store.get(store.person, path) === undefined && !store._pending.has("inir." + path)) return
+        const at = Bridge.moved[path] ?? path
+        if (store.get(store.person, path) === undefined && !store._pending.has("inir." + at)) return
         store.set(store.person, path, undefined)
-        store._queue("inir." + path, "settings.reset", { path: "inir." + path }, { inir: path })
+        store._queue("inir." + at, "settings.reset", { path: "inir." + at }, { inir: at })
     }
 
     function putShared(option, value) {
@@ -222,6 +224,19 @@ Scope {
             if (value === undefined) value = key.includes(":") ? store._other[key] : store.get(store._file, key)
             if (value === undefined && !key.includes(":")) value = Bridge.defaults[key]
             if (value !== undefined) shared[option] = Bridge.fromRyoku(converter, value, { fahrenheit: store.fahrenheit })
+        }
+        for (const option of Object.keys(Bridge.moved)) {
+            const at = Bridge.moved[option], value = store.get(person, at)
+            if (store.get(person, option) !== undefined) {
+                store.set(person, option, undefined)
+                if (!store._purged[option]) {
+                    store._purged[option] = true
+                    stale.push(option)
+                }
+            }
+            if (value === undefined) continue
+            store.set(person, at, undefined)
+            store.set(person, option, value)
         }
         for (const option of stale)
             store._queue("inir." + option, "settings.reset", { path: "inir." + option }, { inir: option })

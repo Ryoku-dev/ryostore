@@ -833,7 +833,7 @@ JsonObject {
     // every edge, turning the screen's corners inward.
     property JsonObject surround: JsonObject {
         property bool enable: true
-        property string music: "widget" // Organic Edge under iRiS: "widget" (its own wave) or "frame" (the frame breathes)
+        property string music: "frame" // Organic Edge under iRiS: "widget" (its own wave) or "frame" (the frame breathes)
         property string musicEdges: "sides" // "sides" | "horizontal" | "all"
         property int musicStrength: 160 // 50-300 %, maximum inward swell
         property int musicSensitivity: 140 // 50-250 %, response to quiet music

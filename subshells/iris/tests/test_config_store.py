@@ -401,6 +401,46 @@ class ConfigStore(unittest.TestCase):
         self.until(lambda: (self.stored('iris.bar.height'), self.daemon.tree()['dock']['size']), (None, 44))
         self.assertEqual(self.js('Config.options.iris.bar.height'), 42)
 
+    MUSIC = 'Config.options.iris.surround.music'
+
+    def test_a_stored_wave_nobody_picked_gives_way_to_the_frame(self):
+        # Shima 3 wrote its defaults out, the wave among them, and always moved the frame; so did a look up to 4.0.5.
+        defaults = {'enable': True, 'music': 'widget', 'musicEdges': 'sides', 'musicStrength': 160,
+                    'musicAppearance': 'etched', 'musicColour': 'pearl'}
+        for kept in (defaults, {'music': 'widget'}, {'music': 'frame'}, {'enable': True}):
+            with self.subTest(kept):
+                self.boot({'inir': {'iris': {'surround': kept}, 'background': {'edgeWidgets': {'organic': {'enable': True}}}}})
+                self.assertEqual(self.js(self.MUSIC), 'frame')
+                self.until(lambda: self.stored('iris.surround.music'), None)
+                self.settle()
+                self.assertEqual(self.js(self.MUSIC), 'frame')
+                self.assertEqual(self.stored('iris.surround.enable'), kept.get('enable'))
+                self.halt()
+                self.daemon.stop()
+
+    def test_a_refused_clearing_still_moves_the_frame(self):
+        self.daemon.refuse = {'inir.iris.surround.music'}
+        self.boot({'inir': {'iris': {'surround': {'music': 'widget'}}}})
+        self.settle()
+        self.assertEqual((self.js(self.MUSIC), self.stored('iris.surround.music')), ('frame', 'widget'))
+
+    def test_the_wave_a_person_picks_stays(self):
+        self.boot()
+        self.js('Config.setNestedValue("iris.surround.music", "widget")')
+        self.until(lambda: self.stored('iris.surround.musicDrives'), 'widget')
+        for _ in range(2):
+            self.settle()
+            self.assertEqual(self.js(self.MUSIC), 'widget')
+            tree = self.daemon.tree()
+            # what ryoku doctor up to 2.1.1 does to the file
+            tree['inir']['iris']['surround'].pop('music', None)
+            self.restart(tree)
+            self.assertEqual(self.js(self.MUSIC), 'widget')
+            self.assertEqual(self.daemon.patches(), [])
+        self.js('Config.setNestedValue("iris.surround.music", "frame")')
+        self.until(lambda: self.stored('iris.surround.musicDrives'), None)
+        self.assertEqual(self.js(self.MUSIC), 'frame')
+
     def test_custom_widgets_and_mascot_instances(self):
         self.boot({'inir': {'background': {'widgets': {'custom': {'a': {'x': 1}}}}}})
         self.assertEqual(self.js('Config.customWidgetData.a.x'), 1)

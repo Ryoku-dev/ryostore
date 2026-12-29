@@ -92,7 +92,7 @@ QtObject {
     readonly property bool musicActive: {
         Config.revision
         return root.framed && Boolean(Config.options?.background?.edgeWidgets?.organic?.enable ?? false)
-            && String(root.surround?.music ?? "widget") === "frame"
+            && String(root.surround?.music ?? "frame") === "frame"
     }
     function musicReach(edge: string): real {
         Config.revision

@@ -285,6 +285,28 @@ class WelcomeTest(unittest.TestCase):
         self.assertNotIn("Super+/", source)
 
 
+@unittest.skipUnless(QS, "Quickshell is not installed")
+class FrameMusicTest(unittest.TestCase):
+    def test_the_frame_follows_the_sound_and_listens_only_then(self):
+        # A player that says nothing on MPRIS, or hangs, still sounds; one that says "playing" may be silent.
+        _, output = run(
+            {"parts/Pulse": "modules/iris/frame/IrisFramePulse.qml"},
+            {"inir/services/RyokuSound": "property bool playing: false",
+             "inir/services/MprisController": "property var activePlayer: ({ isPlaying: !RyokuSound.playing })",
+             "inir/modules/common/Config": "property var options: ({})",
+             "inir/modules/iris/style/IrisStyle": "property real density: 1",
+             "inir/modules/iris/frame/IrisFrame": ""},
+            " Pulse { id: pulse; active: true }\n"
+            " function report(at) { console.log(at + ' listens=' + pulse.children[0].held + ' moves=' + (pulse.visibleLevel > 0.1)) }\n"
+            " Timer { interval: 100; running: true; onTriggered: { probe.report('SILENT'); RyokuSound.playing = true } }\n"
+            " Timer { interval: 500; running: true; onTriggered: { probe.report('SOUND'); RyokuSound.playing = false; probe.report('STOPPED') } }",
+            types={"inir/modules/common/widgets/CavaProcess":
+                   "import QtQuick\nItem { property bool active; property int sampleCount; readonly property bool held: active\n"
+                   " property var points: active ? [80, 80, 80, 80] : []; property real normalizationCeiling: 100; property bool mirrored: false }"})
+        for line in ("SILENT listens=false moves=false", "SOUND listens=true moves=true", "STOPPED listens=false"):
+            self.assertIn(line, output)
+
+
 class MascotTest(unittest.TestCase):
     def test_the_unshipped_pack_is_neither_read_nor_warned_about(self):
         source = (INIR / "modules/common/MascotCatalog.qml").read_text()
