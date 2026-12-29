@@ -166,14 +166,15 @@ Row {
     }
 
     // The programs running in the background (the tray), in a small panel.
+    // Always there, so its place is known before a program needs it.
     // A gold diamond while one of them asks for attention.
     BarItem {
         id: tray
         k: root.k
-        visible: Settings.o.trayButton && Tray.count > 0
+        visible: Settings.o.trayButton
         anchors.verticalCenter: parent.verticalCenter
         active: root.isOpen("tray")
-        label: I18n.t("tray") + " · " + Tray.count
+        label: I18n.t("tray") + (Tray.count > 0 ? " · " + Tray.count : "")
         opens: "tray"
         on: root.screen
         onClicked: x => ShellState.toggle("tray", root.screen, x)

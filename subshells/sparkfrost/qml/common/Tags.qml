@@ -32,6 +32,10 @@ import Quickshell
 Singleton {
     id: root
 
+    // A tag has been drawn since the shell started. The first one can keep a
+    // slow graphics driver busy for seconds, so its page opens before it.
+    property bool drawn: false
+
     // [light, deep] per tone, as the game's title tags.
     readonly property var tones: ({
             ice: ["#5BE2FA", "#1E6F93"],

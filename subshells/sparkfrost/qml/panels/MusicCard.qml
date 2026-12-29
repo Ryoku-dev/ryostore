@@ -50,25 +50,6 @@ Item {
         }
     }
 
-    Marker {
-        x: root.hovered ? -32 : -40
-        y: (root.large ? 112 : 58) / 2 - height / 2
-        opacity: root.hovered ? 1 : 0
-        live: Media.playing && ShellState.panelOpen
-
-        Behavior on x {
-            NumberAnimation {
-                duration: Theme.t300
-                easing.type: Easing.OutCubic
-            }
-        }
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Theme.t200
-            }
-        }
-    }
-
     Loader {
         id: body
         width: root.width

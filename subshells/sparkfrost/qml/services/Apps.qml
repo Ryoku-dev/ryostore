@@ -9,6 +9,7 @@ import "../common"
 import "AppSearch.js" as Find
 import "GameFinds.js" as Finds
 import "Ways.js" as Ways
+import "HikariLink.js" as Link
 
 // Everything the launcher (launcher/) can find and start: programs, the
 // games installed through Steam, Heroic and Lutris, open windows, the
@@ -22,6 +23,7 @@ Singleton {
 
     function begin() {
         root.now = Date.now();
+        Hikari.look();
         if (!root.probed) {
             root.probed = true;
             probe.run(["sh", "-c", Ways.PROBE], text => root.have = Ways.readProbe(text));
@@ -63,6 +65,8 @@ Singleton {
     property real now: Date.now()
     property real lookedAt: 0
     property var found: []
+    // With the ones Hikari knows, each game once.
+    readonly property var shelf: Hikari.games.length > 0 && Hikari.on ? Link.join(root.found, Hikari.games) : root.found
 
     // ── Programs
     readonly property var kept: {
@@ -109,7 +113,7 @@ Singleton {
                 continue;
             // Steam's shortcuts to games: the games themselves are listed.
             const run = Settings.o.launcherGames ? String(e.execString ?? "").match(/steam:\/\/rungameid\/(\d+)/) : null;
-            if (run && root.found.some(g => g.key === run[1]))
+            if (run && root.shelf.some(g => g.key === run[1]))
                 continue;
             seen[e.id] = true;
             out.push({
@@ -126,7 +130,7 @@ Singleton {
         }
         return out.sort((a, b) => a.title.localeCompare(b.title));
     }
-    readonly property var games: Settings.o.launcherGames ? root.found.map(g => ({
+    readonly property var games: Settings.o.launcherGames ? root.shelf.map(g => ({
                 kind: "game",
                 id: "game:" + g.key,
                 title: g.name,
@@ -149,7 +153,7 @@ Singleton {
     // of its program, with a number when the program has several, and is not
     // found by its title either.
     readonly property var windows: (ToplevelManager.toplevels?.values ?? []).filter(t => t && (t.title || t.appId)).map((t, i, all) => {
-        const app = root.appOf(t.appId) ?? root.games.find(g => g.game.launcher === "steam" && t.appId === "steam_app_" + g.game.id);
+        const app = root.appOf(t.appId) ?? root.games.find(g => root.isOf(t, g));
         const hide = Privacy.titles;
         const name = app?.title || t.appId || I18n.t("lnWindow");
         const same = hide ? all.filter(o => o.appId === t.appId) : [];
@@ -173,13 +177,21 @@ Singleton {
         const c = String(appId ?? "").toLowerCase();
         return c === "" ? null : (root.apps.find(a => root.names(a).includes(c)) ?? null);
     }
+    // Whether a window is this game's: by the number in its class, or by the
+    // processes its launcher started.
+    function isOf(toplevel, item) {
+        const c = String(toplevel?.appId ?? "");
+        if (/^\d+$/.test(item.game.key) && c === "steam_app_" + item.game.key)
+            return true;
+        return Games.runs.games.length > 0 && Finds.gameOfWindow(c, "", Games.runs.games)?.key === item.game.key;
+    }
     function windowsOf(item) {
         if (item?.kind === "app") {
             const n = root.names(item);
             return root.windows.filter(w => n.includes(String(w.window.appId ?? "").toLowerCase()));
         }
-        if (item?.kind === "game" && item.game.launcher === "steam")
-            return root.windows.filter(w => w.window.appId === "steam_app_" + item.game.id);
+        if (item?.kind === "game")
+            return root.windows.filter(w => root.isOf(w.window, item));
         return [];
     }
 
@@ -462,8 +474,7 @@ Singleton {
             root.start(item.entry, action ?? null, ways ?? root.waysOf(item.id));
             return;
         case "game":
-            root.used(item.id);
-            Quickshell.execDetached(Session.clean(Find.playCommand(item.game)));
+            root.play(item);
             return;
         case "window":
             item.window.activate();
@@ -489,6 +500,31 @@ Singleton {
         case "web":
             Quickshell.execDetached(Session.clean(["xdg-open", item.address]));
             return;
+        }
+    }
+    function play(item) {
+        const g = item.game;
+        // Open already: to its window.
+        const open = root.windowsOf(item);
+        if (open.length > 0) {
+            open[0].window.activate();
+            return;
+        }
+        root.used(item.id);
+        if (g.launcher !== "hikari") {
+            Quickshell.execDetached(Session.clean(Find.playCommand(g)));
+            return;
+        }
+        if (Hikari.stateOf(g.key) === "")
+            Hikari.launch(g, ok => {
+                if (!ok && g.was)
+                    Quickshell.execDetached(Session.clean(Find.playCommand(g.was)));
+            });
+    }
+    Connections {
+        target: Hikari
+        function onFailed(name, why) {
+            Quickshell.execDetached(["notify-send", "-a", "SparkFrost", "-i", "hikari", I18n.t("hkFailed").replace("%1", name || I18n.t("hkGame")), why.slice(0, 240)]);
         }
     }
     function start(entry, action, ways) {

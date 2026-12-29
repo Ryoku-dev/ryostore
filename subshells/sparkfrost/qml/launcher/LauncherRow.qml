@@ -39,8 +39,7 @@ Item {
                     readonly property bool picked: root.current && root.plate.col === cell.index
                     width: root.width / (root.line?.per ?? 1)
                     height: root.height
-                    // A shelf that is not full stands in the middle.
-                    x: (cell.index + (root.line?.shelf ? ((root.line.per ?? 1) - root.line.items.length) / 2 : 0)) * width
+                    x: cell.index * width
 
                     Loader {
                         anchors.fill: parent
@@ -87,9 +86,9 @@ Item {
                 width: 22
                 anchors.verticalCenter: parent.verticalCenter
                 horizontalAlignment: Text.AlignRight
-                text: String(root.line?.n ?? 0).padStart(2, "0")
-                mono: true
-                font.pixelSize: 11
+                // Its key: Alt and this.
+                text: (root.line?.n ?? 10) < 10 ? root.line.n : ""
+                font.pixelSize: 12
                 color: root.current ? Theme.accent : Theme.text3
             }
             AppIcon {
@@ -173,8 +172,7 @@ Item {
                         id: key
                         anchors.centerIn: parent
                         text: "Enter"
-                        mono: true
-                        font.pixelSize: 10
+                        font.pixelSize: 11
                         color: Theme.select
                     }
                 }

@@ -11,6 +11,9 @@ Item {
     property var options: []
     property var current
     signal picked(var value)
+    // As wide as it takes for the longest name to be read in full.
+    property real widest: 0
+    implicitWidth: (root.widest + 30) * root.options.length
     readonly property real cell: root.width / Math.max(1, root.options.length)
     readonly property int at: Math.max(0, root.options.findIndex(o => o.value === root.current))
 
@@ -20,8 +23,6 @@ Item {
         width: root.cell - 8
         height: root.height
         color: Theme.alpha(Theme.lift, 0.8)
-        border.width: 1
-        border.color: Theme.alpha(Theme.khaki, 0.55)
         Behavior on x {
             NumberAnimation {
                 duration: Theme.t300
@@ -31,21 +32,9 @@ Item {
         Rectangle {
             anchors.bottom: parent.bottom
             anchors.horizontalCenter: parent.horizontalCenter
-            width: parent.width * (0.5 + 0.12 * Math.sin(pulse.t * 1.3))
+            width: parent.width
             height: 2
             color: Theme.accent
-        }
-        Star {
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: parent.height - 1 - height / 2
-            size: 12
-            stretchY: 0.7
-            color: Theme.select
-            glow: 0.5 + 0.2 * Math.sin(pulse.t * 1.3)
-        }
-        Pulse {
-            id: pulse
-            anchors.fill: parent
         }
     }
     Repeater {
@@ -62,9 +51,11 @@ Item {
             Accessible.name: tab.modelData.label
             Txt {
                 anchors.centerIn: parent
+                onImplicitWidthChanged: root.widest = Math.max(root.widest, implicitWidth)
+                Component.onCompleted: root.widest = Math.max(root.widest, implicitWidth)
                 width: Math.min(implicitWidth, parent.width - 14)
                 text: tab.modelData.label
-                font.pixelSize: 13
+                font.pixelSize: 14
                 weight: Font.Medium
                 color: tab.on ? Theme.select : (mouse.containsMouse ? Theme.text1 : Theme.text2)
                 Behavior on color {

@@ -429,25 +429,11 @@ Item {
         width: root.width - 2 * x
         spacing: 6
 
-        Row {
-            spacing: 7
-
-            Rectangle {
-                anchors.verticalCenter: parent.verticalCenter
-                width: 6
-                height: 6
-                rotation: 45
-                antialiasing: true
-                color: Theme.gold
-            }
-            Txt {
-                anchors.verticalCenter: parent.verticalCenter
-                text: root.mode === "game" ? (Games.store || I18n.t("game")).toUpperCase() : (root.mode === "music" && !Media.hidden ? (Media.site !== "" ? Media.site : Media.source).toUpperCase() : I18n.t("sound").toUpperCase())
-                font.pixelSize: 11
-                font.letterSpacing: 1.6
-                weight: Font.DemiBold
-                color: Theme.gold
-            }
+        Txt {
+            text: root.mode === "game" ? I18n.cap(Games.store || I18n.t("game")) : (root.mode === "music" && !Media.hidden ? (Media.site !== "" ? Media.site : Media.source) : I18n.t("sound"))
+            font.pixelSize: 13
+            weight: Font.Medium
+            color: Theme.gold
         }
         Txt {
             width: parent.width

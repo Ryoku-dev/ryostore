@@ -270,7 +270,9 @@ Singleton {
     Process {
         id: monitor
         // Without NetworkManager the kernel's own news: links and addresses.
-        command: root.managed ? root.nm("monitor") : ["ip", "monitor", "link", "address", "route"]
+        // It says nothing for hours, so it would outlive a shell that is
+        // killed: setpriv has it end with the shell.
+        command: ["sh", "-c", 'command -v setpriv >/dev/null && exec setpriv --pdeathsig TERM "$@"; exec "$@"', "sh"].concat(root.managed ? root.nm("monitor") : ["ip", "monitor", "link", "address", "route"])
         running: true
         stdout: SplitParser {
             onRead: _ => changed.restart()

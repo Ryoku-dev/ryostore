@@ -35,53 +35,14 @@ Item {
         }
     }
 
-    // ── Plate: Ryoku's marked box, or a pane with ticks that open out
-    Loader {
-        anchors.fill: parent
-        active: Theme.ryoku
-        sourceComponent: MarkedBox {
-            lit: root.hot
-        }
-    }
     Rectangle {
-        visible: !Theme.ryoku
         anchors.fill: parent
-        color: Theme.alpha(Theme.raised, root.hot ? 0.95 : 0.6)
-        border.width: 1
-        border.color: root.hot ? Theme.hoverEdge : Theme.hairline
+        color: Theme.alpha(Theme.raised, root.hot ? 0.95 : 0.55)
+        border.width: root.hot ? 1 : 0
+        border.color: Theme.hoverEdge
         Behavior on color {
             ColorAnimation {
                 duration: Theme.t200
-            }
-        }
-    }
-    Repeater {
-        model: Theme.ryoku ? 0 : 4
-        delegate: Item {
-            id: tick
-            required property int index
-            readonly property int sx: tick.index % 2 === 0 ? 1 : -1
-            readonly property int sy: tick.index < 2 ? 1 : -1
-            property real away: root.hot ? 3 : 0
-            x: tick.sx > 0 ? -tick.away : root.width - 1 + tick.away
-            y: tick.sy > 0 ? -tick.away : root.height - 1 + tick.away
-            Behavior on away {
-                NumberAnimation {
-                    duration: Theme.t300
-                    easing.type: Easing.OutCubic
-                }
-            }
-            Rectangle {
-                x: tick.sx > 0 ? 0 : -7
-                width: 8
-                height: 1
-                color: root.ink
-            }
-            Rectangle {
-                y: tick.sy > 0 ? 0 : -7
-                width: 1
-                height: 8
-                color: root.ink
             }
         }
     }

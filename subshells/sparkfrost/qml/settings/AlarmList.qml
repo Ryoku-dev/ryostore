@@ -31,6 +31,7 @@ Column {
             onAccepted: root.put()
         }
         Btn {
+            ends: false
             id: go
             text: I18n.t("alAdd")
             icon: "alarm"
