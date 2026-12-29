@@ -1,4 +1,5 @@
 import "../../../services"
+import "../../../services/imageBrowsers"
 import "../../common"
 import "../../common/widgets"
 import QtQuick

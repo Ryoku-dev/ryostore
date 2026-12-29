@@ -32,39 +32,34 @@ Scope {
     readonly property real lockSlideOffsetY: root.isBottom ? lockSlideDistance : -lockSlideDistance
 
     // ── Space reserver (reserves space so windows don't overlap bar) ──────────
-    PanelWindow {
+    ExclusiveZoneReserver {
         id: barSpaceReserver
         screen: root.screen
-        anchors {
-            top: !root.isBottom
-            bottom: root.isBottom
-            left: true
-            right: true
-        }
+        namespace: "quickshell:barSpaceReserver"
         // The tablet shade covers the bar from the Overlay layer, so the bar only fades — it
         // keeps its surface and its exclusive zone. Releasing the zone while the shade is open
         // let tiled windows expand into the bar's strip and jump back on close.
-        exclusionMode: (Config.ready && Config.options.bar.dynamicIsland.notchMode.enable && Config.options.bar.dynamicIsland.notchMode.overlapApps) ? ExclusionMode.Ignore : ExclusionMode.Normal
+        visible: !(Config.ready && Config.options.bar.dynamicIsland.notchMode.enable && Config.options.bar.dynamicIsland.notchMode.overlapApps)
+        anchorTop: !root.isBottom
+        anchorBottom: root.isBottom
+        anchorLeft: true
+        anchorRight: true
+        fallbackImplicitHeight: Appearance.sizes.barHeight + Appearance.rounding.screenRounding
 
         property real targetZone: Appearance.sizes.baseBarHeight + (BarInteraction.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut : 0)
         property real minZone: (Config.options.appearance.fakeScreenRounding === 3) ? Config.options.appearance.wrappedFrameThickness : 0
 
-        exclusiveZone: {
-            if (Config.ready && Config.options.bar.dynamicIsland.notchMode.enable && Config.options.bar.dynamicIsland.notchMode.overlapApps) {
-                return 0;
-            }
-            return (BarInteraction.autoHide && !Config?.options.bar.autoHide.pushWindows) ? minZone : Math.max(minZone, targetZone - barRoot.hiddenAmount);
-        }
-
-        implicitHeight: Appearance.sizes.barHeight + Appearance.rounding.screenRounding
-        color: "transparent"
-        mask: Region {}
+        exclusiveZone: Math.round((BarInteraction.autoHide && !Config?.options.bar.autoHide.pushWindows)
+            ? minZone
+            : Math.max(minZone, targetZone - barRoot.hiddenAmount))
     }
 
     // ── Main bar window ───────────────────────────────────────────────────────
     PanelWindow {
         id: barRoot
         screen: root.screen
+
+        BarStartupFrame {}
 
         property int monitorIndex: root.monitorIndex
         property bool hasActiveWindows: false
@@ -146,6 +141,20 @@ Scope {
         readonly property bool hasFullscreenWindowOnMonitor:
             HyprlandData.monitorHasFullscreenWindow(barRoot.screen?.name ?? "")
 
+        LockEdgeMotion {
+            id: barMotion
+            session: GlobalStates
+            screenName: root.screen?.name ?? ""
+            progress: root.lockTransitionProgress
+            previewFade: root.lockUsesFade
+            bottom: false
+            aligned: !root.isBottom
+            shown: barRoot.shellSeated && barRoot.hiddenAmount < Appearance.sizes.barHeight - 1
+            span: barContent.islandExtent || barContent.width
+            thickness: barContent.height
+            inset: 0
+        }
+
         // ── Shell edge slide ─────────────────────────────────────────────
         // Going fullscreen used to cut the bar and the frame to opacity 0 in a
         // single frame. They now leave through their own edge instead: the bar
@@ -153,7 +162,7 @@ Scope {
         // placement swap rides the same offset, so a bar that changes edge
         // exits through the old one and enters through the new one — the
         // direction flips on its own when the config does, halfway through.
-        property real fullscreenHide: barRoot.hasFullscreenWindowOnMonitor ? 1 : 0
+        property real fullscreenHide: barRoot.hasFullscreenWindowOnMonitor && !barMotion.holdOpen ? 1 : 0
         Behavior on fullscreenHide {
             animation: Appearance.animation.shellEdgeSlide.numberAnimation.createObject(barRoot)
         }
@@ -167,7 +176,8 @@ Scope {
         Behavior on presetHide {
             animation: Appearance.animation.shellEdgeSlide.numberAnimation.createObject(barRoot)
         }
-        readonly property real shellHide: Math.max(fullscreenHide, GlobalStates.barPlacementSwapProgress, presetHide)
+        readonly property real shellHide: Math.max(fullscreenHide, GlobalStates.barPlacementSwapProgress, presetHide,
+            GlobalStates.mediaEdgeHideFor(root.screen?.name ?? ""))
         readonly property real shellSlideY: (Config.options.bar.bottom ? 1 : -1)
             * shellHide * (Appearance.sizes.barHeight + Appearance.rounding.screenRounding)
         readonly property bool shellSeated: shellHide < 0.999
@@ -176,6 +186,7 @@ Scope {
         // ── Hover delay trigger ───────────────────────────────────────────────
         property bool hoverTriggered: false
         readonly property int hoverDelay: Config?.options.bar.autoHide.hoverDelay ?? 0
+        readonly property bool sidebarKeepsBarVisible: GlobalStates.sidebarKeepsBarVisibleFor(root.screen?.name ?? "", root.isBottom ? "bottom" : "top")
 
         Timer {
             id: hoverOpenTimer
@@ -188,7 +199,7 @@ Scope {
             target: hoverRegion
             function onContainsMouseChanged() {
                 if (hoverRegion.containsMouse) {
-                    if (barRoot.hoverDelay <= 0 || barRoot.hiddenAmount < 1 || barRoot.superShow || GlobalStates.sidebarKeepsBarVisible) {
+                    if (barRoot.hoverDelay <= 0 || barRoot.hiddenAmount < 1 || barRoot.superShow || barRoot.sidebarKeepsBarVisible) {
                         barRoot.hoverTriggered = true;
                     } else {
                         hoverOpenTimer.restart();
@@ -201,7 +212,7 @@ Scope {
         }
 
         property bool superShow: false
-        property bool mustShow: hoverTriggered || superShow || GlobalStates.sidebarKeepsBarVisible || GlobalStates.editMode || GlobalStates.anyBarPopupOpen
+        property bool mustShow: barMotion.holdOpen || hoverTriggered || superShow || sidebarKeepsBarVisible || GlobalStates.editMode || GlobalStates.anyBarPopupOpen
         // BarInteraction, not the stored flag: a touch-first family forces auto-hide off
         // without rewriting the preference the user has saved.
         property real hiddenAmount: (BarInteraction.autoHide && !mustShow) ? Appearance.sizes.barHeight : 0
@@ -283,9 +294,14 @@ Scope {
                 GlobalStates.openDesktopMenu(root.screen.name, p.x, p.y + offsetY, "bar");
             }
             visible: barRoot.shellSeated
-            opacity: (root.lockUsesFade ? 1.0 - root.lockTransitionProgress : 1.0) * (1.0 - barRoot.presetHide)
+            opacity: barMotion.alpha * (1 - barRoot.presetHide)
+            layer.enabled: barMotion.filtering && GraphicsInfo.api !== GraphicsInfo.Software
+            layer.smooth: true
+            layer.mipmap: true
+            layer.sourceRect: Qt.rect(-24, -24, width + 48, height + 48)
+            layer.effect: LockEdgeBlur { motion: barMotion }
             transform: Translate {
-                y: (root.lockUsesFade ? 0 : root.lockSlideOffsetY * root.lockTransitionProgress) + barRoot.shellSlideY
+                y: barMotion.shiftY + root.lockSlideOffsetY * barMotion.slide + barRoot.shellSlideY
             }
             anchors {
                 left: parent.left

@@ -48,6 +48,128 @@ Singleton {
         return true;
     }
 
+    /** Whether there is anywhere to go for an agent, and going there. */
+    function canOpen(agent): bool {
+        return agent?.source === "internal" || (agent?.pid ?? 0) > 0;
+    }
+    function openAgent(agent): void {
+        if (!root.focusAgent(agent) && agent?.source === "internal")
+            AiAttentionService.open("sidebar");
+    }
+    function openLabel(agent): string {
+        if (agent?.requiresAttention === true)
+            return agent.state === "needsAction" ? Translation.tr("Review") : Translation.tr("Reply");
+        return agent?.source === "internal" ? Translation.tr("Open chat")
+            : agent?.source === "desktop" ? Translation.tr("Open app") : Translation.tr("Go to terminal");
+    }
+
+    readonly property var busyStates: ["working", "thinking", "streaming", "tool", "compacting", "running"]
+    function isBusy(agent): bool {
+        return agent?.requiresAttention !== true && root.busyStates.indexOf(agent?.state ?? "") !== -1;
+    }
+    function iconFor(agent): string {
+        const name = agent?.icon || "google-gemini-symbolic.svg";
+        return name.endsWith(".svg") ? name : name + ".svg";
+    }
+    /** The project it works on, which tells two sessions apart; its own name without one. */
+    function placeOf(agent): string {
+        const folder = String(agent?.cwd ?? "").split("/").filter(part => part !== "").pop() ?? "";
+        return folder !== "" ? folder : (agent?.name || Translation.tr("AI Agent"));
+    }
+    /** Everything else known about it, on one line. */
+    function detailsOf(agent): string {
+        const metrics = root.metricsFor(agent);
+        const place = root.placeOf(agent), name = agent?.name || Translation.tr("AI Agent");
+        const context = root.formatTokens(metrics.tokensIn), out = root.formatTokens(metrics.tokensOut);
+        return [name, place !== name ? place : "", metrics.model,
+            context !== "" ? Translation.tr("%1 ctx").arg(context) : "",
+            out !== "" ? Translation.tr("%1 out").arg(out) : ""].filter(part => part !== "").join("  ·  ");
+    }
+    function clockText(seconds): string {
+        const pad = value => String(value).padStart(2, "0");
+        const total = Math.max(0, seconds || 0), hours = Math.floor(total / 3600);
+        return (hours > 0 ? hours + ":" + pad(Math.floor(total / 60) % 60) : pad(Math.floor(total / 60))) + ":" + pad(total % 60);
+    }
+
+    /** A tool call as what it is for; the tool's own name only when that says more. */
+    function toolLabel(tool): string {
+        switch (tool) {
+        case "Bash": case "BashOutput": case "KillShell":
+        case "run_command": case "shell": case "exec_command": case "command_status":
+            return Translation.tr("Running a command");
+        case "Read": case "NotebookRead":
+        case "read_file": case "view_file": case "view_file_outline": case "view_code_item":
+            return Translation.tr("Reading files");
+        case "Grep": case "Glob": case "LS":
+        case "grep_search": case "find_by_name": case "list_dir":
+            return Translation.tr("Searching files");
+        case "Edit": case "MultiEdit": case "Write": case "NotebookEdit":
+        case "edit_file": case "write_file": case "write_to_file":
+        case "replace_file_content": case "multi_replace_file_content": case "apply_patch":
+            return Translation.tr("Editing files");
+        case "WebSearch": case "WebFetch":
+        case "search_web": case "read_url_content":
+            return Translation.tr("Searching the web");
+        case "Task": case "Agent": case "invoke_subagent":
+            return Translation.tr("Running subagents");
+        case "AskUserQuestion": case "ask_question":
+            return Translation.tr("Waiting for your answer");
+        case "":
+            return Translation.tr("Running a tool");
+        }
+        // mcp__server__tool
+        const name = tool.startsWith("mcp__") ? tool.split("__")[1].replace(/^claude_ai_/, "").replace(/_/g, " ") : tool;
+        return Translation.tr("Running %1").arg(name);
+    }
+
+    /** Specific file, command or pattern the agent is touching right now (or just touched). */
+    function toolDetailFor(agent): string {
+        if (!agent)
+            return "";
+        const pending = root.pendingRequestFor(agent);
+        if (pending && pending.detail)
+            return String(pending.detail);
+        const metrics = root.metricsFor(agent);
+        if (metrics.toolDetail)
+            return String(metrics.toolDetail);
+        if ((agent.state === "working" || agent.state === "thinking") && metrics.lastToolDetail) {
+            return Translation.tr("Last: %1").arg(metrics.lastToolDetail);
+        }
+        return "";
+    }
+
+    // Track requests already answered from the UI so buttons update immediately before
+    // the next monitor sample arrives.
+    property var _answeredRequests: ({})
+
+    function pendingRequestFor(agent) {
+        const pending = agent?.pendingRequest;
+        if (!pending || !pending.id)
+            return null;
+        if (root._answeredRequests[pending.id])
+            return null;
+        return pending;
+    }
+
+    function respondToRequest(agent, action, answers): bool {
+        const pending = root.pendingRequestFor(agent);
+        if (!pending)
+            return false;
+        const reqId = String(pending.id);
+        const next = Object.assign({}, root._answeredRequests);
+        next[reqId] = true;
+        root._answeredRequests = next;
+
+        const args = ["python3", `${Directories.scriptPath}/ai/ai_status_respond.py`, reqId, String(action)];
+        if (answers && typeof answers === "object")
+            args.push(JSON.stringify(answers));
+        Quickshell.execDetached(args);
+
+        if (action === "terminal")
+            root.openAgent(agent);
+        return true;
+    }
+
     /**
      * What an agent is doing, in words.
      *
@@ -68,7 +190,7 @@ Singleton {
         case "streaming":
             return Translation.tr("Answering");
         case "tool":
-            return tool !== "" ? Translation.tr("Running %1").arg(tool) : Translation.tr("Running a tool");
+            return root.toolLabel(tool);
         case "asking":
             return Translation.tr("Waiting for your answer");
         case "needsAction":
@@ -114,7 +236,7 @@ Singleton {
     function agentsSignature(list) {
         return list.map(agent => [
             agent.id, agent.state, agent.tool ?? "", agent.requiresAttention === true, agent.name,
-            agent.announce === true
+            agent.announce === true, agent.pendingRequest?.id ?? ""
         ].join(":")).join("|");
     }
 
@@ -131,7 +253,10 @@ Singleton {
      */
     property var agentMetrics: ({})
 
-    readonly property var emptyMetrics: ({ tokensIn: 0, tokensOut: 0, model: "", tool: "", cwd: "" })
+    readonly property var emptyMetrics: ({
+        tokensIn: 0, tokensOut: 0, model: "", tool: "", cwd: "",
+        toolDetail: "", lastTool: "", lastToolDetail: ""
+    })
 
     function metricsFor(agent) {
         if (!agent || !agent.id)
@@ -148,7 +273,10 @@ Singleton {
                 tokensOut: agent.tokensOut ?? 0,
                 model: agent.model ?? "",
                 tool: agent.tool ?? "",
-                cwd: agent.cwd ?? ""
+                cwd: agent.cwd ?? "",
+                toolDetail: agent.toolDetail ?? "",
+                lastTool: agent.lastTool ?? "",
+                lastToolDetail: agent.lastToolDetail ?? ""
             };
         }
         root.agentMetrics = next;

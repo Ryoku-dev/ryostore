@@ -146,35 +146,55 @@ MouseArea {
             forceFieldFocus();
         }
     }
+    HoverHandler {
+        enabled: root.interactive && GlobalStates.screenLocked && !root.aodActive
+        onPointChanged: {
+            if (!enabled || !hovered)
+                return;
+            GlobalStates.lockHoverScreen = root.screenName;
+            GlobalStates.lockHoverPosition = point.position;
+        }
+        onHoveredChanged: {
+            if (!hovered && GlobalStates.lockHoverScreen === root.screenName)
+                GlobalStates.lockHoverScreen = "";
+        }
+    }
     hoverEnabled: true
     enabled: root.interactive
     acceptedButtons: Qt.LeftButton
-    onPressed: mouse => {
+    onPressed: {
         forceFieldFocus();
         layoutDialog.close();
         lockContextMenu.close();
-        if (Config.options.lock.rippleEffect ?? true) {
-            // Emit via GlobalStates so Background.qml (WlrLayer.Top) renders the ripple
-            // — the WlSessionLock surface renders under the background panel when locked.
-            GlobalStates.lockScreenRipple(mouse.x, mouse.y);
-        }
     }
     onPositionChanged: mouse => {
         forceFieldFocus();
     }
 
-    // Toolbar appearing animation
-    property real toolbarScale: 0.9
-    property real toolbarOpacity: 0
-    Behavior on toolbarScale {
-        NumberAnimation {
-            duration: Appearance.animation.elementMove.duration
-            easing.type: Appearance.animation.elementMove.type
-            easing.bezierCurve: Appearance.animationCurves.expressiveFastSpatial
-        }
+    // Preview surfaces are already animated by their host. The real islands
+    // follow the desktop clock even when Wayland creates this surface late.
+    readonly property real edgeProgress: root.interactive ? GlobalStates.lockEdgeProgress : 1
+    LockEdgeMotion {
+        id: topMotion
+        session: GlobalStates
+        lockSide: true
+        screenName: root.screenName
+        progress: root.edgeProgress
+        bottom: false
+        span: topToolbars.width
+        thickness: topToolbars.height
+        inset: topToolbars.y
     }
-    Behavior on toolbarOpacity {
-        animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+    LockEdgeMotion {
+        id: bottomMotion
+        session: GlobalStates
+        lockSide: true
+        screenName: root.screenName
+        progress: root.edgeProgress
+        bottom: true
+        span: bottomToolbars.width
+        thickness: bottomToolbars.height
+        inset: root.height - bottomToolbars.y - bottomToolbars.height
     }
 
     // How far an item at the bottom edge travels to leave the screen, scaled by the AOD.
@@ -188,8 +208,6 @@ MouseArea {
         root.applyIslandOrder("left");
         root.applyIslandOrder("right");
         forceFieldFocus();
-        toolbarScale = 1;
-        toolbarOpacity = 1;
     }
 
     // Key presses
@@ -242,6 +260,7 @@ MouseArea {
 
     // Notifications (read-only)
     Loader {
+        id: lockNotificationsLoader
         readonly property bool notifsOnTop: Config.options.lock.notifications.position.startsWith("top")
         readonly property bool notifsOnLeft: Config.options.lock.notifications.position.endsWith("left")
         // Placed by x/y, not by switching anchors: on a change of corner the new anchor
@@ -251,8 +270,8 @@ MouseArea {
         x: notifsOnLeft ? margin : parent.width - width - margin
         y: notifsOnTop ? margin : parent.height - height - margin
         active: Config.options.lock.notifications.enable
-        scale: root.toolbarScale
-        opacity: root.toolbarOpacity * (1 - root.aodProgress)
+        scale: 0.9 + 0.1 * root.edgeProgress
+        opacity: topMotion.smooth((root.edgeProgress - 0.25) / 0.75) * (1 - root.aodProgress)
         visible: opacity > 0
         sourceComponent: LockNotifications {
             sampleList: root.sampleNotifications
@@ -269,8 +288,15 @@ MouseArea {
         }
         spacing: 12
         z: 5
+        opacity: topMotion.alpha
+        layer.enabled: topMotion.filtering && GraphicsInfo.api !== GraphicsInfo.Software
+        layer.smooth: true
+        layer.mipmap: true
+        layer.sourceRect: Qt.rect(-24, -24, width + 48, height + 48)
+        layer.effect: LockEdgeBlur { motion: topMotion }
         transform: Translate {
-            y: -(topToolbars.height + topToolbars.anchors.topMargin + 20) * root.aodProgress
+            y: topMotion.shiftY - (topToolbars.height + topToolbars.anchors.topMargin + 20)
+                * (root.aodProgress + topMotion.slide)
         }
 
         // Now Playing island
@@ -279,8 +305,8 @@ MouseArea {
             
             readonly property bool showNowPlaying: (Config.options.lock.nowPlaying ?? true) && MprisController.activePlayer !== null
             
-            opacity: root.toolbarOpacity * (showNowPlaying ? 1 : 0)
-            scale: root.toolbarScale * (showNowPlaying ? 1 : 0.8)
+            opacity: showNowPlaying ? 1 : 0
+            scale: showNowPlaying ? 1 : 0.8
             visible: opacity > 0.01
 
             Behavior on opacity {
@@ -297,7 +323,7 @@ MouseArea {
             }
 
             transform: Translate {
-                y: nowPlayingIsland.showNowPlaying ? (1.0 - root.toolbarOpacity) * -40 : -40
+                y: nowPlayingIsland.showNowPlaying ? 0 : -40
                 Behavior on y {
                     NumberAnimation {
                         duration: Appearance.animation.elementMove.duration
@@ -404,34 +430,6 @@ MouseArea {
         Toolbar {
             id: lockPill
 
-            opacity: root.toolbarOpacity
-            scale: root.toolbarScale
-            visible: opacity > 0.01
-
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: 250
-                    easing.type: Easing.OutCubic
-                }
-            }
-            Behavior on scale {
-                NumberAnimation {
-                    duration: 250
-                    easing.type: Easing.OutBack
-                }
-            }
-
-            transform: Translate {
-                y: (1.0 - root.toolbarOpacity) * -40
-                Behavior on y {
-                    NumberAnimation {
-                        duration: Appearance.animation.elementMove.duration
-                        easing.type: Appearance.animation.elementMove.type
-                        easing.bezierCurve: Appearance.animationCurves.expressiveFastSpatial
-                    }
-                }
-            }
-
             Item {
                 // Square, so the pill is a circle at the toolbar's own height.
                 implicitWidth: Math.max(0, Appearance.sizes.toolbarHeight - lockPill.padding * 2)
@@ -456,8 +454,8 @@ MouseArea {
             implicitWidth: sportsToolbar.implicitWidth
             implicitHeight: sportsToolbar.implicitHeight
 
-            opacity: root.toolbarOpacity * (showSports ? 1 : 0)
-            scale: (pressed ? 0.95 : 1.0) * root.toolbarScale * (showSports ? 1 : 0.8)
+            opacity: showSports ? 1 : 0
+            scale: (pressed ? 0.95 : 1.0) * (showSports ? 1 : 0.8)
             visible: opacity > 0.01
 
             Behavior on opacity {
@@ -474,7 +472,7 @@ MouseArea {
             }
 
             transform: Translate {
-                y: sportsIsland.showSports ? (1.0 - root.toolbarOpacity) * -40 : -40
+                y: sportsIsland.showSports ? 0 : -40
                 Behavior on y {
                     NumberAnimation {
                         duration: Appearance.animation.elementMove.duration
@@ -524,7 +522,7 @@ MouseArea {
                         }
                     }
                 }
-                NumberAnimation { target: sportsIsland; property: "opacity"; to: root.toolbarOpacity; duration: 150; easing.type: Easing.OutSine }
+                NumberAnimation { target: sportsIsland; property: "opacity"; to: 1; duration: 150; easing.type: Easing.OutSine }
             }
 
             Toolbar {
@@ -662,10 +660,8 @@ MouseArea {
 
 
 
-    // Main toolbar: password box
     // The keyboard the lock surface draws for itself. It sits at the bottom and the three
-    // islands ride up above it — the same thing Android does when a field is focused, and the
-    // reason mainIsland's bottomMargin already had a Behavior on it.
+    // islands ride up above it when a field is focused.
     Loader {
         id: touchKeyboardLoader
         active: root.touchKeyboardAvailable
@@ -677,14 +673,14 @@ MouseArea {
             bottomMargin: 12
         }
         // Explicit, not implicit: a Loader anchored on three sides has a width but no height,
-        // and mainIsland's margin reads this back to know how far to lift.
+        // and the toolbar margin reads this back to know how far to lift.
         height: touchKeyboardLoader.item?.implicitHeight ?? 0
         opacity: root.touchKeyboardShown ? 1 : 0
         Behavior on opacity {
             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
         }
         transform: Translate {
-            y: root.aodSlideDown(touchKeyboardLoader)
+            y: root.aodSlideDown(touchKeyboardLoader) + (touchKeyboardLoader.height + 24) * bottomMotion.smooth((1 - root.edgeProgress) / 0.76)
         }
 
         sourceComponent: LockTouchKeyboard {
@@ -696,10 +692,16 @@ MouseArea {
         }
     }
 
-    Toolbar {
-        id: mainIsland
+    // One tight layer for all three pills. Keep the field centred at rest,
+    // even when one of the side toolbars has no visible buttons.
+    Item {
+        id: bottomToolbars
+        readonly property real leftSpace: leftIsland.visible ? leftIsland.width + leftIsland.anchors.rightMargin : 0
+        readonly property real rightSpace: rightIsland.visible ? rightIsland.width + rightIsland.anchors.leftMargin : 0
+        width: leftSpace + mainIsland.width + rightSpace
+        height: mainIsland.height
+        x: Math.round((root.width - mainIsland.width) / 2) - leftSpace
         anchors {
-            horizontalCenter: parent.horizontalCenter
             bottom: parent.bottom
             // Cleared by the keyboard when it is up, so the field being typed into is never
             // the thing the keyboard covers.
@@ -711,11 +713,23 @@ MouseArea {
             animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
         }
 
-        scale: root.toolbarScale
-        opacity: root.toolbarOpacity
+        opacity: bottomMotion.alpha
+        layer.enabled: bottomMotion.filtering && GraphicsInfo.api !== GraphicsInfo.Software
+        layer.smooth: true
+        layer.mipmap: true
+        layer.sourceRect: Qt.rect(-24, -24, width + 48, height + 48)
+        layer.effect: LockEdgeBlur { motion: bottomMotion }
         transform: Translate {
-            y: root.aodSlideDown(mainIsland)
+            x: (bottomToolbars.leftSpace - bottomToolbars.rightSpace) / 2 * bottomMotion.fold
+            y: root.aodSlideDown(bottomToolbars) + bottomMotion.shiftY
+                + (root.height - bottomToolbars.y + 20) * bottomMotion.slide
         }
+    }
+
+    Toolbar {
+        id: mainIsland
+        parent: bottomToolbars
+        x: bottomToolbars.leftSpace
 
         // Fingerprint
         Loader {
@@ -937,16 +951,12 @@ MouseArea {
     // Left toolbar
     Toolbar {
         id: leftIsland
+        parent: bottomToolbars
         anchors {
             right: mainIsland.left
             top: mainIsland.top
             bottom: mainIsland.bottom
             rightMargin: 10
-        }
-        scale: root.toolbarScale
-        opacity: root.toolbarOpacity
-        transform: Translate {
-            y: root.aodSlideDown(mainIsland)
         }
         visible: batteryButton.visible || capsLockPill.visible || nextAlarmButton.visible || weatherButton.visible || layoutSwitcherButton.visible || touchKeyboardButton.visible || keepAwakeButton.visible || modeButton.visible
 
@@ -1422,6 +1432,7 @@ MouseArea {
     // Right toolbar
     Toolbar {
         id: rightIsland
+        parent: bottomToolbars
         anchors {
             left: mainIsland.right
             top: mainIsland.top
@@ -1429,11 +1440,6 @@ MouseArea {
             leftMargin: 10
         }
 
-        scale: root.toolbarScale
-        opacity: root.toolbarOpacity
-        transform: Translate {
-            y: root.aodSlideDown(mainIsland)
-        }
         // An island whose every item has been taken off is an empty pill, and
         // an empty pill on the lock screen reads as something failing to load.
         visible: sleepButton.visible || powerButton.visible || rebootButton.visible
@@ -1567,8 +1573,8 @@ MouseArea {
         scale: 0.8
         transformOrigin: Item.Bottom
         
-        x: leftIsland.x + layoutSwitcherButton.x + (layoutSwitcherButton.width - width) / 2
-        y: leftIsland.y - height - 10
+        x: bottomToolbars.x + leftIsland.x + layoutSwitcherButton.x + (layoutSwitcherButton.width - width) / 2
+        y: bottomToolbars.y - height - 10
         
         width: 140
         height: layoutList.implicitHeight + 16
@@ -1666,6 +1672,14 @@ MouseArea {
     Connections {
         target: GlobalStates
         function onScreenLockedChanged() {
+            // Sample the field before the exit slide. Use its layout position so
+            // an AOD translation cannot move the origin outside the output.
+            if (!GlobalStates.screenLocked && root.interactive && root.screenName !== ""
+                    && root.width > 0 && root.height > 0) {
+                const x = bottomToolbars.x + mainIsland.x + mainIsland.width / 2;
+                const y = bottomToolbars.y + mainIsland.y + mainIsland.height / 2;
+                GlobalStates.unlockRippleRequested(root.screenName, Qt.point(x / root.width, y / root.height));
+            }
             layoutDialog.close();
             lockContextMenu.close();
         }
@@ -1677,13 +1691,13 @@ MouseArea {
         z: 55
         active: GlobalStates.aodUsesClockFace && root.aodProgress > 0
         sourceComponent: AodClockFace {
+            notificationCount: lockNotificationsLoader.item?.filtered.length ?? -1
             running: root.aodActive
             opacity: root.aodProgress
         }
     }
 
-    // Over the AOD a click only wakes it: nothing hidden under the pointer is pressed,
-    // and no ripple is drawn on the black. Moving the mouse continuously for at least 1s wakes it.
+    // Over the AOD a click only wakes it. Moving the mouse continuously for at least 1s wakes it.
     MouseArea {
         id: aodCatcher
         anchors.fill: parent

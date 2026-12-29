@@ -30,3 +30,4 @@ GeminiApiStrategy 1.0 GeminiApiStrategy.qml
 ModelCatalog 1.0 ModelCatalog.qml
 singleton OllamaCatalog 1.0 OllamaCatalog.qml
 OpenAiCompatStrategy 1.0 OpenAiCompatStrategy.qml
+singleton LlamaCppCatalog 1.0 LlamaCppCatalog.qml

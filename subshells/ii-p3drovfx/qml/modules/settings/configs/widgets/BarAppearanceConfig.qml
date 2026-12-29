@@ -35,12 +35,15 @@ Item {
     readonly property var roundingNames: [Translation.tr("No"), Translation.tr("Yes"), Translation.tr("Windowed"), Translation.tr("Wrapped"), Translation.tr("Edge")]
 
     // What the pointer is trying on the preview, named; "" when nothing differs from the saved look.
+    property var triedBackdrop: null
+    property var triedRounding: null
+
     readonly property string tryingName: {
         const pick = (tried, saved, names) => tried !== null && tried !== undefined && tried !== saved ? names[tried] : "";
         return pick(shapePicker.tried, root.bar.cornerStyle, root.cornerNames)
             || pick(groupPicker.tried, root.bar.barGroupStyle, root.groupNames)
-            || pick(backdropPicker.tried, root.bar.barBackgroundStyle, root.backgroundNames)
-            || pick(roundingPicker.tried, Config.options.appearance.fakeScreenRounding, root.roundingNames);
+            || pick(root.triedBackdrop, root.bar.barBackgroundStyle, root.backgroundNames)
+            || pick(root.triedRounding, Config.options.appearance.fakeScreenRounding, root.roundingNames);
     }
 
     readonly property var cornerOptions: {
@@ -49,7 +52,7 @@ Item {
             { "value": 0, "label": Translation.tr("Hug"), "description": Translation.tr("Edge to edge, the screen curving into it"), "icon": "line_curve", "shape": MaterialShape.Shape.Cookie9Sided },
             { "value": 1, "label": Translation.tr("Float"), "description": Translation.tr("A rounded bar off the edge"), "icon": "page_header", "shape": MaterialShape.Shape.Clover4Leaf, "enabled": !ShellModePolicy.wrappedFrameActive },
             { "value": 2, "label": Translation.tr("Rect"), "description": Translation.tr("Square corners, off the edge"), "icon": "toolbar", "shape": MaterialShape.Shape.Cookie4Sided, "enabled": !islandsBackground },
-            { "value": 3, "label": Translation.tr("Island"), "description": Translation.tr("A pill hanging from the centre"), "icon": "water_drop", "shape": MaterialShape.Shape.SoftBurst, "enabled": !islandsBackground }
+            { "value": 3, "label": Translation.tr("Island"), "description": Translation.tr("A pill hanging from the centre"), "icon": "water_drop", "shape": MaterialShape.Shape.SoftBurst, "enabled": !islandsBackground && !ShellModePolicy.connectModeActive }
         ];
         // Which styles the centred island fits in is ShellModePolicy's to state.
         if (root.centredIsland) {
@@ -62,8 +65,8 @@ Item {
     }
 
     function setCornerStyle(value) {
-        if (value === 3 && !root.bar.vertical && Config.options.sidebar.sidebarStyle === "connect")
-            Config.options.sidebar.sidebarStyle = "default";
+        if (value === 3 && ShellModePolicy.connectModeActive)
+            return;
         Config.options.bar.cornerStyle = value;
     }
 
@@ -135,8 +138,8 @@ Item {
             height: stage.preferredHeight
             styleOverride: shapePicker.tried ?? -1
             groupOverride: groupPicker.tried ?? -1
-            backgroundOverride: backdropPicker.tried ?? -1
-            roundingOverride: roundingPicker.tried ?? -1
+            backgroundOverride: root.triedBackdrop ?? -1
+            roundingOverride: root.triedRounding ?? -1
         }
 
         // What the bar above is wearing, or what is being tried on it.
@@ -299,25 +302,44 @@ Item {
                     text: Translation.tr("Use primary container color for pill/island group backgrounds")
                 }
             }
+
+            ConfigSlider {
+                Layout.topMargin: 4
+                buttonIcon: "space_bar"
+                text: Translation.tr("Widget spacing")
+                value: root.bar.widgetSpacing ?? 4
+                usePercentTooltip: false
+                tooltipContent: `${Math.round(root.bar.widgetSpacing ?? 4)} px`
+                from: 0
+                to: 24
+                stepSize: 1
+                onValueChanged: Config.options.bar.widgetSpacing = Math.round(value)
+                StyledToolTip {
+                    text: Translation.tr("The gap between bar widgets; each widget keeps the same small inset on its sides")
+                }
+            }
         }
 
         // ── Background ────────────────────────────────────────────────────
-        ContentSection {
-            icon: "format_paint"
-            title: Translation.tr("Background & Colors")
+        LazyBlock {
+            placeholderHeight: 380
+            ContentSection {
+                icon: "format_paint"
+                title: Translation.tr("Background & Colors")
 
-            BarChoiceCards {
-                id: backdropPicker
-                Layout.fillWidth: true
-                options: [
-                    { "value": 1, "label": Translation.tr("Visible"), "description": Translation.tr("Always a solid bar"), "icon": "visibility", "shape": MaterialShape.Shape.Cookie9Sided, "enabled": !ShellModePolicy.barPositionLocked },
-                    { "value": 2, "label": Translation.tr("Adaptive"), "description": Translation.tr("Solid only while windows are open"), "icon": "masked_transitions", "shape": MaterialShape.Shape.Cookie12Sided, "enabled": !ShellModePolicy.barPositionLocked },
-                    { "value": 0, "label": Translation.tr("Transparent"), "description": Translation.tr("Widgets on the wallpaper"), "icon": "opacity", "shape": MaterialShape.Shape.Flower },
-                    { "value": 3, "label": Translation.tr("Islands"), "description": Translation.tr("One plate per group"), "icon": "grid_view", "shape": MaterialShape.Shape.Clover4Leaf }
-                ]
-                currentValue: root.bar.barBackgroundStyle
-                onSelected: value => root.setBackgroundStyle(value)
-            }
+                BarChoiceCards {
+                    id: backdropPicker
+                    Layout.fillWidth: true
+                    options: [
+                        { "value": 1, "label": Translation.tr("Visible"), "description": Translation.tr("Always a solid bar"), "icon": "visibility", "shape": MaterialShape.Shape.Cookie9Sided, "enabled": !ShellModePolicy.barPositionLocked },
+                        { "value": 2, "label": Translation.tr("Adaptive"), "description": Translation.tr("Solid only while windows are open"), "icon": "masked_transitions", "shape": MaterialShape.Shape.Cookie12Sided, "enabled": !ShellModePolicy.barPositionLocked },
+                        { "value": 0, "label": Translation.tr("Transparent"), "description": Translation.tr("Widgets on the wallpaper"), "icon": "opacity", "shape": MaterialShape.Shape.Flower },
+                        { "value": 3, "label": Translation.tr("Islands"), "description": Translation.tr("One plate per group"), "icon": "grid_view", "shape": MaterialShape.Shape.Clover4Leaf }
+                    ]
+                    currentValue: root.bar.barBackgroundStyle
+                    onSelected: value => root.setBackgroundStyle(value)
+                    onTriedChanged: root.triedBackdrop = tried
+                }
 
             BarHint {
                 Layout.topMargin: 4
@@ -414,26 +436,30 @@ Item {
                 currentValue: root.bar.expressiveColorTheme
                 onSelected: value => Config.options.bar.expressiveColorTheme = value
             }
+            }
         }
 
         // ── Screen corners ────────────────────────────────────────────────
-        ContentSection {
-            icon: "fullscreen_exit"
-            title: Translation.tr("Fake screen rounding")
+        LazyBlock {
+            placeholderHeight: 280
+            ContentSection {
+                icon: "fullscreen_exit"
+                title: Translation.tr("Fake screen rounding")
 
-            BarChoiceCards {
-                id: roundingPicker
-                Layout.fillWidth: true
-                options: [
-                    { "value": 0, "label": Translation.tr("No"), "description": Translation.tr("Square screen corners"), "icon": "crop_square", "shape": MaterialShape.Shape.Square },
-                    { "value": 1, "label": Translation.tr("Yes"), "description": Translation.tr("Rounded corners, always"), "icon": "rounded_corner", "shape": MaterialShape.Shape.Cookie9Sided },
-                    { "value": 2, "label": Translation.tr("Windowed"), "description": Translation.tr("Square while a window is fullscreen"), "icon": "fullscreen_exit", "shape": MaterialShape.Shape.Cookie7Sided },
-                    { "value": 3, "label": Translation.tr("Wrapped"), "description": Translation.tr("A frame around the screen"), "icon": "capture", "shape": MaterialShape.Shape.Cookie12Sided, "enabled": ShellModePolicy.barEnabled && !ShellModePolicy.barPositionLocked && !ShellModePolicy.floatStyleActive },
-                    { "value": 4, "label": Translation.tr("Edge"), "description": Translation.tr("Curves where the bar meets the edge"), "icon": "border_top", "shape": MaterialShape.Shape.SoftBurst, "enabled": !ShellModePolicy.barPositionLocked }
-                ]
-                currentValue: Config.options.appearance.fakeScreenRounding
-                onSelected: value => Config.options.appearance.fakeScreenRounding = value
-            }
+                BarChoiceCards {
+                    id: roundingPicker
+                    Layout.fillWidth: true
+                    options: [
+                        { "value": 0, "label": Translation.tr("No"), "description": Translation.tr("Square screen corners"), "icon": "crop_square", "shape": MaterialShape.Shape.Square },
+                        { "value": 1, "label": Translation.tr("Yes"), "description": Translation.tr("Rounded corners, always"), "icon": "rounded_corner", "shape": MaterialShape.Shape.Cookie9Sided },
+                        { "value": 2, "label": Translation.tr("Windowed"), "description": Translation.tr("Square while a window is fullscreen"), "icon": "fullscreen_exit", "shape": MaterialShape.Shape.Cookie7Sided },
+                        { "value": 3, "label": Translation.tr("Wrapped"), "description": Translation.tr("A frame around the screen"), "icon": "capture", "shape": MaterialShape.Shape.Cookie12Sided, "enabled": ShellModePolicy.barEnabled && !ShellModePolicy.barPositionLocked && !ShellModePolicy.floatStyleActive },
+                        { "value": 4, "label": Translation.tr("Edge"), "description": Translation.tr("Curves where the bar meets the edge"), "icon": "border_top", "shape": MaterialShape.Shape.SoftBurst, "enabled": !ShellModePolicy.barPositionLocked }
+                    ]
+                    currentValue: Config.options.appearance.fakeScreenRounding
+                    onSelected: value => Config.options.appearance.fakeScreenRounding = value
+                    onTriedChanged: root.triedRounding = tried
+                }
 
             BarHint {
                 Layout.topMargin: 4
@@ -458,6 +484,7 @@ Item {
                 to: 25
                 stepSize: 1
                 onValueChanged: Config.options.appearance.wrappedFrameThickness = value
+            }
             }
         }
 

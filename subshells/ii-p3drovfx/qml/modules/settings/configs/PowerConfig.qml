@@ -27,9 +27,16 @@ Item {
         powerRoot.activeSubPage = Qt.resolvedUrl(page);
     }
 
-    // Live temperature on the thermals strip, only while the page is on screen
-    Component.onCompleted: FanControl.watchers += 1
-    Component.onDestruction: FanControl.watchers -= 1
+    // Live temperature on the thermals strip and the charge limit tile, only while the page is on screen
+    Component.onCompleted: {
+        IdleTimeouts.run();
+        FanControl.watchers += 1;
+        ChargeLimit.watchers += 1;
+    }
+    Component.onDestruction: {
+        FanControl.watchers -= 1;
+        ChargeLimit.watchers -= 1;
+    }
 
     ContentPage {
         id: root
@@ -76,7 +83,7 @@ Item {
                     }
                     StyledText {
                         Layout.fillWidth: true
-                        text: Translation.tr("No battery on this machine, so only the power mode and the thermals apply.")
+                        text: Translation.tr("No battery detected. You can still adjust power mode and idle times.")
                         font.pixelSize: Appearance.font.pixelSize.smaller
                         color: Appearance.colors.colSubtext
                         wrapMode: Text.WordWrap
@@ -102,9 +109,9 @@ Item {
                 id: tiles
                 Layout.fillWidth: true
                 readonly property int tileHeight: 200
-                readonly property int count: (Battery.available ? 2 : 0) + 1 + (KeyboardBacklight.available ? 1 : 0)
+                readonly property int count: (Battery.available ? 2 : 0) + 2 + (KeyboardBacklight.available ? 1 : 0)
                 readonly property int maxCols: Math.max(1, Math.floor((width + spacing) / (300 + spacing)))
-                columns: tiles.maxCols >= tiles.count ? tiles.count : (tiles.maxCols >= 2 ? 2 : 1)
+                columns: Math.ceil(tiles.count / Math.ceil(tiles.count / tiles.maxCols))
                 spacing: 12
                 readonly property real tileWidth: (width - spacing * (columns - 1)) / columns
 
@@ -124,6 +131,20 @@ Item {
                 }
 
                 ColorsFeatureTile {
+                    width: tiles.tileWidth
+                    height: tiles.tileHeight
+                    symbol: "lock_clock"
+                    title: Translation.tr("Lock & suspend timers")
+                    checked: IdleTimeouts.ready && (IdleTimeouts.current.lock > 0 || IdleTimeouts.current.suspend > 0)
+                    showSwitch: false
+                    configurable: true
+                    summary: IdleTimeouts.ready
+                        ? Translation.tr("Lock: %1 · Suspend: %2").arg(IdleTimeouts.duration(IdleTimeouts.current.lock)).arg(IdleTimeouts.duration(IdleTimeouts.current.suspend))
+                        : IdleTimeouts.message || Translation.tr("Loading…")
+                    onConfigureRequested: powerRoot.open("power/IdleTimeoutsConfig.qml")
+                }
+
+                ColorsFeatureTile {
                     visible: Battery.available
                     width: tiles.tileWidth
                     height: tiles.tileHeight
@@ -140,20 +161,48 @@ Item {
                 }
 
                 ColorsFeatureTile {
-                    id: chargeTile
                     visible: Battery.available
                     width: tiles.tileWidth
                     height: tiles.tileHeight
-                    symbol: "battery_status_good"
+                    symbol: "eco"
                     shapeOn: MaterialShape.Shape.Clover4Leaf
-                    title: Translation.tr("Charge finished")
-                    checked: Config.options.battery.notifyCharged ?? true
+                    title: Translation.tr("Charge limit")
+                    // A Framework sets it through its EC (ii-fand), on its own page: the kernel driver
+                    // stays out of the way there, so ii-charge usually finds nothing to write to
+                    readonly property bool framework: FanControl.frameworkReady || (FanControl.isFramework && !ChargeLimit.supported)
+                    readonly property int frameworkLimit: FanControl.frameworkStatus?.chargeLimit ?? (Battery.chargeLimitActive ? Battery.chargeLimit : 100)
+                    checked: framework ? (ChargeLimit.wantedOn ?? frameworkLimit < 100) : ChargeLimit.limitOn
+                    configurable: true
+                    readonly property string page: framework ? "power/FrameworkConfig.qml" : "power/ChargeLimitConfig.qml"
                     summary: {
-                        const end = Battery.chargeLimitActive ? Translation.tr("at the %1 % limit").arg(Battery.chargeLimit) : Translation.tr("at 100 %");
-                        return checked ? Translation.tr("Notifies once per charge, %1.").arg(end)
-                                       : Translation.tr("Off. Charging ends quietly %1.").arg(end);
+                        if (framework && !FanControl.frameworkReady)
+                            return Translation.tr("Setup needed");
+                        if (framework)
+                            return frameworkLimit < 100 ? Translation.tr("Stops at %1 % to spare the battery.").arg(frameworkLimit)
+                                                        : Translation.tr("Off. Charges to 100 %. A limit slows the battery's ageing.");
+                        if (ChargeLimit.ready && !ChargeLimit.supported)
+                            return Translation.tr("Not available: the kernel offers no control for this battery.");
+                        if (ChargeLimit.fullOnce)
+                            return Translation.tr("Charging to 100 % this time. The limit returns when you unplug.");
+                        if (ChargeLimit.biosMode)
+                            return Translation.tr("Off. The BIOS charging mode applies: %1.").arg(ChargeLimit.modeLabel(ChargeLimit.biosMode));
+                        if (!ChargeLimit.limitOn)
+                            return Translation.tr("Off. Charges to 100 %. A limit slows the battery's ageing.");
+                        const end = ChargeLimit.adjustable ? ChargeLimit.chosenEnd : ChargeLimit.toggleLimit;
+                        return end > 0 ? Translation.tr("Stops at %1 % to spare the battery.").arg(end)
+                                       : Translation.tr("On. The firmware stops early to spare the battery.");
                     }
-                    onToggled: value => Config.options.battery.notifyCharged = value
+                    onToggled: value => {
+                        if (framework && FanControl.frameworkReady && FanControl.daemonRunning && !FanControl.busy) {
+                            FanControl.applyFramework({ "chargeLimit": value ? 80 : 100 });
+                        } else if (!framework && ChargeLimit.canApply) {
+                            ChargeLimit.setEnabled(value);
+                        } else {
+                            ChargeLimit.bounce(value);
+                            powerRoot.open(page);
+                        }
+                    }
+                    onConfigureRequested: powerRoot.open(page)
                 }
 
                 ColorsFeatureTile {

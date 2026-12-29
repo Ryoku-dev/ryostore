@@ -31,58 +31,36 @@ MouseArea { // Notification group area
     property int entranceTrigger: -1
     property bool entranceAnimationsEnabled: false
     property int globalIndex: 0
+    property int rowIndex: -1
+    readonly property int effectiveRowIndex: rowIndex >= 0 ? rowIndex : (typeof index === "number" ? index : 0)
 
-    // Entrance animation properties
-    property real _entranceOpacity: 0
-    property real _entranceScale: 0.65
-    property real _entranceTranslateY: 50
-    // A popup is born done: its entrance is the slide, and starting at false made
-    // the card fade in from 0 through background's opacity Behavior.
-    property bool _entranceDone: popup
+    property real entranceProgress: 1
 
     function finishEntrance() {
         entranceAnim.stop();
-        _entranceDone = true;
-        _entranceOpacity = 1;
-        _entranceScale = 1;
-        _entranceTranslateY = 0;
+        entranceProgress = 1;
     }
 
-    function startEntrance() {
-        _entranceDone = false;
-        _entranceOpacity = 0;
-        _entranceScale = 0.65;
-        _entranceTranslateY = 50;
-        Qt.callLater(function() {
-            if (root.popup || root.entranceAnimationsEnabled)
-                entranceAnim.start();
-        });
-    }
-
-    onEntranceTriggerChanged: {
-        if (popup)
+    function startEntrance(added = false) {
+        if (popup || Appearance.reducedMotion || (!added && (!entranceAnimationsEnabled || entranceTrigger < 0))) {
+            finishEntrance();
             return;
-        if (entranceAnimationsEnabled)
-            root.startEntrance();
-        else
-            root.finishEntrance();
+        }
+        entranceAnim.stagger = !added;
+        entranceAnim.restart();
     }
 
+    onEntranceTriggerChanged: startEntrance()
     onEntranceAnimationsEnabledChanged: {
-        if (!popup && !entranceAnimationsEnabled)
-            root.finishEntrance();
+        if (!entranceAnimationsEnabled)
+            finishEntrance();
     }
 
     Component.onCompleted: {
-        if (popup) {
-            // The popup's motion is the slide below; the fade/scale/+50 px entrance
-            // is the sidebar's (its +50 px pushed a card into the next one's slot).
-            root.finishEntrance();
-            root.beginPopupEntrance();
-        } else if (entranceAnimationsEnabled && entranceTrigger >= 0)
-            root.startEntrance();
+        if (popup)
+            beginPopupEntrance();
         else
-            root.finishEntrance();
+            startEntrance();
     }
 
     // ── Popup motion ──
@@ -92,13 +70,15 @@ MouseArea { // Notification group area
     //  · any later shift of the slot (a card added above or removed, a reorder,
     //    a sibling's height settling): the old→new jump replayed as an offset
     //    decaying to 0, so the resting layout can never be stale.
-    readonly property var popupView: ListView.view
+    property var listViewRef: null
+    property Item slotItem: null
+    readonly property var popupView: listViewRef ?? ListView.view
     readonly property bool popupFromBottom: popupView !== null
         && popupView.verticalLayoutDirection === ListView.BottomToTop
     // The slot's on-screen top: in a bottom-to-top list a new card moves the
     // others through contentY/height, not through their own y.
     readonly property real popupSlotTop: (popup && popupView)
-        ? popupView.y + root.y - popupView.contentY : 0
+        ? popupView.y + (slotItem ? slotItem.y : root.y) - popupView.contentY : 0
     // How far past the edge the card starts: its own on-screen top/bottom plus a gap.
     readonly property real popupEnterDistance: {
         if (!popup || !popupView)
@@ -115,7 +95,8 @@ MouseArea { // Notification group area
         ? ((1 - popupEnterProgress) * popupEnterDistance + popupShiftOffset) : 0
 
     // Newer groups sit on top, so a card entering below slides in from behind them.
-    z: popup ? 100 - Math.max(0, index) : 1
+    z: popup ? 100 - Math.max(0, effectiveRowIndex) : 1
+    opacity: entranceProgress
     transform: Translate { y: root.popupOffsetY }
 
     function beginPopupEntrance() {
@@ -185,31 +166,19 @@ MouseArea { // Notification group area
 
     SequentialAnimation {
         id: entranceAnim
+        property bool stagger: true
+        PropertyAction { target: root; property: "entranceProgress"; value: 0 }
         PauseAnimation {
-            duration: Math.round(Appearance.animation.elementMove.duration
-                * (0.35 + Math.min(Math.max(root.globalIndex, 0), 15) * 0.15))
+            duration: entranceAnim.stagger ? Math.round(Math.min(Math.max(root.globalIndex, 0), 6) * 26 * Appearance.animMultiplier) : 0
         }
-        ParallelAnimation {
-            NumberAnimation {
-                target: root; property: "_entranceOpacity"; from: 0; to: 1
-                duration: Appearance.animation.elementMove.duration
-                easing.type: Appearance.animation.elementMove.type
-                easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
-            }
-            NumberAnimation {
-                target: root; property: "_entranceScale"; from: 0.65; to: 1
-                duration: Appearance.animation.elementMove.duration
-                easing.type: Appearance.animation.elementMove.type
-                easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
-            }
-            NumberAnimation {
-                target: root; property: "_entranceTranslateY"; from: 50; to: 0
-                duration: Appearance.animation.elementMove.duration
-                easing.type: Appearance.animation.elementMove.type
-                easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
-            }
+        NumberAnimation {
+            target: root
+            property: "entranceProgress"
+            from: 0
+            to: 1
+            duration: Math.round(320 * Appearance.animMultiplier)
+            easing.type: Easing.OutQuad
         }
-        PropertyAction { target: root; property: "_entranceDone"; value: true }
     }
 
     onExpandedChanged: {
@@ -244,21 +213,17 @@ MouseArea { // Notification group area
     }
     property real padding: 10 * zoom
     implicitHeight: background.implicitHeight
-    // Always layout scale 1.0. The popup used to be born at 0.65 and an OutBack
-    // Behavior grew it to 1 the moment its entrance finished, which read as a
-    // scale-in under the slide; in the sidebar a transient scale lets the next
-    // group paint over this one.
-    scale: 1.0
-
     property real dragConfirmThreshold: 70 // Drag further to discard notification
     property real dismissOvershoot: 20 // Account for gaps and bouncy animations
     property var qmlParent: root?.parent?.parent // There's something between this and the parent ListView
-    property var parentDragIndex: qmlParent?.dragIndex
-    property var parentDragDistance: qmlParent?.dragDistance
-    property var dragIndexDiff: Math.abs(parentDragIndex - index)
+    property var parentDragIndex: qmlParent?.dragIndex ?? -1
+    property var parentDragDistance: qmlParent?.dragDistance ?? 0
+    property var dragIndexDiff: Math.abs(parentDragIndex - effectiveRowIndex)
     property real xOffset: dragIndexDiff == 0 ? parentDragDistance : Math.abs(parentDragDistance) > dragConfirmThreshold ? 0 : dragIndexDiff == 1 ? (parentDragDistance * 0.3) : dragIndexDiff == 2 ? (parentDragDistance * 0.1) : 0
 
     function destroyWithAnimation(left = undefined) {
+        if (destroyAnimation.running)
+            return;
         if (left === undefined) {
             const pos = Config?.options.notifications.position ?? "top_right";
             if (pos.endsWith("left"))
@@ -293,6 +258,7 @@ MouseArea { // Notification group area
             });
     }
 
+    readonly property int dismissDuration: Appearance.reducedMotion ? 0 : Math.round(210 * Appearance.animMultiplier)
     SequentialAnimation { // Drag finish animation
         id: destroyAnimation
         property bool left: true
@@ -303,17 +269,17 @@ MouseArea { // Notification group area
                 target: background.anchors
                 property: "leftMargin"
                 to: (root.width + root.dismissOvershoot) * (destroyAnimation.left ? -1 : 1)
-                duration: Appearance.animation.elementMove.duration
-                easing.type: Appearance.animation.elementMove.type
-                easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
+                duration: root.popup ? Appearance.animation.elementMove.duration : root.dismissDuration
+                easing.type: root.popup ? Appearance.animation.elementMove.type : Easing.InOutQuad
+                easing.bezierCurve: root.popup ? Appearance.animation.elementMove.bezierCurve : []
             }
             NumberAnimation {
                 target: background
                 property: "opacity"
                 to: 0.0
-                duration: Appearance.animation.elementMove.duration
-                easing.type: Appearance.animation.elementMove.type
-                easing.bezierCurve: Appearance.animation.elementMove.bezierCurve
+                duration: root.popup ? Appearance.animation.elementMove.duration : root.dismissDuration
+                easing.type: root.popup ? Appearance.animation.elementMove.type : Easing.InOutQuad
+                easing.bezierCurve: root.popup ? Appearance.animation.elementMove.bezierCurve : []
             }
         }
         onFinished: () => {
@@ -350,13 +316,14 @@ MouseArea { // Notification group area
         }
 
         onDraggingChanged: () => {
-            if (dragging) {
-                root.qmlParent.dragIndex = root.index ?? root.parent.children.indexOf(root);
+            if (dragging && root.qmlParent) {
+                root.qmlParent.dragIndex = root.effectiveRowIndex;
             }
         }
 
         onDragDiffXChanged: () => {
-            root.qmlParent.dragDistance = dragDiffX;
+            if (root.qmlParent)
+                root.qmlParent.dragDistance = dragDiffX;
         }
 
         onDragReleased: (diffX, diffY) => {
@@ -381,18 +348,14 @@ MouseArea { // Notification group area
         anchors.leftMargin: root.xOffset
 
         opacity: {
-            if (!root._entranceDone) return root._entranceOpacity;
             if (!dragManager.dragging)
                 return 1.0;
             var u = root.width > 0 ? Math.min(1.0, Math.abs(root.xOffset) / root.width) : 0.0;
             return (1.0 - u * u * u) * (1.0 - u * u * u);
         }
-        scale: 1.0
-        // Fix: translateY only for popup. In sidebar the +50px shift pushed the card
-        // into the next item's ListView slot causing visible overlap.
-        transform: Translate {
-            y: (root._entranceDone || !root.popup) ? 0 : root._entranceTranslateY
-        }
+        // Keep the transformed card inside its slot as it settles.
+        transformOrigin: Item.Bottom
+        scale: 0.94 + 0.06 * root.entranceProgress
 
         Behavior on opacity {
             enabled: !entranceAnim.running
@@ -497,18 +460,101 @@ MouseArea { // Notification group area
                             id: appName
                             elide: Text.ElideRight
                             Layout.fillWidth: true
-                            text: (topRow.showAppName ? notificationGroup?.appName : notificationGroup?.notifications[0]?.summary) || ""
+                            text: {
+                                if (topRow.showAppName) {
+                                    const base = notificationGroup?.appName ?? "";
+                                    const site = notificationGroup?.isSite ? (notificationGroup?.origin ?? "") : "";
+                                    return site ? `${base} · ${site}` : base;
+                                }
+                                return notificationGroup?.notifications[0]?.summary || "";
+                            }
                             font.pixelSize: topRow.showAppName ? topRow.fontSize : Appearance.font.pixelSize.small * root.zoom
                             color: topRow.showAppName ? Appearance.colors.colSubtext : Appearance.colors.colOnLayer2
                         }
                         StyledText {
                             id: timeText
                             // Layout.fillWidth: true
-                            Layout.rightMargin: 10
+                            Layout.rightMargin: 6
                             horizontalAlignment: Text.AlignLeft
                             text: NotificationUtils.getFriendlyNotifTimeString(notificationGroup?.time)
                             font.pixelSize: topRow.fontSize
                             color: Appearance.colors.colSubtext
+                        }
+
+                        Rectangle {
+                            id: importancePicker
+                            readonly property string targetKey: root.notificationGroup?.targetKey || root.notificationGroup?.appName || ""
+                            readonly property var ruleKeys: root.notificationGroup?.ruleKeys ?? [targetKey]
+                            readonly property string targetLabel: root.notificationGroup?.targetLabel || root.notificationGroup?.appName || ""
+                            readonly property string currentSection: root.notificationGroup?.section || "general"
+                            readonly property string explicitRule: Notifications.appImportanceRule(ruleKeys)
+                            visible: root.expanded && !root.live && Notifications.importanceEnabled && targetKey !== ""
+                            color: Appearance.colors.colLayer3
+                            radius: Appearance.rounding.full
+                            implicitWidth: importanceRow.implicitWidth + 4
+                            implicitHeight: expandButton.implicitHeight
+                            Layout.rightMargin: 2
+
+                            Row {
+                                id: importanceRow
+                                anchors.centerIn: parent
+                                spacing: 2
+
+                                RippleButton {
+                                    visible: importancePicker.explicitRule !== "auto"
+                                    implicitWidth: expandButton.implicitHeight - 4
+                                    implicitHeight: expandButton.implicitHeight - 4
+                                    buttonRadius: Appearance.rounding.full
+                                    colBackground: "transparent"
+                                    colBackgroundHover: Appearance.colors.colLayer2Hover
+                                    onClicked: Notifications.setAppImportanceRule(importancePicker.ruleKeys, "auto")
+
+                                    MaterialSymbol {
+                                        anchors.centerIn: parent
+                                        text: "auto_awesome"
+                                        iconSize: Appearance.font.pixelSize.small * root.zoom
+                                        color: Appearance.colors.colSubtext
+                                    }
+
+                                    StyledToolTip {
+                                        // The card also lives in the bar popup and the floating one,
+                                        // where no overlay is open.
+                                        requireOverlay: false
+                                        text: `${Translation.tr("Automatic")} · ${importancePicker.targetLabel}\n${Translation.tr("Forget this choice and let the shell decide")}`
+                                    }
+                                }
+
+                                Repeater {
+                                    model: [
+                                        { id: "priority", icon: "priority_high", label: Translation.tr("Priority"), hint: Translation.tr("Always at the top of the list") },
+                                        { id: "general", icon: "notifications", label: Translation.tr("General"), hint: Translation.tr("Regular notifications, below Priority") },
+                                        { id: "silent", icon: "notifications_paused", label: Translation.tr("Silent"), hint: Translation.tr("No popup or sound, folded at the end") }
+                                    ]
+                                    delegate: RippleButton {
+                                        id: impBtn
+                                        required property var modelData
+                                        readonly property bool selected: importancePicker.currentSection === modelData.id
+                                        implicitWidth: expandButton.implicitHeight - 4
+                                        implicitHeight: expandButton.implicitHeight - 4
+                                        buttonRadius: Appearance.rounding.full
+                                        colBackground: selected ? Appearance.colors.colPrimaryContainer : "transparent"
+                                        colBackgroundHover: selected ? Appearance.colors.colPrimaryContainerHover : Appearance.colors.colLayer2Hover
+                                        onClicked: Notifications.setAppImportanceRule(importancePicker.ruleKeys, modelData.id)
+
+                                        MaterialSymbol {
+                                            anchors.centerIn: parent
+                                            text: impBtn.modelData.icon
+                                            iconSize: Appearance.font.pixelSize.small * root.zoom
+                                            color: impBtn.selected ? Appearance.colors.colOnPrimaryContainer : Appearance.colors.colSubtext
+                                        }
+
+                                        StyledToolTip {
+                                            requireOverlay: false
+                                            text: `${impBtn.modelData.label} · ${importancePicker.targetLabel}\n${impBtn.modelData.hint}`
+                                        }
+                                    }
+                                }
+                            }
                         }
 
                         RippleButton {
@@ -531,6 +577,7 @@ MouseArea { // Notification group area
                             }
 
                             StyledToolTip {
+                                requireOverlay: false
                                 text: muteButton.muted ? Translation.tr("Unmute this app's notification sounds") : Translation.tr("Mute this app's notification sounds")
                             }
                         }
@@ -553,6 +600,7 @@ MouseArea { // Notification group area
                         }
 
                         StyledToolTip {
+                            requireOverlay: false
                             text: Translation.tr("Tip: right-clicking a group\nalso expands it")
                         }
                     }

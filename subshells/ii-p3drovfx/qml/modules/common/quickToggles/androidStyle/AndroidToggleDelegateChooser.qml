@@ -1,5 +1,15 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+// Not used here: Quickshell only writes a qmldir for folders its import scan reaches, and the
+// files below are loaded by URL. Without these, stock Quickshell cannot resolve a tile's
+// same-folder types (ResourceMetricRequests, CalendarEventRows, ...).
+import "battery"
+import "calendar"
+import "media"
+import "neural"
+import "resources"
+import "sports"
+import "weather"
 
 /**
  * URL-based delegate loader for AndroidQuickPanel.
@@ -106,6 +116,15 @@ Loader {
         "systemSounds": { file: "AndroidSystemSoundsToggle.qml" },
         "soundcoreAnc": { file: "AndroidSoundcoreAncToggle.qml" },
         "localSend": { file: "AndroidLocalSendToggle.qml", menu: "openLocalSendDialog" },
+        "neuralClockWidget": { file: "neural/AndroidNeuralClockToggle.qml" },
+        "neuralMediaWidget": { file: "neural/AndroidNeuralMediaToggle.qml" },
+        "neuralWeatherWidget": { file: "neural/AndroidNeuralWeatherToggle.qml" },
+        "neuralTimerWidget": { file: "neural/AndroidNeuralTimerToggle.qml" },
+        "neuralPomodoroWidget": { file: "neural/AndroidNeuralPomodoroToggle.qml" },
+        "neuralResourcesWidget": { file: "neural/AndroidNeuralResourcesToggle.qml" },
+        "neuralSportsWidget": { file: "neural/AndroidNeuralSportsToggle.qml" },
+        "neuralCalendarWidget": { file: "neural/AndroidNeuralCalendarToggle.qml" },
+        "neuralCountdownWidget": { file: "neural/AndroidNeuralCountdownToggle.qml" },
         "mediaWidget": { file: "AndroidMediaWidgetToggle.qml" },
         "mediaCircleWidget": { file: "media/AndroidMediaCircleToggle.qml" },
         "expressiveMediaWidget": { file: "media/AndroidExpressiveMediaToggle.qml" },

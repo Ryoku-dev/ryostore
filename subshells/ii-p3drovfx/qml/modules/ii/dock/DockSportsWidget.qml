@@ -7,16 +7,19 @@ import "../../common"
 import "../../common/widgets"
 import "../../../services"
 import "./widgets"
+import "utilities" as Utility
 
 /**
  * Horizontal sports scoreboard for the dock.
  *
  * The scoreboard intentionally uses the same compact team/status arrangement
- * as the horizontal bar sports widget. Its popup is a dock-local PopupWindow
- * so hover open/close never shares the bar popup lifecycle.
+ * as the horizontal bar sports widget. Its popup is a DockMorphPopup, so hover
+ * open/close never shares the bar popup lifecycle.
  */
 Item {
     id: root
+    readonly property Utility.DockWidgetColors theme: Utility.DockWidgetColors { kind: "sports" }
+    readonly property string widgetShape: Config.options?.dock?.widgetShapes?.sports ?? ""
 
     property bool isVertical: false
     property var dockContent: null
@@ -49,10 +52,10 @@ Item {
     readonly property real widgetRadius: (Config.options?.dock?.widgetRadius ?? -1) >= 0
         ? Config.options.dock.widgetRadius
         : Appearance.rounding.normal
-    readonly property color scoreColor: root.activated
+    readonly property color scoreColor: root.theme.themed ? root.theme.text : root.activated
         ? Appearance.colors.colOnPrimaryContainer
         : Appearance.colors.colOnLayer1
-    readonly property color statusColor: root.activated
+    readonly property color statusColor: root.theme.themed ? root.theme.ink(root.theme.text) : root.activated
         ? Appearance.colors.colOnPrimary
         : Appearance.colors.colOnLayer3
 
@@ -194,6 +197,29 @@ Item {
         }
     }
 
+    component TeamLogo: Item {
+        required property real size
+        required property string logo
+        Layout.preferredWidth: size
+        Layout.preferredHeight: size
+        Layout.alignment: Qt.AlignVCenter
+        Utility.WidgetPlate {
+            anchors.fill: parent
+            shapeName: root.widgetShape
+            color: root.theme.plate(Appearance.colors.colSurfaceContainerHighest)
+            renderScale: root.dockContent?.magnificationRenderScale ?? 1
+        }
+        StyledImage {
+            anchors.fill: parent
+            anchors.margins: root.widgetShape ? Math.round(parent.size * 0.18) : 0
+            source: parent.logo
+            fillMode: Image.PreserveAspectFit
+            smooth: true
+            mipmap: true
+            cache: false
+        }
+    }
+
     Rectangle {
         id: sportsBackground
         anchors.fill: parent
@@ -203,13 +229,15 @@ Item {
         anchors.bottomMargin: root.dotMarginV
         radius: root.widgetRadius
         clip: true
-        color: root.activated
+        color: root.theme.card(root.activated
             ? Appearance.colors.colPrimaryContainer
-            : (root.sportsHovered ? Appearance.colors.colLayer2Base : Appearance.colors.colLayer1Base)
+            : (root.sportsHovered ? Appearance.colors.colLayer2Base : Appearance.colors.colLayer1Base))
 
         Behavior on color {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(sportsBackground)
         }
+
+        Utility.DockGlass { radius: sportsBackground.radius }
 
         RowLayout {
             id: sportsLayout
@@ -228,16 +256,7 @@ Item {
                 animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(sportsLayout)
             }
 
-            StyledImage {
-                Layout.preferredWidth: sportsLayout.adaptiveLogoSize
-                Layout.preferredHeight: sportsLayout.adaptiveLogoSize
-                Layout.alignment: Qt.AlignVCenter
-                source: root.displayGame?.home?.logo ?? ""
-                fillMode: Image.PreserveAspectFit
-                smooth: true
-                mipmap: true
-                cache: false
-            }
+            TeamLogo { size: sportsLayout.adaptiveLogoSize; logo: root.displayGame?.home?.logo ?? "" }
 
             AnimatedStyledText {
                 id: homeScoreText
@@ -255,7 +274,7 @@ Item {
                 Layout.preferredWidth: statusText.implicitWidth + root.statusPadding * 2
                 Layout.alignment: Qt.AlignVCenter
                 radius: Appearance.rounding.full
-                color: root.activated ? Appearance.colors.colPrimary : Appearance.colors.colLayer3
+                color: root.theme.plate(root.activated ? Appearance.colors.colPrimary : Appearance.colors.colLayer3)
 
                 Behavior on color {
                     animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
@@ -283,29 +302,27 @@ Item {
                 animateChange: true
             }
 
-            StyledImage {
-                Layout.preferredWidth: sportsLayout.adaptiveLogoSize
-                Layout.preferredHeight: sportsLayout.adaptiveLogoSize
-                Layout.alignment: Qt.AlignVCenter
-                source: root.displayGame?.away?.logo ?? ""
-                fillMode: Image.PreserveAspectFit
-                smooth: true
-                mipmap: true
-                cache: false
-            }
+            TeamLogo { size: sportsLayout.adaptiveLogoSize; logo: root.displayGame?.away?.logo ?? "" }
+        }
+    }
+
+    Connections {
+        target: interactionArea
+        function onContainsMouseChanged() {
+            if (interactionArea.containsMouse)
+                popupLoader.wanted = true;
         }
     }
 
     Loader {
         id: popupLoader
-        // The dock anchor is cheap, but its popup type owns a separate
-        // PopupWindow and must not exist for every idle sports delegate.
-        // Keep it through the short close fade so hover can still finish
-        // cleanly, then destroy the complete popup tree.
-        active: root.shouldBeVisible
-            && (interactionArea.containsMouse || (item?.surfaceOpacity ?? 0) > 0.01)
+        // Built on the first hover; its window comes and goes on its own.
+        property bool wanted: false
+        active: root.shouldBeVisible && popupLoader.wanted
         sourceComponent: DockSportsPopup {
             anchorItem: root
+            originItem: sportsBackground
+            originRadius: sportsBackground.radius
             showPopup: interactionArea.containsMouse
         }
     }

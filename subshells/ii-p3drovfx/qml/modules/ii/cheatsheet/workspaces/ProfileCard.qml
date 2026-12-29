@@ -7,6 +7,7 @@ import Quickshell
 import "../../../common"
 import "../../../common/widgets"
 import "../../../../services"
+import "../../../../services/desktopTools"
 import Qt5Compat.GraphicalEffects
 
 /**

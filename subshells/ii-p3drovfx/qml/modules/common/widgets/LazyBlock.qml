@@ -20,7 +20,7 @@ Item {
 
     default property Component content
     property real placeholderHeight: 240
-    property real lookahead: 300
+    property real lookahead: 160
     property bool force: false
 
     readonly property bool built: loader.active
@@ -41,8 +41,11 @@ Item {
         root.flickable = null;
     }
 
+    // Width can arrive before y during the first layout pass. At that
+    // point every section appears to sit at the top of the viewport.
+    property bool placed: false
     function evaluate() {
-        if (loader.active)
+        if (loader.active || !root.visible || !root.placed)
             return;
         if (root.force || SettingsSearch.currentSearch !== "" || !root.flickable) {
             loader.active = true;
@@ -61,14 +64,18 @@ Item {
         settle.start();
     }
     onParentChanged: findFlickable()
+    onVisibleChanged: evaluate()
     onYChanged: evaluate()
     onWidthChanged: evaluate()
     onForceChanged: evaluate()
 
     Timer {
         id: settle
-        interval: 0
-        onTriggered: root.evaluate()
+        interval: 16
+        onTriggered: {
+            root.placed = true;
+            root.evaluate();
+        }
     }
 
     Connections {
