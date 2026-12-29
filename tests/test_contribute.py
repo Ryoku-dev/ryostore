@@ -55,6 +55,8 @@ class ContributeTests(unittest.TestCase):
         text = re.sub(r'(?m)^description = .*$', f'description = "{"Two cities side by side, with the hour hand of each in its own colour. " * 2}"', text)
         text = text.replace("screenshots = []", "screenshots = [" + ", ".join(f'"screenshots/{n}.webp"' for n in range(4)) + "]")
         path.write_text(text)
+        notice = target / "NOTICE"
+        notice.write_text(notice.read_text().replace("your-github", "someone").replace("Your Name", "Someone"))
         (target / "README.md").write_text(README)
         (target / "screenshots").mkdir()
         # real pictures with one byte of padding each, so they differ
@@ -79,6 +81,38 @@ class ContributeTests(unittest.TestCase):
 
     def test_a_finished_addition_has_nothing_left_to_do(self):
         self.assertEqual(self.check(self.finished()).todo, [])
+
+    def test_every_starter_carries_a_notice_in_its_makers_name(self):
+        def run(*command, **_):
+            return {"gh": "someone\n", "git": "Some One\n" if "config" in command else ""}.get(command[0], "")
+
+        with mock.patch.object(contribute, "run", side_effect=run), mock.patch.object(contribute.shutil, "which", return_value="/usr/bin/gh"):
+            for kind, named in contribute.STARTERS.items():
+                with self.subTest(kind=kind):
+                    target = contribute.new(kind, f"rain {kind}", self.folder)
+                    text = (target / "NOTICE").read_text()
+                    self.assertIn(f"Based on Rain {kind.capitalize()} by Some One, made for Ryoku (https://github.com/someone/ryoku-{named}-rain-{kind})", text)
+                    self.assertEqual(standards.notice_problems(target, "GPL-3.0-or-later"), [])
+
+    def test_the_credit_line_at_the_top_costs_no_words(self):
+        readme = self.finished() / "README.md"
+        words = " ".join(["word"] * (standards.README_WORDS - len(README.split())))
+        readme.write_text("Based on Rain Clock by Someone, made for Ryoku (https://github.com/someone/ryoku-widget-rain-clock)\n\n" + README + words)
+        self.assertEqual(standards.readme_problems(readme.parent), [])
+        readme.write_text(readme.read_text() + " and four words more")
+        self.assertTrue(standards.readme_problems(readme.parent))
+
+    def test_a_notice_with_gaps_or_without_the_gpl_is_named(self):
+        with mock.patch.object(contribute.shutil, "which", return_value=None):  # signed out of GitHub
+            target = contribute.new("widget", "Bare Clock", self.folder)
+        self.assertEqual(standards.notice_problems(target, "GPL-3.0-only"), ["NOTICE: put in your name and your repo"])
+        target = self.finished("dock")
+        item = target / "item.toml"
+        item.write_text(item.read_text().replace('"GPL-3.0-or-later"', '"MIT"'))
+        self.assertEqual([line for line in self.check(target).todo if "NOTICE" in line],
+                         ["NOTICE: its terms only work with the GPL, and item.toml says MIT; delete NOTICE or go back to the GPL"])
+        (target / "NOTICE").unlink()
+        self.assertEqual(self.check(target).todo, [])
 
     def test_undeclared_access_is_named_with_its_line(self):
         target = self.finished()

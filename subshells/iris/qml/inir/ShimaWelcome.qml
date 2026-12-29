@@ -289,8 +289,10 @@ Scope {
             }
             if (!root.initialPerformanceApplied) {
                 root.initialPerformanceApplied = true
-                // Keep reduced motion selected on the first screen or before setup.
-                if (!Config.options.performance.reduceAnimations)
+                // Keep fewer effects chosen on the first screen or before setup. Ryoku holds these three, so a
+                // preset nobody picked would switch them for the whole desktop.
+                const chosen = Config.options.performance
+                if (!chosen.reduceAnimations && !chosen.lowPower && chosen.compositorBlur)
                     root.applyPerformancePreset(root.selectedPerformancePreset)
             }
         }

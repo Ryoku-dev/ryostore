@@ -125,6 +125,12 @@ function fromRyoku(name, value, context) {
     return name ? converters[name].fromRyoku(value, context) : value
 }
 
+// Options whose choice is stored under another name. What is stored under the option's own name is nobody's choice:
+// Shima 3 wrote its defaults out and every look up to 4.0.5 brought one, and `ryoku doctor` up to 2.1.1 removes it.
+var moved = {
+    "iris.surround.music": "iris.surround.musicDrives"
+}
+
 // option -> [Ryoku setting, converter] for the "shared" rows, and Ryoku's own default of each setting.
 // Both are copies of data/settings-map.json, which is not read at runtime; test_settings_map.py keeps them equal.
 var shared = {

@@ -34,7 +34,7 @@ Item {
 
     CavaProcess {
         id: cava
-        active: root.active && (MprisController.activePlayer?.isPlaying ?? false)
+        active: root.active && RyokuSound.playing
         sampleCount: 16
     }
     FrameAnimation {

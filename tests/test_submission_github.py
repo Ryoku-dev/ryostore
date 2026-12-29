@@ -112,9 +112,9 @@ class API:
 
 
 class GateTests(unittest.TestCase):
-    def run_gate(self, api, **event):
+    def run_gate(self, api, support=("ok", HEAD), **event):
         payload = {"number": 12, "action": "opened", "sender": {"login": "contributor"}, **event}
-        return Gate(api, REPO, "https://github.com/example/store/actions/runs/123").run(payload)
+        return Gate(api, REPO, "https://github.com/example/store/actions/runs/123", support).run(payload)
 
     def statuses(self, api):
         return [value for method, path, value in api.calls if method == "POST" and "/statuses/" in path]

@@ -274,7 +274,7 @@ Singleton {
     function tr(text) {
         // Special cases
         if (!text) return "";
-        var key = Words.own(text.toString());
+        var key = Words.own(text.toString(), root.catalogLocale);
         if (!root?.activeTranslations?.hasOwnProperty(key))
             return key;
         

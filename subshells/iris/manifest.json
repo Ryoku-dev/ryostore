@@ -462,24 +462,24 @@
       "destination": "data/presets/iris-adaptive.json",
       "install": true,
       "mode": "0644",
-      "sha256": "fc0e1ecc92bcb6ad1c2e4ce2021214000e536e2e9a495e7728bba30a113ae618",
-      "size": 15920,
+      "sha256": "8dc7c7255e34fd853e6cf4d367442574373b4794cb473e867c25efb43eb4929a",
+      "size": 15878,
       "source": "data/presets/iris-adaptive.json"
     },
     {
       "destination": "data/presets/iris-afterglow.json",
       "install": true,
       "mode": "0644",
-      "sha256": "fcf7d25a6a91a96ebe9923e191b19e80f657b4eea2e124a5eb783b05ca812807",
-      "size": 15922,
+      "sha256": "e6e42294aea9a76106bb5eac43f120b6aa9de3821aea083417b53a36842f4eca",
+      "size": 15880,
       "source": "data/presets/iris-afterglow.json"
     },
     {
       "destination": "data/presets/iris-airisu.json",
       "install": true,
       "mode": "0644",
-      "sha256": "290c26dc5704be7a59b8ddea92f99749ae1d8b33c7ea0490bd2b7f6fc793aa2a",
-      "size": 15924,
+      "sha256": "d376e2df96dabdfa551ff41d9904691a2f79d8e85d699e234899c31fd664f3b1",
+      "size": 15882,
       "source": "data/presets/iris-airisu.json"
     },
     {
@@ -502,8 +502,8 @@
       "destination": "data/presets/iris-aurora.json",
       "install": true,
       "mode": "0644",
-      "sha256": "34b95b4473e63645568cae27e0e62169ae992da98d06df1f7b90739683550914",
-      "size": 15919,
+      "sha256": "2290041305c7017ee5f5b040213109db614ce06ef3b278a7496a62f9938fceb1",
+      "size": 15877,
       "source": "data/presets/iris-aurora.json"
     },
     {
@@ -574,8 +574,8 @@
       "destination": "data/presets/iris-daybreak.json",
       "install": true,
       "mode": "0644",
-      "sha256": "11cf3e5c54b691daa523b603c630e171968b995da596a048050a93a54d8cc09c",
-      "size": 15909,
+      "sha256": "38fc50fe5f46969105426a2aee9e9906cf4831708a23dd77c3d05a8e7151e534",
+      "size": 15867,
       "source": "data/presets/iris-daybreak.json"
     },
     {
@@ -606,8 +606,8 @@
       "destination": "data/presets/iris-faded-light.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3b35783eca3b5b1a67093fc0f417137c7717229e711d4b700acdeece449404a0",
-      "size": 15987,
+      "sha256": "b288bcf34e3bf621f6f5294c3f9fc420e2cc0aca97d28e3c2f1d291610192573",
+      "size": 15945,
       "source": "data/presets/iris-faded-light.json"
     },
     {
@@ -630,8 +630,8 @@
       "destination": "data/presets/iris-film-burn.json",
       "install": true,
       "mode": "0644",
-      "sha256": "32407ffbb233d8a5666e78f372b5552cddd3e8cef63b19bbfcc6e88a165d2b1e",
-      "size": 15926,
+      "sha256": "0311cfaec21fdf5975c5a734d9a6eeab08734ba84bfd7702c5fa5d499de556d0",
+      "size": 15884,
       "source": "data/presets/iris-film-burn.json"
     },
     {
@@ -646,8 +646,8 @@
       "destination": "data/presets/iris-frost.json",
       "install": true,
       "mode": "0644",
-      "sha256": "eb2b5669b7208c7988bb4fde24bbcd0e810dd28c69b272b1620f740ebff980a0",
-      "size": 15928,
+      "sha256": "8527b45029cf5989fd9de5c83043e594a80b394840a2e4d1565633014e57d679",
+      "size": 15886,
       "source": "data/presets/iris-frost.json"
     },
     {
@@ -662,8 +662,8 @@
       "destination": "data/presets/iris-grain-orb.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1fd33f25393f6e60fd9ca11dd786dceac561b71e20edd299d2749b851eae4bfe",
-      "size": 15906,
+      "sha256": "8cd2fe0366439af337348bc5b0b07bdc2b74d49a3938607460ccaa49b96632fb",
+      "size": 15864,
       "source": "data/presets/iris-grain-orb.json"
     },
     {
@@ -686,16 +686,16 @@
       "destination": "data/presets/iris-horizon.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c008607d1816edb8c59a3b1f4733e4a606061c82d16947d7c1ea4b236f64d60d",
-      "size": 15902,
+      "sha256": "b33f7706074121ad2c29504efee884434c80d0573d8165b7d95cd41b55e92040",
+      "size": 15860,
       "source": "data/presets/iris-horizon.json"
     },
     {
       "destination": "data/presets/iris-inir.json",
       "install": true,
       "mode": "0644",
-      "sha256": "cb7912ff82b6d18d2094a3c11e5e9c4aa32784142acf6eb45100c5e8b2973d65",
-      "size": 15893,
+      "sha256": "dd6b3dc0a6ffd71332be665b1d25f22dc553fbe995e8df90e56462b2bfda1121",
+      "size": 15851,
       "source": "data/presets/iris-inir.json"
     },
     {
@@ -726,8 +726,8 @@
       "destination": "data/presets/iris-liquid-glass.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ed77842bd7a1a5540bfb6c61a53d0672923845e9a5d7be31c0605e6b1e866e01",
-      "size": 15937,
+      "sha256": "18924b7ae89f495f88b47df66ae6e2968fc95f9e9a7641e00f69a14cc86c0e74",
+      "size": 15895,
       "source": "data/presets/iris-liquid-glass.json"
     },
     {
@@ -742,16 +742,16 @@
       "destination": "data/presets/iris-lume.json",
       "install": true,
       "mode": "0644",
-      "sha256": "7368133349965814806895ae5ada6c90039e3c5a966f1d8b0547275e0a0cb963",
-      "size": 15907,
+      "sha256": "8156743bdd916a1bf519dc94cf72ba7fd37d342cda877597cdf3c6cfb103f9a3",
+      "size": 15865,
       "source": "data/presets/iris-lume.json"
     },
     {
       "destination": "data/presets/iris-magical-girl.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c7098058a4813e99a3bc331b417138a1cb8b5e09d8532ae8c97934843fbb742b",
-      "size": 15942,
+      "sha256": "c0e24c7a891f712ebdd913edc6e4f8dad4549b486aac9047952cd0e5b007ddb3",
+      "size": 15900,
       "source": "data/presets/iris-magical-girl.json"
     },
     {
@@ -782,8 +782,8 @@
       "destination": "data/presets/iris-meadow.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b92ed4158d18a4a65f87efa2c09a620ae6c722df442e37386d73298aa3c7d6e8",
-      "size": 15920,
+      "sha256": "c3918bd648a5b72c03f440fa999ca09f0ea8844295bb8ddb28de72738195ccef",
+      "size": 15878,
       "source": "data/presets/iris-meadow.json"
     },
     {
@@ -814,16 +814,16 @@
       "destination": "data/presets/iris-monolith.json",
       "install": true,
       "mode": "0644",
-      "sha256": "98881fa47c83baa895bfcdb3eba79e5c43a7811d43c5eede3852bab382b32e01",
-      "size": 15920,
+      "sha256": "9797ac0488c0abc999536b9134c7ef2d904d2400b57f6702b30337239b6fc788",
+      "size": 15878,
       "source": "data/presets/iris-monolith.json"
     },
     {
       "destination": "data/presets/iris-neo-tokyo.json",
       "install": true,
       "mode": "0644",
-      "sha256": "46682e616528872de60d26a15752b4415c1a5ad1fff994503355e1428ff953f0",
-      "size": 15935,
+      "sha256": "a83091cb8c0fe6bb41dd4f2b140be31267d555c61b6ab8776c5491d67a32d673",
+      "size": 15893,
       "source": "data/presets/iris-neo-tokyo.json"
     },
     {
@@ -846,8 +846,8 @@
       "destination": "data/presets/iris-obsidian.json",
       "install": true,
       "mode": "0644",
-      "sha256": "e8df9d0511608d082b660afc051e1d33d5f46b49a814393d27fb62d47a417f14",
-      "size": 15927,
+      "sha256": "08d5ebee386528865f773673cc14c45254e5dea9fdd67ad3826efab448ca8e55",
+      "size": 15885,
       "source": "data/presets/iris-obsidian.json"
     },
     {
@@ -886,8 +886,8 @@
       "destination": "data/presets/iris-polaroid.json",
       "install": true,
       "mode": "0644",
-      "sha256": "11d334d5d039f750823f8044e5b299de39d7072e2557f23eabcbd16a63a5f04f",
-      "size": 15986,
+      "sha256": "c0ba8c7826955a33b93ed416ec448ea8d3d4203c374a11498f4518e54d91d8ab",
+      "size": 15944,
       "source": "data/presets/iris-polaroid.json"
     },
     {
@@ -918,8 +918,8 @@
       "destination": "data/presets/iris-sakura-look.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c687306b1d681b103927ee4d6ba834f021d60d89744355c4649756d371d043a2",
-      "size": 15919,
+      "sha256": "fa83c781830c70f444513dec4eb953337e830a0e14ac8130b52889cfb02dd245",
+      "size": 15877,
       "source": "data/presets/iris-sakura-look.json"
     },
     {
@@ -942,16 +942,16 @@
       "destination": "data/presets/iris-shima.json",
       "install": true,
       "mode": "0644",
-      "sha256": "fef50b4d1cd5ea849c0030e44c73652f364a308a706f74038ffd209e32a900eb",
-      "size": 15900,
+      "sha256": "04ae246df6c62dcfd02d3536abeea4dfb837f3fb96b6d15091ab20548dba7dff",
+      "size": 15858,
       "source": "data/presets/iris-shima.json"
     },
     {
       "destination": "data/presets/iris-signal.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f14a6cf9592b0d8d471058700ceadd51e9a33c5e7285c8dd2b018a73a0bb6ae7",
-      "size": 15896,
+      "sha256": "29dec4acf498db4378823d3fb6914ba70d5ad9948186220397a9d5748ac13614",
+      "size": 15854,
       "source": "data/presets/iris-signal.json"
     },
     {
@@ -966,8 +966,8 @@
       "destination": "data/presets/iris-spirit-forest.json",
       "install": true,
       "mode": "0644",
-      "sha256": "4ed319466a06a7890e31eb972d57e694a8523245f26c0e00af961650e14a2345",
-      "size": 15944,
+      "sha256": "7716fd80729baf710ed5b30a8750bf52c91571657a89bd08fe6bce756c96885e",
+      "size": 15902,
       "source": "data/presets/iris-spirit-forest.json"
     },
     {
@@ -982,8 +982,8 @@
       "destination": "data/presets/iris-terminal.json",
       "install": true,
       "mode": "0644",
-      "sha256": "e9b6554e724d85508610f8cc2cb034d1fa40fe55f9ad101ed925fdf70ea18a6e",
-      "size": 15954,
+      "sha256": "c6685c08000fe3421fbe77ab2d2df996017bf037543817370c5fd9c8d1f9ac89",
+      "size": 15912,
       "source": "data/presets/iris-terminal.json"
     },
     {
@@ -998,16 +998,16 @@
       "destination": "data/presets/iris-twilight.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3dbd9ea1cf2844fc04d41be167c0dc84a8926c535f0032d9196e9598e08fa039",
-      "size": 15906,
+      "sha256": "40d18ce6687879de418a54f1f991f75e1a96a6a8a16b79b4203d4529c86278f6",
+      "size": 15864,
       "source": "data/presets/iris-twilight.json"
     },
     {
       "destination": "data/presets/iris-unit-01.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f422efd5f67af0dba822d3b2a59fab72a7123d87b288ca9f3766d92a62fba3a3",
-      "size": 15928,
+      "sha256": "06479109ada775c0dd8fc7ee0c301f7046b93f941cdaa84439d3aaa203ce71bd",
+      "size": 15886,
       "source": "data/presets/iris-unit-01.json"
     },
     {
@@ -1046,8 +1046,8 @@
       "destination": "data/presets/iris-y2k.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b100158237de3f661dd42c25fc0257380b80b2409224b7ac1356a8a96f945da8",
-      "size": 15937,
+      "sha256": "013f47a3e9caf6ca45c9b890c434cbc0bf15db6ca12f0bc554ed44e72173cc95",
+      "size": 15895,
       "source": "data/presets/iris-y2k.json"
     },
     {
@@ -1110,16 +1110,16 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "35c5f3131b8d47747a2b2100bdb2a478bfa9d7c3581f1236e3e39e2eccef7685",
-      "size": 766873,
+      "sha256": "1b4f9113ff69f0f23e7d7a65189ac5e4fd46e0f314df1a675fd01979333d4bd7",
+      "size": 766971,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "099895756f0ff6244c6931662c9f71063affbaab952bbe268719f5e97d51f68e",
-      "size": 18006,
+      "sha256": "09b8c27be6897efa46f3661e5f9ceeb5166b9bb1163077ebd399c0b7b197830d",
+      "size": 18125,
       "source": "data/upstream/integration.json"
     },
     {
@@ -1134,7 +1134,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "917ad4218890d4c94c102f97167b9ae5ebcf13663e2dbb0701cd54793989ceee",
+      "sha256": "08725f3521d971d31c78a1ad2f8819741756d6412d332641eab210aac18f33e5",
       "size": 8756,
       "source": "item.toml"
     },
@@ -1454,8 +1454,8 @@
       "destination": "qml/inir/ShimaWelcome.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b4e2b08e369b53147c24a4a9e4222bdf77ada8e621c89ece473c597429a22f61",
-      "size": 34677,
+      "sha256": "7137e9966a52ebd1e9f1cd8f5cce5587540142a78e29e47bdf1c640d976c3def",
+      "size": 34868,
       "source": "qml/inir/ShimaWelcome.qml"
     },
     {
@@ -15798,8 +15798,8 @@
       "destination": "qml/inir/modules/iris/IrisConfigSchema.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e30160e3404b07a92b1cbfca10525174d1f99907550821bd5d1b297476209806",
-      "size": 60310,
+      "sha256": "dda3d801634f7fd6e8f24f9d87a11d8a901f0d165921819000919faabda68ec1",
+      "size": 60309,
       "source": "qml/inir/modules/iris/IrisConfigSchema.qml"
     },
     {
@@ -18646,8 +18646,8 @@
       "destination": "qml/inir/modules/iris/critical/IrisVerbs.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "30cdf27e9b018ee4acffaa4e44ebfce0670393a82ac3bc56081ed23401acf24d",
-      "size": 5231,
+      "sha256": "f310f111b5bc7517b69d16194c40a07572e64d606dae1bda7ef0a6f1205f2e34",
+      "size": 5230,
       "source": "qml/inir/modules/iris/critical/IrisVerbs.qml"
     },
     {
@@ -19094,16 +19094,16 @@
       "destination": "qml/inir/modules/iris/frame/IrisFrame.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e96a07e15080c9d87b3f01646c343733581d6d65e96e2de57b15f0d56c142976",
-      "size": 33020,
+      "sha256": "089032e8c14c4e6271795c366d594721b49c7b572de8abd4937c67691d661806",
+      "size": 33019,
       "source": "qml/inir/modules/iris/frame/IrisFrame.qml"
     },
     {
       "destination": "qml/inir/modules/iris/frame/IrisFramePulse.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "06f8ae2dce0fe6f267f51ffd18e6d125139e7cca375004beca8aecd666783682",
-      "size": 2501,
+      "sha256": "75f651811cdd3dd3b3465ef6d8f02fa3e8e95df2758c645a7201e6d55f49f39c",
+      "size": 2469,
       "source": "qml/inir/modules/iris/frame/IrisFramePulse.qml"
     },
     {
@@ -19646,8 +19646,8 @@
       "destination": "qml/inir/modules/iris/preview/scenes/FrameScene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a67dc4e9456cdff90ca4217417bdee99b3d31e1d348dd03069dbcc6495ceb22e",
-      "size": 3957,
+      "sha256": "f474f620c5a72f69f0cc6ac057070b04caa2af7be480eb8585654022931f1453",
+      "size": 3955,
       "source": "qml/inir/modules/iris/preview/scenes/FrameScene.qml"
     },
     {
@@ -20870,8 +20870,8 @@
       "destination": "qml/inir/modules/iris/settings/IrisOptions.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d9a0c0b2424bc2149f1a30d91bdf3b74820cb5bcef2ef63932fdec7181449ac5",
-      "size": 513491,
+      "sha256": "d2692bc26070ea229d94666ba89c28046635582f567f48826f46ea32415fe71d",
+      "size": 513490,
       "source": "qml/inir/modules/iris/settings/IrisOptions.qml"
     },
     {
@@ -34438,8 +34438,8 @@
       "destination": "qml/inir/scripts/lyrics/lyrics.py",
       "install": true,
       "mode": "0644",
-      "sha256": "2b30dc76c1e8ce87cbf26da8e8ef9573de31c64038a8c5bb0b8d44cd1d7cd7f5",
-      "size": 4462,
+      "sha256": "fb202171ed75302ddc5fc01d697d9986d1be3d7087b8dacff9a8b4456afc3a62",
+      "size": 7673,
       "source": "qml/inir/scripts/lyrics/lyrics.py"
     },
     {
@@ -35374,8 +35374,8 @@
       "destination": "qml/inir/services/Translation.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2a56195bd68e498c04f2f47f425178872321a0f262140291cdd5e00fd7fba7f1",
-      "size": 16373,
+      "sha256": "8621f046bce5afefbbc03f88d8b2f19c05fa0f48b9bc38e8fbcc43731140ebed",
+      "size": 16393,
       "source": "qml/inir/services/Translation.qml"
     },
     {
@@ -35822,8 +35822,8 @@
       "destination": "qml/inir/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "ceccec5124a297b9fe1460ba7309dfad5ec39054480299a92e68288e5cde5f6d",
-      "size": 4137,
+      "sha256": "355841bbcd22f1981f88ed2eb170b857473e3653e2a5c62cbb4598c465709904",
+      "size": 4183,
       "source": "qml/inir/services/qmldir"
     },
     {
@@ -35846,32 +35846,40 @@
       "destination": "qml/inir/services/ryoku/RyokuDefaults.js",
       "install": true,
       "mode": "0644",
-      "sha256": "fc2ffb64376143960d72033952bb4ae01fc4d2bd4c33b15fac4c9fbbc8ff2875",
-      "size": 1389,
+      "sha256": "38b66bcadf5d05390392a1d2cb180381eda5662cb550571f8bbd3310815c46e1",
+      "size": 1549,
       "source": "qml/inir/services/ryoku/RyokuDefaults.js"
+    },
+    {
+      "destination": "qml/inir/services/ryoku/RyokuSound.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3af879918a6fc76b081b59f4095d853f0b453f4f60d46331cf18e3c97f0e383f",
+      "size": 776,
+      "source": "qml/inir/services/ryoku/RyokuSound.qml"
     },
     {
       "destination": "qml/inir/services/ryoku/RyokuStore.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "688f28a27e297ddcf1e94c27716ea359fb85e812ab33e4f5145848fca4c7000f",
-      "size": 17995,
+      "sha256": "14c889320f4870381b79be8c277a902aa20d2868f8d09a1f5c69999e845fffb2",
+      "size": 21796,
       "source": "qml/inir/services/ryoku/RyokuStore.qml"
     },
     {
       "destination": "qml/inir/services/ryoku/RyokuWords.js",
       "install": true,
       "mode": "0644",
-      "sha256": "f0fdb5df0e83747735f6c3b7a4bd53637738a1e67efd36f130c21cc9abbe918c",
-      "size": 1010,
+      "sha256": "c8bb81018fab3727c1579106fba371ec72d44b3769331404e9090a68371acd6c",
+      "size": 6687,
       "source": "qml/inir/services/ryoku/RyokuWords.js"
     },
     {
       "destination": "qml/inir/services/ryoku/SettingsBridge.js",
       "install": true,
       "mode": "0644",
-      "sha256": "aa18ab5d4f05553f2d43f830e07d2f778b58d35a6bd7f155e604595003eb099a",
-      "size": 13302,
+      "sha256": "610caa79eacb0f30f985cbe0ae93da272dff53f7eb8ac60bff9a0940c6ddf5ec",
+      "size": 13608,
       "source": "qml/inir/services/ryoku/SettingsBridge.js"
     },
     {
@@ -36326,8 +36334,8 @@
       "destination": "tests/test_config_store.py",
       "install": true,
       "mode": "0644",
-      "sha256": "ac256b314d8dc44c14170c47555bd8da0f7141a4f2592acdb0d4322e10e284e2",
-      "size": 36224,
+      "sha256": "3772ed944493b25d8666bc976be77db5986bdf49e05c77093a3c1c8b6568a109",
+      "size": 42227,
       "source": "tests/test_config_store.py"
     },
     {
@@ -36347,6 +36355,14 @@
       "source": "tests/test_helper.py"
     },
     {
+      "destination": "tests/test_lyrics.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "957d82df50dcc09506318455ff0c3040c0ffdfb06d1a551b54b8f7b419d23fef",
+      "size": 4980,
+      "source": "tests/test_lyrics.py"
+    },
+    {
       "destination": "tests/test_modular.py",
       "install": true,
       "mode": "0644",
@@ -36358,8 +36374,8 @@
       "destination": "tests/test_payload.py",
       "install": true,
       "mode": "0644",
-      "sha256": "09b181d7c9dae13a5a1f0312e15067dfe4504dcac827e6831bb5f14702356498",
-      "size": 8061,
+      "sha256": "62d24cf22b4e53eb0ad28642e5a165ece43a032b2d7c839b3e5cbd3b5cefe7af",
+      "size": 8073,
       "source": "tests/test_payload.py"
     },
     {
@@ -36382,8 +36398,8 @@
       "destination": "tests/test_seams.py",
       "install": true,
       "mode": "0644",
-      "sha256": "76337d4bf237838a9ba33baa941b11743a473126f9e798a35d8d56d8c595f659",
-      "size": 31490,
+      "sha256": "5ba2c1aadddeb1788a23961ccc44ce4b8036a0d3ee04e31d3a4d7de60d9266dc",
+      "size": 34827,
       "source": "tests/test_seams.py"
     },
     {
@@ -36422,7 +36438,7 @@
   "id": "iris",
   "parts": {
     "bar": {
-      "bytes": 35946890,
+      "bytes": 35961040,
       "files": [
         "qml/components/bar/iris/Main.qml",
         "qml/inir/VERSION",
@@ -36633,7 +36649,7 @@
       ]
     },
     "cheatsheet/iris-cheatsheet": {
-      "bytes": 30231074,
+      "bytes": 30245257,
       "files": [
         "qml/components/cheatsheet/iris-cheatsheet/Main.qml",
         "qml/inir/modules/common/widgets/KeyboardKey.qml",
@@ -36648,7 +36664,7 @@
       ]
     },
     "clipboard/iris-clipboard": {
-      "bytes": 30256344,
+      "bytes": 30270527,
       "files": [
         "qml/components/clipboard/iris-clipboard/Main.qml",
         "qml/inir/modules/common/widgets/Favicon.qml",
@@ -36658,295 +36674,295 @@
       ]
     },
     "colorscheme/iris-angel": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-angel.json"
       ]
     },
     "colorscheme/iris-angel-light": {
-      "bytes": 30167581,
+      "bytes": 30181764,
       "files": [
         "data/colorschemes/iris-angel-light.json"
       ]
     },
     "colorscheme/iris-ayu": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-ayu.json"
       ]
     },
     "colorscheme/iris-catppuccin-frappe": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-catppuccin-frappe.json"
       ]
     },
     "colorscheme/iris-catppuccin-latte": {
-      "bytes": 30167581,
+      "bytes": 30181764,
       "files": [
         "data/colorschemes/iris-catppuccin-latte.json"
       ]
     },
     "colorscheme/iris-catppuccin-macchiato": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-catppuccin-macchiato.json"
       ]
     },
     "colorscheme/iris-catppuccin-mocha": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-catppuccin-mocha.json"
       ]
     },
     "colorscheme/iris-cobalt2": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-cobalt2.json"
       ]
     },
     "colorscheme/iris-crush-charm": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-crush-charm.json"
       ]
     },
     "colorscheme/iris-cursor": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-cursor.json"
       ]
     },
     "colorscheme/iris-dracula": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-dracula.json"
       ]
     },
     "colorscheme/iris-everforest": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-everforest.json"
       ]
     },
     "colorscheme/iris-fields-of-the-shire": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-fields-of-the-shire.json"
       ]
     },
     "colorscheme/iris-fields-of-the-shire-light": {
-      "bytes": 30167581,
+      "bytes": 30181764,
       "files": [
         "data/colorschemes/iris-fields-of-the-shire-light.json"
       ]
     },
     "colorscheme/iris-flexoki": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-flexoki.json"
       ]
     },
     "colorscheme/iris-github-dark": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-github-dark.json"
       ]
     },
     "colorscheme/iris-gruvbox-dark": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-gruvbox-dark.json"
       ]
     },
     "colorscheme/iris-gruvbox-material": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-gruvbox-material.json"
       ]
     },
     "colorscheme/iris-iris-ink": {
-      "bytes": 30167581,
+      "bytes": 30181764,
       "files": [
         "data/colorschemes/iris-iris-ink.json"
       ]
     },
     "colorscheme/iris-kanagawa": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-kanagawa.json"
       ]
     },
     "colorscheme/iris-kanagawa-dragon": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-kanagawa-dragon.json"
       ]
     },
     "colorscheme/iris-lucent-orng": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-lucent-orng.json"
       ]
     },
     "colorscheme/iris-material-black": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-material-black.json"
       ]
     },
     "colorscheme/iris-material-ocean": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-material-ocean.json"
       ]
     },
     "colorscheme/iris-matrix": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-matrix.json"
       ]
     },
     "colorscheme/iris-mercury": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-mercury.json"
       ]
     },
     "colorscheme/iris-monokai": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-monokai.json"
       ]
     },
     "colorscheme/iris-monokai-pro": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-monokai-pro.json"
       ]
     },
     "colorscheme/iris-nightowl": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-nightowl.json"
       ]
     },
     "colorscheme/iris-nord": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-nord.json"
       ]
     },
     "colorscheme/iris-one-dark": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-one-dark.json"
       ]
     },
     "colorscheme/iris-orng": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-orng.json"
       ]
     },
     "colorscheme/iris-osaka-jade": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-osaka-jade.json"
       ]
     },
     "colorscheme/iris-palenight": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-palenight.json"
       ]
     },
     "colorscheme/iris-regalia": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-regalia.json"
       ]
     },
     "colorscheme/iris-regalia-ivory": {
-      "bytes": 30167581,
+      "bytes": 30181764,
       "files": [
         "data/colorschemes/iris-regalia-ivory.json"
       ]
     },
     "colorscheme/iris-rose-pine": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-rose-pine.json"
       ]
     },
     "colorscheme/iris-sakura": {
-      "bytes": 30167581,
+      "bytes": 30181764,
       "files": [
         "data/colorschemes/iris-sakura.json"
       ]
     },
     "colorscheme/iris-samurai": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-samurai.json"
       ]
     },
     "colorscheme/iris-solarized-dark": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-solarized-dark.json"
       ]
     },
     "colorscheme/iris-synthwave84": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-synthwave84.json"
       ]
     },
     "colorscheme/iris-tokyo-night": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-tokyo-night.json"
       ]
     },
     "colorscheme/iris-vercel": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-vercel.json"
       ]
     },
     "colorscheme/iris-vesper": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-vesper.json"
       ]
     },
     "colorscheme/iris-vitesse-dark": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-vitesse-dark.json"
       ]
     },
     "colorscheme/iris-vitesse-light": {
-      "bytes": 30167581,
+      "bytes": 30181764,
       "files": [
         "data/colorschemes/iris-vitesse-light.json"
       ]
     },
     "colorscheme/iris-zen-garden": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-zen-garden.json"
       ]
     },
     "colorscheme/iris-zenburn": {
-      "bytes": 30167580,
+      "bytes": 30181763,
       "files": [
         "data/colorschemes/iris-zenburn.json"
       ]
     },
     "core": {
-      "bytes": 30167156,
+      "bytes": 30181339,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -38641,6 +38657,7 @@
         "qml/inir/services/ryoku/AppsPalette.qml",
         "qml/inir/services/ryoku/HiddenSettings.js",
         "qml/inir/services/ryoku/RyokuDefaults.js",
+        "qml/inir/services/ryoku/RyokuSound.qml",
         "qml/inir/services/ryoku/RyokuStore.qml",
         "qml/inir/services/ryoku/RyokuWords.js",
         "qml/inir/services/ryoku/SettingsBridge.js",
@@ -38665,7 +38682,7 @@
       ]
     },
     "desktop": {
-      "bytes": 83771163,
+      "bytes": 83798728,
       "files": [
         "data/KEYBINDINGS.md",
         "data/SETTINGS.md",
@@ -41496,6 +41513,7 @@
         "tests/test_config_store.py",
         "tests/test_desktop.py",
         "tests/test_helper.py",
+        "tests/test_lyrics.py",
         "tests/test_modular.py",
         "tests/test_payload.py",
         "tests/test_private_settings.py",
@@ -41508,7 +41526,7 @@
       ]
     },
     "desktopWidgets/inir": {
-      "bytes": 30879902,
+      "bytes": 30894085,
       "files": [
         "qml/components/desktopWidgets/inir/Widget.qml",
         "qml/components/desktopWidgets/inir/components/MenuRow.qml",
@@ -41611,7 +41629,7 @@
       ]
     },
     "dock/shima": {
-      "bytes": 30293128,
+      "bytes": 30307311,
       "files": [
         "qml/components/dock/shima/Main.qml",
         "qml/components/dock/shima/Surface.qml",
@@ -41622,7 +41640,7 @@
       ]
     },
     "launcher/spotlight": {
-      "bytes": 30242474,
+      "bytes": 30256657,
       "files": [
         "qml/components/launcher/spotlight/Main.qml",
         "qml/components/launcher/spotlight/Preview.qml",
@@ -41633,13 +41651,13 @@
       ]
     },
     "osd/iris-onscreendisplay": {
-      "bytes": 30169377,
+      "bytes": 30183560,
       "files": [
         "qml/components/osd/iris-onscreendisplay/Main.qml"
       ]
     },
     "overview/iris-orbit": {
-      "bytes": 30250977,
+      "bytes": 30265160,
       "files": [
         "qml/components/overview/iris-orbit/Main.qml",
         "qml/inir/modules/common/KeepWarm.qml",
@@ -41649,481 +41667,481 @@
       ]
     },
     "polkit/iris-polkit": {
-      "bytes": 30168215,
+      "bytes": 30182398,
       "files": [
         "qml/components/polkit/iris-polkit/Main.qml"
       ]
     },
     "powerMenu/iris-session": {
-      "bytes": 30169189,
+      "bytes": 30183372,
       "files": [
         "qml/components/powerMenu/iris-session/Main.qml"
       ]
     },
     "preset/iris-adaptive": {
-      "bytes": 30183076,
+      "bytes": 30197217,
       "files": [
         "data/presets/iris-adaptive.json"
       ]
     },
     "preset/iris-afterglow": {
-      "bytes": 30183078,
+      "bytes": 30197219,
       "files": [
         "data/presets/iris-afterglow.json"
       ]
     },
     "preset/iris-airisu": {
-      "bytes": 30183080,
+      "bytes": 30197221,
       "files": [
         "data/presets/iris-airisu.json"
       ]
     },
     "preset/iris-angel": {
-      "bytes": 30167599,
+      "bytes": 30181782,
       "files": [
         "data/presets/iris-angel.json"
       ]
     },
     "preset/iris-angel-light": {
-      "bytes": 30167606,
+      "bytes": 30181789,
       "files": [
         "data/presets/iris-angel-light.json"
       ]
     },
     "preset/iris-aurora": {
-      "bytes": 30183075,
+      "bytes": 30197216,
       "files": [
         "data/presets/iris-aurora.json"
       ]
     },
     "preset/iris-ayu": {
-      "bytes": 30167597,
+      "bytes": 30181780,
       "files": [
         "data/presets/iris-ayu.json"
       ]
     },
     "preset/iris-catppuccin-frappe": {
-      "bytes": 30167611,
+      "bytes": 30181794,
       "files": [
         "data/presets/iris-catppuccin-frappe.json"
       ]
     },
     "preset/iris-catppuccin-latte": {
-      "bytes": 30167611,
+      "bytes": 30181794,
       "files": [
         "data/presets/iris-catppuccin-latte.json"
       ]
     },
     "preset/iris-catppuccin-macchiato": {
-      "bytes": 30167614,
+      "bytes": 30181797,
       "files": [
         "data/presets/iris-catppuccin-macchiato.json"
       ]
     },
     "preset/iris-catppuccin-mocha": {
-      "bytes": 30167610,
+      "bytes": 30181793,
       "files": [
         "data/presets/iris-catppuccin-mocha.json"
       ]
     },
     "preset/iris-cobalt2": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-cobalt2.json"
       ]
     },
     "preset/iris-crush-charm": {
-      "bytes": 30167605,
+      "bytes": 30181788,
       "files": [
         "data/presets/iris-crush-charm.json"
       ]
     },
     "preset/iris-cursor": {
-      "bytes": 30167600,
+      "bytes": 30181783,
       "files": [
         "data/presets/iris-cursor.json"
       ]
     },
     "preset/iris-daybreak": {
-      "bytes": 30183065,
+      "bytes": 30197206,
       "files": [
         "data/presets/iris-daybreak.json"
       ]
     },
     "preset/iris-default": {
-      "bytes": 30167528,
+      "bytes": 30181711,
       "files": [
         "data/presets/iris-default.json"
       ]
     },
     "preset/iris-dracula": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-dracula.json"
       ]
     },
     "preset/iris-everforest": {
-      "bytes": 30167604,
+      "bytes": 30181787,
       "files": [
         "data/presets/iris-everforest.json"
       ]
     },
     "preset/iris-faded-light": {
-      "bytes": 30183143,
+      "bytes": 30197284,
       "files": [
         "data/presets/iris-faded-light.json"
       ]
     },
     "preset/iris-fields-of-the-shire": {
-      "bytes": 30167613,
+      "bytes": 30181796,
       "files": [
         "data/presets/iris-fields-of-the-shire.json"
       ]
     },
     "preset/iris-fields-of-the-shire-light": {
-      "bytes": 30167620,
+      "bytes": 30181803,
       "files": [
         "data/presets/iris-fields-of-the-shire-light.json"
       ]
     },
     "preset/iris-film-burn": {
-      "bytes": 30183082,
+      "bytes": 30197223,
       "files": [
         "data/presets/iris-film-burn.json"
       ]
     },
     "preset/iris-flexoki": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-flexoki.json"
       ]
     },
     "preset/iris-frost": {
-      "bytes": 30183084,
+      "bytes": 30197225,
       "files": [
         "data/presets/iris-frost.json"
       ]
     },
     "preset/iris-github-dark": {
-      "bytes": 30167605,
+      "bytes": 30181788,
       "files": [
         "data/presets/iris-github-dark.json"
       ]
     },
     "preset/iris-grain-orb": {
-      "bytes": 30183062,
+      "bytes": 30197203,
       "files": [
         "data/presets/iris-grain-orb.json"
       ]
     },
     "preset/iris-gruvbox-dark": {
-      "bytes": 30167606,
+      "bytes": 30181789,
       "files": [
         "data/presets/iris-gruvbox-dark.json"
       ]
     },
     "preset/iris-gruvbox-material": {
-      "bytes": 30167610,
+      "bytes": 30181793,
       "files": [
         "data/presets/iris-gruvbox-material.json"
       ]
     },
     "preset/iris-horizon": {
-      "bytes": 30183058,
+      "bytes": 30197199,
       "files": [
         "data/presets/iris-horizon.json"
       ]
     },
     "preset/iris-inir": {
-      "bytes": 30183049,
+      "bytes": 30197190,
       "files": [
         "data/presets/iris-inir.json"
       ]
     },
     "preset/iris-ink": {
-      "bytes": 30167603,
+      "bytes": 30181786,
       "files": [
         "data/presets/iris-ink.json"
       ]
     },
     "preset/iris-kanagawa": {
-      "bytes": 30167602,
+      "bytes": 30181785,
       "files": [
         "data/presets/iris-kanagawa.json"
       ]
     },
     "preset/iris-kanagawa-dragon": {
-      "bytes": 30167609,
+      "bytes": 30181792,
       "files": [
         "data/presets/iris-kanagawa-dragon.json"
       ]
     },
     "preset/iris-liquid-glass": {
-      "bytes": 30183093,
+      "bytes": 30197234,
       "files": [
         "data/presets/iris-liquid-glass.json"
       ]
     },
     "preset/iris-lucent-orng": {
-      "bytes": 30167605,
+      "bytes": 30181788,
       "files": [
         "data/presets/iris-lucent-orng.json"
       ]
     },
     "preset/iris-lume": {
-      "bytes": 30183063,
+      "bytes": 30197204,
       "files": [
         "data/presets/iris-lume.json"
       ]
     },
     "preset/iris-magical-girl": {
-      "bytes": 30183098,
+      "bytes": 30197239,
       "files": [
         "data/presets/iris-magical-girl.json"
       ]
     },
     "preset/iris-material-black": {
-      "bytes": 30167608,
+      "bytes": 30181791,
       "files": [
         "data/presets/iris-material-black.json"
       ]
     },
     "preset/iris-material-ocean": {
-      "bytes": 30167608,
+      "bytes": 30181791,
       "files": [
         "data/presets/iris-material-ocean.json"
       ]
     },
     "preset/iris-matrix": {
-      "bytes": 30167600,
+      "bytes": 30181783,
       "files": [
         "data/presets/iris-matrix.json"
       ]
     },
     "preset/iris-meadow": {
-      "bytes": 30183076,
+      "bytes": 30197217,
       "files": [
         "data/presets/iris-meadow.json"
       ]
     },
     "preset/iris-mercury": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-mercury.json"
       ]
     },
     "preset/iris-monokai": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-monokai.json"
       ]
     },
     "preset/iris-monokai-pro": {
-      "bytes": 30167605,
+      "bytes": 30181788,
       "files": [
         "data/presets/iris-monokai-pro.json"
       ]
     },
     "preset/iris-monolith": {
-      "bytes": 30183076,
+      "bytes": 30197217,
       "files": [
         "data/presets/iris-monolith.json"
       ]
     },
     "preset/iris-neo-tokyo": {
-      "bytes": 30183091,
+      "bytes": 30197232,
       "files": [
         "data/presets/iris-neo-tokyo.json"
       ]
     },
     "preset/iris-nightowl": {
-      "bytes": 30167602,
+      "bytes": 30181785,
       "files": [
         "data/presets/iris-nightowl.json"
       ]
     },
     "preset/iris-nord": {
-      "bytes": 30167598,
+      "bytes": 30181781,
       "files": [
         "data/presets/iris-nord.json"
       ]
     },
     "preset/iris-obsidian": {
-      "bytes": 30183083,
+      "bytes": 30197224,
       "files": [
         "data/presets/iris-obsidian.json"
       ]
     },
     "preset/iris-one-dark": {
-      "bytes": 30167602,
+      "bytes": 30181785,
       "files": [
         "data/presets/iris-one-dark.json"
       ]
     },
     "preset/iris-orng": {
-      "bytes": 30167598,
+      "bytes": 30181781,
       "files": [
         "data/presets/iris-orng.json"
       ]
     },
     "preset/iris-osaka-jade": {
-      "bytes": 30167604,
+      "bytes": 30181787,
       "files": [
         "data/presets/iris-osaka-jade.json"
       ]
     },
     "preset/iris-palenight": {
-      "bytes": 30167603,
+      "bytes": 30181786,
       "files": [
         "data/presets/iris-palenight.json"
       ]
     },
     "preset/iris-polaroid": {
-      "bytes": 30183142,
+      "bytes": 30197283,
       "files": [
         "data/presets/iris-polaroid.json"
       ]
     },
     "preset/iris-regalia": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-regalia.json"
       ]
     },
     "preset/iris-regalia-ivory": {
-      "bytes": 30167608,
+      "bytes": 30181791,
       "files": [
         "data/presets/iris-regalia-ivory.json"
       ]
     },
     "preset/iris-rose-pine": {
-      "bytes": 30167603,
+      "bytes": 30181786,
       "files": [
         "data/presets/iris-rose-pine.json"
       ]
     },
     "preset/iris-sakura": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-sakura.json"
       ]
     },
     "preset/iris-sakura-look": {
-      "bytes": 30183075,
+      "bytes": 30197216,
       "files": [
         "data/presets/iris-sakura-look.json"
       ]
     },
     "preset/iris-samurai": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-samurai.json"
       ]
     },
     "preset/iris-shima": {
-      "bytes": 30183056,
+      "bytes": 30197197,
       "files": [
         "data/presets/iris-shima.json"
       ]
     },
     "preset/iris-signal": {
-      "bytes": 30183052,
+      "bytes": 30197193,
       "files": [
         "data/presets/iris-signal.json"
       ]
     },
     "preset/iris-solarized-dark": {
-      "bytes": 30167608,
+      "bytes": 30181791,
       "files": [
         "data/presets/iris-solarized-dark.json"
       ]
     },
     "preset/iris-spirit-forest": {
-      "bytes": 30183100,
+      "bytes": 30197241,
       "files": [
         "data/presets/iris-spirit-forest.json"
       ]
     },
     "preset/iris-synthwave84": {
-      "bytes": 30167605,
+      "bytes": 30181788,
       "files": [
         "data/presets/iris-synthwave84.json"
       ]
     },
     "preset/iris-terminal": {
-      "bytes": 30183110,
+      "bytes": 30197251,
       "files": [
         "data/presets/iris-terminal.json"
       ]
     },
     "preset/iris-tokyo-night": {
-      "bytes": 30167605,
+      "bytes": 30181788,
       "files": [
         "data/presets/iris-tokyo-night.json"
       ]
     },
     "preset/iris-twilight": {
-      "bytes": 30183062,
+      "bytes": 30197203,
       "files": [
         "data/presets/iris-twilight.json"
       ]
     },
     "preset/iris-unit-01": {
-      "bytes": 30183084,
+      "bytes": 30197225,
       "files": [
         "data/presets/iris-unit-01.json"
       ]
     },
     "preset/iris-vercel": {
-      "bytes": 30167600,
+      "bytes": 30181783,
       "files": [
         "data/presets/iris-vercel.json"
       ]
     },
     "preset/iris-vesper": {
-      "bytes": 30167600,
+      "bytes": 30181783,
       "files": [
         "data/presets/iris-vesper.json"
       ]
     },
     "preset/iris-vitesse-dark": {
-      "bytes": 30167606,
+      "bytes": 30181789,
       "files": [
         "data/presets/iris-vitesse-dark.json"
       ]
     },
     "preset/iris-vitesse-light": {
-      "bytes": 30167608,
+      "bytes": 30181791,
       "files": [
         "data/presets/iris-vitesse-light.json"
       ]
     },
     "preset/iris-y2k": {
-      "bytes": 30183093,
+      "bytes": 30197234,
       "files": [
         "data/presets/iris-y2k.json"
       ]
     },
     "preset/iris-zen-garden": {
-      "bytes": 30167604,
+      "bytes": 30181787,
       "files": [
         "data/presets/iris-zen-garden.json"
       ]
     },
     "preset/iris-zenburn": {
-      "bytes": 30167601,
+      "bytes": 30181784,
       "files": [
         "data/presets/iris-zenburn.json"
       ]
     },
     "settings/shima-settings": {
-      "bytes": 30167896,
+      "bytes": 30182079,
       "files": [
         "data/settings/shima.json"
       ]
     },
     "sidebar/iris-control-center": {
-      "bytes": 30341282,
+      "bytes": 30355465,
       "files": [
         "qml/components/sidebar/iris-control-center/Main.qml",
         "qml/inir/modules/common/models/quickToggles/AntiFlashbangToggle.qml",
@@ -42158,7 +42176,7 @@
       ]
     },
     "wallpaperPicker/iris-wallpapers": {
-      "bytes": 30338987,
+      "bytes": 30353170,
       "files": [
         "qml/components/wallpaperPicker/iris-wallpapers/Main.qml",
         "qml/inir/modules/common/KeepWarm.qml",
@@ -44116,7 +44134,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -44485,7 +44502,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -44854,7 +44870,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -45273,7 +45288,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -45842,7 +45856,6 @@
               "inir.iris.surround.enable": false,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -46282,7 +46295,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -46701,7 +46713,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -47095,7 +47106,6 @@
               "inir.iris.surround.enable": false,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -47489,7 +47499,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -47908,7 +47917,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -48277,7 +48285,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -48721,7 +48728,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -49115,7 +49121,6 @@
               "inir.iris.surround.enable": false,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -49484,7 +49489,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -49928,7 +49932,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -50372,7 +50375,6 @@
               "inir.iris.surround.enable": false,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -50741,7 +50743,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -51160,7 +51161,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -51629,7 +51629,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -52098,7 +52097,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -52492,7 +52490,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -52861,7 +52858,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -53255,7 +53251,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -53649,7 +53644,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -54043,7 +54037,6 @@
               "inir.iris.surround.enable": false,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -54412,7 +54405,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -54881,7 +54873,6 @@
               "inir.iris.surround.enable": true,
               "inir.iris.surround.holoHalo": 40,
               "inir.iris.surround.holoLight": 45,
-              "inir.iris.surround.music": "widget",
               "inir.iris.surround.musicAppearance": "etched",
               "inir.iris.surround.musicColour": "pearl",
               "inir.iris.surround.musicEdges": "sides",
@@ -55065,5 +55056,5 @@
       "widgets"
     ]
   },
-  "version": "4.0.4"
+  "version": "4.0.6"
 }

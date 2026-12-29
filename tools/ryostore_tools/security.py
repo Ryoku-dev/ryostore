@@ -63,6 +63,10 @@ def _ignored(item_dir: Path) -> tuple[str, ...]:
     return tuple(entry.decode() for entry in listed.split(b"\0") if entry)
 
 
+# gzip, zip, zstd, xz, bzip2, 7z, rar: nobody can read what is inside in a pull request
+_ARCHIVE_MAGIC = (b"\x1f\x8b", b"PK\x03\x04", b"\x28\xb5\x2f\xfd", b"\xfd7zXZ", b"BZh", b"7z\xbc\xaf", b"Rar!")
+
+
 def payload_files(item_dir: Path, label: str) -> list[tuple[str, Path]]:
     files: list[tuple[str, Path]] = []
     total = 0
@@ -85,6 +89,9 @@ def payload_files(item_dir: Path, label: str) -> list[tuple[str, Path]]:
                 raise SecurityError(f"{label}/{relative}: special file is forbidden")
             if relative == "manifest.json":
                 continue
+            with candidate.open("rb") as handle:
+                if handle.read(6).startswith(_ARCHIVE_MAGIC):
+                    raise SecurityError(f"{label}/{relative}: archives are forbidden; add the files themselves, the Store packs them after the merge")
             size = candidate.stat().st_size
             if size > MAX_FILE_SIZE:
                 raise SecurityError(f"{label}/{relative}: file exceeds {MAX_FILE_SIZE} bytes")

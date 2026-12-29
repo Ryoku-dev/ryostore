@@ -435,7 +435,6 @@ Item {
         }
 
         background: BorderSurface {
-          shadowSection: "popups"
           color: root.background
           borderSpec: root.popupBorderSpec
           radius: Style.cornerRadius
