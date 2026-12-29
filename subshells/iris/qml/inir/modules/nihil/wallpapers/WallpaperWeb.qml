@@ -75,12 +75,24 @@ FocusScope {
         }
     }
 
+    // Subjects to look at with nothing typed; the first is what the catalog has on top.
+    readonly property var subjects: root.provider === "desktophut" && Wallhaven.subjects ? Wallhaven.subjects(root.provider)
+        : [{ label: Translation.tr("Top"), tags: [] }].concat(Wallhaven.subjects ? Wallhaven.subjects(root.provider) : [])
+    property int subject: 0
+    function look(at: int): void {
+        root.subject = at
+        root.query = ""
+        delay.stop()
+        root.search(1, true)
+        field.resume()
+    }
+
     function search(page: int, replace: bool): void {
         if (!root.open || !Network.online)
             return
         const live = root.live
         const words = root.query.trim()
-        const tags = words.length === 0 ? [] : live ? [words] : words.split(/\s+/)
+        const tags = words.length === 0 ? (root.subjects[root.subject]?.tags ?? []) : live ? [words] : words.split(/\s+/)
         const asked = root.provider === "wallhaven" ? tags.concat(Wallhaven.wallhavenExclusions) : tags
         if (replace) {
             Wallhaven.beginSearch()
@@ -139,6 +151,7 @@ FocusScope {
     onProviderChanged: {
         if (root.live) root.lastLive = root.provider
         else root.lastPictures = root.provider
+        root.subject = 0
         root.search(1, true)
     }
     onOpenChanged: {
@@ -162,6 +175,12 @@ FocusScope {
         function onOnlineChanged(): void {
             if (Network.online && root.open && root.images.length === 0) root.search(1, true)
         }
+    }
+    // A short page, or one the filter thinned, leaves nothing to scroll: the next one comes by itself.
+    Connections {
+        target: Wallhaven
+        enabled: root.open
+        function onResponseFinished(): void { if (root.images.length < 30 && root.page < 6) Qt.callLater(root.more) }
     }
     Connections {
         target: Wallhaven
@@ -263,9 +282,30 @@ FocusScope {
         }
     }
 
+    ListView {
+        id: subjectRow
+        y: field.y + field.height + NihilStyle.s(6)
+        width: root.width
+        height: NihilStyle.s(28)
+        orientation: ListView.Horizontal
+        spacing: NihilStyle.s(4)
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        model: root.subjects
+        delegate: NButton {
+            required property var modelData
+            required property int index
+            height: subjectRow.height
+            label: modelData.label
+            tone: "transparent"
+            highlighted: root.query.trim().length === 0 && root.subject === index
+            onClicked: root.look(index)
+        }
+    }
+
     Item {
         id: body
-        y: field.y + field.height + NihilStyle.s(6)
+        y: subjectRow.y + subjectRow.height + NihilStyle.s(6)
         width: root.width
         height: root.height - y - foot.height - NihilStyle.s(6)
 

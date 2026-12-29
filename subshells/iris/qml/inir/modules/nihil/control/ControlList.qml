@@ -10,8 +10,8 @@ import inir.modules.common.models.quickToggles
 import inir.modules.nihil.style
 import inir.modules.nihil.state
 
-// What a control leads to: the Wi-Fi networks, the Bluetooth devices, the sound outputs and inputs, the cable or the
-// battery. A locked network asks for its password in place. `direct` is a panel of its own, `plain` a list with no head,
+// What a control leads to: the Wi-Fi networks, the Bluetooth devices, the VPNs, the sound outputs and inputs, the cable
+// or the battery. A locked network asks for its password in place. `direct` is a panel of its own, `plain` a list with no head,
 // for a page that has one.
 Item {
     id: root
@@ -29,6 +29,7 @@ Item {
 
     readonly property bool wifi: root.page === "wifi"
     readonly property bool bluetooth: root.page === "bluetooth"
+    readonly property bool vpn: root.page === "vpn"
     readonly property bool sound: root.page === "output" || root.page === "input"
     readonly property bool live: root.active && root.visible && root.page.length > 0
     readonly property var adapter: Bluetooth.defaultAdapter
@@ -43,6 +44,8 @@ Item {
             return [...(Bluetooth.devices?.values ?? [])]
                 .sort((a, b) => (b.connected - a.connected) || (b.paired - a.paired)
                     || String(a.name).localeCompare(String(b.name)))
+        if (root.vpn)
+            return Vpn.choices
         if (root.page === "output")
             return Audio.outputDevices
         if (root.page === "input")
@@ -71,7 +74,7 @@ Item {
             + (root.rows.length === 0 ? (root.sound ? 0 : NihilStyle.s(112))
                 : Math.min(7, root.rows.length) * (root.rowHeight + root.rowGap) - root.rowGap
                     + (root.wifi && root.rows.some(ap => ap.askingPassword) ? NihilStyle.s(44) : 0))
-            + root.mixerHeight))
+            + root.mixerHeight + root.footHeight))
 
     // The keys go down the rows one by one; the list follows them. Above the first row is the head.
     function go(at: int): void {
@@ -95,8 +98,24 @@ Item {
             root.adapter.discovering = root.live && root.bluetooth && root.adapter.enabled
     }
 
-    onLiveChanged: root._refresh()
-    onPageChanged: root._refresh()
+    property bool holding: false
+    function _hold(): void {
+        const wanted = root.live && root.vpn
+        if (wanted === root.holding) return
+        root.holding = wanted
+        if (wanted) Vpn.keepAlive()
+        else Vpn.releaseKeepAlive()
+    }
+    Component.onDestruction: if (root.holding) Vpn.releaseKeepAlive()
+    // A file chooser, NetworkManager's editor or a terminal opens with nothing over it.
+    Connections {
+        target: Vpn
+        enabled: root.holding
+        function onHandOff(): void { NihilState.dismiss() }
+    }
+
+    onLiveChanged: { root._refresh(); root._hold() }
+    onPageChanged: { root._refresh(); root._hold() }
 
     Item {
         id: head
@@ -121,7 +140,7 @@ Item {
             width: parent.width - x
             height: parent.height
             title: root.ethernet ? Translation.tr("Ethernet") : root.battery ? Translation.tr("Battery")
-                : root.wifi ? Translation.tr("Wi-Fi") : Translation.tr("Bluetooth")
+                : root.wifi ? Translation.tr("Wi-Fi") : root.vpn ? Translation.tr("VPN") : Translation.tr("Bluetooth")
             note: root.searching ? Translation.tr("Searching") : ""
             NSwitch {
                 visible: root.wifi || root.bluetooth
@@ -216,6 +235,12 @@ Item {
             label: Translation.tr("Network Settings")
             onClicked: { root.back(); AppLauncher.launchNetworkSettings(true) }
         }
+        NButton {
+            width: parent.width
+            icon: "shield"
+            label: Translation.tr("VPN")
+            onClicked: root.picked("vpn")
+        }
     }
 
     // The battery: its dial, how long it lasts and the power mode.
@@ -284,7 +309,7 @@ Item {
         x: -root.room
         y: Math.round(root.headRoom + (root.leveled ? volume.height + NihilStyle.s(10) : 0)) - root.room
         width: parent.width + root.room * 2
-        height: parent.height - y + root.room
+        height: parent.height - y + root.room - root.footHeight
         leftMargin: root.room
         rightMargin: root.room
         topMargin: root.room
@@ -298,7 +323,7 @@ Item {
             id: slot
             required property var modelData
             width: root.lane
-            sourceComponent: root.wifi ? wifiRow : root.bluetooth ? deviceRow : soundRow
+            sourceComponent: root.wifi ? wifiRow : root.bluetooth ? deviceRow : root.vpn ? vpnRow : soundRow
             onLoaded: slot.item.entry = Qt.binding(() => slot.modelData)
         }
         footer: root.sound ? mixer : null
@@ -429,7 +454,7 @@ Item {
         NIcon {
             id: waiting
             anchors.horizontalCenter: parent.horizontalCenter
-            text: root.searching ? "restart" : root.wifi ? "wifi_off" : root.bluetooth ? "bluetooth_disabled" : "speaker"
+            text: root.searching ? "restart" : root.vpn ? "shield" : root.wifi ? "wifi_off" : root.bluetooth ? "bluetooth_disabled" : "speaker"
             size: NihilStyle.s(26)
             color: NihilStyle.textTertiary
 
@@ -446,7 +471,8 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             color: NihilStyle.textSecondary
-            text: root.wifi ? (Network.wifiEnabled ? Translation.tr("Looking for networks") : Translation.tr("Wi-Fi is off"))
+            text: root.vpn ? Translation.tr("No VPN yet. Import the .conf or .ovpn file your provider gives you, or install Tailscale.")
+                : root.wifi ? (Network.wifiEnabled ? Translation.tr("Looking for networks") : Translation.tr("Wi-Fi is off"))
                 : root.bluetooth ? (!root.adapter ? Translation.tr("No Bluetooth here")
                     : root.adapter.enabled ? Translation.tr("Looking for devices") : Translation.tr("Bluetooth is off"))
                 : Translation.tr("No devices")
@@ -528,6 +554,72 @@ Item {
                 else
                     device.entry.pair()
             }
+        }
+    }
+
+    Component {
+        id: vpnRow
+
+        NLine {
+            id: tunnel
+
+            property var entry: null
+
+            width: root.lane
+            height: root.rowHeight
+            onWalked: by => root.walk(tunnel, by)
+            current: tunnel.entry?.state === "on"
+            glyph: tunnel.entry?.id === "tailscale" ? "hub" : "vpn_key"
+            name: tunnel.entry?.name ?? ""
+            note: tunnel.entry?.note ?? ""
+            // A press connects it, leaves it, or gives up while it is still connecting.
+            onTapped: Vpn.choose(tunnel.entry?.id ?? "")
+        }
+    }
+
+    NButton {
+        id: vpnKey
+        visible: root.wifi
+        anchors.bottom: parent.bottom
+        width: parent.width
+        icon: "shield"
+        label: Translation.tr("VPN")
+        onClicked: root.picked("vpn")
+    }
+
+    Column {
+        id: vpnFoot
+        visible: root.vpn
+        anchors.bottom: parent.bottom
+        width: parent.width
+        spacing: NihilStyle.s(8)
+        NText {
+            visible: Vpn.errorText.length > 0
+            width: parent.width
+            leftPadding: NihilStyle.s(4)
+            wrapMode: Text.Wrap
+            maximumLineCount: 3
+            text: Vpn.errorText
+            font.pixelSize: NihilStyle.textSmall
+            color: NihilStyle.danger
+        }
+        NButton {
+            visible: Vpn.needsSecrets && Vpn.failed.length > 0
+            width: parent.width
+            label: Translation.tr("Type the password")
+            onClicked: Vpn.askSecrets(Vpn.failed)
+        }
+        NButton {
+            visible: Vpn.needsTailscaleOperator
+            width: parent.width
+            label: Translation.tr("Let me control Tailscale")
+            onClicked: Vpn.fixTailscaleOperator()
+        }
+        NButton {
+            visible: Vpn.hasNmcli
+            width: parent.width
+            label: Translation.tr("Import a file…")
+            onClicked: Vpn.chooseProfileFile()
         }
     }
 

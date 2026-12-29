@@ -98,6 +98,16 @@ QtObject {
             status: () => JSON.stringify({ family: "iris", open: IrisState.orbitOpen, enabled: root._orbitOn(),
                 output: GlobalStates.focusedScreen?.name ?? "" })
         },
+        vpn: {
+            open: () => {
+                if (!GlobalStates.controlPanelOpen) {
+                    IrisState.morphOwner = ""
+                    GlobalStates.controlPanelOpen = true
+                }
+                IrisState.controlPickerRequest = ""
+                IrisState.controlPickerRequest = "vpn"
+            }
+        },
         overview: {
             toggle: () => { GlobalStates.searchOpen = !GlobalStates.searchOpen },
             open: () => { GlobalStates.searchOpen = true },

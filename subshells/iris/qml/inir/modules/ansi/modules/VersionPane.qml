@@ -19,7 +19,7 @@ Pane {
     readonly property bool looking: ShellUpdates.isChecking || ShellUpdates.isFetchingDetails || !ShellUpdates.available && !ShellUpdates.initialAvailabilityChecked
     readonly property int wide: Math.max(20, root.cols - 4)
     status: root.waits ? "↑ " + Math.max(1, ShellUpdates.commitsBehind) : ""
-    hints: (root.can ? "u " + Translation.tr("Update Now") + "  d " + Translation.tr("Dismiss") + "  " : "") + "c " + Translation.tr("Check for updates")
+    hints: ShellUpdates.isUpdating ? "" : (root.can ? "u " + Translation.tr("Update Now") + "  d " + Translation.tr("Dismiss") + "  " : "") + "c " + Translation.tr("Check for updates")
 
     // The figure comes and goes with the rows there are, so what it takes does not count here.
     wants: Math.max(9, Math.min(26, 7 + (note.visible ? 3 : 0) + root.lines.length))
@@ -41,26 +41,22 @@ Pane {
     function commits(log: string): var {
         return log.split("\n").filter(line => line.length > 0).map(line => { const part = line.split("|"); return { hash: part[0], say: part[1] ?? "", end: part[2] ?? "" } })
     }
-    // The changelog from the version that waits down to the one that runs, without its Markdown.
+    // What it brings, or with none waiting what this one brought: names in their own column of cells.
     readonly property var news: {
         const out = []
-        if (!root.waits) return out
-        const lines = ShellUpdates.remoteChangelog.split("\n")
-        let reading = false
-        for (const line of lines) {
-            const version = /^## \[([^\]]+)\]\s*-?\s*(.*)$/.exec(line)
-            if (version) {
-                if (version[1] === root.here) break
-                reading = true
-                out.push({ gap: true }, { head: version[1], end: version[2] })
+        const rows = ShellUpdates.newsRows
+        const column = rows.reduce((most, row) => row.columns ? Math.max(most, Math.min(14, row.area.length)) : most, 0)
+        for (const row of rows) {
+            if (row.row === "release" || row.row === "kind") {
+                if (out.length > 0) out.push({ gap: true })
+                out.push({ head: row.text, end: "" })
                 continue
             }
-            const say = line.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[*`]/g, "").trim()
-            if (!reading || say.length === 0) continue
-            if (say.startsWith("#")) out.push({ say: say.replace(/^#+\s*/, ""), strong: true })
-            else root.fold(say.replace(/^-\s*/, ""), root.wide - 2).forEach((part, i) => out.push({ say: (i === 0 && say.startsWith("-") ? "· " : "  ") + part }))
+            const name = row.columns ? Tui.pad(row.area, column) + "  " : ""
+            root.fold(row.text, root.wide - name.length).forEach((part, i) =>
+                out.push({ mark: i === 0 && row.columns ? row.area.slice(0, column) : "", from: name.length, say: part, strong: row.row === "area", quiet: row.row === "summary" }))
         }
-        return out
+        return out.length > 0 ? [{ gap: true }].concat(out) : out
     }
     readonly property var lines: {
         const out = []
@@ -84,14 +80,16 @@ Pane {
         }
         return list.key(event)
     }
-    function update(): void { ShellUpdates.performUpdate(); root.done() }
+    // Without a terminal this pane is where it is followed.
+    function update(): void { ShellUpdates.performUpdate(); if (ShellUpdates.opensTerminal) root.done() }
     function dismiss(): void { ShellUpdates.dismiss(); root.done() }
     function diagnose(): void {
         Quickshell.clipboardText = ShellUpdates.getDiagnostics()
         AnsiState.told("Shima", Translation.tr("Copied"))
     }
 
-    TBig { id: figure; visible: root.rows >= 9 && figure.width + Tui.cw * 26 <= root.width; text: root.next || root.here || "Shima"; tone: root.trouble.length > 0 ? Tui.soft : Tui.accent }
+    // While it updates, the figure counts it.
+    TBig { id: figure; visible: root.rows >= 9 && figure.width + Tui.cw * 26 <= root.width; text: ShellUpdates.isUpdating ? ShellUpdates.progressText || "0%" : root.next || root.here || "Shima"; tone: root.trouble.length > 0 ? Tui.soft : Tui.accent }
     Column {
         id: facts
         x: figure.visible ? figure.width + Tui.cw * 3 : 0
@@ -119,7 +117,6 @@ Pane {
         visible: root.trouble.length > 0
         y: root.over * Tui.ch
         width: root.width
-        height: visible ? Math.min(4, lineCount) * Tui.ch : 0
         wrapMode: Text.WordWrap
         maximumLineCount: 4
         say: root.trouble
@@ -133,7 +130,7 @@ Pane {
         active: root.active
         total: root.lines.length
         passes: index => !root.lines[index] || root.lines[index].gap === true || root.lines[index].head !== undefined
-        onCountChanged: list.currentIndex = Math.min(1, Math.max(0, list.count - 1))
+        onCountChanged: list.currentIndex = Math.max(0, root.lines.findIndex(line => line.say !== undefined && line.head === undefined))
         // A commit opens where it is written.
         onUsed: index => {
             const line = root.lines[index]
@@ -143,13 +140,15 @@ Pane {
             id: row
             readonly property var line: root.lines[index] ?? ({})
             enabled: !row.line.gap && row.line.head === undefined
-            lead: row.line.hash ?? row.line.mark ?? ""
+            lead: row.line.hash ?? (row.line.from > 0 ? "" : row.line.mark) ?? ""
             leadTone: Tui.yellow
+            indent: row.line.from ?? 0
             words: row.line.head ?? row.line.say ?? ""
             label: row.line.head !== undefined
             tone: row.line.head !== undefined ? Tui.accent : row.line.quiet ? Tui.dim : row.line.strong ? Tui.fg : Tui.soft
             strong: row.line.head !== undefined || row.line.strong === true
             end: row.line.end ?? ""
+            TText { visible: row.line.from > 0; parent: row; x: Tui.cw; say: row.line.mark ?? ""; color: Tui.dim }
         }
     }
     Row {
@@ -165,7 +164,7 @@ Pane {
         visible: ShellUpdates.isUpdating
         y: parent.height - Tui.ch
         spacing: Tui.cw
-        TGauge { visible: ShellUpdates.updateTotalSteps > 0; width: Tui.cw * 16; value: ShellUpdates.updateStep / Math.max(1, ShellUpdates.updateTotalSteps) }
-        TText { width: Math.max(0, root.width - Tui.cw * 18); say: ShellUpdates.updateStepMessage.length > 0 ? Translation.tr(ShellUpdates.updateStepMessage) : Translation.tr("Updating..."); color: Tui.soft }
+        TGauge { width: Tui.cw * 16; value: ShellUpdates.updateProgress }
+        TText { width: Math.max(0, root.width - Tui.cw * 18); say: [ShellUpdates.updateStage || Translation.tr("Updating..."), ShellUpdates.updateDetail].filter(Boolean).join("  "); color: Tui.soft }
     }
 }

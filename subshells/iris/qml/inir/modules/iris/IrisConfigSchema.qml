@@ -547,6 +547,7 @@ JsonObject {
     }
     property JsonObject palette: JsonObject {
         property string opens: "floating" // "floating" below the Island, or "island": the Island itself becomes Spotlight
+        property string starts: "dock" // before a word is typed: "dock", the Dock's apps, or "apps", a list of every app
         property int width: 640
         property int maxResults: 8
         property int clipboardResults: 8

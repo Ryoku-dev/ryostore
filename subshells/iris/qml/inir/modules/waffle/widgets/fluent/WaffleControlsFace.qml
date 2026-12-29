@@ -41,6 +41,8 @@ WaffleWidgetFace {
             on: !root.muted, usable: Audio.sink !== null }
         case "mic": return { glyph: Audio.micMuted ? "mic_off" : "mic", word: Translation.tr("Microphone"),
             on: Audio.source !== null && !Audio.micMuted, usable: Audio.source !== null }
+        case "vpn": return { glyph: "security", word: Vpn.connected || Vpn.moving || Vpn.failed.length > 0 ? Vpn.summary : Translation.tr("VPN"),
+            on: Vpn.connected, usable: true }
         case "gamemode": return { glyph: "sports_esports", word: Translation.tr("Game mode"), on: GameMode.active, usable: true }
         }
         return { glyph: "", word: "", on: false, usable: false }
@@ -55,6 +57,7 @@ WaffleWidgetFace {
         case "awake": Idle.toggleInhibit(); break
         case "mute": Audio.toggleMute(); break
         case "mic": Audio.toggleMicMute(); break
+        case "vpn": Vpn.openList(); break
         case "gamemode": GameMode.toggle(); break
         }
     }

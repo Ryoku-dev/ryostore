@@ -27,6 +27,7 @@ IrisSearchModel {
     readonly property string irisPlace: "spotlight"
 
     // Album's launcher is Home: Spotlight stays away while it is.
+    listed: String(root.options?.starts ?? "dock") === "apps"
     here: !IrisState.homeLaunches && (root.screen?.name ?? "") === (GlobalStates.focusedScreen?.name ?? "")
     readonly property bool present: root.here && (GlobalStates.searchOpen || (content.item?.progress ?? 0) > 0)
     readonly property bool armed: root.here && GlobalStates.searchOpen && (content.item?.armed ?? false)
@@ -555,17 +556,20 @@ IrisSearchModel {
                             const rows = []
                             for (let i = 0; i < root.keyedResults.length; ++i) {
                                 const entry = root.keyedResults[i]
-                                const header = i === 0 || root.sectionAt(i) !== root.sectionAt(i - 1)
+                                const header = !root.wholeList && (i === 0 || root.sectionAt(i) !== root.sectionAt(i - 1))
                                 const head = header ? Math.round((i === 0 ? 24 : 30) * stage.d) : 0
                                 const height = root.clipboardMode ? Math.round(52 * stage.d)
                                     : Math.round((i === 0 && entry.type === Translation.tr("Math") ? 66
-                                        : i === 0 ? 58 : root.actionMode || entry.fuzzy ? 48 : 40) * stage.d)
+                                        : i === 0 && !root.wholeList ? 58 : root.actionMode || entry.fuzzy ? 48 : 40) * stage.d)
                                 rows.push({ y: y, rowY: head, rowHeight: height })
                                 y += head + height
                             }
                             return { rows: rows, height: y + Math.round(8 * stage.d) }
                         }
-                        implicitHeight: root.keyedResults.length ? rowMetrics.height : miss.implicitHeight + Math.round(30 * stage.d)
+                        readonly property real contentHeight: root.keyedResults.length ? rowMetrics.height : miss.implicitHeight + Math.round(30 * stage.d)
+                        // The list of every app keeps its size while words narrow it, and ends on a whole row.
+                        implicitHeight: root.listed && !root.clipboardMode && !root.actionMode
+                            ? 2 * Math.round(8 * stage.d) + (root.resultLimit + 2) * Math.round(40 * stage.d) : results.contentHeight
                         Layout.fillHeight: true
                         Layout.minimumHeight: Math.min(results.implicitHeight, Math.round(96 * stage.d))
                         function reveal(index: int): void {
@@ -603,7 +607,7 @@ IrisSearchModel {
                             id: resultsFlick
                             anchors.fill: parent
                             contentWidth: width
-                            contentHeight: results.implicitHeight
+                            contentHeight: results.contentHeight
                             clip: true
                             interactive: contentHeight > height + 1
                             onContentYChanged: if (contentY + height > contentHeight - 120 * stage.d) root.loadMoreClipboard()
@@ -663,7 +667,7 @@ IrisSearchModel {
                                     required property var modelData
                                     required property int index
                                     readonly property int resultIndex: modelData.resultIndex
-                                    readonly property bool topHit: result.resultIndex === 0 && !root.clipboardMode
+                                    readonly property bool topHit: result.resultIndex === 0 && !root.clipboardMode && !root.wholeList
                                     readonly property bool mathHit: result.topHit && result.modelData?.type === Translation.tr("Math")
                                     readonly property bool clipImage: root.clipboardMode
                                         && Cliphist.entryIsImage(String(result.modelData?.rawValue ?? ""))
@@ -671,8 +675,8 @@ IrisSearchModel {
                                     readonly property var mark: root.clipboardMode
                                         ? root.clipMark(String(result.modelData?.name ?? ""))
                                         : ({ glyph: "", tint: result.modelData?.tint ?? root.kindTint(String(result.modelData?.type ?? "")) })
-                                    readonly property bool showHeader: result.resultIndex === 0
-                                        || root.sectionAt(result.resultIndex) !== root.sectionAt(result.resultIndex - 1)
+                                    readonly property bool showHeader: !root.wholeList && (result.resultIndex === 0
+                                        || root.sectionAt(result.resultIndex) !== root.sectionAt(result.resultIndex - 1))
                                     readonly property real rowY: row.y
                                     readonly property real rowHeight: row.height
                                     width: resultsFlick.width

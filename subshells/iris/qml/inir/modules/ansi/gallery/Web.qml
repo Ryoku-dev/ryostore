@@ -46,7 +46,8 @@ Item {
 
     // ── What to look for ────────────────────────────────────────────────
     // With nothing written, one of these; the first is what the catalog has on top.
-    readonly property var ideas: root.moving ? [["Top"], ["Anime", "tag:anime"], ["Pixel art", "tag:pixel"], ["Cyberpunk", "tag:cyberpunk"], ["Rain", "tag:rain"], ["Night", "tag:night"], ["Sakura", "tag:sakura"], ["Lofi", "tag:lofi"]]
+    readonly property var ideas: root.provider === "desktophut" && Wallhaven.subjects ? Wallhaven.subjects(root.provider).map(one => [one.label, one.tags[0]])
+        : root.moving ? [["Top"], ["Anime", "tag:anime"], ["Pixel art", "tag:pixel"], ["Cyberpunk", "tag:cyberpunk"], ["Rain", "tag:rain"], ["Night", "tag:night"], ["Sakura", "tag:sakura"], ["Lofi", "tag:lofi"]]
         : root.haven ? [["Top"], ["Anime", "", "010"], ["Landscape", "landscape"], ["Ricing", "linux"], ["Pixel art", "pixel art"], ["Cyberpunk", "cyberpunk"], ["Minimal", "minimal"], ["Dark", "dark"], ["Nature", "nature", "100"], ["Space", "space", "100"], ["Abstract", "abstract"]]
         : [["Top"], ["Landscape", "landscape"], ["Sky", "sky"], ["City", "city"], ["Night", "night"]]
     property int idea: 0
@@ -79,7 +80,10 @@ Item {
     function wear(stays: bool): void { if (delay.running) root.again(); else root.shelf.bring(root.entry, stays) }
     function heart(): void { if (root.entry) Wallpapers.toggleFavorite(root.entry) }
     // A wall that is not full yet asks for the next page by itself.
-    onSearchingChanged: if (!root.searching && grid.count > 0 && grid.count < grid.across * (grid.down + 1)) Qt.callLater(root.more)
+    Connections {
+        target: Wallhaven
+        function onResponseFinished(): void { if (root.images.length < grid.across * (grid.down + 1) && root.page < 6) Qt.callLater(root.more) }
+    }
     onWordsChanged: { if (root.words.length > 0) root.colour = ""; delay.restart() }
     Timer { id: delay; interval: 450; onTriggered: root.search(1, true) }
     // Whoever opened it may say which catalog and what words first.

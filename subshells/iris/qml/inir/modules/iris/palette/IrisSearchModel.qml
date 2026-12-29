@@ -85,7 +85,7 @@ Item {
         return apps.concat(acts.map(hit => root.rowOf(hit.entry)), opens.map(hit => root.rowOf(hit.entry)), allApps.slice(apps.length), rest)
     }
     // "/" is a list to browse and scrolls; a plain query stays a short answer.
-    readonly property var searchResults: root.actionMode ? root.actionResults
+    readonly property var searchResults: root.wholeList ? root.everyApp : root.actionMode ? root.actionResults
         : root.blendedResults.slice(0, root.resultLimit + (root.clipboardMode ? root.clipboardExtra : 0))
     // The clipboard opens on a first page (Settings › Spotlight › Entries shown) and keeps going as you
     // scroll or step past its end, through the whole history.
@@ -125,7 +125,20 @@ Item {
                 { area: Translation.tr("Suggested"), areaTint: null }) : root.rowOf(entry))
     }
 
-    readonly property bool browsing: root.settled.length === 0
+    // A plain launcher: before a word is typed it is the list of every app, the most used first.
+    property bool listed: false
+    readonly property bool wholeList: root.listed && root.settled.length === 0
+    readonly property var everyApp: {
+        if (!root.wholeList || !root.here) return []
+        const seen = new Set()
+        return AppSearch.byUse.filter(entry => {
+            const name = AppSearch.cleanAppName(entry.name).toLowerCase()
+            return !entry.noDisplay && name.length > 0 && !seen.has(name) && seen.add(name)
+        }).map(entry => ({ id: entry.id, name: AppSearch.cleanAppName(entry.name), comment: entry.comment ?? "", iconName: entry.icon,
+            iconType: LauncherSearchResult.IconType.System, type: Translation.tr("App"), verb: Translation.tr("Open"),
+            execute: () => AppSearch.launchEntry(entry) }))
+    }
+    readonly property bool browsing: root.settled.length === 0 && !root.listed
     readonly property var suggestions: {
         return IrisDockOrder.entries.filter(app => app.appId !== "SEPARATOR").slice(0, 8).map(app => {
             const entry = AppSearch.lookupDesktopEntry(app.appId)
@@ -250,6 +263,9 @@ Item {
         } else if (backward) {
             root.disarmPointerSelection()
             root.moveSelection(-1)
+        } else if (event.key === Qt.Key_PageDown || event.key === Qt.Key_PageUp) {
+            root.disarmPointerSelection()
+            root.moveSelection(event.key === Qt.Key_PageDown ? 6 : -6)
         } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
             root.executeSelected()
         } else if ((event.modifiers & Qt.AltModifier) && event.key >= Qt.Key_1 && event.key <= Qt.Key_9) {

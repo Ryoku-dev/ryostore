@@ -29,7 +29,6 @@ FocusScope {
     signal finished()
 
     readonly property string words: line.text.trim()
-    readonly property var usage: root.opts?.usage ?? ({})
     readonly property var windows: Array.from(NiriService.windows ?? [])
     function windowRow(win: var): var {
         return { kind: "window", name: win.title || AppSearch.appName(win.app_id ?? ""), type: AppSearch.appName(win.app_id ?? ""), icon: AppSearch.guessIcon(win.app_id ?? ""), win,
@@ -39,10 +38,8 @@ FocusScope {
         return { kind: "app", id: entry.id ?? entry.name, name: entry.name, type: entry.genericName || "", icon: entry.icon, comment: entry.comment ?? "", entry, execute: () => AppSearch.launchEntry(entry) }
     }
     readonly property var home: {
-        const recent = AppSearch.list.filter(entry => (root.usage[entry.id] ?? 0) > 0).sort((a, b) => root.usage[b.id] - root.usage[a.id]).slice(0, 8)
-        const rest = AppSearch.list.filter(entry => !recent.includes(entry)).slice().sort((a, b) => String(a.name).localeCompare(String(b.name)))
         const windows = (root.opts?.home ?? "recent") === "windows" ? root.windows.map(win => root.windowRow(win)) : []
-        return windows.concat(recent.concat(rest).map(entry => root.appRow(entry)))
+        return windows.concat(AppSearch.byUse.map(entry => root.appRow(entry)))
     }
     readonly property var found: {
         const query = LauncherSearch.settledQuery
@@ -74,7 +71,10 @@ FocusScope {
     readonly property var deeds: Array.from(root.here?.entry?.actions ?? [])
 
     onOpenChanged: if (root.open) root.begin()
-    Component.onCompleted: if (root.open) root.begin()
+    Component.onCompleted: {
+        AppSearch.adoptUses("ansi.launcher.usage")
+        if (root.open) root.begin()
+    }
     Component.onDestruction: LauncherSearch.query = ""
     // What a line can start with to be read as something else.
     readonly property var signs: {
@@ -93,11 +93,6 @@ FocusScope {
         if (!row) return
         // The word is there; what it needs is still to be written.
         if (row.fill) { root.write(row.fill); return }
-        if (row.kind === "app" && row.id) {
-            const counts = Object.assign({}, root.usage)
-            counts[row.id] = (counts[row.id] ?? 0) + 1
-            Config.setNestedValue("ansi.launcher.usage", counts)
-        }
         root.finished()
         row.execute()
         if (row.kind === "math" || row.kind === "emoji") AnsiState.told(Translation.tr("Copied"), row.kind === "emoji" ? row.icon : row.name)

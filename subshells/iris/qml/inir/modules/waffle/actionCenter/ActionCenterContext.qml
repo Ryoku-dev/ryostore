@@ -9,6 +9,11 @@ Singleton {
     
     property StackView stackView: null
 
+    // A page asked for from outside, which waits for the panel to be there.
+    signal asked()
+    property string page: ""
+    function ask(name: string): void { root.page = name; root.asked() }
+
     function push(component) {
         if (stackView && stackView.depth !== undefined) {
             stackView.push(component)

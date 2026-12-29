@@ -30,5 +30,6 @@ Rectangle {
     signal openBluetoothDialog()
     signal openHotspotDialog()
     signal openNightLightDialog()
+    signal openVpnDialog()
     signal openWifiDialog()
 }

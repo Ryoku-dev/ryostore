@@ -9,6 +9,14 @@ RippleButton {
     id: root
     property bool active: false
 
+    // What is written on it: the chosen row's fill takes its own ink.
+    readonly property color _chosenInk: Appearance.zzzEverywhere ? Appearance.zzz.inkOnSticker : Appearance.colors.colOnPrimaryContainer
+    readonly property color ink: root.active ? root._chosenInk : Appearance.colors.colOnLayer1
+    readonly property color quietInk: root.active ? root._chosenInk
+        : Appearance.inirEverywhere ? Appearance.inir.colTextSecondary : Appearance.colors.colSubtext
+    readonly property color markInk: root.active ? root._chosenInk
+        : Appearance.inirEverywhere ? Appearance.inir.colTextSecondary : Appearance.colSecondaryActionIcon
+
     horizontalPadding: Appearance.rounding.large
     verticalPadding: 12
 

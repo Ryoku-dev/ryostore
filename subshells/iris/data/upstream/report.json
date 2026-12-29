@@ -1,0 +1,3725 @@
+{
+  "acceptance": {
+    "measurements": "requires current record",
+    "native": "not run by updater",
+    "owner": "required"
+  },
+  "acceptedRevision": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
+  "adopted": [
+    "qml/inir/modules/common/widgets/UpdateMark.qml",
+    "qml/inir/modules/ansi/modules/VpnPane.qml",
+    "qml/inir/modules/ii/bar/ShellUpdateSummary.qml",
+    "qml/inir/modules/ii/barM3/ShellUpdate.qml",
+    "qml/inir/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidVpnToggle.qml",
+    "qml/inir/modules/ii/sidebarRight/quickToggles/classicStyle/VpnToggle.qml",
+    "qml/inir/modules/ii/sidebarRight/vpn/VpnDialog.qml",
+    "qml/inir/modules/ii/sidebarRight/vpn/VpnItem.qml",
+    "qml/inir/modules/ii/sidebarRight/vpn/qmldir",
+    "qml/inir/modules/iris/components/IrisVpnList.qml",
+    "qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml",
+    "qml/inir/modules/nihil/shellUpdate/qmldir",
+    "qml/inir/modules/waffle/actionCenter/vpn/VpnControl.qml",
+    "qml/inir/modules/waffle/actionCenter/vpn/WVpnItem.qml",
+    "qml/inir/modules/waffle/actionCenter/vpn/qmldir",
+    "qml/inir/modules/waffle/bar/ShellUpdateButton.qml",
+    "qml/inir/modules/waffle/shellUpdate/WaffleShellUpdate.qml",
+    "qml/inir/modules/waffle/shellUpdate/qmldir"
+  ],
+  "automaticMerge": false,
+  "blockers": [],
+  "candidate": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
+  "changes": [
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream CI, issue templates and workflows: repository automation, not shipped runtime.",
+      "local": null,
+      "new": ".github/scripts/prebuilt.nix",
+      "old": ".github/scripts/prebuilt.nix",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream CI, issue templates and workflows: repository automation, not shipped runtime.",
+      "local": null,
+      "new": ".github/workflows/checks.yml",
+      "old": ".github/workflows/checks.yml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/GlobalStates.qml",
+      "new": "GlobalStates.qml",
+      "old": "GlobalStates.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream README: repository documentation, not shipped runtime.",
+      "local": null,
+      "new": "README.md",
+      "old": "README.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/VERSION",
+      "new": "VERSION",
+      "old": "VERSION",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/defaults/config.json",
+      "new": "defaults/config.json",
+      "old": "defaults/config.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/INSTALL.md",
+      "old": "docs/INSTALL.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.ar.md",
+      "old": "docs/readme/README.ar.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.de.md",
+      "old": "docs/readme/README.de.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.es.md",
+      "old": "docs/readme/README.es.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.fr.md",
+      "old": "docs/readme/README.fr.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.hi.md",
+      "old": "docs/readme/README.hi.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.it.md",
+      "old": "docs/readme/README.it.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.ja.md",
+      "old": "docs/readme/README.ja.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.ko.md",
+      "old": "docs/readme/README.ko.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.pt.md",
+      "old": "docs/readme/README.pt.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.ru.md",
+      "old": "docs/readme/README.ru.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream developer docs; a Store item ships a runnable shell, not the project's own documentation.",
+      "local": null,
+      "new": "docs/readme/README.zh.md",
+      "old": "docs/readme/README.zh.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/common/ConfigOptions.qml",
+      "new": "modules/common/ConfigOptions.qml",
+      "old": "modules/common/ConfigOptions.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/common/MediaArtworkCache.qml",
+      "new": "modules/common/MediaArtworkCache.qml",
+      "old": "modules/common/MediaArtworkCache.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/common/Persistent.qml",
+      "new": "modules/common/Persistent.qml",
+      "old": "modules/common/Persistent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/common/functions/ConfigMigrations.js",
+      "new": "modules/common/functions/ConfigMigrations.js",
+      "old": "modules/common/functions/ConfigMigrations.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/common/models/quickToggles/VpnToggle.qml",
+      "new": "modules/common/models/quickToggles/VpnToggle.qml",
+      "old": "modules/common/models/quickToggles/VpnToggle.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/common/widgets/EffectiveWallpaperView.qml",
+      "new": "modules/common/widgets/EffectiveWallpaperView.qml",
+      "old": "modules/common/widgets/EffectiveWallpaperView.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/common/widgets/UpdateMark.qml",
+      "new": "modules/common/widgets/UpdateMark.qml",
+      "old": "modules/common/widgets/UpdateMark.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/common/widgets/qmldir",
+      "new": "modules/common/widgets/qmldir",
+      "old": "modules/common/widgets/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/background/widgets/controls/ControlsWidget.qml",
+      "new": "modules/shared/background/widgets/controls/ControlsWidget.qml",
+      "old": "modules/shared/background/widgets/controls/ControlsWidget.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/background/widgets/controls/widget.json",
+      "new": "modules/shared/background/widgets/controls/widget.json",
+      "old": "modules/shared/background/widgets/controls/widget.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/overview/Overview.qml",
+      "new": "modules/shared/overview/Overview.qml",
+      "old": "modules/shared/overview/Overview.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/overview/OverviewAllAppsGrid.qml",
+      "new": "modules/shared/overview/OverviewAllAppsGrid.qml",
+      "old": "modules/shared/overview/OverviewAllAppsGrid.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/overview/SearchBar.qml",
+      "new": "modules/shared/overview/SearchBar.qml",
+      "old": "modules/shared/overview/SearchBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/overview/SearchItem.qml",
+      "new": "modules/shared/overview/SearchItem.qml",
+      "old": "modules/shared/overview/SearchItem.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/overview/SearchWidget.qml",
+      "new": "modules/shared/overview/SearchWidget.qml",
+      "old": "modules/shared/overview/SearchWidget.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged but for 2 place(s)",
+      "local": "qml/inir/modules/shared/shellUpdate/ShellUpdateOverlay.qml",
+      "new": "modules/shared/shellUpdate/ShellUpdateOverlay.qml",
+      "old": "modules/shared/shellUpdate/ShellUpdateOverlay.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml",
+      "new": "modules/shared/wallpaperSelector/OnlineWallpapers.qml",
+      "old": "modules/shared/wallpaperSelector/OnlineWallpapers.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/wallpaperSelector/WallpaperOnlineGrid.qml",
+      "new": "modules/shared/wallpaperSelector/WallpaperOnlineGrid.qml",
+      "old": "modules/shared/wallpaperSelector/WallpaperOnlineGrid.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorContent.qml",
+      "new": "modules/shared/wallpaperSelector/WallpaperSelectorContent.qml",
+      "old": "modules/shared/wallpaperSelector/WallpaperSelectorContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream Nix build files (flake, package, mascot-pack.nix) are for iNiR's own packaging, not a Ryoku Store item.",
+      "local": null,
+      "new": "nix/prebuilt.nix",
+      "old": "nix/prebuilt.nix",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream's entry script, its installer parts and the runner of its Rust helper. Shima answers those calls with its own helper in qml/inir/scripts.",
+      "local": null,
+      "new": "scripts/lib/ipc.json",
+      "old": "scripts/lib/ipc.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: iNiR's session/telemetry data folder; not part of the shell's shipped assets.",
+      "local": null,
+      "new": "sdata/dist-arch/inir-deps/PKGBUILD",
+      "old": "sdata/dist-arch/inir-deps/PKGBUILD",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: iNiR's session/telemetry data folder; not part of the shell's shipped assets.",
+      "local": null,
+      "new": "sdata/dist-arch/install-deps.sh",
+      "old": "sdata/dist-arch/install-deps.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: iNiR's session/telemetry data folder; not part of the shell's shipped assets.",
+      "local": null,
+      "new": "sdata/lib/cli-binary.sh",
+      "old": "sdata/lib/cli-binary.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: iNiR's session/telemetry data folder; not part of the shell's shipped assets.",
+      "local": null,
+      "new": "sdata/prebuilt.json",
+      "old": "sdata/prebuilt.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/services/AppSearch.qml",
+      "new": "services/AppSearch.qml",
+      "old": "services/AppSearch.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/services/GlobalActions.qml",
+      "new": "services/GlobalActions.qml",
+      "old": "services/GlobalActions.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/inir/services/ShellUpdates.qml",
+      "new": "services/ShellUpdates.qml",
+      "old": "services/ShellUpdates.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/services/Vpn.qml",
+      "new": "services/Vpn.qml",
+      "old": "services/Vpn.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/services/Wallhaven.qml",
+      "new": "services/Wallhaven.qml",
+      "old": "services/Wallhaven.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/services/WallpaperSources.js",
+      "new": "services/WallpaperSources.js",
+      "old": "services/WallpaperSources.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/services/deferred/NewsService.qml",
+      "new": "services/deferred/NewsService.qml",
+      "old": "services/deferred/NewsService.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: iNiR's own installer script; Ryoku installs Store items, so it must not ship.",
+      "local": null,
+      "new": "setup",
+      "old": "setup",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/ShimaShell.qml",
+      "new": "shell.qml",
+      "old": "shell.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/ar_SA.json",
+      "new": "translations/ar_SA.json",
+      "old": "translations/ar_SA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/de_DE.json",
+      "new": "translations/de_DE.json",
+      "old": "translations/de_DE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/en_US.json",
+      "new": "translations/en_US.json",
+      "old": "translations/en_US.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/es_419.json",
+      "new": "translations/es_419.json",
+      "old": "translations/es_419.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/fr_FR.json",
+      "new": "translations/fr_FR.json",
+      "old": "translations/fr_FR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/he_HE.json",
+      "new": "translations/he_HE.json",
+      "old": "translations/he_HE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/hi_IN.json",
+      "new": "translations/hi_IN.json",
+      "old": "translations/hi_IN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/id_ID.json",
+      "new": "translations/id_ID.json",
+      "old": "translations/id_ID.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/it_IT.json",
+      "new": "translations/it_IT.json",
+      "old": "translations/it_IT.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/ja_JP.json",
+      "new": "translations/ja_JP.json",
+      "old": "translations/ja_JP.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/kl_GL.json",
+      "new": "translations/kl_GL.json",
+      "old": "translations/kl_GL.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/ko_KR.json",
+      "new": "translations/ko_KR.json",
+      "old": "translations/ko_KR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/pt_BR.json",
+      "new": "translations/pt_BR.json",
+      "old": "translations/pt_BR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/ru_RU.json",
+      "new": "translations/ru_RU.json",
+      "old": "translations/ru_RU.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/tr_TR.json",
+      "new": "translations/tr_TR.json",
+      "old": "translations/tr_TR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/uk_UA.json",
+      "new": "translations/uk_UA.json",
+      "old": "translations/uk_UA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/vi_VN.json",
+      "new": "translations/vi_VN.json",
+      "old": "translations/vi_VN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/translations/zh_CN.json",
+      "new": "translations/zh_CN.json",
+      "old": "translations/zh_CN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/README.md",
+      "old": "snowarch/inir-hub:components/inir-cast/README.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/components/BrowserStage.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/components/BrowserStage.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/components/CastButton.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/components/CastButton.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/components/CastPlate.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/components/CastPlate.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/components/ExtraStages.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/components/ExtraStages.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/components/RouteHeader.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/components/RouteHeader.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/hub.json",
+      "old": "snowarch/inir-hub:components/inir-cast/hub.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/plugin.json",
+      "old": "snowarch/inir-hub:components/inir-cast/plugin.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/scripts/lan_cast.py",
+      "old": "snowarch/inir-hub:components/inir-cast/scripts/lan_cast.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/state/CastStyle.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/state/CastStyle.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/state/StreamController.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/state/StreamController.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/tests/test_lan_cast_security.py",
+      "old": "snowarch/inir-hub:components/inir-cast/tests/test_lan_cast_security.py",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/views/CastSurfaceView.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/views/CastSurfaceView.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/views/ModePicture.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/views/ModePicture.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/inir-cast/views/ModeTile.qml",
+      "old": "snowarch/inir-hub:components/inir-cast/views/ModeTile.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/AnsiWindow.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/AnsiWindow.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/CassetteDeck.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/CassetteDeck.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/CdDisc.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/CdDisc.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/DeckStylePicker.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/DeckStylePicker.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/EqualizerPane.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/EqualizerPane.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/IrisWindow.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/IrisWindow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/LyricsTab.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/LyricsTab.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/MiniDiscDeck.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/MiniDiscDeck.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/NihilWindow.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/NihilWindow.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/Panel.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/Panel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/PlayerCard.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/PlayerCard.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/PositionPicker.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/PositionPicker.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/README.md",
+      "old": "snowarch/inir-hub:components/vinyl-player/README.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/ReelDeck.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/ReelDeck.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/SeekBar.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/SeekBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/Skin.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/Skin.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/TabSwitch.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/TabSwitch.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/Transport.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/Transport.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/VinylCover.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/VinylCover.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/VinylDisc.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/VinylDisc.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/WaffleWindow.qml",
+      "old": "snowarch/inir-hub:components/vinyl-player/WaffleWindow.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/hub.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/hub.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/plugin.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/plugin.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/qmldir",
+      "old": "snowarch/inir-hub:components/vinyl-player/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/de_DE.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/de_DE.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/en_US.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/en_US.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/es_419.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/es_419.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/fr_FR.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/fr_FR.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/it_IT.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/it_IT.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/ja_JP.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/ja_JP.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/ko_KR.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/ko_KR.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/pt_BR.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/pt_BR.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/ru_RU.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/ru_RU.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/tr_TR.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/tr_TR.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/uk_UA.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/uk_UA.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "snowarch/inir-hub:components/vinyl-player/translations/zh_CN.json",
+      "old": "snowarch/inir-hub:components/vinyl-player/translations/zh_CN.json",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub repository docs: not shipped.",
+      "local": null,
+      "new": "snowarch/inir-hub:docs/ansi/ANSI.md",
+      "old": "snowarch/inir-hub:docs/ansi/ANSI.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub repository docs: not shipped.",
+      "local": null,
+      "new": "snowarch/inir-hub:docs/ii/MATERIAL.md",
+      "old": "snowarch/inir-hub:docs/ii/MATERIAL.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub repository docs: not shipped.",
+      "local": null,
+      "new": "snowarch/inir-hub:docs/inir-cast/INIR-CAST.md",
+      "old": "snowarch/inir-hub:docs/inir-cast/INIR-CAST.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub repository docs: not shipped.",
+      "local": null,
+      "new": "snowarch/inir-hub:docs/iris/IRIS.md",
+      "old": "snowarch/inir-hub:docs/iris/IRIS.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub repository docs: not shipped.",
+      "local": null,
+      "new": "snowarch/inir-hub:docs/nihil/NIHIL.md",
+      "old": "snowarch/inir-hub:docs/nihil/NIHIL.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/AnsiConfigSchema.qml",
+      "new": "snowarch/inir-hub:families/ansi/AnsiConfigSchema.qml",
+      "old": "snowarch/inir-hub:families/ansi/AnsiConfigSchema.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/bar/PartLoader.qml",
+      "new": "snowarch/inir-hub:families/ansi/bar/PartLoader.qml",
+      "old": "snowarch/inir-hub:families/ansi/bar/PartLoader.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/critical/AnsiVerbs.qml",
+      "new": "snowarch/inir-hub:families/ansi/critical/AnsiVerbs.qml",
+      "old": "snowarch/inir-hub:families/ansi/critical/AnsiVerbs.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/critical/ShellAnsiCriticalPanels.qml",
+      "new": "snowarch/inir-hub:families/ansi/critical/ShellAnsiCriticalPanels.qml",
+      "old": "snowarch/inir-hub:families/ansi/critical/ShellAnsiCriticalPanels.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/gallery/Web.qml",
+      "new": "snowarch/inir-hub:families/ansi/gallery/Web.qml",
+      "old": "snowarch/inir-hub:families/ansi/gallery/Web.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub's family gallery manifest; Shima ships the subshell manifest, not this.",
+      "local": null,
+      "new": "snowarch/inir-hub:families/ansi/hub.json",
+      "old": "snowarch/inir-hub:families/ansi/hub.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "launcher"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/launcher/Launcher.qml",
+      "new": "snowarch/inir-hub:families/ansi/launcher/Launcher.qml",
+      "old": "snowarch/inir-hub:families/ansi/launcher/Launcher.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/modules/ControlsPane.qml",
+      "new": "snowarch/inir-hub:families/ansi/modules/ControlsPane.qml",
+      "old": "snowarch/inir-hub:families/ansi/modules/ControlsPane.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/modules/Modules.js",
+      "new": "snowarch/inir-hub:families/ansi/modules/Modules.js",
+      "old": "snowarch/inir-hub:families/ansi/modules/Modules.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/modules/NetworkPane.qml",
+      "new": "snowarch/inir-hub:families/ansi/modules/NetworkPane.qml",
+      "old": "snowarch/inir-hub:families/ansi/modules/NetworkPane.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/modules/VersionPane.qml",
+      "new": "snowarch/inir-hub:families/ansi/modules/VersionPane.qml",
+      "old": "snowarch/inir-hub:families/ansi/modules/VersionPane.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/ansi/modules/VpnPane.qml",
+      "new": "snowarch/inir-hub:families/ansi/modules/VpnPane.qml",
+      "old": "snowarch/inir-hub:families/ansi/modules/VpnPane.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/modules/qmldir",
+      "new": "snowarch/inir-hub:families/ansi/modules/qmldir",
+      "old": "snowarch/inir-hub:families/ansi/modules/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/plugin.json",
+      "new": "snowarch/inir-hub:families/ansi/plugin.json",
+      "old": "snowarch/inir-hub:families/ansi/plugin.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/ar_SA.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/ar_SA.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/ar_SA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/de_DE.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/de_DE.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/de_DE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/en_US.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/en_US.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/en_US.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/es_419.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/es_419.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/es_419.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/fr_FR.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/fr_FR.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/fr_FR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/he_HE.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/he_HE.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/he_HE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/hi_IN.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/hi_IN.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/hi_IN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/id_ID.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/id_ID.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/id_ID.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/it_IT.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/it_IT.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/it_IT.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/ja_JP.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/ja_JP.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/ja_JP.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/kl_GL.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/kl_GL.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/kl_GL.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/ko_KR.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/ko_KR.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/ko_KR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/pt_BR.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/pt_BR.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/pt_BR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/ru_RU.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/ru_RU.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/ru_RU.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/tr_TR.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/tr_TR.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/tr_TR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/uk_UA.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/uk_UA.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/uk_UA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/vi_VN.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/vi_VN.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/vi_VN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/translations/zh_CN.json",
+      "new": "snowarch/inir-hub:families/ansi/translations/zh_CN.json",
+      "old": "snowarch/inir-hub:families/ansi/translations/zh_CN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/MaterialConfigSchema.qml",
+      "new": "snowarch/inir-hub:families/ii/MaterialConfigSchema.qml",
+      "old": "snowarch/inir-hub:families/ii/MaterialConfigSchema.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged but for 1 place(s)",
+      "local": "qml/inir/modules/ii/bar/ShellUpdateIndicator.qml",
+      "new": "snowarch/inir-hub:families/ii/bar/ShellUpdateIndicator.qml",
+      "old": "snowarch/inir-hub:families/ii/bar/ShellUpdateIndicator.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/ii/bar/ShellUpdateSummary.qml",
+      "new": "snowarch/inir-hub:families/ii/bar/ShellUpdateSummary.qml",
+      "old": "snowarch/inir-hub:families/ii/bar/ShellUpdateSummary.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/bar/qmldir",
+      "new": "snowarch/inir-hub:families/ii/bar/qmldir",
+      "old": "snowarch/inir-hub:families/ii/bar/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/barM3/BarContent.qml",
+      "new": "snowarch/inir-hub:families/ii/barM3/BarContent.qml",
+      "old": "snowarch/inir-hub:families/ii/barM3/BarContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/ii/barM3/ShellUpdate.qml",
+      "new": "snowarch/inir-hub:families/ii/barM3/ShellUpdate.qml",
+      "old": "snowarch/inir-hub:families/ii/barM3/ShellUpdate.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/barM3/qmldir",
+      "new": "snowarch/inir-hub:families/ii/barM3/qmldir",
+      "old": "snowarch/inir-hub:families/ii/barM3/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/controlPanel/QuickActionsSection.qml",
+      "new": "snowarch/inir-hub:families/ii/controlPanel/QuickActionsSection.qml",
+      "old": "snowarch/inir-hub:families/ii/controlPanel/QuickActionsSection.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/critical/MaterialVerbs.qml",
+      "new": "snowarch/inir-hub:families/ii/critical/MaterialVerbs.qml",
+      "old": "snowarch/inir-hub:families/ii/critical/MaterialVerbs.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub's family gallery manifest; Shima ships the subshell manifest, not this.",
+      "local": null,
+      "new": "snowarch/inir-hub:families/ii/hub.json",
+      "old": "snowarch/inir-hub:families/ii/hub.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/kit/DialogListItem.qml",
+      "new": "snowarch/inir-hub:families/ii/kit/DialogListItem.qml",
+      "old": "snowarch/inir-hub:families/ii/kit/DialogListItem.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/plugin.json",
+      "new": "snowarch/inir-hub:families/ii/plugin.json",
+      "old": "snowarch/inir-hub:families/ii/plugin.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/settings/InterfaceConfig.qml",
+      "new": "snowarch/inir-hub:families/ii/settings/InterfaceConfig.qml",
+      "old": "snowarch/inir-hub:families/ii/settings/InterfaceConfig.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings",
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/settings/ServicesConfig.qml",
+      "new": "snowarch/inir-hub:families/ii/settings/ServicesConfig.qml",
+      "old": "snowarch/inir-hub:families/ii/settings/ServicesConfig.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar",
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/settings/SidebarsConfig.qml",
+      "new": "snowarch/inir-hub:families/ii/settings/SidebarsConfig.qml",
+      "old": "snowarch/inir-hub:families/ii/settings/SidebarsConfig.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/settings/settings-search-index.generated.json",
+      "new": "snowarch/inir-hub:families/ii/settings/settings-search-index.generated.json",
+      "old": "snowarch/inir-hub:families/ii/settings/settings-search-index.generated.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/CompactSidebarRightContent.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/CompactSidebarRightContent.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/CompactSidebarRightContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/SidebarRightContent.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/SidebarRightContent.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/SidebarRightContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/bluetoothDevices/BluetoothDeviceItem.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/bluetoothDevices/BluetoothDeviceItem.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/bluetoothDevices/BluetoothDeviceItem.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/AbstractQuickPanel.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/AbstractQuickPanel.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/AbstractQuickPanel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/AndroidQuickPanel.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/AndroidQuickPanel.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/AndroidQuickPanel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/ClassicQuickPanel.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/ClassicQuickPanel.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/ClassicQuickPanel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidQuickToggleButton.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/AndroidQuickToggleButton.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/AndroidQuickToggleButton.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidToggleDelegateChooser.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/AndroidToggleDelegateChooser.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/AndroidToggleDelegateChooser.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidVpnToggle.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/AndroidVpnToggle.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/AndroidVpnToggle.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/androidStyle/qmldir",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/qmldir",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/classicStyle/VpnToggle.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/classicStyle/VpnToggle.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/classicStyle/VpnToggle.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/quickToggles/classicStyle/qmldir",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/classicStyle/qmldir",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/classicStyle/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/ii/sidebarRight/vpn/VpnDialog.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/vpn/VpnDialog.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/vpn/VpnDialog.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/ii/sidebarRight/vpn/VpnItem.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/vpn/VpnItem.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/vpn/VpnItem.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/ii/sidebarRight/vpn/qmldir",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/vpn/qmldir",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/vpn/qmldir",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/wifiNetworks/WifiDialog.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/wifiNetworks/WifiDialog.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/wifiNetworks/WifiDialog.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml",
+      "new": "snowarch/inir-hub:families/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml",
+      "old": "snowarch/inir-hub:families/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/ar_SA.json",
+      "new": "snowarch/inir-hub:families/ii/translations/ar_SA.json",
+      "old": "snowarch/inir-hub:families/ii/translations/ar_SA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/de_DE.json",
+      "new": "snowarch/inir-hub:families/ii/translations/de_DE.json",
+      "old": "snowarch/inir-hub:families/ii/translations/de_DE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/en_US.json",
+      "new": "snowarch/inir-hub:families/ii/translations/en_US.json",
+      "old": "snowarch/inir-hub:families/ii/translations/en_US.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/es_419.json",
+      "new": "snowarch/inir-hub:families/ii/translations/es_419.json",
+      "old": "snowarch/inir-hub:families/ii/translations/es_419.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/fr_FR.json",
+      "new": "snowarch/inir-hub:families/ii/translations/fr_FR.json",
+      "old": "snowarch/inir-hub:families/ii/translations/fr_FR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/he_HE.json",
+      "new": "snowarch/inir-hub:families/ii/translations/he_HE.json",
+      "old": "snowarch/inir-hub:families/ii/translations/he_HE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/hi_IN.json",
+      "new": "snowarch/inir-hub:families/ii/translations/hi_IN.json",
+      "old": "snowarch/inir-hub:families/ii/translations/hi_IN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/id_ID.json",
+      "new": "snowarch/inir-hub:families/ii/translations/id_ID.json",
+      "old": "snowarch/inir-hub:families/ii/translations/id_ID.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/it_IT.json",
+      "new": "snowarch/inir-hub:families/ii/translations/it_IT.json",
+      "old": "snowarch/inir-hub:families/ii/translations/it_IT.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/ja_JP.json",
+      "new": "snowarch/inir-hub:families/ii/translations/ja_JP.json",
+      "old": "snowarch/inir-hub:families/ii/translations/ja_JP.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/kl_GL.json",
+      "new": "snowarch/inir-hub:families/ii/translations/kl_GL.json",
+      "old": "snowarch/inir-hub:families/ii/translations/kl_GL.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/ko_KR.json",
+      "new": "snowarch/inir-hub:families/ii/translations/ko_KR.json",
+      "old": "snowarch/inir-hub:families/ii/translations/ko_KR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/pt_BR.json",
+      "new": "snowarch/inir-hub:families/ii/translations/pt_BR.json",
+      "old": "snowarch/inir-hub:families/ii/translations/pt_BR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/ru_RU.json",
+      "new": "snowarch/inir-hub:families/ii/translations/ru_RU.json",
+      "old": "snowarch/inir-hub:families/ii/translations/ru_RU.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/tr_TR.json",
+      "new": "snowarch/inir-hub:families/ii/translations/tr_TR.json",
+      "old": "snowarch/inir-hub:families/ii/translations/tr_TR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/uk_UA.json",
+      "new": "snowarch/inir-hub:families/ii/translations/uk_UA.json",
+      "old": "snowarch/inir-hub:families/ii/translations/uk_UA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/vi_VN.json",
+      "new": "snowarch/inir-hub:families/ii/translations/vi_VN.json",
+      "old": "snowarch/inir-hub:families/ii/translations/vi_VN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/translations/zh_CN.json",
+      "new": "snowarch/inir-hub:families/ii/translations/zh_CN.json",
+      "old": "snowarch/inir-hub:families/ii/translations/zh_CN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ii/verticalBar/VerticalBarContent.qml",
+      "new": "snowarch/inir-hub:families/ii/verticalBar/VerticalBarContent.qml",
+      "old": "snowarch/inir-hub:families/ii/verticalBar/VerticalBarContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/IrisConfigSchema.qml",
+      "new": "snowarch/inir-hub:families/iris/IrisConfigSchema.qml",
+      "old": "snowarch/inir-hub:families/iris/IrisConfigSchema.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/bar/IrisBar.qml",
+      "new": "snowarch/inir-hub:families/iris/bar/IrisBar.qml",
+      "old": "snowarch/inir-hub:families/iris/bar/IrisBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/bar/island/IslandBarZones.qml",
+      "new": "snowarch/inir-hub:families/iris/bar/island/IslandBarZones.qml",
+      "old": "snowarch/inir-hub:families/iris/bar/island/IslandBarZones.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/components/IrisBubbleFace.qml",
+      "new": "snowarch/inir-hub:families/iris/components/IrisBubbleFace.qml",
+      "old": "snowarch/inir-hub:families/iris/components/IrisBubbleFace.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/components/IrisNetworkList.qml",
+      "new": "snowarch/inir-hub:families/iris/components/IrisNetworkList.qml",
+      "old": "snowarch/inir-hub:families/iris/components/IrisNetworkList.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/iris/components/IrisVpnList.qml",
+      "new": "snowarch/inir-hub:families/iris/components/IrisVpnList.qml",
+      "old": "snowarch/inir-hub:families/iris/components/IrisVpnList.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/components/qmldir",
+      "new": "snowarch/inir-hub:families/iris/components/qmldir",
+      "old": "snowarch/inir-hub:families/iris/components/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/control/IrisControlGrid.qml",
+      "new": "snowarch/inir-hub:families/iris/control/IrisControlGrid.qml",
+      "old": "snowarch/inir-hub:families/iris/control/IrisControlGrid.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/control/IrisQuickPanel.qml",
+      "new": "snowarch/inir-hub:families/iris/control/IrisQuickPanel.qml",
+      "old": "snowarch/inir-hub:families/iris/control/IrisQuickPanel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/critical/IrisVerbs.qml",
+      "new": "snowarch/inir-hub:families/iris/critical/IrisVerbs.qml",
+      "old": "snowarch/inir-hub:families/iris/critical/IrisVerbs.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub's family gallery manifest; Shima ships the subshell manifest, not this.",
+      "local": null,
+      "new": "snowarch/inir-hub:families/iris/hub.json",
+      "old": "snowarch/inir-hub:families/iris/hub.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/palette/IrisPalette.qml",
+      "new": "snowarch/inir-hub:families/iris/palette/IrisPalette.qml",
+      "old": "snowarch/inir-hub:families/iris/palette/IrisPalette.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/palette/IrisSearchModel.qml",
+      "new": "snowarch/inir-hub:families/iris/palette/IrisSearchModel.qml",
+      "old": "snowarch/inir-hub:families/iris/palette/IrisSearchModel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/plugin.json",
+      "new": "snowarch/inir-hub:families/iris/plugin.json",
+      "old": "snowarch/inir-hub:families/iris/plugin.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/preview/scenes/SourcesScene.qml",
+      "new": "snowarch/inir-hub:families/iris/preview/scenes/SourcesScene.qml",
+      "old": "snowarch/inir-hub:families/iris/preview/scenes/SourcesScene.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/settings/IrisOptions.qml",
+      "new": "snowarch/inir-hub:families/iris/settings/IrisOptions.qml",
+      "old": "snowarch/inir-hub:families/iris/settings/IrisOptions.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged but for 1 place(s)",
+      "local": "qml/inir/modules/iris/stage/IrisCardContent.qml",
+      "new": "snowarch/inir-hub:families/iris/stage/IrisCardContent.qml",
+      "old": "snowarch/inir-hub:families/iris/stage/IrisCardContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/ar_SA.json",
+      "new": "snowarch/inir-hub:families/iris/translations/ar_SA.json",
+      "old": "snowarch/inir-hub:families/iris/translations/ar_SA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/de_DE.json",
+      "new": "snowarch/inir-hub:families/iris/translations/de_DE.json",
+      "old": "snowarch/inir-hub:families/iris/translations/de_DE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/en_US.json",
+      "new": "snowarch/inir-hub:families/iris/translations/en_US.json",
+      "old": "snowarch/inir-hub:families/iris/translations/en_US.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/es_419.json",
+      "new": "snowarch/inir-hub:families/iris/translations/es_419.json",
+      "old": "snowarch/inir-hub:families/iris/translations/es_419.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/fr_FR.json",
+      "new": "snowarch/inir-hub:families/iris/translations/fr_FR.json",
+      "old": "snowarch/inir-hub:families/iris/translations/fr_FR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/he_HE.json",
+      "new": "snowarch/inir-hub:families/iris/translations/he_HE.json",
+      "old": "snowarch/inir-hub:families/iris/translations/he_HE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/hi_IN.json",
+      "new": "snowarch/inir-hub:families/iris/translations/hi_IN.json",
+      "old": "snowarch/inir-hub:families/iris/translations/hi_IN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/id_ID.json",
+      "new": "snowarch/inir-hub:families/iris/translations/id_ID.json",
+      "old": "snowarch/inir-hub:families/iris/translations/id_ID.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/it_IT.json",
+      "new": "snowarch/inir-hub:families/iris/translations/it_IT.json",
+      "old": "snowarch/inir-hub:families/iris/translations/it_IT.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/ja_JP.json",
+      "new": "snowarch/inir-hub:families/iris/translations/ja_JP.json",
+      "old": "snowarch/inir-hub:families/iris/translations/ja_JP.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/kl_GL.json",
+      "new": "snowarch/inir-hub:families/iris/translations/kl_GL.json",
+      "old": "snowarch/inir-hub:families/iris/translations/kl_GL.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/ko_KR.json",
+      "new": "snowarch/inir-hub:families/iris/translations/ko_KR.json",
+      "old": "snowarch/inir-hub:families/iris/translations/ko_KR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/pt_BR.json",
+      "new": "snowarch/inir-hub:families/iris/translations/pt_BR.json",
+      "old": "snowarch/inir-hub:families/iris/translations/pt_BR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/ru_RU.json",
+      "new": "snowarch/inir-hub:families/iris/translations/ru_RU.json",
+      "old": "snowarch/inir-hub:families/iris/translations/ru_RU.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/tr_TR.json",
+      "new": "snowarch/inir-hub:families/iris/translations/tr_TR.json",
+      "old": "snowarch/inir-hub:families/iris/translations/tr_TR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/uk_UA.json",
+      "new": "snowarch/inir-hub:families/iris/translations/uk_UA.json",
+      "old": "snowarch/inir-hub:families/iris/translations/uk_UA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/vi_VN.json",
+      "new": "snowarch/inir-hub:families/iris/translations/vi_VN.json",
+      "old": "snowarch/inir-hub:families/iris/translations/vi_VN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/translations/zh_CN.json",
+      "new": "snowarch/inir-hub:families/iris/translations/zh_CN.json",
+      "old": "snowarch/inir-hub:families/iris/translations/zh_CN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/wallpaper/WallpaperEngine.qml",
+      "new": "snowarch/inir-hub:families/iris/wallpaper/WallpaperEngine.qml",
+      "old": "snowarch/inir-hub:families/iris/wallpaper/WallpaperEngine.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/widgets/IrisWidgetGallery.qml",
+      "new": "snowarch/inir-hub:families/iris/widgets/IrisWidgetGallery.qml",
+      "old": "snowarch/inir-hub:families/iris/widgets/IrisWidgetGallery.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/NihilConfigSchema.qml",
+      "new": "snowarch/inir-hub:families/nihil/NihilConfigSchema.qml",
+      "old": "snowarch/inir-hub:families/nihil/NihilConfigSchema.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/ShellNihilPanelsImpl.qml",
+      "new": "snowarch/inir-hub:families/nihil/ShellNihilPanelsImpl.qml",
+      "old": "snowarch/inir-hub:families/nihil/ShellNihilPanelsImpl.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/apps/NihilAppModel.qml",
+      "new": "snowarch/inir-hub:families/nihil/apps/NihilAppModel.qml",
+      "old": "snowarch/inir-hub:families/nihil/apps/NihilAppModel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "launcher"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/apps/NihilLauncher.qml",
+      "new": "snowarch/inir-hub:families/nihil/apps/NihilLauncher.qml",
+      "old": "snowarch/inir-hub:families/nihil/apps/NihilLauncher.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/apps/NihilSearchResults.qml",
+      "new": "snowarch/inir-hub:families/nihil/apps/NihilSearchResults.qml",
+      "old": "snowarch/inir-hub:families/nihil/apps/NihilSearchResults.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/bar/BarParts.js",
+      "new": "snowarch/inir-hub:families/nihil/bar/BarParts.js",
+      "old": "snowarch/inir-hub:families/nihil/bar/BarParts.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/bar/NihilBar.qml",
+      "new": "snowarch/inir-hub:families/nihil/bar/NihilBar.qml",
+      "old": "snowarch/inir-hub:families/nihil/bar/NihilBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged but for 1 place(s)",
+      "local": "qml/inir/modules/nihil/control/ControlList.qml",
+      "new": "snowarch/inir-hub:families/nihil/control/ControlList.qml",
+      "old": "snowarch/inir-hub:families/nihil/control/ControlList.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/control/NihilControl.qml",
+      "new": "snowarch/inir-hub:families/nihil/control/NihilControl.qml",
+      "old": "snowarch/inir-hub:families/nihil/control/NihilControl.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/critical/NihilVerbs.qml",
+      "new": "snowarch/inir-hub:families/nihil/critical/NihilVerbs.qml",
+      "old": "snowarch/inir-hub:families/nihil/critical/NihilVerbs.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/dashboard/NihilDashboard.qml",
+      "new": "snowarch/inir-hub:families/nihil/dashboard/NihilDashboard.qml",
+      "old": "snowarch/inir-hub:families/nihil/dashboard/NihilDashboard.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub's family gallery manifest; Shima ships the subshell manifest, not this.",
+      "local": null,
+      "new": "snowarch/inir-hub:families/nihil/hub.json",
+      "old": "snowarch/inir-hub:families/nihil/hub.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/plugin.json",
+      "new": "snowarch/inir-hub:families/nihil/plugin.json",
+      "old": "snowarch/inir-hub:families/nihil/plugin.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/settings/NihilOptions.js",
+      "new": "snowarch/inir-hub:families/nihil/settings/NihilOptions.js",
+      "old": "snowarch/inir-hub:families/nihil/settings/NihilOptions.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml",
+      "new": "snowarch/inir-hub:families/nihil/shellUpdate/NihilShellUpdate.qml",
+      "old": "snowarch/inir-hub:families/nihil/shellUpdate/NihilShellUpdate.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/nihil/shellUpdate/qmldir",
+      "new": "snowarch/inir-hub:families/nihil/shellUpdate/qmldir",
+      "old": "snowarch/inir-hub:families/nihil/shellUpdate/qmldir",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/state/NihilState.qml",
+      "new": "snowarch/inir-hub:families/nihil/state/NihilState.qml",
+      "old": "snowarch/inir-hub:families/nihil/state/NihilState.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/style/Glyphs.js",
+      "new": "snowarch/inir-hub:families/nihil/style/Glyphs.js",
+      "old": "snowarch/inir-hub:families/nihil/style/Glyphs.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/ar_SA.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/ar_SA.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/ar_SA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/de_DE.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/de_DE.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/de_DE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/en_US.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/en_US.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/en_US.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/es_419.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/es_419.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/es_419.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/fr_FR.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/fr_FR.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/fr_FR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/he_HE.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/he_HE.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/he_HE.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/hi_IN.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/hi_IN.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/hi_IN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/id_ID.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/id_ID.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/id_ID.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/it_IT.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/it_IT.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/it_IT.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/ja_JP.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/ja_JP.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/ja_JP.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/kl_GL.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/kl_GL.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/kl_GL.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/ko_KR.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/ko_KR.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/ko_KR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/pt_BR.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/pt_BR.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/pt_BR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/ru_RU.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/ru_RU.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/ru_RU.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/tr_TR.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/tr_TR.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/tr_TR.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/uk_UA.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/uk_UA.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/uk_UA.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/vi_VN.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/vi_VN.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/vi_VN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/translations/zh_CN.json",
+      "new": "snowarch/inir-hub:families/nihil/translations/zh_CN.json",
+      "old": "snowarch/inir-hub:families/nihil/translations/zh_CN.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/wallpapers/WallpaperWeb.qml",
+      "new": "snowarch/inir-hub:families/nihil/wallpapers/WallpaperWeb.qml",
+      "old": "snowarch/inir-hub:families/nihil/wallpapers/WallpaperWeb.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/widgets/NihilControlsFace.qml",
+      "new": "snowarch/inir-hub:families/nihil/widgets/NihilControlsFace.qml",
+      "old": "snowarch/inir-hub:families/nihil/widgets/NihilControlsFace.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/ShellWafflePanelsImpl.qml",
+      "new": "snowarch/inir-hub:families/waffle/ShellWafflePanelsImpl.qml",
+      "old": "snowarch/inir-hub:families/waffle/ShellWafflePanelsImpl.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/actionCenter/ActionCenterContent.qml",
+      "new": "snowarch/inir-hub:families/waffle/actionCenter/ActionCenterContent.qml",
+      "old": "snowarch/inir-hub:families/waffle/actionCenter/ActionCenterContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/actionCenter/ActionCenterContext.qml",
+      "new": "snowarch/inir-hub:families/waffle/actionCenter/ActionCenterContext.qml",
+      "old": "snowarch/inir-hub:families/waffle/actionCenter/ActionCenterContext.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/actionCenter/ExpandableChoiceButton.qml",
+      "new": "snowarch/inir-hub:families/waffle/actionCenter/ExpandableChoiceButton.qml",
+      "old": "snowarch/inir-hub:families/waffle/actionCenter/ExpandableChoiceButton.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/actionCenter/toggles/ActionCenterTogglesDelegateChooser.qml",
+      "new": "snowarch/inir-hub:families/waffle/actionCenter/toggles/ActionCenterTogglesDelegateChooser.qml",
+      "old": "snowarch/inir-hub:families/waffle/actionCenter/toggles/ActionCenterTogglesDelegateChooser.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/waffle/actionCenter/vpn/VpnControl.qml",
+      "new": "snowarch/inir-hub:families/waffle/actionCenter/vpn/VpnControl.qml",
+      "old": "snowarch/inir-hub:families/waffle/actionCenter/vpn/VpnControl.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/waffle/actionCenter/vpn/WVpnItem.qml",
+      "new": "snowarch/inir-hub:families/waffle/actionCenter/vpn/WVpnItem.qml",
+      "old": "snowarch/inir-hub:families/waffle/actionCenter/vpn/WVpnItem.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/waffle/actionCenter/vpn/qmldir",
+      "new": "snowarch/inir-hub:families/waffle/actionCenter/vpn/qmldir",
+      "old": "snowarch/inir-hub:families/waffle/actionCenter/vpn/qmldir",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/actionCenter/wifi/WifiControl.qml",
+      "new": "snowarch/inir-hub:families/waffle/actionCenter/wifi/WifiControl.qml",
+      "old": "snowarch/inir-hub:families/waffle/actionCenter/wifi/WifiControl.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/waffle/bar/ShellUpdateButton.qml",
+      "new": "snowarch/inir-hub:families/waffle/bar/ShellUpdateButton.qml",
+      "old": "snowarch/inir-hub:families/waffle/bar/ShellUpdateButton.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/bar/WaffleBarContent.qml",
+      "new": "snowarch/inir-hub:families/waffle/bar/WaffleBarContent.qml",
+      "old": "snowarch/inir-hub:families/waffle/bar/WaffleBarContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/bar/qmldir",
+      "new": "snowarch/inir-hub:families/waffle/bar/qmldir",
+      "old": "snowarch/inir-hub:families/waffle/bar/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/critical/WaffleVerbs.qml",
+      "new": "snowarch/inir-hub:families/waffle/critical/WaffleVerbs.qml",
+      "old": "snowarch/inir-hub:families/waffle/critical/WaffleVerbs.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: inir-hub's family gallery manifest; Shima ships the subshell manifest, not this.",
+      "local": null,
+      "new": "snowarch/inir-hub:families/waffle/hub.json",
+      "old": "snowarch/inir-hub:families/waffle/hub.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/plugin.json",
+      "new": "snowarch/inir-hub:families/waffle/plugin.json",
+      "old": "snowarch/inir-hub:families/waffle/plugin.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/settings/pages/WThemesPage.qml",
+      "new": "snowarch/inir-hub:families/waffle/settings/pages/WThemesPage.qml",
+      "old": "snowarch/inir-hub:families/waffle/settings/pages/WThemesPage.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/waffle/shellUpdate/WaffleShellUpdate.qml",
+      "new": "snowarch/inir-hub:families/waffle/shellUpdate/WaffleShellUpdate.qml",
+      "old": "snowarch/inir-hub:families/waffle/shellUpdate/WaffleShellUpdate.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/inir/modules/waffle/shellUpdate/qmldir",
+      "new": "snowarch/inir-hub:families/waffle/shellUpdate/qmldir",
+      "old": "snowarch/inir-hub:families/waffle/shellUpdate/qmldir",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/waffle/widgets/fluent/WaffleControlsFace.qml",
+      "new": "snowarch/inir-hub:families/waffle/widgets/fluent/WaffleControlsFace.qml",
+      "old": "snowarch/inir-hub:families/waffle/widgets/fluent/WaffleControlsFace.qml",
+      "status": "M"
+    }
+  ],
+  "conflicts": [
+    {
+      "kind": "merge",
+      "path": "modules/shared/shellUpdate/ShellUpdateOverlay.qml",
+      "places": [
+        {
+          "line": 322,
+          "upstream": "                        StyledText {\n                            Layout.fillWidth: true\n                            text: ShellUpdates.standing\n                            elide: Text.ElideRight\n                            font.pixelSize: Appearance.font.pixelSize.small\n                            color: root.subtextColor\n",
+          "was": "\n                        // Subtitle info row\n                        RowLayout {\n                            spacing: 8\n\n                            // Version pill\n                            Rectangle {\n                                visible: ShellUpdates.localVersion.length > 0\n                                implicitWidth: versionRow.implicitWidth + 20\n                                implicitHeight: versionRow.implicitHeight + 10\n                                radius: root.pillRadius\n                                color: root.surfaceColor\n                                border.width: Appearance.inirEverywhere ? 1 : 0\n                                border.color: Appearance.inirEverywhere ? root.borderColor : \"transparent\"\n\n                                RowLayout {\n                                    id: versionRow\n                                    anchors.centerIn: parent\n                                    spacing: 6\n\n                                    StyledText {\n                                        text: \"v\" + ShellUpdates.localVersion\n                                        font {\n                                            pixelSize: Appearance.font.pixelSize.smaller\n                                            family: root._editorial ? Appearance.font.family.numbers : Appearance.font.family.monospace\n                                            weight: root._editorial ? Font.DemiBold : Font.Normal\n                                        }\n                                        color: root.subtextColor\n                                    }\n                                    MaterialSymbol {\n                                        text: \"arrow_forward\"\n                                        iconSize: Appearance.font.pixelSize.smaller\n                                        color: root.accentColor\n                                        visible: root.hasUpdate && ShellUpdates.remoteVersion.length > 0 && ShellUpdates.remoteVersion !== ShellUpdates.localVersion\n                                    }\n                                    StyledText {\n                                        visible: root.hasUpdate && ShellUpdates.remoteVersion.length > 0 && ShellUpdates.remoteVersion !== ShellUpdates.localVersion\n                                        text: \"v\" + ShellUpdates.remoteVersion\n                                        font {\n                                            pixelSize: Appearance.font.pixelSize.smaller\n                                            family: root._editorial ? Appearance.font.family.numbers : Appearance.font.family.monospace\n                                            weight: Font.DemiBold\n                                        }\n                                        color: root.accentColor\n                                    }\n                                }\n                            }\n\n                            // Commits behind badge\n                            Rectangle {\n                                visible: ShellUpdates.commitsBehind > 0\n                                implicitWidth: commitsBehindText.implicitWidth + 20\n                                implicitHeight: commitsBehindText.implicitHeight + 10\n                                radius: root.pillRadius\n                                color: ShellUpdates.commitsBehind > 10\n                                    ? ColorUtils.transparentize(Appearance.colors.colError, 0.85)\n                                    : ColorUtils.transparentize(root.accentColor, 0.85)\n\n                                StyledText {\n                                    id: commitsBehindText\n                                    anchors.centerIn: parent\n                                    text: ShellUpdates.commitsBehind + \" \" + Translation.tr(\"commits behind\")\n                                    font {\n                                        pixelSize: Appearance.font.pixelSize.smallest\n                                        weight: Font.Medium\n                                    }\n                                    color: ShellUpdates.commitsBehind > 10\n                                        ? Appearance.colors.colError\n                                        : root.accentColor\n                                }\n                            }\n\n                            // Branch\n                            RowLayout {\n                                visible: ShellUpdates.currentBranch.length > 0\n                                spacing: 4\n                                MaterialSymbol {\n                                    text: \"account_tree\"\n                                    iconSize: Appearance.font.pixelSize.smallest\n                                    color: ShellUpdates.isNonMainBranch\n                                        ? Appearance.colors.colTertiary\n                                        : root.subtextColor\n                                }\n                                StyledText {\n                                    text: ShellUpdates.currentBranch\n                                    font {\n                                        pixelSize: Appearance.font.pixelSize.smallest\n                                        family: Appearance.font.family.monospace\n                                    }\n                                    color: ShellUpdates.isNonMainBranch\n                                        ? Appearance.colors.colTertiary\n                                        : root.subtextColor\n                                }\n                            }\n"
+        },
+        {
+          "line": 566,
+          "upstream": "                                            Layout.fillWidth: true\n                                            text: fact.modelData.text\n                                            wrapMode: Text.Wrap\n                                            font.pixelSize: Appearance.font.pixelSize.smaller\n",
+          "was": "                                            text: ShellUpdates.localVersion.length > 0 ? (\"v\" + ShellUpdates.localVersion) : \"\\u2014\"\n                                            font {\n                                                pixelSize: Appearance.font.pixelSize.small\n                                                family: root._editorial ? Appearance.font.family.numbers : Appearance.font.family.monospace\n                                                weight: Font.Medium\n                                            }\n                                            color: root.textColor\n                                        }\n\n                                    // Repository commit (git HEAD)\n                                    StyledText {\n                                        text: Translation.tr(\"Repository\")\n                                        font.pixelSize: Appearance.font.pixelSize.small\n                                        color: root.subtextColor\n                                        Layout.alignment: Qt.AlignVCenter\n                                    }\n                                    Rectangle {\n                                        implicitWidth: headHashLabel.implicitWidth + 20\n                                        implicitHeight: headHashLabel.implicitHeight + 10\n                                        radius: root.pillRadius\n                                        color: ColorUtils.transparentize(root.accentColor, 0.88)\n\n                                            StyledText {\n                                                id: headHashLabel\n                                                anchors.centerIn: parent\n                                                text: ShellUpdates.localCommit.length > 0 ? ShellUpdates.localCommit : \"\\u2014\"\n                                                font {\n                                                    pixelSize: Appearance.font.pixelSize.smaller\n                                                    family: Appearance.font.family.monospace\n                                                    weight: Font.Medium\n                                                }\n                                                color: root.accentColor\n                                            }\n                                        }\n\n                                    // Installed commit (from manifest)\n                                    StyledText {\n                                        visible: ShellUpdates.installedCommit.length > 0\n                                        text: Translation.tr(\"Installed commit\")\n                                        font.pixelSize: Appearance.font.pixelSize.small\n                                        color: root.subtextColor\n                                        Layout.alignment: Qt.AlignVCenter\n                                    }\n                                    Rectangle {\n                                        visible: ShellUpdates.installedCommit.length > 0\n                                        implicitWidth: instHashLabel.implicitWidth + 20\n                                        implicitHeight: instHashLabel.implicitHeight + 10\n                                        radius: root.pillRadius\n                                        color: ColorUtils.transparentize(root.subtextColor, 0.88)\n\n                                            StyledText {\n                                                id: instHashLabel\n                                                anchors.centerIn: parent\n                                                text: ShellUpdates.installedCommit\n                                                font {\n                                                    pixelSize: Appearance.font.pixelSize.smaller\n                                                    family: Appearance.font.family.monospace\n                                                }\n                                                color: root.subtextColor\n                                            }\n                                        }\n\n                                        // Last updated\n                                        StyledText {\n                                            visible: ShellUpdates.installedDate.length > 0\n                                            text: Translation.tr(\"Last updated\")\n                                            font.pixelSize: Appearance.font.pixelSize.small\n                                            color: root.subtextColor\n                                        }\n                                        StyledText {\n                                            visible: ShellUpdates.installedDate.length > 0\n                                            text: root.formatDate(ShellUpdates.installedDate)\n                                            font {\n                                                pixelSize: Appearance.font.pixelSize.small\n                                                weight: Font.Medium\n                                            }\n"
+        }
+      ],
+      "reason": "2 place(s) where both sides changed the same lines",
+      "target": "qml/inir/modules/shared/shellUpdate/ShellUpdateOverlay.qml"
+    },
+    {
+      "items": [
+        "actionLabel (used by qml/inir/modules/ii/settings/ServicesConfig.qml, qml/inir/modules/iris/stage/IrisCardContent.qml, qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml and more)",
+        "canUpdate (used by qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml, qml/inir/modules/shared/shellUpdate/ShellUpdateOverlay.qml, qml/inir/modules/waffle/bar/ShellUpdateButton.qml and more)",
+        "details (used by qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml, qml/inir/modules/shared/shellUpdate/ShellUpdateOverlay.qml, qml/inir/modules/waffle/shellUpdate/WaffleShellUpdate.qml)",
+        "headline (used by qml/inir/modules/ii/bar/ShellUpdateSummary.qml, qml/inir/modules/ii/barM3/ShellUpdate.qml, qml/inir/modules/nihil/bar/NihilBar.qml and more)",
+        "highlights (used by qml/inir/modules/ii/bar/ShellUpdateSummary.qml, qml/inir/modules/ii/settings/ServicesConfig.qml)",
+        "newsRows (used by qml/inir/modules/ansi/modules/VersionPane.qml, qml/inir/modules/iris/stage/IrisCardContent.qml, qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml and more)",
+        "notices (used by qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml, qml/inir/modules/shared/shellUpdate/ShellUpdateOverlay.qml, qml/inir/modules/waffle/shellUpdate/WaffleShellUpdate.qml)",
+        "opensTerminal (used by qml/inir/modules/ansi/modules/VersionPane.qml, qml/inir/modules/iris/stage/IrisCardContent.qml)",
+        "progressText (used by qml/inir/modules/ansi/bar/PartLoader.qml, qml/inir/modules/ansi/modules/VersionPane.qml, qml/inir/modules/ii/bar/ShellUpdateIndicator.qml and more)",
+        "standing (used by qml/inir/modules/ii/bar/ShellUpdateSummary.qml, qml/inir/modules/ii/barM3/ShellUpdate.qml, qml/inir/modules/nihil/bar/NihilBar.qml and more)",
+        "trouble (used by qml/inir/modules/iris/stage/IrisCardContent.qml, qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml, qml/inir/modules/shared/shellUpdate/ShellUpdateOverlay.qml and more)",
+        "updateDetail (used by qml/inir/modules/ansi/modules/VersionPane.qml, qml/inir/modules/ii/bar/ShellUpdateSummary.qml, qml/inir/modules/iris/stage/IrisCardContent.qml and more)",
+        "updateProgress (used by qml/inir/modules/ansi/modules/VersionPane.qml, qml/inir/modules/ii/bar/ShellUpdateIndicator.qml, qml/inir/modules/ii/bar/ShellUpdateSummary.qml and more)",
+        "updateStage (used by qml/inir/modules/ansi/modules/VersionPane.qml, qml/inir/modules/ii/bar/ShellUpdateSummary.qml, qml/inir/modules/ii/settings/ServicesConfig.qml and more)"
+      ],
+      "kind": "adapter",
+      "path": "services/ShellUpdates.qml",
+      "reason": "the Ryoku adapter lacks 14 member(s) that merged files now use",
+      "target": "qml/inir/services/ShellUpdates.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "snowarch/inir-hub:families/ii/bar/ShellUpdateIndicator.qml",
+      "places": [
+        {
+          "line": 121,
+          "upstream": "        ShellUpdateSummary {}\n",
+          "was": "\n        // Wrapper caps implicitWidth so StyledPopup doesn't grow unbounded\n        // (monospace hashes + branch names exceed the visual area otherwise)\n        Item {\n            readonly property real minW: 220\n            readonly property real maxW: 280\n            anchors.centerIn: parent\n            width: Math.min(Math.max(columnContent.implicitWidth, minW), maxW)\n            height: columnContent.implicitHeight\n            implicitWidth: width\n            implicitHeight: height\n            clip: true\n\n            ColumnLayout {\n                id: columnContent\n                width: parent.width\n                spacing: 6\n\n                // Header row\n                Row {\n                    spacing: 5\n\n                    MaterialSymbol {\n                        anchors.verticalCenter: parent.verticalCenter\n                        fill: 0\n                        font.weight: Font.Medium\n                        text: ShellUpdates.isUpdating ? \"progress_activity\" : \"deployed_code_update\"\n                        iconSize: Appearance.font.pixelSize.large\n                        color: Appearance.colors.colOnSurfaceVariant\n\n                        RotationAnimation on rotation {\n                            loops: Animation.Infinite\n                            running: ShellUpdates.isUpdating && updatePopup.active\n                            from: 0\n                            to: 360\n                            duration: 1200\n                        }\n                    }\n\n                    StyledText {\n                        anchors.verticalCenter: parent.verticalCenter\n                        text: ShellUpdates.isUpdating ? Translation.tr(\"Updating...\") : Translation.tr(\"Shima Update\")\n                        font {\n                            weight: Font.Medium\n                            pixelSize: Appearance.font.pixelSize.normal\n                        }\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                }\n\n                // Update progress\n                RowLayout {\n                    visible: ShellUpdates.isUpdating\n                    spacing: 5\n                    Layout.fillWidth: true\n                    Layout.minimumWidth: 0\n\n                    MaterialSymbol {\n                        text: \"info\"\n                        iconSize: Appearance.font.pixelSize.large\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        Layout.fillWidth: true\n                        Layout.minimumWidth: 0\n                        text: ShellUpdates.updateStepMessage.length > 0 ? Translation.tr(ShellUpdates.updateStepMessage) : Translation.tr(\"Processing...\")\n                        color: Appearance.colors.colOnSurfaceVariant\n                        elide: Text.ElideRight\n                    }\n                    StyledText {\n                        visible: ShellUpdates.updateStep > 0 && ShellUpdates.updateTotalSteps > 0\n                        text: Translation.tr(\"Step\") + \" \" + ShellUpdates.updateStep + \"/\" + ShellUpdates.updateTotalSteps\n                        color: Appearance.colors.colOnSurfaceVariant\n                        font.weight: Font.DemiBold\n                    }\n                }\n\n                // Commits behind\n                RowLayout {\n                    visible: !ShellUpdates.isUpdating\n                    spacing: 5\n                    Layout.fillWidth: true\n                    Layout.minimumWidth: 0\n\n                    MaterialSymbol {\n                        text: ShellUpdates.repoDiverged ? \"history\" : \"download\"\n                        iconSize: Appearance.font.pixelSize.large\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        text: ShellUpdates.repoDiverged ? Translation.tr(\"History:\") : Translation.tr(\"Behind:\")\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        Layout.fillWidth: true\n                        Layout.minimumWidth: 0\n                        horizontalAlignment: Text.AlignRight\n                        elide: Text.ElideRight\n                        text: ShellUpdates.repoDiverged\n                            ? Translation.tr(\"changed upstream\")\n                            : ShellUpdates.commitsBehind > 0\n                            ? (ShellUpdates.commitsBehind + \" \" + Translation.tr(\"commit(s)\"))\n                            : Translation.tr(\"Update available\")\n                        color: ShellUpdates.commitsBehind > 10\n                            ? (Appearance.m3colors?.m3error ?? Appearance.colors.colOnSurfaceVariant)\n                            : Appearance.colors.colOnSurfaceVariant\n                        font.weight: Font.Medium\n                    }\n                }\n\n                // Version row\n                RowLayout {\n                    visible: !ShellUpdates.isUpdating && ShellUpdates.localVersion.length > 0 && ShellUpdates.remoteVersion.length > 0 && ShellUpdates.remoteVersion !== ShellUpdates.localVersion\n                    spacing: 5\n                    Layout.fillWidth: true\n                    Layout.minimumWidth: 0\n\n                    MaterialSymbol {\n                        text: \"tag\"\n                        iconSize: Appearance.font.pixelSize.large\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        text: Translation.tr(\"Version:\")\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        Layout.fillWidth: true\n                        Layout.minimumWidth: 0\n                        horizontalAlignment: Text.AlignRight\n                        elide: Text.ElideMiddle\n                        text: \"v\" + ShellUpdates.localVersion + \"  →  v\" + ShellUpdates.remoteVersion\n                        font {\n                            family: Appearance.font.family.monospace\n                            weight: Font.Medium\n                        }\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                }\n\n                // Commit comparison row\n                RowLayout {\n                    visible: !ShellUpdates.isUpdating\n                    spacing: 5\n                    Layout.fillWidth: true\n                    Layout.minimumWidth: 0\n\n                    MaterialSymbol {\n                        text: \"commit\"\n                        iconSize: Appearance.font.pixelSize.large\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        text: Translation.tr(\"Commit:\")\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        Layout.fillWidth: true\n                        Layout.minimumWidth: 0\n                        horizontalAlignment: Text.AlignRight\n                        elide: Text.ElideMiddle\n                        text: (ShellUpdates.localCommit || \"\\u2014\") +\n                            (ShellUpdates.remoteCommit.length > 0 ? (\"  →  \" + ShellUpdates.remoteCommit) : \"\")\n                        font {\n                            family: Appearance.font.family.monospace\n                            weight: Font.Medium\n                        }\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                }\n\n                // Branch row\n                RowLayout {\n                    visible: !ShellUpdates.isUpdating && ShellUpdates.currentBranch.length > 0\n                    spacing: 5\n                    Layout.fillWidth: true\n                    Layout.minimumWidth: 0\n\n                    MaterialSymbol {\n                        text: \"account_tree\"\n                        iconSize: Appearance.font.pixelSize.large\n                        color: ShellUpdates.isNonMainBranch\n                            ? Appearance.colors.colTertiary\n                            : Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        text: Translation.tr(\"Branch:\")\n                        color: Appearance.colors.colOnSurfaceVariant\n                    }\n                    StyledText {\n                        Layout.fillWidth: true\n                        Layout.minimumWidth: 0\n                        horizontalAlignment: Text.AlignRight\n                        elide: Text.ElideMiddle\n                        text: ShellUpdates.currentBranch\n                        font.family: Appearance.font.family.monospace\n                        color: ShellUpdates.isNonMainBranch\n                            ? Appearance.colors.colTertiary\n                            : Appearance.colors.colOnSurfaceVariant\n                    }\n                }\n\n                // Non-main branch hint\n                StyledText {\n                    visible: ShellUpdates.isNonMainBranch && !ShellUpdates.isUpdating\n                    Layout.fillWidth: true\n                    Layout.minimumWidth: 0\n                    text: Translation.tr(\"You are on a non-release branch. Updates track this branch.\")\n                    font.pixelSize: Appearance.font.pixelSize.smallest\n                    color: Appearance.colors.colTertiary\n                    wrapMode: Text.WordWrap\n                    opacity: 0.85\n                }\n\n                StyledText {\n                    visible: ShellUpdates.repoDiverged && !ShellUpdates.isUpdating\n                    Layout.fillWidth: true\n                    Layout.minimumWidth: 0\n                    text: Translation.tr(\"Repair & Update will only auto-realign a clean checkout when Git recorded a forced upstream rewrite.\")\n                    font.pixelSize: Appearance.font.pixelSize.smallest\n                    color: Appearance.colors.colWarning\n                    wrapMode: Text.WordWrap\n                }\n\n                // Error display\n                RowLayout {\n                    spacing: 5\n                    visible: !ShellUpdates.isUpdating && ShellUpdates.lastError.length > 0\n                    Layout.fillWidth: true\n                    Layout.minimumWidth: 0\n\n                    MaterialSymbol {\n                        text: \"error\"\n                        color: Appearance.m3colors?.m3error ?? Appearance.colors.colOnSurfaceVariant\n                        iconSize: Appearance.font.pixelSize.large\n                    }\n                    StyledText {\n                        Layout.fillWidth: true\n                        Layout.minimumWidth: 0\n                        text: ShellUpdates.lastError\n                        font.pixelSize: Appearance.font.pixelSize.smallest\n                        color: Appearance.m3colors?.m3error ?? Appearance.colors.colOnSurfaceVariant\n                        wrapMode: Text.WordWrap\n                    }\n                }\n\n                // Separator\n                Rectangle {\n                    visible: !ShellUpdates.isUpdating\n                    Layout.fillWidth: true\n                    Layout.preferredHeight: 1\n                    Layout.topMargin: 2\n                    Layout.bottomMargin: 2\n                    color: Appearance.angelEverywhere ? Appearance.angel.colBorderSubtle\n                        : Appearance.inirEverywhere ? (Appearance.inir?.colBorder ?? Appearance.colors.colLayer0Border)\n                        : Appearance.colors.colLayer0Border\n                    opacity: 0.5\n                }\n\n                // Hint\n                StyledText {\n                    visible: !ShellUpdates.isUpdating\n                    text: Translation.tr(\"Click for details · Right-click to dismiss\")\n                    font.pixelSize: Appearance.font.pixelSize.smallest\n                    color: Appearance.colors.colOnSurfaceVariant\n                    opacity: 0.6\n                }\n            }\n        }\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/inir/modules/ii/bar/ShellUpdateIndicator.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "snowarch/inir-hub:families/iris/stage/IrisCardContent.qml",
+      "places": [
+        {
+          "line": 1089,
+          "upstream": "                title: ShellUpdates.headline\n                detail: ShellUpdates.repoDiverged && !ShellUpdates.isUpdating\n                    ? Translation.tr(\"Upstream history changed; your local work is kept\") : ShellUpdates.standing\n",
+          "was": "                title: ShellUpdates.remoteVersion.length > 0\n                    ? Translation.tr(\"Shima %1\").arg(ShellUpdates.remoteVersion) : Translation.tr(\"New Shima\")\n                detail: ShellUpdates.repoDiverged\n                    ? Translation.tr(\"Upstream history changed; your local work is kept\")\n                    : ShellUpdates.commitsBehind > 0\n                        ? Translation.tr(\"%1 commits behind\").arg(ShellUpdates.commitsBehind)\n                        : Translation.tr(\"Ready to update\")\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/inir/modules/iris/stage/IrisCardContent.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "snowarch/inir-hub:families/nihil/control/ControlList.qml",
+      "places": [
+        {
+          "line": 67,
+          "upstream": "        + Math.max(1, root.streams.length) * NihilStyle.s(38) : 0\n    // Under the VPNs: what went wrong, and the way to add one.\n    readonly property real footHeight: root.vpn ? vpnFoot.implicitHeight + NihilStyle.s(10) : root.wifi ? vpnKey.height + NihilStyle.s(10) : 0\n",
+          "was": "        + Math.max(1, root.streams.length) * NihilStyle.s(38) : 0\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/inir/modules/nihil/control/ControlList.qml"
+    },
+    {
+      "items": [
+        "overview.appList (from modules/common/ConfigOptions.qml)"
+      ],
+      "kind": "inir-options",
+      "path": "data/settings-map.json",
+      "reason": "1 upstream option path(s) are not in data/settings-map.json",
+      "target": null
+    }
+  ],
+  "disabled": false,
+  "keybindingChanges": [
+    {
+      "added": [],
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/GlobalStates.qml",
+      "new": "GlobalStates.qml",
+      "old": "GlobalStates.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml",
+      "new": "modules/shared/wallpaperSelector/OnlineWallpapers.qml",
+      "old": "modules/shared/wallpaperSelector/OnlineWallpapers.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/services/GlobalActions.qml",
+      "new": "services/GlobalActions.qml",
+      "old": "services/GlobalActions.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/inir/services/ShellUpdates.qml",
+      "new": "services/ShellUpdates.qml",
+      "old": "services/ShellUpdates.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [
+        {
+          "chord": "",
+          "definition": "+ 'uuid=$(grep -oE \"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\" <<< \"$said\" | head -1); '",
+          "id": "41aed5cb6c128bc9",
+          "line": 207,
+          "source": "services/Vpn.qml"
+        }
+      ],
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/services/Vpn.qml",
+      "new": "services/Vpn.qml",
+      "old": "services/Vpn.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/ShimaShell.qml",
+      "new": "shell.qml",
+      "old": "shell.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/ansi/critical/ShellAnsiCriticalPanels.qml",
+      "new": "snowarch/inir-hub:families/ansi/critical/ShellAnsiCriticalPanels.qml",
+      "old": "snowarch/inir-hub:families/ansi/critical/ShellAnsiCriticalPanels.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/iris/bar/IrisBar.qml",
+      "new": "snowarch/inir-hub:families/iris/bar/IrisBar.qml",
+      "old": "snowarch/inir-hub:families/iris/bar/IrisBar.qml",
+      "removed": [],
+      "status": "M"
+    },
+    {
+      "added": [],
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/inir/modules/nihil/dashboard/NihilDashboard.qml",
+      "new": "snowarch/inir-hub:families/nihil/dashboard/NihilDashboard.qml",
+      "old": "snowarch/inir-hub:families/nihil/dashboard/NihilDashboard.qml",
+      "removed": [],
+      "status": "M"
+    }
+  ],
+  "localCommits": [
+    {
+      "author": "carlos",
+      "sha": "0d3f1d1d409f8c75a5159731fa8c9c3690d9d42e",
+      "subject": "[subshells] Shima 4.0.6: music on the edges and lyrics for uploads"
+    },
+    {
+      "author": "carlos",
+      "sha": "b864b7de15f9abef0d705ccb6792193f1d902c94",
+      "subject": "[subshells] Shima 4.0.5: an update from 3 keeps four settings"
+    },
+    {
+      "author": "carlos",
+      "sha": "d1bc0f3007a5d1fd88caf0af3ef6699687566ce1",
+      "subject": "[subshells] Shima 4.0.4: iNiR up to 38c686f5"
+    },
+    {
+      "author": "carlos",
+      "sha": "b86e9b7d29df0541e26577d71ee8ba5df19a0cca",
+      "subject": "[subshells] Shima 4.0.3: the equalizer and the dock's edge gap are Ryoku's"
+    },
+    {
+      "author": "carlos",
+      "sha": "4d9c3d84a18b72602b314e350f90a20708bb0989",
+      "subject": "[subshells] Shima 4.0.2: no sign at every niri reload"
+    },
+    {
+      "author": "carlos",
+      "sha": "460bcdbc604b89e678ea2e53e7918bf070c780db",
+      "subject": "[subshells] Shima 4.0.1: a part installed alone brings all it loads"
+    },
+    {
+      "author": "carlos",
+      "sha": "14965236cd28c2ef6c0bf74e2a53ac8eebd7c4d0",
+      "subject": "[tooling] Check Shima against its upstream commit on every push"
+    },
+    {
+      "author": "carlos",
+      "sha": "53c281009af6e52b42cb13697ebe1a885fe1d36e",
+      "subject": "[subshells] Shima 4.0.0: the whole of iNiR, with all five families"
+    },
+    {
+      "author": "Sayan Pal",
+      "sha": "fcf93bda01c5365453213b50e01308fa27c542b3",
+      "subject": "[subshells] Shima 3.0.6: make Wi-Fi network list scrollable (#287)"
+    },
+    {
+      "author": "methos28",
+      "sha": "7a3c61363808d507d8602f7c22eb66695f91578e",
+      "subject": "[subshells] Shima 3.0.5: style-switch-safe artwork masks"
+    },
+    {
+      "author": "methos28",
+      "sha": "595e60719e5ae7640726a80a007324bb981be5a2",
+      "subject": "[subshells] Fix Shima Vitals updates and media artwork"
+    },
+    {
+      "author": "carlos",
+      "sha": "daa45dbed75bbcda5d0eaf9463c048c0e05b9abf",
+      "subject": "[subshells] Shima 3.0.4: stop Settings crashing on live changes"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c760d9fe8a92b6dc892a3e6ce6cafd8c39e9f48",
+      "subject": "[subshells] Iris: game mode really holds banners; drop the dead reload switch"
+    },
+    {
+      "author": "carlos",
+      "sha": "c6bcee1a41f64c87a99fb9bf27ebb106fbea3697",
+      "subject": "[subshells] Update Shima's shortcut ledger for the media service"
+    },
+    {
+      "author": "carlos",
+      "sha": "c3833a6f9d44ef4c26cbc3abcea69f63a379bbf2",
+      "subject": "[subshells] Fix Shima's widget sheet, Island modules and last played"
+    },
+    {
+      "author": "carlos",
+      "sha": "9c6df1b874aeff72bd62eecd064c6104695fe914",
+      "subject": "[subshells] Restore Shima's widget plate, look and options"
+    },
+    {
+      "author": "carlos",
+      "sha": "8cf8641bac2b3b01ac910f09abd3ededf1b1a2ba",
+      "subject": "[catalogue] Credit upstream authors and recognize team submissions"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "73d8c239484a079332050e2e4836a8e3fb23421d",
+      "subject": "Record the shortcut sources the upstream updates changed"
+    },
+    {
+      "author": "carlos",
+      "sha": "ab77cba546362fa712f42882989a4990ad07c951",
+      "subject": "Shima: take iNiR 3.1.1's shared modules"
+    },
+    {
+      "author": "carlos",
+      "sha": "b76003b5df0635f2c5db0b7c8830bc0c62482844",
+      "subject": "Check shortcut announcements by content, refresh four ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "1b9c2544e1fc858981176ca440f221dec410fa7f",
+      "subject": "Open Imi and ii-p3drovfx to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "bebf0883e472042d25d4dc74371236f54bc821fb",
+      "subject": "Let items offer every part on its own and follow upstream per file"
+    },
+    {
+      "author": "carlos",
+      "sha": "ee113a416e3cf2e25e444ae4d20e40d7e13a347b",
+      "subject": "Bring Python and Shima desktop widgets up to upstream and Ryoku styles"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c6dfe7f009e2fbcd82448eb735574915023b7c3",
+      "subject": "[tooling] Add protected upstream subshell maintenance"
+    },
+    {
+      "author": "carlos",
+      "sha": "eb7cd8e894c8ba7bc3840ba2f153ea87f141b063",
+      "subject": "[ryoku] Modularize Hyperion subshells and desktop designs"
+    }
+  ],
+  "needs": [],
+  "new": [],
+  "previous": "38c686f530695a143e4345338fa119705c1bbfd0",
+  "repository": "snowarch/iNiR",
+  "schema": 2,
+  "settled": [
+    {
+      "file": "qml/inir/modules/ansi/bar/PartLoader.qml",
+      "how": "both sides changed different words",
+      "line": 255
+    },
+    {
+      "file": "qml/inir/modules/nihil/ShellNihilPanelsImpl.qml",
+      "how": "both sides changed different words",
+      "line": 68
+    }
+  ],
+  "todo": [],
+  "upstreamCommits": [
+    {
+      "author": "snowarch",
+      "sha": "00e95bc9b312d544e6ddd1cf14596d79e8707cdd",
+      "subject": "fix(media): no cover from a file that is gone",
+      "url": "https://github.com/snowarch/iNiR/commit/00e95bc9b312d544e6ddd1cf14596d79e8707cdd"
+    },
+    {
+      "author": "snowarch",
+      "sha": "4b43e193e5e43c1b1a97aa824d5813942efaaf93",
+      "subject": "fix(news): open only http and https article links",
+      "url": "https://github.com/snowarch/iNiR/commit/4b43e193e5e43c1b1a97aa824d5813942efaaf93"
+    },
+    {
+      "author": "snowarch",
+      "sha": "251013a3f35b80cb349ebeff674f94b049b7b1e8",
+      "subject": "merge(news): integrate article checks with local changes",
+      "url": "https://github.com/snowarch/iNiR/commit/251013a3f35b80cb349ebeff674f94b049b7b1e8"
+    },
+    {
+      "author": "snowarch",
+      "sha": "4d6a3e2b1a0c6c227767196a2c0e1192000db838",
+      "subject": "feat(update): what comes in, in plain words, and how far",
+      "url": "https://github.com/snowarch/iNiR/commit/4d6a3e2b1a0c6c227767196a2c0e1192000db838"
+    },
+    {
+      "author": "snowarch",
+      "sha": "bc512cd96f405461777a1a7c748d53838b63206c",
+      "subject": "docs(install): one line to install",
+      "url": "https://github.com/snowarch/iNiR/commit/bc512cd96f405461777a1a7c748d53838b63206c"
+    },
+    {
+      "author": "snowarch",
+      "sha": "0e3fa9b662b602863f2d4d26c0d0d14b64d9b2d7",
+      "subject": "fix(update): why it failed stays, checks start at once",
+      "url": "https://github.com/snowarch/iNiR/commit/0e3fa9b662b602863f2d4d26c0d0d14b64d9b2d7"
+    },
+    {
+      "author": "snowarch",
+      "sha": "6148312f8e18ae366680165941ced64b731130be",
+      "subject": "feat(vpn): every profile one step away, with its state",
+      "url": "https://github.com/snowarch/iNiR/commit/6148312f8e18ae366680165941ced64b731130be"
+    },
+    {
+      "author": "snowarch",
+      "sha": "a0dcf49dc6cd6c42cc270fa8b688b8f04334aafd",
+      "subject": "feat(launcher): a plain list of apps, most used first",
+      "url": "https://github.com/snowarch/iNiR/commit/a0dcf49dc6cd6c42cc270fa8b688b8f04334aafd"
+    },
+    {
+      "author": "snowarch",
+      "sha": "90d8457a4ea0fea48b393b753ed9abb9abde5f89",
+      "subject": "feat(vpn): the list opens from anywhere",
+      "url": "https://github.com/snowarch/iNiR/commit/90d8457a4ea0fea48b393b753ed9abb9abde5f89"
+    },
+    {
+      "author": "snowarch",
+      "sha": "fee6b4d6737cc6535acfc716989cb2a8467e8cbc",
+      "subject": "fix(update): escape closes it after moving with tab",
+      "url": "https://github.com/snowarch/iNiR/commit/fee6b4d6737cc6535acfc716989cb2a8467e8cbc"
+    },
+    {
+      "author": "snowarch",
+      "sha": "d4cee2c4534b8afd19a811622eb1bf9f42e6f631",
+      "subject": "chore(l10n): two words the vinyl player shares",
+      "url": "https://github.com/snowarch/iNiR/commit/d4cee2c4534b8afd19a811622eb1bf9f42e6f631"
+    },
+    {
+      "author": "snowarch",
+      "sha": "93aa9622040f15ab8017247b8412fd463377a4b4",
+      "subject": "chore(version): 3.3.4, the base the families need",
+      "url": "https://github.com/snowarch/iNiR/commit/93aa9622040f15ab8017247b8412fd463377a4b4"
+    },
+    {
+      "author": "snowarch",
+      "sha": "39a6848dbe1a03d0558908ac17f70870765b080e",
+      "subject": "build(prebuilt): pin released parts",
+      "url": "https://github.com/snowarch/iNiR/commit/39a6848dbe1a03d0558908ac17f70870765b080e"
+    },
+    {
+      "author": "Tony Li",
+      "sha": "7d5b6971f5a1aa56de821d7d22023e485c58c979",
+      "subject": "fix(nixos): libva missing from buildInputs",
+      "url": "https://github.com/snowarch/iNiR/commit/7d5b6971f5a1aa56de821d7d22023e485c58c979"
+    },
+    {
+      "author": "snowarch",
+      "sha": "991e64200c143866656e36d5af39a959d9d5fe8e",
+      "subject": "ci(nix): build the pinned binaries as nixos does",
+      "url": "https://github.com/snowarch/iNiR/commit/991e64200c143866656e36d5af39a959d9d5fe8e"
+    },
+    {
+      "author": "snowarch",
+      "sha": "0a79627f0acabbc650e5a38ff74dca4c9a054762",
+      "subject": "fix(wallpaper): never refilter a picture already uploaded",
+      "url": "https://github.com/snowarch/iNiR/commit/0a79627f0acabbc650e5a38ff74dca4c9a054762"
+    },
+    {
+      "author": "snowarch",
+      "sha": "d466c69b4672fb87e9a92e39c4b25bdc4921ff9a",
+      "subject": "fix(wallpapers): filter every source and fill the grids",
+      "url": "https://github.com/snowarch/iNiR/commit/d466c69b4672fb87e9a92e39c4b25bdc4921ff9a"
+    },
+    {
+      "author": "snowarch",
+      "sha": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
+      "subject": "chore(pins): qs-rs 0.1.25",
+      "url": "https://github.com/snowarch/iNiR/commit/6960beea35803e8cdd7a9015da1f7b765dee15b5"
+    },
+    {
+      "author": "snowarch",
+      "sha": "4e17eed4ba39bc8e06753d5cb3180e969340d2a9",
+      "subject": "feat(families): the update in each one's own look",
+      "url": "https://github.com/snowarch/inir-hub/commit/4e17eed4ba39bc8e06753d5cb3180e969340d2a9"
+    },
+    {
+      "author": "snowarch",
+      "sha": "0cf90d37e82206b3408a7b8be96f6cd1b3cab75f",
+      "subject": "fix(families): a failed update says why, whole",
+      "url": "https://github.com/snowarch/inir-hub/commit/0cf90d37e82206b3408a7b8be96f6cd1b3cab75f"
+    },
+    {
+      "author": "snowarch",
+      "sha": "8a1f03215c02c886dc1f6c9e447ba46f316e0eba",
+      "subject": "feat(families): choose a vpn from the quick controls",
+      "url": "https://github.com/snowarch/inir-hub/commit/8a1f03215c02c886dc1f6c9e447ba46f316e0eba"
+    },
+    {
+      "author": "snowarch",
+      "sha": "d4699186f42c7a823cdb252d31783c7663edc4bd",
+      "subject": "fix(material): the connected row reads in every style",
+      "url": "https://github.com/snowarch/inir-hub/commit/d4699186f42c7a823cdb252d31783c7663edc4bd"
+    },
+    {
+      "author": "snowarch",
+      "sha": "fdae15433cb98f1207ed8db27ce963fc3330b4e2",
+      "subject": "feat(families): launchers that open as a list of apps",
+      "url": "https://github.com/snowarch/inir-hub/commit/fdae15433cb98f1207ed8db27ce963fc3330b4e2"
+    },
+    {
+      "author": "L T A R",
+      "sha": "2ad629b61a43f1c93cfeda913dd2bbdc1962f800",
+      "subject": "feat(vinyl-player): 1.2.0 — 5 families, 5 hardware decks, positions & 12 locales",
+      "url": "https://github.com/snowarch/inir-hub/commit/2ad629b61a43f1c93cfeda913dd2bbdc1962f800"
+    },
+    {
+      "author": "SnowF",
+      "sha": "e6563eccf2cdf8173833069da956800d16ff0c48",
+      "subject": "Merge pull request #116 from LATAR-web/feat/vinyl-player-1.2.0",
+      "url": "https://github.com/snowarch/inir-hub/commit/e6563eccf2cdf8173833069da956800d16ff0c48"
+    },
+    {
+      "author": "snowarch",
+      "sha": "840ac1cd9fc7b10bed1d58fd153f34ac2a34c9dc",
+      "subject": "feat(families): a press on vpn opens its list",
+      "url": "https://github.com/snowarch/inir-hub/commit/840ac1cd9fc7b10bed1d58fd153f34ac2a34c9dc"
+    },
+    {
+      "author": "snowarch",
+      "sha": "41f612744f7e56ecba508516a22bd3643211f90a",
+      "subject": "chore(hub): take what was merged on github",
+      "url": "https://github.com/snowarch/inir-hub/commit/41f612744f7e56ecba508516a22bd3643211f90a"
+    },
+    {
+      "author": "snowarch",
+      "sha": "03f06619a2b6168cc6ebcaf62fdaaa7ed6534d4e",
+      "subject": "fix(nihil): the update's details key shows whole",
+      "url": "https://github.com/snowarch/inir-hub/commit/03f06619a2b6168cc6ebcaf62fdaaa7ed6534d4e"
+    },
+    {
+      "author": "snowarch",
+      "sha": "1c2800650422a955786c8e3978bc3aed872082b5",
+      "subject": "chore(families): updates, vpn and app lists, on 3.3.4",
+      "url": "https://github.com/snowarch/inir-hub/commit/1c2800650422a955786c8e3978bc3aed872082b5"
+    },
+    {
+      "author": "snowarch",
+      "sha": "37f855d32cd74bca2ec764ad745c11e48ef0002a",
+      "subject": "chore(l10n): words shared with the vinyl player",
+      "url": "https://github.com/snowarch/inir-hub/commit/37f855d32cd74bca2ec764ad745c11e48ef0002a"
+    },
+    {
+      "author": "snowarch",
+      "sha": "f86721e36d2fec1c85c5eaf811aaeac2ef79bf51",
+      "subject": "fix(families): list the update views, shorter vpn note",
+      "url": "https://github.com/snowarch/inir-hub/commit/f86721e36d2fec1c85c5eaf811aaeac2ef79bf51"
+    },
+    {
+      "author": "Jeffer",
+      "sha": "d6607bf1cb97e00f6b5618c3ad5b58b3ade19609",
+      "subject": "feat(inir-cast): 1.0.3 — native ANSi family support and lifecycle hardening (#120)",
+      "url": "https://github.com/snowarch/inir-hub/commit/d6607bf1cb97e00f6b5618c3ad5b58b3ade19609"
+    },
+    {
+      "author": "snowarch",
+      "sha": "7ae2bcddf8fa5627f1b06ee05f47462e02ec5c7d",
+      "subject": "fix(settings): a closing gallery no longer hangs the shell",
+      "url": "https://github.com/snowarch/inir-hub/commit/7ae2bcddf8fa5627f1b06ee05f47462e02ec5c7d"
+    },
+    {
+      "author": "snowarch",
+      "sha": "9da98abb0c2b964805e48f041dda6230d193a4c2",
+      "subject": "fix(iris): cap the window title by the bar's room",
+      "url": "https://github.com/snowarch/inir-hub/commit/9da98abb0c2b964805e48f041dda6230d193a4c2"
+    },
+    {
+      "author": "snowarch",
+      "sha": "0ac3f81cfc5ea77cb2dd706ec4ec4c028fc57fe1",
+      "subject": "Merge remote-tracking branch 'origin/prerelease' into prerelease",
+      "url": "https://github.com/snowarch/inir-hub/commit/0ac3f81cfc5ea77cb2dd706ec4ec4c028fc57fe1"
+    },
+    {
+      "author": "snowarch",
+      "sha": "235dfad11196569e1de4488e7bd05dbab1d62b42",
+      "subject": "chore(families): iris 2.33.191 and waffle 2.34.66",
+      "url": "https://github.com/snowarch/inir-hub/commit/235dfad11196569e1de4488e7bd05dbab1d62b42"
+    },
+    {
+      "author": "snowarch",
+      "sha": "d7fb9c7d9ad517ba92ae3dd0a0ac597905244aa1",
+      "subject": "fix(families): fuller and cleaner online wallpapers",
+      "url": "https://github.com/snowarch/inir-hub/commit/d7fb9c7d9ad517ba92ae3dd0a0ac597905244aa1"
+    },
+    {
+      "author": "snowarch",
+      "sha": "1470001f93acfe5ab12ffc7f7929f53d36f4a3be",
+      "subject": "fix(families): fuller and cleaner online wallpapers",
+      "url": "https://github.com/snowarch/inir-hub/commit/1470001f93acfe5ab12ffc7f7929f53d36f4a3be"
+    },
+    {
+      "author": "snowarch",
+      "sha": "9eaf969b6e4cbd26d81f5125cfad2cd2810ddec3",
+      "subject": "Merge remote-tracking branch 'origin/main' into prerelease",
+      "url": "https://github.com/snowarch/inir-hub/commit/9eaf969b6e4cbd26d81f5125cfad2cd2810ddec3"
+    }
+  ],
+  "upstreams": [
+    {
+      "accepted": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
+      "candidate": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
+      "previous": "38c686f530695a143e4345338fa119705c1bbfd0",
+      "repo": "snowarch/iNiR"
+    },
+    {
+      "accepted": "9eaf969b6e4cbd26d81f5125cfad2cd2810ddec3",
+      "candidate": "9eaf969b6e4cbd26d81f5125cfad2cd2810ddec3",
+      "previous": "934a56fa572e5b8dd3864fa8a251a85bea2f5325",
+      "repo": "snowarch/inir-hub"
+    }
+  ],
+  "warnings": []
+}

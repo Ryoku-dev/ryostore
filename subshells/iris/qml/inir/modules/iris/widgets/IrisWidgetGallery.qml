@@ -68,7 +68,11 @@ ColumnLayout {
         id: grid
         Layout.fillWidth: true
         spacing: Math.round(10 * root.d)
-        columns: Math.max(2, Math.floor((width + spacing) / (Math.round(200 * root.d) + spacing)))
+        // Measured from the column, never from the grid: with no room left (its panel closing) the grid is as wide as its
+        // cells, and the two answered each other for ever, the whole shell frozen.
+        readonly property real room: Math.max(0, root.width)
+        readonly property real cell: Math.max(0, Math.floor((grid.room - grid.spacing * (grid.columns - 1)) / grid.columns))
+        columns: Math.max(2, Math.floor((grid.room + spacing) / (Math.round(200 * root.d) + spacing)))
 
         Repeater {
             model: root.entries
@@ -76,7 +80,7 @@ ColumnLayout {
             IrisWidgetPoster {
                 id: entry
                 required property var modelData
-                width: Math.floor((grid.width - grid.spacing * (grid.columns - 1)) / grid.columns)
+                width: grid.cell
                 height: Math.round(width * 0.74)
                 title: entry.modelData.label
                 glyph: entry.modelData.glyph

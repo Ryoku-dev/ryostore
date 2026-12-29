@@ -110,7 +110,14 @@ Item {
 
     readonly property var effectiveLeftLayout:   filterLayout(Config.options.material.bar.m3.layouts.leftLayout)
     readonly property var effectiveMiddleLayout: filterLayout(Config.options.material.bar.m3.layouts.middleLayout)
-    readonly property var effectiveRightLayout:  filterLayout(Config.options.material.bar.m3.layouts.rightLayout)
+    // iNiR's update stands beside the key at the end, and only while there is one.
+    readonly property bool updateWaits: ShellUpdates.showUpdate || ShellUpdates.isUpdating
+    readonly property var effectiveRightLayout: {
+        const layout = filterLayout(Config.options.material.bar.m3.layouts.rightLayout)
+        if (!root.updateWaits || ShellEditSession.active) return layout
+        const at = layout.length - (["rightSidebarButton", "powerButton"].includes(layout[layout.length - 1]) ? 1 : 0)
+        return [...layout.slice(0, at), "shellUpdate", ...layout.slice(at)]
+    }
 
     function getWidgetUrl(name) {
         if (!name) return "";
