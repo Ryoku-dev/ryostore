@@ -88,7 +88,7 @@ Item {
                 required property var modelData
                 width: Math.round(root.width * island.modelData[0] * (1 + 0.08 * root.swell))
                 height: root.trayHeight
-                radius: Math.round(height * 0.35)
+                radius: height / 2
                 color: root.trayColor
                 Row {
                     anchors.centerIn: parent

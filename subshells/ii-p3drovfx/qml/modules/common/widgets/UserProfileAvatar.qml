@@ -205,7 +205,6 @@ Item {
         asynchronous: true
         smooth: true
         mipmap: true
-        cache: false
         sourceSize: Qt.size(Math.max(256, Math.ceil(root.width * 2)), Math.max(256, Math.ceil(root.height * 2)))
         visible: !root.isAnimated && status === Image.Ready && root.imageStyle !== "expressive"
 

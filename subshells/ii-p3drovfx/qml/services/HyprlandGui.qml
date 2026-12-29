@@ -74,14 +74,12 @@ Singleton {
 
     /// Keys Appearance.qml re-pushes with `hyprctl eval` after every reload. A file can't win
     /// against that, so the hub shows them read-only and points at the page that really owns them.
-    readonly property var shellOwnedKeys: Object.assign({}, root._alwaysShellOwned, Appearance.bordersManaged ? {
-        "general:border_size": "windows",
-        "general:col.active_border": "appearance",
-        "group:col.border_active": "appearance"
-    } : {})
-    readonly property var _alwaysShellOwned: ({
+    readonly property var shellOwnedKeys: ({
         "general:gaps_in": "windows",
         "general:gaps_out": "windows",
+        "general:border_size": "windows",
+        "general:col.active_border": "appearance",
+        "group:col.border_active": "appearance",
         "group:groupbar:col.active": "appearance",
         "decoration:rounding": "windows",
         "decoration:blur:size": "windows",
@@ -157,7 +155,7 @@ Singleton {
 
     /// env name -> { value, file, line } for the last hand-written hl.env above the region.
     /// Only custom/env.lua is read here; what hyprland/env.lua sets before it, and what
-    /// hyprland/variables.lua sets after it, are the Cursor & icons page's own business.
+    /// hyprland/variables.lua sets after it, are the Environment tab's own business.
     property var inheritedEnv: ({})
 
     /// device name -> the spec this page wrote for it, for the per-device cards.
@@ -255,10 +253,7 @@ Singleton {
         writeProc.result = null;
         writeProc.payload = "";
         writeProc.stderrText = "";
-        // A full collection here stalls the next Settings page on every
-        // departure. The standalone engine collects its discarded objects.
-        if (Quickshell.env("II_SETTINGS_APP") !== "1")
-            gc();
+        gc();
     }
 
     Timer {
@@ -406,24 +401,6 @@ Singleton {
         });
         root._writeQueue = [{ target: "general", strip: false, sent: null, reloadTick: 0,
             entries: saved.concat(animations) }];
-        root._drainWrites();
-    }
-
-    function hasSavedAnimations(entries: var): bool {
-        return root.ready && (root._stored.general ?? []).some(saved =>
-            entries.some(entry => entry.kind === saved.kind && entry.id === saved.id));
-    }
-
-    /// Takes back what saveAnimations() wrote. The managed block loads after the hand-written
-    /// lines, so it would keep winning over them. Other drafts of the page stay pending.
-    function removeAnimations(entries: var) {
-        if (!root.ready || root.busy || root._writeQueue.length > 0 || !root.hasSavedAnimations(entries)) return;
-        const ours = entry => entries.some(animation => animation.kind === entry.kind && animation.id === entry.id);
-        root.batch(() => {
-            for (const entry of entries) root._remove(entry.kind, entry.id);
-        });
-        root._writeQueue = [{ target: "general", strip: false, sent: null, reloadTick: 0,
-            entries: (root._stored.general ?? []).filter(entry => !ours(entry)) }];
         root._drainWrites();
     }
 

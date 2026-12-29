@@ -20,17 +20,12 @@ import "../../../common/functions"
  * open. The shortlist on top is the same one the Welcome flow offers, in the languages' own
  * names. Everything under it comes from the system's own XKB rules file.
  */
-HyprPickPage {
+Item {
     id: root
+    anchors.fill: parent
 
-    title: Translation.tr("Keyboard layout")
-    subtitle: root.chosen.length > 1
-        ? Translation.tr("%1 layouts, the first one active at startup.").arg(root.chosen.length)
-        : Translation.tr("Pick one below, or add a second to switch between them.")
-    placeholderText: XkbCatalog.loaded
-        ? Translation.tr("Search %1 layouts to add").arg(XkbCatalog.layouts.length)
-        : Translation.tr("Reading the system's layout list…")
-    emptyText: XkbCatalog.loaded ? Translation.tr("No layout matches \"%1\".").arg(root.typed) : ""
+    signal goBack
+    property bool showBackButton: false
 
     readonly property string rawLayout: String(HyprlandGui.displayValue("input:kb_layout", "us") ?? "")
     readonly property string rawVariant: String(HyprlandGui.displayValue("input:kb_variant", "") ?? "")
@@ -75,6 +70,13 @@ HyprPickPage {
         return variant === "" ? layout : `${layout} ${variant}`;
     }
 
+    function matches(row: var, query: string): bool {
+        if (query === "") return true;
+        return row.name.toLowerCase().indexOf(query) >= 0
+            || row.layout.indexOf(query) >= 0
+            || row.variant.indexOf(query) >= 0;
+    }
+
     /// Write the whole list back, layouts and variants together.
     function write(entries: var) {
         const layouts = entries.map(entry => entry.layout);
@@ -113,30 +115,21 @@ HyprPickPage {
 
     /// The catalogue underneath, headers included. The layouts in use are their own list above
     /// this one: they are dragged rather than scrolled through, which a ListView cannot do.
-    rows: {
+    readonly property var rows: {
+        const query = searchField.text.trim().toLowerCase();
         let out = [];
         // Something already in the list above has no business being offered again below it.
-        const offered = row => !root.has(row.layout, row.variant)
-            && (root.matches(row.name) || root.matches(row.layout) || root.matches(row.variant));
-        const shown = row => ({
-            "layout": row.layout,
-            "variant": row.variant,
-            "symbol": "add",
-            "title": row.name,
-            "trailing": root.code(row.layout, row.variant)
-        });
+        const offered = row => root.matches(row, query) && !root.has(row.layout, row.variant);
         const common = XkbCatalog.commonLayouts
             .map(entry => ({ "layout": entry.code, "variant": "", "name": entry.label }))
-            .filter(offered).map(shown);
-        const all = XkbCatalog.pickerRows().filter(offered).map(shown);
+            .filter(offered);
+        const all = XkbCatalog.pickerRows().filter(offered);
         if (common.length > 0)
             out = out.concat([{ "header": Translation.tr("Common") }], common);
         if (all.length > 0)
             out = out.concat([{ "header": Translation.tr("All layouts") }], all);
         return out;
     }
-
-    onPicked: row => root.add(row.layout, row.variant)
 
     Component.onCompleted: {
         XkbCatalog.load();
@@ -145,92 +138,235 @@ HyprPickPage {
 
     Component.onDestruction: XkbCatalog.release()
 
-    StyledText {
-        Layout.leftMargin: 12
-        text: Translation.tr("Your layouts")
-        font.pixelSize: Appearance.font.pixelSize.normal
-        color: Appearance.colors.colPrimary
-    }
+    ColumnLayout {
+        anchors.fill: parent
+        spacing: 12
 
-    /**
-     * The order is the setting, so it is set by putting the rows in order.
-     *
-     * A pair of arrows per row said the same thing, but a row moved by pressing a button
-     * lands somewhere the eye has to go and find afterwards. Dragging shows the list it will
-     * be while it is still being decided.
-     */
-    DragOrderList {
-        id: chosenList
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 12
 
-        Layout.fillWidth: true
-        count: root.chosen.length
-        spacing: 2
-        onMoved: (from, to) => root.moveTo(from, to)
+            RippleButton {
+                implicitWidth: implicitHeight
+                implicitHeight: 40
+                buttonRadius: Appearance.rounding.full
+                colBackground: Appearance.colors.colSecondaryContainer
+                colBackgroundHover: Appearance.colors.colSecondaryContainerHover
+                colRipple: Appearance.colors.colSecondaryContainerActive
+                onClicked: root.goBack()
 
-        delegate: LayoutRow {
-            id: chosenRow
+                MaterialSymbol {
+                    anchors.centerIn: parent
+                    text: "arrow_back"
+                    iconSize: Appearance.font.pixelSize.large
+                    color: Appearance.colors.colOnSecondaryContainer
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+
+                StyledText {
+                    text: Translation.tr("Keyboard layout")
+                    font.pixelSize: Appearance.font.pixelSize.large
+                    font.family: Appearance.font.family.title
+                    color: Appearance.colors.colOnLayer0
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: root.chosen.length > 1
+                        ? Translation.tr("%1 layouts, the first one active at startup.").arg(root.chosen.length)
+                        : Translation.tr("Pick one below, or add a second to switch between them.")
+                    font.pixelSize: Appearance.font.pixelSize.smaller
+                    color: Appearance.colors.colSubtext
+                    elide: Text.ElideRight
+                }
+            }
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            text: Translation.tr("Your layouts")
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            font.weight: Font.DemiBold
+            color: Appearance.colors.colSubtext
+        }
+
+        /**
+         * The order is the setting, so it is set by putting the rows in order.
+         *
+         * A pair of arrows per row said the same thing, but a row moved by pressing a button
+         * lands somewhere the eye has to go and find afterwards. Dragging shows the list it will
+         * be while it is still being decided.
+         */
+        DragOrderList {
+            id: chosenList
 
             Layout.fillWidth: true
-            draggable: chosenList.count > 1
-            // The row keeps its slot while the copy under the pointer stands in for it.
-            opacity: chosenList.dragFrom === chosenRow.index ? 0 : 1
+            count: root.chosen.length
+            spacing: 4
+            onMoved: (from, to) => root.moveTo(from, to)
 
-            transform: Translate {
-                y: chosenList.shiftFor(chosenRow.index)
+            delegate: LayoutRow {
+                id: chosenRow
 
-                Behavior on y {
-                    enabled: chosenList.dragging
-                    animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+                Layout.fillWidth: true
+                draggable: chosenList.count > 1
+                // The row keeps its slot while the copy under the pointer stands in for it.
+                opacity: chosenList.dragFrom === chosenRow.index ? 0 : 1
+
+                transform: Translate {
+                    y: chosenList.shiftFor(chosenRow.index)
+
+                    Behavior on y {
+                        enabled: chosenList.dragging
+                        animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+                    }
+                }
+
+                onDragStarted: y => {
+                    chosenList.pointerY = chosenRow.mapToItem(chosenList, 0, y).y;
+                    chosenList.beginDrag(chosenRow.index, y);
+                }
+                onDragMoved: y => chosenList.pointerMoved(chosenRow, y)
+                onDragEnded: chosenList.endDrag()
+            }
+
+            ghostDelegate: Item {
+                implicitHeight: ghostRow.implicitHeight
+
+                StyledRectangularShadow {
+                    target: ghostRow
+                }
+
+                LayoutRow {
+                    id: ghostRow
+                    anchors {
+                        left: parent.left
+                        right: parent.right
+                    }
+                    index: chosenList.dragFrom
+                    ghost: true
+                    enabled: false
                 }
             }
-
-            onDragStarted: y => {
-                chosenList.pointerY = chosenRow.mapToItem(chosenList, 0, y).y;
-                chosenList.beginDrag(chosenRow.index, y);
-            }
-            onDragMoved: y => chosenList.pointerMoved(chosenRow, y)
-            onDragEnded: chosenList.endDrag()
         }
 
-        ghostDelegate: Item {
-            implicitHeight: ghostRow.implicitHeight
+        // Two layouts and no way to reach the second one is a setting that looks broken, so the
+        // switch that reaches it lives here, next to the list that made it necessary.
+        HyprXkbOptionSwitch {
+            visible: root.chosen.length > 1
+            option: "grp:alt_shift_toggle"
+            buttonIcon: "language"
+            alwaysExplain: true
+            text: Translation.tr("Alt+Shift switches between layouts")
+            textOn: Translation.tr("Alt+Shift moves to the next layout in the list.")
+            textOff: Translation.tr("Alt+Shift does nothing special; layouts are switched from the bar or a shortcut.")
+        }
 
-            StyledRectangularShadow {
-                target: ghostRow
-            }
+        MaterialTextField {
+            id: searchField
+            Layout.fillWidth: true
+            placeholderText: XkbCatalog.loaded
+                ? Translation.tr("Search %1 layouts to add").arg(XkbCatalog.layouts.length)
+                : Translation.tr("Reading the system's layout list…")
+        }
 
-            LayoutRow {
-                id: ghostRow
-                anchors {
-                    left: parent.left
-                    right: parent.right
+        StyledListView {
+            id: list
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            spacing: 2
+            clip: true
+            // Filtered per keystroke; replaying the entry animation on every letter reads as
+            // a stutter, not an animation.
+            animateAppearance: false
+            model: root.rows
+
+            delegate: Item {
+                id: entryRow
+
+                required property var modelData
+
+                readonly property bool isHeader: modelData.header !== undefined
+
+                width: list.width
+                implicitHeight: entryRow.isHeader ? 34 : 44
+
+                StyledText {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 4
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: 6
+                    visible: entryRow.isHeader
+                    text: entryRow.isHeader ? entryRow.modelData.header : ""
+                    font.pixelSize: Appearance.font.pixelSize.smaller
+                    font.weight: Font.DemiBold
+                    color: Appearance.colors.colSubtext
                 }
-                index: chosenList.dragFrom
-                ghost: true
-                enabled: false
+
+                RippleButton {
+                    anchors.fill: parent
+                    visible: !entryRow.isHeader
+                    buttonRadius: Appearance.rounding.normal
+                    colBackground: Appearance.colors.colLayer1
+                    colBackgroundHover: Appearance.colors.colLayer1Hover
+                    colRipple: Appearance.colors.colLayer1Active
+                    onClicked: root.add(entryRow.modelData.layout, entryRow.modelData.variant)
+
+                    contentItem: RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 14
+                        anchors.rightMargin: 14
+                        spacing: 10
+
+                        MaterialSymbol {
+                            text: "add"
+                            iconSize: Appearance.font.pixelSize.large
+                            color: Appearance.colors.colSubtext
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            text: entryRow.isHeader ? "" : entryRow.modelData.name
+                            elide: Text.ElideRight
+                            font.pixelSize: Appearance.font.pixelSize.small
+                            color: Appearance.colors.colOnLayer1
+                        }
+
+                        StyledText {
+                            text: entryRow.isHeader ? ""
+                                : root.code(entryRow.modelData.layout, entryRow.modelData.variant)
+                            font.pixelSize: Appearance.font.pixelSize.smaller
+                            font.family: Appearance.font.family.monospace
+                            color: Appearance.colors.colSubtext
+                        }
+                    }
+                }
             }
         }
-    }
 
-    // Two layouts and no way to reach the second one is a setting that looks broken, so the
-    // switch that reaches it lives here, next to the list that made it necessary.
-    HyprXkbOptionSwitch {
-        visible: root.chosen.length > 1
-        option: "grp:alt_shift_toggle"
-        buttonIcon: "language"
-        alwaysExplain: true
-        text: Translation.tr("Alt+Shift switches between layouts")
-        textOn: Translation.tr("Alt+Shift moves to the next layout in the list.")
-        textOff: Translation.tr("Alt+Shift does nothing special; layouts are switched from the bar or a shortcut.")
-    }
+        StyledText {
+            Layout.fillWidth: true
+            Layout.bottomMargin: 8
+            visible: XkbCatalog.loaded && root.rows.length === 0
+            text: Translation.tr("No layout matches \"%1\".").arg(searchField.text.trim())
+            font.pixelSize: Appearance.font.pixelSize.small
+            color: Appearance.colors.colSubtext
+            horizontalAlignment: Text.AlignHCenter
+        }
 
-    StyledText {
-        Layout.fillWidth: true
-        visible: XkbCatalog.failed
-        text: Translation.tr("Could not read %1, so only the shortlist is available.").arg(XkbCatalog.source)
-        font.pixelSize: Appearance.font.pixelSize.smaller
-        color: Appearance.colors.colError
-        wrapMode: Text.WordWrap
+        StyledText {
+            Layout.fillWidth: true
+            Layout.bottomMargin: 8
+            visible: XkbCatalog.failed
+            text: Translation.tr("Could not read %1, so only the shortlist is available.").arg(XkbCatalog.source)
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colError
+            wrapMode: Text.WordWrap
+        }
     }
 
     /**
@@ -257,19 +393,19 @@ HyprPickPage {
             "variant": ""
         })
 
-        implicitHeight: 56
+        implicitHeight: 54
         // Not the grouped-list radius: that one reads its neighbours to round the ends of a run
         // and square the joins inside it, which on a list with gaps between the rows squares off
         // corners that have nothing next to them - and it re-rounds them again as rows are
         // pressed and dragged past each other. Every row here is its own card, always.
-        buttonRadius: Appearance.rounding.large
+        buttonRadius: Appearance.rounding.normal
         // A button grows by a percent under the pointer, which is a nudge on something small and
         // an overflow on something as wide as the page: the row spills past what contains it and
         // comes back with its sides cut off. The pointer is told by the colour instead.
         scale: 1
-        colBackground: Appearance.colors.colLayer1
-        colBackgroundHover: Appearance.colors.colLayer1Hover
-        colRipple: Appearance.colors.colLayer1Active
+        colBackground: Appearance.colors.colLayer2
+        colBackgroundHover: Appearance.colors.colLayer2Hover
+        colRipple: Appearance.colors.colLayer2Active
         // Nothing happens when the row itself is clicked - the handle and the button on it are
         // what respond - so it does not offer the hand a button would.
         pointingHandCursor: false
@@ -322,7 +458,7 @@ HyprPickPage {
                     text: root.describe(layoutEntry.entry.layout, layoutEntry.entry.variant)
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.font.pixelSize.small
-                    color: Appearance.colors.colOnLayer1
+                    color: Appearance.colors.colOnLayer2
                 }
 
                 StyledText {
@@ -351,7 +487,7 @@ HyprPickPage {
 
             RowAction {
                 symbol: "close"
-                tint: Appearance.colors.colOnLayer1
+                tint: Appearance.colors.colOnLayer2
                 hoverTint: Appearance.colors.colError
                 visible: !layoutEntry.ghost
                 tooltip: root.chosen.length > 1 ? Translation.tr("Remove")

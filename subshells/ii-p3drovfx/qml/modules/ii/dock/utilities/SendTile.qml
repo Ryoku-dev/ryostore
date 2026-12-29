@@ -18,8 +18,6 @@ import "../../../../services/localSend"
 UtilityTile {
     id: tile
 
-    plated: tile.phoneCharge < 0 || tile.dropHovering
-
     readonly property var cfg: Config.options?.dock?.utilities?.send ?? null
     readonly property bool localSend: (tile.cfg?.backend ?? "kdeconnect") === "localsend"
 
@@ -75,11 +73,11 @@ UtilityTile {
     readonly property bool justSent: tile.lastSentCount > 0 && !tile.sending
     readonly property string symbol: tile.localSend ? "near_me" : "smartphone"
 
-    originalSurface: tile.dropHovering ? ClockStyle.colPrimaryContainer
+    surfaceColor: tile.dropHovering ? ClockStyle.colPrimaryContainer
         : tile.justSent ? ClockStyle.colTertiaryContainer
         : tile.sending ? ClockStyle.colSecondaryContainer
         : ClockStyle.colSurfaceHigh
-    originalContent: tile.dropHovering ? ClockStyle.colOnPrimaryContainer
+    contentColor: tile.dropHovering ? ClockStyle.colOnPrimaryContainer
         : tile.justSent ? ClockStyle.colOnTertiaryContainer
         : tile.sending ? ClockStyle.colOnSecondaryContainer
         : ClockStyle.colOnSurface
@@ -91,8 +89,6 @@ UtilityTile {
         : (tile.localSend ? "LocalSend" : "KDE Connect")
 
     tooltipText: (tile.localSend ? "LocalSend" : "KDE Connect") + " · " + tile.targetName + " · " + tile.stateText
-    // Building the panel scans the network.
-    warmsPanel: false
     panelSubtitle: (tile.localSend ? "LocalSend" : "KDE Connect") + " · " + tile.targetName
     panelWidth: 360
 
@@ -107,7 +103,7 @@ UtilityTile {
         value: tile.phoneCharge / 100
         thickness: Math.max(3, Math.round(tile.side * 0.07))
         wavy: false
-        colIndicator: tile.phoneCharge <= 15 ? ClockStyle.colError : tile.tertiary
+        colIndicator: tile.phoneCharge <= 15 ? ClockStyle.colError : ClockStyle.colTertiary
         colTrack: ColorUtils.applyAlpha(tile.contentColor, 0.12)
     }
 
@@ -115,23 +111,21 @@ UtilityTile {
     TileBadge {
         id: badge
         readonly property real size: tile.wide ? tile.badgeSize
-            : tile.phoneCharge >= 0 && !tile.dropHovering ? Math.round(tile.side * 0.56) : tile.plateSize(0.74)
+            : Math.round(tile.side * (tile.phoneCharge >= 0 && !tile.dropHovering ? 0.56 : 0.74))
         x: tile.wide ? tile.pad : (tile.width - badge.size) / 2
         y: (tile.height - badge.size) / 2
         width: badge.size
-        outlined: tile.outlined
         height: badge.size
         renderScale: tile.renderScale
-        shapeName: tile.widgetShape
         shape: tile.dropHovering ? MaterialShape.Shape.Sunny
             : tile.justSent ? MaterialShape.Shape.Cookie12Sided
             : MaterialShape.Shape.Cookie6Sided
-        color: tile.dropHovering ? tile.primary
-            : tile.justSent ? tile.tertiary
-            : tile.theme.plate(tile.ready ? ClockStyle.colTertiaryContainer : ColorUtils.applyAlpha(tile.contentColor, 0.1))
-        colSymbol: tile.dropHovering ? tile.primaryInk
-            : tile.justSent ? tile.tertiaryInk
-            : tile.theme.ink(tile.ready ? ClockStyle.colOnTertiaryContainer : tile.captionColor)
+        color: tile.dropHovering ? ClockStyle.colPrimary
+            : tile.justSent ? ClockStyle.colTertiary
+            : tile.ready ? ClockStyle.colTertiaryContainer : ColorUtils.applyAlpha(tile.contentColor, 0.1)
+        colSymbol: tile.dropHovering ? ClockStyle.colOnPrimary
+            : tile.justSent ? ClockStyle.colOnTertiary
+            : tile.ready ? ClockStyle.colOnTertiaryContainer : tile.captionColor
         text: tile.dropHovering ? "file_upload" : tile.justSent ? "check" : tile.sending ? "sync" : tile.symbol
         iconScale: 0.5
     }

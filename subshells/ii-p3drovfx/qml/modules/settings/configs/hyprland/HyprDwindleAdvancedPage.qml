@@ -10,27 +10,30 @@ import "../../../common/widgets"
  * Settings -> Hyprland -> Layout -> More dwindle settings.
  *
  * Everything about the dwindle engine past where a new window goes and how evenly it splits -
- * the two things the diagram on the Layout page draws. What is here changes how the tree behaves
+ * the two things the diagram on the Layout tab draws. What is here changes how the tree behaves
  * over time rather than where the next window lands.
  */
 HyprSubPage {
     title: Translation.tr("More dwindle settings")
     subtitle: Translation.tr("Sideways splits, closing windows, dragging and the scratchpad")
 
-    AppSettingsSection {
+    ContentSection {
         title: Translation.tr("Splitting")
-        symbol: "splitscreen"
+        icon: "splitscreen"
 
         HyprSlider {
             optionKey: "dwindle:split_width_multiplier"
             defaultValue: 1
             buttonIcon: "aspect_ratio"
             text: Translation.tr("How wide before a window splits sideways")
-            valueText: `${value.toFixed(2)}×`
+            tooltipContent: `${value.toFixed(2)}×`
             from: 0.1
             to: 3
             stepSize: 0.05
-            help: Translation.tr("A window splits side by side while it is wider than its height times this. Above 1 it takes an unusually wide window to split sideways; below 1, almost any window does.")
+
+            StyledToolTip {
+                text: Translation.tr("A window splits side by side while it is wider than its height times this. Above 1 it takes an unusually wide window to split sideways; below 1, almost any window does.")
+            }
         }
 
         HyprSwitch {
@@ -64,10 +67,9 @@ HyprSubPage {
         }
     }
 
-    AppSettingsSection {
-        Layout.topMargin: 12
+    ContentSection {
         title: Translation.tr("Mouse drag")
-        symbol: "drag_pan"
+        icon: "drag_pan"
 
         HyprSwitch {
             optionKey: "dwindle:smart_resizing"
@@ -91,17 +93,16 @@ HyprSubPage {
         }
     }
 
-    AppSettingsSection {
-        Layout.topMargin: 12
+    ContentSection {
         title: Translation.tr("Scratchpad")
-        symbol: "photo_size_select_small"
+        icon: "photo_size_select_small"
 
         HyprSlider {
             optionKey: "dwindle:special_scale_factor"
             defaultValue: 1
             buttonIcon: "photo_size_select_small"
             text: Translation.tr("Size of scratchpad windows")
-            valueText: `${Math.round(value * 100)}%`
+            tooltipContent: `${Math.round(value * 100)}%`
             from: 0.3
             to: 1
             stepSize: 0.01

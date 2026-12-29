@@ -8,7 +8,6 @@ import "../../../common"
 import "../../../common/widgets"
 import "../colors"
 import "../dock"
-import "../dockUtilities"
 import "../../../../services"
 
 /**
@@ -164,19 +163,6 @@ Item {
                         elide: Text.ElideRight
                     }
                 }
-            }
-        }
-
-        WidgetColorsSection { kind: "livePreview" }
-
-        ContentSection {
-            title: Translation.tr("App icon shape")
-            icon: "category"
-            ShapePicker {
-                Layout.fillWidth: true
-                allowDefault: true
-                current: Config.options.dock.widgetShapes.livePreview
-                onPicked: name => Config.options.dock.widgetShapes.livePreview = name
             }
         }
 

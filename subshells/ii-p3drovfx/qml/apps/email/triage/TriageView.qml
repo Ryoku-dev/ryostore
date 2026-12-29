@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Widgets
 import "../../modules/common"
 import "../../../modules/common/widgets"
 import "../../services"
@@ -17,8 +16,10 @@ Item {
     // Optional overrides for sandbox / unit testing (falls back to EmailService)
     property var externalCardsById: null
     property var currentCard: {
-        const card = externalCardsById ? externalCardsById[selectedMessageId] : EmailService.currentTriageCard;
-        return card?.messageId === selectedMessageId ? card : null;
+        if (externalCardsById && selectedMessageId && externalCardsById[selectedMessageId]) {
+            return externalCardsById[selectedMessageId];
+        }
+        return EmailService.currentTriageCard;
     }
     property bool loadingCard: externalCardsById ? false : EmailService.loadingTriageCard
     property bool enrichingCard: externalCardsById ? false : EmailService.enrichingTriageCard
@@ -88,9 +89,6 @@ Item {
         case "bill": return "receipt_long";
         case "otp": return "pin";
         case "order": return "local_shipping";
-        case "offer": return "local_offer";
-        case "activity": return "notifications";
-        case "service_update": return "campaign";
         default: return "mail";
         }
     }
@@ -189,7 +187,6 @@ Item {
     }
 
     function _ensureSelection() {
-        if (!visible) return;
         const list = root.filteredItems;
         if (list.length === 0) {
             root.selectedMessageId = "";
@@ -258,7 +255,6 @@ Item {
     }
 
     onFilteredItemsChanged: _ensureSelection()
-    onVisibleChanged: _ensureSelection()
 
     // Outer container surface matching EmailInbox (colLayer0)
     Rectangle {
@@ -517,14 +513,12 @@ Item {
             anchors.bottomMargin: 14
 
             // LEFT COLUMN: Task list matching EmailInbox.qml (dynamic radius, EmailIcon, click bounce, real subject + tags)
-            ClippingRectangle {
+            Item {
                 id: leftListColumn
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
                 anchors.left: parent.left
                 width: Math.min(370, Math.max(270, masterDetailArea.width * 0.32))
-                color: "transparent"
-                radius: Appearance.rounding.large
 
                 property int pressedIndex: -1
                 readonly property int selectedIndex: {
@@ -542,21 +536,6 @@ Item {
                     clip: true
                     model: root.filteredItems
                     boundsBehavior: Flickable.StopAtBounds
-
-                    footer: Item {
-                        width: taskListView.width
-                        height: pager.visible ? pager.implicitHeight + 56 : 0
-
-                        EmailPagination {
-                            id: pager
-                            anchors.top: parent.top
-                            anchors.topMargin: 24
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            tab: root.activeTab
-                            loading: root.loading
-                            onCurrentPageChanged: taskListView.positionViewAtBeginning()
-                        }
-                    }
 
                     delegate: Item {
                         id: rowShell
@@ -728,7 +707,7 @@ Item {
                                                 }
 
                                                 StyledText {
-                                                    text: Translation.tr(modelData.badge)
+                                                    text: modelData.badge
                                                     font.pixelSize: 11
                                                     font.weight: Font.DemiBold
                                                     color: rowShell.selected
@@ -856,7 +835,7 @@ Item {
                             StyledText {
                                 readonly property string badgeTxt: root.currentCard ? root.currentCard.badge : (root.selectedListItem ? root.selectedListItem.badge : "")
                                 readonly property string relTxt: root.selectedListItem ? EmailService.formatRelativeDate(root.selectedListItem.timestamp) : ""
-                                text: Translation.tr(badgeTxt) + (relTxt ? (" · " + relTxt) : "")
+                                text: badgeTxt + (relTxt ? (" · " + relTxt) : "")
                                 font.pixelSize: Appearance.font.pixelSize.small
                                 color: Appearance.colors.colOnSurfaceVariant
                             }
@@ -1039,18 +1018,10 @@ Item {
                         }
 
                         StyledFlickable {
-                            id: cardScroll
                             anchors.fill: parent
                             visible: root.currentCard !== null
                             contentHeight: cardLoader.implicitHeight + 12
                             clip: true
-
-                            Connections {
-                                target: root
-                                function onSelectedMessageIdChanged() {
-                                    cardScroll.contentY = 0;
-                                }
-                            }
 
                             Loader {
                                 id: cardLoader
@@ -1063,7 +1034,6 @@ Item {
                                     case "github_review_request": return "TriageGithubPrCard.qml";
                                     case "calendar_invite": return "TriageCalendarCard.qml";
                                     case "bill": return "TriageBillCard.qml";
-                                    case "order": return "TriageOrderCard.qml";
                                     default: return "TriageGenericCard.qml";
                                     }
                                 }

@@ -1,0 +1,91 @@
+id = "sparkfrost"
+name = "SparkFrost"
+version = "0.67.4"
+summary = "A frosted bar, launcher and sound mixer that move"
+description = "A top bar and menus of ice, gold and starlight. The bar comes in four styles, with a landscape that follows the hour, the season and the weather, or waves that follow your music. Around it: a launcher with your games, a control center, a mixer with a volume and an output for each program, an equalizer, and a profile with your own frames, tags and banner. One click turns it all into the Ryoku edition: bone lines on black and a red sun. By night, by day, in your own shade or by the wallpaper. Over a hundred settings, in English, Romanian and Japanese. It rests when nobody looks."
+license = "GPL-3.0-only"
+ryoku = "2.1"
+authors = ["BRSDaniel2"]
+tags = ["customizable", "equalizer", "frost", "glass", "hyprland", "mixer", "music", "niri", "top", "wuthering-waves"]
+origin = "ryoku-original"
+repo = "https://github.com/BRSDaniel2/ryoku-subshell-sparkfrost"
+accent = "#7cc8d4"
+surface = "#11141c"
+preview = "preview.webp"
+screenshots = ["screenshots/ryoku-edition.webp", "screenshots/equalizer.webp", "screenshots/lock-ice.webp", "screenshots/lock-ryoku.webp", "screenshots/launcher.webp", "screenshots/profile.webp", "screenshots/settings.webp", "screenshots/day.webp", "screenshots/walls-ryoku.webp", "screenshots/walls-ice.webp", "screenshots/windows.webp", "screenshots/power.webp"]
+
+[access]
+commands = "Reads the state of the computer (nmcli, sensors, nvidia-smi, lsblk) and does what you press: opens programs, moves a program's sound to another output (pw-metadata), locks or powers off, opens Ryoku's own Updates page, asks Ryogami over its local socket for your wallpapers and puts up the one you pick, has ffmpeg and the wallpaper engine Ryoku uses (skwd-wall-vk) make small copies of them once, in the background. Once after an install or an update it draws its effects unseen for some seconds, so the graphics driver has them ready."
+network = "The weather of the city you set, at first the one your time zone is named after (Open-Meteo). The cover of what you play and of your Steam games when none is on disk. The speed test (Cloudflare) and a web search only when you start them. The words of the song, only while the sound panel or the lyrics line shows them: its title and artist go to lrclib.net (from a browser only what looks like a song; for a video it does not know, the captions come from YouTube with yt-dlp, or a small copy of the video is read on your computer and deleted); one switch turns it off. No account, no telemetry."
+settings = "Reads the launcher choices you made in Ryoku (~/.config/ryoku/launcher.json), so its own launcher follows them, and the colours and brightness of the wallpaper Ryoku measured (~/.cache/ryoku). It never writes there."
+clipboard = "Copies the result of a sum when you pick it in the launcher. Only if you turn on Copied things, it reads each text and picture you copy and lists them in the launcher, so you can copy them again. They stay in the shell's memory, are never saved or sent, and are gone when it stops or you turn it off; what a password manager marks as secret is skipped. Off at first."
+cache = "Keeps covers, still pictures of animated banners, of each wallpaper a small picture, an ink drawing and, if it moves, a few seconds of film made from it, and the lyrics found in ~/.cache/sparkfrost, so they are fetched once."
+microphone = "Shows and changes the volume of your microphones and which one is the default. The mixer's meter reads the level while it is open. Nothing is recorded."
+notifications = "Shows Ryoku's notifications in the control center and clears them when you ask."
+files = "Lists your picture folders while you choose a portrait, a banner or a program's picture, and reads the game launchers' libraries to show your games. Only if you turn on sharp covers, it looks up the title that plays in the browser's history. Keeps copies of its own settings, and writes or reads a settings file in your home folder when you press Export or Import. Among the tag settings, Save writes your tags to a file in your home folder; Load looks for such files (sparkfrost-tags-*.json) there, in Downloads and in Documents, and reads the one you pick or type."
+screen = "Shows a small picture of each open window on the page of all windows (SUPER + Tab). The pictures stay in memory while the page is open and are never saved or sent."
+
+[shell]
+entry = "qml/Scene.qml"
+standaloneBar = true
+settingsWindow = "qml/settings/Main.qml"
+frameHost = "each"
+owns = ["notifications"]
+modules = []
+shared = ["qml/launcher/settings.json", "qml/assets/fonts/OFL.txt"]
+barInclude = ["qml/assets/lock"]
+
+[shell.settings]
+ipc = "sparkfrost"
+call = "settings"
+args = []
+
+[[provides.launcher]]
+id = "sparkfrost"
+name = "SparkFrost"
+description = "Apps, games with their covers, open windows and actions on a crystal plate, with the picked thing in full beside them."
+entry = "qml/launcher/Main.qml"
+screenshots = ["screenshots/launcher.webp"]
+
+[[provides.overview]]
+id = "sparkfrost-windows"
+name = "SparkFrost"
+description = "Every open window with its own picture, by workspace; the page runs down as ink, or grows down as ice."
+entry = "qml/windows/Main.qml"
+screenshots = ["screenshots/windows.webp"]
+
+[[provides.wallpaperPicker]]
+id = "sparkfrost-walls"
+name = "SparkFrost"
+description = "Your wallpapers as hanging scrolls that take colour, or as slabs of ice that clear; videos and Wallpaper Engine scenes too. Ryogami puts them up."
+entry = "qml/walls/Main.qml"
+include = ["qml/settings/scenepic.py", "qml/walls/bake.py"]
+screenshots = ["screenshots/walls-ryoku.webp", "screenshots/walls-ice.webp"]
+
+[[provides.powerMenu]]
+id = "sparkfrost-power"
+name = "SparkFrost"
+description = "Lock, sleep, log out, restart and shut down as seals of ice, or of ink with a red sun; what ends the session asks twice."
+entry = "qml/power/Main.qml"
+screenshots = ["screenshots/power.webp"]
+
+[[provides.lockscreen]]
+id = "sparkfrost-lock"
+name = "SparkFrost"
+description = "Aurora and ice round a large clock, or the red sun when the Ryoku edition is on. Beside the SparkFrost desktop it shatters after the password, or a katana cuts it open. Inside Ryoku's own lock."
+entry = "qml/lock/Main.qml"
+include = ["qml/assets/lock"]
+screenshots = ["screenshots/lock-ice.webp"]
+
+[[provides.lockscreen]]
+id = "sparkfrost-lock-ryoku"
+name = "SparkFrost Red Sun"
+description = "Always the red sun over the sea, with torii, maples and the date in kanji. Inside Ryoku's own lock."
+entry = "qml/lock/Ryoku.qml"
+include = ["qml/assets/lock"]
+screenshots = ["screenshots/lock-ryoku.webp"]
+
+[[provides.preset]]
+id = "sparkfrost-default"
+name = "SparkFrost"
+file = "data/presets/sparkfrost-default.json"

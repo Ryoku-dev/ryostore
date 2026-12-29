@@ -18,7 +18,6 @@ RippleButton {
     id: root
 
     property string pageId: ""
-    property string subPage: ""
     property string label: ""
     // Translated section title passed to pendingSectionHighlight on arrival
     property string sectionHighlight: ""
@@ -29,7 +28,7 @@ RippleButton {
     colBackground: Appearance.colors.colSecondaryContainer
     colBackgroundHover: Appearance.colors.colSecondaryContainerHover
     onClicked: {
-        const win = root.QsWindow.window?.settingsController;
+        const win = root.QsWindow.window;
         if (!win || win.pageIndexById === undefined)
             return ;
 
@@ -37,7 +36,10 @@ RippleButton {
         if (idx < 0)
             return ;
 
-        win.openDestination(idx, root.subPage, root.sectionHighlight);
+        if (root.sectionHighlight !== "")
+            win.pendingSectionHighlight = root.sectionHighlight;
+
+        win.currentPage = idx;
     }
 
     contentItem: RowLayout {

@@ -1,7 +1,6 @@
 import QtQuick
 import ".."
 import "."
-import "../../../services"
 
 ButtonGroup {
     id: root

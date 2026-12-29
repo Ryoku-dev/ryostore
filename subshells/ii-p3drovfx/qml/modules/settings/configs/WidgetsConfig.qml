@@ -145,8 +145,7 @@ Item {
         anchors.fill: parent
         forceWidth: false
         opacity: subPageOverlay.slideProgress
-        visible: opacity > 0 && !extConfigOverlay.overlayActive
-        enabled: visible
+        visible: opacity > 0
 
         ContentSection {
             title: Translation.tr("Desktop Widgets")
@@ -199,6 +198,16 @@ Item {
                     stepSize: 0.05
                     onValueChanged: {
                         Config.options.background.widgets.widgetsScale = value;
+                    }
+                }
+
+                ConfigSwitch {
+                    Layout.fillWidth: true
+                    buttonIcon: "lock"
+                    text: Translation.tr("Lock widget positions")
+                    checked: Config.options.background.widgets.lockWidgetPositions ?? false
+                    onCheckedChanged: {
+                        Config.options.background.widgets.lockWidgetPositions = checked;
                     }
                 }
 

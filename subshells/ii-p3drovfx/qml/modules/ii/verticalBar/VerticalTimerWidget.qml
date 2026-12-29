@@ -17,8 +17,7 @@ Item {
 
     visible: root.compVisible
     implicitWidth: root.compVisible ? Appearance.sizes.verticalBarWidth : 0
-    // Tight along the bar: the inset is the bar's (BarWidgetRegistry.widgetInset).
-    implicitHeight: root.compVisible ? readoutColumn.implicitHeight : 0
+    implicitHeight: root.compVisible ? readoutColumn.implicitHeight + 12 : 0
 
     Behavior on implicitHeight {
         animation: Appearance.animation.barResize.numberAnimation.createObject(root)

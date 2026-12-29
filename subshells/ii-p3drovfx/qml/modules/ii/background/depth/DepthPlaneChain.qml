@@ -28,7 +28,6 @@ Item {
     readonly property real frameHeight: framedBox.height
 
     readonly property Item contentItem: root.plane ? root.plane.depthContentItem : null
-    readonly property var menuZoom: root.plane?.depthMenuZoom ?? null
     readonly property var parallaxTranslate: root.plane ? root.plane.depthParallaxTranslate : null
     readonly property Item framedItem: root.plane ? root.plane.depthFramedItem : null
 
@@ -82,12 +81,6 @@ Item {
                 Translate {
                     x: root.parallaxTranslate ? root.parallaxTranslate.x : 0
                     y: root.parallaxTranslate ? root.parallaxTranslate.y : 0
-                },
-                Scale {
-                    origin.x: root.menuZoom?.origin.x ?? 0
-                    origin.y: root.menuZoom?.origin.y ?? 0
-                    xScale: root.menuZoom?.xScale ?? 1
-                    yScale: root.menuZoom?.yScale ?? 1
                 }
             ]
 

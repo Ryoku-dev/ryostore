@@ -4,7 +4,6 @@ import "../../../common"
 import "../../../common/widgets"
 
 UtilityConfigPage {
-    utilityKind: "shelf"
     title: Translation.tr("Shelf")
 
     ContentSection {

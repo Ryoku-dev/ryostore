@@ -17,8 +17,6 @@ import "../../clock/components"
 UtilityTile {
     id: tile
 
-    plated: true
-
     readonly property bool running: TimerService.stopwatchRunning
     readonly property int centiseconds: TimerService.stopwatchTime
     readonly property int seconds: Math.floor(tile.centiseconds / 100)
@@ -32,10 +30,10 @@ UtilityTile {
     readonly property int currentLap: tile.centiseconds - (tile.laps.length > 0 ? tile.laps[tile.laps.length - 1] : 0)
     readonly property bool clickToggles: Config.options?.dock?.utilities?.stopwatch?.clickToggles ?? true
 
-    originalSurface: tile.running ? ClockStyle.colPrimaryContainer
+    surfaceColor: tile.running ? ClockStyle.colPrimaryContainer
         : tile.started ? ClockStyle.colSecondaryContainer
         : ClockStyle.colSurfaceHigh
-    originalContent: tile.running ? ClockStyle.colOnPrimaryContainer
+    contentColor: tile.running ? ClockStyle.colOnPrimaryContainer
         : tile.started ? ClockStyle.colOnSecondaryContainer
         : ClockStyle.colOnSurface
 
@@ -49,7 +47,6 @@ UtilityTile {
         { id: "reset", icon: "restart_alt", text: Translation.tr("Reset"), visible: tile.started && !tile.running }
     ]
 
-    warmsPanel: tile.wide || !tile.clickToggles
     function activate() {
         if (tile.wide || !tile.clickToggles)
             return false;
@@ -71,20 +68,17 @@ UtilityTile {
         Item {
             anchors.fill: parent
 
-            // Only the original dial spins. A custom shape can have corners
-            // that would rotate outside the slot.
+            // Turns with elapsed seconds, each step gliding over its second.
             TileShape {
                 anchors.centerIn: parent
-                width: tile.plateSize(tile.started ? 0.9 : 0.74)
-                outlined: tile.outlined
+                width: Math.round(tile.side * (tile.started ? 0.9 : 0.74))
                 height: width
                 renderScale: tile.renderScale
-                shapeName: tile.widgetShape
                 shape: MaterialShape.Shape.Cookie12Sided
-                color: tile.started && !tile.theme.glass ? tile.theme.tint(ColorUtils.applyAlpha(tile.contentColor, 0.12)) : tile.theme.plate(ClockStyle.colPrimaryContainer)
-                rotation: tile.widgetShape || tile.outlined ? 0 : tile.seconds * 6
+                color: tile.started ? ColorUtils.applyAlpha(tile.contentColor, 0.12) : ClockStyle.colPrimaryContainer
+                rotation: tile.seconds * 6
                 Behavior on rotation {
-                    enabled: !Appearance.reducedMotion && tile.running && !tile.widgetShape
+                    enabled: !Appearance.reducedMotion && tile.running
                     NumberAnimation { duration: 1000; easing.type: Easing.Linear }
                 }
                 Behavior on width {
@@ -97,7 +91,7 @@ UtilityTile {
                 text: "timer"
                 iconSize: Math.round(tile.side * 0.4)
                 fill: 1
-                color: tile.theme.ink(ClockStyle.colOnPrimaryContainer)
+                color: ClockStyle.colOnPrimaryContainer
             }
             TileValue {
                 anchors.centerIn: parent
@@ -117,14 +111,10 @@ UtilityTile {
             spacing: tile.pad
 
             TileButton {
-                shapeName: tile.widgetShape
-                renderScale: tile.renderScale
                 implicitWidth: tile.badgeSize
                 implicitHeight: tile.badgeSize
                 symbol: tile.running ? "pause" : "play_arrow"
                 filled: true
-                colFilled: tile.primary
-                colOnFilled: tile.primaryInk
                 active: tile.running
                 iconScale: 0.52
                 onClicked: TimerService.toggleStopwatch()
@@ -151,8 +141,6 @@ UtilityTile {
             }
 
             TileButton {
-                shapeName: tile.widgetShape
-                renderScale: tile.renderScale
                 visible: tile.started
                 implicitWidth: Math.round(tile.badgeSize * 0.84)
                 implicitHeight: implicitWidth

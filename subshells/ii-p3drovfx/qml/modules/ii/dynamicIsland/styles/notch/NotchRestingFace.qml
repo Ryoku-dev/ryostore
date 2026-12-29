@@ -1,16 +1,20 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Effects
+import Quickshell
+import Quickshell.Hyprland
 import "../../../../.."
 import "../../../../../services"
 import "../../../../common"
+import "../../../../common/widgets"
 import "../../core"
+import "../../bubble"
+import "../../core/PhoneMirror.js" as PhoneMirror
 import "../../../../../services/bluetoothImages"
 import "../../../../../services/cavaService"
 import "../../../../../services/shellUpdates"
 import "../../../../../services/earbudsControlService"
-// Opened by address below: stock Quickshell finds what these folders use only if they are imported.
-import "resting" as RestingFiles
 
 /**
  * The island at rest: the time, and the ongoing activities that sit beside it.
@@ -107,8 +111,8 @@ Item {
         face.leftIds = left;
         face.rightIds = right;
     }
-    onSideIdsChanged: { face.reassign(); Qt.callLater(face.syncSlots); }
-    Component.onCompleted: { face.reassign(); Qt.callLater(face.syncSlots); }
+    onSideIdsChanged: face.reassign()
+    Component.onCompleted: face.reassign()
 
     /** Widgets on an end, not counting media's pair (which sits on both). */
     function countOthers(ids) {
@@ -117,8 +121,29 @@ Item {
 
     /** What a widget asks for, from its target size (never the animating one). */
     function contentWidthOf(id) {
-        const slot = face.slotOf(id);
-        return slot ? slot.contentWidth : 0;
+        switch (id) {
+        case "media": return face.coverSize;
+        case "mediaViz": return face.coverSize;
+        case "ai": return face.glanceSize;
+        case "recording": return recordingGlance.preferredWidth;
+        case "timer": return timerGlance.preferredWidth;
+        case "mode": return face.glanceSize;
+        case "update": return face.glanceSize;
+        case "easyEffects": return face.glanceSize;
+        case "earbuds": return earbudsGlance.implicitWidth;
+        case "weather": return weatherGlance.implicitWidth;
+        case "reminderSoon": return reminderGlance.implicitWidth;
+        case "batteryGlance": return batteryGlance.implicitWidth;
+        case "date": return dateGlance.implicitWidth;
+        case "privacy": return privacyGlance.implicitWidth;
+        case "phoneCall": return callGlance.implicitWidth;
+        case "sports": return sportsGlance.implicitWidth;
+        case "phoneLive": return phoneLiveGlance.implicitWidth;
+        case "discordVoice": return face.glanceSize;
+        case "phoneMirror": return phoneMirrorGlance.preferredWidth;
+        case "phoneLink": return phoneLinkGlance.preferredWidth;
+        }
+        return 0;
     }
     function rowTarget(ids) {
         let total = 0;
@@ -150,7 +175,7 @@ Item {
     function rowLive(ids) {
         let total = 0;
         for (let i = 0; i < ids.length; i++)
-            total += (face.slotOf(ids[i])?.width ?? 0);
+            total += face.slotOf(ids[i]).width;
         return total;
     }
     property real leftEdgeLive: face.leftEdge
@@ -165,10 +190,27 @@ Item {
     // Placement, from the slots' *live* widths: a widget opening or folding slides its
     // neighbours along with it.
     function slotOf(id) {
-        for (let i = 0; i < slots.count; ++i) {
-            const loader = slots.itemAt(i);
-            if (loader && loader.slotKey === id)
-                return loader.item;
+        switch (id) {
+        case "media": return mediaSlot;
+        case "mediaViz": return vizSlot;
+        case "ai": return aiSlot;
+        case "recording": return recordingSlot;
+        case "timer": return timerSlot;
+        case "mode": return modeSlot;
+        case "update": return updateSlot;
+        case "easyEffects": return easyEffectsSlot;
+        case "earbuds": return earbudsSlot;
+        case "weather": return weatherSlot;
+        case "reminderSoon": return reminderSlot;
+        case "batteryGlance": return batteryGlanceSlot;
+        case "date": return dateSlot;
+        case "privacy": return privacySlot;
+        case "phoneCall": return callSlot;
+        case "sports": return sportsSlot;
+        case "phoneLive": return phoneLiveSlot;
+        case "discordVoice": return discordSlot;
+        case "phoneMirror": return phoneMirrorSlot;
+        case "phoneLink": return phoneLinkSlot;
         }
         return null;
     }
@@ -177,13 +219,13 @@ Item {
         let index = face.leftIds.indexOf(id);
         if (index !== -1) {
             for (let i = 0; i < index; i++)
-                offset += (face.slotOf(face.leftIds[i])?.width ?? 0);
+                offset += face.slotOf(face.leftIds[i]).width;
             return face.leftEdgeLive + offset;
         }
         index = face.rightIds.indexOf(id);
         if (index !== -1) {
             for (let i = 0; i <= index; i++)
-                offset += (face.slotOf(face.rightIds[i])?.width ?? 0);
+                offset += face.slotOf(face.rightIds[i]).width;
             return face.width - face.rightEdgeLive - offset;
         }
         return 0;
@@ -229,14 +271,10 @@ Item {
         font.features: ({ "tnum": 1 })
     }
 
-    property ListModel slotModel: ListModel {}
-
     /**
-     * Full paths from this file, never names joined at runtime: the Quickshell scanner
-     * only picks up a `.qml` string it can resolve from here. Joined as "resting/Resting"
-     * + name + "Slot.qml", no slot file was scanned, so the sibling base type
-     * `RestingSideSlot` was never registered on stock Quickshell (`qs:` VFS) and every
-     * resting side widget failed to load with "RestingSideSlot is not a type".
+     * One side widget's place in its row. It opens and closes its own width, so a
+     * widget arriving slides its neighbours along instead of the row jumping, and the
+     * gap it keeps sits on its inner side (towards the clock).
      */
     component SideSlot: Item {
         id: slot
@@ -944,3 +982,4 @@ Item {
     }
 
 }
+

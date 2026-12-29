@@ -161,18 +161,12 @@ Singleton {
     readonly property real numberWeightBold: 780
     readonly property real numberWidthIdle: 34
     readonly property real numberWidthBold: 46
-    readonly property var _numberAxesIdle: ({
-        "wght": root.numberWeightIdle,
-        "wdth": root.numberWidthIdle,
-        "ROND": 100
-    })
-    readonly property var _numberAxesBold: ({
-        "wght": root.numberWeightBold,
-        "wdth": root.numberWidthBold,
-        "ROND": 100
-    })
     function numberAxes(boldness) {
-        return boldness > 0.5 ? root._numberAxesBold : root._numberAxesIdle;
+        return {
+            "wght": Appearance.font.variableAxes.blend(root.numberWeightIdle, root.numberWeightBold, boldness),
+            "wdth": Appearance.font.variableAxes.blend(root.numberWidthIdle, root.numberWidthBold, boldness),
+            "ROND": 100
+        };
     }
 
     // ── Motion ──────────────────────────────────────────────────────────

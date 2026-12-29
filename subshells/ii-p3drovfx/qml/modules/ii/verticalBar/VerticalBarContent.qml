@@ -381,7 +381,7 @@ Item { // Bar content region
 
         ColumnLayout { // Top items
             id: topSectionLayout
-            spacing: Config.options.bar.widgetSpacing
+            spacing: 4
             Repeater {
                 // Delegates are instantiated even when this tree is invisible,
                 // so the model is empty outside island mode: without this gate
@@ -403,7 +403,7 @@ Item { // Bar content region
 
         ColumnLayout { // Center items
             id: centerSectionLayout
-            spacing: Config.options.bar.widgetSpacing
+            spacing: 4
             Repeater {
                 model: root.isDynamicIsland ? root.leftList : root._emptyLayout
                 delegate: Bar.BarComponent {
@@ -440,7 +440,7 @@ Item { // Bar content region
 
         ColumnLayout { // Bottom items
             id: bottomSectionLayout
-            spacing: Config.options.bar.widgetSpacing
+            spacing: 4
             Repeater {
                 model: root.isDynamicIsland ? Config.options.bar.layouts.right : root._emptyLayout
                 delegate: Bar.BarComponent {
@@ -469,7 +469,7 @@ Item { // Bar content region
             Brightness.decreaseBrightness()
         onScrollUp: if (Config.options.bar.enableBrightnessScroll)
             Brightness.increaseBrightness()
-        onMovedAway: if (Config.options.bar.enableBrightnessScroll) GlobalStates.osdBrightnessOpen = false
+        onMovedAway: GlobalStates.osdBrightnessOpen = false
         onPressed: event => {
             if (event.button === Qt.LeftButton && Config.options.bar.sidebarClickOpen)
                 GlobalStates.toggleLeftSidebar(root.screen?.name);
@@ -484,7 +484,7 @@ Item { // Bar content region
             topMargin: (BarInteraction.cornerStyle === 1) ? Appearance.sizes.hyprlandGapsOut : Math.ceil(Appearance.rounding.screenRounding / 2.5)
             horizontalCenter: barBackground.horizontalCenter
         }
-        spacing: Config.options.bar.widgetSpacing
+        spacing: 4
 
         Repeater {
             id: leftRepeater
@@ -512,20 +512,19 @@ Item { // Bar content region
             const rh = middleRightColumn.implicitHeight;
             let total = ch;
             if (lh > 0)
-                total += lh + Config.options.bar.widgetSpacing;
+                total += lh + 4;
             if (rh > 0)
-                total += rh + Config.options.bar.widgetSpacing;
+                total += rh + 4;
             return Math.max(1, total);
         }
         height: middleChildrenHeight
 
         ColumnLayout {
             id: middleLeftColumn
-            spacing: Config.options.bar.widgetSpacing
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 bottom: centerCenter.top
-                bottomMargin: Config.options.bar.widgetSpacing
+                bottomMargin: 4
             }
             Repeater {
                 id: middleLeftRepeater
@@ -542,7 +541,6 @@ Item { // Bar content region
 
         ColumnLayout { //center
             id: centerCenter
-            spacing: Config.options.bar.widgetSpacing
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 verticalCenter: parent.verticalCenter
@@ -560,11 +558,10 @@ Item { // Bar content region
 
         ColumnLayout {
             id: middleRightColumn
-            spacing: Config.options.bar.widgetSpacing
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 top: centerCenter.bottom
-                topMargin: Config.options.bar.widgetSpacing
+                topMargin: 4
             }
             Repeater {
                 id: middleRightRepeater
@@ -588,7 +585,7 @@ Item { // Bar content region
             bottom: barBackground.bottom
             bottomMargin: (BarInteraction.cornerStyle === 1) ? Appearance.sizes.hyprlandGapsOut : Math.ceil(Appearance.rounding.screenRounding / 2.5)
         }
-        spacing: Config.options.bar.widgetSpacing
+        spacing: 4
 
         Repeater {
             id: rightRepeater
@@ -618,7 +615,7 @@ Item { // Bar content region
             Audio.decrementVolume()
         onScrollUp: if (Config.options.bar.enableVolumeScroll)
             Audio.incrementVolume()
-        onMovedAway: if (Config.options.bar.enableVolumeScroll && !GlobalStates.osdInteractiveActive) GlobalStates.osdVolumeOpen = false
+        onMovedAway: GlobalStates.osdVolumeOpen = false
         onPressed: event => {
             if (event.button === Qt.LeftButton && Config.options.bar.sidebarClickOpen)
                 GlobalStates.toggleRightSidebar(root.screen?.name);

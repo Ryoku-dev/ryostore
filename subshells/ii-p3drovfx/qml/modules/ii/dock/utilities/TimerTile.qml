@@ -18,8 +18,6 @@ import "../../clock/components"
 UtilityTile {
     id: tile
 
-    plated: !tile.finished && (tile.widgetShape !== "" || !tile.active)
-
     readonly property int tick: TimerService.countdownTick
     readonly property var countdowns: TimerService.countdowns ?? []
     readonly property var current: {
@@ -43,16 +41,16 @@ UtilityTile {
     readonly property var presets: Config.options?.dock?.utilities?.timer?.presets ?? [1, 5, 10, 25]
     readonly property int runningCount: tile.countdowns.filter(c => !c.notified).length
 
-    originalSurface: tile.finished ? ClockStyle.colErrorContainer
+    surfaceColor: tile.finished ? ClockStyle.colErrorContainer
         : tile.active && !tile.paused ? ClockStyle.colPrimaryContainer
         : tile.active ? ClockStyle.colSecondaryContainer
         : ClockStyle.colSurfaceHigh
-    originalContent: tile.finished ? ClockStyle.colOnErrorContainer
+    contentColor: tile.finished ? ClockStyle.colOnErrorContainer
         : tile.active && !tile.paused ? ClockStyle.colOnPrimaryContainer
         : tile.active ? ClockStyle.colOnSecondaryContainer
         : ClockStyle.colOnSurface
     readonly property color ringColor: tile.finished ? ClockStyle.colError
-        : tile.paused && !tile.theme.themed ? ClockStyle.colOnSecondaryContainer : tile.primary
+        : tile.paused ? ClockStyle.colOnSecondaryContainer : ClockStyle.colPrimary
 
     tooltipText: tile.finished ? Translation.tr("%1 finished").arg(tile.current.label)
         : tile.active ? Translation.tr("%1 · %2 left").arg(tile.current.label).arg(tile.timeText)
@@ -103,15 +101,6 @@ UtilityTile {
         anchors.fill: parent
         visible: !tile.wide
 
-        WidgetPlate {
-            anchors.centerIn: parent
-            width: tile.plateSize(0.78)
-            outlined: tile.outlined
-            height: width
-            shapeName: tile.active ? tile.widgetShape : ""
-            renderScale: tile.renderScale
-            color: tile.softPlate
-        }
         ClockProgressRing {
             multisample: true
             anchors.fill: parent
@@ -135,14 +124,12 @@ UtilityTile {
         TileBadge {
             anchors.centerIn: parent
             visible: !tile.active
-            width: tile.finished ? Math.round(tile.side * 0.58) : tile.plateSize(0.74)
-            outlined: tile.outlined
+            width: Math.round(tile.side * (tile.finished ? 0.58 : 0.74))
             height: width
             renderScale: tile.renderScale
-            shapeName: tile.widgetShape
             shape: tile.finished ? MaterialShape.Shape.SoftBurst : MaterialShape.Shape.Cookie7Sided
-            color: tile.finished ? ClockStyle.colError : tile.theme.plate(ClockStyle.colSecondaryContainer)
-            colSymbol: tile.finished ? ClockStyle.colOnError : tile.theme.ink(ClockStyle.colOnSecondaryContainer)
+            color: tile.finished ? ClockStyle.colError : ClockStyle.colSecondaryContainer
+            colSymbol: tile.finished ? ClockStyle.colOnError : ClockStyle.colOnSecondaryContainer
             text: tile.finished ? "alarm" : "hourglass_empty"
             iconScale: 0.52
         }
@@ -170,15 +157,13 @@ UtilityTile {
                 colTrack: ColorUtils.applyAlpha(tile.contentColor, 0.14)
             }
             TileButton {
-                shapeName: tile.widgetShape
-                renderScale: tile.renderScale
                 anchors.centerIn: parent
                 width: Math.round(tile.badgeSize * 0.64)
                 height: width
                 symbol: tile.finished ? "check" : tile.paused ? "play_arrow" : "pause"
                 filled: true
-                colFilled: tile.finished ? ClockStyle.colError : tile.primary
-                colOnFilled: tile.finished ? ClockStyle.colOnError : tile.primaryInk
+                colFilled: tile.finished ? ClockStyle.colError : ClockStyle.colPrimary
+                colOnFilled: tile.finished ? ClockStyle.colOnError : ClockStyle.colOnPrimary
                 active: tile.active && !tile.paused
                 iconScale: 0.6
                 onClicked: tile.finished ? TimerService.removeCountdown(tile.current.id) : TimerService.toggleCountdown(tile.current.id)
@@ -205,8 +190,6 @@ UtilityTile {
         }
 
         TileButton {
-            shapeName: tile.widgetShape
-            renderScale: tile.renderScale
             visible: tile.active
             implicitWidth: Math.round(tile.badgeSize * 0.84)
             implicitHeight: implicitWidth
@@ -228,10 +211,9 @@ UtilityTile {
             implicitWidth: tile.badgeSize
             implicitHeight: tile.badgeSize
             renderScale: tile.renderScale
-            shapeName: tile.widgetShape
             shape: MaterialShape.Shape.Cookie7Sided
-            color: tile.theme.plate(ClockStyle.colSecondaryContainer)
-            colSymbol: tile.theme.ink(ClockStyle.colOnSecondaryContainer)
+            color: ClockStyle.colSecondaryContainer
+            colSymbol: ClockStyle.colOnSecondaryContainer
             text: "hourglass_empty"
             iconScale: 0.5
         }

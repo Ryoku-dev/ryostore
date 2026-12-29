@@ -12,8 +12,6 @@ import "../../clock/components"
 Item {
     id: button
 
-    property string shapeName: ""
-    property real renderScale: 1
     property string symbol: ""
     property bool active: false
     property bool filled: false
@@ -35,8 +33,6 @@ Item {
     opacity: button.dimmed ? 0.38 : 1
 
     Rectangle {
-        id: base
-        visible: !button.shapeName
         anchors.fill: parent
         radius: button.pressed ? Math.round(button.height * 0.24)
             : button.active ? Math.round(button.height * 0.32)
@@ -50,14 +46,6 @@ Item {
         Behavior on color {
             animation: ClockStyle.motionFast.colorAnimation.createObject(this)
         }
-    }
-
-    WidgetPlate {
-        anchors.fill: parent
-        shapeName: button.shapeName
-        renderScale: button.renderScale
-        color: base.color
-        scale: button.pressed ? 0.94 : 1
     }
 
     TileSymbol {
