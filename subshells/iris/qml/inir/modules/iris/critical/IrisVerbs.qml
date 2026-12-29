@@ -19,7 +19,7 @@ QtObject {
 
     function _musicOn(mode: string): bool {
         const edge = Config.options?.background?.edgeWidgets?.organic ?? ({})
-        return Boolean(edge.enable) && String(Config.options?.iris?.surround?.music ?? "widget") === mode
+        return Boolean(edge.enable) && String(Config.options?.iris?.surround?.music ?? "frame") === mode
     }
     function _toggleMusic(mode: string): void {
         if (root._musicOn(mode)) {

@@ -8,7 +8,6 @@ import "../../Components"
 Item {
     id: root
 
-    readonly property alias blurShape: barShape
     property var notificationService: null
     property var mainPanelWidget: null
     property var controlCenterWidget: null
@@ -29,13 +28,10 @@ Item {
     height: root.baseBarHeight
 
     ConvexShape {
-        id: barShape
-
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
         height: Math.max(root.baseBarHeight, root.centerHeight)
-        shadowHeight: convexCenter.isOverlayActive ? convexCenter.smoothExpandedH : convexCenter.notifProgress > 0 ? convexCenter.smoothNotifH : height
         baseHeight: root.baseBarHeight
         leftW: root.leftWidth
         centerX: root.centerX
@@ -43,6 +39,7 @@ Item {
         centerHeight: root.centerHeight
         rightW: root.rightWidth
         z: -1
+        enableShadow: false
         centerBottomRadius: convexCenter.currentRadius
     }
 

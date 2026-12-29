@@ -37,7 +37,7 @@ Rectangle {
 
         return bgColor;
     }
-    scale: disabled ? 1 : mouseArea.pressed ? Constants.controlPressedScale : 1
+    scale: disabled ? 1 : mouseArea.pressed ? 0.95 : 1
     radius: height / 2
     implicitWidth: useCustomWidth ? container.width + Constants.sizeLg * 2 : scaledIconSize + padding * 2
     implicitHeight: (scaledIconSize) + padding * 2
@@ -87,7 +87,7 @@ Rectangle {
                 colorizationColor: Qt.rgba(targetColor.r, targetColor.g, targetColor.b, 1)
                 opacity: targetColor.a
                 visible: !root.useOriginalColors
-                scale: root.enabled && !root.disabled && mouseArea.containsMouse && !mouseArea.pressed ? Constants.controlHoverScale : 1
+                scale: disabled ? 1 : mouseArea.containsMouse ? 1.15 : 1
 
                 Behavior on scale {
                     NumberAnimation {
@@ -154,8 +154,8 @@ Rectangle {
 
     Behavior on scale {
         NumberAnimation {
-            duration: mouseArea.pressed ? Constants.animUltraFast : Constants.animFast
-            easing.type: Easing.OutCubic
+            duration: Constants.animFast
+            easing.type: Easing.OutBack
         }
 
     }

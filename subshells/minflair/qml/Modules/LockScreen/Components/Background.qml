@@ -1,71 +1,75 @@
 import QtQuick
 import QtQuick.Effects
 import "../../../Core"
-import "../../../Core/Components"
+import "../../../Core/Services"
+import "../../../Core/Utils"
 
 Rectangle {
-    id: root
+    id: bgRect
 
-    required property bool active
-    required property real entryProgress
-    required property real exitProgress
-    readonly property Item wallpaperHost: handedBack ? null : host
-    property bool handedBack: false
-    readonly property bool holdingFrame: exitProgress >= 0.5 && (handedBack || host.children.length > 0)
-    readonly property bool loading: still.item?.status === Image.Loading
-    property real focusProgress: active ? 1 : 0
+    property bool isDark: ColorUtils.isDark(Theme.bg)
 
-    // Return the live renderer only after the lock window has captured its own frame.
-    Connections {
-        target: root.Window.window
-        enabled: root.holdingFrame && !root.handedBack
-        function onFrameSwapped() {
-            root.handedBack = true;
-        }
-    }
+    color: Theme.bg
+    opacity: 1
 
-    Behavior on focusProgress {
-        NumberAnimation { duration: Constants.animSlow; easing.type: Easing.OutCubic }
-    }
-    color: Theme.opaqueBg
-    clip: true
+    Image {
+        id: wallpaperImg
 
-    Item {
-        id: wallpaper
         anchors.fill: parent
-        Item {
-            id: host
-            anchors.fill: parent
-            layer.enabled: root.holdingFrame
-            layer.live: false
-        }
+        sourceSize: Qt.size(480, 270)
+        source: {
+            let p = WallpaperManager.currentWallpaperPath;
+            if (!p)
+                return "";
 
-        Loader {
-            id: still
-            anchors.fill: parent
-            active: !root.handedBack && host.children.length === 0
-            sourceComponent: WallpaperStill {
-                resolution: Math.ceil(width)
-            }
+            return p.startsWith("file://") ? p : ("file://" + p);
         }
+        fillMode: {
+            let mode = HyprlandService.wpResizeMode;
+            if (mode === "fit")
+                return Image.PreserveAspectFit;
 
-        readonly property real depth: (1 - root.entryProgress * (1 - root.focusProgress)) * (1 - root.exitProgress)
-        scale: 1 + (Constants.profileBannerHoverScale - 1) * depth
-        layer.enabled: depth > 0
+            if (mode === "stretch")
+                return Image.Stretch;
+
+            return Image.PreserveAspectCrop;
+        }
+        horizontalAlignment: {
+            let g = HyprlandService.wpCropGravity || "center";
+            if (g.includes("left"))
+                return Image.AlignLeft;
+
+            if (g.includes("right"))
+                return Image.AlignRight;
+
+            return Image.AlignHCenter;
+        }
+        verticalAlignment: {
+            let g = HyprlandService.wpCropGravity || "center";
+            if (g.includes("top"))
+                return Image.AlignTop;
+
+            if (g.includes("bottom"))
+                return Image.AlignBottom;
+
+            return Image.AlignVCenter;
+        }
+        asynchronous: true
+        cache: true
+        layer.enabled: true
+
         layer.effect: MultiEffect {
             blurEnabled: true
-            blurMax: Constants.size2Xl
-            blur: wallpaper.depth
+            blur: 1
+            blurMax: Constants.size5Xl
         }
+
     }
 
     Rectangle {
         anchors.fill: parent
-        opacity: 1 - root.exitProgress
-        gradient: Gradient {
-            GradientStop { position: 0; color: Qt.alpha(Theme.opaqueBg, Constants.lockEdgeOpacity) }
-            GradientStop { position: 0.5; color: Qt.alpha(Theme.opaqueBg, Constants.lockCenterOpacity) }
-            GradientStop { position: 1; color: Qt.alpha(Theme.opaqueBg, Constants.lockEdgeOpacity) }
-        }
+        color: Theme.bg
+        opacity: 0.7
     }
+
 }

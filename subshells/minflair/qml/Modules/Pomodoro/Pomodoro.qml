@@ -21,9 +21,9 @@ AppWindow {
 
         AppHeader {
             title: "Pomodoro"
-            icon: "clock"
-            statusText: PomodoroService.todayCompletedCount + (PomodoroService.todayCompletedCount === 1 ? " pomodoro completed today" : " pomodoros completed today")
-            Layout.bottomMargin: Constants.sizeLg
+            category: "FOCUS"
+            subtitle: PomodoroService.todayCompletedCount + (PomodoroService.todayCompletedCount === 1 ? " pomodoro completed today" : " pomodoros completed today")
+            showDivider: false
         }
 
         RowLayout {

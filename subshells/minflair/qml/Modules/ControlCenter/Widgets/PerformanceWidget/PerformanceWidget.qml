@@ -1,12 +1,16 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
+import Quickshell.Io
 import "../../../../Core"
 import "../../../../Core/Components"
 import "../../../../Core/Services"
+import "../../../../Core/Windows"
 
 Card {
     id: root
 
+    property string powerProfile: SystemInfoService.powerProfile
     property var profilesList: {
         let m = ["power-saver", "balanced"];
         if (SystemInfoService.hasPerformanceProfile)
@@ -15,70 +19,35 @@ Card {
         return m;
     }
 
-    useBorder: true
-    backgroundColor: Theme.bgTertiary
-    cardRadius: Constants.panelCardRadius
-    contentPadding: Constants.panelCardPadding
-    implicitHeight: Math.max(profileInfo.implicitHeight, profileSelect.implicitHeight) + 2 * contentPadding
+    cardRadius: Constants.sizeSm
+    useBorder: false
+    backgroundColor: Theme.bgSecondary
+    contentPadding: Constants.sizeLg
 
     ColumnLayout {
-        id: profileInfo
+        anchors.fill: parent
+        spacing: Constants.sizeLg
 
-        anchors.left: parent.left
-        anchors.right: profileSelect.left
-        anchors.rightMargin: Constants.sizeXs
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: Constants.size3Xs
+        ThemedSelect {
+            id: profileSelect
 
-        ThemedText {
-            text: "Power Profile"
-            font.weight: Font.Medium
-        }
+            label: "Performance Mode"
+            comboWidth: 140
+            description: {
+                let p = root.powerProfile;
+                if (p === "power-saver")
+                    return "Limits CPU and saves battery";
 
-        RowLayout {
-            visible: SystemInfoService.hasBattery
-            spacing: Constants.size2Xs
+                if (p === "balanced")
+                    return "Standard balanced profile";
 
-            ThemedText {
-                text: "Battery"
-                customSize: Constants.captionSize
-                color: Qt.alpha(Theme.fg, Constants.secondaryTextOpacity)
+                if (p === "performance")
+                    return "Maximum system performance";
+
+                return "";
             }
-
-            ThemedText {
-                text: SystemInfoService.batteryPercentage
-                customSize: Constants.captionSize
-                font.weight: Font.DemiBold
-                color: Qt.tint(Theme.fg, Qt.alpha(Theme.accentComplementary, Constants.secondaryTextOpacity))
-            }
-
-        }
-
-    }
-
-    ThemedSelect {
-        id: profileSelect
-
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        width: comboWidth
-        comboWidth: Constants.powerProfileWidth
-        model: root.profilesList
-        Component.onCompleted: {
-            for (let i = 0; i < root.profilesList.length; i++) {
-                if (root.profilesList[i] === SystemInfoService.powerProfile) {
-                    profileSelect.currentIndex = i;
-                    return ;
-                }
-            }
-            profileSelect.currentIndex = 0;
-        }
-        onActivated: (index) => {
-            SystemInfoService.applyProfile(root.profilesList[index]);
-        }
-
-        Connections {
-            function onPowerProfileChanged() {
+            model: root.profilesList
+            Component.onCompleted: {
                 for (let i = 0; i < root.profilesList.length; i++) {
                     if (root.profilesList[i] === SystemInfoService.powerProfile) {
                         profileSelect.currentIndex = i;
@@ -87,8 +56,24 @@ Card {
                 }
                 profileSelect.currentIndex = 0;
             }
+            onActivated: (index) => {
+                SystemInfoService.applyProfile(root.profilesList[index]);
+            }
 
-            target: SystemInfoService
+            Connections {
+                function onPowerProfileChanged() {
+                    for (let i = 0; i < root.profilesList.length; i++) {
+                        if (root.profilesList[i] === SystemInfoService.powerProfile) {
+                            profileSelect.currentIndex = i;
+                            return ;
+                        }
+                    }
+                    profileSelect.currentIndex = 0;
+                }
+
+                target: SystemInfoService
+            }
+
         }
 
     }

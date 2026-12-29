@@ -13,25 +13,25 @@ Rectangle {
     property bool isPressed: mouseArea.pressed
     readonly property bool isActive: AppState.isWidgetOpen("controlCenter")
 
-    implicitHeight: DisplayProfileService.gameModeActive ? SettingsService.barWidgetHeight : Constants.barIndicatorHeight
+    implicitHeight: SettingsService.barWidgetHeight
     implicitWidth: height
     width: implicitWidth
     height: implicitHeight
     Layout.preferredHeight: implicitHeight
     Layout.preferredWidth: implicitWidth
     Layout.alignment: Qt.AlignVCenter
-    color: isActive ? Theme.accent : isHovered ? Theme.bgHover : Theme.bgSecondary
+    color: isActive ? Theme.bgAccent : (isHovered ? Theme.bgSecondary : "transparent")
     radius: DisplayProfileService.gameModeActive ? 0 : height / 2
     visible: true
-    scale: !DisplayProfileService.gameModeActive && isPressed ? Constants.controlPressedScale : 1
+    scale: DisplayProfileService.gameModeActive ? 1 : (isPressed ? 0.92 : (isHovered ? 1.05 : 1))
 
     SvgIcon {
         id: tuneIcon
 
         anchors.centerIn: parent
         icon: "tune"
-        iconColor: root.isActive ? Theme.opaqueBg : Theme.fg
-        iconSize: DisplayProfileService.gameModeActive ? Constants.sizeLg : Constants.barPaddedIconSize
+        iconColor: root.isActive ? Theme.accent : Theme.fg
+        iconSize: Constants.sizeLg
         flat: true
 
         Behavior on iconColor {
@@ -48,7 +48,6 @@ Rectangle {
 
         z: 10
         anchors.fill: parent
-        anchors.margins: (root.implicitHeight - SettingsService.barWidgetHeight) / 2
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: {

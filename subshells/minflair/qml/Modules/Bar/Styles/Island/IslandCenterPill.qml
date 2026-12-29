@@ -13,8 +13,6 @@ IslandBackground {
     required property Item islandContainer
     required property var notificationService
     property real openProgress: 0
-    // A reversal must keep the same content transform at the same progress.
-    readonly property bool closingFade: islandBar.isRemoving && islandBar.effectivePanel !== "dashboard"
     readonly property bool isTarget: islandBar.activeIslandTarget === "center" && (islandBar.isOpen || islandBar.isRemoving)
     readonly property bool hasActiveNotifications: notifLayer.hasActiveNotifications
     readonly property bool isRemovingNotif: notifLayer.isRemovingNotif
@@ -56,14 +54,12 @@ IslandBackground {
     property real smoothPanelW: panelW
     property real smoothPanelH: panelH
     property real smoothPanelR: panelR
-    readonly property Item activeItem: centerLoader.item
+    readonly property alias activeItem: centerLoader.item
 
     function restartDisplayTimer() {
         notifLayer.restartDisplayTimer();
     }
 
-    shadowWidth: isTarget && openProgress < 1 ? Math.max(baseW, panelW) : width
-    shadowHeight: isTarget && openProgress < 1 ? Math.max(baseH, panelH) : height
     z: isTarget ? 10 : 1
     x: Math.round((islandContainer.width - width) / 2)
     y: 0
@@ -152,11 +148,29 @@ IslandBackground {
                 iconSize: Constants.sizeSm + 2
             }
 
-            SliderTrack {
+            Rectangle {
                 Layout.fillWidth: true
                 Layout.alignment: Qt.AlignVCenter
-                position: OsdService.level
-                fillColor: OsdService.isMuted ? Theme.muted : Theme.accent
+                height: Constants.size2Xs + 1
+                radius: height / 2
+                color: Theme.bgSecondary
+
+                Rectangle {
+                    height: parent.height
+                    radius: parent.radius
+                    color: OsdService.isMuted ? Theme.muted : Theme.accent
+                    width: Math.max(0, Math.min(1, OsdService.level)) * parent.width
+
+                    Behavior on width {
+                        NumberAnimation {
+                            duration: Constants.animFast
+                            easing.type: Easing.OutQuad
+                        }
+
+                    }
+
+                }
+
             }
 
             ThemedText {
@@ -222,18 +236,41 @@ IslandBackground {
     Item {
         anchors.fill: parent
         anchors.margins: islandComponents.getTargetPadding(islandBar.effectivePanel)
-        opacity: root.closingFade ? Math.min(1, Math.max(0, (root.openProgress - 0.4) / 0.6)) : Math.min(1, Math.max(0, (root.openProgress - 0.2) / 0.8))
-        scale: root.closingFade ? (0.94 + 0.06 * Math.min(1, Math.max(0, (root.openProgress - 0.3) / 0.7))) : (0.94 + 0.06 * Math.min(1, Math.max(0, (root.openProgress - 0.15) / 0.85)))
+        opacity: islandBar.isRemoving ? Math.min(1, Math.max(0, (root.openProgress - 0.4) / 0.6)) : Math.min(1, Math.max(0, (root.openProgress - 0.2) / 0.8))
+        scale: islandBar.isRemoving ? (0.94 + 0.06 * Math.min(1, Math.max(0, (root.openProgress - 0.3) / 0.7))) : (0.94 + 0.06 * Math.min(1, Math.max(0, (root.openProgress - 0.15) / 0.85)))
         visible: opacity > 0.001
         clip: true
 
-        IslandPanelHost {
+        Loader {
             id: centerLoader
 
-            pill: "center"
-            islandBar: root.islandBar
-            islandComponents: root.islandComponents
-            selected: root.isTarget
+            property real targetW: islandComponents.getContentWidth(islandBar.effectivePanel, item)
+            property real targetH: islandComponents.getContentHeight(islandBar.effectivePanel, item)
+
+            width: targetW > 0 ? targetW : parent.width
+            height: targetH > 0 ? targetH : parent.height
+            anchors.top: parent.top
+            anchors.horizontalCenter: parent.horizontalCenter
+            active: root.isTarget
+            sourceComponent: islandComponents.getComponent(islandBar.effectivePanel)
+            opacity: status === Loader.Ready ? 1 : 0
+            onStatusChanged: {
+                if (status === Loader.Ready && item) {
+                    if (item.widget !== undefined)
+                        item.widget = islandBar;
+
+                    islandBar.triggerFocus();
+                }
+            }
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: Constants.animFast
+                    easing.type: Easing.OutCubic
+                }
+
+            }
+
         }
 
     }
@@ -296,7 +333,7 @@ IslandBackground {
         y: root.isTranslated ? 4 : 0
 
         Behavior on y {
-            enabled: CompositorService.shellAnimationsEnabled
+            enabled: HyprlandService.enableAnimations
 
             NumberAnimation {
                 duration: Constants.animNormal
@@ -308,7 +345,7 @@ IslandBackground {
     }
 
     Behavior on smoothIdleW {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: Constants.animNormal
@@ -318,7 +355,7 @@ IslandBackground {
     }
 
     Behavior on smoothPanelW {
-        enabled: CompositorService.shellAnimationsEnabled && root.openProgress >= 0.85
+        enabled: HyprlandService.enableAnimations && root.openProgress >= 0.85
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -328,7 +365,7 @@ IslandBackground {
     }
 
     Behavior on smoothPanelH {
-        enabled: CompositorService.shellAnimationsEnabled && root.openProgress >= 0.85
+        enabled: HyprlandService.enableAnimations && root.openProgress >= 0.85
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -338,7 +375,7 @@ IslandBackground {
     }
 
     Behavior on smoothPanelR {
-        enabled: CompositorService.shellAnimationsEnabled && root.openProgress >= 0.85
+        enabled: HyprlandService.enableAnimations && root.openProgress >= 0.85
 
         NumberAnimation {
             duration: Constants.animSlow
@@ -348,7 +385,7 @@ IslandBackground {
     }
 
     Behavior on notifProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.isRemovingNotif ? Constants.animFast : Constants.animNormal
@@ -364,7 +401,7 @@ IslandBackground {
     }
 
     Behavior on openProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: islandBar.isRemoving ? Constants.animNormal : Constants.animExpressive
@@ -379,7 +416,7 @@ IslandBackground {
     }
 
     Behavior on osdProgress {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: root.hasActiveOsd ? Constants.animFast : Constants.animNormal
@@ -389,7 +426,7 @@ IslandBackground {
     }
 
     Behavior on osdW {
-        enabled: CompositorService.shellAnimationsEnabled
+        enabled: HyprlandService.enableAnimations
 
         NumberAnimation {
             duration: Constants.animFast

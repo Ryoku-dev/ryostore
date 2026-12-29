@@ -39,10 +39,6 @@ Row {
     height: maxBarHeight
     width: implicitWidth
 
-    CavaConsumer {
-        active: root.visible && root.isPlaying
-    }
-
     Repeater {
         model: root.barCount
 
@@ -57,7 +53,7 @@ Row {
                 y: (parent.height - height) / 2
                 width: root.barWidth
                 height: {
-                    if (!root.visible || !root.isPlaying || !CavaService.isCavaActive)
+                    if (!root.isPlaying || SystemInfoService.powerProfile === "power-saver")
                         return root.minBarHeight;
 
                     let v = root.getBandValue(index);

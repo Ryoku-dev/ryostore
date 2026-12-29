@@ -1,45 +1,45 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.083,
-      "gpuMB": 133.8,
-      "launchesPerMin": 2.0,
+      "cpuPct": 0.367,
+      "gpuMB": 143.0,
+      "launchesPerMin": 20.0,
       "processes": 1,
-      "pssMB": 206.7,
-      "unseenPidsPerMin": 1.0,
-      "wakeupsPerSec": 7.8
+      "pssMB": 240.9,
+      "unseenPidsPerMin": 6.0,
+      "wakeupsPerSec": 147.5
     },
     "item": {
-      "cpuPct": 0.067,
-      "gpuMB": 244.7,
-      "launchesPerMin": 80.0,
-      "processes": 2,
-      "pssMB": 367.9,
-      "unseenPidsPerMin": 141.0,
-      "wakeupsPerSec": 10.6
+      "cpuPct": 0.517,
+      "gpuMB": 254.0,
+      "launchesPerMin": 65.0,
+      "processes": 3,
+      "pssMB": 426.4,
+      "unseenPidsPerMin": 43.0,
+      "wakeupsPerSec": 169.1
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": -0.02,
-    "gpuMB": 110.9,
-    "launchesPerMin": 78.0,
-    "pssMB": 161.2,
-    "wakeupsPerSec": 2.8
+    "cpuPct": 0.15,
+    "gpuMB": 111.0,
+    "launchesPerMin": 45.0,
+    "pssMB": 185.5,
+    "wakeupsPerSec": 21.6
   },
   "id": "iris",
   "leftoverProcesses": [],
   "machine": {
-    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Raphael [Radeon 610M] (rev cb)",
     "outputs": [
       "winit 1920x1080"
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-20T11:12:08-05:00",
-  "ryoku": "1:2.0.5.r7812.gc5313b0-5",
+  "measuredAt": "2026-12-29T07:31:25+00:00",
+  "ryoku": "2.1.1.r8835.g056b19d (container without root)",
   "tier": "heavy",
-  "version": "3.0.4",
+  "version": "4.0.6",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,
