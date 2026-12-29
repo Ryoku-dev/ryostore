@@ -16,13 +16,14 @@ BarFaceBase {
     property string circleStyle: String(readSetting("sysmonStyle", "sysmon.style", "wave"))
     readonly property bool isChristmas: circleStyle === "christmas"
     readonly property bool useSineWave: circleStyle !== "circle"
-    readonly property bool christmasRunning: isChristmas && isSysVisible && root.visible && (!barWindow || (barWindow.visible !== false && barWindow.isStartupReady !== false))
+    property real lineThickness: Number(readSetting("sysmonLineThickness", "sysmon.lineThickness", 2))
+    readonly property bool christmasRunning: isChristmas && isSysVisible && root.visible && barShown && (!barWindow || (barWindow.visible !== false && barWindow.isStartupReady !== false))
 
     property var activeStats: {
         if (widget && widget !== root && widget.sysmonStats !== undefined) return widget.sysmonStats;
         if (module && module.sysmonStats !== undefined) return module.sysmonStats;
         let dummy = configRevision;
-        if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar) {
+        if (Config.rawSettings && Config.rawSettings.bar) {
             let bs = Config.rawSettings.bar;
             if (Array.isArray(bs.sysmonStats)) return bs.sysmonStats;
             if (bs.sysmon && Array.isArray(bs.sysmon.stats)) return bs.sysmon.stats;
@@ -150,7 +151,7 @@ BarFaceBase {
 
             property vector2d itemSize: Qt.vector2d(width, height)
             property real fillRatio: circleRoot.fillRatio
-            property real strokeWidth: root.s(2.2)
+            property real strokeWidth: root.lineThickness * root.s(100) / 100
             property real useSineWave: circleRoot.useSineWave ? 1.0 : 0.0
             property color accentColor: circleRoot.accentColor
             property vector4d params: Qt.vector4d(root.s(0.9), 0.0, 0.0, 0.0)

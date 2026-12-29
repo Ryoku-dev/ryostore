@@ -4,6 +4,7 @@ import "../"
 import "../../"
 import "../../reusables"
 import "../../reusables/guide"
+import "../plugins"
 
 GuideTab {
     id: generalTabRoot
@@ -54,12 +55,12 @@ GuideTab {
     readonly property var languageNames: I18n.languageNames
 
     function setGeneralSetting(key, value) {
-        if (typeof Config !== "undefined" && !Config.dataReady) return;
+        if (!Config.dataReady) return;
         generalCfg.set(key, value);
     }
 
     function setGeneralSettingDebounced(key, value) {
-        if (typeof Config !== "undefined" && !Config.dataReady) return;
+        if (!Config.dataReady) return;
         generalCfg.setDebounced(key, value, 100);
     }
 
@@ -85,6 +86,9 @@ GuideTab {
             onImageSelected: function(filePath, fileName) {
                 generalTabRoot.setGeneralSetting("avatarPath", filePath);
             }
+            onClosed: Qt.callLater(function() {
+                if (!opened) imagePickerLoader.active = false;
+            })
         }
     }
 
@@ -93,6 +97,9 @@ GuideTab {
         active: false
         sourceComponent: LocationInfo {
             rootObj: generalTabRoot.rootObj
+            onClosed: Qt.callLater(function() {
+                if (!opened) locationPopupLoader.active = false;
+            })
         }
     }
 
@@ -104,6 +111,8 @@ GuideTab {
         GeneralAudioSection { tab: generalTabRoot }
 
         GeneralBehaviorSection { tab: generalTabRoot }
+
+        PluginCards { page: "general"; tab: generalTabRoot }
 
         GeneralTimeSection { tab: generalTabRoot }
 
