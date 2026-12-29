@@ -130,7 +130,7 @@
     }
   ],
   "budget": {
-    "maxPatchedLines": 1240
+    "maxPatchedLines": 1255
   },
   "bindingSources": [
     "defaults/niri/config.d/70-binds.kdl"
@@ -186,6 +186,7 @@
         "iris.dock.position": "Ryoku's shared dock edge, which every dock design reads; a subshell preset leaves it to the person.",
         "iris.dock.iconSize": "Ryoku's shared dock size, which every dock design reads; a subshell preset leaves it to the person.",
         "iris.dock.magnification": "Ryoku's shared dock magnification, which every dock design reads; a subshell preset leaves it to the person.",
+        "iris.surround.music": "The frame is Ryoku's default; a look leaves what a person picked under Music drives.",
         "iris.widgets.design": "Upstream hands it to the desktop widget design switch, not to a setting; Ryoku's Desktop owns the widget design."
       },
       "extractor": "iris-looks",

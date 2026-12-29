@@ -6,6 +6,7 @@ singleton AppCatalog 1.0 AppCatalog.qml
 singleton AppLauncher 1.0 AppLauncher.qml
 singleton AppSearch 1.0 AppSearch.qml
 singleton Audio 1.0 Audio.qml
+singleton RyokuSound 1.0 ryoku/RyokuSound.qml
 singleton Autostart 1.0 Autostart.qml
 singleton Battery 1.0 Battery.qml
 singleton BluetoothStatus 1.0 BluetoothStatus.qml
