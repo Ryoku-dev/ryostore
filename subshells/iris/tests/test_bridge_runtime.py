@@ -341,7 +341,7 @@ class Theme(unittest.TestCase):
 
 @unittest.skipUnless(QS, "bridge runtime tests need Quickshell")
 class Wallpaper(unittest.TestCase):
-    def test_picks_and_previews_go_to_ryogami(self):
+    def parts(self):
         common = INIR / "modules/common"
         stubs = {
             "shell/services/Session": 'property string wallpaper: "/w/old.png"\nproperty string livePoster: ""',
@@ -369,6 +369,10 @@ class Wallpaper(unittest.TestCase):
         files["inir/modules/common/functions/WallpaperTransitions.js"] = (common / "functions/WallpaperTransitions.js").read_text()
         files["inir/modules/common/models/FolderListModelWithHistory.qml"] = (common / "models/FolderListModelWithHistory.qml").read_text()
         files["inir/modules/common/models/qmldir"] = "module inir.modules.common.models\nFolderListModelWithHistory 1.0 FolderListModelWithHistory.qml\n"
+        return stubs, files
+
+    def test_picks_and_previews_go_to_ryogami(self):
+        stubs, files = self.parts()
         result = run([], stubs, """
             const out = {}
             Wallpapers.previewWallpaper("/w/try.png", "")
@@ -392,6 +396,35 @@ class Wallpaper(unittest.TestCase):
         self.assertEqual(sorted(result["calls"]), sorted([
             "ryogami wallpaper preview /w/try.png", "ryogami wallpaper preview-clear", "ryogami wallpaper set /w/new.png",
             "ryogami wallpaper set /w/back.png --screen DP-1"]))
+
+    def test_the_gallery_opens_the_folder_by_its_name_and_says_when_it_is_missing(self):
+        stubs, files = self.parts()
+        stubs["inir/modules/common/Directories"] = stubs["inir/modules/common/Directories"].replace("'true'", "'folder-kind'") \
+            + "\nfunction shortHomePath(path) { return path }"
+        files.update(commands("notify-send"))
+        files["bin/folder-kind"] = '#!/bin/sh\ncase "$3" in *gone*) exit 2;; esac\n'
+        directories = stubs["inir/modules/common/Directories"].replace("homePath: '/nonexistent'", "homePath: Quickshell.env('HOME')")
+        for name, start in (("a #1 100%? été", "there"), ("a%20b", "gone at start")):
+            with self.subTest(name):
+                stubs["inir/modules/common/Directories"] = directories.replace("wallpapersPath: '/nonexistent'", f"wallpapersPath: Quickshell.env('HOME') + '/{start}'")
+                files[f"home/{name}/one.png"] = files[f"home/{name}/sub #2/two.png"] = files["home/there/one.png"] = ""
+                result = run([], stubs, """
+                    const out = {}
+                    Wallpapers.load()
+                    const timer = Qt.createQmlObject("import QtQuick; Timer { interval: 300; repeat: true; running: true; property int n: 0 }", probe)
+                    timer.triggered.connect(() => {
+                        timer.n += 1
+                        if (timer.n === 1) Directories.wallpapersPath = Directories.homePath + "/" + %s
+                        if (timer.n === 2) { out.opened = Wallpapers.effectiveDirectory.split("/home/")[1]; out.count = Wallpapers.folderModel.count; Directories.wallpapersPath = "/w/gone" }
+                        if (timer.n === 3) { out.kept = Wallpapers.effectiveDirectory.split("/home/")[1]; Wallpapers.setDirectory(Wallpapers.effectiveDirectory + "/sub #2") }
+                        if (timer.n === 4) { out.below = Wallpapers.effectiveDirectory.split("/home/")[1]; Wallpapers.navigateUp() }
+                        if (timer.n === 5) { out.up = [Wallpapers.effectiveDirectory.split("/home/")[1], Wallpapers.folderModel.count]; probe.later(out) }
+                    })
+                """ % json.dumps(name), files=files)
+                self.assertEqual((result["opened"], result["kept"], result["count"], result["below"], result["up"]),
+                                 (name, name, 2, name + "/sub #2", [name, 2]))
+                self.assertEqual([c for c in result["calls"] if c.startswith("notify-send")],
+                                 ["notify-send -a Shima -i image-missing No wallpapers in this folder /w/gone"])
 
 
 @unittest.skipUnless(QS, "bridge runtime tests need Quickshell")

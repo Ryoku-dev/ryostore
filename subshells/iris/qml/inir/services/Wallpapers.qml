@@ -929,8 +929,10 @@ Singleton {
     }
 
     property alias directory: folderModel.folder
-    readonly property string effectiveDirectory: FileUtils.trimFileProtocol(folderModel.folder.toString())
-    property url defaultFolder: Qt.resolvedUrl(Directories.wallpapersPath)
+    // FolderListModel reads its folder as a URL twice and loses one with #, % or ? in its name: it gets those
+    // characters encoded twice (_setFolderModelDirectory), and they are read back twice here.
+    readonly property string effectiveDirectory: FileUtils.trimFileProtocol("file://" + FileUtils.trimFileProtocol(folderModel.folder.toString()))
+    property url defaultFolder: FileUtils.fileUrl(Directories.wallpapersPath)
     // Qt lists the working directory for a folder that isn't there: the model starts on the shipped wallpapers and
     // moves to the person's folder once setDirectory finds it
     onDefaultFolderChanged: defaultFolderMove.restart()
@@ -1117,9 +1119,9 @@ Singleton {
 
     property bool _atStart: true
 
-    function _setFolderModelDirectory(path: url): void {
+    function _setFolderModelDirectory(path: string): void {
         root._beginFolderModelTransition()
-        root.directory = path
+        root.directory = FileUtils.fileUrl(FileUtils.fileUrl(path).replace(/^file:\/\//, ""))
         if (root._atStart) {
             // Back never returns to the folder the model started on
             folderModel.folderHistory = [folderModel.folder]
@@ -1439,8 +1441,11 @@ Singleton {
             if (request && request.generation === root._directoryRequestGeneration) {
                 if (status === 0 && (code === 0 || code === 1)) {
                     const path = code === 0 ? request.path : (FileUtils.parentDirectory(request.path) || "/")
-                    root._setFolderModelDirectory(FileUtils.fileUrl(path))
+                    root._setFolderModelDirectory(path)
                 } else {
+                    // The gallery stays where it was: say so when the folder was just chosen, not at every start.
+                    if (!root._atStart && status === 0 && request.path === root.wallpapersHome)
+                        root._tell(Translation.tr("No wallpapers in this folder"), Directories.shortHomePath(request.path))
                     root._atStart = false
                     root._scheduleFolderModelTransitionEnd()
                 }
@@ -1463,8 +1468,7 @@ Singleton {
         root._cancelPick()
         root._cancelDirectoryRequest()
         root._beginFolderModelTransition()
-        folderModel.navigateUp()
-        root._scheduleFolderModelTransitionEnd()
+        root._setFolderModelDirectory(FileUtils.parentDirectory(root.effectiveDirectory) || "/")
     }
     function navigateBack() {
         root._cancelPick()
