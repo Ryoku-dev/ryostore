@@ -22,7 +22,7 @@ The top level of a subshell may contain only:
 | `tests/` | item tests |
 | `manifest.json` | generated |
 
-Anything else fails the build. So do symlinks, special files, compiled executables, private keys and tokens, `sudo`/`doas`/`su`/`pkexec` in shell scripts, more than 8192 files, a file over 256 MiB, or an item over 512 MiB.
+Anything else fails the build. So do symlinks, special files, archives (zip, gzip and the like), compiled executables, private keys and tokens, `sudo`/`doas`/`su`/`pkexec` in shell scripts, more than 8192 files, a file over 256 MiB, or an item over 512 MiB. You never pack anything: after the merge a workflow makes the archive that people download.
 
 ## Common fields
 
