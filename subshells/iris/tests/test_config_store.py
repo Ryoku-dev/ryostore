@@ -446,6 +446,76 @@ class ConfigStore(unittest.TestCase):
         self.assertEqual(sorted(resets), ['inir.time.format', 'inir.weather.city'])
         self.assertEqual(self.daemon.tree()['weatherLocation'], 'Oslo')
 
+    OLD = {'sounds': {'volume': .2, 'timer': True}, 'notifications': {'silent': True},
+           'performance': {'lowPower': True, 'reduceAnimations': True}}
+
+    def ryoku_holds(self):
+        def read(path, key):
+            path = self.root / path
+            return json.loads(path.read_text() or '{}').get(key) if path.exists() else None
+        tree = self.daemon.tree()
+        return [get(tree, 'sounds.volume'), read('state/ryoku/flags.json', 'dnd'),
+                read('config/ryoku/performance.json', 'lowPowerMode'), get(tree, 'theme.motion.reduce')]
+
+    def copies(self):
+        return [self.stored(p) for p in ('sounds.volume', 'notifications.silent', 'performance.lowPower',
+                                         'performance.reduceAnimations')]
+
+    def restart(self, tree):
+        self.halt()
+        self.daemon.stop()
+        self.daemon.calls.clear()
+        self.boot(tree)
+
+    def test_an_update_from_3_carries_volume_quiet_low_power_and_motion_once(self):
+        other = self.root / 'config/ryoku/performance.json'
+        other.write_text(json.dumps({'ambientBarMotion': True}))
+        self.boot(dict(self.START, inir=self.OLD))
+        self.until(self.copies, [None] * 4)
+        self.assertEqual(self.ryoku_holds(), [20, True, True, True])
+        self.assertTrue(json.loads(other.read_text())['ambientBarMotion'])
+        self.assertTrue(self.stored('sounds.timer'))
+        # what the person changes afterwards stands at the next start
+        tree = self.daemon.tree()
+        put(tree, 'sounds.volume', 80)
+        put(tree, 'theme.motion.reduce', False)
+        self.halt()
+        for path, key in ((self.root / 'state/ryoku/flags.json', 'dnd'), (other, 'lowPowerMode')):
+            path.write_text(json.dumps(dict(json.loads(path.read_text()), **{key: False})))
+        self.restart(tree)
+        time.sleep(2.5)
+        self.assertEqual(self.ryoku_holds(), [80, False, False, False])
+        self.assertEqual(self.daemon.patches(), [])
+
+    def test_an_update_from_3_never_gets_louder_or_switches_off(self):
+        flags = self.root / 'state/ryoku/flags.json'
+        flags.parent.mkdir()
+        flags.write_text(json.dumps({'dnd': True}))
+        (self.root / 'config/ryoku/performance.json').write_text(json.dumps({'lowPowerMode': True}))
+        off = {'sounds': {'volume': .6}, 'notifications': {'silent': False},
+               'performance': {'lowPower': False, 'reduceAnimations': False}}
+        self.boot(dict(self.START, inir=off, sounds={'volume': 30}, theme={'motion': {'reduce': True}}))
+        self.until(self.copies, [None] * 4)
+        self.assertEqual(self.ryoku_holds(), [30, True, True, True])
+        self.assertEqual([p for p in self.daemon.patches() if p[0] == 'patch'], [])
+
+    def test_the_old_default_volume_counts_only_with_a_sound_switched_on(self):
+        self.boot(dict(self.START, inir={'sounds': {'volume': .5, 'timer': False}}))
+        self.until(lambda: self.stored('sounds.volume'), None)
+        self.assertIsNone(get(self.daemon.tree(), 'sounds.volume'))
+        self.restart(dict(self.START, inir={'sounds': {'volume': .5, 'timer': True}}))
+        self.until(lambda: (self.stored('sounds.volume'), get(self.daemon.tree(), 'sounds.volume')), (None, 50))
+
+    def test_a_value_ryoku_refuses_keeps_shimas_copy(self):
+        self.daemon.refuse = {'sounds.volume', 'theme.motion.reduce'}
+        (self.root / 'config/ryoku/performance.json').mkdir()
+        (self.root / 'state/ryoku/flags.json').mkdir(parents=True)
+        self.boot(dict(self.START, inir=self.OLD))
+        self.until(lambda: self.log.read_text().count('could not be carried over'), 4)
+        self.settle()
+        self.assertEqual(self.copies(), [.2, True, True, True])
+        self.assertTrue(self.js('Config.ready'))
+
     def test_a_refused_daemon_write_goes_back(self):
         self.boot()
         self.until('Config.options.screenRecord.fps', 60)

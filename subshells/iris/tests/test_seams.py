@@ -475,6 +475,37 @@ class DockGapTest(unittest.TestCase):
         self.assertIn('Ryoku.Dock.cfg("edgeGap", 0)', (INIR.parent / "components/dock/shima/Surface.qml").read_text())
 
 
+class WelcomeEffectsTest(unittest.TestCase):
+    @unittest.skipUnless(QS, "Quickshell is not installed")
+    def test_continuing_never_switches_effects_back_on(self):
+        # An update from 3 opens the welcome once: its recommended effects switched low power off and glass on.
+        source = (INIR / "ShimaWelcome.qml").read_text()
+        step = re.search(r"    function _enterStep\(.*?\n    }\n", source, re.S).group(0)
+        for performance, applied in (("{ compositorBlur: true }", True),
+                                     ("{ compositorBlur: true, lowPower: true }", False),
+                                     ("{ compositorBlur: true, reduceAnimations: true }", False),
+                                     ("{ compositorBlur: false }", False)):
+            with self.subTest(performance):
+                config = {"inir/modules/common/Config": f"property var options: ({{ performance: {performance} }})"}
+                _, output = run({}, config, f"""
+ QtObject {{
+    id: root
+    property bool customSteps: true
+    property bool welcomeProfiles: false
+    property bool initialProfileApplied: false
+    property bool initialPerformanceApplied: false
+    property string selectedPerformancePreset: "balanced"
+    property string family: "iris"
+    property var familyWelcome: null
+    function applyPerformancePreset(id: string): void {{ console.log("applied " + id) }}
+{step}
+ }}
+ Component.onCompleted: {{ root._enterStep(1); console.log("entered") }}
+""")
+                self.assertIn("entered", output)
+                self.assertEqual("applied balanced" in output, applied, output)
+
+
 class PathTest(unittest.TestCase):
     def test_no_about_page_names_a_folder_upstream_would_have_had(self):
         for page in sorted(INIR.glob("modules/*/settings/**/*About*.qml")):
