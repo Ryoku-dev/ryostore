@@ -4,6 +4,7 @@ import Quickshell
 import "../../../Core"
 import "../../../Core/Components"
 import "../../../Core/Services"
+import "../Components"
 
 AppContainer {
     id: root
@@ -15,61 +16,18 @@ AppContainer {
         ThemedSelect {
             id: playerSelect
 
-            function syncIndex() {
-                let current = SettingsService.musicPlayer;
-                if (!current || current === "")
-                    current = "none";
-
-                let idx = model.indexOf(current);
-                playerSelect.currentIndex = idx !== -1 ? idx : 0;
-            }
-
             label: "Default Music Player"
             description: "Used by media widgets"
-            model: {
-                let players = ["none"];
-                for (let i = 0; i < MprisService.availablePlayers.length; i++) {
-                    let p = MprisService.availablePlayers[i];
-                    if (players.indexOf(p.id) === -1)
-                        players.push(p.id);
-
-                }
-                if (SettingsService.musicPlayer && players.indexOf(SettingsService.musicPlayer) === -1 && SettingsService.musicPlayer !== "custom" && SettingsService.musicPlayer !== "none" && SettingsService.musicPlayer !== "")
-                    players.push(SettingsService.musicPlayer);
-
-                if (players.indexOf("custom") === -1)
-                    players.push("custom");
-
-                return players;
-            }
-            Component.onCompleted: syncIndex()
-            onModelChanged: syncIndex()
+            model: MprisService.playerOptions
+            currentIndex: Math.max(0, model.indexOf(SettingsService.musicPlayer))
             onActivated: (index) => {
-                let player = model[index];
-                if (player === "none") {
-                    SettingsService.musicPlayer = "none";
-                    SettingsService.musicPlayerCommand = "";
-                } else {
-                    SettingsService.musicPlayer = player;
-                    if (player !== "custom") {
-                        let playerObj = MprisService.getPlayerById(player);
-                        if (playerObj)
-                            SettingsService.musicPlayerCommand = playerObj.exec;
-                        else
-                            SettingsService.musicPlayerCommand = player;
-                    }
-                }
+                return MprisService.setDefaultPlayer(model[index]);
             }
             textMap: {
-                let map = {
-                    "none": "None"
+                const names = {
                 };
-                for (let i = 0; i < MprisService.availablePlayers.length; i++) {
-                    let p = MprisService.availablePlayers[i];
-                    map[p.id] = p.name;
-                }
-                map["custom"] = "Custom Command";
-                return map;
+                for (const id of model) names[id] = MprisService.getDisplayName(id)
+                return names;
             }
             iconMap: {
                 "spotify": "spotify",
@@ -80,23 +38,6 @@ AppContainer {
                 "mpv": "music",
                 "custom": "terminal"
             }
-
-            Connections {
-                function onMusicPlayerChanged() {
-                    playerSelect.syncIndex();
-                }
-
-                target: SettingsService
-            }
-
-            Connections {
-                function onAvailablePlayersChanged() {
-                    playerSelect.syncIndex();
-                }
-
-                target: MprisService
-            }
-
         }
 
         ColumnLayout {
@@ -127,6 +68,22 @@ AppContainer {
 
         }
 
+    }
+
+    AppGroup {
+        title: "Launcher"
+        icon: "rocket"
+
+        SettingToggle {
+            label: "Frequent apps first"
+            description: "Show up to five frequently launched apps. Turning this off clears local counts."
+            bindTarget: SettingsService
+            bindProperty: "launcherFrequentApps"
+        }
+
+    }
+
+    WeatherSettings {
     }
 
     AppGroup {

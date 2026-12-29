@@ -388,44 +388,12 @@
       "status": "excluded"
     },
     {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "minflair",
-        "toggle",
-        "screenshot"
-      ],
-      "id": "minflair.screenshot",
-      "reason": "Opens minflair's screenshot through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "status": "ported"
-    },
-    {
       "chord": "CTRL+ALT+D",
       "command": [],
       "id": "upstream-b2ba70351631714f",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.dashboard.",
       "sourceId": "b2ba70351631714f",
       "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "minflair",
-        "toggle",
-        "dashboard"
-      ],
-      "id": "minflair.dashboard",
-      "reason": "Opens minflair's dashboard through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "status": "ported"
     },
     {
       "chord": "CTRL+ALT+M",
@@ -436,68 +404,12 @@
       "status": "excluded"
     },
     {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "minflair",
-        "toggle",
-        "music"
-      ],
-      "id": "minflair.music",
-      "reason": "Opens minflair's music through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "status": "ported"
-    },
-    {
       "chord": "CTRL+ALT+N",
       "command": [],
       "id": "upstream-3dae25e21235b854",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.notificationsCenter.",
       "sourceId": "3dae25e21235b854",
       "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "minflair",
-        "toggle",
-        "notificationsCenter"
-      ],
-      "id": "minflair.notificationsCenter",
-      "reason": "Opens minflair's notificationsCenter through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "status": "ported"
-    },
-    {
-      "chord": "CTRL+ALT+F",
-      "command": [],
-      "id": "upstream-ac4f6e4e3f78b6e1",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.systemUsage.",
-      "sourceId": "ac4f6e4e3f78b6e1",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "minflair",
-        "toggle",
-        "systemUsage"
-      ],
-      "id": "minflair.systemUsage",
-      "reason": "Opens minflair's systemUsage through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "status": "ported"
     },
     {
       "chord": "CTRL+ALT+C",
@@ -508,44 +420,12 @@
       "status": "excluded"
     },
     {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "minflair",
-        "toggle",
-        "calendar"
-      ],
-      "id": "minflair.calendar",
-      "reason": "Opens minflair's calendar through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "status": "ported"
-    },
-    {
       "chord": "SUPER+S",
       "command": [],
       "id": "upstream-870026f9d4b13631",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.minflair_settings.",
       "sourceId": "870026f9d4b13631",
       "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "minflair",
-        "toggle",
-        "minflair_settings"
-      ],
-      "id": "minflair.minflair_settings",
-      "reason": "Opens minflair's minflair_settings through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "status": "ported"
     },
     {
       "chord": "CTRL+ALT+P",
@@ -570,22 +450,6 @@
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue. The action is the ported command minflair.pomodoro.",
       "sourceId": "8bfa26ba4695cc99",
       "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "minflair",
-        "toggle",
-        "pomodoro"
-      ],
-      "id": "minflair.pomodoro",
-      "reason": "Opens minflair's pomodoro through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "status": "ported"
     },
     {
       "chord": "SUPER+G",
@@ -949,32 +813,144 @@
     },
     {
       "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "screenshot"
+      ],
+      "id": "minflair.screenshot",
+      "reason": "Opens minflair's screenshot through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "dashboard"
+      ],
+      "id": "minflair.dashboard",
+      "reason": "Opens minflair's dashboard through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "music"
+      ],
+      "id": "minflair.music",
+      "reason": "Opens minflair's music through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "notificationsCenter"
+      ],
+      "id": "minflair.notificationsCenter",
+      "reason": "Opens minflair's notificationsCenter through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "systemUsage"
+      ],
+      "id": "minflair.systemUsage",
+      "reason": "Opens minflair's systemUsage through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "calendar"
+      ],
+      "id": "minflair.calendar",
+      "reason": "Opens minflair's calendar through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "minflair_settings"
+      ],
+      "id": "minflair.minflair_settings",
+      "reason": "Opens minflair's minflair_settings through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "pomodoro"
+      ],
+      "id": "minflair.pomodoro",
+      "reason": "Opens minflair's pomodoro through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "",
       "command": [],
-      "id": "local-0fca8e204bab97e4",
+      "id": "upstream-0fca8e204bab97e4",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "0fca8e204bab97e4",
       "status": "excluded"
     },
     {
-      "chord": "/",
-      "command": [],
-      "id": "local-62cf04b84e7465ee",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "62cf04b84e7465ee",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-12a2c333f4b4ca2b",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "12a2c333f4b4ca2b",
-      "status": "excluded"
-    },
-    {
       "chord": "CTRL+TAB",
       "command": [],
-      "id": "local-4d038f9cb16a1433",
+      "id": "upstream-4d038f9cb16a1433",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "4d038f9cb16a1433",
       "status": "excluded"
@@ -982,15 +958,15 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-9ece6487d9d21a5a",
+      "id": "upstream-12a2c333f4b4ca2b",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "9ece6487d9d21a5a",
+      "sourceId": "12a2c333f4b4ca2b",
       "status": "excluded"
     },
     {
       "chord": "CTRL+SHIFT+TAB",
       "command": [],
-      "id": "local-3fc0c8499ab55146",
+      "id": "upstream-3fc0c8499ab55146",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "3fc0c8499ab55146",
       "status": "excluded"
@@ -998,7 +974,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-295b9c61bd63586d",
+      "id": "upstream-295b9c61bd63586d",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "295b9c61bd63586d",
       "status": "excluded"
@@ -1006,7 +982,7 @@
     {
       "chord": "CTRL+TAB",
       "command": [],
-      "id": "local-4d059dddafc8b963",
+      "id": "upstream-4d059dddafc8b963",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "4d059dddafc8b963",
       "status": "excluded"
@@ -1014,7 +990,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-ded26dc9a3e35891",
+      "id": "upstream-ded26dc9a3e35891",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "ded26dc9a3e35891",
       "status": "excluded"
@@ -1022,7 +998,7 @@
     {
       "chord": "CTRL+SHIFT+TAB",
       "command": [],
-      "id": "local-39060fb3f759db7c",
+      "id": "upstream-39060fb3f759db7c",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "39060fb3f759db7c",
       "status": "excluded"
@@ -1092,31 +1068,15 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-c77c8cdd89db2368",
+      "id": "upstream-c77c8cdd89db2368",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "c77c8cdd89db2368",
       "status": "excluded"
     },
     {
-      "chord": "/",
-      "command": [],
-      "id": "local-bd217b8a30469889",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "bd217b8a30469889",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-8bb612588bc36af4",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "8bb612588bc36af4",
-      "status": "excluded"
-    },
-    {
       "chord": "CTRL+TAB",
       "command": [],
-      "id": "local-bb4d761564bb4ba5",
+      "id": "upstream-bb4d761564bb4ba5",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "bb4d761564bb4ba5",
       "status": "excluded"
@@ -1124,15 +1084,15 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-8040dd623c0a1e6b",
+      "id": "upstream-8bb612588bc36af4",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "8040dd623c0a1e6b",
+      "sourceId": "8bb612588bc36af4",
       "status": "excluded"
     },
     {
       "chord": "CTRL+SHIFT+TAB",
       "command": [],
-      "id": "local-549eb932e329906f",
+      "id": "upstream-549eb932e329906f",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "549eb932e329906f",
       "status": "excluded"
@@ -1140,7 +1100,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-ead761618864827b",
+      "id": "upstream-ead761618864827b",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "ead761618864827b",
       "status": "excluded"
@@ -1148,7 +1108,7 @@
     {
       "chord": "CTRL+TAB",
       "command": [],
-      "id": "local-633ea19e41db7487",
+      "id": "upstream-633ea19e41db7487",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "633ea19e41db7487",
       "status": "excluded"
@@ -1156,7 +1116,7 @@
     {
       "chord": "",
       "command": [],
-      "id": "local-af18e07190daecd6",
+      "id": "upstream-af18e07190daecd6",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "af18e07190daecd6",
       "status": "excluded"
@@ -1164,7 +1124,7 @@
     {
       "chord": "CTRL+SHIFT+TAB",
       "command": [],
-      "id": "local-555edaab2060e4f9",
+      "id": "upstream-555edaab2060e4f9",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "555edaab2060e4f9",
       "status": "excluded"
@@ -1185,6 +1145,86 @@
       "reason": "IPC target `minflair` (toggle, open, close), live while the minflair bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "fc9a5e4833f41aae",
       "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-3c2e50f87d28c743",
+      "reason": "Upstream file outside this port; Ryoku does not ship it.",
+      "sourceId": "3c2e50f87d28c743",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-a3faf875f09dac30",
+      "reason": "Upstream file outside this port; Ryoku does not ship it.",
+      "sourceId": "a3faf875f09dac30",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-595f15f4372d6fc1",
+      "reason": "Upstream file outside this port; Ryoku does not ship it.",
+      "sourceId": "595f15f4372d6fc1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ddce8e46114970d5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ddce8e46114970d5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-87dc2173755be43f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "87dc2173755be43f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-1e725a08cf630fa2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1e725a08cf630fa2",
+      "status": "excluded"
+    },
+    {
+      "chord": "/",
+      "command": [],
+      "id": "upstream-1ca3a876984ef650",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1ca3a876984ef650",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-d4a16179fc171141",
+      "reason": "New in an upstream update: record its working command, or why it is left out.",
+      "sourceId": "d4a16179fc171141",
+      "status": "unported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-9f0fcbddada510bb",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9f0fcbddada510bb",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-03cee79d64fffaa1",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "03cee79d64fffaa1",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -1500,365 +1540,358 @@
           "source": "config/hypr/keybinds.lua"
         },
         {
-          "chord": "CTRL+ALT+F",
-          "definition": "hl.bind(\"CTRL + ALT + F\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_systemUsage\"))",
-          "id": "ac4f6e4e3f78b6e1",
-          "line": 144,
-          "source": "config/hypr/keybinds.lua"
-        },
-        {
           "chord": "CTRL+ALT+C",
           "definition": "hl.bind(\"CTRL + ALT + C\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_calendar\"))",
           "id": "c811782322f995a1",
-          "line": 146,
+          "line": 144,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+S",
           "definition": "hl.bind(mainMod .. \" + S\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_minflair_settings\"))",
           "id": "870026f9d4b13631",
-          "line": 151,
+          "line": 149,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "CTRL+ALT+P",
           "definition": "hl.bind(\"CTRL + ALT + P\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_packagemanager\"))",
           "id": "1d5b337747f2d704",
-          "line": 153,
+          "line": 151,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+K",
           "definition": "hl.bind(mainMod .. \" + K\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_minflair_keybinds\"))",
           "id": "e17fa006411ac08f",
-          "line": 155,
+          "line": 153,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "CTRL+ALT+T",
           "definition": "hl.bind(\"CTRL + ALT + T\", hl.dsp.exec_cmd(\"socat - UNIX-CONNECT:/tmp/quickshell_pomodoro\"))",
           "id": "8bfa26ba4695cc99",
-          "line": 157,
+          "line": 155,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+G",
           "definition": "hl.bind(mainMod .. \" + G\", hl.dsp.group.toggle())",
           "id": "e061a232ab03c41f",
-          "line": 162,
+          "line": 160,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+TAB",
           "definition": "hl.bind(mainMod .. \" + Tab\", hl.dsp.group.next())",
           "id": "5869d277ad540ad0",
-          "line": 164,
+          "line": 162,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+G",
           "definition": "hl.bind(mainMod .. \" + SHIFT + G\", hl.dsp.group.lock({ action = \"toggle\" }))",
           "id": "7255776fbac41efb",
-          "line": 166,
+          "line": 164,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+LEFT",
           "definition": "hl.bind(mainMod .. \" + left\", hl.dsp.focus({ direction = \"l\" }))",
           "id": "d57e6b70846470c7",
-          "line": 171,
+          "line": 169,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+RIGHT",
           "definition": "hl.bind(mainMod .. \" + right\", hl.dsp.focus({ direction = \"r\" }))",
           "id": "580ea062732c5b72",
-          "line": 172,
+          "line": 170,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+UP",
           "definition": "hl.bind(mainMod .. \" + up\", hl.dsp.focus({ direction = \"u\" }))",
           "id": "e9b2535a26a6475b",
-          "line": 173,
+          "line": 171,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+DOWN",
           "definition": "hl.bind(mainMod .. \" + down\", hl.dsp.focus({ direction = \"d\" }))",
           "id": "d5e96ca4a15f3645",
-          "line": 174,
+          "line": 172,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+LEFT",
           "definition": "hl.bind(mainMod .. \" + SHIFT + left\", hl.dsp.window.move({ direction = \"l\" }))",
           "id": "dbb05cc72dad2465",
-          "line": 177,
+          "line": 175,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+RIGHT",
           "definition": "hl.bind(mainMod .. \" + SHIFT + right\", hl.dsp.window.move({ direction = \"r\" }))",
           "id": "de1062eb77b1827d",
-          "line": 178,
+          "line": 176,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+UP",
           "definition": "hl.bind(mainMod .. \" + SHIFT + up\", hl.dsp.window.move({ direction = \"u\" }))",
           "id": "bf292ff31c98ab4a",
-          "line": 179,
+          "line": 177,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+DOWN",
           "definition": "hl.bind(mainMod .. \" + SHIFT + down\", hl.dsp.window.move({ direction = \"d\" }))",
           "id": "25740041b5322f36",
-          "line": 180,
+          "line": 178,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+ALT+RIGHT",
           "definition": "hl.bind(mainMod .. \" + ALT + right\", hl.dsp.window.resize({ x = 10, y = 0 }), { repeating = true })",
           "id": "96d1a7e50f49c530",
-          "line": 183,
+          "line": 181,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+ALT+LEFT",
           "definition": "hl.bind(mainMod .. \" + ALT + left\", hl.dsp.window.resize({ x = -10, y = 0 }), { repeating = true })",
           "id": "161315463d1e1dbd",
-          "line": 184,
+          "line": 182,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+ALT+UP",
           "definition": "hl.bind(mainMod .. \" + ALT + up\", hl.dsp.window.resize({ x = 0, y = -10 }), { repeating = true })",
           "id": "b90ca33a8a90d863",
-          "line": 185,
+          "line": 183,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+ALT+DOWN",
           "definition": "hl.bind(mainMod .. \" + ALT + down\", hl.dsp.window.resize({ x = 0, y = 10 }), { repeating = true })",
           "id": "2cd4f0e3984e7198",
-          "line": 186,
+          "line": 184,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+LEFT",
           "definition": "hl.bind(mainMod .. \" + ALT + SHIFT + left\", hl.dsp.window.swap({ direction = \"l\" }))",
           "id": "1377f3e6947c367a",
-          "line": 189,
+          "line": 187,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+RIGHT",
           "definition": "hl.bind(mainMod .. \" + ALT + SHIFT + right\", hl.dsp.window.swap({ direction = \"r\" }))",
           "id": "cf5502afc7895773",
-          "line": 190,
+          "line": 188,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+UP",
           "definition": "hl.bind(mainMod .. \" + ALT + SHIFT + up\", hl.dsp.window.swap({ direction = \"u\" }))",
           "id": "f1d34b9aa72b6083",
-          "line": 191,
+          "line": 189,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+ALT+SHIFT+DOWN",
           "definition": "hl.bind(mainMod .. \" + ALT + SHIFT + down\", hl.dsp.window.swap({ direction = \"d\" }))",
           "id": "23bd4c3d706946dc",
-          "line": 192,
+          "line": 190,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+1",
           "definition": "hl.bind(mainMod .. \" + 1\", hl.dsp.focus({ workspace = 1 }))",
           "id": "ea533bc554de3c32",
-          "line": 197,
+          "line": 195,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+2",
           "definition": "hl.bind(mainMod .. \" + 2\", hl.dsp.focus({ workspace = 2 }))",
           "id": "acb1bc99ab8393a1",
-          "line": 198,
+          "line": 196,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+3",
           "definition": "hl.bind(mainMod .. \" + 3\", hl.dsp.focus({ workspace = 3 }))",
           "id": "422be5daf817db4f",
-          "line": 199,
+          "line": 197,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+4",
           "definition": "hl.bind(mainMod .. \" + 4\", hl.dsp.focus({ workspace = 4 }))",
           "id": "0e9c65a1fc83ecc1",
-          "line": 200,
+          "line": 198,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+5",
           "definition": "hl.bind(mainMod .. \" + 5\", hl.dsp.focus({ workspace = 5 }))",
           "id": "a576da447d3fc5bd",
-          "line": 201,
+          "line": 199,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+6",
           "definition": "hl.bind(mainMod .. \" + 6\", hl.dsp.focus({ workspace = 6 }))",
           "id": "2ff764a6d0b41996",
-          "line": 202,
+          "line": 200,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+7",
           "definition": "hl.bind(mainMod .. \" + 7\", hl.dsp.focus({ workspace = 7 }))",
           "id": "2e85c03e7ba84d03",
-          "line": 203,
+          "line": 201,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+8",
           "definition": "hl.bind(mainMod .. \" + 8\", hl.dsp.focus({ workspace = 8 }))",
           "id": "a7e6d95d5c2559ba",
-          "line": 204,
+          "line": 202,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+9",
           "definition": "hl.bind(mainMod .. \" + 9\", hl.dsp.focus({ workspace = 9 }))",
           "id": "0487cd724740cd41",
-          "line": 205,
+          "line": 203,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+0",
           "definition": "hl.bind(mainMod .. \" + 0\", hl.dsp.focus({ workspace = 10 }))",
           "id": "e5fef336c3aa18fe",
-          "line": 206,
+          "line": 204,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+1",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 1\", hl.dsp.window.move({ workspace = 1 }))",
           "id": "0a21eec72f976754",
-          "line": 209,
+          "line": 207,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+2",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 2\", hl.dsp.window.move({ workspace = 2 }))",
           "id": "f26e172eee0ff777",
-          "line": 210,
+          "line": 208,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+3",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 3\", hl.dsp.window.move({ workspace = 3 }))",
           "id": "5ca1f9ae7cb83902",
-          "line": 211,
+          "line": 209,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+4",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 4\", hl.dsp.window.move({ workspace = 4 }))",
           "id": "0907818c16274d0e",
-          "line": 212,
+          "line": 210,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+5",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 5\", hl.dsp.window.move({ workspace = 5 }))",
           "id": "f4739220ed0de2c7",
-          "line": 213,
+          "line": 211,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+6",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 6\", hl.dsp.window.move({ workspace = 6 }))",
           "id": "cceb593de4b4bcb2",
-          "line": 214,
+          "line": 212,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+7",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 7\", hl.dsp.window.move({ workspace = 7 }))",
           "id": "f6e10aba5d41daab",
-          "line": 215,
+          "line": 213,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+8",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 8\", hl.dsp.window.move({ workspace = 8 }))",
           "id": "dde8461b588cf5f0",
-          "line": 216,
+          "line": 214,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+9",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 9\", hl.dsp.window.move({ workspace = 9 }))",
           "id": "9dd5b80e712a7300",
-          "line": 217,
+          "line": 215,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+SHIFT+0",
           "definition": "hl.bind(mainMod .. \" + SHIFT + 0\", hl.dsp.window.move({ workspace = 10 }))",
           "id": "966784e5b203e22f",
-          "line": 218,
+          "line": 216,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+CTRL+LEFT",
           "definition": "hl.bind(mainMod .. \" + CTRL + left\", hl.dsp.focus({ workspace = \"-1\" }))",
           "id": "c56891ac5719575c",
-          "line": 221,
+          "line": 219,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+CTRL+RIGHT",
           "definition": "hl.bind(mainMod .. \" + CTRL + right\", hl.dsp.focus({ workspace = \"+1\" }))",
           "id": "b895a570402f2190",
-          "line": 222,
+          "line": 220,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+MOUSE_DOWN",
           "definition": "hl.bind(mainMod .. \" + mouse_down\", hl.dsp.focus({ workspace = \"e+1\" }))",
           "id": "f7acf42af51c4327",
-          "line": 225,
+          "line": 223,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+MOUSE_UP",
           "definition": "hl.bind(mainMod .. \" + mouse_up\", hl.dsp.focus({ workspace = \"e-1\" }))",
           "id": "2ffd80d072e1493b",
-          "line": 226,
+          "line": 224,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+MOUSE:272",
           "definition": "hl.bind(mainMod .. \" + mouse:272\", hl.dsp.window.drag(), { mouse = true })",
           "id": "47ef90ba0a57f47b",
-          "line": 236,
+          "line": 234,
           "source": "config/hypr/keybinds.lua"
         },
         {
           "chord": "SUPER+MOUSE:273",
           "definition": "hl.bind(mainMod .. \" + mouse:273\", hl.dsp.window.resize(), { mouse = true })",
           "id": "c921854d040b96c7",
-          "line": 238,
+          "line": 236,
           "source": "config/hypr/keybinds.lua"
         }
       ],
       "path": "config/hypr/keybinds.lua",
-      "sha256": "85a8bbca5ca133eb4116aeb79b3eee044799ad467787ab005d8008a28cd6ae8a"
+      "sha256": "3335625b108e2ed050570df976f4eec4bc6fae777eed7645fe32a44a5e45ee24"
     },
     {
       "inventory": [
@@ -1866,47 +1899,33 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "0fca8e204bab97e4",
-          "line": 243,
-          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "/",
-          "definition": "sequence: \"/\"",
-          "id": "62cf04b84e7465ee",
-          "line": 244,
-          "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "12a2c333f4b4ca2b",
-          "line": 253,
+          "line": 247,
           "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "CTRL+TAB",
           "definition": "sequence: \"Ctrl+Tab\"",
           "id": "4d038f9cb16a1433",
-          "line": 254,
+          "line": 248,
           "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
-          "id": "9ece6487d9d21a5a",
-          "line": 269,
+          "id": "12a2c333f4b4ca2b",
+          "line": 263,
           "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "CTRL+SHIFT+TAB",
           "definition": "sequence: \"Ctrl+Shift+Tab\"",
           "id": "3fc0c8499ab55146",
-          "line": 270,
+          "line": 264,
           "source": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         }
       ],
       "path": "config/quickshell/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
-      "sha256": "e965a339b68ba59985344de713390d3363777bd720f07c378b83dc69c6158dd0"
+      "sha256": "e80b7b594586e8092b737f42c1991787fad610288264caba6811e30dd69431f6"
     },
     {
       "inventory": [
@@ -1914,38 +1933,63 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "295b9c61bd63586d",
-          "line": 145,
+          "line": 221,
           "source": "config/quickshell/Modules/Settings/Settings.qml"
         },
         {
           "chord": "CTRL+TAB",
           "definition": "sequence: \"Ctrl+Tab\"",
           "id": "4d059dddafc8b963",
-          "line": 146,
+          "line": 222,
           "source": "config/quickshell/Modules/Settings/Settings.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "ded26dc9a3e35891",
-          "line": 158,
+          "line": 234,
           "source": "config/quickshell/Modules/Settings/Settings.qml"
         },
         {
           "chord": "CTRL+SHIFT+TAB",
           "definition": "sequence: \"Ctrl+Shift+Tab\"",
           "id": "39060fb3f759db7c",
-          "line": 159,
+          "line": 235,
           "source": "config/quickshell/Modules/Settings/Settings.qml"
         }
       ],
       "path": "config/quickshell/Modules/Settings/Settings.qml",
-      "sha256": "26292f2c0acc60eefedfc97002f1ac55570468ac7ebffcbc3e27562bd816cda7"
+      "sha256": "ef1bb78ed8fa7ee172e07abd5f7bd358c6a59e64c9bd38a8897c8fc4974edced"
     },
     {
-      "inventory": [],
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "3c2e50f87d28c743",
+          "line": 55,
+          "source": "config/quickshell/shell.qml",
+          "target": "widgets"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "a3faf875f09dac30",
+          "line": 71,
+          "source": "config/quickshell/shell.qml",
+          "target": "niriWindows"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "595f15f4372d6fc1",
+          "line": 79,
+          "source": "config/quickshell/shell.qml",
+          "target": "osd"
+        }
+      ],
       "path": "config/quickshell/shell.qml",
-      "sha256": "5a8516fc9a9203d159466ec890d2237445dfcf1e81bc12e30e5a3520b4efa803"
+      "sha256": "ee15d43bc8305349455de50bdf7b04e0f5ef642bc5382d0cede19032a630b5ce"
     },
     {
       "inventory": [
@@ -1953,47 +1997,33 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "c77c8cdd89db2368",
-          "line": 243,
-          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "/",
-          "definition": "sequence: \"/\"",
-          "id": "bd217b8a30469889",
-          "line": 244,
-          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "8bb612588bc36af4",
-          "line": 253,
+          "line": 247,
           "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "CTRL+TAB",
           "definition": "sequence: \"Ctrl+Tab\"",
           "id": "bb4d761564bb4ba5",
-          "line": 254,
+          "line": 248,
           "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
-          "id": "8040dd623c0a1e6b",
-          "line": 269,
+          "id": "8bb612588bc36af4",
+          "line": 263,
           "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "CTRL+SHIFT+TAB",
           "definition": "sequence: \"Ctrl+Shift+Tab\"",
           "id": "549eb932e329906f",
-          "line": 270,
+          "line": 264,
           "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         }
       ],
       "path": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
-      "sha256": "55c96040069d31d0aa3e3401b56e7bb43ce55b7d0a6d9b0425923b2389ab5f50"
+      "sha256": "320779412c217e9cebb3cefe38850fa4cc2b6f67588df444c49dacc3688d39f6"
     },
     {
       "inventory": [
@@ -2001,33 +2031,33 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "ead761618864827b",
-          "line": 145,
+          "line": 221,
           "source": "qml/Modules/Settings/Settings.qml"
         },
         {
           "chord": "CTRL+TAB",
           "definition": "sequence: \"Ctrl+Tab\"",
           "id": "633ea19e41db7487",
-          "line": 146,
+          "line": 222,
           "source": "qml/Modules/Settings/Settings.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "af18e07190daecd6",
-          "line": 158,
+          "line": 234,
           "source": "qml/Modules/Settings/Settings.qml"
         },
         {
           "chord": "CTRL+SHIFT+TAB",
           "definition": "sequence: \"Ctrl+Shift+Tab\"",
           "id": "555edaab2060e4f9",
-          "line": 159,
+          "line": 235,
           "source": "qml/Modules/Settings/Settings.qml"
         }
       ],
       "path": "qml/Modules/Settings/Settings.qml",
-      "sha256": "d1640dec1329724a14484a5c95faee98020083b1c950da618624ddc15cbb87f6"
+      "sha256": "abb33cb8a02461a773f3c561c02e8f4d4aecc6984a37fc9b9b14f32f97553641"
     },
     {
       "inventory": [
@@ -2042,6 +2072,74 @@
       ],
       "path": "qml/components/bar/minflair/Main.qml",
       "sha256": "282d735378a023431a77fda60a7281ea37dcb2598b5190e55a97b45de4a76422"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ddce8e46114970d5",
+          "line": 23,
+          "source": "qml/Core/Windows/AppWindow.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequences: [StandardKey.Find]",
+          "id": "87dc2173755be43f",
+          "line": 24,
+          "source": "qml/Core/Windows/AppWindow.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "1e725a08cf630fa2",
+          "line": 29,
+          "source": "qml/Core/Windows/AppWindow.qml"
+        },
+        {
+          "chord": "/",
+          "definition": "sequence: \"/\"",
+          "id": "1ca3a876984ef650",
+          "line": 30,
+          "source": "qml/Core/Windows/AppWindow.qml"
+        }
+      ],
+      "path": "qml/Core/Windows/AppWindow.qml",
+      "sha256": "0af14ed09c24e249bf283b9cbc8a53876f41fd16f1ee6dd1cbedefab5c4458cf"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d4a16179fc171141",
+          "line": 30,
+          "source": "qml/Core/Windows/DeploymentNotice.qml",
+          "target": "deploymentNotice"
+        }
+      ],
+      "path": "qml/Core/Windows/DeploymentNotice.qml",
+      "sha256": "653f6e1236d453281f896323109748405930390c4694780ce888c07813886abd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "9f0fcbddada510bb",
+          "line": 85,
+          "source": "qml/Core/Windows/DeploymentNoticeContent.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "03cee79d64fffaa1",
+          "line": 87,
+          "source": "qml/Core/Windows/DeploymentNoticeContent.qml"
+        }
+      ],
+      "path": "qml/Core/Windows/DeploymentNoticeContent.qml",
+      "sha256": "91e6ed1a6f0107cbdea3793d4d6c13a0a53c3208c15f63c58a306bad78426a72"
     }
   ]
 }

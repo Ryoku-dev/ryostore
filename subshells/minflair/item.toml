@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "minflair"
 name = "Minflair"
-version = "1.1.2"
+version = "1.1.3"
 summary = "Convex and Island bars whose panels unfold from the bar"
 description = """Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair). Two bar styles: Convex, an organic curved frame, and Island, a floating pill that grows into its panels, plus a gaming bar for game mode. The dashboard, music, calendar, system usage, notification center, screen capture and control center unfold from the bar. Its launcher, clipboard, wallpaper carousel, power menu, control center, keybind sheet, lock screen, notification banner, OSD and recording pill are each offered on their own, and its settings window and Pomodoro come with the full subshell. Colours follow Ryoku's palette; compositor, wallpaper and system work goes through Ryoku."""
 license = "GPL-3.0-only"
@@ -20,6 +20,9 @@ screenshots = [
   "screenshots/settings.webp",
   "screenshots/pomodoro.webp",
 ]
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [shell]
 entry = "qml/extras/Main.qml"

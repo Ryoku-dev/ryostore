@@ -1,0 +1,15 @@
+import QtQuick
+import Quickshell
+import ".."
+
+Region {
+    id: root
+
+    property Item surfaceItem: null
+    property color backgroundColor: Theme.bg
+    property real cornerRadius: 0
+
+    // Only gate the fade, so translucent themes keep their blur.
+    item: surfaceItem && surfaceItem.visible && backgroundColor.a > 0 && surfaceItem.opacity >= Constants.blurFadeThreshold ? surfaceItem : null
+    radius: Math.round(cornerRadius)
+}
