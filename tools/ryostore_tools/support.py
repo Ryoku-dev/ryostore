@@ -118,6 +118,9 @@ def owner(metadata: dict) -> str:
 def item_verdict(client, new: dict, old: dict | None, author: str) -> tuple[str, str]:
     """`new` and `old` are the item.toml in the pull request and in the Store."""
     if "support" not in new:
+        # Whoever owns `repo` may add a link later, so a new owner is a person's decision already now.
+        if old is not None and owner(old).casefold() != owner(new).casefold():
+            return LOOK, "repo names another account now, which changes who may add a support link"
         return OK, "no support link"
     if reason := problem(new):
         return REFUSED, reason

@@ -299,6 +299,16 @@ class JudgeTests(unittest.TestCase):
         self.assertEqual(self.judge(toml(), toml(), author="eve", proven=False), OK)
         self.assertEqual(self.judge(toml(repo="https://github.com/eve/ryoku-subshell-clock"), toml(), author="eve"), REFUSED)
 
+    def test_a_new_owner_needs_a_person_even_without_a_link(self):
+        # else a stranger takes the item over first and adds a proven link of their own afterwards
+        theirs = toml(None, repo="https://github.com/eve/ryoku-subshell-clock")
+        for base in (toml(), toml(None), toml(None, repo=""), toml(None).replace("ryoku-original", "upstream")):
+            self.assertEqual(self.judge(theirs, base, author="eve"), LOOK)
+        self.assertEqual(self.judge(toml(None, repo=""), toml(None), author="eve"), LOOK)
+        self.assertEqual(self.judge(theirs, None, author="eve"), OK)
+        self.assertEqual(self.judge(toml(None, repo="https://github.com/Ana/ryoku-subshell-clock"), toml(None), author="eve"), OK)
+        self.assertEqual(self.judge(toml(None, repo=""), toml(None, repo=""), author="eve"), OK)
+
     def test_removing_a_link_is_free(self):
         self.assertEqual(self.judge(toml(None), toml(), author="eve", proven=False), OK)
 

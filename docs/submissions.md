@@ -54,9 +54,13 @@ An original subshell may name its author's own Ko-fi or Buy Me a Coffee page ([i
 
 - **Proven:** still open the page before you approve. The check compares names, it does not see whose face is on the page.
 - **Refused:** fix it. No approval gets past this, and a maintainer cannot add a link to someone else's item.
-- **A person must look:** GitHub did not answer, or the item in the Store has no `repo`. Rerun **Submission standards** first. If it stays, open the page yourself, ask the author through the account you know, approve the newest commit and rerun it.
+- **A person must look:** GitHub did not answer, the item in the Store has no `repo`, or the pull request changes `repo` to another account. Rerun **Submission standards** first. If it stays, open the page yourself, ask the author through the account you know, approve the newest commit and rerun it.
 
-The links are checked when they change, not afterwards. If a page is given up or taken over later, remove the link: everybody's Store drops it at the next refresh. Anyone may remove one. A direct push skips this check, so never add a link that way. A hand edit of `support.json` that the items do not say fails `check`.
+The links are checked when they change, not afterwards. If a page, or the author's GitHub account, is given up and taken over by someone else later, remove the link: everybody's Store drops it at the next refresh. Anyone may remove one.
+
+A changed `repo` changes who may take money for the item, with or without a link in the same pull request. Approve it only when the old author agrees.
+
+A direct push skips this check, so never add a link that way. A hand edit of `support.json` that the items do not say fails `check`.
 
 ## Content
 
