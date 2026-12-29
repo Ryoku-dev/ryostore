@@ -9,6 +9,8 @@ var values = {
     "appearance.wallpaperTheming.enableSpicetify": false,
     "appearance.wallpaperTheming.enableSteam": false,
     "appearance.wallpaperTheming.enableCava": false,
+    // Music on the edges moves the frame, as in Shima 3: upstream's wave is a faint glow on the wallpaper, behind windows.
+    "iris.surround.music": "frame",
     // The guard undoes a jump it did not make itself: Ryoku's volume slider would spring back.
     "audio.protection.enable": false,
     // Ryoku reloads niri at every colour change; a load that fails still says so.

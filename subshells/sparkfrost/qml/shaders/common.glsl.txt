@@ -1,0 +1,10 @@
+Shared notes for the SparkFrost shaders (qsb has no #include, so each
+shader carries its own copy of these helpers):
+
+- Colour uniforms arrive premultiplied by alpha (Qt converts QColor that
+  way), and every shader outputs premultiplied colour.
+- `time` is seconds, driven by a UniformAnimator on the render thread, so
+  no JavaScript runs per frame. It wraps once an hour.
+- Hashes are float-only (Dave Hoskins' hash without sine) so the GLSL 100 es
+  and 120 variants qsb generates stay valid.
+- Loops have constant bounds, for the same reason.

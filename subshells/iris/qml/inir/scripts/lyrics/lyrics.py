@@ -16,6 +16,19 @@ TIMEOUT = 12
 REQUEST_DELAY = 0.25
 USER_AGENT = "iNiR/2.32.0 (https://github.com/snowarch/inir)"
 
+# An upload dresses the song up: "Artist - Song (Official Video)" on somebody's channel. An altered speed
+# never follows the original's times, and a live take or a cover is another recording.
+SPEED = re.compile(r"\b(slowed|reverb(ed)?|nightcore|daycore|8d|spedup|(sped|speed) up)\b")
+DRESS = re.compile(r"\b(official|video|audio|lyrics?|visuali[sz]er|m ?v|hd|hq|4k|remaster(ed)?|explicit|letra|coded)\b"
+                   r"|^(feat|ft|featuring|prod)\b")
+# After a plain dash only a tail of nothing else goes: "Video Games" is a song.
+TAIL = re.compile(r"(official|music|original|video|audio|lyrics?|visuali[sz]er|mv|m v|hd|hq|4k|remaster(ed)?|\d{4}|explicit"
+                  r"|letra| )+")
+OTHER = re.compile(r"\b(live|remix|cover|acoustic|karaoke|instrumental)\b")
+BRACKETS = re.compile(r"\([^()]*\)|\[[^\[\]]*\]|【[^【】]*】")
+DASH = re.compile(r" [-–—] ")
+UPLOAD_SLACK = 10  # seconds
+
 STAMP = re.compile(r"\[(\d{1,3}):(\d{2}(?:[.:]\d{1,3})?)\]")
 
 
@@ -62,6 +75,8 @@ def normalize(value: str) -> str:
 def looks_like(candidate: dict, title: str, artist: str) -> bool:
     if not candidate.get("syncedLyrics"):
         return False
+    if bool(SPEED.search(normalize(title))) != bool(SPEED.search(normalize(candidate.get("trackName", "")))):
+        return False
 
     def overlaps(wanted: str, got: str) -> bool:
         wanted, got = normalize(wanted), normalize(got)
@@ -76,7 +91,39 @@ def looks_like(candidate: dict, title: str, artist: str) -> bool:
             and overlaps(artist, candidate.get("artistName", "")))
 
 
-def find_lyrics(title: str, artist: str, album: str, duration) -> list:
+def squash(value: str) -> str:
+    return re.sub(r"[\W_]", "", (value or "").lower())
+
+
+def undress(title: str) -> str:
+    def dress(text: str) -> bool:
+        text = normalize(text)
+        return bool(DRESS.search(text)) and not OTHER.search(text)
+
+    title = BRACKETS.sub(lambda part: " " if dress(part.group()) else part.group(), title)
+    title = " ".join(title.split())
+    while True:
+        head, mark, tail = re.match(r"(?:(.*)( [-–—|] | // ))?(.*)", title).groups()
+        if not head or not (dress(tail) if mark in (" |", " // ") else TAIL.fullmatch(normalize(tail))):
+            break
+        title = head.strip()
+    return re.split(r" (?:feat|ft|featuring)\.? ", title, maxsplit=1, flags=re.I)[0]
+
+
+def upload_name(title: str, artist: str, album: str) -> tuple:
+    """The song and the artist an upload's name and channel stand for."""
+    channel = re.sub(r"( - topic|vevo)$", "", artist, flags=re.I).strip() or artist
+    title = undress(title) or title
+    parts = DASH.split(title, maxsplit=1)
+    if len(parts) == 2 and all(part.strip() for part in parts):
+        theirs = squash(parts[0]) == squash(channel)
+        # A song from a catalogue has an album, and a Topic channel is the artist's own: their dash is the song's.
+        if theirs or not (album or artist.lower().endswith(" - topic")):
+            return parts[1].strip(), parts[0].strip()
+    return title, channel
+
+
+def find_lyrics(title: str, artist: str, album: str, duration, upload: bool = False) -> list:
     q = urllib.parse.quote
 
     attempts = []
@@ -103,6 +150,15 @@ def find_lyrics(title: str, artist: str, album: str, duration) -> list:
             continue
 
         candidates = payload if isinstance(payload, list) else [payload]
+        if upload:
+            # A guessed name takes only the same song at the same length, the closest first.
+            wanted = float(duration or 0)
+
+            def off(candidate) -> float:
+                return abs(float(candidate.get("duration") or 0) - wanted) if wanted else 0
+
+            candidates = sorted((c for c in candidates if isinstance(c, dict) and off(c) <= UPLOAD_SLACK
+                                 and squash(undress(c.get("trackName") or "")) == squash(title)), key=off)
         for candidate in candidates:
             if not isinstance(candidate, dict):
                 continue
@@ -135,6 +191,10 @@ def main() -> None:
 
     try:
         lines = find_lyrics(title, artist, album, duration)
+        name = upload_name(title, artist, album)
+        if not lines and name != (title, artist) and not SPEED.search(normalize(title)):
+            time.sleep(REQUEST_DELAY)
+            lines = find_lyrics(*name, album, duration, upload=True)
     except Exception as exc:
         emit({"status": "error", "message": str(exc)}, request_id)
         return

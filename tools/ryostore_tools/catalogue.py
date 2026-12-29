@@ -20,7 +20,7 @@ from .measurements import MeasurementError
 from . import bundles, rices
 from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, PLATFORM_MODULES, RYOKU_WIDGET_PREFIXES
 from .security import SecurityError, payload_files, safe_relative, screen_item
-from . import parts
+from . import parts, support
 from .standards import ACCESS, REPO_PATTERN, RYOKU_PATTERN, access_text
 from .parts import GLOB_ROOTS, glob_files
 from .keybindings import item_keybinding_problems
@@ -39,7 +39,7 @@ TOP_LEVEL_KEYS = {
     "id", "name", "version", "summary", "description", "license", "authors", "porters", "tags",
     "upstream", "origin", "accent", "surface", "preview", "screenshots", "official", "listed", "requires",
     "downloadPaused", "downloadPauseReason", "shell", "provides", "lifecycle", "runtime", "fonts",
-    "repo", "ryoku", "access",
+    "repo", "ryoku", "access", "support",
 }
 ORIGINS = {"upstream", "ryoku-original"}
 # [[fonts]]: font families Ryoku installs for the user (fontconfig) with the item, so a
@@ -89,6 +89,7 @@ class BuiltItem:
     # warnings for a plain build, errors with --check
     measurement_notes: tuple[str, ...] = ()
     measurement_warnings: tuple[str, ...] = ()
+    support: dict[str, str] | None = None
 
 
 def json_bytes(value: object) -> bytes:
@@ -798,6 +799,11 @@ class _Item:
         reason = self.string(requires, "reason", optional=True, label="requires")
 
         shell_block = self.shell(metadata)
+        reason_against = support.problem(metadata)
+        if not reason_against and "support" in metadata and self.upstream_tracked:
+            reason_against = "only for original work; data/upstream/integration.json says this is a port"
+        if reason_against:
+            raise _error(self.toml, "support", reason_against)
         fonts = self.fonts(metadata)
         problems: list[str] = []
 
@@ -919,7 +925,7 @@ class _Item:
                 entry.setdefault("metadata", {})["standaloneBar"] = True
             if shell_block.get("componentsOnly"):
                 entry.setdefault("metadata", {})["componentsOnly"] = True
-        return BuiltItem(self.category, item_id, self.directory, listed, manifest_raw, entry, tuple(notes), tuple(warnings)), problems
+        return BuiltItem(self.category, item_id, self.directory, listed, manifest_raw, entry, tuple(notes), tuple(warnings), metadata.get("support")), problems
 
 
 def load_item(repo_root: Path, category: str, item_dir: Path, *, draft: list[str] | None = None) -> BuiltItem:
@@ -991,6 +997,8 @@ def generate_category(
     outputs = {item.directory / "manifest.json": item.manifest_bytes for item in built}
     registry = {"schema": 1, category: [item.registry_entry for item in built if item.listed]}
     outputs[repo_root / category / "registry.json"] = json_bytes(registry)
+    # Released apps refuse a whole registry over one unknown field, so the links have their own file.
+    outputs[repo_root / support.FILE] = json_bytes({"schema": 1, category: {item.item_id: item.support for item in built if item.listed and item.support}})
     return outputs
 
 

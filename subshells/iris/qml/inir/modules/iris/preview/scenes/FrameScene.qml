@@ -15,10 +15,10 @@ PreviewScene {
     readonly property real naturalHeight: Math.round(280 * framePreview.d)
     narrowest: Math.round(360 * framePreview.d)
     lowest: Math.round(180 * framePreview.d)
-    readonly property bool wave: framePreview.section === "frameMusic" && framePreview.opt("background.edgeWidgets.organic.enable", false) && String(framePreview.opt("iris.surround.music", "widget")) === "widget"
+    readonly property bool wave: framePreview.section === "frameMusic" && framePreview.opt("background.edgeWidgets.organic.enable", false) && String(framePreview.opt("iris.surround.music", "frame")) === "widget"
     readonly property bool music: framePreview.section === "frameMusic"
         && framePreview.opt("background.edgeWidgets.organic.enable", false)
-        && String(framePreview.opt("iris.surround.music", "widget")) === "frame"
+        && String(framePreview.opt("iris.surround.music", "frame")) === "frame"
     property real phase: 0
     readonly property real strength: Number(framePreview.opt("iris.surround.musicStrength", 160)) / 100
     readonly property real sensitivity: Number(framePreview.opt("iris.surround.musicSensitivity", 140)) / 100

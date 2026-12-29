@@ -12,7 +12,7 @@ from urllib.parse import quote, urlencode
 
 from .standards import REPO_PATTERN
 from .upstream.github import GitHubError
-from .submissions import OFFICIAL_CLAIM, OFFICIAL_CLASS, Decision, _uploaded_image, evaluate, repo_section, repository_image, screenshot_references
+from .submissions import OFFICIAL_CLAIM, OFFICIAL_CLASS, SUPPORT_LOOK, SUPPORT_REFUSED, Decision, _uploaded_image, evaluate, repo_section, repository_image, screenshot_references
 
 
 CONTEXT = "Ryostore submission standards"
@@ -40,7 +40,7 @@ def ensure_labels(client, repository: str, definitions: list[dict]):
 
 
 class Gate:
-    def __init__(self, client, repository: str, run_url: str):
+    def __init__(self, client, repository: str, run_url: str, support: tuple[str, str] = ("", "")):
         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
             raise ValueError("Invalid repository")
         self.client, self.repository, self.run_url = client, repository, run_url
@@ -49,6 +49,8 @@ class Gate:
         self.last_edit: datetime | None = None
         self.labels_only = False
         self.handed_in = False
+        # the read-only support job's verdict and the commit it is about
+        self.support = support
 
     def pages(self, path: str) -> list[dict]:
         rows = []
@@ -126,6 +128,15 @@ class Gate:
             return []
         shown = ", ".join(different[:5]) + (f" and {len(different) - 5} more" if len(different) > 5 else "")
         return [f"{product} is not the same as your repo at {commit[:7]}: {shown}. Run ryostore submit again"]
+
+    def support_problems(self, number: int, head: str, author: str) -> list[str]:
+        """No verdict, or one about another commit, is never a yes."""
+        verdict, about = self.support
+        if about == head and verdict == "ok":
+            return []
+        if about == head and verdict == "refused":
+            return [SUPPORT_REFUSED]
+        return [] if self.approved(number, head, author) else [SUPPORT_LOOK]
 
     def rice_owner_problems(self, product: str, head_repo: str, head: str, base: str, author: str) -> list[str]:
         """A rice is updated by the person who sent it."""
@@ -245,7 +256,7 @@ class Gate:
             return self.finish(number, pr, Decision("promotion", (), ("A promotion to stable needs a code owner's approval of this commit",), False, False))
         title = pr.get("title") or ""
         preliminary = evaluate(body, head, author, paths)
-        promotions, missing, repos = [], [], {}
+        promotions, missing, repos = [], self.support_problems(number, head, author), {}
         added_origins, updated_origins = set(), set()
         # Membership belongs to the PR author, not the person who triggered a rerun.
         member_can_classify = pr.get("author_association") == "MEMBER"
@@ -330,7 +341,7 @@ class Gate:
 
     def turn_away(self, number: int, pr: dict, decision: Decision):
         """Close a contributor's pull request that breaks CONTRIBUTING.md, and say what to fix."""
-        broken = [problem for problem in dict.fromkeys(decision.problems) if problem not in {OFFICIAL_CLASS, OFFICIAL_CLAIM}]
+        broken = [problem for problem in dict.fromkeys(decision.problems) if problem not in {OFFICIAL_CLASS, OFFICIAL_CLAIM, SUPPORT_LOOK}]
         # GitHub cannot change the base of a closed one, so a pull request to main stays open to fix that
         if (not self.handed_in or not broken or decision.adult or decision.origin == "promotion" or pr["state"] != "open"
                 or pr.get("draft") or pr["base"].get("ref") == STABLE

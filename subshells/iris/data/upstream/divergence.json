@@ -1,6 +1,6 @@
 {
   "budget": {
-    "maxPatchedLines": 1240,
+    "maxPatchedLines": 1255,
     "over": false
   },
   "files": {
@@ -511,7 +511,7 @@
     },
     "qml/inir/ShimaWelcome.qml": {
       "class": "patched",
-      "lines": 24,
+      "lines": 30,
       "upstream": "welcome.qml"
     },
     "qml/inir/VERSION": {
@@ -7710,7 +7710,7 @@
     },
     "qml/inir/modules/iris/IrisConfigSchema.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 6,
       "upstream": "snowarch/inir-hub:families/iris/IrisConfigSchema.qml"
     },
     "qml/inir/modules/iris/IrisFamilyStyle.qml": {
@@ -9141,7 +9141,7 @@
     },
     "qml/inir/modules/iris/critical/IrisVerbs.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": 5,
       "upstream": "snowarch/inir-hub:families/iris/critical/IrisVerbs.qml"
     },
     "qml/inir/modules/iris/critical/ShellIrisCriticalPanels.qml": {
@@ -9367,11 +9367,12 @@
     },
     "qml/inir/modules/iris/frame/IrisFrame.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": 5,
       "upstream": "snowarch/inir-hub:families/iris/frame/IrisFrame.qml"
     },
     "qml/inir/modules/iris/frame/IrisFramePulse.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 2,
       "upstream": "snowarch/inir-hub:families/iris/frame/IrisFramePulse.qml"
     },
     "qml/inir/modules/iris/frame/IrisReservations.qml": {
@@ -9644,7 +9645,8 @@
       "upstream": "snowarch/inir-hub:families/iris/preview/scenes/FeedbackScene.qml"
     },
     "qml/inir/modules/iris/preview/scenes/FrameScene.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 4,
       "upstream": "snowarch/inir-hub:families/iris/preview/scenes/FrameScene.qml"
     },
     "qml/inir/modules/iris/preview/scenes/FusionScene.qml": {
@@ -10261,7 +10263,7 @@
     },
     "qml/inir/modules/iris/settings/IrisOptions.qml": {
       "class": "patched",
-      "lines": 60,
+      "lines": 62,
       "upstream": "snowarch/inir-hub:families/iris/settings/IrisOptions.qml"
     },
     "qml/inir/modules/iris/settings/IrisOrderedPieces.qml": {
@@ -17760,6 +17762,9 @@
     "qml/inir/services/ryoku/RyokuDefaults.js": {
       "class": "adapter"
     },
+    "qml/inir/services/ryoku/RyokuSound.qml": {
+      "class": "adapter"
+    },
     "qml/inir/services/ryoku/RyokuStore.qml": {
       "class": "adapter"
     },
@@ -17846,17 +17851,17 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1231,
+  "patchedLines": 1251,
   "revisions": {
     "snowarch/iNiR": "38c686f530695a143e4345338fa119705c1bbfd0",
     "snowarch/inir-hub": "934a56fa572e5b8dd3864fa8a251a85bea2f5325"
   },
   "schema": 1,
   "summary": {
-    "adapter": 152,
+    "adapter": 153,
     "identical": 1506,
-    "patched": 169,
+    "patched": 171,
     "ryoku-only": 141,
-    "transformed-only": 2523
+    "transformed-only": 2521
   }
 }

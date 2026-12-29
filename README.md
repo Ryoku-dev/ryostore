@@ -2,6 +2,8 @@
 
 The subshell catalogue for Ryoku v2 Hyperion. Every item is one folder with its source, metadata, licence, preview, tests and a generated manifest. Ryoku itself ships only the Orpheus and Kairos subshells; everything else lives here.
 
+[neur0map](https://github.com/neur0map) is the creator, owner and lead developer of Ryoku, and [dodo986](https://github.com/dodo986) is the top contributor to this store. Each item names the people who made it.
+
 | Branch | What it is | Who gets it |
 |---|---|---|
 | `unstable-dev` | where every pull request goes, tried here first | Ryoku on the unstable channel |
@@ -21,6 +23,8 @@ and one file by path and SHA-256, and expires on its stated date. A changed file
 needs a fresh review. Reinstall the hooks after reviewing policy changes.
 
 **Made something for Ryoku?** [CONTRIBUTING.md](CONTRIBUTING.md) is the whole guide: the rules, the steps and the three commands (`ryostore new`, `ryostore test`, `ryostore submit`). It also says how to send a rice, which is one button.
+
+**An original belongs to its maker.** Whoever builds on somebody's subshell credits them at the top of the README, and the Store takes no copies passed off as somebody else's own work: [the rule](CONTRIBUTING.md#an-original-belongs-to-its-maker).
 
 To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 

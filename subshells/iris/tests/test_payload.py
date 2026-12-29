@@ -26,7 +26,7 @@ EXTERNAL = set("""
     PathMove PathMultiline PathPolyline PathQuad PathRectangle PathSvg PathView PauseAnimation Pipewire
     PointHandler PointerDevice PointerHandler PolkitAgent Popup PopupAdjustment PopupWindow PowerProfile
     PowerProfiles Process ProgressBar PropertyAction PropertyAnimation PropertyChanges PwNode PwNodeType
-    PwObjectTracker QsMenuButtonType QsMenuEntry QsMenuHandle QsMenuOpener QsWindow Qt Qt5Compat QtObject QtQml
+    PwLinkState PwObjectTracker QsMenuButtonType QsMenuEntry QsMenuHandle QsMenuOpener QsWindow Qt Qt5Compat QtObject QtQml
     QtQuick Quickshell RadialGradient RadioButton Rectangle RectangularShadow Region RegionShape
     RegularExpressionValidator Repeater Repository Rotation RotationAnimation RotationAnimator Row RowLayout
     Ryoku Scale Scope Screen ScreencopyView ScriptAction ScriptModel ScrollBar ScrollView SequentialAnimation
