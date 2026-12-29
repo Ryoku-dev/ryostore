@@ -1,8 +1,9 @@
 import QtQuick
 import Quickshell.Services.Notifications
 import Quickshell.Widgets
+import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
-import "../base"
+import "../ui" as UI
 
 // Card chassis container for notification popups and history entries.
 Rectangle {
@@ -14,23 +15,20 @@ Rectangle {
     // without duplicating the notification body component.
     property real cardRadius: Theme.radius
     property real cardPadding: Theme.cardPadding
+    property color cardBackground: "transparent"
+    property color cardBorderColor: Theme.borderSubtle
     property bool showBorder: record.urgency === NotificationUrgency.Critical
     property bool accentedBorder: false
     implicitWidth: 450
     implicitHeight: content.implicitHeight + cardPadding * 2
     radius: cardRadius
-    color: "transparent"
-    border.width: showBorder ? (record.urgency === NotificationUrgency.Critical ? 2 : 1)
-                               + (accentedBorder ? 1 : 0) : 0
+    color: cardBackground
+    border.width: showBorder ? Theme.controlBorderWidth + (accentedBorder ? 1 : 0) : 0
     border.color: accentedBorder ? Theme.accent
-                                : record.urgency === NotificationUrgency.Critical ? Theme.danger : Theme.fgMuted
+                                : record.urgency === NotificationUrgency.Critical ? Theme.danger : cardBorderColor
 
-    // Resolves raw notification icon paths to valid Quickshell image URIs.
-    function iconSource(icon) {
-        if (!icon) return ""
-        if (icon.startsWith("image://") || icon.startsWith("file://")) return icon
-        return icon.startsWith("/") ? "file://" + icon : "image://icon/" + icon
-    }
+    // Resolves raw notification icon paths via shared IconResolver to avoid stale Qt icon caches.
+    readonly property string resolvedIconSource: IconResolver.optionalIconSource(root.record.appIcon)
 
     Column {
         id: content
@@ -46,22 +44,22 @@ Rectangle {
 
             IconImage {
                 id: appIcon
-                width: Theme.fontSize * 1.5
+                width: Theme.iconLg
                 height: width
                 anchors.verticalCenter: parent.verticalCenter
-                source: root.iconSource(root.record.appIcon)
-                visible: source !== ""
+                source: root.resolvedIconSource
+                visible: root.resolvedIconSource.length > 0
             }
             Text {
                 visible: !appIcon.visible
-                text: ""
+                text: UiCatalog.icons.bell
                 color: Theme.accent
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSize * 1.5
+                font.family: Theme.iconFontFamily
+                font.pixelSize: Theme.iconLg
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
-                width: Math.max(0, parent.width - Theme.fontSize * 1.5 - dismissButton.width - parent.spacing * 2)
+                width: Math.max(0, parent.width - Theme.iconLg - dismissButton.width - parent.spacing * 2)
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.record.appName || "Notification"
                 textFormat: Text.PlainText
@@ -70,16 +68,19 @@ Rectangle {
                 font.pixelSize: Theme.fontSize * 0.9
                 elide: Text.ElideRight
             }
-            HButton {
+            UI.Button {
+                hoverColor: Theme.accent
+                hoverForegroundColor: Theme.onAccentColor
                 id: dismissButton
+                variant: "tonal"
                 width: Theme.controlHeight
                 height: Theme.controlHeight
-                text: "×"
+                icon: UiCatalog.icons.close
                 activeFocusOnTab: true
                 Accessible.role: Accessible.Button
                 Accessible.name: "Dismiss notification"
-                Keys.onReturnPressed: { root.keyboardInteraction(); NotificationStore.dismiss(root.record.key) }
-                Keys.onSpacePressed: { root.keyboardInteraction(); NotificationStore.dismiss(root.record.key) }
+                Keys.onReturnPressed: root.keyboardInteraction()
+                Keys.onSpacePressed: root.keyboardInteraction()
                 onClicked: NotificationStore.dismiss(root.record.key)
             }
         }
@@ -108,13 +109,13 @@ Rectangle {
             maximumLineCount: root.compact ? 4 : 6
             elide: Text.ElideRight
         }
-        HButton {
+        UI.Button {
+            hoverColor: Theme.accent
+            hoverForegroundColor: Theme.onAccentColor
             visible: root.record.kind === "screenshot" && !!root.record.imagePath
+            variant: "accent"
             text: "Edit"
             width: parent.width; height: Math.max(40, Theme.controlHeight)
-            selected: true
-            selectedOverridesHover: true
-            pressedColor: Theme.accent
             activeFocusOnTab: true
             Accessible.role: Accessible.Button
             Accessible.name: "Edit screenshot"
@@ -123,8 +124,8 @@ Rectangle {
                     NotificationStore.hidePopups(root.record.key)
             }
             onClicked: edit()
-            Keys.onReturnPressed: { root.keyboardInteraction(); edit() }
-            Keys.onSpacePressed: { root.keyboardInteraction(); edit() }
+            Keys.onReturnPressed: root.keyboardInteraction()
+            Keys.onSpacePressed: root.keyboardInteraction()
         }
     }
 }

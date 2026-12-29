@@ -15,10 +15,18 @@ Item {
     signal launched()
     signal highlightedLabelChanged(string label)
 
+    readonly property var applicationIcons: DesktopEntries.applications.values.map(function(entry) {
+        return entry && entry.icon ? String(entry.icon) : ""
+    })
+
+    function syncIconBucket() {
+        if (visible) IconResolver.setBucket("drun", applicationIcons)
+        else IconResolver.clearBucket("drun")
+    }
+
     function iconSource(icon) {
         if (!icon) return ""
-        if (icon.startsWith("image://") || icon.startsWith("file://")) return icon
-        return icon.startsWith("/") ? "file://" + icon : "image://icon/" + icon
+        return IconResolver.iconSource(icon)
     }
 
     function normalizedQuery() {
@@ -122,8 +130,31 @@ Item {
         activateIndex(appList.currentIndex)
     }
 
+    // Defer bucket registration past the open morph so dock_icon_watch does not trigger mid-animation icon reloads.
+    Timer {
+        id: iconSyncTimer
+        interval: 420
+        repeat: false
+        onTriggered: root.syncIconBucket()
+    }
+
+    function scheduleIconBucket() {
+        if (visible) iconSyncTimer.restart()
+        else {
+            iconSyncTimer.stop()
+            IconResolver.clearBucket("drun")
+        }
+    }
+
+    Component.onCompleted: scheduleIconBucket()
+    Component.onDestruction: {
+        iconSyncTimer.stop()
+        IconResolver.clearBucket("drun")
+    }
+    onApplicationIconsChanged: if (visible) scheduleIconBucket()
     onQueryChanged: Qt.callLater(resetSelection)
     onVisibleChanged: {
+        scheduleIconBucket()
         if (visible) Qt.callLater(publishCurrentLabel)
     }
 
@@ -183,12 +214,8 @@ Item {
                 selected: appList.currentIndex === appRow.index
                 selectedOverridesHover: true
                 idleColor: "transparent"
-                hoverColor: (selected || focused) ? "transparent" : root.rowHoverColor
-                pressedColor: (selected || focused) ? "transparent" : root.rowHoverColor
                 selectedColor: "transparent"
                 foregroundColor: Theme.fg
-                hoverForegroundColor: (selected || focused) ? Theme.onAccentColor : Theme.fg
-                pressedForegroundColor: (selected || focused) ? Theme.onAccentColor : Theme.fg
                 selectedForegroundColor: Theme.onAccentColor
                 hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
                 pressScaleDelta: 0.012
