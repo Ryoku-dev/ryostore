@@ -491,7 +491,7 @@ def github_login() -> str:
 def fetch_store(tree: Path, shelf: str, item_id: str) -> None:
     """The newest list and this one folder. The Store itself is large."""
     run("git", "clone", "-q", "--depth", "1", "--branch", BRANCH, "--filter=blob:none", "--sparse", f"https://github.com/{STORE}.git", str(tree), check="Could not fetch the Store")
-    run("git", "sparse-checkout", "set", "--no-cone", f"/{shelf}/registry.json", f"/{shelf}/{item_id}/", cwd=tree, check="Could not fetch the Store")
+    run("git", "sparse-checkout", "set", "--no-cone", f"/{shelf}/registry.json", f"/{shelf}/{item_id}/", "/support.json", cwd=tree, check="Could not fetch the Store")
 
 
 def push(tree: Path, login: str, shelf: str, item_id: str, row: dict[str, Any], branch: str, title: str) -> tuple[str, str]:
@@ -499,8 +499,13 @@ def push(tree: Path, login: str, shelf: str, item_id: str, row: dict[str, Any], 
     registry = tree / shelf / "registry.json"
     rows = [other for other in read_json(registry).get(shelf, []) if other["id"] != item_id]
     write_json(registry, {"schema": 1, shelf: sorted([*rows, row], key=lambda other: other["id"])})
+    links = tree / "support.json"
+    if shelf == "subshells" and links.is_file():
+        others = {key: value for key, value in read_json(links).get(shelf, {}).items() if key != item_id}
+        link = tomllib.loads((tree / shelf / item_id / "item.toml").read_text(encoding="utf-8")).get("support")
+        write_json(links, {"schema": 1, shelf: others | ({item_id: link} if link else {})})
     run("git", "checkout", "-q", "-b", branch, cwd=tree, check="Could not make a branch")
-    run("git", "add", "-A", "-f", "--", f"{shelf}/{item_id}", f"{shelf}/registry.json", cwd=tree, check="Could not add your files")
+    run("git", "add", "-A", "-f", "--", f"{shelf}/{item_id}", f"{shelf}/registry.json", *(["support.json"] if links.is_file() else []), cwd=tree, check="Could not add your files")
     if not run("git", "status", "--porcelain", cwd=tree):
         raise Stop("The Store already has exactly this.")
     # GitHub's own address for the account, so nobody's real one ends up in the Store's history

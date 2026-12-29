@@ -18,17 +18,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  metadata:
+  pending:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.state == 'open'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     permissions:
-      contents: read
-      issues: write
-      pull-requests: write
+      pull-requests: read
       statuses: write
     env:
-      PYTHONDONTWRITEBYTECODE: '1'
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Mark the head pending before checkout or setup
@@ -72,6 +69,51 @@ jobs:
                   'target_url': f"https://github.com/{repository}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
               })
           PY
+
+  # Reads strangers' files and profiles, so its token can only read. It hands on one word and a commit.
+  support:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      verdict: ${{ steps.judge.outputs.verdict }}
+      head: ${{ steps.judge.outputs.head }}
+    steps:
+      - name: Check out trusted base tools only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha || (github.ref == 'refs/heads/unstable-dev' && github.sha) || github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Judge support links without running PR code
+        id: judge
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/submissions.py support
+
+  metadata:
+    needs: [pending, support]
+    # a support job that failed or was stopped counts as "a person must look"
+    if: always() && (github.event_name == 'workflow_dispatch' || github.event.pull_request.state == 'open')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      statuses: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      GH_TOKEN: ${{ github.token }}
+      SUPPORT_VERDICT: ${{ needs.support.outputs.verdict }}
+      SUPPORT_HEAD: ${{ needs.support.outputs.head }}
+    steps:
       - name: Check out trusted base tools only
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

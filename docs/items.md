@@ -41,6 +41,7 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 | `repo` | new items | the author's own repo, `https://github.com/<owner>/ryoku-<subshell\|widget\|other>-<id>`; the Store's copy has to match it ([CONTRIBUTING.md](../CONTRIBUTING.md)) |
 | `ryoku` | with `repo` | the Ryoku version the author last used it on, such as `2.0` |
 | `[access]` | when it applies | one plain sentence for each sensitive thing the item touches, shown in the Store under the description: `keybinds`, `network`, `commands`, `browser`, `cache`, `files`, `settings`, `clipboard`, `notifications`, `microphone`, `camera`, `screen`, `location`, `passwords` |
+| `[support]` | no | your own Ko-fi or Buy Me a Coffee page, for original subshells; see [Support link](#support-link) |
 | `origin` | no | `ryoku-original` for work written for Ryoku, without an upstream URL. A project URL in `upstream` implies `origin = "upstream"`. The item's own `repo` alone does not establish its origin |
 | `accent`, `surface` | no | `#rrggbb` Store colours; default `#7aa2f7` and `#101010` |
 | `preview` | no | default `preview.webp`; must be a 1920x1080 WebP |
@@ -385,6 +386,22 @@ modules = []
 [lifecycle]
 palette = "bin/palette"
 ```
+
+## Support link
+
+Made a complete subshell of your own? The Store can show a button to your Ko-fi or Buy Me a Coffee page:
+
+```toml
+[support]
+service = "kofi"     # or "buymeacoffee"
+page = "yourname"    # the name at the end of your page's address, not the address
+```
+
+- It is for original work, `origin = "ryoku-original"`. On a port the Store thanks the original project instead. A bar, dock or widget on its own cannot have one, and neither can a rice.
+- The page has to be yours. Put its address on your GitHub profile first: as the website, in the bio, as a social account, in the README of `<you>/<you>`, or in a `FUNDING.yml` in `<you>/<you>` or `<you>/.github`.
+- Only you can add or change it: the pull request comes from the account that owns `repo`.
+
+When the check cannot tell, a person looks at it. The build collects the links in `support.json`; never edit that file by hand.
 
 ## Generated output
 

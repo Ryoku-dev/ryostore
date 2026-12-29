@@ -18,6 +18,12 @@ listed = false
 # [access]
 # network = "Gets the forecast from open-meteo.com once an hour."
 
+# Your own Ko-fi or Buy Me a Coffee page, if you want a button to it in the Store. Only for a complete
+# subshell of your own, and your GitHub profile has to name the same page: docs/items.md, "Support link".
+# [support]
+# service = "kofi"
+# page = "yourname"
+
 [shell]
 entry = "qml/components/bar/example-subshell/Main.qml"
 standaloneBar = true

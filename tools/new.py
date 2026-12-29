@@ -102,6 +102,9 @@ def scaffold(
     if template == "subshell" and (only or contribution_id(item_id, "default") != f"{item_id}-default"):
         item_text = item_text.split("[[provides.preset]]", 1)[0].rstrip() + "\n"
         shutil.rmtree(destination / "data/presets")
+    if only or port is not None:
+        # A part on its own and a port have no support link.
+        item_text = re.sub(r"# Your own Ko-fi.*?\n\n", "", item_text, count=1, flags=re.DOTALL)
     if only:
         # One part on its own: the other part folders go, and only the bar has an entry and settings.
         for kind in list((destination / "qml/components").iterdir()):
