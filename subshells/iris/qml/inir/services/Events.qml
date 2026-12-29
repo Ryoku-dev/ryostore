@@ -30,6 +30,8 @@ Singleton {
         id: eventsFileView
         path: Qt.resolvedUrl(root.filePath)
         watchChanges: true
+        // no events yet is the usual first state, handled in onLoadFailed: not a warning
+        printErrors: false
         onLoaded: {
             const fileContents = eventsFileView.text()
             if (!fileContents || fileContents.trim() === "") {
@@ -55,7 +57,8 @@ Singleton {
                 Quickshell.execDetached(["mkdir", "-p", parentDir])
                 root.list = []
                 root.nextId = 1
-                root.saveToFile()
+                // later: stock Quickshell forgets a write started inside its own load signal
+                Qt.callLater(root.saveToFile)
             } else {
                 console.log("[Events] Error loading file:", error)
                 root.list = []
@@ -159,8 +162,8 @@ Singleton {
             createdAt: new Date().toISOString()
         }
         
-        root.list.push(event)
-        root.list = root.list // Trigger binding update
+        // Replace the array so QML bindings observe the new event immediately.
+        root.list = [...root.list, event]
         root.eventAdded(event)
         root.saveToFile()
         return event
@@ -169,10 +172,18 @@ Singleton {
     function removeEvent(id) {
         const index = root.list.findIndex(e => e.id === id)
         if (index !== -1) {
-            root.list.splice(index, 1)
-            root.list = root.list
+            const gone = root.list[index]
+            root.list = root.list.filter((_, i) => i !== index)
             root.eventRemoved(id)
             root.saveToFile()
+            Undo.offer(Translation.tr("Removed %1").arg(gone.title), () => {
+                if (root.list.some(e => e.id === gone.id)) return
+                const restored = root.list.slice()
+                restored.splice(Math.min(index, restored.length), 0, gone)
+                root.list = restored
+                root.eventAdded(gone)
+                root.saveToFile()
+            })
             return true
         }
         return false
@@ -181,9 +192,9 @@ Singleton {
     function updateEvent(id, updates) {
         const index = root.list.findIndex(e => e.id === id)
         if (index !== -1) {
-            root.list[index] = Object.assign({}, root.list[index], updates)
-            root.list = root.list
-            root.eventUpdated(root.list[index])
+            const updated = Object.assign({}, root.list[index], updates)
+            root.list = root.list.map((event, i) => i === index ? updated : event)
+            root.eventUpdated(updated)
             root.saveToFile()
             return true
         }

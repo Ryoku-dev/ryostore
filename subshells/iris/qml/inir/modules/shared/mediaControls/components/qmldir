@@ -1,0 +1,13 @@
+module inir.modules.shared.mediaControls.components
+
+PlayerBase 1.0 PlayerBase.qml
+PlayerArtwork 1.0 PlayerArtwork.qml
+PlayerProgress 1.0 PlayerProgress.qml
+PlayerInfo 1.0 PlayerInfo.qml
+PlayerControls 1.0 PlayerControls.qml
+PlayKey 1.0 PlayKey.qml
+PlayerLyrics 1.0 PlayerLyrics.qml
+PlayerPager 1.0 PlayerPager.qml
+MediaVisualizerOverlay 1.0 MediaVisualizerOverlay.qml
+
+MediaOrganicEdgeAura 1.0 MediaOrganicEdgeAura.qml

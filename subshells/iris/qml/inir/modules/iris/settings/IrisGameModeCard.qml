@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Layouts
 import inir.services
 import inir.modules.common
@@ -9,7 +8,7 @@ import inir.modules.common.widgets
 import inir.modules.iris.components
 import inir.modules.iris.style
 
-PlatformShape.StyleRect {
+Rectangle {
     id: card
 
     readonly property real d: IrisStyle.settingsDensity
@@ -21,6 +20,7 @@ PlatformShape.StyleRect {
             game.disableAnimations ?? true ? Translation.tr("animations") : "",
             game.disableEffects ?? true ? Translation.tr("blur") : "",
             game.suppressNotifications ?? true ? Translation.tr("banners") : "",
+            game.disableNiriAnimations ?? true ? Translation.tr("Niri's motion") : "",
             game.disableVisualizers ?? true ? Translation.tr("visualizers") : ""
         ].filter(part => part.length > 0)
     }
@@ -35,7 +35,7 @@ PlatformShape.StyleRect {
     radius: IrisStyle.radiusTile
     readonly property color plate: card.on ? IrisStyle.tintFill(IrisStyle.identity.green) : IrisStyle.readingCard
     color: card.plate
-    Behavior on color { ColorAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
+    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
 
     RowLayout {
         anchors.fill: parent

@@ -1,16 +1,14 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Layouts
 import Quickshell
 import inir
-import inir.modules.background.widgets
+import inir.modules.shared.background.widgets
 import inir.services
 import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
-import Ryoku.Ui.Singletons
 
 // The stack of a widget in its quick controls. `manage` is the Stack page of a widget that is in one: its pages in
 // order, how they turn and how to split them. `join` is a block of the Arrange page of one that is not: the widgets
@@ -64,7 +62,7 @@ ColumnLayout {
         Repeater {
             model: ScriptModel { values: root.stack ? root.stack.keys : [] }
 
-            PlatformShape.StyleRect {
+            Rectangle {
                 id: page
                 required property string modelData
                 required property int index
@@ -75,7 +73,7 @@ ColumnLayout {
                 radius: root.rowRadius
                 color: page.shown ? IrisStyle.tintFill(IrisStyle.accent)
                     : pageHover.hovered ? IrisStyle.fillHover : IrisStyle.fillQuiet
-                Behavior on color { ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
+                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.feedbackDuration; easing.type: IrisStyle.feedbackEasing } }
 
                 HoverHandler { id: pageHover; cursorShape: Qt.PointingHandCursor }
                 TapHandler { onTapped: root.turnTo(page.modelData) }
@@ -104,7 +102,7 @@ ColumnLayout {
                     }
                     IrisText {
                         Layout.fillWidth: true
-                        text: I18n.tr(page.facts.label)
+                        text: page.facts.label
                         font.pixelSize: IrisStyle.typeLabel
                         font.weight: page.shown ? IrisStyle.weight(Font.DemiBold) : IrisStyle.weight(Font.Normal)
                         elide: Text.ElideRight
@@ -183,7 +181,7 @@ ColumnLayout {
                 required property string modelData
                 readonly property var facts: root.entry(modelData)
                 icon: facts.glyph
-                label: I18n.tr(facts.label)
+                label: facts.label
                 onClicked: DesktopWidgetStacks.merge(root.widget.configEntryName, modelData)
             }
         }

@@ -18,7 +18,7 @@ Scope {
     id: root
 
     readonly property bool shown: GlobalStates.wallpaperSelectorOpen
-    readonly property bool barHosts: RyokuRuntime.barActive && Config.ready
+    readonly property bool barHosts: RyokuRuntime.fullActive || (RyokuRuntime.barActive && Config.ready)
 
     function show(mon) {
         GlobalStates.wallpaperSelectorTargetMonitor = String(mon ?? "")
@@ -36,7 +36,7 @@ Scope {
 
     Component.onCompleted: RyokuRuntime.acquire("wallpaperPicker")
     Component.onDestruction: {
-        root.hide()
+        if (!root.barHosts) root.hide()
         RyokuRuntime.release("wallpaperPicker")
     }
 
@@ -69,11 +69,20 @@ Scope {
                     right: true
                 }
 
+                Connections {
+                    target: picker.item
+                    ignoreUnknownSignals: true
+                    function onPresentChanged(): void { picker.held = picker.item?.present ?? false }
+                }
+
                 Loader {
                     id: picker
                     anchors.fill: parent
                     anchors.margins: IrisFrame.band
-                    active: win.here && (GlobalStates.wallpaperSelectorOpen || (picker.item?.present ?? false))
+                    // Held past the close until it has left; a binding on its own item would loop.
+                    property bool held: false
+                    active: win.here && (GlobalStates.wallpaperSelectorOpen || picker.held)
+                    onLoaded: picker.held = picker.item?.present ?? false
                     sourceComponent: IrisWallpaperPicker { screen: win.modelData }
                 }
             }

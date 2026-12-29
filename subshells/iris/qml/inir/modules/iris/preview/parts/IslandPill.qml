@@ -26,14 +26,14 @@ Item {
         shapes: [{ id: "island", x: 0, y: 0, width: pill.width, height: pill.height, radius: pill.radius }]
     }
     // A Design that draws the Island's face shows it here at rest, on a stand-in Island.
-    readonly property string faceUrl: pill.vertical ? "" : IrisDesign.skin("islandFace")
+    readonly property string faceUrl: pill.vertical && !IrisDesign.wears("island") ? "" : IrisDesign.skin("islandFace")
     Loader {
         id: face
         anchors.fill: parent
         active: pill.faceUrl.length > 0
         source: pill.faceUrl
         onLoaded: item.island = ({ compactMode: "clock", compactHeight: pill.height, faceRoom: Math.max(0, pill.width - pill.height), clockScale: 1, clockStyle: "time",
-            notch: false, bottomEdge: false, clockText: () => "" })
+            vertical: pill.vertical, notch: false, bottomEdge: false, clockText: () => "" })
     }
     IrisClock {
         visible: !pill.vertical && !face.item
@@ -42,7 +42,7 @@ Item {
         separatorColor: IrisStyle.secondaryAccent
     }
     IslandParts.IslandStackedClock {
-        visible: pill.vertical
+        visible: pill.vertical && !face.item
         anchors.centerIn: parent
         pixelSize: IrisStyle.typeHeadline
         accent: IrisStyle.secondaryAccent

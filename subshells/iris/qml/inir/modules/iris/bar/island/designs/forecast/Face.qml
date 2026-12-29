@@ -7,23 +7,14 @@ import inir.modules.common.widgets
 import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.widgets
+import inir.modules.iris.bar.island
 
 // Forecast · Hours: the time, then the next hours as the weather app's strip: now first, each hour its sky in colour
 // and its temperature. It moves on once an hour, never each minute. Without weather the entry is the day. Short of room
 // it shows fewer of the hours asked for, then lets go of their names: the Island never cuts one.
-Item {
+IslandFace {
     id: root
-    property var island: null
-    readonly property var modes: ["idle", "clock"]
-    readonly property real d: IrisStyle.density
-    readonly property real h: root.island?.compactHeight ?? 42
-    readonly property date now: DateTime.clock.date
-    readonly property color mark: root.island?.clockAccent ?? IrisStyle.accent
-    readonly property real figure: root.island?.figureSize ?? IrisStyle.typeHeadline
-    readonly property string face: root.island?.nothingLook ? IrisStyle.fontDot : IrisStyle.figureFace(root.figure)
-    readonly property real contentWidth: row.implicitWidth
-    // A slim strip lays each hour on one line.
-    readonly property bool stacks: root.h >= Math.round(34 * root.d)
+    contentWidth: row.along
 
     readonly property var options: Config.options?.iris?.bar?.faces?.forecast ?? ({})
     // Hours shown, now included (iris.bar.faces.forecast.hours).
@@ -31,21 +22,10 @@ Item {
     readonly property bool labels: root.options.labels !== false
     readonly property bool colour: root.options.colour !== false
     readonly property bool twelve: /ap/i.test(String(Config.options?.time?.format ?? "hh:mm"))
-    readonly property int hour: Math.floor(root.now.getTime() / 3600000)
     readonly property bool sky: Weather.enabled && Weather.hasData && !String(Weather.data?.temp ?? "--").startsWith("--")
-    readonly property real sunrise: IrisFaceData.dayShare(Weather.data?.sunrise)
-    readonly property real sunset: IrisFaceData.dayShare(Weather.data?.sunset)
-
     function degrees(text: var): string {
         const figure = String(text ?? "").match(/-?\d+(?:[.,]\d+)?/)
         return figure ? Math.round(parseFloat(figure[0].replace(",", "."))) + "°" : ""
-    }
-    // Night by the real sun when the weather said when it rises and sets, else by the hour.
-    function nightAt(at: var, fallback: bool): bool {
-        if (root.sunrise < 0 || root.sunset < 0)
-            return fallback
-        const share = (at.getHours() * 60 + at.getMinutes()) / 1440
-        return share < root.sunrise || share >= root.sunset
     }
     // Each sky in the colour it is known by: the sun yellow, rain and hail sky blue, a storm's bolt yellow; cloud, fog,
     // snow and the night stay in the text's own grey.
@@ -59,46 +39,27 @@ Item {
         return IrisStyle.textSecondary
     }
 
-    // The hours ahead, read against the day the weather was fetched (its slots carry only the hour).
+    // Slots already follow the forecast location. The first is the current hour.
     readonly property var cells: {
-        void root.hour
-        if (!root.sky)
-            return []
-        const now = new Date()
-        const night = Weather.isNightNow()
-        const glyph = Icons.getWeatherIcon(Weather.data?.wCode, night) ?? "cloud"
-        const first = { label: Translation.tr("Now"), glyph: glyph, temp: root.degrees(Weather.data?.temp) }
-        const base = new Date(Weather.lastUpdated)
-        base.setHours(0, 0, 0, 0)
-        const ahead = []
-        let day = 0
-        let last = -1
-        for (const slot of Array.from(Weather.data?.hourly ?? [])) {
-            const at = parseInt(String(slot?.label ?? "").split(":")[0])
-            if (isNaN(at))
-                continue
-            if (at < last)
-                day++
-            last = at
-            const when = new Date(base)
-            when.setDate(base.getDate() + day)
-            when.setHours(at, 0, 0, 0)
-            if (when.getTime() <= now.getTime())
-                continue
-            const dark = root.nightAt(when, slot?.isNight ?? false)
-            ahead.push({
-                label: Translation.locale.toString(when, root.twelve ? "h AP" : "HH"),
-                glyph: Icons.getWeatherIcon(slot?.code, dark) ?? "cloud",
-                temp: root.degrees(slot?.temp)
+        if (!root.sky) return []
+        const cells = [{
+            label: Translation.tr("Now"),
+            glyph: Icons.getWeatherIcon(Weather.data?.wCode, Weather.isNightNow()) ?? "cloud",
+            temp: root.upright ? root.degrees(Weather.data?.temp) : Weather.withRain(root.degrees(Weather.data?.temp), true)
+        }]
+        for (const slot of Array.from(Weather.data?.hourly ?? []).slice(1, root.count)) {
+            const hour = parseInt(String(slot.label).slice(0, 2))
+            if (!Number.isFinite(hour)) continue
+            cells.push({
+                label: Translation.locale.toString(new Date(2000, 0, 1, hour), root.twelve ? "h AP" : "HH"),
+                glyph: Icons.getWeatherIcon(slot.code, slot.isNight) ?? "cloud",
+                temp: root.upright ? root.degrees(slot.temp) : [root.degrees(slot.temp), Weather.probability(slot)].filter(Boolean).join(" · ")
             })
-            if (ahead.length >= root.count - 1)
-                break
         }
-        return [first].concat(ahead)
+        return cells
     }
 
-    // What the Island gives the face, and how many hours fit in it with their names or without.
-    readonly property real room: root.island?.faceRoom ?? Math.round(291 * root.d)
+    // How many hours fit in the room the Island gives the face, with their names or without.
     readonly property real glyphSize: Math.round((root.stacks ? 14 : 13) * root.d)
     FontMetrics {
         id: labelMetrics
@@ -122,6 +83,7 @@ Item {
         return root.stacks ? Math.max(label, sky) : label + Math.round(5 * root.d) + sky
     }
     readonly property var fitting: {
+        if (root.upright) return { count: root.cells.length, named: false }
         if (labelMetrics.font.pixelSize <= 0 || tempMetrics.font.pixelSize <= 0)
             return { count: root.cells.length, named: root.labels }
         const lead = clock.implicitWidth + 2 * row.spacing + 1
@@ -147,6 +109,7 @@ Item {
     readonly property var shownCells: root.cells.slice(0, root.fitting.count)
 
     // A new hour slides the strip in; the time beside it stays put.
+    readonly property string hour: Weather.data?.hourly?.[0]?.label ?? ""
     onHourChanged: if (IrisStyle.motionEnabled && root.sky) comes.restart()
     ParallelAnimation {
         id: comes
@@ -154,28 +117,17 @@ Item {
         SmoothedAnimation { target: strip; property: "opacity"; from: 0; to: 1; duration: IrisStyle.duration(360); velocity: -1 }
     }
 
-    Row {
+    IslandFaceLine {
         id: row
-        anchors.centerIn: parent
-        spacing: Math.round(10 * root.d)
-        IrisClock {
-            id: clock
-            anchors.verticalCenter: parent.verticalCenter
-            pixelSize: root.figure
-            family: root.face
-            separatorColor: root.mark
-        }
-        Rectangle {
-            anchors.verticalCenter: parent.verticalCenter
-            width: 1
-            height: Math.round(root.h * 0.46)
-            color: IrisStyle.hairlineStrong
-        }
-        Row {
+        face: root
+        IslandFaceClock { id: clock; face: root }
+        IslandFaceRule { face: root }
+        Grid {
             id: strip
             visible: root.cells.length > 0
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: Math.round(12 * root.d)
+            columns: root.upright ? 1 : Math.max(1, root.shownCells.length)
+            horizontalItemAlignment: Grid.AlignHCenter
+            spacing: Math.round((root.upright ? 6 : 12) * root.d)
             transform: Translate { id: arrival }
             Repeater {
                 model: root.shownCells
@@ -183,7 +135,7 @@ Item {
                     id: cell
                     required property var modelData
                     required property int index
-                    columns: root.stacks ? 1 : 2
+                    columns: root.stacks || root.upright ? 1 : 2
                     columnSpacing: Math.round(5 * root.d)
                     rowSpacing: 0
                     horizontalItemAlignment: Grid.AlignHCenter
@@ -196,19 +148,20 @@ Item {
                         font.features: ({ "tnum": 1 })
                         color: cell.index === 0 ? IrisStyle.text : IrisStyle.textTertiary
                     }
-                    Row {
-                        spacing: Math.round(2 * root.d)
+                    Grid {
+                        columns: root.upright ? 1 : 2
+                        spacing: Math.round((root.upright ? 0 : 2) * root.d)
+                        horizontalItemAlignment: Grid.AlignHCenter
+                        verticalItemAlignment: Grid.AlignVCenter
                         MaterialSymbol {
-                            anchors.verticalCenter: parent.verticalCenter
                             text: cell.modelData.glyph
                             fill: 1
                             iconSize: root.glyphSize
                             color: root.tintOf(cell.modelData.glyph)
                         }
                         IrisText {
-                            anchors.verticalCenter: parent.verticalCenter
                             text: cell.modelData.temp
-                            font.pixelSize: root.stacks ? IrisStyle.typeMeta : IrisStyle.typeFootnote
+                            font.pixelSize: root.upright ? IrisStyle.typeCaption : root.stacks ? IrisStyle.typeMeta : IrisStyle.typeFootnote
                             font.weight: IrisStyle.weight(Font.DemiBold)
                             font.features: ({ "tnum": 1 })
                             color: IrisStyle.text
@@ -218,24 +171,22 @@ Item {
             }
         }
         // No weather: the day, as Ledger keeps it.
-        Grid {
-            visible: root.cells.length === 0
-            anchors.verticalCenter: parent.verticalCenter
-            columns: root.stacks ? 1 : 2
-            columnSpacing: Math.round(6 * root.d)
-            verticalItemAlignment: Grid.AlignVCenter
+        Column {
+            visible: root.cells.length === 0 && !root.upright
             IrisText {
                 text: IrisFaceData.capitalized(Translation.locale.toString(root.now, "dddd"))
-                font.pixelSize: root.stacks ? IrisStyle.typeMeta : IrisStyle.typeFootnote
+                font.pixelSize: IrisStyle.typeMeta
                 font.weight: IrisStyle.weight(Font.DemiBold)
                 color: IrisStyle.text
             }
             IrisText {
+                visible: root.stacks
                 text: Translation.locale.toString(root.now, "d MMMM")
                 font.pixelSize: IrisStyle.typeCaption
                 font.weight: IrisStyle.weight(Font.Medium)
                 color: IrisStyle.textSecondary
             }
         }
+        IslandFaceStamp { visible: root.cells.length === 0 && root.upright; face: root }
     }
 }

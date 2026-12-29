@@ -11,6 +11,8 @@ Column {
     property var picked: []          // values, in order
     property bool ordered: true      // a flags row is a set: no figures
     property bool enabled_: true
+    // Words on the page: what is on in full ink after its place or a tick, what is off quiet, nothing filled.
+    property bool bare: false
     signal changed(var next)
 
     readonly property var pickedValues: Array.from(root.picked ?? []).map(entry => String(entry))
@@ -39,17 +41,19 @@ Column {
         readonly property int place: root.pickedValues.indexOf(String(chip.modelData.value))
         readonly property bool on: chip.place >= 0
         readonly property string glyph: String(chip.modelData.glyph ?? "")
-        implicitWidth: chipRow.implicitWidth + PrismTheme.dp(24)
+        implicitWidth: chipRow.implicitWidth + (root.bare ? PrismTheme.dp(18) : PrismTheme.dp(24))
         implicitHeight: PrismTheme.dp(30)
         Rectangle {
             anchors.fill: parent
             radius: height / 2
+            visible: !root.bare
             color: chip.on ? PrismTheme.solid : area.pressed ? PrismTheme.fillPress : area.containsMouse ? PrismTheme.fillHover : PrismTheme.fill
-            Behavior on color { ColorAnimation { duration: PrismTheme.ms(140); easing.type: Easing.OutCubic } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: PrismTheme.ms(140); easing.type: Easing.OutCubic } }
         }
         Row {
             id: chipRow
-            anchors.centerIn: parent
+            x: root.bare ? 0 : Math.round((parent.width - width) / 2)
+            anchors.verticalCenter: parent.verticalCenter
             spacing: PrismTheme.dp(6)
             Rectangle {
                 visible: chip.on && root.ordered
@@ -57,29 +61,29 @@ Column {
                 width: PrismTheme.dp(16)
                 height: width
                 radius: width / 2
-                color: PrismTheme.inkSolid
+                color: root.bare ? "transparent" : PrismTheme.inkSolid
                 PrismText {
                     anchors.centerIn: parent
                     text: String(chip.place + 1)
                     figures: true
-                    color: PrismTheme.solid
-                    font.pixelSize: PrismTheme.dp(9)
+                    color: root.bare ? PrismTheme.ink2 : PrismTheme.solid
+                    font.pixelSize: root.bare ? PrismTheme.caption : PrismTheme.dp(9)
                     font.weight: Font.Bold
                 }
             }
             PrismGlyph {
-                visible: chip.glyph.length > 0 && !(chip.on && root.ordered)
+                visible: text.length > 0 && !(chip.on && root.ordered)
                 anchors.verticalCenter: parent.verticalCenter
-                text: chip.glyph
+                text: root.bare && !root.ordered ? (chip.on ? "check" : "add") : chip.glyph
                 iconSize: PrismTheme.dp(14)
-                color: chip.on ? PrismTheme.inkSolid : PrismTheme.ink2
+                color: chip.on ? (root.bare ? PrismTheme.ink : PrismTheme.inkSolid) : PrismTheme.ink2
             }
             PrismText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Translation.tr(String(chip.modelData.label ?? chip.modelData.value))
                 font.pixelSize: PrismTheme.small
                 font.weight: Font.DemiBold
-                color: chip.on ? PrismTheme.inkSolid : PrismTheme.ink
+                color: root.bare ? (chip.on || area.containsMouse ? PrismTheme.ink : PrismTheme.ink2) : chip.on ? PrismTheme.inkSolid : PrismTheme.ink
             }
         }
         MouseArea {
@@ -125,6 +129,8 @@ Column {
         width: Math.min(root.width, PrismTheme.dp(320))
         height: PrismTheme.dp(32)
         glyph: "search"
+        bare: root.bare
+        searchMode: true
         placeholder: Translation.tr("Filter %1 available").arg(root.rest.length)
         onEdited: text => root.typed = text
         // Return adds the first match and clears the filter for the next one.

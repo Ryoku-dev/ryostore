@@ -58,19 +58,27 @@ PreviewScene {
                 x: -body.x; y: -body.y
                 width: body.scene.width; height: body.scene.height
                 visible: false
+                mipmap: IrisStyle.liquidGlass
                 sourceItem: body.glass ? body.scene.wallpaperView.textureItem : null
                 live: true
             }
             MultiEffect {
                 anchors.fill: frostSource
-                visible: body.glass
+                visible: body.glass && !IrisStyle.liquidGlass
                 source: frostSource
                 blurEnabled: true
                 blur: IrisStyle.glassBlurAmount
                 blurMax: IrisStyle.glassBlurMax
                 saturation: IrisStyle.glassSaturation
             }
-            Rectangle { anchors.fill: parent; visible: body.glass; color: ColorUtils.applyAlpha(IrisStyle.surfaceOpaque, IrisStyle.glassTint) }
+            PreviewLens {
+                anchors.fill: parent
+                backdrop: body.glass && IrisStyle.liquidGlass ? frostSource : null
+                radius: plate.radius
+                screenX: body.x
+                screenY: body.y
+            }
+            Rectangle { anchors.fill: parent; visible: body.glass && !IrisStyle.liquidGlass; color: ColorUtils.applyAlpha(IrisStyle.surfaceOpaque, IrisStyle.glassTint) }
             Item { id: host; anchors.fill: parent }
             IrisGlassEdge { anchors.fill: parent; visible: (body.glass || IrisStyle.edgeLit) && shown; radius: plate.radius }
         }

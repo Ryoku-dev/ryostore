@@ -22,6 +22,29 @@ TextField {
     Material.containerStyle: Appearance.regaliaEverywhere ? Material.Filled : Material.Outlined
     renderType: Text.QtRendering
 
+    // The option it edits: while it differs from the factory text, a mark at its end puts it back.
+    property var setting: ""
+    // Ryoku: gone where its option is Ryoku's or does nothing here.
+    readonly property RyokuGate ryoku: RyokuGate { setting: root.setting; row: root }
+    readonly property SettingDefault factoryState: SettingDefault {
+        setting: root.setting
+        describe: value => typeof value === "string" && value.length < 48 ? value : ""
+    }
+    Binding {
+        target: root
+        property: "rightPadding"
+        value: resetMark.width + 16
+        when: resetMark.shown
+    }
+    SettingResetMark {
+        id: resetMark
+        z: 2
+        anchors.right: parent.right
+        anchors.rightMargin: 8
+        anchors.verticalCenter: parent.verticalCenter
+        states: [root.factoryState]
+    }
+
     // Settings search integration
     property bool enableSettingsSearch: true
     property int settingsSearchOptionId: -1
@@ -123,8 +146,8 @@ TextField {
             border.width: Appearance.editorialEverywhere ? (root.activeFocus ? 2 : 1) : 0
             border.color: Appearance.editorialEverywhere
                 ? (root.activeFocus ? Appearance.editorial.focusRing : root.hovered ? Appearance.editorial.edge : Appearance.editorial.rule) : "transparent"
-            Behavior on color { enabled: Appearance.animationsEnabled; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration } }
-            Behavior on border.color { enabled: Appearance.animationsEnabled; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration } }
+            Behavior on color { enabled: Appearance.colourFades; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration } }
+            Behavior on border.color { enabled: Appearance.colourFades; ColorAnimation { duration: Appearance.animation.elementMoveFast.duration } }
 
             Rectangle {
                 anchors {

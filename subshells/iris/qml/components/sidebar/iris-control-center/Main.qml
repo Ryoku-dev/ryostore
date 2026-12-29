@@ -11,6 +11,7 @@ import Quickshell.Wayland
 import inir
 import inir.modules.common
 import inir.modules.iris.control
+import inir.modules.iris.state
 
 Item {
     id: root
@@ -21,22 +22,42 @@ Item {
     property real availableWidth: 0
     property real availableHeight: 0
     readonly property string placement: "right"
-    readonly property bool barHosts: RyokuRuntime.barActive && Config.ready
+    readonly property bool barHosts: RyokuRuntime.fullActive || (RyokuRuntime.barActive && Config.ready)
 
     signal closeRequested()
+    property bool toggled: false
 
     width: 0
     height: 0
 
     function sync() {
-        if (root.active && !GlobalStates.controlPanelOpen) GlobalStates.controlPanelOpen = true
+        // Where a family or the bar draws the panel, each press is a toggle and Ryoku keeps no open state: its
+        // click-away surface would lie over the panel and close it at the first click.
+        const family = RyokuRuntime.fullActive ? GlobalStates.familyVerb("controlPanel", "toggle") : null
+        const toggle = family ?? (root.barHosts ? () => GlobalStates.controlPanelOpen = !GlobalStates.controlPanelOpen : null)
+        if (toggle) {
+            if (root.active) {
+                // Once an opening: a part loaded for this press can be asked twice, and two toggles close it again.
+                if (!root.toggled) toggle()
+                // Later: closing inside the change that set `active` leaves Ryoku thinking the route still open.
+                Qt.callLater(root.closeRequested)
+            }
+            root.toggled = root.active
+            return
+        }
+        if (root.active && !GlobalStates.controlPanelOpen) {
+            // With no Island the panel opens as it does from upstream's Stage: apart from the Island, on its own.
+            IrisState.morphOwner = "stage"
+            GlobalStates.controlPanelOpen = true
+        }
         else if (!root.active && GlobalStates.controlPanelOpen) GlobalStates.controlPanelOpen = false
     }
-    onActiveChanged: root.sync()
+    // One run for the first load, where the change and the completion both ask: two toggles closed it again.
+    onActiveChanged: Qt.callLater(root.sync)
     Connections {
         target: GlobalStates
         function onControlPanelOpenChanged(): void {
-            if (root.active && !GlobalStates.controlPanelOpen) root.closeRequested()
+            if (root.active && !GlobalStates.controlPanelOpen) Qt.callLater(root.closeRequested)
         }
     }
     Component.onCompleted: {
@@ -44,7 +65,8 @@ Item {
         Qt.callLater(root.sync)
     }
     Component.onDestruction: {
-        if (GlobalStates.controlPanelOpen) GlobalStates.controlPanelOpen = false
+        // Ryoku drops this part some seconds after its route closes: only its own window's panel goes with it.
+        if (!root.barHosts && GlobalStates.controlPanelOpen) GlobalStates.controlPanelOpen = false
         RyokuRuntime.release("sidebar")
     }
 
@@ -72,7 +94,6 @@ Item {
                 id: center
                 anchors.fill: parent
                 screenData: win.screen
-                standalone: true
             }
         }
     }

@@ -1,0 +1,108 @@
+{
+  "id": "ii",
+  "kind": "family",
+  "configKey": "material",
+  "settings": {
+    "settingsOverlay": {
+      "key": "material.settingsUi.overlayMode",
+      "fallback": false
+    },
+    "barAutoHide": {
+      "key": "material.bar.autoHide.enable",
+      "fallback": false
+    },
+    "dockEnabled": {
+      "key": "material.dock.enable",
+      "fallback": true
+    },
+    "globalStyle": {
+      "key": "material.style"
+    },
+    "sidebarScreens": {
+      "key": "material.sidebar.screenList"
+    },
+    "barMediaWidth": {
+      "key": "material.bar.media.maxWidth",
+      "fallback": 220
+    }
+  },
+  "widgetDesign": {
+    "key": "design",
+    "shared": "background.widgets.design",
+    "plain": "individual",
+    "choices": ["individual", "instrument", "readout", "iris", "prism"],
+    "faces": [
+      { "value": "iris", "label": "Shima", "glyph": "blur_on", "family": "iris", "part": "widgetFace", "ignores": ["borderOpacity", "borderWidth"] },
+      { "value": "prism", "label": "Prism", "glyph": "flare", "family": "iris", "part": "widgetPrism",
+        "ignores": ["showBorder", "borderOpacity", "borderWidth", "showWeather"] }
+    ]
+  },
+  "flags": { "widgetFreeSize": true, "sharedDesktop": true },
+  "name": "Material",
+  "summary": "Material 3 Expressive panels, bars, docks and widgets in nine global styles.",
+  "tagline": "Modular bars, sidebars and Material controls.",
+  "icon": "dashboard",
+  "art": "bloom",
+  "glyph": "coin",
+  "version": "2.36.50",
+  "provides": "modules/ii",
+  "parts": {
+    "critical": "critical/ShellIiCriticalPanels.qml",
+    "panels": "ShellIiPanelsImpl.qml",
+    "editStage": "edit/MaterialEditStage.qml",
+    "widgetOutfit": "edit/MaterialWidgetOutfit.qml",
+    "widget.sizeGrip": "edit/MaterialSizeGrip.qml",
+    "widgetLook": "widgets/MaterialWidgetLook.qml",
+    "widgetPlate": "widgets/MaterialWidgetPlate.qml",
+    "settingsApp": "settings/MaterialSettingsApp.qml",
+    "settingsHost": "settings/SettingsHost.qml",
+    "config": "MaterialConfigSchema.qml",
+    "layout": "MaterialLayout.qml",
+    "welcome": "welcome/MaterialWelcome.qml"
+  },
+  "enabledPanels": [
+    "iiBar",
+    "iiBackground",
+    "iiBackdrop",
+    "iiBootGreeting",
+    "iiCheatsheet",
+    "iiControlPanel",
+    "iiDock",
+    "iiEqualizer",
+    "iiLock",
+    "iiMediaControls",
+    "iiNotificationPopup",
+    "iiOnScreenDisplay",
+    "iiOnScreenKeyboard",
+    "iiOverlay",
+    "iiOverview",
+    "iiPolkit",
+    "iiRegionSelector",
+    "iiScreenCorners",
+    "iiSessionScreen",
+    "iiSidebarLeft",
+    "iiSidebarRight",
+    "iiTilingOverlay",
+    "iiVerticalBar",
+    "iiWallpaperSelector",
+    "iiWallpaperLauncher",
+    "iiCoverflowSelector",
+    "iiClipboard",
+    "iiShellUpdate",
+    "iiRecordingOsd",
+    "iiDashboard",
+    "iiMascotCompanion"
+  ],
+  "switch": {
+    "name": "Switch to ii Panel Family",
+    "description": "Use the Material ii panel layout",
+    "icon": "dashboard",
+    "keywords": [
+      "family",
+      "panel",
+      "ii",
+      "material",
+      "layout"
+    ]
+  }
+}

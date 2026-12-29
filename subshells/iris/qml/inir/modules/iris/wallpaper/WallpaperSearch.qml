@@ -23,8 +23,11 @@ Rectangle {
     implicitHeight: Math.round(36 * root.d)
     implicitWidth: Math.round(280 * root.d)
     radius: IrisStyle.capsule(height)
-    color: field.activeFocus ? IrisStyle.fill : IrisStyle.fillQuiet
-    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+    // Album writes on a line of the page.
+    readonly property bool lined: IrisDesign.album
+    color: root.lined ? "transparent" : field.activeFocus ? IrisStyle.fill : IrisStyle.fillQuiet
+    Rectangle { visible: root.lined; y: parent.height - 1; width: parent.width; height: 1; color: field.text.length > 0 ? IrisStyle.text : IrisStyle.textTertiary }
+    Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
 
     Connections {
         target: root.engine
@@ -34,11 +37,11 @@ Rectangle {
     MaterialSymbol {
         id: glyph
         anchors.left: parent.left
-        anchors.leftMargin: Math.round(12 * root.d)
+        anchors.leftMargin: root.lined ? 0 : Math.round(12 * root.d)
         anchors.verticalCenter: parent.verticalCenter
         text: root.engine.pathMode ? "drive_file_move" : "search"
         iconSize: Math.round(17 * root.d)
-        color: field.text.length > 0 ? IrisStyle.accent : IrisStyle.subtext
+        color: field.text.length === 0 ? IrisStyle.subtext : root.lined ? IrisStyle.text : IrisStyle.accent
     }
     // A pivot (a tag, a colour, an uploader, "like this one") stands in the field as a token; × goes back.
     Rectangle {
@@ -106,6 +109,7 @@ Rectangle {
         font.pixelSize: IrisStyle.typeLabel
         clip: true
         focus: true
+        Component.onCompleted: field.text = root.engine.query
         onTextChanged: root.engine.setQuery(field.text.trim().length === 0 ? "" : field.text.trim())
         Keys.onPressed: event => {
             if (event.key === Qt.Key_Escape && field.text.length > 0) { field.text = ""; event.accepted = true; return }
@@ -128,7 +132,7 @@ Rectangle {
         IrisText {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width
-            visible: field.text.length === 0
+            visible: field.text.length === 0 && !field.inputMethodComposing
             text: root.engine.searchHint
             elide: Text.ElideRight
             color: IrisStyle.muted

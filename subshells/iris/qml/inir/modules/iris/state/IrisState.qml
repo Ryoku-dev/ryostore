@@ -5,11 +5,18 @@ import QtQuick
 import Quickshell
 import inir
 import inir.modules.common
+import inir.modules.iris.style
+import inir.services
 
 // iRiS's own shell state: what its surfaces publish to each other and what its IPC asks of them. It travels with
 // iRiS; the base never reads it.
 Singleton {
     id: root
+
+    readonly property bool worn: Plugins.active === "iris"
+
+    property string sessionActionRequest: ""
+    onWornChanged: if (!worn) sessionActionRequest = ""
 
     property real levelQuietUntil: 0
     function quietLevels(): void { root.levelQuietUntil = Date.now() + 700 }
@@ -56,7 +63,12 @@ Singleton {
     property int chassisEpoch: 0
     onEditChanged: {
         if (!edit) { editSelection = ""; editTarget = "" }
-        else if (GlobalStates.widgetEditMode) GlobalStates.setWidgetEditMode(false)
+        else {
+            GlobalStates.settingsOverlayOpen = false
+            arrange = false
+            islandPageRequest = ""
+            if (GlobalStates.widgetEditMode) GlobalStates.setWidgetEditMode(false)
+        }
         if (edit && studioOpen) studioOpen = false
     }
     onEditSelectionChanged: if (editSelection.length > 0) editTarget = ""
@@ -71,6 +83,9 @@ Singleton {
     // iRiS Studio, the panel form of Customize, is open. It and Customize on the shell never show together.
     property bool studioOpen: false
     onStudioOpenChanged: if (studioOpen && edit) edit = false
+    // IrisDesktopMenu popups that exist now. A host that holds the keyboard exclusively lets go while one is up: Niri
+    // keeps exclusive focus on the layer that took it first, and a menu over Settings never got its arrows or Esc.
+    property int menusUp: 0
     // Customize, in the form the person chose (iris.appearance.customize), on a target ("" = where it was).
     function openCustomize(target): void {
         const wanted = String(target ?? "")
@@ -140,6 +155,25 @@ Singleton {
         GlobalStates.wallpaperSelectorOpen = false
         GlobalStates.wallpaperLauncherOpen = false
     }
+    // Home (album/home): Album's page over the desktop. It is Album's launcher: whatever opens the search (a key, the Dock,
+    // a hot corner, IPC) opens Home there and Spotlight in iRiS's own face, with no setting to follow. Asked not to be, it
+    // still searches by itself while it is up.
+    property bool homeOpen: false
+    readonly property bool homeLaunches: IrisDesign.wears("home") && (homeOpen || (Config.options?.iris?.home?.launcher ?? true))
+    function closeHome(): void {
+        GlobalStates.searchOpen = false
+        homeOpen = false
+    }
+    onHomeOpenChanged: {
+        GlobalStates.searchOpen = homeOpen
+        if (!homeOpen) return
+        orbitOpen = false
+        edit = false
+        GlobalStates.controlPanelOpen = false
+        GlobalStates.wallpaperSelectorOpen = false
+        GlobalStates.widgetEditMode = false
+        GlobalStates.settingsOverlayOpen = false
+    }
     // Whether any output's Island is expanded, published for `inir iris status`.
     property bool islandExpanded: false
     property string islandShape: ""
@@ -150,17 +184,25 @@ Singleton {
     // Center's arranging ends with the panel, Customize with the desktop widget editor.
     Connections {
         target: GlobalStates
-        function onSearchOpenChanged(): void { if (GlobalStates.searchOpen) root.orbitOpen = false }
+        enabled: root.worn
+        function onSearchOpenChanged(): void {
+            if (GlobalStates.searchOpen) root.orbitOpen = false
+            root.homeOpen = GlobalStates.searchOpen && root.homeLaunches
+        }
+        function onSettingsOverlayOpenChanged(): void { if (GlobalStates.settingsOverlayOpen) root.closeHome() }
+        function onScreenLockedChanged(): void { if (GlobalStates.screenLocked) root.closeHome() }
         function onWallpaperSelectorOpenChanged(): void { if (GlobalStates.wallpaperSelectorOpen) root.orbitOpen = false }
         function onWallpaperLauncherOpenChanged(): void { if (GlobalStates.wallpaperLauncherOpen) root.orbitOpen = false }
         function onControlPanelOpenChanged(): void { if (!GlobalStates.controlPanelOpen) root.controlEdit = false }
-        function onWidgetEditModeChanged(): void { if (GlobalStates.widgetEditMode) root.edit = false }
+        function onWidgetEditModeChanged(): void { if (GlobalStates.widgetEditMode) { root.edit = false; root.closeHome() } }
+        function onSessionOpenChanged(): void { if (!GlobalStates.sessionOpen) root.sessionActionRequest = "" }
     }
 
     // The lock shows seconds while it is rehearsed unlocked, so the clock ticks each second meanwhile.
     Binding {
         target: GlobalStates
         property: "clockShowsSeconds"
+        when: root.worn
         value: root.lockEdit && (Config.options?.iris?.lock?.type?.seconds ?? false)
     }
 }

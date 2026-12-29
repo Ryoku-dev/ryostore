@@ -8,7 +8,10 @@ import Quickshell
 import inir
 import inir.services
 import inir.modules.common
+import inir.modules.common.widgets
+import inir.modules.common.glyph
 import inir.modules.iris.style
+import inir.modules.iris.components
 import inir.modules.iris.background
 
 Item {
@@ -182,6 +185,16 @@ Item {
                 asynchronous: false
                 cache: false
             }
+            GlyphField {
+                surface: "lockScreen"
+                anchors.fill: parent
+                source: wallpaper
+                tracker: root
+                active: IrisStyle.motionEnabled && root.painted && !root.editing && !root.leaving && !root.graded && !root.playsVideo && !root.playsGif && root.fillMode === Image.PreserveAspectCrop
+                reach: Math.round(Math.min(220, Math.max(120, Math.min(root.width, root.height) * 0.16)) * root.d)
+                tint: IrisStyle.accent
+                warmth: IrisStyle.secondaryAccent
+            }
             Loader {
                 anchors.fill: parent
                 active: root.playsGif
@@ -195,13 +208,11 @@ Item {
             Loader {
                 anchors.fill: parent
                 active: root.playsVideo
-                sourceComponent: Video {
-                    source: "file://" + root.wallpaperPath
+                sourceComponent: VideoCrossfader {
+                    source: root.wallpaperPath
                     fillMode: root.fillMode === Image.PreserveAspectFit
                         ? VideoOutput.PreserveAspectFit : VideoOutput.PreserveAspectCrop
-                    loops: MediaPlayer.Infinite
-                    muted: true
-                    autoPlay: true
+                    enableTransitions: false
                 }
             }
         }
@@ -305,6 +316,16 @@ Item {
             visible: root.dim > 0.001
             color: Qt.rgba(0, 0, 0, root.dim) // iris-literal: user dim, black by definition
         }
+    }
+
+    // A Design may stand the lock in the song's air (`lockAir`).
+    Item {
+        id: songAir
+        anchors.fill: parent
+        visible: root.painted && !root.designed
+        opacity: root.presence
+        readonly property bool sings: IrisLockOptions.enabled("media")
+        IrisSkin { part: "lockAir"; host: songAir }
     }
 
     // An explicit texture: handing the scene to MultiEffect directly hides the scene itself.

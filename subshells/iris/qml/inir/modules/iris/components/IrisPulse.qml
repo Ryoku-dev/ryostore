@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import inir.modules.common.widgets
 import inir.modules.iris.style
 
@@ -29,7 +28,7 @@ Item {
 
     Component {
         id: mark
-        PlatformShape.StyleRect {
+        Rectangle {
             id: face
             property bool drawing: false
             antialiasing: true

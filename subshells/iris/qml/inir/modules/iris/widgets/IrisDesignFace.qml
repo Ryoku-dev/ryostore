@@ -6,5 +6,5 @@ import inir.modules.iris.style
 IrisWidgetFace {
     id: root
     property string part: ""
-    designFace: IrisDesign.skin(root.part)
+    designFace: root.printFor(root.part)
 }

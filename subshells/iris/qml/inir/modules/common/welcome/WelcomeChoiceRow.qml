@@ -1,15 +1,8 @@
 import QtQuick
-import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Shapes
-import Quickshell
-import Quickshell.Io
-import Quickshell.Widgets
-import inir.services
-import inir.modules.common
 import inir.modules.common.widgets
-import inir.modules.common.functions
 
+// Stable families still use this row while the new wizard loads posters.
 RippleButton {
     readonly property var root: WelcomeHost.wizard
     id: choiceRow
@@ -35,14 +28,6 @@ RippleButton {
     contentItem: Item {
         anchors.fill: parent
 
-        Rectangle {
-            anchors.fill: parent
-            radius: choiceRow.buttonRadius
-            color: "transparent"
-            border.width: choiceRow.selected ? 1 : 0
-            border.color: ColorUtils.applyAlpha(root.welcomeAccent, 0.58)
-        }
-
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 14
@@ -53,15 +38,7 @@ RippleButton {
                 Layout.preferredWidth: choiceRow.compactRow ? 28 : 34
                 Layout.preferredHeight: choiceRow.compactRow ? 28 : 34
 
-                MaterialCookie {
-                    anchors.centerIn: parent
-                    visible: root.welcomeChoiceMark && choiceRow.selected && !choiceRow.compactRow
-                    implicitSize: 32
-                    sides: 8
-                    color: ColorUtils.applyAlpha(root.welcomeSurfaceHighest, 0.96)
-                }
-
-                MaterialSymbol {
+                WelcomeIcon {
                     anchors.centerIn: parent
                     text: choiceRow.symbol
                     iconSize: choiceRow.compactRow ? 17 : 19
@@ -114,7 +91,7 @@ RippleButton {
                 }
             }
 
-            MaterialSymbol {
+            WelcomeIcon {
                 visible: choiceRow.selected
                 text: "check"
                 iconSize: 16

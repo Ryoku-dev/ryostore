@@ -10,6 +10,7 @@ Item {
     id: root
 
     property real value: 0
+    property bool wheelEnabled: true
     property bool seekable: true
     // Apple: a capsule track that thickens under the pointer and a white thumb. Nothing (S4): a row of dots. Synth: a
     // fader, a thin blue run over ticks with a cap. Gel: a glossy accent run and a pearl knob.
@@ -33,7 +34,7 @@ Item {
     property string voice: ""
     // What a voiced skin prints the value from (Folio's ruler, Console's dots): the row's own numbers.
     property var range: null
-    activeFocusOnTab: root.seekable
+    activeFocusOnTab: activeFocus || root.seekable
 
     property real dragValue: -1
     readonly property bool dragging: pointer.pressed
@@ -96,7 +97,7 @@ Item {
             color: root.synth ? IrisStyle.synthLedOff : Qt.rgba(root.trackColor.r, root.trackColor.g, root.trackColor.b, Math.max(root.trackColor.a, 0.1))
         }
         Item {
-            width: bar.width * root.shownValue
+            width: Math.round(bar.width * root.shownValue * 2) / 2
             height: bar.height
             clip: true
             Rectangle {
@@ -144,14 +145,13 @@ Item {
         width: Math.round((root.synth ? (root.engaged ? 12 : 10) : root.engaged ? 20 : 18) * IrisStyle.density)
         height: root.synth ? Math.round(20 * IrisStyle.density) : width
         radius: root.synth ? IrisStyle.synthCapRadius : IrisStyle.capsule(width)
-        x: Math.max(0, Math.min(bar.width - width, bar.width * root.shownValue - width / 2))
+        x: Math.max(0, Math.min(bar.width - width, Math.round(bar.width * root.shownValue * 2) / 2 - width / 2))
         anchors.verticalCenter: parent.verticalCenter
-        color: root.synth ? IrisStyle.synthCap : IrisStyle.ryokuFrontend ? IrisStyle.text : IrisStyle.onTint
+        color: root.synth ? IrisStyle.synthCap : IrisStyle.onTint
         // A white knob on a light plate is only its edge once Shadows is at 0: a hairline of ink keeps it (Apple's
-        // thumb carries one too). Under dark ink it is white on white and draws nothing. Ryoku's frontend inks the knob
-        // in the text colour, so its edge is the light veil.
+        // thumb carries one too). Under dark ink it is white on white and draws nothing.
         border.width: root.synth || root.gel ? 0 : 1
-        border.color: IrisStyle.ryokuFrontend ? IrisStyle.veilLight : Qt.rgba(IrisStyle.text.r, IrisStyle.text.g, IrisStyle.text.b, 0.16)
+        border.color: Qt.rgba(IrisStyle.text.r, IrisStyle.text.g, IrisStyle.text.b, 0.16)
         Behavior on width { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
         Loader {
             active: root.gel
@@ -255,6 +255,7 @@ Item {
         property real wheelAccumulator: 0
         Kit.WheelIntent { id: wheelIntent; hovered: pointer.containsMouse }
         onWheel: wheel => {
+            if (!root.wheelEnabled) { wheel.accepted = false; return }
             if (!wheelIntent.take(wheel)) return
             const delta = (wheel.angleDelta.y || wheel.angleDelta.x) || (wheel.pixelDelta.y || wheel.pixelDelta.x) * 4
             pointer.wheelAccumulator += delta

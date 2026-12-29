@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.services as Ryoku
 import inir.services
 import inir.modules.iris.style
 import inir.modules.iris.frame
@@ -14,7 +13,7 @@ PreviewScene {
     readonly property real naturalWidth: Math.round(440 * shapeRoot.d)
     readonly property real naturalHeight: Math.round(260 * shapeRoot.d)
     readonly property bool notch: shapeRoot.opt("iris.bar.notch", false)
-    readonly property bool dockNotch: Ryoku.Dock.designCfg("shima", "notch", true)
+    readonly property bool dockNotch: shapeRoot.opt("iris.dock.notch", false)
     readonly property real rest: IrisFrame.islandBand
     readonly property real gap: shapeRoot.notch ? 0 : Math.round(14 * shapeRoot.d)
     readonly property real dockThick: IrisFrame.dockBand

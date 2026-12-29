@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import inir.modules.iris.style
 import inir.services
 import inir.modules.iris.widgets
 
@@ -14,7 +15,7 @@ Item {
     readonly property real disc: week.face.pick(20, 24, 32)
     readonly property var days: {
         // The month widget's own week start; a face without one follows the language.
-        const first = Number(week.face.widget?.weekStart ?? Translation.locale.firstDayOfWeek ?? 1) % 7
+        const first = Number(week.face.widget?.weekStart ?? IrisStyle.weekStart) % 7
         const start = new Date(week.today.getFullYear(), week.today.getMonth(), week.today.getDate())
         start.setDate(start.getDate() - (start.getDay() - first + 7) % 7)
         const out = []

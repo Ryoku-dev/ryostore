@@ -94,7 +94,7 @@ Item {
             Keys.onEscapePressed: root.dismissed()
             IrisText {
                 anchors.verticalCenter: parent.verticalCenter
-                visible: filterInput.text.length === 0
+                visible: filterInput.text.length === 0 && !filterInput.inputMethodComposing
                 text: Translation.tr("Search %1").arg(root.accessibleName)
                 color: IrisStyle.muted
                 font.pixelSize: IrisStyle.typeLabel
@@ -139,7 +139,7 @@ Item {
                 color: cell.pressed ? IrisStyle.fillActive
                     : cell.chosen ? IrisStyle.selectionFill
                     : cell.containsMouse ? IrisStyle.fillHover : "transparent"
-                Behavior on color { ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
+                Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
             }
             MaterialSymbol {
                 id: extraGlyph

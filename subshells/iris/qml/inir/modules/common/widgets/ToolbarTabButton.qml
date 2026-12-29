@@ -28,7 +28,7 @@ RippleButton {
     // label sat outside the face and the tab read as two disconnected pieces.
     // The face belongs to the whole tab: RippleButton's own CookieFace covers the
     // background, which means an icon-only tab morphs to cookie6 and a labelled
-    // one becomes a scalloped pill: one silhouette, whatever the tab's width.
+    // one becomes a scalloped pill — one silhouette, whatever the tab's width.
     cookieMorphing: Appearance.cookieEverywhere
     toggled: (Appearance.regaliaEverywhere || Appearance.cookieEverywhere) && root.current
     colBackgroundToggled: Appearance.regaliaEverywhere ? Appearance.regalia.primaryPlate

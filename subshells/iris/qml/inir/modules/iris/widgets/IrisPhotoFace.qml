@@ -13,7 +13,7 @@ import inir.modules.iris.style
 // and an empty frame that asks for a picture to be dropped on it.
 IrisWidgetFace {
     id: root
-    designFace: IrisDesign.skin("widgetPhoto")
+    designFace: root.printFor("widgetPhoto")
 
     readonly property bool empty: String(root.widget.currentPath ?? "").length === 0
     readonly property bool failed: !root.empty && Boolean(root.widget.activeFailed)
@@ -86,7 +86,7 @@ IrisWidgetFace {
             glyph: "skip_next"
             name: Translation.tr("Next picture")
             tint: IrisStyle.onMedia
-            color: IrisStyle.onMediaFill
+            plate: IrisStyle.onMediaFill
             onActivated: root.widget.advance(1, false)
         }
     }
@@ -95,7 +95,7 @@ IrisWidgetFace {
     FaceHeader {
         id: blankHead
         face: root
-        visible: !root.showsPicture && root.large
+        visible: !root.showsPicture && root.large && !root.album
         width: parent.width
         glyph: "photo"
         text: Translation.tr("Image")
@@ -104,7 +104,8 @@ IrisWidgetFace {
     FaceBlank {
         face: root
         visible: !root.showsPicture
-        y: root.large ? blankHead.height + root.dp(24) : Math.round((parent.height - height) / 2)
+        marked: true
+        y: restY(parent.height, root.large ? blankHead.height + root.dp(24) : Math.round((parent.height - height) / 2))
         width: parent.width
         glyph: root.dropping ? "download" : root.failed ? "broken_image" : "add_photo_alternate"
         tint: root.tint

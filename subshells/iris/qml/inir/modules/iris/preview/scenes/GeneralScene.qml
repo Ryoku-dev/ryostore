@@ -41,7 +41,7 @@ PreviewScene {
         height: Math.round(132 * generalRoot.d)
         radius: IrisStyle.radiusSheet
         color: generalRoot.lowPower ? IrisStyle.surfaceOpaque : IrisStyle.bodySurface
-        Behavior on color { ColorAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(220); easing.type: IrisStyle.feedbackEasing } }
         Column {
             anchors.centerIn: parent
             spacing: Math.round(2 * generalRoot.d)

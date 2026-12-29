@@ -5,7 +5,6 @@ import inir.modules.common
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Ryoku.Ui.Singletons
 import inir.services
 
 Singleton {
@@ -76,7 +75,7 @@ Singleton {
                 musicReconizedProc.running = true
             } else {
                 Quickshell.execDetached(["notify-send", Translation.tr("Music Recognized"), root.recognizedTrack.title + " - " + root.recognizedTrack.subtitle, "-a", "Shell"])
-                Spawn.runApp(["xdg-open", root.recognizedTrack.url], { label: "browser" });
+                Qt.openUrlExternally(root.recognizedTrack.url);
             }
         } catch(e) {
             Quickshell.execDetached(["notify-send", Translation.tr("Couldn't recognize music"), Translation.tr("Perhaps what you're listening to is too niche"), "-a", "Shell"])
@@ -86,7 +85,7 @@ Singleton {
     Process {
         id: recognizeMusicProc
         running: false
-        command: ["bash", `${Directories.scriptsPath}/musicRecognition/recognize-music.sh`, "-i", String(root.timeoutInterval), "-t", String(root.timeoutDuration), "-s", root.monitorSourceString]
+        command: [Directories.inir, "__recognize-music", "-i", String(root.timeoutInterval), "-t", String(root.timeoutDuration), "-s", root.monitorSourceString]
         stdout: StdioCollector {
             onStreamFinished: {
                 if (root.manuallyStopped) {
@@ -118,9 +117,9 @@ Singleton {
             onStreamFinished: {
                 if (this.text === "") return
                 if (this.text == 0) {
-                    Spawn.runApp(["xdg-open", root.recognizedTrack.url], { label: "browser" });
+                    Qt.openUrlExternally(root.recognizedTrack.url);
                 } else {
-                    Spawn.runApp(["xdg-open", "https://www.youtube.com/results?search_query=" + root.recognizedTrack.title + " - " + root.recognizedTrack.subtitle], { label: "browser" });
+                    Qt.openUrlExternally("https://www.youtube.com/results?search_query=" + root.recognizedTrack.title + " - " + root.recognizedTrack.subtitle);
                 }
             }
         }

@@ -1,0 +1,1077 @@
+{
+  "schema": 1,
+  "verbs": [
+    {
+      "program": "accel",
+      "verb": "add-plugin",
+      "answer": "own",
+      "reason": "Install a web app manifest into the family's own plugin folder.",
+      "users": [
+        "modules/ii/sidebarLeft/plugins/PluginsTab.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "app-target-native",
+      "answer": "none",
+      "reason": "Same reason as applycolor-native: application theming, including the login screen (SDDM) and the compositor's colours, belongs to Ryoku.",
+      "users": [
+        "modules/ii/critical/ShellIiCriticalPanels.qml",
+        "modules/iris/style/IrisCompositorBlur.qml",
+        "services/CavaTheme.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "applycolor-native",
+      "answer": "none",
+      "reason": "Colouring terminals, editors, browsers, GTK and KDE is Ryoku's (ryoku/shell/matugen apps.toml). Shima's palette stays inside its own panels; the theme card says so.",
+      "users": [
+        "modules/ii/settings/ThemesConfig.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "camera-snapshot",
+      "answer": "own",
+      "reason": "Privacy card: which /dev/video* exist and which processes hold them.",
+      "users": [
+        "services/Privacy.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "cava-config",
+      "answer": "own",
+      "reason": "Render cava's config for the visualizer the shell itself draws.",
+      "users": [
+        "services/deferred/CavaService.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "clipboard-store",
+      "answer": "own",
+      "reason": "Strips browser markup from a clipboard payload; __cliphist pipes decoded entries through it.",
+      "users": [
+        "services/deferred/Cliphist.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "detect-sensors",
+      "answer": "own",
+      "reason": "Pick the hwmon paths for CPU and GPU temperature and the GPU runtime status.",
+      "users": [
+        "services/ResourceUsage.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "dev-hot-reload",
+      "answer": "none",
+      "reason": "Hot reload watches an iNiR checkout. A Store item is unpacked read-only, so the developer path is off; nothing a person uses changes.",
+      "users": [
+        "services/DevNavigation.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "discover-provider-models",
+      "answer": "own",
+      "reason": "List the models of the provider endpoint the person typed, with their key from the keyring, never on a command line.",
+      "users": [
+        "services/ai/AiProviderCatalog.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "find-regions",
+      "answer": "none",
+      "reason": "Ryoku has no command for this, and upstream runs selective search: one of its six graph segmentations alone takes over 200 ms in Python, so no boxes are suggested and dragging still works.",
+      "users": [
+        "modules/shared/regionSelector/RegionSelection.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "game-performance-monitor",
+      "answer": "own",
+      "reason": "Process cpu and memory for the game overlay, watching one pid until it ends; frame times are Ryoku's game bar.",
+      "users": [
+        "services/GamePerformanceService.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "icon-theme",
+      "answer": "none",
+      "reason": "The icon theme of the desktop is Ryoku's (its theme and Ryostore settings). A person choosing an icon theme in Shima gets no change until the caller opens Ryoku's setting.",
+      "users": [
+        "upstream:services/IconThemeService.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "ini-set",
+      "answer": "none",
+      "reason": "Writing other applications' config files is Ryoku's theming job (matugen writes the app targets); the icon-theme path that used it stops with one line.",
+      "users": [
+        "upstream:services/IconThemeService.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "innertube",
+      "answer": "own",
+      "reason": "The YouTube Music client the player uses: search, streaming URLs, library, accounts. The item carries this logic already.",
+      "users": [
+        "services/deferred/InnerTube.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "japanese-dictionary",
+      "answer": "own",
+      "reason": "Yomitan dictionary import, lookup, scan, kanji and the Anki bridge; the item carries this logic already.",
+      "users": [
+        "services/JapaneseDictionary.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "jay-config",
+      "answer": "none",
+      "reason": "Jay is not a Ryoku compositor provider (ryoku wm list); a person on Ryoku never reaches this path.",
+      "users": [
+        "services/CompositorJay.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "keyboard-lock-daemon",
+      "answer": "own",
+      "reason": "Caps/Num state for the bar: read once, or followed as a daemon that ends on SIGTERM, with stdin or with the parent.",
+      "users": [
+        "services/KeyboardIndicators.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "lyrics",
+      "answer": "own",
+      "reason": "Fetch and time-align lyrics for the playing track; the item carries this logic already.",
+      "users": [
+        "services/LyricsService.qml",
+        "services/deferred/InnerTube.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "mpv-wait",
+      "answer": "own",
+      "reason": "Wait for the player's socket or its reject file so the first connection succeeds.",
+      "users": [
+        "services/deferred/MpvIpc.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "niri-config",
+      "answer": "own",
+      "reason": "Reads only: what the compositor's own config says about blur, animations, inputs, outputs, cursor themes and customizations, so Shima draws what is true. The write verbs (set, apply-output, persist-*, set-bind, replace-app-rules) refuse, because compositor config and window rules are Ryoku's (ryoku wm, Ryoku Settings).",
+      "users": [
+        "modules/common/Appearance.qml",
+        "modules/ii/settings/MonitorVisibilityConfig.qml",
+        "modules/ii/settings/NiriConfig.qml",
+        "modules/iris/style/IrisCompositorBlur.qml",
+        "services/CompositorRules.qml",
+        "services/NiriAnimationPresets.qml",
+        "services/NiriService.qml",
+        "services/deferred/NiriKeybinds.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "niri-keybinds",
+      "answer": "own",
+      "reason": "Parse the compositor's keybind tree for the cheatsheet; read-only.",
+      "users": [
+        "services/deferred/NiriKeybinds.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "osk-layout-labels",
+      "answer": "own",
+      "reason": "What each key types in the session's layout, read from the system's xkbcommon.",
+      "users": [
+        "modules/shared/lock/LockKeyboard.qml",
+        "modules/shared/onScreenKeyboard/OskContent.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "osk-type",
+      "ours": true,
+      "answer": "own",
+      "reason": "The on-screen keyboard's keys, through ydotool or through Ryoku's wtype.",
+      "users": [
+        "services/deferred/Ydotool.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "preset-publish",
+      "answer": "own",
+      "reason": "Publish the theme preset Shima generated into the item's own preset directory, with the published/superseded receipt the caller checks.",
+      "users": [
+        "modules/common/ThemePresets.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "region",
+      "answer": "own",
+      "reason": "The least busy screen region for a widget, from the wallpaper's own pixels.",
+      "users": [
+        "modules/iris/album/settings/FolioPanel.qml",
+        "modules/iris/prism/PrismPanel.qml",
+        "modules/waffle/background/WaffleBackgroundClock.qml",
+        "services/WallpaperLuma.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "scan-plugins",
+      "answer": "own",
+      "reason": "Catalogue the family's own plugin manifests and defaults.",
+      "users": [
+        "modules/ii/sidebarLeft/SidebarLeftContent.qml",
+        "modules/ii/sidebarLeft/plugins/PluginsTab.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "scan-wallpaper-folders",
+      "answer": "own",
+      "reason": "List the picture folders the picker shows; Ryogami still decides what is drawn.",
+      "users": [
+        "upstream:services/Wallpapers.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "screen-time-history",
+      "answer": "own",
+      "reason": "Merge the shell's own per-day usage files for the screen-time card.",
+      "users": [
+        "services/ScreenTime.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "study-decks",
+      "answer": "own",
+      "reason": "List and download the study decks behind the Japanese tools; the item carries this logic already.",
+      "users": [
+        "services/JapaneseDictionary.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "switch-family",
+      "answer": "none",
+      "reason": "The item is one panel family; Ryoku switches subshells itself.",
+      "users": [
+        "upstream:shell.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "switchwall-native",
+      "answer": "ryoku",
+      "reason": "Ryogami switches the wallpaper (ryogami wallpaper set|import|assign|unassign); a second switcher would leave the desktop and the picker disagreeing.",
+      "users": [
+        "modules/common/Directories.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "sync-system-fonts-native",
+      "answer": "none",
+      "reason": "Fonts of the system are Ryoku's (its materialized config and Settings); Shima keeps its own UI font inside its panels only.",
+      "users": [
+        "upstream:services/FontSyncService.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "system24-themegen",
+      "answer": "none",
+      "reason": "The Vesktop/system24 theme is another application's look, which Ryoku themes. Nothing changes for a person who has that app.",
+      "users": [
+        "modules/common/ThemePresets.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "thumbgen",
+      "answer": "own",
+      "reason": "Shima's own wallpaper thumbnails: one ffmpeg/image decode per changed picture, THUMB_PROTOCOL records for the batch.",
+      "users": [
+        "modules/ansi/gallery/Shelf.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "thumbgen-check",
+      "answer": "own",
+      "reason": "Which thumbnails are stale, answered as THUMB_UPDATED lines the picker already parses.",
+      "users": [
+        "upstream:services/Wallpapers.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "thumbgen-one",
+      "answer": "own",
+      "reason": "One thumbnail with the exit codes the caller branches on (10 written, 0 current, 20 failed).",
+      "users": [
+        "upstream:services/Wallpapers.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "transcribe-audio",
+      "answer": "own",
+      "reason": "The shell passes its own key and endpoint, which ryoku agent speech cannot take, so the helper calls the provider or a local whisper.cpp itself.",
+      "users": [
+        "services/VoiceSearch.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "usb-snapshot",
+      "answer": "own",
+      "reason": "Device events: the USB tree from /sys, so the shell can say what was plugged in.",
+      "users": [
+        "services/DeviceEvents.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "video-playback-native",
+      "answer": "own",
+      "reason": "The transcoding loop for a video wallpaper: the copy Shima prepares, then hands to Ryogami to draw.",
+      "users": [
+        "upstream:services/Wallpapers.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "video-still-native",
+      "answer": "own",
+      "reason": "One representative JPEG from a video for the picker, with the cache record kept compatible with the old writer.",
+      "users": [
+        "upstream:services/Wallpapers.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "wallpaper-paths",
+      "answer": "own",
+      "reason": "Which pictures are gone, and the first picture in a set of folders: the picker's own questions about files.",
+      "users": [
+        "upstream:services/Wallpapers.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "washi",
+      "answer": "own",
+      "reason": "shima/washi.py is a port of upstream's palette solver: the same request gives the same roles, and only this shell wears them.",
+      "users": [
+        "modules/iris/style/IrisWashi.qml"
+      ]
+    },
+    {
+      "program": "accel",
+      "verb": "ytmusic-rate",
+      "answer": "own",
+      "reason": "Like and unlike through the account's own session; the item carries this logic already.",
+      "users": [
+        "services/YtMusic.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__ai-request",
+      "answer": "own",
+      "reason": "One streaming chat request to the provider the person configured; the payload arrives on stdin so a key never sits in a process argument.",
+      "users": [
+        "services/Ai.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__ani-detect",
+      "answer": "own",
+      "reason": "Find the anime CLI (ani-cli, animus, shikimori) and ani-skip on PATH.",
+      "users": [
+        "modules/iris/state/AnimeWatch.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__ani-find",
+      "answer": "own",
+      "reason": "Report the live anime run directory and whether its mpv socket answers.",
+      "users": [
+        "modules/iris/state/AnimeWatch.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__ani-run",
+      "answer": "own",
+      "reason": "Start ani-cli for one episode and watch its progress and reject files.",
+      "users": [
+        "modules/iris/state/AnimeWatch.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__anime-cover",
+      "answer": "own",
+      "reason": "Fetch and cache one anime cover PNG into the shell's cache.",
+      "users": [
+        "services/deferred/AnimeService.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__awww",
+      "answer": "none",
+      "reason": "Ryogami draws the wallpaper (ryogami wallpaper set|import|assign) and plays live and video wallpapers itself; a second painter would fight it. Choosing an awww wallpaper in Shima does nothing until the caller routes the pick to Ryogami.",
+      "users": [
+        "upstream:services/AwwwBackend.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__clipboard-copy",
+      "answer": "own",
+      "reason": "Put text or an image on the Wayland selection with wl-copy; the caller passes the data on stdin or as one argument.",
+      "users": [
+        "modules/ii/pill/PillLauncher.qml",
+        "modules/shared/japaneseLookup/JapaneseLookup.qml",
+        "modules/shared/overlay/OverlayContext.qml",
+        "modules/shared/regionSelector/AnnotationEditor.qml",
+        "modules/shared/regionSelector/RegionSelection.qml",
+        "services/deferred/Shelf.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__cliphist",
+      "answer": "own",
+      "reason": "Shima's clipboard shelf: list, decode, copy, paste and save through cliphist and its own image store.",
+      "users": [
+        "services/deferred/Cliphist.qml",
+        "services/deferred/Shelf.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__compositor-settings",
+      "answer": "none",
+      "reason": "Compositor configuration and window rules are Ryoku's: ryoku wm and Ryoku Settings write them. The helper reads nothing and writes nothing here, so a person sees Ryoku's own monitor, blur and animation settings instead of a second copy.",
+      "users": [
+        "services/CompositorHyprland.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__easyeffects-eq",
+      "answer": "ryoku",
+      "reason": "Ryoku owns the equalizer: ryoku-eq get|set-band|preset|on|off. The helper passes the verb through, so a script written for upstream moves the same filters as Settings. The shell itself asks Ryoku's service.",
+      "users": [
+        "upstream:services/deferred/EasyEffects.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__exec-at",
+      "answer": "own",
+      "reason": "Start one program in a directory with the shell's scaling variables stripped; the launch itself is the shell's own work.",
+      "users": [
+        "modules/common/functions/ShellExec.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__gemini-translate",
+      "answer": "none",
+      "reason": "Automatic translation runs Google's gemini command line, which no Ryoku system installs, and it would rewrite translation files in a Store-managed tree; Shima says so in one line.",
+      "users": [
+        "modules/ii/settings/GeneralConfig.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__has-command",
+      "answer": "own",
+      "reason": "One PATH lookup for the fish probe and the fps limiter; Ryoku has no command for it.",
+      "users": [
+        "modules/common/functions/ShellExec.qml",
+        "modules/shared/overlay/fpsLimiter/FpsLimiter.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__keyring-lookup",
+      "answer": "own",
+      "reason": "Read the shell's own secret blob with secret-tool. Locked and not-found answer on stdout like the Go did; the secret never reaches a command line, a log or an error.",
+      "users": [
+        "services/deferred/KeyringStorage.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__keyring-unlock",
+      "answer": "none",
+      "reason": "Ryoku owns the keyring at sign-in: ryoku keyring init|set|status chooses the mode and unlocks the store, and its default (never-ask) needs no unlock. The helper refuses instead of prompting for a login password; nothing in Shima breaks because the store is already open.",
+      "users": [
+        "modules/shared/lock/Lock.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__latency-monitor",
+      "answer": "own",
+      "reason": "Ping one host and print the latency series the network widget draws; --probe answers the capability word.",
+      "users": [
+        "modules/shared/overlay/network/Network.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__launch-app",
+      "answer": "own",
+      "reason": "The fallback for a launch with no compositor socket, through ryoku-host app, without the shell's own scaling variables.",
+      "users": [
+        "modules/common/functions/ShellExec.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__launch-privileged-gui",
+      "answer": "none",
+      "reason": "Item scripts may not escalate, and Ryoku runs privileged edits through its own pkexec action with a polkit prompt the shell cannot answer. A root application does not start from Shima's launcher.",
+      "users": [
+        "services/AppSearch.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__media-browser-key",
+      "answer": "own",
+      "reason": "Send next/previous from a web player window through niri or its socket; the keys are typed with wtype or the compositor seam.",
+      "users": [
+        "services/MprisController.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__media-probe",
+      "answer": "own",
+      "reason": "Ask what the media runtime has: browsers, mpv-mpris, the yt-dlp path. Exit codes carry the answer the caller reads.",
+      "users": [
+        "services/MprisController.qml",
+        "services/YtMusic.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__media-with-cookies",
+      "answer": "own",
+      "reason": "Play or probe one URL with the browser cookies kept in the keyring, passed as a file, never on a command line.",
+      "users": [
+        "services/YtMusic.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__network-details",
+      "answer": "own",
+      "reason": "Per-interface rates for the network popup; --probe answers the capability word.",
+      "users": [
+        "modules/ii/barM3/NetworkSpeedPopup.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__ocr",
+      "answer": "own",
+      "reason": "Text from one screenshot with tesseract. ryoku-cmd-ocr also grabs a region and writes the clipboard, which the caller has already done itself.",
+      "users": [
+        "modules/shared/regionSelector/RegionSelection.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__open-directory",
+      "answer": "own",
+      "reason": "Open a folder with the account's file manager (xdg-mime, gtk-launch, xdg-open). Ryoku keeps no folder command.",
+      "users": [
+        "modules/common/functions/ShellExec.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__package-catalog",
+      "answer": "ryoku",
+      "reason": "Packages are Ryoku's: ryoku-host capabilities gives the manager and AUR answer and gpk apps --json the installed list.",
+      "users": [
+        "services/AppCatalog.qml",
+        "services/deferred/PackageSearch.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__package-terminal",
+      "answer": "ryoku",
+      "reason": "An install runs through gpk or ryoku-host, both of which show their own progress; the helper asks for a terminal only to run what Ryoku prints.",
+      "users": [
+        "services/AppCatalog.qml",
+        "services/deferred/PackageSearch.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__parent-bound",
+      "answer": "own",
+      "reason": "Long-lived monitors (udevadm, nmcli, cava, the latency probe) that must die with the shell: prctl(PR_SET_PDEATHSIG) before the parent check, then the program.",
+      "users": [
+        "modules/common/functions/ShellExec.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__plugin-entries",
+      "answer": "own",
+      "reason": "Read the launchable entries of the shell's own plugin manifests.",
+      "users": [
+        "services/Plugins.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__power",
+      "answer": "ryoku",
+      "reason": "The session belongs to Ryoku: ryoku-shell ipc call session reboot|shutdown and ryoku-shell lock. Suspend and hibernate are Ryoku's idle policy (ryoku-power, ryoku-shell ipc call keep-awake toggle), so those verbs answer one line.",
+      "users": [
+        "modules/common/functions/Session.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__private-file",
+      "answer": "own",
+      "reason": "The shell's private state: 0600 writes through a sibling, private directories, a hold for Undo, and the clipboard selection hand-off. Never follows a symlink.",
+      "users": [
+        "modules/ii/settings/CustomThemeEditor.qml",
+        "modules/iris/settings/IrisThemes.qml",
+        "services/Ai.qml",
+        "services/deferred/GowallService.qml",
+        "services/deferred/Shelf.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__recognize-music",
+      "answer": "own",
+      "reason": "Shima's own music recognition: songrec listens to the active sink and answers with the track JSON.",
+      "users": [
+        "services/deferred/SongRec.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__record-gsr",
+      "answer": "ryoku",
+      "reason": "Recording is Ryoku's: ryoku-shell record start|stop|pause|resume drives gpu-screen-recorder through ryoku-cmd-record and keeps the state files the bar reads.",
+      "users": [
+        "modules/common/Directories.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__record-voice",
+      "answer": "own",
+      "reason": "Record one short voice search with pw-record into a private directory, ending on SIGTERM or with the parent.",
+      "users": [
+        "services/VoiceSearch.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__recorder-gsr-pids",
+      "answer": "ryoku",
+      "reason": "The live recorder's pids come from Ryoku's recorder status (ryoku-shell record status, ~/.local/state/ryoku/recorder-status.json).",
+      "users": [
+        "modules/common/Directories.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__set-avatar",
+      "answer": "own",
+      "reason": "The account picture in the profile card: AccountsService over busctl, resized with ImageMagick when needed.",
+      "users": [
+        "modules/ii/settings/SidebarsConfig.qml",
+        "modules/iris/album/settings/FolioPanel.qml",
+        "modules/iris/bar/IrisIsland.qml",
+        "modules/iris/prism/PrismPanel.qml",
+        "modules/iris/settings/IrisWallpaperCard.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__web-wallpaper-runner",
+      "answer": "none",
+      "reason": "A web page as the wallpaper needs the wallpaper surface, which Ryogami owns. A person who turns on the web wallpaper sees Ryoku's wallpaper instead.",
+      "users": [
+        "services/WebWallpaper.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__web-wallpaper-stop",
+      "answer": "none",
+      "reason": "Ryogami owns the wallpaper surface, so no web wallpaper is ever started and there is nothing to stop.",
+      "users": [
+        "services/WebWallpaper.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__window-capture",
+      "answer": "own",
+      "reason": "Window images for the alt-switcher and the overview: niri's screenshot-window, or grim for foreign toplevels.",
+      "users": [
+        "services/WindowPreviewService.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__xembed-proxy",
+      "answer": "none",
+      "reason": "The tray is Ryoku's (ryoku-shell tray, the tray.* IPC calls). Without xembedsniproxy a person sees Ryoku's tray items, not a second tray.",
+      "users": [
+        "services/TrayService.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "__yt-dlp",
+      "answer": "own",
+      "reason": "Run the account's yt-dlp with the arguments the caller built, resolving the managed runtime first.",
+      "users": [
+        "services/YtMusic.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "cli",
+      "answer": "own",
+      "reason": "Widget catalogues and the modification list the shell keeps about itself. The update-check and runtime-maintenance subcommands name an upstream checkout a Store item does not have, so those answer one line.",
+      "users": [
+        "services/CustomWidgets.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "colorpicker",
+      "answer": "ryoku",
+      "reason": "ryoku-cmd-color-picker picks a colour from the screen; the item's own picker card hands the value back through its IPC target.",
+      "users": [
+        "modules/iris/background/IrisDesktopActions.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "hotspot",
+      "answer": "own",
+      "reason": "Show, change and start Ryoku's own hotspot profile, so the switches here and Ryoku's Wi-Fi page are one hotspot.",
+      "users": [
+        "modules/common/models/quickToggles/HotspotToggle.qml",
+        "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidHotspotToggle.qml",
+        "modules/ii/sidebarRight/quickToggles/classicStyle/HotspotToggle.qml",
+        "services/ryoku/RyokuStore.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "hub",
+      "answer": "none",
+      "reason": "The iNiR Hub downloads families, themes and widgets from upstream; the Store is Ryoku's (ryostore, ryoku-shell hub open) and a Store item may not replace what is installed. The Hub pages say the Store is where these come from.",
+      "users": [
+        "services/Hub.qml",
+        "services/ShellUpdates.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "ipc",
+      "answer": "ryoku",
+      "reason": "ryoku-shell ipc call reaches the running shell. The helper also takes `inir <target> <function>` this way, as the Go dispatcher did.",
+      "users": [
+        "modules/ansi/settings/AnsiSettingsApp.qml",
+        "modules/ansi/settings/FamilyLine.qml",
+        "modules/ansi/settings/HubItem.qml",
+        "modules/ansi/settings/OptionsHost.qml",
+        "modules/common/functions/Session.qml",
+        "modules/common/functions/ShellExec.qml",
+        "modules/common/models/quickToggles/ScreenSnipToggle.qml",
+        "modules/ii/bar/BatteryIndicator.qml",
+        "modules/ii/bar/ClockWidget.qml",
+        "modules/ii/bar/ShellUpdateIndicator.qml",
+        "modules/ii/bar/UtilButtons.qml",
+        "modules/ii/bar/weather/WeatherBar.qml",
+        "modules/ii/controlPanel/ProfileHeader.qml",
+        "modules/ii/controlPanel/QuickActionsSection.qml",
+        "modules/ii/settings/BackgroundConfig.qml",
+        "modules/ii/settings/BarConfig.qml",
+        "modules/ii/settings/DockConfig.qml",
+        "modules/ii/settings/FamilyPicker.qml",
+        "modules/ii/settings/GeneralConfig.qml",
+        "modules/ii/settings/IrisConfig.qml",
+        "modules/ii/settings/MascotConfig.qml",
+        "modules/ii/settings/MaterialSettingsApp.qml",
+        "modules/ii/settings/ModulesConfig.qml",
+        "modules/ii/settings/QuickConfig.qml",
+        "modules/ii/settings/ServicesConfig.qml",
+        "modules/ii/settings/SettingsChrome.qml",
+        "modules/ii/settings/SettingsHome.qml",
+        "modules/ii/settings/SettingsOverlay.qml",
+        "modules/ii/settings/ShellLayoutConfig.qml",
+        "modules/ii/settings/WaffleConfig.qml",
+        "modules/ii/sidebarLeft/ToolsView.qml",
+        "modules/ii/sidebarRight/CompactSidebarRightContent.qml",
+        "modules/ii/sidebarRight/quickToggles/androidStyle/AndroidScreenSnipToggle.qml",
+        "modules/iris/album/island/Desktop.qml",
+        "modules/iris/background/IrisDesktopActions.qml",
+        "modules/iris/bar/island/IslandDesktopPage.qml",
+        "modules/iris/bar/island/designs/ledger/Desktop.qml",
+        "modules/iris/bar/island/designs/tiles/Desktop.qml",
+        "modules/iris/control/IrisQuickPanel.qml",
+        "modules/iris/pieces/IrisPieces.qml",
+        "modules/iris/prism/model/PrismModel.qml",
+        "modules/iris/settings/IrisOptions.qml",
+        "modules/nihil/settings/FamilyTiles.qml",
+        "modules/nihil/settings/HubItemView.qml",
+        "modules/nihil/settings/NihilSettingsApp.qml",
+        "modules/nihil/settings/NihilSettingsView.qml",
+        "modules/shared/altSwitcher/AltSwitcherNoVisual.qml",
+        "modules/shared/background/widgets/userCard/UserCardWidget.qml",
+        "modules/shared/overlay/OverlayContext.qml",
+        "modules/shared/overview/SearchBar.qml",
+        "modules/shared/overview/SearchWidget.qml",
+        "modules/waffle/bar/StartButton.qml",
+        "modules/waffle/settings/WFamilyRow.qml",
+        "modules/waffle/settings/WSettingsContent.qml",
+        "modules/waffle/settings/pages/WBackgroundPage.qml",
+        "modules/waffle/settings/pages/WGeneralPage.qml",
+        "modules/waffle/settings/pages/WMascotPage.qml",
+        "modules/waffle/settings/pages/WModulesPage.qml",
+        "modules/waffle/settings/pages/WQuickPage.qml",
+        "modules/waffle/settings/pages/WShellLayoutPage.qml",
+        "modules/waffle/settings/pages/WWidgetsPage.qml",
+        "modules/waffle/widgets/WidgetsContent.qml",
+        "services/CustomWidgets.qml",
+        "services/GlobalActions.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "kill-dialog",
+      "answer": "none",
+      "reason": "Ryoku hands window closing to the item (windowClose, IPC target closeConfirm), so the dialog is already in the shell; no second process is started.",
+      "users": [
+        "services/ConflictKiller.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "restart",
+      "answer": "ryoku",
+      "reason": "ryoku reload restarts the shell under the reload cover, which is the same hand the iNiR launcher gave.",
+      "users": [
+        "modules/ii/settings/QuickConfig.qml",
+        "modules/ii/sidebarLeft/ToolsView.qml",
+        "modules/ii/sidebarRight/CompactSidebarRightContent.qml",
+        "modules/ii/sidebarRight/SidebarRightContent.qml",
+        "modules/iris/background/IrisDesktopActions.qml",
+        "modules/shared/background/Background.qml",
+        "modules/waffle/settings/pages/WMascotPage.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "service",
+      "answer": "none",
+      "reason": "Ryoku runs the shell as ryoku-shell.service and restarts it with ryoku reload; a Store item must not restart the desktop's unit.",
+      "users": [
+        "services/MemoryPressureService.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "settings",
+      "answer": "ryoku",
+      "reason": "Shima's Settings are a window or overlay of the shell Shima runs in; ryoku-shell ipc call settings reaches it, and no second process is started.",
+      "users": [
+        "modules/nihil/dashboard/NihilDashboard.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "settings-window",
+      "answer": "ryoku",
+      "reason": "Shima's Settings are a window or overlay of the shell Shima runs in; ryoku-shell ipc call settings reaches it, and no second process is started.",
+      "users": [
+        "GlobalStates.qml",
+        "modules/ansi/settings/AnsiSettingsHost.qml",
+        "modules/nihil/settings/NihilSettingsHost.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "terminal",
+      "answer": "ryoku",
+      "reason": "ryoku-terminal opens the account's terminal.",
+      "users": [
+        "modules/iris/background/IrisDesktopActions.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "update",
+      "answer": "none",
+      "reason": "Updates are Ryoku's: ryoku update for the desktop, ryostore for this item. Self-updating from a git checkout would overwrite a Store-managed tree, so the update card says where to update instead.",
+      "users": [
+        "services/ShellUpdates.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "wallpaper",
+      "answer": "ryoku",
+      "reason": "ryogami wallpaper set|import|assign draws and switches the wallpaper; the random pick from a web board is the item's own choice of picture, then handed to Ryogami.",
+      "users": [
+        "modules/ii/frame/MaterialFrameSurface.qml",
+        "modules/ii/settings/SettingsHome.qml",
+        "modules/ii/settings/SettingsPageRegistry.qml",
+        "modules/nihil/style/NGlass.qml",
+        "services/GlobalActions.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "webengine",
+      "answer": "none",
+      "reason": "Qt WebEngine is a package install (ryoku-host pkg install) and a shell restart, both Ryoku's. The plugin cards that need it say to install it in Settings.",
+      "users": [
+        "modules/ii/sidebarLeft/plugins/PluginsTab.qml"
+      ]
+    },
+    {
+      "program": "inir",
+      "verb": "welcome",
+      "answer": "ryoku",
+      "reason": "Shima's welcome is a window of the running shell; ryoku-shell ipc call welcome opens it.",
+      "users": [
+        "services/FirstRunExperience.qml"
+      ]
+    }
+  ],
+  "computed": [
+    {
+      "in": "modules/common/functions/ShellExec.qml",
+      "calls": 1,
+      "reason": "ShellExec.inir(words): each caller's literal words are listed under its own verb."
+    },
+    {
+      "in": "modules/shared/overlay/network/Network.qml",
+      "calls": 1,
+      "reason": "Hands the launcher to a script that runs __latency-monitor."
+    },
+    {
+      "in": "modules/shared/regionSelector/AnnotationEditor.qml",
+      "calls": 1,
+      "reason": "Builds a script that runs __clipboard-copy."
+    },
+    {
+      "in": "modules/shared/regionSelector/RegionSelection.qml",
+      "calls": 2,
+      "reason": "Builds scripts that run __clipboard-copy and __ocr."
+    },
+    {
+      "in": "services/CompositorConfig.qml",
+      "calls": 1,
+      "reason": "The accelRun alias: every call through it is niri-config."
+    },
+    {
+      "in": "services/Hub.qml",
+      "calls": 1,
+      "reason": "The launcher alias: every call through it is hub."
+    },
+    {
+      "in": "services/Idle.qml",
+      "calls": 2,
+      "reason": "Upstream swayidle commands (rest, lock, brightness, __power). Ryoku owns idle and the port's Idle.qml is its own bridge."
+    },
+    {
+      "in": "services/NiriAnimationPresets.qml",
+      "calls": 1,
+      "reason": "The accelRun alias: every call through it is niri-config."
+    },
+    {
+      "in": "services/deferred/Cliphist.qml",
+      "calls": 5,
+      "reason": "__cliphist, with the helper's path as an argument it pipes through clipboard-store."
+    },
+    {
+      "in": "services/deferred/NiriKeybinds.qml",
+      "calls": 1,
+      "reason": "The accelRun alias: every call through it is niri-config."
+    },
+    {
+      "in": "services/deferred/Shelf.qml",
+      "calls": 1,
+      "reason": "__cliphist save, with the helper's path as an argument."
+    },
+    {
+      "in": "services/deferred/ShellCommands.qml",
+      "calls": 1,
+      "reason": "Runs a command sheet's words, which are the shell's own IPC commands."
+    },
+    {
+      "in": "shell.qml",
+      "calls": 1,
+      "reason": "Passes the launcher to switch-family as an argument."
+    },
+    {
+      "in": "snowarch/inir-hub:families/ii/barM3/NetworkSpeedPopup.qml",
+      "calls": 1,
+      "reason": "Hands the launcher to a script that runs __network-details."
+    },
+    {
+      "in": "snowarch/inir-hub:families/ii/sidebarLeft/anime/BooruImage.qml",
+      "calls": 1,
+      "reason": "booru-wallpaper's argument list, with the helper's path as one of them."
+    }
+  ]
+}

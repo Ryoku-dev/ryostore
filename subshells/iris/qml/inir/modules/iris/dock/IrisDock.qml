@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import shell.barkit as PlatformShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -15,44 +14,30 @@ import inir.modules.iris.frame
 import inir.modules.iris.style
 import inir.modules.iris.components
 import inir.modules.iris.pieces
-import shell.services as Ryoku
-import stage as StageEditor
-import Ryoku.Ui.Singletons as Ui
 import inir.modules.iris.state
+import inir.modules.iris.album.kit
 
 Item {
     id: root
     // The place a look is worn by (`iris.appearance.places.dock`).
     readonly property string irisPlace: "dock"
     property var screen: null
-    property bool fieldBacked: false
-    readonly property bool windowWorkspaceMap: Ui.Wm.caps.windowWorkspaceMap === true
-    // The Stage Editor frames this monitor: the dock holds revealed and
-    // publishes the edge it occupies for layouts that keep clear of it.
-    property bool stageEditing: false
+    // Chosen on its own the Dock has no frame to paint its body, so it paints it.
+    property bool ownBody: false
     anchors.fill: parent
-    readonly property bool showLauncher: Ryoku.Dock.designCfg("shima", "launcher", true)
-    readonly property var options: {
-        const design = Ryoku.Dock.cfg("shima", {})
-        return Object.assign({}, design, {
-            autoHide: Ryoku.Dock.cfg("autohide", false),
-            iconSize: Ryoku.Dock.cfg("size", 44),
-            magnification: Ryoku.Dock.cfg("magnify", true)
-        })
-    }
+    readonly property bool showLauncher: Config.options?.iris?.dock?.launcher ?? true
+    readonly property var options: Config.options?.iris?.dock ?? ({})
     readonly property real d: IrisStyle.density
     readonly property real iconSize: root.rail ? IrisFrame.railIcon
-        : Math.max(28, Math.min(64, Number(root.options?.iconSize ?? 44))) * root.d
-    // Ryoku's dock settings own the edge; in the frame's rail the Dock is the frame's own side.
-    readonly property string edge: root.rail ? IrisFrame.dockEdge : Ryoku.Dock.resolvedEdge()
+        : root.covers ? 2 * Math.round(Math.max(28, Math.min(64, Number(root.options?.iconSize ?? 40))) * 0.45 * root.d)
+        : Math.max(28, Math.min(64, Number(root.options?.iconSize ?? 40))) * root.d
+    readonly property string edge: IrisFrame.dockEdge
     readonly property bool atTop: root.edge === "top"
     readonly property bool atBottom: root.edge === "bottom"
     readonly property bool atLeft: root.edge === "left"
     readonly property bool atRight: root.edge === "right"
     readonly property bool vertical: root.atLeft || root.atRight
     readonly property real thickness: root.iconSize + 10 * root.d
-    readonly property real extraEdgeGap: Math.round(Math.max(-24, Math.min(64,
-        Number(Ryoku.Dock.cfg("edgeGap", 0)))) * root.d)
     readonly property int edgeOrigin: root.atTop ? Item.Top : root.atLeft ? Item.Left : root.atRight ? Item.Right : Item.Bottom
     function edgeX(span: real, size: real, margin: real): real {
         return Math.round(root.atLeft ? margin : root.atRight ? span - size - margin : (span - size) / 2)
@@ -65,12 +50,13 @@ Item {
             root.vertical ? item.height / 2 : (root.atTop ? item.height : 0))
         return Qt.point(Math.round(p.x), Math.round(p.y))
     }
-    readonly property string shape: String(root.options?.shape ?? "auto")
     // In the frame's rail the Dock is the wide side of the frame itself: always there, top to bottom, melted in.
     readonly property bool rail: IrisFrame.rail
-    readonly property bool notch: root.rail || (root.options?.notch ?? true)
-    readonly property bool autoHide: !root.rail && (root.options?.autoHide ?? false)
+    readonly property bool notch: root.rail || (root.options?.notch ?? false) && IrisFrame.dockMargin <= 0 // lifted off the edge it floats
+    readonly property bool autoHide: !root.rail && (root.options?.autoHide ?? true)
     readonly property bool reserveSpace: root.rail || (root.options?.reserveSpace ?? true)
+    // Album's Dock is a shelf of covers: every app on the plate Home shows it on, one size, close together.
+    readonly property bool covers: IrisDesign.wears("dock")
     readonly property bool magnify: !root.rail && (root.options?.magnification ?? true) && IrisStyle.motionEnabled
     readonly property bool badges: root.options?.badges ?? true
     readonly property bool revealOnEmpty: root.options?.revealOnEmpty ?? true
@@ -86,7 +72,7 @@ Item {
         return out
     }
 
-    readonly property bool reorder: Config.options?.iris?.dock?.reorder ?? true
+    readonly property bool reorder: root.options?.reorder ?? true
     property string slideApp: ""
     property var slideIds: null
     property var slideOrigin: []
@@ -101,25 +87,24 @@ Item {
         const base = IrisDockOrder.entries
         if (!root.slideIds) return base
         const byId = {}
-        for (const entry of base) byId[entry.appId] = entry
+        for (const e of base) byId[e.appId] = e
         const out = root.slideIds.filter(id => id === "SEPARATOR" || byId[id] !== undefined)
             .map(id => id === "SEPARATOR" ? ({ appId: "SEPARATOR" }) : byId[id])
-        for (const entry of base)
-            if (entry.appId !== "SEPARATOR" && !root.slideIds.includes(entry.appId)) out.push(entry)
+        for (const e of base) if (e.appId !== "SEPARATOR" && !root.slideIds.includes(e.appId)) out.push(e)
         return out
     }
     function centreIn(ids: var, appId: string): real {
-        let along = root.showLauncher ? root.slotWidth + root.separatorWidth + 2 * root.slotSpacing : 0
+        let x = root.showLauncher ? root.slotWidth + root.separatorWidth + 2 * root.slotSpacing : 0
         for (const id of root.trimmed(ids)) {
-            const width = id === "SEPARATOR" ? root.separatorWidth : root.slotWidth
-            if (id === appId) return along + width / 2
-            along += width + root.slotSpacing
+            const w = id === "SEPARATOR" ? root.separatorWidth : root.slotWidth
+            if (id === appId) return x + w / 2
+            x += w + root.slotSpacing
         }
-        return along
+        return x
     }
     function slideBegin(appId: string): void {
         settleDelay.stop()
-        root.slideOrigin = root.ordered.map(entry => entry.appId)
+        root.slideOrigin = root.ordered.map(e => e.appId)
         root.slideIds = root.slideOrigin
         root.slideApp = appId
         root.sliding = true
@@ -133,23 +118,25 @@ Item {
         const others = root.slideIds.filter(id => id !== root.slideApp)
         let best = root.slideIds
         let bestDistance = Math.abs(root.centreIn(best, root.slideApp) - root.slideAt)
-        for (let index = 0; index <= others.length; index++) {
-            const ids = others.slice(0, index).concat([root.slideApp], others.slice(index))
+        for (let k = 0; k <= others.length; k++) {
+            const ids = others.slice(0, k).concat([root.slideApp], others.slice(k))
             const distance = Math.abs(root.centreIn(ids, root.slideApp) - root.slideAt)
-            if (distance < bestDistance - 0.5) {
-                best = ids
-                bestDistance = distance
-            }
+            if (distance < bestDistance - 0.5) { best = ids; bestDistance = distance }
         }
         if (best !== root.slideIds) root.slideIds = best
     }
     function slideEnd(committed: bool): void {
         if (!root.sliding) return
-        if (!committed || !IrisDockOrder.drop(root.slideApp, root.slideIds))
-            root.slideIds = root.slideOrigin
+        if (!committed || !IrisDockOrder.drop(root.slideApp, root.slideIds)) root.slideIds = root.slideOrigin
         root.sliding = false
         root.slideAt = root.centreIn(root.slideIds, root.slideApp)
         settleDelay.restart()
+    }
+    // Escape, from the chassis's one Shortcut: an open app menu closes.
+    function escapeKey(): bool {
+        if (!window.menuOpen) return false
+        window.menuApp = null
+        return true
     }
     Connections {
         target: IrisState
@@ -167,10 +154,7 @@ Item {
     Timer {
         id: settleDelay
         interval: IrisStyle.duration(220) + 80
-        onTriggered: {
-            root.slideApp = ""
-            root.slideIds = null
-        }
+        onTriggered: { root.slideApp = ""; root.slideIds = null }
     }
     // Keyed by appId: TaskbarApps rebuilds entries on every window event.
     readonly property var liveApps: {
@@ -212,7 +196,7 @@ Item {
         }
         return 0
     }
-    readonly property string focusedAppId: String(WorkspaceService.activeWindow?.app_id ?? "")
+    readonly property string focusedAppId: String(NiriService.activeWindow?.app_id ?? "")
     readonly property var focusedKeys: {
         if (root.focusedAppId.length === 0) return []
         const app = root.entries.find(entry => entry.appId === root.focusedAppId
@@ -242,36 +226,9 @@ Item {
     Component.onCompleted: CompositorService.setSortingConsumer("irisDock", true)
     Component.onDestruction: CompositorService.setSortingConsumer("irisDock", false)
 
-    function windowsForApp(app): var {
-        const appId = String(app?.appId ?? app ?? "")
-        const live = (TaskbarApps.apps ?? []).find(candidate =>
-            Ryoku.Dock.sameApp(String(candidate?.appId ?? ""), appId))
-        return (live?.toplevels ?? app?.toplevels ?? []).slice()
-    }
-
-    readonly property var urgentWindowIds: (WorkspaceService.windows ?? []).filter(w => w.is_urgent).map(w => w.id)
+    readonly property var urgentWindowIds: (NiriService.windows ?? []).filter(w => w.is_urgent).map(w => w.id)
     function appUrgent(app): bool {
-        return root.windowsForApp(app).some(t => t.nativeWindowId !== undefined && root.urgentWindowIds.includes(t.nativeWindowId))
-    }
-
-    function activate(app): bool {
-        const windows = root.windowsForApp(app)
-        if (MinimizedWindows.countMinimizedForApp(app.appId) > 0) {
-            MinimizedWindows.restoreLatestForApp(app.appId)
-        } else if (windows.length > 0) {
-            const current = root.windowWorkspaceMap
-                ? windows.findIndex(window => window.nativeWindowId !== undefined
-                    && window.nativeWindowId === (WorkspaceService.activeWindow?.id ?? -1))
-                : windows.findIndex(window => window.activated)
-            const next = windows[(current + 1) % windows.length]
-            if (root.windowWorkspaceMap && next.nativeWindowId !== undefined)
-                WorkspaceService.focusWindow(next.nativeWindowId)
-            else next.activate()
-        } else {
-            Ryoku.Dock.activate(app.appId)
-            return true
-        }
-        return false
+        return (app?.toplevels ?? []).some(t => t.niriWindowId !== undefined && root.urgentWindowIds.includes(t.niriWindowId))
     }
 
     readonly property var pieces: IrisState.absorbed?.[root.screen?.name ?? ""]?.dock ?? []
@@ -283,11 +240,20 @@ Item {
     readonly property alias hitItem: hitArea
     readonly property alias bodyShape: window.bodyShape
     readonly property alias editShapes: window.editShapes
-    // Dock settings live in Stage Editor. A click while Shima customize is
-    // active hands off there instead of reopening the retired dock inspector.
+    // Customize selects the Dock first and what is in it second, as a design tool enters a group: a click on an app
+    // selects the whole Dock unless the Dock (or something in it) already is, then the app.
+    readonly property var editMembers: root.entries.filter(entry => entry.appId !== "SEPARATOR")
+        .map(entry => IrisPieces.appPieceId(entry.appId))
+        .concat(root.pieces.map(piece => String(piece.slot).startsWith("extra-") ? "extra:" + String(piece.slot).slice(6) : String(piece.slot)))
     function editSelect(member: string): void {
-        IrisState.endEditing()
-        Ui.Spawn.run(["qs", "-c", "shell", "ipc", "call", "desktop", "editSection", "dock", ""])
+        const inside = IrisState.editTarget === "dock" || root.editMembers.includes(IrisState.editSelection)
+        if (!inside) {
+            IrisState.editSelection = ""
+            IrisState.editTarget = "dock"
+            return
+        }
+        IrisState.editTarget = ""
+        IrisState.editSelection = member
     }
     function closeMenu(): void { window.menuApp = null }
 
@@ -338,8 +304,8 @@ Item {
             readonly property real dockHeight: root.iconSize + 18 * root.d
             // Notch: the body rests on the band's inner line and melts into it.
             // Plain: it floats, keeping its own air above the band.
-            readonly property real bodyAir: (root.notch ? 0 : 10 * root.d) + root.extraEdgeGap
-            readonly property real edgeGap: Math.max(0, IrisFrame.band + window.bodyAir)
+            readonly property real bodyAir: IrisFrame.dockMargin
+            readonly property real edgeGap: IrisFrame.band + window.bodyAir
             readonly property real headroom: root.magnify ? root.iconSize * root.magnifyGain + 30 * root.d : 30 * root.d
             readonly property string material: {
                 const chosen = String(root.options?.material ?? "inherit")
@@ -355,42 +321,26 @@ Item {
                 && windowHover.point.position.y < hitArea.y + hitArea.height
             HoverHandler { id: windowHover }
             readonly property bool workspaceEmpty: {
-                if (!root.revealOnEmpty || !root.windowWorkspaceMap) return false
-                const active = (WorkspaceService.allWorkspaces ?? []).find(ws => ws.output === root.screen?.name && ws.is_active)
-                return active !== undefined && !(WorkspaceService.windows ?? []).some(w => w.workspace_id === active.id)
+                if (!root.revealOnEmpty) return false
+                if (typeof CompositorService.workspaceEmptyOnOutput === "function")
+                    return CompositorService.workspaceEmptyOnOutput(root.screen?.name ?? "")
+                if (!CompositorService.isNiri) return false
+                const active = (NiriService.allWorkspaces ?? []).find(ws => ws.output === (root.screen?.name ?? "") && ws.is_active)
+                return active !== undefined && !(NiriService.windows ?? []).some(w => w.workspace_id === active.id)
             }
             readonly property bool editingDock: IrisState.edit && IrisState.editTarget === "dock"
             readonly property bool focusedOutput: (root.screen?.name ?? "") === (GlobalStates.focusedScreen?.name ?? "")
             readonly property bool askedShown: IrisState.dockShown && window.focusedOutput
             readonly property bool spotlightHere: GlobalStates.searchOpen && window.focusedOutput
-            readonly property bool fullscreenCovered: GameMode.hasFullscreenOnOutput(root.screen?.name ?? "")
-                && !WorkspaceService.inOverview
-            readonly property bool overviewOverFullscreen: CompositorService.overviewOverFullscreen
+            readonly property bool fullscreenCovered: (CompositorService.fullscreenStateSupported ?? CompositorService.isNiri)
                 && GameMode.hasFullscreenOnOutput(root.screen?.name ?? "")
-            readonly property bool overFullscreen: window.overviewOverFullscreen || (window.fullscreenCovered
-                && (window.askedShown || window.menuOpen || window.editingDock))
+                && !NiriService.inOverview
+            readonly property bool overFullscreen: window.fullscreenCovered
+                && (window.askedShown || window.menuOpen || window.editingDock)
             readonly property bool fullscreenIdle: window.fullscreenCovered && !window.overFullscreen
             // Arranging the desktop the Dock recedes into the card with the chassis and shows as it rests there.
-            readonly property bool revealed: (!window.fullscreenIdle || root.stageEditing) && (!root.autoHide || GlobalStates.widgetEditMode
-                || window.edgeIntent || window.menuOpen || window.askedShown || window.spotlightHere || window.workspaceEmpty
-                || IrisState.edit || root.stageEditing)
-            // The edge this dock sits on, for the desktop layouts that keep
-            // clear of it, from its resting thickness (never reveal state,
-            // which moves while the mode is on).
-            function publishInset() {
-                StageEditor.GlobalStates.setDockInset(root.screen?.name ?? "",
-                    root.stageEditing && window.visible
-                        ? (root.atTop ? "top" : root.atBottom ? "bottom" : root.atLeft ? "left" : "right") : "",
-                    Math.max(0, root.thickness + window.bodyAir))
-            }
-            onVisibleChanged: window.publishInset()
-            Connections {
-                target: root
-                function onStageEditingChanged() { window.publishInset() }
-                function onExtraEdgeGapChanged() { window.publishInset() }
-                function onOptionsChanged() { window.publishInset() }
-                function onThicknessChanged() { window.publishInset() }
-            }
+            readonly property bool revealed: !window.fullscreenIdle && (!root.autoHide || GlobalStates.widgetEditMode || window.edgeIntent || window.menuOpen
+                || window.askedShown || window.spotlightHere || window.workspaceEmpty || IrisState.edit)
             onPointerOnDockChanged: {
                 if (window.pointerOnDock) {
                     hideDelay.stop()
@@ -424,7 +374,6 @@ Item {
                 onPressed: window.menuApp = null
             }
 
-            Shortcut { sequence: "Escape"; enabled: window.menuOpen; onActivated: window.menuApp = null }
             Connections {
                 target: IrisState
                 function onDockMenuRequestChanged(): void {
@@ -509,19 +458,10 @@ Item {
                 return out
             }
             readonly property var bodyShape: {
-                // mapToItem does not track the Stage transform, so depend on animation values explicitly.
                 void (dock.x + dock.y + dock.width + dock.height + dock.radius
                     + window.edgeOffset + window.width + window.height + window.screenOffsetY
-                    + StageEditor.GlobalStates.editProgress + StageEditor.GlobalStates.editDrawerProgress
                     + menu.progress + menu.bodyRect.x + menu.bodyRect.y + menu.bodyRect.width + menu.bodyRect.height)
                 if (dock.opacity <= 0.01) return null
-                let dockHome = null
-                for (const child of appRow.children) {
-                    if (child?.dockHome) {
-                        dockHome = child.dockHome
-                        break
-                    }
-                }
                 const p = dock.mapToItem(window, 0, 0)
                 const screenW = root.screen?.width ?? window.width
                 const screenH = root.screen?.height ?? 0
@@ -547,8 +487,7 @@ Item {
                     radius: dock.radius, paints: true,
                     fuse: root.rail ? IrisFrame.railFuse
                         : root.notch ? Math.round(IrisStyle.fuseEdge * window.notchReveal) : IrisStyle.fuse,
-                    id: "dock", joins: !root.notch ? "" : IrisFrame.framed ? "frame" : "dockEdge",
-                    glass: window.bodyGlass, home: dockHome
+                    id: "dock", joins: !root.notch ? "" : IrisFrame.framed ? "frame" : "dockEdge", glass: window.bodyGlass
                 })
                 const menuBody = menu.bodyRect
                 if (menu.progress > 0.01 && menuBody.width > 1 && menuBody.height > 1)
@@ -568,17 +507,11 @@ Item {
                 IrisState.dockBody = bodies
             }
             onBodyShapeChanged: window.publishBody()
-            Component.onCompleted: {
-                window.publishBody()
-                window.publishInset()
-            }
+            Component.onCompleted: window.publishBody()
             Component.onDestruction: {
                 const name = root.screen?.name ?? ""
-                StageEditor.GlobalStates.setDockInset(name, "", 0)
                 if (name.length === 0) return
                 const bodies = Object.assign({}, IrisState.dockBody ?? {})
-                // A replacement may publish first; only clear the body this surface still owns.
-                if (bodies[name] !== window.bodyShape) return
                 bodies[name] = null
                 IrisState.dockBody = bodies
             }
@@ -610,9 +543,8 @@ Item {
                 // Across the Dock on either axis; read from the band, not its own size, so a flip of edge
                 // (bottom to the rail) never loops through radius and padding.
                 readonly property real thickness: window.dockHeight
-                radius: root.rail ? 0 : root.fieldBacked ? IrisStyle.profileRadius(IrisStyle.bodyProfile(root.shape === "auto" ? IrisStyle.dockShape : root.shape, root.notch), dock.thickness)
-                    : IrisStyle.radius
-                quiet: root.fieldBacked
+                radius: root.rail ? 0 : IrisStyle.profileRadius(IrisStyle.bodyProfile(IrisStyle.dockShape, root.notch), dock.thickness)
+                quiet: !root.ownBody
                 opacity: window.revealed || window.edgeOffset > -window.dockHeight ? 1 : 0
 
                 Item {
@@ -637,31 +569,22 @@ Item {
                         xAxis.enabled: root.vertical
                         yAxis.enabled: !root.vertical
                         property real startSize: 40
-                        // On the rail the grip sizes the rail (its width, icons + 18), never the Dock's own icons. The
-                        // Dock's icon size is Ryoku's dock setting (`size`), written once when the grip is let go.
+                        // On the rail the grip sizes the rail (its width, icons + 18), never the Dock's own icons.
+                        readonly property string sizeKey: root.rail ? "iris.surround.railSize" : "iris.dock.iconSize"
                         readonly property real lo: root.rail ? 40 : 28
                         readonly property real hi: root.rail ? 72 : 64
-                        property real pending: -1
-                        property IrisConfigDrag write: IrisConfigDrag { path: "iris.surround.railSize" }
+                        property IrisConfigDrag write: IrisConfigDrag { path: dockResizeDrag.sizeKey }
                         onActiveChanged: {
-                            if (active) {
-                                dockResizeDrag.pending = -1
-                                dockResizeDrag.startSize = root.rail ? Number(IrisFrame.surround?.railSize ?? 46)
-                                    : Number(Ryoku.Dock.cfg("size", 44))
-                            } else if (root.rail) {
-                                dockResizeDrag.write.flush()
-                            } else if (dockResizeDrag.pending > 0) {
-                                Ryoku.Dock.setCfg("size", dockResizeDrag.pending)
-                            }
+                            if (active) dockResizeDrag.startSize = root.rail ? Number(IrisFrame.surround?.railSize ?? 46)
+                                : Number(Config.options?.iris?.dock?.iconSize ?? 40)
+                            else dockResizeDrag.write.flush()
                         }
                         onTranslationChanged: {
                             if (!active) return
                             const outward = root.vertical ? (root.atLeft ? translation.x : -translation.x)
                                 : (root.atTop ? translation.y : -translation.y)
                             const delta = outward / Math.max(0.01, root.d)
-                            const size = Math.round(Math.max(dockResizeDrag.lo, Math.min(dockResizeDrag.hi, dockResizeDrag.startSize + delta)))
-                            if (root.rail) dockResizeDrag.write.push(size)
-                            else dockResizeDrag.pending = size
+                            dockResizeDrag.write.push(Math.round(Math.max(dockResizeDrag.lo, Math.min(dockResizeDrag.hi, dockResizeDrag.startSize + delta))))
                         }
                     }
                 }
@@ -681,13 +604,12 @@ Item {
                     onActivated: GlobalStates.openSettingsAt("iris", "")
                 }
 
-                Grid {
+                Flow {
                     id: appRow
-                    // One line, never a count: a Grid lays out at once when its columns change, so a count bound
-                    // here resized the Dock before the reflow could start and every app jumped into place.
-                    columns: root.vertical ? 1 : -1
-                    rows: root.vertical ? -1 : 1
-                    flow: root.vertical ? Grid.TopToBottom : Grid.LeftToRight
+                    objectName: "irisDockStrip"
+                    // With no explicit width or height, Flow is a single strip. Changing its direction
+                    // cannot briefly constrain both dimensions, and reflow keeps the existing delegates.
+                    flow: root.vertical ? Flow.TopToBottom : Flow.LeftToRight
                     // On the rail each plate centres on all you see of it, frame band included, as a sidebar's marks do
                     // (the window stands on the screen's edge; a plate sits 4·d from its slot's outer side).
                     x: root.rail ? Math.round(root.atLeft
@@ -711,7 +633,6 @@ Item {
                         NumberAnimation { property: "opacity"; from: 0; to: 1; duration: IrisStyle.emergeDuration; easing.type: Easing.OutCubic }
                         NumberAnimation { property: "scale"; from: 0.4; to: 1; duration: IrisStyle.emergeDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.emergeCurve }
                     }
-
 
                     component Slot: Item {
                         id: slot
@@ -743,17 +664,19 @@ Item {
                             anchors.rightMargin: root.atLeft ? -launcherSlot.outward : 0
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
+                            readonly property string label: window.spotlightHere ? Translation.tr("Close") : IrisState.homeLaunches ? Translation.tr("Home") : Translation.tr("Applications")
                             Accessible.role: Accessible.Button
-                            Accessible.name: Translation.tr("Applications")
+                            Accessible.name: launcherArea.label
                             onClicked: {
                                 if (IrisState.edit) {
-                                    root.editSelect("")
+                                    IrisState.editSelection = ""
+                                    IrisState.editTarget = "dock"
                                     return
                                 }
-                                // GlobalStates hands this to Ryoku's launcher unless Spotlight is the one picked in Ryoku.
                                 GlobalStates.searchOpen = !GlobalStates.searchOpen
                             }
-                            onContainsMouseChanged: nameLabel.present(containsMouse ? launcherSlot : null, Translation.tr("Applications"))
+                            onContainsMouseChanged: nameLabel.present(containsMouse ? launcherSlot : null, launcherArea.label)
+                            onLabelChanged: if (launcherArea.containsMouse) nameLabel.label = launcherArea.label
                             readonly property var skinData: ({ box: Qt.rect(launcherGlyph.x, launcherGlyph.y, launcherGlyph.width, launcherGlyph.height) })
                             IrisSkin {
                                 id: launcherSkin
@@ -763,10 +686,20 @@ Item {
                             Item {
                                 id: launcherGlyph
                                 readonly property int shift: launcherSkin.item?.shift ?? 0
-                                x: root.edgeX(parent.width, width, 7 * root.d + (root.iconSize - root.iconSize * 0.9) / 2) + launcherGlyph.shift
-                                y: root.edgeY(parent.height, height, 7 * root.d + (root.iconSize - root.iconSize * 0.9) / 2) + launcherGlyph.shift
-                                width: Math.round(root.iconSize * 0.9 * launcherSlot.iconScale * (launcherArea.pressed && !launcherSkin.active ? IrisStyle.pressScale(0.92) : 1))
+                                readonly property real share: root.covers ? 1 : 0.9
+                                property real lift: root.covers && !root.magnify && launcherArea.containsMouse ? 4 * root.d : 0
+                                Behavior on lift { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                                x: root.edgeX(parent.width, width, 7 * root.d + launcherGlyph.lift + root.iconSize * (1 - launcherGlyph.share) / 2) + launcherGlyph.shift
+                                y: root.edgeY(parent.height, height, 7 * root.d + launcherGlyph.lift + root.iconSize * (1 - launcherGlyph.share) / 2) + launcherGlyph.shift
+                                width: Math.round(root.iconSize * launcherGlyph.share * launcherSlot.iconScale * (launcherArea.pressed && !launcherSkin.active ? IrisStyle.pressScale(0.92) : 1))
                                 height: width
+                                // Album opens Home from the desktop's own cover.
+                                Loader {
+                                    id: homeCover
+                                    anchors.fill: parent
+                                    active: root.covers
+                                    sourceComponent: AlbumHomeCover { lit: launcherArea.containsMouse }
+                                }
                                 // A Design with its own insignia (AIRISU's kamon) opens the apps from it: the dock wears the mark.
                                 IrisMark {
                                     anchors.centerIn: parent
@@ -777,7 +710,7 @@ Item {
                                 Grid {
                                     id: launcherDots
                                     anchors.centerIn: parent
-                                    visible: !window.spotlightHere && !IrisDesign.has("insignia")
+                                    visible: !root.covers && !window.spotlightHere && !IrisDesign.has("insignia") && !IrisState.homeLaunches
                                     readonly property real dot: Math.max(3, Math.round(launcherGlyph.width * 0.11))
                                     columns: 3
                                     spacing: Math.round(launcherGlyph.width * 0.1)
@@ -788,16 +721,17 @@ Item {
                                             height: width
                                             radius: IrisStyle.capsule(width)
                                             color: (launcherArea.containsMouse ? IrisStyle.text : IrisStyle.textStrong)
-                                            Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                                            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                                         }
                                     }
                                 }
                                 MaterialSymbol {
                                     anchors.centerIn: parent
-                                    visible: window.spotlightHere
-                                    text: "close"
-                                    iconSize: launcherGlyph.width * 0.5
-                                    color: IrisStyle.text
+                                    visible: window.spotlightHere || IrisState.homeLaunches || root.covers
+                                    text: window.spotlightHere ? "close" : IrisState.homeLaunches ? "home" : "apps"
+                                    fill: 1
+                                    iconSize: Math.round(launcherGlyph.width * (window.spotlightHere || root.covers ? 0.5 : 0.72))
+                                    color: homeCover.item ? homeCover.item.ink : launcherArea.containsMouse ? IrisStyle.text : IrisStyle.textStrong
                                 }
                             }
                         }
@@ -820,25 +754,11 @@ Item {
                             height: root.vertical ? (entry.separator ? root.separatorWidth : appSlot.height) : root.thickness
                             readonly property real slideOffset: !entry.separator && entry.modelData.appId === root.slideApp
                                 ? root.slideAt - (root.vertical ? entry.y + entry.height / 2 : entry.x + entry.width / 2) : 0
-                            readonly property var dockHome: {
-                                if (entry.separator || !appSlot.carried) return null
-                                void (entry.x + entry.y + appRow.x + appRow.y + dock.x + dock.y
-                                    + window.edgeOffset + window.screenOffsetY)
-                                const centre = appSlot.mapToItem(window,
-                                    appButton.iconCentreInSlot.x, appButton.iconCentreInSlot.y)
-                                return {
-                                    screen: root.screen?.name ?? "",
-                                    appId: entry.modelData.appId,
-                                    x: Math.round(centre.x),
-                                    y: Math.round(centre.y + window.screenOffsetY)
-                                }
-                            }
                             z: entry.slideOffset !== 0 ? 10 : 0
                             transform: Translate {
                                 x: root.vertical ? 0 : entry.slideOffset
                                 y: root.vertical ? entry.slideOffset : 0
                             }
-
 
                             Connections {
                                 target: IrisState
@@ -868,12 +788,11 @@ Item {
                                 id: appSlot
                                 visible: !entry.separator
                                 slotIndex: entry.index + (root.showLauncher ? 1 : 0)
-                                readonly property var desktopEntry: entry.separator ? null
-                                    : Ryoku.Dock.entryFor(entry.modelData.appId)
-                                readonly property string appName: appSlot.desktopEntry?.name ?? entry.modelData.appId
+                                readonly property var desktopEntry: entry.separator ? null : AppSearch.lookupDesktopEntry(entry.modelData.appId)
+                                readonly property string appName: AppSearch.cleanAppName(appSlot.desktopEntry?.name) || entry.modelData.appId
                                 readonly property bool running: (entry.app.toplevels?.length ?? 0) > 0
-                                readonly property bool focused: (entry.app.toplevels ?? []).some(t => root.windowWorkspaceMap
-                                    ? t.nativeWindowId !== undefined && t.nativeWindowId === (WorkspaceService.activeWindow?.id ?? -1)
+                                readonly property bool focused: (entry.app.toplevels ?? []).some(t => CompositorService.isNiri
+                                    ? t.niriWindowId !== undefined && t.niriWindowId === (NiriService.activeWindow?.id ?? -1)
                                     : t.activated)
                                 property real lift: 0
                                 // The slot whose menu is open keeps its hover: the icon stays up and the menu,
@@ -881,6 +800,18 @@ Item {
                                 readonly property bool held: window.menuOpen && window.menuApp?.appId === entry.modelData.appId
                                 readonly property string pieceId: IrisPieces.appPieceId(entry.modelData.appId)
                                 readonly property bool carried: IrisState.bubbleDrag?.slot === appSlot.pieceId
+                                Binding {
+                                    target: IrisState
+                                    property: "dockHome"
+                                    when: appSlot.carried
+                                    restoreMode: Binding.RestoreNone
+                                    value: {
+                                        void (entry.x + entry.y + appRow.x + appRow.y + dock.x + dock.y + window.edgeOffset + window.screenOffsetY)
+                                        const c = appSlot.mapToItem(window, appButton.iconCentreInSlot.x, appButton.iconCentreInSlot.y)
+                                        return { screen: root.screen?.name ?? "", appId: entry.modelData.appId,
+                                            x: Math.round(c.x), y: Math.round(c.y + window.screenOffsetY) }
+                                    }
+                                }
                                 function primary(): void {
                                     if (IrisState.edit) {
                                         root.editSelect(appSlot.pieceId)
@@ -901,7 +832,7 @@ Item {
                                     }
                                     if (window.menuOpen) window.menuApp = null
                                     IrisState.dockShown = false
-                                    if (root.activate(entry.app)) appSlot.launched()
+                                    if (IrisDockOrder.activate(entry.app)) appSlot.launched()
                                 }
                                 // A launch: iRiS hops; a Design that draws the slot answers it its own way (AIRISU prints it twice).
                                 property int launches: 0
@@ -951,8 +882,8 @@ Item {
                                     onHoveredChanged: nameLabel.present(hovered ? appSlot : null, appSlot.appName, entry.app.toplevels?.length ?? 0)
                                     onClicked: appSlot.primary()
                                     middleClickAction: () => {
-                                        if (appSlot.desktopEntry)
-                                            Ryoku.AppLaunch.run(appSlot.desktopEntry, null)
+                                        const e = AppSearch.lookupDesktopEntry(entry.modelData.appId)
+                                        if (e) AppSearch.launchEntry(e)
                                         appSlot.launched()
                                     }
                                     altAction: () => {
@@ -972,9 +903,9 @@ Item {
                                             while (Math.abs(accumulated) >= 120) {
                                                 const direction = accumulated > 0 ? -1 : 1
                                                 accumulated += direction * 120
-                                                const current = Math.max(0, windows.findIndex(t => t.activated))
-                                                const next = windows[(current + direction + windows.length) % windows.length]
-                                                if (root.windowWorkspaceMap && next.nativeWindowId !== undefined) WorkspaceService.focusWindow(next.nativeWindowId)
+                                                const current = windows.findIndex(t => t.activated)
+                                                const next = windows[current < 0 ? (direction < 0 ? windows.length - 1 : 0) : (current + direction + windows.length) % windows.length]
+                                                if (CompositorService.isNiri && next.niriWindowId !== undefined) NiriService.focusWindow(next.niriWindowId)
                                                 else next.activate()
                                             }
                                         }
@@ -990,9 +921,9 @@ Item {
                                         void (host?.x + host?.y + host?.width + host?.height + appButton.x + appButton.y + appButton.width + appButton.height)
                                         return host ? host.mapToItem(appSlot, appButton.iconCentre.x, appButton.iconCentre.y) : Qt.point(appSlot.width / 2, appSlot.height / 2)
                                     }
-                                    SmartAppIcon {
+                                    AppFace {
                                         id: appIcon
-                                        property real hoverLift: !root.magnify && (appButton.hovered || appSlot.held) && !appButton.skinned ? 2 * root.d : 0
+                                        property real hoverLift: !root.magnify && (appButton.hovered || appSlot.held) && !appButton.skinned ? (root.covers ? 4 : 2) * root.d : 0
                                         Behavior on hoverLift { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                                         width: iconSize
                                         height: iconSize
@@ -1000,15 +931,15 @@ Item {
                                         y: root.edgeY(parent.height, height, appButton.iconMargin)
                                         transformOrigin: root.edgeOrigin
                                         icon: entry.separator ? "" : IrisPieces.appIcon(entry.modelData.appId)
-                                        fallback: "application-x-executable"
+                                        name: appSlot.appName
                                         iconSize: Math.round(root.iconSize)
                                         readonly property real press: (appButton.down || appGrip.pressed) && !appButton.skinned ? IrisStyle.pressScale(0.92) : 1
                                         scale: appSlot.iconScale * press
                                         visible: !largeIcon.visible
-                                        // The bubble leaves from and lands on this square so its Dock slot never blinks empty.
+                                        // The bubble leaves from and lands on this very square: a swap, no fade, or the slot blinks empty.
                                         opacity: appSlot.carried ? 0 : 1
                                     }
-                                    SmartAppIcon {
+                                    AppFace {
                                         id: largeIcon
                                         visible: root.magnify && appSlot.grow > 0.02
                                         width: iconSize
@@ -1017,7 +948,7 @@ Item {
                                         y: root.edgeY(parent.height, height, appButton.iconMargin)
                                         transformOrigin: root.edgeOrigin
                                         icon: appIcon.icon
-                                        fallback: "application-x-executable"
+                                        name: appSlot.appName
                                         iconSize: root.magnify ? Math.round(root.iconSize * root.iconOversample) : 1
                                         scale: appSlot.iconScale * appIcon.press / root.iconOversample
                                         layer.enabled: root.magnify
@@ -1041,11 +972,11 @@ Item {
                                         pullDistance: IrisState.edit ? 6 * root.d : root.iconSize * 0.7
                                         enabled: !entry.separator && !window.menuOpen
                                             && !IrisPieces.appFloating(entry.modelData.appId)
-                                        slideEnabled: root.reorder && !IrisState.edit
-                                        onTapped: appSlot.primary()
-                                        onSlidingChanged: if (sliding) root.slideBegin(entry.modelData.appId)
-                                        onSlid: along => root.slideTo(along)
-                                        onSlideEnded: committed => root.slideEnd(committed)
+                                    slideEnabled: root.reorder && !IrisState.edit
+                                    onTapped: appSlot.primary()
+                                    onSlidingChanged: if (sliding) root.slideBegin(entry.modelData.appId)
+                                    onSlid: along => root.slideTo(along)
+                                    onSlideEnded: committed => root.slideEnd(committed)
                                     }
                                 }
                                 IrisBadge {
@@ -1068,8 +999,8 @@ Item {
                                     readonly property int windows: Math.min(3, entry.app.toplevels?.length ?? 0)
                                     readonly property int focusedIndex: {
                                         if (!appSlot.focused) return -1
-                                        const id = WorkspaceService.activeWindow?.id ?? -1
-                                        const index = (entry.app.toplevels ?? []).findIndex(t => root.windowWorkspaceMap ? t.nativeWindowId === id : t.activated)
+                                        const id = NiriService.activeWindow?.id ?? -1
+                                        const index = (entry.app.toplevels ?? []).findIndex(t => CompositorService.isNiri ? t.niriWindowId === id : t.activated)
                                         return Math.min(indicators.windows - 1, Math.max(0, index))
                                     }
                                     readonly property bool minimizedOnly: appSlot.running
@@ -1096,12 +1027,12 @@ Item {
                                             radius: Math.min(width, height) / 2
                                             color: indicators?.minimizedOnly ? "transparent"
                                                 : indicators?.urgent ? IrisStyle.secondaryAccent
-                                                : indicator.lead ? (IrisStyle.plateSelection ? IrisStyle.accentFill : IrisStyle.text)
-                                                : (appSlot.focused ? IrisStyle.textSecondary : IrisStyle.textTertiary)
+                                                : indicator.lead ? (IrisStyle.plateSelection ? IrisStyle.accentFill : root.covers ? IrisTone.spark : IrisStyle.text)
+                                                : (appSlot?.focused ? IrisStyle.textSecondary : IrisStyle.textTertiary)
                                             borderWidth: indicators.minimizedOnly ? Math.max(1, Math.round(1.2 * root.d)) : 0
                                             borderColor: IrisStyle.textSecondary
                                             Behavior on along { NumberAnimation { duration: IrisStyle.morphDuration; easing.type: Easing.BezierSpline; easing.bezierCurve: IrisStyle.morphCurve } }
-                                            Behavior on color { ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
+                                            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                                             pulsing: indicators.urgent
                                             halfPeriod: 650
                                         }
@@ -1233,7 +1164,8 @@ Item {
                     return nameLabel.target ? nameLabel.target.mapToItem(window, nameLabel.target.width / 2, nameLabel.target.height / 2) : Qt.point(0, 0)
                 }
                 visible: opacity > 0.01
-                opacity: nameLabel.shown && !window.menuOpen && window.revealed ? 1 : 0
+                // The slot it names can go while it is pointed at (its last window closed): so does the name.
+                opacity: nameLabel.shown && nameLabel.target && !window.menuOpen && window.revealed ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
                 width: tagSkin.active ? (tagSkin.item?.implicitWidth ?? 0) : labelText.implicitWidth + 22 * root.d
                 height: Math.round(28 * root.d)
@@ -1258,7 +1190,7 @@ Item {
                     spacing: 6 * root.d
                     IrisText {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: Ui.I18n.tr(nameLabel.label)
+                        text: nameLabel.label
                         width: Math.min(implicitWidth, Math.round(260 * root.d))
                         elide: Text.ElideRight
                         // A mono-caption Design labels the slot like a part: mono capitals.
@@ -1289,16 +1221,19 @@ Item {
                 origin: window.menuOriginRect
                 light: menu.mode === "windows" ? "transparent" : IrisStyle.surfaceLight("menus", IrisStyle.wallpaperLight)
                 lightFrom: root.edge
-                readonly property Item activeContent: menu.mode === "windows" ? windowsContent : menuContent
-                contentReady: menu.activeContent.implicitHeight > 0
+                // Built while the menu shows or closes: closed, its rows (~500 objects a screen) are let go.
+                readonly property Item activeContent: menu.mode === "windows" ? (menuBody.item?.windowsPage ?? null) : (menuBody.item?.menuPage ?? null)
+                readonly property real contentWidth: menu.activeContent?.implicitWidth ?? 0
+                readonly property real contentHeight: menu.activeContent?.implicitHeight ?? 0
+                contentReady: menu.contentHeight > 0
                 radius: IrisStyle.surfaceRadius("menus", menu.mode === "windows" ? IrisStyle.radiusSheet : IrisStyle.radiusCard)
                 color: IrisStyle.bodySurface
-                fieldBacked: root.fieldBacked
+                fieldBacked: true
                 animationDuration: IrisStyle.morphDuration
                 width: menu.mode === "windows"
-                    ? Math.round(Math.min(window.width - 24, windowsContent.implicitWidth + 20 * root.d))
-                    : Math.round(Math.min(Math.max(200 * root.d, menuContent.implicitWidth + 12 * root.d), 260 * root.d))
-                height: Math.round(menu.activeContent.implicitHeight + (menu.mode === "windows" ? 20 : 12) * root.d)
+                    ? Math.round(Math.min(window.width - 24, menu.contentWidth + 20 * root.d))
+                    : Math.round(Math.min(Math.max(200 * root.d, menu.contentWidth + 12 * root.d), 260 * root.d))
+                height: Math.round(menu.contentHeight + (menu.mode === "windows" ? 20 : 12) * root.d)
                 readonly property real topClear: IrisFrame.safeInset("top", root.screen?.name ?? "") + 8 * root.d
                 readonly property real bottomClear: IrisFrame.safeInset("bottom", root.screen?.name ?? "") + 8 * root.d
                 x: Math.round(root.atLeft ? dock.x + dock.width + 8 * root.d
@@ -1320,12 +1255,12 @@ Item {
                 }
                 property var app: null
                 property var windows: []
-                function windowKey(entry: var): string { return String(entry?.nativeWindowId ?? entry?._sourceKey ?? entry?.title ?? "") }
+                function windowKey(entry: var): string { return IrisDockOrder.windowKey(entry) }
                 // In the order they sit on screen: by workspace, then by column along the strip.
                 function placeOf(entry: var): int {
-                    const w = (CompositorService.windows ?? []).find(item => item.id === entry?.nativeWindowId)
-                    const ws = (CompositorService.allWorkspaces ?? []).find(item => item.id === w?.workspace_id)
-                    return Number(ws?.idx ?? 999) * 1000 + Number(w?.x ?? 999)
+                    const w = (NiriService.windows ?? []).find(item => item.id === entry?.niriWindowId)
+                    const ws = (NiriService.allWorkspaces ?? []).find(item => item.id === w?.workspace_id)
+                    return Number(ws?.idx ?? 999) * 1000 + Number(w?.layout?.pos_in_scrolling_layout?.[0] ?? 999)
                 }
                 readonly property var windowKeys: menu.windows.slice().sort((a, b) => menu.placeOf(a) - menu.placeOf(b))
                     .map(entry => menu.windowKey(entry))
@@ -1338,403 +1273,409 @@ Item {
                         const app = window.menuApp
                         if (!app) return
                         menu.mode = window.menuMode
-                        menu.windows = root.windowsForApp(app)
+                        menu.windows = (app.toplevels ?? []).slice()
                         menu.app = app
                     }
                 }
-                readonly property var liveWindows: window.menuOpen && menu.app ? root.windowsForApp(menu.app) : null
-                function closeEmptyWindows(): void {
-                    if (menu.mode === "windows" && menu.liveWindows !== null && menu.liveWindows.length === 0)
-                        window.menuApp = null
-                }
+                readonly property var liveWindows: window.menuOpen && menu.app ? (root.liveApps[menu.app.appId]?.toplevels ?? []) : null
                 onLiveWindowsChanged: {
                     if (menu.liveWindows === null) return
                     menu.windows = menu.liveWindows.slice()
                     // later: closing re-reads liveWindows inside its own change handler (binding loop)
-                    if (menu.mode === "windows" && menu.windows.length === 0) Qt.callLater(menu.closeEmptyWindows)
+                    if (menu.mode === "windows" && menu.windows.length === 0) Qt.callLater(() => { window.menuApp = null })
                 }
                 MouseArea { anchors.fill: parent }
 
-                ColumnLayout {
-                    id: windowsContent
-                    visible: menu.mode === "windows"
-                    anchors.left: parent.left
-                    anchors.top: parent.top
-                    anchors.margins: 10 * root.d
-                    spacing: 8 * root.d
-                    readonly property real cardWidth: Math.round(196 * root.d)
-                    readonly property real cardHeight: Math.round(124 * root.d)
-                    readonly property int columns: Math.max(1, Math.min(root.vertical ? 2 : 4, menu.windows.length))
+                Loader {
+                    id: menuBody
+                    anchors.fill: parent
+                    active: window.menuOpen || menu.visible
+                    sourceComponent: Item {
+                        readonly property Item windowsPage: windowsContent
+                        readonly property Item menuPage: menuContent
 
-                    RowLayout {
-                        Layout.fillWidth: true
-                        Layout.leftMargin: 6 * root.d
-                        Layout.rightMargin: 2 * root.d
-                        spacing: 8 * root.d
-                        SmartAppIcon {
-                            icon: IrisPieces.appIcon(menu.app?.appId ?? "")
-                            fallback: "application-x-executable"
-                            iconSize: Math.round(18 * root.d)
-                        }
-                        IrisText {
-                            Layout.fillWidth: true
-                            text: AppSearch.appName(menu.app?.appId ?? "")
-                            elide: Text.ElideRight
-                            font.pixelSize: IrisStyle.typeLabel
-                            font.weight: IrisStyle.weight(Font.DemiBold)
-                        }
-                        IrisText {
-                            text: menu.windows.length === 1 ? Translation.tr("1 window") : Translation.tr("%1 windows").arg(menu.windows.length)
-                            color: IrisStyle.muted
-                            font.pixelSize: IrisStyle.typeMeta
-                        }
-                        IrisIconButton {
-                            materialIcon: "add"
-                            Accessible.name: Translation.tr("New window")
-                            onClicked: {
-                                const e = AppSearch.lookupDesktopEntry(menu.app?.appId ?? "")
-                                if (e) AppSearch.launchEntry(e)
-                                window.menuApp = null
-                            }
-                        }
-                    }
+                        ColumnLayout {
+                            id: windowsContent
+                            visible: menu.mode === "windows"
+                            anchors.left: parent.left
+                            anchors.top: parent.top
+                            anchors.margins: 10 * root.d
+                            spacing: 8 * root.d
+                            readonly property real cardWidth: Math.round(196 * root.d)
+                            readonly property real cardHeight: Math.round(124 * root.d)
+                            readonly property int columns: Math.max(1, Math.min(root.vertical ? 2 : 4, menu.windows.length))
 
-                    Grid {
-                        columns: windowsContent.columns
-                        spacing: 8 * root.d
-                        Repeater {
-                            model: menu.shownKeys
-                            MouseArea {
-                                id: card
-                                required property string modelData
-                                readonly property var win: menu.windows.find(entry => menu.windowKey(entry) === card.modelData) ?? null
-                                readonly property bool focusedWindow: root.windowWorkspaceMap
-                                    ? card.win?.nativeWindowId !== undefined && card.win.nativeWindowId === (WorkspaceService.activeWindow?.id ?? -1)
-                                    : (card.win?.activated ?? false)
-                                readonly property var tiledWindow: (CompositorService.windows ?? []).find(w => w.id === card.win?.nativeWindowId) ?? null
-                                readonly property var workspace: (CompositorService.allWorkspaces ?? []).find(ws => ws.id === card.win?.nativeWorkspaceId) ?? null
-                                readonly property bool minimized: card.win?.nativeWindowId !== undefined && MinimizedWindows.isMinimized(card.win.nativeWindowId)
-                                // Where the window sits in its workspace's strip, as an ordinal
-                                // (the seam gives pixel geometry, not the compositor's column index).
-                                readonly property var stripWindows: (CompositorService.windows ?? [])
-                                    .filter(w => card.tiledWindow !== null && w.workspace_id === card.tiledWindow.workspace_id && !w.is_floating)
-                                    .slice().sort((a, b) => (a.x ?? 0) - (b.x ?? 0))
-                                readonly property int column: card.tiledWindow === null ? 0
-                                    : card.stripWindows.findIndex(w => w.id === card.tiledWindow.id) + 1
-                                readonly property int columns: card.stripWindows.length
-                                width: windowsContent.cardWidth
-                                height: plate.height + Math.round(8 * root.d) + caption.implicitHeight
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                acceptedButtons: Qt.LeftButton | Qt.MiddleButton
-                                Accessible.role: Accessible.Button
-                                Accessible.name: String(card.win?.title ?? "")
-                                onClicked: mouse => {
-                                    if (mouse.button === Qt.MiddleButton) {
-                                        if (card.win?.nativeWindowId !== undefined) CompositorService.closeWindow(card.win.nativeWindowId)
-                                        return
-                                    }
-                                    const id = card.win?.nativeWindowId
-                                    if (root.windowWorkspaceMap && id !== undefined) {
-                                        if (MinimizedWindows.isMinimized(id)) MinimizedWindows.restore(id)
-                                        else WorkspaceService.focusWindow(id)
-                                    } else card.win?.activate()
-                                    IrisState.dockShown = false
-                                    window.menuApp = null
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Layout.leftMargin: 6 * root.d
+                                Layout.rightMargin: 2 * root.d
+                                spacing: 8 * root.d
+                                SmartAppIcon {
+                                    icon: IrisPieces.appIcon(menu.app?.appId ?? "")
+                                    fallback: "application-x-executable"
+                                    iconSize: Math.round(18 * root.d)
                                 }
-
-                                PlatformShape.StyleRect {
-                                    id: plate
-                                    width: windowsContent.cardWidth
-                                    height: windowsContent.cardHeight
-                                    radius: Math.max(IrisStyle.radiusMicro, menu.radius - Math.round(10 * root.d))
-                                    color: card.pressed ? IrisStyle.fillActive : card.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet
-                                    border.width: card.focusedWindow ? Math.max(2, Math.round(2 * root.d)) : 0
-                                    border.color: IrisStyle.accent
-                                    scale: card.pressed ? IrisStyle.pressScale(0.97) : 1
-                                    Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
-                                    Behavior on scale { NumberAnimation { duration: IrisStyle.duration(110); easing.type: IrisStyle.feedbackEasing } }
-
-                                    readonly property real aspect: {
-                                        const size = card.tiledWindow?.layout?.window_size ?? [16, 10]
-                                        return Math.max(0.45, Math.min(2.6, Number(size[0]) / Math.max(1, Number(size[1]))))
+                                IrisText {
+                                    Layout.fillWidth: true
+                                    text: AppSearch.appName(menu.app?.appId ?? "")
+                                    elide: Text.ElideRight
+                                    font.pixelSize: IrisStyle.typeLabel
+                                    font.weight: IrisStyle.weight(Font.DemiBold)
+                                }
+                                IrisText {
+                                    text: menu.windows.length === 1 ? Translation.tr("1 window") : Translation.tr("%1 windows").arg(menu.windows.length)
+                                    color: IrisStyle.muted
+                                    font.pixelSize: IrisStyle.typeMeta
+                                }
+                                IrisIconButton {
+                                    materialIcon: "add"
+                                    Accessible.name: Translation.tr("New window")
+                                    onClicked: {
+                                        const e = AppSearch.lookupDesktopEntry(menu.app?.appId ?? "")
+                                        if (e) AppSearch.launchEntry(e)
+                                        window.menuApp = null
                                     }
-                                    readonly property int seed: {
-                                        const title = String(card.win?.title ?? "")
-                                        let hash = 7
-                                        for (let i = 0; i < title.length; i++) hash = (hash * 31 + title.charCodeAt(i)) % 100003
-                                        return hash
-                                    }
-                                    readonly property real room: Math.round(14 * root.d)
+                                }
+                            }
 
-                                    PlatformShape.StyleRect {
-                                        id: silhouette
-                                        readonly property real fitWidth: Math.min(plate.width - plate.room * 2, (plate.height - plate.room * 2) * plate.aspect)
-                                        anchors.centerIn: parent
-                                        width: Math.round(silhouette.fitWidth)
-                                        height: Math.round(silhouette.fitWidth / plate.aspect)
-                                        radius: IrisStyle.radiusChip
-                                        clip: true
-                                        color: IrisStyle.surfaceHigh
-                                        opacity: card.minimized ? 0.55 : 1
-                                        scale: card.containsMouse ? 1.03 : 1
-                                        Behavior on scale { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
-                                        Rectangle {
-                                            anchors.left: parent.left
-                                            anchors.right: parent.right
-                                            anchors.top: parent.top
-                                            height: Math.round(10 * root.d)
-                                            color: IrisStyle.fill
+                            Grid {
+                                columns: windowsContent.columns
+                                spacing: 8 * root.d
+                                Repeater {
+                                    model: menu.shownKeys
+                                    MouseArea {
+                                        id: card
+                                        required property string modelData
+                                        readonly property var win: menu.windows.find(entry => menu.windowKey(entry) === card.modelData) ?? null
+                                        readonly property bool focusedWindow: CompositorService.isNiri
+                                            ? card.win?.niriWindowId !== undefined && card.win.niriWindowId === (NiriService.activeWindow?.id ?? -1)
+                                            : (card.win?.activated ?? false)
+                                        readonly property var niriWindow: (NiriService.windows ?? []).find(w => w.id === card.win?.niriWindowId) ?? null
+                                        readonly property var workspace: (NiriService.allWorkspaces ?? []).find(ws => ws.id === card.win?.niriWorkspaceId) ?? null
+                                        readonly property bool minimized: card.win?.niriWindowId !== undefined && MinimizedWindows.isMinimized(card.win.niriWindowId)
+                                        readonly property int column: Number(card.niriWindow?.layout?.pos_in_scrolling_layout?.[0] ?? 0)
+                                        readonly property int columns: {
+                                            const ws = card.niriWindow?.workspace_id
+                                            let most = card.column
+                                            for (const w of NiriService.windows ?? [])
+                                                if (w.workspace_id === ws && !w.is_floating)
+                                                    most = Math.max(most, Number(w.layout?.pos_in_scrolling_layout?.[0] ?? 0))
+                                            return most
                                         }
-                                        Row {
-                                            x: Math.round(6 * root.d)
-                                            y: Math.round(3.5 * root.d)
-                                            spacing: Math.round(3 * root.d)
-                                            Repeater {
-                                                model: 3
+                                        width: windowsContent.cardWidth
+                                        height: plate.height + Math.round(8 * root.d) + caption.implicitHeight
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        acceptedButtons: Qt.LeftButton | Qt.MiddleButton
+                                        Accessible.role: Accessible.Button
+                                        Accessible.name: String(card.win?.title ?? "")
+                                        onClicked: mouse => {
+                                            if (mouse.button === Qt.MiddleButton) {
+                                                IrisDockOrder.closeWindow(card.win)
+                                                return
+                                            }
+                                            const id = card.win?.niriWindowId
+                                            if (CompositorService.isNiri && id !== undefined) {
+                                                if (MinimizedWindows.isMinimized(id)) MinimizedWindows.restore(id)
+                                                else NiriService.focusWindow(id)
+                                            } else card.win?.activate()
+                                            IrisState.dockShown = false
+                                            window.menuApp = null
+                                        }
+
+                                        Rectangle {
+                                            id: plate
+                                            width: windowsContent.cardWidth
+                                            height: windowsContent.cardHeight
+                                            radius: Math.max(IrisStyle.radiusMicro, menu.radius - Math.round(10 * root.d))
+                                            // The focused window is the lit card, never a ring round it (his 10-30).
+                                            color: card.pressed ? IrisStyle.fillActive
+                                                : card.focusedWindow ? (card.containsMouse ? IrisStyle.tintFillHover(IrisStyle.accent) : IrisStyle.tintFill(IrisStyle.accent))
+                                                : card.containsMouse ? IrisStyle.fillHover : IrisStyle.fillQuiet
+                                            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+
+                                            readonly property real aspect: {
+                                                const size = card.niriWindow?.layout?.window_size ?? [16, 10]
+                                                return Math.max(0.45, Math.min(2.6, Number(size[0]) / Math.max(1, Number(size[1]))))
+                                            }
+                                            readonly property int seed: {
+                                                const title = String(card.win?.title ?? "")
+                                                let hash = 7
+                                                for (let i = 0; i < title.length; i++) hash = (hash * 31 + title.charCodeAt(i)) % 100003
+                                                return hash
+                                            }
+                                            readonly property real room: Math.round(14 * root.d)
+
+                                            Rectangle {
+                                                id: silhouette
+                                                readonly property real fitWidth: Math.min(plate.width - plate.room * 2, (plate.height - plate.room * 2) * plate.aspect)
+                                                anchors.centerIn: parent
+                                                width: Math.round(silhouette.fitWidth)
+                                                height: Math.round(silhouette.fitWidth / plate.aspect)
+                                                radius: IrisStyle.radiusChip
+                                                clip: true
+                                                color: IrisStyle.surfaceHigh
+                                                opacity: card.minimized ? 0.55 : 1
+                                                scale: card.containsMouse ? 1.03 : 1
+                                                Behavior on scale { NumberAnimation { duration: IrisStyle.duration(140); easing.type: IrisStyle.feedbackEasing } }
                                                 Rectangle {
-                                                    width: Math.max(3, Math.round(3 * root.d))
+                                                    anchors.left: parent.left
+                                                    anchors.right: parent.right
+                                                    anchors.top: parent.top
+                                                    height: Math.round(10 * root.d)
+                                                    color: IrisStyle.fill
+                                                }
+                                                Row {
+                                                    x: Math.round(6 * root.d)
+                                                    y: Math.round(3.5 * root.d)
+                                                    spacing: Math.round(3 * root.d)
+                                                    Repeater {
+                                                        model: 3
+                                                        Rectangle {
+                                                            width: Math.max(3, Math.round(3 * root.d))
+                                                            height: width
+                                                            radius: IrisStyle.capsule(width)
+                                                            color: IrisStyle.textTertiary
+                                                        }
+                                                    }
+                                                }
+                                                SmartAppIcon {
+                                                    anchors.centerIn: parent
+                                                    anchors.verticalCenterOffset: Math.round(5 * root.d)
+                                                    icon: IrisPieces.appIcon(menu.app?.appId ?? "")
+                                                    fallback: "application-x-executable"
+                                                    iconSize: Math.round(Math.min(34, Math.max(20, silhouette.height * 0.42)) * root.d)
+                                                }
+                                            }
+                                            // Where the window sits in its workspace's strip: one mark per column, its own lit. The
+                                            // one thing a glimpse cannot show otherwise, and the thing that tells two alike apart.
+                                            Row {
+                                                anchors.horizontalCenter: parent.horizontalCenter
+                                                y: Math.round(plate.height - plate.room / 2 - height / 2)
+                                                spacing: Math.round(3 * root.d)
+                                                MaterialSymbol {
+                                                    visible: card.niriWindow?.is_floating ?? false
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    text: "picture_in_picture"
+                                                    iconSize: Math.round(11 * root.d)
+                                                    color: IrisStyle.subtext
+                                                }
+                                                Repeater {
+                                                    model: card.niriWindow?.is_floating ? 0 : Math.min(9, card.columns)
+                                                    Rectangle {
+                                                        required property int index
+                                                        readonly property bool own: index + 1 === card.column
+                                                        anchors.verticalCenter: parent ? parent.verticalCenter : undefined
+                                                        width: Math.round((own ? 10 : 5) * root.d)
+                                                        height: Math.max(3, Math.round(4 * root.d))
+                                                        radius: IrisStyle.capsule(height)
+                                                        color: own ? (card.focusedWindow ? IrisStyle.accent : IrisStyle.text) : IrisStyle.fillActive
+                                                    }
+                                                }
+                                                Rectangle {
+                                                    visible: card.niriWindow?.is_urgent ?? false
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    width: Math.round(6 * root.d)
                                                     height: width
                                                     radius: IrisStyle.capsule(width)
-                                                    color: IrisStyle.textTertiary
+                                                    color: IrisStyle.secondaryAccent
+                                                }
+                                            }
+                                            Rectangle {
+                                                x: plate.width - width - Math.round(6 * root.d)
+                                                y: Math.round(6 * root.d)
+                                                width: Math.round(22 * root.d)
+                                                height: width
+                                                radius: IrisStyle.capsule(width)
+                                                color: closeHover.hovered ? IrisStyle.danger : IrisStyle.veilHeavy
+                                                opacity: card.containsMouse && IrisDockOrder.canClose(card.win) ? 1 : 0
+                                                visible: opacity > 0
+                                                Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+                                                MaterialSymbol {
+                                                    anchors.centerIn: parent
+                                                    text: "close"
+                                                    iconSize: Math.round(13 * root.d)
+                                                    color: IrisStyle.onMedia
+                                                }
+                                                HoverHandler { id: closeHover; cursorShape: Qt.PointingHandCursor }
+                                                TapHandler {
+                                                    onTapped: {
+                                                        IrisDockOrder.closeWindow(card.win)
+                                                    }
                                                 }
                                             }
                                         }
-                                        SmartAppIcon {
-                                            anchors.centerIn: parent
-                                            anchors.verticalCenterOffset: Math.round(5 * root.d)
-                                            icon: IrisPieces.appIcon(menu.app?.appId ?? "")
-                                            fallback: "application-x-executable"
-                                            iconSize: Math.round(Math.min(34, Math.max(20, silhouette.height * 0.42)) * root.d)
-                                        }
-                                    }
-                                    // Where the window sits in its workspace's strip: one mark per column, its own lit. The
-                                    // one thing a glimpse cannot show otherwise, and the thing that tells two alike apart.
-                                    Row {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        y: Math.round(plate.height - plate.room / 2 - height / 2)
-                                        spacing: Math.round(3 * root.d)
-                                        MaterialSymbol {
-                                            visible: card.tiledWindow?.is_floating ?? false
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            text: "picture_in_picture"
-                                            iconSize: Math.round(11 * root.d)
-                                            color: IrisStyle.subtext
-                                        }
-                                        Repeater {
-                                            model: card.tiledWindow?.is_floating ? 0 : Math.min(9, card.columns)
-                                            Rectangle {
-                                                required property int index
-                                                readonly property bool own: index + 1 === card.column
-                                                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
-                                                width: Math.round((own ? 10 : 5) * root.d)
-                                                height: Math.max(3, Math.round(4 * root.d))
-                                                radius: IrisStyle.capsule(height)
-                                                color: own ? (card.focusedWindow ? IrisStyle.accent : IrisStyle.text) : IrisStyle.fillActive
+                                        Column {
+                                            id: caption
+                                            anchors.left: parent.left
+                                            anchors.right: parent.right
+                                            anchors.bottom: parent.bottom
+                                            anchors.leftMargin: Math.round(4 * root.d)
+                                            anchors.rightMargin: Math.round(4 * root.d)
+                                            spacing: Math.round(1 * root.d)
+                                            IrisText {
+                                                width: parent.width
+                                                text: String(card.win?.title ?? "")
+                                                elide: Text.ElideRight
+                                                horizontalAlignment: Text.AlignHCenter
+                                                color: card.focusedWindow ? IrisStyle.text : IrisStyle.subtext
+                                                font.pixelSize: IrisStyle.typeMeta
+                                                font.weight: card.focusedWindow ? IrisStyle.weight(Font.DemiBold) : IrisStyle.weight(Font.Medium)
+                                            }
+                                            IrisText {
+                                                width: parent.width
+                                                visible: text.length > 0
+                                                text: card.minimized ? Translation.tr("Minimised")
+                                                    : !card.workspace ? ""
+                                                    : (card.workspace.name || Translation.tr("Workspace %1").arg(card.workspace.idx))
+                                                        + (card.columns > 1 && card.column > 0 ? " · " + Translation.tr("%1 of %2").arg(card.column).arg(card.columns) : "")
+                                                elide: Text.ElideRight
+                                                horizontalAlignment: Text.AlignHCenter
+                                                color: IrisStyle.muted
+                                                font.pixelSize: IrisStyle.typeFootnote
                                             }
                                         }
-                                        Rectangle {
-                                            visible: card.tiledWindow?.is_urgent ?? false
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            width: Math.round(6 * root.d)
-                                            height: width
-                                            radius: IrisStyle.capsule(width)
-                                            color: IrisStyle.secondaryAccent
-                                        }
-                                    }
-                                    Rectangle {
-                                        x: plate.width - width - Math.round(6 * root.d)
-                                        y: Math.round(6 * root.d)
-                                        width: Math.round(22 * root.d)
-                                        height: width
-                                        radius: IrisStyle.capsule(width)
-                                        color: closeHover.hovered ? IrisStyle.danger : IrisStyle.veilHeavy
-                                        opacity: card.containsMouse && card.win?.nativeWindowId !== undefined ? 1 : 0
-                                        visible: opacity > 0
-                                        Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
-                                        MaterialSymbol {
-                                            anchors.centerIn: parent
-                                            text: "close"
-                                            iconSize: Math.round(13 * root.d)
-                                            color: IrisStyle.onMedia
-                                        }
-                                        HoverHandler { id: closeHover; cursorShape: Qt.PointingHandCursor }
-                                        TapHandler {
-                                            onTapped: {
-                                                if (card.win?.nativeWindowId !== undefined) WorkspaceService.closeWindow(card.win.nativeWindowId)
-                                            }
-                                        }
-                                    }
-                                }
-                                Column {
-                                    id: caption
-                                    anchors.left: parent.left
-                                    anchors.right: parent.right
-                                    anchors.bottom: parent.bottom
-                                    anchors.leftMargin: Math.round(4 * root.d)
-                                    anchors.rightMargin: Math.round(4 * root.d)
-                                    spacing: Math.round(1 * root.d)
-                                    IrisText {
-                                        width: parent.width
-                                        text: String(card.win?.title ?? "")
-                                        elide: Text.ElideRight
-                                        horizontalAlignment: Text.AlignHCenter
-                                        color: card.focusedWindow ? IrisStyle.text : IrisStyle.subtext
-                                        font.pixelSize: IrisStyle.typeMeta
-                                        font.weight: card.focusedWindow ? IrisStyle.weight(Font.DemiBold) : IrisStyle.weight(Font.Medium)
-                                    }
-                                    IrisText {
-                                        width: parent.width
-                                        visible: text.length > 0
-                                        text: card.minimized ? Translation.tr("Minimised")
-                                            : !card.workspace ? ""
-                                            : (card.workspace.name || Translation.tr("Workspace %1").arg(card.workspace.idx))
-                                                + (card.columns > 1 && card.column > 0 ? " · " + Translation.tr("%1 of %2").arg(card.column).arg(card.columns) : "")
-                                        elide: Text.ElideRight
-                                        horizontalAlignment: Text.AlignHCenter
-                                        color: IrisStyle.muted
-                                        font.pixelSize: IrisStyle.typeFootnote
                                     }
                                 }
                             }
                         }
-                    }
-                }
 
-                ColumnLayout {
-                    id: menuContent
-                    visible: menu.mode === "menu"
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.margins: 6 * root.d
-                    spacing: 0
+                        ColumnLayout {
+                            id: menuContent
+                            visible: menu.mode === "menu"
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.margins: 6 * root.d
+                            spacing: 0
 
-                    component MenuRow: IrisButton {
-                        id: menuRow
-                        property string glyph: ""
-                        property string label: ""
-                        Layout.fillWidth: true
-                        quiet: true
-                        implicitHeight: Math.round(30 * root.d)
-                        implicitWidth: menuRowLabel.implicitWidth + 52 * root.d
-                        buttonRadius: IrisStyle.radiusChip
-                        pressScaleEnabled: false
-                        colBackgroundHover: IrisStyle.tintFill(IrisStyle.accent)
-                        Accessible.name: menuRow.label
-                        // A Design that draws menu rows (IrisDesign part `menuRow`) draws these too.
-                        skinPart: IrisDesign.has("menuRow") ? "menuRow" : "button"
-                        skinData: ({ option: ({ text: menuRow.label, iconName: menuRow.glyph, danger: menuRow.danger }) })
-                        RowLayout {
-                            visible: !IrisDesign.has("menuRow")
-                            anchors.fill: parent
-                            anchors.leftMargin: 8 * root.d
-                            anchors.rightMargin: 10 * root.d
-                            spacing: 8 * root.d
-                            MaterialSymbol {
-                                text: menuRow.glyph
-                                iconSize: Math.round(15 * root.d)
-                                color: menuRow.danger ? IrisStyle.danger : IrisStyle.subtext
-                            }
-                            IrisText {
-                                id: menuRowLabel
+                            component MenuRow: IrisButton {
+                                id: menuRow
+                                property string glyph: ""
+                                property string label: ""
                                 Layout.fillWidth: true
-                                text: Ui.I18n.tr(menuRow.label)
-                                elide: Text.ElideRight
-                                color: menuRow.danger ? IrisStyle.danger : IrisStyle.text
-                                font.pixelSize: IrisStyle.typeLabel
+                                quiet: true
+                                implicitHeight: Math.round(30 * root.d)
+                                implicitWidth: menuRowLabel.implicitWidth + 52 * root.d
+                                buttonRadius: IrisStyle.radiusChip
+                                pressScaleEnabled: false
+                                colBackgroundHover: IrisStyle.tintFill(IrisStyle.accent)
+                                Accessible.name: menuRow.label
+                                // A Design that draws menu rows (IrisDesign part `menuRow`) draws these too.
+                                skinPart: IrisDesign.has("menuRow") ? "menuRow" : "button"
+                                skinData: ({ option: ({ text: menuRow.label, iconName: menuRow.glyph, danger: menuRow.danger }) })
+                                RowLayout {
+                                    visible: !IrisDesign.has("menuRow")
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 8 * root.d
+                                    anchors.rightMargin: 10 * root.d
+                                    spacing: 8 * root.d
+                                    MaterialSymbol {
+                                        text: menuRow.glyph
+                                        iconSize: Math.round(15 * root.d)
+                                        color: menuRow.danger ? IrisStyle.danger : IrisStyle.subtext
+                                    }
+                                    IrisText {
+                                        id: menuRowLabel
+                                        Layout.fillWidth: true
+                                        text: menuRow.label
+                                        elide: Text.ElideRight
+                                        color: menuRow.danger ? IrisStyle.danger : IrisStyle.text
+                                        font.pixelSize: IrisStyle.typeLabel
+                                    }
+                                }
                             }
-                        }
-                    }
 
-                    RowLayout {
-                        Layout.fillWidth: true
-                        Layout.leftMargin: 10 * root.d
-                        Layout.rightMargin: 10 * root.d
-                        Layout.topMargin: 4 * root.d
-                        Layout.bottomMargin: 4 * root.d
-                        spacing: 12 * root.d
-                        IrisText {
-                            Layout.fillWidth: true
-                            text: AppSearch.appName(menu.app?.appId ?? "")
-                            elide: Text.ElideRight
-                            font.pixelSize: IrisStyle.typeLabel
-                            font.weight: IrisStyle.weight(Font.DemiBold)
-                        }
-                        IrisText {
-                            text: (menu.windows?.length ?? 0) === 0 ? Translation.tr("Not running")
-                                : (menu.windows.length === 1 ? Translation.tr("1 window") : Translation.tr("%1 windows").arg(menu.windows.length))
-                            color: IrisStyle.muted
-                            font.pixelSize: IrisStyle.typeMeta
-                        }
-                    }
-                    Repeater {
-                        model: menu.windows
-                        MenuRow {
-                            required property var modelData
-                            glyph: modelData.activated ? "radio_button_checked" : "select_window"
-                            label: String(modelData.title ?? "")
-                            onClicked: {
-                                if (root.windowWorkspaceMap && modelData.nativeWindowId !== undefined) WorkspaceService.focusWindow(modelData.nativeWindowId)
-                                else modelData.activate()
-                                window.menuApp = null
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Layout.leftMargin: 10 * root.d
+                                Layout.rightMargin: 10 * root.d
+                                Layout.topMargin: 4 * root.d
+                                Layout.bottomMargin: 4 * root.d
+                                spacing: 12 * root.d
+                                IrisText {
+                                    Layout.fillWidth: true
+                                    text: AppSearch.appName(menu.app?.appId ?? "")
+                                    elide: Text.ElideRight
+                                    font.pixelSize: IrisStyle.typeLabel
+                                    font.weight: IrisStyle.weight(Font.DemiBold)
+                                }
+                                IrisText {
+                                    text: (menu.windows?.length ?? 0) === 0 ? Translation.tr("Not running")
+                                        : (menu.windows.length === 1 ? Translation.tr("1 window") : Translation.tr("%1 windows").arg(menu.windows.length))
+                                    color: IrisStyle.muted
+                                    font.pixelSize: IrisStyle.typeMeta
+                                }
                             }
-                        }
-                    }
-                    Rectangle { Layout.fillWidth: true; Layout.leftMargin: 10 * root.d; Layout.rightMargin: 10 * root.d; Layout.topMargin: 4 * root.d; Layout.bottomMargin: 4 * root.d; implicitHeight: 1; color: IrisStyle.hairlineStrong }
-                    MenuRow {
-                        visible: (menu.app?.toplevels?.length ?? 0) > 1
-                        glyph: "view_carousel"
-                        label: Translation.tr("Show windows")
-                        onClicked: { window.menuMode = "windows"; menu.mode = "windows" }
-                    }
-                    MenuRow {
-                        glyph: "open_in_new"
-                        label: Translation.tr("New window")
-                        onClicked: {
-                            const e = AppSearch.lookupDesktopEntry(menu.app?.appId ?? "")
-                            if (e) AppSearch.launchEntry(e)
-                            window.menuApp = null
-                        }
-                    }
-                    MenuRow {
-                        glyph: menu.app?.pinned ? "keep_off" : "keep"
-                        label: menu.app?.pinned ? Translation.tr("Unpin from dock") : Translation.tr("Keep in dock")
-                        onClicked: { Ryoku.Dock.togglePin(menu.app.appId); window.menuApp = null }
-                    }
-                    MenuRow {
-                        readonly property bool floating: IrisPieces.appFloating(menu.app?.appId ?? "")
-                        glyph: floating ? "dock_to_bottom" : "bubble_chart"
-                        label: floating ? Translation.tr("Return to the Dock") : Translation.tr("Float as a bubble")
-                        onClicked: {
-                            const appId = menu.app?.appId ?? ""
-                            if (floating) IrisPieces.removeApp(appId)
-                            else IrisPieces.placeApp(appId, IrisPieces.defaultPlace, 0.5, 0.5)
-                            window.menuApp = null
-                        }
-                    }
-                    MenuRow {
-                        // Umbriel's scratchpad, for an app with one window (a base without the verbs leaves it out).
-                        readonly property var win: NiriService.scratchpadAvailable === true && (menu.windows?.length ?? 0) === 1
-                            ? (NiriService.windows ?? []).find(w => w.id === (menu.windows[0].niriWindowId ?? menu.windows[0].nativeWindowId)) ?? null : null
-                        visible: win !== null
-                        glyph: win?.scratchpad ? "move_up" : "sticky_note_2"
-                        label: win?.scratchpad ? Translation.tr("Back to its workspace") : Translation.tr("Send to scratchpad")
-                        onClicked: {
-                            const id = win.id
-                            if (win.scratchpad) NiriService.restoreWindowFromScratchpad(id)
-                            else NiriService.moveWindowToScratchpad(id)
-                            window.menuApp = null
-                        }
-                    }
-                    MenuRow {
-                        visible: (menu.windows ?? []).some(t => t.nativeWindowId !== undefined)
-                        glyph: "close"
-                        danger: true
-                        label: (menu.windows?.length ?? 0) > 1 ? Translation.tr("Close all windows") : Translation.tr("Close window")
-                        onClicked: {
-                            (menu.windows ?? []).forEach(t => { if (t.nativeWindowId !== undefined) WorkspaceService.closeWindow(t.nativeWindowId) })
-                            window.menuApp = null
+                            Repeater {
+                                model: menu.windows
+                                MenuRow {
+                                    required property var modelData
+                                    glyph: modelData.activated ? "radio_button_checked" : "select_window"
+                                    label: String(modelData.title ?? "")
+                                    onClicked: {
+                                        if (CompositorService.isNiri && modelData.niriWindowId !== undefined) NiriService.focusWindow(modelData.niriWindowId)
+                                        else modelData.activate()
+                                        window.menuApp = null
+                                    }
+                                }
+                            }
+                            Rectangle { Layout.fillWidth: true; Layout.leftMargin: 10 * root.d; Layout.rightMargin: 10 * root.d; Layout.topMargin: 4 * root.d; Layout.bottomMargin: 4 * root.d; implicitHeight: 1; color: IrisStyle.hairlineStrong }
+                            MenuRow {
+                                visible: (menu.app?.toplevels?.length ?? 0) > 1
+                                glyph: "view_carousel"
+                                label: Translation.tr("Show windows")
+                                onClicked: { window.menuMode = "windows"; menu.mode = "windows" }
+                            }
+                            MenuRow {
+                                glyph: "open_in_new"
+                                label: Translation.tr("New window")
+                                onClicked: {
+                                    const e = AppSearch.lookupDesktopEntry(menu.app?.appId ?? "")
+                                    if (e) AppSearch.launchEntry(e)
+                                    window.menuApp = null
+                                }
+                            }
+                            MenuRow {
+                                glyph: menu.app?.pinned ? "keep_off" : "keep"
+                                label: menu.app?.pinned ? Translation.tr("Unpin from dock") : Translation.tr("Keep in dock")
+                                onClicked: { TaskbarApps.togglePin(menu.app.appId); window.menuApp = null }
+                            }
+                            MenuRow {
+                                readonly property bool floating: IrisPieces.appFloating(menu.app?.appId ?? "")
+                                glyph: floating ? "dock_to_bottom" : "bubble_chart"
+                                label: floating ? Translation.tr("Return to the Dock") : Translation.tr("Float as a bubble")
+                                onClicked: {
+                                    const appId = menu.app?.appId ?? ""
+                                    if (floating) IrisPieces.removeApp(appId)
+                                    else IrisPieces.placeApp(appId, IrisPieces.defaultPlace, 0.5, 0.5)
+                                    window.menuApp = null
+                                }
+                            }
+                            MenuRow {
+                                // Umbriel's scratchpad, for an app with one window (a base without the verbs leaves it out).
+                                readonly property var win: NiriService.scratchpadAvailable === true && (menu.windows?.length ?? 0) === 1
+                                    ? (NiriService.windows ?? []).find(w => w.id === menu.windows[0].niriWindowId) ?? null : null
+                                visible: win !== null
+                                glyph: win?.scratchpad ? "move_up" : "sticky_note_2"
+                                label: win?.scratchpad ? Translation.tr("Back to its workspace") : Translation.tr("Send to scratchpad")
+                                onClicked: {
+                                    const id = win.id
+                                    if (win.scratchpad) NiriService.restoreWindowFromScratchpad(id)
+                                    else NiriService.moveWindowToScratchpad(id)
+                                    window.menuApp = null
+                                }
+                            }
+                            MenuRow {
+                                visible: (menu.windows ?? []).some(t => IrisDockOrder.canClose(t))
+                                glyph: "close"
+                                danger: true
+                                label: (menu.windows?.length ?? 0) > 1 ? Translation.tr("Close all windows") : Translation.tr("Close window")
+                                onClicked: {
+                                    (menu.windows ?? []).forEach(t => IrisDockOrder.closeWindow(t))
+                                    window.menuApp = null
+                                }
+                            }
                         }
                     }
                 }
@@ -1763,7 +1704,7 @@ Item {
             iconSize: railButton.glyphSize
             color: railArea.containsMouse ? IrisStyle.text : IrisStyle.textSecondary
             scale: railArea.pressed ? IrisStyle.pressScale(0.9) : 1
-            Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+            Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
         }
         MouseArea {
             id: railArea
@@ -1777,24 +1718,44 @@ Item {
         }
     }
 
+    // An app in its slot: its own icon, or under Album the cover Home shows it as.
+    component AppFace: Item {
+        id: appFace
+        property string icon: ""
+        property string name: ""
+        property int iconSize: 1
+        SmartAppIcon {
+            visible: !root.covers
+            anchors.centerIn: parent
+            icon: appFace.icon
+            fallback: "application-x-executable"
+            iconSize: appFace.iconSize
+        }
+        Loader {
+            active: root.covers
+            anchors.centerIn: parent
+            sourceComponent: AlbumAppIcon { icon: appFace.icon; name: appFace.name; size: appFace.iconSize; share: 0.82 }
+        }
+    }
+
     // A slot's hover plate: a rounded square around the icon, the same radius on every corner, 4·d from the lane's
     // inner edge like the lane itself. The Dock's ends make room for it (dock.padding), so it never meets the curve.
     component HoverPlate: Rectangle {
-        id: hoverPlate
+        id: plate
         property real lift: 0
         property bool lit: false
         // The rail marks the focused app as a browser's sidebar marks its open tab: on its plate at rest.
         property bool chosen: false
         // A Design that draws the slot (dockSlot) answers the pointer without a plate.
         property bool skinned: false
-        visible: !root.magnify && !hoverPlate.skinned
+        visible: !root.magnify && !plate.skinned && (!root.covers || plate.chosen)
         width: root.plateSize
-        height: hoverPlate.width
-        radius: IrisStyle.tileRadius(hoverPlate.width)
-        x: root.edgeX(parent.width, hoverPlate.width, 4 * root.d + hoverPlate.lift)
-        y: root.edgeY(parent.height, hoverPlate.height, 4 * root.d + hoverPlate.lift)
-        color: hoverPlate.lit && hoverPlate.chosen ? IrisStyle.fillHover : hoverPlate.lit || hoverPlate.chosen ? IrisStyle.fill
+        height: plate.width
+        radius: IrisStyle.tileRadius(plate.width)
+        x: root.edgeX(parent.width, plate.width, 4 * root.d + plate.lift)
+        y: root.edgeY(parent.height, plate.height, 4 * root.d + plate.lift)
+        color: plate.lit && plate.chosen ? IrisStyle.fillHover : plate.lit || plate.chosen ? IrisStyle.fill
             : ColorUtils.applyAlpha(IrisStyle.text, 0)
-        Behavior on color { ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
+        Behavior on color { enabled: !Recolour.moving; ColorAnimation { duration: IrisStyle.duration(120); easing.type: IrisStyle.feedbackEasing } }
     }
 }
