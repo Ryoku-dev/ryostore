@@ -2674,7 +2674,12 @@ Scope {
         settleTimer.restart();
     }
     Timer { id: settleTimer; interval: 900; onTriggered: { root.refreshWifi(); root.refreshBt(); } }
-    Timer { interval: 6000; repeat: true; running: root.barEnabled || root.hostPop !== ""; triggeredOnStart: true; onTriggered: { root.refreshWifi(); root.refreshBt(); } }
+    // NetworkManager and BlueZ announce what changes (radio on / off, connected, battery of a headset...). With the watchers up, the slow
+    // round is for what is not announced (the signal strength); without them it is every 6 s.
+    EventWatch { id: wifiWatch; active: root.barEnabled || root.hostPop !== ""; command: ["nmcli", "monitor"]; settle: 400; onHappened: root.refreshWifi() }
+    EventWatch { id: btWatch; active: root.barEnabled || root.hostPop !== ""; command: ["gdbus", "monitor", "--system", "--dest", "org.bluez"]; settle: 1000; onHappened: root.refreshBt() }
+    Timer { interval: wifiWatch.alive ? 60000 : 6000; repeat: true; running: root.barEnabled || root.hostPop !== ""; triggeredOnStart: true; onTriggered: root.refreshWifi() }
+    Timer { interval: btWatch.alive ? 60000 : 6000; repeat: true; running: root.barEnabled || root.hostPop !== ""; triggeredOnStart: true; onTriggered: root.refreshBt() }
 
     // brightness
     property real brightness: 0.5

@@ -108,7 +108,6 @@ Row {
                         Txt {
                             anchors.centerIn: parent
                             text: day.modelData.d.getDate()
-                            mono: true
                             font.pixelSize: Theme.fsBody
                             weight: day.isToday ? Font.Medium : Font.Normal
                             color: day.isToday ? Theme.select : (day.modelData.inMonth ? Theme.text1 : Theme.text3)
@@ -118,6 +117,7 @@ Row {
             }
 
             Btn {
+                ends: false
                 visible: root.shown.getMonth() !== root.today.getMonth() || root.shown.getFullYear() !== root.today.getFullYear()
                 text: I18n.t("today")
                 onClicked: root.shown = new Date()
@@ -130,7 +130,7 @@ Row {
 
         Rectangle {
             width: 1
-            height: right.height
+            height: Math.max(cal.height, right.height)
             color: Theme.hairline
         }
     }
@@ -317,7 +317,6 @@ Row {
         Column {
             Txt {
                 text: stat.value
-                mono: true
             }
             Txt {
                 text: stat.label

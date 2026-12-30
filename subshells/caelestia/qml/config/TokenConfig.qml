@@ -141,8 +141,6 @@ ConfigStore {
             onBatteryWidthChanged: root._w(this, ["sizes", "bar", "batteryWidth"])
             property int networkWidth: root._v(["sizes", "bar", "networkWidth"], 320)
             onNetworkWidthChanged: root._w(this, ["sizes", "bar", "networkWidth"])
-            property int bluetoothWidth: root._v(["sizes", "bar", "bluetoothWidth"], 320)
-            onBluetoothWidthChanged: root._w(this, ["sizes", "bar", "bluetoothWidth"])
             property int audioWidth: root._v(["sizes", "bar", "audioWidth"], 320)
             onAudioWidthChanged: root._w(this, ["sizes", "bar", "audioWidth"])
             property int kbLayoutWidth: root._v(["sizes", "bar", "kbLayoutWidth"], 320)
@@ -297,22 +295,6 @@ ConfigStore {
             onTextFieldWidthChanged: root._w(this, ["sizes", "nexus", "textFieldWidth"])
             property int smallTextFieldWidth: root._v(["sizes", "nexus", "smallTextFieldWidth"], 100)
             onSmallTextFieldWidthChanged: root._w(this, ["sizes", "nexus", "smallTextFieldWidth"])
-        }
-        readonly property QtObject fileDialog: QtObject {
-            property int initialWidth: root._v(["sizes", "fileDialog", "initialWidth"], 1500)
-            onInitialWidthChanged: root._w(this, ["sizes", "fileDialog", "initialWidth"])
-            property int initialHeight: root._v(["sizes", "fileDialog", "initialHeight"], 800)
-            onInitialHeightChanged: root._w(this, ["sizes", "fileDialog", "initialHeight"])
-            property int minWidth: root._v(["sizes", "fileDialog", "minWidth"], 850)
-            onMinWidthChanged: root._w(this, ["sizes", "fileDialog", "minWidth"])
-            property int minHeight: root._v(["sizes", "fileDialog", "minHeight"], 480)
-            onMinHeightChanged: root._w(this, ["sizes", "fileDialog", "minHeight"])
-            property int minSearchWidth: root._v(["sizes", "fileDialog", "minSearchWidth"], 400)
-            onMinSearchWidthChanged: root._w(this, ["sizes", "fileDialog", "minSearchWidth"])
-            property int itemWidth: root._v(["sizes", "fileDialog", "itemWidth"], 140)
-            onItemWidthChanged: root._w(this, ["sizes", "fileDialog", "itemWidth"])
-            property int sidebarWidth: root._v(["sizes", "fileDialog", "sidebarWidth"], 230)
-            onSidebarWidthChanged: root._w(this, ["sizes", "fileDialog", "sidebarWidth"])
         }
     }
 }

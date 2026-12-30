@@ -9,6 +9,19 @@ Item {
 
     implicitHeight: 250
 
+    // The very first tags come in once the page is on the screen (Tags.drawn).
+    property real tags: Tags.drawn ? 1 : 0
+    Behavior on tags {
+        NumberAnimation {
+            duration: Theme.t300
+        }
+    }
+    Timer {
+        interval: 700
+        running: ShellState.settingsOpen && !Tags.drawn
+        onTriggered: Tags.drawn = true
+    }
+
     ProfileArch {
         id: arch
         x: 14
@@ -22,6 +35,7 @@ Item {
         y: 206
         text: Profile.ribbon
         design: Tags.ribbon
+        opacity: root.tags
     }
     Column {
         x: arch.x + arch.width * 0.86 + 34
@@ -33,6 +47,7 @@ Item {
             id: tagRow
             width: parent.width
             spacing: 8
+            opacity: root.tags
             TitleTag {
                 room: tagRow.width
                 text: Profile.titleTag

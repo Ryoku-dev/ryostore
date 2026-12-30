@@ -71,6 +71,7 @@ Column {
         topPadding: 6
 
         Btn {
+            ends: false
             anchors.verticalCenter: parent.verticalCenter
             text: root.open ? I18n.t("tagFontLess") : I18n.t("tagFontAll")
             onClicked: {
@@ -108,6 +109,7 @@ Column {
             }
         }
         Btn {
+            ends: false
             visible: root.found.length > root.most
             height: 52
             text: I18n.t("tagFontMore")

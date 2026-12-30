@@ -1,8 +1,7 @@
 import QtQuick
 
 // A list row in the game's language: square corners, a 1 px border. Hover
-// warms the border; selected is a 2 px khaki border with pale-yellow text
-// and the sound-wave marker, which slides in outside the left edge. With
+// warms the border; selected is a 2 px khaki border with pale-yellow text. With
 // hoverSelects the selection follows the pointer, as it does in the game.
 // Becoming selected sends a gleam across; a press leaves a ripple.
 Item {
@@ -10,7 +9,6 @@ Item {
 
     default property alias content: body.data
     property bool selected: false
-    property bool marker: true
     property bool hoverSelects: false
     property bool pressable: true
     // Rows that answer the right and middle buttons too (the tray's).
@@ -28,24 +26,6 @@ Item {
     onLitChanged: {
         if (root.lit)
             sheen.play();
-    }
-
-    Marker {
-        x: root.lit ? -28 : -38
-        anchors.verticalCenter: parent.verticalCenter
-        opacity: root.marker && root.lit ? 1 : 0
-
-        Behavior on x {
-            NumberAnimation {
-                duration: Theme.t300
-                easing.type: Easing.OutCubic
-            }
-        }
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Theme.t200
-            }
-        }
     }
 
     Rectangle {

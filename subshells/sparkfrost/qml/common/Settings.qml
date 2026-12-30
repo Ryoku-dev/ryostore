@@ -28,7 +28,7 @@ Singleton {
     // What is going on now rather than a choice: never taken from a copy.
     readonly property var live: ["eqEnabled", "eqRestoreSink", "eqGamePreset", "eqBeforeGame", "gameByUs", "dndByStream", "healthTold", "waveMoved", "starMoved", "guide", "updateTold"]
     // Yours alone: left out of a file made to be given away.
-    readonly property var personal: ["profileName", "avatar", "banner", "avatarFrame", "bannerFrame", "recentPicDirs", "bio", "profileId", "profileRows", "shortcuts", "titleTag", "ribbon", "ribbonTag", "tags", "tagCurrent", "tagExtra", "city", "latitude", "longitude", "wallpaper", "wallMotionPath", "wallPicks", "panelArt", "alarmFile", "weFolder", "hiddenDrives", "programArt", "gameGenres", "launcherPins", "launcherUses", "eqLayers", "volLock", "editionBefore", "themeBefore"]
+    readonly property var personal: ["profileName", "avatar", "banner", "avatarFrame", "bannerFrame", "recentPicDirs", "bio", "profileId", "profileRows", "shortcuts", "titleTag", "ribbon", "ribbonTag", "tags", "tagCurrent", "tagExtra", "city", "latitude", "longitude", "wallpaper", "wallMotionPath", "wallPicks", "panelArt", "alarmFile", "weFolder", "hiddenDrives", "programArt", "gameGenres", "launcherPins", "dockPins", "dockPinned", "dockBefore", "launcherUses", "eqLayers", "volLock", "editionBefore", "themeBefore"]
 
     function snapshot() {
         const out = {};
@@ -595,8 +595,21 @@ Singleton {
             property string launcherIcons: "medal"      // "medal" | "box" | "plain"
             property bool launcherLead: true
             property bool launcherGames: true
+            // Hikari, Ryoku's game launcher, starts the games it knows.
+            property bool hikari: true
             property real launcherDim: 35
             property string launcherWeb: "duckduckgo"
+            // The dock (dock/). Inside Ryoku all but the first and the last
+            // two are Ryoku's own dock settings (services/Docked.qml).
+            property bool dock: false
+            property string dockEdge: "bottom"          // "bottom" | "left" | "right"
+            property real dockSize: 44
+            property bool dockHide: false
+            property bool dockEmpty: false              // stays where nothing is open
+            property bool dockMagnify: true
+            property var dockPins: []
+            property bool dockPinned: false
+            property var dockBefore: ({})
             // Favourites, and what was opened how often (only here, only if
             // it may learn).
             property var launcherPins: []

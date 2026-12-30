@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Eridu App Select"
+description = "Apps as a leaning wall of tiles with the chosen one large on a film strip, search and a calculator."
+preview = "qml/components/launcher/eridu-launcher/Preview.qml"

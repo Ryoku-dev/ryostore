@@ -2,9 +2,8 @@ import QtQuick
 import "../common"
 import "SettingsIndex.js" as Index
 
-// A settings page, laid out like Ryoku's QS Bar Settings: a breadcrumb, the
-// title with its kanji, one line on what the page controls, an optional live
-// preview, then numbered sections.
+// A settings page: its name and what it controls, a live preview where one
+// helps, then its sections.
 Flickable {
     id: root
 
@@ -119,12 +118,6 @@ Flickable {
                     weight: Font.DemiBold
                     color: there.containsMouse ? Theme.select : Theme.text1
                 }
-                Txt {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: Theme.cjk ? root.kana : ""
-                    font.pixelSize: 12
-                    color: Theme.gold
-                }
                 Icon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: "chevronRight"
@@ -140,51 +133,37 @@ Flickable {
                 onClicked: root.opened()
             }
         }
-        Column {
+        Item {
             visible: !root.finding
             width: parent.width
-            spacing: 6
+            height: words.implicitHeight
 
-            Row {
-                spacing: 8
-
-                Rectangle {
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: 14
-                    height: 1
-                    color: Theme.text3
-                }
-                Txt {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: "SPARKFROST  //  " + I18n.t("settings").toUpperCase()
-                    mono: true
-                    font.pixelSize: 10
-                    font.letterSpacing: 2
-                    color: Theme.text3
-                }
-            }
-            Row {
-                spacing: 12
+            Column {
+                id: words
+                width: parent.width - (sign.visible ? sign.implicitWidth + Theme.s6 : 0)
+                spacing: 4
 
                 Txt {
-                    id: titleText
                     text: root.title
-                    font.pixelSize: Theme.fsPage
+                    font.pixelSize: 32
                     weight: Font.DemiBold
                 }
                 Txt {
-                    anchors.baseline: titleText.baseline
-                    visible: root.kana !== "" && Theme.cjk
-                    text: root.kana
-                    font.pixelSize: 18
-                    color: Theme.gold
+                    width: parent.width
+                    text: root.desc
+                    color: Theme.text2
+                    wrapMode: Text.Wrap
                 }
             }
+            // The only sign on the page.
             Txt {
-                width: parent.width
-                text: root.desc
-                color: Theme.text2
-                wrapMode: Text.Wrap
+                id: sign
+                visible: root.kana !== "" && Theme.cjk && I18n.lang !== "ja"
+                anchors.right: parent.right
+                anchors.verticalCenter: words.verticalCenter
+                text: root.kana
+                font.pixelSize: 52
+                color: Theme.ryoku ? Theme.accent : Theme.alpha(Theme.gold, 0.55)
             }
         }
 
@@ -193,8 +172,6 @@ Flickable {
             width: parent.width
             height: visible ? previewLoader.implicitHeight + 2 * Theme.s4 : 0
             color: Theme.alpha(Theme.deepest, 0.5)
-            border.width: 1
-            border.color: Theme.hairline
 
             OnPage {
                 id: previewEye

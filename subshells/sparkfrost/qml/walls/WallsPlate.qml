@@ -474,7 +474,7 @@ FocusScope {
         id: tabs
         anchors.horizontalCenter: parent.horizontalCenter
         y: top.y + top.height + (root.low ? 4 : 10)
-        width: Math.min(root.width - 40, 640)
+        width: Math.min(root.width - 40, Math.max(640, implicitWidth))
         height: 34
         opacity: root.part(0.18, 0.35) * root.see * root.rest
         options: root.kinds
@@ -731,42 +731,12 @@ FocusScope {
             }
         }
     }
-    Row {
+    KeyHints {
         anchors.horizontalCenter: parent.horizontalCenter
         y: root.height - height - (root.low ? 10 : 22)
         visible: root.width >= 940 && root.height >= 640
         spacing: Math.min(16, root.width / 100)
         opacity: root.part(0.45, 0.35) * root.see * root.rest
-
-        Repeater {
-            model: [["Enter", "wlPut"], ["← →", "wlKeyMove"], ["Tab", "wlKeyKind"], ["Space", "wlLook"], ["A–Z", "wlKeyFind"], ["Ctrl D", "wlLove"], ["Ctrl R", "wlChance"], ["Ctrl M", "wlMoves"], ["Esc", "lnKeyClose"]]
-
-            Row {
-                id: hint
-                required property var modelData
-                spacing: 6
-                Rectangle {
-                    width: cap.implicitWidth + 12
-                    height: 19
-                    color: Theme.alpha(Theme.deepest, 0.7)
-                    border.width: 1
-                    border.color: Theme.alpha(Theme.khaki, 0.4)
-                    Txt {
-                        id: cap
-                        anchors.centerIn: parent
-                        text: hint.modelData[0]
-                        mono: true
-                        font.pixelSize: 10
-                        color: Theme.text2
-                    }
-                }
-                Txt {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: I18n.t(hint.modelData[1])
-                    font.pixelSize: 11
-                    color: Theme.text2
-                }
-            }
-        }
+        keys: [["Enter", "wlPut"], ["← →", "wlKeyMove"], ["Tab", "wlKeyKind"], ["Space", "wlLook"], ["A–Z", "wlKeyFind"], ["Ctrl D", "wlLove"], ["Ctrl R", "wlChance"], ["Ctrl M", "wlMoves"], ["Esc", "lnKeyClose"]]
     }
 }

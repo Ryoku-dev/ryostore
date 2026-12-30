@@ -36,6 +36,7 @@ Item {
             Repeater {
                 model: TagFiles.found
                 Btn {
+                    ends: false
                     required property var modelData
                     text: modelData.name
                     onClicked: TagFiles.take(modelData.path)
@@ -51,6 +52,7 @@ Item {
                 onAccepted: go.clicked()
             }
             Btn {
+                ends: false
                 id: go
                 text: I18n.t("tagFileLoad")
                 enabledState: path.text.trim() !== ""

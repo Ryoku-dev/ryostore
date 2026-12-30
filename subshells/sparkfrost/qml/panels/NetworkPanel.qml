@@ -47,19 +47,22 @@ Column {
                 value: Net.type === "wifi" ? "Wi-Fi · " + Privacy.mask(Net.ssid) : (Net.type === "ethernet" ? "Ethernet" : "—")
             }
             InfoRow {
+                visible: Net.device !== ""
                 width: parent.width
                 label: I18n.t("interface")
-                value: Privacy.mask(Net.device) || "—"
+                value: Privacy.mask(Net.device)
             }
             InfoRow {
+                visible: Net.ip !== ""
                 width: parent.width
                 label: I18n.t("address")
-                value: Privacy.mask(Net.ip) || "—"
+                value: Privacy.mask(Net.ip)
             }
             InfoRow {
+                visible: Net.linkSpeed > 0
                 width: parent.width
                 label: I18n.t("linkSpeed")
-                value: Net.linkSpeed > 0 ? (Net.linkSpeed >= 1000 ? (Net.linkSpeed / 1000) + " Gbit/s" : Net.linkSpeed + " Mbit/s") : "—"
+                value: Net.linkSpeed >= 1000 ? (Net.linkSpeed / 1000) + " Gbit/s" : Net.linkSpeed + " Mbit/s"
             }
             InfoRow {
                 visible: Net.type === "wifi"
@@ -105,6 +108,7 @@ Column {
                     weight: Font.Medium
                 }
                 Btn {
+                    ends: false
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     icon: "gauge"
@@ -232,6 +236,7 @@ Column {
                     onAccepted: Net.setDns("custom", text)
                 }
                 Btn {
+                    ends: false
                     id: apply
                     text: I18n.t("apply")
                     enabledState: Net.dnsOf(customField.text) !== ""
@@ -251,6 +256,7 @@ Column {
         order: 4
 
         Btn {
+            ends: false
             width: parent.width
             size: 40
             text: I18n.t("networkSettings")

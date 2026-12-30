@@ -36,6 +36,7 @@ Row {
         }
     }
     Btn {
+        ends: false
         text: I18n.t("choose")
         icon: "image"
         onClicked: {
