@@ -140,7 +140,7 @@ ship with the item, so run `python3 tools/build.py` before committing them.
 | `missing` | Several files cannot load for one missing module or folder. `files` lists them with their other findings (`also`). Resolve the cause by its `path`; a file with another fault keeps its own row. |
 | `licence` | The upstream licence or notice changed. Read it first. |
 | `shortcut` | New shortcut or IPC names, all in one entry. Record a command or a reason for each in `data/keybindings.json`. |
-| `adapter` | A file Ryoku owns lacks `items` that the merged files now use. |
+| `adapter` | A file Ryoku owns or keeps different lacks `items` that the merged files now use. |
 | `carry` | Upstream changed what a Ryoku adapter is made from. Read `diff`, carry over what matters, then resolve. |
 | `inir-options` | Upstream option paths with no row in `data/settings-map.json`. |
 | `inir-helper-verbs` | Upstream helper verbs with no row in `data/helper-contract.json`. |
@@ -217,8 +217,9 @@ For every upstream commit range the bot:
    `broken` row of its own: its row says that the old copy is broken until then.
    It also lists a conflict on
    the adapter when merged files start using properties, functions or signals
-   that upstream has and the adapter lacks. Such a file parses and then fails
-   while the shell runs, so add the members to the adapter before resolving it;
+   that upstream has and the adapter lacks, and on any other file Ryoku keeps
+   different, when only one file has that name. Such a file parses and then
+   fails while the shell runs, so add the members before resolving it;
    a watch pass (see the integration file) compares upstream's lists with the
    ledgers the item keeps;
 9. updates the keybinding ledger. Decisions follow a shortcut by name, and only

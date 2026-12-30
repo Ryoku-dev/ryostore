@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 import difflib
 import hashlib
@@ -694,7 +695,7 @@ class _Planner:
         self.result.needs = new_needs(self.item, incoming, self.modules)
 
     def adapter_gaps(self) -> None:
-        """Merged files that start using something upstream gave an adapter's source and the adapter lacks."""
+        """Merged files that start using something upstream has in a file Ryoku keeps different and that file lacks."""
         def text(data: bytes | None) -> str:
             return (data or b"").decode(errors="replace")
 
@@ -704,22 +705,28 @@ class _Planner:
 
         files = {target: (text(local(target)), text(data)) for target, data in self.result.writes.items()
                  if data is not None and target.endswith((".qml", ".js", ".mjs"))}
-        owners = {target: owner for target, owner in self.after.items() if target.endswith(".qml") and self.integration.adapter(target)}
+        # a type name two files share could mean either, so only adapters are trusted by name then
+        names = Counter(target.rsplit("/", 1)[-1] for target in self.after)
+        mentioned = {word for _, after in files.values() for word in re.findall(r"\w+", after)}
+        owners = {target: owner for target, owner in self.after.items() if target.endswith(".qml") and (
+            self.integration.adapter(target) or (names[target.rsplit("/", 1)[-1]] == 1 and local_path(self.item, target).is_file()
+                                                 and target.rsplit("/", 1)[-1][:-4] in mentioned))}
         if not files or not owners:
             return
         for upstream in self.integration.upstreams:
             self.sources[upstream.repo].prefetch(self.sources[upstream.repo].head, {upstream.repo_path(p) for r, p in owners.values() if r == upstream.repo})
-        adapters = {}
+        kept, own = {}, {target for target in owners if self.integration.adapter(target)}
         for target, (repo, path) in owners.items():
             ours = self.result.writes.get(target) or local(target)
             try:
                 theirs = self.sources[repo].read(self.sources[repo].head, self.integration.upstream(repo).repo_path(path))
             except UpstreamError:
                 continue
-            if ours is not None and theirs is not None:
-                adapters[target] = (text(ours), text(theirs))
-        for target, members in sorted(adapter_gaps(adapters, files).items()):
-            self.conflict(self.integration.key(*self.after[target]), target, f"the Ryoku adapter lacks {len(members)} member(s) that merged files now use", "adapter",
+            if ours is not None and theirs is not None and ours != theirs:
+                kept[target] = (text(ours), text(theirs))
+        for target, members in sorted(adapter_gaps(kept, files, own).items()):
+            who = "the Ryoku adapter" if target in own else "Ryoku's copy"
+            self.conflict(self.integration.key(*self.after[target]), target, f"{who} lacks {len(members)} member(s) that merged files now use", "adapter",
                           items=[f"{member} (used by {', '.join(sorted(paths)[:3])}{' and more' if len(paths) > 3 else ''})" for member, paths in sorted(members.items())])
 
     def watches(self) -> None:
