@@ -496,6 +496,26 @@ class UpstreamTests(unittest.TestCase):
         out = listings(self.item, {"qml/widgets/qmldir": merged}, lambda path: False)
         self.assertEqual(out["qml/widgets/qmldir"].decode(), "module inir.widgets\nGlyph 1.0 ../art/Glyph.qml\n")
 
+    def test_a_new_type_gets_the_line_upstream_has_for_it_in_the_folder_above(self):
+        from ryostore_tools.upstream.folders import listings
+        (self.item / "qml/reusables/inputs").mkdir(parents=True)
+        (self.item / "qml/reusables/qmldir").write_text("module qs.reusables\nButton 1.0 Button.qml\n")
+        writes = {"qml/reusables/inputs/ColorPicker.qml": b"import QtQuick\nItem {}\n"}
+        upstream = b"module qs.reusables\nButton 1.0 Button.qml\nColorPicker 1.0 inputs/ColorPicker.qml\nGone 1.0 Gone.qml\n"
+        out = listings(self.item, writes, lambda path: path.endswith("qmldir"), lambda: {"qml/reusables/qmldir": upstream})
+        self.assertEqual(out["qml/reusables/qmldir"].decode(),
+                         "module qs.reusables\nButton 1.0 Button.qml\nColorPicker 1.0 inputs/ColorPicker.qml\n")
+
+    def test_a_qmldir_names_a_type_once_though_the_folder_and_a_neighbour_both_have_it(self):
+        from ryostore_tools.upstream.folders import listings
+        (self.item / "qml/art").mkdir(parents=True)
+        (self.item / "qml/art/Glyph.qml").write_bytes(b"import QtQuick\nItem {}\n")
+        (self.item / "qml/widgets").mkdir()
+        (self.item / "qml/widgets/Glyph.qml").write_bytes(b"import QtQuick\nItem {}\n")
+        merged = b"Glyph 1.0 ../art/Glyph.qml\n"
+        out = listings(self.item, {"qml/widgets/qmldir": merged}, lambda path: False)
+        self.assertNotIn("qml/widgets/qmldir", out)
+
     def test_a_file_that_still_uses_a_removed_type_is_a_conflict(self):
         self.listed_folder("Clock 1.0 Clock.qml", "Host 1.0 Host.qml")
         (self.item / "qml/Host.qml").write_text("import QtQuick\nItem { Clock {} }\n")

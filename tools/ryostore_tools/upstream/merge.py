@@ -432,9 +432,22 @@ class _Planner:
         source = self.sources[repo]
         return getattr(source, "links", {}).get(source.head, {}).get(self.integration.upstream(repo).repo_path(path))
 
+    def owned_listings(self) -> dict[str, bytes]:
+        """Upstream's text, as the port would read it, of each `qmldir` Ryoku keeps."""
+        owned = {target: owner for target, owner in self.after.items() if target.endswith("qmldir") and self.integration.adapter(target)}
+        for upstream in self.integration.upstreams:
+            source = self.sources[upstream.repo]
+            source.prefetch(source.head, {upstream.repo_path(p) for r, p in owned.values() if r == upstream.repo})
+        result = {}
+        for target, (repo, path) in owned.items():
+            source = self.sources[repo]
+            data = source.read(source.head, self.integration.upstream(repo).repo_path(path))
+            result[target] = transform(self.integration.transforms(self.integration.key(repo, path)), target, data) or b""
+        return result
+
     def folders(self) -> None:
         """Ryoku's `qmldir` files follow the types that came, moved and went; a file that lost one is a conflict."""
-        self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path))))
+        self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path)), self.owned_listings))
         for path, name, place in broken(self.item, self.result.writes, self.modules):
             self.conflict(path, path, f"uses {name}, which upstream {'moved to ' + place if place else 'removed'}", "broken")
 

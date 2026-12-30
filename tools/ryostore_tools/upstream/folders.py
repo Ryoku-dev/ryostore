@@ -30,6 +30,16 @@ def _entry(line: str, folder: str) -> str | None:
     return posixpath.normpath(posixpath.join(folder, words[-1])) if len(words) > 1 and words[-1].endswith((".qml", ".js", ".mjs")) else None
 
 
+def _type(line: str) -> str:
+    """The type a `[singleton|internal] Type [1.0] File.qml` line names."""
+    words = line.split()
+    return words[1] if words[0] in ("singleton", "internal") else words[0]
+
+
+def _types(text: str, folder: str) -> set[str]:
+    return {_type(line) for line in text.splitlines() if _entry(line, folder)}
+
+
 def _present(item: Path, folder: str, writes: dict[str, bytes | None], skip: str) -> set[str]:
     """The source file names in `folder` after the update: what is on disk, plus writes added and minus those removed."""
     here = item / folder
@@ -46,17 +56,20 @@ def _reconcile(item: Path, folder: str, merged: str, writes: dict[str, bytes | N
     types that have no line yet. Structural lines (module, import, depends) come from the merge untouched."""
     present = _present(item, folder, writes, f"{folder}/qmldir")
     nl = "\r\n" if "\r\n" in merged else "\n"
-    kept, listed = [], set()
+    kept, listed, named = [], set(), set()
     for line in merged.splitlines():
         entry = _entry(line, folder)
         home = entry is None or posixpath.dirname(entry) == folder
         # A line may list a type of a neighbouring folder (`../glyph/Art.qml`): look for it there.
         if entry is None or posixpath.basename(entry) in (present if home else _present(item, posixpath.dirname(entry), writes, "")):
             kept.append(line)
+            if entry is not None:
+                named.add(_type(line))
             if entry is not None and home:
                 listed.add(posixpath.basename(entry))
     for name in sorted(present - listed):
-        if not name.endswith(".qml") or not name[:1].isupper():
+        # one line a type: a neighbour's type of the same name is listed already
+        if not name.endswith(".qml") or not name[:1].isupper() or name.removesuffix(".qml") in named:
             continue
         data = writes.get(f"{folder}/{name}")
         if data is None:
@@ -66,9 +79,10 @@ def _reconcile(item: Path, folder: str, merged: str, writes: dict[str, bytes | N
     return "".join(line + nl for line in kept)
 
 
-def listings(item: Path, writes: dict[str, bytes | None], owned) -> dict[str, bytes]:
+def listings(item: Path, writes: dict[str, bytes | None], owned, upstream=dict) -> dict[str, bytes]:
     """The `qmldir` files to rewrite. `owned(path)` says whether Ryoku keeps that one; a new type joins its folder's
-    listing, which is created when the item keeps such files, because a singleton nobody lists does not load as one."""
+    listing, which is created when the item keeps such files, because a singleton nobody lists does not load as one.
+    `upstream()` is upstream's text of each listing Ryoku keeps, read only when a type is new."""
     texts = {path.relative_to(item).as_posix(): path.read_text() for path in sorted((item / "qml").rglob("qmldir")) if path.is_file()}
     before = dict(texts)
     listed = {entry for name, text in texts.items() for line in text.splitlines() if (entry := _entry(line, posixpath.dirname(name)))}
@@ -91,8 +105,19 @@ def listings(item: Path, writes: dict[str, bytes | None], owned) -> dict[str, by
                 texts[name] = "".join(rows)
         elif data is not None and file.endswith(".qml") and file[:1].isupper() and before and owned(own) and not (item / target).exists():
             text = texts.get(own, _module(folder, before))
+            if file.removesuffix(".qml") in _types(text, folder):
+                continue
             line = f"{'singleton ' if singleton else ''}{file.removesuffix('.qml')} 1.0 {file}\n"
             texts[own] = text + ("" if not text or text.endswith("\n") else "\n") + line
+    # Upstream may list a new type outside its own folder (`inputs/ColorPicker.qml` in the folder above).
+    new = {t for t, data in writes.items() if data is not None and t.endswith(".qml") and not (item / t).exists()}
+    for name, data in (upstream().items() if new else ()):
+        if name not in texts:
+            continue
+        folder = posixpath.dirname(name)
+        for line in data.decode(errors="replace").splitlines():
+            if _entry(line, folder) in new and _type(line) not in _types(texts[name], folder):
+                texts[name] += ("" if not texts[name] or texts[name].endswith("\n") else "\n") + " ".join(line.split()) + "\n"
     result = {name: text.encode() for name, text in texts.items() if text != before.get(name)}
     for own in sorted(writes):
         if own.endswith("/qmldir") and writes[own] is not None and not owned(own):
