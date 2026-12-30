@@ -24,6 +24,8 @@ QtObject {
     readonly property var monitor: Ryoku.Sysinfo.monitor
     readonly property int cpu: Math.round(Math.max(0, Math.min(100, monitor.cpuPercent)))
     readonly property int ram: Math.round(Math.max(0, Math.min(100, monitor.memoryPercent)))
+    readonly property bool hasCpu: totalSubscribers > 0
+    readonly property string error: ""
     readonly property bool hasTemp: monitor.cpuTempAvailable
     readonly property int temp: Math.round(monitor.cpuTemp)
     readonly property string cpuUsedStr: monitor.cpuFrequencyGhz > 0 ? monitor.cpuFrequencyGhz.toFixed(1) + " GHz" : ""

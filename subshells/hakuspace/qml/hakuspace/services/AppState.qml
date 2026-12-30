@@ -16,6 +16,11 @@ QtObject {
     id: root
 
     readonly property string shellBackend: "hikai"
+    // The Cava underbar is not ported.
+    readonly property bool cavaLayerState: false
+    readonly property string cavaColorMode: "accent"
+    readonly property string cavaPosition: "bottom"
+    readonly property bool cavaDynamicPosition: false
     // Ryogami owns wallpaper rotation; HakuSpace's random-wallpaper timer is not ported.
     readonly property bool wallpaperRotationActive: false
 

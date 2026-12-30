@@ -100,7 +100,9 @@ QtObject {
 
     function dismiss(key) {
         var n = find(key)
-        if (n) Ryoku.Notifs.dismiss(n)
+        if (!n) return
+        SoundEffects.play("notify.dismiss")
+        Ryoku.Notifs.dismiss(n)
     }
 
     function expire(key) {
@@ -108,5 +110,8 @@ QtObject {
         if (n && typeof n.expire === "function") n.expire()
     }
 
-    function clearAll() { Ryoku.Notifs.clearAll() }
+    function clearAll() {
+        if (count > 0) SoundEffects.play("notify.dismiss")
+        Ryoku.Notifs.clearAll()
+    }
 }

@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import shell.services as Ryoku
+import "."
 
 // Ryoku adapter for upstream services/Brightness.qml. Upstream reads
 // /sys/class/backlight through bash every two seconds and runs brightnessctl.
@@ -15,6 +16,7 @@ QtObject {
     readonly property bool pendingFeedback: false
     readonly property var queuedCommands: []
     readonly property bool actionBusy: false
+    readonly property string error: ""
     signal userInteracted()
     signal userChanged()
 
@@ -39,6 +41,9 @@ QtObject {
             done = setLevel(step[2] === "+" ? current + amount : step[2] === "-" ? current - amount : amount)
         }
         userInteracted()
-        if (done) Qt.callLater(root.userChanged)
+        if (done) Qt.callLater(function() {
+            SoundEffects.play("osd.brightness")
+            root.userChanged()
+        })
     }
 }

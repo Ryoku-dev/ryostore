@@ -17,6 +17,9 @@ Item {
     // Behaviour never branches on the compositor; this names the facade.
     readonly property string backendName: supported ? "ryoku" : "none"
     readonly property bool labwcSession: false
+    // Compositor animations and outputs are Ryoku Settings' own.
+    readonly property bool supportsAnimationControl: false
+    readonly property bool supportsDynamicDisplay: false
     // A provider that reports outputs filters workspaces per monitor, as niri did upstream.
     readonly property bool outputsReported: RyokuUi.Wm.workspaces.some(function(ws) { return String(ws.output || "").length > 0 })
     readonly property var caps: ({ occupied: true, windowCount: true, urgent: true, perOutput: root.outputsReported,

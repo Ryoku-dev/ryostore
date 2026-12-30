@@ -21,8 +21,8 @@ QtObject {
 
     readonly property string stateWallpaperCurrent: root.stateDir + "/wallpaper.current.json"
     readonly property string themeDir: root.stateDir + "/theme"
+    readonly property string stateDesktopIconsEnabled: root.stateDir + "/desktop.icons.enabled"
+    readonly property string stateDesktopWidgetsLayout: root.stateDir + "/desktop.widgets.layout.json"
     // Upstream's script folder. The item ships no scripts; nothing under it is run.
     readonly property string binDir: ""
-    // HakuMenu's Theme tab reads the Classic/Hikai backend from here; Ryoku has no Classic mode.
-    readonly property string stateShellBackend: ""
 }

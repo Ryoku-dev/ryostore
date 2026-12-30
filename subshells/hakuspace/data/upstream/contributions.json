@@ -2,19 +2,129 @@
   "schema": 1,
   "colorscheme": [
     {
+      "id": "hakuspace-white-ink",
+      "name": "HakuSpace White (Ink)",
+      "file": "data/colorschemes/hakuspace-white-ink.json"
+    },
+    {
+      "id": "hakuspace-silver",
+      "name": "HakuSpace Silver",
+      "file": "data/colorschemes/hakuspace-silver.json"
+    },
+    {
       "id": "hakuspace-slate-blue",
       "name": "HakuSpace Slate Blue",
       "file": "data/colorschemes/hakuspace-slate-blue.json"
     },
     {
-      "id": "hakuspace-green",
-      "name": "HakuSpace Green",
-      "file": "data/colorschemes/hakuspace-green.json"
+      "id": "hakuspace-teal",
+      "name": "HakuSpace Teal",
+      "file": "data/colorschemes/hakuspace-teal.json"
+    },
+    {
+      "id": "hakuspace-mint",
+      "name": "HakuSpace Mint",
+      "file": "data/colorschemes/hakuspace-mint.json"
+    },
+    {
+      "id": "hakuspace-sage",
+      "name": "HakuSpace Sage",
+      "file": "data/colorschemes/hakuspace-sage.json"
+    },
+    {
+      "id": "hakuspace-amber",
+      "name": "HakuSpace Amber",
+      "file": "data/colorschemes/hakuspace-amber.json"
     },
     {
       "id": "hakuspace-peach",
       "name": "HakuSpace Peach",
       "file": "data/colorschemes/hakuspace-peach.json"
+    },
+    {
+      "id": "hakuspace-coral-red",
+      "name": "HakuSpace Coral Red",
+      "file": "data/colorschemes/hakuspace-coral-red.json"
+    },
+    {
+      "id": "hakuspace-rose",
+      "name": "HakuSpace Rose",
+      "file": "data/colorschemes/hakuspace-rose.json"
+    },
+    {
+      "id": "hakuspace-lavender",
+      "name": "HakuSpace Lavender",
+      "file": "data/colorschemes/hakuspace-lavender.json"
+    },
+    {
+      "id": "hakuspace-indigo",
+      "name": "HakuSpace Indigo",
+      "file": "data/colorschemes/hakuspace-indigo.json"
+    },
+    {
+      "id": "hakuspace-ink-black",
+      "name": "HakuSpace Ink Black",
+      "file": "data/colorschemes/hakuspace-ink-black.json"
+    },
+    {
+      "id": "hakuspace-graphite",
+      "name": "HakuSpace Graphite",
+      "file": "data/colorschemes/hakuspace-graphite.json"
+    },
+    {
+      "id": "hakuspace-cobalt",
+      "name": "HakuSpace Cobalt",
+      "file": "data/colorschemes/hakuspace-cobalt.json"
+    },
+    {
+      "id": "hakuspace-deep-teal",
+      "name": "HakuSpace Deep Teal",
+      "file": "data/colorschemes/hakuspace-deep-teal.json"
+    },
+    {
+      "id": "hakuspace-forest",
+      "name": "HakuSpace Forest",
+      "file": "data/colorschemes/hakuspace-forest.json"
+    },
+    {
+      "id": "hakuspace-olive",
+      "name": "HakuSpace Olive",
+      "file": "data/colorschemes/hakuspace-olive.json"
+    },
+    {
+      "id": "hakuspace-ochre",
+      "name": "HakuSpace Ochre",
+      "file": "data/colorschemes/hakuspace-ochre.json"
+    },
+    {
+      "id": "hakuspace-terracotta",
+      "name": "HakuSpace Terracotta",
+      "file": "data/colorschemes/hakuspace-terracotta.json"
+    },
+    {
+      "id": "hakuspace-crimson",
+      "name": "HakuSpace Crimson",
+      "file": "data/colorschemes/hakuspace-crimson.json"
+    },
+    {
+      "id": "hakuspace-berry-rose",
+      "name": "HakuSpace Berry Rose",
+      "file": "data/colorschemes/hakuspace-berry-rose.json"
+    },
+    {
+      "id": "hakuspace-plum",
+      "name": "HakuSpace Plum",
+      "file": "data/colorschemes/hakuspace-plum.json"
+    },
+    {
+      "id": "hakuspace-royal-indigo",
+      "name": "HakuSpace Royal Indigo",
+      "file": "data/colorschemes/hakuspace-royal-indigo.json"
+    },
+    {
+      "id": "hakuspace-green",
+      "name": "HakuSpace Green",
+      "file": "data/colorschemes/hakuspace-green.json"
     },
     {
       "id": "hakuspace-yellow",
@@ -39,6 +149,30 @@
   ],
   "preset": [
     {
+      "id": "hakuspace-white-ink",
+      "name": "HakuSpace White (Ink)",
+      "file": "data/presets/hakuspace-white-ink.json",
+      "description": "The HakuSpace White (Ink) theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-white-ink-light",
+      "name": "HakuSpace White (Ink) Light",
+      "file": "data/presets/hakuspace-white-ink-light.json",
+      "description": "The HakuSpace White (Ink) theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-silver",
+      "name": "HakuSpace Silver",
+      "file": "data/presets/hakuspace-silver.json",
+      "description": "The HakuSpace Silver theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-silver-light",
+      "name": "HakuSpace Silver Light",
+      "file": "data/presets/hakuspace-silver-light.json",
+      "description": "The HakuSpace Silver theme in light mode: its colours across the desktop."
+    },
+    {
       "id": "hakuspace-slate-blue",
       "name": "HakuSpace Slate Blue",
       "file": "data/presets/hakuspace-slate-blue.json",
@@ -51,16 +185,52 @@
       "description": "The HakuSpace Slate Blue theme in light mode: its colours across the desktop."
     },
     {
-      "id": "hakuspace-green",
-      "name": "HakuSpace Green",
-      "file": "data/presets/hakuspace-green.json",
-      "description": "The HakuSpace Green theme in dark mode: its colours across the desktop."
+      "id": "hakuspace-teal",
+      "name": "HakuSpace Teal",
+      "file": "data/presets/hakuspace-teal.json",
+      "description": "The HakuSpace Teal theme in dark mode: its colours across the desktop."
     },
     {
-      "id": "hakuspace-green-light",
-      "name": "HakuSpace Green Light",
-      "file": "data/presets/hakuspace-green-light.json",
-      "description": "The HakuSpace Green theme in light mode: its colours across the desktop."
+      "id": "hakuspace-teal-light",
+      "name": "HakuSpace Teal Light",
+      "file": "data/presets/hakuspace-teal-light.json",
+      "description": "The HakuSpace Teal theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-mint",
+      "name": "HakuSpace Mint",
+      "file": "data/presets/hakuspace-mint.json",
+      "description": "The HakuSpace Mint theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-mint-light",
+      "name": "HakuSpace Mint Light",
+      "file": "data/presets/hakuspace-mint-light.json",
+      "description": "The HakuSpace Mint theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-sage",
+      "name": "HakuSpace Sage",
+      "file": "data/presets/hakuspace-sage.json",
+      "description": "The HakuSpace Sage theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-sage-light",
+      "name": "HakuSpace Sage Light",
+      "file": "data/presets/hakuspace-sage-light.json",
+      "description": "The HakuSpace Sage theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-amber",
+      "name": "HakuSpace Amber",
+      "file": "data/presets/hakuspace-amber.json",
+      "description": "The HakuSpace Amber theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-amber-light",
+      "name": "HakuSpace Amber Light",
+      "file": "data/presets/hakuspace-amber-light.json",
+      "description": "The HakuSpace Amber theme in light mode: its colours across the desktop."
     },
     {
       "id": "hakuspace-peach",
@@ -73,6 +243,210 @@
       "name": "HakuSpace Peach Light",
       "file": "data/presets/hakuspace-peach-light.json",
       "description": "The HakuSpace Peach theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-coral-red",
+      "name": "HakuSpace Coral Red",
+      "file": "data/presets/hakuspace-coral-red.json",
+      "description": "The HakuSpace Coral Red theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-coral-red-light",
+      "name": "HakuSpace Coral Red Light",
+      "file": "data/presets/hakuspace-coral-red-light.json",
+      "description": "The HakuSpace Coral Red theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-rose",
+      "name": "HakuSpace Rose",
+      "file": "data/presets/hakuspace-rose.json",
+      "description": "The HakuSpace Rose theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-rose-light",
+      "name": "HakuSpace Rose Light",
+      "file": "data/presets/hakuspace-rose-light.json",
+      "description": "The HakuSpace Rose theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-lavender",
+      "name": "HakuSpace Lavender",
+      "file": "data/presets/hakuspace-lavender.json",
+      "description": "The HakuSpace Lavender theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-lavender-light",
+      "name": "HakuSpace Lavender Light",
+      "file": "data/presets/hakuspace-lavender-light.json",
+      "description": "The HakuSpace Lavender theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-indigo",
+      "name": "HakuSpace Indigo",
+      "file": "data/presets/hakuspace-indigo.json",
+      "description": "The HakuSpace Indigo theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-indigo-light",
+      "name": "HakuSpace Indigo Light",
+      "file": "data/presets/hakuspace-indigo-light.json",
+      "description": "The HakuSpace Indigo theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-ink-black",
+      "name": "HakuSpace Ink Black",
+      "file": "data/presets/hakuspace-ink-black.json",
+      "description": "The HakuSpace Ink Black theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-ink-black-light",
+      "name": "HakuSpace Ink Black Light",
+      "file": "data/presets/hakuspace-ink-black-light.json",
+      "description": "The HakuSpace Ink Black theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-graphite",
+      "name": "HakuSpace Graphite",
+      "file": "data/presets/hakuspace-graphite.json",
+      "description": "The HakuSpace Graphite theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-graphite-light",
+      "name": "HakuSpace Graphite Light",
+      "file": "data/presets/hakuspace-graphite-light.json",
+      "description": "The HakuSpace Graphite theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-cobalt",
+      "name": "HakuSpace Cobalt",
+      "file": "data/presets/hakuspace-cobalt.json",
+      "description": "The HakuSpace Cobalt theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-cobalt-light",
+      "name": "HakuSpace Cobalt Light",
+      "file": "data/presets/hakuspace-cobalt-light.json",
+      "description": "The HakuSpace Cobalt theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-deep-teal",
+      "name": "HakuSpace Deep Teal",
+      "file": "data/presets/hakuspace-deep-teal.json",
+      "description": "The HakuSpace Deep Teal theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-deep-teal-light",
+      "name": "HakuSpace Deep Teal Light",
+      "file": "data/presets/hakuspace-deep-teal-light.json",
+      "description": "The HakuSpace Deep Teal theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-forest",
+      "name": "HakuSpace Forest",
+      "file": "data/presets/hakuspace-forest.json",
+      "description": "The HakuSpace Forest theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-forest-light",
+      "name": "HakuSpace Forest Light",
+      "file": "data/presets/hakuspace-forest-light.json",
+      "description": "The HakuSpace Forest theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-olive",
+      "name": "HakuSpace Olive",
+      "file": "data/presets/hakuspace-olive.json",
+      "description": "The HakuSpace Olive theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-olive-light",
+      "name": "HakuSpace Olive Light",
+      "file": "data/presets/hakuspace-olive-light.json",
+      "description": "The HakuSpace Olive theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-ochre",
+      "name": "HakuSpace Ochre",
+      "file": "data/presets/hakuspace-ochre.json",
+      "description": "The HakuSpace Ochre theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-ochre-light",
+      "name": "HakuSpace Ochre Light",
+      "file": "data/presets/hakuspace-ochre-light.json",
+      "description": "The HakuSpace Ochre theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-terracotta",
+      "name": "HakuSpace Terracotta",
+      "file": "data/presets/hakuspace-terracotta.json",
+      "description": "The HakuSpace Terracotta theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-terracotta-light",
+      "name": "HakuSpace Terracotta Light",
+      "file": "data/presets/hakuspace-terracotta-light.json",
+      "description": "The HakuSpace Terracotta theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-crimson",
+      "name": "HakuSpace Crimson",
+      "file": "data/presets/hakuspace-crimson.json",
+      "description": "The HakuSpace Crimson theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-crimson-light",
+      "name": "HakuSpace Crimson Light",
+      "file": "data/presets/hakuspace-crimson-light.json",
+      "description": "The HakuSpace Crimson theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-berry-rose",
+      "name": "HakuSpace Berry Rose",
+      "file": "data/presets/hakuspace-berry-rose.json",
+      "description": "The HakuSpace Berry Rose theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-berry-rose-light",
+      "name": "HakuSpace Berry Rose Light",
+      "file": "data/presets/hakuspace-berry-rose-light.json",
+      "description": "The HakuSpace Berry Rose theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-plum",
+      "name": "HakuSpace Plum",
+      "file": "data/presets/hakuspace-plum.json",
+      "description": "The HakuSpace Plum theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-plum-light",
+      "name": "HakuSpace Plum Light",
+      "file": "data/presets/hakuspace-plum-light.json",
+      "description": "The HakuSpace Plum theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-royal-indigo",
+      "name": "HakuSpace Royal Indigo",
+      "file": "data/presets/hakuspace-royal-indigo.json",
+      "description": "The HakuSpace Royal Indigo theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-royal-indigo-light",
+      "name": "HakuSpace Royal Indigo Light",
+      "file": "data/presets/hakuspace-royal-indigo-light.json",
+      "description": "The HakuSpace Royal Indigo theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-green",
+      "name": "HakuSpace Green",
+      "file": "data/presets/hakuspace-green.json",
+      "description": "The HakuSpace Green theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "hakuspace-green-light",
+      "name": "HakuSpace Green Light",
+      "file": "data/presets/hakuspace-green-light.json",
+      "description": "The HakuSpace Green theme in light mode: its colours across the desktop."
     },
     {
       "id": "hakuspace-yellow",

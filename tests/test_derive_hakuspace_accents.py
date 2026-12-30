@@ -70,6 +70,23 @@ def write(root: Path, relative: str, content: str) -> Path:
     return path
 
 
+# 7a0659f: the accents are two lists by mode, built by a function.
+CATALOG_BY_MODE = '''.pragma library
+
+function accentPresetsForMode(isLight) {
+    var palette = isLight ? [
+        ["Ink Black", "18181B"]
+    ] : [
+        ["White (Ink)", "FFFFFF"],
+        ["Peach", "FF9E80"]
+    ]
+    return palette
+}
+
+var accentPresets = accentPresetsForMode(false)
+'''
+
+
 class HakuspaceAccentsTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -87,6 +104,15 @@ class HakuspaceAccentsTests(unittest.TestCase):
     def materialise(self, catalog=CATALOG, design=DESIGN):
         write(self.item, "qml/hakuspace/config/UiCatalog.js", catalog)
         write(self.item, "qml/hakuspace/config/Design.qml", design)
+
+    def test_reads_both_mode_lists_and_keeps_retired_accents(self):
+        source = mock.Mock()
+        catalog = write(self.upstream, f"{ROOT}/config/UiCatalog.js", CATALOG_BY_MODE)
+        design = write(self.upstream, f"{ROOT}/config/Design.qml", DESIGN)
+        source.file = lambda path, local=None: design if path.endswith("Design.qml") else catalog
+        found = hakuspace_accents.extract(source, {**ENTRY, "retired": [{"label": "Green", "hex": "#A2CB8B"}]})
+        self.assertEqual([p.stem for p in found.palettes if p.mode == "dark"],
+                         ["white-ink", "peach", "ink-black", "green"])
 
     def test_each_fixed_accent_becomes_a_scheme(self):
         self.materialise()

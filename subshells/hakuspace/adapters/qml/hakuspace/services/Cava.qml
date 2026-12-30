@@ -35,7 +35,7 @@ QtObject {
     }
 
     // Feed while a player is active in the media centre mode (when the bar wave is on) or the dashboard asks.
-    readonly property bool topbarRequested: ShellSettingsStore.showCava && CenterState.baseMode === "media"
+    readonly property bool topbarRequested: ChromeLayout.topBarMode && ShellSettingsStore.showCava && CenterState.baseMode === "media"
     readonly property bool policyEnabled: available && (ShellSettingsStore.showCava || dashboardRequested)
     readonly property bool shouldRun: Media.playing && Media.title !== "" && available && (topbarRequested || dashboardRequested)
     property bool feeding: false

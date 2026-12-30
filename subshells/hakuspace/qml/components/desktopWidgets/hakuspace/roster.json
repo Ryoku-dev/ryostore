@@ -1,0 +1,200 @@
+[
+  {
+    "id": "audio",
+    "prefix": "hakuspaceAudio",
+    "label": "Audio",
+    "icon": "volume_up",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "wifi",
+    "prefix": "hakuspaceWifi",
+    "label": "Wi-Fi",
+    "icon": "wifi",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "bluetooth",
+    "prefix": "hakuspaceBluetooth",
+    "label": "Bluetooth",
+    "icon": "bluetooth",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "dnd",
+    "prefix": "hakuspaceDnd",
+    "label": "Do Not Disturb",
+    "icon": "do_not_disturb_on",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "powerProfile",
+    "prefix": "hakuspacePowerProfile",
+    "label": "Power Profile",
+    "icon": "bolt",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "logo",
+    "prefix": "hakuspaceLogo",
+    "label": "HakuSpace",
+    "icon": "category",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "clockText",
+    "prefix": "hakuspaceClockText",
+    "label": "Clock Text",
+    "icon": "text_fields",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "clockAnalog",
+    "prefix": "hakuspaceClockAnalog",
+    "label": "Analog Clock",
+    "icon": "schedule",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "clock",
+    "prefix": "hakuspaceClock",
+    "label": "Clock",
+    "icon": "nest_clock_farsight_analog",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "calendar",
+    "prefix": "hakuspaceCalendar",
+    "label": "Calendar",
+    "icon": "calendar_month",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "stickyNote",
+    "prefix": "hakuspaceStickyNote",
+    "label": "Sticky Note",
+    "icon": "sticky_note_2",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "stickyNote2",
+    "prefix": "hakuspaceStickyNote2",
+    "label": "Sticky Note 2",
+    "icon": "sticky_note_2",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "stickyNote3",
+    "prefix": "hakuspaceStickyNote3",
+    "label": "Sticky Note 3",
+    "icon": "sticky_note_2",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "media",
+    "prefix": "hakuspaceMedia",
+    "label": "Media",
+    "icon": "music_note",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "cava",
+    "prefix": "hakuspaceCava",
+    "label": "Cava",
+    "icon": "graphic_eq",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "cavaWave",
+    "prefix": "hakuspaceCavaWave",
+    "label": "Cava Wave",
+    "icon": "airwave",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "performance",
+    "prefix": "hakuspacePerformance",
+    "label": "Performance",
+    "icon": "speed",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  },
+  {
+    "id": "storage",
+    "prefix": "hakuspaceStorage",
+    "label": "Storage",
+    "icon": "hard_drive",
+    "kind": "face",
+    "sizes": [
+      "medium"
+    ],
+    "style": "original"
+  }
+]

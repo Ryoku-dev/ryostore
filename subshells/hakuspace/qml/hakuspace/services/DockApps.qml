@@ -34,14 +34,57 @@ QtObject {
     }
     // A user click supplies the seat context required by Toplevel.activate().
     function activate(app) {
+        if (app.windows.length === 1) {
+            if (!app.windows[0].activated) {
+                focusedWindows[app.key] = app.windows[0]
+                activateWindow(app.windows[0])
+            }
+            return
+        }
         var window = Model.nextWindow(app.windows, focusedWindows[app.key])
         if (window) {
             focusedWindows[app.key] = window
-            window.minimized = false
-            window.activate()
+            activateWindow(window)
         }
-        else if (app.entry) RyokuBridge.launch(app.entry)
+        else launchNewInstance(app)
     }
+
+    // The window actions of upstream's app bar previews, on the native handles.
+    function identity(window) { return window || null }
+    function captureSource(window) { return window || null }
+    function activeWindow() {
+        for (var group of runningGroups) {
+            var found = group.windows.find(function(window) { return !!window.activated })
+            if (found) return found
+        }
+        return null
+    }
+    // No compositor Ryoku runs on minimizes windows, so no button offers it.
+    function canMinimize(window) { return false }
+    function minimizeWindow(window) {}
+    function restoreWindow(window) {}
+    function toggleMinimizeWindow(window) {}
+    function activateWindow(window) {
+        if (!window) return
+        window.minimized = false
+        window.activate()
+    }
+    function closeWindow(window) {
+        if (window) window.close()
+    }
+    function launchNewInstance(app) {
+        if (app && app.entry) RyokuBridge.launch(app.entry)
+        else if (app && app.command) Quickshell.execDetached(["sh", "-c", app.command])
+    }
+    function cycleWindow(app, delta) {
+        if (!app || !app.windows || !app.windows.length) return
+        var window = Model.stepWindow(app.windows, focusedWindows[app.key], delta, identity)
+        if (!window) return
+        focusedWindows[app.key] = window
+        activateWindow(window)
+    }
+    function iconSource(icon) { return IconResolver.iconSource(icon) }
+    function trayIconSource(icon) { return IconResolver.trayIconSource(icon) }
     // Ryoku adapter: icons resolve through Ryoku's icon index (Icons.path), which
     // reloads with the theme, in place of upstream's dock_icon_watch.py stream.
     readonly property var iconSources: {

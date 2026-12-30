@@ -73,6 +73,14 @@ QtObject {
         error = ""
     }
 
+    property int _sinkCount: 0
+    // The first fill at login is not a device being plugged in.
+    onSinksChanged: {
+        if (_sinkCount > 0 && sinks.length !== _sinkCount)
+            SoundEffects.play(sinks.length > _sinkCount ? "device.connect" : "device.disconnect")
+        _sinkCount = sinks.length
+    }
+
     function acquire() { _subscribers++ }
     function release() { _subscribers = Math.max(0, _subscribers - 1) }
     // PipeWire nodes update live; drags need no refresh hold.

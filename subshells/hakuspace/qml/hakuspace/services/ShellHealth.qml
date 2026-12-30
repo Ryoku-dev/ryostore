@@ -38,6 +38,10 @@ QtObject {
     readonly property bool hasIssues: active && issueCount > 0
     readonly property bool degraded: hasIssues && graceElapsed
     readonly property bool showIndicator: degraded
+    // Upstream's advisory is for LabWC, which Ryoku does not run.
+    readonly property bool hasAdvisory: false
+    readonly property string advisoryTitle: ""
+    readonly property string advisoryDetail: ""
     readonly property string faultSignature: (issues || []).map(item => item.id + ":" + item.detail).join("|")
 
     function retryFailingServices() {

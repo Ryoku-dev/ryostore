@@ -12,8 +12,14 @@ import shell.services as Ryoku
 Singleton {
     id: root
 
-    readonly property var accentThemes: ({ "#7288ae": "slate-blue", "#a2cb8b": "green", "#ffb399": "peach",
-        "#efbf04": "yellow", "#f9b2d7": "pink", "#ffffff": "white", "#bfc9d1": "grey" })
+    // Upstream's two accent lists (dark, light), then the accents it dropped.
+    readonly property var accentThemes: ({
+        "#ffffff": "white-ink", "#bfc9d1": "silver", "#7fa2e0": "slate-blue", "#6ec6c1": "teal",
+        "#8fd19e": "mint", "#b5c99a": "sage", "#f2c14e": "amber", "#ff9e80": "peach",
+        "#f27474": "coral-red", "#f48fb1": "rose", "#d6a2e8": "lavender", "#a694f5": "indigo",
+        "#18181b": "ink-black", "#4b5563": "graphite", "#2556a6": "cobalt", "#0f766e": "deep-teal",
+        "#257a4b": "forest", "#4d6b2a": "olive", "#b4690e": "ochre", "#c2412d": "terracotta",
+        "#b8293d": "crimson", "#be2b62": "berry-rose", "#7e3af2": "plum", "#4338ca": "royal-indigo" })
 
     readonly property string activePreset: {
         const applied = Ryoku.Shells.index ? Ryoku.Shells.index.lookApplied : null;

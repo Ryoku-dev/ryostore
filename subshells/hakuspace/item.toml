@@ -2,7 +2,7 @@
 
 id = "hakuspace"
 name = "HakuSpace"
-version = "0.2.3"
+version = "0.3.0"
 summary = "HakuSpace's Hikai shell: flared top bar, HakuMenu, dock and dashboard"
 description = """The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes."""
 license = "MIT"
@@ -16,9 +16,14 @@ listed = true
 preview = "preview.webp"
 screenshots = ["screenshots/hikai-1.webp", "screenshots/hikai-2.webp"]
 
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
+
 [shell]
 # The action layer loads its theme pages by path (ActionMenuSurface, UiCatalog).
-shared = ["qml/hakuspace/components/actionmenu/pages/ThemePage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml"]
+shared = ["qml/hakuspace/components/actionmenu/pages/ThemePage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml",
+          # SoundEffects runs its player and reads its sounds by path.
+          "qml/hakuspace/services/sound", "qml/hakuspace/assets/sounds"]
 entry = "qml/components/bar/hakuspace/Main.qml"
 standaloneBar = true
 frameHost = "each"
@@ -29,6 +34,13 @@ modules = []
 # lock screen, dock, OSD and notification card are found from their folders
 # under qml/components/. The accent colour schemes are derived from upstream
 # (data/upstream/integration.json `derive`).
+
+[[provides.desktopWidgets]]
+id = "hakuspace-widgets"
+name = "HakuSpace widgets"
+description = "HakuSpace's desktop widgets: clocks, calendar, sticky notes, media, Cava, performance, storage and quick toggles, placed by Ryoku's desktop."
+roster = "qml/components/desktopWidgets/hakuspace/roster.json"
+widget = "qml/components/desktopWidgets/hakuspace/Widget.qml"
 
 [[provides.preset]]
 id = "hakuspace-default"

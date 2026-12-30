@@ -14,6 +14,8 @@ singleton Audio 1.0 Audio.qml
 singleton Brightness 1.0 Brightness.qml
 singleton PpdProfile 1.0 PowerProfile.qml
 singleton Recorder 1.0 Recorder.qml
+ActionProcess 1.0 ActionProcess.qml
+singleton ShellActions 1.0 ShellActions.qml
 singleton Media 1.0 Media.qml
 singleton CenterState 1.0 CenterState.qml
 singleton Cava 1.0 Cava.qml
@@ -25,9 +27,16 @@ singleton TextStore 1.0 TextStore.qml
 singleton AgendaStore 1.0 AgendaStore.qml
 singleton FocusTimer 1.0 FocusTimer.qml
 singleton DeviceHubService 1.0 DeviceHubService.qml
+singleton NetworkService 1.0 NetworkService.qml
+singleton DisplayService 1.0 DisplayService.qml
+singleton BluetoothService 1.0 BluetoothService.qml
 singleton ShellSettingsStore 1.0 ShellSettingsStore.qml
 singleton TaskbarPins 1.0 TaskbarPins.qml
 singleton DockApps 1.0 DockApps.qml
+singleton IconResolver 1.0 IconResolver.qml
+singleton AppBarPreviewService 1.0 AppBarPreviewService.qml
+singleton HyprlandWindowActions 1.0 HyprlandWindowActions.qml
+singleton WindowModeSettings 1.0 WindowModeSettings.qml
 singleton WindowNavigator 1.0 WindowNavigator.qml
 singleton ChromeLayout 1.0 ChromeLayout.qml
 singleton BarTransitionState 1.0 BarTransitionState.qml
@@ -38,11 +47,16 @@ singleton WallpaperService 1.0 WallpaperService.qml
 singleton WallpaperLibrary 1.0 WallpaperLibrary.qml
 
 singleton ShellHealth 1.0 ShellHealth.qml
+singleton SettingsCoordinator 1.0 SettingsCoordinator.qml
 singleton TaskManagerService 1.0 TaskManagerService.qml
 singleton TaskManagerPins 1.0 TaskManagerPins.qml
 singleton TaskManagerOverlayState 1.0 TaskManagerOverlayState.qml
 singleton GeneralMenuService 1.0 GeneralMenuService.qml
 singleton DrunHistory 1.0 DrunHistory.qml
+singleton SoundEffects 1.0 SoundEffects.qml
+singleton GeometrySettingsState 1.0 GeometrySettingsState.qml
+singleton ChromeSettingsState 1.0 ChromeSettingsState.qml
+singleton DesktopWidgetService 1.0 DesktopWidgetService.qml
 singleton RyokuSession 1.0 RyokuSession.qml
 singleton RyokuBridge 1.0 RyokuBridge.qml
 singleton ClipboardHistory 1.0 ClipboardHistory.qml

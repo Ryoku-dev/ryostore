@@ -7,7 +7,7 @@
     {
       "repo": "hakuimaku/hakuspace",
       "branch": "main",
-      "revision": "1cc1afbb7ba2812cb84eac2f104396769de30f50"
+      "revision": "f9d83e85b22967e3a1ac9a893d67e1c8852e778e"
     }
   ],
   "rules": [
@@ -129,7 +129,6 @@
     "src/home/.config/quickshell/hakuspace/services/InfoStore.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
     "src/home/.config/quickshell/hakuspace/services/MemoryMaintenance.qml": "Hikai's own memory supervisor recycles its Quickshell process; the item runs inside Ryoku's shell and follows its resource rule.",
     "src/home/.config/quickshell/hakuspace/services/MemoryPolicy.js": "Hikai's own memory supervisor recycles its Quickshell process; the item runs inside Ryoku's shell and follows its resource rule.",
-    "src/home/.config/quickshell/hakuspace/services/SettingsCoordinator.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
     "src/home/.config/quickshell/hakuspace/services/SettingsStore.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
     "src/home/.config/quickshell/hakuspace/services/WM/*Backend.qml": "Compositor backends that talk to Hyprland, niri, Mango and ext-workspace directly. Ryoku's Wm facade feeds the WM adapter on every compositor.",
     "src/home/.config/quickshell/hakuspace/services/WallpaperRendererHost.qml": "Wallpaper renderers and their worker process. Ryogami renders every wallpaper; the picker applies through Ryogami.",
@@ -174,7 +173,12 @@
     "src/home/.config/quickshell/hakuspace/components/settings/SettingsActionButton.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
     "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/DisplaySharePage.qml": "Wired screen sharing needs wl-mirror, which Ryoku does not ship, and upstream's display scripts; Ryoku owns screen setup.",
     "src/home/.config/quickshell/hakuspace/services/SystemAppearanceStore.qml": "Writes GTK, icon and cursor themes; Ryoku's palette bridge owns them.",
-    "src/home/.config/quickshell/hakuspace/wallpaper.qml": "The second shell root of upstream's wallpaper renderer; Ryogami renders every wallpaper."
+    "src/home/.config/quickshell/hakuspace/wallpaper.qml": "The second shell root of upstream's wallpaper renderer; Ryogami renders every wallpaper.",
+    "src/home/.config/quickshell/hakuspace/components/DesktopWidgetDrawerPanel.qml": "Upstream's own widget grid and drawer. Ryoku's desktop places, moves and removes widgets; HakuSpace's widgets are offered there.",
+    "src/home/.config/quickshell/hakuspace/components/desktop/DesktopWidgetsWindow.qml": "Upstream's own widget grid and drawer. Ryoku's desktop places, moves and removes widgets; HakuSpace's widgets are offered there.",
+    "src/home/.config/quickshell/hakuspace/components/desktop/DesktopWidgetDrawerContent.qml": "Upstream's own widget grid and drawer. Ryoku's desktop places, moves and removes widgets; HakuSpace's widgets are offered there.",
+    "src/home/.config/quickshell/hakuspace/components/desktop/DesktopWidgetPreview.qml": "Upstream's own widget grid and drawer. Ryoku's desktop places, moves and removes widgets; HakuSpace's widgets are offered there.",
+    "src/home/.config/quickshell/hakuspace/services/DesktopGridMath.js": "Upstream's own widget grid and drawer. Ryoku's desktop places, moves and removes widgets; HakuSpace's widgets are offered there."
   },
   "adapters": [
     {
@@ -350,6 +354,55 @@
     {
       "target": "qml/hakuspace/services/HakuThemes.qml",
       "reason": "Ryoku seam: HakuSpace's accents as its store presets (hakuspace-<accent>[-light]); the Theme tab and accent page apply them through Ryoku and mark the one in the shells index's lookApplied."
+    },
+    {
+      "target": "qml/hakuspace/services/ShellActions.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/ShellActions.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/DisplayService.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/DisplayService.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/HyprlandWindowActions.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/HyprlandWindowActions.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/WindowModeSettings.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/WindowModeSettings.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/SettingsCoordinator.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/SettingsCoordinator.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/NetworkService.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/NetworkService.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/BluetoothService.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/BluetoothService.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/IconResolver.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/IconResolver.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/hakuspace/services/DesktopWidgetService.qml",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/DesktopWidgetService.qml",
+      "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment)."
+    },
+    {
+      "target": "qml/components/desktopWidgets/hakuspace/**",
+      "reason": "Ryoku entry: upstream's desktop widgets as Ryoku desktop widgets."
     }
   ],
   "identityExclusions": {},
@@ -372,14 +425,58 @@
     {
       "extractor": "hakuspace-accents",
       "from": "src/home/.config/quickshell/hakuspace/config/UiCatalog.js",
-      "design": "src/home/.config/quickshell/hakuspace/config/Design.qml"
+      "design": "src/home/.config/quickshell/hakuspace/config/Design.qml",
+      "retired": [
+        {
+          "label": "Green",
+          "hex": "#A2CB8B"
+        },
+        {
+          "label": "Yellow",
+          "hex": "#EFBF04"
+        },
+        {
+          "label": "Pink",
+          "hex": "#F9B2D7"
+        },
+        {
+          "label": "White",
+          "hex": "#FFFFFF"
+        },
+        {
+          "label": "Grey",
+          "hex": "#BFC9D1"
+        }
+      ]
     },
     {
       "extractor": "scheme-presets",
       "schemes": "hakuspace-accents",
       "from": "src/home/.config/quickshell/hakuspace/config/UiCatalog.js",
       "schemeOptions": {
-        "design": "src/home/.config/quickshell/hakuspace/config/Design.qml"
+        "design": "src/home/.config/quickshell/hakuspace/config/Design.qml",
+        "retired": [
+          {
+            "label": "Green",
+            "hex": "#A2CB8B"
+          },
+          {
+            "label": "Yellow",
+            "hex": "#EFBF04"
+          },
+          {
+            "label": "Pink",
+            "hex": "#F9B2D7"
+          },
+          {
+            "label": "White",
+            "hex": "#FFFFFF"
+          },
+          {
+            "label": "Grey",
+            "hex": "#BFC9D1"
+          }
+        ]
       },
       "windows": {
         "activeBorder": "primary"

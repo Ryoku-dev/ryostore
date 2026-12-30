@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import shell.services as Ryoku
+import "."
 
 // Ryoku adapter for upstream services/Audio.qml. Upstream polls `wpctl` every two
 // seconds while a control is visible and runs queued `wpctl` command lines. Here
@@ -17,6 +18,7 @@ QtObject {
     readonly property bool pendingFeedback: false
     readonly property var queuedCommands: []
     readonly property bool actionBusy: false
+    readonly property string error: ""
     signal userInteracted()
     signal userChanged()
 
@@ -58,6 +60,10 @@ QtObject {
             }
         }
         userInteracted()
-        if (done) Qt.callLater(root.userChanged)
+        // Notify after the sink has taken the change.
+        if (done) Qt.callLater(function() {
+            SoundEffects.play(root.muted ? "osd.mute" : "osd.volume")
+            root.userChanged()
+        })
     }
 }

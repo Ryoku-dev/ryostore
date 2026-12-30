@@ -11,5 +11,5 @@ QtObject {
 
     readonly property string rawUser: Quickshell.env("USER") || Quickshell.env("LOGNAME") || "User"
     readonly property string displayName: String(RyokuUi.ProfileStore.get("text.name", "") || "") || rawUser
-    readonly property string subtitle: "--- The Hikaide ---"
+    readonly property string subtitle: "The Hikaide"
 }
