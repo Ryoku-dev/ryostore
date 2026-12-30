@@ -5,6 +5,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
 import "../../../config"
+import "../../../port/scheme"
 import "../../../components"
 import "../../../components/containers"
 import "../../../modules/launcher" as Launcher
@@ -138,7 +139,7 @@ Scope {
                 layer.effect: MultiEffect {
                     shadowEnabled: true
                     blurMax: 15
-                    shadowColor: Qt.alpha(Colours.palette.m3shadow, 0.7)
+                    shadowColor: Qt.alpha(Colours.palette.shadow, 0.7)
                 }
 
                 StyledRect {
@@ -147,7 +148,7 @@ Scope {
                     width: drawer.width
                     height: win.height - drawer.y
                     visible: drawer.visible
-                    color: Colours.tPalette.m3surface
+                    color: Colours.tPalette.surface
                     topLeftRadius: Tokens.rounding.extraLarge
                     topRightRadius: Tokens.rounding.extraLarge
                 }

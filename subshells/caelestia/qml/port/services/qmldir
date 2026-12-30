@@ -11,6 +11,7 @@ LyricCandidate 1.0 LyricCandidate.qml
 singleton Lyrics 1.0 Lyrics.qml
 singleton Memory 1.0 Memory.qml
 singleton NetworkUsage 1.0 NetworkUsage.qml
+singleton Recorder 1.0 Recorder.qml
 ServiceRef 1.0 ServiceRef.qml
 singleton SessionManager 1.0 SessionManager.qml
 singleton Storage 1.0 Storage.qml

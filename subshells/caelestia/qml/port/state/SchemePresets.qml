@@ -17,6 +17,7 @@ QtObject {
                 id: String(row.id),
                 name,
                 flavour: flavour.join(" ") || (row.data.system.mode === "light" ? "Light" : "Dark"),
+                light: row.data.system.mode === "light",
                 colours: {
                     surface: hex(roles.mSurface),
                     primary: hex(roles.mPrimary),
@@ -25,9 +26,8 @@ QtObject {
             };
         });
     }
-    readonly property string current: {
-        const applied = Ryoku.Shells.index?.lookApplied;
-        const scheme = applied?.item === "caelestia" ? schemes.find(s => s.id === applied.preset) : null;
-        return scheme ? `${scheme.name} ${scheme.flavour}` : "";
+    readonly property var applied: {
+        const look = Ryoku.Shells.index?.lookApplied;
+        return look?.item === "caelestia" ? schemes.find(s => s.id === look.preset) ?? null : null;
     }
 }

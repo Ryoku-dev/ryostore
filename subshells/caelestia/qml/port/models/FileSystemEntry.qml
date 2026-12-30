@@ -10,6 +10,9 @@ QtObject {
     property real size
     property bool isDir
     property bool isImage
+    // Upstream keeps a selected entry alive after its file left the listing.
+    property int refs
+    property bool gone
     // From the suffix: upstream asks the file itself, and uses it to pick an icon.
     readonly property string mimeType: {
         if (isDir)
@@ -26,5 +29,16 @@ QtObject {
                 return `${type}/${suffix}`;
         }
         return suffix === "pdf" ? "application/pdf" : "application/octet-stream";
+    }
+    // Upstream asks the system's MIME database for the words; these are its common ones.
+    readonly property string mimeComment: isDir ? "Folder" : mimeType === "application/pdf" ? "PDF document" : mimeType === "application/octet-stream" ? "File" : `${suffix.toUpperCase()} ${mimeType.split("/")[0]}`
+
+    function ref(sender: QtObject): void {
+        refs++;
+    }
+
+    function unref(sender: QtObject): void {
+        if (--refs <= 0 && gone)
+            destroy();
     }
 }

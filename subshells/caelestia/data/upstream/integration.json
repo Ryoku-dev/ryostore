@@ -17,9 +17,8 @@
       "target": "qml/**/qmldir"
     },
     {
-      "reason": "Ryoku's Recorder keeps the capture and its state: the service forwards to it instead of polling pidof gpu-screen-recorder and calling caelestia record.",
-      "replaces": "services/Recorder.qml",
-      "target": "qml/services/Recorder.qml"
+      "reason": "Ryoku's Recorder keeps the capture and its state: upstream's service (now in its library) forwards to it.",
+      "target": "qml/port/services/Recorder.qml"
     },
     {
       "reason": "Ryoku's daemon owns weather: upstream located the user through ip-api.com (the IP sent to a third party) and polled open-meteo itself. The service keeps upstream's API over the item's Ryoku Weather adapter; the location is set in Ryoku Settings > Time & language.",
@@ -164,9 +163,14 @@
     "shell.qml": "qml/Scene.qml"
   },
   "excluded": {
+    "components/annotation/**": "Ryoshot is Ryoku's region and screen capture (region, freeze, copy and annotate), so upstream's picker, annotation editor and their IPC stay out.",
+    "components/controls/ColourPicker.qml": "Ryoshot is Ryoku's region and screen capture (region, freeze, copy and annotate), so upstream's picker, annotation editor and their IPC stay out.",
+    "daemons/IpcReceiver.qml": "Ryoshot is Ryoku's region and screen capture (region, freeze, copy and annotate), so upstream's picker, annotation editor and their IPC stay out.",
+    "modules/overlays/**": "Ryoshot is Ryoku's region and screen capture (region, freeze, copy and annotate), so upstream's picker, annotation editor and their IPC stay out.",
     "assets/pam.d/**": "Ryoku's lock process owns PAM, fingerprint and face sign-in.",
     "assets/wallpaper.webp": "The featured wallpaper is 5.3 MiB lossless; qml/assets/wallpaper.webp is the same picture recompressed to 140 KiB.",
     "assets/wrap_term_launch.sh": "Ryoku opens terminal apps in the terminal the user chose.",
+    "daemons/BlurController.qml": "It only sends Hyprland layer rules for the drawers' blur as raw compositor requests, which Ryoku's adapter does not send (as before).",
     "daemons/IdleInhibit.qml": "Keep awake is Ryoku's Flags.keepAwake, which Ryoku's idle inhibitor honours; its `idleInhibitor` IPC is in qml/port/RyokuDaemon.qml.",
     "daemons/IdleMonitors.qml": "Idle timeouts run lock, DPMS and suspend system actions: Ryoku's idle daemon owns them on every compositor, set in Ryoku Settings > Power (the lock-before-sleep behaviour included).",
     "modules/areapicker/AreaPicker.qml": "Ryoshot is Ryoku's region and screen capture (with freeze and copy-only): the picker's shortcuts and `picker` IPC open it through `ryoku-shell screenshot` (qml/port/RyokuDaemon.qml).",
@@ -252,6 +256,7 @@
     "imports:Caelestia.Services->relative:qml/port/services",
     "imports:Caelestia.Shaders->relative:qml/port/shaders",
     "imports:Caelestia.State->relative:qml/port/state",
+    "imports:Caelestia.Scheme->relative:qml/port/scheme",
     "imports:Caelestia->relative:qml/port/core",
     "imports:M3Shapes->relative:qml/port/shapes",
     "imports:Quickshell.Hyprland->relative:qml/port/hyprland"
@@ -260,12 +265,12 @@
     {
       "branch": "main",
       "repo": "caelestia-dots/shell",
-      "revision": "18e5e002c5504e32842fa5d7e0af997f24a8779e"
+      "revision": "d4880a2b7a95968ff5797bb2846e501e5335f730"
     },
     {
       "branch": "main",
       "repo": "caelestia-dots/cli",
-      "revision": "0a835419036758daa3600c50a52f38f2a4136e80"
+      "revision": "b81a8da3e274355e629bc597083f7ad1df1676e7"
     }
   ]
 }

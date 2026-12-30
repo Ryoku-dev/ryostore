@@ -32,6 +32,7 @@ QtObject {
     function message(request: string): void {}
     function batchMessage(requests: list<string>): void {}
     function applyOptions(options: var): void {}
+    function registerLayerRule(rule: var): void {}
     function refreshOptions(): void {}
 
     function batchRequest(requests: list<string>, callback: var): void {

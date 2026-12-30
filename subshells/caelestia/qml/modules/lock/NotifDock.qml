@@ -5,9 +5,12 @@ import QtQuick.Layouts
 import Quickshell
 import "../../config"
 import "../../port/i18n"
+import "../../port/models"
+import "../../port/scheme"
 import "../../components"
 import "../../components/containers"
 import "../../components/effects"
+import "../../components/widgets/notifs"
 import "../../services"
 import "../../utils"
 
@@ -24,7 +27,7 @@ ColumnLayout {
     StyledText {
         Layout.fillWidth: true
         text: LockNotifs.list.length > 0 ? Tr.trN("%n notification", "%n notifications", LockNotifs.list.length) : Tr.tr("Notifications")
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.mono.builders.small.weight(Font.Medium).build()
         elide: Text.ElideRight
     }
@@ -48,6 +51,9 @@ ColumnLayout {
                 spacing: Tokens.spacing.largeIncreased
 
                 Image {
+                    Layout.preferredWidth: clipRect.width * 0.8
+                    Layout.preferredHeight: Layout.preferredWidth * implicitHeight / Math.max(1, implicitWidth)
+
                     asynchronous: true
                     source: Paths.absolutePath(Config.paths.lockNoNotifsPic)
                     fillMode: Image.PreserveAspectFit
@@ -55,7 +61,7 @@ ColumnLayout {
 
                     layer.enabled: true
                     layer.effect: Colouriser {
-                        colorizationColor: Colours.palette.m3outlineVariant
+                        colorizationColor: Colours.palette.outlineVariant
                         brightness: 1
                     }
                 }
@@ -63,7 +69,7 @@ ColumnLayout {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: Config.lock.hideNotifs ? Tr.tr("Unlock for notifications") : Tr.tr("No notifications")
-                    color: Colours.palette.m3outlineVariant
+                    color: Colours.palette.outlineVariant
                     font: Tokens.font.mono.builders.large.weight(Font.Medium).build()
                 }
             }
@@ -76,19 +82,26 @@ ColumnLayout {
         }
 
         StyledListView {
+            id: list
+
             anchors.fill: parent
             visible: !Config.lock.hideNotifs
             spacing: Tokens.spacing.small
             clip: true
 
             model: ScriptModel {
-                values: {
-                    const list = LockNotifs.notClosed.map(n => [n.appName, null]);
-                    return [...new Map(list).keys()];
-                }
+                values: [...LockNotifs.groups]
             }
 
-            delegate: NotifGroup {}
+            delegate: NotifGroupCard {
+                required property NotifGroup modelData
+
+                group: modelData
+                container: list
+                expanded: false
+                expandable: false
+                baseSurface: 1
+            }
 
             add: Transition {
                 Anim {

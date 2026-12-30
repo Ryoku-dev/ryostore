@@ -6,8 +6,11 @@ new type, member, config key or import would otherwise load as undefined, or not
 """
 import fnmatch
 import json
+import os
 import re
+import subprocess
 import sys
+import tempfile
 import unittest
 from functools import lru_cache
 from pathlib import Path
@@ -43,13 +46,13 @@ Easing ElapsedTimer ExclusionMode FileView FileViewError Flickable FloatingWindo
 Gradient GradientStop GridLayout GridView HoverHandler IconImage Image Instantiator Intersection IpcHandler Item
 KeyNavigation Keys Layout LazyLoader LinearGradient ListView Loader Locale LoggingCategory Math Matrix4x4 MonthGrid
 MouseArea Mpris MprisLoopState MultiEffect NotificationServer NotificationUrgency Number NumberAnimation Object
-PanelWindow ParallelAnimation Path PathAngleArc PathArc PathAttribute PathCubic PathLine PathMove PathSvg PathView
+PanelWindow ParallelAnimation Path PathAngleArc PathArc PathAttribute PathCubic PathLine PathMove PathPolyline PathSvg PathView
 PauseAnimation PerformanceDegradationReason PersistentProperties Pipewire PowerProfile PowerProfiles Process
 ProgressBar PropertyAction PropertyAnimation PropertyChanges PwObjectTracker QsMenuOpener QsWindow Qt QtObject
 Quickshell RadialGradient RadioButton Rectangle RectangularShadow Region Repeater Rotation RotationAnimation Row
 RowLayout Scale Scope ScreencopyView ScriptAction ScriptModel ScrollBar SequentialAnimation ShaderEffect
-ShaderEffectSource Shape ShapePath ShellScreen Singleton Slider SplitParser StackView State Status StdioCollector
-Switch SystemClock SystemTray TabBar TabButton TapHandler Text TextField TextInput TextMetrics Timer ToolTip
+ShaderEffectSource Shape ShapePath ShellScreen Singleton Slider SplitParser StackView StandardPaths State Status StdioCollector
+Switch SystemClock SystemTray TabBar TabButton TapHandler Text TextArea TextEdit TextField TextInput TextMetrics Timer ToolTip
 TransformWatcher Transition Translate Variants WlrKeyboardFocus WlrLayer WlrLayershell WrapperMouseArea
 """.split())
 
@@ -252,6 +255,233 @@ class NativeApi(unittest.TestCase):
                 if re.match(r"Caelestia\b|M3Shapes\b|qs\b|Quickshell\.Hyprland\b", module):
                     problems.append(f"{self.label(path)}: imports {module}, which has no adapter")
         self.report(problems)
+
+    def test_io_types_are_imported(self):
+        """The d4880a2b About page lost its Quickshell.Io import in a merge and took the whole frame with it."""
+        problems = []
+        for path in self.carried:
+            file = load(path)
+            used = {kind.kind for kind in file.objects} & {"FileView", "IpcHandler", "Process", "SplitParser", "StdioCollector"}
+            if used and "Quickshell.Io" not in file.modules:
+                problems.append(f"{self.label(path)}: {', '.join(sorted(used))} needs import Quickshell.Io")
+        self.report(problems)
+
+    def test_file_entries_can_be_held(self):
+        """d4880a2b's file dialog keeps its selection alive with ref/unref, which the adapter lacked."""
+        source = (QML / "port/models/FileSystemEntry.qml").read_text(encoding="utf-8")
+        self.assertIn("function ref(", source)
+        self.assertIn("function unref(", source)
+
+    def run_qml(self, probe):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "probe.qml"
+            file.write_text(probe)
+            run = subprocess.run(["/usr/lib/qt6/bin/qml", str(file)], capture_output=True, text=True, timeout=30,
+                                 env={**os.environ, "QT_QPA_PLATFORM": "offscreen", "QT_FORCE_STDERR_LOGGING": "1"})
+        self.assertEqual(run.returncode, 0, run.stderr)
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_each_notification_row_keeps_its_own_body(self):
+        # One shared TextMetrics made every row follow the last body elided.
+        source = (QML / "port/core/CUtils.qml").read_text()
+        block = source[source.index("    function elideMarkdown("):source.index("    function copyFile(")]
+        self.run_qml("""import QtQuick
+Item {
+    id: root
+%s
+    Text { id: first; text: root.elideMarkdown("**one**", font, 500) }
+    Text { id: second; text: root.elideMarkdown("two", font, 500) }
+    Timer { running: true; interval: 100; onTriggered: Qt.exit(first.text === "one" && second.text === "two" ? 0 : 3) }
+}
+""" % block)
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_notification_body_cannot_bring_markup(self):
+        # The row shows it as rich text: an <img> there was fetched, and <int> vanished.
+        source = (QML / "port/core/CUtils.qml").read_text()
+        block = source[source.index("    function elideMarkdown("):source.index("    function copyFile(")]
+        self.run_qml("""import QtQuick
+Item {
+    id: root
+%s
+    function same(body, shown) { return root.elideMarkdown(body, probe.font, 900) === shown; }
+    Text { id: probe }
+    Timer {
+        running: true
+        interval: 100
+        onTriggered: Qt.exit(root.same("use vector<int> now", "use vector&lt;int> now")
+            && root.same('<img src="http://127.0.0.1:1/x.png">hi <b>there</b>', "hi there")
+            && root.same("a &amp; b &lt;img src=x>", "a &amp; b &lt;img src=x>")
+            && root.same("<img src=x", "&lt;img src=x") ? 0 : 3)
+    }
+}
+""" % block)
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_lazy_list_takes_rows_without_an_index(self):
+        # Upstream's popup rows declare none. Assigning it anyway threw, and no popup ever showed.
+        probe = """import QtQuick
+import "file://%s"
+Item {
+    LazyListView {
+        id: list
+        model: QtObject { property var values: [1, 2] }
+        delegate: Item {
+            required property var modelData
+            readonly property LazyItem lazy: LazyItem {}
+            implicitHeight: 20
+        }
+    }
+    Timer { running: true; interval: 100; onTriggered: Qt.exit(list.count === 2 && list.layoutHeight === 40 ? 0 : 3) }
+}
+""" % (QML / "port/components")
+        self.run_qml(probe)
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_repeater_over_a_number_makes_its_first_items(self):
+        # The file dialog's path bar gives it one: it was blank on open and kept segments going up.
+        self.run_qml("""import QtQuick
+import "file://%s"
+Item {
+    Row {
+        AnimatedRepeater {
+            id: repeater
+            model: 2
+            delegate: Item { required property int index }
+        }
+    }
+    function holds(n) {
+        if (repeater.count !== n) return false;
+        for (let i = 0; i < n; i++) if (!repeater.itemAt(i)) return false;
+        return true;
+    }
+    Timer {
+        running: true
+        interval: 100
+        onTriggered: {
+            let ok = holds(2);
+            repeater.model = 3; ok = ok && holds(3);
+            repeater.model = 1; ok = ok && holds(1);
+            Qt.exit(ok ? 0 : 3);
+        }
+    }
+}
+""" % (QML / "port/components"))
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_grid_row_holds_the_tallest_entry(self):
+        # File names wrap to any number of lines: a fixed row cut them or left wide gaps.
+        self.run_qml("""import QtQuick
+import "file://%s"
+Item {
+    LazyGridView {
+        id: grid
+        width: 400
+        cellWidth: 100
+        viewport: Qt.rect(0, 0, 400, 1000)
+        removeDuration: 150
+        model: ListModel { id: entries
+            ListElement { h: 90 }
+            ListElement { h: 180 }
+            ListElement { h: 90 }
+        }
+        delegate: Item {
+            required property int h
+            implicitHeight: h
+        }
+    }
+    property bool held
+    Timer { running: true; interval: 100; onTriggered: { held = grid.contentHeight === 180; entries.remove(1); } }
+    Timer { running: true; interval: 400; onTriggered: Qt.exit(held && grid.contentHeight === 90 ? 0 : 3) }
+}
+""" % (QML / "port/components"))
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_grid_scrolls_back_to_its_first_entry(self):
+        # A taller entry scrolling into view moved the grid's origin, and the top of the folder was lost.
+        self.run_qml("""import QtQuick
+import "file://%s"
+Item {
+    id: root
+    property real scrolled
+    LazyGridView {
+        id: grid
+        width: 400
+        cellWidth: 100
+        viewport: Qt.rect(0, root.scrolled, 400, 600)
+        model: 300
+        delegate: Item {
+            required property int index
+            implicitHeight: index === 200 ? 180 : 90
+        }
+    }
+    property int step
+    Timer {
+        running: true
+        repeat: true
+        interval: 60
+        onTriggered: {
+            const down = [600, 1200, 2400, 3600, 4400, 4700, 3000, 1500, 0];
+            if (root.step < down.length) { root.scrolled = down[root.step++]; return; }
+            const view = grid.children[0];
+            Qt.exit(view.indexAt(5, view.contentY + 5) === 0 ? 0 : 3);
+        }
+    }
+}
+""" % (QML / "port/components"))
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_grid_that_narrows_keeps_every_entry_inside(self):
+        # The dialog fills its grid before it has its final width; entries stayed in the wider columns.
+        self.run_qml("""import QtQuick
+import "file://%s"
+Item {
+    id: root
+    width: 0
+    height: 0
+    Flickable {
+        id: view
+        width: root.width
+        height: root.height
+        contentWidth: width
+        contentHeight: grid.implicitHeight
+        LazyGridView {
+            id: grid
+            width: view.width
+            height: implicitHeight
+            implicitHeight: contentHeight
+            cellWidth: 140
+            columnSpacing: 5
+            removeDuration: 200
+            viewport: Qt.rect(0, view.contentY, width, view.height)
+            model: ListModel { id: files }
+            delegate: Item { implicitWidth: 140; implicitHeight: 90 + label.implicitHeight; Text { id: label; text: "x" } }
+        }
+    }
+    property int step
+    Timer {
+        running: true
+        repeat: true
+        interval: 100
+        onTriggered: {
+            const s = root.step++;
+            if (s === 0) {
+                root.width = 900;
+                root.height = 700;
+                for (let i = 0; i < 6; i++)
+                    files.append({ n: i });
+            }
+            if (s === 1)
+                root.width = 600;
+            if (s === 8) {
+                const shown = grid.children[0];
+                const out = Array.from(shown.contentItem.children).filter(c => c.implicitHeight > 0 && c.x >= shown.width);
+                Qt.exit(out.length ? 3 : 0);
+            }
+        }
+    }
+}
+""" % (QML / "port/components"))
 
     def test_types_are_known(self):
         problems = []

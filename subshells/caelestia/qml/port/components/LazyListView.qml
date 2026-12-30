@@ -132,7 +132,8 @@ Item {
         }
 
         function mapped(): void {
-            items.forEach((item, i) => item.index = i);
+            // A delegate may leave `index` out, as upstream's popup rows do.
+            items.forEach((item, i) => item.index !== undefined && (item.index = i));
             count = items.length;
             itemsDirty++;
         }

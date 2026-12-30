@@ -3,3 +3,9 @@ AppEntry 1.0 AppEntry.qml
 FileSystemEntry 1.0 FileSystemEntry.qml
 FileSystemModel 1.0 FileSystemModel.qml
 FolderListing 1.0 FolderListing.qml
+NotifData 1.0 NotifData.qml
+NotifGroup 1.0 NotifGroup.qml
+NotifGroupIndex 1.0 NotifGroupIndex.qml
+NotifPopups 1.0 NotifPopups.qml
+NotifStore 1.0 NotifStore.qml
+FilterModel 1.0 FilterModel.qml

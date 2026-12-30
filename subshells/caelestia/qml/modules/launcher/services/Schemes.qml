@@ -3,15 +3,12 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import "../../../config"
-import "../../../port/state"
+import "../../../port/scheme"
 import "../../../utils"
 import ".."
 
 Searcher {
     id: root
-
-    readonly property string currentScheme: presets.current
-    property string currentVariant
 
     function transformSearch(search: string): string {
         return search.slice(`${GlobalConfig.launcher.actionPrefix}scheme `.length);
@@ -21,40 +18,38 @@ Searcher {
         return `${item.name} ${item.flavour}`;
     }
 
-    function reload(): void {
-        // Ryoku's shells index keeps itself current
-    }
-
-    list: schemes.instances
+    list: vars.instances
     useFuzzy: GlobalConfig.launcher.useFuzzy.schemes
     keys: ["name", "flavour"]
     weights: [0.9, 0.1]
 
     Variants {
-        id: schemes
+        id: vars
 
-        model: presets.schemes
+        model: {
+            const list = [];
+            for (const s of Colours.schemes)
+                for (const f of s.flavours)
+                    list.push({
+                        name: s.name,
+                        flavour: f.flavour,
+                        modes: f.modes
+                    });
+            return list;
+        }
 
         Scheme {}
-    }
-
-    SchemePresets {
-        id: presets
     }
 
     component Scheme: QtObject {
         required property var modelData
         readonly property string name: modelData.name
         readonly property string flavour: modelData.flavour
-        readonly property var colours: modelData.colours
+        readonly property list<int> modes: modelData.modes
 
         function onClicked(list: AppList): void {
+            Colours.setScheme(modelData.name, modelData.flavour);
             list.screenState.launcher = false;
-            apply();
-        }
-
-        function apply(): void {
-            Quickshell.execDetached(["ryoku-shell", "shells", "apply", "caelestia", modelData.id]);
         }
     }
 }

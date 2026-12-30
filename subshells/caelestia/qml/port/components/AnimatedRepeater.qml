@@ -236,6 +236,8 @@ Item {
 
     Component.onCompleted: {
         _completed = true;
+        // A number set before this point made nothing: not the same count now, a first one.
+        _mode = 0;
         _syncModel();
     }
 

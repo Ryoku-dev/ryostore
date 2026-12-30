@@ -4,8 +4,8 @@ import Quickshell.Io
 import "../../../port/core"
 import "../../../config"
 import "../../../port/i18n"
+import "../../../port/scheme"
 import "../../../components"
-import "../../../services"
 import "../../../utils"
 import "../common"
 
@@ -14,9 +14,7 @@ PageBase {
 
     // Plugin support is not wired up yet; always 0 for now
     readonly property int pluginCount: 0
-
-    property string quickshellVersion
-    property string cliVersion
+    property string ryokuVersion
 
     title: Tr.tr("About")
 
@@ -26,22 +24,13 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
 
-        // e.g. "Quickshell 0.3.0 (revision ...)"
-        Process {
-            running: true
-            command: ["quickshell", "--version"]
-            stdout: StdioCollector {
-                onStreamFinished: root.quickshellVersion = text.trim().split(" ")[1] ?? ""
-            }
-        }
-
         Process {
             running: true
             command: ["ryoku", "--version"]
             stdout: StdioCollector {
                 onStreamFinished: {
                     const m = text.match(/(\d+(?:\.\d+)+)/);
-                    root.cliVersion = m ? m[1] : text.trim();
+                    root.ryokuVersion = m ? m[1] : text.trim();
                 }
             }
         }
@@ -76,7 +65,7 @@ PageBase {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: CUtils.version ? `v${CUtils.version}` : "…"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
             }
@@ -128,12 +117,12 @@ PageBase {
 
         InfoRow {
             label: "Ryoku shell"
-            value: root.cliVersion || "…"
+            value: root.ryokuVersion || "…"
         }
 
         InfoRow {
             label: "Quickshell"
-            value: root.quickshellVersion || "…"
+            value: CUtils.quickshellVersion || "…"
         }
 
         InfoRow {

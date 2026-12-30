@@ -9,13 +9,13 @@ from ..keybindings import RESERVED, auto_disposition, binding_inventory, needs_d
 
 NEW = "New in an upstream update: record its working command, or why it is left out."
 OUTSIDE = "Upstream file outside this port; Ryoku does not ship it."
-_KIND = re.compile(r"(GlobalShortcut|CustomShortcut|IpcHandler)\b")
+_KIND = re.compile(r"(GlobalShortcut|CustomShortcut|IpcHandler|InternalIpc\.Handler)\b")
 
 
 def label(row: dict) -> tuple[str, str]:
     """What a definition is, whichever file, line or occurrence holds it."""
     kind = _KIND.search(row["definition"])
-    return (kind[1], row.get("target") or row.get("name") or "") if kind else (row["definition"], "")
+    return (kind[1].replace("InternalIpc.Handler", "IpcHandler"), row.get("target") or row.get("name") or "") if kind else (row["definition"], "")
 
 
 def refresh(ledger: dict, path: str, data: bytes | None, known=(), default: tuple[str, str] | None = None) -> dict:

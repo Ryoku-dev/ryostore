@@ -4,6 +4,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import "../../../config"
+import "../../../port/scheme"
+import "../../../port/services"
 import "../../../components"
 import "../../../components/containers"
 import "../../../modules/utilities/cards"
@@ -51,7 +53,7 @@ Item {
             StyledRect {
                 anchors.fill: parent
                 radius: Tokens.rounding.large + Tokens.padding.large
-                color: Colours.tPalette.m3surface
+                color: Colours.tPalette.surface
 
                 Record {
                     id: card

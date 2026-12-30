@@ -27,7 +27,8 @@ LOCAL_REASON = "In-window shortcut or script line; it registers no global chord 
 SCRIPT_SOURCES = (".qml", ".js", ".mjs")
 # Wrapper types count too: any type whose name ends in GlobalShortcut, CustomShortcut or IpcHandler
 # (`CompositorGlobalShortcut`, `BusIpcHandler`, `Hyprland.GlobalShortcut`).
-GLOBAL_DEFINITION = re.compile(r"\b\w*(?:GlobalShortcut|CustomShortcut|IpcHandler)\b")
+# `InternalIpc.Handler` is caelestia's inline component over IpcHandler.
+GLOBAL_DEFINITION = re.compile(r"\b(?:\w*(?:GlobalShortcut|CustomShortcut|IpcHandler)|InternalIpc\.Handler)\b")
 
 
 def compositor_keymap(path: str) -> bool:
@@ -64,8 +65,8 @@ def normalize_chord(chord: str) -> str:
     return "+".join(modifiers + [p for p in parts if p not in modifiers])
 
 
-DECLARATIONS = re.compile(r"\b\w*(GlobalShortcut|CustomShortcut|IpcHandler)\s*\{")
-DECLARED = {"GlobalShortcut": "name", "CustomShortcut": "name", "IpcHandler": "target"}
+DECLARATIONS = re.compile(r"\b(?:\w*(GlobalShortcut|CustomShortcut|IpcHandler)|InternalIpc\.(Handler))\s*\{")
+DECLARED = {"GlobalShortcut": "name", "CustomShortcut": "name", "IpcHandler": "target", "Handler": "target"}
 SHORTCUT_OBJECT = re.compile(r"\b(?:\w*GlobalShortcut|\w*CustomShortcut|Shortcut)\s*\{")
 
 
@@ -129,7 +130,7 @@ def declarations(text: str) -> dict[int, dict]:
             continue
         brace = match.end() - 1
         body = _own_text(text[brace:brace + _block_end(text[brace:], 0)])
-        field = DECLARED[match[1]]
+        field = DECLARED[match[1] or match[2]]
         value = re.search(rf"(?:^|[\s;{{]){field}\s*:\s*(\"[^\"\n]*\"|'[^'\n]*'|[^;\n}}]+)", body)
         raw = value[1].strip() if value else ""
         found[line] = {field: raw[1:-1] if raw[:1] in "\"'" and raw[-1:] == raw[:1] else raw}

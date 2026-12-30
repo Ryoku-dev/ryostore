@@ -26,12 +26,13 @@ EXTRA = {
 }
 # Upstream's CLI and logind calls, as Ryoku's commands.
 COMMANDS = {
-    ("caelestia", "wallpaper", "-r"): ["ryogami", "wallpaper", "random"],
-    ("caelestia", "shell", "nexus", "open"): ["qs", "ipc", "call", "shell", "openSurface", "", "settings"],
+    ("ipc", "wallpaper", "random"): ["ryogami", "wallpaper", "random"],
+    ("ipc", "nexus", "open"): ["qs", "ipc", "call", "shell", "openSurface", "", "settings"],
     ("loginctl", "lock-session"): ["ryoku-shell", "lock"],
 }
 # Hand-written neighbours of the generated files.
-STATIC = {"ConfigList": "", "ConfigStore": "", "FontStyle": "", "Tokens": "singleton "}
+STATIC = {"ConfigList": "", "ConfigStore": "", "FontStyle": "", "LibConfig": "singleton ",
+          "Tokens": "singleton "}
 # Computed Q_PROPERTYs that do not scale a token.
 COMPUTED = {
     ("BorderConfig", "minThickness"): "2",

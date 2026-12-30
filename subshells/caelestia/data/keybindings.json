@@ -463,7 +463,7 @@
         "active",
         "caelestia#nexus"
       ],
-      "id": "local-2c74c46552ecf7ee",
+      "id": "upstream-2c74c46552ecf7ee",
       "reason": "Upstream global shortcut caelestia:nexus, reached on Ryoku's surface bus route caelestia#nexus while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "2c74c46552ecf7ee",
       "status": "ported"
@@ -479,7 +479,7 @@
         "active",
         "caelestia#showall"
       ],
-      "id": "local-1ec113e702bc6933",
+      "id": "upstream-1ec113e702bc6933",
       "reason": "Upstream global shortcut caelestia:showall, reached on Ryoku's surface bus route caelestia#showall while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "1ec113e702bc6933",
       "status": "ported"
@@ -495,7 +495,7 @@
         "active",
         "caelestia#dashboard"
       ],
-      "id": "local-8ad62dc52444f938",
+      "id": "upstream-8ad62dc52444f938",
       "reason": "Upstream global shortcut caelestia:dashboard, reached on Ryoku's surface bus route caelestia#dashboard while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "8ad62dc52444f938",
       "status": "ported"
@@ -511,7 +511,7 @@
         "active",
         "caelestia#session"
       ],
-      "id": "local-af3867135c3f573e",
+      "id": "upstream-af3867135c3f573e",
       "reason": "Upstream global shortcut caelestia:session, reached on Ryoku's surface bus route caelestia#session while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "af3867135c3f573e",
       "status": "ported"
@@ -527,7 +527,7 @@
         "active",
         "caelestia#launcher"
       ],
-      "id": "local-026ad66359f00a09",
+      "id": "upstream-026ad66359f00a09",
       "reason": "Upstream global shortcut caelestia:launcher, reached on Ryoku's surface bus route caelestia#launcher while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "026ad66359f00a09",
       "status": "ported"
@@ -541,11 +541,27 @@
         "shell",
         "openSurface",
         "active",
+        "caelestia#launcherInterrupt"
+      ],
+      "id": "upstream-cb6f1a0183fe2eb7",
+      "reason": "Upstream global shortcut caelestia:launcherInterrupt, reached on Ryoku's surface bus route caelestia#launcherInterrupt while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "cb6f1a0183fe2eb7",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "ipc",
+        "call",
+        "shell",
+        "openSurface",
+        "active",
         "caelestia#sidebar"
       ],
-      "id": "local-cb6f1a0183fe2eb7",
+      "id": "upstream-8ef0baf5d21e9c1e",
       "reason": "Upstream global shortcut caelestia:sidebar, reached on Ryoku's surface bus route caelestia#sidebar while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "cb6f1a0183fe2eb7",
+      "sourceId": "8ef0baf5d21e9c1e",
       "status": "ported"
     },
     {
@@ -559,24 +575,8 @@
         "active",
         "caelestia#utilities"
       ],
-      "id": "local-8ef0baf5d21e9c1e",
+      "id": "upstream-ad1998453c2427d4",
       "reason": "Upstream global shortcut caelestia:utilities, reached on Ryoku's surface bus route caelestia#utilities while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "8ef0baf5d21e9c1e",
-      "status": "ported"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "ipc",
-        "call",
-        "shell",
-        "openSurface",
-        "active",
-        "caelestia#lock"
-      ],
-      "id": "local-ad1998453c2427d4",
-      "reason": "Upstream global shortcut caelestia:lock, reached on Ryoku's surface bus route caelestia#lock while the Caelestia frame runs; no default chord. Add one in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "ad1998453c2427d4",
       "status": "ported"
     },
@@ -588,26 +588,12 @@
         "shell",
         "ipc",
         "call",
-        "picker"
+        "drawers",
+        "list"
       ],
-      "id": "local-2c2669d879cdd343",
-      "reason": "Upstream IPC target `picker` (open, openFreeze, openClip, openFreezeClip), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "2c2669d879cdd343",
-      "status": "ported"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "drawers"
-      ],
-      "id": "local-c8354d7b5785e3c0",
+      "id": "upstream-308bee6958dc2560",
       "reason": "Upstream IPC target `drawers` (toggle, list, isOpen), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "c8354d7b5785e3c0",
+      "sourceId": "308bee6958dc2560",
       "status": "ported"
     },
     {
@@ -618,12 +604,40 @@
         "shell",
         "ipc",
         "call",
-        "nexus"
+        "nexus",
+        "open"
       ],
-      "id": "local-6f7c9b5c92d39cf9",
+      "id": "upstream-72df4fce1a54180c",
       "reason": "Upstream IPC target `nexus` (open), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "6f7c9b5c92d39cf9",
+      "sourceId": "72df4fce1a54180c",
       "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "toaster",
+        "info",
+        "Title",
+        "Message",
+        "info"
+      ],
+      "id": "upstream-69eb9c5d02cbf111",
+      "reason": "Upstream IPC target `toaster` (info, success, warn, error), live while the Caelestia frame runs: it shows one toast.",
+      "sourceId": "69eb9c5d02cbf111",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-8cf2bb18c53ce6dd",
+      "reason": "wallpaper IPC. Wallpaper changes require an image path and are routed through Ryoku\u2019s wallpaper picker.",
+      "sourceId": "8cf2bb18c53ce6dd",
+      "status": "excluded"
     },
     {
       "chord": "",
@@ -635,9 +649,9 @@
         "call",
         "gameMode"
       ],
-      "id": "local-557a3439d2cfad83",
+      "id": "upstream-54579d36c9f47d41",
       "reason": "Upstream IPC target `gameMode` (isEnabled, toggle, enable, disable), live while the Caelestia frame runs. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "557a3439d2cfad83",
+      "sourceId": "54579d36c9f47d41",
       "status": "ported"
     },
     {
@@ -651,7 +665,7 @@
         "active",
         "caelestia#brightnessUp"
       ],
-      "id": "local-0555cc76f759aab5",
+      "id": "upstream-0555cc76f759aab5",
       "reason": "Caelestia brightness-up shortcut, bound through Ryoku's surface route while the frame is active.",
       "sourceId": "0555cc76f759aab5",
       "status": "ported"
@@ -667,7 +681,7 @@
         "active",
         "caelestia#brightnessDown"
       ],
-      "id": "local-c0633ee2ace7217f",
+      "id": "upstream-c0633ee2ace7217f",
       "reason": "Caelestia brightness-down shortcut, bound through Ryoku's surface route while the frame is active.",
       "sourceId": "c0633ee2ace7217f",
       "status": "ported"
@@ -682,9 +696,9 @@
         "call",
         "brightness"
       ],
-      "id": "local-b8befd8f8b9134c7",
+      "id": "upstream-1eb2c0cd6067eb31",
       "reason": "Caelestia brightness IPC provides get, getFor, set and setFor while the service is active.",
-      "sourceId": "b8befd8f8b9134c7",
+      "sourceId": "1eb2c0cd6067eb31",
       "status": "ported"
     },
     {
@@ -770,9 +784,9 @@
         "audio",
         "cycleOutput"
       ],
-      "id": "local-db791976016cc1b9",
+      "id": "upstream-d47762d6d5b9a24d",
       "reason": "The loaded component exposes audio.cycleOutput() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
-      "sourceId": "db791976016cc1b9",
+      "sourceId": "d47762d6d5b9a24d",
       "status": "ported"
     },
     {
@@ -788,7 +802,7 @@
         "active",
         "caelestia#clearNotifs"
       ],
-      "id": "local-ae20e742ba11ad9a",
+      "id": "upstream-ae20e742ba11ad9a",
       "reason": "The caelestia shortcut adapter listens for caelestia#clearNotifs on the Ryoku surface bus while its component is loaded. No global chord is installed.",
       "sourceId": "ae20e742ba11ad9a",
       "status": "ported"
@@ -806,7 +820,7 @@
         "active",
         "caelestia#toggleDnd"
       ],
-      "id": "local-c95b98ecf1aa6716",
+      "id": "upstream-c95b98ecf1aa6716",
       "reason": "The caelestia shortcut adapter listens for caelestia#toggleDnd on the Ryoku surface bus while its component is loaded. No global chord is installed.",
       "sourceId": "c95b98ecf1aa6716",
       "status": "ported"
@@ -822,9 +836,9 @@
         "notifs",
         "toggleDnd"
       ],
-      "id": "local-f1962c6a8b550669",
+      "id": "upstream-c4961fc0e23cc461",
       "reason": "The loaded component exposes notifs.toggleDnd() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
-      "sourceId": "f1962c6a8b550669",
+      "sourceId": "c4961fc0e23cc461",
       "status": "ported"
     },
     {
@@ -840,7 +854,7 @@
         "active",
         "caelestia#mediaToggle"
       ],
-      "id": "local-72bc87988188462e",
+      "id": "upstream-72bc87988188462e",
       "reason": "The caelestia shortcut adapter listens for caelestia#mediaToggle on the Ryoku surface bus while its component is loaded. No global chord is installed.",
       "sourceId": "72bc87988188462e",
       "status": "ported"
@@ -858,7 +872,7 @@
         "active",
         "caelestia#mediaPrev"
       ],
-      "id": "local-12f80fd56ca06569",
+      "id": "upstream-12f80fd56ca06569",
       "reason": "The caelestia shortcut adapter listens for caelestia#mediaPrev on the Ryoku surface bus while its component is loaded. No global chord is installed.",
       "sourceId": "12f80fd56ca06569",
       "status": "ported"
@@ -876,7 +890,7 @@
         "active",
         "caelestia#mediaNext"
       ],
-      "id": "local-0d73b9dec8548549",
+      "id": "upstream-0d73b9dec8548549",
       "reason": "The caelestia shortcut adapter listens for caelestia#mediaNext on the Ryoku surface bus while its component is loaded. No global chord is installed.",
       "sourceId": "0d73b9dec8548549",
       "status": "ported"
@@ -894,7 +908,7 @@
         "active",
         "caelestia#mediaStop"
       ],
-      "id": "local-ba1db196a7b71ceb",
+      "id": "upstream-ba1db196a7b71ceb",
       "reason": "The caelestia shortcut adapter listens for caelestia#mediaStop on the Ryoku surface bus while its component is loaded. No global chord is installed.",
       "sourceId": "ba1db196a7b71ceb",
       "status": "ported"
@@ -910,18 +924,10 @@
         "mpris",
         "playPause"
       ],
-      "id": "local-5c52aff47f041d03",
+      "id": "upstream-e047328d064fbce8",
       "reason": "The loaded component exposes mpris.playPause() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
-      "sourceId": "5c52aff47f041d03",
+      "sourceId": "e047328d064fbce8",
       "status": "ported"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-e368746f91a014d6",
-      "reason": "wallpaper IPC. Wallpaper changes require an image path and are routed through Ryoku’s wallpaper picker.",
-      "sourceId": "e368746f91a014d6",
-      "status": "excluded"
     },
     {
       "chord": "",
@@ -961,42 +967,12 @@
         "shell",
         "ipc",
         "call",
-        "idleInhibitor"
-      ],
-      "id": "local-7608e18e97313160",
-      "reason": "Upstream IPC target `idleInhibitor` over Ryoku's Flags.keepAwake, live while the Caelestia frame runs. No chord.",
-      "sourceId": "7608e18e97313160",
-      "status": "ported"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "picker"
-      ],
-      "id": "local-786c94638df8de31",
-      "reason": "Upstream IPC target `picker`; opens Ryoku's region capture, live while the Caelestia frame runs. No chord.",
-      "sourceId": "786c94638df8de31",
-      "status": "ported"
-    },
-    {
-      "chord": "",
-      "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
         "shell",
         "openSurface",
         "active",
         "caelestia#lock"
       ],
-      "id": "local-c149a3cfac015678",
+      "id": "upstream-c149a3cfac015678",
       "reason": "Upstream global shortcut caelestia:lock, reached on Ryoku's surface bus route caelestia#lock; runs Ryoku's lock. No global chord is installed.",
       "sourceId": "c149a3cfac015678",
       "status": "ported"
@@ -1014,7 +990,7 @@
         "active",
         "caelestia#screenshot"
       ],
-      "id": "local-be3061ecaf35afd5",
+      "id": "upstream-be3061ecaf35afd5",
       "reason": "Upstream global shortcuts caelestia:screenshot, screenshotFreeze, screenshotClip and screenshotFreezeClip, each on its surface bus route caelestia#<name>; they open Ryoku's region capture. No global chord is installed.",
       "sourceId": "be3061ecaf35afd5",
       "status": "ported"
@@ -1027,11 +1003,49 @@
         "shell",
         "ipc",
         "call",
+        "picker"
+      ],
+      "id": "upstream-786c94638df8de31",
+      "reason": "Upstream IPC target `picker`; opens Ryoku's region capture, live while the Caelestia frame runs. No chord.",
+      "sourceId": "786c94638df8de31",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "idleInhibitor"
+      ],
+      "id": "upstream-7608e18e97313160",
+      "reason": "Upstream IPC target `idleInhibitor` over Ryoku's Flags.keepAwake, live while the Caelestia frame runs. No chord.",
+      "sourceId": "7608e18e97313160",
+      "status": "ported"
+    },
+    {
+      "chord": "CAELESTIA:REFRESHDEVICES",
+      "command": [],
+      "status": "excluded",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "id": "upstream-1f043c034d0f3fc3",
+      "sourceId": "1f043c034d0f3fc3"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
         "hypr"
       ],
-      "id": "local-bc74c9a76a3ffd3f",
+      "id": "upstream-257082294895c488",
       "reason": "Upstream IPC target `hypr` (refreshDevices, cycleSpecialWorkspace, listSpecialWorkspaces), live while the Caelestia frame runs. No chord.",
-      "sourceId": "bc74c9a76a3ffd3f",
+      "sourceId": "257082294895c488",
       "status": "ported"
     },
     {
@@ -1047,7 +1061,7 @@
         "active",
         "caelestia#refreshDevices"
       ],
-      "id": "local-990c0d23bdd2fc39",
+      "id": "upstream-990c0d23bdd2fc39",
       "reason": "Upstream global shortcut caelestia:refreshDevices, reached on Ryoku's surface bus route caelestia#refreshDevices. No global chord is installed.",
       "sourceId": "990c0d23bdd2fc39",
       "status": "ported"
@@ -1081,6 +1095,14 @@
       "reason": "Upstream IPC target `wallpaper`, applied through Ryogami, live while the Caelestia frame runs. No chord.",
       "sourceId": "537e12e557078b20",
       "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "status": "excluded",
+      "reason": "Upstream's wrapper over IpcHandler declares no target of its own; every named instance is listed where it is declared.",
+      "id": "upstream-fac1f84d550996c2",
+      "sourceId": "fac1f84d550996c2"
     }
   ],
   "schema": 1,
@@ -1344,26 +1366,26 @@
     },
     {
       "path": "qml/daemons/GameMode.qml",
-      "sha256": "32d7287bd123a11d309f5601b15d804959e655fd6521c8831a03613b4a27d7aa",
+      "sha256": "78bd9c23f587dfaa29658554710f5baedeb1220eff1f3d9b8d31893c569dd538",
       "inventory": [
         {
-          "id": "557a3439d2cfad83",
+          "id": "54579d36c9f47d41",
           "source": "qml/daemons/GameMode.qml",
-          "line": 48,
+          "line": 47,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "gameMode"
         }
       ]
     },
     {
       "path": "qml/daemons/Shortcuts.qml",
-      "sha256": "96616006814930fe46cbdf60120ebeb188796dadaf45934b6f26556868be4dae",
+      "sha256": "5cb8cb5c3b29053018f77ffdabcc2cc5e27df19873604adf3ebc8fbcd39437e3",
       "inventory": [
         {
           "id": "2c74c46552ecf7ee",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 17,
+          "line": 18,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "nexus"
@@ -1371,7 +1393,7 @@
         {
           "id": "1ec113e702bc6933",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 25,
+          "line": 26,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "showall"
@@ -1379,7 +1401,7 @@
         {
           "id": "8ad62dc52444f938",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 38,
+          "line": 39,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "dashboard"
@@ -1387,7 +1409,7 @@
         {
           "id": "af3867135c3f573e",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 51,
+          "line": 52,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "session"
@@ -1395,7 +1417,7 @@
         {
           "id": "026ad66359f00a09",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 64,
+          "line": 65,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "launcher"
@@ -1403,7 +1425,7 @@
         {
           "id": "cb6f1a0183fe2eb7",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 79,
+          "line": 80,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "launcherInterrupt"
@@ -1411,7 +1433,7 @@
         {
           "id": "8ef0baf5d21e9c1e",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 87,
+          "line": 88,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "sidebar"
@@ -1419,34 +1441,42 @@
         {
           "id": "ad1998453c2427d4",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 102,
+          "line": 103,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "utilities"
         },
         {
-          "id": "2c2669d879cdd343",
+          "id": "308bee6958dc2560",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 114,
+          "line": 115,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "drawers"
         },
         {
-          "id": "c8354d7b5785e3c0",
+          "id": "72df4fce1a54180c",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 141,
+          "line": 142,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "nexus"
         },
         {
-          "id": "6f7c9b5c92d39cf9",
+          "id": "69eb9c5d02cbf111",
           "source": "qml/daemons/Shortcuts.qml",
-          "line": 149,
+          "line": 150,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "toaster"
+        },
+        {
+          "id": "8cf2bb18c53ce6dd",
+          "source": "qml/daemons/Shortcuts.qml",
+          "line": 170,
+          "chord": "",
+          "definition": "InternalIpc.Handler {",
+          "target": "wallpaper"
         }
       ]
     },
@@ -1490,21 +1520,21 @@
     },
     {
       "path": "qml/services/Audio.qml",
-      "sha256": "c7d8fe8bfc729ce866bcd716ce59927a1b4ee96a4d89c6578ac1c7c81e9e8d27",
+      "sha256": "c7ab8bf3f143ff392aac253ae9417cb88eac21bf9a54ef91cc186345009d3f82",
       "inventory": [
         {
-          "id": "db791976016cc1b9",
+          "id": "d47762d6d5b9a24d",
           "source": "qml/services/Audio.qml",
-          "line": 186,
+          "line": 185,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "audio"
         }
       ]
     },
     {
       "path": "qml/services/Brightness.qml",
-      "sha256": "dad329f36953d533fd55f2511894ddf33f98953f8dd2a27f9e979503988b3808",
+      "sha256": "a6a146b00e1ab59b4a58957a6e4d7359aba4fbdf701a41587e29869803491f9f",
       "inventory": [
         {
           "id": "0555cc76f759aab5",
@@ -1523,38 +1553,38 @@
           "name": "brightnessDown"
         },
         {
-          "id": "b8befd8f8b9134c7",
+          "id": "1eb2c0cd6067eb31",
           "source": "qml/services/Brightness.qml",
           "line": 100,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "brightness"
         }
       ]
     },
     {
       "path": "qml/services/Hypr.qml",
-      "sha256": "569352850f0b99f5607ba0572b75f68821b7b00ccd05d7c21eb86b3cf2ee18d0",
+      "sha256": "7e2359fd01a56312180fef83f4078d6e1bd212c2f11fb80dbdffe11e950a7373",
       "inventory": [
         {
-          "id": "de43fe39aac26e5f",
+          "id": "1f043c034d0f3fc3",
           "source": "qml/services/Hypr.qml",
-          "line": 133,
-          "chord": "EVAL HL.BIND(",
-          "definition": "extras.batchMessage(['eval hl.bind(\"Caps_Lock\", hl.dsp.global(\"caelestia:refreshDevices\"), { locked = true, non_consuming = true, ignore_mods = true, release = true })', 'eval hl.bind(\"Num_Lock\", hl.dsp.global(\"caelestia:refreshDevices\"), { locked = true, non_consuming = true, ignore_mods = true, release = true })', 'eval hl.bind(\"code:66\", hl.dsp.global(\"caelestia:refreshDevices\"), { locked = true, non_consuming = true, ignore_mods = true, release = true })']);"
+          "line": 136,
+          "chord": "CAELESTIA:REFRESHDEVICES",
+          "definition": "extras.batchMessage(keys.map(key => `eval hl.bind(${luaString(key)}, hl.dsp.global(\"caelestia:refreshDevices\"), ${flags})`));"
         },
         {
-          "id": "bc74c9a76a3ffd3f",
+          "id": "257082294895c488",
           "source": "qml/services/Hypr.qml",
-          "line": 203,
+          "line": 206,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "hypr"
         },
         {
           "id": "990c0d23bdd2fc39",
           "source": "qml/services/Hypr.qml",
-          "line": 220,
+          "line": 223,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "refreshDevices"
@@ -1563,12 +1593,12 @@
     },
     {
       "path": "qml/services/Notifs.qml",
-      "sha256": "ceacd13755dc7800c57647a982f70abcbe3f353efd9c1868987485de26b24fe1",
+      "sha256": "6fa289ad9ca5bd44764cf5a37a15864d842406a7454e70200ccf67014985429f",
       "inventory": [
         {
           "id": "ae20e742ba11ad9a",
           "source": "qml/services/Notifs.qml",
-          "line": 131,
+          "line": 68,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "clearNotifs"
@@ -1576,29 +1606,29 @@
         {
           "id": "c95b98ecf1aa6716",
           "source": "qml/services/Notifs.qml",
-          "line": 142,
+          "line": 76,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "toggleDnd"
         },
         {
-          "id": "f1962c6a8b550669",
+          "id": "c4961fc0e23cc461",
           "source": "qml/services/Notifs.qml",
-          "line": 151,
+          "line": 85,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "notifs"
         }
       ]
     },
     {
       "path": "qml/services/Players.qml",
-      "sha256": "52b991c8219b9122623a258aa24a4bcec3edf817fa3d9e51b9e2e20e3deb0778",
+      "sha256": "916315f4194007a22a697224ed7f873bc9271aa16fb96d9ecdb565e8c2c2a001",
       "inventory": [
         {
           "id": "72bc87988188462e",
           "source": "qml/services/Players.qml",
-          "line": 95,
+          "line": 94,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "mediaToggle"
@@ -1606,7 +1636,7 @@
         {
           "id": "12f80fd56ca06569",
           "source": "qml/services/Players.qml",
-          "line": 107,
+          "line": 106,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "mediaPrev"
@@ -1614,7 +1644,7 @@
         {
           "id": "0d73b9dec8548549",
           "source": "qml/services/Players.qml",
-          "line": 119,
+          "line": 118,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "mediaNext"
@@ -1622,32 +1652,18 @@
         {
           "id": "ba1db196a7b71ceb",
           "source": "qml/services/Players.qml",
-          "line": 131,
+          "line": 130,
           "chord": "",
           "definition": "CustomShortcut {",
           "name": "mediaStop"
         },
         {
-          "id": "5c52aff47f041d03",
+          "id": "e047328d064fbce8",
           "source": "qml/services/Players.qml",
-          "line": 138,
+          "line": 137,
           "chord": "",
-          "definition": "IpcHandler {",
+          "definition": "InternalIpc.Handler {",
           "target": "mpris"
-        }
-      ]
-    },
-    {
-      "path": "qml/services/Wallpapers.qml",
-      "sha256": "9f1ca907f40b7df30cfa924343302231f31c1f5092da3af81ed97ec3372271d6",
-      "inventory": [
-        {
-          "id": "e368746f91a014d6",
-          "source": "qml/services/Wallpapers.qml",
-          "line": 64,
-          "chord": "",
-          "definition": "IpcHandler {",
-          "target": "wallpaper"
         }
       ]
     },
@@ -1833,6 +1849,20 @@
       "path": "services/Weather.qml",
       "sha256": "e04e134da31b25dc693852bb2580c43f74a0d5cf5bbc6b059150ffbc5f910fc8",
       "inventory": []
+    },
+    {
+      "path": "qml/services/InternalIpc.qml",
+      "sha256": "79cbe0fb37b617405cd85ff37cd20137099f6c9b3b597df7840cd286ba8fbf16",
+      "inventory": [
+        {
+          "id": "fac1f84d550996c2",
+          "source": "qml/services/InternalIpc.qml",
+          "line": 45,
+          "chord": "",
+          "definition": "component Handler: IpcHandler {",
+          "target": ""
+        }
+      ]
     }
   ]
 }

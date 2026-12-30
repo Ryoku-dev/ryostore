@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import "../../../config"
 import "../../../port/i18n"
+import "../../../port/scheme"
 import "../../../components"
 import "../../../components/controls"
 import "../../../services"

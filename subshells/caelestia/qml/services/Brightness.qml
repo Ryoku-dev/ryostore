@@ -97,7 +97,7 @@ Singleton {
         onPressed: root.decreaseBrightness()
     }
 
-    IpcHandler {
+    InternalIpc.Handler {
         function get(): real {
             return getFor("active");
         }

@@ -42,8 +42,12 @@ ScriptModel {
         });
         entries = next;
         values = next;
-        for (const gone of old.values())
-            gone.destroy(1000);
+        for (const entry of old.values()) {
+            if (entry.refs > 0)
+                entry.gone = true;
+            else
+                entry.destroy(1000);
+        }
     }
 
     Component.onCompleted: sync()

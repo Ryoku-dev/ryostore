@@ -214,6 +214,10 @@
       "class": "identical",
       "upstream": "plugin/src/Caelestia/Config/launcherconfig.hpp"
     },
+    "data/source/plugin/Config/libconfig.hpp": {
+      "class": "identical",
+      "upstream": "plugin/src/Caelestia/Config/libconfig.hpp"
+    },
     "data/source/plugin/Config/lockconfig.hpp": {
       "class": "identical",
       "upstream": "plugin/src/Caelestia/Config/lockconfig.hpp"
@@ -265,122 +269,6 @@
     "data/source/plugin/Config/utilitiesconfig.hpp": {
       "class": "identical",
       "upstream": "plugin/src/Caelestia/Config/utilitiesconfig.hpp"
-    },
-    "data/source/schemes/caelestia/default/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/caelestia/default/dark.txt"
-    },
-    "data/source/schemes/caelestia/default/light.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/caelestia/default/light.txt"
-    },
-    "data/source/schemes/catppuccin/frappe/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/catppuccin/frappe/dark.txt"
-    },
-    "data/source/schemes/catppuccin/latte/light.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/catppuccin/latte/light.txt"
-    },
-    "data/source/schemes/catppuccin/macchiato/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/catppuccin/macchiato/dark.txt"
-    },
-    "data/source/schemes/catppuccin/mocha/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/catppuccin/mocha/dark.txt"
-    },
-    "data/source/schemes/darkgreen/hard/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/darkgreen/hard/dark.txt"
-    },
-    "data/source/schemes/darkgreen/medium/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/darkgreen/medium/dark.txt"
-    },
-    "data/source/schemes/dracula/medium/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/dracula/medium/dark.txt"
-    },
-    "data/source/schemes/everblush/medium/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everblush/medium/dark.txt"
-    },
-    "data/source/schemes/everforest/hard/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everforest/hard/dark.txt"
-    },
-    "data/source/schemes/everforest/medium/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everforest/medium/dark.txt"
-    },
-    "data/source/schemes/everforest/medium/light.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everforest/medium/light.txt"
-    },
-    "data/source/schemes/everforest/soft/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everforest/soft/dark.txt"
-    },
-    "data/source/schemes/gruvbox/hard/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/hard/dark.txt"
-    },
-    "data/source/schemes/gruvbox/hard/light.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/hard/light.txt"
-    },
-    "data/source/schemes/gruvbox/medium/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/medium/dark.txt"
-    },
-    "data/source/schemes/gruvbox/medium/light.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/medium/light.txt"
-    },
-    "data/source/schemes/gruvbox/soft/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/soft/dark.txt"
-    },
-    "data/source/schemes/gruvbox/soft/light.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/soft/light.txt"
-    },
-    "data/source/schemes/nord/medium/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/nord/medium/dark.txt"
-    },
-    "data/source/schemes/oldworld/default/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/oldworld/default/dark.txt"
-    },
-    "data/source/schemes/onedark/default/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/onedark/default/dark.txt"
-    },
-    "data/source/schemes/rosepine/dawn/light.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/rosepine/dawn/light.txt"
-    },
-    "data/source/schemes/rosepine/main/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/rosepine/main/dark.txt"
-    },
-    "data/source/schemes/rosepine/moon/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/rosepine/moon/dark.txt"
-    },
-    "data/source/schemes/shadotheme/default/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/shadotheme/default/dark.txt"
-    },
-    "data/source/schemes/solarized/medium/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/solarized/medium/dark.txt"
-    },
-    "data/source/schemes/tokyonight/medium/dark.txt": {
-      "class": "identical",
-      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/tokyonight/medium/dark.txt"
     },
     "qml/Scene.qml": {
       "class": "adapter"
@@ -557,9 +445,17 @@
       "class": "transformed-only",
       "upstream": "components/controls/StyledTextField.qml"
     },
+    "qml/components/controls/TextAreaBase.qml": {
+      "class": "transformed-only",
+      "upstream": "components/controls/TextAreaBase.qml"
+    },
     "qml/components/controls/TextButton.qml": {
       "class": "transformed-only",
       "upstream": "components/controls/TextButton.qml"
+    },
+    "qml/components/controls/TextCursor.qml": {
+      "class": "transformed-only",
+      "upstream": "components/controls/TextCursor.qml"
     },
     "qml/components/controls/TextFieldBase.qml": {
       "class": "transformed-only",
@@ -586,6 +482,10 @@
       "class": "transformed-only",
       "upstream": "components/effects/Elevation.qml"
     },
+    "qml/components/effects/InvertedCorners.qml": {
+      "class": "transformed-only",
+      "upstream": "components/effects/InvertedCorners.qml"
+    },
     "qml/components/effects/Mask.qml": {
       "class": "identical",
       "upstream": "components/effects/Mask.qml"
@@ -593,40 +493,39 @@
     "qml/components/effects/qmldir": {
       "class": "adapter"
     },
-    "qml/components/filedialog/CurrentItem.qml": {
-      "class": "transformed-only",
-      "upstream": "components/filedialog/CurrentItem.qml"
-    },
     "qml/components/filedialog/DialogButtons.qml": {
       "class": "transformed-only",
       "upstream": "components/filedialog/DialogButtons.qml"
     },
-    "qml/components/filedialog/FileDialog.qml": {
+    "qml/components/filedialog/DialogState.qml": {
       "class": "transformed-only",
+      "upstream": "components/filedialog/DialogState.qml"
+    },
+    "qml/components/filedialog/FileDialog.qml": {
+      "class": "patched",
+      "lines": 3,
       "upstream": "components/filedialog/FileDialog.qml"
     },
     "qml/components/filedialog/FolderContents.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 4,
       "upstream": "components/filedialog/FolderContents.qml"
     },
-    "qml/components/filedialog/HeaderBar.qml": {
+    "qml/components/filedialog/FooterSearch.qml": {
       "class": "transformed-only",
+      "upstream": "components/filedialog/FooterSearch.qml"
+    },
+    "qml/components/filedialog/HeaderBar.qml": {
+      "class": "patched",
+      "lines": 8,
       "upstream": "components/filedialog/HeaderBar.qml"
     },
     "qml/components/filedialog/Sidebar.qml": {
       "class": "transformed-only",
       "upstream": "components/filedialog/Sidebar.qml"
     },
-    "qml/components/filedialog/Sizes.qml": {
-      "class": "identical",
-      "upstream": "components/filedialog/Sizes.qml"
-    },
     "qml/components/filedialog/qmldir": {
       "class": "adapter"
-    },
-    "qml/components/images/FadeImage.qml": {
-      "class": "transformed-only",
-      "upstream": "components/images/FadeImage.qml"
     },
     "qml/components/images/qmldir": {
       "class": "adapter"
@@ -649,10 +548,6 @@
     "qml/components/misc/FocusGrab.qml": {
       "class": "ryoku-only"
     },
-    "qml/components/misc/Ref.qml": {
-      "class": "identical",
-      "upstream": "components/misc/Ref.qml"
-    },
     "qml/components/misc/qmldir": {
       "class": "adapter"
     },
@@ -669,9 +564,9 @@
       "class": "transformed-only",
       "upstream": "components/widgets/CoverArt.qml"
     },
-    "qml/components/widgets/ExtraIndicator.qml": {
+    "qml/components/widgets/FadeImage.qml": {
       "class": "transformed-only",
-      "upstream": "components/widgets/ExtraIndicator.qml"
+      "upstream": "components/widgets/FadeImage.qml"
     },
     "qml/components/widgets/WallpaperImpl.qml": {
       "class": "patched",
@@ -681,6 +576,38 @@
     "qml/components/widgets/WavyTopRect.qml": {
       "class": "transformed-only",
       "upstream": "components/widgets/WavyTopRect.qml"
+    },
+    "qml/components/widgets/notifs/NotifActions.qml": {
+      "class": "transformed-only",
+      "upstream": "components/widgets/notifs/NotifActions.qml"
+    },
+    "qml/components/widgets/notifs/NotifAvatar.qml": {
+      "class": "transformed-only",
+      "upstream": "components/widgets/notifs/NotifAvatar.qml"
+    },
+    "qml/components/widgets/notifs/NotifGroupCard.qml": {
+      "class": "transformed-only",
+      "upstream": "components/widgets/notifs/NotifGroupCard.qml"
+    },
+    "qml/components/widgets/notifs/NotifGroupHeader.qml": {
+      "class": "transformed-only",
+      "upstream": "components/widgets/notifs/NotifGroupHeader.qml"
+    },
+    "qml/components/widgets/notifs/NotifGroupList.qml": {
+      "class": "patched",
+      "lines": 16,
+      "upstream": "components/widgets/notifs/NotifGroupList.qml"
+    },
+    "qml/components/widgets/notifs/NotifItem.qml": {
+      "class": "transformed-only",
+      "upstream": "components/widgets/notifs/NotifItem.qml"
+    },
+    "qml/components/widgets/notifs/NotifSwipeArea.qml": {
+      "class": "transformed-only",
+      "upstream": "components/widgets/notifs/NotifSwipeArea.qml"
+    },
+    "qml/components/widgets/notifs/qmldir": {
+      "class": "adapter"
     },
     "qml/components/widgets/qmldir": {
       "class": "adapter"
@@ -721,6 +648,9 @@
     "qml/config/GpuType.qml": {
       "class": "adapter"
     },
+    "qml/config/LibConfig.qml": {
+      "class": "adapter"
+    },
     "qml/config/LyricsBackend.qml": {
       "class": "adapter"
     },
@@ -746,6 +676,9 @@
       "class": "patched",
       "lines": 15,
       "upstream": "daemons/BatteryMonitor.qml"
+    },
+    "qml/daemons/BlurController.qml": {
+      "class": "dropped"
     },
     "qml/daemons/GameMode.qml": {
       "class": "patched",
@@ -1051,6 +984,10 @@
       "lines": 19,
       "upstream": "modules/drawers/Interactions.qml"
     },
+    "qml/modules/drawers/PanelBlobs.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/drawers/PanelBlobs.qml"
+    },
     "qml/modules/drawers/Panels.qml": {
       "class": "transformed-only",
       "upstream": "modules/drawers/Panels.qml"
@@ -1058,10 +995,6 @@
     "qml/modules/drawers/Regions.qml": {
       "class": "transformed-only",
       "upstream": "modules/drawers/Regions.qml"
-    },
-    "qml/modules/drawers/ScreenCorners.qml": {
-      "class": "identical",
-      "upstream": "modules/drawers/ScreenCorners.qml"
     },
     "qml/modules/drawers/qmldir": {
       "class": "adapter"
@@ -1103,10 +1036,6 @@
       "class": "transformed-only",
       "upstream": "modules/launcher/items/SchemeItem.qml"
     },
-    "qml/modules/launcher/items/VariantItem.qml": {
-      "class": "transformed-only",
-      "upstream": "modules/launcher/items/VariantItem.qml"
-    },
     "qml/modules/launcher/items/WallpaperItem.qml": {
       "class": "transformed-only",
       "upstream": "modules/launcher/items/WallpaperItem.qml"
@@ -1126,15 +1055,13 @@
       "lines": 2,
       "upstream": "modules/launcher/services/Apps.qml"
     },
-    "qml/modules/launcher/services/M3Variants.qml": {
-      "class": "patched",
-      "lines": 6,
-      "upstream": "modules/launcher/services/M3Variants.qml"
-    },
     "qml/modules/launcher/services/Schemes.qml": {
-      "class": "patched",
-      "lines": 52,
+      "class": "transformed-only",
       "upstream": "modules/launcher/services/Schemes.qml"
+    },
+    "qml/modules/launcher/services/WallpaperSearch.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/launcher/services/WallpaperSearch.qml"
     },
     "qml/modules/launcher/services/qmldir": {
       "class": "adapter"
@@ -1169,11 +1096,6 @@
       "class": "patched",
       "lines": 6,
       "upstream": "modules/lock/NotifDock.qml"
-    },
-    "qml/modules/lock/NotifGroup.qml": {
-      "class": "patched",
-      "lines": 4,
-      "upstream": "modules/lock/NotifGroup.qml"
     },
     "qml/modules/lock/Pam.qml": {
       "class": "adapter"
@@ -1359,7 +1281,7 @@
     },
     "qml/modules/nexus/pages/AboutPage.qml": {
       "class": "patched",
-      "lines": 10,
+      "lines": 21,
       "upstream": "modules/nexus/pages/AboutPage.qml"
     },
     "qml/modules/nexus/pages/AppsPage.qml": {
@@ -1376,7 +1298,7 @@
     },
     "qml/modules/nexus/pages/LanguageAndRegion.qml": {
       "class": "patched",
-      "lines": 39,
+      "lines": 40,
       "upstream": "modules/nexus/pages/LanguageAndRegion.qml"
     },
     "qml/modules/nexus/pages/NetworkPage.qml": {
@@ -1391,7 +1313,8 @@
       "class": "ryoku-only"
     },
     "qml/modules/nexus/pages/ServicesPage.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 14,
       "upstream": "modules/nexus/pages/ServicesPage.qml"
     },
     "qml/modules/nexus/pages/UpdatesPage.qml": {
@@ -1527,8 +1450,7 @@
       "upstream": "modules/nexus/pages/wallandstyle/WallpaperCategory.qml"
     },
     "qml/modules/nexus/pages/wallandstyle/WallpaperSelect.qml": {
-      "class": "patched",
-      "lines": 4,
+      "class": "transformed-only",
       "upstream": "modules/nexus/pages/wallandstyle/WallpaperSelect.qml"
     },
     "qml/modules/nexus/pages/wallandstyle/qmldir": {
@@ -1538,12 +1460,9 @@
       "class": "adapter"
     },
     "qml/modules/notifications/Content.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 28,
       "upstream": "modules/notifications/Content.qml"
-    },
-    "qml/modules/notifications/Notification.qml": {
-      "class": "transformed-only",
-      "upstream": "modules/notifications/Notification.qml"
     },
     "qml/modules/notifications/Wrapper.qml": {
       "class": "transformed-only",
@@ -1581,14 +1500,6 @@
       "class": "transformed-only",
       "upstream": "modules/sidebar/Content.qml"
     },
-    "qml/modules/sidebar/Notif.qml": {
-      "class": "transformed-only",
-      "upstream": "modules/sidebar/Notif.qml"
-    },
-    "qml/modules/sidebar/NotifActionList.qml": {
-      "class": "transformed-only",
-      "upstream": "modules/sidebar/NotifActionList.qml"
-    },
     "qml/modules/sidebar/NotifDock.qml": {
       "class": "transformed-only",
       "upstream": "modules/sidebar/NotifDock.qml"
@@ -1597,15 +1508,6 @@
       "class": "patched",
       "lines": 14,
       "upstream": "modules/sidebar/NotifDockList.qml"
-    },
-    "qml/modules/sidebar/NotifGroup.qml": {
-      "class": "transformed-only",
-      "upstream": "modules/sidebar/NotifGroup.qml"
-    },
-    "qml/modules/sidebar/NotifGroupList.qml": {
-      "class": "patched",
-      "lines": 12,
-      "upstream": "modules/sidebar/NotifGroupList.qml"
     },
     "qml/modules/sidebar/Props.qml": {
       "class": "identical",
@@ -1661,7 +1563,8 @@
       "upstream": "modules/utilities/toasts/ToastItem.qml"
     },
     "qml/modules/utilities/toasts/Toasts.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 5,
       "upstream": "modules/utilities/toasts/Toasts.qml"
     },
     "qml/modules/utilities/toasts/qmldir": {
@@ -1697,6 +1600,9 @@
       "class": "adapter"
     },
     "qml/port/components/CircularIndicatorManager.qml": {
+      "class": "adapter"
+    },
+    "qml/port/components/LazyGridView.qml": {
       "class": "adapter"
     },
     "qml/port/components/LazyItem.qml": {
@@ -1798,19 +1704,58 @@
     "qml/port/models/FileSystemModel.qml": {
       "class": "adapter"
     },
+    "qml/port/models/FilterModel.qml": {
+      "class": "adapter"
+    },
     "qml/port/models/FolderListing.qml": {
+      "class": "adapter"
+    },
+    "qml/port/models/NotifData.qml": {
+      "class": "adapter"
+    },
+    "qml/port/models/NotifGroup.qml": {
+      "class": "adapter"
+    },
+    "qml/port/models/NotifGroupIndex.qml": {
+      "class": "adapter"
+    },
+    "qml/port/models/NotifPopups.qml": {
+      "class": "adapter"
+    },
+    "qml/port/models/NotifStore.qml": {
       "class": "adapter"
     },
     "qml/port/models/qmldir": {
       "class": "adapter"
     },
+    "qml/port/multimedia/MediaUtils.qml": {
+      "class": "adapter"
+    },
     "qml/port/multimedia/Visual.qml": {
+      "class": "adapter"
+    },
+    "qml/port/multimedia/VisualAnalyser.qml": {
       "class": "adapter"
     },
     "qml/port/multimedia/VisualSource.qml": {
       "class": "adapter"
     },
     "qml/port/multimedia/qmldir": {
+      "class": "adapter"
+    },
+    "qml/port/scheme/Colours.qml": {
+      "class": "adapter"
+    },
+    "qml/port/scheme/ColoursImpl.qml": {
+      "class": "adapter"
+    },
+    "qml/port/scheme/SchemeOpener.qml": {
+      "class": "adapter"
+    },
+    "qml/port/scheme/Wallpapers.qml": {
+      "class": "adapter"
+    },
+    "qml/port/scheme/qmldir": {
       "class": "adapter"
     },
     "qml/port/services/AudioCollector.qml": {
@@ -1850,6 +1795,9 @@
       "class": "adapter"
     },
     "qml/port/services/NetworkUsage.qml": {
+      "class": "adapter"
+    },
+    "qml/port/services/Recorder.qml": {
       "class": "adapter"
     },
     "qml/port/services/ServiceRef.qml": {
@@ -1959,23 +1907,18 @@
     "qml/services/Brightness.qml": {
       "class": "adapter"
     },
-    "qml/services/Colours.qml": {
-      "class": "patched",
-      "lines": 8,
-      "upstream": "services/Colours.qml"
-    },
     "qml/services/Hypr.qml": {
       "class": "patched",
       "lines": 3,
       "upstream": "services/Hypr.qml"
     },
+    "qml/services/InternalIpc.qml": {
+      "class": "transformed-only",
+      "upstream": "services/InternalIpc.qml"
+    },
     "qml/services/Nmcli.qml": {
       "class": "transformed-only",
       "upstream": "services/Nmcli.qml"
-    },
-    "qml/services/NotifData.qml": {
-      "class": "transformed-only",
-      "upstream": "services/NotifData.qml"
     },
     "qml/services/Notifs.qml": {
       "class": "transformed-only",
@@ -1986,7 +1929,7 @@
       "upstream": "services/Players.qml"
     },
     "qml/services/Recorder.qml": {
-      "class": "adapter"
+      "class": "dropped"
     },
     "qml/services/Screens.qml": {
       "class": "transformed-only",
@@ -2004,11 +1947,6 @@
       "class": "patched",
       "lines": 3,
       "upstream": "services/VPN.qml"
-    },
-    "qml/services/Wallpapers.qml": {
-      "class": "patched",
-      "lines": 48,
-      "upstream": "services/Wallpapers.qml"
     },
     "qml/services/Weather.qml": {
       "class": "adapter"
@@ -2062,17 +2000,18 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 505,
+  "patchedLines": 461,
   "revisions": {
-    "caelestia-dots/cli": "0a835419036758daa3600c50a52f38f2a4136e80",
-    "caelestia-dots/shell": "18e5e002c5504e32842fa5d7e0af997f24a8779e"
+    "caelestia-dots/cli": "b81a8da3e274355e629bc597083f7ad1df1676e7",
+    "caelestia-dots/shell": "d4880a2b7a95968ff5797bb2846e501e5335f730"
   },
   "schema": 1,
   "summary": {
-    "adapter": 164,
-    "identical": 77,
+    "adapter": 180,
+    "dropped": 2,
+    "identical": 46,
     "patched": 48,
     "ryoku-only": 68,
-    "transformed-only": 204
+    "transformed-only": 206
   }
 }

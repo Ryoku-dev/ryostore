@@ -9,6 +9,7 @@ FaceAuthProvider 1.0 FaceAuthProvider.qml
 FontStyle 1.0 FontStyle.qml
 singleton GlobalConfig 1.0 GlobalConfig.qml
 GpuType 1.0 GpuType.qml
+singleton LibConfig 1.0 LibConfig.qml
 LyricsBackend 1.0 LyricsBackend.qml
 NotifsFullscreen 1.0 NotifsFullscreen.qml
 TemperatureUnit 1.0 TemperatureUnit.qml
