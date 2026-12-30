@@ -22,16 +22,16 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "c0638d47e5888d44543d3265df5ae24daf9147300a18e97614fea7c34bc9a288",
-      "size": 9477,
+      "sha256": "eb4922f34a1a21006f447cebb74c65bdbb9c0187ba38ad8083a6557789c28a30",
+      "size": 10349,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "e6b31d60575a6e125be46d76948f10f9b1b3dba2750bd8e7919265e4fc82ba83",
-      "size": 2071,
+      "sha256": "6020e37ac32c41d8ff5d69b8e876734fc4871c54b41f862b02ed82dd6447264f",
+      "size": 2372,
       "source": "README.md"
     },
     {
@@ -54,16 +54,16 @@
       "destination": "bin/eridu/build.py",
       "install": true,
       "mode": "0644",
-      "sha256": "9ee57560c7bbed80df49d9adcbeeed16c525e100a4eb74ede2ec9e40aefdee14",
-      "size": 8198,
+      "sha256": "f8af45bdf91ff39b304e6dea00d30d7653f6b0142649f65ae04c4c64390431db",
+      "size": 8367,
       "source": "bin/eridu/build.py"
     },
     {
       "destination": "bin/eridu/capture.py",
       "install": true,
       "mode": "0644",
-      "sha256": "b95c7f8f9f6aa6eff6e1ab6f363a38078c70b6fd7422d413b35515dce9cd73fe",
-      "size": 5004,
+      "sha256": "c5ef419d0cdcbdd1c533eb6bbc920e2d2bec07b3af88a81285fd40777f29029a",
+      "size": 5436,
       "source": "bin/eridu/capture.py"
     },
     {
@@ -86,8 +86,8 @@
       "destination": "bin/eridu/pmx.py",
       "install": true,
       "mode": "0644",
-      "sha256": "109e5be1d264a422b19e41d8e845839b91e84bd53489a7f4bf071d53151cc5a6",
-      "size": 11333,
+      "sha256": "e9f71a615b7b1d51495a1f0555fc790caaa08ff1bd60f122dc2829663f440421",
+      "size": 11448,
       "source": "bin/eridu/pmx.py"
     },
     {
@@ -102,8 +102,8 @@
       "destination": "data/agents.json",
       "install": true,
       "mode": "0644",
-      "sha256": "338350b488d11d7fdd14c58e489cb0d8da7d6b5ac463babe9488e28afe22ee6e",
-      "size": 18457,
+      "sha256": "5b4385ed47aff595a24f085baaf551c85288a61e1405412953a800e2ae05a270",
+      "size": 18663,
       "source": "data/agents.json"
     },
     {
@@ -243,6 +243,30 @@
       "source": "data/keybindings.json"
     },
     {
+      "destination": "data/moves/anby.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dcb90535ff778d751dc94baa6ab2ca134ccb8d8c1db11cce39059919ff39052e",
+      "size": 669778,
+      "source": "data/moves/anby.bin"
+    },
+    {
+      "destination": "data/moves/burnice.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "13567cc7125df3914e9e7159fa019d016383804d4cb5bc8e57b2376a18ee7e7c",
+      "size": 1133721,
+      "source": "data/moves/burnice.bin"
+    },
+    {
+      "destination": "data/moves/harumasa.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0421a4324dd0799e5a87c71e3deb37964f32199a9e87e844c2946709c24bbb04",
+      "size": 1250048,
+      "source": "data/moves/harumasa.bin"
+    },
+    {
       "destination": "data/moves/jane.bin",
       "install": true,
       "mode": "0644",
@@ -257,6 +281,14 @@
       "sha256": "ce6a1aea14efa0105ca6d7e3a442bde764361ca3bbcfdba97104fa6f2dc483b1",
       "size": 1296174,
       "source": "data/moves/jufufu.bin"
+    },
+    {
+      "destination": "data/moves/rina.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4fa900b408a1dffaf4eb2ed8309574d69f22feff1eceddf63b9278eca55aebbb",
+      "size": 1748900,
+      "source": "data/moves/rina.bin"
     },
     {
       "destination": "data/presets/eridu-default.json",
@@ -286,8 +318,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "19a22d5f21862683f8e97fb84b0a4b67dc61c39039ddba1faf6903c1f148ded4",
-      "size": 3757,
+      "sha256": "0facd4ace557afced8f14ec2efa176cbdbb9f04f85fa86f5fb2d7ce51a5979e8",
+      "size": 3788,
       "source": "item.toml"
     },
     {
@@ -1526,8 +1558,8 @@
       "destination": "qml/settings/AboutPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "90454389ccd3a92ac97e6a7b4a286549bd86fb4950ea3db497e0c343296a2497",
-      "size": 5828,
+      "sha256": "2b8c0d9e86d9dfcb8f7064b11ced79c66caa073de208c7ec6e66275f6824a40e",
+      "size": 6240,
       "source": "qml/settings/AboutPage.qml"
     },
     {
@@ -1734,8 +1766,8 @@
       "destination": "screenshots/agents.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "79515bc81698892035e89fab688b62d4825e5fabd0762362ac677462c7a5ea5d",
-      "size": 234776,
+      "sha256": "ecdf5e26386f3abe349ea4c8ceb9693812820a0f4a5d49cfdb9f80085650c203",
+      "size": 250052,
       "source": "screenshots/agents.webp"
     },
     {
@@ -1750,8 +1782,8 @@
       "destination": "screenshots/desktop.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "1707e3fedad56518a6a930d2c36a46fc862873a92302f65590139e21d43a7a1a",
-      "size": 275250,
+      "sha256": "62c65f5c6ff41076f1ab0797b844c3e68562fe5b87f57de965277b62f325eaf0",
+      "size": 294092,
       "source": "screenshots/desktop.webp"
     },
     {
@@ -1790,16 +1822,16 @@
       "destination": "screenshots/settings.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "dd198a328a645eca83e50738e51703de21d8d7b54df27822140fc164e071553d",
-      "size": 179912,
+      "sha256": "397c82caac985b4a03835de5c518aa50d62c3d8752feb2b78e6d7ae5db43037a",
+      "size": 183604,
       "source": "screenshots/settings.webp"
     },
     {
       "destination": "screenshots/white.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "f915cc45d2e12f98eb8344f9c0136aeb4ec31c87c5917de72acc4ec17d811a38",
-      "size": 311070,
+      "sha256": "b1b7d5ff2abf20e213540151530d4faee7d58416e4a84c7c5529b09cd522d108",
+      "size": 307286,
       "source": "screenshots/white.webp"
     },
     {
@@ -1814,15 +1846,15 @@
       "destination": "tests/test_agents.py",
       "install": true,
       "mode": "0644",
-      "sha256": "5ca741bce36ab22f9d97343ef67e5f985b058935102cb9cd3dfdd6836b071a1a",
-      "size": 18127,
+      "sha256": "683ab71ddb3b0fd2f09d5b6f285dcd2227b30552254170389c0f1d92166d0e58",
+      "size": 19137,
       "source": "tests/test_agents.py"
     }
   ],
   "id": "eridu",
   "parts": {
     "bar": {
-      "bytes": 3352807,
+      "bytes": 3355345,
       "files": [
         "qml/components/bar/eridu/Bell.qml",
         "qml/components/bar/eridu/CalendarCard.qml",
@@ -1856,33 +1888,33 @@
       ]
     },
     "cheatsheet/eridu-cheatsheet": {
-      "bytes": 3280128,
+      "bytes": 3282254,
       "files": [
         "qml/components/cheatsheet/eridu-cheatsheet/Book.qml",
         "qml/components/cheatsheet/eridu-cheatsheet/Main.qml"
       ]
     },
     "clipboard/eridu-clipboard": {
-      "bytes": 3283285,
+      "bytes": 3285411,
       "files": [
         "qml/components/clipboard/eridu-clipboard/Log.qml",
         "qml/components/clipboard/eridu-clipboard/Main.qml"
       ]
     },
     "colorscheme/eridu-volt": {
-      "bytes": 3267722,
+      "bytes": 3269848,
       "files": [
         "data/colorschemes/eridu-volt.json"
       ]
     },
     "colorscheme/eridu-white": {
-      "bytes": 3267341,
+      "bytes": 3269467,
       "files": [
         "data/colorschemes/eridu-white.json"
       ]
     },
     "core": {
-      "bytes": 3266956,
+      "bytes": 3269082,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -1981,14 +2013,18 @@
       ]
     },
     "desktop": {
-      "bytes": 9201171,
+      "bytes": 14041192,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/eridu-volt.json",
         "data/colorschemes/eridu-white.json",
         "data/keybindings.json",
+        "data/moves/anby.bin",
+        "data/moves/burnice.bin",
+        "data/moves/harumasa.bin",
         "data/moves/jane.bin",
         "data/moves/jufufu.bin",
+        "data/moves/rina.bin",
         "data/presets/eridu-default.json",
         "data/settings/eridu-settings.json",
         "preview.webp",
@@ -2119,7 +2155,7 @@
       ]
     },
     "desktopWidgets/eridu-widgets": {
-      "bytes": 3285218,
+      "bytes": 3287344,
       "files": [
         "qml/components/desktopWidgets/eridu-widgets/Agent.qml",
         "qml/components/desktopWidgets/eridu-widgets/Clock.qml",
@@ -2137,7 +2173,7 @@
       ]
     },
     "dock/eridu-dock": {
-      "bytes": 3289627,
+      "bytes": 3291753,
       "files": [
         "qml/components/dock/eridu-dock/AppKey.qml",
         "qml/components/dock/eridu-dock/Label.qml",
@@ -2147,7 +2183,7 @@
       ]
     },
     "launcher/eridu-launcher": {
-      "bytes": 3305604,
+      "bytes": 3307730,
       "files": [
         "qml/components/launcher/eridu-launcher/Apps.qml",
         "qml/components/launcher/eridu-launcher/Hero.qml",
@@ -2158,25 +2194,25 @@
       ]
     },
     "lockscreen/eridu-lock": {
-      "bytes": 3285966,
+      "bytes": 3288092,
       "files": [
         "qml/components/lockscreen/eridu-lock/Main.qml"
       ]
     },
     "notification/eridu-notification": {
-      "bytes": 3276623,
+      "bytes": 3278749,
       "files": [
         "qml/components/notification/eridu-notification/Main.qml"
       ]
     },
     "osd/eridu-osd": {
-      "bytes": 3272436,
+      "bytes": 3274562,
       "files": [
         "qml/components/osd/eridu-osd/Main.qml"
       ]
     },
     "overview/eridu-overview": {
-      "bytes": 3289814,
+      "bytes": 3291940,
       "files": [
         "qml/components/overview/eridu-overview/Frame.qml",
         "qml/components/overview/eridu-overview/Main.qml",
@@ -2184,14 +2220,14 @@
       ]
     },
     "polkit/eridu-polkit": {
-      "bytes": 3278779,
+      "bytes": 3280905,
       "files": [
         "qml/components/polkit/eridu-polkit/Ask.qml",
         "qml/components/polkit/eridu-polkit/Main.qml"
       ]
     },
     "powerMenu/eridu-power": {
-      "bytes": 3285512,
+      "bytes": 3287638,
       "files": [
         "qml/components/powerMenu/eridu-power/Main.qml",
         "qml/components/powerMenu/eridu-power/Menu.qml",
@@ -2200,25 +2236,25 @@
       ]
     },
     "preset/eridu-default": {
-      "bytes": 3267777,
+      "bytes": 3269903,
       "files": [
         "data/presets/eridu-default.json"
       ]
     },
     "recording/eridu-recording": {
-      "bytes": 3272682,
+      "bytes": 3274808,
       "files": [
         "qml/components/recording/eridu-recording/Main.qml"
       ]
     },
     "settings/eridu-settings": {
-      "bytes": 3275839,
+      "bytes": 3277965,
       "files": [
         "data/settings/eridu-settings.json"
       ]
     },
     "sidebar/eridu-control": {
-      "bytes": 3319867,
+      "bytes": 3321993,
       "files": [
         "qml/components/sidebar/eridu-control/Caption.qml",
         "qml/components/sidebar/eridu-control/Core.qml",
@@ -2237,7 +2273,7 @@
       ]
     },
     "wallpaperPicker/eridu-wallpapers": {
-      "bytes": 3285674,
+      "bytes": 3287800,
       "files": [
         "qml/components/wallpaperPicker/eridu-wallpapers/Main.qml",
         "qml/components/wallpaperPicker/eridu-wallpapers/Wall.qml"
@@ -2964,5 +3000,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.0.2"
+  "version": "1.1.0"
 }

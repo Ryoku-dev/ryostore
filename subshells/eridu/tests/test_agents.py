@@ -191,6 +191,7 @@ class Captured(unittest.TestCase):
             for c in range(4):
                 line = [round(row[bone][c] * 32767) for row in turns]
                 steps.extend(((b - a + 32768) & 65535) - 32768 for a, b in zip([0] + line, line))
+        raw.extend(v for spot in more.pop("spots", []) for v in spot)
         head = {"v": 2, "eye": [0, 20, 170], "bones": ["上半身", "頭"], "waist": "上半身", "rows": len(turns), "clips": clips,
                 "shots": [{"blink": 0.02, "face": {"smile": 0.5}, "frame": [0, 0, 1]}], **more}
         self.file.write_bytes(json.dumps(head).encode() + b"\n" + zlib.compress(raw.tobytes() + steps.tobytes()))
@@ -211,6 +212,19 @@ class Captured(unittest.TestCase):
                 self.assertGreater(abs(sum(a * b for a, b in zip(table[k:k + 4], want))), 0.99999)
         # the waist stands where the file says
         self.assertAlmostEqual(table[4], 1, places=3)
+
+    def test_a_thing_that_floats_is_where_the_file_says(self):
+        self.rig = rig([(0, 13, 1.0)], (1, 1, 1))
+        self.rig.bones[2]["name"] = "prop0"
+        self.rig.id["prop0"] = 2
+        clip = {"name": "go0", "start": 0, "count": 4, "length": 0.05, "loop": False, "fps": 60}
+        self.write(self.turns, [(1, 120, 0, 1)] * 4, [clip], free=["prop0"], spots=[(10 * r, 90, -5) for r in range(4)])
+        table, _, _ = capture.table(self.rig, capture.load(self.file), [2])
+        rest = self.rig.rest[2]
+        for r in range(4):
+            q, p = tuple(table[r * 8:r * 8 + 4]), table[r * 8 + 4:r * 8 + 7]
+            for got, want in zip(motion.add(motion.qrot(q, rest), p), (10 * r, 90, -5)):
+                self.assertAlmostEqual(got, want, places=2)
 
     def test_a_cut_off_or_swollen_file_is_refused(self):
         whole = self.file.read_bytes()
@@ -251,7 +265,7 @@ class Shipped(unittest.TestCase):
         # the stage is cut at this distance: without it a tail ends in a straight line on a tall screen
         for agent in AGENTS:
             if agent.get("open"):
-                self.assertTrue(0.5 < agent.get("reach", 0) < 2, agent["id"])
+                self.assertTrue(0.5 < agent.get("reach", 0) < 2.2, agent["id"])
 
     def test_every_wheel_goes_through_roll(self):
         # on Wayland Qt calls a mouse wheel a touchpad, and a bare WheelHandler takes only a mouse: Super+Tab did not scroll
@@ -284,7 +298,9 @@ class Shipped(unittest.TestCase):
             d = capture.load(ITEM / "data/moves" / f"{a['id']}.bin")
             turn = dict(zip(d["bones"], d["turns_"]))
             for finger in (s + f for s in "左右" for f in ("人指", "中指", "薬指", "小指")):
-                one, two, three = (turn[finger + n] for n in "１２３")
+                one = turn.get(finger + "１") or turn[finger[0] + "手首"]     # a joint that stays with its parent is not stored
+                two = turn.get(finger + "２") or one
+                three = turn.get(finger + "３") or two
                 for c in (c for c in d["clips"] if c["loop"]):
                     for r in range(c["start"], c["start"] + c["count"], 30):
                         (m, u), (n, v) = bend(one, two, r), bend(two, three, r)

@@ -104,6 +104,8 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
     for i, mat in enumerate(m["materials"]):
         part = flipped[off:off + mat["count"]]
         off += mat["count"]
+        if mat["name"] in agent.get("show", []):     # what the maker hides until an MMD morph shows it
+            mat = {**mat, "diffuse": (*mat["diffuse"][:3], 1.0)}
         if not len(part) or mat["diffuse"][3] <= 0.01 or mat["name"] in agent.get("hide", []):
             continue
         pts = [m["pos"][k] for k in set(part)]

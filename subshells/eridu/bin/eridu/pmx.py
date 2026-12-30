@@ -221,7 +221,8 @@ def join(m: dict, k: dict, how: dict, folder: str = "") -> None:
         place[v] = first + len(place)
         m["pos"].append(put(k["pos"][v])); m["nor"].append(turned(k["nor"][v])); m["uv"].append(k["uv"][v])
         m["joints"].append([slot.get(j, 0) if w > 0 else 0 for j, w in zip(js, ws)]); m["weights"].append(ws); m["edges"].append(k["edges"][v])
-    m["textures"] += [folder + t for t in k["textures"]]
+    skin = how.get("skin", {})      # a picture the file names but the archive has under another name
+    m["textures"] += [folder + skin.get(t, t) for t in k["textures"]]
     idx, off = array.array("I", m["idx"]), 0
     for mat in k["materials"]:
         tri = k["idx"][off:off + mat["count"]]

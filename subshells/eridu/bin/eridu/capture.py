@@ -1,7 +1,8 @@
 """An agent's own moves: poses they live in and the turns that lead from one to the next, with hair, cloth and tail already played out.
 
 data/moves/ID.bin: one line of JSON, then zlib over, per row, the waist's place and whether the thing in their hand is out
-(4 floats), and per bone four shorts of its world turn, each the step from the row before.
+(4 floats), the place of each bone named in "free" (3 floats: things not hung on a hand), and per bone four shorts of its
+world turn, each the step from the row before.
 """
 from __future__ import annotations
 
@@ -30,16 +31,17 @@ def load(path: Path) -> dict:
     line, _, body = path.read_bytes().partition(b"\n")
     d = json.loads(line)
     n, rows = len(d["bones"]), d["rows"]
-    want = rows * 16 + n * rows * 8
+    loose = rows * 12 * len(d.setdefault("free", []))
+    want = rows * 16 + loose + n * rows * 8
     try:
         raw = zlib.decompressobj().decompress(body, want + 1)
     except zlib.error:
         raw = b""
     if d.get("v") != 2 or len(raw) != want:
         raise ValueError("the moves of this agent are damaged")
-    d["at"], steps = array.array("f", raw[:rows * 16]), array.array("h", raw[rows * 16:])
+    d["at"], d["free_"], steps = array.array("f", raw[:rows * 16]), array.array("f", raw[rows * 16:rows * 16 + loose]), array.array("h", raw[rows * 16 + loose:])
     if sys.byteorder == "big":
-        d["at"].byteswap(); steps.byteswap()
+        d["at"].byteswap(); d["free_"].byteswap(); steps.byteswap()
     d["turns_"] = [[[((v + 32768) & 65535) - 32768 for v in accumulate(steps[(k * 4 + c) * rows:(k * 4 + c + 1) * rows])] for c in range(4)] for k in range(n)]
     return d
 
@@ -85,6 +87,7 @@ def table(rig, d, used):
     ids = {rig.find(b): k for k, b in enumerate(d["bones"])}
     ids.pop(-1, None)
     waist, order, thing = rig.find(d["waist"]), rig.order + rig.hang, rig.find("prop0")
+    free = {rig.find(b): k * 3 * d["rows"] for k, b in enumerate(d["free"])}
     things = {i for i, b in enumerate(rig.bones) if b["name"].startswith("prop")}
     n = len(rig.bones)
     out = array.array("f")
@@ -98,6 +101,8 @@ def table(rig, d, used):
                 k = ids.get(i)
                 world[i] = qnorm(tuple(c[row] / 32767 for c in d["turns_"][k])) if k is not None else pw
                 place[i] = tuple(d["at"][row * 4:row * 4 + 3]) if i == waist else add(place[p], qrot(pw, rig.off[i])) if p >= 0 else rig.off[i]
+                if i in free:
+                    place[i] = tuple(d["free_"][free[i] + row * 3:free[i] + row * 3 + 3])
             if thing >= 0 and d["at"][row * 4 + 3] < 0.5:     # put away: far below the stage
                 for i in things:
                     place[i] = (0.0, -5000.0, 0.0)
