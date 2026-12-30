@@ -358,14 +358,9 @@ class _Planner:
             self.conflict(key_new, target, f"upstream file would replace the existing local file {target}", "source")
             self.keep(target_old, ref, base)
             return
-        if held:
-            self.refused[target] = theirs or b""
-            row["disposition"] = "conflict"
-            self.conflict(key_new, target_old or target, kind="store", **causes.split(held))
-            self.keep(target_old, ref, base)
-            return
         transforms = integration.transforms(key_new)
         ours = path_old.read_bytes() if path_old is not None and path_old.exists() else None
+        shipped = base
         if ours is None and target_old not in self.lock:
             base = None  # never shipped, so there is nothing of Ryoku's to merge with
         incoming = transform(transforms, target, theirs)
@@ -374,6 +369,16 @@ class _Planner:
         if ours is not None and was is not None and target_old and target != target_old:
             mine = moves.rebase_imports(ours, was, target_old, target, lambda place: local_path(self.item, place).exists())
         merge = merge_bytes(was, mine, incoming, target)
+        if held:
+            self.refused[target] = theirs or b""
+            row["disposition"] = "conflict"
+            # the file keeps its old text, so upstream's change is still to be merged: say so, with the overlaps
+            lost = {}
+            if mine is not None and (merge.places or merge.problem or merge.content != mine):
+                lost = {"unmerged": True, **({"places": merge.places} if merge.places else {})}
+            self.conflict(key_new, target_old or target, kind="store", **causes.split(held), **lost)
+            self.keep(target_old, ref, shipped)
+            return
         merged, problem = merge.content, merge.problem
         mixed = bool(ours and merged and merged not in (mine, incoming))
         if merge.places and target != target_old:
@@ -475,9 +480,11 @@ class _Planner:
             for path, data in (self.refused | result.writes).items():
                 if data is not None and "tests" not in path.split("/")[:-1]:
                     yield path, data.decode(errors="replace")
-            for path in (p for root in ("qml", "data", "bin") for p in sorted((self.item / root).rglob("*"))):
+            for path in (p for root in ("qml", "data", "bin", "tests") for p in sorted((self.item / root).rglob("*"))):
                 name = path.relative_to(self.item).as_posix()
-                if name not in result.writes and not name.startswith("data/upstream/") and "tests" not in name.split("/")[:-1] and path.is_file():
+                # only what could name a test is read; the item's own tests/ counts, tests folders inside the port do not
+                if (name not in result.writes and not name.startswith("data/upstream/") and "tests" not in name.split("/")[1:-1]
+                        and (name.endswith(follow.CODE) or path.name == "qmldir") and path.is_file()):
                     yield name, path.read_text(errors="replace")
             if (self.item / "item.toml").is_file():
                 yield "item.toml", local_path(self.item, "item.toml").read_text()

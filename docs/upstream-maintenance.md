@@ -231,7 +231,9 @@ Fixed rules settle what needs no judgement, and the PR lists each file:
 One bad file does not cost the rest. When the catalogue checks refuse a merged
 file (a security finding, an unknown module, a direct compositor call), or an
 extractor can no longer read its source, that file keeps its old content and
-becomes a conflict with the reason. Problems that no single file causes, such as
+becomes a conflict with the reason. That old content does not have upstream's
+change, so the row also says it is still to be merged and lists the places where
+both sides changed the same lines. Problems that no single file causes, such as
 a part's `include` or a generated index, are listed under "To fix before this
 can merge". `build.py --check` fails until the list is empty.
 

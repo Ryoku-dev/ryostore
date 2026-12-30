@@ -8,7 +8,7 @@ import re
 import subprocess
 
 from .merge import UpdatePlan
-from .model import STORE_CHECK, Integration
+from .model import STORE_CHECK, UNMERGED, Integration
 from .needs import MODULE, PROGRAM, PYTHON, SERVICE
 
 
@@ -117,12 +117,15 @@ def _decisions(conflicts: list[dict]) -> list[str]:
                 more = f" and {len(names) - 10} more in `data/upstream/conflicts.json`" if len(names) > 10 else ""
                 lines.append(f"- [ ] `{inline(row['path'])}`: {inline(row['reason'])}: {', '.join(f'`{inline(n)}`' for n in names[:10])}{more}")
                 lines += _listed([f for f in row["files"] if f.get("also")], 15, lambda f: f"  - `{inline(f['target'])}` also: {inline('; '.join(_short(a) for a in f['also']))}")
+                if lost := [f["target"] for f in row["files"] if f.get("unmerged")]:
+                    lines.append(f"  - In {len(lost)} of them {UNMERGED}: " + ", ".join(f"`{inline(n)}`" for n in lost[:10]))
             lines.append("")
             continue
         same: dict[str, list[str]] = {}
         for row in rows:
             if "items" not in row:
-                same.setdefault("; also ".join(_short(r) for r in [row["reason"], *row.get("also", [])]), []).append(row.get("target") or row["path"])
+                said = "; also ".join(_short(r) for r in [row["reason"], *row.get("also", [])])
+                same.setdefault(said + (f"; {UNMERGED}" if row.get("unmerged") else ""), []).append(row.get("target") or row["path"])
         if kind not in ("shortcut", "adapter", "removed", "link", "inir-options", "inir-helper-verbs", "folders"):
             lines += _listed(list(same.items()), 40, lambda g: f"- [ ] {', '.join(f'`{inline(name)}`' for name in g[1][:10])}" + (f" and {len(g[1]) - 10} more" if len(g[1]) > 10 else "") + f": {inline(g[0])}")
             lines.append("")
@@ -235,7 +238,9 @@ def _body(item_id: str, report: dict, room: int) -> str:
         lines += ["### Merge by hand", "", "Both sides changed the same lines. A file with line numbers holds Ryoku's text there and every other upstream change; the others are as Ryoku had them.",
                   f"When a file is right, run `python3 tools/upstream.py resolve {item_id} <file>`; it takes the paths of the decisions too.", ""]
         lines += _listed(merges, 100, lambda c: f"- [ ] `{inline(c.get('target') or c['path'])}`: " + (f"line {', '.join(str(p['line']) for p in c['places'])}" if c.get("places") else inline(c["reason"])))
-        lines += ["", *_folded("What upstream changed at each place", _places([c for c in merges if c.get("places") or c.get("kept")], room))]
+    held = [f for c in decisions for f in c.get("files", [c]) if f.get("places")]
+    if shown := [c for c in merges if c.get("places") or c.get("kept")] + held:
+        lines += ["", *_folded("What upstream changed at each place", _places(shown, room))]
     if carries := [c for c in decisions if c.get("kind") == "carry"]:
         lines += ["", *_folded("What upstream changed behind each adapter", _carries(carries, room))]
     if report["todo"]:
