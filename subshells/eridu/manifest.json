@@ -94,8 +94,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "059c383e8568a6fa9f3ead692c0e059e3bf14c633e2c72ff29e46495619db075",
-      "size": 973,
+      "sha256": "2967c006f6c0562c75ee86636a06e6d31e5a27e7db353cab891447c6d7e0adf6",
+      "size": 1286,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -238,8 +238,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "9a9ba5b112d59bdf124a76c320baf04aebe2be2548bf257b02342bf6e1d4ab09",
-      "size": 1351,
+      "sha256": "af14d0d132ab1b500b1b479b856c5316c3044fc339a0130b3ecce65d65854e20",
+      "size": 2183,
       "source": "data/keybindings.json"
     },
     {
@@ -1972,7 +1972,7 @@
       ]
     },
     "desktop": {
-      "bytes": 9197999,
+      "bytes": 9199144,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/eridu-volt.json",
