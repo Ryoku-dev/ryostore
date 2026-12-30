@@ -15,7 +15,7 @@ Item {
     id: githubService
 
     readonly property int refreshMs: 600000
-    readonly property bool wanted: AppState.isWidgetOpen("dashboard")
+    readonly property bool wanted: AppState.isWidgetOpen("dashboard") && !DisplayProfileService.gameModeActive
     property string username: SettingsService.githubUsername
     property string token: SettingsService.githubToken
     property bool hasToken: false

@@ -22,6 +22,9 @@ Item {
     property bool caffeineActive: Ryoku.Flags.keepAwake
     property bool gameModeActive: Ryoku.Flags.gameMode
     readonly property bool gameModeDaemonDetected: false
+    // Upstream's niri profile; CompositorService never reports niri to reach it.
+    readonly property string niriProfileError: ""
+    function applyNiriProfile() {}
     property bool autoActivatedByDaemon: false
     readonly property string gameModeSubtitle: {
         if (!gameModeActive)

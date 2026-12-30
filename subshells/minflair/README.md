@@ -3,16 +3,16 @@ Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair).
 # Minflair
 
 Minflair's Quickshell desktop, ported to Ryoku by the Ryoku Team from upstream
-commit `0410b148eb8dc314ae428e2906251966839e0fb9` (v2.4.0). It keeps
+commit `a0ac6e7990e40d3624ab02426b2032b0ec1235d9` (v2.6.0). It keeps
 Minflair's layout, shapes and motion; colours come from Ryoku's palette in both
 light and dark, and every compositor, wallpaper and system call goes through
-Ryoku, so it runs on Hyprland, niri and Wayfire alike.
+Ryoku, so it runs on niri, Hyprland and Umbriel alike.
 
 ## What you get
 
 | Part | Kind | Id |
 |---|---|---|
-| Convex, Island and Gaming bars, with the dashboard, music, calendar, system usage, notification center, screen capture, tray menus and settings window | bar | `minflair` |
+| Convex, Island, Edge and Gaming bars, with the dashboard, music, calendar, notification center, screen capture, tray menus and settings window | bar | `minflair` |
 | App launcher with calculator, web-search prefixes and quick commands | launcher | `minflair-launcher` |
 | Clipboard history with image previews | clipboard | `minflair-clipboard` |
 | Wallpaper carousel (applies through Ryogami) | wallpaperPicker | `minflair-wallpaperselector` |
@@ -105,12 +105,20 @@ bind them in Settings > Windows > Keyboard shortcuts. See
 ## Not included
 
 Upstream's installer and CLI, its dotfiles for other apps, its theme pipeline
-and system scripts, and its package manager. See `NOTICE`.
+and system scripts, and its package manager. See `NOTICE`. Also left out,
+because Ryoku already does it:
+
+- wallpaper drawing, transitions and shuffle (Ryogami);
+- opacity and blur, compositor settings, keyboard layouts and fonts (Hub);
+- weather city and units (Hub > Time & language);
+- the welcome tour and update notices of upstream's installer;
+- the login screen picture, and the optional Aeri music player.
 
 Known limits: kernel, package count and host model show "Not available" on the
-System Info page, because no Ryoku service reports them; the charge-limit tile
-opens Hub > Power instead of toggling; game mode's auto-detection of a
-gamemode daemon is off.
+System Info page, because no Ryoku service reports them; the Wi-Fi list shows no
+IP address or link speed; the wallpaper picker has no palette preview; the
+charge-limit tile opens Hub > Power instead of toggling; game mode's
+auto-detection of a gamemode daemon is off.
 
 ## Updates from upstream
 

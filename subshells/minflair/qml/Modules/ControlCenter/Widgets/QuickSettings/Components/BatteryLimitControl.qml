@@ -30,9 +30,10 @@ QuickSettingsTile {
         return SystemInfoService.batteryPercentage + " • " + status;
     }
 
+    available: SystemInfoService.hasBattery
     isActive: root.isLimitActive
     icon: (SystemInfoService.batteryStatus === "Charging" || root.isActive) ? "charger-filled" : "charger"
-    label: "Battery"
+    label: "Charge Limit"
     subtitle: root.batteryStateText
     onMenuClicked: clicked()
     onClicked: {

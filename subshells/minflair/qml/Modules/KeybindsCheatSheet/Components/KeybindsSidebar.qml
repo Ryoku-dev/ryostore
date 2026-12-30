@@ -7,12 +7,10 @@ AppSidebar {
     id: sidebarRoot
 
     required property var keybindsRoot
-
-    title: "KEYBINDS"
-    subtitle: "SHORTCUT REFERENCE"
+    readonly property alias searchField: searchField
 
     SidebarSectionLabel {
-        text: "CATEGORIES"
+        text: "Categories"
     }
 
     // All Keybinds (Tab)
@@ -25,7 +23,7 @@ AppSidebar {
     }
 
     Repeater {
-        model: keybindsRoot.hyprlandData
+        model: keybindsRoot.keybindData
 
         SidebarNavItem {
             iconName: keybindsRoot.categoryIcon(modelData.section)
@@ -37,8 +35,22 @@ AppSidebar {
 
     }
 
-    Item {
-        Layout.preferredHeight: Constants.sizeMd
+    search: AppSearchBar {
+        id: searchField
+
+        placeholderText: "Search keybinds (/)"
+        text: keybindsRoot.searchText
+        onSearchRequested: (text) => {
+            keybindsRoot.searchText = text;
+        }
+        textField.Keys.onPressed: function(event) {
+            if (event.key === Qt.Key_Escape) {
+                if (keybindsRoot.searchText !== "") {
+                    keybindsRoot.searchText = "";
+                    event.accepted = true;
+                }
+            }
+        }
     }
 
 }

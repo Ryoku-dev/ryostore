@@ -1,11 +1,10 @@
 // Minflair Lock: the item's lockscreen contribution. Ryoku's lock process loads
 // it once inside each WlSessionLockSurface with `screen` and `lock`; PAM, the
-// session lock and unlocking stay Ryoku's. It draws upstream's scene from
-// Modules/LockScreen/LockScreen.qml (Background, ClockGroup, AuthBox) and signs
-// in only through lock.authenticate(); upstream's WlSessionLock owner and its
-// auth.py IPC controller are not used.
+// session lock and unlocking stay Ryoku's. It is upstream's LockContent, with
+// `controller` standing in for upstream's auth.py IPC controller and signing
+// in only through lock.authenticate().
 import QtQuick
-import QtQuick.Layouts
+import Quickshell.Io
 import "../../../Core"
 import "../../../Modules/LockScreen/Components"
 
@@ -14,185 +13,64 @@ FocusScope {
 
     property var screen: null
     property var lock: null
-    property string typedPassword: ""
-    property bool authFailed: false
-    property bool ready: false
+    property bool capsLock: false
     readonly property string lockState: root.lock ? root.lock.state : "idle"
-    readonly property bool unlocking: root.lockState === "ok"
 
     focus: true
-    Component.onCompleted: ready = true
     onLockStateChanged: {
         if (root.lockState === "failed")
-            root.authFailed = true;
+            controller.authFailed = true;
         else if (root.lockState === "busy" || root.lockState === "ok")
-            root.authFailed = false;
+            controller.authFailed = false;
+    }
+    Keys.onReleased: (event) => {
+        if (event.key === Qt.Key_CapsLock)
+            capsDelay.restart();
     }
 
-    Rectangle {
-        anchors.fill: parent
-        color: Theme.bg
+    QtObject {
+        id: controller
+
+        property bool authFailed: false
+        readonly property bool unlocking: root.lockState === "ok"
+        readonly property bool authenticating: root.lockState === "busy" || unlocking
+        readonly property bool capsLockActive: root.capsLock
+        readonly property bool sessionSecure: true
+
+        function submitPassword(password) {
+            if (root.lock)
+                root.lock.authenticate(password);
+        }
     }
 
-    Background {
-        id: bgRect
-
+    LockContent {
         anchors.fill: parent
-        opacity: root.ready ? 1 : 0
+        controller: controller
+        exitProgress: controller.unlocking ? 1 : 0
 
-        Behavior on opacity {
+        Behavior on exitProgress {
             NumberAnimation {
-                duration: Constants.animExpressive
-                easing.type: Easing.OutCubic
+                duration: Constants.animSlow
+                easing.type: Easing.InOutCubic
             }
-
         }
-
     }
 
-    Item {
-        id: mainContent
+    // The keyboard LED, read when the lock appears and after each Caps Lock.
+    Process {
+        id: capsRead
 
-        anchors.fill: parent
-        opacity: root.ready && !root.unlocking ? 1 : 0
-        transform: [
-            Translate {
-                y: !root.ready ? 20 : (root.unlocking ? -40 : 0)
-
-                Behavior on y {
-                    NumberAnimation {
-                        duration: Constants.animExpressive
-                        easing.type: Easing.OutCubic
-                    }
-
-                }
-
-            },
-            Scale {
-                origin.x: mainContent.width / 2
-                origin.y: mainContent.height / 2
-                xScale: !root.ready ? 0.98 : (root.unlocking ? 1.02 : 1)
-                yScale: xScale
-
-                Behavior on xScale {
-                    NumberAnimation {
-                        duration: Constants.animExpressive
-                        easing.type: Easing.OutCubic
-                    }
-
-                }
-
-            }
-        ]
-
-        ColumnLayout {
-            id: centerGroup
-
-            anchors.centerIn: parent
-            anchors.verticalCenterOffset: -Constants.sizeLg
-            spacing: Constants.size2Xl
-            width: Math.min(parent.width - 48, 480)
-
-            ClockGroup {
-                id: clockGroup
-
-                Layout.alignment: Qt.AlignHCenter
-                opacity: root.ready ? 1 : 0
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: Constants.animExpressive
-                        easing.type: Easing.OutCubic
-                    }
-
-                }
-
-                transform: Translate {
-                    y: root.ready ? 0 : -20
-
-                    Behavior on y {
-                        NumberAnimation {
-                            duration: Math.round(Constants.animExpressive * 1.1)
-                            easing.type: Easing.OutBack
-                            easing.overshoot: 1.08
-                        }
-
-                    }
-
-                }
-
-            }
-
-            AuthBox {
-                id: authBox
-
-                Layout.alignment: Qt.AlignHCenter
-                opacity: root.ready ? 1 : 0
-                backgroundItem: bgRect
-                typedPassword: root.typedPassword
-                authFailed: root.authFailed
-                authenticating: root.lockState === "busy" || root.unlocking
-                locked: !root.unlocking
-                onPasswordChanged: (text) => {
-                    root.typedPassword = text;
-                    if (text.length > 0)
-                        root.authFailed = false;
-
-                }
-                onSubmitPassword: (pwd) => {
-                    if (root.lock)
-                        root.lock.authenticate(pwd);
-
-                }
-                onClearRequested: () => {
-                    root.typedPassword = "";
-                    root.authFailed = false;
-                }
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: Constants.animSlow
-                        easing.type: Easing.OutCubic
-                    }
-
-                }
-
-                transform: Translate {
-                    y: root.ready ? 0 : 24
-
-                    Behavior on y {
-                        NumberAnimation {
-                            duration: Math.round(Constants.animExpressive * 1.1)
-                            easing.type: Easing.OutBack
-                            easing.overshoot: 1.15
-                        }
-
-                    }
-
-                }
-
-            }
-
+        running: true
+        command: ["sh", "-c", "cat /sys/class/leds/*capslock/brightness 2>/dev/null"]
+        stdout: StdioCollector {
+            onStreamFinished: root.capsLock = /[1-9]/.test(text)
         }
-
-        MouseArea {
-            anchors.fill: parent
-            z: -1
-            onClicked: {
-                root.typedPassword = "";
-                root.authFailed = false;
-                authBox.forceFocus();
-            }
-        }
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Constants.animNormal
-                easing.type: Easing.OutCubic
-            }
-
-        }
-
     }
 
+    Timer {
+        id: capsDelay
+
+        interval: 100
+        onTriggered: capsRead.running = true
+    }
 }

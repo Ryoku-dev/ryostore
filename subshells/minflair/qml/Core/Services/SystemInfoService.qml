@@ -18,6 +18,15 @@ Item {
     readonly property string powerProfile: Ryoku.PowerProfiles.profile
     readonly property bool hasPerformanceProfile: Ryoku.PowerProfiles.profiles.indexOf("performance") !== -1
     property date currentTime: systemClock.date
+    // Upstream's shared clock text. One clock; only a seconds label needs every tick.
+    readonly property int performanceInterval: 2000
+    readonly property double minuteStart: Math.floor(currentTime.getTime() / 60000) * 60000
+    readonly property date currentMinute: new Date(minuteStart)
+    readonly property date today: new Date(currentMinute.getFullYear(), currentMinute.getMonth(), currentMinute.getDate(), 12)
+    readonly property string clockTime: SettingsService.clock24h ? Qt.formatDateTime(currentMinute, "HH:mm") : (currentMinute.getHours() % 12 || 12) + ":" + currentMinute.getMinutes().toString().padStart(2, "0")
+    readonly property string clockPeriod: currentMinute.getHours() >= 12 ? "PM" : "AM"
+    readonly property string clockDate: Qt.formatDateTime(today, "ddd, d MMM")
+    readonly property string longDate: Qt.formatDate(today, "dddd, d MMMM")
     readonly property bool hasBattery: Ryoku.Battery.present
     readonly property int batteryLevel: Ryoku.Battery.pct
     readonly property string batteryPercentage: batteryLevel + "%"

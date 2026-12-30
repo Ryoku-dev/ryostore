@@ -13,6 +13,8 @@ Item {
     // When false the active style is not instantiated, letting a host window
     // stay mapped without building a bar it will not display.
     property bool styleEnabled: true
+    // Secondary-screen bars render only the bar, never hosted panels/overlays.
+    property bool panelsEnabled: true
     readonly property bool isCurrentIsland: activeBarStyle === "island"
     readonly property bool isCurrentConvex: activeBarStyle === "convex"
     // Use unified interface exposed by IBarStyle implementation
@@ -53,10 +55,18 @@ Item {
         id: islandLoader
 
         anchors.fill: parent
-        active: mainBar.isCurrentIsland && mainBar.styleEnabled
-        visible: active
+        // Keep paused players alive until the next bar has finished sliding in.
+        active: false
+        visible: mainBar.isCurrentIsland && mainBar.styleEnabled
         sourceComponent: islandComp
         enabled: visible
+
+        Binding on active {
+            when: islandLoader.visible || AppState.barSlideProgress === 1
+            value: islandLoader.visible
+            restoreMode: Binding.RestoreNone
+        }
+
     }
 
     Loader {
@@ -75,6 +85,7 @@ Item {
         IslandBar {
             notificationService: mainBar.notificationService
             mainPanelWidget: mainBar.mainPanelWidget
+            panelsEnabled: mainBar.panelsEnabled
         }
 
     }
@@ -85,6 +96,7 @@ Item {
         ConvexBar {
             notificationService: mainBar.notificationService
             mainPanelWidget: mainBar.mainPanelWidget
+            panelsEnabled: mainBar.panelsEnabled
         }
 
     }

@@ -46,6 +46,9 @@ QtObject {
     readonly property color bgAccent: Qt.rgba(accent.r, accent.g, accent.b, isDark ? 0.15 : 0.3)
     readonly property color bgAccentComplementary: Qt.rgba(accentComplementary.r, accentComplementary.g, accentComplementary.b, isDark ? 0.15 : 0.3)
     readonly property color fg: Ryoku.Theme.onSurface
+    readonly property color bgHover: Qt.alpha(fg, isDark ? 0.14 : 0.2)
+    readonly property color bgPressed: Qt.alpha(fg, isDark ? 0.18 : 0.24)
+    readonly property color bgSelected: Qt.alpha(fg, isDark ? 0.1 : 0.16)
     readonly property color muted: Qt.rgba(fg.r, fg.g, fg.b, 0.4)
     readonly property color border: isDark ? Qt.rgba(fg.r, fg.g, fg.b, 0.1) : Qt.rgba(fg.r, fg.g, fg.b, 0.2)
     readonly property color accent: Ryoku.Theme.primary

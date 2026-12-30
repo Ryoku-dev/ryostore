@@ -7,7 +7,7 @@
     {
       "repo": "t4lentles5/minflair",
       "branch": "main",
-      "revision": "0410b148eb8dc314ae428e2906251966839e0fb9"
+      "revision": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9"
     }
   ],
   "transform": [
@@ -67,7 +67,11 @@
     "CHANGELOG.md": "Upstream changelog.",
     "CONTRIBUTING.md": "Upstream contribution guide.",
     "README.md": "Upstream readme; this item's README credits it.",
-    ".gitignore": "Upstream repository file."
+    ".gitignore": "Upstream repository file.",
+    "config/quickshell/Core/Services/Compositors/**": "Per-compositor backends; the CompositorService adapter uses Ryoku's Wm facade on every compositor.",
+    "config/quickshell/Modules/Wallpaper/**": "Upstream's wallpaper drawing and transitions; Ryogami draws Ryoku's wallpapers.",
+    "config/quickshell/Core/Windows/DeploymentNotice*.qml": "Installer and update notices of the maker's CLI; Ryoku's Store installs and updates.",
+    "config/quickshell/Modules/Settings/Components/NiriSettings.qml": "Writes niri's configuration; compositor settings are Ryoku Settings'."
   },
   "adapters": [
     {
@@ -170,6 +174,34 @@
     {
       "target": "qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml",
       "reason": "Ryoku adapter: upstream's floating overlay style from fb80e9a, removed upstream in 0529875 while OverlayWindow still selects it; the parts Ryoku offers beside another bar open in it."
+    },
+    {
+      "target": "qml/Core/Services/CompositorService.qml",
+      "reason": "Ryoku adapter: workspaces, fullscreen and launching through the Wm facade on every compositor."
+    },
+    {
+      "target": "qml/Modules/Bar/Components/PanelFocusGrab.qml",
+      "reason": "Ryoku adapter: the shared focus grab, and upstream's lost-focus watch where the compositor has no grab."
+    },
+    {
+      "target": "qml/Core/Services/WallpaperPoster.qml",
+      "reason": "Ryoku adapter: a video's first frame by ffmpeg instead of upstream's Python palette tool."
+    },
+    {
+      "target": "qml/Core/Services/scripts/profile_image.sh",
+      "reason": "Ryoku adapter: picking and storing profile pictures with zenity and ffmpeg; upstream's script needs Pillow, which Ryoku does not ship."
+    },
+    {
+      "target": "qml/Modules/ScreenCapture/scripts/screenshot.sh",
+      "reason": "Ryoku adapter: shots through Ryoku's grim wrapper and screenshot folder instead of upstream's per-compositor script."
+    },
+    {
+      "target": "qml/Modules/Dashboard/DashboardWeather.qml",
+      "reason": "Ryoku adapter: the daemon's weather instead of its own Open-Meteo requests."
+    },
+    {
+      "target": "qml/Modules/Settings/IntegrationsSettings/WeatherSettings.qml",
+      "reason": "Ryoku adapter: place and unit are set in Ryoku Settings."
     }
   ],
   "identityExclusions": {
@@ -182,7 +214,7 @@
     "config/quickshell/shell.qml"
   ],
   "budget": {
-    "maxPatchedLines": 1000
+    "maxPatchedLines": 1200
   },
   "derive": [
     {
@@ -238,7 +270,8 @@
         "ScreenCapture": "A bar panel; screenshots and recordings run through Ryoku's capture and recorder.",
         "Pomodoro": "A standalone app window, part of the full subshell's extras.",
         "Settings": "The item's own settings window, opened from the bar and Hub.",
-        "PackageManager": "Excluded: Ryoku installs software through Hub and RyoStore."
+        "PackageManager": "Excluded: Ryoku installs software through Hub and RyoStore.",
+        "Wallpaper": "Ryogami draws wallpapers; not adopted."
       },
       "local": "qml/Modules"
     }

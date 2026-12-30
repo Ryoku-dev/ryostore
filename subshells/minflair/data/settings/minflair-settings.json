@@ -14,7 +14,7 @@
       ],
       "rows": [
         {"id": "barStyle", "section": "style", "label": "Bar style", "control": "segmented", "key": "barStyle", "default": "convex",
-         "options": [{"value": "convex", "label": "Convex"}, {"value": "island", "label": "Island"}]},
+         "options": [{"value": "convex", "label": "Convex"}, {"value": "island", "label": "Island"}, {"value": "edge", "label": "Edge"}]},
         {"id": "islandSinglePill", "section": "island", "label": "Single Island", "control": "toggle", "key": "islandSinglePill", "default": false},
         {"id": "islandRightMode", "section": "island", "label": "Right Circular Island", "control": "segmented", "key": "islandRightMode", "default": "auto",
          "options": [{"value": "auto", "label": "Auto"}, {"value": "music", "label": "Music"}, {"value": "control_center", "label": "Control Center"}]},

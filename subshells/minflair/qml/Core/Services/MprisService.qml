@@ -35,6 +35,19 @@ Item {
     }
     property var configuredPlayer: null
     readonly property var activePlayer: root.configuredPlayer || Ryoku.Media.player
+    readonly property int positionInterval: 1000
+    readonly property string trackTitle: (activePlayer?.trackTitle || "").trim()
+    readonly property string trackArtist: (activePlayer?.trackArtist || "").trim()
+    readonly property bool hasTrack: trackTitle !== "" || trackArtist !== ""
+    readonly property var playerOptions: {
+        const ids = ["none"];
+        for (const id of availablePlayerIds.concat(SettingsService.musicPlayer)) {
+            if (id && id !== "custom" && !ids.includes(id))
+                ids.push(id);
+        }
+        ids.push("custom");
+        return ids;
+    }
     readonly property bool isPlaying: root.activePlayer !== null && root.activePlayer !== undefined && root.activePlayer.isPlaying
     readonly property string activePlayerName: {
         if (!root.activePlayer)
@@ -278,6 +291,19 @@ Item {
 
     }
 
+    function setDefaultPlayer(id, command) {
+        if (!playerOptions.includes(id))
+            return;
+
+        if (id === "custom") {
+            if (command !== undefined)
+                SettingsService.musicPlayerCommand = command;
+        } else {
+            SettingsService.musicPlayerCommand = id === "none" ? "" : (getPlayerById(id)?.exec || id);
+        }
+        SettingsService.musicPlayer = id;
+    }
+
     function formatTime(s) {
         if (isNaN(s) || s < 0)
             return "0:00";
@@ -336,18 +362,6 @@ Item {
 
     onManagedPlayersChanged: root.updatePlayer()
     onAvailablePlayersChanged: root.updatePlayer()
-
-    // Re-read the position once a second while something plays, as upstream did.
-    Timer {
-        running: root.isPlaying
-        interval: 1000
-        repeat: true
-        onTriggered: {
-            if (root.activePlayer)
-                root.activePlayer.positionChanged();
-
-        }
-    }
 
     Instantiator {
         model: root.managedPlayers

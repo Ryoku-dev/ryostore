@@ -16,6 +16,7 @@ Item {
 
     property alias model: clipboardModel
     property alias filteredModel: filteredModel
+    readonly property int historyCount: clipboardModel.count
     property bool isDeleting: false
     property string currentSearchQuery: ""
     // itemId -> { id, thumb } for the entries in the model.
@@ -107,25 +108,28 @@ Item {
         }
     }
 
+    // Upstream's search words: "img", "link", "color" or "text", then the text.
     function filterClipboard(query) {
         currentSearchQuery = query;
-        let matchedItems = [];
-        let queryLower = query.toLowerCase();
+        const parts = query.trim().toLowerCase().split(/\s+/);
+        const types = { img: "image", image: "image", link: "url", url: "url", color: "color", colour: "color", text: "text" };
+        const kind = Object.prototype.hasOwnProperty.call(types, parts[0]) ? types[parts.shift()] : "";
+        const needle = parts.join(" ");
+        const matched = [];
         for (let i = 0; i < clipboardModel.count; i++) {
-            let item = clipboardModel.get(i);
-            let isImage = item.isImage !== undefined ? item.isImage : false;
-            let textMatches = !isImage && item.text && item.text.toLowerCase().includes(queryLower);
-            let imageMatches = isImage && queryLower === "";
-            if (textMatches || imageMatches)
-                matchedItems.push({
-                "itemId": item.itemId,
-                "text": item.text,
-                "fullLine": item.fullLine,
-                "isImage": isImage
-            });
-
+            const item = clipboardModel.get(i);
+            const text = item.isImage ? "" : item.text.toLowerCase();
+            const value = text.trim();
+            const type = item.isImage ? "image" : /^https?:\/\//.test(value) ? "url"
+                : /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(value) ? "color" : "text";
+            if ((!kind || type === kind) && (!needle || text.includes(needle)))
+                matched.push({ "itemId": item.itemId, "text": item.text, "fullLine": item.fullLine, "isImage": item.isImage });
         }
-        syncModel(filteredModel, matchedItems);
+        syncModel(filteredModel, matched);
+    }
+
+    function requestImage(image) {
+        image.source = thumbUrl(image.itemId);
     }
 
     function copyItem(itemId, closeWidgetCallback) {

@@ -60,10 +60,15 @@ Item {
         pruneActiveNotifications();
     }
 
+    property real lastLocalId: 0
+
     function notify(summary, body, icon = "", appName = "System", urgency = NotificationUrgency.Normal, openAction = null) {
         let timestamp = new Date().getTime();
+        // Two calls in one millisecond still get their own ids.
+        lastLocalId = Math.max(timestamp, lastLocalId + 1);
+        const id = lastLocalId;
         let nd = notificationDataComponent.createObject(root, {
-            "notificationId": timestamp.toString(),
+            "notificationId": id.toString(),
             "summary": summary,
             "body": body,
             "appName": appName,
@@ -73,14 +78,14 @@ Item {
             "timestamp": timestamp,
             "isDnd": root.dndEnabled
         });
-        notificationObjects[timestamp] = nd;
+        notificationObjects[id] = nd;
         historyListModel.insert(0, {
-            "id": timestamp,
+            "id": id,
             "notifData": nd
         });
         if (!heldByDnd(nd)) {
             activeListModel.insert(0, {
-                "id": timestamp,
+                "id": id,
                 "notifData": nd
             });
             pruneActiveNotifications();

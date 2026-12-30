@@ -60,7 +60,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | CTRL+ALT+N | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. The action is the ported command minflair.notificationsCenter. |
 | dynamic / unnamed | qs -c shell ipc call minflair toggle notificationsCenter | ported | Opens minflair&#x27;s notificationsCenter through the bar&#x27;s &#x27;minflair&#x27; IPC target; assign a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | CTRL+ALT+F | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. The action is the ported command minflair.systemUsage. |
-| dynamic / unnamed | qs -c shell ipc call minflair toggle systemUsage | ported | Opens minflair&#x27;s systemUsage through the bar&#x27;s &#x27;minflair&#x27; IPC target; assign a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call minflair toggle systemUsage | ported | Upstream folded its system usage panel into the dashboard, which this command now opens; assign a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | CTRL+ALT+C | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. The action is the ported command minflair.calendar. |
 | dynamic / unnamed | qs -c shell ipc call minflair toggle calendar | ported | Opens minflair&#x27;s calendar through the bar&#x27;s &#x27;minflair&#x27; IPC target; assign a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | SUPER+S | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. The action is the ported command minflair.minflair_settings. |
@@ -130,16 +130,18 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Upstream&#x27;s &#x27;osd&#x27; IPC target (showVolume, showMic, showBrightness, showMessage) was fed by its keybind scripts; Ryoku&#x27;s OSD feed drives minflair&#x27;s OSD instead, and &#x27;osd&#x27; is Ryoku&#x27;s own target. |
 | dynamic / unnamed | not ported | excluded | Upstream&#x27;s &#x27;lockScreen&#x27; IPC controller ran its own PAM helper; the lock screen is the minflair-lockscreen contribution inside Ryoku&#x27;s lock process. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| / | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+SHIFT+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+SHIFT+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | qs -c shell ipc call minflair toggle &lt;widgetId&gt; | ported | IPC target &#x27;minflair&#x27; (toggle, open, close), live while the minflair bar is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| / | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
@@ -262,20 +264,25 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml
 
-- L243 `Shortcut {`; keys: dynamic (c77c8cdd89db2368)
-- L244 `sequence: &quot;/&quot;`; keys: / (bd217b8a30469889)
-- L253 `Shortcut {`; keys: dynamic (8bb612588bc36af4)
-- L254 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (bb4d761564bb4ba5)
-- L269 `Shortcut {`; keys: dynamic (8040dd623c0a1e6b)
-- L270 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (549eb932e329906f)
+- L247 `Shortcut {`; keys: dynamic (c77c8cdd89db2368)
+- L248 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (bb4d761564bb4ba5)
+- L263 `Shortcut {`; keys: dynamic (8bb612588bc36af4)
+- L264 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (549eb932e329906f)
 
 ### qml/Modules/Settings/Settings.qml
 
-- L145 `Shortcut {`; keys: dynamic (ead761618864827b)
-- L146 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (633ea19e41db7487)
-- L158 `Shortcut {`; keys: dynamic (af18e07190daecd6)
-- L159 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (555edaab2060e4f9)
+- L221 `Shortcut {`; keys: dynamic (ead761618864827b)
+- L222 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (633ea19e41db7487)
+- L234 `Shortcut {`; keys: dynamic (af18e07190daecd6)
+- L235 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (555edaab2060e4f9)
 
 ### qml/components/bar/minflair/Main.qml
 
-- L43 `IpcHandler {`; keys: dynamic (fc9a5e4833f41aae)
+- L48 `IpcHandler {`; keys: dynamic (fc9a5e4833f41aae)
+
+### qml/Core/Windows/AppWindow.qml
+
+- L23 `Shortcut {`; keys: dynamic (ddce8e46114970d5)
+- L24 `sequences: [StandardKey.Find]`; keys: dynamic (87dc2173755be43f)
+- L29 `Shortcut {`; keys: dynamic (1e725a08cf630fa2)
+- L30 `sequence: &quot;/&quot;`; keys: / (1ca3a876984ef650)

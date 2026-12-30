@@ -5,40 +5,42 @@ import Quickshell
 import Quickshell.Io
 import "../../Core"
 import "../../Core/Components"
+import "../../Core/Services"
 import "../../Core/Windows"
 import "Components"
 
 AppWindow {
     id: root
 
-    property var hyprlandData: []
+    property var keybindData: []
+    property string keybindError: ""
     property string searchText: ""
     property string selectedCategory: "All"
-    readonly property alias searchField: keybindsHeader.searchField
+    readonly property alias searchField: sidebar.searchField
     property var categories: {
         let cats = ["All"];
-        for (let i = 0; i < hyprlandData.length; i++) {
-            if (cats.indexOf(hyprlandData[i].section) === -1)
-                cats.push(hyprlandData[i].section);
+        for (let i = 0; i < keybindData.length; i++) {
+            if (cats.indexOf(keybindData[i].section) === -1)
+                cats.push(keybindData[i].section);
 
         }
         return cats;
     }
     property int totalKeybinds: {
         let count = 0;
-        for (let i = 0; i < hyprlandData.length; i++) {
-            count += hyprlandData[i].bindCount || 0;
+        for (let i = 0; i < keybindData.length; i++) {
+            count += keybindData[i].bindCount || 0;
         }
         return count;
     }
     property var computedBinds: {
-        if (hyprlandData.length === 0)
+        if (keybindData.length === 0)
             return [];
 
         let matches = [];
         let lowerSearch = searchText.toLowerCase();
-        for (let i = 0; i < hyprlandData.length; i++) {
-            let cat = hyprlandData[i];
+        for (let i = 0; i < keybindData.length; i++) {
+            let cat = keybindData[i];
             if (selectedCategory !== "All" && cat.section !== selectedCategory)
                 continue;
 
@@ -102,9 +104,9 @@ AppWindow {
     }
 
     function categoryBindCount(catName) {
-        for (let i = 0; i < hyprlandData.length; i++) {
-            if (hyprlandData[i].section === catName)
-                return hyprlandData[i].bindCount || 0;
+        for (let i = 0; i < keybindData.length; i++) {
+            if (keybindData[i].section === catName)
+                return keybindData[i].bindCount || 0;
 
         }
         return 0;
@@ -146,8 +148,9 @@ AppWindow {
     }
 
     function loadKeybinds() {
-        hyprlandData = [];
-        hyprProc.running = true;
+        keybindData = [];
+        keybindError = "";
+        keybindProcess.running = true;
     }
 
     function processKeybindData(rawData) {
@@ -231,6 +234,7 @@ AppWindow {
     widgetId: "minflair_keybinds"
     windowTitle: "Minflair Keybinds Cheat Sheet"
     contentPadding: 0
+    searchInput: sidebar.searchField.textField
     onIsOpenChanged: {
         if (isOpen)
             root.loadKeybinds();
@@ -238,16 +242,6 @@ AppWindow {
     }
     onWindowReadyForFocus: {
         searchField.textField.forceActiveFocus();
-    }
-
-    Shortcut {
-        sequence: "/"
-        onActivated: {
-            if (!searchField.textField.activeFocus) {
-                searchField.textField.forceActiveFocus();
-                searchField.textField.selectAll();
-            }
-        }
     }
 
     Shortcut {
@@ -283,22 +277,33 @@ AppWindow {
     }
 
     Process {
-        id: hyprProc
+        id: keybindProcess
 
         command: ["ryoku-hub", "keybinds"]
         onExited: function(exitCode) {
-            if (exitCode === 0) {
-                try {
-                    let rawData = JSON.parse(hyprOutput.text).categories.map((c) => ({ "section": c.name, "binds": (c.binds || []).filter((b) => !b.disabled && b.keys && b.keys.length > 0).map((b) => ({ "keys": b.keys, "desc": b.desc || b.label || "" })) })).filter((c) => c.binds.length > 0);
-                    root.hyprlandData = processKeybindData(rawData);
-                } catch (e) {
-                    console.error("Error parsing the keybinding catalogue: " + e);
-                }
+            if (exitCode !== 0) {
+                root.keybindError = "Could not load keyboard shortcuts.";
+                console.error(keybindStderr.text.trim() || root.keybindError);
+                return ;
+            }
+            try {
+                const rawData = JSON.parse(keybindOutput.text).categories.map((c) => ({ "section": c.name, "binds": (c.binds || []).filter((b) => !b.disabled && b.keys && b.keys.length > 0).map((b) => ({ "keys": b.keys, "desc": b.desc || b.label || "" })) })).filter((c) => c.binds.length > 0);
+                root.keybindData = root.processKeybindData(rawData);
+                if (!root.categories.includes(root.selectedCategory))
+                    root.selectCategory("All");
+
+            } catch (error) {
+                root.keybindError = "Could not read keyboard shortcuts.";
+                console.error(root.keybindError + " " + error);
             }
         }
 
         stdout: StdioCollector {
-            id: hyprOutput
+            id: keybindOutput
+        }
+
+        stderr: StdioCollector {
+            id: keybindStderr
         }
 
     }
@@ -328,6 +333,14 @@ AppWindow {
                 keybindsRoot: root
             }
 
+            ThemedText {
+                Layout.fillWidth: true
+                Layout.margins: Constants.sizeLg
+                text: root.keybindError
+                visible: text !== ""
+                wrapMode: Text.Wrap
+            }
+
             Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -342,6 +355,7 @@ AppWindow {
                         id: bindsList
 
                         anchors.fill: parent
+                        searching: root.searchText !== ""
                         currentBinds: root.displayedBinds
                     }
 

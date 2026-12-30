@@ -19,6 +19,7 @@ Item {
     readonly property real contentPadding: widget ? widget.smoothContentPadding : 0
     readonly property bool positionAtBottom: widget ? widget.positionAtBottom : false
     property alias contentSlot: contentLayoutContainer
+    readonly property real blurRadius: floatingBg.radius
     property alias container: mainContainer
     property bool isHandover: false
     property bool isClosing: false
@@ -30,7 +31,7 @@ Item {
         id: mainContainer
 
         readonly property real closedY: root.height > 0 ? (root.height + 20) : 1200
-        readonly property real targetY: positionAtBottom ? Math.round(root.height - preferredHeight - 8) : Math.round((root.height - preferredHeight) / 2)
+        readonly property real targetY: positionAtBottom ? Math.round(root.height - preferredHeight - (root.widget ? root.widget.bottomOffset : Constants.sizeXs)) : Math.round((root.height - preferredHeight) / 2)
 
         width: Math.round(preferredWidth)
         height: Math.round(preferredHeight)
@@ -42,7 +43,7 @@ Item {
         ThemedShadow {
             anchors.fill: floatingBg
             radius: floatingBg.radius
-            active: (widget ? widget.enableShadow : true) && HyprlandService.hyprShadow
+            active: (widget ? widget.enableShadow : true) && CompositorService.shellShadow
             opacity: 1
         }
 
@@ -54,6 +55,12 @@ Item {
             color: root.backgroundColor
             clip: true
 
+            // Catch clicks on empty panel space behind the controls.
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.AllButtons
+            }
+
             Item {
                 id: contentLayoutContainer
 
@@ -62,12 +69,6 @@ Item {
                 clip: contentPadding > 0
             }
 
-        }
-
-        // Prevent clicks on the container from reaching the dismiss area
-        MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
         }
 
     }

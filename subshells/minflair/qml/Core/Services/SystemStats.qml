@@ -9,7 +9,7 @@ pragma Singleton
 // Ryoku adapter for minflair's SystemStats. Upstream ran python helpers for a
 // fastfetch-style read-out and a stats daemon. In Ryoku the readings come from
 // Ryoku's shared sampler (Ryoku.Sysinfo: CPU, memory, storage, identity) and
-// Ryoku.StatsFeed (GPU), claimed only while the System Usage widget is open,
+// Ryoku.StatsFeed (GPU), claimed only while the System Usage widget or the dashboard is open,
 // plus one short Sysinfo claim at startup so the identity fields (user, host, CPU
 // model, totals) the settings page and lock screen show are known; those are
 // kept once read. The session itself names the compositor (RyokuUi.Wm), the
@@ -20,7 +20,7 @@ Item {
 
     readonly property string unavailable: "Not available"
     readonly property var monitor: Ryoku.Sysinfo.monitor
-    readonly property bool widgetOpen: AppState.isWidgetOpen("systemUsage")
+    readonly property bool widgetOpen: AppState.isWidgetOpen("systemUsage") || AppState.isWidgetOpen("dashboard")
     readonly property bool sampling: root.widgetOpen || bootstrap.running
 
     property string osName: "Ryoku"
@@ -59,6 +59,10 @@ Item {
     readonly property real memUsage: root.monitor ? root.monitor.memoryPercent : 0
     readonly property real memUsed: root.monitor ? root.monitor.memoryUsedGiB : 0
     readonly property string memSizeText: root.memUsed.toFixed(1) + " / " + root.memTotal
+    readonly property real memTotalGib: root.monitor ? root.monitor.memoryTotalGiB : 0
+    // The sampler reads one disk and one GPU, so there is nothing to pick.
+    property string selectedDiskMount: "/"
+    property string selectedGpuPci: ""
     readonly property real gpuUsage: Ryoku.StatsFeed.gpuPct
     readonly property string gpuTemp: Ryoku.StatsFeed.gpuTempC > 0 ? Math.round(Ryoku.StatsFeed.gpuTempC) + "°C" : "N/A"
     readonly property string gpuVram: root.monitor && root.monitor.gpuMemoryAvailable

@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Io
 import "../../../Core"
 import "../../../Core/Components"
 import "../../../Core/Services"
@@ -12,7 +11,7 @@ AppContainer {
     id: appearanceRoot
 
     property bool showingDark: true
-    property var availableFonts: ["Geist"]
+    property var availableFonts: [currentFontName]
     property var availableMonoFonts: [SettingsService.kittyFontFamily]
     property string currentFontName: SettingsService.fontFamily || "Geist"
     property int currentFontSize: Math.round(10 * SettingsService.fontScale) || 10
@@ -43,14 +42,22 @@ AppContainer {
         }
     }
 
-    Component.onCompleted: {
-        showingDark = ColorUtils.isDark(Theme.bg);
-        if (appearanceRoot.availableFonts.indexOf(appearanceRoot.currentFontName) === -1) {
-            let arr = appearanceRoot.availableFonts.slice();
-            arr.unshift(appearanceRoot.currentFontName);
-            appearanceRoot.availableFonts = arr;
+    function fontList(output, current, defaults) {
+        const fonts = new Set(defaults);
+        for (const line of output.split("\n")) {
+            const family = line.trim();
+            if (family)
+                fonts.add(family);
+
         }
+        const result = Array.from(fonts);
+        if (current && !fonts.has(current))
+            result.unshift(current);
+
+        return result;
     }
+
+    Component.onCompleted: showingDark = ColorUtils.isDark(Theme.bg)
 
     Connections {
         function onBgChanged() {
@@ -74,8 +81,6 @@ AppContainer {
         target: SettingsService
     }
 
-    // Colours, fonts and the terminal font belong to Ryoku Settings. Color Theme
-    // applies Minflair's theme through Ryoku (Core/Theme.qml); Fonts is read-only.
     AppGroup {
         title: "Ryoku Settings"
         icon: "tune"
@@ -93,7 +98,7 @@ AppContainer {
 
         SettingRowTemplate {
             label: "Fonts"
-            description: "System font, terminal (monospace) font and font scale"
+            description: "System font, terminal font and font scale"
 
             ThemedButton {
                 text: "Open"
@@ -105,12 +110,13 @@ AppContainer {
     }
 
     AppGroup {
+        sentenceCaseTitle: true
         title: "Color Theme"
         icon: "color-palette"
 
         SettingToggle {
             label: "Dynamic Colors"
-            description: "Generate color scheme from current wallpaper"
+            description: "Use colors from your wallpaper"
             bindTarget: Theme
             bindProperty: "generateFromWallpaper"
             onToggled: (checked) => {
@@ -138,8 +144,8 @@ AppContainer {
 
         ColorVariantPicker {
             visible: Theme.generateFromWallpaper && Theme.wallpaperVariants.length > 1
-            label: "Wallpaper Color"
-            description: "Accent color taken from the current wallpaper"
+            label: "Accent Color"
+            description: "Choose an accent from the wallpaper"
             variants: Theme.wallpaperVariants
             currentIndex: Theme.wallpaperVariant
             onActivated: (index) => {
@@ -149,9 +155,7 @@ AppContainer {
 
         ThemedSelect {
             label: "Static Theme"
-            description: "Color scheme when dynamic colors are off"
-            enabled: !Theme.generateFromWallpaper
-            opacity: enabled ? 1 : 0.5
+            visible: !Theme.generateFromWallpaper
             model: {
                 let m = [];
                 for (let i = 0; i < Theme.themes.length; i++) {
@@ -179,7 +183,6 @@ AppContainer {
 
         SettingToggle {
             label: "Dark Mode"
-            description: "Use dark variant of the selected theme"
             bindTarget: appearanceRoot
             bindProperty: "showingDark"
             onToggled: (checked) => {
@@ -191,6 +194,7 @@ AppContainer {
     }
 
     AppGroup {
+        sentenceCaseTitle: true
         title: "Fonts"
         icon: "font"
         enabled: false
@@ -209,7 +213,7 @@ AppContainer {
             }
 
             label: "System Font"
-            description: "Global font for GTK, Qt and Shell"
+            description: "Quickshell, GTK and Qt"
             comboWidth: 260
             searchable: true
             model: appearanceRoot.availableFonts
@@ -273,7 +277,7 @@ AppContainer {
 
         SettingSpinBox {
             label: "Global Font Scale"
-            description: "Scales fonts across Quickshell, GTK, Qt and the terminals"
+            description: "Adjust text size across apps and terminals"
             from: 0.7
             to: 2.5
             stepSize: 0.05

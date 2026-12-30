@@ -46,6 +46,24 @@ Item {
     readonly property string cursorTheme: Quickshell.env("XCURSOR_THEME") || ""
     readonly property int cursorSize: Number(Quickshell.env("XCURSOR_SIZE")) || Constants.size2Xl
     property string barStyle: "convex"
+    property bool barShowApp: true
+    property bool barShowMeters: true
+    // Upstream draws one bar; true keeps the bar Ryoku has on every screen.
+    property bool barShowSecondary: true
+    property string workspaceStyle: "kanji"
+    property string workspaceKanjiFont: ""
+    property string dashboardAvatar: "auto"
+    property string dashboardBanner: "wallpaper"
+    property var avatarCrop: ({})
+    property var bannerCrop: ({})
+    property var customProfileImages: ({})
+    property string profileNameSource: "auto"
+    property string profileName: ""
+    property string profileBioSource: "github"
+    property string profileBio: ""
+    property bool launcherFrequentApps: false
+    property var launcherLaunchCounts: ({})
+    property var wallpaperCrops: ({})
     // The bar entry registers itself while it is loaded. Island and Convex
     // draw the focus and bar widgets inside the bar only while the minflair
     // bar is on screen; with another bar they open as standalone windows.
@@ -53,6 +71,8 @@ Item {
     readonly property bool barPresent: barRefs > 0
     readonly property bool barIslandMode: barPresent && barStyle === "island"
     readonly property bool barConvexMode: barPresent && barStyle === "convex"
+    readonly property bool barEdgeMode: barPresent && barStyle === "edge"
+    readonly property bool usesBottomDrawer: barConvexMode || barEdgeMode
     property string islandRightMode: "auto"
     property bool islandShowWorkspaces: false
     property bool islandShowTray: false
@@ -65,7 +85,7 @@ Item {
     // A FileView that is not preloaded ignores reload() until it has loaded
     // once, so the legacy file is read by giving it its path.
     property bool readLegacy: false
-    readonly property var ownKeys: ["clipboardMaxItems", "githubUsername", "musicPlayer", "musicPlayerCommand", "launcherBrowser", "quoteCategory", "clock24h", "clockSeconds", "clockShowDate", "barStyle", "islandRightMode", "islandShowWorkspaces", "islandShowTray", "islandSinglePill", "numberOfWorkspaces"]
+    readonly property var ownKeys: ["clipboardMaxItems", "githubUsername", "musicPlayer", "musicPlayerCommand", "launcherBrowser", "quoteCategory", "clock24h", "clockSeconds", "clockShowDate", "barStyle", "islandRightMode", "islandShowWorkspaces", "islandShowTray", "islandSinglePill", "numberOfWorkspaces", "barShowApp", "barShowMeters", "barShowSecondary", "workspaceStyle", "dashboardAvatar", "dashboardBanner", "avatarCrop", "bannerCrop", "customProfileImages", "profileNameSource", "profileName", "profileBioSource", "profileBio", "launcherFrequentApps", "launcherLaunchCounts", "wallpaperCrops"]
     readonly property var lookKeys: ["enableAnimations", "animationSpeedFactor", "hyprShadow", "hyprShadowRange", "hyprShadowRenderPower", "wpResizeMode", "wpCropGravity"]
     property bool _applying: false
 
@@ -91,6 +111,16 @@ Item {
         if (!settingsLoaded)
             prefsFile.reload();
 
+    }
+
+    function recordLauncherApp(desktopId) {
+        if (!launcherFrequentApps || !desktopId || !settingsLoaded)
+            return;
+
+        const counts = Object.assign({}, launcherLaunchCounts);
+        counts[desktopId] = (counts[desktopId] || 0) + 1;
+        launcherLaunchCounts = counts;
+        saveSettings();
     }
 
     function applyCursor(theme, size) {
@@ -132,8 +162,10 @@ Item {
                 settingsService[k] = prefs[k];
 
         }
-        if (settingsService.barStyle !== "island")
+        if (["island", "edge"].indexOf(settingsService.barStyle) === -1)
             settingsService.barStyle = "convex";
+        if (["kanji", "numbers", "dots"].indexOf(settingsService.workspaceStyle) === -1)
+            settingsService.workspaceStyle = "kanji";
 
         if (typeof prefs.enableAnimations === "boolean")
             HyprlandService.userAnimations = prefs.enableAnimations;
@@ -202,6 +234,33 @@ Item {
     onIslandShowTrayChanged: saveSettings()
     onIslandSinglePillChanged: saveSettings()
     onNumberOfWorkspacesChanged: saveSettings()
+    onBarShowAppChanged: saveSettings()
+    onBarShowMetersChanged: saveSettings()
+    onBarShowSecondaryChanged: saveSettings()
+    onWorkspaceStyleChanged: saveSettings()
+    onProfileNameSourceChanged: saveSettings()
+    onProfileNameChanged: saveSettings()
+    onProfileBioSourceChanged: saveSettings()
+    onProfileBioChanged: saveSettings()
+    onLauncherFrequentAppsChanged: {
+        if (settingsLoaded && !launcherFrequentApps)
+            launcherLaunchCounts = {};
+        saveSettings();
+    }
+
+    // The first installed font with the kanji digits, asked once and only
+    // while the workspaces show them.
+    Process {
+        command: ["fc-list", ":charset=4e00 4e8c 4e09 56db 4e94 516d 4e03 516b 4e5d 5341", "-f", "%{family[0]}\n"]
+        running: settingsService.settingsLoaded && settingsService.workspaceStyle === "kanji" && !settingsService.workspaceKanjiFont
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const families = text.split("\n").filter(Boolean);
+                settingsService.workspaceKanjiFont = families.find((name) => name === "Noto Sans CJK JP")
+                    || families.find((name) => name.endsWith(" JP")) || families[0] || "";
+            }
+        }
+    }
 
     Timer {
         id: saveTimer

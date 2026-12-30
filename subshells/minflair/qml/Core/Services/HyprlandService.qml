@@ -64,7 +64,13 @@ Item {
     readonly property bool touchpadTapToClick: true
     readonly property bool touchpadDisableWhileTyping: true
     readonly property bool isTrueFullscreen: RyokuUi.Wm.outputHasFullscreen(RyokuUi.Wm.focusedOutput)
+    // Shell surfaces ask for no blur of their own, upstream's default too.
+    readonly property bool shellBlurActive: false
     property int _layoutSteps: 0
+
+    function isTrueFullscreenOnOutput(output) {
+        return RyokuUi.Wm.outputHasFullscreen(output);
+    }
 
     function _bindEffective() {
         _rebinding = true;

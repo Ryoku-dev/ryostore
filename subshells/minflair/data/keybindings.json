@@ -496,7 +496,7 @@
         "systemUsage"
       ],
       "id": "minflair.systemUsage",
-      "reason": "Opens minflair's systemUsage through the bar's `minflair` IPC target; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "reason": "Upstream folded its system usage panel into the dashboard, which this command now opens; assign a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
       "status": "ported"
     },
     {
@@ -1098,14 +1098,6 @@
       "status": "excluded"
     },
     {
-      "chord": "/",
-      "command": [],
-      "id": "local-bd217b8a30469889",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "bd217b8a30469889",
-      "status": "excluded"
-    },
-    {
       "chord": "",
       "command": [],
       "id": "local-8bb612588bc36af4",
@@ -1119,14 +1111,6 @@
       "id": "local-bb4d761564bb4ba5",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "bb4d761564bb4ba5",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
-      "command": [],
-      "id": "local-8040dd623c0a1e6b",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "8040dd623c0a1e6b",
       "status": "excluded"
     },
     {
@@ -1185,6 +1169,38 @@
       "reason": "IPC target `minflair` (toggle, open, close), live while the minflair bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "fc9a5e4833f41aae",
       "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ddce8e46114970d5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ddce8e46114970d5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-87dc2173755be43f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "87dc2173755be43f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-1e725a08cf630fa2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1e725a08cf630fa2",
+      "status": "excluded"
+    },
+    {
+      "chord": "/",
+      "command": [],
+      "id": "upstream-1ca3a876984ef650",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1ca3a876984ef650",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -1953,47 +1969,33 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "c77c8cdd89db2368",
-          "line": 243,
-          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "/",
-          "definition": "sequence: \"/\"",
-          "id": "bd217b8a30469889",
-          "line": 244,
-          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "8bb612588bc36af4",
-          "line": 253,
+          "line": 247,
           "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "CTRL+TAB",
           "definition": "sequence: \"Ctrl+Tab\"",
           "id": "bb4d761564bb4ba5",
-          "line": 254,
+          "line": 248,
           "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
-          "id": "8040dd623c0a1e6b",
-          "line": 269,
+          "id": "8bb612588bc36af4",
+          "line": 263,
           "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         },
         {
           "chord": "CTRL+SHIFT+TAB",
           "definition": "sequence: \"Ctrl+Shift+Tab\"",
           "id": "549eb932e329906f",
-          "line": 270,
+          "line": 264,
           "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
         }
       ],
       "path": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
-      "sha256": "55c96040069d31d0aa3e3401b56e7bb43ce55b7d0a6d9b0425923b2389ab5f50"
+      "sha256": "0e44f41afb2ca2036851671d552d7c750e5975e415f013a6f8c3860468f8e042"
     },
     {
       "inventory": [
@@ -2001,33 +2003,33 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "ead761618864827b",
-          "line": 145,
+          "line": 221,
           "source": "qml/Modules/Settings/Settings.qml"
         },
         {
           "chord": "CTRL+TAB",
           "definition": "sequence: \"Ctrl+Tab\"",
           "id": "633ea19e41db7487",
-          "line": 146,
+          "line": 222,
           "source": "qml/Modules/Settings/Settings.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "af18e07190daecd6",
-          "line": 158,
+          "line": 234,
           "source": "qml/Modules/Settings/Settings.qml"
         },
         {
           "chord": "CTRL+SHIFT+TAB",
           "definition": "sequence: \"Ctrl+Shift+Tab\"",
           "id": "555edaab2060e4f9",
-          "line": 159,
+          "line": 235,
           "source": "qml/Modules/Settings/Settings.qml"
         }
       ],
       "path": "qml/Modules/Settings/Settings.qml",
-      "sha256": "d1640dec1329724a14484a5c95faee98020083b1c950da618624ddc15cbb87f6"
+      "sha256": "5b3b52b0c16862158a711bb7d4ec33c31c26ffd0f8eaa6964d3e42cd43f4250c"
     },
     {
       "inventory": [
@@ -2035,13 +2037,47 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "fc9a5e4833f41aae",
-          "line": 43,
+          "line": 48,
           "source": "qml/components/bar/minflair/Main.qml",
           "target": "minflair"
         }
       ],
       "path": "qml/components/bar/minflair/Main.qml",
-      "sha256": "282d735378a023431a77fda60a7281ea37dcb2598b5190e55a97b45de4a76422"
+      "sha256": "6ec6444a9f471a7eee2810c6621086d598df047fc6ca9405bc907d438eb74f04"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ddce8e46114970d5",
+          "line": 23,
+          "source": "qml/Core/Windows/AppWindow.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequences: [StandardKey.Find]",
+          "id": "87dc2173755be43f",
+          "line": 24,
+          "source": "qml/Core/Windows/AppWindow.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "1e725a08cf630fa2",
+          "line": 29,
+          "source": "qml/Core/Windows/AppWindow.qml"
+        },
+        {
+          "chord": "/",
+          "definition": "sequence: \"/\"",
+          "id": "1ca3a876984ef650",
+          "line": 30,
+          "source": "qml/Core/Windows/AppWindow.qml"
+        }
+      ],
+      "path": "qml/Core/Windows/AppWindow.qml",
+      "sha256": "0af14ed09c24e249bf283b9cbc8a53876f41fd16f1ee6dd1cbedefab5c4458cf"
     }
   ]
 }

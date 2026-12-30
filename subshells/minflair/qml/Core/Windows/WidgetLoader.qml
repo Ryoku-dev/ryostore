@@ -12,22 +12,31 @@ Item {
     property bool enabled: true
     property bool exclusive: true
     property bool _isInternalActive: false
-    readonly property bool isBarOverlayHandled: AppState.isBarOverlayWidget(widgetId)
-    readonly property bool isIslandHandled: !DisplayProfileService.gameModeActive && SettingsService.barIslandMode && isBarOverlayHandled
-    readonly property bool isConvexHandled: !DisplayProfileService.gameModeActive && SettingsService.barConvexMode && isBarOverlayHandled
-    readonly property bool isGamingHandled: DisplayProfileService.gameModeActive && SettingsService.barPresent && isBarOverlayHandled
-    readonly property bool shouldLoadWindow: enabled && !isIslandHandled && !isConvexHandled && !isGamingHandled
+    readonly property bool shouldLoadWindow: enabled && !(SettingsService.barPresent && AppState.isBarOverlayWidget(widgetId))
     readonly property bool _isActive: shouldLoadWindow && (exclusive ? AppState.isWidgetOpen(widgetId) : _isInternalActive)
-    property bool _isClosing: false
+    property bool keepLoaded: false
+    property bool _fullyClosed: true
     property bool _pendingOpen: false
     property alias item: loader.item
 
+    function unloadIfClosed() {
+        if (_fullyClosed && !keepLoaded)
+            loader.active = false;
+
+    }
+
+    // keepLoaded can depend on loader.item, so release it after the binding settles.
+    onKeepLoadedChanged: {
+        if (!keepLoaded && _fullyClosed)
+            Qt.callLater(unloadIfClosed);
+
+    }
     on_IsActiveChanged: {
         if (widgetId === "")
             return ;
 
         if (_isActive) {
-            _isClosing = false;
+            _fullyClosed = false;
             loader.active = true;
             if (loader.status === Loader.Ready && loader.item)
                 loader.item.isOpen = true;
@@ -36,10 +45,12 @@ Item {
             if (loader.item)
                 loader.item.isOpen = false;
 
-            _isClosing = true;
         }
     }
     Connections {
+        // Loading a heavy QML window while the island collapses makes
+        // the close animation stutter. Open it once the animation ends.
+
         function onToggleWidget(id) {
             if (root.widgetId === "" || id !== root.widgetId)
                 return ;
@@ -67,8 +78,6 @@ Item {
                 return ;
 
             if (AppState.islandClosing)
-                // Loading a heavy QML window while the island collapses makes
-                // the close animation stutter. Open it once the animation ends.
                 root._pendingOpen = true;
             else
                 root._isInternalActive = true;
@@ -100,8 +109,8 @@ Item {
 
         Connections {
             function onFullyClosed() {
-                loader.active = false;
-                root._isClosing = false;
+                root._fullyClosed = true;
+                root.unloadIfClosed();
                 if (!root.exclusive)
                     root._isInternalActive = false;
 

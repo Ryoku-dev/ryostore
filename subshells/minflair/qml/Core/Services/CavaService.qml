@@ -14,7 +14,9 @@ Item {
     id: root
 
     readonly property int barCount: 36
-    readonly property bool isCavaActive: MprisService.isPlaying && SystemInfoService.powerProfile !== "power-saver"
+    // Shown spectrum views (CavaConsumer): nothing is analysed for none.
+    property int consumerCount: 0
+    readonly property bool isCavaActive: consumerCount > 0 && MprisService.isPlaying && SystemInfoService.powerProfile !== "power-saver"
     readonly property var cavaData: {
         if (!root.isCavaActive)
             return [];

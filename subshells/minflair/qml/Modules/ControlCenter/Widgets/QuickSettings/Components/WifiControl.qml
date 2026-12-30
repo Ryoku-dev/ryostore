@@ -39,6 +39,9 @@ QuickSettingsTile {
         return connectedSsid;
     }
     property bool isVisible: true
+    readonly property bool scanVisible: isVisible && visible && expanded && isActive
+    property string connectionStatus: ""
+    property int connectCall: -1
 
     function toggle() {
         Ryoku.Network.setWifiEnabled(!root.isActive);
@@ -56,7 +59,28 @@ QuickSettingsTile {
     }
 
     function connect(ssid) {
-        Ryoku.Network.connectWifi(ssid);
+        root.connectionStatus = "Connecting to " + ssid + "…";
+        root.connectCall = Ryoku.Network.connectWifi(ssid);
+        statusClear.restart();
+    }
+
+    Connections {
+        function onReplied(id, ok, error) {
+            if (id !== root.connectCall)
+                return ;
+
+            root.connectionStatus = ok ? "Connected" : (error || "Connection failed");
+            statusClear.restart();
+        }
+
+        target: Ryoku.Network
+    }
+
+    Timer {
+        id: statusClear
+
+        interval: 6000
+        onTriggered: root.connectionStatus = ""
     }
 
     visible: Ryoku.Network.wifiPresent

@@ -38,8 +38,37 @@ QtObject {
     readonly property bool enableTransitions: HyprlandService.wpEnableTransitions
     readonly property bool autoShuffle: HyprlandService.wpAutoShuffle
     readonly property int shuffleInterval: HyprlandService.wpShuffleInterval
+    readonly property string displayPath: root.currentWallpaperPath
+    // The still the lock screen and the settings preview draw.
+    readonly property string previewUrl: poster.url
+    property WallpaperPoster poster: WallpaperPoster {
+        path: root.currentWallpaperPath
+    }
     property Timer shuffleTimer
     property Connections sessionWatch
+
+    function requestWallpaper(path) {
+        root.applyWallpaperWithSync("", path);
+    }
+
+    // Upstream's framing, used by the lock screen still.
+    function cropFor(path) {
+        const saved = SettingsService.wallpaperCrops[path];
+        if (saved && saved.x >= 0 && saved.x <= 1 && saved.y >= 0 && saved.y <= 1 && saved.zoom >= 1 && saved.zoom <= 4)
+            return saved;
+
+        return { "x": 0.5, "y": 0.5, "zoom": 1 };
+    }
+
+    function saveCrop(path, crop) {
+        if (!path)
+            return;
+
+        const crops = Object.assign({}, SettingsService.wallpaperCrops);
+        crops[path] = crop;
+        SettingsService.wallpaperCrops = crops;
+        SettingsService.saveSettings();
+    }
 
     function applyWallpaperWithSync(wallpaperName, rawPath) {
         const p = root.resolveWallpaper(rawPath || wallpaperName);

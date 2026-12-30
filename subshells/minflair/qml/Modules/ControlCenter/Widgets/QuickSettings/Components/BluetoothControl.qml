@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Bluetooth
 import shell.services as Ryoku
 import "../../../../../Core"
 import "../../../../../Core/Components"
@@ -29,6 +30,9 @@ QuickSettingsTile {
         };
     }) : []
     property bool isVisible: true
+    readonly property bool scanVisible: isVisible && visible && expanded && isActive
+    property string connectionStatus: ""
+    readonly property bool isConnecting: Ryoku.BluetoothPower.devices.some((d) => !!d && (d.pairing || d.state === BluetoothDeviceState.Connecting))
 
     function toggle() {
         Ryoku.BluetoothPower.toggle();

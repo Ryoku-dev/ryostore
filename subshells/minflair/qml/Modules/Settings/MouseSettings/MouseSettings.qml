@@ -55,6 +55,7 @@ AppContainer {
 
     AppGroup {
         title: "Pointer & DPI"
+        visible: !CompositorService.isNiri
         icon: "cursor"
         enabled: false
 
@@ -99,6 +100,7 @@ AppContainer {
 
     AppGroup {
         title: "Scrolling & Navigation"
+        visible: !CompositorService.isNiri
         icon: "reload"
         enabled: false
 
@@ -191,6 +193,7 @@ AppContainer {
 
         SettingSpinBox {
             label: "Hide Cursor Timeout"
+            visible: !CompositorService.isNiri
             description: "Seconds before idle cursor disappears (0 to keep visible)"
             from: 0
             to: 60
@@ -208,6 +211,7 @@ AppContainer {
 
         SettingSegmented {
             label: "Window Focus Behavior"
+            visible: !CompositorService.isNiri
             description: "Whether window focus follows cursor movement or requires click"
             model: [{
                 "text": "Follow Mouse",
@@ -224,6 +228,7 @@ AppContainer {
 
         SettingToggle {
             label: "Disable Cursor Warping"
+            visible: !CompositorService.isNiri
             description: "Stop the cursor from jumping to the center of a window when it opens"
             bindTarget: HyprlandService
             bindProperty: "cursorNoWarps"
@@ -233,6 +238,7 @@ AppContainer {
 
     AppGroup {
         title: "Touchpad"
+        visible: !CompositorService.isNiri
         icon: "touchpad"
         enabled: false
 

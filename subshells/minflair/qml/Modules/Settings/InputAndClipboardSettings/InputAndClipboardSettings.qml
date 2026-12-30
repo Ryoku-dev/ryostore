@@ -9,6 +9,8 @@ import "../Components"
 AppContainer {
     id: root
 
+    readonly property var enabledLayouts: SettingsService.enabledKbLayouts
+
     readonly property var layoutDefinitions: [
         { code: "us", name: "English (US)" },
         { code: "gb", name: "English (UK)" },
@@ -50,7 +52,7 @@ AppContainer {
         contentSpacing: Constants.sizeSm
 
         Repeater {
-            model: SettingsService.enabledKbLayouts
+            model: root.enabledLayouts
 
             ColumnLayout {
                 Layout.fillWidth: true
@@ -69,7 +71,6 @@ AppContainer {
             }
         }
 
-        // Layouts belong to Ryoku Settings; the rows above only list them.
         SettingRowTemplate {
             label: "Add or Remove Layouts"
             description: "Keyboard layouts are set in Ryoku Settings"

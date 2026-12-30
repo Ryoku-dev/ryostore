@@ -27,6 +27,8 @@ Item {
 
         ColumnLayout {
             visible: !root.isEmptyRow
+            // A long description wraps instead of pushing the control off the card.
+            Layout.fillWidth: true
             spacing: Constants.size3Xs
             Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
 
@@ -42,11 +44,14 @@ Item {
                 customSize: Constants.sizeXs + 3
                 color: Theme.muted
                 visible: root.description !== ""
+                Layout.fillWidth: true
+                wrapMode: Text.WordWrap
             }
 
         }
 
         Item {
+            visible: root.isEmptyRow
             Layout.fillWidth: true
         }
 
