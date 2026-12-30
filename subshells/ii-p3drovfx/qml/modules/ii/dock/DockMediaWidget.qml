@@ -16,19 +16,14 @@ import "../../common/functions"
 import "../../common/models"
 import "../../common/utils"
 import "./widgets"
-import "utilities" as Utility
 
 Item {
     id: root
-    readonly property Utility.DockWidgetColors theme: Utility.DockWidgetColors { kind: "media" }
-    readonly property string widgetShape: Config.options?.dock?.widgetShapes?.media ?? ""
 
     property bool isVertical: false
     // Draw one square slot (cover + play/pause badge) on a horizontal dock too.
-    property bool squareMode: Config.options?.dock?.mediaSquare ?? false
+    property bool squareMode: false
     readonly property bool square: root.isVertical || root.squareMode
-    readonly property bool bareCover: root.square && !(Config.options?.dock?.squareWidgetBackgrounds ?? true)
-        && Appearance.dockGlassWidgets !== true
     property var dockContent: null
     property int delegateIndex: -1
 
@@ -113,7 +108,7 @@ Item {
 
     // ── Dynamic Color Scheme & M3 Tokens ──────────────────────────────────
     readonly property bool dynamicColorsEnabled: Config.options?.media?.dynamicAlbumColors ?? false
-    readonly property bool useDynamicColors: !root.theme.themed && root.dynamicColorsEnabled && root.cachedArtSource !== ""
+    readonly property bool useDynamicColors: root.dynamicColorsEnabled && root.cachedArtSource !== ""
 
     Loader {
         id: dynamicColorLoader
@@ -143,8 +138,7 @@ Item {
 
     // ── Semantic Material 3 Expressive Tokens with Guaranteed Contrast ────
     // Surface
-    readonly property color cardBgColor: root.theme.card(root.originalCardColor)
-    readonly property color originalCardColor: {
+    readonly property color cardBgColor: {
         const scheme = root.useDynamicColors ? root.blendedColors : null;
         if (scheme) {
             return root.mediaHovered
@@ -155,37 +149,37 @@ Item {
     }
 
     // Typography
-    readonly property color cardTextColor: root.theme.themed ? root.theme.text : (root.useDynamicColors && root.blendedColors)
+    readonly property color cardTextColor: (root.useDynamicColors && root.blendedColors)
         ? root.blendedColors.colOnLayer0
         : Appearance.colors.colOnSurface
 
-    readonly property color cardSubtextColor: root.theme.themed ? root.theme.muted : (root.useDynamicColors && root.blendedColors)
+    readonly property color cardSubtextColor: (root.useDynamicColors && root.blendedColors)
         ? root.blendedColors.colSubtext
         : Appearance.colors.colOnSurfaceVariant
 
     // Play / Pause Button
-    readonly property color btnPlayBg: root.theme.themed ? root.theme.accent : root.isPlaying
+    readonly property color btnPlayBg: root.isPlaying
         ? ((root.useDynamicColors && root.blendedColors) ? root.blendedColors.colPrimary : Appearance.colors.colPrimary)
         : ((root.useDynamicColors && root.blendedColors) ? root.blendedColors.colPrimaryContainer : Appearance.colors.colPrimaryContainer)
 
-    readonly property color btnPlayBgHover: root.theme.themed ? ColorUtils.mix(root.theme.accent, root.theme.accentText, 0.88) : root.isPlaying
+    readonly property color btnPlayBgHover: root.isPlaying
         ? ((root.useDynamicColors && root.blendedColors) ? root.blendedColors.colPrimaryHover : Appearance.colors.colPrimaryHover)
         : ((root.useDynamicColors && root.blendedColors) ? root.blendedColors.colPrimaryContainerHover : Appearance.colors.colPrimaryContainerHover)
 
-    readonly property color btnPlayIconColor: root.theme.themed ? root.theme.accentText : root.isPlaying
+    readonly property color btnPlayIconColor: root.isPlaying
         ? ((root.useDynamicColors && root.blendedColors) ? root.blendedColors.colOnPrimary : Appearance.colors.colOnPrimary)
         : ((root.useDynamicColors && root.blendedColors) ? root.blendedColors.colOnPrimaryContainer : Appearance.colors.colOnPrimaryContainer)
 
     // Next Button
-    readonly property color btnNextBg: root.theme.themed ? root.theme.accent : (root.useDynamicColors && root.blendedColors)
+    readonly property color btnNextBg: (root.useDynamicColors && root.blendedColors)
         ? root.blendedColors.colSecondaryContainer
         : Appearance.colors.colSecondaryContainer
 
-    readonly property color btnNextBgHover: root.theme.themed ? ColorUtils.mix(root.theme.accent, root.theme.accentText, 0.88) : (root.useDynamicColors && root.blendedColors)
+    readonly property color btnNextBgHover: (root.useDynamicColors && root.blendedColors)
         ? root.blendedColors.colSecondaryContainerHover
         : Appearance.colors.colSecondaryContainerHover
 
-    readonly property color btnNextIconColor: root.theme.themed ? root.theme.accentText : (root.useDynamicColors && root.blendedColors)
+    readonly property color btnNextIconColor: (root.useDynamicColors && root.blendedColors)
         ? root.blendedColors.colOnSecondaryContainer
         : Appearance.colors.colOnSecondaryContainer
 
@@ -491,16 +485,11 @@ Item {
             id: cardBg
             anchors.fill: parent
             radius: root.widgetRadius
-            color: root.bareCover ? "transparent" : root.cardBgColor
+            color: root.cardBgColor
 
             Behavior on color {
                 enabled: !Appearance.reducedMotion
                 animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(cardBg)
-            }
-
-            Utility.DockGlass {
-                radius: cardBg.radius
-                shown: !root.bareCover
             }
 
             // ── Drag & Reorder Overlay (behind interactive buttons) ─────────
@@ -606,7 +595,7 @@ Item {
                             // hover/pause scale, so the corner stays concentric.
                             readonly property real artSize: Layout.preferredWidth
                             readonly property real visibleInset: horizontalView.artInset + artSize * (1 - scale) / 2
-                            radius: root.widgetShape ? 0 : Math.max(0, Math.min(artSize / 2, (root.widgetRadius - visibleInset) / Math.max(0.01, scale)))
+                            radius: Math.max(0, Math.min(artSize / 2, (root.widgetRadius - visibleInset) / Math.max(0.01, scale)))
                             color: root.btnNextBg
 
                             scale: albumArtMouseArea.pressed ? 0.94 : (albumArtMouseArea.containsMouse ? 1.04 : (root.isPlaying ? 1.0 : 0.96))
@@ -619,13 +608,6 @@ Item {
                             }
 
                             // Antialiased clipping mask
-                            Utility.WidgetPlate {
-                                id: artMaskShape
-                                anchors.fill: parent
-                                visible: false
-                                shapeName: root.widgetShape
-                                renderScale: root.dockContent?.magnificationRenderScale ?? 1
-                            }
                             Rectangle {
                                 id: artMask
                                 anchors.fill: parent
@@ -634,10 +616,10 @@ Item {
                             }
 
                             // Not "=== Ready": a scale change reloads the image, and dropping the layer then segfaults Qt.
-                            layer.enabled: !!root.widgetShape || (artImgA.visible && artImgA.status !== Image.Null)
+                            layer.enabled: (artImgA.visible && artImgA.status !== Image.Null)
                                 || (artImgB.visible && artImgB.status === Image.Ready)
                             layer.effect: OpacityMask {
-                                maskSource: root.widgetShape ? artMaskShape : artMask
+                                maskSource: artMask
                             }
 
                             // Fallback placeholder icon
@@ -949,17 +931,10 @@ Item {
                         id: vertArtWrapper
                         readonly property int artSourcePx: Math.max(1, Math.ceil((width > 0 ? width : root.slotSize) * root._dpr * 2))
                         anchors.fill: parent
-                        anchors.margins: root.bareCover ? 0 : 3
-                        radius: root.widgetShape ? 0 : root.innerRadius(width, anchors.margins)
+                        anchors.margins: 3
+                        radius: root.innerRadius(width, 3)
                         color: root.btnNextBg
 
-                        Utility.WidgetPlate {
-                            id: vertArtMaskShape
-                            anchors.fill: parent
-                            visible: false
-                            shapeName: root.widgetShape
-                            renderScale: root.dockContent?.magnificationRenderScale ?? 1
-                        }
                         Rectangle {
                             id: vertArtMask
                             anchors.fill: parent
@@ -968,9 +943,9 @@ Item {
                         }
 
                         // Not "=== Ready": a scale change reloads the image, and dropping the layer then segfaults Qt.
-                        layer.enabled: !!root.widgetShape || (vertArtImg.visible && vertArtImg.status !== Image.Null)
+                        layer.enabled: vertArtImg.visible && vertArtImg.status !== Image.Null
                         layer.effect: OpacityMask {
-                            maskSource: root.widgetShape ? vertArtMaskShape : vertArtMask
+                            maskSource: vertArtMask
                         }
 
                         MaterialSymbol {

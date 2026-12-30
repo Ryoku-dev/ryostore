@@ -61,7 +61,7 @@ Column {
     // ── Programs
     SectionLabel {
         width: root.width
-        text: I18n.t("programs") + (Mixer.streams.length > 0 ? " · " + Mixer.streams.length : "")
+        text: I18n.t("programs") + (Mixer.streams.length > 0 ? " (" + Mixer.streams.length + ")" : "")
         order: 3 + Mixer.sinks.length
     }
     Repeater {
@@ -169,6 +169,8 @@ Column {
 
         GlyphBtn {
             id: lrMute
+            // The sign itself stands on the edge.
+            x: -7
             anchors.verticalCenter: parent.verticalCenter
             icon: lr.icon
             alert: lr.muted
@@ -176,7 +178,7 @@ Column {
             onClicked: lr.toggled()
         }
         Slider {
-            x: lrMute.width + 8
+            x: lrMute.width + 1
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - x - 44
             from: 0

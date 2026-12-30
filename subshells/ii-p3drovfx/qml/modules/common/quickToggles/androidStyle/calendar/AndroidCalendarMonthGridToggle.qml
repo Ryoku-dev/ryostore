@@ -11,8 +11,7 @@ import ".."
 /**
  * Calendar, as the background's "Calendar Month Grid 2x1" desktop widget: the month, the
  * weekday and the day of the month down the left, and the month's own grid on the right,
- * today marked with a filled circle, or by the accent on its digits where a circle is too
- * small for two of them.
+ * today marked with a filled circle.
  *
  * The widget is a 492 x 240 design — a shade over two to one — and it is ported at that
  * proportion rather than re-laid-out: the left block keeps its share of the width, the
@@ -99,9 +98,6 @@ AndroidWidgetTileBase {
      */
     readonly property real gridCeiling: Math.min(Math.max(9, Math.round(root.contentHeight * 0.065)),
         Math.max(6, Math.round(Math.min(root.cellHeight, root.headerHeight) * 0.85)))
-    readonly property real todayCircleSize: Math.min(root.cellWidth, root.cellHeight) * 0.85
-    /** Two bold digits are about 1.2 of their size wide: below this they touch the circle. */
-    readonly property bool todayFitsCircle: root.todayCircleSize >= root.gridCeiling * 1.5
 
     // ── The widget's own margin, and the two sections inside it ─────────────
     Item {
@@ -212,19 +208,18 @@ AndroidWidgetTileBase {
 
                     Rectangle {
                         anchors.centerIn: parent
-                        width: root.todayCircleSize
+                        width: Math.min(parent.width, parent.height) * 0.85
                         height: width
                         radius: width / 2
                         color: root.todayCircleColor
-                        visible: isToday && root.todayFitsCircle
+                        visible: isToday
                     }
 
                     StyledText {
                         anchors.fill: parent
                         text: dayNumber.toString()
-                        color: !isToday ? root.labelColor
-                            : root.todayFitsCircle ? root.todayTextColor : root.todayCircleColor
-                        font.weight: !isToday ? Font.Medium : root.todayFitsCircle ? Font.Bold : Font.Black
+                        color: isToday ? root.todayTextColor : root.labelColor
+                        font.weight: isToday ? Font.Bold : Font.Medium
                         fontSizeMode: Text.Fit
                         minimumPixelSize: 7
                         font.pixelSize: root.gridCeiling

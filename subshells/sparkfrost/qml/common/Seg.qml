@@ -11,10 +11,13 @@ Rectangle {
     property string label: ""
     property bool fill: false
 
+    // Counts the parts as they are made: `count` alone can come before them.
+    property int made: 0
+
     // With `fill`: the room beside the words, shared evenly.
     readonly property real spare: {
         let words = 0;
-        for (let i = 0; i < rep.count; i++)
+        for (let i = 0; i < rep.count && root.made > 0; i++)
             words += rep.itemAt(i)?.wordW ?? 0;
         return (root.width - 4 - (root.options.length - 1) * 2 - words) / Math.max(1, root.options.length);
     }
@@ -35,7 +38,7 @@ Rectangle {
     Rectangle {
         id: thumb
         readonly property Item chosen: {
-            for (let i = 0; i < rep.count; i++) {
+            for (let i = 0; i < rep.count && root.made > 0; i++) {
                 const it = rep.itemAt(i);
                 if (it && it.on)
                     return it;
@@ -99,6 +102,7 @@ Rectangle {
         Repeater {
             id: rep
             model: root.options
+            onItemAdded: root.made++
 
             delegate: Rectangle {
                 id: seg

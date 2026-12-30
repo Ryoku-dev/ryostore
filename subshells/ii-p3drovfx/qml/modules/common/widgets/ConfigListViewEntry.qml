@@ -188,9 +188,11 @@ Item {
                     iconText: "open_in_new"
                     tooltip: Translation.tr("Open sidebar page")
                     onClicked: {
-                        var win = wrapper.QsWindow.window?.settingsController;
+                        var win = wrapper.QsWindow.window;
                         if (win && win.pageIndexById !== undefined) {
-                            win.openDestination(win.pageIndexById(wrapper.compInfo.pageId), "", wrapper.compInfo.sectionTitle ? Translation.tr(wrapper.compInfo.sectionTitle) : "");
+                            if (wrapper.compInfo.sectionTitle)
+                                win.pendingSectionHighlight = Translation.tr(wrapper.compInfo.sectionTitle);
+                            win.currentPage = win.pageIndexById(wrapper.compInfo.pageId);
                         }
                     }
                 }

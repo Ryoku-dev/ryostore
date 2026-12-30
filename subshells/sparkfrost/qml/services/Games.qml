@@ -62,7 +62,9 @@ Singleton {
     property var facts: ({})
     readonly property var info: root.infoOf(root.game)
     function infoOf(g) {
-        return g ? (root.facts[g.key] ?? ({})) : ({});
+        // Hikari says itself what its games are called and look like.
+        const own = g?.run?.launcher === "hikari" ? Hikari.games.find(h => h.key === g.key) : null;
+        return g ? (own ?? root.facts[g.key] ?? ({})) : ({});
     }
 
     readonly property string name: root.info.name || root.game?.name || ""

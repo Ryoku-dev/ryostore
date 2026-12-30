@@ -24,23 +24,8 @@ Singleton {
     readonly property bool isSource: root.languageCode === "en_US"
     property var translations: ({})
 
-    onLanguageCodeChanged: {
-        if (root.isSource)
-            root.translations = {};
-        reader.useArabicFallback = false;
-    }
-
     FileView {
-        id: reader
-        // Standalone apps have no catalogue scanner. Try the exact locale first.
-        property bool useArabicFallback: false
-        readonly property string catalogue: useArabicFallback ? "ar_SA" : root.languageCode
-        path: root.isSource ? "" : Quickshell.shellPath(`translations/${catalogue}.json`)
-        onLoadFailed: {
-            root.translations = {};
-            if (catalogue !== "ar_SA" && /^ar(?:[_-]|$)/i.test(catalogue))
-                useArabicFallback = true;
-        }
+        path: root.isSource ? "" : Quickshell.shellPath(`translations/${root.languageCode}.json`)
         onLoaded: {
             try {
                 root.translations = JSON.parse(text());

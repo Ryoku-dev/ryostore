@@ -136,24 +136,7 @@ Scope {
             required property var modelData
             screen: modelData
             
-            readonly property real mediaHide: GlobalStates.mediaEdgeHideFor(dockRoot.screen?.name ?? "")
-            LockEdgeMotion {
-                id: dockMotion
-                session: GlobalStates
-                screenName: dockRoot.screen?.name ?? ""
-                bottom: true
-                aligned: dock.dockEffectivePosition === "bottom"
-                available: !dockRoot.positionChanging && !GlobalStates.oledSaverMonitors.includes(screenName)
-                    && dockRoot.mediaHide < 1
-                shown: dockRoot.visible && !dockRoot.pushCopyCovering && trayInputArea.onScreen
-                span: dockVisualBackground.width
-                thickness: dockVisualBackground.height
-                inset: dockVisualBackground.anchors.bottomMargin
-            }
-            // Stay mapped behind the lock (dockMotion.alpha hides the content): mapping again on
-            // unlock builds a new GL context, which froze every window for ~70 ms mid-animation.
-            visible: dockMotion.available
-                && (GlobalStates.screenLocked || !GlobalStates.lockLookFor(dockMotion.screenName))
+            visible: !GlobalStates.lockLookFor(modelData ? modelData.name : "") && !positionChanging && !GlobalStates.oledSaverMonitors.includes(modelData.name) && !GlobalStates.isMediaModeActiveForScreen(modelData ? modelData.name : "")
             // using a flag for positionChanging is not really necessary, but it prevents some graphical issues caused by qml when the dock is moving
 
             // The main axis is anchored at both ends, so its length is the
@@ -198,10 +181,7 @@ Scope {
             readonly property real magExtra: enableMagnification
                 ? dockContent.maximumMagnificationExtra * (dockContent.magnificationDynamicSpacing ? 2 : 1)
                 : 0
-            // The lens holds full strength over the icons' rise and fades over
-            // as much room again above it (DockContent cross-reach): reserve both,
-            // or the fade is squeezed into the shadow pad.
-            readonly property real magCrossExtra: enableMagnification ? dockContent.maximumMagnificationCrossExtra * 2 : 0
+            readonly property real magCrossExtra: enableMagnification ? dockContent.maximumMagnificationCrossExtra : 0
 
             readonly property bool isVertical: dock.isVertical
             readonly property real dockThickness: dockRoot.sizing.dockThickness
@@ -220,17 +200,9 @@ Scope {
                 readonly property real reserved: dockRoot.exclusiveZone
                 readonly property real shown: (dockRoot.isFullWidth && dockRoot.reveal) ? dockRoot.unmagnifiedThickness : 0
                 readonly property real concave: dockRoot.isFullWidthConcave ? dockRoot.concaveCornerRadius : 0
-                readonly property bool revealed: dockRoot.reveal && dockRoot.visible
-                // Distance from the screen edge to the dock's inner edge, accounting
-                // for style (floating gap, attached tray, or full-width concave corners).
-                readonly property real trayExtent: dock.isVertical ? dockRoot.sizing.backgroundWidth : dockRoot.sizing.backgroundHeight
-                readonly property real blurExtent: dockRoot.sizing.surfaceMargin + trayExtent
-                    + (dockRoot.isFullWidthConcave ? dockRoot.concaveCornerRadius * 0.5 : 0)
-
-                readonly property real length: dock.isVertical ? dockRoot.sizing.dockHeight : dockRoot.sizing.dockWidth
 
                 function publish() {
-                    GlobalStates.setDockInset(editInsetPublisher.screenName, editInsetPublisher.side, editInsetPublisher.thickness, editInsetPublisher.reserved, editInsetPublisher.shown, editInsetPublisher.concave, editInsetPublisher.revealed, editInsetPublisher.blurExtent, editInsetPublisher.length);
+                    GlobalStates.setDockInset(editInsetPublisher.screenName, editInsetPublisher.side, editInsetPublisher.thickness, editInsetPublisher.reserved, editInsetPublisher.shown, editInsetPublisher.concave);
                 }
 
                 onSideChanged: publish()
@@ -238,24 +210,17 @@ Scope {
                 onReservedChanged: publish()
                 onShownChanged: publish()
                 onConcaveChanged: publish()
-                onRevealedChanged: publish()
-                onBlurExtentChanged: publish()
-                onLengthChanged: publish()
                 Component.onCompleted: publish()
                 Component.onDestruction: GlobalStates.setDockInset(editInsetPublisher.screenName, "", 0)
             }
 
             readonly property bool anySidebarOpen: GlobalStates.effectiveLeftOpen || GlobalStates.effectiveRightOpen
 
-            readonly property bool hiddenBySidebar: GlobalStates.connectModeActive && !GlobalStates.editMode && (
-                (GlobalStates.effectiveLeftMonitor === dockMotion.screenName && (GlobalStates.effectiveLeftOpen || GlobalStates.animatedLeftSidebarWidth > 0))
-                || (GlobalStates.effectiveRightMonitor === dockMotion.screenName && (GlobalStates.effectiveRightOpen || GlobalStates.animatedRightSidebarWidth > 0)))
-
             // Connect mode draws the sidebars inside the top layer, which ignores every
             // exclusive zone: a pinned vertical dock on the sidebar's edge would sit under
             // it. It rides along instead, the way the connected vertical bar does. Separate
             // sidebars (default, Float+Connect) are their own surfaces and sit beside it.
-            readonly property bool sidebarPushes: !hiddenBySidebar && dock.pinned && dock.isVertical
+            readonly property bool sidebarPushes: dock.pinned && dock.isVertical
                 && GlobalStates.connectModeActive && !GlobalStates.connectSidebarsSeparate
             readonly property bool pushSideIsLeft: dock.dockEffectivePosition === "left"
             readonly property bool pushSideOnScreen: (dockRoot.screen?.name ?? "")
@@ -375,7 +340,7 @@ Scope {
             }
 
             readonly property bool blockHoverInFullscreen: Config.options?.dock?.blockHoverInFullscreen ?? true
-            readonly property bool hoverBlocked: hiddenBySidebar || (blockHoverInFullscreen && hasFullscreenWindow)
+            readonly property bool hoverBlocked: blockHoverInFullscreen && hasFullscreenWindow
             readonly property bool effectiveHoverToReveal: (Config.options?.dock?.hoverToReveal ?? true) && !hoverBlocked
 
             // Edit Mode holds the dock revealed: its viewport reserves the dock's edge whatever the
@@ -391,8 +356,7 @@ Scope {
             // zone, and shows on hover like an unpinned one (when hover is allowed there).
             readonly property bool pinnedShown: dock.pinned && !dockRoot.hasFullscreenWindow
             readonly property bool hideOnEmptyWorkspace: Config.options?.dock?.hideOnEmptyWorkspace ?? false
-            property bool reveal: !hiddenBySidebar && (dockMotion.holdOpen || (dockRoot.mediaHide > 0 && dockRoot.mediaHide < 1) || revealWanted)
-            readonly property bool revealWanted: !GlobalStates.presetBarHidden && !dockRoot.realGnomeOverviewOpen && (dockRoot.pinnedShown || GlobalStates.editMode || DockPresets.isSwitchingPreset || (!anySidebarOpen && ((dockRoot.effectiveHoverToReveal && dockMouseArea.containsMouse) || (dockContent.requestDockShow) || (!dockRoot.hideOnEmptyWorkspace && workspaceEmpty && !isSpecialWorkspaceOpen && (!(Config.options?.dock.showOnlyOnFocusedMonitor ?? false) || isFocusedMonitor)))))
+            property bool reveal: !GlobalStates.presetBarHidden && !dockRoot.realGnomeOverviewOpen && (dockRoot.pinnedShown || GlobalStates.editMode || DockPresets.isSwitchingPreset || (!anySidebarOpen && ((dockRoot.effectiveHoverToReveal && dockMouseArea.containsMouse) || (dockContent.requestDockShow) || (!dockRoot.hideOnEmptyWorkspace && workspaceEmpty && !isSpecialWorkspaceOpen && (!(Config.options?.dock.showOnlyOnFocusedMonitor ?? false) || isFocusedMonitor)))))
             property bool positionChanging: false
 
             // TODO: check for multi-monitor situations
@@ -565,15 +529,13 @@ Scope {
                 || (dockRoot.enableMagnification && !dockRoot.pinnedShown)
                 || (dockMouseArea.containsMouse && (dockRoot.enableMagnification || !dockRoot.pinnedShown))
             mask: Region {
-                item: dockMotion.progress > 0 ? null : dockRoot.fullInputMask ? dockMouseArea : trayInputArea
+                item: dockRoot.fullInputMask ? dockMouseArea : trayInputArea
             }
 
             // The tray in window coordinates (dockMouseArea › dockSurfaceHost,
             // which fills it, › dockVisualBackground), following its slides.
             Item {
                 id: trayInputArea
-                readonly property bool onScreen: x + width > 1 && x < dockRoot.width - 1
-                    && y + height > 1 && y < dockRoot.height - 1
                 x: dockMouseArea.x + dockVisualBackground.x
                 y: dockMouseArea.y + dockVisualBackground.y
                 width: dockVisualBackground.width
@@ -607,7 +569,7 @@ Scope {
                 id: dockMouseArea
                 hoverEnabled: dockRoot.reveal || dockRoot.effectiveHoverToReveal
                 // The top layer's snapshot stands in for it while a sidebar slides it.
-                opacity: dockRoot.pushCopyCovering ? 0 : dockMotion.alpha
+                opacity: dockRoot.pushCopyCovering ? 0 : 1
 
                 property real hoverRegion: Config.options?.dock?.hoverRegionHeight ?? 2
                 property real hiddenOffset: dockRoot.dockThickness - hoverRegion
@@ -709,18 +671,6 @@ Scope {
                     id: dockSurfaceHost
                     anchors.fill: parent
                     clip: false
-                    readonly property real edgeSlide: Math.max(dockMotion.slide, dockRoot.mediaHide)
-                    layer.enabled: dockMotion.filtering && GraphicsInfo.api !== GraphicsInfo.Software
-                    layer.smooth: true
-                    layer.mipmap: true
-                    layer.effect: LockEdgeBlur { motion: dockMotion }
-                    transform: Translate {
-                        x: -dockVisualBackground.lensShift * dockMotion.fold
-                            + (dock.dockEffectivePosition === "left" ? -1 : 1)
-                            * (dock.isVertical ? dockRoot.dockThickness + dockRoot.sidebarPush : 0) * dockSurfaceHost.edgeSlide
-                        y: dockMotion.shiftY + (dock.dockEffectivePosition === "top" ? -1 : 1)
-                            * (dock.isVertical ? 0 : dockRoot.dockThickness) * dockSurfaceHost.edgeSlide
-                    }
 
                     // A layer shadow re-allocates its texture on every frame
                     // the lens resizes the tray; this one is drawn directly.
@@ -785,10 +735,6 @@ Scope {
                         }
                         anchors.horizontalCenterOffset: dock.isVertical ? 0 : lensShift
                         anchors.verticalCenterOffset: dock.isVertical ? lensShift : 0
-                        // Centred items snap to whole pixels by default; with a
-                        // width that changes every lens frame the whole tray
-                        // stepped a pixel sideways and its edge flickered.
-                        anchors.alignWhenCentered: false
 
                         // Clear old anchors before installing the new edge. Conditional
                         // anchors can overlap during a preset change, stretch the tray
@@ -939,18 +885,8 @@ Scope {
                             const url = drag.urls[0]?.toString() ?? ""
                             dockContent.externalDragIcon = dockContent.mimeIconFromPath(url)
                             dockContent.externalDragOver = true
-                            moveOver(drag)
-                        }
-                        function moveOver(drag) {
-                            const p = fileDropArea.mapToItem(dockContent, drag.x, drag.y)
-                            dockContent.updateFileDrop(p.x, p.y)
-                        }
-                        onPositionChanged: (drag) => {
-                            if (dockContent.externalDragOver)
-                                moveOver(drag)
                         }
                         onExited: {
-                            dockContent.clearFileDrop()
                             //console.log("[Dock] External drag exited")
                             dockContent.externalDragIcon = ""
                             dockContent.externalDragOver = false
@@ -958,7 +894,8 @@ Scope {
                         onDropped: (drop) => {
                             if (!drop.hasUrls) return
                             //console.log("[Dock] External drag dropped")
-                            dockContent.dropFiles(Array.from(drop.urls))
+                            for (let i = 0; i < drop.urls.length; i++)
+                                TaskbarApps.addPinnedFile(drop.urls[i])
                             drop.accept(Qt.CopyAction)
                             dockContent.externalDragIcon = ""
                             dockContent.externalDragOver = false
@@ -1000,8 +937,6 @@ Scope {
                         availableMainExtent: Math.max(0, dockRoot.sizing.trayMainCap
                             - (dockRoot.isDynamicIsland ? dockRoot.concaveCornerRadius * 2 : 0))
                         dockRevealed: dockRoot.reveal
-                        revealPointer: () => dockMouseArea.containsMouse
-                            ? dockMouseArea.mapToItem(dockContent, dockMouseArea.mouseX, dockMouseArea.mouseY) : null
                         dockWindowVisible: dockRoot.visible
                         onTogglePinRequested: {
                             Config.options.dock.pinnedOnStartup = !dock.pinned

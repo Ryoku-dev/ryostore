@@ -44,7 +44,6 @@ Canvas {
         function onMemoryUsedPercentageChanged() { if (root.dialStyle === "full_pixel3") root.requestPaint(); }
     }
 
-    onHideMinutePillAreaChanged: requestPaint()
     onDialStyleChanged:        requestPaint()
     onShowMinuteDotChanged:    requestPaint()
     onBoldFontChanged:         requestPaint()
@@ -52,9 +51,6 @@ Canvas {
     onTextColorChanged:        requestPaint()
     onSubtextColorChanged:     requestPaint()
     onAccentColorChanged:      requestPaint()
-
-    readonly property string dialFamily: Appearance.font.family.numbers
-    onDialFamilyChanged: requestPaint()
 
     onPaint: {
         var ctx = getContext("2d");
@@ -64,12 +60,12 @@ Canvas {
 
         var cx = width / 2;
         var cy = height / 2;
-        var fontWeight = boldFont ? "bold " : "";
+        var fontWeight = boldFont ? "bold " : "bold ";
 
         // ── STYLE 1: CONCENTRIC ──
         if (dialStyle === "concentric") {
             ctx.save();
-            ctx.font = fontWeight + Math.round(width * 0.034) + "px " + dialFamily;
+            ctx.font = fontWeight + Math.round(width * 0.034) + "px sans-serif";
             ctx.fillStyle = subtextColor;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -79,8 +75,6 @@ Canvas {
 
             for (var i = 0; i < 30; i++) {
                 var val = i * 2;
-                if (hideMinutePillArea && (val === 14 || val === 16))
-                    continue;
                 var valStr = val < 10 ? "0" + val : "" + val;
                 var angle = -Math.PI / 2 + (i * Math.PI / 15);
 
@@ -96,7 +90,7 @@ Canvas {
             ctx.restore();
 
             ctx.save();
-            ctx.font = fontWeight + Math.round(width * 0.052) + "px " + dialFamily;
+            ctx.font = fontWeight + Math.round(width * 0.052) + "px sans-serif";
             ctx.fillStyle = textColor;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -118,8 +112,6 @@ Canvas {
             ];
 
             innerNumbers.forEach(function (item) {
-                if (hideMinutePillArea && item.val === "15")
-                    return;
                 var tx = cx + Math.cos(item.angle) * r_inner;
                 var ty = cy + Math.sin(item.angle) * r_inner;
 
@@ -163,7 +155,7 @@ Canvas {
         // ── STYLE 2: OUTER ONLY ──
         else if (dialStyle === "outer_only") {
             ctx.save();
-            ctx.font = fontWeight + Math.round(width * 0.038) + "px " + dialFamily;
+            ctx.font = fontWeight + Math.round(width * 0.038) + "px sans-serif";
             ctx.fillStyle = textColor;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -192,7 +184,7 @@ Canvas {
         // ── STYLE 3: INNER ONLY ──
         else if (dialStyle === "inner_only") {
             ctx.save();
-            ctx.font = fontWeight + Math.round(width * 0.05) + "px " + dialFamily;
+            ctx.font = fontWeight + Math.round(width * 0.05) + "px sans-serif";
             ctx.fillStyle = textColor;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -221,7 +213,7 @@ Canvas {
         // ── STYLE 4: FULL DENSE ──
         else if (dialStyle === "full_dense") {
             ctx.save();
-            ctx.font = fontWeight + Math.round(width * 0.03) + "px " + dialFamily;
+            ctx.font = fontWeight + Math.round(width * 0.03) + "px sans-serif";
             ctx.fillStyle = subtextColor;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -235,7 +227,7 @@ Canvas {
                 ctx.fillText(valStr, cx + Math.cos(angle) * r_dense_outer, cy + Math.sin(angle) * r_dense_outer);
             }
 
-            ctx.font = fontWeight + Math.round(width * 0.045) + "px " + dialFamily;
+            ctx.font = fontWeight + Math.round(width * 0.045) + "px sans-serif";
             ctx.fillStyle = textColor;
             for (var j = 0; j < 12; j++) {
                 var val = j * 5;
@@ -263,7 +255,7 @@ Canvas {
             ctx.strokeStyle = accentColor;
             ctx.stroke();
 
-            ctx.font = fontWeight + Math.round(width * 0.04) + "px " + dialFamily;
+            ctx.font = fontWeight + Math.round(width * 0.04) + "px sans-serif";
             ctx.fillStyle = textColor;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -293,7 +285,7 @@ Canvas {
             function ac(c, a) { return ColorUtils.applyAlpha(c, a); }
 
             // 1. Outer Ring: 12 numbers (00..55) + 4 radial capsule ticks between each
-            ctx.font = "bold " + Math.round(width * 0.040) + "px " + dialFamily;
+            ctx.font = "bold " + Math.round(width * 0.040) + "px sans-serif";
             ctx.fillStyle = subtextColor;
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
@@ -320,7 +312,7 @@ Canvas {
 
             // 2. Middle Ring: 4 COMPLICATION ARCS WITH CLEAN TYPOGRAPHY
             function drawCurvedArcText(text, centerAngle, radius, fontPx, fillCol) {
-                ctx.font = "bold " + fontPx + "px " + dialFamily;
+                ctx.font = "bold " + fontPx + "px sans-serif";
                 ctx.fillStyle = fillCol;
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
@@ -374,7 +366,7 @@ Canvas {
 
                 // Curved Text Label attached to the start of the arc
                 var labelFontPx = Math.round(width * 0.034);
-                ctx.font = "bold " + labelFontPx + "px " + dialFamily;
+                ctx.font = "bold " + labelFontPx + "px sans-serif";
                 var labelWidthPx = ctx.measureText(labelText).width;
                 var labelArcLen = (labelWidthPx / r_arc_track) + 0.08;
 
@@ -446,7 +438,7 @@ Canvas {
                     ctx.save();
                     ctx.translate(tx_in, ty_in);
                     ctx.rotate(rot_in);
-                    ctx.font = "bold " + Math.round(width * 0.044) + "px " + dialFamily;
+                    ctx.font = "bold " + Math.round(width * 0.044) + "px sans-serif";
                     ctx.fillStyle = textColor;
                     ctx.textAlign = "center";
                     ctx.textBaseline = "middle";

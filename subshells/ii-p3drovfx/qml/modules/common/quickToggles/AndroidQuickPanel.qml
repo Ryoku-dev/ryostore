@@ -43,8 +43,6 @@ AbstractQuickPanel {
     // unused-toggle tray publishes its natural height and never steals a drag from the
     // surrounding Flickable; horizontal paging remains local to this component.
     property bool externalVerticalScroll: false
-    // Edit mode: a drag that starts on a grid tile is the tile's, not the host's scroll.
-    property bool tileDragsFirst: false
     // Gesture-driven hosts feed their 0→1 pull progress here so the sliders and the tile grid
     // come in one after the other instead of appearing at once. 1.0 = fully revealed (ii).
     property real revealProgress: 1.0
@@ -55,17 +53,12 @@ AbstractQuickPanel {
     Layout.fillWidth: true
     Layout.alignment: Qt.AlignHCenter
 
-    property bool prefetchAdjacentPages: false
-
     // Current page index
     property int currentPage: 0
     property int _lastPage: 0
     property int _prevCurrentPage: 0
 
     property int entranceTrigger: -1
-    // A newly constructed tile must not replay the sidebar entrance on navigation.
-    property int gridEntranceTrigger: -1
-    onEntranceTriggerChanged: gridEntranceTrigger = entranceTrigger
 
     Connections {
         target: GlobalStates
@@ -448,10 +441,6 @@ AbstractQuickPanel {
     // the panel padding; inside one it gets sliced, so the tray has to hand those
     // 6px back on both sides.
     readonly property real trayBadgeOverhang: 6
-    // What the panel needs above the tray. A host reads it to tell when the budget leaves
-    // too little for browsing and it should scroll the whole panel (externalVerticalScroll).
-    readonly property real fixedContentHeight: root.editMode
-        ? unusedTogglesLoader.y + root.padding * 2 : root.implicitHeight
     readonly property real trayMaxHeight: {
         if (root.maxContentHeight <= 0)
             return -1;
@@ -692,14 +681,19 @@ AbstractQuickPanel {
                             property bool isCurrent: root.currentPage === index
                             property list<var> pageToggles: root.positionedPages[index] || []
 
-                            QuickTogglePageLoader {
+                            // Only keep the active page loaded at rest. Adjacent pages load
+                            // on demand during swipe/snap transitions, and all pages load in
+                            // editMode so cross-page drag/reorder works without interruption.
+                            readonly property bool pageLoaded: root.editMode
+                                || pageContainer.isCurrent
+                                || ((flickable.dragging || flickable.moving || snapAnimation.running)
+                                    && (Math.abs(pageContainer.index - root.currentPage) <= 1
+                                        || pageContainer.index === root._lastPage))
+
+                            Loader {
                                 id: pageContentLoader
-                                pageIndex: pageContainer.index
-                                currentPage: root.currentPage
-                                previousPage: root._lastPage
-                                transitioning: flickable.dragging || flickable.moving || snapAnimation.running
-                                prefetch: root.prefetchAdjacentPages && root.pagingEnabled
-                                editing: root.editMode
+                                active: pageContainer.pageLoaded
+                                asynchronous: false
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 anchors.top: parent.top
                                 width: root.gridWidth
@@ -733,7 +727,7 @@ AbstractQuickPanel {
                                             gridColumns: root.columns
                                             panel: root
                                             gridRef: pageContentCanvas
-                                            entranceTrigger: root.gridEntranceTrigger
+                                            entranceTrigger: root.entranceTrigger
 
                                             onOpenAudioOutputDialog: root.openAudioOutputDialog()
                                             onOpenAudioInputDialog: root.openAudioInputDialog()
@@ -1220,7 +1214,6 @@ AbstractQuickPanel {
 
     // Keep flickable in sync with currentPage
     onCurrentPageChanged: {
-        root.gridEntranceTrigger = -1;
         root._lastPage = root._prevCurrentPage;
         root._prevCurrentPage = root.currentPage;
         if (!flickable.moving) {

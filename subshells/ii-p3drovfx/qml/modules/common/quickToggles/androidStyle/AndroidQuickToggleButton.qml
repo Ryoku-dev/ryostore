@@ -26,28 +26,7 @@ Item {
     // Catalog spans own packing; the visual surface owns continuous morph progress.
     readonly property int effectiveSizeW: root.catalogSize[0]
     readonly property int effectiveSizeH: root.catalogSize[1]
-    // What the row's leftover space added to this tile (QuickToggleLayout's justify pass,
-    // next to a square 1x1 tile). It is not a resize: read as one, the tile sat half way
-    // between two sizes and drew both faces, the 3-way slider over the name and status.
-    // Kept as it was for the length of a resize, so the drag starts from the resting face.
-    property real stretchExtra: 0
-    readonly property real morphWidth: visualButton.width - root.stretchExtra
-    function syncStretchExtra() {
-        if (editableItem.resizing)
-            return;
-        const span = root.effectiveSizeW;
-        const nominal = span === 0 ? root.baseCellHeight
-            : span * root.baseCellWidth + (span - 1) * root.cellSpacing;
-        root.stretchExtra = Math.max(0, root.width - nominal);
-    }
-    onWidthChanged: root.syncStretchExtra()
-    onEffectiveSizeWChanged: root.syncStretchExtra()
-    onBaseCellWidthChanged: root.syncStretchExtra()
-    Connections {
-        target: editableItem
-        function onResizingChanged() { root.syncStretchExtra(); }
-    }
-    readonly property real morphWideProgress: Resize.progress(root.morphWidth,
+    readonly property real morphWideProgress: Resize.progress(visualButton.width,
         root.baseCellWidth, root.baseCellWidth * 2 + root.cellSpacing)
     readonly property real morphTallProgress: Resize.progress(visualButton.height,
         root.baseCellHeight, root.baseCellHeight * 2 + root.cellSpacing)
@@ -55,7 +34,7 @@ Item {
     readonly property real resizeDirectionY: editableItem.directionY
     readonly property real threeWayProgress: root.is3Way && (Config.options.sidebar.quickToggles.useThreeWaySliders ?? false)
         ? root.morphWideProgress * (1 - root.morphTallProgress)
-            * (1 - Resize.progress(root.morphWidth, root.baseCellWidth * 2 + root.cellSpacing,
+            * (1 - Resize.progress(visualButton.width, root.baseCellWidth * 2 + root.cellSpacing,
                 root.baseCellWidth * 3 + root.cellSpacing * 2)) : 0
     property string expandedIconShape: "Circle"
     property Component expandedIconComponent: null
@@ -131,10 +110,6 @@ Item {
     property bool hovered: (visualButton.hovered || visualButton.mouseArea.containsMouse)
                            || (root.editMode && editableItem.containsMouse)
 
-    // "Turn on/off" while the pointer is on the face's power spot; the tile's one tooltip
-    // carries it, since a second one landed on top of the description.
-    property string powerHint: ""
-
     // Signals
     signal openMenu
 
@@ -155,8 +130,6 @@ Item {
 
     // Optional custom layout for 1x2 (tall) size — set by subclasses to override tallLayout
     property Component tall1x2OverrideComponent: null
-    // Replaces ExpressiveQuickToggleContent when the expressive style is on (any size).
-    property Component expressiveOverrideComponent: null
 
     // Optional background icon for wifi signal effect (ghost behind foreground)
     property string backgroundIcon: ""
@@ -308,9 +281,7 @@ Item {
         readonly property real fullRadius: Math.min(width, height) / 2
         readonly property real squareMorphProgress: Resize.progress(width, root.baseCellHeight, root.baseCellWidth)
         buttonRadius: Config.options.appearance.sharpMode ? 0 : root.expressive ? root.expressiveRadius(width, height) : (
-            !root.toggled && root.effectiveSizeW === 1 && root.effectiveSizeH === 1
-                ? Math.min(fullRadius, root.scaled(Appearance.rounding.normal))
-            : width < root.baseCellWidth
+            width < root.baseCellWidth
                 ? (root.toggled
                     ? Resize.mix(fullRadius, root.scaled(Appearance.rounding.large), squareMorphProgress)
                     : Resize.mix(root.scaled(Appearance.rounding.large), fullRadius, squareMorphProgress))
@@ -380,17 +351,13 @@ Item {
                 directionX: root.resizeDirectionX
                 directionY: root.resizeDirectionY
                 travel: root.scaled(12)
-                Component {
-                    id: expressiveDefaultFace
-                    ExpressiveQuickToggleContent {
-                        tile: root
-                        button: visualButton
-                    }
-                }
                 Loader {
                     anchors.fill: parent
                     active: root.expressive
-                    sourceComponent: root.expressiveOverrideComponent ?? expressiveDefaultFace
+                    sourceComponent: ExpressiveQuickToggleContent {
+                        tile: root
+                        button: visualButton
+                    }
                 }
             }
             Loader {

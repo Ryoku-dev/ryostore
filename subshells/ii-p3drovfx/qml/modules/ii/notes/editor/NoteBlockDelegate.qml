@@ -44,8 +44,6 @@ Item {
                 return imageComponent;
             if (root.block.type === "code")
                 return codeComponent;
-            if (root.block.type === "embed")
-                return latexComponent;
             if (root.block.type === "table")
                 return tableComponent;
             if (root.block.type === "ink")
@@ -89,11 +87,6 @@ Item {
     Component {
         id: codeComponent
         NoteCodeBlock {}
-    }
-
-    Component {
-        id: latexComponent
-        NoteLatexBlock {}
     }
 
     Component {

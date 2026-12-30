@@ -215,7 +215,6 @@ AbstractBackgroundWidget {
                     anchors.leftMargin: parent.width * root.cfgMinutePillLeftMargin
                     shown: root.cfgMinuteStyle !== "hide"
                     sourceComponent: ConcentricMinutePill {
-                        availableWidth: clockContainer.width * (1 - root.cfgMinutePillLeftMargin)
                         baseWidth: clockContainer.width
                         minuteStyle: root.cfgMinuteStyle
                         boldFont: root.cfgBoldFont

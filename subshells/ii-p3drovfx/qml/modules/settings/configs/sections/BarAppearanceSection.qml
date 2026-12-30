@@ -51,8 +51,9 @@ ColumnLayout {
                 id: cornerStyleSelector
                 currentValue: Config.options.bar.cornerStyle
                 onSelected: (newValue) => {
-                    if (newValue === 3 && ShellModePolicy.connectModeActive)
-                        return;
+                    if (newValue === 3 && !Config.options.bar.vertical && Config.options.sidebar.sidebarStyle === "connect") {
+                        Config.options.sidebar.sidebarStyle = "default";
+                    }
                     Config.options.bar.cornerStyle = newValue;
                 }
                 options: {
@@ -72,8 +73,7 @@ ColumnLayout {
                     }, {
                         "displayName": Translation.tr("Dynamic Island"),
                         "icon": "water_drop",
-                        "value": 3,
-                        "enabled": !ShellModePolicy.connectModeActive
+                        "value": 3
                     }];
                     if (Config.options.bar.barBackgroundStyle === 3) {
                         opts[2].enabled = false;

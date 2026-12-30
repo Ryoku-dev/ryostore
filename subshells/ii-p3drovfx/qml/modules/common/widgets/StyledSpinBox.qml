@@ -51,7 +51,6 @@ SpinBox {
 
     down.indicator: Rectangle {
         id: downIndicatorRect
-        opacity: enabled ? 1 : 0.38
         anchors {
             verticalCenter: parent.verticalCenter
             left: parent.left
@@ -88,7 +87,6 @@ SpinBox {
 
     up.indicator: Rectangle {
         id: upIndicatorRect
-        opacity: enabled ? 1 : 0.38
         anchors {
             verticalCenter: parent.verticalCenter
             right: parent.right

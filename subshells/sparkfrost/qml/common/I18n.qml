@@ -793,9 +793,9 @@ Singleton {
                 ja: "今後の天気"
             },
             "weatherNoCity": {
-                ro: "Alege orașul din Setări → Vreme",
-                en: "Choose your city in Settings → Weather",
-                ja: "設定 → 天気 で都市を選んでください"
+                ro: "Alege orașul din Setări → Limbă și loc",
+                en: "Choose your city in Settings → Language & place",
+                ja: "設定 → 言語と地域 で都市を選んでください"
             },
             "weatherOffline": {
                 ro: "Vremea nu e disponibilă acum",
@@ -1524,11 +1524,6 @@ Singleton {
                 en: "Search apps, games, windows…",
                 ja: "アプリ・ゲーム・ウィンドウを検索…"
             },
-            "lnFound": {
-                ro: "%1 găsite",
-                en: "%1 found",
-                ja: "%1件"
-            },
             "lnNothing": {
                 ro: "Nimic cu numele ăsta",
                 en: "Nothing by that name",
@@ -1795,9 +1790,9 @@ Singleton {
                 ja: "システム"
             },
             "appearanceDesc": {
-                ro: "Cât de mult se vede wallpaper-ul prin sticlă și cât de mată e gheața",
-                en: "How much of the wallpaper shows through the glass, and how frosted it is",
-                ja: "ガラス越しの壁紙の見え方と、すりガラスの強さ"
+                ro: "Ediția, tema, culorile și transparența",
+                en: "Edition, theme, colours and transparency",
+                ja: "エディション、テーマ、色、透明度"
             },
             "transparency": {
                 ro: "Transparență",
@@ -5305,9 +5300,9 @@ Singleton {
                 ja: "バックグラウンドのアプリ"
             },
             "trayButtonDesc": {
-                ro: "Un buton în bară care deschide lista programelor din fundal (Vesktop, Steam, …). Apare doar când există vreunul.",
-                en: "A bar button that opens the list of programs in the background (Vesktop, Steam, …). It shows only when there is one.",
-                ja: "バックグラウンドのプログラム（Vesktop、Steam など）の一覧を開くバーのボタン。ある時だけ表示されます。"
+                ro: "Un buton în bară care deschide lista programelor din fundal (Vesktop, Steam, …).",
+                en: "A bar button that opens the list of programs in the background (Vesktop, Steam, …).",
+                ja: "バックグラウンドのプログラム（Vesktop、Steam など）の一覧を開くバーのボタン。"
             },
             "trayPassive": {
                 ro: "Și cele inactive",
@@ -7743,6 +7738,226 @@ Singleton {
                 ro: "Se alege în Ryoku Settings → Lock screen",
                 en: "Chosen in Ryoku Settings → Lock screen",
                 ja: "Ryoku Settings → Lock screen で選択"
+            },
+            "hkFailed": {
+                ro: "%1 nu a pornit",
+                en: "%1 did not start",
+                ja: "%1 を起動できません"
+            },
+            "hkGame": {
+                ro: "Jocul",
+                en: "The game",
+                ja: "ゲーム"
+            },
+            "hkStop": {
+                ro: "Oprește jocul",
+                en: "Stop the game",
+                ja: "ゲームを終了"
+            },
+            "hkStarts": {
+                ro: "Pornește…",
+                en: "Starting…",
+                ja: "起動中…"
+            },
+            "hkPlaying": {
+                ro: "Se joacă",
+                en: "Playing",
+                ja: "プレイ中"
+            },
+            "dkLauncher": {
+                ro: "Lansator",
+                en: "Launcher",
+                ja: "ランチャー"
+            },
+            "dkGames": {
+                ro: "Jocuri",
+                en: "Games",
+                ja: "ゲーム"
+            },
+            "dkNoGames": {
+                ro: "Aici apar jocurile instalate din Steam, Epic, GOG, Lutris și Hikari",
+                en: "Games installed from Steam, Epic, GOG, Lutris and Hikari appear here",
+                ja: "Steam、Epic、GOG、Lutris、Hikari のゲームがここに並びます"
+            },
+            "dkAgain": {
+                ro: "Fereastră nouă",
+                en: "New window",
+                ja: "新しいウィンドウ"
+            },
+            "dkPin": {
+                ro: "Ține în dock",
+                en: "Keep in the dock",
+                ja: "Dockに追加"
+            },
+            "dkUnpin": {
+                ro: "Scoate din dock",
+                en: "Remove from the dock",
+                ja: "Dockから外す"
+            },
+            "dkCloseAll": {
+                ro: "Închide toate ferestrele",
+                en: "Close all windows",
+                ja: "すべてのウィンドウを閉じる"
+            },
+            "dock": {
+                ro: "Dock",
+                en: "Dock",
+                ja: "Dock"
+            },
+            "dockDesc": {
+                ro: "Programele fixate și cele deschise, pe marginea ecranului",
+                en: "Your pinned and open programs along the edge of the screen",
+                ja: "固定したアプリと開いているアプリを画面の端に表示"
+            },
+            "dockEdge": {
+                ro: "Unde stă",
+                en: "Where it stands",
+                ja: "位置"
+            },
+            "dockEdgeDesc": {
+                ro: "Marginea ecranului",
+                en: "The edge of the screen",
+                ja: "画面のどの端に置くか"
+            },
+            "dkNever": {
+                ro: "Niciodată",
+                en: "Never",
+                ja: "隠さない"
+            },
+            "dkWindows": {
+                ro: "La ferestre",
+                en: "With windows",
+                ja: "ウィンドウ時"
+            },
+            "dkAlways": {
+                ro: "Mereu",
+                en: "Always",
+                ja: "常に"
+            },
+            "dkBottom": {
+                ro: "Jos",
+                en: "Bottom",
+                ja: "下"
+            },
+            "dkLeft": {
+                ro: "Stânga",
+                en: "Left",
+                ja: "左"
+            },
+            "dkRight": {
+                ro: "Dreapta",
+                en: "Right",
+                ja: "右"
+            },
+            "dkAuto": {
+                ro: "Automat",
+                en: "Auto",
+                ja: "自動"
+            },
+            "dkTop": {
+                ro: "Sus",
+                en: "Top",
+                ja: "上"
+            },
+            "dockSize": {
+                ro: "Mărimea iconițelor",
+                en: "Icon size",
+                ja: "アイコンの大きさ"
+            },
+            "dockSizeDesc": {
+                ro: "Se micșorează singure când nu mai încap",
+                en: "They shrink by themselves when the row is full",
+                ja: "入りきらないときは自動で縮小"
+            },
+            "dockHide": {
+                ro: "Se ascunde singur",
+                en: "Hides by itself",
+                ja: "自動で隠す"
+            },
+            "dockHideDesc": {
+                ro: "Revine când duci mouse-ul la margine. „La ferestre” îl lasă pe loc unde nu e nimic deschis",
+                en: "Back when the pointer reaches the edge. “With windows” leaves it up where nothing is open",
+                ja: "端にポインターを当てると戻ります。「ウィンドウ時」は何も開いていない画面では出たままです"
+            },
+            "dockMagnify": {
+                ro: "Iconițele cresc sub mouse",
+                en: "Icons grow under the pointer",
+                ja: "ポインターの下でアイコンを拡大"
+            },
+            "dockMagnifyDesc": {
+                ro: "Cea de sub mouse și vecinele ei",
+                en: "The one under it and its neighbours",
+                ja: "選んだアイコンとその隣を拡大"
+            },
+            "hikari": {
+                ro: "Jocurile din Hikari",
+                en: "Games from Hikari",
+                ja: "Hikari のゲーム"
+            },
+            "hikariDesc": {
+                ro: "Hikari pornește și oprește jocurile pe care le are, din lansator și din dock",
+                en: "Hikari starts and stops the games it has, from the launcher and the dock",
+                ja: "ランチャーとDockから Hikari のゲームを起動・終了"
+            },
+            "hikariOn": {
+                ro: "Conectat: %1 jocuri",
+                en: "Connected: %1 games",
+                ja: "接続中：%1 本"
+            },
+            "tab_dock": {
+                ro: "Dock și ferestre",
+                en: "Dock & windows",
+                ja: "Dockとウィンドウ"
+            },
+            "dockPageDesc": {
+                ro: "Bara de aplicații și ecranul cu toate ferestrele",
+                en: "The row of apps and the view of every window",
+                ja: "アプリの並ぶDockと、全ウィンドウの一覧"
+            },
+            "secDock": {
+                ro: "Dock",
+                en: "Dock",
+                ja: "Dock"
+            },
+            "tab_region": {
+                ro: "Limbă și loc",
+                en: "Language & place",
+                ja: "言語と地域"
+            },
+            "regionDesc": {
+                ro: "Limba interfeței, locul pentru vreme și unitățile",
+                en: "The interface's language, where the weather is for, and its units",
+                ja: "表示言語、天気の地域と単位"
+            },
+            "grpLook": {
+                ro: "Cum arată",
+                en: "Look",
+                ja: "見た目"
+            },
+            "grpParts": {
+                ro: "Părțile lui",
+                en: "Parts",
+                ja: "構成"
+            },
+            "grpDaily": {
+                ro: "Al tău",
+                en: "Yours",
+                ja: "あなた"
+            },
+            "grpSystem": {
+                ro: "Calculator",
+                en: "Computer",
+                ja: "パソコン"
+            },
+            "moreRows": {
+                ro: "Mai multe",
+                en: "More",
+                ja: "詳細"
+            },
+            "lessRows": {
+                ro: "Mai puține",
+                en: "Fewer",
+                ja: "閉じる"
             }
         })
 }

@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
-import "../../../../.."
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../../common/functions"
@@ -28,7 +27,7 @@ Item {
     readonly property color colBtnSecondaryHover: Appearance.colors.colSecondaryContainerHover
     readonly property color colBtnSecondaryActive: Appearance.colors.colSecondaryContainerActive
     readonly property color colBtnPlayBg: Appearance.colors.colPrimary
-    readonly property color colBtnPlayHover: Appearance.colors.colPrimaryHover
+    readonly property color colBtnPlayRipple: Appearance.colors.colPrimaryHover
     readonly property color colBtnPlayIcon: Appearance.colors.colOnPrimary
     readonly property color colBtnIcon: Appearance.colors.colOnSecondaryContainer
     readonly property color colAlbumBorder: Appearance.m3colors.m3surfaceContainer
@@ -240,8 +239,7 @@ Item {
                                 Layout.topMargin: 3
                                 colBackground: "transparent"
                                 colBackgroundHover: root.colBtnSecondaryHover
-                                colBackgroundActive: root.colBtnSecondaryActive
-                                colRipple: colBackgroundActive
+                                colRipple: root.colBtnSecondaryActive
                                 buttonRadius: Appearance.rounding.full
                                 contentItem: MaterialSymbol {
                                     text: "keep"
@@ -311,8 +309,7 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter
                                 colBackground: root.colBtnSecondary
                                 colBackgroundHover: root.colBtnSecondaryHover
-                                colBackgroundActive: root.colBtnSecondaryActive
-                                colRipple: colBackgroundActive
+                                colRipple: root.colBtnSecondaryActive
                                 buttonRadius: root.btnRadius
                                 contentItem: MaterialSymbol {
                                     text: "skip_previous"
@@ -328,9 +325,7 @@ Item {
                                 implicitWidth: root.btnPlayWidth
                                 implicitHeight: root.btnPlayWidth
                                 colBackground: root.colBtnPlayBg
-                                colBackgroundHover: root.colBtnPlayHover
-                                colBackgroundActive: Appearance.colors.colPrimaryActive
-                                colRipple: colBackgroundActive
+                                colRipple: root.colBtnPlayRipple
                                 buttonRadius: root.player?.isPlaying ? Appearance.rounding.small : Appearance.rounding.full
 
                                 Behavior on buttonRadius {
@@ -357,8 +352,7 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter
                                 colBackground: root.colBtnSecondary
                                 colBackgroundHover: root.colBtnSecondaryHover
-                                colBackgroundActive: root.colBtnSecondaryActive
-                                colRipple: colBackgroundActive
+                                colRipple: root.colBtnSecondaryActive
                                 buttonRadius: root.btnRadius
                                 contentItem: MaterialSymbol {
                                     text: "skip_next"

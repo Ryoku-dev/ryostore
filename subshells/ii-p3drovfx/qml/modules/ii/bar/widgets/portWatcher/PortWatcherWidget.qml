@@ -28,13 +28,8 @@ MouseArea {
     readonly property color contentColor: Appearance.colors.colOnLayer1
 
     visible: root.shown
-    // Tight: the side inset is the bar's (BarWidgetRegistry.widgetInset).
-    implicitWidth: root.shown ? content.implicitWidth + (root.vertical ? 10 : 0) : 0
-    // Blank sides at rest, for the bar to space the ink (BarComponent bearings).
-    readonly property real barBearingLeft: Appearance.font.pixelSize.larger * 3 / 24
-    readonly property real barBearingTop: Appearance.font.pixelSize.large * 4 / 24
-    readonly property real barBearingBottom: 3
-    implicitHeight: root.vertical ? (root.shown ? content.implicitHeight : 0) : Appearance.sizes.baseBarHeight
+    implicitWidth: root.shown ? content.implicitWidth + 10 : 0
+    implicitHeight: root.vertical ? (root.shown ? content.implicitHeight + 10 : 0) : Appearance.sizes.baseBarHeight
     hoverEnabled: !BarInteraction.clickToShow
 
     Behavior on implicitWidth {

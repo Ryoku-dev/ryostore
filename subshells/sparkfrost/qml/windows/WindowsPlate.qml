@@ -664,40 +664,10 @@ FocusScope {
                 }
             }
         }
-        Row {
+        KeyHints {
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: Math.min(14, root.width / 100)
-
-            Repeater {
-                model: [["Enter", "winKeyGo"], ["Tab", "winKeyNext"], ["Del", "winKeyClose"]].concat(Compositor.moves ? [["N", "winKeyNew"], ["M", "winKeyMove"]] : [], [["1–9", "winKeySpace"]], Compositor.moves ? [["Ctrl 1–9", "winKeySend"]] : [], [["Esc", "lnKeyClose"]])
-
-                Row {
-                    id: hint
-                    required property var modelData
-                    spacing: 6
-                    Rectangle {
-                        width: cap.implicitWidth + 12
-                        height: 19
-                        color: Theme.alpha(Theme.deepest, 0.7)
-                        border.width: 1
-                        border.color: Theme.alpha(Theme.khaki, 0.4)
-                        Txt {
-                            id: cap
-                            anchors.centerIn: parent
-                            text: hint.modelData[0]
-                            mono: true
-                            font.pixelSize: 10
-                            color: Theme.text2
-                        }
-                    }
-                    Txt {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: I18n.t(hint.modelData[1])
-                        font.pixelSize: 11
-                        color: Theme.text3
-                    }
-                }
-            }
+            spacing: Math.min(16, root.width / 100)
+            keys: [["Enter", "winKeyGo"], ["Tab", "winKeyNext"], ["Del", "winKeyClose"]].concat(Compositor.moves ? [["N", "winKeyNew"], ["M", "winKeyMove"]] : [], [["1–9", "winKeySpace"]], Compositor.moves ? [["Ctrl 1–9", "winKeySend"]] : [], [["Esc", "lnKeyClose"]])
         }
     }
 }

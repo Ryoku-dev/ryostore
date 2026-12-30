@@ -84,8 +84,6 @@ Singleton {
     /// The call's audio is on the PC now.
     readonly property bool pcAudio: root.canUsePc && root.active && (root.phoneBluetooth?.connected ?? false)
     readonly property bool pcAudioBusy: hfpProc.running
-    /// Where the audio is, or is on its way to.
-    readonly property bool pcAudioWanted: hfpProc.running ? hfpProc.connecting : root.pcAudio
     property string pcAudioError: ""
     /// Connected by us, so ours to undo when the call ends.
     property bool _weConnected: false
@@ -217,15 +215,9 @@ Singleton {
             root._key(6);    // KEYCODE_ENDCALL: rejects a ringing call, ends one in progress
     }
 
-    /// The ringer was silenced from here: still ringing, but no longer asking for the screen.
-    property bool silenced: false
-
     /** Silences the ringer without rejecting. */
     function silence() {
-        if (root.callState !== "ringing")
-            return;
-        root.silenced = true;
-        if (root._simulated)
+        if (root.callState !== "ringing" || root._simulated)
             return;
         if (!IiLinkService.phoneCommand("silence"))
             root._key(25);   // KEYCODE_VOLUME_DOWN
@@ -280,9 +272,8 @@ Singleton {
         const prev = root.callState;
         if (prev === next)
             return;
-        root.silenced = false;
-        root.stateSince = Date.now();
         root.callState = next;
+        root.stateSince = Date.now();
         if (prev === "idle") {
             root._pauseMediaForCall();
         } else if (next === "idle") {
@@ -390,6 +381,5 @@ Singleton {
         }
         function answer(): void { root.answer(); }
         function decline(): void { root.decline(); }
-        function silence(): void { root.silence(); }
     }
 }

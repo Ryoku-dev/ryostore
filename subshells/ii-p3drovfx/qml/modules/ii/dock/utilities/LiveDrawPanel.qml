@@ -95,8 +95,7 @@ ColumnLayout {
                     StyledText {
                         Layout.fillWidth: true
                         text: panel.out
-                            ? (LiveDraw.hideInkOnClose ? Translation.tr("Drawings will be hidden")
-                                : Translation.tr("Ink stays on its workspace"))
+                            ? Translation.tr("Ink stays on its workspace")
                             : Translation.tr("Over every app, for recordings")
                         color: ColorUtils.applyAlpha(hero.ink, 0.78)
                         font.pixelSize: ClockStyle.textSmall

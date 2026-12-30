@@ -5,7 +5,6 @@ import "../../../common"
 import "../../../common/widgets"
 
 UtilityConfigPage {
-    utilityKind: "files"
     title: Translation.tr("Files")
 
     ContentSection {

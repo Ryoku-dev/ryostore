@@ -19,8 +19,7 @@ Item {
     readonly property bool compVisible: timerState.visible && !root.bubbled
 
     visible: root.compVisible
-    // Tight: the side inset is the bar's (BarWidgetRegistry.widgetInset).
-    implicitWidth: root.compVisible ? readoutRow.implicitWidth : 0
+    implicitWidth: root.compVisible ? readoutRow.implicitWidth + 16 : 0
     implicitHeight: root.compVisible ? Appearance.sizes.baseBarHeight : 0
 
     function syncBarVisibility() {

@@ -51,84 +51,9 @@ function configValues(size, options) {
     return values;
 }
 
-function sanitizeWindowClass(value) {
-    if (typeof value !== "string")
-        return "";
-    const trimmed = value.trim();
-    if (!trimmed || trimmed.length > 96)
-        return "";
-    if (!/^[A-Za-z0-9._:*+-]+$/.test(trimmed))
-        return "";
-    return trimmed;
-}
-
-function resolveWindowClasses(liquidGlass) {
-    const result = [];
-    const seen = {};
-    const add = function(raw) {
-        const clean = sanitizeWindowClass(raw);
-        if (!clean)
-            return;
-        const key = clean.toLowerCase();
-        if (seen[key])
-            return;
-        seen[key] = true;
-        result.push(clean);
-    };
-    if (booleanValue(liquidGlass.applyToShellApps, true))
-        add("org.quickshell");
-    const list = liquidGlass.windowClasses;
-    if (list && typeof list.length === "number") {
-        for (let i = 0; i < list.length; i++)
-            add(list[i]);
-    }
-    return result;
-}
-
-// The presets normally come from ~/.config/hypr/hyprland/general.lua. When that file is older,
-// edited or was never installed, load them from here. Only the ii build has ii_commit, so an
-// independent Hyprglass setup is never touched.
-function presetLoader(panelsPath) {
-    if (typeof panelsPath !== "string" || panelsPath === "")
-        return "";
-    const quoted = "\"" + panelsPath.replace(/[\\"]/g, "\\$&").replace(/\n/g, "\\n") + "\"";
-    return "\nif not ii_set_liquid_glass_enabled and hl.plugin and hl.plugin.hyprglass and hl.plugin.hyprglass.ii_commit then"
-        + " if pcall(dofile, " + quoted + ") then hl.plugin.hyprglass.ii_commit() end end";
-}
-
-// surfaceAlpha: { panels, widgets }, how opaque the shell paints them (see fitMask in panels.lua).
-function buildScript(size, options, liquidGlass, panelsPath, surfaceAlpha) {
+function buildScript(size, options) {
     const values = configValues(size, options);
-    const blurScript = "hl.config({ decoration = { blur = { " + Object.keys(values).map(function(key) {
+    return "hl.config({ decoration = { blur = { " + Object.keys(values).map(function(key) {
         return key + " = " + String(values[key]);
     }).join(", ") + " } } })";
-    if (!liquidGlass)
-        return blurScript;
-
-    const enabled = booleanValue(liquidGlass.enable, false);
-    const frost = numberInRange(liquidGlass.frost, 0.25, 0, 2, false);
-    const refraction = numberInRange(liquidGlass.refraction, 3.20, 0, 6, false);
-    const depth = numberInRange(liquidGlass.depth, 0.90, 0, 1, false);
-    const dispersion = numberInRange(liquidGlass.dispersion, 0.15, 0, 1, false);
-    const splay = numberInRange(liquidGlass.splay, 0.35, 0, 1, false);
-    const edgeLight = numberInRange(liquidGlass.edgeLight, 0.50, 0, 1, false);
-    const panelAlpha = numberInRange(surfaceAlpha ? surfaceAlpha.panels : 1, 1, 0, 1, false);
-    const widgetAlpha = numberInRange(surfaceAlpha ? surfaceAlpha.widgets : 1, 1, 0, 1, false);
-    // Game Mode and Modes routines turn the compositor blur off for a while and the glass, which
-    // costs as much, goes with it. Hyprland is asked when the script runs: every config reload
-    // re-sends it. With blur "off" in Settings that says nothing, so Game Mode's animations do.
-    const activeOption = values.enabled === false ? "animations.enabled" : "decoration.blur.enabled";
-    const active = enabled ? "not hl.get_config or hl.get_config(\"" + activeOption + "\") ~= false" : "false";
-    const classes = resolveWindowClasses(liquidGlass);
-    const classesLua = "{" + classes.map(function(cls) {
-        return "\"" + cls + "\"";
-    }).join(", ") + "}";
-
-    return blurScript + presetLoader(panelsPath)
-        + "\nif ii_set_liquid_glass_enabled then ii_set_liquid_glass_enabled(" + active + ") end"
-        + "\nif ii_set_liquid_glass_controls then ii_set_liquid_glass_controls("
-        + [frost, refraction, depth, dispersion, splay, edgeLight].join(", ") + ") end"
-        + "\nif ii_set_liquid_glass_surface_alpha then ii_set_liquid_glass_surface_alpha("
-        + [panelAlpha, widgetAlpha].join(", ") + ") end"
-        + "\nif ii_set_liquid_glass_windows then ii_set_liquid_glass_windows(" + classesLua + ") end";
 }

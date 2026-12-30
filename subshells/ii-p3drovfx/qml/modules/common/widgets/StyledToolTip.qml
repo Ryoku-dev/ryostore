@@ -13,9 +13,8 @@ ToolTip {
     // some overlay is open. Bar widgets, which are hovered with nothing else on
     // screen, opt out of that gate.
     property bool requireOverlay: true
-    /** Widest the bubble's text may run before wrapping, inside its window; 0 keeps it on one line. */
-    property real maxTextWidth: 400
-    readonly property real windowWidth: parent?.Window.width ?? 0
+    /** Widest the bubble's text may run before wrapping; 0 keeps it on one line. */
+    property real maxTextWidth: 0
 
     readonly property bool sidebarOpen: !GlobalStates || GlobalStates.sidebarRightOpen || GlobalStates.sidebarLeftOpen || GlobalStates.settingsOpen || GlobalStates.osdVolumeOpen || GlobalStates.wallpaperSelectorOpen || GlobalStates.cheatsheetOpen || GlobalStates.notesAppOpen || GlobalStates.clockAppOpen || GlobalStates.healthAppOpen || GlobalStates.vitalsAppOpen || GlobalStates.sessionOpen || GlobalStates.usageOpen || GlobalStates.overviewOpen || GlobalStates.modesOpen || GlobalStates.editMode || GlobalStates.islandDashboardOpen || GlobalStates.overlayOpen
     readonly property bool parentHovered: {
@@ -76,8 +75,7 @@ ToolTip {
             shown: root.visible && contentLoader.revealed
             horizontalPadding: root.horizontalPadding
             verticalPadding: root.verticalPadding
-            maxTextWidth: root.maxTextWidth > 0 && root.windowWidth > 160
-                ? Math.min(root.maxTextWidth, root.windowWidth - 48) : root.maxTextWidth
+            maxTextWidth: root.maxTextWidth
         }
     }
 }

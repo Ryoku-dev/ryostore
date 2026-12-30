@@ -72,14 +72,11 @@ Item {
                         : MaterialShape.Shape.Cookie9Sided
                     color: Appearance.colors.colPrimary
 
-                    CustomIcon {
+                    MaterialSymbol {
                         anchors.centerIn: parent
-                        width: 24
-                        height: 24
-                        readonly property string overrideUrl: Config.appIconUrl("gallery")
-                        iconFolder: ""
-                        source: overrideUrl || Qt.resolvedUrl("../assets/icons/ii-gallery-symbolic.svg")
-                        colorize: !overrideUrl
+                        text: "photo_library"
+                        fill: 1
+                        iconSize: 21
                         color: Appearance.colors.colOnPrimary
                     }
                 }

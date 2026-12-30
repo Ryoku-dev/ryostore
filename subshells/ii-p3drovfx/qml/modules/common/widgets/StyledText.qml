@@ -20,7 +20,7 @@ Text {
     
     font {
         hintingPreference: Font.PreferDefaultHinting
-        family: defaultFont
+        family: defaultFont + (shouldUseNumberFont ? "," + Appearance.font.family.main : "")
         pixelSize: Appearance?.font.pixelSize.small ?? 15
         variableAxes: shouldUseNumberFont ? ({}) : Appearance.font.variableAxes.main
     }

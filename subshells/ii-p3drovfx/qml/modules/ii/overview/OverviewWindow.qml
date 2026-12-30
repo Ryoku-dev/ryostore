@@ -183,7 +183,7 @@ Item { // Window
         interval: 60
         repeat: false
         onTriggered: {
-            if (windowPreview.exposed && !windowPreview.live && windowPreview.captureSource)
+            if (root.visible && !windowPreview.live && root.toplevel && windowPreview.captureSource)
                 windowPreview.captureFrame()
         }
     }
@@ -315,7 +315,7 @@ Item { // Window
             animation: OverviewStyle.motionFast.numberAnimation.createObject(this)
         }
 
-        layer.enabled: root.visible
+        layer.enabled: true
         layer.effect: OpacityMask {
             maskSource: Rectangle {
                 width: card.width
@@ -337,39 +337,14 @@ Item { // Window
         ScreencopyView {
             id: windowPreview
             anchors.fill: parent
-            // A live export can lose its buffer on a retile or while the
-            // island surface is unmapped. Reconnect only empty streams.
-            readonly property bool wanted: !!root.toplevel && Config.options.overview.showWindowPreviews
-            readonly property bool exposed: wanted && root.visible && width > 0 && height > 0
-                && !!root.Window.window?.visible
-            property int retries: 0
-            property bool reconnecting: false
-            captureSource: wanted && !reconnecting ? root.toplevel : null
-            onExposedChanged: {
-                retries = 0;
-                if (exposed)
-                    root.requestRecapture();
-            }
-            onHasContentChanged: if (hasContent) retries = 0
-
-            Timer {
-                interval: 300 * (1 << windowPreview.retries)
-                running: windowPreview.exposed && !windowPreview.hasContent
-                    && !windowPreview.reconnecting && windowPreview.retries < 3
-                onTriggered: {
-                    windowPreview.reconnecting = true;
-                    windowPreview.retries++;
-                    Qt.callLater(() => windowPreview.reconnecting = false);
-                }
-            }
+            captureSource: (root.toplevel && Config.options.overview.showWindowPreviews) ? root.toplevel : null
             // Respect the configured capture mode. The transition layer uses the
             // same setting, so a live overview never silently becomes frozen just
             // because the background animation is active.
-            live: exposed && GlobalStates.overviewOpen && Config.options.background.windowZoomLiveCapture
+            live: root.visible && GlobalStates.overviewOpen && Config.options.background.windowZoomLiveCapture
 
             onLiveChanged: {
-                retries = 0;
-                if (!live && exposed)
+                if (!live)
                     root.requestRecapture();
             }
         }

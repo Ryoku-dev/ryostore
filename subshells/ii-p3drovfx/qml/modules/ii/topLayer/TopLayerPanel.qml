@@ -12,13 +12,11 @@ import "../../common/widgets"
 import "../bar" as Bar
 import "../bar/shared"
 import "../verticalBar" as VBar
-// Register URL-loaded modules in the classic scanner. No visual type from these
-// imports is needed to compile this window.
-import "../sidebarPolicies"
-import "../sidebarDashboard"
+import "../sidebarPolicies" as Policies
+import "../sidebarDashboard" as Dashboard
 import "../wrappedFrame" as Frame
-import "search"
-import "osd"
+import "search" as SearchConnect
+import "osd" as OsdConnect
 import "../overview"
 
 PanelWindow {
@@ -27,11 +25,6 @@ PanelWindow {
     WlrLayershell.namespace: "quickshell:topLayer"
     WlrLayershell.layer: searchOpenOnMonitor ? WlrLayer.Overlay : WlrLayer.Top
     exclusionMode: ExclusionMode.Ignore
-
-    BarStartupFrame {
-        eligible: topPanel.hasBarOnThisMonitor && topPanel.shellSeated
-            && (horizontalBarLoader.item !== null || verticalBarLoader.item !== null)
-    }
 
     anchors {
         top: true
@@ -52,27 +45,25 @@ PanelWindow {
         id: barThemes
     }
 
-    component SidebarContentLoader: Loader {
-        id: contentLoader
-
-        required property bool dashboard
-        property bool onLeft: false
-        property bool keepWarm: false
-
-        function selectContent() {
-            if (dashboard) {
-                setSource(Qt.resolvedUrl("../sidebarDashboard/SidebarDashboardContent.qml"), {
-                    isLoadedOnLeft: onLeft,
-                    keepWarm: Qt.binding(() => contentLoader.keepWarm)
-                });
-            } else {
-                setSource(Qt.resolvedUrl("../sidebarPolicies/SidebarPoliciesContent.qml"), {
-                    scopeRoot: topPanel
-                });
-            }
+    Component {
+        id: policiesContentComponent
+        Policies.SidebarPoliciesContent {
+            scopeRoot: topPanel
         }
-        Component.onCompleted: selectContent()
-        onDashboardChanged: selectContent()
+    }
+
+    Component {
+        id: leftDashboardContentComponent
+        Dashboard.SidebarDashboardContent {
+            keepWarm: topPanel.keepLeftSidebarContentLoaded
+        }
+    }
+
+    Component {
+        id: rightDashboardContentComponent
+        Dashboard.SidebarDashboardContent {
+            keepWarm: topPanel.keepRightSidebarContentLoaded
+        }
     }
 
     readonly property var activeTheme: barThemes.getTheme(Config.options.bar.expressiveColorTheme)
@@ -127,15 +118,17 @@ PanelWindow {
 
     readonly property bool isDynamicIslandTop: !topPanel.barVertical && !topPanel.barBottom && BarInteraction.cornerStyle === 3 && hasBarOnThisMonitor
     readonly property bool isDynamicIslandBottom: !topPanel.barVertical && topPanel.barBottom && BarInteraction.cornerStyle === 3 && hasBarOnThisMonitor
-    // The compositor reserves a whole edge even for a centred island. The
-    // connected sidebars can use the space beside it. A full-width tray,
-    // pinned or not, instead shares its animated boundary with the panels.
+    // A pinned dock on the top or bottom edge is a separate surface under nothing here: the
+    // sidebars, the vertical bar and the wrapped frame ran on beneath it. Its exclusive zone
+    // is treated as part of that edge instead - they stop where the windows do.
     readonly property var dockInset: GlobalStates.dockInsets[topPanel.screen.name] ?? null
     readonly property bool dockShapesShell: GlobalStates.connectModeActive && !GlobalStates.connectSidebarsSeparate
-    readonly property real dockReservedHeight: dockShapesShell && !dockInset?.shown && Config.options.dock.dockStyle !== "dynamic_island"
-        ? (dockInset?.reserved ?? 0) : 0
-    readonly property real dockTopZone: dockTopBand > 0 ? dockTopBand : (dockInset?.side === "top" ? dockReservedHeight : 0)
-    readonly property real dockBottomZone: dockBottomBand > 0 ? dockBottomBand : (dockInset?.side === "bottom" ? dockReservedHeight : 0)
+    readonly property real dockTopZone: (dockShapesShell && dockInset && dockInset.side === "top") ? (dockInset.reserved ?? 0) : 0
+    readonly property real dockBottomZone: (dockShapesShell && dockInset && dockInset.side === "bottom") ? (dockInset.reserved ?? 0) : 0
+    // The frame's band under the dock: the reserved zone, or a full-width tray while it shows.
+    // It follows the tray's reveal slide, which is what the dock no longer paints.
+    // Only a full-width dock joins the frame: `shown` is its tray while it shows. Any other
+    // style keeps its own design and only gets pushed.
     readonly property real dockTopBandTarget: (dockShapesShell && dockInset && dockInset.side === "top") ? (dockInset.shown ?? 0) : 0
     readonly property real dockBottomBandTarget: (dockShapesShell && dockInset && dockInset.side === "bottom") ? (dockInset.shown ?? 0) : 0
     readonly property real dockLeftBandTarget: (dockShapesShell && dockInset && dockInset.side === "left") ? (dockInset.shown ?? 0) : 0
@@ -238,21 +231,19 @@ PanelWindow {
 
     readonly property bool leftSidebarOpenOnMonitor: GlobalStates.sidebarLeftOpen && screen.name === GlobalStates.effectiveLeftMonitor
     readonly property bool rightSidebarOpenOnMonitor: GlobalStates.sidebarRightOpen && screen.name === GlobalStates.effectiveRightMonitor
-    readonly property bool sidebarKeepsBarVisibleOnMonitor: GlobalStates.sidebarKeepsBarVisibleFor(
-        topPanel.screen?.name ?? "",
-        topPanel.barVertical ? (topPanel.barOnRight ? "right" : "left") : (topPanel.barBottom ? "bottom" : "top"))
-    /// The "keep loaded" sidebars are built only once the panel queue has drained
-    /// and any preset transition has settled. In connect mode this window also
-    /// carries the bar, and building both sidebars during boot or a preset swap
-    /// delayed the first paint and stretched the settle hold. Latched: a later
-    /// preset hold must not unload already-warm sidebars.
+    readonly property bool sidebarKeepsBarVisibleOnMonitor: (topPanel.leftSidebarOpenOnMonitor && !GlobalStates.policiesOpenedByKeybind)
+        || (topPanel.rightSidebarOpenOnMonitor && !GlobalStates.dashboardOpenedByKeybind)
+    /// The "keep loaded" sidebars are built only once the panel queue has drained. In
+    /// connect mode this window also carries the bar, and building both sidebars with it
+    /// delayed the first paint after login. Latched: a later preset hold must not unload them.
     property bool sidebarPreloadAllowed: false
-    Timer {
-        id: sidebarPreloadTimer
-        interval: 250
-        repeat: false
-        running: !topPanel.sidebarPreloadAllowed && PanelSchedule.idle && !PresetTransition.active && !GlobalStates.presetHoldMotion
-        onTriggered: topPanel.sidebarPreloadAllowed = true
+    Connections {
+        target: PanelSchedule
+        enabled: !topPanel.sidebarPreloadAllowed
+        function onIdleChanged() {
+            if (PanelSchedule.idle)
+                topPanel.sidebarPreloadAllowed = true;
+        }
     }
     // A disabled sidebar (GlobalStates.dashboardEnabled / policiesEnabled) is never kept
     // warm: each slot only preloads when a sidebar it can show is enabled.
@@ -300,7 +291,7 @@ PanelWindow {
         var scrim = Qt.color(Appearance.colors.colScrim);
         return Qt.rgba(base.r * (1 - scrim.a) + scrim.r * scrim.a, base.g * (1 - scrim.a) + scrim.g * scrim.a, base.b * (1 - scrim.a) + scrim.b * scrim.a, base.a);
     }
-    readonly property bool searchDropSuppressed: (Config.ready && Config.options.bar.dynamicIsland.notchMode.enable) || GlobalStates.floatingNotchOwnsSearch || GlobalStates.islandHostsSearch || !GlobalStates.searchConnectActive
+    readonly property bool searchDropSuppressed: (Config.ready && Config.options.bar.dynamicIsland.notchMode.enable) || GlobalStates.floatingNotchOwnsSearch || !GlobalStates.searchConnectActive
     readonly property bool searchOpenOnMonitor: (GlobalStates.overviewOpen || (searchDropLoader.item && searchDropLoader.item.openProgress > 0.001)) && GlobalStates.searchConnectActive && screen.name === GlobalStates.activeSearchMonitor && !topPanel.searchDropSuppressed
     readonly property bool osdOpenOnMonitor: GlobalStates.osdVolumeOpen && GlobalStates.osdConnectActive && !(Config.ready && (Config.options.osd.style === "minimalist" || Config.options.osd.style === "material" || Config.options.osd.style === "tuner")) && !(Config.ready && !BarPlacement.vertical && BarInteraction.cornerStyle === 3) && screen.name === (Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0])?.name && !IslandPolicy.ownsOsd
 
@@ -398,7 +389,7 @@ PanelWindow {
     readonly property bool shellHiddenWanted: (topPanel.hasFullscreenWindowOnMonitor
             && !GlobalStates.overviewOpen && !GlobalStates.sidebarLeftOpen && !GlobalStates.sidebarRightOpen)
         || topPanel.mediaModeHere
-    property real shellHideProgress: topPanel.shellHiddenWanted && !barMotion.holdOpen ? 1 : 0
+    property real shellHideProgress: topPanel.shellHiddenWanted ? 1 : 0
     Behavior on shellHideProgress {
         animation: Appearance.animation.shellEdgeSlide.numberAnimation.createObject(topPanel)
     }
@@ -438,25 +429,6 @@ PanelWindow {
         onActivated: topPanel.togglePoliciesPin()
     }
 
-    // Connect mode owns the bar here instead of in BarWindow/VerticalBar.
-    // Only the actual strip gets a blur layer, never this full-screen panel.
-    LockEdgeMotion {
-        id: barMotion
-        session: GlobalStates
-        screenName: topPanel.screen?.name ?? ""
-        progress: topPanel.lockTransitionProgress
-        previewFade: topPanel.usingWrappedFrame
-        bottom: false
-        aligned: !topPanel.barVertical && !topPanel.barBottom
-        available: topPanel.barVertical ? !!verticalBarLoader.item : !!horizontalBarLoader.item
-        shown: available && topPanel.shellSeated && (topPanel.barVertical
-            ? topPanel.vBarHiddenAmount < Appearance.sizes.verticalBarWindowWidth - 1
-            : topPanel.hBarHiddenAmount < Appearance.sizes.barHeight - 1)
-        span: horizontalBarLoader.item?.islandExtent || topPanel.width
-        thickness: Appearance.sizes.barHeight
-        inset: 0
-    }
-
     // 1. Wrapped Frame Visuals
     Loader {
         id: frameLoader
@@ -489,36 +461,20 @@ PanelWindow {
         }
     }
 
-    // The window also receives input for the sidebars. Restrict bar hover
-    // to its own moving strip, even over empty areas of another panel.
-    component BarHoverArea: MouseArea {
-        id: barHoverArea
-        required property Item hitRegion
-
-        hoverEnabled: true
-        containmentMask: QtObject {
-            function contains(point: point): bool {
-                const region = barHoverArea.hitRegion;
-                return region.contains(region.mapFromItem(barHoverArea, point));
-            }
-        }
-    }
-
     // 2. Horizontal Bar Visual Layer
     Loader {
         id: horizontalBarLoader
         active: !topPanel.barVertical && GlobalStates.barOpen && hasBarOnThisMonitor && topPanel.shellContentWanted
         visible: topPanel.shellSeated
         anchors.fill: parent
-        opacity: barMotion.alpha
+        opacity: topPanel.lockVisualOpacity
         transform: Translate {
-            y: barMotion.shiftY + topPanel.lockSlideOffsetY * barMotion.slide + topPanel.shellSlideY
+            y: (topPanel.usingWrappedFrame ? 0 : topPanel.lockSlideOffsetY * topPanel.lockTransitionProgress) + topPanel.shellSlideY
         }
         sourceComponent: Component {
             Item {
                 id: hBarItem
                 anchors.fill: parent
-                readonly property real islandExtent: barContent.islandExtent
 
                 property int monitorIndex: Quickshell.screens.indexOf(topPanel.screen)
                 property bool hasActiveWindows: false
@@ -584,16 +540,11 @@ PanelWindow {
                 }
 
                 property bool superShow: false
-                property bool mustShow: barMotion.holdOpen || hoverTriggered || superShow || topPanel.sidebarKeepsBarVisibleOnMonitor
+                property bool mustShow: hoverTriggered || superShow || topPanel.sidebarKeepsBarVisibleOnMonitor
 
-                BarHoverArea {
+                MouseArea {
                     id: hoverRegion
-                    hitRegion: hoverMaskRegion
-                    layer.enabled: barMotion.filtering && GraphicsInfo.api !== GraphicsInfo.Software
-                    layer.smooth: true
-                    layer.mipmap: true
-                    layer.sourceRect: Qt.rect(-24, -24, width + 48, height + 48)
-                    layer.effect: LockEdgeBlur { motion: barMotion }
+                    hoverEnabled: true
                     anchors {
                         left: parent.left
                         right: parent.right
@@ -662,7 +613,7 @@ PanelWindow {
                             bottom: undefined
                         }
                         height: Appearance.rounding.screenRounding
-                        active: hBarItem.showBarBackground && Config.options.bar.barBackgroundStyle !== 3 && BarInteraction.cornerStyle === 0 && !topPanel.usingWrappedFrame
+                        active: hBarItem.showBarBackground && BarInteraction.cornerStyle === 0 && !topPanel.usingWrappedFrame
 
                         states: State {
                             name: "bottom"
@@ -750,9 +701,9 @@ PanelWindow {
         active: topPanel.barVertical && GlobalStates.barOpen && hasBarOnThisMonitor && topPanel.shellContentWanted
         visible: topPanel.shellSeated
         anchors.fill: parent
-        opacity: barMotion.alpha
+        opacity: topPanel.lockVisualOpacity
         transform: Translate {
-            x: topPanel.lockSlideOffsetX * barMotion.slide + topPanel.shellSlideX
+            x: (topPanel.usingWrappedFrame ? 0 : topPanel.lockSlideOffsetX * topPanel.lockTransitionProgress) + topPanel.shellSlideX
         }
         sourceComponent: Component {
             Item {
@@ -823,11 +774,11 @@ PanelWindow {
                 }
 
                 property bool superShow: false
-                property bool mustShow: barMotion.holdOpen || hoverTriggered || superShow || topPanel.sidebarKeepsBarVisibleOnMonitor
+                property bool mustShow: hoverTriggered || superShow || topPanel.sidebarKeepsBarVisibleOnMonitor
 
-                BarHoverArea {
+                MouseArea {
                     id: hoverRegion
-                    hitRegion: hoverMaskRegion
+                    hoverEnabled: true
                     anchors.fill: parent
 
                     Item {
@@ -874,9 +825,10 @@ PanelWindow {
                             bottom: parent.bottom
                             left: undefined
                             right: undefined
-                            // The full-width band owns both corners, with or without a frame.
-                            topMargin: topPanel.usingWrappedFrame ? topPanel.sidebarTopOffset : topPanel.dockTopBand
-                            bottomMargin: topPanel.usingWrappedFrame ? topPanel.sidebarBottomOffset : topPanel.dockBottomBand
+                            // The column ends at a top/bottom dock and the frame's band carries
+                            // on under it; without the frame there is no band, so it runs on.
+                            topMargin: (topPanel.usingWrappedFrame && topPanel.dockTopZone > 0) ? topPanel.dockTopZone + topPanel.ringThickness : 0
+                            bottomMargin: (topPanel.usingWrappedFrame && topPanel.dockBottomZone > 0) ? topPanel.dockBottomZone + topPanel.ringThickness : 0
                         }
 
                         x: {
@@ -901,13 +853,13 @@ PanelWindow {
                     Loader {
                         id: roundDecorators
                         anchors {
-                            top: barContent.top
-                            bottom: barContent.bottom
+                            top: parent.top
+                            bottom: parent.bottom
                             left: barContent.right
                             right: undefined
                         }
                         width: Appearance.rounding.screenRounding
-                        active: vBarItem.showBarBackground && Config.options.bar.barBackgroundStyle !== 3 && BarInteraction.cornerStyle === 0 && !topPanel.usingWrappedFrame
+                        active: vBarItem.showBarBackground && BarInteraction.cornerStyle === 0 && !topPanel.usingWrappedFrame
 
                         states: State {
                             name: "right"
@@ -915,8 +867,8 @@ PanelWindow {
                             AnchorChanges {
                                 target: roundDecorators
                                 anchors {
-                                    top: barContent.top
-                                    bottom: barContent.bottom
+                                    top: parent.top
+                                    bottom: parent.bottom
                                     left: undefined
                                     right: barContent.left
                                 }
@@ -1001,28 +953,30 @@ PanelWindow {
         }
     }
 
-    // Space reserver for pinned sidebar in Connect Mode (renderless on patched qs, PanelWindow fallback on stock)
+    // Space reserver for pinned sidebar in Connect Mode
     // Disabled with a horizontal Float bar — sidebars remain separate PanelWindows with own space
-    ExclusiveZoneReserver {
+    PanelWindow {
         id: pinSpaceReserver
-        screen: topPanel.screen
-        namespace: "quickshell:pinReserver"
+        WlrLayershell.namespace: "quickshell:pinReserver"
+        exclusionMode: ExclusionMode.Normal
+        color: "transparent"
         visible: GlobalStates.connectModeActive && !GlobalStates.connectSidebarsSeparate && GlobalStates.policiesPinned && !GlobalStates.policiesDetached && topPanel.policiesActiveOnMonitor
-        anchorTop: true
-        anchorBottom: true
-        anchorLeft: topPanel.policiesOnLeft
-        anchorRight: !topPanel.policiesOnLeft
+        anchors {
+            top: true
+            bottom: true
+            left: topPanel.policiesOnLeft
+            right: !topPanel.policiesOnLeft
+        }
         readonly property bool besideBar: topPanel.barVertical && ((topPanel.barOnLeft && topPanel.policiesOnLeft) || (topPanel.barOnRight && !topPanel.policiesOnLeft))
-        readonly property real reservedWidth: GlobalStates.policiesWidth + (besideBar ? 0 : topPanel.floatSidebarGap)
-        fallbackImplicitWidth: Math.round(reservedWidth)
         // A Float card standing alone ends a gap further out; one beside the bar ends at it.
-        exclusiveZone: Math.round(reservedWidth - (besideBar ? 0 : (Appearance.sizes.hyprlandGapsOut + Appearance.sizes.elevationMargin)))
+        implicitWidth: GlobalStates.policiesWidth + (besideBar ? 0 : topPanel.floatSidebarGap)
+        exclusiveZone: implicitWidth - (besideBar ? 0 : (Appearance.sizes.hyprlandGapsOut + Appearance.sizes.elevationMargin))
     }
 
     // The dock's tray without the wrapped frame: painted here, like the frame's band, so it
     // blurs with the sidebars instead of on its own surface, rides on a sidebar pushing the
     // dock in the same frames, and leaves the screen corners above it (the dock's own tray
-    // covered them). A horizontal band spans the screen below or above the vertical bar.
+    // covered them). It starts past the bar's zone on that edge, as the dock's window does.
     readonly property bool barHoldsZones: hasBarOnThisMonitor && GlobalStates.barOpen
         && !(Config.options.bar.autoHide.enable && !Config.options.bar.autoHide.pushWindows)
     readonly property real hBarZone: (barHoldsZones && !barVertical) ? Math.max(0, Appearance.sizes.baseBarHeight + (BarInteraction.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut : 0) - hBarHiddenAmount) : 0
@@ -1049,11 +1003,11 @@ PanelWindow {
         color: Config.options.bar.expressiveColors ? topPanel.activeTheme.barBackground : Appearance.colors.colLayer0
         x: side === "left" ? zoneLeft + pushLeft
             : side === "right" ? topPanel.width - zoneRight - pushRight - band
-            : 0
+            : zoneLeft
         y: side === "top" ? zoneTop
             : side === "bottom" ? topPanel.height - zoneBottom - band
             : zoneTop
-        width: (side === "left" || side === "right") ? band : topPanel.width
+        width: (side === "left" || side === "right") ? band : Math.max(0, topPanel.width - zoneLeft - zoneRight)
         height: (side === "left" || side === "right") ? Math.max(0, topPanel.height - zoneTop - zoneBottom) : band
     }
 
@@ -1065,11 +1019,6 @@ PanelWindow {
             required property int index
             readonly property string pos: dockBandPlain.side
             readonly property bool startEnd: index === 0
-            // The bar and sidebars draw their own joins at their inner edges.
-            // A second corner at the screen edge would paint over their content.
-            visible: pos === "left" || pos === "right" || (startEnd
-                ? dockBandPlain.pushLeft === 0 && (dockBandPlain.zoneLeft === 0 || BarInteraction.cornerStyle === 3)
-                : dockBandPlain.pushRight === 0 && (dockBandPlain.zoneRight === 0 || BarInteraction.cornerStyle === 3))
             implicitSize: Math.max(1, topPanel.dockInset?.concave ?? 0)
             color: dockBandPlain.color
             corner: pos === "top" ? (startEnd ? RoundCorner.CornerEnum.TopLeft : RoundCorner.CornerEnum.TopRight)
@@ -1105,7 +1054,7 @@ PanelWindow {
         width: topPanel.floatSidebarCards ? Math.round(GlobalStates.animatedLeftSidebarWidth) : Math.round(Math.max(topPanel.leftContentWidth, GlobalStates.animatedLeftSidebarWidth))
         height: Math.max(0, Math.round(parent.height - topPanel.sidebarTopOffset - topPanel.sidebarBottomOffset - 2 * topPanel.floatSidebarGap))
         color: topPanel.floatSidebarCards ? (topPanel.leftSidebarFusesBar ? "transparent" : topPanel.floatSidebarColor) : (topPanel.leftSidebarWeldedToBar ? "transparent" : (Config.options.bar.expressiveColors ? activeTheme.barBackground : Appearance.colors.colLayer0))
-        clip: topPanel.floatSidebarCards || topPanel.dockTopBand > 0 || topPanel.dockBottomBand > 0
+        clip: topPanel.floatSidebarCards
         readonly property bool isConnectDynamicIslandTop: GlobalStates.connectModeActive && topPanel.isDynamicIslandTop
         readonly property bool isConnectDynamicIslandBottom: GlobalStates.connectModeActive && topPanel.isDynamicIslandBottom
         readonly property bool connectSheet: GlobalStates.connectModeActive && !topPanel.floatSidebarCards
@@ -1127,7 +1076,7 @@ PanelWindow {
         // A Float card changes size every frame, so its constant-size content takes the layer.
         layer.enabled: GlobalStates.leftSidebarAnimating && !topPanel.floatSidebarCards
 
-        SidebarContentLoader {
+        Loader {
             id: leftSidebarContentLoader
             active: GlobalStates.connectModeActive && !GlobalStates.connectSidebarsSeparate && topPanel.leftSidebarContentWanted && !(GlobalStates.policiesDetached && topPanel.policiesRenderedOnLeft)
             anchors {
@@ -1137,11 +1086,25 @@ PanelWindow {
             }
             width: Math.round(Math.max(topPanel.leftContentWidth, GlobalStates.animatedLeftSidebarWidth))
             layer.enabled: GlobalStates.leftSidebarAnimating && topPanel.floatSidebarCards
-            onLeft: true
-            keepWarm: topPanel.keepLeftSidebarContentLoaded
-            dashboard: Config.options.sidebar.position === "inverted"
-                || (Config.options.sidebar.position === "left"
-                    && (GlobalStates.dashboardPanelOpen || !GlobalStates.policiesEnabled))
+            sourceComponent: {
+                const pos = Config.options.sidebar.position;
+                if (pos === "inverted") {
+                    return leftDashboardContentComponent;
+                } else if (pos === "left") {
+                    if (GlobalStates.dashboardPanelOpen || !GlobalStates.policiesEnabled) {
+                        return leftDashboardContentComponent;
+                    } else {
+                        return policiesContentComponent;
+                    }
+                } else {
+                    return policiesContentComponent;
+                }
+            }
+            onLoaded: {
+                if (item && "isLoadedOnLeft" in item) {
+                    item.isLoadedOnLeft = true;
+                }
+            }
         }
     }
 
@@ -1185,9 +1148,10 @@ PanelWindow {
                 color: Config.options.bar.expressiveColors ? activeTheme.barBackground : Appearance.colors.colLayer0
                 radius: Appearance.rounding.screenRounding - Appearance.sizes.hyprlandGapsOut + 1
 
-                SidebarContentLoader {
+                Loader {
                     anchors.fill: parent
-                    dashboard: false
+                    active: true
+                    sourceComponent: policiesContentComponent
                 }
 
                 Keys.onPressed: event => {
@@ -1231,7 +1195,7 @@ PanelWindow {
         width: topPanel.floatSidebarCards ? Math.round(GlobalStates.animatedRightSidebarWidth) : Math.round(Math.max(topPanel.rightContentWidth, GlobalStates.animatedRightSidebarWidth))
         height: Math.max(0, Math.round(parent.height - topPanel.sidebarTopOffset - topPanel.sidebarBottomOffset - 2 * topPanel.floatSidebarGap))
         color: topPanel.floatSidebarCards ? (topPanel.rightSidebarFusesBar ? "transparent" : topPanel.floatSidebarColor) : (topPanel.rightSidebarWeldedToBar ? "transparent" : (Config.options.bar.expressiveColors ? activeTheme.barBackground : Appearance.colors.colLayer0))
-        clip: topPanel.floatSidebarCards || topPanel.dockTopBand > 0 || topPanel.dockBottomBand > 0
+        clip: topPanel.floatSidebarCards
         readonly property bool isConnectDynamicIslandTop: GlobalStates.connectModeActive && topPanel.isDynamicIslandTop
         readonly property bool isConnectDynamicIslandBottom: GlobalStates.connectModeActive && topPanel.isDynamicIslandBottom
         readonly property bool connectSheet: GlobalStates.connectModeActive && !topPanel.floatSidebarCards
@@ -1252,7 +1216,7 @@ PanelWindow {
         // A Float card changes size every frame, so its constant-size content takes the layer.
         layer.enabled: GlobalStates.rightSidebarAnimating && !topPanel.floatSidebarCards
 
-        SidebarContentLoader {
+        Loader {
             id: rightSidebarContentLoader
             active: GlobalStates.connectModeActive && !GlobalStates.connectSidebarsSeparate && topPanel.rightSidebarContentWanted && !(GlobalStates.policiesDetached && topPanel.policiesRenderedOnRight)
             anchors {
@@ -1262,10 +1226,25 @@ PanelWindow {
             }
             width: Math.round(Math.max(topPanel.rightContentWidth, GlobalStates.animatedRightSidebarWidth))
             layer.enabled: GlobalStates.rightSidebarAnimating && topPanel.floatSidebarCards
-            keepWarm: topPanel.keepRightSidebarContentLoaded
-            dashboard: Config.options.sidebar.position !== "inverted"
-                && (Config.options.sidebar.position !== "right"
-                    || (!GlobalStates.sidebarLeftOpen && GlobalStates.dashboardEnabled))
+            sourceComponent: {
+                const pos = Config.options.sidebar.position;
+                if (pos === "inverted") {
+                    return policiesContentComponent;
+                } else if (pos === "right") {
+                    if (GlobalStates.sidebarLeftOpen || !GlobalStates.dashboardEnabled) {
+                        return policiesContentComponent;
+                    } else {
+                        return rightDashboardContentComponent;
+                    }
+                } else {
+                    return rightDashboardContentComponent;
+                }
+            }
+            onLoaded: {
+                if (item && "isLoadedOnLeft" in item) {
+                    item.isLoadedOnLeft = false;
+                }
+            }
         }
     }
 
@@ -1476,65 +1455,68 @@ PanelWindow {
         }
     }
 
-    component ConnectDropLoader: Loader {
-        required property bool search
-        required property bool available
-        required property bool requested
-        property bool opened: false
-
-        active: available && (opened || requested || PanelSchedule.bootSettled)
-        onRequestedChanged: {
-            if (requested)
-                opened = true;
-        }
-
-        Component.onCompleted: {
-            opened = requested;
-            const initial = {
-                screen: Qt.binding(() => topPanel.screen),
-                panelWindow: topPanel,
-                barVertical: Qt.binding(() => topPanel.barVertical),
-                barBottom: Qt.binding(() => topPanel.barBottom),
-                barOnLeft: Qt.binding(() => topPanel.barOnLeft),
-                barOnRight: Qt.binding(() => topPanel.barOnRight),
-                usingWrappedFrame: Qt.binding(() => topPanel.usingWrappedFrame),
-                frameThickness: Qt.binding(() => Config.options.appearance.wrappedFrameThickness),
-                barHeight: Qt.binding(() => topPanel.hasBarOnThisMonitor ? Appearance.sizes.barHeight : 0),
-                verticalBarWidth: Qt.binding(() => topPanel.hasBarOnThisMonitor ? Appearance.sizes.verticalBarWindowWidth : 0),
-                barMargin: Qt.binding(() => topPanel.barMargin),
-                hBarHiddenAmount: Qt.binding(() => topPanel.hBarHiddenAmount),
-                vBarHiddenAmount: Qt.binding(() => topPanel.vBarHiddenAmount),
-                animatedLeftSidebarWidth: Qt.binding(() => GlobalStates.animatedLeftSidebarWidth),
-                animatedRightSidebarWidth: Qt.binding(() => GlobalStates.animatedRightSidebarWidth),
-                leftSidebarActiveOnMonitor: Qt.binding(() => topPanel.leftSidebarActiveOnMonitor),
-                rightSidebarActiveOnMonitor: Qt.binding(() => topPanel.rightSidebarActiveOnMonitor)
-            };
-            if (search)
-                initial.monitorIndex = Qt.binding(() => Quickshell.screens.indexOf(topPanel.screen));
-            else
-                initial.hasFullscreenWindow = Qt.binding(() => topPanel.hasFullscreenWindowOnMonitor);
-            setSource(search ? Qt.resolvedUrl("search/SearchDrop.qml") : Qt.resolvedUrl("osd/OsdDrop.qml"), initial);
-        }
-    }
-
-    ConnectDropLoader {
+    // 4. Search Drop (Connect Mode integration)
+    Loader {
         id: searchDropLoader
         z: 10
-        search: true
-        available: !GlobalStates.screenLocked && !topPanel.searchDropSuppressed
-        requested: topPanel.searchOpenOnMonitor
-        focus: topPanel.searchOpenOnMonitor
+        active: !GlobalStates.screenLocked && !topPanel.searchDropSuppressed
+        focus: searchOpenOnMonitor
+        sourceComponent: Component {
+            SearchConnect.SearchDrop {
+                id: searchDrop
+                screen: topPanel.screen
+                monitorIndex: Quickshell.screens.indexOf(topPanel.screen)
+                panelWindow: topPanel
+                barVertical: topPanel.barVertical
+                barBottom: topPanel.barBottom
+                barOnLeft: topPanel.barOnLeft
+                barOnRight: topPanel.barOnRight
+                usingWrappedFrame: topPanel.usingWrappedFrame
+                frameThickness: Config.options.appearance.wrappedFrameThickness
+                barHeight: hasBarOnThisMonitor ? Appearance.sizes.barHeight : 0
+                verticalBarWidth: hasBarOnThisMonitor ? Appearance.sizes.verticalBarWindowWidth : 0
+                barMargin: topPanel.barMargin
+                hBarHiddenAmount: topPanel.hBarHiddenAmount
+                vBarHiddenAmount: topPanel.vBarHiddenAmount
+                animatedLeftSidebarWidth: GlobalStates.animatedLeftSidebarWidth
+                animatedRightSidebarWidth: GlobalStates.animatedRightSidebarWidth
+                leftSidebarActiveOnMonitor: topPanel.leftSidebarActiveOnMonitor
+                rightSidebarActiveOnMonitor: topPanel.rightSidebarActiveOnMonitor
+            }
+        }
     }
 
-    ConnectDropLoader {
+    // 5. OSD Drop (Connect Mode integration)
+    Loader {
         id: osdDropLoader
         z: 11
-        search: false
         // Only the horizontal Dynamic Island renders its own OSD.
-        available: GlobalStates.osdConnectActive && !GlobalStates.screenLocked && !(Config.ready && (Config.options.osd.style === "minimalist" || Config.options.osd.style === "material" || Config.options.osd.style === "tuner")) && !(Config.ready && !BarPlacement.vertical && BarInteraction.cornerStyle === 3) && !(Config.ready && Config.options.bar.dynamicIsland.notchMode.enable) && !IslandPolicy.ownsOsd
-        requested: topPanel.osdOpenOnMonitor
+        active: GlobalStates.osdConnectActive && !GlobalStates.screenLocked && !(Config.ready && (Config.options.osd.style === "minimalist" || Config.options.osd.style === "material" || Config.options.osd.style === "tuner")) && !(Config.ready && !BarPlacement.vertical && BarInteraction.cornerStyle === 3) && !(Config.ready && Config.options.bar.dynamicIsland.notchMode.enable) && !IslandPolicy.ownsOsd
+        sourceComponent: Component {
+            OsdConnect.OsdDrop {
+                screen: topPanel.screen
+                panelWindow: topPanel
+                barVertical: topPanel.barVertical
+                barBottom: topPanel.barBottom
+                barOnLeft: topPanel.barOnLeft
+                barOnRight: topPanel.barOnRight
+                usingWrappedFrame: topPanel.usingWrappedFrame
+                frameThickness: Config.options.appearance.wrappedFrameThickness
+                barHeight: hasBarOnThisMonitor ? Appearance.sizes.barHeight : 0
+                verticalBarWidth: hasBarOnThisMonitor ? Appearance.sizes.verticalBarWindowWidth : 0
+                barMargin: topPanel.barMargin
+                hBarHiddenAmount: topPanel.hBarHiddenAmount
+                vBarHiddenAmount: topPanel.vBarHiddenAmount
+                animatedLeftSidebarWidth: GlobalStates.animatedLeftSidebarWidth
+                animatedRightSidebarWidth: GlobalStates.animatedRightSidebarWidth
+                leftSidebarActiveOnMonitor: topPanel.leftSidebarActiveOnMonitor
+                rightSidebarActiveOnMonitor: topPanel.rightSidebarActiveOnMonitor
+                hasFullscreenWindow: topPanel.hasFullscreenWindowOnMonitor
+            }
+        }
     }
 
+    // Static items for input masking to avoid per-frame Region recalculations
     Item {
         id: leftSidebarMaskItem
         x: 0
@@ -1635,47 +1617,37 @@ PanelWindow {
     // Static mask item for search drop bounds
     Item {
         id: searchDropMaskItem
-        readonly property bool activeMask: searchDropLoader.active && !!searchDropLoader.item && searchDropLoader.item.isWidgetActive
-        visible: activeMask
+        visible: searchDropLoader.active && searchDropLoader.item && searchDropLoader.item.isWidgetActive
         x: {
-            if (!activeMask)
+            if (searchDropLoader.item && searchDropLoader.item.coversScreen)
                 return 0;
-            if (searchDropLoader.item.coversScreen)
-                return 0;
-            return searchDropLoader.item.x + (searchDropLoader.item.maskItem ? searchDropLoader.item.maskItem.x : 0);
+            return searchDropLoader.item ? searchDropLoader.item.x + (searchDropLoader.item.maskItem ? searchDropLoader.item.maskItem.x : 0) : 0;
         }
         y: {
-            if (!activeMask)
+            if (searchDropLoader.item && searchDropLoader.item.coversScreen)
                 return 0;
-            if (searchDropLoader.item.coversScreen)
-                return 0;
-            return searchDropLoader.item.y + (searchDropLoader.item.maskItem ? searchDropLoader.item.maskItem.y : 0);
+            return searchDropLoader.item ? searchDropLoader.item.y + (searchDropLoader.item.maskItem ? searchDropLoader.item.maskItem.y : 0) : 0;
         }
         width: {
-            if (!activeMask)
-                return 0;
-            if (searchDropLoader.item.coversScreen)
+            if (searchDropLoader.item && searchDropLoader.item.coversScreen)
                 return topPanel.width;
-            return searchDropLoader.item.maskItem ? searchDropLoader.item.maskItem.width : 0;
+            return searchDropLoader.item ? (searchDropLoader.item.maskItem ? searchDropLoader.item.maskItem.width : 0) : 0;
         }
         height: {
-            if (!activeMask)
-                return 0;
-            if (searchDropLoader.item.coversScreen)
+            if (searchDropLoader.item && searchDropLoader.item.coversScreen)
                 return topPanel.height;
-            return searchDropLoader.item.maskItem ? searchDropLoader.item.maskItem.height : 0;
+            return searchDropLoader.item ? (searchDropLoader.item.maskItem ? searchDropLoader.item.maskItem.height : 0) : 0;
         }
     }
 
     // Static mask item for OSD drop bounds
     Item {
         id: osdDropMaskItem
-        readonly property bool activeMask: osdDropLoader.active && !!osdDropLoader.item && osdDropLoader.item.isWidgetActive
-        visible: activeMask
-        x: activeMask ? osdDropLoader.item.x + (osdDropLoader.item.maskItem ? osdDropLoader.item.maskItem.x : 0) : 0
-        y: activeMask ? osdDropLoader.item.y + (osdDropLoader.item.maskItem ? osdDropLoader.item.maskItem.y : 0) : 0
-        width: activeMask ? (osdDropLoader.item.maskItem ? osdDropLoader.item.maskItem.width : 0) : 0
-        height: activeMask ? (osdDropLoader.item.maskItem ? osdDropLoader.item.maskItem.height : 0) : 0
+        visible: osdDropLoader.active && osdDropLoader.item && osdDropLoader.item.isWidgetActive
+        x: osdDropLoader.item ? osdDropLoader.item.x + (osdDropLoader.item.maskItem ? osdDropLoader.item.maskItem.x : 0) : 0
+        y: osdDropLoader.item ? osdDropLoader.item.y + (osdDropLoader.item.maskItem ? osdDropLoader.item.maskItem.y : 0) : 0
+        width: osdDropLoader.item ? (osdDropLoader.item.maskItem ? osdDropLoader.item.maskItem.width : 0) : 0
+        height: osdDropLoader.item ? (osdDropLoader.item.maskItem ? osdDropLoader.item.maskItem.height : 0) : 0
     }
 
     // Mask region definitions
@@ -1730,11 +1702,11 @@ PanelWindow {
         }
         Region {
             // Search drop
-            item: searchDropMaskItem.activeMask ? searchDropMaskItem : null
+            item: searchDropMaskItem
         }
         Region {
             // OSD drop
-            item: osdDropMaskItem.activeMask ? osdDropMaskItem : null
+            item: osdDropMaskItem
         }
         Region {
             // Embedded phone mirror cut-out

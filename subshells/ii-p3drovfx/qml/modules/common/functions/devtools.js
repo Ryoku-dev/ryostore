@@ -19046,8 +19046,7 @@ function hkbParseLuaDispatcher(actionSrc) {
             }
             if (tbl.map.workspace !== undefined) {
                 const ws = String(tbl.map.workspace) + (tbl.map.window ? `,${tbl.map.window}` : "");
-                // Hyprland 0.57 ignores `silent`; `follow = false` is what keeps the view.
-                return { dispatcher: tbl.map.follow === false ? "movetoworkspacesilent" : "movetoworkspace", arg: ws };
+                return { dispatcher: tbl.map.silent ? "movetoworkspacesilent" : "movetoworkspace", arg: ws };
             }
             if (tbl.map.monitor !== undefined) return { dispatcher: "movewindow", arg: `mon:${tbl.map.monitor}` };
             if (tbl.map.x !== undefined || tbl.map.y !== undefined) {
@@ -19765,7 +19764,7 @@ function hkbFormatLuaAction(e) {
         const parts = hkbSplitTopLevel(a, ",");
         const ws = (parts[0] || "").trim();
         const win = (parts[1] || "").trim();
-        return { expr: win ? `hl.dsp.window.move({ workspace = ${esc(ws)}, window = ${esc(win)}, follow = false })` : `hl.dsp.window.move({ workspace = ${esc(ws)}, follow = false })` };
+        return { expr: win ? `hl.dsp.window.move({ workspace = ${esc(ws)}, window = ${esc(win)}, silent = true })` : `hl.dsp.window.move({ workspace = ${esc(ws)}, silent = true })` };
     }
     case "togglespecialworkspace":
         return { expr: a ? `hl.dsp.workspace.toggle_special(${esc(a)})` : "hl.dsp.workspace.toggle_special(\"special\")" };

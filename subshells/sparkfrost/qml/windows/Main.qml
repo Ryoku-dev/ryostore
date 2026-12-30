@@ -33,6 +33,7 @@ Scope {
             return;
         root.monitor = screen.name;
         ShellState.closeAll();
+        ShellState.fronted(root);
         root.wanted = true;
         root.open = true;
     }
@@ -73,6 +74,10 @@ Scope {
     // A panel or the settings window takes its place.
     Connections {
         target: ShellState
+        function onFronted(who) {
+            if (who !== root)
+                root.hide();
+        }
         function onOpenPanelChanged() {
             if (ShellState.openPanel !== "")
                 root.hide();

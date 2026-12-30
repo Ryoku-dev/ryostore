@@ -26,9 +26,6 @@ EditDragArea {
 
     property string symbol: ""
     property string iconSource: ""
-    // Drawn in the circle instead of `iconSource`. The apps in apps/ use this row too, without
-    // the dock or the shell's services: whoever needs those brings them in here.
-    property Component iconComponent: null
     property string title: ""
     property string subtitle: ""
     property string valueText: ""
@@ -240,7 +237,7 @@ EditDragArea {
             MaterialSymbol {
                 id: symbolGlyph
                 anchors.centerIn: parent
-                visible: root.iconSource === "" && !root.iconComponent
+                visible: root.iconSource === ""
                 text: root.symbol
                 iconSize: root.dense ? 18 : 21
                 fill: (root.trailingKind === "switch" && root.switchChecked) ? 1 : 0
@@ -270,15 +267,9 @@ EditDragArea {
 
             IconImage {
                 anchors.centerIn: parent
-                visible: root.iconSource !== "" && !root.iconComponent
+                visible: root.iconSource !== ""
                 implicitSize: root.dense ? 18 : 24
-                source: root.iconComponent ? "" : root.iconSource
-            }
-
-            Loader {
-                anchors.fill: parent
-                active: root.iconComponent !== null
-                sourceComponent: root.iconComponent
+                source: root.iconSource
             }
         }
 

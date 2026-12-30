@@ -161,9 +161,6 @@ Item {
                 hoverEnabled: true
                 acceptedButtons: Qt.LeftButton
 
-                // Where the host scrolls the whole panel, a drag on a grid tile still moves
-                // the tile; the wheel, the gaps and the drawer scroll.
-                preventStealing: !root.target.isUnused && (root.target.panel?.tileDragsFirst ?? false)
                 onPressed: event => {
                     if (!root.isUnused && !editSurface.controller)
                         return;
@@ -364,15 +361,12 @@ Item {
 
     // Only instantiate StyledToolTip when the tile is actually hovered and has text.
     Loader {
-        id: tooltipLoader
-        readonly property string text: root.target
-            ? [root.target.tooltipText, root.target.powerHint].filter(line => !!line).join("\n") : ""
-        active: Boolean(root.target) && text !== ""
+        active: Boolean(root.target) && root.target.tooltipText !== ""
             && (root.target.hovered || root.containsMouse)
         sourceComponent: StyledToolTip {
             parent: root.target
             extraVisibleCondition: true
-            text: tooltipLoader.text
+            text: root.target ? root.target.tooltipText : ""
         }
     }
 }

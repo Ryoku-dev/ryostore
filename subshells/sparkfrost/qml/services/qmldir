@@ -39,3 +39,5 @@ singleton Load 1.0 Load.qml
 singleton Alarms 1.0 Alarms.qml
 singleton Backups 1.0 Backups.qml
 singleton Updates 1.0 Updates.qml
+singleton Hikari 1.0 Hikari.qml
+singleton Docked 1.0 Docked.qml

@@ -10,7 +10,6 @@ import QtQuick.Layouts
 /**
  * Notifications — expressive bar style: its own pill. Quiet (bar layer) with nothing to
  * read; the configured palette's surface, with the count, while something is unread.
- * With `recentIcons` the apps that notified last replace the bell and the count.
  * Hover (or click, per the bar setting) opens the notification center, right click toggles Do Not Disturb.
  */
 MouseArea {
@@ -26,9 +25,6 @@ MouseArea {
     }
     readonly property int unread: Notifications.unread
     readonly property bool hasUnread: !Notifications.silent && root.unread > 0
-    // Android-like: the recent apps' glyphs stand in for the bell while there are any.
-    readonly property bool showRecent: Config.options.bar.notificationButton.recentIcons
-        && Notifications.appNameList.length > 0
     readonly property real contentScale: root.vertical
         ? Appearance.sizes.verticalBarContentScale
         : Appearance.sizes.barContentScale
@@ -78,10 +74,9 @@ MouseArea {
             anchors.centerIn: parent
             columns: root.vertical ? 1 : 2
             columnSpacing: 4
-            rowSpacing: root.showRecent ? 4 : 0
+            rowSpacing: 0
 
             MaterialSymbol {
-                visible: !root.showRecent || Notifications.silent
                 Layout.alignment: Qt.AlignCenter
                 text: Notifications.silent ? "notifications_paused"
                     : (root.unread > 0 ? "notifications_unread" : "notifications")
@@ -91,23 +86,12 @@ MouseArea {
             }
 
             StyledText {
-                visible: root.hasUnread && !root.showRecent
+                visible: root.hasUnread
                 Layout.alignment: Qt.AlignCenter
                 text: root.unread > 99 ? "99+" : String(root.unread)
                 font.pixelSize: Math.round((root.vertical ? Appearance.font.pixelSize.smaller : Appearance.font.pixelSize.small) * root.contentScale)
                 font.weight: Font.Bold
                 color: root.colContent
-            }
-
-            Loader {
-                visible: active
-                active: root.showRecent
-                Layout.alignment: Qt.AlignCenter
-                sourceComponent: NotificationStatusIcons {
-                    vertical: root.vertical
-                    iconSize: Math.round((root.vertical ? 18 : Appearance.font.pixelSize.larger) * root.contentScale)
-                    color: root.colContent
-                }
             }
         }
     }

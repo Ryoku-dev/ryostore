@@ -128,7 +128,8 @@ Loader {
 
             anchors.centerIn: parent
             headerText: root.desktopEntry?.name ?? root.appId
-            headerAppId: root.appId
+            headerIconPath: Quickshell.iconPath(root.desktopEntry?.icon
+                ?? AppSearch.guessIcon(root.appId), "image-missing")
 
             // Built here rather than as declared rows, because this is the same list the
             // drawer's long-press builds and both are fed to one card. Two menus for the

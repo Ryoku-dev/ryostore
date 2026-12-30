@@ -17,7 +17,6 @@ Item {
     property color pillBg: WidgetColorScheme.pillBgColor
     property color accentColor: WidgetColorScheme.accentColor
     property real baseWidth: 240
-    property real availableWidth: baseWidth
 
     readonly property string minuteString: minute < 10 ? "0" + minute : "" + minute
 
@@ -30,7 +29,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
 
         implicitWidth: {
-            if (root.minuteStyle === "pill_horizontal") return Math.min(root.baseWidth * 0.52, Math.max(0, root.availableWidth - root.baseWidth * 0.015));
+            if (root.minuteStyle === "pill_horizontal") return root.baseWidth * 0.52;
             if (root.minuteStyle === "pill_round") return root.baseWidth * 0.20;
             return minuteText.implicitWidth + 16;
         }
@@ -48,14 +47,14 @@ Item {
 
         StyledText {
             id: minuteText
-            anchors.left: root.minuteStyle === "pill_horizontal" ? parent.left : undefined
+            anchors.left: parent.left
             anchors.leftMargin: root.minuteStyle === "pill_horizontal" ? parent.height * 0.35 : 0
             anchors.centerIn: (root.minuteStyle === "pill_round" || root.minuteStyle === "text_only") ? parent : undefined
             anchors.verticalCenter: parent.verticalCenter
             text: root.minuteString
             color: root.textColor
             font {
-                family: Appearance.font.family.numbers
+                family: root.boldFont ? Appearance.font.family.display : Appearance.font.family.title
                 pixelSize: mainShape.height * 0.55
                 weight: root.boldFont ? Font.Bold : Font.Normal
             }

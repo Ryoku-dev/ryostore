@@ -11,7 +11,6 @@ Row {
     id: headerRow
     
     property real headerHeight
-    property int dayHeaderHeight
     property real itemSpacing
     property int timeColumnWidth
     property real dayColumnWidth
@@ -26,14 +25,9 @@ Row {
     property bool expanded: false
     property bool hasExpandableLane: false
     property bool showShortcutHints: false
-    readonly property int edgeInset: 8
-    readonly property int rowTopInset: 4
-    readonly property real edgeRadius: Math.max(0, Appearance.rounding.large - edgeInset)
-    readonly property int shelfY: dayHeaderHeight + 6
     readonly property date referenceDate: days?.length > 0 ? days[0].sportsDate : DateTime.clock.date
 
     signal dayActivated(var date)
-    signal eventActivated(var event)
     signal sportsDayActivated(var date)
     signal allDayExpansionRequested(bool expanded)
 
@@ -44,77 +38,56 @@ Row {
         width: timeColumnWidth
         height: headerHeight
 
-        Rectangle {
-            visible: headerRow.visibleAllDayRows > 0
-            y: headerRow.shelfY
-            width: headerRow.width
-            height: Math.max(0, headerRow.height - y)
-            radius: Appearance.rounding.small
-            color: H.withOpacity(Appearance.colors.colOnSurface, Appearance.m3colors.darkmode ? 0.045 : 0.035)
+        Column {
+            anchors.top: parent.top
+            anchors.topMargin: 7
+            anchors.horizontalCenter: parent.horizontalCenter
+            spacing: 4
 
             StyledText {
-                x: 6
-                y: 6
-                width: headerRow.timeColumnWidth - 12
-                horizontalAlignment: Text.AlignHCenter
-                text: Translation.tr("All day")
-                color: Appearance.colors.colOnSurfaceVariant
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: H.timezoneLabel(headerRow.referenceDate)
+                font.family: Appearance.font.family.numbers
                 font.pixelSize: Appearance.font.pixelSize.smallest
-                font.weight: Font.DemiBold
-                elide: Text.ElideRight
+                font.weight: Font.Medium
+                color: Appearance.colors.colOnSurfaceVariant
             }
-        }
 
-        Rectangle {
-            objectName: "calendarWeekNumber"
-            x: headerRow.edgeInset
-            y: headerRow.rowTopInset
-            width: parent.width - x - 6
-            height: headerRow.dayHeaderHeight - y
-            radius: headerRow.edgeRadius
-            color: Appearance.colors.colLayer2
-
-            Column {
-                anchors.centerIn: parent
-                spacing: 1
+            Rectangle {
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: weekNumberText.implicitWidth + 12
+                height: weekNumberText.implicitHeight + 5
+                radius: Appearance.rounding.full
+                color: Appearance.colors.colLayer2
 
                 StyledText {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    text: H.timezoneLabel(headerRow.referenceDate)
-                    font.family: Appearance.font.family.numbers
-                    font.pixelSize: Appearance.font.pixelSize.smallest
-                    font.weight: Font.Medium
-                    color: Appearance.colors.colOnSurfaceVariant
-                }
-
-                StyledText {
-                    anchors.horizontalCenter: parent.horizontalCenter
+                    id: weekNumberText
+                    anchors.centerIn: parent
                     text: "W" + String(H.isoWeekNumber(headerRow.referenceDate))
                     font.family: Appearance.font.family.numbers
-                    font.pixelSize: Appearance.font.pixelSize.small
-                    font.weight: Font.DemiBold
-                    color: Appearance.colors.colOnSurface
+                    font.pixelSize: Appearance.font.pixelSize.smallest
+                    font.weight: Font.Bold
+                    color: Appearance.colors.colOnLayer2
                 }
             }
         }
     }
 
     Repeater {
-        model: headerRow.days?.length ?? 0
+        model: days
         delegate: Item {
             id: dayDelegate
-            required property int index
-            readonly property var dayData: headerRow.days[index]
             width: dayColumnWidth
             height: headerHeight
 
-            readonly property var allDayEvents: (dayData.events ?? []).filter(event => CalendarService.isAllDayEvent(event))
-            readonly property int sportsCount: Number(dayData.sportsCount ?? 0)
-            readonly property date sportsDate: dayData.sportsDate ?? new Date()
+            readonly property var allDayEvents: (modelData.events ?? []).filter(event => CalendarService.isAllDayEvent(event))
+            readonly property int sportsCount: Number(modelData.sportsCount ?? 0)
+            readonly property date sportsDate: modelData.sportsDate ?? new Date()
             readonly property var forecast: {
                 const key = H.dayKeyOf(dayDelegate.sportsDate);
                 return (Weather.forecastData ?? []).find(day => String(day?.date ?? "") === key) ?? null;
             }
+            readonly property bool hasHeaderChips: dayDelegate.allDayEvents.length > 0 || dayDelegate.sportsCount > 0
             readonly property int headerChipCount: dayDelegate.allDayEvents.length + (dayDelegate.sportsCount > 0 ? 1 : 0)
             readonly property int hiddenChipCount: Math.max(0, dayDelegate.headerChipCount - 2)
 
@@ -123,58 +96,42 @@ Row {
                 readonly property bool isToday: H.sameDate(dayDelegate.sportsDate, DateTime.clock.date)
 
                 anchors.top: parent.top
+                anchors.topMargin: 4
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.topMargin: headerRow.rowTopInset
                 anchors.leftMargin: 2
-                anchors.rightMargin: dayDelegate.index === headerRow.days.length - 1 ? headerRow.edgeInset : 2
-                height: headerRow.dayHeaderHeight - headerRow.rowTopInset
-                buttonRadius: dayTitleButton.isToday ? Appearance.rounding.large : Appearance.rounding.verysmall
-                topLeftRadius: dayDelegate.index === 0 ? Appearance.rounding.normal : buttonEffectiveRadius
-                bottomLeftRadius: topLeftRadius
-                topRightRadius: dayDelegate.index === headerRow.days.length - 1 ? headerRow.edgeRadius : buttonEffectiveRadius
-                bottomRightRadius: topRightRadius
-                readonly property bool keyboardSelected: headerRow.keyboardNavigationActive && H.sameDate(headerRow.keyboardDate, dayDelegate.sportsDate)
-                toggled: keyboardSelected && !isToday
-                colBackground: isToday ? H.withOpacity(Appearance.colors.colPrimary, 0.13) : Appearance.colors.colLayer2
-                colBackgroundHover: isToday ? H.withOpacity(Appearance.colors.colPrimary, 0.19) : Appearance.colors.colLayer2Hover
-                colBackgroundActive: Appearance.colors.colLayer2Active
-                Accessible.name: Qt.formatDate(dayDelegate.sportsDate, "dddd, d MMMM")
+                anchors.rightMargin: 2
+                height: 56
+                buttonRadius: Appearance.rounding.normal
+                toggled: headerRow.keyboardNavigationActive && H.sameDate(headerRow.keyboardDate, dayDelegate.sportsDate)
+                colBackgroundHover: Appearance.colors.colSurfaceContainerHigh
+                colBackgroundActive: Appearance.colors.colSurfaceContainerHighest
                 colBackgroundToggled: Appearance.colors.colSecondaryContainer
                 colBackgroundToggledHover: Appearance.colors.colSecondaryContainerHover
                 onClicked: headerRow.dayActivated(dayDelegate.sportsDate)
 
                 contentItem: Item {
-                    Row {
-                        anchors.centerIn: parent
-                        spacing: 4
+                    Column {
+                        anchors.left: parent.left
+                        anchors.leftMargin: 8
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 0
 
                         StyledText {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: Qt.formatDate(dayDelegate.sportsDate, "ddd")
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: Qt.formatDate(dayDelegate.sportsDate, "ddd").toUpperCase()
                             font.pixelSize: Appearance.font.pixelSize.smallest
                             font.weight: Font.Bold
                             color: Appearance.colors.colOnSurfaceVariant
                             elide: Text.ElideRight
                         }
 
-                        Item {
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 28
-                            height: width
-
-                            MaterialShape {
-                                anchors.fill: parent
-                                visible: dayTitleButton.isToday && Appearance.rounding.scale > 0
-                                shape: dayTitleButton.hovered ? MaterialShape.Shape.Cookie12Sided : MaterialShape.Shape.Cookie9Sided
-                                color: Appearance.colors.colPrimary
-                            }
-
-                            Rectangle {
-                                anchors.fill: parent
-                                visible: dayTitleButton.isToday && Appearance.rounding.scale === 0
-                                color: Appearance.colors.colPrimary
-                            }
+                        Rectangle {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            width: Math.max(Appearance.font.pixelSize.large + 8, dayNumber.implicitWidth + 12)
+                            height: Appearance.font.pixelSize.large + 8
+                            radius: Appearance.rounding.full
+                            color: dayTitleButton.isToday ? Appearance.colors.colPrimary : H.withOpacity(Appearance.colors.colSurface, 0)
 
                             TaskShortcutContent {
                                 id: dayNumber
@@ -182,7 +139,7 @@ Row {
                                 symbol: ""
                                 labelText: String(dayDelegate.sportsDate.getDate())
                                 shortcut: "Ctrl\n↵"
-                                showHint: dayTitleButton.keyboardSelected && headerRow.showShortcutHints
+                                showHint: dayTitleButton.toggled && headerRow.showShortcutHints
                                 circle: false
                                 iconSize: Appearance.font.pixelSize.large + 8
                                 labelPixelSize: Appearance.font.pixelSize.large
@@ -195,7 +152,7 @@ Row {
 
                     Row {
                         id: forecastRow
-                        visible: dayDelegate.forecast !== null && dayDelegate.width >= 150
+                        visible: dayDelegate.forecast !== null && dayDelegate.width > 104
                         anchors.right: parent.right
                         anchors.rightMargin: 8
                         anchors.verticalCenter: parent.verticalCenter
@@ -245,7 +202,6 @@ Row {
                 }
 
                 StyledToolTip {
-                    requireOverlay: false
                     extraVisibleCondition: dayTitleButton.hovered
                     text: Qt.formatDate(dayDelegate.sportsDate, "dddd, d MMMM")
                 }
@@ -254,13 +210,12 @@ Row {
             StyledFlickable {
                 id: allDayArea
                 anchors.top: dayTitleButton.bottom
-                anchors.topMargin: 10
+                anchors.topMargin: allDayChipSpacing
                 anchors.horizontalCenter: parent.horizontalCenter
-                width: Math.max(0, parent.width - 12)
+                width: parent.width - 4
                 height: headerRow.visibleAllDayRows > 0
                     ? headerRow.visibleAllDayRows * (allDayChipHeight + allDayChipSpacing) - allDayChipSpacing
                     : 0
-                visible: height > 0
                 contentWidth: width
                 contentHeight: allDayChipColumn.implicitHeight
                 clip: true
@@ -304,46 +259,28 @@ Row {
 
                     Repeater {
                         model: dayDelegate.allDayEvents
-                        delegate: RippleButton {
-                            required property var modelData
-                            // Holidays and people's dates: a symbol, on the tertiary container.
-                            readonly property string mark: modelData.birthdayEvent || modelData.holidayEvent ? (modelData.icon ?? "") : ""
-                            readonly property color ink: mark ? Appearance.colors.colOnTertiaryContainer : ColorUtils.getContrastingTextColor(fill)
-                            readonly property color fill: mark ? Appearance.colors.colTertiaryContainer : ColorUtils.mix(H.chipColor(modelData, Appearance.colors,
-                                GoogleCalendarService.colorForEvent(modelData)), Appearance.m3colors.m3surfaceContainerHigh, 0.48)
+                        delegate: Rectangle {
                             width: allDayChipColumn.width
                             height: allDayChipHeight
-                            colBackground: fill
-                            colBackgroundHover: ColorUtils.mix(fill, ColorUtils.getContrastingTextColor(fill), 0.88)
-                            buttonRadius: Appearance.rounding.verysmall
-                            onClicked: modelData.holidayEvent ? headerRow.dayActivated(dayDelegate.sportsDate) : headerRow.eventActivated(modelData)
+                            color: H.chipColor(modelData, Appearance.colors, GoogleCalendarService.colorForEvent(modelData))
+                            radius: Appearance.rounding.verysmall
 
-                            contentItem: RowLayout {
+                            StyledText {
                                 anchors.fill: parent
                                 anchors.leftMargin: 8
                                 anchors.rightMargin: 8
-                                spacing: 4
-
-                                MaterialSymbol {
-                                    visible: text.length > 0
-                                    text: mark
-                                    iconSize: Appearance.font.pixelSize.small
-                                    color: ink
-                                }
-
-                                StyledText {
-                                    Layout.fillWidth: true
-                                    text: modelData.content ?? Translation.tr("Event")
-                                    font.pixelSize: Appearance.font.pixelSize.smallest
-                                    font.weight: Font.Medium
-                                    color: ink
-                                    elide: Text.ElideRight
-                                }
+                                verticalAlignment: Text.AlignVCenter
+                                horizontalAlignment: Text.AlignHCenter
+                                text: modelData.content ?? Translation.tr("Event")
+                                font.pixelSize: Appearance.font.pixelSize.smallest
+                                font.weight: Font.Medium
+                                color: ColorUtils.getContrastingTextColor(parent.color)
+                                elide: Text.ElideRight
                             }
 
                             StyledToolTip {
                                 extraVisibleCondition: allDayChipHover.hovered
-                                text: (mark ? "" : Translation.tr("All day event:") + "\n") + (modelData.content ?? Translation.tr("Event"))
+                                text: Translation.tr("All day event:") + "\n" + (modelData.content ?? Translation.tr("Event"))
                             }
 
                             HoverHandler {

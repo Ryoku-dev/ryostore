@@ -9,7 +9,6 @@ import Qt.labs.folderlistmodel
 import "../../../.."
 import "../../../../services"
 import "../../../common"
-import "../../../../apps/filemanager/FileManagerFormat.js" as Fmt
 
 Singleton {
     id: root
@@ -32,17 +31,6 @@ Singleton {
         next[screenName] = list;
         root.plates = next;
     }
-
-    // The wallpaper lives on a separate surface. Publish only the edges of
-    // the gesture, leaving the zoom animation local to each wallpaper.
-    property var openGroupScreens: []
-    function setGroupOpen(screenName: string, open: bool): void {
-        if (!screenName || root.openGroupScreens.includes(screenName) === open)
-            return;
-        root.openGroupScreens = open ? root.openGroupScreens.concat([screenName])
-            : root.openGroupScreens.filter(name => name !== screenName);
-    }
-
     property var actionQueue: []
 
     // Decode only when persisted state changes, not on pointer movement or per icon.
@@ -61,9 +49,6 @@ Singleton {
     // Folder path → up to four images drawn on its icon (Dolphin's folder
     // thumbnails), from the last scan. Not persisted.
     property var folderPreviews: ({})
-    // Folder path → how many entries it holds, counted to two: the file
-    // manager's folder art shows no sheet, one, or two. Not persisted.
-    property var folderChildren: ({})
     // Desktop paths that are links (what a drop makes), from the last scan:
     // their icons wear a shortcut arrow. Not persisted.
     property var linkedPaths: ({})
@@ -94,40 +79,11 @@ Singleton {
         onTriggered: root.scanDesktop()
     }
 
-    // Never assign new files to a guessed output while Wayland is starting.
-    readonly property bool scanReady: Persistent.ready && Config.ready && !!root.desktopFolder
-        && Quickshell.screens.length > 0 && Quickshell.screens.every(screen => !!screen.name)
-    onScanReadyChanged: if (scanReady) scanDebounce.restart()
-
-    // A late state reload during login can replace the first scan before
-    // Persistent's write guard expires. No folder change follows that reload.
-    onScreensChanged: {
-        if (root.scanReady && desktopWatcher.count > 0
-                && !Object.keys(root.screens).some(name => root.itemsFor(name).length > 0))
-            scanDebounce.restart();
-    }
-
-    Timer {
-        id: scanRetry
-        property int attempts: 0
-        interval: 1000
-        onTriggered: root.scanDesktop()
-    }
-
-    function retryScan() {
-        if (scanRetry.attempts < 3 && !scanRetry.running) {
-            scanRetry.attempts++;
-            scanRetry.start();
-        }
-    }
-
     function scanDesktop() {
-        if (!scanReady)
+        if (!Persistent.ready)
             return;
-        if (scanner.running) {
-            scanner.rescan = true;
+        if (scanner.running)
             return;
-        }
         scanner.command = ["python3", Directories.scriptPath + "/desktop_shortcuts.py",
             "scan", root.desktopFolder];
         scanner.running = true;
@@ -135,35 +91,19 @@ Singleton {
 
     Process {
         id: scanner
-        property bool rescan: false
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
                     const result = JSON.parse(text);
-                    // An unreadable directory also returns an empty array.
-                    // Keep the saved positions until a real listing arrives.
-                    if (!Array.isArray(result.items) || (!result.items.length && result.errors?.length)) {
-                        root.retryScan();
-                        return;
-                    }
-                    scanRetry.stop();
-                    scanRetry.attempts = 0;
-                    if (root.scanReady)
+                    if (Array.isArray(result.items))
                         root.syncFromDisk(result.items);
                 } catch (error) {
                     console.warn("[DesktopShortcuts] Scan parse error:", error);
-                    root.retryScan();
                 }
             }
         }
         onExited: (exitCode, exitStatus) => {
             scanner.command = [];
-            if (exitCode !== 0)
-                root.retryScan();
-            if (scanner.rescan) {
-                scanner.rescan = false;
-                scanDebounce.restart();
-            }
         }
     }
 
@@ -777,8 +717,8 @@ Singleton {
             root.lastCellWidth = root.cellWidth;
             root.lastCellHeight = root.cellHeight;
         }
-        if (root.scanReady)
-            scanDebounce.restart();
+        if (Persistent.ready)
+            Qt.callLater(root.scanDesktop);
     }
     Connections {
         target: Config
@@ -787,7 +727,13 @@ Singleton {
             Qt.callLater(root.reflow);
         }
     }
-
+    Connections {
+        target: Persistent
+        function onReadyChanged() {
+            if (Persistent.ready)
+                Qt.callLater(root.scanDesktop);
+        }
+    }
     function reflow() {
         if (!Config.ready || !Persistent.ready)
             return;
@@ -834,13 +780,6 @@ Singleton {
         }
         if (JSON.stringify(previews) !== JSON.stringify(root.folderPreviews))
             root.folderPreviews = previews;
-        const children = {};
-        for (const d of diskItems) {
-            if (d.type === "directory" && d.children > 0)
-                children[d.path] = d.children;
-        }
-        if (JSON.stringify(children) !== JSON.stringify(root.folderChildren))
-            root.folderChildren = children;
         const linked = {};
         for (const d of diskItems) {
             if (d.link && d.path)
@@ -862,7 +801,9 @@ Singleton {
         const matchedDiskPaths = new Set();
         const nextScreens = {};
 
-        const activeScreenNames = Quickshell.screens.map(s => s.name);
+        const activeScreenNames = Quickshell.screens.length > 0
+            ? Quickshell.screens.map(s => s.name)
+            : (Object.keys(currentScreens).length > 0 ? Object.keys(currentScreens) : ["eDP-1"]);
 
         const allScreenNames = Array.from(new Set(activeScreenNames.concat(Object.keys(currentScreens))));
 
@@ -927,7 +868,9 @@ Singleton {
         if (newItems.length > 0) {
             changed = true;
             const primaryScreen = (Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name)?.name)
-                || activeScreenNames[0];
+                || Quickshell.screens[0]?.name
+                || allScreenNames[0]
+                || "eDP-1";
 
             for (const newItem of newItems) {
                 let px = -1, py = -1;
@@ -963,9 +906,19 @@ Singleton {
                     px = pos.x;
                     py = pos.y;
                 } else {
-                    const spot = root.importSpot(targetG, nextScreens[targetScreen], px, py, taken);
-                    px = spot.x;
-                    py = spot.y;
+                    px = Math.round(px / 10) * 10;
+                    py = Math.round(py / 10) * 10;
+                    if (root.options.autoArrange) {
+                        const want = root.cellOf(targetG, px, py);
+                        const cell = root.nearestFree(targetG, taken, want.col, want.row);
+                        const pos = root.cellPos(targetG, cell.col, cell.row);
+                        px = pos.x;
+                        py = pos.y;
+                    } else {
+                        const spot = root.freeSpot(targetG, nextScreens[targetScreen], px, py);
+                        px = spot.x;
+                        py = spot.y;
+                    }
                 }
 
                 const placed = Object.assign({}, newItem, {
@@ -974,9 +927,6 @@ Singleton {
                     addedAt: Date.now(),
                     launchCount: 0
                 });
-                // Read from folderChildren, which follows the disk; a copy
-                // here would only go stale.
-                delete placed.children;
                 nextScreens[targetScreen].push(placed);
                 if (foundPending && root.renameOnCreate) {
                     created = { screen: targetScreen, id: placed.id };
@@ -1012,17 +962,6 @@ Singleton {
         root.renameOnCreate = { screen: screenName };
         actionRunner.run(["python3", Directories.scriptPath + "/desktop_shortcuts.py",
             "create-file", root.desktopFolder, name]);
-    }
-
-    // Shared by the drag preview and the scan that places an imported item.
-    function importSpot(g, items, x, y, taken = null) {
-        x = Math.round(x / 10) * 10;
-        y = Math.round(y / 10) * 10;
-        if (!root.options.autoArrange)
-            return root.freeSpot(g, items, x, y);
-        const want = root.cellOf(g, x, y);
-        const cell = root.nearestFree(g, taken ?? root.takenCells(g, items), want.col, want.row);
-        return root.cellPos(g, cell.col, cell.row);
     }
 
     function addDockApps(screenName, appIds, x, y) {
@@ -1595,60 +1534,6 @@ Singleton {
         return root.save(screenName, items.map(item => item.id === groupId
             ? Object.assign({}, item, { large: large, x: spot.x, y: spot.y }) : item));
     }
-    // ── Folder art ─────────────────────────────────────────────────────────
-    // A folder drawn as a shape or as the file manager's folder wears a
-    // Material symbol, and as a shape one of these. Each folder can keep its
-    // own (`folderSymbol`, `folderShape`); without one the symbol follows the
-    // theme icon the folder was given (folder-code: code), else the file
-    // manager's for its name, and the shape is picked from the id, so
-    // neighbours differ and a folder keeps its shape across restarts.
-    readonly property var folderShapes: ["Cookie4Sided", "Cookie6Sided", "Cookie7Sided", "Cookie9Sided",
-        "Cookie12Sided", "Clover4Leaf", "Sunny", "Flower", "SoftBurst"]
-    readonly property var themeFolderSymbols: ({
-        "folder-book": "menu_book", "folder-cloud": "cloud", "folder-code": "code", "folder-desktop": "desktop_windows",
-        "folder-development": "code", "folder-documents": "description", "folder-download": "download",
-        "folder-favorites": "star", "folder-games": "sports_esports", "folder-images": "image", "folder-locked": "lock",
-        "folder-mail": "mail", "folder-music": "music_note", "folder-pictures": "image", "folder-projects": "work",
-        "folder-publicshare": "public", "folder-recent": "history", "folder-script": "terminal",
-        "folder-templates": "note_stack", "folder-text": "description", "folder-videos": "movie"
-    })
-    // Whether a folder wears the art (DesktopFolderArt) rather than the icon
-    // theme's folder. A picture someone chose (an image path) stays; a theme
-    // icon name chosen for a folder only lends it its symbol.
-    function hasFolderArt(item) {
-        return item?.type === "directory" && (root.options.folderArt ?? "fileManager") !== "theme"
-            && !root.isIconPath(item?.icon);
-    }
-    function folderSymbolOf(item) {
-        return item?.folderSymbol || root.themeFolderSymbols[String(item?.icon ?? "")]
-            || Fmt.iconForItem({ "isDir": true, "name": item?.fileName || item?.name || "" });
-    }
-    function folderShapeOf(item) {
-        if (item?.folderShape && root.folderShapes.includes(item.folderShape))
-            return item.folderShape;
-        let hash = 0;
-        for (const c of String(item?.id ?? ""))
-            hash = (hash * 31 + c.charCodeAt(0)) | 0;
-        return root.folderShapes[Math.abs(hash) % root.folderShapes.length];
-    }
-    // `patch` holds folderSymbol and/or folderShape; "" goes back to the default.
-    function setFolderLook(screenName, itemId, patch) {
-        return root.save(screenName, root.itemsFor(screenName).map(item => {
-            if (item.id !== itemId || item.type !== "directory")
-                return item;
-            const next = Object.assign({}, item);
-            for (const k of ["folderSymbol", "folderShape"]) {
-                if (patch[k] === undefined)
-                    continue;
-                if (patch[k] === "")
-                    delete next[k];
-                else
-                    next[k] = String(patch[k]);
-            }
-            return next;
-        }));
-    }
-
     // A group's own look over the Edit Mode default: `shape` and `color`
     // ("" keeps the default). Anything else in `patch` is ignored.
     function setGroupStyle(screenName, groupId, patch) {

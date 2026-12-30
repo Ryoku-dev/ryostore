@@ -1,6 +1,5 @@
 import ".."
 import "../functions"
-import "../../../services"
 import Qt5Compat.GraphicalEffects
 import QtQuick
 import Quickshell
@@ -25,22 +24,6 @@ MaterialShape { // App icon
     // theme has, so draw those as a glyph instead of the missing-icon checkerboard.
     readonly property string themedImageName: image.startsWith("image://icon/") ? image.slice(13).split("?")[0] : ""
     readonly property bool imageIsGlyph: themedImageName !== "" && Quickshell.iconPath(themedImageName, true) === ""
-    // A phone app's icon file lands after its first notification; image://icon would cache
-    // image-missing for that path for the shell's life, a file:// URL reloads by revision.
-    readonly property bool appIconFromPhone: appIcon.startsWith(`${IiLinkService.iconDir}/`)
-    property int appIconRevision: 0
-    readonly property string appIconSource: appIconFromPhone
-        ? `file://${appIcon}?v=${appIconRevision}`
-        : Quickshell.iconPath(appIcon, "image-missing")
-
-    Connections {
-        target: IiLinkService
-        enabled: root.appIconFromPhone
-        function onAppIconReady(pkg, path) {
-            if (path === root.appIcon)
-                root.appIconRevision++;
-        }
-    }
 
     implicitSize: 38 * scale
     property list<var> urgentShapes: [MaterialShape.Shape.VerySunny, MaterialShape.Shape.SoftBurst,]
@@ -54,7 +37,7 @@ MaterialShape { // App icon
         sourceComponent: MaterialSymbol {
             text: {
                 if (root.imageIsGlyph)
-                    return /^[a-z0-9_]+$/.test(root.themedImageName) ? root.themedImageName : "person";
+                    return root.themedImageName;
                 const defaultIcon = NotificationUtils.findSuitableMaterialSymbol("");
                 const guessedIcon = NotificationUtils.findSuitableMaterialSymbol(root.summary);
                 return (root.urgency == NotificationUrgency.Critical && guessedIcon === defaultIcon) ? "priority_high" : guessedIcon;
@@ -74,7 +57,7 @@ MaterialShape { // App icon
             id: appIconImage
             implicitSize: root.appIconSize
             asynchronous: false
-            source: root.appIconSource
+            source: Quickshell.iconPath(root.appIcon, "image-missing")
         }
     }
     Loader {
@@ -83,13 +66,6 @@ MaterialShape { // App icon
         anchors.fill: parent
         sourceComponent: Item {
             anchors.fill: parent
-            MaterialSymbol {
-                anchors.centerIn: parent
-                visible: notifImage.status === Image.Error
-                text: "person"
-                iconSize: root.materialIconSize
-                color: root.isUrgent ? Appearance.colors.colOnPrimaryContainer : Appearance.colors.colOnSecondaryContainer
-            }
             StyledImage {
                 id: notifImage
                 anchors.fill: parent
@@ -122,7 +98,7 @@ MaterialShape { // App icon
                 sourceComponent: IconImage {
                     implicitSize: root.smallAppIconSize
                     asynchronous: false
-                    source: root.appIconSource
+                    source: Quickshell.iconPath(root.appIcon, "image-missing")
                 }
             }
         }

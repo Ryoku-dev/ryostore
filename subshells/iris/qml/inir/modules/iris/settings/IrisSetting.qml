@@ -2004,7 +2004,7 @@ Item {
             readonly property string stored: root.spec.numeric && Number(root.value ?? 0) === 0 ? "" : String(root.value ?? "")
             text: field.stored
             Accessible.name: Translation.tr(root.spec.label)
-            onTextChanged: if (field.text !== field.stored) commitDelay.restart()
+            onTextChanged: if (field.text !== field.stored && !root.spec.whole) commitDelay.restart()
             Timer {
                 id: commitDelay
                 interval: 400

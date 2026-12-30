@@ -1,10 +1,7 @@
-import ".."
 import "../modules/common"
 import "../../modules/common/widgets"
 import "../../modules/common/functions"
 import "../services"
-import "dashboard/components" as Dash
-import "dashboard/links"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -142,7 +139,6 @@ Item {
 
     // ─── Editor state ───
     property date formDate: new Date()
-    property var draftModes: []
     property string formTitle: ""
     property string formDescription: ""
     property int formStartMinutes: 9 * 60
@@ -150,7 +146,6 @@ Item {
     property bool formAllDay: false
     property string createKind: "event"
 
-    onFormAllDayChanged: root.emitCreateSpan()
     onFormDateChanged: root.emitCreateSpan()
     onFormStartMinutesChanged: root.emitCreateSpan()
     onFormEndMinutesChanged: root.emitCreateSpan()
@@ -267,7 +262,7 @@ Item {
                     return;
                 root.eventDetails = reply.event;
                 root.loadUpcomingOccurrences(eventData);
-            }, eventData.calendar ?? "");
+            });
         }
         root.setMode("details");
     }
@@ -281,7 +276,7 @@ Item {
             if (!reply?.ok || root.event !== eventData)
                 return;
             root.upcomingOccurrences = (reply.occurrences ?? []).slice(0, 5);
-        }, eventData.calendar ?? "");
+        });
     }
 
     function localCalendarDate(value) {
@@ -423,7 +418,6 @@ Item {
     }
 
     function startCreateAt(date, startMinutes, endMinutes) {
-        root.draftModes = [];
         if (root.sportsEvent)
             SportsService.clearFocusedGame(root.event?.id);
         const now = DateTime.clock.date;
@@ -450,14 +444,13 @@ Item {
         root.formRepeatByDay = [];
         root.formAlarms = [];
         root.setMode("create");
-        root.emitCreateSpan();
         titleInput.forceActiveFocus();
     }
 
     /** Mirrors the editor's span into the grid while a new event is being built. */
     function emitCreateSpan() {
         if (root.mode === "create" && root.createKind === "event")
-            root.createSpanChanged(root.formDate, root.formAllDay ? -1 : root.formStartMinutes, root.formAllDay ? -1 : root.formEndMinutes);
+            root.createSpanChanged(root.formDate, root.formStartMinutes, root.formEndMinutes);
     }
 
     /** Takes a span set by dragging the grid's draft; the title and the rest stay. */
@@ -493,7 +486,7 @@ Item {
         root.formRepeatByDay = root.eventDetails?.recurrence?.byDay ?? [];
         root.formAlarms = (root.eventDetails?.alarms ?? []).map(alarm => String(alarm.minutesBefore));
         CalendarService.readEvent(eventData.uid, reply => {
-            if (!reply?.ok || root.event !== eventData || root.mode !== "edit") return;
+            if (!reply?.ok) return;
             root.eventDetails = reply.event;
             root.formRepeat = reply.event.recurrence?.freq ?? "";
             root.formRepeatUntil = reply.event.recurrence?.until ?? "";
@@ -501,7 +494,7 @@ Item {
             root.formColorToken = reply.event.color ?? "";
             root.formCategories = reply.event.categories ?? [];
             root.formAlarms = (reply.event.alarms ?? []).map(alarm => String(alarm.minutesBefore));
-        }, eventData.calendar ?? "");
+        });
         root.setMode("edit");
     }
 
@@ -634,7 +627,6 @@ Item {
         }
         const payload = {
             editMode: root.mode === "edit",
-            modeIds: root.draftModes,
             event: root.event,
             date: root.formDate,
             title: root.formTitle.trim(),
@@ -730,7 +722,7 @@ Item {
             return Translation.tr("Edit event");
         case "details":
             if (root.sportsEvent) return Translation.tr("Match details");
-            if (root.birthdayEvent) return SpecialDates.kindName(root.event?.kind ?? "birthday");
+            if (root.birthdayEvent) return Translation.tr("Birthday details");
             return Translation.tr("Event details");
         case "scope":
             if (root.pendingAction === "delete") return Translation.tr("Delete recurring event");
@@ -1075,7 +1067,7 @@ Item {
                                 StyledText {
                                     Layout.fillWidth: true
                                     visible: !root.sportsListOnly && root.dayBirthdays.length > 0
-                                    text: Translation.tr("People & dates").toUpperCase()
+                                    text: Translation.tr("Birthdays").toUpperCase()
                                     font.pixelSize: Appearance.font.pixelSize.smallest
                                     font.weight: Font.Bold
                                     color: Appearance.colors.colTertiary
@@ -1173,20 +1165,6 @@ Item {
                             label: Translation.tr("New event")
                             symbol: "add"
                             onTriggered: root.startCreate(root.day)
-                        }
-
-                        RippleButtonWithIcon {
-                            Layout.fillWidth: true
-                            visible: !root.sportsListOnly
-                            implicitHeight: 40
-                            buttonRadius: Appearance.rounding.full
-                            centerContent: true
-                            materialIcon: "cake"
-                            mainText: Translation.tr("New birthday or date")
-                            colText: Appearance.colors.colOnTertiaryContainer
-                            colBackground: Appearance.colors.colTertiaryContainer
-                            colBackgroundHover: Appearance.colors.colTertiaryContainerHover
-                            onClicked: LinkOpener.dateRequested({ day: H.dayKeyOf(root.day) })
                         }
                     }
                 }
@@ -1678,15 +1656,6 @@ Item {
                             width: parent.width
                             spacing: 12
 
-                            Dash.ModePicker {
-                                Layout.fillWidth: true
-                                visible: !!root.event?.uid && !root.sportsEvent
-                                series: !!root.event?.repeatSymbol || !!root.eventDetails?.recurrence
-                                selectedIds: StudyService.data.eventSettings?.["uid:" + root.event?.uid]?.modeIds ?? []
-                                inheritedIds: SpacesService.inheritedModes(root.event?.uid)
-                                onEdited: ids => StudyService.updateEvent("uid:" + root.event.uid, { modeIds: ids })
-                            }
-
                             // Built only when an actual sports event is shown.
                             // SportsEventDetails is ~900 lines; with sports off
                             // (or any non-sport event) it used to sit here fully
@@ -1714,7 +1683,7 @@ Item {
                                     spacing: 12
 
                                     MaterialShapeWrappedMaterialSymbol {
-                                        text: root.event?.icon ?? "cake"
+                                        text: "cake"
                                         iconSize: Appearance.font.pixelSize.huge
                                         padding: Appearance.rounding.small
                                         shape: MaterialShape.Shape.Clover4Leaf
@@ -1736,22 +1705,14 @@ Item {
 
                                 InfoRow {
                                     Layout.fillWidth: true
-                                    symbol: "event"
-                                    caption: SpecialDates.kindName(root.event?.kind ?? "birthday")
+                                    symbol: "cake"
+                                    caption: Translation.tr("Birthday")
                                     value: Qt.formatDate(root.event?.startDate ?? root.day, "d MMMM")
                                 }
 
                                 InfoRow {
                                     Layout.fillWidth: true
-                                    visible: root.event?.fromContact !== true && String(root.event?.description ?? "").length > 0
-                                    symbol: "notes"
-                                    caption: Translation.tr("Notes")
-                                    value: String(root.event?.description ?? "")
-                                }
-
-                                InfoRow {
-                                    Layout.fillWidth: true
-                                    visible: Number(root.event?.age ?? -1) > 0
+                                    visible: Number(root.event?.age ?? -1) >= 0
                                     symbol: "celebration"
                                     caption: Translation.tr("Turning")
                                     value: Translation.tr("%1 years old").arg(String(root.event?.age ?? ""))
@@ -1771,20 +1732,6 @@ Item {
                                     colBackground: Appearance.colors.colSecondaryContainer
                                     colBackgroundHover: Appearance.colors.colSecondaryContainerHover
                                     onClicked: PhoneContactsService.openDialer(phoneNumber)
-                                }
-
-                                RippleButtonWithIcon {
-                                    Layout.fillWidth: true
-                                    visible: String(root.event?.dateId ?? "").length > 0
-                                    implicitHeight: 40
-                                    buttonRadius: Appearance.rounding.full
-                                    centerContent: true
-                                    materialIcon: "edit"
-                                    mainText: Translation.tr("Edit in People & dates")
-                                    colText: Appearance.colors.colOnPrimary
-                                    colBackground: Appearance.colors.colPrimary
-                                    colBackgroundHover: Appearance.colors.colPrimaryHover
-                                    onClicked: LinkOpener.dateRequested({ id: root.event.dateId })
                                 }
                             }
 
@@ -2330,14 +2277,6 @@ Item {
                                 font.pixelSize: Appearance.font.pixelSize.smallest
                                 font.weight: Font.Bold
                                 color: Appearance.colors.colOnSurfaceVariant
-                            }
-
-                            Dash.ModePicker {
-                                Layout.fillWidth: true
-                                visible: root.mode === "create" && root.createKind === "event"
-                                series: !!root.formRepeat
-                                selectedIds: root.draftModes
-                                onEdited: ids => root.draftModes = ids
                             }
 
                             ColorPickerRow {

@@ -262,12 +262,12 @@ Item {
             root.entrancePending = false;
     }
 
-    // Compact-space arbitration. When the height that the notification center
-    // would receive with the bottom group expanded falls below its useful
-    // minimum, exactly one of the two groups stays expanded. Who owns the
-    // space follows the persisted bottom-group state, so the dashboard
-    // reopens with whichever group was left expanded last time; expanding or
-    // collapsing the bottom group writes that state immediately.
+    // Compact-space arbitration is runtime-only. When the height that the
+    // notification center would receive with the bottom group expanded falls
+    // below its useful minimum, exactly one of the two groups stays expanded.
+    // Notifications win when compact mode first activates; a manual expansion
+    // request from the bottom group hands the space to it until it is collapsed.
+    property bool compactBottomRequestedExpanded: false
     readonly property real expandedNotificationsHeightBudget: SpaceArbitration.expandedCenterBudget(
         adaptiveGroups.availableHeight,
         bottomGroup.expandedHeight,
@@ -281,12 +281,14 @@ Item {
     )
     readonly property var compactSpaceResolution: SpaceArbitration.resolve(
         compactModeRequired,
-        !bottomGroup.collapsed,
+        compactBottomRequestedExpanded,
         bottomGroup.collapsed,
         editMode
     )
     readonly property bool notificationsCollapsed: compactSpaceResolution.notificationsCollapsed
     readonly property bool bottomForceCollapsed: compactSpaceResolution.bottomForcedCollapsed
+
+    onCompactModeRequiredChanged: compactBottomRequestedExpanded = false
 
     // Retained dashboards preheat heavy delegates while hidden. Cold dashboards
     // start their asynchronous Loaders at the open request, regardless of the
@@ -527,42 +529,16 @@ Item {
             LoaderedQuickPanelImplementation {
                 id: androidQuickPanelLoader
                 styleName: "android"
-                sourceComponent: StyledFlickable {
-                    id: quickPanelScroll
-                    readonly property alias quickPanel: androidQuickPanel
-                    // The control center is as tall as its tiles, so a full grid left the
-                    // widget drawer one row to browse in. Short of this many rows, the grid
-                    // and the drawer scroll as one instead.
-                    readonly property real minimumTrayHeight: androidQuickPanel.baseCellHeight * 5
-                    readonly property bool scrollsWhole: root.controlCenter && root.quickPanelMaxHeight > 0
-                        && androidQuickPanel.fixedContentHeight + (root.editMode ? minimumTrayHeight : 0)
-                            > root.quickPanelMaxHeight + 0.5
-                    onScrollsWholeChanged: { if (!quickPanelScroll.scrollsWhole) quickPanelScroll.contentY = 0; }
-                    Layout.fillWidth: androidQuickPanel.Layout.fillWidth
-                    implicitWidth: androidQuickPanel.implicitWidth
-                    implicitHeight: scrollsWhole
-                        ? Math.min(androidQuickPanel.implicitHeight, root.quickPanelMaxHeight)
-                        : androidQuickPanel.implicitHeight
-                    contentWidth: width
-                    contentHeight: androidQuickPanel.implicitHeight
-                    interactive: scrollsWhole && contentHeight > height
-
-                    AndroidQuickPanel {
-                        id: androidQuickPanel
-                        width: quickPanelScroll.width
-                        radius: root.controlCenterInnerRadius
-                        editMode: root.editMode
-                        prefetchAdjacentPages: root.keyboardContextOpen
-                        maxContentHeight: quickPanelScroll.scrollsWhole ? -1 : root.quickPanelMaxHeight
-                        externalVerticalScroll: quickPanelScroll.scrollsWhole
-                        tileDragsFirst: true
-                        entranceTrigger: root.entranceTrigger
-                        onOpenVpnDialog: root.showVpnDialog = true
-                        onOpenTailscaleDialog: root.showTailscaleDialog = true
-                        onOpenKdeConnectDialog: root.showKdeConnectDialog = true
-                        onOpenDnsOverTlsDialog: root.showDnsOverTlsDialog = true
-                        onOpenScreenShaderDialog: root.showScreenShaderDialog = true
-                    }
+                sourceComponent: AndroidQuickPanel {
+                    radius: root.controlCenterInnerRadius
+                    editMode: root.editMode
+                    maxContentHeight: root.quickPanelMaxHeight
+                    entranceTrigger: root.entranceTrigger
+                    onOpenVpnDialog: root.showVpnDialog = true
+                    onOpenTailscaleDialog: root.showTailscaleDialog = true
+                    onOpenKdeConnectDialog: root.showKdeConnectDialog = true
+                    onOpenDnsOverTlsDialog: root.showDnsOverTlsDialog = true
+                    onOpenScreenShaderDialog: root.showScreenShaderDialog = true
                 }
             }
 
@@ -661,6 +637,10 @@ Item {
                         && (root.isLoadedOnLeft ? GlobalStates.sidebarLeftOpen : GlobalStates.sidebarRightOpen)
                     outerSidebarAnimating: root.dashboardSidebarAnimating
                     entranceTrigger: root.entranceTrigger
+                    onCollapseRequested: shouldCollapse => {
+                        if (root.compactModeRequired)
+                            root.compactBottomRequestedExpanded = !shouldCollapse;
+                    }
                 }
             }
         }
@@ -1491,7 +1471,7 @@ Item {
         }
 
         Connections {
-            target: quickPanelImplLoader.item?.quickPanel ?? quickPanelImplLoader.item
+            target: quickPanelImplLoader.item
             function onOpenAudioOutputDialog() {
                 root.showAudioOutputDialog = true;
             }
