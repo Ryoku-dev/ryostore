@@ -1965,7 +1965,7 @@
       "id": "gokko",
       "license": "MIT AND GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "8ac6a13b3e9870c25bb6c5d466b08a5f0ceb66ec95176ac2d5652baef1163ef1",
+      "manifestSha256": "d6cc5fffa5fe36e08cd5022a9c45a9eacf66c5e48f85f505b3b650e064a010b4",
       "metadata": {
         "standaloneBar": true
       },
@@ -1974,183 +1974,183 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 5966928,
-          "files": 163,
+          "bytes": 5970254,
+          "files": 164,
           "name": "MacShell"
         },
         "clipboard/gokko-clipboard": {
-          "bytes": 5967574,
-          "files": 163,
+          "bytes": 5970900,
+          "files": 164,
           "name": "MacShell Clipboard"
         },
         "colorscheme/gokko-blue": {
-          "bytes": 1337294,
+          "bytes": 1337518,
           "files": 22,
           "name": "Blue"
         },
         "colorscheme/gokko-graphite": {
-          "bytes": 1337294,
+          "bytes": 1337518,
           "files": 22,
           "name": "Graphite"
         },
         "colorscheme/gokko-green": {
-          "bytes": 1337294,
+          "bytes": 1337518,
           "files": 22,
           "name": "Green"
         },
         "colorscheme/gokko-orange": {
-          "bytes": 1337294,
+          "bytes": 1337518,
           "files": 22,
           "name": "Orange"
         },
         "colorscheme/gokko-pink": {
-          "bytes": 1337294,
+          "bytes": 1337518,
           "files": 22,
           "name": "Pink"
         },
         "colorscheme/gokko-purple": {
-          "bytes": 1337294,
+          "bytes": 1337518,
           "files": 22,
           "name": "Purple"
         },
         "colorscheme/gokko-red": {
-          "bytes": 1337294,
+          "bytes": 1337518,
           "files": 22,
           "name": "Red"
         },
         "colorscheme/gokko-yellow": {
-          "bytes": 1337294,
+          "bytes": 1337518,
           "files": 22,
           "name": "Yellow"
         },
         "desktop": {
-          "bytes": 10884510,
-          "files": 299,
+          "bytes": 10888499,
+          "files": 300,
           "name": "MacShell"
         },
         "desktopWidgets/gokko-widgets": {
-          "bytes": 5969121,
-          "files": 164,
+          "bytes": 5972447,
+          "files": 165,
           "name": "MacShell Widgets"
         },
         "dock/gokko-dock": {
-          "bytes": 5967642,
-          "files": 163,
+          "bytes": 5970968,
+          "files": 164,
           "name": "MacShell Dock"
         },
         "launcher/gokko-spotlight": {
-          "bytes": 5968468,
-          "files": 164,
+          "bytes": 5971794,
+          "files": 165,
           "name": "MacShell Spotlight"
         },
         "lockscreen/gokko-lock": {
-          "bytes": 2118659,
+          "bytes": 2118883,
           "files": 37,
           "name": "MacShell Lock Screen"
         },
         "osd/gokko-osd": {
-          "bytes": 5967771,
-          "files": 163,
+          "bytes": 5971097,
+          "files": 164,
           "name": "MacShell Volume and Brightness"
         },
         "overview/gokko-switcher": {
-          "bytes": 5967619,
-          "files": 163,
+          "bytes": 5970945,
+          "files": 164,
           "name": "MacShell Window Switcher"
         },
         "preset/gokko-blue": {
-          "bytes": 1337265,
+          "bytes": 1337489,
           "files": 22,
           "name": "Blue"
         },
         "preset/gokko-blue-light": {
-          "bytes": 1337266,
+          "bytes": 1337490,
           "files": 22,
           "name": "Blue Light"
         },
         "preset/gokko-default": {
-          "bytes": 1337194,
+          "bytes": 1337418,
           "files": 22,
           "name": "MacShell"
         },
         "preset/gokko-graphite": {
-          "bytes": 1337269,
+          "bytes": 1337493,
           "files": 22,
           "name": "Graphite"
         },
         "preset/gokko-graphite-light": {
-          "bytes": 1337270,
+          "bytes": 1337494,
           "files": 22,
           "name": "Graphite Light"
         },
         "preset/gokko-green": {
-          "bytes": 1337266,
+          "bytes": 1337490,
           "files": 22,
           "name": "Green"
         },
         "preset/gokko-green-light": {
-          "bytes": 1337267,
+          "bytes": 1337491,
           "files": 22,
           "name": "Green Light"
         },
         "preset/gokko-orange": {
-          "bytes": 1337267,
+          "bytes": 1337491,
           "files": 22,
           "name": "Orange"
         },
         "preset/gokko-orange-light": {
-          "bytes": 1337268,
+          "bytes": 1337492,
           "files": 22,
           "name": "Orange Light"
         },
         "preset/gokko-pink": {
-          "bytes": 1337265,
+          "bytes": 1337489,
           "files": 22,
           "name": "Pink"
         },
         "preset/gokko-pink-light": {
-          "bytes": 1337266,
+          "bytes": 1337490,
           "files": 22,
           "name": "Pink Light"
         },
         "preset/gokko-purple": {
-          "bytes": 1337267,
+          "bytes": 1337491,
           "files": 22,
           "name": "Purple"
         },
         "preset/gokko-purple-light": {
-          "bytes": 1337268,
+          "bytes": 1337492,
           "files": 22,
           "name": "Purple Light"
         },
         "preset/gokko-red": {
-          "bytes": 1337264,
+          "bytes": 1337488,
           "files": 22,
           "name": "Red"
         },
         "preset/gokko-red-light": {
-          "bytes": 1337265,
+          "bytes": 1337489,
           "files": 22,
           "name": "Red Light"
         },
         "preset/gokko-yellow": {
-          "bytes": 1337267,
+          "bytes": 1337491,
           "files": 22,
           "name": "Yellow"
         },
         "preset/gokko-yellow-light": {
-          "bytes": 1337268,
+          "bytes": 1337492,
           "files": 22,
           "name": "Yellow Light"
         },
         "sidebar/gokko-control-center": {
-          "bytes": 5967935,
-          "files": 163,
+          "bytes": 5971261,
+          "files": 164,
           "name": "MacShell Control Center"
         },
         "wallpaperPicker/gokko-wallpapers": {
-          "bytes": 5967618,
-          "files": 163,
+          "bytes": 5970944,
+          "files": 164,
           "name": "MacShell Wallpapers"
         }
       },
@@ -2233,7 +2233,7 @@
       ],
       "upstream": "https://github.com/0-ss/MacShell",
       "upstreamTracked": true,
-      "version": "0.7.2",
+      "version": "0.7.3",
       "widgets": {
         "gokko-widgets": [
           {
