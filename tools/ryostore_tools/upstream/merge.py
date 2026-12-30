@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import tomllib
 
-from . import hunks
+from . import causes, follow, hunks
 from .folders import broken, listings
 from .gaps import adapter_gaps
 from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
@@ -103,7 +103,8 @@ class _Planner:
         self.item, self.integration, self.result, self.sources = item, integration, result, sources
         self.lock = load_lock(item)
         self.original_lock = json.dumps(self.lock, sort_keys=True)
-        self.previous_conflicts = load_conflicts(item)
+        self.listed = load_conflicts(item)
+        self.previous_conflicts = causes.unfold(self.listed)
         ledger = local_path(item, LEDGER)
         self.ledger = json.loads(ledger.read_text()) if ledger.exists() else None
         self.original_ledger = self.ledger
@@ -115,6 +116,7 @@ class _Planner:
         self.resolved: set[str] = set()
         self.by_path = {(row["upstream"], row["path"]): target for target, row in self.lock.items()}
         self.pins = {u.repo: u.revision for u in integration.upstreams}
+        self.links = follow.links(integration, sources)
         self.before = self.owners(lambda source, upstream: upstream.revision)
         self.before.update({target: (row["upstream"], row["path"]) for target, row in self.lock.items()})
         self.after = self.owners(lambda source, upstream: source.head)
@@ -278,7 +280,7 @@ class _Planner:
             problem = "item must not register Ryoku platform chords " + ", ".join(chords)
         if problem:
             row["disposition"] = "conflict"
-            self.conflict(key, target, problem, "store")
+            self.conflict(key, target, kind="store", **causes.split(problem))
             return
         self.incoming[target] = ([key], theirs)
         self.result.writes[target] = merged
@@ -308,6 +310,13 @@ class _Planner:
             base = self.read_base(ref)
             theirs = source.read(source.head, upstream.repo_path(new)) if status != "D" else None
         except UpstreamError as error:
+            folder = self.links.get((repo, new))
+            if folder and follow.link_is_covered(integration, self.sources, repo, folder):
+                row["disposition"] = "folder link followed"
+                if mapped:
+                    result.settled.append({"file": target, "line": 0, "how": "upstream's folder link; the files behind it are mapped or excluded"})
+                    self.resolved.add(target)
+                return
             if mapped:
                 row["disposition"] = "manual review"
                 self.conflict(key_new, target, str(error), "link" if self.link(repo, new) else "source")
@@ -350,7 +359,7 @@ class _Planner:
         if held:
             self.refused[target] = theirs or b""
             row["disposition"] = "conflict"
-            self.conflict(key_new, target_old or target, held, "store")
+            self.conflict(key_new, target_old or target, kind="store", **causes.split(held))
             self.keep(target_old, ref, base)
             return
         transforms = integration.transforms(key_new)
@@ -445,6 +454,34 @@ class _Planner:
             result[target] = transform(self.integration.transforms(self.integration.key(repo, path)), target, data) or b""
         return result
 
+    def tests(self) -> None:
+        """New files under a tests/ folder that nothing names stay out of the port."""
+        result = self.result
+        new = {row["local"]: row for row in result.changes if row.get("local") and "tests" in row["local"].split("/")[:-1]
+               and not local_path(self.item, row["local"]).exists()}
+        if not new:
+            return
+        def texts():
+            for path, data in (self.refused | result.writes).items():
+                if data is not None and "tests" not in path.split("/")[:-1]:
+                    yield path, data.decode(errors="replace")
+            for path in (p for root in ("qml", "data", "bin") for p in sorted((self.item / root).rglob("*"))):
+                name = path.relative_to(self.item).as_posix()
+                if name not in result.writes and not name.startswith("data/upstream/") and "tests" not in name.split("/")[:-1] and path.is_file():
+                    yield name, path.read_text(errors="replace")
+            if (self.item / "item.toml").is_file():
+                yield "item.toml", local_path(self.item, "item.toml").read_text()
+
+        out = follow.unused_tests(new, texts())
+        for target in sorted(out):
+            for store in (result.writes, self.refused, self.lock, self.incoming):
+                store.pop(target, None)
+            new[target]["disposition"] = "excluded: a test file nothing refers to"
+            result.settled.append({"file": target, "line": 0, "how": "upstream's test file, which nothing in the item refers to, stays out"})
+        result.adopted = [t for t in result.adopted if t not in out]
+        result.conflicts = [c for c in result.conflicts if c["target"] not in out]
+        self.resolved.update(out)
+
     def folders(self) -> None:
         """Ryoku's `qmldir` files follow the types that came, moved and went; a file that lost one is a conflict."""
         self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path)), self.owned_listings))
@@ -536,7 +573,8 @@ class _Planner:
         rows |= {(row["path"], row["target"]): row for row in result.conflicts}
         conflicts = list(rows.values())
         result.conflicts = conflicts
-        if conflicts != self.previous_conflicts:
+        conflicts = result.conflicts = causes.fold(conflicts)
+        if conflicts != self.listed:
             result.writes[CONFLICTS] = json_bytes({"schema": 1, "conflicts": conflicts}) if conflicts else None
         if json.dumps(self.lock, sort_keys=True) != self.original_lock:
             result.writes[LOCK] = json_bytes(lock_value(self.lock))
@@ -561,9 +599,13 @@ def plan_update(item: Path, integration: Integration, sources: dict, held: dict[
         result.disabled = True
         result.blockers.append(integration.raw["reason"])
         return result
+    moves = follow.prepare(item, integration, sources)
     planner = _Planner(item, integration, result, sources, held or {})
     for upstream in integration.upstreams:
         planner.upstream(upstream, sources[upstream.repo])
+    planner.tests()
+    result.settled += [{"file": file, "line": 0, "how": how} for how, files in moves for file in sorted(files)
+                       if result.writes.get(file) is not None]
     planner.adapters()
     planner.folders()
     planner.shortcuts()

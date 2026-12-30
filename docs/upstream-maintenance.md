@@ -137,6 +137,7 @@ ship with the item, so run `python3 tools/build.py` before committing them.
 
 | Kind | What it asks |
 | --- | --- |
+| `missing` | Several files cannot load for one missing module or folder. `files` lists them with their other findings (`also`). Resolve the cause by its `path`; a file with another fault keeps its own row. |
 | `licence` | The upstream licence or notice changed. Read it first. |
 | `shortcut` | New shortcut or IPC names, all in one entry. Record a command or a reason for each in `data/keybindings.json`. |
 | `adapter` | A file Ryoku owns lacks `items` that the merged files now use. |
@@ -202,6 +203,18 @@ For every upstream commit range the bot:
    new names wait for one;
 10. looks for things a fresh Ryoku does not have (next section);
 11. advances the pin, even when files conflict.
+
+Fixed rules settle what needs no judgement, and the PR lists each file:
+
+- an import that passes through an upstream folder symlink points at the folder
+  the link names, where the port holds nothing at the link. A link whose files
+  are mapped or excluded asks nothing;
+- a new file under a `tests/` folder stays out unless code of the item names it
+  or imports the folder;
+- a file that a part loads by a fixed path, and does not hold, joins
+  `[shell] shared` when it is plain data (a picture, sound, font or JSON) or the
+  port already ships it. New scripts, QML, JavaScript and computed paths stay
+  with a person. If the addition would cost the update, it is dropped.
 
 One bad file does not cost the rest. When the catalogue checks refuse a merged
 file (a security finding, an unknown module, a direct compositor call), or an

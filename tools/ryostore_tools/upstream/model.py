@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 import json
 from pathlib import Path, PurePosixPath
@@ -23,6 +23,7 @@ MODULE = r"[A-Za-z_][A-Za-z0-9_.]*"
 IPC_TARGET = r"[A-Za-z_][A-Za-z0-9_-]*"
 TRANSFORM = re.compile(rf"(?:imports:(?:(?:root-uri->({MODULE}):([A-Za-z0-9_.@/-]+))|(drop-same-folder-qml)|({MODULE})(?:->(?:({MODULE})|relative:([A-Za-z0-9_./-]+))|@([0-9]+(?:\.[0-9]+)?)))|names:({MODULE})->({MODULE})@({MODULE})|ipc:({IPC_TARGET})->({IPC_TARGET})|words:([A-Za-z]+)->([A-Za-z]+))")
 TARGET_ROOTS = ("qml/", "bin/", "data/")
+STORE_CHECK = "not allowed by the store's checks: "
 FIELDS = {"schema", "enabled", "reason", "origin", "upstreams", "rules", "exceptions", "excluded", "adapters",
           "identityExclusions", "bindingSources"}
 OPTIONAL = {"budget", "derive", "generate", "transform", "watch"}
@@ -136,6 +137,8 @@ class Integration:
     enabled: bool
     origin: str
     upstreams: tuple[Upstream, ...]
+    # rewrites one update adds after the listed ones (follow.prepare)
+    last: list = field(default_factory=list, compare=False)
 
     @property
     def primary(self) -> Upstream:
@@ -296,7 +299,7 @@ class Integration:
     def transforms(self, key: str) -> list[str]:
         """The matching rule's transforms, else the item's default `transform`."""
         rule = self.rule(key)
-        return list(rule["transform"] if rule and "transform" in rule else self.raw.get("transform", []))
+        return [*(rule["transform"] if rule and "transform" in rule else self.raw.get("transform", [])), *self.last]
 
     def adapter(self, target: str) -> dict | None:
         return next((a for a in self.raw["adapters"] if glob_match(a["target"], target) is not None), None)
@@ -357,5 +360,9 @@ def conflict_problems(item: Path) -> list[str]:
         conflicts = load_conflicts(item)
     except UpstreamError as error:
         return [f"{CONFLICTS}: {error}"]
-    return [f"{CONFLICTS}: unresolved upstream conflict in {row.get('target') or row['path']}: {row['reason']} "
+    def text(row: dict) -> str:
+        files = [f"{f['target']} ({'; '.join(f['also'])})" if f.get("also") else f["target"] for f in row.get("files", [])]
+        return "; ".join([row["reason"], *row.get("also", [])]) + (": " + ", ".join(files) if files else "")
+
+    return [f"{CONFLICTS}: unresolved upstream conflict in {row.get('target') or row['path']}: {text(row)} "
             f"(resolve it, then run tools/upstream.py resolve {item.name} {row.get('target') or row['path']})" for row in conflicts]

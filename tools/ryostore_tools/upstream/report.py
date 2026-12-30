@@ -8,7 +8,7 @@ import re
 import subprocess
 
 from .merge import UpdatePlan
-from .model import Integration
+from .model import STORE_CHECK, Integration
 from .needs import MODULE, PROGRAM, PYTHON, SERVICE
 
 
@@ -55,7 +55,6 @@ def inline(value: str) -> str:
 
 _NAME = r"(?:'[^']+'|[\w.-]+/[\w./-]+)"
 _NAMES = re.compile(rf"({_NAME}(?:, {_NAME}){{2,}})(?: and (\d+) more)?")
-STORE_CHECK = "not allowed by the store's checks: "
 
 
 def _short(reason: str) -> str:
@@ -73,6 +72,7 @@ DECISIONS = {
     "shortcut": "New shortcut and IPC names: record a command or a reason in `data/keybindings.json`",
     "adapter": "Ryoku's own files lack something the merged files now use",
     "carry": "Upstream changed what a Ryoku adapter is made from: carry over what matters, then run resolve",
+    "missing": "One missing module or folder stops several files: add it, or exclude the files",
     "removed": "Upstream removed a file Ryoku had edited: drop it, or keep it as Ryoku's own",
     "broken": "A type these files use was removed or moved",
     "link": "Upstream links to a folder: add an import rule, or exclude it",
@@ -111,10 +111,18 @@ def _decisions(conflicts: list[dict]) -> list[str]:
         if not rows:
             continue
         lines += [f"**{title}**", ""]
+        if kind == "missing":
+            for row in rows[:40]:
+                names = [f["target"] for f in row["files"]]
+                more = f" and {len(names) - 10} more in `data/upstream/conflicts.json`" if len(names) > 10 else ""
+                lines.append(f"- [ ] `{inline(row['path'])}`: {inline(row['reason'])}: {', '.join(f'`{inline(n)}`' for n in names[:10])}{more}")
+                lines += _listed([f for f in row["files"] if f.get("also")], 15, lambda f: f"  - `{inline(f['target'])}` also: {inline('; '.join(_short(a) for a in f['also']))}")
+            lines.append("")
+            continue
         same: dict[str, list[str]] = {}
         for row in rows:
             if "items" not in row:
-                same.setdefault(_short(row["reason"]), []).append(row.get("target") or row["path"])
+                same.setdefault("; also ".join(_short(r) for r in [row["reason"], *row.get("also", [])]), []).append(row.get("target") or row["path"])
         if kind not in ("shortcut", "adapter", "removed", "link", "inir-options", "inir-helper-verbs", "folders"):
             lines += _listed(list(same.items()), 40, lambda g: f"- [ ] {', '.join(f'`{inline(name)}`' for name in g[1][:10])}" + (f" and {len(g[1]) - 10} more" if len(g[1]) > 10 else "") + f": {inline(g[0])}")
             lines.append("")
