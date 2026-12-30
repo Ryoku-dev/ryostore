@@ -110,6 +110,7 @@ QtObject {
     function closeAll() {
         closeGroup("popover", "");
         closeGroup("modal", "");
+        settingsWindowOpen = false;
         if (router.masterWindow && router.masterWindow.targetActive !== "hidden") {
             router.masterWindow.switchWidget("hidden", "");
         }

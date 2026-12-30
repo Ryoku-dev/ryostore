@@ -14,6 +14,7 @@ Item {
     property int briVal: Brightness.value
     property string stateVal: "off"
     property string layoutName: ""
+    property var pluginSpec: null
     property var screen: null
     property bool isHovered: false
     property bool isFullscreen: false
@@ -52,19 +53,18 @@ Item {
     property bool isInitialized: false
 
     function readWantsKeyboardLayout() {
-        if (typeof Config === "undefined") return false;
         let osd = (Config.rawSettings && Config.rawSettings.osd) ? Config.rawSettings.osd : null;
         if (!osd && typeof Config.getSetting === "function") {
             osd = Config.getSetting("osd", null);
         }
-        if (!osd || osd.showKeyboardLayout !== true) return false;
-        return osd.orientation !== "vertical";
+        return Boolean(osd) && osd.showKeyboardLayout === true;
     }
 
     function syncKeyboardLayoutSetting() {
         let enabled = readWantsKeyboardLayout();
         if (enabled === controller.wantsKeyboardLayout) return;
         if (enabled) {
+            let wasInactive = !KeyboardLayout.active;
             controller.kbLayoutInitialized = false;
             controller.lastKeyboardLayout = "";
             controller.wantsKeyboardLayout = true;
@@ -110,7 +110,7 @@ Item {
     }
 
     Connections {
-        target: (typeof Config !== "undefined") ? Config : null
+        target: Config
         function onSettingsLoaded() { controller.syncKeyboardLayoutSetting(); }
         function onRawSettingsChanged() { controller.syncKeyboardLayoutSetting(); }
     }
@@ -277,6 +277,11 @@ Item {
         }
         controller.isVisible = true;
         hideTimer.restart();
+    }
+
+    function showPlugin(spec) {
+        controller.pluginSpec = spec;
+        controller.show("plugin");
     }
 
     function display(k, v, scr) {

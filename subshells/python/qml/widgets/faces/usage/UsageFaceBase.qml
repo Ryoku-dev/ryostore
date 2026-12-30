@@ -7,6 +7,7 @@ Item {
     anchors.fill: parent
 
     property bool previewMode: false
+    property real surfaceOpacity: 1.0
     property string type: ""
     property string metric: type !== "" ? type : "cpu"
 
@@ -22,13 +23,13 @@ Item {
     property bool ryokuBare: false
 
     property bool compactMode: root.height < Scaler.s(100) || root.width < Scaler.s(140)
-    readonly property bool christmasRunning: Festive.decorations && root.visible
+    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
     readonly property real cardRadius: root.compactMode ? Scaler.s(Math.max(0, ThemeBackend.clampedBorderRadius - 2)) : Scaler.s(ThemeBackend.clampedBorderRadius)
     readonly property int decorSeed: root.metric === "ram" ? 131 : (root.metric === "temp" ? 163 : (root.metric === "disk" ? 197 : 101))
 
     SubscriptionGate {
         target: SysData
-        wanted: root.visible
+        wanted: root.visible && !root.previewMode
     }
 
     readonly property real rawValue: {
@@ -56,7 +57,7 @@ Item {
     }
 
     property real animAux: rawAux
-    Behavior on animAux { enabled: root.visible; NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
+    Behavior on animAux { enabled: root.visible && !root.previewMode; NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
 
     readonly property color metricColor: {
         if (Festive.decorations) {
@@ -81,11 +82,11 @@ Item {
     readonly property string metricTitle: {
         if (root.metric === "ram") return I18n.t("quickactions.systemusage.ram");
         if (root.metric === "temp") return I18n.t("quickactions.systemusage.temp");
-        if (root.metric === "disk") return SysData.diskTotalGb > 0 ? (SysData.diskTotalGb.toFixed(1) + "G") : "";
+        if (root.metric === "disk") return SysData.diskTotalGb > 0 ? SysData.formatGb(SysData.diskTotalGb) : "";
         return I18n.t("quickactions.systemusage.cpu");
     }
 
-    readonly property string metricSubText: root.metric === "disk" ? (SysData.diskGb > 0 ? (SysData.diskGb.toFixed(1) + "G") : "...") : ""
+    readonly property string metricSubText: root.metric === "disk" ? (SysData.diskGb > 0 ? SysData.formatGb(SysData.diskGb) : "...") : ""
 
     readonly property string metricValueText: {
         if (root.metric === "ram") return root.animAux.toFixed(1) + "G";
@@ -97,6 +98,7 @@ Item {
         anchors.fill: parent
         blurred: !root.ryokuBare
         bgOpacity: ThemeBackend.elementOpacity
+        surfaceOpacity: root.surfaceOpacity
         value: root.animValue
         colorBase: root.ryokuBare ? "transparent" : ThemeBackend.surface0
         colorFill: root.metricColor
@@ -104,7 +106,7 @@ Item {
         title: root.metricTitle
         subText: root.metricSubText
         valueText: root.metricValueText
-        isLive: root.visible
+        isLive: root.visible && !root.previewMode
         compact: root.compactMode
         scaleFunc: Scaler.s
     }

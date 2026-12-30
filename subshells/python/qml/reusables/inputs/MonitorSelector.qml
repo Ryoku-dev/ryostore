@@ -9,7 +9,7 @@ Row {
     spacing: root.s(6)
 
     function s(val) {
-        return (typeof Scaler !== "undefined" && Scaler.s) ? Scaler.s(val) : val;
+        return Scaler.s ? Scaler.s(val) : val;
     }
 
     property bool allowEmpty: false

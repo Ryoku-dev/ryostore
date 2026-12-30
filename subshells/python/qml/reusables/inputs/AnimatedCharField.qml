@@ -51,6 +51,7 @@ Item {
     property bool blockAutoRepeatExceptBackspace: false
     property bool suffixOnlySync: false
     property bool handleEscape: false
+    property bool restAtStart: false
 
     property int entranceDuration: 420
     property real entranceOvershoot: 3.2
@@ -100,7 +101,7 @@ Item {
 
         if (visibleW <= 0) return;
 
-        if (totalW <= visibleW) {
+        if (totalW <= visibleW || (root.restAtStart && !root.hasFocus)) {
             root.scrollShift = 0;
             return;
         }
@@ -381,7 +382,10 @@ Item {
         onCursorPositionChanged: root.updateScroll()
         onSelectionStartChanged: root.updateScroll()
         onSelectionEndChanged: root.updateScroll()
-        onActiveFocusChanged: root.inputActiveFocusChanged(activeFocus)
+        onActiveFocusChanged: {
+            root.updateScroll();
+            root.inputActiveFocusChanged(activeFocus);
+        }
 
         Keys.onPressed: function(event) {
             if (root.blockAutoRepeatExceptBackspace && event.isAutoRepeat && event.key !== Qt.Key_Backspace) {
