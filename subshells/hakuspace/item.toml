@@ -16,9 +16,6 @@ listed = true
 preview = "preview.webp"
 screenshots = ["screenshots/hikai-1.webp", "screenshots/hikai-2.webp"]
 
-downloadPaused = true
-downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
-
 [shell]
 # The action layer loads its theme pages by path (ActionMenuSurface, UiCatalog).
 shared = ["qml/hakuspace/components/actionmenu/pages/ThemePage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml",
