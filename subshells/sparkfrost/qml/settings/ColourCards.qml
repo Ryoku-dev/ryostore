@@ -10,7 +10,7 @@ Item {
 
     // The cards' height.
     property int cell: 118
-    implicitHeight: root.cell + 2 * 14
+    implicitHeight: root.cell + 6 + 20
 
     function choose(mode) {
         // Older settings said "wallpaper" with the accent.
@@ -20,8 +20,8 @@ Item {
     }
 
     Row {
-        x: 16
-        y: 14
+        x: 20
+        y: 6
         spacing: 10
 
         Repeater {
@@ -34,7 +34,7 @@ Item {
                 readonly property bool waits: card.modelData === "wallpaper" && !WallAccent.ready && !WallAccent.picks.main
                 readonly property var worn: Theme.dress(Settings.o.edition, card.waits ? "theme" : card.modelData)
                 readonly property color main: card.modelData !== "theme" ? card.worn.main : Settings.o.accent === "custom" ? Theme.hex(Settings.o.accentCustom, card.worn.main) : Theme.accents[Settings.o.accent] ?? card.worn.main
-                width: (root.width - 32 - 20) / 3
+                width: (root.width - 40 - 20) / 3
                 height: root.cell
                 scale: mouse.pressed ? 0.98 : 1
                 activeFocusOnTab: true

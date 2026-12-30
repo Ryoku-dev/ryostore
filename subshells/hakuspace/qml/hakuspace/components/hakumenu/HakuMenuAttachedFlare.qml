@@ -13,9 +13,6 @@ Item {
     // Retain the presentation until its closing morph settles.
     readonly property bool releaseReady: !panelOpen && visuallyClosed
     property bool visuallyClosed: true
-    // Wait one event-loop turn after LifecycleLoader creation so window setup does not eat opening frames.
-    property bool revealPrimed: reducedMotion
-    property bool openSettled: false
     readonly property bool hasFullscreen: ToplevelManager.toplevels.values.some(w =>
         w.fullscreen && (w.activated || ToplevelManager.activeToplevel === w)
         && (!root.modelData || w.screens.length === 0 || w.screens.includes(root.modelData) || w.screens.some(s => s.name === root.modelData.name)))
@@ -24,7 +21,6 @@ Item {
     property bool bottomAttached: false
     readonly property bool available: bottomAttached ? ScreenGeometry.bottomHostAvailable : ChromeLayout.statusBarMode
     readonly property string presentation: bottomAttached ? "bottomFlare" : "topFlare"
-    readonly property bool performancePinned: renderTab === "taskManager" && UiState.hakuMenuPerformancePinned
     readonly property real screenWidth: modelData ? modelData.width : 0
     readonly property real screenHeight: modelData ? modelData.height : 0
     readonly property bool panelOpen: !!modelData && available && UiState.activePanel === "hakumenu"
@@ -35,46 +31,38 @@ Item {
     property var capturedAnchor: null
     // Keep the outgoing profile until its visual close completes.
     property string renderTab: "hakumenu"
-    readonly property bool embeddedPage: renderTab === "taskManager" || renderTab === "controlCenter"
+    readonly property bool taskManagerTab: renderTab === "taskManager"
     readonly property bool reducedMotion: Quickshell.env("HAKUSPACE_REDUCED_MOTION") === "1"
     readonly property real controlHeight: bottomAttached ? ScreenGeometry.bottomHostControlHeight : 0
     // Taskbar return input lives below the popup, inside the published center lane.
     readonly property var taskbarReturnRect: panelOpen && bottomAttached && ChromeLayout.taskbarMode
         ? ScreenGeometry.taskbarCenterRects[modelData.name] || SafeZoneGeometry.rect(0, 0, 0, 0)
         : SafeZoneGeometry.rect(0, 0, 0, 0)
-    readonly property bool topBarRevealed: ChromeLayout.topBarMode
-        && (!ChromeLayout.statusBarAutoHide || (!!modelData && ScreenGeometry.isStatusBarRevealed("top", modelData.name)))
-    readonly property bool taskbarRevealed: ChromeLayout.taskbarMode
-        && (!ChromeLayout.statusBarAutoHide || (!!modelData && ScreenGeometry.isStatusBarRevealed("bottom", modelData.name)))
-    readonly property bool leftBarRevealed: ChromeLayout.leftBarMode
-        && (!ChromeLayout.statusBarAutoHide || (!!modelData && ScreenGeometry.isStatusBarRevealed("left", modelData.name)))
-    readonly property real effectiveTopChrome: topBarRevealed ? Theme.topBarHeight : ScreenGeometry.topChromeHeight
-    readonly property real effectiveBottomHostReservation: taskbarRevealed
-        ? ScreenGeometry.taskbarHeight : ScreenGeometry.bottomHostReservation()
-    readonly property real effectiveLeftInset: leftBarRevealed ? ScreenGeometry.leftBarWidth : ScreenGeometry.leftInset
+    readonly property var taskSize: Geometry.attachedTaskSize(screenWidth, screenHeight,
+        ScreenGeometry.leftInset, ScreenGeometry.rightInset,
+        bottomAttached ? ScreenGeometry.bottomHostReservation() + controlHeight : ScreenGeometry.topChromeHeight,
+        bottomAttached ? ScreenGeometry.bottomHostOppositeInset : ScreenGeometry.bottomInset, 0, Theme)
     readonly property real targetMenuWidth: Geometry.targetWidth(screenWidth, renderTab, UiState.hakuMenuMode,
-        effectiveLeftInset, ScreenGeometry.rightInset, Theme)
-    readonly property real maxMenuWidth: embeddedPage ? targetMenuWidth
+        ScreenGeometry.leftInset, ScreenGeometry.rightInset, Theme)
+    readonly property real maxMenuWidth: taskManagerTab ? taskSize.width
         : Math.max(targetMenuWidth, root.screenWidth * Theme.hakuMenuMaxWidthRatio)
     // Grow General editing within the existing top/bottom output reservations.
     readonly property real availableMenuHeight: Math.max(1, screenHeight
-        - (bottomAttached ? effectiveBottomHostReservation + controlHeight : effectiveTopChrome)
-        - (bottomAttached ? effectiveTopChrome : ScreenGeometry.bottomInset))
-    readonly property real menuHeight: embeddedPage
-        ? Geometry.attachedPageHeight(screenHeight, renderTab, availableMenuHeight, Theme)
-        : Math.min(Math.max(root.screenHeight * menu.heightRatio, Theme.hakuMenuMinHeight || 0, menu.editorHeight), availableMenuHeight)
+        - (bottomAttached ? ScreenGeometry.bottomHostReservation() + controlHeight : ScreenGeometry.topChromeHeight)
+        - (bottomAttached ? ScreenGeometry.bottomHostOppositeInset : ScreenGeometry.bottomInset))
+    readonly property real menuHeight: taskManagerTab ? taskSize.height
+        : Math.min(Math.max(root.screenHeight * Theme.hakuMenuHeightRatio, Theme.hakuMenuMinHeight || 0, menu.editorHeight), availableMenuHeight)
     readonly property real surfaceHeight: menuHeight + controlHeight
-    readonly property real menuTop: bottomAttached ? (screenHeight - effectiveBottomHostReservation) : effectiveTopChrome
+    readonly property real menuTop: bottomAttached ? ScreenGeometry.bottomHostTop(screenHeight) : ScreenGeometry.topChromeHeight
     readonly property real bounceHeadroom: surfaceHeight * HAnimation.hakuMenuBounceHeadroom
     readonly property bool contentReady: isFinite(menu.width) && menu.width > 0
                                          && isFinite(menu.height) && menu.height > 0
     readonly property bool safeExpanded: available && (UiState.activePanel !== "hakumenu" || panelOpen) && (panelOpen || morph.mHeight > 0.01)
-    // Use stable target bounds so contentLayer.mask does not re-commit Wayland input regions every animation frame.
     readonly property var safeZones: {
-        if (!panelOpen || !capturedAnchor) return []
+        if (!safeExpanded || !capturedAnchor) return []
         var body = attachedRect(
-            (screenWidth - maxMenuWidth) / 2,
-            maxMenuWidth, surfaceHeight + bounceHeadroom)
+            Math.min(morph.mStart, (screenWidth - maxMenuWidth) / 2),
+            Math.max(maxMenuWidth, morph.mEnd - morph.mStart), Math.max(morph.mHeight, surfaceHeight + bounceHeadroom))
         var zones = [SafeZoneGeometry.inflate(capturedAnchor, Interaction.safeZoneAnchorMargin)]
             .concat(SafeZoneGeometry.orthogonalBridge(capturedAnchor, body, bottomAttached ? Interaction.safeZoneCorridorWidth : capturedAnchor.width),
                 [SafeZoneGeometry.inflate(body, Interaction.safeZoneMargin)])
@@ -102,30 +90,14 @@ Item {
     function syncMenuRect() {
         if (!root.modelData) return
         if (root.panelOpen) {
-            var rectX = (root.screenWidth - root.targetMenuWidth) / 2
-            var rectY = root.bottomAttached ? root.menuTop - root.surfaceHeight : root.menuTop
             TaskManagerOverlayState.setMenuRect(root.modelData.name, true,
-                rectX, rectY, root.targetMenuWidth, root.menuHeight)
+                contentSurface.x, contentSurface.y, contentSurface.width, contentSurface.height)
         } else if (TaskManagerOverlayState.activeMenuRect.screenName === root.modelData.name) {
             TaskManagerOverlayState.setMenuRect(root.modelData.name, false, 0, 0, 0, 0)
         }
     }
 
-    onTargetMenuWidthChanged: if (root.panelOpen) syncMenuRect()
-    onMenuHeightChanged: if (root.panelOpen) syncMenuRect()
-    onMenuTopChanged: if (root.panelOpen) syncMenuRect()
-
-    Timer {
-        id: primeTimer
-        interval: 1
-        repeat: false
-        onTriggered: root.revealPrimed = true
-    }
-
-    Component.onCompleted: {
-        syncMenuRect()
-        if (!root.revealPrimed) primeTimer.start()
-    }
+    Component.onCompleted: syncMenuRect()
 
     Component.onDestruction: {
         if (root.modelData && TaskManagerOverlayState.activeMenuRect.screenName === root.modelData.name) {
@@ -148,7 +120,6 @@ Item {
     Base.SafeZoneController {
         id: lifetime
         active: root.panelOpen
-        closeOnPointerExit: !root.performancePinned
         containsPoint: function(x, y) { return SafeZoneGeometry.containsAny(root.safeZones, x, y)
             || SafeZoneGeometry.contains(root.taskbarReturnRect, x, y) }
         onCloseRequested: UiState.closeHakuMenu()
@@ -163,7 +134,6 @@ Item {
             renderTab = UiState.hakuPanelTab
             if (visuallyClosed) {
                 capturedAnchor = UiState.hakuMenuAnchorRect
-                openSettled = false
             }
             visuallyClosed = false
             Qt.callLater(function() {
@@ -171,9 +141,7 @@ Item {
                 if (root.panelOpen) menu.forcePrimaryFocus()
             })
         } else {
-            openSettled = false
             menu.clearPrimaryFocus()
-            if (morph.mHeight <= 0.01 && !morph.shown) visuallyClosed = true
         }
     }
 
@@ -188,7 +156,7 @@ Item {
     // Top-layer visual shell. This remains a pure visual surface: it owns the
     // Flare/body silhouette but no content, focus or pointer input.
     // Keep Top mapped so opening the panel does not raise it over fullscreen.
-    Base.LayerWindow {
+    PanelWindow {
         id: topVisualLayer
         visible: true
         screen: root.modelData
@@ -220,16 +188,14 @@ Item {
     // Overlay content shell. This is the only interactive HakuMenu window and
     // therefore continues to work over fullscreen clients. It deliberately
     // draws a rounded body without Flare ears; those belong to topVisualLayer.
-    Base.LayerWindow {
+    PanelWindow {
         id: contentLayer
         visible: !!root.modelData && (root.panelOpen || root.safeExpanded)
         screen: root.modelData
         anchors { top: true; bottom: true; left: true; right: true }
         WlrLayershell.layer: ShellTransitionState.chromeOverlayLayer
         WlrLayershell.namespace: "hakuspace-hakumenu-content"
-        WlrLayershell.keyboardFocus: !root.panelOpen || !UiState.ownsInteraction("hakumenu", root.modelData.name)
-            ? WlrKeyboardFocus.None
-            : root.performancePinned ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive
+        WlrLayershell.keyboardFocus: root.panelOpen && UiState.ownsInteraction("hakumenu", root.modelData.name) ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         exclusionMode: ExclusionMode.Ignore
         exclusiveZone: 0
         color: "transparent"
@@ -280,12 +246,12 @@ Item {
             anchors.fill: parent
             z: 999
             closePending: lifetime.closePending
-            zones: visible ? root.safeZones.map(function(zone, index) {
+            zones: root.safeZones.map(function(zone, index) {
                 return { rect: zone, kind: index === 0 ? "anchor"
                     : index < root.safeZones.length - 1 ? "corridor"
                     : morph.mHeight > 0.01 && morph.mHeight < root.surfaceHeight
                         ? "animation" : "surface" }
-            }) : []
+            })
         }
 
         // Relay the owning App Menu click through the Overlay anchor mask.
@@ -310,19 +276,11 @@ Item {
 
         Flare.FlareMorph {
             id: morph
-            onSettled: isShown => {
-                if (isShown && root.panelOpen) {
-                    root.openSettled = true
-                    root.syncMenuRect()
-                } else if (!isShown && !root.panelOpen) {
-                    root.visuallyClosed = true
-                }
-            }
+            onSettled: isShown => { if (!isShown && !root.panelOpen) root.visuallyClosed = true }
             // Center the menu physically; the captured App Menu rect owns interaction only.
-            readonly property real expandSeedWidth: Math.min(200, root.targetMenuWidth)
-            anchorRect: ({x: root.screenWidth / 2 - expandSeedWidth / 2, y: root.menuTop, width: expandSeedWidth, height: 0})
+            anchorRect: ({x: root.screenWidth / 2, y: root.menuTop, width: 0, height: 0})
             hostRect: ({x: 0, y: 0, width: root.screenWidth, height: root.screenHeight})
-            shown: root.panelOpen && root.contentReady && root.revealPrimed
+            shown: root.panelOpen && root.contentReady
             contentW: root.targetMenuWidth
             contentH: root.surfaceHeight
             minW: 0
@@ -330,18 +288,15 @@ Item {
             padX: 0
             padY: 0
             snap: 0
-            openStyle: ShellSettingsStore.hakuMenuAnimation
-            bounds: ({ start: root.effectiveLeftInset, end: Math.max(root.effectiveLeftInset, root.screenWidth - ScreenGeometry.rightInset) })
-            openDuration: root.reducedMotion ? 0 : (openStyle === "expand" ? HAnimation.hakuMenuExpandOpenDuration : openStyle === "reveal" ? HAnimation.slow : HAnimation.hakuMenuOpenDuration)
-            closeDuration: root.reducedMotion ? 0 : (openStyle === "expand" ? HAnimation.hakuMenuExpandCloseDuration : openStyle === "reveal" ? HAnimation.slow : HAnimation.hakuMenuCloseDuration)
+            bounds: ScreenGeometry.horizontalBounds(root.screenWidth)
+            openDuration: root.reducedMotion ? 0 : HAnimation.hakuMenuOpenDuration
+            closeDuration: root.reducedMotion ? 0 : HAnimation.hakuMenuCloseDuration
             retargetDuration: root.reducedMotion ? 0 : HAnimation.hakuMenuResizeDuration
             retargetHeightDuration: root.reducedMotion ? 0 : HAnimation.hakuMenuResizeDuration
             retargetHeightCurve: HAnimation.hakuMenuResizeCurve
             retargetWidthCurve: HAnimation.hakuMenuResizeCurve
-            openWidthCurve: HAnimation.dockOpenCurve
-            closeWidthCurve: HAnimation.dockCloseCurve
-            openHeightCurve: openStyle === "reveal" ? HAnimation.shellCurve : HAnimation.hakuMenuOpenCurve
-            closeHeightCurve: openStyle === "reveal" ? HAnimation.shellCurve : HAnimation.hakuMenuCloseCurve
+            openHeightCurve: HAnimation.hakuMenuOpenCurve
+            closeHeightCurve: HAnimation.hakuMenuCloseCurve
         }
 
         Rectangle {
@@ -350,6 +305,10 @@ Item {
             y: root.bottomAttached ? root.menuTop - morph.mHeight : root.menuTop
             width: Math.max(0, morph.mEnd - morph.mStart)
             height: root.controlHeight > 0 ? Math.max(0, Math.min(root.menuHeight, morph.mHeight - root.controlHeight)) : morph.mHeight
+            onXChanged: root.syncMenuRect()
+            onYChanged: root.syncMenuRect()
+            onWidthChanged: root.syncMenuRect()
+            onHeightChanged: root.syncMenuRect()
             radius: Math.min(Theme.hugRadius, width / 2, height / 2)
             color: Theme.surface
             border.width: 0
@@ -371,17 +330,10 @@ Item {
 
             HakuMenuRoot {
                 id: menu
-                screenName: root.modelData?.name ?? ""
                 anchors.top: parent.top
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: root.targetMenuWidth
                 height: root.menuHeight
-                opacity: ShellSettingsStore.hakuMenuAnimation === "reveal" && root.surfaceHeight > 0
-                    ? Math.max(0, Math.min(1, (morph.mHeight / root.surfaceHeight - 0.35) / 0.65))
-                    : 1
-                // Composite the subtree as one GPU texture only during fractional opacity fade; release at rest.
-                layer.enabled: opacity > 0.001 && opacity < 0.999
-                layer.smooth: true
                 panelOpen: root.panelOpen
                 bottomAttached: root.bottomAttached
                 tab: root.renderTab
@@ -389,14 +341,12 @@ Item {
                 onKeyboardActivity: lifetime.beginKeyboardLease()
                 onWallpaperRequested: UiState.openWallpaper(root.modelData.name)
                 Behavior on width {
-                    enabled: root.openSettled && !root.reducedMotion
                     NumberAnimation {
                         duration: root.reducedMotion ? 0 : HAnimation.hakuMenuResizeDuration
                         easing.bezierCurve: HAnimation.hakuMenuResizeCurve
                     }
                 }
                 Behavior on height {
-                    enabled: root.openSettled && !root.reducedMotion
                     NumberAnimation {
                         duration: root.reducedMotion ? 0 : HAnimation.hakuMenuResizeDuration
                         easing.bezierCurve: HAnimation.hakuMenuResizeCurve

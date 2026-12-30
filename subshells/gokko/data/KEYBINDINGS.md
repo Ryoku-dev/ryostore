@@ -118,17 +118,17 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 - L173 `+ &quot;, touchpad = { natural_scroll = &quot; + b(tpNatural) + &quot;, tap_to_click = &quot; + b(tpTap) + &quot;, disable_while_typing = &quot; + b(tpDwt)`; keys: dynamic (2ea9f24516c72d9c)
 - L2637 `+ &quot;fail() { m=$(printf &#x27;%s\\n&#x27; \&quot;$1\&quot; \| grep -iE &#x27;fail\|error\|not available\|timeout\|rejected\|canceled&#x27; \| tail -n1); &quot;`; keys: dynamic (775a5199a35fa8d3)
-- L3107 `IpcHandler {`; keys: dynamic (1909b6d4ea3cf927)
-- L3116 `IpcHandler {`; keys: dynamic (fcd52d020ee44026)
-- L3125 `IpcHandler {`; keys: dynamic (49144ca487375c0b)
-- L3793 `IpcHandler {`; keys: dynamic (ba54983b872c0de7)
-- L4738 `IpcHandler {`; keys: dynamic (be135260d8545e0a)
-- L4893 `IpcHandler {`; keys: dynamic (9166e5d65072e0ff)
+- L3112 `IpcHandler {`; keys: dynamic (1909b6d4ea3cf927)
+- L3121 `IpcHandler {`; keys: dynamic (fcd52d020ee44026)
+- L3130 `IpcHandler {`; keys: dynamic (49144ca487375c0b)
+- L3798 `IpcHandler {`; keys: dynamic (ba54983b872c0de7)
+- L4743 `IpcHandler {`; keys: dynamic (be135260d8545e0a)
+- L4898 `IpcHandler {`; keys: dynamic (9166e5d65072e0ff)
 
 ### qml/macshell/MacDock.qml
 
 - L745 `Shortcut { sequences: [&quot;Escape&quot;, &quot;Ctrl+W&quot;]; onActivated: prefsWindow.visible = false }`; keys: ESCAPE / CTRL+W (ea8399142f8dd6b0)
-- L4455 `+ &quot;d=\&quot;${XDG_DATA_HOME:-$HOME/.local/share}/Trash\&quot;; &quot;`; keys: dynamic (b8a4ed6cb7cf93b4)
+- L4456 `+ &quot;d=\&quot;${XDG_DATA_HOME:-$HOME/.local/share}/Trash\&quot;; &quot;`; keys: dynamic (b8a4ed6cb7cf93b4)
 
 ### qml/macshell/MacWidgets.qml
 

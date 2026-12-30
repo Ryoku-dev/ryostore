@@ -22,8 +22,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "1a8863c52c74358842c239dcc259a5508575f6251c7f3c9c734219bc14abe6eb",
-      "size": 1542,
+      "sha256": "91011d18308348edfba69e6f262c9b51c8bb3af49afd7b909e86bb096d99f553",
+      "size": 1766,
       "source": "PROVENANCE.txt"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "d442014527a804c9966d49c19f3a70aaf1de59910d005e45c3b0fe45741752ca",
+      "sha256": "37de6d26f36d20c559f264d71e0b3ee81d5283dd4ad8564de99fb950f5f42a6a",
       "size": 17201,
       "source": "data/KEYBINDINGS.md"
     },
@@ -126,7 +126,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "4adbc043c8c6dc1a96b4f327fb1d2ba1aafedf498fe7d909d0a8941a7a18e3ca",
+      "sha256": "baf7736e151d145e9dd4c5f5b74203790023ebf9497762382e09d5aa788473e4",
       "size": 35575,
       "source": "data/keybindings.json"
     },
@@ -310,7 +310,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "613188340f60355d42becb1f6d0d05fa658ef6ef967ccd0e459b03dfcbe97e51",
+      "sha256": "c2240c5e9cc77b969c58c65d8ea3a52384924e5a354a467c595063ad5f739564",
       "size": 4079,
       "source": "item.toml"
     },
@@ -1419,6 +1419,14 @@
       "source": "qml/macshell/EmojiData.js"
     },
     {
+      "destination": "qml/macshell/EventWatch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "718ab66a3228059c450b7253396d80917f290be188fb423cf3c891005e45e4c9",
+      "size": 2131,
+      "source": "qml/macshell/EventWatch.qml"
+    },
+    {
       "destination": "qml/macshell/ExtraWidgets.qml",
       "install": true,
       "mode": "0644",
@@ -1550,16 +1558,16 @@
       "destination": "qml/macshell/MacBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "dd3049349953662585f914be73107d26ff25e476f645459779e46c1593295a9a",
-      "size": 641360,
+      "sha256": "0b82f06267d5a712e57e4d243313c16e600a3c24c081a1d8ca80bb2ec3a6e9e1",
+      "size": 642114,
       "source": "qml/macshell/MacBar.qml"
     },
     {
       "destination": "qml/macshell/MacDock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2098d0329459b210d7b28749f071bc3dac4e2ec7ec85ea3026dc1e04ec13e240",
-      "size": 368728,
+      "sha256": "016ae8c713f225d18308084bf81b99082acaacb3d4aa8c24b752cf165c385404",
+      "size": 368945,
       "source": "qml/macshell/MacDock.qml"
     },
     {
@@ -2374,8 +2382,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "6a438e29c62b209e8099e278e9bca8115fd7d76b1b59dfdf637e74407a2ad48b",
-      "size": 7584,
+      "sha256": "3d9550ee6c0f417bddb905f604d843f7e81889d7f8c9b7801ce3c68114da1c92",
+      "size": 8247,
       "source": "tests/test_components.py"
     },
     {
@@ -2398,7 +2406,7 @@
   "id": "gokko",
   "parts": {
     "bar": {
-      "bytes": 5966928,
+      "bytes": 5970254,
       "files": [
         "qml/components/bar/gokko/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -2486,6 +2494,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -2545,7 +2554,7 @@
       ]
     },
     "clipboard/gokko-clipboard": {
-      "bytes": 5967574,
+      "bytes": 5970900,
       "files": [
         "qml/components/clipboard/gokko-clipboard/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -2633,6 +2642,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -2692,55 +2702,55 @@
       ]
     },
     "colorscheme/gokko-blue": {
-      "bytes": 1337294,
+      "bytes": 1337518,
       "files": [
         "data/colorschemes/gokko-blue.json"
       ]
     },
     "colorscheme/gokko-graphite": {
-      "bytes": 1337294,
+      "bytes": 1337518,
       "files": [
         "data/colorschemes/gokko-graphite.json"
       ]
     },
     "colorscheme/gokko-green": {
-      "bytes": 1337294,
+      "bytes": 1337518,
       "files": [
         "data/colorschemes/gokko-green.json"
       ]
     },
     "colorscheme/gokko-orange": {
-      "bytes": 1337294,
+      "bytes": 1337518,
       "files": [
         "data/colorschemes/gokko-orange.json"
       ]
     },
     "colorscheme/gokko-pink": {
-      "bytes": 1337294,
+      "bytes": 1337518,
       "files": [
         "data/colorschemes/gokko-pink.json"
       ]
     },
     "colorscheme/gokko-purple": {
-      "bytes": 1337294,
+      "bytes": 1337518,
       "files": [
         "data/colorschemes/gokko-purple.json"
       ]
     },
     "colorscheme/gokko-red": {
-      "bytes": 1337294,
+      "bytes": 1337518,
       "files": [
         "data/colorschemes/gokko-red.json"
       ]
     },
     "colorscheme/gokko-yellow": {
-      "bytes": 1337294,
+      "bytes": 1337518,
       "files": [
         "data/colorschemes/gokko-yellow.json"
       ]
     },
     "core": {
-      "bytes": 1336862,
+      "bytes": 1337086,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -2766,7 +2776,7 @@
       ]
     },
     "desktop": {
-      "bytes": 10884510,
+      "bytes": 10888499,
       "files": [
         "bin/gokko-icons.py",
         "data/KEYBINDINGS.md",
@@ -2937,6 +2947,7 @@
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EdgeBlur.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/ExtraWidgets.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
@@ -3049,7 +3060,7 @@
       ]
     },
     "desktopWidgets/gokko-widgets": {
-      "bytes": 5969121,
+      "bytes": 5972447,
       "files": [
         "qml/components/desktopWidgets/gokko-widgets/Widget.qml",
         "qml/components/desktopWidgets/gokko-widgets/roster.json",
@@ -3138,6 +3149,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -3197,7 +3209,7 @@
       ]
     },
     "dock/gokko-dock": {
-      "bytes": 5967642,
+      "bytes": 5970968,
       "files": [
         "qml/components/dock/gokko-dock/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3285,6 +3297,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -3344,7 +3357,7 @@
       ]
     },
     "launcher/gokko-spotlight": {
-      "bytes": 5968468,
+      "bytes": 5971794,
       "files": [
         "qml/components/launcher/gokko-spotlight/Main.qml",
         "qml/components/launcher/gokko-spotlight/Preview.qml",
@@ -3433,6 +3446,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -3492,7 +3506,7 @@
       ]
     },
     "lockscreen/gokko-lock": {
-      "bytes": 2118659,
+      "bytes": 2118883,
       "files": [
         "qml/components/lockscreen/gokko-lock/Main.qml",
         "qml/maclock/ClockGlyph.qml",
@@ -3513,7 +3527,7 @@
       ]
     },
     "osd/gokko-osd": {
-      "bytes": 5967771,
+      "bytes": 5971097,
       "files": [
         "qml/components/osd/gokko-osd/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3601,6 +3615,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -3660,7 +3675,7 @@
       ]
     },
     "overview/gokko-switcher": {
-      "bytes": 5967619,
+      "bytes": 5970945,
       "files": [
         "qml/components/overview/gokko-switcher/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3748,6 +3763,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -3807,109 +3823,109 @@
       ]
     },
     "preset/gokko-blue": {
-      "bytes": 1337265,
+      "bytes": 1337489,
       "files": [
         "data/presets/gokko-blue.json"
       ]
     },
     "preset/gokko-blue-light": {
-      "bytes": 1337266,
+      "bytes": 1337490,
       "files": [
         "data/presets/gokko-blue-light.json"
       ]
     },
     "preset/gokko-default": {
-      "bytes": 1337194,
+      "bytes": 1337418,
       "files": [
         "data/presets/gokko-default.json"
       ]
     },
     "preset/gokko-graphite": {
-      "bytes": 1337269,
+      "bytes": 1337493,
       "files": [
         "data/presets/gokko-graphite.json"
       ]
     },
     "preset/gokko-graphite-light": {
-      "bytes": 1337270,
+      "bytes": 1337494,
       "files": [
         "data/presets/gokko-graphite-light.json"
       ]
     },
     "preset/gokko-green": {
-      "bytes": 1337266,
+      "bytes": 1337490,
       "files": [
         "data/presets/gokko-green.json"
       ]
     },
     "preset/gokko-green-light": {
-      "bytes": 1337267,
+      "bytes": 1337491,
       "files": [
         "data/presets/gokko-green-light.json"
       ]
     },
     "preset/gokko-orange": {
-      "bytes": 1337267,
+      "bytes": 1337491,
       "files": [
         "data/presets/gokko-orange.json"
       ]
     },
     "preset/gokko-orange-light": {
-      "bytes": 1337268,
+      "bytes": 1337492,
       "files": [
         "data/presets/gokko-orange-light.json"
       ]
     },
     "preset/gokko-pink": {
-      "bytes": 1337265,
+      "bytes": 1337489,
       "files": [
         "data/presets/gokko-pink.json"
       ]
     },
     "preset/gokko-pink-light": {
-      "bytes": 1337266,
+      "bytes": 1337490,
       "files": [
         "data/presets/gokko-pink-light.json"
       ]
     },
     "preset/gokko-purple": {
-      "bytes": 1337267,
+      "bytes": 1337491,
       "files": [
         "data/presets/gokko-purple.json"
       ]
     },
     "preset/gokko-purple-light": {
-      "bytes": 1337268,
+      "bytes": 1337492,
       "files": [
         "data/presets/gokko-purple-light.json"
       ]
     },
     "preset/gokko-red": {
-      "bytes": 1337264,
+      "bytes": 1337488,
       "files": [
         "data/presets/gokko-red.json"
       ]
     },
     "preset/gokko-red-light": {
-      "bytes": 1337265,
+      "bytes": 1337489,
       "files": [
         "data/presets/gokko-red-light.json"
       ]
     },
     "preset/gokko-yellow": {
-      "bytes": 1337267,
+      "bytes": 1337491,
       "files": [
         "data/presets/gokko-yellow.json"
       ]
     },
     "preset/gokko-yellow-light": {
-      "bytes": 1337268,
+      "bytes": 1337492,
       "files": [
         "data/presets/gokko-yellow-light.json"
       ]
     },
     "sidebar/gokko-control-center": {
-      "bytes": 5967935,
+      "bytes": 5971261,
       "files": [
         "qml/components/sidebar/gokko-control-center/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3997,6 +4013,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -4056,7 +4073,7 @@
       ]
     },
     "wallpaperPicker/gokko-wallpapers": {
-      "bytes": 5967618,
+      "bytes": 5970944,
       "files": [
         "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -4144,6 +4161,7 @@
         "qml/macshell/Dissolve.qml",
         "qml/macshell/DockGlassPanel.qml",
         "qml/macshell/EmojiData.js",
+        "qml/macshell/EventWatch.qml",
         "qml/macshell/FeatherBlur.qml",
         "qml/macshell/Fonts.js",
         "qml/macshell/GlassCapture.qml",
@@ -4995,5 +5013,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.7.2"
+  "version": "0.7.3"
 }

@@ -97,6 +97,7 @@ Column {
         order: 4
 
         Btn {
+            ends: false
             width: parent.width
             size: 40
             icon: "terminal"

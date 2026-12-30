@@ -1,8 +1,6 @@
 import QtQuick
 import Quickshell
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
-import "../ui" as UI
 
 Item {
     id: root
@@ -65,30 +63,56 @@ Item {
         }
     }
 
-    UI.Button {
+    Rectangle {
         id: pinBtn
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 4
         anchors.horizontalCenter: parent.horizontalCenter
         width: 36
         height: 36
-        variant: "pill"
-        icon: UiCatalog.icons.pin
-        iconSize: Theme.iconSm
-        selected: root.pinned
-        selectedOverridesHover: true
-        idleColor: Theme.surfaceSubtle(1.25)
-        hoverColor: idleColor
-        foregroundColor: Theme.fgDim
-        reducedMotion: root.reducedMotion
-        Accessible.name: root.pinned ? "Unpin dashboard" : "Pin dashboard"
-        onHoveredChanged: {
-            if (hovered) DashboardTooltip.show(pinBtn, root.pinned ? "Unpin dashboard" : "Pin dashboard", "right")
-            else DashboardTooltip.hide(pinBtn)
+        radius: 18
+        border.width: 0
+        color: root.pinned ? Theme.accent : Theme.surfaceSubtle(1.25)
+        scale: (pinMouse.containsMouse && !root.reducedMotion) ? 1.05 : 1.0
+
+        Behavior on color {
+            enabled: !root.reducedMotion
+            ColorAnimation { duration: HAnimation.fast }
         }
-        onClicked: {
-            DashboardTooltip.dismiss()
-            root.pinToggled()
+        Behavior on scale {
+            enabled: !root.reducedMotion
+            NumberAnimation {
+                duration: pinMouse.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: pinMouse.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
+            }
+        }
+
+        Text {
+            anchors.centerIn: parent
+            text: "󰐃"
+            font.family: Theme.iconFontFamily
+            font.pixelSize: 18
+            color: root.pinned ? Theme.onAccentColor : Theme.fgDim
+
+            Behavior on color {
+                enabled: !root.reducedMotion
+                ColorAnimation { duration: HAnimation.fast }
+            }
+        }
+
+        MouseArea {
+            id: pinMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            acceptedButtons: Qt.LeftButton
+            onEntered: DashboardTooltip.show(pinBtn, root.pinned ? "Unpin dashboard" : "Pin dashboard", "right")
+            onExited: DashboardTooltip.hide(pinBtn)
+            onClicked: {
+                DashboardTooltip.dismiss()
+                root.pinToggled()
+            }
         }
     }
 }

@@ -1,6 +1,7 @@
 {
   "components": {
     "bar": "sparkfrost",
+    "dock": "sparkfrost-dock",
     "launcher": "sparkfrost",
     "lockscreen": "sparkfrost-lock",
     "overview": "sparkfrost-windows",

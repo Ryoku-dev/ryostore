@@ -1,0 +1,3004 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/eridu",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "NOTICE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "631563a1bff150044f135c1b653aafa596695a4f2f95a9f96bf44a9ee6427eb2",
+      "size": 1789,
+      "source": "NOTICE"
+    },
+    {
+      "destination": "PROVENANCE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb4922f34a1a21006f447cebb74c65bdbb9c0187ba38ad8083a6557789c28a30",
+      "size": 10349,
+      "source": "PROVENANCE.txt"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6020e37ac32c41d8ff5d69b8e876734fc4871c54b41f862b02ed82dd6447264f",
+      "size": 2372,
+      "source": "README.md"
+    },
+    {
+      "destination": "bin/eridu-agent",
+      "install": true,
+      "mode": "0755",
+      "sha256": "e33a27705433b71e5e05210e2bd4244d487f8d9a8eccd70d303a51df76da290f",
+      "size": 8370,
+      "source": "bin/eridu-agent"
+    },
+    {
+      "destination": "bin/eridu/__init__.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source": "bin/eridu/__init__.py"
+    },
+    {
+      "destination": "bin/eridu/build.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8af45bdf91ff39b304e6dea00d30d7653f6b0142649f65ae04c4c64390431db",
+      "size": 8367,
+      "source": "bin/eridu/build.py"
+    },
+    {
+      "destination": "bin/eridu/capture.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c5ef419d0cdcbdd1c533eb6bbc920e2d2bec07b3af88a81285fd40777f29029a",
+      "size": 5436,
+      "source": "bin/eridu/capture.py"
+    },
+    {
+      "destination": "bin/eridu/motion.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "10c882a7fbe96f9ed03bb8085409289d4ad1928e09cf1c1face4f1bace97b88f",
+      "size": 25891,
+      "source": "bin/eridu/motion.py"
+    },
+    {
+      "destination": "bin/eridu/moves.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "898f020e2144746f5182397d672b6670573fbb347f686b622136558d73860744",
+      "size": 7972,
+      "source": "bin/eridu/moves.py"
+    },
+    {
+      "destination": "bin/eridu/pmx.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9f71a615b7b1d51495a1f0555fc790caaa08ff1bd60f122dc2829663f440421",
+      "size": 11448,
+      "source": "bin/eridu/pmx.py"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2967c006f6c0562c75ee86636a06e6d31e5a27e7db353cab891447c6d7e0adf6",
+      "size": 1286,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/agents.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b4385ed47aff595a24f085baaf551c85288a61e1405412953a800e2ae05a270",
+      "size": 18663,
+      "source": "data/agents.json"
+    },
+    {
+      "destination": "data/colorschemes/eridu-volt.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "07471e7955df678d1bb926e182d957c86210e67a4c576f5232cec3569113ccfc",
+      "size": 766,
+      "source": "data/colorschemes/eridu-volt.json"
+    },
+    {
+      "destination": "data/colorschemes/eridu-white.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c97907d085670765c7b8c1f675a57f58382d6018c195060385bab61639a25005",
+      "size": 385,
+      "source": "data/colorschemes/eridu-white.json"
+    },
+    {
+      "destination": "data/fastfetch/config.jsonc",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4798e1613c5d011bc9a439d1dd35083d22b47cdd617afe1efe757df9bbc71c3c",
+      "size": 3287,
+      "source": "data/fastfetch/config.jsonc"
+    },
+    {
+      "destination": "data/fonts/Anton-Regular.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+      "size": 170812,
+      "source": "data/fonts/Anton-Regular.ttf"
+    },
+    {
+      "destination": "data/fonts/BarlowCondensed-BlackItalic.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e1ed5d7e50c6a4498454d40509ce2362384a2c7870df3418fdbd010f81dffad3",
+      "size": 112592,
+      "source": "data/fonts/BarlowCondensed-BlackItalic.ttf"
+    },
+    {
+      "destination": "data/fonts/BarlowCondensed-ExtraBold.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "724c9c25952d5f4a2d87185d9767aa006144c5f0d944dc05bf7d5d603551c260",
+      "size": 110296,
+      "source": "data/fonts/BarlowCondensed-ExtraBold.ttf"
+    },
+    {
+      "destination": "data/fonts/OFL-Anton.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee67e6ee22790b7929f1a3769ca2801d565c64b5a9096942c1adf5596de9c9e4",
+      "size": 4484,
+      "source": "data/fonts/OFL-Anton.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-BarlowCondensed.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+      "size": 4377,
+      "source": "data/fonts/OFL-BarlowCondensed.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-Poppins.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573",
+      "size": 4385,
+      "source": "data/fonts/OFL-Poppins.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-ShareTechMono.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d96f445b6e9c701428811d0177f894874f8d6f07ecc30d568c506542368f3ff",
+      "size": 4429,
+      "source": "data/fonts/OFL-ShareTechMono.txt"
+    },
+    {
+      "destination": "data/fonts/Poppins-Bold.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c",
+      "size": 155996,
+      "source": "data/fonts/Poppins-Bold.ttf"
+    },
+    {
+      "destination": "data/fonts/Poppins-ExtraBold.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f2ab17c1a63a0ecc12c2461848fc8a469395e3cd2d641803e889c643d9f958e1",
+      "size": 154836,
+      "source": "data/fonts/Poppins-ExtraBold.ttf"
+    },
+    {
+      "destination": "data/fonts/Poppins-ExtraBoldItalic.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc00a2eb988373e9f4e99bf8ff76c6315ee21d36b341cbbff024e4c18cc7ac03",
+      "size": 176468,
+      "source": "data/fonts/Poppins-ExtraBoldItalic.ttf"
+    },
+    {
+      "destination": "data/fonts/Poppins-Medium.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "90373e7d838d32468438fc3e152dca0bdb12edcab99ea639f158790b1ba1fd05",
+      "size": 158576,
+      "source": "data/fonts/Poppins-Medium.ttf"
+    },
+    {
+      "destination": "data/fonts/Poppins-SemiBold.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3bf1bdaf0550e83da9ac0b1d1d9fe6db086835a83aa28578e609a394b9a0286",
+      "size": 157312,
+      "source": "data/fonts/Poppins-SemiBold.ttf"
+    },
+    {
+      "destination": "data/fonts/ShareTechMono-Regular.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9ceab1f87414829af259c0f537573ae03ef7dd3147c0b27a36a1a0beb6732677",
+      "size": 43272,
+      "source": "data/fonts/ShareTechMono-Regular.ttf"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af14d0d132ab1b500b1b479b856c5316c3044fc339a0130b3ecce65d65854e20",
+      "size": 2183,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/moves/anby.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dcb90535ff778d751dc94baa6ab2ca134ccb8d8c1db11cce39059919ff39052e",
+      "size": 669778,
+      "source": "data/moves/anby.bin"
+    },
+    {
+      "destination": "data/moves/burnice.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "13567cc7125df3914e9e7159fa019d016383804d4cb5bc8e57b2376a18ee7e7c",
+      "size": 1133721,
+      "source": "data/moves/burnice.bin"
+    },
+    {
+      "destination": "data/moves/harumasa.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0421a4324dd0799e5a87c71e3deb37964f32199a9e87e844c2946709c24bbb04",
+      "size": 1250048,
+      "source": "data/moves/harumasa.bin"
+    },
+    {
+      "destination": "data/moves/jane.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3514bc2d1d4224d00a33f01caf700b6fc3bbd2ebae7cc884d74e906f35dd894b",
+      "size": 1615276,
+      "source": "data/moves/jane.bin"
+    },
+    {
+      "destination": "data/moves/jufufu.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce6a1aea14efa0105ca6d7e3a442bde764361ca3bbcfdba97104fa6f2dc483b1",
+      "size": 1296174,
+      "source": "data/moves/jufufu.bin"
+    },
+    {
+      "destination": "data/moves/rina.bin",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4fa900b408a1dffaf4eb2ed8309574d69f22feff1eceddf63b9278eca55aebbb",
+      "size": 1748900,
+      "source": "data/moves/rina.bin"
+    },
+    {
+      "destination": "data/presets/eridu-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42cac6f84ea7ccf89493c0d836d21ad9eec619a542adc413c386a47052ad03d0",
+      "size": 821,
+      "source": "data/presets/eridu-default.json"
+    },
+    {
+      "destination": "data/settings/eridu-settings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b9297df859705f4d5d479fd2451dc00e819c75ac2a908f23fa850230d1a28d9e",
+      "size": 8883,
+      "source": "data/settings/eridu-settings.json"
+    },
+    {
+      "destination": "data/wallpapers/new-eridu.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5353e6f5512995213d1746c11a6bc8aa51320eeea83345c2a14432db94f8285d",
+      "size": 462410,
+      "source": "data/wallpapers/new-eridu.webp"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0facd4ace557afced8f14ec2efa176cbdbb9f04f85fa86f5fb2d7ce51a5979e8",
+      "size": 3788,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "15baeedf18871c355ac71081b0118dab1543c6549c5c52aab3fc7ae0c1267a2a",
+      "size": 233932,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/Scene.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a451f5072e5c317a2712157cb5ee306b84a627f8ddec40522ea1ec1fdc058b5f",
+      "size": 1633,
+      "source": "qml/Scene.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/Bell.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8cab63d0ec60f0475b5b4396754ce7171b070c7f203263c561bb41613fc4a0d7",
+      "size": 521,
+      "source": "qml/components/bar/eridu/Bell.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/CalendarCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe528b304f21a4efb8f54c389b3211d5112691b02df22ede92c7524e314db21d",
+      "size": 10829,
+      "source": "qml/components/bar/eridu/CalendarCard.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/Clock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a402a8f3b3de3b869d9856d210a1ef8fc1a7d62da14cbecd1c76545636e35312",
+      "size": 1162,
+      "source": "qml/components/bar/eridu/Clock.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/Gauge.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c59af85677e0b4463d0e77e9742c50f1afe6e98925bcffa61feb7ad329335634",
+      "size": 1351,
+      "source": "qml/components/bar/eridu/Gauge.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b79ad6ae0f36ed583666f82774f082be8e28669bb87d6363d47012f0d89fd234",
+      "size": 5506,
+      "source": "qml/components/bar/eridu/Main.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/MediaCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4583859369fc463f2e9d0af37814e4bed170a629a7ec4e3fe07a345b0d3b0868",
+      "size": 11092,
+      "source": "qml/components/bar/eridu/MediaCard.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/NowPlaying.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5f7c4ae4658bf908bbccc2d052593716d4d4ef4b4e4741a74e9a160abddf5ac",
+      "size": 2972,
+      "source": "qml/components/bar/eridu/NowPlaying.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/Popout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "415a54e13297ef9382557759122bdbb16fbac032f885e413c36a6b4b5eb2c851",
+      "size": 2167,
+      "source": "qml/components/bar/eridu/Popout.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/Profile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f049cfb94b8e9dd22c951d630da13870a9d526e15370f8990a6d976270977bc1",
+      "size": 2162,
+      "source": "qml/components/bar/eridu/Profile.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/Spaces.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c392c0d1a2af941de0cad6653f12a0dd6d08bd2e4bff74bd3511db2fb1476a5a",
+      "size": 2988,
+      "source": "qml/components/bar/eridu/Spaces.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/StartKey.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de5fb1622dfebcf12e3d472cfe7ebd7ea9e695aae0b798ee10fb4d8a5da0ca3c",
+      "size": 1421,
+      "source": "qml/components/bar/eridu/StartKey.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/TrayCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "402b768c5b8a0c88afa35daf452ec0aa1d91b6903143c7f0876344179f5843ee",
+      "size": 7653,
+      "source": "qml/components/bar/eridu/TrayCard.qml"
+    },
+    {
+      "destination": "qml/components/bar/eridu/TrayRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3d438ce4e7a5f7cade4ef9efa4dbf18b64a32e4d4fc93a681395da192704f1f6",
+      "size": 1502,
+      "source": "qml/components/bar/eridu/TrayRow.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/eridu-cheatsheet/Book.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b9432a408c0a515f4d56b6dcfaa8c5e8425207c06d4272a96f22c4a501733a6",
+      "size": 12478,
+      "source": "qml/components/cheatsheet/eridu-cheatsheet/Book.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/eridu-cheatsheet/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "35cfa5d261426da3f32689f215eedf315005c05a1ec03ad942525ae3deb13b58",
+      "size": 694,
+      "source": "qml/components/cheatsheet/eridu-cheatsheet/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/eridu-cheatsheet/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "544530809541b79cfd9d4848f39faacb0f7799772877c66ca05a8dab4cd32b32",
+      "size": 139,
+      "source": "qml/components/cheatsheet/eridu-cheatsheet/component.toml"
+    },
+    {
+      "destination": "qml/components/clipboard/eridu-clipboard/Log.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f9e111f59cd9770699e4a8c62c8213e865bbe84c4d4ba35cb51ae9d28f6ad876",
+      "size": 15636,
+      "source": "qml/components/clipboard/eridu-clipboard/Log.qml"
+    },
+    {
+      "destination": "qml/components/clipboard/eridu-clipboard/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cbddb9aec6bd5ca029c2f9c21f2e29b550917ee2e572221cef798f2574a92c72",
+      "size": 693,
+      "source": "qml/components/clipboard/eridu-clipboard/Main.qml"
+    },
+    {
+      "destination": "qml/components/clipboard/eridu-clipboard/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "493f5469a722d1230f45a53a5cf493fd177a0255f9cca832780ab6805854ee82",
+      "size": 154,
+      "source": "qml/components/clipboard/eridu-clipboard/component.toml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/Agent.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8e2a9f8ced9efdbff01bff5d2a0aa16d90616cd3218bd752e6644c6951a483c",
+      "size": 3055,
+      "source": "qml/components/desktopWidgets/eridu-widgets/Agent.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/Clock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8698ac125d423ee0627b96748d1a25ec9cbdbe940d55c7c0227f7fcc04fccff0",
+      "size": 1350,
+      "source": "qml/components/desktopWidgets/eridu-widgets/Clock.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/Disc.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "06f7fc1906b5cc58021931aca18b7daecc92ceaf84de916f4779e21e61449aa4",
+      "size": 3510,
+      "source": "qml/components/desktopWidgets/eridu-widgets/Disc.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/Plate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbe15a810571569b3e832a822c724c6e80b3a45c73039bd76169d9dc8a0d5988",
+      "size": 345,
+      "source": "qml/components/desktopWidgets/eridu-widgets/Plate.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/Schedule.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da266a5944e6c71b5df4667db419b3f986f98251d10da46ecade160b4e0cb766",
+      "size": 2480,
+      "source": "qml/components/desktopWidgets/eridu-widgets/Schedule.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/Weather.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce03d9cfbed8381c98e90bed14a54478563ed99ed5642fd6312a019f3dd028b9",
+      "size": 2271,
+      "source": "qml/components/desktopWidgets/eridu-widgets/Weather.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "63696ccb9ba39c1be095ca51951ff4c34ccdb272548c8cc9e673f592aa8592d6",
+      "size": 1220,
+      "source": "qml/components/desktopWidgets/eridu-widgets/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/options/EriduAgentOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "df9a2abe3f20357b179aa37946a33bcfe5e3f992054157f0d600868a5ffdada1",
+      "size": 282,
+      "source": "qml/components/desktopWidgets/eridu-widgets/options/EriduAgentOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/options/EriduClockOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d95cec755dcaf31dd2c81a1aa0d610a6fe5784d78e4d9ebac25d366f868e2c00",
+      "size": 390,
+      "source": "qml/components/desktopWidgets/eridu-widgets/options/EriduClockOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/options/EriduScheduleOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "affc1e3a02ab3e7e972028019b1dcb855d7917786121a11f111275200005eebc",
+      "size": 321,
+      "source": "qml/components/desktopWidgets/eridu-widgets/options/EriduScheduleOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/options/EriduWeatherOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "35d7e72c166a8650585a3ef55e1186490e100e6ac4dcf1ea150eafe71ffdcbfd",
+      "size": 292,
+      "source": "qml/components/desktopWidgets/eridu-widgets/options/EriduWeatherOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/options/Toggle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "363da98b0c02d41c3f5727bda81171e85b8966af6d6377137c59455cf03b343a",
+      "size": 1915,
+      "source": "qml/components/desktopWidgets/eridu-widgets/options/Toggle.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/eridu-widgets/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8aa4457889c8a51b7bb55c775f252501bc443a6495b52d5340c62d82de861bb",
+      "size": 831,
+      "source": "qml/components/desktopWidgets/eridu-widgets/roster.json"
+    },
+    {
+      "destination": "qml/components/dock/eridu-dock/AppKey.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f703e061fbe109fa6c48aa27fed92066025d51631a46aa5a3e6b246af5c4b87",
+      "size": 5554,
+      "source": "qml/components/dock/eridu-dock/AppKey.qml"
+    },
+    {
+      "destination": "qml/components/dock/eridu-dock/Label.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b117c3353b6ac2c593fb7ba58ab4b562d24dd4ae0b68515bb4cd06916eb3d09",
+      "size": 880,
+      "source": "qml/components/dock/eridu-dock/Label.qml"
+    },
+    {
+      "destination": "qml/components/dock/eridu-dock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74111d980aa97a4b760c764b4e8d573929f27f093bd1a60c69d50c716c5b5eb4",
+      "size": 539,
+      "source": "qml/components/dock/eridu-dock/Main.qml"
+    },
+    {
+      "destination": "qml/components/dock/eridu-dock/Menu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "337f459a77346c9c1373cb5128297aa5b3883b067aa1db6cdca9a261e6c50ff6",
+      "size": 3653,
+      "source": "qml/components/dock/eridu-dock/Menu.qml"
+    },
+    {
+      "destination": "qml/components/dock/eridu-dock/Strip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0a60298f12f40d7ec00859e4695dcb8f745157f6e2e4e4b3cebb1efc966b90be",
+      "size": 12045,
+      "source": "qml/components/dock/eridu-dock/Strip.qml"
+    },
+    {
+      "destination": "qml/components/dock/eridu-dock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "df960689b302ae34c54bef99d159c63be2c856168714c6716f7eabe9da011f89",
+      "size": 179,
+      "source": "qml/components/dock/eridu-dock/component.toml"
+    },
+    {
+      "destination": "qml/components/launcher/eridu-launcher/Apps.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1b989169a398532e39b674d65b77d28257e7c24fe381f723ef23aadff7d1283e",
+      "size": 4314,
+      "source": "qml/components/launcher/eridu-launcher/Apps.qml"
+    },
+    {
+      "destination": "qml/components/launcher/eridu-launcher/Hero.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "83ae0dde15b98c69032b93ac5f1e8eec865ac907ebf38f463dee5106e8c04bb0",
+      "size": 9253,
+      "source": "qml/components/launcher/eridu-launcher/Hero.qml"
+    },
+    {
+      "destination": "qml/components/launcher/eridu-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0dd7f17c75e9178c1b1e6c3113f13a94a6b1f0c441a8508bcbb280efd8ecb19d",
+      "size": 990,
+      "source": "qml/components/launcher/eridu-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/eridu-launcher/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbb2fed09c05021e0f50abb66f02f4a9c6dbd27467ac3ab44966187ed46701b1",
+      "size": 3098,
+      "source": "qml/components/launcher/eridu-launcher/Preview.qml"
+    },
+    {
+      "destination": "qml/components/launcher/eridu-launcher/Tile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d4342195c552d0540e9d4b658b8f86c75725867212e769a0db3af22c31777f92",
+      "size": 4877,
+      "source": "qml/components/launcher/eridu-launcher/Tile.qml"
+    },
+    {
+      "destination": "qml/components/launcher/eridu-launcher/Wall.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f78a70597a869b4afcfbc8db781357c2d75181498994acea77bc921ac4cd4831",
+      "size": 16116,
+      "source": "qml/components/launcher/eridu-launcher/Wall.qml"
+    },
+    {
+      "destination": "qml/components/launcher/eridu-launcher/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a1f8c7b857ba02e40e51d94d5ec0cd3461ff48b31675513ede07f26ddf0ed0a6",
+      "size": 261,
+      "source": "qml/components/launcher/eridu-launcher/component.toml"
+    },
+    {
+      "destination": "qml/components/lockscreen/eridu-lock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "37b7557828f2d6ec8c2c4f8a0489d2107d26d91e87ddf252f10b5062545bd05a",
+      "size": 19010,
+      "source": "qml/components/lockscreen/eridu-lock/Main.qml"
+    },
+    {
+      "destination": "qml/components/lockscreen/eridu-lock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8e0dd64e933e3150a35bd478433dc5985033ab2479717d60ddc6c55c5c95df17",
+      "size": 188,
+      "source": "qml/components/lockscreen/eridu-lock/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/eridu-notification/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b629e638d3391b7b026c555ef147d69a6efe0ad48153132c1737db0046f0e761",
+      "size": 9667,
+      "source": "qml/components/notification/eridu-notification/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/eridu-notification/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "90e667f8154d50e091901d66d7edacc0458110ca897a1b4eabfb9ef82368491b",
+      "size": 154,
+      "source": "qml/components/notification/eridu-notification/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/eridu-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a26592f6b67c4797d7c68153c9d96618b6187629f53736bbd9639f6c2af49178",
+      "size": 5480,
+      "source": "qml/components/osd/eridu-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/eridu-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3ce8e21b4ede3102fb71bb8625684a52185ba8c36371e8d38a52eabb7945168a",
+      "size": 146,
+      "source": "qml/components/osd/eridu-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/overview/eridu-overview/Frame.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2cd17d5c8297187173598551b733ce37ccb6da496454725e33a70b4b3baea2a0",
+      "size": 9934,
+      "source": "qml/components/overview/eridu-overview/Frame.qml"
+    },
+    {
+      "destination": "qml/components/overview/eridu-overview/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9cdbf530332a48877fff6fdaa063312a9faccaf8e433686ade34309afbf32625",
+      "size": 1178,
+      "source": "qml/components/overview/eridu-overview/Main.qml"
+    },
+    {
+      "destination": "qml/components/overview/eridu-overview/Reel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8cdf0cf4c21b084b516ef4c182570716aeb11c85b93bd787cf80c863475e6427",
+      "size": 11746,
+      "source": "qml/components/overview/eridu-overview/Reel.qml"
+    },
+    {
+      "destination": "qml/components/overview/eridu-overview/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "01568f9c17d4391298f6c2c4ed519fce5e53168dd058721923b2846737c855f0",
+      "size": 163,
+      "source": "qml/components/overview/eridu-overview/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/eridu-polkit/Ask.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce0cf4f4a07886f702d710fd80e3820f7bae0f96a75c0ec72285edbdfa46fc24",
+      "size": 11343,
+      "source": "qml/components/polkit/eridu-polkit/Ask.qml"
+    },
+    {
+      "destination": "qml/components/polkit/eridu-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "04ebd9068e260cc330414ac8007199ecc75efaa385f39bbd0208f86fe3310a8e",
+      "size": 480,
+      "source": "qml/components/polkit/eridu-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/eridu-polkit/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e520d35cda8f9d548e9af08ec24ecbf0814b9b99314c21627488ed52cb6bb98",
+      "size": 141,
+      "source": "qml/components/polkit/eridu-polkit/component.toml"
+    },
+    {
+      "destination": "qml/components/powerMenu/eridu-power/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3da70aca0d221f570d33c2582d2cf72366a37cafdd8763c07850af3203af482e",
+      "size": 694,
+      "source": "qml/components/powerMenu/eridu-power/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/eridu-power/Menu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "97bc5a5b0e5e00a60ec7c5f9ac2fb2262cdfcd1303b16260e6c20e63a3341ddc",
+      "size": 9798,
+      "source": "qml/components/powerMenu/eridu-power/Menu.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/eridu-power/PowerArt.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44a7eda06af6cc1363e7a588051c8078287787c56d4d58326573e12daa86120e",
+      "size": 2801,
+      "source": "qml/components/powerMenu/eridu-power/PowerArt.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/eridu-power/PowerCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "00c3239067644dc48c9f4c787ee65726618fc5454c70f1cc405d6d7a344f278b",
+      "size": 5263,
+      "source": "qml/components/powerMenu/eridu-power/PowerCard.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/eridu-power/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6fc137847b94273190f9454b65caf8bfab98fbde81455ef6569bc1d9d8efece7",
+      "size": 162,
+      "source": "qml/components/powerMenu/eridu-power/component.toml"
+    },
+    {
+      "destination": "qml/components/recording/eridu-recording/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f6bdb69a666febd1935f5143dc81ff5fc68def6ec2f874ffa8bb0ac8b2244266",
+      "size": 5726,
+      "source": "qml/components/recording/eridu-recording/Main.qml"
+    },
+    {
+      "destination": "qml/components/recording/eridu-recording/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d72c4557c8d6a8be294214cd7e5cf3150f0075093ab3f6bf89cad4dd2f5bbaea",
+      "size": 166,
+      "source": "qml/components/recording/eridu-recording/component.toml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Caption.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6779139407aeebc9311b56f4cdbbf648694226180354b5f95b11c6eadf5ff159",
+      "size": 480,
+      "source": "qml/components/sidebar/eridu-control/Caption.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Core.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e6885a18b66f1a308d2b88a985de1a3e75cf0210861826d0a7f1b7e6a6e929b5",
+      "size": 4203,
+      "source": "qml/components/sidebar/eridu-control/Core.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Drawer.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ad1de43900a4a8be44b548559cdcc43f011b699dbff6a6650b9720ac7d52913",
+      "size": 5795,
+      "source": "qml/components/sidebar/eridu-control/Drawer.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/FocusRing.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "67a99702213a50f35b7e51a167f7daeb10454bf1f2ee4a0f2c9134d47011fb9c",
+      "size": 269,
+      "source": "qml/components/sidebar/eridu-control/FocusRing.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Inbox.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0514c475e9755d1d4ba52e49cadbc0ea34f37cfbd7625a62ba0b16546370d8da",
+      "size": 8462,
+      "source": "qml/components/sidebar/eridu-control/Inbox.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Levels.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c0c94c5e56318e5e97ba7b50fa7878ecead23095e9a4d1f4350b93c2dd303172",
+      "size": 3676,
+      "source": "qml/components/sidebar/eridu-control/Levels.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Line.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "afcfa33e4776d70a35302b4e002dbe0bc0aca59bc573229a533be76064455512",
+      "size": 2094,
+      "source": "qml/components/sidebar/eridu-control/Line.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Links.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bca4c6c6ec9f31769c7c6f24675544d351e0df87b171ad1424fa17d4faac249d",
+      "size": 9232,
+      "source": "qml/components/sidebar/eridu-control/Links.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc4b1dcb1c348dbfe1715dccab18dd6a0f353017a3e572b912ab025c37c2131b",
+      "size": 1195,
+      "source": "qml/components/sidebar/eridu-control/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Profile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb21d917acf6b4944a2796c0e8ba7db9129e08a9f8fb543e9cf8989b8fb91136",
+      "size": 1746,
+      "source": "qml/components/sidebar/eridu-control/Profile.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Rise.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e24928b7c300ac16c99a60cda10f3bed18244015fbcbab08e1b7c8440559f4d6",
+      "size": 911,
+      "source": "qml/components/sidebar/eridu-control/Rise.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Socket.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "71daa482cd26ffc357ed522f73c7ea32fadaf3f9493df1cdb634a34b7fced01c",
+      "size": 5913,
+      "source": "qml/components/sidebar/eridu-control/Socket.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Vitals.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4571e6d5a3ffa2ded58ab9cafebdceebba2ffe5d8dc659dd8c107d52d69e6cf6",
+      "size": 3257,
+      "source": "qml/components/sidebar/eridu-control/Vitals.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/Wheel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce4676a0279cd2297dc2225f38128016422b1ed726ea166cb5d4de5db348fb8c",
+      "size": 5678,
+      "source": "qml/components/sidebar/eridu-control/Wheel.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/eridu-control/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0cff810b750e48c8fde8225dc3665deba5662266a51af40f5c59c97bc1365895",
+      "size": 178,
+      "source": "qml/components/sidebar/eridu-control/component.toml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/eridu-wallpapers/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7c1606032178f09076043c14031093b22b5d644b9e2e20460aa64d83d79bbb27",
+      "size": 694,
+      "source": "qml/components/wallpaperPicker/eridu-wallpapers/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/eridu-wallpapers/Wall.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1a212836a68f88d924f2832898dd643866d0191ec77da2f3aa8a6e748c8d619d",
+      "size": 18024,
+      "source": "qml/components/wallpaperPicker/eridu-wallpapers/Wall.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/eridu-wallpapers/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9b747327f51709fa3130eefee86727bd6b39dd77791afcdb660196b0ccfe388f",
+      "size": 156,
+      "source": "qml/components/wallpaperPicker/eridu-wallpapers/component.toml"
+    },
+    {
+      "destination": "qml/kit/Act.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c725d20327159effd13411f2cca1553891837e54ccd420a367e6a3fd37d90653",
+      "size": 2168,
+      "source": "qml/kit/Act.qml"
+    },
+    {
+      "destination": "qml/kit/Agents.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1b3ea056837b6ade8f4cec392ddd68920c86301df252725a46f7e236ef873291",
+      "size": 4001,
+      "source": "qml/kit/Agents.qml"
+    },
+    {
+      "destination": "qml/kit/Alert.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45fa45ac01090a9af57a3af7c0c36e642ba541033cd1025e7ab4c939451b90e7",
+      "size": 775,
+      "source": "qml/kit/Alert.qml"
+    },
+    {
+      "destination": "qml/kit/Backdrop.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7b9e0526c0dd74d5fc411cee5ead17d787bb9e59dfee6ce5d5a0accf9cd63b8a",
+      "size": 1298,
+      "source": "qml/kit/Backdrop.qml"
+    },
+    {
+      "destination": "qml/kit/Band.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "caa954a05ab654cf7176f1925b44b81a6c18b44784d7bd3e502c12ecb65dcef7",
+      "size": 776,
+      "source": "qml/kit/Band.qml"
+    },
+    {
+      "destination": "qml/kit/Capsule.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f29478ef3b664a29f6f69926115eb5d3e1c529e661c5eb2d6badec9301c4cf65",
+      "size": 1283,
+      "source": "qml/kit/Capsule.qml"
+    },
+    {
+      "destination": "qml/kit/Closer.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50e028df0aa793ca86dce74f8ee4a8184bc0ef905842b99477e8859fec8d9597",
+      "size": 1013,
+      "source": "qml/kit/Closer.qml"
+    },
+    {
+      "destination": "qml/kit/Count.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "272eb731f1a1ec7ff3ea83969cab21c445e07f726103234e144f215959dcb517",
+      "size": 581,
+      "source": "qml/kit/Count.qml"
+    },
+    {
+      "destination": "qml/kit/Dial.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2a35e9ee6d22374fd289ccef779d681a1051f618e65ae9dbd49ee231af6d14ca",
+      "size": 1168,
+      "source": "qml/kit/Dial.qml"
+    },
+    {
+      "destination": "qml/kit/Element.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "265d268d935b6d29a95878eafb9ef1900c4e0e4682c372a69a2ac88c71908b6f",
+      "size": 1102,
+      "source": "qml/kit/Element.qml"
+    },
+    {
+      "destination": "qml/kit/Empty.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb98e07bbc331f9f2a994d25f10518edd73f48dfa289cb74a288974a202f1b69",
+      "size": 408,
+      "source": "qml/kit/Empty.qml"
+    },
+    {
+      "destination": "qml/kit/Flip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b80913dd327f8d998ef055e6896a3173b0a2a11e21a86951d97d7d38bdfee39b",
+      "size": 1644,
+      "source": "qml/kit/Flip.qml"
+    },
+    {
+      "destination": "qml/kit/Housing.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e5d061c147761912b4602397b489e95e63c665863d890997433e0e12458ae0b",
+      "size": 1082,
+      "source": "qml/kit/Housing.qml"
+    },
+    {
+      "destination": "qml/kit/Icon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a601438858d45c4fdd76bd99db8e786f86937f6b63697a3ea636b1a4d7016dcb",
+      "size": 464,
+      "source": "qml/kit/Icon.qml"
+    },
+    {
+      "destination": "qml/kit/Look.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb8da513dc56ecb6fed57e521e5b50644cbf8a7c894c49b57df6d675123a9a80",
+      "size": 4517,
+      "source": "qml/kit/Look.qml"
+    },
+    {
+      "destination": "qml/kit/Meter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fed78aca7e9175017499357b46a1a95e9a9ffd5f7d17ee6cdb61c36da29d4dae",
+      "size": 885,
+      "source": "qml/kit/Meter.qml"
+    },
+    {
+      "destination": "qml/kit/Option.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ad01db5213b001a62180683d29c0922cc2c42ef135d11ed8bb4217e24f159fa8",
+      "size": 1004,
+      "source": "qml/kit/Option.qml"
+    },
+    {
+      "destination": "qml/kit/Pattern.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b730cf8d7ca94e848bd5f821d1dae38727ac514cecd73c8cb89251503f8a099",
+      "size": 423,
+      "source": "qml/kit/Pattern.qml"
+    },
+    {
+      "destination": "qml/kit/Portrait.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4ede22aee458971f0018bc2b1b90347c88b4e04b9b986d560742b019edcc4690",
+      "size": 541,
+      "source": "qml/kit/Portrait.qml"
+    },
+    {
+      "destination": "qml/kit/Prefs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "02f360efcbc3a69fc48be770d20f163bfb271d52300a26704afb34f4bc46a89c",
+      "size": 3961,
+      "source": "qml/kit/Prefs.qml"
+    },
+    {
+      "destination": "qml/kit/Press.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "943840f050a73c29b7e9a4836659cf565ba9af80cae6468b3ec23be2fcc5f6d6",
+      "size": 732,
+      "source": "qml/kit/Press.qml"
+    },
+    {
+      "destination": "qml/kit/Reserve.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbb5e11058b19719e1219e9108516e610dcad0a1813d8d0980c9024caf76f449",
+      "size": 602,
+      "source": "qml/kit/Reserve.qml"
+    },
+    {
+      "destination": "qml/kit/Roll.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e4281e30ca41a36a25d5cbbc1f77197aab26ce1a5c68448b63b975fc7aa70ff",
+      "size": 621,
+      "source": "qml/kit/Roll.qml"
+    },
+    {
+      "destination": "qml/kit/Say.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7112ace996fe037af46deadc4219aac86dcd9fc273231bdfc27d64132f075e7e",
+      "size": 1001,
+      "source": "qml/kit/Say.qml"
+    },
+    {
+      "destination": "qml/kit/Sheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "65cf3062266d2f66f8e51a09820a98694e542f2292ce58879d33d01ecda9ed22",
+      "size": 1686,
+      "source": "qml/kit/Sheet.qml"
+    },
+    {
+      "destination": "qml/kit/Slab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "526234b989b78123bc91e43198ef33f94b2c1f1a77f178698aabb7f34ee1fe62",
+      "size": 862,
+      "source": "qml/kit/Slab.qml"
+    },
+    {
+      "destination": "qml/kit/Slide.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "95b249b96d3030d34e1282b49559f2bbc135ed7779da47fcf87cc17d247fa7eb",
+      "size": 3778,
+      "source": "qml/kit/Slide.qml"
+    },
+    {
+      "destination": "qml/kit/Stagehand.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05884e40f11539412883731a889af4dc4e4f0a1926a0a079088576e2b202970b",
+      "size": 3858,
+      "source": "qml/kit/Stagehand.qml"
+    },
+    {
+      "destination": "qml/kit/Stat.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bfdc04d0b672f7c6d3216dbaecf4e10c008f257d82f74b20d562ed4950c6da75",
+      "size": 1630,
+      "source": "qml/kit/Stat.qml"
+    },
+    {
+      "destination": "qml/kit/Tabs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c5cc91fcca8f73b26aacfec7be853327a0ec17bbf0cb4b4b8e11d366089b2ed6",
+      "size": 2990,
+      "source": "qml/kit/Tabs.qml"
+    },
+    {
+      "destination": "qml/kit/Tube.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d848019997144c02591f2a01375155a31a5e3d3c5fdce86239fbe6c64e866fb7",
+      "size": 1339,
+      "source": "qml/kit/Tube.qml"
+    },
+    {
+      "destination": "qml/kit/art/dots-dark.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8b45be49bd72a372eaee6b654ff687399173dacb6d095dde50d4868ef14d0638",
+      "size": 309,
+      "source": "qml/kit/art/dots-dark.png"
+    },
+    {
+      "destination": "qml/kit/art/dots-light.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1084bcd2869e21d57d6f7e61c16c4f599c0de37520cce5c2350b580bfb68c50a",
+      "size": 318,
+      "source": "qml/kit/art/dots-light.png"
+    },
+    {
+      "destination": "qml/kit/art/hatch-dark.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c3d90759159f7016415f044c170f0e4d570ac9d097f91ea1554c9f3db6da94c8",
+      "size": 178,
+      "source": "qml/kit/art/hatch-dark.png"
+    },
+    {
+      "destination": "qml/kit/art/hatch-light.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f2e8e9a6015532a6b547e0aac679aa0b7fb0f9e45d930084fab16f91ad3111e",
+      "size": 184,
+      "source": "qml/kit/art/hatch-light.png"
+    },
+    {
+      "destination": "qml/kit/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c7c89b5741626fade6b11203e24d1d082e81223d844028fd63329f904049975e",
+      "size": 660,
+      "source": "qml/kit/qmldir"
+    },
+    {
+      "destination": "qml/select/Card.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8e9240fc6c7bd809869044e89d64acbce22522245808ba0437b11b7d62ce8dfe",
+      "size": 3922,
+      "source": "qml/select/Card.qml"
+    },
+    {
+      "destination": "qml/select/Select.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5f778691cf20d2e33b08ad3af90ddf264df220efa9c4a9a22929f9f81d653af2",
+      "size": 6594,
+      "source": "qml/select/Select.qml"
+    },
+    {
+      "destination": "qml/select/Tile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1178b7806de25f785b90fb5d5ab6c3867f3b89b5507240a896b8b152ab55d769",
+      "size": 4138,
+      "source": "qml/select/Tile.qml"
+    },
+    {
+      "destination": "qml/select/faces/alice.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c32cc1b676d54db886368da1f9aaedec17f05589c2abd84d508af50ee24ee0f0",
+      "size": 54964,
+      "source": "qml/select/faces/alice.webp"
+    },
+    {
+      "destination": "qml/select/faces/anby.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4304ba59c2caae7bbfb5da5441515e8def72284b36cacd492edf6641cdd2b800",
+      "size": 43468,
+      "source": "qml/select/faces/anby.webp"
+    },
+    {
+      "destination": "qml/select/faces/astra.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1b6ba45bf577537751924d48b800537dc30f92d512a228c60d431ee755e804a4",
+      "size": 30218,
+      "source": "qml/select/faces/astra.webp"
+    },
+    {
+      "destination": "qml/select/faces/billy.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82cdf15619453be36d43dc9de045eff3d6ef69d5225046afb54ad971f18cc899",
+      "size": 48450,
+      "source": "qml/select/faces/billy.webp"
+    },
+    {
+      "destination": "qml/select/faces/burnice.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6eae8b436b1879012d715ff50b9f56aab35d42dde35091eab79e7882ef83d677",
+      "size": 51430,
+      "source": "qml/select/faces/burnice.webp"
+    },
+    {
+      "destination": "qml/select/faces/caesar.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "89bae914b78f9d7c55d5cb59cb05b6e68518d7f45556e2c808d7131aca634a0d",
+      "size": 43378,
+      "source": "qml/select/faces/caesar.webp"
+    },
+    {
+      "destination": "qml/select/faces/corin.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc8219a43c9d8142ebfd5d50978385a22004cfe02abe45ce239dd67133a3169c",
+      "size": 50826,
+      "source": "qml/select/faces/corin.webp"
+    },
+    {
+      "destination": "qml/select/faces/ellen.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b8ac0fc14ea7e95e9a732372bf74f5134dcd54afc47fce74b92a7dc0750e84a2",
+      "size": 42234,
+      "source": "qml/select/faces/ellen.webp"
+    },
+    {
+      "destination": "qml/select/faces/evelyn.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e1ed0ca99e412f901e71a6ce496227ac81ba69cf9d5811819c5c0c2d40ae9fa6",
+      "size": 43984,
+      "source": "qml/select/faces/evelyn.webp"
+    },
+    {
+      "destination": "qml/select/faces/grace.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "965c111009da5e4f131ccc3180205e5b1a69eeb17941f3112b7d8cc542fe8f27",
+      "size": 38274,
+      "source": "qml/select/faces/grace.webp"
+    },
+    {
+      "destination": "qml/select/faces/harumasa.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "864dc5d607a6021c3e56cf39be22efd359196b10e25a410e9b69a62619c6d30d",
+      "size": 35404,
+      "source": "qml/select/faces/harumasa.webp"
+    },
+    {
+      "destination": "qml/select/faces/hugo.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b594ff085938157c6e37b207439969d23066d9771cbbd03d9c73174663b215c5",
+      "size": 39438,
+      "source": "qml/select/faces/hugo.webp"
+    },
+    {
+      "destination": "qml/select/faces/jane.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3660da391540d169b9d7db2ccf5cca3a540019b1741501573520481d55a291a8",
+      "size": 45950,
+      "source": "qml/select/faces/jane.webp"
+    },
+    {
+      "destination": "qml/select/faces/jufufu.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ed4504921c292128e71486e9001320b6880b23ba91d8eae7f00e133e9b57c2cf",
+      "size": 61010,
+      "source": "qml/select/faces/jufufu.webp"
+    },
+    {
+      "destination": "qml/select/faces/koleda.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d429e457bd142c46c2319875018945e7b68312e7523811ee4c9c0818c5412908",
+      "size": 57092,
+      "source": "qml/select/faces/koleda.webp"
+    },
+    {
+      "destination": "qml/select/faces/lighter.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd9ecf71b940d7b03806d8fee51900b21f8ac6da0b72513722bd2bbb9e03e701",
+      "size": 38546,
+      "source": "qml/select/faces/lighter.webp"
+    },
+    {
+      "destination": "qml/select/faces/lucy.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd918ef74f24d1789288e11cb667f0e8ae4bdc8c1c485551b6bebad99353bfb5",
+      "size": 48536,
+      "source": "qml/select/faces/lucy.webp"
+    },
+    {
+      "destination": "qml/select/faces/lycaon.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cca13d7dcc7e50fdeb0b8848817ea7b9a2ff93efadd32185eaa28ef857d08125",
+      "size": 43256,
+      "source": "qml/select/faces/lycaon.webp"
+    },
+    {
+      "destination": "qml/select/faces/miyabi.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "29577c0e4a683a36e85ef10c63a4eefd5ac8a1b623355ae360a64ed1238c375a",
+      "size": 33060,
+      "source": "qml/select/faces/miyabi.webp"
+    },
+    {
+      "destination": "qml/select/faces/nekomata.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0518d230b980cb0e3f5a02d0f8fd75ffe6033e3c5d2b6f7ba91e436bed0ca977",
+      "size": 49434,
+      "source": "qml/select/faces/nekomata.webp"
+    },
+    {
+      "destination": "qml/select/faces/nicole.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6bb4c942efbfc608b715bb2c744f81c729ffe091a6497ef7a846be0c6d0aa267",
+      "size": 50244,
+      "source": "qml/select/faces/nicole.webp"
+    },
+    {
+      "destination": "qml/select/faces/qingyi.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3bcb49417df10395b2204bd21526af03070f387b05d74159fb37956f88fbdb19",
+      "size": 45720,
+      "source": "qml/select/faces/qingyi.webp"
+    },
+    {
+      "destination": "qml/select/faces/rina.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50982386435f7a069e8a37ac5a6628c45b8c09daa34467375662601f5ca3b9d2",
+      "size": 41156,
+      "source": "qml/select/faces/rina.webp"
+    },
+    {
+      "destination": "qml/select/faces/seth.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82de20b45163cb7c3365496efbd539625fc693b892f28a997420bdfe9145352f",
+      "size": 46530,
+      "source": "qml/select/faces/seth.webp"
+    },
+    {
+      "destination": "qml/select/faces/soldier11.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7388608e917a488867b8a353b324af7ed545a4f68a17a05a4373218e5a3d9bd",
+      "size": 47348,
+      "source": "qml/select/faces/soldier11.webp"
+    },
+    {
+      "destination": "qml/select/faces/trigger.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "333fbb5f4894f2dbf8b5e79aebfbc0208b293e7a1d0fd842085f70d244999c49",
+      "size": 39880,
+      "source": "qml/select/faces/trigger.webp"
+    },
+    {
+      "destination": "qml/select/faces/vivian.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "401b96fbe2e5a6d7d76f69f19dbea91c4234e05a191df52a99fd0ed89a01d551",
+      "size": 53458,
+      "source": "qml/select/faces/vivian.webp"
+    },
+    {
+      "destination": "qml/select/faces/yanagi.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8394890744ea7f2cf28f596212259b4dd0a377f97cd938bce063ab4d4c8b0b8",
+      "size": 38220,
+      "source": "qml/select/faces/yanagi.webp"
+    },
+    {
+      "destination": "qml/select/faces/yuzuha.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b2d3ed2f06946b0f155e4e4169b325a45f3ad742f85f761582d3a8764dd9304f",
+      "size": 45906,
+      "source": "qml/select/faces/yuzuha.webp"
+    },
+    {
+      "destination": "qml/select/faces/zhuyuan.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "397c9811dd63b8c1cf1bac1071982c9021ee254fa79e4653cf1fe00ddd79d83a",
+      "size": 48700,
+      "source": "qml/select/faces/zhuyuan.webp"
+    },
+    {
+      "destination": "qml/settings/AboutPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b8c0d9e86d9dfcb8f7064b11ced79c66caa073de208c7ec6e66275f6824a40e",
+      "size": 6240,
+      "source": "qml/settings/AboutPage.qml"
+    },
+    {
+      "destination": "qml/settings/AlertsPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f5df51a59770dadf1b08622167969ed8fe89912d20d4c362036d3afd4368583",
+      "size": 1940,
+      "source": "qml/settings/AlertsPage.qml"
+    },
+    {
+      "destination": "qml/settings/BarPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "850d753a401191d294cec99dd556f22d09d8bab74c074cf69315a833924eca99",
+      "size": 974,
+      "source": "qml/settings/BarPage.qml"
+    },
+    {
+      "destination": "qml/settings/Choice.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7d4a8832a33e29403652aeb84e1d8962582f9a2f170559fee04ea01ed9c135d9",
+      "size": 575,
+      "source": "qml/settings/Choice.qml"
+    },
+    {
+      "destination": "qml/settings/DockPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d171d4fbe50037a196d88c0ce9d2ba3b01dadf9166520f239f9011bc7e74d4e5",
+      "size": 2561,
+      "source": "qml/settings/DockPage.qml"
+    },
+    {
+      "destination": "qml/settings/Group.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8cf1671892933fa95603a9d11e0524ff3e84b846f7053bd74aa2060b86831570",
+      "size": 310,
+      "source": "qml/settings/Group.qml"
+    },
+    {
+      "destination": "qml/settings/LauncherPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79f4cff0eac3f1bbad59256ad48acdc69c713d96506ba581f4d5f89c8ef4365d",
+      "size": 875,
+      "source": "qml/settings/LauncherPage.qml"
+    },
+    {
+      "destination": "qml/settings/LookPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c24f4c0ce97ea281d6cc35168794659d62c706f97482f2ba87f6d90ed864b68d",
+      "size": 1771,
+      "source": "qml/settings/LookPage.qml"
+    },
+    {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "93e13e421e0bc4274cd58cccbc27e11f30d1f7679b8b486379c32ab4f461e98a",
+      "size": 9352,
+      "source": "qml/settings/Main.qml"
+    },
+    {
+      "destination": "qml/settings/MotionPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b0a66f5c0cdb65f8490ba903d17851f832a131972aee733051eed0a62409a3b",
+      "size": 960,
+      "source": "qml/settings/MotionPage.qml"
+    },
+    {
+      "destination": "qml/settings/Slider.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f8013e4f72cfc0f53b2a14d7da81946ea682bbd55f68832699a2fe86f5a3cce",
+      "size": 645,
+      "source": "qml/settings/Slider.qml"
+    },
+    {
+      "destination": "qml/settings/StagePage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "89153993bceb514f83a1d64258f2420aa3e756702b07749819f66d982259b6bc",
+      "size": 2572,
+      "source": "qml/settings/StagePage.qml"
+    },
+    {
+      "destination": "qml/settings/Switch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "980194012469cc9a14ef96da0e09ebd851fd335d24711f54defebb13e9168a7a",
+      "size": 235,
+      "source": "qml/settings/Switch.qml"
+    },
+    {
+      "destination": "qml/settings/TerminalPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c2d06c6bc03f00a8e1d5fc0af9f9826be834a0b70ffabb2950c95f0146d4decc",
+      "size": 1180,
+      "source": "qml/settings/TerminalPage.qml"
+    },
+    {
+      "destination": "qml/settings/WidgetsPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "29bc0cd210a7c2fc2762b25e55fa559724b1ed9689a761e856f8d0787c339e94",
+      "size": 1384,
+      "source": "qml/settings/WidgetsPage.qml"
+    },
+    {
+      "destination": "qml/stage/Agent.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "afcb5d57bdacd381e7ad49f72301669a376c07aaddadbc60361a0dfc7ce26f39",
+      "size": 12843,
+      "source": "qml/stage/Agent.qml"
+    },
+    {
+      "destination": "qml/stage/Arrival.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3883cc668fdbf65697e9881725e047b4764695b4b4cea7f059d6b722bff941f7",
+      "size": 1848,
+      "source": "qml/stage/Arrival.qml"
+    },
+    {
+      "destination": "qml/stage/Film.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fedeeba316e7becf75d8c38b2624dc491fc169c9c98269c1ad1c54b52521e0f0",
+      "size": 3425,
+      "source": "qml/stage/Film.qml"
+    },
+    {
+      "destination": "qml/stage/Line.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1272ad9ae62ad390de78ce9a564dba225fcc333adcf1067739335e2d2384e7c8",
+      "size": 1679,
+      "source": "qml/stage/Line.qml"
+    },
+    {
+      "destination": "qml/stage/Plate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a9ae06fecd87b8392743d04cbd190edf7bf367675768dfd8f3eb4e82a0f59364",
+      "size": 1913,
+      "source": "qml/stage/Plate.qml"
+    },
+    {
+      "destination": "qml/stage/Stage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ee4d523f099ed690a851ea6b92a84816a0f02482ce645b5acd9b872bed57fd8",
+      "size": 11404,
+      "source": "qml/stage/Stage.qml"
+    },
+    {
+      "destination": "qml/stage/TerminalCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbeee6c4b835dd2d1905325f0ab7516ce4cd9685fd5fb7f162f8fbdd98ccf10f",
+      "size": 3363,
+      "source": "qml/stage/TerminalCard.qml"
+    },
+    {
+      "destination": "qml/stage/Whirl.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "13bfd63c393bda1ce739c5e6e40d8c741b216913be9423400ee9ae755586ac90",
+      "size": 3039,
+      "source": "qml/stage/Whirl.qml"
+    },
+    {
+      "destination": "qml/stage/agent.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "386a6f7249e76f919a404b67e5e6db88a59e3cbf84d281231c91995181262e47",
+      "size": 1483,
+      "source": "qml/stage/agent.frag"
+    },
+    {
+      "destination": "qml/stage/agent.vert",
+      "install": true,
+      "mode": "0644",
+      "sha256": "00578e00a6c7b1fa386b4491e830e3dab82c1a83c25dd6a983396976ac78024b",
+      "size": 2911,
+      "source": "qml/stage/agent.vert"
+    },
+    {
+      "destination": "qml/stage/line.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36af44394ebf68d74e62a63c6ad142d51982391e54000b4248244e8cdbecea52",
+      "size": 287,
+      "source": "qml/stage/line.frag"
+    },
+    {
+      "destination": "screenshots/agents.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ecdf5e26386f3abe349ea4c8ceb9693812820a0f4a5d49cfdb9f80085650c203",
+      "size": 250052,
+      "source": "screenshots/agents.webp"
+    },
+    {
+      "destination": "screenshots/control.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d5a1eb82d28f3ab5a67216e283b91a450ca38589c525e5ae678be4abe8c8acf",
+      "size": 255854,
+      "source": "screenshots/control.webp"
+    },
+    {
+      "destination": "screenshots/desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "62c65f5c6ff41076f1ab0797b844c3e68562fe5b87f57de965277b62f325eaf0",
+      "size": 294092,
+      "source": "screenshots/desktop.webp"
+    },
+    {
+      "destination": "screenshots/launcher.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "48f7f7bed9300262a42ab69e60e44f1ed145be6fe5807ec067a39ef094c086e9",
+      "size": 250604,
+      "source": "screenshots/launcher.webp"
+    },
+    {
+      "destination": "screenshots/lock.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1fef94aa0e17f0b447791bca4af0ac3a584256b19076111935cb9a39cb0f099c",
+      "size": 127218,
+      "source": "screenshots/lock.webp"
+    },
+    {
+      "destination": "screenshots/pose.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "614c503291fafbc4e2bfca69ff20da93a75cd5a461fcbafed0b20aab2c278068",
+      "size": 271080,
+      "source": "screenshots/pose.webp"
+    },
+    {
+      "destination": "screenshots/power.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4fa5b9fc44bbb59c1fca6e5443c7ef1d88db70588494a4381962a0a1c332bd9c",
+      "size": 172236,
+      "source": "screenshots/power.webp"
+    },
+    {
+      "destination": "screenshots/settings.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "397c82caac985b4a03835de5c518aa50d62c3d8752feb2b78e6d7ae5db43037a",
+      "size": 183604,
+      "source": "screenshots/settings.webp"
+    },
+    {
+      "destination": "screenshots/white.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b1b7d5ff2abf20e213540151530d4faee7d58416e4a84c7c5529b09cd522d108",
+      "size": 307286,
+      "source": "screenshots/white.webp"
+    },
+    {
+      "destination": "screenshots/windows.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "489928db888f4c50aaf3df8a93e6db1fade3b431ba93f35f80b506d6715ee7bb",
+      "size": 259394,
+      "source": "screenshots/windows.webp"
+    },
+    {
+      "destination": "tests/test_agents.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "683ab71ddb3b0fd2f09d5b6f285dcd2227b30552254170389c0f1d92166d0e58",
+      "size": 19137,
+      "source": "tests/test_agents.py"
+    }
+  ],
+  "id": "eridu",
+  "parts": {
+    "bar": {
+      "bytes": 3355345,
+      "files": [
+        "qml/components/bar/eridu/Bell.qml",
+        "qml/components/bar/eridu/CalendarCard.qml",
+        "qml/components/bar/eridu/Clock.qml",
+        "qml/components/bar/eridu/Gauge.qml",
+        "qml/components/bar/eridu/Main.qml",
+        "qml/components/bar/eridu/MediaCard.qml",
+        "qml/components/bar/eridu/NowPlaying.qml",
+        "qml/components/bar/eridu/Popout.qml",
+        "qml/components/bar/eridu/Profile.qml",
+        "qml/components/bar/eridu/Spaces.qml",
+        "qml/components/bar/eridu/StartKey.qml",
+        "qml/components/bar/eridu/TrayCard.qml",
+        "qml/components/bar/eridu/TrayRow.qml",
+        "qml/settings/AboutPage.qml",
+        "qml/settings/AlertsPage.qml",
+        "qml/settings/BarPage.qml",
+        "qml/settings/Choice.qml",
+        "qml/settings/DockPage.qml",
+        "qml/settings/Group.qml",
+        "qml/settings/LauncherPage.qml",
+        "qml/settings/LookPage.qml",
+        "qml/settings/Main.qml",
+        "qml/settings/MotionPage.qml",
+        "qml/settings/Slider.qml",
+        "qml/settings/StagePage.qml",
+        "qml/settings/Switch.qml",
+        "qml/settings/TerminalPage.qml",
+        "qml/settings/WidgetsPage.qml",
+        "qml/stage/TerminalCard.qml"
+      ]
+    },
+    "cheatsheet/eridu-cheatsheet": {
+      "bytes": 3282254,
+      "files": [
+        "qml/components/cheatsheet/eridu-cheatsheet/Book.qml",
+        "qml/components/cheatsheet/eridu-cheatsheet/Main.qml"
+      ]
+    },
+    "clipboard/eridu-clipboard": {
+      "bytes": 3285411,
+      "files": [
+        "qml/components/clipboard/eridu-clipboard/Log.qml",
+        "qml/components/clipboard/eridu-clipboard/Main.qml"
+      ]
+    },
+    "colorscheme/eridu-volt": {
+      "bytes": 3269848,
+      "files": [
+        "data/colorschemes/eridu-volt.json"
+      ]
+    },
+    "colorscheme/eridu-white": {
+      "bytes": 3269467,
+      "files": [
+        "data/colorschemes/eridu-white.json"
+      ]
+    },
+    "core": {
+      "bytes": 3269082,
+      "files": [
+        "LICENSE",
+        "NOTICE",
+        "PROVENANCE.txt",
+        "README.md",
+        "bin/eridu-agent",
+        "bin/eridu/__init__.py",
+        "bin/eridu/build.py",
+        "bin/eridu/capture.py",
+        "bin/eridu/motion.py",
+        "bin/eridu/moves.py",
+        "bin/eridu/pmx.py",
+        "data/agents.json",
+        "data/fastfetch/config.jsonc",
+        "data/fonts/Anton-Regular.ttf",
+        "data/fonts/BarlowCondensed-BlackItalic.ttf",
+        "data/fonts/BarlowCondensed-ExtraBold.ttf",
+        "data/fonts/OFL-Anton.txt",
+        "data/fonts/OFL-BarlowCondensed.txt",
+        "data/fonts/OFL-Poppins.txt",
+        "data/fonts/OFL-ShareTechMono.txt",
+        "data/fonts/Poppins-Bold.ttf",
+        "data/fonts/Poppins-ExtraBold.ttf",
+        "data/fonts/Poppins-ExtraBoldItalic.ttf",
+        "data/fonts/Poppins-Medium.ttf",
+        "data/fonts/Poppins-SemiBold.ttf",
+        "data/fonts/ShareTechMono-Regular.ttf",
+        "data/wallpapers/new-eridu.webp",
+        "item.toml",
+        "qml/kit/Act.qml",
+        "qml/kit/Agents.qml",
+        "qml/kit/Alert.qml",
+        "qml/kit/Backdrop.qml",
+        "qml/kit/Band.qml",
+        "qml/kit/Capsule.qml",
+        "qml/kit/Closer.qml",
+        "qml/kit/Count.qml",
+        "qml/kit/Dial.qml",
+        "qml/kit/Element.qml",
+        "qml/kit/Empty.qml",
+        "qml/kit/Flip.qml",
+        "qml/kit/Housing.qml",
+        "qml/kit/Icon.qml",
+        "qml/kit/Look.qml",
+        "qml/kit/Meter.qml",
+        "qml/kit/Option.qml",
+        "qml/kit/Pattern.qml",
+        "qml/kit/Portrait.qml",
+        "qml/kit/Prefs.qml",
+        "qml/kit/Press.qml",
+        "qml/kit/Reserve.qml",
+        "qml/kit/Roll.qml",
+        "qml/kit/Say.qml",
+        "qml/kit/Sheet.qml",
+        "qml/kit/Slab.qml",
+        "qml/kit/Slide.qml",
+        "qml/kit/Stagehand.qml",
+        "qml/kit/Stat.qml",
+        "qml/kit/Tabs.qml",
+        "qml/kit/Tube.qml",
+        "qml/kit/art/dots-dark.png",
+        "qml/kit/art/dots-light.png",
+        "qml/kit/art/hatch-dark.png",
+        "qml/kit/art/hatch-light.png",
+        "qml/kit/qmldir",
+        "qml/select/faces/alice.webp",
+        "qml/select/faces/anby.webp",
+        "qml/select/faces/astra.webp",
+        "qml/select/faces/billy.webp",
+        "qml/select/faces/burnice.webp",
+        "qml/select/faces/caesar.webp",
+        "qml/select/faces/corin.webp",
+        "qml/select/faces/ellen.webp",
+        "qml/select/faces/evelyn.webp",
+        "qml/select/faces/grace.webp",
+        "qml/select/faces/harumasa.webp",
+        "qml/select/faces/hugo.webp",
+        "qml/select/faces/jane.webp",
+        "qml/select/faces/jufufu.webp",
+        "qml/select/faces/koleda.webp",
+        "qml/select/faces/lighter.webp",
+        "qml/select/faces/lucy.webp",
+        "qml/select/faces/lycaon.webp",
+        "qml/select/faces/miyabi.webp",
+        "qml/select/faces/nekomata.webp",
+        "qml/select/faces/nicole.webp",
+        "qml/select/faces/qingyi.webp",
+        "qml/select/faces/rina.webp",
+        "qml/select/faces/seth.webp",
+        "qml/select/faces/soldier11.webp",
+        "qml/select/faces/trigger.webp",
+        "qml/select/faces/vivian.webp",
+        "qml/select/faces/yanagi.webp",
+        "qml/select/faces/yuzuha.webp",
+        "qml/select/faces/zhuyuan.webp"
+      ]
+    },
+    "desktop": {
+      "bytes": 14041192,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/colorschemes/eridu-volt.json",
+        "data/colorschemes/eridu-white.json",
+        "data/keybindings.json",
+        "data/moves/anby.bin",
+        "data/moves/burnice.bin",
+        "data/moves/harumasa.bin",
+        "data/moves/jane.bin",
+        "data/moves/jufufu.bin",
+        "data/moves/rina.bin",
+        "data/presets/eridu-default.json",
+        "data/settings/eridu-settings.json",
+        "preview.webp",
+        "qml/Scene.qml",
+        "qml/components/bar/eridu/Bell.qml",
+        "qml/components/bar/eridu/CalendarCard.qml",
+        "qml/components/bar/eridu/Clock.qml",
+        "qml/components/bar/eridu/Gauge.qml",
+        "qml/components/bar/eridu/Main.qml",
+        "qml/components/bar/eridu/MediaCard.qml",
+        "qml/components/bar/eridu/NowPlaying.qml",
+        "qml/components/bar/eridu/Popout.qml",
+        "qml/components/bar/eridu/Profile.qml",
+        "qml/components/bar/eridu/Spaces.qml",
+        "qml/components/bar/eridu/StartKey.qml",
+        "qml/components/bar/eridu/TrayCard.qml",
+        "qml/components/bar/eridu/TrayRow.qml",
+        "qml/components/cheatsheet/eridu-cheatsheet/Book.qml",
+        "qml/components/cheatsheet/eridu-cheatsheet/Main.qml",
+        "qml/components/cheatsheet/eridu-cheatsheet/component.toml",
+        "qml/components/clipboard/eridu-clipboard/Log.qml",
+        "qml/components/clipboard/eridu-clipboard/Main.qml",
+        "qml/components/clipboard/eridu-clipboard/component.toml",
+        "qml/components/desktopWidgets/eridu-widgets/Agent.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Clock.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Disc.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Plate.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Schedule.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Weather.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Widget.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/EriduAgentOptions.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/EriduClockOptions.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/EriduScheduleOptions.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/EriduWeatherOptions.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/Toggle.qml",
+        "qml/components/desktopWidgets/eridu-widgets/roster.json",
+        "qml/components/dock/eridu-dock/AppKey.qml",
+        "qml/components/dock/eridu-dock/Label.qml",
+        "qml/components/dock/eridu-dock/Main.qml",
+        "qml/components/dock/eridu-dock/Menu.qml",
+        "qml/components/dock/eridu-dock/Strip.qml",
+        "qml/components/dock/eridu-dock/component.toml",
+        "qml/components/launcher/eridu-launcher/Apps.qml",
+        "qml/components/launcher/eridu-launcher/Hero.qml",
+        "qml/components/launcher/eridu-launcher/Main.qml",
+        "qml/components/launcher/eridu-launcher/Preview.qml",
+        "qml/components/launcher/eridu-launcher/Tile.qml",
+        "qml/components/launcher/eridu-launcher/Wall.qml",
+        "qml/components/launcher/eridu-launcher/component.toml",
+        "qml/components/lockscreen/eridu-lock/Main.qml",
+        "qml/components/lockscreen/eridu-lock/component.toml",
+        "qml/components/notification/eridu-notification/Main.qml",
+        "qml/components/notification/eridu-notification/component.toml",
+        "qml/components/osd/eridu-osd/Main.qml",
+        "qml/components/osd/eridu-osd/component.toml",
+        "qml/components/overview/eridu-overview/Frame.qml",
+        "qml/components/overview/eridu-overview/Main.qml",
+        "qml/components/overview/eridu-overview/Reel.qml",
+        "qml/components/overview/eridu-overview/component.toml",
+        "qml/components/polkit/eridu-polkit/Ask.qml",
+        "qml/components/polkit/eridu-polkit/Main.qml",
+        "qml/components/polkit/eridu-polkit/component.toml",
+        "qml/components/powerMenu/eridu-power/Main.qml",
+        "qml/components/powerMenu/eridu-power/Menu.qml",
+        "qml/components/powerMenu/eridu-power/PowerArt.qml",
+        "qml/components/powerMenu/eridu-power/PowerCard.qml",
+        "qml/components/powerMenu/eridu-power/component.toml",
+        "qml/components/recording/eridu-recording/Main.qml",
+        "qml/components/recording/eridu-recording/component.toml",
+        "qml/components/sidebar/eridu-control/Caption.qml",
+        "qml/components/sidebar/eridu-control/Core.qml",
+        "qml/components/sidebar/eridu-control/Drawer.qml",
+        "qml/components/sidebar/eridu-control/FocusRing.qml",
+        "qml/components/sidebar/eridu-control/Inbox.qml",
+        "qml/components/sidebar/eridu-control/Levels.qml",
+        "qml/components/sidebar/eridu-control/Line.qml",
+        "qml/components/sidebar/eridu-control/Links.qml",
+        "qml/components/sidebar/eridu-control/Main.qml",
+        "qml/components/sidebar/eridu-control/Profile.qml",
+        "qml/components/sidebar/eridu-control/Rise.qml",
+        "qml/components/sidebar/eridu-control/Socket.qml",
+        "qml/components/sidebar/eridu-control/Vitals.qml",
+        "qml/components/sidebar/eridu-control/Wheel.qml",
+        "qml/components/sidebar/eridu-control/component.toml",
+        "qml/components/wallpaperPicker/eridu-wallpapers/Main.qml",
+        "qml/components/wallpaperPicker/eridu-wallpapers/Wall.qml",
+        "qml/components/wallpaperPicker/eridu-wallpapers/component.toml",
+        "qml/select/Card.qml",
+        "qml/select/Select.qml",
+        "qml/select/Tile.qml",
+        "qml/settings/AboutPage.qml",
+        "qml/settings/AlertsPage.qml",
+        "qml/settings/BarPage.qml",
+        "qml/settings/Choice.qml",
+        "qml/settings/DockPage.qml",
+        "qml/settings/Group.qml",
+        "qml/settings/LauncherPage.qml",
+        "qml/settings/LookPage.qml",
+        "qml/settings/Main.qml",
+        "qml/settings/MotionPage.qml",
+        "qml/settings/Slider.qml",
+        "qml/settings/StagePage.qml",
+        "qml/settings/Switch.qml",
+        "qml/settings/TerminalPage.qml",
+        "qml/settings/WidgetsPage.qml",
+        "qml/stage/Agent.qml",
+        "qml/stage/Arrival.qml",
+        "qml/stage/Film.qml",
+        "qml/stage/Line.qml",
+        "qml/stage/Plate.qml",
+        "qml/stage/Stage.qml",
+        "qml/stage/TerminalCard.qml",
+        "qml/stage/Whirl.qml",
+        "qml/stage/agent.frag",
+        "qml/stage/agent.vert",
+        "qml/stage/line.frag",
+        "screenshots/agents.webp",
+        "screenshots/control.webp",
+        "screenshots/desktop.webp",
+        "screenshots/launcher.webp",
+        "screenshots/lock.webp",
+        "screenshots/pose.webp",
+        "screenshots/power.webp",
+        "screenshots/settings.webp",
+        "screenshots/white.webp",
+        "screenshots/windows.webp",
+        "tests/test_agents.py"
+      ]
+    },
+    "desktopWidgets/eridu-widgets": {
+      "bytes": 3287344,
+      "files": [
+        "qml/components/desktopWidgets/eridu-widgets/Agent.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Clock.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Disc.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Plate.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Schedule.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Weather.qml",
+        "qml/components/desktopWidgets/eridu-widgets/Widget.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/EriduAgentOptions.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/EriduClockOptions.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/EriduScheduleOptions.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/EriduWeatherOptions.qml",
+        "qml/components/desktopWidgets/eridu-widgets/options/Toggle.qml",
+        "qml/components/desktopWidgets/eridu-widgets/roster.json"
+      ]
+    },
+    "dock/eridu-dock": {
+      "bytes": 3291753,
+      "files": [
+        "qml/components/dock/eridu-dock/AppKey.qml",
+        "qml/components/dock/eridu-dock/Label.qml",
+        "qml/components/dock/eridu-dock/Main.qml",
+        "qml/components/dock/eridu-dock/Menu.qml",
+        "qml/components/dock/eridu-dock/Strip.qml"
+      ]
+    },
+    "launcher/eridu-launcher": {
+      "bytes": 3307730,
+      "files": [
+        "qml/components/launcher/eridu-launcher/Apps.qml",
+        "qml/components/launcher/eridu-launcher/Hero.qml",
+        "qml/components/launcher/eridu-launcher/Main.qml",
+        "qml/components/launcher/eridu-launcher/Preview.qml",
+        "qml/components/launcher/eridu-launcher/Tile.qml",
+        "qml/components/launcher/eridu-launcher/Wall.qml"
+      ]
+    },
+    "lockscreen/eridu-lock": {
+      "bytes": 3288092,
+      "files": [
+        "qml/components/lockscreen/eridu-lock/Main.qml"
+      ]
+    },
+    "notification/eridu-notification": {
+      "bytes": 3278749,
+      "files": [
+        "qml/components/notification/eridu-notification/Main.qml"
+      ]
+    },
+    "osd/eridu-osd": {
+      "bytes": 3274562,
+      "files": [
+        "qml/components/osd/eridu-osd/Main.qml"
+      ]
+    },
+    "overview/eridu-overview": {
+      "bytes": 3291940,
+      "files": [
+        "qml/components/overview/eridu-overview/Frame.qml",
+        "qml/components/overview/eridu-overview/Main.qml",
+        "qml/components/overview/eridu-overview/Reel.qml"
+      ]
+    },
+    "polkit/eridu-polkit": {
+      "bytes": 3280905,
+      "files": [
+        "qml/components/polkit/eridu-polkit/Ask.qml",
+        "qml/components/polkit/eridu-polkit/Main.qml"
+      ]
+    },
+    "powerMenu/eridu-power": {
+      "bytes": 3287638,
+      "files": [
+        "qml/components/powerMenu/eridu-power/Main.qml",
+        "qml/components/powerMenu/eridu-power/Menu.qml",
+        "qml/components/powerMenu/eridu-power/PowerArt.qml",
+        "qml/components/powerMenu/eridu-power/PowerCard.qml"
+      ]
+    },
+    "preset/eridu-default": {
+      "bytes": 3269903,
+      "files": [
+        "data/presets/eridu-default.json"
+      ]
+    },
+    "recording/eridu-recording": {
+      "bytes": 3274808,
+      "files": [
+        "qml/components/recording/eridu-recording/Main.qml"
+      ]
+    },
+    "settings/eridu-settings": {
+      "bytes": 3277965,
+      "files": [
+        "data/settings/eridu-settings.json"
+      ]
+    },
+    "sidebar/eridu-control": {
+      "bytes": 3321993,
+      "files": [
+        "qml/components/sidebar/eridu-control/Caption.qml",
+        "qml/components/sidebar/eridu-control/Core.qml",
+        "qml/components/sidebar/eridu-control/Drawer.qml",
+        "qml/components/sidebar/eridu-control/FocusRing.qml",
+        "qml/components/sidebar/eridu-control/Inbox.qml",
+        "qml/components/sidebar/eridu-control/Levels.qml",
+        "qml/components/sidebar/eridu-control/Line.qml",
+        "qml/components/sidebar/eridu-control/Links.qml",
+        "qml/components/sidebar/eridu-control/Main.qml",
+        "qml/components/sidebar/eridu-control/Profile.qml",
+        "qml/components/sidebar/eridu-control/Rise.qml",
+        "qml/components/sidebar/eridu-control/Socket.qml",
+        "qml/components/sidebar/eridu-control/Vitals.qml",
+        "qml/components/sidebar/eridu-control/Wheel.qml"
+      ]
+    },
+    "wallpaperPicker/eridu-wallpapers": {
+      "bytes": 3287800,
+      "files": [
+        "qml/components/wallpaperPicker/eridu-wallpapers/Main.qml",
+        "qml/components/wallpaperPicker/eridu-wallpapers/Wall.qml"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barEntry": "qml/components/bar/eridu/Main.qml",
+    "entry": "qml/Scene.qml",
+    "env": {},
+    "fonts": [
+      {
+        "family": "Poppins",
+        "files": [
+          "data/fonts/Poppins-Medium.ttf",
+          "data/fonts/Poppins-SemiBold.ttf",
+          "data/fonts/Poppins-Bold.ttf",
+          "data/fonts/Poppins-ExtraBold.ttf",
+          "data/fonts/Poppins-ExtraBoldItalic.ttf"
+        ],
+        "license": "OFL-1.1",
+        "licenseFile": "data/fonts/OFL-Poppins.txt"
+      }
+    ],
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "cheatsheet": [
+        {
+          "description": "Every shortcut in one searchable handbook.",
+          "entry": "qml/components/cheatsheet/eridu-cheatsheet/Main.qml",
+          "id": "eridu-cheatsheet",
+          "name": "Eridu Handbook"
+        }
+      ],
+      "clipboard": [
+        {
+          "description": "What you copied, as message rows with a picture preview.",
+          "entry": "qml/components/clipboard/eridu-clipboard/Main.qml",
+          "id": "eridu-clipboard",
+          "name": "Eridu Clipboard"
+        }
+      ],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#E3260F",
+              "mOnError": "#FFFFFF",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#F4F4F4",
+              "mOnSurfaceVariant": "#A4A4A5",
+              "mOnTertiary": "#000000",
+              "mOutline": "#3A3A3A",
+              "mPrimary": "#F0E608",
+              "mSecondary": "#A1D006",
+              "mShadow": "#000000",
+              "mSurface": "#0C0C0C",
+              "mSurfaceVariant": "#1E1E1E",
+              "mTertiary": "#F2872B"
+            },
+            "light": {
+              "mError": "#C4200F",
+              "mOnError": "#FFFFFF",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#101010",
+              "mOnSurfaceVariant": "#4A4A4A",
+              "mOnTertiary": "#FFFFFF",
+              "mOutline": "#B4B4B4",
+              "mPrimary": "#E4DB00",
+              "mSecondary": "#8FBE00",
+              "mShadow": "#000000",
+              "mSurface": "#EDEDED",
+              "mSurfaceVariant": "#DCDCDC",
+              "mTertiary": "#D96A10"
+            }
+          },
+          "description": "Black, greys and one acid yellow.",
+          "file": "data/colorschemes/eridu-volt.json",
+          "id": "eridu-volt",
+          "name": "Eridu Volt"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#C4200F",
+              "mOnError": "#FFFFFF",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#101010",
+              "mOnSurfaceVariant": "#4A4A4A",
+              "mOnTertiary": "#FFFFFF",
+              "mOutline": "#B4B4B4",
+              "mPrimary": "#E4DB00",
+              "mSecondary": "#8FBE00",
+              "mShadow": "#000000",
+              "mSurface": "#EDEDED",
+              "mSurfaceVariant": "#DCDCDC",
+              "mTertiary": "#D96A10"
+            }
+          },
+          "description": "White plastic, soft greys and the same acid yellow.",
+          "file": "data/colorschemes/eridu-white.json",
+          "id": "eridu-white",
+          "name": "Eridu White"
+        }
+      ],
+      "desktopWidgets": [
+        {
+          "description": "A clock, an agent card with this computer's load, a disc player, the month and the weather.",
+          "id": "eridu-widgets",
+          "name": "Eridu Widgets",
+          "options": "qml/components/desktopWidgets/eridu-widgets/options",
+          "roster": "qml/components/desktopWidgets/eridu-widgets/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "schedule",
+              "id": "clock",
+              "kind": "face",
+              "label": "Eridu Clock",
+              "prefix": "eriduClock",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "badge",
+              "id": "agent",
+              "kind": "face",
+              "label": "Eridu Agent Card",
+              "prefix": "eriduAgent",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "album",
+              "id": "disc",
+              "kind": "face",
+              "label": "Eridu Disc",
+              "prefix": "eriduDisc",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "calendar_month",
+              "id": "schedule",
+              "kind": "face",
+              "label": "Eridu Schedule",
+              "prefix": "eriduSchedule",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "partly_cloudy_day",
+              "id": "weather",
+              "kind": "face",
+              "label": "Eridu Weather",
+              "prefix": "eriduWeather",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/eridu-widgets/Widget.qml"
+        }
+      ],
+      "dock": [
+        {
+          "description": "The phone menu row: solid glyph tiles on a black slab, the app in front rises in volt.",
+          "entry": "qml/components/dock/eridu-dock/Main.qml",
+          "id": "eridu-dock",
+          "name": "Eridu Dock"
+        }
+      ],
+      "launcher": [
+        {
+          "description": "Apps as a leaning wall of tiles with the chosen one large on a film strip, search and a calculator.",
+          "entry": "qml/components/launcher/eridu-launcher/Main.qml",
+          "id": "eridu-launcher",
+          "name": "Eridu App Select",
+          "preview": "qml/components/launcher/eridu-launcher/Preview.qml"
+        }
+      ],
+      "lockscreen": [
+        {
+          "description": "The loading screen: a black column with the time, your wallpaper in grey until you type.",
+          "entry": "qml/components/lockscreen/eridu-lock/Main.qml",
+          "id": "eridu-lock",
+          "name": "Eridu Lock Screen"
+        }
+      ],
+      "notification": [
+        {
+          "description": "A dotted capsule with the sender breaking out of its end.",
+          "entry": "qml/components/notification/eridu-notification/Main.qml",
+          "id": "eridu-notification",
+          "name": "Eridu Messages"
+        }
+      ],
+      "osd": [
+        {
+          "description": "A leaning segmented bar with a heavy italic number.",
+          "entry": "qml/components/osd/eridu-osd/Main.qml",
+          "id": "eridu-osd",
+          "name": "Eridu Meters"
+        }
+      ],
+      "overview": [
+        {
+          "description": "Every workspace as a frame of film with its windows live inside.",
+          "entry": "qml/components/overview/eridu-overview/Main.qml",
+          "id": "eridu-overview",
+          "name": "Eridu Workspaces"
+        }
+      ],
+      "polkit": [
+        {
+          "description": "The full-width band asks for the password.",
+          "entry": "qml/components/polkit/eridu-polkit/Main.qml",
+          "id": "eridu-polkit",
+          "name": "Eridu Permission"
+        }
+      ],
+      "powerMenu": [
+        {
+          "description": "Four leaning cards on a black band: lock, sleep, restart, power off.",
+          "entry": "qml/components/powerMenu/eridu-power/Main.qml",
+          "id": "eridu-power",
+          "name": "Eridu Power"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "eridu",
+              "cheatsheet": "eridu-cheatsheet",
+              "clipboard": "eridu-clipboard",
+              "dock": "eridu-dock",
+              "launcher": "eridu-launcher",
+              "lockscreen": "eridu-lock",
+              "notification": "eridu-notification",
+              "osd": "eridu-osd",
+              "overview": "eridu-overview",
+              "polkit": "eridu-polkit",
+              "powerMenu": "eridu-power",
+              "recording": "eridu-recording",
+              "sidebar": "eridu-control",
+              "wallpaperPicker": "eridu-wallpapers"
+            },
+            "settings": {
+              "dock.enabled": true
+            },
+            "system": {
+              "colorscheme": "eridu-volt",
+              "fonts": {
+                "ui": "Poppins"
+              },
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "borderSize": 4,
+                "gapsIn": 6,
+                "gapsOut": 12,
+                "inactiveBorder": "#272828",
+                "rounding": 16
+              }
+            }
+          },
+          "description": "The complete Eridu desktop: the agent's stage, bar, launcher, dock, notifications, menus, lock screen, widgets, and the volt colours.",
+          "file": "data/presets/eridu-default.json",
+          "id": "eridu-default",
+          "name": "Eridu"
+        }
+      ],
+      "recording": [
+        {
+          "description": "A small ON AIR sign with the running time while the screen is recorded.",
+          "entry": "qml/components/recording/eridu-recording/Main.qml",
+          "id": "eridu-recording",
+          "name": "Eridu On Air"
+        }
+      ],
+      "settings": [
+        {
+          "data": {
+            "pages": [
+              {
+                "icon": "person",
+                "id": "stage",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "left",
+                    "id": "stage",
+                    "key": "stage",
+                    "label": "Agent on the desktop",
+                    "options": [
+                      {
+                        "label": "On",
+                        "value": "left"
+                      },
+                      {
+                        "label": "Off",
+                        "value": "off"
+                      }
+                    ],
+                    "section": "stage"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "normal",
+                    "id": "width",
+                    "key": "width",
+                    "label": "Width of the stage",
+                    "options": [
+                      {
+                        "label": "Slim",
+                        "value": "slim"
+                      },
+                      {
+                        "label": "Normal",
+                        "value": "normal"
+                      },
+                      {
+                        "label": "Wide",
+                        "value": "wide"
+                      }
+                    ],
+                    "section": "stage"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "full",
+                    "id": "pose",
+                    "key": "pose",
+                    "label": "Camera",
+                    "options": [
+                      {
+                        "label": "Whole",
+                        "value": "full"
+                      },
+                      {
+                        "label": "Close",
+                        "value": "close"
+                      }
+                    ],
+                    "section": "stage"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "gaze",
+                    "key": "gaze",
+                    "label": "Looks at your windows",
+                    "section": "agent"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "talk",
+                    "key": "talk",
+                    "label": "Says a line now and then",
+                    "section": "agent"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "spin",
+                    "key": "spin",
+                    "label": "Spins when the workspace changes",
+                    "section": "agent"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "crawl",
+                    "key": "crawl",
+                    "label": "Moving name behind the agent",
+                    "section": "agent"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "stage",
+                    "title": "Stage"
+                  },
+                  {
+                    "id": "agent",
+                    "title": "The agent"
+                  }
+                ],
+                "title": "Stage"
+              },
+              {
+                "icon": "desktop_windows",
+                "id": "desktop",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "full",
+                    "id": "motion",
+                    "key": "motion",
+                    "label": "How much moves",
+                    "options": [
+                      {
+                        "label": "Full",
+                        "value": "full"
+                      },
+                      {
+                        "label": "Calm",
+                        "value": "calm"
+                      },
+                      {
+                        "label": "Still",
+                        "value": "still"
+                      }
+                    ],
+                    "section": "motion"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": 60,
+                    "id": "fps",
+                    "key": "fps",
+                    "label": "Agent at rest, frames per second",
+                    "options": [
+                      {
+                        "label": "15",
+                        "value": 15
+                      },
+                      {
+                        "label": "30",
+                        "value": 30
+                      },
+                      {
+                        "label": "60",
+                        "value": 60
+                      }
+                    ],
+                    "section": "motion"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 1,
+                    "id": "size",
+                    "key": "size",
+                    "label": "Size of everything",
+                    "max": 1.3,
+                    "min": 0.8,
+                    "section": "parts",
+                    "step": 0.05
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "motion",
+                    "title": "Motion"
+                  },
+                  {
+                    "id": "parts",
+                    "title": "Size"
+                  }
+                ],
+                "title": "Desktop"
+              },
+              {
+                "icon": "widgets",
+                "id": "parts",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "always",
+                    "id": "bar",
+                    "key": "bar",
+                    "label": "Bar",
+                    "options": [
+                      {
+                        "label": "Stays",
+                        "value": "always"
+                      },
+                      {
+                        "label": "Hides",
+                        "value": "auto"
+                      }
+                    ],
+                    "section": "bar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "auto",
+                    "id": "clock",
+                    "key": "clock",
+                    "label": "Hours",
+                    "options": [
+                      {
+                        "label": "Yours",
+                        "value": "auto"
+                      },
+                      {
+                        "label": "24",
+                        "value": "24"
+                      },
+                      {
+                        "label": "12",
+                        "value": "12"
+                      }
+                    ],
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "seconds",
+                    "key": "seconds",
+                    "label": "Seconds in the clock",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barMedia",
+                    "key": "barMedia",
+                    "label": "Music and window title",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barTray",
+                    "key": "barTray",
+                    "label": "Tray icons",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barLoad",
+                    "key": "barLoad",
+                    "label": "Processor and memory",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barSound",
+                    "key": "barSound",
+                    "label": "Volume",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "auto",
+                    "id": "dock",
+                    "key": "dock",
+                    "label": "Dock",
+                    "options": [
+                      {
+                        "label": "Hides",
+                        "value": "auto"
+                      },
+                      {
+                        "label": "Stays",
+                        "value": "always"
+                      },
+                      {
+                        "label": "Off",
+                        "value": "off"
+                      }
+                    ],
+                    "section": "dock"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 1,
+                    "id": "dockSize",
+                    "key": "dockSize",
+                    "label": "Dock size",
+                    "max": 1.3,
+                    "min": 0.7,
+                    "section": "dock",
+                    "step": 0.05
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "dockNames",
+                    "key": "dockNames",
+                    "label": "Names over the icons",
+                    "section": "dock"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "dockAgent",
+                    "key": "dockAgent",
+                    "label": "The agent's own key",
+                    "section": "dock"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": 0,
+                    "id": "columns",
+                    "key": "columns",
+                    "label": "Tiles in a row",
+                    "options": [
+                      {
+                        "label": "Fit",
+                        "value": 0
+                      },
+                      {
+                        "label": "4",
+                        "value": 4
+                      },
+                      {
+                        "label": "5",
+                        "value": 5
+                      },
+                      {
+                        "label": "6",
+                        "value": 6
+                      }
+                    ],
+                    "section": "launcher"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "lean",
+                    "key": "lean",
+                    "label": "Leaning wall",
+                    "section": "launcher"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "duckduckgo",
+                    "id": "web",
+                    "key": "web",
+                    "label": "Web search",
+                    "options": [
+                      {
+                        "label": "DuckDuckGo",
+                        "value": "duckduckgo"
+                      },
+                      {
+                        "label": "Google",
+                        "value": "google"
+                      },
+                      {
+                        "label": "Brave",
+                        "value": "brave"
+                      },
+                      {
+                        "label": "Startpage",
+                        "value": "startpage"
+                      }
+                    ],
+                    "section": "launcher"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "bar",
+                    "title": "Bar"
+                  },
+                  {
+                    "id": "dock",
+                    "title": "Dock"
+                  },
+                  {
+                    "id": "launcher",
+                    "title": "Launcher"
+                  }
+                ],
+                "title": "Parts"
+              }
+            ],
+            "schema": 1,
+            "store": "item"
+          },
+          "file": "data/settings/eridu-settings.json",
+          "id": "eridu-settings",
+          "name": "Eridu"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "The equipment wheel as quick toggles, sliders, devices and the message inbox.",
+          "entry": "qml/components/sidebar/eridu-control/Main.qml",
+          "id": "eridu-control",
+          "name": "Eridu Control Menu"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "Wallpapers as a wall of poster cards with a live preview.",
+          "entry": "qml/components/wallpaperPicker/eridu-wallpapers/Main.qml",
+          "id": "eridu-wallpapers",
+          "name": "Eridu Wallpapers"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    },
+    "settingsWindow": "qml/settings/Main.qml",
+    "standaloneBar": true
+  },
+  "version": "1.1.0"
+}

@@ -2,7 +2,6 @@ import QtQuick
 import Quickshell
 import "../../services"
 import "../../config/UiCatalog.js" as UiCatalog
-import "../ui" as UI
 
 Rectangle {
     id: root
@@ -69,7 +68,6 @@ Rectangle {
     function startTransition(direction) {
         var targetIndex = (committedIndex + direction + widgetCount) % widgetCount
         if (targetIndex === committedIndex) return
-        SoundEffects.play("tab.switch")
 
         transitionDirection = direction
         pendingIndex = targetIndex
@@ -150,34 +148,78 @@ Rectangle {
             spacing: 6
             visible: root.widgetCount > 1
 
-            UI.Button {
-                variant: "ghost"
+            Rectangle {
                 width: 32
                 height: 32
                 radius: 16
-                icon: UiCatalog.icons.caretLeft
-                iconSize: 19
-                enabled: !root.transitioning
-                disabledOpacity: 0.5
-                disabledForegroundColor: foregroundColor
-                reducedMotion: root.reducedMotion
-                Accessible.name: "Previous widget"
-                onClicked: root.previousWidget()
+                color: "transparent"
+                opacity: root.transitioning ? 0.5 : 1.0
+                scale: (prevArea.pressed && !root.transitioning && !root.reducedMotion) ? 0.92
+                    : ((prevArea.containsMouse && !root.transitioning && !root.reducedMotion) ? 1.05 : 1.0)
+
+                Behavior on scale {
+                    enabled: !root.reducedMotion
+                    NumberAnimation {
+                        duration: prevArea.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
+                        easing.type: Easing.BezierSpline
+                        easing.bezierCurve: prevArea.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
+                    }
+                }
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰅁"
+                    font.family: Theme.iconFontFamily
+                    font.pixelSize: 19
+                    color: Theme.fg
+                }
+
+                MouseArea {
+                    id: prevArea
+                    anchors.fill: parent
+                    enabled: !root.transitioning
+                    hoverEnabled: true
+                    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    acceptedButtons: Qt.LeftButton
+                    onClicked: root.previousWidget()
+                }
             }
 
-            UI.Button {
-                variant: "ghost"
+            Rectangle {
                 width: 32
                 height: 32
                 radius: 16
-                icon: UiCatalog.icons.caretRight
-                iconSize: 19
-                enabled: !root.transitioning
-                disabledOpacity: 0.5
-                disabledForegroundColor: foregroundColor
-                reducedMotion: root.reducedMotion
-                Accessible.name: "Next widget"
-                onClicked: root.nextWidget()
+                color: "transparent"
+                opacity: root.transitioning ? 0.5 : 1.0
+                scale: (nextArea.pressed && !root.transitioning && !root.reducedMotion) ? 0.92
+                    : ((nextArea.containsMouse && !root.transitioning && !root.reducedMotion) ? 1.05 : 1.0)
+
+                Behavior on scale {
+                    enabled: !root.reducedMotion
+                    NumberAnimation {
+                        duration: nextArea.containsMouse ? HAnimation.buttonHoverDuration : HAnimation.buttonReleaseDuration
+                        easing.type: Easing.BezierSpline
+                        easing.bezierCurve: nextArea.containsMouse ? HAnimation.buttonHoverCurve : HAnimation.buttonReleaseCurve
+                    }
+                }
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰅂"
+                    font.family: Theme.iconFontFamily
+                    font.pixelSize: 19
+                    color: Theme.fg
+                }
+
+                MouseArea {
+                    id: nextArea
+                    anchors.fill: parent
+                    enabled: !root.transitioning
+                    hoverEnabled: true
+                    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    acceptedButtons: Qt.LeftButton
+                    onClicked: root.nextWidget()
+                }
             }
         }
     }

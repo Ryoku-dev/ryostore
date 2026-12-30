@@ -17,7 +17,7 @@ import "guide" as Guide
 // monitor and sets modelData to that monitor. Each scene draws the bar and
 // the panels of its own screen; the primary screen's scene also hosts the
 // notification popups and the settings window. Ryoku keeps owning
-// notifications, the dock and everything else outside the bar.
+// everything else outside the bar; the dock is a part of its own (dock/Main.qml).
 PanelWindow {
     id: win
 
@@ -138,6 +138,10 @@ PanelWindow {
         target: "sparkfrost"
         enabled: win.primary && win.alone
 
+        // What the sign-in screen is made with (greeter/pack.py).
+        function look(): string {
+            return Theme.look();
+        }
         function toggle(panel: string): void {
             ShellState.toggle(panel, null, -1);
         }

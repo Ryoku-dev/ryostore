@@ -54,8 +54,6 @@ QtObject {
 
     property int hakuMenuOpenDuration: Motion.hakuMenuOpenDuration
     property int hakuMenuCloseDuration: Motion.hakuMenuCloseDuration
-    property int hakuMenuExpandOpenDuration: Motion.hakuMenuExpandOpenDuration
-    property int hakuMenuExpandCloseDuration: Motion.hakuMenuExpandCloseDuration
     property list<real> hakuMenuOpenCurve: Motion.hakuMenuOpenCurve
     property list<real> hakuMenuCloseCurve: Motion.hakuMenuCloseCurve
     // Tab-to-tab width morph is intentionally calmer than the bouncy open curve.
@@ -122,5 +120,4 @@ QtObject {
     property int taskConfirmationMorphDuration: Motion.taskConfirmationMorphDuration
     property list<real> taskConfirmationMorphCurve: Motion.taskConfirmationMorphCurve
     property int taskBarFillDuration: Motion.taskBarFillDuration
-    property int agentTriggerDelayMs: Motion.agentTriggerDelayMs
 }

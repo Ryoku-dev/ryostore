@@ -1,5 +1,4 @@
 import QtQuick
-import "../../config/UiCatalog.js" as UiCatalog
 import "../../services"
 
 Item {
@@ -8,9 +7,9 @@ Item {
     property string displayedMode: ""
     readonly property int rawLevel: displayedMode === "brightness" ? Brightness.level : Audio.volume
     readonly property int visualLevel: Math.max(0, Math.min(100, rawLevel))
-    readonly property string glyph: displayedMode === "brightness" ? UiCatalog.icons.brightness
-                                   : Audio.muted ? UiCatalog.icons.volumeOff
-                                   : visualLevel > 60 ? UiCatalog.icons.volumeHigh : (visualLevel > 30 ? UiCatalog.icons.volumeMedium : UiCatalog.icons.volumeLow)
+    readonly property string glyph: displayedMode === "brightness" ? ""
+                                   : Audio.muted ? "󰝟"
+                                   : visualLevel > 60 ? "" : (visualLevel > 30 ? "" : "")
     readonly property real sideSlotWidth: Theme.fontSize * 3.7
 
     implicitWidth: Theme.levelOsdWidth - 2 * (Theme.gap + Theme.levelOsdPadding)
@@ -55,7 +54,7 @@ Item {
                 Text {
                     anchors.centerIn: parent
                     text: root.glyph
-                    font.family: Theme.iconFontFamily
+                    font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontSize + 7
                     font.weight: Font.Bold
                     color: Theme.fg

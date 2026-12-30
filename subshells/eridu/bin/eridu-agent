@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""eridu-agent: fetch an agent from the official event page's own server and get them ready for the stage.
+
+  eridu-agent list             which agents are ready, as JSON
+  eridu-agent install ID       fetch and prepare one; prints one JSON line per step
+  eridu-agent remove ID        throw a prepared agent away
+  eridu-agent terminal on|light|off  wear Eridu's fastfetch greeting (light: dark letters), or put your own file back
+
+The shell never ships a model. What is fetched is checked against data/agents.json and stays on this computer.
+"""
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+import zipfile
+from pathlib import Path, PurePosixPath
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.dont_write_bytecode = True
+
+FORMAT = 4                      # raise it when a prepared folder has to be made again
+MAX_FILES, MAX_BYTES = 400, 400 << 20
+HOME = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "ryoku/eridu/agents"
+
+
+def tell(**what) -> None:
+    print(json.dumps(what, ensure_ascii=False), flush=True)
+
+
+def roster() -> dict:
+    data = json.loads((HERE.parent / "data/agents.json").read_text(encoding="utf-8"))
+    return {a["id"]: a for a in data["agents"]}
+
+
+def moves(name: str) -> str:
+    own = HERE.parent / "data/moves" / f"{name}.bin"
+    return hashlib.sha256(own.read_bytes()).hexdigest() if own.is_file() else ""
+
+
+def ready(folder: Path, fresh: bool = False) -> bool:
+    """fresh: made from the moves this version ships, too; one who is not can still be shown until the new ones are made"""
+    try:
+        made = json.loads((folder / "ready.json").read_text())
+        return made["format"] == FORMAT and (not fresh or moves(folder.name) in ("", made.get("moves")))
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def fetch(agent: dict, to: Path) -> None:
+    if not agent["url"].startswith("https://"):
+        raise ValueError("the address is not https")
+    ask = urllib.request.Request(agent["url"], headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"})
+    digest, got, told = hashlib.sha256(), 0, -1
+    with urllib.request.urlopen(ask, timeout=30) as r, to.open("wb") as f:
+        while part := r.read(1 << 16):
+            got += len(part)
+            if got > agent["bytes"]:
+                break
+            digest.update(part)
+            f.write(part)
+            pct = got * 100 // agent["bytes"]
+            if pct != told:
+                told = pct
+                tell(step="fetching", progress=round(0.6 * got / agent["bytes"], 3))
+    if got != agent["bytes"] or digest.hexdigest() != agent["sha256"]:
+        raise ValueError("the download is not the file this version knows")
+
+
+def unpack(archive: Path, to: Path) -> None:
+    """The archives carry Chinese names in GBK, which zipfile reads as cp437."""
+    with zipfile.ZipFile(archive) as z:
+        items = [i for i in z.infolist() if not i.is_dir()]
+        if len(items) > MAX_FILES or sum(i.file_size for i in items) > MAX_BYTES:
+            raise ValueError("the archive is larger than expected")
+        for i in items:
+            name = i.filename
+            if not i.flag_bits & 0x800:
+                try:
+                    name = name.encode("cp437").decode("gb18030", "replace")
+                except UnicodeEncodeError:
+                    pass                # a second, Unicode name was in the archive and is already used
+            path = PurePosixPath(name.replace("\\", "/"))
+            if path.is_absolute() or ".." in path.parts or not path.parts:
+                raise ValueError("the archive names a file outside itself")
+            out = to.joinpath(*path.parts)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(i) as src, out.open("wb") as dst:
+                shutil.copyfileobj(src, dst)
+
+
+def install(agent: dict) -> None:
+    from eridu import build
+    HOME.mkdir(parents=True, exist_ok=True)
+    final = HOME / agent["id"]
+    with (HOME / ".lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if ready(final, fresh=True):
+            return tell(step="ready", progress=1)
+        for old in HOME.glob(".work-*"):    # left behind when the shell stopped in the middle
+            shutil.rmtree(old, ignore_errors=True)
+        with tempfile.TemporaryDirectory(prefix=".work-", dir=HOME) as work:
+            work = Path(work)
+            archive = Path(os.environ.get("ERIDU_ARCHIVES", "/nonexistent")) / f"{agent['id']}.zip"
+            if archive.is_file():       # tests and offline installs
+                if hashlib.sha256(archive.read_bytes()).hexdigest() != agent["sha256"]:
+                    raise ValueError("the saved archive is not the file this version knows")
+            else:
+                archive = work / "agent.zip"
+                fetch(agent, archive)
+            tell(step="unpacking", progress=0.62)
+            unpack(archive, work / "raw")
+            model = next((p for p in sorted((work / "raw").rglob("*.pmx")) if p.name == agent["model"]), None)
+            if model is None:
+                raise ValueError(f"{agent['model']} is not in the archive")
+            steps = {"reading": 0.66, "shaping": 0.72, "dressing": 0.78, "rehearsing": 0.84}
+            made = work / "made"
+            build.build(model, made, agent, lambda s: tell(step=s, progress=steps[s]))
+            for note in (work / "raw").rglob("*.txt"):   # the modeller's own terms stay beside their work
+                shutil.copy(note, made / "readme.txt")
+            (made / "ready.json").write_text(json.dumps({"format": FORMAT, "sha256": agent["sha256"], "moves": moves(agent["id"])}))
+            if final.exists():
+                shutil.rmtree(final)
+            made.rename(final)
+    tell(step="ready", progress=1)
+
+
+# the greeting's tones on a white terminal
+LIGHT = {'"key": "': '"keyColor": "38;2;122;112;0", "key": "', "226;52;42": "122;112;0", "243;237;225": "16;16;16", "143;135;112": "96;96;96", "58;46;36": "196;196;196", "#f3ede1": "#101010", "#8f8770": "#606060"}
+
+
+def terminal(how: str) -> None:
+    """The file is the person's own, so theirs is set aside once and comes back exactly as it was."""
+    here = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "fastfetch/config.jsonc"
+    aside, ours = HOME.parent / "fastfetch-before.jsonc", (HERE.parent / "data/fastfetch/config.jsonc").read_bytes()
+    now = here.read_bytes() if here.is_file() else b""
+    if how != "off":
+        for a, b in LIGHT.items() if how == "light" else ():
+            ours = ours.replace(a.encode(), b.encode())
+        here.parent.mkdir(parents=True, exist_ok=True)
+        aside.parent.mkdir(parents=True, exist_ok=True)
+        if now and not now.startswith(b"// eridu"):
+            aside.write_bytes(now)
+        new = here.with_name(".config.jsonc.eridu")
+        new.write_bytes(ours)
+        new.replace(here)
+    elif now.startswith(b"// eridu"):
+        shutil.move(aside, here) if aside.is_file() else here.unlink()
+
+
+def main(argv: list[str]) -> int:
+    known = roster()
+    if argv == ["list"]:
+        tell(dir=str(HOME), ready=[i for i in known if ready(HOME / i)], stale=[i for i in known if ready(HOME / i) and not ready(HOME / i, fresh=True)])
+        return 0
+    if len(argv) == 2 and argv[0] == "terminal" and argv[1] in ("on", "light", "off"):
+        terminal(argv[1])
+        return 0
+    if len(argv) != 2 or argv[0] not in ("install", "remove") or argv[1] not in known:
+        print(__doc__, file=sys.stderr)
+        return 2
+    if argv[0] == "remove":
+        shutil.rmtree(HOME / argv[1], ignore_errors=True)
+        return 0
+    if not known[argv[1]].get("open"):
+        tell(step="failed", error="This agent is still rehearsing. They come with a later version.")
+        return 1
+    try:
+        install(known[argv[1]])
+    except urllib.error.URLError:
+        tell(step="failed", error="The event page did not answer. Try again when you are online.")
+        return 1
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile) as e:
+        tell(step="failed", error=str(e) or type(e).__name__)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

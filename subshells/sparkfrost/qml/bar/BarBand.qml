@@ -159,6 +159,7 @@ Item {
         stats: stats
         status: status
         room: bar.width - 8 - (clock.x + clock.width + bar.clockGap) - bar.skyRoom
+        lend: Math.max(0, bar.skyRoom - 44)
         between: 14
     }
 

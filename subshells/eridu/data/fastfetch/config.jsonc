@@ -1,0 +1,131 @@
+// eridu: written by Eridu's settings (Terminal). Turn it off there to get your own file back.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.local/share/ryoku/eridu/terminal.png",
+    "width": 30,
+    "height": 21,
+    "padding": {
+      "left": 2,
+      "right": 4,
+      "top": 1
+    }
+  },
+  "display": {
+    "disableLinewrap": true,
+    "separator": "  ",
+    "key": {
+      "width": 11
+    },
+    "color": {
+      "keys": "38;2;226;52;42",
+      "separator": "#8f8770",
+      "title": "#f3ede1"
+    },
+    "bar": {
+      "width": 12,
+      "char": {
+        "elapsed": "▰",
+        "total": "▱"
+      },
+      "border": null
+    },
+    "percent": {
+      "type": 3,
+      "color": {
+        "green": "#7fbf6a",
+        "yellow": "#d9a441",
+        "red": "#e2342a"
+      }
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "format": "{#1;title}{user-name}{#}{#separator} on {#}{#1;title}{host-name}{#}"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;143;135;112mNew Eridu is open all night.\u001b[0m"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;226;52;42m◢◤\u001b[0m \u001b[1;38;2;243;237;225mON STAGE\u001b[0m \u001b[38;2;58;46;36m╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱\u001b[0m"
+    },
+    {
+      "type": "command",
+      "key": "AGENT",
+      "text": "sed -n 1p \"${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/eridu/terminal.txt\""
+    },
+    {
+      "type": "command",
+      "key": "FACTION",
+      "text": "sed -n 2p \"${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/eridu/terminal.txt\""
+    },
+    {
+      "type": "command",
+      "key": "ELEMENT",
+      "text": "sed -n 3p \"${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/eridu/terminal.txt\""
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;226;52;42m◢◤\u001b[0m \u001b[1;38;2;243;237;225mBASE STATS\u001b[0m \u001b[38;2;58;46;36m╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱\u001b[0m"
+    },
+    {
+      "type": "cpu",
+      "key": "CPU",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "GPU",
+      "detectionMethod": "pci",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "MEMORY",
+      "format": "{percentage-bar}  {used}"
+    },
+    {
+      "type": "disk",
+      "key": "DISK",
+      "folders": "/",
+      "format": "{size-percentage-bar}  {size-used}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;226;52;42m◢◤\u001b[0m \u001b[1;38;2;243;237;225mPROXY FILE\u001b[0m \u001b[38;2;58;46;36m╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱\u001b[0m"
+    },
+    {
+      "type": "os",
+      "key": "SYSTEM"
+    },
+    {
+      "type": "kernel",
+      "key": "KERNEL",
+      "format": "{release}"
+    },
+    {
+      "type": "wm",
+      "key": "WINDOWS"
+    },
+    {
+      "type": "shell",
+      "key": "SHELL"
+    },
+    {
+      "type": "packages",
+      "key": "PACKAGES"
+    },
+    {
+      "type": "uptime",
+      "key": "AWAKE"
+    }
+  ]
+}

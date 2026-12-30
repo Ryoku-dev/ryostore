@@ -853,7 +853,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "1909b6d4ea3cf927",
-          "line": 3107,
+          "line": 3112,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-controlcenter"
         },
@@ -861,7 +861,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "fcd52d020ee44026",
-          "line": 3116,
+          "line": 3121,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-hardware"
         },
@@ -869,7 +869,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "49144ca487375c0b",
-          "line": 3125,
+          "line": 3130,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-spotlight"
         },
@@ -877,7 +877,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "ba54983b872c0de7",
-          "line": 3793,
+          "line": 3798,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-screenshot"
         },
@@ -885,7 +885,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "be135260d8545e0a",
-          "line": 4738,
+          "line": 4743,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-wallpapers"
         },
@@ -893,13 +893,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "9166e5d65072e0ff",
-          "line": 4893,
+          "line": 4898,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-switcher"
         }
       ],
       "path": "qml/macshell/MacBar.qml",
-      "sha256": "dd3049349953662585f914be73107d26ff25e476f645459779e46c1593295a9a"
+      "sha256": "0b82f06267d5a712e57e4d243313c16e600a3c24c081a1d8ca80bb2ec3a6e9e1"
     },
     {
       "inventory": [
@@ -918,12 +918,12 @@
           "chord": "",
           "definition": "+ \"d=\\\"${XDG_DATA_HOME:-$HOME/.local/share}/Trash\\\"; \"",
           "id": "b8a4ed6cb7cf93b4",
-          "line": 4455,
+          "line": 4456,
           "source": "qml/macshell/MacDock.qml"
         }
       ],
       "path": "qml/macshell/MacDock.qml",
-      "sha256": "2098d0329459b210d7b28749f071bc3dac4e2ec7ec85ea3026dc1e04ec13e240"
+      "sha256": "016ae8c713f225d18308084bf81b99082acaacb3d4aa8c24b752cf165c385404"
     },
     {
       "inventory": [

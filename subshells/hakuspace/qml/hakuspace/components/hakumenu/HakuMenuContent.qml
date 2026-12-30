@@ -4,7 +4,6 @@ import Quickshell
 import "../../services"
 import "../../config/UiCatalog.js" as UiCatalog
 import "../motion" as Motion
-import "../base" as Base
 
 Item {
     id: menu
@@ -16,30 +15,14 @@ Item {
     property string query: UiState.hakuMenuQuery
     signal keyboardActivity()
     signal wallpaperRequested()
-    signal settingsRequested(string category)
     readonly property bool searchFocused: searchInput.activeFocus
-    property bool generalLoaded: visible && mode === "general"
-    property bool drunLoaded: visible && mode === "drun"
-    property bool themeLoaded: visible && mode === "theme"
-    readonly property var generalList: generalLoader.item
-    readonly property var drunList: drunLoader.item
-    readonly property var themeList: themeLoader.item
     // Include search controls and both list insets in the editor's requested height.
-    readonly property real editorHeight: mode === "general" && generalList && generalList.editorHeight > 0
+    readonly property real editorHeight: mode === "general" && generalList.editorHeight > 0
         ? generalList.editorHeight + innerTopPad + innerBottomPad + topRowHeight + Theme.pad + Theme.gap * 2 : 0
-
-    function syncLoadedMode() {
-        if (!visible) return
-        if (mode === "general") generalLoaded = true
-        else if (mode === "drun") drunLoaded = true
-        else if (mode === "theme") themeLoaded = true
-    }
-    onModeChanged: syncLoadedMode()
-    onVisibleChanged: syncLoadedMode()
 
     // Presentations request focus when their own geometry is ready.
     function forceSearchFocus() {
-        if (generalList && generalList.editorRequested && generalList.itemEditor) generalList.itemEditor.focusName()
+        if (generalList.editorRequested && generalList.itemEditor) generalList.itemEditor.focusName()
         else searchInput.forceActiveFocus()
     }
     function clearSearchFocus() { searchInput.focus = false }
@@ -51,7 +34,7 @@ Item {
     readonly property real innerPad: innerBottomPad
     readonly property real innerWidth: Math.max(0, width - innerLeftPad - innerRightPad)
     readonly property real stateWidth: Math.max(124, Theme.fontSize * 8.2 + 8)
-    readonly property bool showStateRegion: false
+    readonly property bool showStateRegion: menu.mode === "theme"
     readonly property color controlBg: Theme.surfaceSubtle(1.75)
     readonly property color controlHoverBg: Theme.surfaceSubtle(1.35)
     readonly property color listBg: Theme.surfaceSubtle(2.05)
@@ -120,7 +103,6 @@ Item {
                     model: modeSwitcher.modes
 
                     Motion.MorphButton {
-                        id: modeButton
                         required property var modelData
                         required property int index
                         z: 1
@@ -131,21 +113,19 @@ Item {
                         selected: menu.mode === modelData.key
                         selectedOverridesHover: true
                         idleColor: "transparent"
+                        hoverColor: "transparent"
+                        pressedColor: "transparent"
                         selectedColor: "transparent"
                         foregroundColor: Theme.fg
+                        hoverForegroundColor: Theme.fg
+                        pressedForegroundColor: Theme.fg
                         selectedForegroundColor: Theme.onAccentColor
-                        hoverScaleDelta: Theme.controlHoverScaleDelta
+                        hoverScaleDelta: Theme.hakuMenuHoverScaleDelta
                         pressScaleDelta: 0.018
                         text: modelData.icon
                         Accessible.role: Accessible.Button
                         Accessible.name: modelData.label
-                        fontFamily: Theme.iconFontFamily
-                        fontSize: Theme.iconLg
-                        Base.FloatingTooltip {
-                            target: modeButton
-                            active: modeButton.hovered && modeButton.visible
-                            text: modeButton.modelData.label
-                        }
+                        fontSize: Theme.fontSize + 5
                         onClicked: {
                             UiState.setHakuMenuQuery("")
                             UiState.setHakuMenuMode(modelData.key)
@@ -170,8 +150,10 @@ Item {
             externalHovered: searchHover.hovered
             focused: searchInput.activeFocus
             idleColor: menu.controlBg
+            hoverColor: menu.controlHoverBg
             focusColor: menu.controlHoverBg
             foregroundColor: Theme.fg
+            hoverForegroundColor: Theme.fg
             focusForegroundColor: Theme.fg
             hoverScaleDelta: 0
             pressScaleDelta: 0
@@ -221,31 +203,31 @@ Item {
                 }
                 Keys.onRightPressed: event => {
                     if (event.modifiers & Qt.ControlModifier) {
-                        UiState.setHakuPanelTab("controlCenter")
+                        UiState.setHakuPanelTab("taskManager")
                     } else if (!(event.modifiers & Qt.AltModifier)) {
                         menu.moveTab(1)
                     }
                     event.accepted = true
                 }
                 Keys.onDownPressed: {
-                    if (menu.mode === "general" && menu.generalList) menu.generalList.moveSelection(1)
-                    else if (menu.mode === "drun" && menu.drunList) menu.drunList.moveSelection(1)
-                    else if (menu.mode === "theme" && menu.themeList) menu.themeList.moveSelection(1)
+                    if (menu.mode === "general") generalList.moveSelection(1)
+                    else if (menu.mode === "drun") drunList.moveSelection(1)
+                    else if (menu.mode === "theme") themeList.moveSelection(1)
                 }
                 Keys.onUpPressed: {
-                    if (menu.mode === "general" && menu.generalList) menu.generalList.moveSelection(-1)
-                    else if (menu.mode === "drun" && menu.drunList) menu.drunList.moveSelection(-1)
-                    else if (menu.mode === "theme" && menu.themeList) menu.themeList.moveSelection(-1)
+                    if (menu.mode === "general") generalList.moveSelection(-1)
+                    else if (menu.mode === "drun") drunList.moveSelection(-1)
+                    else if (menu.mode === "theme") themeList.moveSelection(-1)
                 }
                 Keys.onReturnPressed: {
-                    if (menu.mode === "general" && menu.generalList) menu.generalList.activateCurrent()
-                    else if (menu.mode === "drun" && menu.drunList) menu.drunList.activateCurrent()
-                    else if (menu.mode === "theme" && menu.themeList) menu.themeList.activateCurrent()
+                    if (menu.mode === "general") generalList.activateCurrent()
+                    else if (menu.mode === "drun") drunList.activateCurrent()
+                    else if (menu.mode === "theme") themeList.activateCurrent()
                 }
                 Keys.onEnterPressed: {
-                    if (menu.mode === "general" && menu.generalList) menu.generalList.activateCurrent()
-                    else if (menu.mode === "drun" && menu.drunList) menu.drunList.activateCurrent()
-                    else if (menu.mode === "theme" && menu.themeList) menu.themeList.activateCurrent()
+                    if (menu.mode === "general") generalList.activateCurrent()
+                    else if (menu.mode === "drun") drunList.activateCurrent()
+                    else if (menu.mode === "theme") themeList.activateCurrent()
                 }
             }
 
@@ -267,39 +249,30 @@ Item {
             color: menu.mode === "theme" ? "transparent" : menu.listBg
             clip: false
 
-            Loader {
-                id: generalLoader
+            GeneralList {
+                id: generalList
                 anchors.fill: parent
                 anchors.margins: Theme.gap
-                active: menu.generalLoaded
                 visible: menu.mode === "general"
-                sourceComponent: GeneralList {
-                    visible: menu.mode === "general"
-                    query: menu.query
-                    panelOpen: menu.panelOpen
-                    onRestoreSearchFocus: if (menu.panelOpen && menu.mode === "general") menu.forceSearchFocus()
-                    rowHoverColor: menu.controlHoverBg
-                    rowSelectedColor: Theme.surfaceSubtle(1.18)
-                    onHighlightedLabelChanged: label => UiState.setHakuMenuSelectionLabel(label)
-                    onLaunched: UiState.closeHakuMenu()
-                    onSettingsRequested: category => menu.settingsRequested(category)
-                }
+                query: menu.query
+                panelOpen: menu.panelOpen
+                onRestoreSearchFocus: if (menu.panelOpen && menu.mode === "general") menu.forceSearchFocus()
+                rowHoverColor: menu.controlHoverBg
+                rowSelectedColor: Theme.surfaceSubtle(1.18)
+                onHighlightedLabelChanged: label => UiState.setHakuMenuSelectionLabel(label)
+                onLaunched: UiState.closeHakuMenu()
             }
 
-            Loader {
-                id: drunLoader
+            DrunList {
+                id: drunList
                 anchors.fill: parent
                 anchors.margins: Theme.gap
-                active: menu.drunLoaded
                 visible: menu.mode === "drun"
-                sourceComponent: DrunList {
-                    visible: menu.mode === "drun"
-                    query: menu.query
-                    rowHoverColor: menu.controlHoverBg
-                    rowSelectedColor: Theme.surfaceSubtle(1.18)
-                    onHighlightedLabelChanged: label => UiState.setHakuMenuSelectionLabel(label)
-                    onLaunched: UiState.closeHakuMenu()
-                }
+                query: menu.query
+                rowHoverColor: menu.controlHoverBg
+                rowSelectedColor: Theme.surfaceSubtle(1.18)
+                onHighlightedLabelChanged: label => UiState.setHakuMenuSelectionLabel(label)
+                onLaunched: UiState.closeHakuMenu()
             }
         }
 
@@ -319,27 +292,23 @@ Item {
         }
     }
 
-    Loader {
-        id: themeLoader
+    ThemeList {
+        id: themeList
         x: contentGrid.x + mainList.x
         y: contentGrid.y + mainList.y
         width: contentGrid.width
         height: mainList.height
-        active: menu.themeLoaded
         visible: menu.mode === "theme"
-        sourceComponent: ThemeList {
-            visible: menu.mode === "theme"
-            query: menu.query
-            leftColumnWidth: Math.max(0, mainList.width - Theme.gap * 2)
-            stateColumnWidth: Math.max(0, stateRegion.width - Theme.gap * 2)
-            columnGap: Theme.gap * 4
-            rowHoverColor: menu.controlHoverBg
-            rowSelectedColor: Theme.surfaceSubtle(1.18)
-            onHighlightedLabelChanged: label => UiState.setHakuMenuSelectionLabel(label)
-            onWallpaperRequested: menu.wallpaperRequested()
-            onLaunched: closeMenu => {
-                if (closeMenu) UiState.closeHakuMenu()
-            }
+        query: menu.query
+        leftColumnWidth: Math.max(0, mainList.width - Theme.gap * 2)
+        stateColumnWidth: Math.max(0, stateRegion.width - Theme.gap * 2)
+        columnGap: Theme.gap * 4
+        rowHoverColor: menu.controlHoverBg
+        rowSelectedColor: Theme.surfaceSubtle(1.18)
+        onHighlightedLabelChanged: label => UiState.setHakuMenuSelectionLabel(label)
+        onWallpaperRequested: menu.wallpaperRequested()
+        onLaunched: closeMenu => {
+            if (closeMenu) UiState.closeHakuMenu()
         }
     }
 }

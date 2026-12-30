@@ -100,6 +100,16 @@ def small_tree(into):
         (into / name).write_text(text)
 
 
+RYOGAMI = '''#!/usr/bin/env python3
+import json, os, sys
+path = os.environ["XDG_CONFIG_HOME"] + "/ryoku/ryogami.json"
+with open(os.environ["HUB_STATE"] + ".ryogami", "a") as log: log.write(" ".join(sys.argv[1:]) + "\\n")
+if os.path.exists(path + ".refuse"): sys.exit(1)
+data = json.load(open(path)) if os.path.exists(path) else {}
+data.setdefault("paths", {})[sys.argv[3].split(".")[1]] = sys.argv[4]
+json.dump(data, open(path + ".new", "w")); os.replace(path + ".new", path)
+'''
+
 HUB = '''#!/usr/bin/env python3
 import json, os, sys
 state = os.environ["HUB_STATE"]
@@ -257,6 +267,8 @@ class ConfigStore(unittest.TestCase):
         (root / 'harness/shell.qml').write_text(SHELL)
         (root / 'bin/ryoku-hub').write_text(HUB)
         (root / 'bin/ryoku-hub').chmod(0o755)
+        (root / 'bin/ryogami').write_text(RYOGAMI)
+        (root / 'bin/ryogami').chmod(0o755)
         self.hub = root / 'hub.json'
         idle = {'lockSec': 600, 'screenOffSec': 660, 'suspendSec': 1800}
         self.hub.write_text(json.dumps({'idle': {'ac': idle, 'battery': idle}, 'icons': 'Papirus'}))
@@ -607,6 +619,52 @@ class ConfigStore(unittest.TestCase):
         self.until('Config.options.wallpapers.directory', f'{self.root}/home/Walls')
         self.assertFalse(self.js('Config.options.background.multiMonitor.enable'))
         self.assertEqual(self.daemon.patches(), [])
+
+    FOLDER = 'Config.options.wallpapers.directory'
+
+    def ryogami(self):
+        path = self.root / 'config/ryoku/ryogami.json'
+        log = Path(str(self.hub) + '.ryogami')
+        return (json.loads(path.read_text())['paths'].get('wallpaper') if path.exists() else None,
+                len(log.read_text().splitlines()) if log.exists() else 0)
+
+    def test_the_wallpaper_folder_is_read_however_it_is_written(self):
+        path = self.root / 'config/ryoku/ryogami.json'
+        home = f'{self.root}/home'
+        path.write_text(json.dumps({'paths': {'wallpaper': '~'}}))
+        self.boot()
+        self.until(self.FOLDER, home)
+        for written, folder in (('~/Walls/', home + '/Walls'), ('file:///my%20walls/%C3%A9t%C3%A9%23', '/my walls/été#'),
+                                ('/a 100% #1?', '/a 100% #1?'), ('Walls', ''), ('/', '/')):
+            with self.subTest(written):
+                path.write_text(json.dumps({'paths': {'wallpaper': written}}))
+                self.until(self.FOLDER, folder)
+        self.assertEqual(self.ryogami()[1], 0)
+
+    def test_a_wallpaper_folder_set_here_is_ryogamis(self):
+        path = self.root / 'config/ryoku/ryogami.json'
+        path.write_text(json.dumps({'paths': {'wallpaper': '/old', 'cache': '/kept'}}))
+        self.boot({'inir': {'wallpapers': {'directory': '/from-an-older-shima'}}})
+        self.until(self.FOLDER, '/old')
+        self.settle()
+        # an update moves nobody's folder
+        self.assertEqual(self.ryogami(), ('/old', 0))
+        pick = lambda text: self.js(f'Config.setNestedValue("wallpapers.directory", {json.dumps(text)})')
+        pick(' ~/Été #1/ ')
+        self.until(self.FOLDER, f'{self.root}/home/Été #1')
+        self.until(self.ryogami, (f'{self.root}/home/Été #1', 1))
+        self.assertEqual(json.loads(path.read_text())['paths']['cache'], '/kept')
+        for nothing in ('', '  ', 'Walls', '~/Été #1'):
+            with self.subTest(nothing):
+                pick(nothing)
+                self.settle()
+                self.assertEqual(self.js(self.FOLDER), f'{self.root}/home/Été #1')
+                self.assertEqual(self.ryogami()[1], 1)
+        Path(str(path) + '.refuse').touch()
+        pick('/refused')
+        self.until(self.ryogami, (f'{self.root}/home/Été #1', 2))
+        self.until(self.FOLDER, f'{self.root}/home/Été #1')
+        self.assertIsNone(self.stored('wallpapers.directory'))
 
     def test_a_screen_with_its_own_wallpaper(self):
         outputs = self.root / 'cache/ryogami/outputs.json'
