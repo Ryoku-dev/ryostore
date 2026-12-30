@@ -8,10 +8,13 @@ import "../../Components"
 Item {
     id: root
 
+    readonly property alias blurShape: barShape
     property var notificationService: null
     property var mainPanelWidget: null
     property var controlCenterWidget: null
     property var notificationsCenterWidget: null
+    // When false only the bar is rendered; center widgets/notifications stay on the host screen.
+    property bool panelsEnabled: true
     readonly property real baseBarHeight: BarStyleConfig.barHeight("convex")
     readonly property real leftWidth: leftSection.width
     readonly property real rightWidth: rightSection.width
@@ -28,10 +31,13 @@ Item {
     height: root.baseBarHeight
 
     ConvexShape {
+        id: barShape
+
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
         height: Math.max(root.baseBarHeight, root.centerHeight)
+        shadowHeight: convexCenter.isOverlayActive ? convexCenter.smoothExpandedH : convexCenter.notifProgress > 0 ? convexCenter.smoothNotifH : height
         baseHeight: root.baseBarHeight
         leftW: root.leftWidth
         centerX: root.centerX
@@ -39,7 +45,6 @@ Item {
         centerHeight: root.centerHeight
         rightW: root.rightWidth
         z: -1
-        enableShadow: false
         centerBottomRadius: convexCenter.currentRadius
     }
 
@@ -63,6 +68,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         notificationService: root.notificationService
         mainBar: root
+        panelsEnabled: root.panelsEnabled
         extraPadding: Constants.size3Xl
     }
 

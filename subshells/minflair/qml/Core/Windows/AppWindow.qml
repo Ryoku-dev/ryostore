@@ -9,6 +9,29 @@ import "../Services"
 FloatingWindow {
     id: root
 
+    property Item searchInput: null
+    readonly property Item focusedItem: innerLayout.Window.window?.activeFocusItem ?? null
+    readonly property bool canSearch: isOpen && searchInput !== null && searchInput.visible && searchInput.enabled
+
+    function focusAppSearch() {
+        if (canSearch) {
+            searchInput.forceActiveFocus();
+            searchInput.selectAll();
+        }
+    }
+
+    Shortcut {
+        sequences: [StandardKey.Find]
+        enabled: root.canSearch
+        onActivated: root.focusAppSearch()
+    }
+
+    Shortcut {
+        sequence: "/"
+        enabled: root.canSearch && !(root.focusedItem instanceof TextInput) && !(root.focusedItem instanceof TextEdit)
+        onActivated: root.focusAppSearch()
+    }
+
     property string widgetId: ""
     property string windowTitle: ""
     property string windowIcon: ""
@@ -67,7 +90,7 @@ FloatingWindow {
 
         Behavior on opacity {
             NumberAnimation {
-                duration: HyprlandService.enableAnimations ? Constants.animFast : 0
+                duration: CompositorService.shellAnimationsEnabled ? Constants.animFast : 0
                 easing.type: Easing.OutQuad
             }
 
