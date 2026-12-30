@@ -487,6 +487,15 @@ class UpstreamTests(unittest.TestCase):
         # upstream's module/import lines and the Clock type stay; the left-out Excluded loses its line; Ryoku's Extra gains one
         self.assertEqual(out["qml/qmldir"].decode(), "module inir.common\nimport inir.services\nClock 1.0 Clock.qml\nsingleton Extra 1.0 Extra.qml\n")
 
+    def test_carried_qmldir_keeps_types_of_a_neighbouring_folder(self):
+        from ryostore_tools.upstream.folders import listings
+        (self.item / "qml/art").mkdir(parents=True)
+        (self.item / "qml/art/Glyph.qml").write_bytes(b"import QtQuick\nItem {}\n")
+        (self.item / "qml/widgets").mkdir()
+        merged = b"module inir.widgets\nGlyph 1.0 ../art/Glyph.qml\nGone 1.0 ../art/Gone.qml\n"
+        out = listings(self.item, {"qml/widgets/qmldir": merged}, lambda path: False)
+        self.assertEqual(out["qml/widgets/qmldir"].decode(), "module inir.widgets\nGlyph 1.0 ../art/Glyph.qml\n")
+
     def test_a_file_that_still_uses_a_removed_type_is_a_conflict(self):
         self.listed_folder("Clock 1.0 Clock.qml", "Host 1.0 Host.qml")
         (self.item / "qml/Host.qml").write_text("import QtQuick\nItem { Clock {} }\n")
