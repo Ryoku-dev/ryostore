@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "481a3a147d72b9b1eefb573d964fce7ab1f60472",
+  "from": "5bf8aa28b4d8a376b801875b99c175ca64c379a7",
   "rices": [
     {
       "id": "bernina",
@@ -3535,7 +3535,7 @@
       "id": "eridu",
       "stable": null,
       "unstable": {
-        "commit": "481a3a147d72b9b1eefb573d964fce7ab1f60472",
+        "commit": "5bf8aa28b4d8a376b801875b99c175ca64c379a7",
         "row": {
           "accent": "#F0E608",
           "author": "neur0map",
@@ -3543,7 +3543,7 @@
           "id": "eridu",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "aaaf6abdbb45b9aab6038de1696e08723e92999291eab0bdb62754f43722a0c3",
+          "manifestSha256": "18564d33a5843fea33e15b67db9cb722ce106e8403cdcfc1d571f59c6cb71e90",
           "metadata": {
             "standaloneBar": true
           },
@@ -3552,103 +3552,103 @@
           "origin": "ryoku-original",
           "parts": {
             "bar": {
-              "bytes": 3377047,
-              "files": 126,
+              "bytes": 3377584,
+              "files": 127,
               "name": "Eridu"
             },
             "cheatsheet/eridu-cheatsheet": {
-              "bytes": 3303749,
-              "files": 99,
+              "bytes": 3304275,
+              "files": 100,
               "name": "Eridu Handbook"
             },
             "clipboard/eridu-clipboard": {
-              "bytes": 3306906,
-              "files": 99,
+              "bytes": 3307432,
+              "files": 100,
               "name": "Eridu Clipboard"
             },
             "colorscheme/eridu-volt": {
-              "bytes": 3291343,
-              "files": 98,
+              "bytes": 3291869,
+              "files": 99,
               "name": "Eridu Volt"
             },
             "colorscheme/eridu-white": {
-              "bytes": 3290962,
-              "files": 98,
+              "bytes": 3291488,
+              "files": 99,
               "name": "Eridu White"
             },
             "desktop": {
-              "bytes": 18427079,
-              "files": 235,
+              "bytes": 18427627,
+              "files": 236,
               "name": "Eridu"
             },
             "desktopWidgets/eridu-widgets": {
-              "bytes": 3308839,
-              "files": 110,
+              "bytes": 3309376,
+              "files": 111,
               "name": "Eridu Widgets"
             },
             "dock/eridu-dock": {
-              "bytes": 3313248,
-              "files": 102,
+              "bytes": 3313774,
+              "files": 103,
               "name": "Eridu Dock"
             },
             "launcher/eridu-launcher": {
-              "bytes": 3329225,
-              "files": 103,
+              "bytes": 3329751,
+              "files": 104,
               "name": "Eridu App Select"
             },
             "lockscreen/eridu-lock": {
-              "bytes": 3309587,
-              "files": 98,
+              "bytes": 3310113,
+              "files": 99,
               "name": "Eridu Lock Screen"
             },
             "notification/eridu-notification": {
-              "bytes": 3300244,
-              "files": 98,
+              "bytes": 3300770,
+              "files": 99,
               "name": "Eridu Messages"
             },
             "osd/eridu-osd": {
-              "bytes": 3296057,
-              "files": 98,
+              "bytes": 3296583,
+              "files": 99,
               "name": "Eridu Meters"
             },
             "overview/eridu-overview": {
-              "bytes": 3313435,
-              "files": 100,
+              "bytes": 3313961,
+              "files": 101,
               "name": "Eridu Workspaces"
             },
             "polkit/eridu-polkit": {
-              "bytes": 3302400,
-              "files": 99,
+              "bytes": 3302926,
+              "files": 100,
               "name": "Eridu Permission"
             },
             "powerMenu/eridu-power": {
-              "bytes": 3309133,
-              "files": 101,
+              "bytes": 3309659,
+              "files": 102,
               "name": "Eridu Power"
             },
             "preset/eridu-default": {
-              "bytes": 3291398,
-              "files": 98,
+              "bytes": 3291924,
+              "files": 99,
               "name": "Eridu"
             },
             "recording/eridu-recording": {
-              "bytes": 3296303,
-              "files": 98,
+              "bytes": 3296829,
+              "files": 99,
               "name": "Eridu On Air"
             },
             "settings/eridu-settings": {
-              "bytes": 3299675,
-              "files": 98,
+              "bytes": 3300201,
+              "files": 99,
               "name": "Eridu"
             },
             "sidebar/eridu-control": {
-              "bytes": 3343488,
-              "files": 111,
+              "bytes": 3344014,
+              "files": 112,
               "name": "Eridu Control Menu"
             },
             "wallpaperPicker/eridu-wallpapers": {
-              "bytes": 3309295,
-              "files": 99,
+              "bytes": 3309821,
+              "files": 100,
               "name": "Eridu Wallpapers"
             }
           },
@@ -3734,7 +3734,7 @@
             "widgets"
           ],
           "upstream": "",
-          "version": "1.2.1",
+          "version": "1.2.2",
           "widgets": {
             "eridu-widgets": [
               {
