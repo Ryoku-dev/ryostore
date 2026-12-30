@@ -1,0 +1,2232 @@
+{
+  "conflicts": [
+    {
+      "kind": "store",
+      "path": "components/Logo.qml",
+      "reason": "not allowed by the store's checks: relative import '../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/Logo.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/MaterialIcon.qml",
+      "reason": "not allowed by the store's checks: relative import '../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/MaterialIcon.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/StateLayer.qml",
+      "reason": "not allowed by the store's checks: relative import '../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/StateLayer.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/StyledText.qml",
+      "reason": "not allowed by the store's checks: relative import '../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/StyledText.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/annotation/Annotation.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/annotation/Annotation.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/annotation/AnnotationSubmenu.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/annotation/AnnotationSubmenu.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/annotation/AnnotationToolbar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/annotation/AnnotationToolbar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/annotation/AnnotationWindow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/annotation/AnnotationWindow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/annotation/ToolbarButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/annotation/ToolbarButton.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "components/containers/StyledWindow.qml",
+      "places": [
+        {
+          "line": 21,
+          "upstream": "\n    contentItem.Config.screen: screen.name\n    contentItem.Tokens.screen: screen.name\n\n    Component.onCompleted: {\n        const rule = {\n            match: {\n                namespace: WlrLayershell.namespace\n            }\n        };\n        if (animType === StyledWindow.Fade)\n            rule.animation = \"fade\";\n        else if (animType === StyledWindow.NoAnim)\n            rule.no_anim = true;\n\n        Hypr.extras.registerLayerRule(rule);\n    }\n",
+          "was": "\n    contentItem.Config.screen: screen.name\n    contentItem.Tokens.screen: screen.name\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/components/containers/StyledWindow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/ButtonBase.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/ButtonBase.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/CircularIndicator.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/CircularIndicator.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/CircularProgress.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/CircularProgress.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/ColourPicker.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/ColourPicker.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/FilledSlider.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/FilledSlider.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/IconButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/IconButton.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/IconTextButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/IconTextButton.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/LoadingIndicator.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/LoadingIndicator.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/Menu.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/Menu.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/SearchBar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/SearchBar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/SplitButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/SplitButton.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/StyledProgressBar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/StyledProgressBar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/StyledRadioButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/StyledRadioButton.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/StyledScrollBar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/StyledScrollBar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/StyledSlider.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/StyledSlider.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/StyledSpinBox.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/StyledSpinBox.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/StyledSwitch.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/StyledSwitch.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/StyledTextField.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/StyledTextField.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/TextAreaBase.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/TextAreaBase.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/TextButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/TextButton.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/TextCursor.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/TextCursor.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/controls/TextFieldBase.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/controls/TextFieldBase.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/filedialog/DialogButtons.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/filedialog/DialogButtons.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/filedialog/FileDialog.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/filedialog/FileDialog.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/filedialog/FolderContents.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/filedialog/FolderContents.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/filedialog/HeaderBar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/filedialog/HeaderBar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/filedialog/Sidebar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/filedialog/Sidebar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/widgets/CoverArt.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/widgets/CoverArt.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/widgets/WallpaperImpl.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/widgets/WallpaperImpl.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/widgets/WavyTopRect.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/widgets/WavyTopRect.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/widgets/notifs/NotifActions.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/widgets/notifs/NotifActions.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/widgets/notifs/NotifAvatar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/widgets/notifs/NotifAvatar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/widgets/notifs/NotifGroupCard.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/widgets/notifs/NotifGroupCard.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/widgets/notifs/NotifGroupHeader.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/widgets/notifs/NotifGroupHeader.qml"
+    },
+    {
+      "kind": "store",
+      "path": "components/widgets/notifs/NotifItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/components/widgets/notifs/NotifItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "daemons/IpcReceiver.qml",
+      "reason": "not allowed by the store's checks: relative import '../port/core/Ipc' points at nothing in the item, so this file cannot load",
+      "target": "qml/daemons/IpcReceiver.qml"
+    },
+    {
+      "kind": "store",
+      "path": "daemons/Shortcuts.qml",
+      "reason": "not allowed by the store's checks: relative import '../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/daemons/Shortcuts.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/background/DesktopClock.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/background/DesktopClock.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/background/Visualiser.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/background/Visualiser.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/ActiveWindow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/ActiveWindow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/Clock.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/Clock.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/OsIcon.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/OsIcon.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/Power.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/Power.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/StatusIcons.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/StatusIcons.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/Tray.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/Tray.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/TrayItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/TrayItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/status/BatteryStatus.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/status/BatteryStatus.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/workspaces/ActiveIndicator.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/workspaces/ActiveIndicator.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/workspaces/GapMarkers.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/workspaces/GapMarkers.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/workspaces/OccupiedBg.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/workspaces/OccupiedBg.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/workspaces/SpecialWorkspaces.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/workspaces/SpecialWorkspaces.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/workspaces/Workspace.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/workspaces/Workspace.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/components/workspaces/Workspaces.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/components/workspaces/Workspaces.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/popouts/ActiveWindow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/popouts/ActiveWindow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/popouts/AudioPopout.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/popouts/AudioPopout.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/popouts/Battery.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/popouts/Battery.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/popouts/Bluetooth.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/popouts/Bluetooth.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/popouts/Network.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/popouts/Network.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/popouts/TrayMenu.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/popouts/TrayMenu.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/popouts/WirelessPassword.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/popouts/WirelessPassword.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/bar/popouts/kblayout/KbLayout.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/bar/popouts/kblayout/KbLayout.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/Dash.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/Dash.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/Media.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/Media.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/Performance.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/Performance.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/Tabs.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/Tabs.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/WeatherTab.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/WeatherTab.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/dash/Calendar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/dash/Calendar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/dash/DateTime.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/dash/DateTime.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/dash/Media.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/dash/Media.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/dash/Resources.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/dash/Resources.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/dash/SmallWeather.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/dash/SmallWeather.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/dash/User.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/dash/User.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/media/BackgroundShapes.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/media/BackgroundShapes.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/media/CoverVisualiser.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/media/CoverVisualiser.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/media/Details.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/media/Details.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/media/LyricList.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/media/LyricList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/media/LyricsInfo.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/media/LyricsInfo.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/performance/BatteryTank.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/performance/BatteryTank.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/performance/HeroCard.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/performance/HeroCard.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/performance/MemoryCard.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/performance/MemoryCard.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/performance/NetworkCard.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/performance/NetworkCard.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/dashboard/performance/StorageCard.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/dashboard/performance/StorageCard.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/drawers/ContentWindow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/drawers/ContentWindow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/AppList.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/AppList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/Content.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/Content.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/ContentList.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/ContentList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/WallpaperList.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/WallpaperList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/items/ActionItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/items/ActionItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/items/AppItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/items/AppItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/items/CalcItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/items/CalcItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/items/SchemeItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/items/SchemeItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/items/WallpaperItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/items/WallpaperItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/services/Actions.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/services/Actions.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "modules/launcher/services/M3Variants.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/modules/launcher/services/M3Variants.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/services/Schemes.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/services/Schemes.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/launcher/services/WallpaperSearch.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/launcher/services/WallpaperSearch.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/Center.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/Center.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/Content.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/Content.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/Fetch.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/Fetch.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/LockSurface.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/LockSurface.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/Media.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/Media.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/NotifDock.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/NotifDock.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "modules/lock/NotifGroup.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/modules/lock/NotifGroup.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/Resources.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/Resources.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/WeatherInfo.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/WeatherInfo.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/center/Clock.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/center/Clock.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/center/InputField.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/center/InputField.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/center/PasswordInput.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/center/PasswordInput.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/center/ProfilePic.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/center/ProfilePic.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/center/StateMessage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/center/StateMessage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/weather/BriefInfo.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/weather/BriefInfo.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/lock/weather/Forecast.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/lock/weather/Forecast.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/NavPane.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/NavPane.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/Nexus.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/Nexus.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/PageCompRegistry.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/PageCompRegistry.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/WindowFactory.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/WindowFactory.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/AnimatedLogo.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/AnimatedLogo.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/AudioDeviceList.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/AudioDeviceList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/BlobPopup.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/BlobPopup.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/ConnectedRect.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/ConnectedRect.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/DialogRowButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/DialogRowButton.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/DialogSelectButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/DialogSelectButton.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/EthernetSection.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/EthernetSection.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/InfoRow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/InfoRow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/ItemList.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/ItemList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/ListEditor.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/ListEditor.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/NetworkList.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/NetworkList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/PageBase.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/PageBase.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/PopupRow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/PopupRow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/RowButton.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/RowButton.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/SectionHeader.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/SectionHeader.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/SelectRow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/SelectRow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/SliderRow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/SliderRow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/StepperRow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/StepperRow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/TextFieldRow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/TextFieldRow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/ToggleRow.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/ToggleRow.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/common/WallItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/common/WallItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/navpane/NavLocations.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/navpane/NavLocations.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/AboutPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/AboutPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/AppsPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/AppsPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/BluetoothPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/BluetoothPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/LanguageAndRegion.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/LanguageAndRegion.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/NetworkPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/NetworkPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/WallpaperAndStyle.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/WallpaperAndStyle.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/apps/AllApps.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/apps/AllApps.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/apps/AppInfo.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/apps/AppInfo.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/audio/AppVolumes.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/audio/AppVolumes.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/bluetooth/BluetoothPairing.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/bluetooth/BluetoothPairing.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/bluetooth/BtDeviceInfo.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/bluetooth/BtDeviceInfo.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/network/AddNetworkPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/network/AddNetworkPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/network/AddVpnPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/network/AddVpnPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/network/AllNetworksPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/network/AllNetworksPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/network/EthernetDetailPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/network/EthernetDetailPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/network/NetworkDetailPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/network/NetworkDetailPage.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/network/SavedNetworksPage.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/network/SavedNetworksPage.qml"
+    },
+    {
+      "added": 4,
+      "diff": [
+        "@@ -2,8 +2,8 @@",
+        " import QtQuick.Layouts",
+        " import Caelestia.Config",
+        " import Caelestia.I18n",
+        "+import Caelestia.Scheme",
+        " import qs.components",
+        "-import qs.services",
+        " import qs.modules.nexus.common",
+        " ",
+        " PageBase {",
+        "@@ -26,21 +26,21 @@",
+        "             MaterialIcon {",
+        "                 Layout.alignment: Qt.AlignHCenter",
+        "                 text: \"handyman\"",
+        "-                color: Colours.palette.m3outlineVariant",
+        "+                color: Colours.palette.outlineVariant",
+        "                 fontStyle: Tokens.font.icon.extraLarge",
+        "             }",
+        " ",
+        "             StyledText {",
+        "                 Layout.alignment: Qt.AlignHCenter",
+        "                 text: Tr.tr(\"Page under construction\")",
+        "-                color: Colours.palette.m3outlineVariant",
+        "+                color: Colours.palette.outlineVariant",
+        "                 font: Tokens.font.title.large",
+        "             }",
+        " ",
+        "             StyledText {",
+        "                 Layout.alignment: Qt.AlignHCenter",
+        "                 text: Tr.tr(\"This page will be available in a future update.\")",
+        "-                color: Colours.palette.m3outlineVariant",
+        "+                color: Colours.palette.outlineVariant",
+        "                 font: Tokens.font.body.large",
+        "             }",
+        "         }"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "modules/nexus/pages/wallandstyle/ColourSelect.qml",
+      "reason": "upstream changed the source of Ryoku adapter qml/modules/nexus/pages/wallandstyle/ColourSelect.qml since 18e5e002c550: 4 lines added, 4 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/modules/nexus/pages/wallandstyle/ColourSelect.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/wallandstyle/WallpaperCategory.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/wallandstyle/WallpaperCategory.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/nexus/pages/wallandstyle/WallpaperSelect.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/nexus/pages/wallandstyle/WallpaperSelect.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/overlays/CaptureOverlay.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/overlays/CaptureOverlay.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/overlays/CaptureState.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/overlays/CaptureState.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/overlays/CaptureSurface.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/overlays/CaptureSurface.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/overlays/RegionClients.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/overlays/RegionClients.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/overlays/RegionSelect.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/overlays/RegionSelect.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/overlays/RegionSelectSurface.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/overlays/RegionSelectSurface.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/overlays/RegionSelection.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/overlays/RegionSelection.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/overlays/RegionToolbar.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/overlays/RegionToolbar.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/session/Content.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/session/Content.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/sidebar/Content.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/sidebar/Content.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/sidebar/NotifDock.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/sidebar/NotifDock.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "modules/sidebar/NotifDockList.qml",
+      "places": [
+        {
+          "line": 66,
+          "upstream": "            Component.onDestruction: {\n                if (closed && expanded)\n                    toggleExpand(false);\n            }\n\n            LazyListView.trackViewport: !expanded && card.nonAnimHeight < card.implicitHeight\n            LazyListView.preferredHeight: closed ? 0 : card.nonAnimHeight\n            LazyListView.visibleHeight: card.implicitHeight\n            implicitHeight: card.implicitHeight\n",
+          "was": "            LazyListView.trackViewport: !notifInner.expanded && notifInner.nonAnimHeight < notifInner.implicitHeight\n            LazyListView.preferredHeight: closed ? 0 : notifInner.nonAnimHeight\n            LazyListView.visibleHeight: notifInner.implicitHeight\n            implicitHeight: notifInner.implicitHeight\n"
+        },
+        {
+          "line": 73,
+          "upstream": "            opacity: LazyListView.removing || closed || LazyListView.adding ? 0 : 1\n            scale: LazyListView.adding ? 0 : 1\n",
+          "was": "            opacity: LazyListView.removing || closed || LazyListView.adding ? 0 : 1\n            scale: LazyListView.removing || closed ? 0.6 : LazyListView.adding ? 0 : 1\n"
+        }
+      ],
+      "reason": "2 place(s) where both sides changed the same lines",
+      "target": "qml/modules/sidebar/NotifDockList.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "modules/sidebar/NotifGroupList.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/modules/sidebar/NotifGroupList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/utilities/Background.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/utilities/Background.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/utilities/RecordingDeleteModal.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/utilities/RecordingDeleteModal.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/utilities/cards/IdleInhibit.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/utilities/cards/IdleInhibit.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/utilities/cards/Record.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/utilities/cards/Record.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/utilities/cards/RecordingList.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/utilities/cards/RecordingList.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/utilities/cards/Toggles.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/utilities/cards/Toggles.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/utilities/toasts/ToastItem.qml",
+      "reason": "not allowed by the store's checks: relative import '../../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/utilities/toasts/ToastItem.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/windowinfo/Buttons.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/windowinfo/Buttons.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/windowinfo/Details.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/windowinfo/Details.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/windowinfo/Preview.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/windowinfo/Preview.qml"
+    },
+    {
+      "kind": "store",
+      "path": "modules/windowinfo/WindowInfo.qml",
+      "reason": "not allowed by the store's checks: relative import '../../port/core/Scheme' points at nothing in the item, so this file cannot load",
+      "target": "qml/modules/windowinfo/WindowInfo.qml"
+    },
+    {
+      "added": 1,
+      "diff": [
+        "@@ -28,6 +28,7 @@",
+        " ",
+        " private:",
+        "     void relayout();",
+        "+    void connectOptionalSignal(const QQuickItem* child, const char* signature);",
+        "     static qreal getMorphExpansion(const QQuickItem* item);",
+        " ",
+        "     bool m_dirty;"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/Components/buttonrow.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/components/ButtonRow.qml since 18e5e002c550: 1 line added, 0 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/components/ButtonRow.qml"
+    },
+    {
+      "added": 23,
+      "diff": [
+        "@@ -1,37 +1,20 @@",
+        " #pragma once",
+        " ",
+        "-#include <qabstractitemmodel.h>",
+        "-#include <qhash.h>",
+        "-#include <qobject.h>",
+        "-#include <qqmlcomponent.h>",
+        " #include <qqmlintegration.h>",
+        " #include <qquickitem.h>",
+        "-#include <qrect.h>",
+        "-#include <qset.h>",
+        "-#include <qvariant.h>",
+        "-#include <qvector.h>",
+        " ",
+        "-#include <functional>",
+        "-#include <utility>",
+        "+#include \"lazyviewbase.hpp\"",
+        " ",
+        " namespace caelestia::shell::components {",
+        " ",
+        "-class LazyListViewAttached : public QObject {",
+        "+class LazyListViewAttached : public LazyViewAttached {",
+        "     Q_OBJECT",
+        " ",
+        "-    Q_PROPERTY(qreal preferredHeight READ preferredHeight WRITE setPreferredHeight NOTIFY preferredHeightChanged)",
+        "     Q_PROPERTY(qreal visibleHeight READ visibleHeight WRITE setVisibleHeight NOTIFY visibleHeightChanged)",
+        "     Q_PROPERTY(qreal layoutY READ layoutY NOTIFY layoutYChanged)",
+        "-    Q_PROPERTY(bool ready READ ready NOTIFY readyChanged)",
+        "-    Q_PROPERTY(bool adding READ adding NOTIFY addingChanged)",
+        "-    Q_PROPERTY(bool removing READ removing NOTIFY removingChanged)",
+        "-    Q_PROPERTY(bool trackViewport READ trackViewport WRITE setTrackViewport NOTIFY trackViewportChanged)",
+        " ",
+        " public:",
+        "     explicit LazyListViewAttached(QObject* parent = nullptr);",
+        "-",
+        "-    [[nodiscard]] qreal preferredHeight() const;",
+        "-    void setPreferredHeight(qreal height);",
+        " ",
+        "     [[nodiscard]] qreal visibleHeight() const;",
+        "     void setVisibleHeight(qreal height);",
+        "@@ -39,267 +22,61 @@",
+        "     [[nodiscard]] qreal layoutY() const;",
+        "     void setLayoutY(qreal y);",
+        " ",
+        "-    [[nodiscard]] bool ready() const;",
+        "-    void setReady(bool ready);",
+        "-",
+        "-    [[nodiscard]] bool adding() const;",
+        "-    void setAdding(bool adding);",
+        "-",
+        "-    [[nodiscard]] bool removing() const;",
+        "-    void setRemoving(bool removing);",
+        "-",
+        "-    [[nodiscard]] bool trackViewport() const;",
+        "-    void setTrackViewport(bool track);",
+        "-",
+        " signals:",
+        "-    void preferredHeightChanged();",
+        "     void visibleHeightChanged();",
+        "     void layoutYChanged();",
+        "-    void readyChanged();",
+        "-    void addingChanged();",
+        "-    void removingChanged();",
+        "-    void trackViewportChanged();",
+        " ",
+        " private:",
+        "-    qreal m_preferredHeight = -1;",
+        "     qreal m_visibleHeight = -1;",
+        "     qreal m_layoutY = 0;",
+        "-    bool m_ready = false;",
+        "-    bool m_adding = false;",
+        "-    bool m_removing = false;",
+        "-    bool m_trackViewport = false;",
+        " };",
+        " ",
+        "-class LazyListView : public QQuickItem {",
+        "+// List whose delegates animate themselves: y goes through Behaviors, visibleHeight is reported back",
+        "+class LazyListView : public LazyViewBase {",
+        "     Q_OBJECT",
+        "     QML_ELEMENT",
+        "     QML_ATTACHED(LazyListViewAttached)",
+        " ",
+        "-    // Model & Delegate",
+        "-    Q_PROPERTY(QAbstractItemModel* model READ model WRITE setModel NOTIFY modelChanged)",
+        "-    Q_PROPERTY(QQmlComponent* delegate READ delegate WRITE setDelegate NOTIFY delegateChanged)",
+        "-",
+        "-    // Layout",
+        "     Q_PROPERTY(qreal spacing READ spacing WRITE setSpacing NOTIFY spacingChanged)",
+        "-    Q_PROPERTY(qreal contentHeight READ contentHeight NOTIFY contentHeightChanged)",
+        "-    Q_PROPERTY(qreal layoutHeight READ layoutHeight NOTIFY layoutHeightChanged)",
+        "-    Q_PROPERTY(qreal contentY READ contentY WRITE setContentY NOTIFY contentYChanged)",
+        "-",
+        "-    // Viewport & Lazy Loading",
+        "-    Q_PROPERTY(QRectF viewport READ viewport WRITE setViewport NOTIFY viewportChanged)",
+        "-    Q_PROPERTY(bool useCustomViewport READ useCustomViewport WRITE setUseCustomViewport NOTIFY useCustomViewportChanged)",
+        "-    Q_PROPERTY(qreal cacheBuffer READ cacheBuffer WRITE setCacheBuffer NOTIFY cacheBufferChanged)",
+        "-    Q_PROPERTY(bool cullDelegates READ cullDelegates WRITE setCullDelegates NOTIFY cullDelegatesChanged)",
+        "-",
+        "-    // Sizing",
+        "-    Q_PROPERTY(qreal estimatedHeight READ estimatedHeight WRITE setEstimatedHeight NOTIFY estimatedHeightChanged)",
+        "-",
+        "-    // Async",
+        "-    Q_PROPERTY(bool asynchronous READ asynchronous WRITE setAsynchronous NOTIFY asynchronousChanged)",
+        "-",
+        "-    // Animation Durations",
+        "-    Q_PROPERTY(int removeDuration READ removeDuration WRITE setRemoveDuration NOTIFY removeDurationChanged)",
+        "-    Q_PROPERTY(int readyDelay READ readyDelay WRITE setReadyDelay NOTIFY readyDelayChanged)",
+        "-",
+        "-    // State",
+        "-    Q_PROPERTY(int count READ count NOTIFY countChanged)",
+        "-    // Always false; its notify fires when the index to item mapping changes",
+        "-    Q_PROPERTY(bool itemsDirty READ itemsDirty NOTIFY itemsDirtyChanged)",
+        " ",
+        " public:",
+        "     explicit LazyListView(QQuickItem* parent = nullptr);",
+        "-    ~LazyListView() override;",
+        " ",
+        "     static LazyListViewAttached* qmlAttachedProperties(QObject* object);",
+        " ",
+        "-    // Model & Delegate",
+        "-    [[nodiscard]] QAbstractItemModel* model() const;",
+        "-    void setModel(QAbstractItemModel* model);",
+        "-",
+        "-    [[nodiscard]] QQmlComponent* delegate() const;",
+        "-    void setDelegate(QQmlComponent* delegate);",
+        "-",
+        "-    // Layout",
+        "     [[nodiscard]] qreal spacing() const;",
+        "     void setSpacing(qreal spacing);",
+        " ",
+        "-    [[nodiscard]] qreal contentHeight() const;",
+        "-    [[nodiscard]] qreal layoutHeight() const;",
+        "-",
+        "-    [[nodiscard]] qreal contentY() const;",
+        "-    void setContentY(qreal contentY);",
+        "-",
+        "-    // Viewport",
+        "-    [[nodiscard]] QRectF viewport() const;",
+        "-    void setViewport(const QRectF& viewport);",
+        "-",
+        "-    [[nodiscard]] bool useCustomViewport() const;",
+        "-    void setUseCustomViewport(bool use);",
+        "-",
+        "-    [[nodiscard]] qreal cacheBuffer() const;",
+        "-    void setCacheBuffer(qreal buffer);",
+        "-",
+        "-    [[nodiscard]] bool cullDelegates() const;",
+        "-    void setCullDelegates(bool cull);",
+        "-",
+        "-    // Sizing",
+        "-    [[nodiscard]] qreal estimatedHeight() const;",
+        "-    void setEstimatedHeight(qreal height);",
+        "-",
+        "-    // Async",
+        "-    [[nodiscard]] bool asynchronous() const;",
+        "-    void setAsynchronous(bool async);",
+        "-",
+        "-    // Animation Durations",
+        "-    [[nodiscard]] int removeDuration() const;",
+        "-    void setRemoveDuration(int duration);",
+        "-",
+        "-    [[nodiscard]] int readyDelay() const;",
+        "-    void setReadyDelay(int delay);",
+        "-",
+        "-    // State",
+        "-    [[nodiscard]] int count() const;",
+        "-    [[nodiscard]] static bool itemsDirty();",
+        "-",
+        "-    Q_INVOKABLE [[nodiscard]] QQuickItem* itemAtIndex(int index) const;",
+        "-    Q_INVOKABLE [[nodiscard]] QQuickItem* itemAt(qreal x, qreal y) const;",
+        "-",
+        " signals:",
+        "-    void modelChanged();",
+        "-    void delegateChanged();",
+        "     void spacingChanged();",
+        "-    void contentHeightChanged();",
+        "-    void layoutHeightChanged();",
+        "-    void contentYChanged();",
+        "-    void viewportChanged();",
+        "-    void useCustomViewportChanged();",
+        "-    void cacheBufferChanged();",
+        "-    void cullDelegatesChanged();",
+        "-    void estimatedHeightChanged();",
+        "-    void asynchronousChanged();",
+        "-    void removeDurationChanged();",
+        "-    void readyDelayChanged();",
+        "-    void countChanged();",
+        "-    void itemsDirtyChanged();",
+        "-    void viewportAdjustNeeded(qreal delta);",
+        " ",
+        " protected:",
+        "-    void componentComplete() override;",
+        "-    void geometryChange(const QRectF& newGeometry, const QRectF& oldGeometry) override;",
+        "-    void updatePolish() override;",
+        "+    void relayout() override;",
+        "+    [[nodiscard]] int spanCount() const override;",
+        "+    [[nodiscard]] qreal spanTop(int span) const override;",
+        "+    [[nodiscard]] qreal spanHeight(int span) const override;",
+        "+    [[nodiscard]] std::pair<int, int> itemsForSpans(int first, int last) const override;",
+        "+    [[nodiscard]] qreal delegateWidth() const override;",
+        "+    [[nodiscard]] qreal visibleHeightOf(QQuickItem* item) const override;",
+        "+    void placeCreatedDelegate(DelegateEntry& entry) override;",
+        "+    void positionDelegate(DelegateEntry& entry) override;",
+        "+    void delegateCreated(DelegateEntry& entry) override;",
+        "+    void onDelegateHeightChanged(QQuickItem* item) override;",
+        "+    void revealDelegate(DelegateEntry& entry, bool delayed) override;",
+        "+    void viewWidthChanged(qreal newWidth, qreal oldWidth) override;",
+        "+    [[nodiscard]] LazyViewAttached* attachedFor(QQuickItem* item) const override;",
+        "+    [[nodiscard]] LazyViewAttached* attachedForCreate(QQuickItem* item) const override;",
+        " ",
+        " private:",
+        "-    struct ItemRecord {",
+        "-        qreal targetY = 0;",
+        "-        qreal height = 0;",
+        "-        bool heightKnown = false;",
+        "-        bool isNew = false;",
+        "-    };",
+        "-",
+        "-    struct DelegateEntry {",
+        "-        int modelIndex = -1;",
+        "-        QQuickItem* item = nullptr;",
+        "-        bool pendingRemoval = false;",
+        "-        bool pendingInsert = false;",
+        "-        bool readyDelayStarted = false;",
+        "-    };",
+        "-",
+        "-    // Delegate properties in the order they must be applied",
+        "-    using PropertyList = QList<std::pair<QString, QVariant>>;",
+        "-",
+        "-    // Result of recording a measured delegate height",
+        "-    struct HeightUpdate {",
+        "-        qreal previousHeight = 0;",
+        "-        bool wasKnown = false;",
+        "-    };",
+        "-",
+        "-    // Attached properties",
+        "-    [[nodiscard]] static LazyListViewAttached* attachedFor(QQuickItem* item);",
+        "-    [[nodiscard]] static LazyListViewAttached* attachedForCreate(QQuickItem* item);",
+        "-",
+        "-    // Layout",
+        "-    void relayout();",
+        "+    [[nodiscard]] static LazyListViewAttached* listAttachedFor(QQuickItem* item);",
+        "+    [[nodiscard]] static bool isDelegateReady(QQuickItem* item);",
+        "+    [[nodiscard]] qreal visibleHeightAt(int index) const;",
+        "+    [[nodiscard]] qreal visualYAt(int index) const;",
+        "     void updateLayoutPositions();",
+        "     void updateContentHeight();",
+        "-    void scheduleRelayout();",
+        "-    [[nodiscard]] std::pair<int, int> computeVisibleRange() const;",
+        "-    [[nodiscard]] QRectF effectiveViewport() const;",
+        "-    [[nodiscard]] qreal viewportTop() const;",
+        "-    [[nodiscard]] qreal effectiveEstimatedHeight() const;",
+        "-    [[nodiscard]] qreal layoutHeightAt(int index) const;",
+        "-    [[nodiscard]] qreal visibleHeightAt(int index) const;",
+        "-    [[nodiscard]] qreal visualYAt(int index) const;",
+        "-    [[nodiscard]] static qreal delegateHeight(QQuickItem* item);",
+        "-    [[nodiscard]] static qreal delegateVisibleHeight(QQuickItem* item);",
+        "-    [[nodiscard]] static bool isDelegateReady(QQuickItem* item);",
+        "-    void trackHeight(qreal height);",
+        "-    void untrackHeight(qreal height);",
+        "-    HeightUpdate setKnownHeight(int index, qreal height);",
+        "-    void adjustViewportIfAbove(int index, QQuickItem* item, qreal delta);",
+        "-",
+        "-    // Delegate lifecycle",
+        "-    void syncDelegates();",
+        "-    [[nodiscard]] QList<int> delegatesOutsideViewport(const QSet<int>& keep, const QRectF& viewport) const;",
+        "-    [[nodiscard]] QList<int> missingDelegates(int first, int last) const;",
+        "-    int destroyDelegates(const QList<int>& indices, int budget);",
+        "-    int createDelegates(const QList<int>& indices, int budget);",
+        "-    DelegateEntry createDelegate(int modelIndex);",
+        "-    void connectDelegate(const DelegateEntry& entry);",
+        "-    [[nodiscard]] int indexOfDelegate(QQuickItem* item) const;",
+        "-    void onDelegateHeightChanged(QQuickItem* item);",
+        "-    void onDelegateReady(QQuickItem* item);",
+        "-    static void destroyDelegate(DelegateEntry& entry);",
+        "-    static void revealDelegate(QQuickItem* item);",
+        "-    void flushPendingInserts();",
+        "-    void finishDelayedInsert(QQuickItem* item);",
+        "-    void positionDelegates();",
+        "     void updateLayoutY(QQuickItem* item, int index);",
+        "-    [[nodiscard]] PropertyList delegateProperties(int modelIndex) const;",
+        "-    void updateDelegateData(DelegateEntry& entry);",
+        "-    void remapDelegates(const std::function<int(int)>& mapIndex);",
+        "-",
+        "-    // Model connection",
+        "-    void connectModel();",
+        "-    void disconnectModel();",
+        "-    void resetContent();",
+        "-    void onRowsInserted(const QModelIndex& parent, int first, int last);",
+        "-    void onRowsAboutToBeRemoved(const QModelIndex& parent, int first, int last);",
+        "-    void onRowsRemoved(const QModelIndex& parent, int first, int last);",
+        "-    void onRowsMoved(const QModelIndex& parent, int start, int end, const QModelIndex& destination, int row);",
+        "-    void onDataChanged(const QModelIndex& topLeft, const QModelIndex& bottomRight, const QList<int>& roles);",
+        "-    void onModelReset();",
+        "-",
+        "-    // Members",
+        "-    QAbstractItemModel* m_model = nullptr;",
+        "-    QQmlComponent* m_delegate = nullptr;",
+        " ",
+        "     qreal m_spacing = 0;",
+        "-    qreal m_contentHeight = 0;",
+        "-    qreal m_layoutHeight = 0;",
+        "-    qreal m_contentY = 0;",
+        "-",
+        "-    QRectF m_viewport;",
+        "-    bool m_useCustomViewport = false;",
+        "-    qreal m_cacheBuffer = 0;",
+        "-    bool m_cullDelegates = true;",
+        "-",
+        "-    qreal m_estimatedHeight = -1;",
+        "-    qreal m_knownHeightSum = 0;",
+        "-    int m_knownHeightCount = 0;",
+        "-    bool m_asynchronous = false;",
+        "-",
+        "-    int m_removeDuration = 300;",
+        "-    int m_readyDelay = 0;",
+        "-",
+        "-    QVector<ItemRecord> m_layout;",
+        "-    QHash<int, DelegateEntry> m_delegates;",
+        "-    QHash<QQuickItem*, int> m_itemToIndex;",
+        "-    QVector<DelegateEntry> m_dyingDelegates;",
+        "-",
+        "-    bool m_componentComplete = false;",
+        "-    bool m_relayoutPending = false;",
+        "-",
+        "-    QList<QMetaObject::Connection> m_modelConnections;",
+        " };",
+        " ",
+        " } // namespace caelestia::shell::components"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/Components/lazylistview.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/components/LazyListView.qml since 18e5e002c550: 23 lines added, 246 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/components/LazyListView.qml"
+    },
+    {
+      "added": 0,
+      "diff": [
+        "@@ -1,62 +0,0 @@",
+        "-#pragma once",
+        "-",
+        "-#include <qfuture.h>",
+        "-#include <qfuturewatcher.h>",
+        "-#include <qobject.h>",
+        "-#include <qpointer.h>",
+        "-#include <qqmlintegration.h>",
+        "-#include <qquickitem.h>",
+        "-",
+        "-namespace caelestia::shell::images {",
+        "-",
+        "-class ImageAnalyser : public QObject {",
+        "-    Q_OBJECT",
+        "-    QML_ELEMENT",
+        "-",
+        "-    Q_PROPERTY(QString source READ source WRITE setSource NOTIFY sourceChanged)",
+        "-    Q_PROPERTY(QQuickItem* sourceItem READ sourceItem WRITE setSourceItem NOTIFY sourceItemChanged)",
+        "-    Q_PROPERTY(int rescaleSize READ rescaleSize WRITE setRescaleSize NOTIFY rescaleSizeChanged)",
+        "-    Q_PROPERTY(QColor dominantColour READ dominantColour NOTIFY dominantColourChanged)",
+        "-    Q_PROPERTY(qreal luminance READ luminance NOTIFY luminanceChanged)",
+        "-",
+        "-public:",
+        "-    explicit ImageAnalyser(QObject* parent = nullptr);",
+        "-",
+        "-    [[nodiscard]] QString source() const;",
+        "-    void setSource(const QString& source);",
+        "-",
+        "-    [[nodiscard]] QQuickItem* sourceItem() const;",
+        "-    void setSourceItem(QQuickItem* sourceItem);",
+        "-",
+        "-    [[nodiscard]] int rescaleSize() const;",
+        "-    void setRescaleSize(int rescaleSize);",
+        "-",
+        "-    [[nodiscard]] QColor dominantColour() const;",
+        "-    [[nodiscard]] qreal luminance() const;",
+        "-",
+        "-    Q_INVOKABLE void requestUpdate();",
+        "-",
+        "-signals:",
+        "-    void sourceChanged();",
+        "-    void sourceItemChanged();",
+        "-    void rescaleSizeChanged();",
+        "-    void dominantColourChanged();",
+        "-    void luminanceChanged();",
+        "-",
+        "-private:",
+        "-    using AnalyseResult = QPair<QColor, qreal>;",
+        "-",
+        "-    QFutureWatcher<AnalyseResult>* const m_futureWatcher;",
+        "-",
+        "-    QString m_source;",
+        "-    QPointer<QQuickItem> m_sourceItem;",
+        "-    int m_rescaleSize;",
+        "-",
+        "-    QColor m_dominantColour;",
+        "-    qreal m_luminance;",
+        "-",
+        "-    void update();",
+        "-    static void analyse(QPromise<AnalyseResult>& promise, const QImage& image, int rescaleSize);",
+        "-};",
+        "-",
+        "-} // namespace caelestia::shell::images"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/Images/imageanalyser.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/images/ImageAnalyser.qml since 18e5e002c550: 0 lines added, 62 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/images/ImageAnalyser.qml"
+    },
+    {
+      "added": 13,
+      "diff": [
+        "@@ -5,15 +5,17 @@",
+        " #include <qdiriterator.h>",
+        " #include <qfilesystemwatcher.h>",
+        " #include <qfuture.h>",
+        "-#include <qimagereader.h>",
+        " #include <qmimedatabase.h>",
+        "+#include <qmimetype.h>",
+        " #include <qobject.h>",
+        " #include <qqmlintegration.h>",
+        " #include <qqmllist.h>",
+        " ",
+        "+#include \"util/refgated.hpp\"",
+        "+",
+        " namespace caelestia::shell::models {",
+        " ",
+        "-class FileSystemEntry : public QObject {",
+        "+class FileSystemEntry : public util::RefGated {",
+        "     Q_OBJECT",
+        "     QML_ELEMENT",
+        "     QML_UNCREATABLE(\"FileSystemEntry instances can only be retrieved from a FileSystemModel\")",
+        "@@ -28,6 +30,7 @@",
+        "     Q_PROPERTY(bool isDir READ isDir CONSTANT)",
+        "     Q_PROPERTY(bool isImage READ isImage CONSTANT)",
+        "     Q_PROPERTY(QString mimeType READ mimeType CONSTANT)",
+        "+    Q_PROPERTY(QString mimeComment READ mimeComment CONSTANT)",
+        " ",
+        " public:",
+        "     explicit FileSystemEntry(const QString& path, QString relativePath, QObject* parent = nullptr);",
+        "@@ -42,6 +45,7 @@",
+        "     [[nodiscard]] bool isDir() const;",
+        "     [[nodiscard]] bool isImage() const;",
+        "     [[nodiscard]] QString mimeType() const;",
+        "+    [[nodiscard]] QString mimeComment() const;",
+        " ",
+        "     void updateRelativePath(const QDir& dir);",
+        " ",
+        "@@ -57,8 +61,12 @@",
+        "     mutable bool m_isImage;",
+        "     mutable bool m_isImageInitialised;",
+        " ",
+        "-    mutable QString m_mimeType;",
+        "-    mutable bool m_mimeTypeInitialised;",
+        "+    mutable QMimeType m_mime;",
+        "+    mutable bool m_mimeInitialised;",
+        "+",
+        "+    [[nodiscard]] const QMimeType& mime() const;",
+        "+",
+        "+    friend class FileSystemModel;",
+        " };",
+        " ",
+        " class FileSystemModel : public QAbstractListModel {",
+        "@@ -135,7 +143,7 @@",
+        "     struct ScanFilters {",
+        "         QStringList nameFilters;",
+        "         QDir::Filters filters;",
+        "-        std::function<bool(const QString&)> filterFn = nullptr;",
+        "+        std::function<bool(const QFileInfo&)> filterFn = nullptr;",
+        "     };",
+        " ",
+        "     QDir m_dir;"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/Models/filesystemmodel.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/models/FileSystemModel.qml since 18e5e002c550: 13 lines added, 5 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/models/FileSystemModel.qml"
+    },
+    {
+      "added": 5,
+      "diff": [
+        "@@ -10,7 +10,6 @@",
+        " #include <qtimer.h>",
+        " #include <qurl.h>",
+        " #include <qvariantanimation.h>",
+        "-#include <qvideoframe.h>",
+        " ",
+        " #include <atomic>",
+        " ",
+        "@@ -102,16 +101,18 @@",
+        "     void setSourceSize(const QSize& sourceSize);",
+        "     void updateImageRect();",
+        "     void setImagePath(const QUrl& imagePath);",
+        "+    void load();",
+        "+    void setLocalPath(const QString& path);",
+        "     void refresh();",
+        "     void loadBucket(const QSize& bucket);",
+        "     void watchWindow(QQuickWindow* window);",
+        "-    void onVideoFrame(const QVideoFrame& frame);",
+        "+    void onPreviewStored();",
+        "+    void onVideoFrame();",
+        "     void onMediaStatusChanged(QMediaPlayer::MediaStatus status);",
+        "     void syncPlayer();",
+        "     void easeTo(qreal rate);",
+        "     void onEaseFinished();",
+        "     void unload();",
+        "-    [[nodiscard]] QString localPath() const;",
+        "     [[nodiscard]] QUrl rawUrl() const;",
+        "     [[nodiscard]] Qt::AspectRatioMode aspectMode() const;",
+        " ",
+        "@@ -122,6 +123,7 @@",
+        "     bool m_scalable = false;",
+        "     QUrl m_imagePath;",
+        "     QString m_source;",
+        "+    QString m_localPath;",
+        "     bool m_playing = false;",
+        "     FillMode m_fillMode = FillMode::PreserveAspectCrop;",
+        "     QObject* m_videoOutput = nullptr;"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/Multimedia/visualsource.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/multimedia/VisualSource.qml since 18e5e002c550: 5 lines added, 3 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/multimedia/VisualSource.qml"
+    },
+    {
+      "added": 6,
+      "diff": [
+        "@@ -16,7 +16,7 @@",
+        "     ~BeatProcessor() override;",
+        " ",
+        " signals:",
+        "-    void beat(smpl_t bpm);",
+        "+    void beat(float bpm);",
+        " ",
+        " protected:",
+        "     void process() override;",
+        "@@ -31,21 +31,21 @@",
+        "     Q_OBJECT",
+        "     QML_ELEMENT",
+        " ",
+        "-    Q_PROPERTY(smpl_t bpm READ bpm NOTIFY bpmChanged)",
+        "+    Q_PROPERTY(float bpm READ bpm NOTIFY bpmChanged)",
+        " ",
+        " public:",
+        "     explicit BeatTracker(QObject* parent = nullptr);",
+        " ",
+        "-    [[nodiscard]] smpl_t bpm() const;",
+        "+    [[nodiscard]] float bpm() const;",
+        " ",
+        " signals:",
+        "     void bpmChanged();",
+        "-    void beat(smpl_t bpm);",
+        "+    void beat(float bpm);",
+        " ",
+        " private:",
+        "-    smpl_t m_bpm;",
+        "+    float m_bpm;",
+        " ",
+        "-    void updateBpm(smpl_t bpm);",
+        "+    void updateBpm(float bpm);",
+        " };",
+        " ",
+        " } // namespace caelestia::shell::services"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/Services/beattracker.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/services/BeatTracker.qml since 18e5e002c550: 6 lines added, 6 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/services/BeatTracker.qml"
+    },
+    {
+      "added": 7,
+      "diff": [
+        "@@ -16,19 +16,20 @@",
+        "     QML_ELEMENT",
+        "     Q_MOC_INCLUDE(\"hyprdevices.hpp\")",
+        " ",
+        "-    Q_PROPERTY(QVariantHash options READ options NOTIFY optionsChanged)",
+        "+    Q_PROPERTY(QVariantMap options READ options NOTIFY optionsChanged)",
+        "     Q_PROPERTY(caelestia::shell::services::hypr::HyprDevices* devices READ devices CONSTANT)",
+        " ",
+        " public:",
+        "     explicit HyprExtras(QObject* parent = nullptr);",
+        " ",
+        "-    [[nodiscard]] QVariantHash options() const;",
+        "+    [[nodiscard]] QVariantMap options() const;",
+        "     [[nodiscard]] HyprDevices* devices() const;",
+        " ",
+        "     Q_INVOKABLE void message(const QString& message);",
+        "     Q_INVOKABLE void batchMessage(const QStringList& messages);",
+        "     Q_INVOKABLE void batchRequest(const QStringList& requests, const QJSValue& callback);",
+        "-    Q_INVOKABLE void applyOptions(const QVariantHash& options);",
+        "+    Q_INVOKABLE void applyOptions(const QVariantMap& options);",
+        "+    Q_INVOKABLE void registerLayerRule(const QVariantMap& rule);",
+        " ",
+        "     Q_INVOKABLE void refreshOptions();",
+        "     Q_INVOKABLE void refreshDevices();",
+        "@@ -49,7 +50,8 @@",
+        "     QLocalSocket* m_socket;",
+        "     bool m_socketValid;",
+        " ",
+        "-    QVariantHash m_options;",
+        "+    QVariantMap m_options;",
+        "+    QStringList m_layerRules;",
+        "     HyprDevices* const m_devices;",
+        " ",
+        "     SocketState m_optionsRefresh;",
+        "@@ -59,6 +61,7 @@",
+        "     void socketStateChanged(QLocalSocket::LocalSocketState state);",
+        "     void readEvent();",
+        "     void handleEvent(const QString& event);",
+        "+    void applyLayerRules();",
+        " ",
+        "     void makeSingleRequestJson(",
+        "         SocketState& state, const QString& request, const std::function<void(bool, QJsonDocument)>& callback);"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/Services/hyprextras.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/services/HyprExtras.qml since 18e5e002c550: 7 lines added, 4 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/services/HyprExtras.qml"
+    },
+    {
+      "added": 15,
+      "diff": [
+        "@@ -76,6 +76,21 @@",
+        " ",
+        " #undef TRANSITION",
+        " ",
+        "+#define SHADER(name)                                                                                                   \\",
+        "+    Q_PROPERTY(QUrl name READ name CONSTANT)                                                                           \\",
+        "+                                                                                                                       \\",
+        "+public:                                                                                                                \\",
+        "+    [[nodiscard]] static QUrl name() {                                                                                 \\",
+        "+        return { QStringLiteral(\"qrc:/shaders/\" #name \".frag.qsb\") };                                                  \\",
+        "+    }                                                                                                                  \\",
+        "+                                                                                                                       \\",
+        "+private:",
+        "+",
+        "+    SHADER(superellipse)",
+        "+    SHADER(occluder)",
+        "+",
+        "+#undef SHADER",
+        "+",
+        " public:",
+        "     explicit Shaders(QObject* parent = nullptr)",
+        "         : QObject(parent) {};"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/Shaders/shaders.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/shaders/Shaders.qml since 18e5e002c550: 15 lines added, 0 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/shaders/Shaders.qml"
+    },
+    {
+      "added": 3,
+      "diff": [
+        "@@ -1,4 +1,6 @@",
+        " #pragma once",
+        "+",
+        "+#include <qstringlist.h>",
+        " ",
+        " #include \"settings/rootnode.hpp\"",
+        " #include \"settings/singleton.hpp\"",
+        "@@ -12,6 +14,7 @@",
+        " ",
+        "     STATE_GLOBAL_PROPERTY(bool, wallpaperPlaying, true)",
+        "     STATE_GLOBAL_PROPERTY(bool, doNotDisturb, false)",
+        "+    STATE_GLOBAL_PROPERTY(QStringList, recentColours, {})",
+        " ",
+        " public:",
+        "     explicit PStateRoot(const QString& path, PStateRoot* fallback = nullptr, QObject* parent = nullptr);"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/State/rootnodes.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/state/PersistentState.qml since 18e5e002c550: 3 lines added, 0 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/state/PersistentState.qml"
+    },
+    {
+      "added": 21,
+      "diff": [
+        "@@ -1,5 +1,6 @@",
+        " #pragma once",
+        " ",
+        "+#include <qfont.h>",
+        " #include <qlist.h>",
+        " #include <qobject.h>",
+        " #include <qqmlintegration.h>",
+        "@@ -14,11 +15,19 @@",
+        "     QML_SINGLETON",
+        " ",
+        "     Q_PROPERTY(QString version READ version CONSTANT)",
+        "+    Q_PROPERTY(QString cliVersion READ cliVersion CONSTANT)",
+        "+    Q_PROPERTY(QString libVersion READ libVersion CONSTANT)",
+        "+    Q_PROPERTY(QString quickshellVersion READ quickshellVersion NOTIFY quickshellVersionChanged)",
+        "     Q_PROPERTY(QString qtVersion READ qtVersion CONSTANT)",
+        " ",
+        " public:",
+        "     // No-op for declaring variable/expression dependencies in QML bindings",
+        "     Q_INVOKABLE static void dependency(const QVariant& value);",
+        "+",
+        "+    Q_INVOKABLE static bool matchesGlob(const QString& text, const QString& pattern, bool caseSensitive = true);",
+        "+",
+        "+    // Flattens markdown to a single line of rich text",
+        "+    Q_INVOKABLE static QString elideMarkdown(const QString& markdown, const QFont& font, qreal width);",
+        " ",
+        "     Q_INVOKABLE void saveItem(",
+        "         QQuickItem* target, const QUrl& path, const QJSValue& onSaved = {}, const QJSValue& onFailed = {});",
+        "@@ -38,7 +47,19 @@",
+        "     Q_INVOKABLE static QList<QQuickItem*> findChildrenMatching(QQuickItem* root, const QString& pattern);",
+        " ",
+        "     [[nodiscard]] static QString version();",
+        "+    [[nodiscard]] static QString cliVersion();",
+        "+    [[nodiscard]] static QString libVersion();",
+        "+    [[nodiscard]] QString quickshellVersion();",
+        "     [[nodiscard]] static QString qtVersion();",
+        "+",
+        "+signals:",
+        "+    void quickshellVersionChanged();",
+        "+",
+        "+private:",
+        "+    void fetchQuickshellVersion();",
+        "+",
+        "+    QString m_quickshellVersion;",
+        "+    bool m_quickshellVersionRequested = false;",
+        " };",
+        " ",
+        " } // namespace caelestia::shell"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "plugin/src/Caelestia/cutils.hpp",
+      "reason": "upstream changed the source of Ryoku adapter qml/port/core/CUtils.qml since 18e5e002c550: 21 lines added, 0 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/port/core/CUtils.qml"
+    },
+    {
+      "added": 1,
+      "diff": [
+        "@@ -109,7 +109,7 @@",
+        "         onPressed: root.decreaseBrightness()",
+        "     }",
+        " ",
+        "-    IpcHandler {",
+        "+    InternalIpc.Handler {",
+        "         function get(): real {",
+        "             return getFor(\"active\");",
+        "         }"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "services/Brightness.qml",
+      "reason": "upstream changed the source of Ryoku adapter qml/services/Brightness.qml since 18e5e002c550: 1 line added, 1 line removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/services/Brightness.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "services/Colours.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/services/Colours.qml"
+    },
+    {
+      "added": 0,
+      "diff": [
+        "@@ -1,107 +0,0 @@",
+        "-pragma Singleton",
+        "-",
+        "-import QtQuick",
+        "-import Quickshell",
+        "-import Quickshell.Io",
+        "-import qs.services",
+        "-",
+        "-Singleton {",
+        "-    id: root",
+        "-",
+        "-    readonly property alias running: props.running",
+        "-    readonly property alias paused: props.paused",
+        "-    readonly property alias elapsed: props.elapsed",
+        "-    property int refCount: 0",
+        "-    property bool needsStart",
+        "-    property list<string> startArgs",
+        "-    property bool needsStop",
+        "-    property bool needsPause",
+        "-",
+        "-    function start(extraArgs = []): void {",
+        "-        needsStart = true;",
+        "-        startArgs = extraArgs;",
+        "-        checkProc.running = true;",
+        "-    }",
+        "-",
+        "-    function stop(): void {",
+        "-        needsStop = true;",
+        "-        checkProc.running = true;",
+        "-    }",
+        "-",
+        "-    function togglePause(): void {",
+        "-        needsPause = true;",
+        "-        checkProc.running = true;",
+        "-    }",
+        "-",
+        "-    PersistentProperties {",
+        "-        id: props",
+        "-",
+        "-        property bool running: false",
+        "-        property bool paused: false",
+        "-        property real elapsed: 0 // Might get too large for int",
+        "-",
+        "-        reloadableId: \"recorder\"",
+        "-    }",
+        "-",
+        "-    Process {",
+        "-        id: checkProc",
+        "-",
+        "-        running: true",
+        "-        command: [\"pidof\", \"gpu-screen-recorder\"]",
+        "-        onExited: code => {",
+        "-            const running = code === 0;",
+        "-",
+        "-            if (running && root.needsStop) {",
+        "-                commandProc.exec([\"caelestia\", \"record\"]);",
+        "-                props.running = false;",
+        "-                props.paused = false;",
+        "-            } else if (running && root.needsPause) {",
+        "-                commandProc.exec([\"caelestia\", \"record\", \"-p\"]);",
+        "-                props.paused = !props.paused;",
+        "-            } else if (!running && root.needsStart) {",
+        "-                commandProc.exec([\"caelestia\", \"record\", ...root.startArgs]);",
+        "-                props.running = true;",
+        "-                props.paused = false;",
+        "-                props.elapsed = 0;",
+        "-            } else if (running !== props.running && !commandProc.running) {",
+        "-                // The recording was started/stopped outside the shell (e.g. via",
+        "-                // keybind), or our command finished without reaching the optimistic state",
+        "-                props.running = running;",
+        "-                props.paused = false;",
+        "-                props.elapsed = 0;",
+        "-            }",
+        "-",
+        "-            root.needsStart = false;",
+        "-            root.needsStop = false;",
+        "-            root.needsPause = false;",
+        "-        }",
+        "-    }",
+        "-",
+        "-    Process {",
+        "-        id: commandProc",
+        "-",
+        "-        // The command owns the transition: `caelestia record` blocks on slurp for",
+        "-        // region captures, and waits for the recorder to finalise the file when",
+        "-        // stopping. Reconcile once it has actually finished.",
+        "-        onExited: checkProc.running = true",
+        "-    }",
+        "-",
+        "-    // Only poll while something is showing the state, i.e. the utilities drawer is open",
+        "-    Timer {",
+        "-        interval: 1000",
+        "-        running: root.refCount > 0",
+        "-        repeat: true",
+        "-        triggeredOnStart: true",
+        "-",
+        "-        onTriggered: checkProc.running = true",
+        "-    }",
+        "-",
+        "-    Connections {",
+        "-        function onSecondsChanged(): void {",
+        "-            props.elapsed++;",
+        "-        }",
+        "-",
+        "-        enabled: props.running && !props.paused",
+        "-        target: Time",
+        "-    }",
+        "-}"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "services/Recorder.qml",
+      "reason": "upstream changed the source of Ryoku adapter qml/services/Recorder.qml since 18e5e002c550: 0 lines added, 107 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/services/Recorder.qml"
+    },
+    {
+      "kind": "removed",
+      "path": "services/Wallpapers.qml",
+      "reason": "upstream removed this file and Ryoku had edited it: drop it, or keep it as Ryoku's own",
+      "target": "qml/services/Wallpapers.qml"
+    },
+    {
+      "added": 3,
+      "diff": [
+        "@@ -8,7 +8,6 @@",
+        " import Quickshell",
+        " import Caelestia.Config",
+        " import qs.services",
+        "-import qs.modules.areapicker",
+        " import qs.modules.background",
+        " import qs.modules.drawers",
+        " import qs.modules.lock",
+        "@@ -24,6 +23,7 @@",
+        "         Notifs;",
+        "         Players;",
+        "         Brightness;",
+        "+        LibConfig;",
+        "         Weather.reload();",
+        " ",
+        "         if (GlobalConfig.utilities.vpn.enabled)",
+        "@@ -43,7 +43,6 @@",
+        "     // Modules",
+        "     Background {}",
+        "     Drawers {}",
+        "-    AreaPicker {}",
+        " ",
+        "     Loader {",
+        "         active: Config.lock.enabled",
+        "@@ -52,7 +51,9 @@",
+        " ",
+        "     // Daemons",
+        "     Shortcuts {}",
+        "+    IpcReceiver {}",
+        "     BatteryMonitor {}",
+        "+    BlurController {}",
+        "     GameMode {}",
+        "     IdleInhibit {}",
+        "     IdleMonitors {}"
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "shell.qml",
+      "reason": "upstream changed the source of Ryoku adapter qml/Scene.qml since 18e5e002c550: 3 lines added, 2 lines removed; the adapter already has 0 of the added lines",
+      "since": "18e5e002c5504e32842fa5d7e0af997f24a8779e",
+      "target": "qml/Scene.qml"
+    },
+    {
+      "kind": "broken",
+      "path": "qml/components/filedialog/FolderContents.qml",
+      "reason": "uses Sizes, which upstream removed",
+      "target": "qml/components/filedialog/FolderContents.qml"
+    },
+    {
+      "kind": "broken",
+      "path": "qml/components/filedialog/Sidebar.qml",
+      "reason": "uses Sizes, which upstream removed",
+      "target": "qml/components/filedialog/Sidebar.qml"
+    },
+    {
+      "kind": "broken",
+      "path": "qml/modules/drawers/ContentWindow.qml",
+      "reason": "uses ScreenCorners, which upstream removed",
+      "target": "qml/modules/drawers/ContentWindow.qml"
+    },
+    {
+      "kind": "broken",
+      "path": "qml/modules/launcher/AppList.qml",
+      "reason": "uses VariantItem, which upstream removed",
+      "target": "qml/modules/launcher/AppList.qml"
+    },
+    {
+      "kind": "broken",
+      "path": "qml/modules/lock/Media.qml",
+      "reason": "uses FadeImage, which upstream moved to qml/components/widgets/FadeImage.qml",
+      "target": "qml/modules/lock/Media.qml"
+    },
+    {
+      "kind": "broken",
+      "path": "qml/modules/sidebar/NotifGroupList.qml",
+      "reason": "uses Notif, which upstream removed",
+      "target": "qml/modules/sidebar/NotifGroupList.qml"
+    },
+    {
+      "kind": "broken",
+      "path": "qml/modules/utilities/cards/Record.qml",
+      "reason": "uses Ref, which upstream removed",
+      "target": "qml/modules/utilities/cards/Record.qml"
+    },
+    {
+      "items": [
+        "IPC target without a name in qml/services/InternalIpc.qml"
+      ],
+      "kind": "shortcut",
+      "path": "data/keybindings.json",
+      "reason": "1 new global shortcut or IPC name(s) need a decision",
+      "target": "data/keybindings.json"
+    }
+  ],
+  "schema": 1
+}
