@@ -12,6 +12,7 @@ import tempfile
 
 from ..catalogue import CatalogueError, ID_PATTERN, generate_category, load_item
 from ..keybindings import item_keybinding_problems
+from . import causes, follow, shared
 from .apply import apply_plan
 from .extractors.model import DeriveError
 from .generate import GenerateError, generate
@@ -119,6 +120,9 @@ def upstream_new(item: Path, integration: Integration, sources: dict) -> tuple[l
                                            if w not in known and "identityExclusions" not in w]
 
 
+SHARED = "added to [shell] shared, because a part loads it by a fixed path"
+
+
 class OpenWork(Exception):
     """The update holds together, but a maintainer has things to fix in its pull request."""
 
@@ -129,7 +133,11 @@ def refused_files(item: Path, integration: Integration, plan, error: Exception) 
     for line in str(error).splitlines():
         found = re.match(rf"subshells/{re.escape(item.name)}/(.+?)(?::\d+)*: (.+)", line)
         if found:
-            reasons.setdefault(found[1], STORE_CHECK + found[2])
+            said = reasons.get(found[1])
+            if said is None:
+                reasons[found[1]] = STORE_CHECK + found[2]
+            elif found[2] not in said.removeprefix(STORE_CHECK).split("\n"):
+                reasons[found[1]] = f"{said}\n{found[2]}"
     if isinstance(error, DeriveError):
         names = [v for entry in integration.raw.get("derive", []) for v in entry.values() if isinstance(v, str)]
         for row in plan.changes:
@@ -209,19 +217,41 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
 
     steps = (validate, lambda: generate_category(root, "subshells", draft=item.name))
     held: dict[str, str] = {}
+    literal: dict[str, str] = {}  # file to add to [shell] shared -> the file that names it
+    sharing = True
     report = None
+
+    def replan():
+        fresh = plan_update(item, integration, sources, held)
+        fresh.new, fresh.blockers = new, plan.blockers
+        fresh.warnings += notes
+        return fresh
+
     while report is None:
+        added = [p for p, user in literal.items() if user not in held and plan.writes.get(p, local_path(item, p).is_file()) not in (None, False)]
+        if added:
+            plan.writes["item.toml"] = shared.declare(local_path(item, "item.toml").read_text(), added).encode()
+            plan.settled[:] = [s for s in plan.settled if s["how"] != SHARED] + [{"file": p, "line": 0, "how": SHARED} for p in added]
         try:
             report = apply_plan(root, item, integration, plan, *steps, derive=derive_step)
         except OpenWork as work:
             plan.todo = work.args[0]
         except Exception as error:
+            if sharing and isinstance(error, CatalogueError):
+                merged = {row["local"] for row in plan.changes if row.get("local")}
+                found = {p: f for p, f in shared.literal_loads(str(error), item.name, lambda p: local_path(item, p).is_file()).items() if f in merged and p not in literal}
+                if found:
+                    literal.update(found)
+                    continue
             if refused := refused_files(item, integration, plan, error):
                 held.update(refused)
-                blockers = plan.blockers
-                plan = plan_update(item, integration, sources, held)
-                plan.new, plan.blockers = new, blockers
-                plan.warnings += notes
+                plan = replan()
+                continue
+            if literal:
+                # a shared file must never cost the update: go on without them
+                literal.clear()
+                sharing, held = False, {}
+                plan = replan()
                 continue
             plan.blockers.append(f"Candidate static validation failed: {error}")
             plan.writes.clear()
@@ -245,6 +275,8 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
 def status(args, item: Path, integration: Integration) -> int:
     from .status import divergence
     sources = open_sources(args, integration) if args.fetch else None
+    if sources:
+        follow.prepare(item, integration, sources)
     report, lock = divergence(item, integration, sources)
     write_item(item, DIVERGENCE, json_bytes(report))
     if sources and lock != load_lock(item):
@@ -259,20 +291,18 @@ def resolve(args, item: Path, integration: Integration) -> int:
     if not args.paths:
         raise UpstreamError("Name the resolved files")
     conflicts, lock = load_conflicts(item), load_lock(item)
-    remaining = []
-    for row in conflicts:
-        if row.get("target") not in args.paths and row["path"] not in args.paths:
-            remaining.append(row)
-            continue
-        if row.get("target") and row.get("kind") not in ("shortcut", "broken"):  # those name Ryoku's own files
+    done, remaining = causes.resolved(conflicts, args.paths)
+    waiting = {row.get("target") for row in causes.unfold(remaining)}
+    for row in done:
+        if row.get("target") and row["target"] not in waiting and row.get("kind") not in ("shortcut", "broken"):  # those name Ryoku's own files
             repo, path = integration.split(row["path"])
             if repo in {u.repo for u in integration.upstreams}:
                 lock[row["target"]] = {"upstream": repo, "path": path, "since": integration.upstream(repo).revision}
-    if len(remaining) == len(conflicts):
+    if not done:
         raise UpstreamError("No listed conflict matches " + ", ".join(args.paths))
     write_item(item, CONFLICTS, json_bytes({"schema": 1, "conflicts": remaining}) if remaining else None)
     write_item(item, LOCK, json_bytes(lock_value(lock)))
-    print(json.dumps({"item": item.name, "resolved": len(conflicts) - len(remaining), "remaining": len(remaining)}))
+    print(json.dumps({"item": item.name, "resolved": len(done), "remaining": len(remaining)}))
     return 0
 
 

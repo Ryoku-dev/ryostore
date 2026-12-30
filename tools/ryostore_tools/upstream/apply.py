@@ -47,7 +47,7 @@ def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePla
     if plan.advanced:
         # Derived files follow this file's key order, so it keeps the one its author wrote.
         writes[CONFIG] = (json.dumps(integration.with_revisions(plan.revisions), indent=2, ensure_ascii=False) + "\n").encode()
-        writes["item.toml"] = paused_metadata((item / "item.toml").read_text()).encode()
+        writes["item.toml"] = paused_metadata(writes.get("item.toml", (item / "item.toml").read_bytes()).decode()).encode()
     previous_credits = json.loads((item / CREDITS).read_text()) if (item / CREDITS).exists() else {"schema": 1, "upstream": [], "local": []}
     for field, rows in (("upstream", plan.commits), ("local", contributors)):
         merged = {row["sha"]: row for row in previous_credits[field]}

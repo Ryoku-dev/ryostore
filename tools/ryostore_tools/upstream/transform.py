@@ -291,5 +291,5 @@ def apply(transforms: list[str], target: str, data: bytes | None) -> bytes | Non
     except UnicodeDecodeError:
         return data
     for rule in transforms:
-        text = _rewrite(text, rule, target)
+        text = rule(text, target) if callable(rule) else _rewrite(text, rule, target)
     return text.encode()
