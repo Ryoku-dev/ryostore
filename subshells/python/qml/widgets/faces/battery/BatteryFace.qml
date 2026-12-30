@@ -13,6 +13,7 @@ Item {
     clip: true
 
     property bool previewMode: false
+    property real surfaceOpacity: 1.0
 
     property real minWidth: 160
     property real minHeight: 60
@@ -49,7 +50,7 @@ Item {
     property bool waveReady: false
 
     function stirWave() {
-        if (!root.waveReady || !root.visible || !root.hasBattery
+        if (!root.waveReady || root.previewMode || !root.visible || !root.hasBattery
                 || root.fillLevel <= 0.0 || root.fillLevel >= 1.0)
             return;
         root.waveActive = true;
@@ -57,7 +58,7 @@ Item {
     }
 
     Behavior on animCapacity {
-        enabled: root.visible
+        enabled: root.visible && !root.previewMode
         NumberAnimation { duration: 1200; easing.type: Easing.OutQuint }
     }
 
@@ -89,7 +90,7 @@ Item {
     property real wavePhase: waveClock.phase
     WaveClock {
         id: waveClock
-        running: root.visible && root.waveActive
+        running: root.visible && !root.previewMode && root.waveActive
         duration: root.isCharging ? 1200 : 3400
     }
     Timer {
@@ -100,8 +101,8 @@ Item {
     }
 
     readonly property string timeString: {
-        if (!hasBattery) return "No battery found";
-        if (!UPower.displayDevice.ready) return "Unknown";
+        if (!hasBattery) return I18n.t("syspanel.battery.not_found", "No battery found");
+        if (!UPower.displayDevice.ready) return I18n.t("lock.unknown", "Unknown");
         if (UPower.displayDevice.state === UPowerDeviceState.FullyCharged) return I18n.t("syspanel.battery.fully_charged");
         let secs = isCharging ? UPower.displayDevice.timeToFull : UPower.displayDevice.timeToEmpty;
         let h = Math.floor(secs / 3600);
@@ -117,18 +118,20 @@ Item {
     HyperionShape.StyleRect {
         id: bgContainer
         anchors.fill: parent
-        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
+        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
         radius: ThemeBackend.borderRadius
         clipContent: true
 
         WallpaperBlur {
             z: -1
+            opacity: root.surfaceOpacity
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare
         }
 
         WaveSurface {
+            id: waveSurface
             anchors.fill: parent
             visible: root.visible && root.hasBattery && root.fillLevel > 0.001
             fill: root.fillLevel
@@ -194,7 +197,7 @@ Item {
                         font.weight: Font.Black
                         font.pixelSize: Math.max(Scaler.s(14), Math.min(Scaler.s(24), root.height * 0.26))
                         color: bRoot.contentTextColor
-                        text: root.hasBattery ? (Math.round(root.animCapacity) + "%") : "No battery found"
+                        text: root.hasBattery ? (Math.round(root.animCapacity) + "%") : I18n.t("syspanel.battery.not_found", "No battery found")
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }
@@ -223,7 +226,7 @@ Item {
             visible: root.hasBattery
             radius: bgContainer.radius
             fillLevel: root.fillLevel
-            waveAmp: waveCanvas.waveAmp
+            waveAmp: waveSurface.amp
             phase: root.wavePhase
 
             BatteryContent {

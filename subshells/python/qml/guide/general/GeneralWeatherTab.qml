@@ -13,7 +13,6 @@ import "../../reusables/guide"
 // storing choices nothing reads.
 GuideTab {
     id: weatherTabRoot
-    deferredStages: 3
 
     onVisibleChanged: {
         if (!visible) {
@@ -148,7 +147,6 @@ GuideTab {
 
             Loader {
                 Layout.fillWidth: true
-                active: weatherTabRoot.deferredStage >= 1
                 sourceComponent: SettingsBlob {
                     opacity: weatherTabRoot.alertsOn ? 1.0 : 0.5
 
@@ -189,7 +187,6 @@ GuideTab {
 
             Loader {
                 Layout.fillWidth: true
-                active: weatherTabRoot.deferredStage >= 2
                 sourceComponent: SettingsBlob {
                     opacity: weatherTabRoot.alertsOn ? 1.0 : 0.5
 
@@ -219,7 +216,6 @@ GuideTab {
 
             Loader {
                 Layout.fillWidth: true
-                active: weatherTabRoot.deferredStage >= 3
                 sourceComponent: SettingsBlob {
                     opacity: weatherTabRoot.alertsOn ? 1.0 : 0.5
 

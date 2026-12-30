@@ -66,8 +66,8 @@ Item {
     readonly property real popupPadding: 4
     readonly property bool popupHovered: popupLoader.item !== null && popupLoader.item.listHovered
     property bool isHoveredOrHighlighted: (btnMa.containsMouse || root.action_highlight) && root.enabled
-    readonly property real charSlotStep: searchField.charSlotStep
-    readonly property real scrollOffset: searchField.scrollOffset
+    readonly property real charSlotStep: searchFieldLoader.item ? searchFieldLoader.item.charSlotStep : 0
+    readonly property real scrollOffset: searchFieldLoader.item ? searchFieldLoader.item.scrollOffset : 0
 
     signal valueChanged(int index, string value)
     signal selected(int index, string value)
@@ -200,9 +200,9 @@ Item {
         if (!root.enabled) return;
         root.isEditing = true;
         root.searchText = "";
-        searchField.clear();
+        if (searchFieldLoader.item) searchFieldLoader.item.clear();
         root.filterData();
-        searchField.forceInputFocus();
+        if (searchFieldLoader.item) searchFieldLoader.item.forceInputFocus();
         root.editingStarted();
         if (root.isPathSelector && legacyPathScanner.item && root.currentValue) {
             legacyPathScanner.item.scanPathFor(root.currentValue, function(lines) { root.mergeOptions(lines); });
@@ -215,7 +215,6 @@ Item {
     function stopEditing() {
         root.isEditing = false;
         root.searchText = "";
-        searchField.clear();
         root.filteredOptions = root.options;
     }
 
@@ -251,7 +250,7 @@ Item {
     }
 
     function updateScroll() {
-        searchField.updateScroll();
+        if (searchFieldLoader.item) searchFieldLoader.item.updateScroll();
     }
 
     onOptionsChanged: {
@@ -311,71 +310,74 @@ Item {
                     verticalAlignment: Text.AlignVCenter
                 }
 
-                AnimatedCharField {
-                    id: searchField
+                Loader {
+                    id: searchFieldLoader
                     anchors.fill: parent
-                    visible: root.isEditing
-                    placeholderText: root.placeholderText
-                    fontFamily: root.fontFamily
-                    fontPixelSize: root.fontPixelSize
-                    textColor: root.textColor
-                    placeholderColor: root.subTextColor
-                    placeholderOpacity: 0.45
-                    selectionColor: root.accentColor
-                    caretColor: root.accentColor
-                    horizontalAlignment: TextInput.AlignLeft
-                    charSpacing: root.charSpacing
-                    enabled: root.enabled && root.isEditing
-                    actionHighlight: root.action_highlight
-                    caretVisible: root.isEditing && (hasFocus || root.action_highlight)
-                    caretBlinkRunning: caretVisible
-                    handleEscape: true
+                    active: root.isEditing
+                    visible: active
+                    sourceComponent: AnimatedCharField {
+                        id: searchField
+                        anchors.fill: parent
+                        placeholderText: root.placeholderText
+                        fontFamily: root.fontFamily
+                        fontPixelSize: root.fontPixelSize
+                        textColor: root.textColor
+                        placeholderColor: root.subTextColor
+                        placeholderOpacity: 0.45
+                        selectionColor: root.accentColor
+                        caretColor: root.accentColor
+                        horizontalAlignment: TextInput.AlignLeft
+                        charSpacing: root.charSpacing
+                        enabled: root.enabled && root.isEditing
+                        actionHighlight: root.action_highlight
+                        caretVisible: root.isEditing && (hasFocus || root.action_highlight)
+                        caretBlinkRunning: caretVisible
+                        handleEscape: true
 
-                    onTextEdited: function(newText) {
-                        if (root.isEditing) {
-                            root.searchText = newText;
-                            if (typeof Sounds !== "undefined") {
+                        onTextEdited: function(newText) {
+                            if (root.isEditing) {
+                                root.searchText = newText;
                                 Sounds.playSfx(root.keySound);
-                            }
-                            root.filterData();
-                            root.searchChanged(newText);
-                            if (root.isPathSelector && legacyPathScanner.item && newText.length > 0) {
-                                legacyPathScanner.item.scheduleScanFor(newText, function(lines) { root.mergeOptions(lines); });
+                                root.filterData();
+                                root.searchChanged(newText);
+                                if (root.isPathSelector && legacyPathScanner.item && newText.length > 0) {
+                                    legacyPathScanner.item.scheduleScanFor(newText, function(lines) { root.mergeOptions(lines); });
+                                }
                             }
                         }
-                    }
 
-                    onInputActiveFocusChanged: function(active) {
-                        if (!active && !root.isOpen) {
+                        onInputActiveFocusChanged: function(active) {
+                            if (!active && !root.isOpen) {
+                                root.stopEditing();
+                            }
+                        }
+
+                        onEscapePressed: {
+                            root.hidePopup();
                             root.stopEditing();
                         }
-                    }
 
-                    onEscapePressed: {
-                        root.hidePopup();
-                        root.stopEditing();
-                    }
-
-                    onAccepted: function(finalText) {
-                        let textVal = finalText.trim();
-                        if (root.filteredOptions.length > 0) {
-                            let actualValue = root.filteredOptions[0];
-                            let actualIndex = root.options.indexOf(actualValue);
-                            if (actualIndex !== -1) {
-                                if (root.currentIndex !== actualIndex) {
-                                    root.currentIndex = actualIndex;
-                                    root.valueChanged(actualIndex, actualValue);
+                        onAccepted: function(finalText) {
+                            let textVal = finalText.trim();
+                            if (root.filteredOptions.length > 0) {
+                                let actualValue = root.filteredOptions[0];
+                                let actualIndex = root.options.indexOf(actualValue);
+                                if (actualIndex !== -1) {
+                                    if (root.currentIndex !== actualIndex) {
+                                        root.currentIndex = actualIndex;
+                                        root.valueChanged(actualIndex, actualValue);
+                                    }
+                                    root.selected(actualIndex, actualValue);
                                 }
-                                root.selected(actualIndex, actualValue);
+                            } else if (root.isPathSelector && textVal !== "") {
+                                let expandedVal = (textVal.startsWith("~") && Caching.home !== "") ? (Caching.home + textVal.slice(1)) : textVal;
+                                root.selectOrInsertOption(expandedVal);
+                            } else if (root.allowCustomValue && textVal !== "") {
+                                root.customAccepted(textVal);
                             }
-                        } else if (root.isPathSelector && textVal !== "") {
-                            let expandedVal = (textVal.startsWith("~") && Caching.home !== "") ? (Caching.home + textVal.slice(1)) : textVal;
-                            root.selectOrInsertOption(expandedVal);
-                        } else if (root.allowCustomValue && textVal !== "") {
-                            root.customAccepted(textVal);
+                            root.hidePopup();
+                            root.stopEditing();
                         }
-                        root.hidePopup();
-                        root.stopEditing();
                     }
                 }
             }
@@ -398,9 +400,17 @@ Item {
             anchors.fill: parent
             radius: parent.radius
             color: AuditTheme.Theme.onSurface
-            visible: !glass.active
+            visible: !glass.active && root.flashOpacity > 0.001
             opacity: root.flashOpacity
-            PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
+        }
+
+        NumberAnimation {
+            id: btnFlashAnim
+            target: root
+            property: "flashOpacity"
+            to: 0
+            duration: 400
+            easing.type: Easing.OutExpo
         }
 
         SequentialAnimation {
@@ -422,9 +432,7 @@ Item {
                 root.flashOpacity = 0.2;
                 btnFlashAnim.start();
 
-                if (typeof Sounds !== "undefined") {
-                    Sounds.playSfx(root.clickSound);
-                }
+                Sounds.playSfx(root.clickSound);
                 root.clicked();
 
                 if (root.isEditing) {
@@ -476,7 +484,6 @@ Item {
                 id: popupBg
                 radius: Math.min(root.cornerRadius, 16)
                 color: popupGlass.active ? "transparent" : root.dropdownColor
-                layer.enabled: !ThemeBackend.liquidGlass
                 property var glassBackdropItem: root.glassBackdrop
 
                 GlassFill {
@@ -508,9 +515,12 @@ Item {
 
             onClosed: {
                 root.closed();
-                if (!searchField.hasFocus) {
+                if (!searchFieldLoader.item || !searchFieldLoader.item.hasFocus) {
                     root.stopEditing();
                 }
+                Qt.callLater(function() {
+                    if (!root.isOpen) popupLoader.active = false;
+                });
             }
 
             enter: Transition {
@@ -644,9 +654,7 @@ Item {
                         onTriggered: {
                             if (!delegateRect.shown) {
                                 delegateRect.shown = true;
-                                if (typeof Sounds !== "undefined") {
-                                    Sounds.playSfx(root.listSound, 0.75);
-                                }
+                                Sounds.playSfx(root.listSound, 0.75);
                             }
                         }
                     }
@@ -715,9 +723,17 @@ Item {
                         anchors.fill: parent
                         radius: parent.radius
                         color: AuditTheme.Theme.onSurface
-                        visible: !delegateGlass.active
+                        visible: !delegateGlass.active && delegateRect.flashOpacity > 0.001
                         opacity: delegateRect.flashOpacity
-                        PropertyAnimation on opacity { id: itemFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
+                    }
+
+                    NumberAnimation {
+                        id: itemFlashAnim
+                        target: delegateRect
+                        property: "flashOpacity"
+                        to: 0
+                        duration: 400
+                        easing.type: Easing.OutExpo
                     }
 
                     Text {
@@ -761,9 +777,7 @@ Item {
                             }
                             popup.close();
                             root.stopEditing();
-                            if (typeof Sounds !== "undefined") {
-                                Sounds.playSfx(root.clickSound);
-                            }
+                            Sounds.playSfx(root.clickSound);
                         }
                     }
                 }

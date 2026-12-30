@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import "../../"
 import "AppMatcherInternal.js" as Internal
 
 Item {
@@ -28,7 +29,7 @@ Item {
     }
 
     function rebuild() {
-        let entries = (typeof DesktopEntries !== "undefined" && DesktopEntries.applications && DesktopEntries.applications.values)
+        let entries = (DesktopEntries.applications && DesktopEntries.applications.values)
             ? DesktopEntries.applications.values : [];
         let byId = {};
         let idKeys = {};
@@ -65,7 +66,7 @@ Item {
         let cidKey = canonicalId(key);
         let tail = cidKey.substring(cidKey.lastIndexOf(".") + 1);
         let id = Internal.lookupKey(key, cidKey, tail);
-        if (id === undefined && typeof DesktopEntries !== "undefined" && typeof DesktopEntries.heuristicLookup === "function") {
+        if (id === undefined && typeof DesktopEntries.heuristicLookup === "function") {
             let found = DesktopEntries.heuristicLookup(String(appId));
             if (found && found.id) id = canonicalId(found.id);
         }
@@ -87,7 +88,7 @@ Item {
     }
 
     Connections {
-        target: (typeof DesktopEntries !== "undefined") ? DesktopEntries : null
+        target: DesktopEntries
         function onApplicationsChanged() {
             Internal.markDirty();
             root.indexChanged();
@@ -129,26 +130,23 @@ Item {
         });
     }
 
+    readonly property string missingIcon: Caching.serpantinumDir + "/assets/missing-icon.png"
+
     function iconSource(icon) {
         let ic = String(icon || "");
         if (ic === "") return "";
+        if (ic.startsWith("image://icon/") && ic.indexOf("?") === -1) return ic + "?fallback=" + root.missingIcon;
         if (ic.startsWith("file://") || ic.startsWith("image://") || ic.startsWith("http://") || ic.startsWith("https://")) return ic;
-        if (ic.startsWith("/")) return "file://" + ic;
-        return "image://icon/" + ic.replace(/\.(png|svg|xpm|ico)$/i, "");
+        if (ic.startsWith("/")) return Caching.fileUrl(ic);
+        return "image://icon/" + ic.replace(/\.(png|svg|xpm|ico)$/i, "") + "?fallback=" + root.missingIcon;
     }
 
-    property var missingIconCache: ({})
-
-    function iconMissing(source) {
-        let src = String(source || "");
-        if (!src.startsWith("image://icon/") || src.indexOf("?") !== -1) return false;
-        let name = src.substring(13);
-        if (root.missingIconCache[name] === undefined) root.missingIconCache[name] = Quickshell.iconPath(name, true) === "";
-        return root.missingIconCache[name];
+    function iconMissing(image) {
+        return image.implicitWidth <= 2;
     }
 
     Connections {
-        target: (typeof DesktopEntries !== "undefined" && DesktopEntries.applications) ? DesktopEntries.applications : null
+        target: DesktopEntries.applications ? DesktopEntries.applications : null
         function onValuesChanged() {
             Internal.markDirty();
             root.indexChanged();

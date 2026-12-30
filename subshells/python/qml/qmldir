@@ -48,6 +48,10 @@ singleton FocusTimer 1.0 singletons/system/FocusTimer.qml
 singleton Updater 1.0 singletons/system/Updater.qml
 singleton FirstLaunch 1.0 singletons/system/FirstLaunch.qml
 singleton WhatsNew 1.0 singletons/system/WhatsNew.qml
+singleton PluginManager 1.0 plugins/PluginManager.qml
+PluginPart 1.0 plugins/PluginPart.qml
+PluginParts 1.0 plugins/PluginParts.qml
+PluginTabs 1.0 plugins/PluginTabs.qml
 singleton CommunityPresets 1.0 singletons/system/CommunityPresets.qml
 singleton ShellSurfaces 1.0 singletons/system/ShellSurfaces.qml
 singleton SurfaceRegistry 1.0 singletons/system/SurfaceRegistry.qml
@@ -71,3 +75,7 @@ singleton ShellRouter 1.0 singletons/widgetcontrols/ShellRouter.qml
 singleton WidgetSync 1.0 singletons/widgetcontrols/WidgetSync.qml
 
 singleton Runtime 1.0 singletons/system/Runtime.qml
+PrivacyPopout 1.0 popouts/PrivacyPopout.qml
+singleton Privacy 1.0 singletons/system/Privacy.qml
+singleton ScreenTime 1.0 singletons/info/ScreenTime.qml
+singleton PrivacyMenuController 1.0 singletons/widgetcontrols/PrivacyMenuController.qml

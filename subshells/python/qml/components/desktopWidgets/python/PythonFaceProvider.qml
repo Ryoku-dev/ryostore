@@ -30,7 +30,7 @@ Item {
         ? Qt.size(prov.screenW, prov.screenH)
         : prov.stretchWidth
         ? Qt.size(prov.screenW, prov._defaultSize(prov.faceId).height)
-        : prov._defaultSize(prov.faceId)
+        : prov._variantSize(prov.faceId + ":" + prov.variant) || prov._defaultSize(prov.faceId)
     readonly property size naturalSize: prov._naturalSize(prov.item, prov.defaultSize)
     readonly property real effectiveScale: prov.scaleOverride > 0 ? prov.scaleOverride : 1
 
@@ -39,6 +39,19 @@ Item {
     visible: false
     width: 0
     height: 0
+
+    function _variantSize(key) {
+        switch (key) {
+        case "music:cover":       return Qt.size(300, 300);
+        case "weather:material":  return Qt.size(400, 260);
+        case "github:compact":    return Qt.size(300, 210);
+        case "wellbeing:compact": return Qt.size(280, 104);
+        case "wellbeing:circle":  return Qt.size(160, 160);
+        case "wellbeing:week":    return Qt.size(360, 235);
+        case "calendar:month":    return Qt.size(300, 320);
+        }
+        return null;
+    }
 
     function _defaultSize(id) {
         switch (id) {
@@ -58,6 +71,10 @@ Item {
         case "notes":      return Qt.size(360, 260);
         case "text":       return Qt.size(320, 90);
         case "timer":      return Qt.size(360, 280);
+        case "video":      return Qt.size(320, 180);
+        case "uptime":     return Qt.size(280, 280);
+        case "wellbeing":  return Qt.size(360, 290);
+        case "calendar":   return Qt.size(280, 300);
         }
         return Qt.size(240, 160);
     }
@@ -105,6 +122,19 @@ Item {
         case "time:materialAnalog":   return cTimeMaterialAnalog;
         case "time:lumen":            return cTimeLumen;
         case "time:stretched":        return cTimeStretched;
+        case "music:cover":           return cMusicCover;
+        case "weather:material":      return cWeatherMaterial;
+        case "video:rect":            return cVideoRect;
+        case "video:rounded":         return cVideoRounded;
+        case "video:round":           return cVideoRound;
+        case "uptime:default":        return cUptime;
+        case "wellbeing:default":     return cWellbeing;
+        case "wellbeing:compact":     return cWellbeingCompact;
+        case "wellbeing:circle":      return cWellbeingCircle;
+        case "wellbeing:week":        return cWellbeingWeek;
+        case "calendar:default":      return cCalendar;
+        case "calendar:month":        return cCalendarMonth;
+        case "github:compact":        return cGithubCompact;
         case "music:full":            return cMusicFull;
         case "music:round":           return cMusicRound;
         case "music:lyrics":          return cMusicLyrics;
@@ -214,4 +244,17 @@ Item {
     Component { id: cBattery; PythonFaces.BatteryFace {} }
     Component { id: cBatteryCircle; PythonFaces.BatteryFaceCircle {} }
     Component { id: cGithub; PythonFaces.GithubFace {} }
+    Component { id: cGithubCompact; PythonFaces.GithubFaceCompact {} }
+    Component { id: cMusicCover; PythonFaces.MusicFaceCover {} }
+    Component { id: cWeatherMaterial; PythonFaces.WeatherFaceMaterial {} }
+    Component { id: cVideoRect; PythonFaces.VideoFaceRect { imagePath: prov.imagePath } }
+    Component { id: cVideoRounded; PythonFaces.VideoFaceRounded { imagePath: prov.imagePath } }
+    Component { id: cVideoRound; PythonFaces.VideoFaceRound { imagePath: prov.imagePath } }
+    Component { id: cUptime; PythonFaces.UptimeFace {} }
+    Component { id: cWellbeing; PythonFaces.WellbeingFace {} }
+    Component { id: cWellbeingCompact; PythonFaces.WellbeingFaceCompact {} }
+    Component { id: cWellbeingCircle; PythonFaces.WellbeingFaceCircle {} }
+    Component { id: cWellbeingWeek; PythonFaces.WellbeingFaceWeek {} }
+    Component { id: cCalendar; PythonFaces.CalendarFace {} }
+    Component { id: cCalendarMonth; PythonFaces.CalendarFaceMonth {} }
 }

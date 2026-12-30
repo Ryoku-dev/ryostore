@@ -168,6 +168,9 @@
     "data/colorschemes/python-night-owl.json": {
       "class": "ryoku-only"
     },
+    "data/colorschemes/python-nightfox.json": {
+      "class": "ryoku-only"
+    },
     "data/colorschemes/python-nord.json": {
       "class": "ryoku-only"
     },
@@ -453,6 +456,9 @@
     "data/presets/python-night-owl.json": {
       "class": "ryoku-only"
     },
+    "data/presets/python-nightfox.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/python-nord.json": {
       "class": "ryoku-only"
     },
@@ -611,127 +617,136 @@
     "qml/assets/agents/opencode-mark.svg": {
       "class": "ryoku-only"
     },
+    "qml/assets/community/allowlist.json": {
+      "class": "ryoku-only"
+    },
     "qml/assets/languages/ar.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/ar.json"
     },
     "qml/assets/languages/az.json": {
       "class": "patched",
-      "lines": 4,
+      "lines": 161,
       "upstream": "src/assets/languages/az.json"
     },
     "qml/assets/languages/bg.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/bg.json"
+    },
+    "qml/assets/languages/bn.json": {
+      "class": "identical",
+      "upstream": "src/assets/languages/bn.json"
     },
     "qml/assets/languages/de.json": {
       "class": "patched",
-      "lines": 30,
+      "lines": 188,
       "upstream": "src/assets/languages/de.json"
     },
     "qml/assets/languages/en.json": {
       "class": "patched",
-      "lines": 55,
+      "lines": 202,
       "upstream": "src/assets/languages/en.json"
     },
     "qml/assets/languages/es.json": {
       "class": "patched",
-      "lines": 30,
+      "lines": 188,
       "upstream": "src/assets/languages/es.json"
     },
     "qml/assets/languages/fa.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/fa.json"
     },
     "qml/assets/languages/fr.json": {
       "class": "patched",
-      "lines": 28,
+      "lines": 186,
       "upstream": "src/assets/languages/fr.json"
     },
     "qml/assets/languages/hi.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/hi.json"
     },
     "qml/assets/languages/hr.json": {
-      "class": "identical",
+      "class": "patched",
+      "lines": 157,
       "upstream": "src/assets/languages/hr.json"
     },
     "qml/assets/languages/hy.json": {
       "class": "patched",
-      "lines": 4,
+      "lines": 161,
       "upstream": "src/assets/languages/hy.json"
     },
     "qml/assets/languages/id.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/id.json"
     },
     "qml/assets/languages/it.json": {
       "class": "patched",
-      "lines": 30,
+      "lines": 188,
       "upstream": "src/assets/languages/it.json"
     },
     "qml/assets/languages/ja.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/ja.json"
     },
     "qml/assets/languages/ko.json": {
       "class": "patched",
-      "lines": 4,
+      "lines": 161,
       "upstream": "src/assets/languages/ko.json"
     },
     "qml/assets/languages/nl.json": {
       "class": "patched",
-      "lines": 28,
+      "lines": 186,
       "upstream": "src/assets/languages/nl.json"
     },
     "qml/assets/languages/pl.json": {
       "class": "patched",
-      "lines": 28,
+      "lines": 186,
       "upstream": "src/assets/languages/pl.json"
     },
     "qml/assets/languages/pt.json": {
       "class": "patched",
-      "lines": 30,
+      "lines": 188,
       "upstream": "src/assets/languages/pt.json"
     },
     "qml/assets/languages/ru.json": {
       "class": "patched",
-      "lines": 30,
+      "lines": 188,
       "upstream": "src/assets/languages/ru.json"
     },
     "qml/assets/languages/sr.json": {
-      "class": "identical",
+      "class": "patched",
+      "lines": 157,
       "upstream": "src/assets/languages/sr.json"
     },
     "qml/assets/languages/tr.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/tr.json"
     },
     "qml/assets/languages/ua.json": {
       "class": "patched",
-      "lines": 30,
+      "lines": 188,
       "upstream": "src/assets/languages/ua.json"
     },
     "qml/assets/languages/vi.json": {
       "class": "patched",
-      "lines": 4,
+      "lines": 161,
       "upstream": "src/assets/languages/vi.json"
     },
     "qml/assets/languages/zh.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/zh.json"
     },
     "qml/assets/languages/zh_tw.json": {
       "class": "patched",
-      "lines": 2,
+      "lines": 159,
       "upstream": "src/assets/languages/zh_tw.json"
     },
     "qml/assets/logo-pixel.png": {
@@ -742,6 +757,19 @@
       "class": "patched",
       "lines": 109,
       "upstream": "src/assets/logo.svg"
+    },
+    "qml/assets/missing-icon.png": {
+      "class": "identical",
+      "upstream": "src/assets/missing-icon.png"
+    },
+    "qml/assets/presets/christmas.json": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/presets/christmas_bar.png": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/presets/christmas_dock.png": {
+      "class": "ryoku-only"
     },
     "qml/assets/pushy-christmas.gif": {
       "class": "identical",
@@ -863,6 +891,48 @@
       "class": "identical",
       "upstream": "src/assets/shaders/effects/liquid_glass.frag.qsb"
     },
+    "qml/assets/shaders/effects/lock_blizzard.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_blizzard.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_burn.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_burn.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_curl.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_curl.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_drop.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_drop.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_flip.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_flip.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_glitch.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_glitch.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_shatter.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/effects/lock_shatter.frag.qsb": {
+      "class": "ryoku-only"
+    },
     "qml/assets/shaders/effects/screen_wipe.frag": {
       "class": "identical",
       "upstream": "src/assets/shaders/effects/screen_wipe.frag"
@@ -959,6 +1029,24 @@
     "qml/assets/shaders/gauges/history_graph.frag.qsb": {
       "class": "identical",
       "upstream": "src/assets/shaders/gauges/history_graph.frag.qsb"
+    },
+    "qml/assets/shaders/lock/fingerprint_ring.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/lock/fingerprint_ring.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/lock/fingerprint_success.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/lock/fingerprint_success.frag.qsb": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/transitions/wallpaper_transition.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/transitions/wallpaper_transition.frag.qsb": {
+      "class": "ryoku-only"
     },
     "qml/assets/shaders/ui/checkbox.frag": {
       "class": "identical",
@@ -1071,6 +1159,14 @@
       "class": "identical",
       "upstream": "src/assets/shaders/widgets/candy_stripes.frag.qsb"
     },
+    "qml/assets/shaders/widgets/focus_prism.frag": {
+      "class": "identical",
+      "upstream": "src/assets/shaders/widgets/focus_prism.frag"
+    },
+    "qml/assets/shaders/widgets/focus_prism.frag.qsb": {
+      "class": "identical",
+      "upstream": "src/assets/shaders/widgets/focus_prism.frag.qsb"
+    },
     "qml/assets/shaders/widgets/pacman.frag": {
       "class": "identical",
       "upstream": "src/assets/shaders/widgets/pacman.frag"
@@ -1086,6 +1182,12 @@
     "qml/assets/shaders/widgets/snake.frag.qsb": {
       "class": "identical",
       "upstream": "src/assets/shaders/widgets/snake.frag.qsb"
+    },
+    "qml/assets/shaders/widgets/widget_outline.frag": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/shaders/widgets/widget_outline.frag.qsb": {
+      "class": "ryoku-only"
     },
     "qml/assets/shaders/widgets/workspace_morph.frag": {
       "class": "identical",
@@ -1210,6 +1312,27 @@
     "qml/assets/sounds/reusables/toggle/sfx.wav": {
       "class": "identical",
       "upstream": "src/assets/sounds/reusables/toggle/sfx.wav"
+    },
+    "qml/assets/sounds/start/background.wav": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/sounds/start/exit.wav": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/sounds/start/pop_author.wav": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/sounds/start/start.wav": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/sounds/start/transition_serp.wav": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/sounds/start/type.wav": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/sounds/start/wave.wav": {
+      "class": "ryoku-only"
     },
     "qml/assets/sounds/system/quick_click.wav": {
       "class": "identical",
@@ -1612,9 +1735,27 @@
       "lines": 4,
       "upstream": "src/assets/tutorial.json"
     },
+    "qml/assets/wallpapers/christmas.jpg": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/widgets/dashboard.json": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/widgets/desk_clock.json": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/widgets/media_station.json": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/widgets/minimal.json": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/widgets/system_monitor.json": {
+      "class": "ryoku-only"
+    },
     "qml/bar/Bar.qml": {
       "class": "patched",
-      "lines": 217,
+      "lines": 220,
       "upstream": "src/quickshell/bar/Bar.qml"
     },
     "qml/bar/BarFaceBase.qml": {
@@ -1634,7 +1775,7 @@
     },
     "qml/bar/BarModuleRegistry.qml": {
       "class": "patched",
-      "lines": 14,
+      "lines": 18,
       "upstream": "src/quickshell/bar/BarModuleRegistry.qml"
     },
     "qml/bar/BarPillFaceBase.qml": {
@@ -1649,7 +1790,7 @@
     },
     "qml/bar/faces/bat/BatFace.qml": {
       "class": "patched",
-      "lines": 78,
+      "lines": 81,
       "upstream": "src/quickshell/bar/faces/bat/BatFace.qml"
     },
     "qml/bar/faces/bt/BtFace.qml": {
@@ -1686,24 +1827,46 @@
     "qml/bar/faces/christmas/qmldir": {
       "class": "adapter"
     },
+    "qml/bar/faces/dock/BarDockButton.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/bar/faces/dock/BarDockButton.qml"
+    },
+    "qml/bar/faces/dock/BarDockFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/bar/faces/dock/BarDockFace.qml"
+    },
+    "qml/bar/faces/dock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/bar/faces/focus/DefaultFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/bar/faces/focus/DefaultFace.qml"
+    },
     "qml/bar/faces/focus/FocusFace.qml": {
       "class": "patched",
-      "lines": 12,
+      "lines": 14,
       "upstream": "src/quickshell/bar/faces/focus/FocusFace.qml"
+    },
+    "qml/bar/faces/focus/PrismFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/bar/faces/focus/PrismFace.qml"
+    },
+    "qml/bar/faces/focus/qmldir": {
+      "class": "adapter"
     },
     "qml/bar/faces/info/InfoFace.qml": {
       "class": "patched",
-      "lines": 26,
+      "lines": 43,
       "upstream": "src/quickshell/bar/faces/info/InfoFace.qml"
     },
     "qml/bar/faces/kb/KbFace.qml": {
       "class": "patched",
-      "lines": 32,
+      "lines": 34,
       "upstream": "src/quickshell/bar/faces/kb/KbFace.qml"
     },
     "qml/bar/faces/left/ActionsFace.qml": {
       "class": "patched",
-      "lines": 22,
+      "lines": 21,
       "upstream": "src/quickshell/bar/faces/left/ActionsFace.qml"
     },
     "qml/bar/faces/media/MediaChristmasDecor.qml": {
@@ -1718,6 +1881,20 @@
     "qml/bar/faces/media/qmldir": {
       "class": "adapter"
     },
+    "qml/bar/faces/mic/MicFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/bar/faces/mic/MicFace.qml"
+    },
+    "qml/bar/faces/mic/qmldir": {
+      "class": "adapter"
+    },
+    "qml/bar/faces/privacy/PrivacyFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/bar/faces/privacy/PrivacyFace.qml"
+    },
+    "qml/bar/faces/privacy/qmldir": {
+      "class": "adapter"
+    },
     "qml/bar/faces/sysmon/SysMonBauble.qml": {
       "class": "patched",
       "lines": 2,
@@ -1725,7 +1902,7 @@
     },
     "qml/bar/faces/sysmon/SysMonFace.qml": {
       "class": "patched",
-      "lines": 18,
+      "lines": 16,
       "upstream": "src/quickshell/bar/faces/sysmon/SysMonFace.qml"
     },
     "qml/bar/faces/sysmon/qmldir": {
@@ -1733,7 +1910,7 @@
     },
     "qml/bar/faces/timedate/BadgeFace.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": 11,
       "upstream": "src/quickshell/bar/faces/timedate/BadgeFace.qml"
     },
     "qml/bar/faces/timedate/ChristmasFace.qml": {
@@ -1765,7 +1942,7 @@
     },
     "qml/bar/faces/tray/TrayFace.qml": {
       "class": "patched",
-      "lines": 30,
+      "lines": 33,
       "upstream": "src/quickshell/bar/faces/tray/TrayFace.qml"
     },
     "qml/bar/faces/tray/TrayHalloweenDecor.qml": {
@@ -1785,14 +1962,24 @@
       "lines": 3,
       "upstream": "src/quickshell/bar/faces/vol/VolFace.qml"
     },
+    "qml/bar/faces/vol/qmldir": {
+      "class": "adapter"
+    },
     "qml/bar/faces/weather/WeatherFace.qml": {
       "class": "patched",
       "lines": 2,
       "upstream": "src/quickshell/bar/faces/weather/WeatherFace.qml"
     },
+    "qml/bar/faces/wellbeing/WellbeingFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/bar/faces/wellbeing/WellbeingFace.qml"
+    },
+    "qml/bar/faces/wellbeing/qmldir": {
+      "class": "adapter"
+    },
     "qml/bar/faces/wifi/WifiFace.qml": {
       "class": "patched",
-      "lines": 234,
+      "lines": 254,
       "upstream": "src/quickshell/bar/faces/wifi/WifiFace.qml"
     },
     "qml/bar/faces/workspaces/ChristmasFace.qml": {
@@ -1827,6 +2014,10 @@
       "class": "patched",
       "lines": 3,
       "upstream": "src/quickshell/bar/faces/workspaces/SlidingHighlight.qml"
+    },
+    "qml/bar/faces/workspaces/SteppedMotion.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/bar/faces/workspaces/SteppedMotion.qml"
     },
     "qml/bar/faces/workspaces/TraceFace.qml": {
       "class": "identical",
@@ -1865,7 +2056,7 @@
     },
     "qml/calendar/CalendarPopup.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": 3,
       "upstream": "src/quickshell/calendar/CalendarPopup.qml"
     },
     "qml/calendar/Dashboard.qml": {
@@ -1879,7 +2070,34 @@
     "qml/calendar/qmldir": {
       "class": "adapter"
     },
+    "qml/clipboard/Clipboard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/clipboard/ClipboardButtonChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/clipboard/ClipboardChristmasOver.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/clipboard/ClipboardChristmasUnder.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/clipboard/ClipboardControlGlow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/clipboard/ClipboardInputChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/clipboard/qmldir": {
+      "class": "adapter"
+    },
     "qml/components/bar/python/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/clipboard/python-clipboard/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/clipboard/python-clipboard/component.toml": {
       "class": "adapter"
     },
     "qml/components/desktopWidgets/python/PythonFaceProvider.qml": {
@@ -1913,6 +2131,9 @@
       "class": "adapter"
     },
     "qml/components/desktopWidgets/python/options/PythonBatteryOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonCalendarOptions.qml": {
       "class": "adapter"
     },
     "qml/components/desktopWidgets/python/options/PythonCircleOptions.qml": {
@@ -1957,13 +2178,22 @@
     "qml/components/desktopWidgets/python/options/PythonTimerOptions.qml": {
       "class": "adapter"
     },
+    "qml/components/desktopWidgets/python/options/PythonUptimeOptions.qml": {
+      "class": "adapter"
+    },
     "qml/components/desktopWidgets/python/options/PythonUserOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonVideoOptions.qml": {
       "class": "adapter"
     },
     "qml/components/desktopWidgets/python/options/PythonVisualizerOptions.qml": {
       "class": "adapter"
     },
     "qml/components/desktopWidgets/python/options/PythonWeatherOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonWellbeingOptions.qml": {
       "class": "adapter"
     },
     "qml/components/desktopWidgets/python/roster.json": {
@@ -1976,6 +2206,9 @@
       "class": "adapter"
     },
     "qml/components/launcher/python/Preview.qml": {
+      "class": "adapter"
+    },
+    "qml/components/lockscreen/python-lock/component.toml": {
       "class": "adapter"
     },
     "qml/components/notification/python-notifications/Main.qml": {
@@ -2002,22 +2235,31 @@
     "qml/components/sidebar/python-syspanel/component.toml": {
       "class": "adapter"
     },
+    "qml/components/wallpaperPicker/python-wallpapers/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/wallpaperPicker/python-wallpapers/component.toml": {
+      "class": "adapter"
+    },
     "qml/dock/AppMenu.qml": {
       "class": "adapter"
     },
+    "qml/dock/DockAppPicker.qml": {
+      "class": "ryoku-only"
+    },
     "qml/dock/PythonDock.qml": {
       "class": "patched",
-      "lines": 2860,
+      "lines": 2504,
       "upstream": "src/quickshell/dock/Dock.qml"
     },
     "qml/guide/AboutTab.qml": {
       "class": "patched",
-      "lines": 65,
+      "lines": 45,
       "upstream": "src/quickshell/guide/AboutTab.qml"
     },
     "qml/guide/DockTab.qml": {
       "class": "patched",
-      "lines": 1229,
+      "lines": 85,
       "upstream": "src/quickshell/guide/DockTab.qml"
     },
     "qml/guide/GuideContent.qml": {
@@ -2026,7 +2268,7 @@
     },
     "qml/guide/GuidePopup.qml": {
       "class": "patched",
-      "lines": 80,
+      "lines": 54,
       "upstream": "src/quickshell/guide/GuidePopup.qml"
     },
     "qml/guide/GuideSearch.js": {
@@ -2047,13 +2289,16 @@
       "class": "identical",
       "upstream": "src/quickshell/guide/GuideTab.qml"
     },
+    "qml/guide/IdleTab.qml": {
+      "class": "ryoku-only"
+    },
     "qml/guide/LauncherTab.qml": {
       "class": "identical",
       "upstream": "src/quickshell/guide/LauncherTab.qml"
     },
     "qml/guide/OnScreenDisplayTab.qml": {
       "class": "patched",
-      "lines": 26,
+      "lines": 14,
       "upstream": "src/quickshell/guide/OnScreenDisplayTab.qml"
     },
     "qml/guide/SettingsWindow.qml": {
@@ -2061,7 +2306,7 @@
     },
     "qml/guide/WelcomeTab.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 2,
       "upstream": "src/quickshell/guide/WelcomeTab.qml"
     },
     "qml/guide/bar/BarGeneralTab.qml": {
@@ -2103,6 +2348,18 @@
     "qml/guide/bar/general/qmldir": {
       "class": "adapter"
     },
+    "qml/guide/bar/modules/BarDockAppPicker.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/guide/bar/modules/BarDockAppPicker.qml"
+    },
+    "qml/guide/bar/modules/BarDockAppsEditor.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/guide/bar/modules/BarDockAppsEditor.qml"
+    },
+    "qml/guide/bar/modules/BarDockCard.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/guide/bar/modules/BarDockCard.qml"
+    },
     "qml/guide/bar/modules/BarMediaCard.qml": {
       "class": "patched",
       "lines": 26,
@@ -2132,6 +2389,9 @@
       "lines": 38,
       "upstream": "src/quickshell/guide/bar/modules/BarModulesSettings.qml"
     },
+    "qml/guide/bar/modules/BarPluginCard.qml": {
+      "class": "adapter"
+    },
     "qml/guide/bar/modules/BarPreviewWidget.qml": {
       "class": "identical",
       "upstream": "src/quickshell/guide/bar/modules/BarPreviewWidget.qml"
@@ -2154,6 +2414,10 @@
       "lines": 22,
       "upstream": "src/quickshell/guide/bar/modules/BarVisualizerCard.qml"
     },
+    "qml/guide/bar/modules/BarWellbeingCard.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/guide/bar/modules/BarWellbeingCard.qml"
+    },
     "qml/guide/bar/modules/BarWorkspacesCard.qml": {
       "class": "patched",
       "lines": 5,
@@ -2166,31 +2430,88 @@
       "class": "identical",
       "upstream": "src/quickshell/guide/display/DisplayCache.qml"
     },
+    "qml/guide/display/DisplayLockscreenState.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/DisplayLockscreenTab.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/DisplayMainState.qml": {
+      "class": "ryoku-only"
+    },
     "qml/guide/display/DisplayMainTab.qml": {
-      "class": "patched",
-      "lines": 788,
+      "class": "identical",
       "upstream": "src/quickshell/guide/display/DisplayMainTab.qml"
+    },
+    "qml/guide/display/DisplayMonitorCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/DisplayWidgetsState.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/DisplayWidgetsTab.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/LockBackgroundPreview.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/LockIntroTile.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/SavePresetPopup.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/WidgetItemCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/WidgetMonitorCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/WidgetPresetCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/WidgetPresetMiniWidget.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/display/WidgetPresetsPanel.qml": {
+      "class": "ryoku-only"
     },
     "qml/guide/display/qmldir": {
       "class": "adapter"
+    },
+    "qml/guide/general/ApplyPresetConfirmPopup.qml": {
+      "class": "ryoku-only"
     },
     "qml/guide/general/AvatarPreview.qml": {
       "class": "patched",
       "lines": 3,
       "upstream": "src/quickshell/guide/general/AvatarPreview.qml"
     },
+    "qml/guide/general/CommunityPresetCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/general/CommunityPresetsTab.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/general/CommunityPresetsView.qml": {
+      "class": "ryoku-only"
+    },
     "qml/guide/general/GeneralAudioSection.qml": {
       "class": "identical",
       "upstream": "src/quickshell/guide/general/GeneralAudioSection.qml"
     },
     "qml/guide/general/GeneralBehaviorSection.qml": {
-      "class": "identical",
+      "class": "patched",
+      "lines": 2,
       "upstream": "src/quickshell/guide/general/GeneralBehaviorSection.qml"
     },
     "qml/guide/general/GeneralLocationSection.qml": {
       "class": "patched",
-      "lines": 71,
+      "lines": 36,
       "upstream": "src/quickshell/guide/general/GeneralLocationSection.qml"
+    },
+    "qml/guide/general/GeneralPresetsTab.qml": {
+      "class": "ryoku-only"
     },
     "qml/guide/general/GeneralProfileSection.qml": {
       "class": "identical",
@@ -2198,24 +2519,42 @@
     },
     "qml/guide/general/GeneralTab.qml": {
       "class": "patched",
-      "lines": 22,
+      "lines": 18,
       "upstream": "src/quickshell/guide/general/GeneralTab.qml"
     },
     "qml/guide/general/GeneralTimeSection.qml": {
       "class": "identical",
       "upstream": "src/quickshell/guide/general/GeneralTimeSection.qml"
     },
+    "qml/guide/general/GeneralWeatherTab.qml": {
+      "class": "ryoku-only"
+    },
     "qml/guide/general/LocationInfo.qml": {
       "class": "patched",
       "lines": 3,
       "upstream": "src/quickshell/guide/general/LocationInfo.qml"
+    },
+    "qml/guide/general/LockPresetStage.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/general/PresetInstallPopup.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/general/PresetsCache.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/general/SaveSettingsPresetPopup.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/general/SettingsPresetCard.qml": {
+      "class": "ryoku-only"
     },
     "qml/guide/general/qmldir": {
       "class": "adapter"
     },
     "qml/guide/notifications/NotificationPositionRow.qml": {
       "class": "patched",
-      "lines": 17,
+      "lines": 11,
       "upstream": "src/quickshell/guide/notifications/NotificationPositionRow.qml"
     },
     "qml/guide/notifications/NotificationStyleCard.qml": {
@@ -2252,14 +2591,37 @@
     },
     "qml/guide/notifications/SoundPicker.qml": {
       "class": "patched",
-      "lines": 11,
+      "lines": 7,
       "upstream": "src/quickshell/guide/notifications/SoundPicker.qml"
     },
     "qml/guide/notifications/qmldir": {
       "class": "adapter"
     },
+    "qml/guide/plugins/PluginCards.qml": {
+      "class": "adapter"
+    },
     "qml/guide/qmldir": {
       "class": "adapter"
+    },
+    "qml/guide/screenshot/OcrLanguages.js": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/screenshot/ScreenshotTab.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/theme/AppIssuePopup.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/theme/AppPickerPopup.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/theme/ThemeAppearanceSection.qml": {
+      "class": "patched",
+      "lines": 16,
+      "upstream": "src/quickshell/guide/theme/ThemeAppearanceSection.qml"
+    },
+    "qml/guide/theme/ThemeAppsTab.qml": {
+      "class": "ryoku-only"
     },
     "qml/guide/theme/ThemeCatalog.js": {
       "class": "ryoku-only"
@@ -2276,6 +2638,9 @@
       "class": "identical",
       "upstream": "src/quickshell/guide/theme/ThemeChristmasScenery.qml"
     },
+    "qml/guide/theme/ThemeCommunityBanner.qml": {
+      "class": "ryoku-only"
+    },
     "qml/guide/theme/ThemePresetDelegate.qml": {
       "class": "identical",
       "upstream": "src/quickshell/guide/theme/ThemePresetDelegate.qml"
@@ -2286,18 +2651,54 @@
     },
     "qml/guide/theme/ThemePresetsSection.qml": {
       "class": "patched",
-      "lines": 23,
+      "lines": 5,
       "upstream": "src/quickshell/guide/theme/ThemePresetsSection.qml"
     },
     "qml/guide/theme/ThemeTab.qml": {
       "class": "patched",
-      "lines": 48,
+      "lines": 49,
       "upstream": "src/quickshell/guide/theme/ThemeTab.qml"
     },
     "qml/guide/theme/ThemeTabState.qml": {
       "class": "patched",
-      "lines": 471,
+      "lines": 476,
       "upstream": "src/quickshell/guide/theme/ThemeTabState.qml"
+    },
+    "qml/guide/wallpaper/CurrentWallpaper.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/PickerStyleRow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/TransitionEffectsSection.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/TransitionModeRow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/TransitionTile.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/WallpaperCarouselSection.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/WallpaperDirRow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/WallpaperPreview.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/WallpaperSearchProviderRow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/WallpaperTab.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/WallpaperTabState.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/wallpaper/qmldir": {
+      "class": "adapter"
     },
     "qml/guide/wellbeing/DigitalWellbeingTab.qml": {
       "class": "identical",
@@ -2309,7 +2710,7 @@
     },
     "qml/guide/wellbeing/WellbeingBottomPanel.qml": {
       "class": "patched",
-      "lines": 20,
+      "lines": 21,
       "upstream": "src/quickshell/guide/wellbeing/WellbeingBottomPanel.qml"
     },
     "qml/guide/wellbeing/WellbeingDailyView.qml": {
@@ -2319,12 +2720,12 @@
     },
     "qml/guide/wellbeing/WellbeingHeader.qml": {
       "class": "patched",
-      "lines": 15,
+      "lines": 5,
       "upstream": "src/quickshell/guide/wellbeing/WellbeingHeader.qml"
     },
     "qml/guide/wellbeing/WellbeingLimitOverlay.qml": {
       "class": "patched",
-      "lines": 10,
+      "lines": 12,
       "upstream": "src/quickshell/guide/wellbeing/WellbeingLimitOverlay.qml"
     },
     "qml/guide/wellbeing/WellbeingMetric.qml": {
@@ -2333,7 +2734,7 @@
     },
     "qml/guide/wellbeing/WellbeingMidRow.qml": {
       "class": "patched",
-      "lines": 15,
+      "lines": 9,
       "upstream": "src/quickshell/guide/wellbeing/WellbeingMidRow.qml"
     },
     "qml/guide/wellbeing/WellbeingSettingsView.qml": {
@@ -2343,7 +2744,7 @@
     },
     "qml/guide/wellbeing/WellbeingState.qml": {
       "class": "patched",
-      "lines": 83,
+      "lines": 134,
       "upstream": "src/quickshell/guide/wellbeing/WellbeingState.qml"
     },
     "qml/guide/wellbeing/WellbeingStats.js": {
@@ -2351,8 +2752,12 @@
     },
     "qml/guide/wellbeing/WellbeingStatsRow.qml": {
       "class": "patched",
-      "lines": 11,
+      "lines": 9,
       "upstream": "src/quickshell/guide/wellbeing/WellbeingStatsRow.qml"
+    },
+    "qml/guide/wellbeing/WellbeingUndoBar.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/guide/wellbeing/WellbeingUndoBar.qml"
     },
     "qml/guide/wellbeing/WellbeingWeekChart.qml": {
       "class": "identical",
@@ -2360,7 +2765,7 @@
     },
     "qml/guide/wellbeing/WellbeingWeekDetails.qml": {
       "class": "patched",
-      "lines": 16,
+      "lines": 23,
       "upstream": "src/quickshell/guide/wellbeing/WellbeingWeekDetails.qml"
     },
     "qml/guide/wellbeing/WellbeingWeekView.qml": {
@@ -2409,9 +2814,6 @@
       "class": "identical",
       "upstream": "src/quickshell/launcher/SearchProviders.js"
     },
-    "qml/launcher/__pycache__/app_rank.cpython-314.pyc": {
-      "class": "ryoku-only"
-    },
     "qml/launcher/actions.js": {
       "class": "ryoku-only"
     },
@@ -2420,6 +2822,108 @@
       "upstream": "src/quickshell/launcher/app_rank.py"
     },
     "qml/launcher/qmldir": {
+      "class": "adapter"
+    },
+    "qml/lock/FingerprintChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/FingerprintIndicator.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/Lock.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/LockBackdrop.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/LockClock.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/LockDashboard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/LockIntro.js": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/LockPowerControls.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/LockScreen.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/LockSurface.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/PythonLockEntry.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/VideoLock.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/lock/redactor/LockElementRegistry.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/LockLayoutStore.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/LockLayoutView.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/LockPanelStage.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/LockRedactor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/LockScene.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/LockStageFrame.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockAvatarChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockAvatarElement.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockBatteryElement.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockFingerprintElement.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockKeyboardElement.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockLockStatusElement.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockNotificationsChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockNotificationsElement.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockPasswordChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockPasswordElement.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockPillChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/LockUserElement.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/lock/redactor/elements/qmldir": {
+      "class": "adapter"
+    },
+    "qml/lock/redactor/qmldir": {
       "class": "adapter"
     },
     "qml/media/MusicAudioView.qml": {
@@ -2437,7 +2941,7 @@
     },
     "qml/media/MusicBottomHeader.qml": {
       "class": "patched",
-      "lines": 40,
+      "lines": 38,
       "upstream": "src/quickshell/media/MusicBottomHeader.qml"
     },
     "qml/media/MusicChristmasOver.qml": {
@@ -2454,7 +2958,7 @@
     },
     "qml/media/MusicCover.qml": {
       "class": "patched",
-      "lines": 37,
+      "lines": 36,
       "upstream": "src/quickshell/media/MusicCover.qml"
     },
     "qml/media/MusicCoverChristmasDecor.qml": {
@@ -2463,12 +2967,11 @@
     },
     "qml/media/MusicEqView.qml": {
       "class": "patched",
-      "lines": 26,
+      "lines": 6,
       "upstream": "src/quickshell/media/MusicEqView.qml"
     },
     "qml/media/MusicEqualizerState.qml": {
-      "class": "patched",
-      "lines": 22,
+      "class": "identical",
       "upstream": "src/quickshell/media/MusicEqualizerState.qml"
     },
     "qml/media/MusicLyricsView.qml": {
@@ -2511,7 +3014,7 @@
     },
     "qml/media/equalizer.sh": {
       "class": "patched",
-      "lines": 295,
+      "lines": 494,
       "upstream": "src/quickshell/media/equalizer.sh"
     },
     "qml/media/qmldir": {
@@ -2537,7 +3040,7 @@
     },
     "qml/network/NetworkControls.qml": {
       "class": "patched",
-      "lines": 51,
+      "lines": 52,
       "upstream": "src/quickshell/network/NetworkControls.qml"
     },
     "qml/network/NetworkCoreChristmasDecor.qml": {
@@ -2546,12 +3049,12 @@
     },
     "qml/network/NetworkCoreLayer.qml": {
       "class": "patched",
-      "lines": 12,
+      "lines": 18,
       "upstream": "src/quickshell/network/NetworkCoreLayer.qml"
     },
     "qml/network/NetworkPopup.qml": {
       "class": "patched",
-      "lines": 238,
+      "lines": 189,
       "upstream": "src/quickshell/network/NetworkPopup.qml"
     },
     "qml/network/NetworkPowerChristmasDecor.qml": {
@@ -2567,7 +3070,7 @@
     },
     "qml/notifications/Notification.qml": {
       "class": "patched",
-      "lines": 82,
+      "lines": 66,
       "upstream": "src/quickshell/notifications/Notification.qml"
     },
     "qml/notifications/NotificationCenter.qml": {
@@ -2577,7 +3080,7 @@
     },
     "qml/notifications/NotificationManager.qml": {
       "class": "patched",
-      "lines": 322,
+      "lines": 428,
       "upstream": "src/quickshell/notifications/NotificationManager.qml"
     },
     "qml/notifications/NotificationPopups.qml": {
@@ -2607,7 +3110,7 @@
     },
     "qml/notifications/styles/MaterialDecor.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 20,
       "upstream": "src/quickshell/notifications/styles/MaterialDecor.qml"
     },
     "qml/notifications/styles/ScreenshotChristmasOver.qml": {
@@ -2632,6 +3135,10 @@
       "class": "identical",
       "upstream": "src/quickshell/notifications/types/Battery.qml"
     },
+    "qml/notifications/types/Bluetooth.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/notifications/types/Bluetooth.qml"
+    },
     "qml/notifications/types/Default.qml": {
       "class": "patched",
       "lines": 6,
@@ -2650,6 +3157,9 @@
     "qml/notifications/types/Weather.qml": {
       "class": "identical",
       "upstream": "src/quickshell/notifications/types/Weather.qml"
+    },
+    "qml/notifications/types/qmldir": {
+      "class": "adapter"
     },
     "qml/notifications/weather/WeatherCardBackground.qml": {
       "class": "identical",
@@ -2729,6 +3239,18 @@
     "qml/panels/layouts.js": {
       "class": "ryoku-only"
     },
+    "qml/plugins/PluginManager.qml": {
+      "class": "adapter"
+    },
+    "qml/plugins/PluginPart.qml": {
+      "class": "adapter"
+    },
+    "qml/plugins/PluginParts.qml": {
+      "class": "adapter"
+    },
+    "qml/plugins/PluginTabs.qml": {
+      "class": "adapter"
+    },
     "qml/polkit/PythonPolkit.qml": {
       "class": "adapter"
     },
@@ -2737,12 +3259,16 @@
     },
     "qml/popouts/Osd.qml": {
       "class": "patched",
-      "lines": 15,
+      "lines": 13,
       "upstream": "src/quickshell/popouts/Osd.qml"
     },
     "qml/popouts/PopoutMenuWindow.qml": {
       "class": "identical",
       "upstream": "src/quickshell/popouts/PopoutMenuWindow.qml"
+    },
+    "qml/popouts/PrivacyPopout.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/popouts/PrivacyPopout.qml"
     },
     "qml/popouts/SideMusicPopout.qml": {
       "class": "patched",
@@ -2754,6 +3280,9 @@
       "lines": 108,
       "upstream": "src/quickshell/popouts/TrayBase.qml"
     },
+    "qml/popouts/qmldir": {
+      "class": "adapter"
+    },
     "qml/qmldir": {
       "class": "adapter"
     },
@@ -2763,7 +3292,7 @@
     },
     "qml/quickactions/Floating.qml": {
       "class": "patched",
-      "lines": 21,
+      "lines": 39,
       "upstream": "src/quickshell/quickactions/Floating.qml"
     },
     "qml/quickactions/FloatingButtonChristmasDecor.qml": {
@@ -2810,7 +3339,8 @@
       "upstream": "src/quickshell/quickactions/actions/Calculator.qml"
     },
     "qml/quickactions/actions/CalculatorEngine.js": {
-      "class": "identical",
+      "class": "patched",
+      "lines": 34,
       "upstream": "src/quickshell/quickactions/actions/CalculatorEngine.js"
     },
     "qml/quickactions/actions/CalculatorKey.qml": {
@@ -2824,7 +3354,7 @@
     },
     "qml/quickactions/actions/DrawAction.qml": {
       "class": "patched",
-      "lines": 53,
+      "lines": 31,
       "upstream": "src/quickshell/quickactions/actions/DrawAction.qml"
     },
     "qml/quickactions/actions/Notes.qml": {
@@ -2853,7 +3383,7 @@
     },
     "qml/reusables/behavior/Draggable.qml": {
       "class": "patched",
-      "lines": 24,
+      "lines": 20,
       "upstream": "src/quickshell/reusables/behavior/Draggable.qml"
     },
     "qml/reusables/behavior/EdgeAutohideController.qml": {
@@ -2894,6 +3424,9 @@
       "class": "identical",
       "upstream": "src/quickshell/reusables/behavior/WheelStepper.qml"
     },
+    "qml/reusables/buttons/CanvasIconButton.qml": {
+      "class": "ryoku-only"
+    },
     "qml/reusables/buttons/ClickButton.qml": {
       "class": "patched",
       "lines": 10,
@@ -2916,6 +3449,33 @@
       "class": "patched",
       "lines": 14,
       "upstream": "src/quickshell/reusables/buttons/IconButton.qml"
+    },
+    "qml/reusables/canvas/CanvasGeometry.js": {
+      "class": "ryoku-only"
+    },
+    "qml/reusables/canvas/EditorChrome.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/reusables/canvas/GridOverlay.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/reusables/canvas/HistoryStack.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/reusables/canvas/RedactorImagePickerHost.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/reusables/canvas/SelectionFrame.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/reusables/canvas/SettingControlLoader.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/reusables/canvas/SnapOverlay.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/reusables/canvas/qmldir": {
+      "class": "adapter"
     },
     "qml/reusables/display/AttachedSurface.qml": {
       "class": "patched",
@@ -2943,7 +3503,7 @@
     },
     "qml/reusables/display/FlipIcon.qml": {
       "class": "patched",
-      "lines": 18,
+      "lines": 14,
       "upstream": "src/quickshell/reusables/display/FlipIcon.qml"
     },
     "qml/reusables/display/FluidWave.qml": {
@@ -2952,7 +3512,8 @@
       "upstream": "src/quickshell/reusables/display/FluidWave.qml"
     },
     "qml/reusables/display/GlassFill.qml": {
-      "class": "identical",
+      "class": "patched",
+      "lines": 624,
       "upstream": "src/quickshell/reusables/display/GlassFill.qml"
     },
     "qml/reusables/display/GlassLens.qml": {
@@ -2980,8 +3541,7 @@
       "upstream": "src/quickshell/reusables/display/LoaderIcon.qml"
     },
     "qml/reusables/display/MarqueeText.qml": {
-      "class": "patched",
-      "lines": 2,
+      "class": "identical",
       "upstream": "src/quickshell/reusables/display/MarqueeText.qml"
     },
     "qml/reusables/display/MaterialDigitGrid.qml": {
@@ -2991,7 +3551,7 @@
     },
     "qml/reusables/display/NotificationBox.qml": {
       "class": "patched",
-      "lines": 69,
+      "lines": 75,
       "upstream": "src/quickshell/reusables/display/NotificationBox.qml"
     },
     "qml/reusables/display/SettledCanvas.qml": {
@@ -3024,8 +3584,12 @@
     },
     "qml/reusables/display/WallpaperBlur.qml": {
       "class": "patched",
-      "lines": 498,
+      "lines": 805,
       "upstream": "src/quickshell/reusables/display/WallpaperBlur.qml"
+    },
+    "qml/reusables/display/WallpaperLayerProvider.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/reusables/display/WallpaperLayerProvider.qml"
     },
     "qml/reusables/display/WaveClip.qml": {
       "class": "identical",
@@ -3037,7 +3601,7 @@
     },
     "qml/reusables/display/focustimer/FocusPomodoroPanel.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": 1,
       "upstream": "src/quickshell/reusables/display/focustimer/FocusPomodoroPanel.qml"
     },
     "qml/reusables/display/focustimer/FocusStopwatchPanel.qml": {
@@ -3062,9 +3626,8 @@
       "class": "identical",
       "upstream": "src/quickshell/reusables/display/glassNesting.js"
     },
-    "qml/reusables/guide/CollapsibleSection.qml": {
-      "class": "identical",
-      "upstream": "src/quickshell/reusables/guide/CollapsibleSection.qml"
+    "qml/reusables/display/qmldir": {
+      "class": "adapter"
     },
     "qml/reusables/guide/ConfigSection.qml": {
       "class": "identical",
@@ -3107,6 +3670,10 @@
       "lines": 10,
       "upstream": "src/quickshell/reusables/guide/SettingsRow.qml"
     },
+    "qml/reusables/inputs/AccentSelector.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/reusables/inputs/AccentSelector.qml"
+    },
     "qml/reusables/inputs/AnimatedCharField.qml": {
       "class": "patched",
       "lines": 6,
@@ -3121,6 +3688,14 @@
       "class": "patched",
       "lines": 5,
       "upstream": "src/quickshell/reusables/inputs/ChevronIcon.qml"
+    },
+    "qml/reusables/inputs/ColorPicker.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/reusables/inputs/ColorPicker.qml"
+    },
+    "qml/reusables/inputs/ColorPickerPopup.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/reusables/inputs/ColorPickerPopup.qml"
     },
     "qml/reusables/inputs/Dropdown.qml": {
       "class": "patched",
@@ -3143,12 +3718,12 @@
     },
     "qml/reusables/inputs/Input.qml": {
       "class": "patched",
-      "lines": 12,
+      "lines": 32,
       "upstream": "src/quickshell/reusables/inputs/Input.qml"
     },
     "qml/reusables/inputs/LyricsPicker.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": 1,
       "upstream": "src/quickshell/reusables/inputs/LyricsPicker.qml"
     },
     "qml/reusables/inputs/MonitorSelector.qml": {
@@ -3158,8 +3733,11 @@
     },
     "qml/reusables/inputs/NumberSelector.qml": {
       "class": "patched",
-      "lines": 14,
+      "lines": 12,
       "upstream": "src/quickshell/reusables/inputs/NumberSelector.qml"
+    },
+    "qml/reusables/inputs/PasswordInput.qml": {
+      "class": "ryoku-only"
     },
     "qml/reusables/inputs/PathDropdown.qml": {
       "class": "identical",
@@ -3194,6 +3772,9 @@
       "lines": 6,
       "upstream": "src/quickshell/reusables/inputs/Toggle.qml"
     },
+    "qml/reusables/inputs/qmldir": {
+      "class": "adapter"
+    },
     "qml/reusables/layout/AxisFlow.qml": {
       "class": "identical",
       "upstream": "src/quickshell/reusables/layout/AxisFlow.qml"
@@ -3204,8 +3785,7 @@
       "upstream": "src/quickshell/reusables/layout/Reserved.qml"
     },
     "qml/reusables/media/LyricsView.qml": {
-      "class": "patched",
-      "lines": 4,
+      "class": "identical",
       "upstream": "src/quickshell/reusables/media/LyricsView.qml"
     },
     "qml/reusables/media/Visualizer.qml": {
@@ -3219,6 +3799,15 @@
       "upstream": "src/quickshell/reusables/media/WavySeekBar.qml"
     },
     "qml/reusables/qmldir": {
+      "class": "adapter"
+    },
+    "qml/screenshot/ColorPickerOverlay.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/screenshot/ScreenshotOverlay.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/screenshot/qmldir": {
       "class": "adapter"
     },
     "qml/scripts/caching.sh": {
@@ -3242,11 +3831,50 @@
     "qml/scripts/migrate_niri_overview.sh": {
       "class": "adapter"
     },
+    "qml/scripts/ocr_langs.sh": {
+      "class": "adapter"
+    },
     "qml/scripts/qs_manager.sh": {
+      "class": "adapter"
+    },
+    "qml/scripts/screenshot.sh": {
+      "class": "adapter"
+    },
+    "qml/scripts/system/camera_watch.py": {
       "class": "adapter"
     },
     "qml/scripts/system/can_hibernate.sh": {
       "class": "adapter"
+    },
+    "qml/scripts/system/power.sh": {
+      "class": "adapter"
+    },
+    "qml/scripts/wallpaper/ddg_search.sh": {
+      "class": "adapter"
+    },
+    "qml/scripts/wallpaper/download_wallpaper.py": {
+      "class": "adapter"
+    },
+    "qml/scripts/wallpaper/get_ddg_links.py": {
+      "class": "adapter"
+    },
+    "qml/scripts/wallpaper/get_wallhaven_links.py": {
+      "class": "adapter"
+    },
+    "qml/scripts/wallpaper/search_control.sh": {
+      "class": "adapter"
+    },
+    "qml/scripts/wallpaper/search_worker.py": {
+      "class": "adapter"
+    },
+    "qml/scripts/wallpaper/trigger_search.sh": {
+      "class": "adapter"
+    },
+    "qml/serp/Serpantinum.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/serp/Start.qml": {
+      "class": "ryoku-only"
     },
     "qml/shaders/wave.frag": {
       "class": "ryoku-only"
@@ -3263,13 +3891,10 @@
       "upstream": "src/quickshell/singletons/audio/AudioCache.js"
     },
     "qml/singletons/audio/Lyrics.qml": {
-      "class": "identical",
-      "upstream": "src/quickshell/singletons/audio/Lyrics.qml"
+      "class": "adapter"
     },
     "qml/singletons/audio/LyricsMatch.js": {
-      "class": "patched",
-      "lines": 6,
-      "upstream": "src/quickshell/singletons/audio/LyricsMatch.js"
+      "class": "adapter"
     },
     "qml/singletons/audio/MprisController.qml": {
       "class": "patched",
@@ -3293,12 +3918,18 @@
     "qml/singletons/environment/Weather.qml": {
       "class": "adapter"
     },
+    "qml/singletons/info/ScreenTime.qml": {
+      "class": "adapter"
+    },
     "qml/singletons/info/SysData.qml": {
       "class": "adapter"
     },
     "qml/singletons/info/SystemInfo.qml": {
       "class": "identical",
       "upstream": "src/quickshell/singletons/info/SystemInfo.qml"
+    },
+    "qml/singletons/info/qmldir": {
+      "class": "adapter"
     },
     "qml/singletons/system/AppMatcher.qml": {
       "class": "identical",
@@ -3314,6 +3945,12 @@
     "qml/singletons/system/Caching.qml": {
       "class": "adapter"
     },
+    "qml/singletons/system/CommunityPresetSafety.js": {
+      "class": "ryoku-only"
+    },
+    "qml/singletons/system/CommunityPresets.qml": {
+      "class": "ryoku-only"
+    },
     "qml/singletons/system/Compositor.qml": {
       "class": "adapter"
     },
@@ -3328,14 +3965,21 @@
       "lines": 16,
       "upstream": "src/quickshell/singletons/system/DateTime.qml"
     },
+    "qml/singletons/system/DirState.js": {
+      "class": "identical",
+      "upstream": "src/quickshell/singletons/system/DirState.js"
+    },
+    "qml/singletons/system/FirstLaunch.qml": {
+      "class": "ryoku-only"
+    },
     "qml/singletons/system/FocusTimer.qml": {
       "class": "patched",
-      "lines": 19,
+      "lines": 18,
       "upstream": "src/quickshell/singletons/system/FocusTimer.qml"
     },
     "qml/singletons/system/I18n.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": 1,
       "upstream": "src/quickshell/singletons/system/I18n.qml"
     },
     "qml/singletons/system/JsonStateFile.qml": {
@@ -3345,6 +3989,13 @@
     "qml/singletons/system/JsonStreamProcess.qml": {
       "class": "identical",
       "upstream": "src/quickshell/singletons/system/JsonStreamProcess.qml"
+    },
+    "qml/singletons/system/PresetLayout.js": {
+      "class": "ryoku-only"
+    },
+    "qml/singletons/system/Privacy.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/singletons/system/Privacy.qml"
     },
     "qml/singletons/system/RefCountedService.qml": {
       "class": "identical",
@@ -3372,6 +4023,15 @@
     "qml/singletons/system/Updater.qml": {
       "class": "adapter"
     },
+    "qml/singletons/system/WhatsNew.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/singletons/system/qmldir": {
+      "class": "adapter"
+    },
+    "qml/singletons/theme/AppTheming.qml": {
+      "class": "ryoku-only"
+    },
     "qml/singletons/theme/Festive.qml": {
       "class": "identical",
       "upstream": "src/quickshell/singletons/theme/Festive.qml"
@@ -3387,13 +4047,19 @@
     "qml/singletons/theme/ThemeBackend.qml": {
       "class": "adapter"
     },
+    "qml/singletons/theme/Wallpaper.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/singletons/widgetcontrols/ClipboardController.qml": {
+      "class": "ryoku-only"
+    },
     "qml/singletons/widgetcontrols/DashboardController.qml": {
       "class": "identical",
       "upstream": "src/quickshell/singletons/widgetcontrols/DashboardController.qml"
     },
     "qml/singletons/widgetcontrols/DockAppMenuController.qml": {
       "class": "patched",
-      "lines": 11,
+      "lines": 12,
       "upstream": "src/quickshell/singletons/widgetcontrols/DockAppMenuController.qml"
     },
     "qml/singletons/widgetcontrols/FloatingController.qml": {
@@ -3410,13 +4076,20 @@
       "lines": 105,
       "upstream": "src/quickshell/singletons/widgetcontrols/OsdController.qml"
     },
+    "qml/singletons/widgetcontrols/PrivacyMenuController.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/singletons/widgetcontrols/PrivacyMenuController.qml"
+    },
     "qml/singletons/widgetcontrols/ScreenToggleController.qml": {
       "class": "identical",
       "upstream": "src/quickshell/singletons/widgetcontrols/ScreenToggleController.qml"
     },
+    "qml/singletons/widgetcontrols/ScreenshotController.qml": {
+      "class": "ryoku-only"
+    },
     "qml/singletons/widgetcontrols/ShellRouter.qml": {
       "class": "patched",
-      "lines": 121,
+      "lines": 161,
       "upstream": "src/quickshell/singletons/widgetcontrols/ShellRouter.qml"
     },
     "qml/singletons/widgetcontrols/SideMusicController.qml": {
@@ -3426,6 +4099,12 @@
     "qml/singletons/widgetcontrols/TrayMenuController.qml": {
       "class": "identical",
       "upstream": "src/quickshell/singletons/widgetcontrols/TrayMenuController.qml"
+    },
+    "qml/singletons/widgetcontrols/WidgetSync.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/singletons/widgetcontrols/qmldir": {
+      "class": "adapter"
     },
     "qml/syspanel/SystemPanel.qml": {
       "class": "patched",
@@ -3448,6 +4127,9 @@
       "class": "identical",
       "upstream": "src/quickshell/syspanel/SystemPanelControlGlow.qml"
     },
+    "qml/syspanel/SystemPanelPluginSlider.qml": {
+      "class": "adapter"
+    },
     "qml/syspanel/SystemPanelPowerActions.qml": {
       "class": "patched",
       "lines": 33,
@@ -3457,13 +4139,17 @@
       "class": "identical",
       "upstream": "src/quickshell/syspanel/SystemPanelPowerChristmasDecor.qml"
     },
+    "qml/syspanel/SystemPanelQuickActionButton.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/syspanel/SystemPanelQuickActionButton.qml"
+    },
     "qml/syspanel/SystemPanelQuickActionChristmasDecor.qml": {
       "class": "identical",
       "upstream": "src/quickshell/syspanel/SystemPanelQuickActionChristmasDecor.qml"
     },
     "qml/syspanel/SystemPanelQuickActions.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": 3,
       "upstream": "src/quickshell/syspanel/SystemPanelQuickActions.qml"
     },
     "qml/syspanel/SystemPanelSliderChristmasDecor.qml": {
@@ -3500,7 +4186,7 @@
     },
     "qml/volume/VolumePopup.qml": {
       "class": "patched",
-      "lines": 15,
+      "lines": 14,
       "upstream": "src/quickshell/volume/VolumePopup.qml"
     },
     "qml/volume/VolumeSliderChristmasDecor.qml": {
@@ -3510,12 +4196,82 @@
     "qml/volume/qmldir": {
       "class": "adapter"
     },
+    "qml/wallpaper/WallpaperAmbientSnow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperBarChristmasOver.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperBarChristmasUnder.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperButtonChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperCardChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperControlGlow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperGalleryStyle.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperGridStyle.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperInputChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperLibrary.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperLightString.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperPicker.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperStyleCard.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/WallpaperSwitchChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/wallpaper/qmldir": {
+      "class": "adapter"
+    },
     "qml/watchers/kb_locks.sh": {
       "class": "unverified",
       "upstream": "src/quickshell/watchers/kb_locks.sh"
     },
+    "qml/whatsnew/ChristmasDecor.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/whatsnew/ChristmasUpdate.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/whatsnew/ReleaseNotes.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/whatsnew/WhatsNewPopup.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/whatsnew/qmldir": {
+      "class": "adapter"
+    },
+    "qml/widgets/SelectionOutline.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/widgets/WidgetPicker.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/widgets/WidgetPickerState.qml": {
+      "class": "ryoku-only"
+    },
     "qml/widgets/WidgetRegistry.qml": {
-      "class": "dropped"
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/WidgetRegistry.qml"
     },
     "qml/widgets/faces/battery/BatteryChristmasDecor.qml": {
       "class": "identical",
@@ -3523,7 +4279,7 @@
     },
     "qml/widgets/faces/battery/BatteryFace.qml": {
       "class": "patched",
-      "lines": 109,
+      "lines": 116,
       "upstream": "src/quickshell/widgets/faces/battery/BatteryFace.qml"
     },
     "qml/widgets/faces/battery/BatteryFaceCircle.qml": {
@@ -3533,9 +4289,28 @@
     "qml/widgets/faces/battery/qmldir": {
       "class": "adapter"
     },
+    "qml/widgets/faces/calendar/CalendarCookie.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/calendar/CalendarCookie.qml"
+    },
+    "qml/widgets/faces/calendar/CalendarFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/calendar/CalendarFace.qml"
+    },
+    "qml/widgets/faces/calendar/CalendarFaceMonth.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/calendar/CalendarFaceMonth.qml"
+    },
+    "qml/widgets/faces/calendar/qmldir": {
+      "class": "adapter"
+    },
     "qml/widgets/faces/christmas/WidgetBaubleAccent.qml": {
       "class": "identical",
       "upstream": "src/quickshell/widgets/faces/christmas/WidgetBaubleAccent.qml"
+    },
+    "qml/widgets/faces/christmas/WidgetCardDecor.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/christmas/WidgetCardDecor.qml"
     },
     "qml/widgets/faces/christmas/WidgetControlGlow.qml": {
       "class": "identical",
@@ -3582,6 +4357,9 @@
       "lines": 1,
       "upstream": "src/quickshell/widgets/faces/clock/ClockFaceDigital.qml"
     },
+    "qml/widgets/faces/clock/ClockFaceLockscreen.qml": {
+      "class": "ryoku-only"
+    },
     "qml/widgets/faces/clock/ClockFaceMaterial.qml": {
       "class": "identical",
       "upstream": "src/quickshell/widgets/faces/clock/ClockFaceMaterial.qml"
@@ -3593,7 +4371,7 @@
     },
     "qml/widgets/faces/clock/ClockFaceMaterialLumen.qml": {
       "class": "patched",
-      "lines": 43,
+      "lines": 40,
       "upstream": "src/quickshell/widgets/faces/clock/ClockFaceMaterialLumen.qml"
     },
     "qml/widgets/faces/clock/ClockFaceMinimal.qml": {
@@ -3623,10 +4401,19 @@
       "class": "identical",
       "upstream": "src/quickshell/widgets/faces/github/GithubChristmasDecor.qml"
     },
+    "qml/widgets/faces/github/GithubData.qml": {
+      "class": "patched",
+      "lines": 11,
+      "upstream": "src/quickshell/widgets/faces/github/GithubData.qml"
+    },
     "qml/widgets/faces/github/GithubFace.qml": {
       "class": "patched",
-      "lines": 50,
+      "lines": 30,
       "upstream": "src/quickshell/widgets/faces/github/GithubFace.qml"
+    },
+    "qml/widgets/faces/github/GithubFaceCompact.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/github/GithubFaceCompact.qml"
     },
     "qml/widgets/faces/github/qmldir": {
       "class": "adapter"
@@ -3637,7 +4424,7 @@
     },
     "qml/widgets/faces/image/ImageFaceBase.qml": {
       "class": "patched",
-      "lines": 10,
+      "lines": 8,
       "upstream": "src/quickshell/widgets/faces/image/ImageFaceBase.qml"
     },
     "qml/widgets/faces/image/ImageFaceRect.qml": {
@@ -3660,19 +4447,23 @@
       "lines": 17,
       "upstream": "src/quickshell/widgets/faces/music/MusicFace.qml"
     },
+    "qml/widgets/faces/music/MusicFaceCover.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/music/MusicFaceCover.qml"
+    },
     "qml/widgets/faces/music/MusicFaceLyrics.qml": {
       "class": "patched",
-      "lines": 46,
+      "lines": 13,
       "upstream": "src/quickshell/widgets/faces/music/MusicFaceLyrics.qml"
     },
     "qml/widgets/faces/music/MusicFaceLyricsSimple.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": 2,
       "upstream": "src/quickshell/widgets/faces/music/MusicFaceLyricsSimple.qml"
     },
     "qml/widgets/faces/music/MusicFaceRound.qml": {
       "class": "patched",
-      "lines": 12,
+      "lines": 9,
       "upstream": "src/quickshell/widgets/faces/music/MusicFaceRound.qml"
     },
     "qml/widgets/faces/music/MusicRoundChristmasDecor.qml": {
@@ -3688,7 +4479,7 @@
     },
     "qml/widgets/faces/notes/NotesFace.qml": {
       "class": "patched",
-      "lines": 25,
+      "lines": 13,
       "upstream": "src/quickshell/widgets/faces/notes/NotesFace.qml"
     },
     "qml/widgets/faces/qmldir": {
@@ -3707,7 +4498,7 @@
     },
     "qml/widgets/faces/text/TextFace.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": 5,
       "upstream": "src/quickshell/widgets/faces/text/TextFace.qml"
     },
     "qml/widgets/faces/timer/TimerChristmasDecor.qml": {
@@ -3718,6 +4509,13 @@
       "class": "patched",
       "lines": 47,
       "upstream": "src/quickshell/widgets/faces/timer/TimerFace.qml"
+    },
+    "qml/widgets/faces/uptime/UptimeFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/uptime/UptimeFace.qml"
+    },
+    "qml/widgets/faces/uptime/qmldir": {
+      "class": "adapter"
     },
     "qml/widgets/faces/usage/UsageCardChristmasDecor.qml": {
       "class": "identical",
@@ -3759,6 +4557,25 @@
     "qml/widgets/faces/user/qmldir": {
       "class": "adapter"
     },
+    "qml/widgets/faces/video/VideoFaceBase.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/video/VideoFaceBase.qml"
+    },
+    "qml/widgets/faces/video/VideoFaceRect.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/video/VideoFaceRect.qml"
+    },
+    "qml/widgets/faces/video/VideoFaceRound.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/video/VideoFaceRound.qml"
+    },
+    "qml/widgets/faces/video/VideoFaceRounded.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/video/VideoFaceRounded.qml"
+    },
+    "qml/widgets/faces/video/qmldir": {
+      "class": "adapter"
+    },
     "qml/widgets/faces/visualizer/VisualizerChristmasDecor.qml": {
       "class": "identical",
       "upstream": "src/quickshell/widgets/faces/visualizer/VisualizerChristmasDecor.qml"
@@ -3786,6 +4603,10 @@
       "lines": 15,
       "upstream": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml"
     },
+    "qml/widgets/faces/weather/WeatherFaceMaterial.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/weather/WeatherFaceMaterial.qml"
+    },
     "qml/widgets/faces/weather/WeatherFaceRound.qml": {
       "class": "patched",
       "lines": 9,
@@ -3797,20 +4618,41 @@
     },
     "qml/widgets/faces/weather/qmldir": {
       "class": "adapter"
+    },
+    "qml/widgets/faces/wellbeing/WellbeingFace.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/wellbeing/WellbeingFace.qml"
+    },
+    "qml/widgets/faces/wellbeing/WellbeingFaceCircle.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/wellbeing/WellbeingFaceCircle.qml"
+    },
+    "qml/widgets/faces/wellbeing/WellbeingFaceCompact.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/wellbeing/WellbeingFaceCompact.qml"
+    },
+    "qml/widgets/faces/wellbeing/WellbeingFaceWeek.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/widgets/faces/wellbeing/WellbeingFaceWeek.qml"
+    },
+    "qml/widgets/faces/wellbeing/qmldir": {
+      "class": "adapter"
+    },
+    "qml/widgets/qmldir": {
+      "class": "adapter"
     }
   },
   "linesCounted": true,
-  "patchedLines": 10900,
+  "patchedLines": 13656,
   "revisions": {
-    "ilyamiro/serpantinum": "492ed93fbf57f8d4d0cf8a30ff07c51e97010511"
+    "ilyamiro/serpantinum": "1fc3d8456e888e6c2cb1bf02647c4e6905cfabec"
   },
   "schema": 1,
   "summary": {
-    "adapter": 105,
-    "dropped": 1,
-    "identical": 422,
-    "patched": 229,
-    "ryoku-only": 213,
+    "adapter": 162,
+    "identical": 463,
+    "patched": 231,
+    "ryoku-only": 380,
     "unverified": 2
   }
 }

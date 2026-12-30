@@ -97,14 +97,6 @@ Scope {
         onTriggered: overlayScope.eventPath = overlayScope.eventDir + "/limit_event.json"
     }
 
-    Dim {
-        active: overlayScope.shown
-        opacity: 0.55
-        blockInput: true
-        duration: 250
-        namespace: "serpantinum-wellbeing-dim"
-    }
-
     Variants {
         model: overlayScope.mounted ? Quickshell.screens : []
 
@@ -113,7 +105,7 @@ Scope {
             required property var modelData
 
             screen: modelData
-            visible: overlayScope.shown || card.opacity > 0.001
+            visible: overlayScope.shown || card.opacity > 0.001 || backdrop.opacity > 0
             color: "transparent"
 
             anchors {
@@ -127,6 +119,14 @@ Scope {
             WlrLayershell.exclusionMode: ExclusionMode.Ignore
             WlrLayershell.namespace: "serpantinum-wellbeing-limit"
             WlrLayershell.keyboardFocus: overlayScope.shown ? Compositor.interactiveKeyboardFocus : WlrKeyboardFocus.None
+
+            HyperionShape.StyleRect {
+                id: backdrop
+                anchors.fill: parent
+                color: "black"
+                opacity: overlayScope.shown ? 0.55 : 0.0
+                Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.InOutQuad } }
+            }
 
             HyperionShape.StyleRect {
                 id: card
@@ -170,7 +170,7 @@ Scope {
                             asynchronous: true
                             mipmap: true
                             sourceSize: Qt.size(Math.ceil(overlayScope.s(52) * (Screen.devicePixelRatio || 1)), Math.ceil(overlayScope.s(52) * (Screen.devicePixelRatio || 1)))
-                            visible: status === Image.Ready && !AppMatcher.iconMissing(source)
+                            visible: status === Image.Ready && !AppMatcher.iconMissing(appIcon)
                             source: overlayScope.iconSource(overlayScope.iconName)
                         }
 

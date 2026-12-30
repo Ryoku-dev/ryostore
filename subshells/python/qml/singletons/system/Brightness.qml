@@ -17,6 +17,8 @@ Item {
     property bool initialized: false
     readonly property string backend: Ryoku.Devices.backlightAvailable ? "backlight" : (root._ddcBus !== "" ? "ddc" : "")
     readonly property bool isDdc: backend === "ddc"
+    readonly property bool isBacklight: backend === "backlight"
+    readonly property bool available: backend !== ""
 
     property int _pendingPercent: -1
     property bool _probing: false

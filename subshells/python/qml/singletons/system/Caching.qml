@@ -26,6 +26,7 @@ QtObject {
     readonly property string xdgStateHome: Quickshell.env("XDG_STATE_HOME") || (home + "/.local/state")
     readonly property string xdgCacheHome: Quickshell.env("XDG_CACHE_HOME") || (home + "/.cache")
     readonly property string xdgPicturesDir: Quickshell.env("XDG_PICTURES_DIR") || (home + "/Pictures")
+    readonly property string xdgVideosDir: Quickshell.env("XDG_VIDEOS_DIR") || (home + "/Videos")
 
     // Persistent data on disk
     readonly property string configDir: xdgConfigHome + "/ryoku/python"
@@ -41,6 +42,16 @@ QtObject {
     readonly property string assetsPath: payloadDir + "/assets"
     readonly property string scriptsPath: payloadDir + "/scripts"
     readonly property string watchersPath: payloadDir + "/watchers"
+
+    // Upstream's names for the same tree, so its new files need no edit.
+    readonly property string serpantinumDir: payloadDir
+    readonly property string qsDir: payloadDir
+
+    function fileUrl(path) {
+        let p = String(path || "");
+        if (p === "" || /^[a-z]+:/.test(p)) return p;
+        return "file://" + p.split("/").map(encodeURIComponent).join("/");
+    }
 
     // Each directory is created once per session, not on every lookup.
     property var _ensuredDirs: ({})

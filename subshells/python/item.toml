@@ -1,6 +1,6 @@
 id = "python"
 name = "Python"
-version = "1.5.2"
+version = "1.5.3"
 summary = "Serpantinum's complete shell look, adapted for Ryoku"
 description = "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own."
 license = "AGPL-3.0-or-later"
@@ -36,11 +36,13 @@ shared = [
     "qml/assets/pushy-christmas.gif",
     "qml/assets/pushy2-christmas.gif",
     "qml/assets/logo-pixel.png",
+    "qml/assets/missing-icon.png",
     "qml/media/art_fetch.sh",
     "qml/assets/community",
     "qml/assets/sounds/start",
     "qml/scripts/ocr_langs.sh",
     "qml/scripts/screenshot.sh",
+    "qml/scripts/system/camera_watch.py",
 ]
 # Runtime holds the panels host (popups loaded by name from panels/layouts.js) and
 # the settings window; their scripts and sounds load through Caching's payload paths.

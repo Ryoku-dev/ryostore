@@ -69,7 +69,10 @@ SettingsBlob {
             iconFontSize: rootObj.s(14)
             accentColor: ThemeBackend.surface0
             textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.overlay2
-            onClicked: section.tab.openFontPicker()
+            onClicked: {
+                let userFontsPath = Caching.stateDir + "/fonts";
+                AppMatcher.execDetached(["bash", "-c", "mkdir -p \"$1\" && xdg-open \"$1\"", "_", userFontsPath]);
+            }
         }
 
         IconButton {

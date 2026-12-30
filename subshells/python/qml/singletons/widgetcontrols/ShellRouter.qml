@@ -24,6 +24,14 @@ QtObject {
         function increaseCaffeine(seconds) { Ryoku.Flags.keepAwake = true; }
     }
     property var idleService: ryokuIdle
+    property bool settingsWindowOpen: false
+    property string settingsWindowTab: ""
+    readonly property bool settingsOpen: settingsWindowOpen || (masterWindow !== null && masterWindow.targetActive === "guide")
+
+    readonly property bool settingsSeparateWindow: Config.getSetting("general.settingsSeparateWindow", false) === true
+
+    signal settingsWindowRequested()
+
 
     function registerMaster(win) {
         if (win) router.masterWindow = win;
@@ -110,6 +118,7 @@ QtObject {
     function closeAll() {
         closeGroup("popover", "");
         closeGroup("modal", "");
+        settingsWindowOpen = false;
         if (router.masterWindow && router.masterWindow.targetActive !== "hidden") {
             router.masterWindow.switchWidget("hidden", "");
         }
@@ -178,6 +187,7 @@ QtObject {
         }
         let surface = Registry.getSurface(id);
         if (!surface) return;
+        if (surface.id === "guide") settingsWindowOpen = false;
         if (surface.id === "guide") {
             embeddedSettings("close", "");
         } else if (surface.host === "standalone") {

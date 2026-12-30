@@ -11,6 +11,7 @@ Item {
     signal requestUnpin(string desktopId)
 
     property bool isVisible: false
+    property string source: "dock"
     property var screen: null
     property var owner: null
     property real targetX: 0
@@ -26,16 +27,15 @@ Item {
     function isSameApp(idA, idB) {
         if (!idA || !idB) return false;
         if (idA === idB) return true;
-        if (typeof AppMatcher !== "undefined") {
-            return AppMatcher.canonicalId(idA) === AppMatcher.canonicalId(idB);
-        }
+        return AppMatcher.canonicalId(idA) === AppMatcher.canonicalId(idB);
         let a = String(idA).toLowerCase().replace(/\.desktop$/, "");
         let b = String(idB).toLowerCase().replace(/\.desktop$/, "");
         return a === b;
     }
 
-    function show(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, source) {
-        controller.owner = source || null;
+    function show(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, src, own) {
+        controller.source = src || "dock";
+        controller.owner = own || null;
         controller.screen = scr;
         controller.targetX = posX;
         controller.targetY = posY;
@@ -56,11 +56,13 @@ Item {
         controller.owner = null;
     }
 
-    function toggle(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, source) {
-        if (controller.isVisible && controller.owner === (source || null) && controller.screen === scr && isSameApp(controller.desktopId, dId)) {
+    function toggle(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, src, own) {
+        let nextSource = src || "dock";
+        if (controller.isVisible && controller.source === nextSource && controller.owner === (own || null)
+                && controller.screen === scr && isSameApp(controller.desktopId, dId)) {
             controller.hide();
         } else {
-            controller.show(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, source);
+            controller.show(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, nextSource, own);
         }
     }
 

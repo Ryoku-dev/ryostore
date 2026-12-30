@@ -23,14 +23,18 @@ Item {
     // bare text legible over a wallpaper steps aside.
     property bool ryokuBare: false
 
-    readonly property bool christmasRunning: Festive.decorations && root.visible
+    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
 
     property string textContent: ""
-    // An installed family name (fontconfig resolves it); empty follows the
-    // style's font.
     property string fontFamily: ""
 
+    readonly property string fontPath: root.fontFamily !== "" && ThemeBackend.availableFontPaths ? (ThemeBackend.availableFontPaths[root.fontFamily.toLowerCase()] || "") : ""
+
     readonly property bool isEmpty: root.textContent.trim() === ""
+
+    FontLoader {
+        source: Caching.fileUrl(root.fontPath)
+    }
 
     Text {
         anchors.fill: parent
@@ -47,7 +51,7 @@ Item {
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
 
-        layer.enabled: !root.ryokuBare
+        layer.enabled: !root.ryokuBare && root.visible && width > 0 && height > 0
         layer.effect: MultiEffect {
             shadowEnabled: true
             shadowColor: "#000000"

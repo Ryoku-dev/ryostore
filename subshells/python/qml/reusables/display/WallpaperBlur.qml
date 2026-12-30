@@ -124,6 +124,11 @@ Item {
     onBlurStrengthChanged: refreshTexture()
     onActiveChanged: if (active) refreshGeometry()
 
+    // Ryoku: upstream's popups call this while they slide or scale. One refresh per change is enough here.
+    function pokeTrack() {
+        if (root.active) root.refreshGeometry();
+    }
+
     FileView {
         path: root.active ? root.wallpaperPath : ""
         watchChanges: true

@@ -18,7 +18,6 @@ import "../reusables/guide"
 // whole minutes; 0 turns a step off.
 GuideTab {
     id: idleTabRoot
-    deferredStages: 6
 
     property var expandedActionMap: ({})
 
@@ -471,7 +470,6 @@ GuideTab {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    active: !idleTabRoot.deferredBuilding || idleTabRoot.deferredStage > actionCard.index
                     sourceComponent: ColumnLayout {
                         spacing: rootObj.s(6)
 

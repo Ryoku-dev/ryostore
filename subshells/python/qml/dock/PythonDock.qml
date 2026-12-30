@@ -2025,6 +2025,7 @@ Variants {
                                                             true,
                                                             winList,
                                                             dockButton.width,
+                                                            "dock",
                                                             dockWindow
                                                         );
                                                         return;
@@ -2048,6 +2049,7 @@ Variants {
                                                                 true,
                                                                 winList,
                                                                 dockButton.width,
+                                                                "dock",
                                                                 dockWindow
                                                             );
                                                             return;
@@ -2398,6 +2400,7 @@ Variants {
                                                             false,
                                                             winList,
                                                             runningDockButton.width,
+                                                            "dock",
                                                             dockWindow
                                                         );
                                                         return;
@@ -2420,6 +2423,7 @@ Variants {
                                                                 false,
                                                                 winList,
                                                                 runningDockButton.width,
+                                                                "dock",
                                                                 dockWindow
                                                             );
                                                             return;

@@ -19,6 +19,26 @@ Item {
     readonly property bool updateAvailable: Ryoku.Updates.notifyRyoku && Ryoku.Updates.ryokuAvailable
     property string lastNotifiedVersion: ""
 
+    // The panel's state machine has one state here: a release is waiting. Ryoku
+    // downloads and installs it from Settings > Updates, so no progress, error,
+    // rollback or automatic update ever happens in this shell.
+    readonly property string state: root.updateAvailable ? "available" : ""
+    readonly property string kind: ""
+    readonly property real progress: 0
+    readonly property string errorCode: ""
+    readonly property string errorMessage: ""
+    readonly property var reasons: []
+    readonly property bool terminalMissing: false
+    readonly property string rolledBackFrom: ""
+    readonly property string rolledBackTo: ""
+
+    function formatReason(reason) { return String(reason); }
+    function openTerminalUpdate() { Quickshell.execDetached(["ryoku-shell", "hub", "open", "updates"]); }
+    function restartToUpdate() { root.openTerminalUpdate(); }
+    function retry() { root.openTerminalUpdate(); }
+    function openLog() { root.openTerminalUpdate(); }
+    function dismissRollback() {}
+
     function bare(version) {
         return String(version || "").replace(/^v/, "");
     }

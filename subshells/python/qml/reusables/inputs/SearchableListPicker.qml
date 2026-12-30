@@ -18,11 +18,11 @@ GuideModal {
     property string selectedId: ""
     property bool multiSelect: true
     property int maxRows: 7
-    property string placeholderText: typeof I18n !== "undefined" ? I18n.t("guide.dock.picker.search", "Search apps...") : "Search..."
-    property string emptyText: typeof I18n !== "undefined" ? I18n.t("guide.dock.picker.empty", "No matching applications") : "No matching items"
-    property string doneText: typeof I18n !== "undefined" ? I18n.t("guide.dock.picker.done", "Done") : "Done"
-    property string cancelText: typeof I18n !== "undefined" ? I18n.t("guide.wellbeing.settings.picker_cancel", "Cancel") : "Cancel"
-    property string applyText: typeof I18n !== "undefined" ? I18n.t("guide.wellbeing.settings.picker_apply", "Apply") : "Apply"
+    property string placeholderText: I18n.t("guide.dock.picker.search", "Search apps...")
+    property string emptyText: I18n.t("guide.dock.picker.empty", "No matching applications")
+    property string doneText: I18n.t("guide.dock.picker.done", "Done")
+    property string cancelText: I18n.t("guide.wellbeing.settings.picker_cancel", "Cancel")
+    property string applyText: I18n.t("guide.wellbeing.settings.picker_apply", "Apply")
     property string fallbackIcon: "󰏘"
     property var filterFn: null
     property var isSelectedFn: null
@@ -232,7 +232,7 @@ GuideModal {
                                 let sz = Math.max(1, Math.ceil(picker.s(28) * (Screen.devicePixelRatio || 1)));
                                 return Qt.size(sz, sz);
                             }
-                            visible: row.itemIconSource !== "" && status === Image.Ready && !AppMatcher.iconMissing(source)
+                            visible: row.itemIconSource !== "" && status === Image.Ready && !AppMatcher.iconMissing(rowIconImg)
                             source: row.itemIconSource
                         }
 
@@ -282,7 +282,7 @@ GuideModal {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                        if (typeof Sounds !== "undefined") Sounds.playSfx("reusables/iconbutton/click.wav");
+                        Sounds.playSfx("reusables/iconbutton/click.wav");
                         if (picker.multiSelect) {
                             picker.itemToggled(row.modelData);
                         } else {

@@ -23,7 +23,7 @@ Item {
         const sizes = adapter.rosterFace ? adapter.rosterFace.sizes : ["default"];
         return sizes.indexOf(adapter.sizeCfg) >= 0 ? adapter.sizeCfg : sizes[0];
     }
-    readonly property string selectedImage: adapter.faceId === "image"
+    readonly property string selectedImage: (adapter.faceId === "image" || adapter.faceId === "video")
         && typeof adapter.optionOverrides.imagePath === "string"
         ? adapter.optionOverrides.imagePath : ""
     readonly property color hostOverride: adapter.inkColorA.length > 0

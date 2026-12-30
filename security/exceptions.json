@@ -242,21 +242,21 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/python/qml/bar/BarModuleRegistry.qml",
-      "sha256": "f4815ba749eda7efa5f2b83290d979550b93c2214ae7b1e19a10bfee08d5b8d9",
+      "sha256": "d65dd049d8837162544628b1decbbac39febd55b099c570e48a4fbcc60c4768a",
       "reason": "Pacman is the identifier for a visual bar style.",
       "expires": "2027-06-13"
     },
     {
       "rule": "edition.distro_tool",
       "path": "subshells/python/qml/guide/bar/modules/BarWorkspacesCard.qml",
-      "sha256": "e7d1bcae61707939f93634f5900389f2a48e070074e5cd15704fb3dd43b4cfc2",
+      "sha256": "6506d0e205b183869a7a55035b919d48dd1b3bbb3ffddb285a08b386af31417c",
       "reason": "The style picker compares a workspace marker name.",
       "expires": "2027-06-13"
     },
     {
       "rule": "edition.distro_tool",
       "path": "subshells/python/qml/singletons/system/AppMatcher.qml",
-      "sha256": "2be0e868cfffe4b5365172ea3f1608f8528bc2a04c84fd9ed7881ff7af43702b",
+      "sha256": "7b7f77329f503c540435612ac49087cf5154fef864db4d21d8da29414394055a",
       "reason": "The process matcher removes known launcher prefixes from identifiers for display.",
       "expires": "2027-06-13"
     },
@@ -312,7 +312,7 @@
     {
       "rule": "exec.download_run",
       "path": "subshells/python/qml/quickactions/actions/Calculator.qml",
-      "sha256": "4edfbbbb46975fd2cc0fa8d46f8380beefd141fc2604a79f60ccf8be91ec5cca",
+      "sha256": "d52154d2076533fd7d3925a6a8775d2b72d87c37f29d075a319499ea4261c8c5",
       "reason": "The currency helper reads JSON from fixed data providers and prints it as data. The result is never interpreted as a command.",
       "expires": "2027-06-13"
     },

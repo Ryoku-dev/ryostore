@@ -4,7 +4,7 @@ Based on Serpantinum by ilyamiro (https://github.com/ilyamiro/serpantinum).
 
 Python is the Serpantinum desktop shell by ilyamiro, adapted to run as a Ryoku subshell. It keeps Serpantinum's bars, panels, guide, launcher, dock and desktop faces while Ryoku supplies compositor state, settings storage, wallpaper, capture, lock, updates and the shared system services.
 
-The port tracks Serpantinum 2.6.4 at commit `492ed93`. The copied code is AGPL-3.0-or-later; see `LICENSE` and `NOTICE`.
+The port tracks Serpantinum at commit `1fc3d84`. The copied code is AGPL-3.0-or-later; see `LICENSE` and `NOTICE`.
 
 ## What 1.4.0 brings from Serpantinum
 

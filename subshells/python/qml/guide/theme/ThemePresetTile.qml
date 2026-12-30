@@ -11,13 +11,14 @@ Rectangle {
     required property int itemIndex
     readonly property var rootObj: tab.rootObj
 
+    readonly property color cardText: delegateContainer.tab.getCardText(delegateContainer.modelData)
+
     radius: ThemeBackend.borderRadius
-    color: delegateContainer.isHovered || delegateContainer.isSelected ? Qt.tint(delegateContainer.mantleC, Qt.alpha(delegateContainer.tab.getCardText(delegateContainer.modelData), 0.07)) : delegateContainer.mantleC
+    color: delegateContainer.isHovered || delegateContainer.isSelected ? Qt.tint(delegateContainer.mantleC, Qt.alpha(delegateContainer.cardText, 0.07)) : delegateContainer.mantleC
     border.width: delegateContainer.isSelected ? rootObj.s(2) : 0
     border.color: delegateContainer.accentC
     Behavior on color { ColorAnimation { duration: 150 } }
 
-    opacity: 0.0
     scale: (presetMouse.pressed ? 0.96 : (delegateContainer.isHovered ? 1.03 : 1.0)) * popScale
 
     property bool isSelected: delegateContainer.tab.currentPreset === modelData.name
@@ -27,7 +28,7 @@ Rectangle {
     readonly property bool onWallpaper: modelData.isMatugen === true && delegateContainer.tab.currentWallpaperPath !== ""
 
     property color baseC: delegateContainer.onWallpaper ? "#0c0a09" : delegateContainer.tab.getCardBase(modelData)
-    property color textC: delegateContainer.onWallpaper ? "#ffffff" : delegateContainer.tab.getCardText(modelData)
+    property color textC: delegateContainer.onWallpaper ? "#ffffff" : delegateContainer.cardText
     property color surfaceC: delegateContainer.onWallpaper ? Qt.alpha(delegateContainer.tab.getCardSurface(modelData), 0.35) : delegateContainer.tab.getCardSurface(modelData)
     property color mantleC: delegateContainer.tab.getCardColor(modelData, "mantle")
     property color accentC: delegateContainer.tab.getCardColor(modelData, "mauve")
@@ -35,15 +36,8 @@ Rectangle {
     readonly property var dots: delegateContainer.tab.getCardDots(delegateContainer.modelData)
     readonly property real previewRadius: Math.max(0, ThemeBackend.borderRadius - rootObj.s(4))
 
-    HoverHandler {
-        id: delegateHover
-    }
+    readonly property bool isHovered: presetMouse.containsMouse
 
-    property bool isHovered: delegateHover.hovered
-
-    Component.onCompleted: opacity = 1.0
-
-    Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
     Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
 
     Rectangle {
@@ -80,7 +74,7 @@ Rectangle {
                     Image {
                         id: matugenWall
                         anchors.fill: parent
-                        source: delegateContainer.tab.isWallpaperVideo ? ("file://" + Caching.getCacheDir("wallpaper") + "/current_wallpaper.png?rev=" + delegateContainer.tab.wallpaperRevision) : ("file://" + delegateContainer.tab.currentWallpaperPath + (delegateContainer.tab.wallpaperRevision > 0 ? ("?rev=" + delegateContainer.tab.wallpaperRevision) : ""))
+                        source: delegateContainer.tab.isWallpaperVideo ? ("file://" + Caching.getCacheDir("wallpaper") + "/current_wallpaper.png?rev=" + delegateContainer.tab.wallpaperRevision) : (Caching.fileUrl(delegateContainer.tab.currentWallpaperPath) + (delegateContainer.tab.wallpaperRevision > 0 ? ("?rev=" + delegateContainer.tab.wallpaperRevision) : ""))
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true
                         smooth: true
@@ -191,13 +185,16 @@ Rectangle {
         radius: ThemeBackend.borderRadius
         color: "#ffffff"
         opacity: delegateContainer.flashOpacity
-        PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
+        visible: delegateContainer.flashOpacity > 0.001
     }
 
-    Rectangle {
-        anchors.fill: parent
-        radius: ThemeBackend.borderRadius
-        color: "transparent"
+    NumberAnimation {
+        id: btnFlashAnim
+        target: delegateContainer
+        property: "flashOpacity"
+        to: 0
+        duration: 400
+        easing.type: Easing.OutExpo
     }
 
     SequentialAnimation {
@@ -215,9 +212,7 @@ Rectangle {
             btnPopAnim.start();
             delegateContainer.flashOpacity = 0.15;
             btnFlashAnim.start();
-            if (typeof Sounds !== "undefined") {
-                Sounds.playSfx("reusables/clickbutton/click.wav");
-            }
+            Sounds.playSfx("reusables/clickbutton/click.wav");
             delegateContainer.tab.applyPreset(delegateContainer.modelData);
         }
     }
@@ -235,7 +230,7 @@ Rectangle {
         font.family: ThemeBackend.fontFamily
         font.pixelSize: rootObj.s(11)
         font.weight: delegateContainer.isSelected ? Font.Bold : Font.Medium
-        color: delegateContainer.mantleC.hslLightness < 0.5 ? Qt.tint(delegateContainer.tab.getCardText(delegateContainer.modelData), Qt.alpha("#ffffff", 0.6)) : delegateContainer.tab.getCardText(delegateContainer.modelData)
+        color: delegateContainer.mantleC.hslLightness < 0.5 ? Qt.tint(delegateContainer.cardText, Qt.alpha("#ffffff", 0.6)) : delegateContainer.cardText
         elide: Text.ElideRight
         Behavior on color { ColorAnimation { duration: 150 } }
     }

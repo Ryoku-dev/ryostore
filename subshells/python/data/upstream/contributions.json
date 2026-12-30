@@ -9,13 +9,17 @@
       "music",
       "weather",
       "image",
+      "video",
       "user",
+      "uptime",
       "cpu",
       "ram",
       "temp",
       "disk",
       "battery",
       "github",
+      "wellbeing",
+      "calendar",
       "notes",
       "timer",
       "text"
@@ -301,6 +305,11 @@
       "id": "python-night-owl",
       "name": "Night Owl",
       "file": "data/colorschemes/python-night-owl.json"
+    },
+    {
+      "id": "python-nightfox",
+      "name": "Nightfox",
+      "file": "data/colorschemes/python-nightfox.json"
     },
     {
       "id": "python-nord",
@@ -829,6 +838,12 @@
       "name": "Night Owl",
       "file": "data/presets/python-night-owl.json",
       "description": "The Night Owl theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "python-nightfox",
+      "name": "Nightfox",
+      "file": "data/presets/python-nightfox.json",
+      "description": "The Nightfox theme in dark mode: its colours across the desktop."
     },
     {
       "id": "python-nord",

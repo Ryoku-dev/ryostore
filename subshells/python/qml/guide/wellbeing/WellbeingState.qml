@@ -17,8 +17,9 @@ GuideTab {
 
     readonly property color textMain: ThemeBackend.text
     readonly property color textSub: ThemeBackend.subtext0
-    readonly property color textDim: ThemeBackend.overlay0
+    readonly property color textDim: ThemeBackend.subtext0
     readonly property color textAccent: ThemeBackend.mauve
+    readonly property color barHover: Qt.alpha(ThemeBackend.mauve, 0.7)
 
     readonly property var monthNames: [
         I18n.t("guide.wellbeing.months.january"),
@@ -35,9 +36,8 @@ GuideTab {
         I18n.t("guide.wellbeing.months.december")
     ]
 
-    property var globalDate: new Date()
-    property var appDate: new Date()
-    readonly property var activeDate: tabRoot.selectedAppClass === "" ? tabRoot.globalDate : tabRoot.appDate
+    property var activeDate: new Date()
+    property bool enteredAppFromWeek: false
 
     property string selectedDateStr: ""
     property string selectedAppClass: ""
@@ -51,6 +51,34 @@ GuideTab {
 
     property bool isWeekView: false
     property bool isSettingsView: false
+    property bool loadingData: false
+    property bool loadFailed: false
+    property var lastRemovedEntry: null
+
+    readonly property bool handlesEscape: tabRoot.isSettingsView || tabRoot.selectedAppClass !== ""
+
+    function handleEscape() {
+        if (tabRoot.appPickerMode !== "") {
+            tabRoot.closeAppPicker();
+            return true;
+        }
+        if (tabRoot.isSettingsView) {
+            tabRoot.isSettingsView = false;
+            return true;
+        }
+        if (tabRoot.selectedAppClass !== "") {
+            tabRoot.clearSelectedApp();
+            return true;
+        }
+        return false;
+    }
+
+    onIsSettingsViewChanged: {
+        if (!isSettingsView) {
+            tabRoot.lastRemovedEntry = null;
+            undoClearTimer.stop();
+        }
+    }
 
     property var topApps: []
     property var weekData: []
@@ -67,86 +95,98 @@ GuideTab {
 
     property var hourlyData: new Array(48).fill(0)
     property real maxHourlyTotal: 1
-
-    property bool hourlyCleared: false
-
     property string lastLiveRaw: ""
-
-    function resetHourly() {
-        tabRoot.lastLiveRaw = "";
-        tabRoot.hourlyCleared = true;
-        tabRoot.hourlyData = new Array(48).fill(0);
-        tabRoot.maxHourlyTotal = 1;
-    }
-    onSelectedAppClassChanged: resetHourly()
-    onActiveDateChanged: resetHourly()
-
     property var allKnownApps: []
 
     property real animatedTotalSeconds: 0
     Behavior on animatedTotalSeconds {
-        NumberAnimation { duration: 850; easing.type: Easing.OutQuint }
+        NumberAnimation { duration: 260; easing.type: Easing.OutCubic }
     }
     onTotalSecondsChanged: {
-        animatedTotalSeconds = totalSeconds;
+        if (Math.floor(totalSeconds / 60) !== Math.floor(animatedTotalSeconds / 60) || animatedTotalSeconds === 0 || totalSeconds === 0) {
+            animatedTotalSeconds = totalSeconds;
+        }
     }
 
     property real weekViewFocus: tabRoot.isWeekView && !tabRoot.isSettingsView ? 1.0 : 0.0
-    Behavior on weekViewFocus { NumberAnimation { duration: 550; easing.type: Easing.OutExpo } }
+    Behavior on weekViewFocus { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
     property real appViewFocus: tabRoot.selectedAppClass !== "" && !tabRoot.isSettingsView ? 1.0 : 0.0
-    Behavior on appViewFocus { NumberAnimation { duration: 550; easing.type: Easing.OutExpo } }
+    Behavior on appViewFocus { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
     property real settingsViewFocus: tabRoot.isSettingsView ? 1.0 : 0.0
-    Behavior on settingsViewFocus { NumberAnimation { duration: 550; easing.type: Easing.OutExpo } }
+    Behavior on settingsViewFocus { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
     property bool isFirstLoad: true
     property string todayIso: getIsoDate(new Date())
     readonly property bool isTodaySelected: getIsoDate(tabRoot.activeDate) === tabRoot.todayIso
+    readonly property bool canStepForward: getIsoDate(tabRoot.activeDate) < tabRoot.todayIso
 
-    property real introHeader: 0.0
-    property real introStats: 0.0
-    property real introMidLeft: 0.0
-    property real introMidRight: 0.0
-    property real introBottom: 0.0
-    property real introAppBars: 0.0
+    property var _resolvedAppCache: ({})
+    property var _pendingWeekApps: null
+    property var _pendingWeekHeatmap: null
 
-    ParallelAnimation {
-        id: introAnim
+    onIsWeekViewChanged: {
+        if (isWeekView) {
+            flushPendingWeekData();
+        }
+    }
 
-        SequentialAnimation {
-            PauseAnimation { duration: 100 }
-            NumberAnimation { target: tabRoot; property: "introHeader"; from: 0; to: 1.0; duration: 800; easing.type: Easing.OutBack; easing.overshoot: 1.0 }
+    function flushPendingWeekData() {
+        if (_pendingWeekApps !== null) {
+            tabRoot.weekAppsData = tabRoot.enrichApps(_pendingWeekApps);
+            syncWeekAppsModel();
+            _pendingWeekApps = null;
         }
-        SequentialAnimation {
-            PauseAnimation { duration: 250 }
-            NumberAnimation { target: tabRoot; property: "introStats"; from: 0; to: 1.0; duration: 900; easing.type: Easing.OutBack; easing.overshoot: 1.2 }
+        if (_pendingWeekHeatmap !== null) {
+            applyWeekHeatmap(_pendingWeekHeatmap);
+            _pendingWeekHeatmap = null;
         }
-        SequentialAnimation {
-            PauseAnimation { duration: 400 }
-            NumberAnimation { target: tabRoot; property: "introMidLeft"; from: 0; to: 1.0; duration: 850; easing.type: Easing.OutQuart }
+    }
+
+    function applyWeekHeatmap(hm) {
+        tabRoot.weekHeatmapData = hm || [[],[],[],[],[],[],[]];
+        let mwh = 1;
+        let hourSums = new Array(24).fill(0);
+
+        for (let i = 0; i < 7; i++) {
+            if (!tabRoot.weekHeatmapData[i]) continue;
+            for (let j = 0; j < 24; j++) {
+                if (tabRoot.weekHeatmapData[i][j] > mwh) mwh = tabRoot.weekHeatmapData[i][j];
+                hourSums[j] += tabRoot.weekHeatmapData[i][j];
+            }
         }
-        SequentialAnimation {
-            PauseAnimation { duration: 250 }
-            NumberAnimation { target: tabRoot; property: "introAppBars"; from: 0; to: 1.0; duration: 1300; easing.type: Easing.OutQuart }
+        tabRoot.maxWeekHour = mwh;
+
+        let max2HourVal = -1;
+        let peakStart = 0;
+        for (let h = 0; h < 23; h++) {
+            let current2H = hourSums[h] + hourSums[h + 1];
+            if (current2H > max2HourVal) {
+                max2HourVal = current2H;
+                peakStart = h;
+            }
         }
-        SequentialAnimation {
-            PauseAnimation { duration: 400 }
-            NumberAnimation { target: tabRoot; property: "introMidRight"; from: 0; to: 1.0; duration: 850; easing.type: Easing.OutQuart }
-        }
-        SequentialAnimation {
-            PauseAnimation { duration: 550 }
-            NumberAnimation { target: tabRoot; property: "introBottom"; from: 0; to: 1.0; duration: 1000; easing.type: Easing.OutExpo }
+
+        if (max2HourVal > 0) {
+            tabRoot.peakUsageHours = ScreenTime.formatHour(peakStart) + " - " + ScreenTime.formatHour(peakStart + 2);
+        } else {
+            tabRoot.peakUsageHours = I18n.t("guide.wellbeing.not_available");
         }
     }
 
     function resolveApp(appClass, fallbackName) {
         if (!appClass) return { class: appClass, name: fallbackName || appClass, icon: "" };
-        let entry = DesktopEntries.heuristicLookup(appClass);
-        if (entry) {
-            return { class: appClass, name: entry.name || fallbackName || appClass, icon: entry.icon || "" };
+        let cached = _resolvedAppCache[appClass];
+        if (cached) {
+            return { class: appClass, name: cached.name || fallbackName || appClass, icon: cached.icon };
         }
-        return { class: appClass, name: fallbackName || appClass, icon: "" };
+        let entry = DesktopEntries.heuristicLookup(appClass);
+        let res = entry
+            ? { name: entry.name || "", icon: entry.icon || "" }
+            : { name: "", icon: "" };
+        _resolvedAppCache[appClass] = res;
+        return { class: appClass, name: res.name || fallbackName || appClass, icon: res.icon };
     }
 
     function enrichApps(list) {
@@ -154,13 +194,6 @@ GuideTab {
             let r = tabRoot.resolveApp(a.class, a.name);
             return Object.assign({}, a, { name: r.name, icon: r.icon });
         });
-    }
-
-    Timer {
-        id: dataUpdateDebounceTimer
-        interval: 200
-        repeat: false
-        onTriggered: requestDataUpdate()
     }
 
     function scheduleMidnight() {
@@ -175,12 +208,10 @@ GuideTab {
         let cur = getIsoDate(now);
         if (cur !== tabRoot.todayIso) {
             let prev = tabRoot.todayIso;
-            let followGlobal = getIsoDate(tabRoot.globalDate) === prev;
-            let followApp = getIsoDate(tabRoot.appDate) === prev;
+            let followActive = getIsoDate(tabRoot.activeDate) === prev;
             tabRoot.todayIso = cur;
-            if (followGlobal) tabRoot.globalDate = now;
-            if (followApp) tabRoot.appDate = now;
-            if ((tabRoot.selectedAppClass === "" && followGlobal) || (tabRoot.selectedAppClass !== "" && followApp)) {
+            if (followActive) {
+                tabRoot.activeDate = now;
                 tabRoot.isFirstLoad = true;
                 if (tabRoot.visible) tabRoot.requestDataUpdate();
             }
@@ -201,15 +232,16 @@ GuideTab {
 
     Connections {
         target: DesktopEntries.applications
-        function onValuesChanged() { tabRoot.lastLiveRaw = ""; }
+        function onValuesChanged() {
+            tabRoot._resolvedAppCache = ({});
+            tabRoot.allKnownApps = tabRoot.enrichApps(tabRoot.allKnownApps);
+            tabRoot.lastLiveRaw = "";
+        }
     }
 
     function activateTab() {
         tabRoot.lastLiveRaw = "";
-        dataUpdateDebounceTimer.restart();
-        introHeader = 0.0; introStats = 0.0; introMidLeft = 0.0;
-        introMidRight = 0.0; introBottom = 0.0; introAppBars = 0.0;
-        introAnim.restart();
+        tabRoot.requestDataUpdate();
     }
 
     onVisibleChanged: {
@@ -224,16 +256,10 @@ GuideTab {
         if (visible) activateTab();
     }
 
-    function formatHour(hour) {
-        let h = ((hour % 24) + 24) % 24;
-        let ampm = h >= 12 ? I18n.t("guide.wellbeing.pm") : I18n.t("guide.wellbeing.am");
-        let h12 = h % 12;
-        h12 = h12 ? h12 : 12;
-        return h12 + ' ' + ampm;
-    }
-
     function updateFromData(data) {
-        tabRoot.selectedDateStr = data.selected_date;
+        tabRoot.loadingData = false;
+        tabRoot.loadFailed = false;
+        tabRoot.selectedDateStr = data.selected_date || "";
         tabRoot.totalSeconds = data.total || 0;
         tabRoot.averageSeconds = data.average || 0;
         tabRoot.yesterdaySeconds = data.yesterday || 0;
@@ -245,39 +271,18 @@ GuideTab {
         tabRoot.topApps = tabRoot.enrichApps(data.apps || []);
         syncAppsModel();
 
-        tabRoot.weekAppsData = tabRoot.enrichApps(data.week_apps || []);
-        syncWeekAppsModel();
+        if (tabRoot.isWeekView || tabRoot.weekViewFocus > 0.001) {
+            tabRoot.weekAppsData = tabRoot.enrichApps(data.week_apps || []);
+            syncWeekAppsModel();
+            applyWeekHeatmap(data.week_heatmap);
+            _pendingWeekApps = null;
+            _pendingWeekHeatmap = null;
+        } else {
+            _pendingWeekApps = data.week_apps || [];
+            _pendingWeekHeatmap = data.week_heatmap || [[],[],[],[],[],[],[]];
+        }
 
         tabRoot.allKnownApps = tabRoot.enrichApps(data.all_known_apps || []);
-
-        tabRoot.weekHeatmapData = data.week_heatmap || [[],[],[],[],[],[],[]];
-        let mwh = 1;
-        let hourSums = new Array(24).fill(0);
-
-        for (let i = 0; i < 7; i++) {
-            if (!tabRoot.weekHeatmapData[i]) continue;
-            for (let j = 0; j < 24; j++) {
-                if (tabRoot.weekHeatmapData[i][j] > mwh) mwh = tabRoot.weekHeatmapData[i][j];
-                hourSums[j] += tabRoot.weekHeatmapData[i][j];
-            }
-        }
-        tabRoot.maxWeekHour = mwh;
-
-        let max2HourVal = -1;
-        let peakStart = 0;
-        for (let h = 0; h < 23; h++) {
-            let current2H = hourSums[h] + hourSums[h+1];
-            if (current2H > max2HourVal) {
-                max2HourVal = current2H;
-                peakStart = h;
-            }
-        }
-
-        if (max2HourVal > 0) {
-            tabRoot.peakUsageHours = tabRoot.formatHour(peakStart) + " - " + tabRoot.formatHour(peakStart + 2);
-        } else {
-            tabRoot.peakUsageHours = I18n.t("guide.wellbeing.not_available");
-        }
 
         let parsedWeek = data.week || [];
         if (JSON.stringify(tabRoot.weekData) !== JSON.stringify(parsedWeek)) {
@@ -291,21 +296,23 @@ GuideTab {
             syncMonthModel();
         }
 
-        tabRoot.hourlyCleared = false;
-        tabRoot.hourlyData = data.hourly || new Array(48).fill(0);
-        let currentMaxHour = 1;
-        for(let i=0; i<48; i++) {
-            if (tabRoot.hourlyData[i] > currentMaxHour) currentMaxHour = tabRoot.hourlyData[i];
+        let rawHourly = data.hourly || new Array(48).fill(0);
+        if (tabRoot.selectedAppClass !== "" || tabRoot.appViewFocus > 0.001) {
+            tabRoot.hourlyData = rawHourly;
+            let currentMaxHour = 1;
+            for (let i = 0; i < 48; i++) {
+                if (rawHourly[i] > currentMaxHour) currentMaxHour = rawHourly[i];
+            }
+            tabRoot.maxHourlyTotal = currentMaxHour;
         }
-        tabRoot.maxHourlyTotal = currentMaxHour;
 
         let bestHour = -1;
         let bestVal = 0;
         for (let h = 0; h < 24; h++) {
-            let v = (tabRoot.hourlyData[h * 2] || 0) + (tabRoot.hourlyData[h * 2 + 1] || 0);
+            let v = (rawHourly[h * 2] || 0) + (rawHourly[h * 2 + 1] || 0);
             if (v > bestVal) { bestVal = v; bestHour = h; }
         }
-        tabRoot.peakHourToday = bestHour >= 0 ? (tabRoot.formatHour(bestHour) + " - " + tabRoot.formatHour(bestHour + 1)) : I18n.t("guide.wellbeing.not_available");
+        tabRoot.peakHourToday = bestHour >= 0 ? (ScreenTime.formatHour(bestHour) + " - " + ScreenTime.formatHour(bestHour + 1)) : I18n.t("guide.wellbeing.not_available");
 
         let wk = 0;
         for (let i = 0; i < tabRoot.weekData.length; i++) wk += tabRoot.weekData[i].total || 0;
@@ -346,32 +353,42 @@ GuideTab {
     function changeDay(offsetDays) {
         let d = new Date(tabRoot.activeDate);
         d.setDate(d.getDate() + offsetDays);
-        if (tabRoot.selectedAppClass === "") {
-            tabRoot.globalDate = d;
-        } else {
-            tabRoot.appDate = d;
-        }
+        let now = new Date();
+        if (getIsoDate(d) > tabRoot.todayIso) d = now;
+        if (getIsoDate(d) === getIsoDate(tabRoot.activeDate)) return;
+        tabRoot.activeDate = d;
         tabRoot.isFirstLoad = true;
         tabRoot.requestDataUpdate();
     }
 
     function goToToday() {
-        let d = new Date();
-        if (tabRoot.selectedAppClass === "") tabRoot.globalDate = d;
-        else tabRoot.appDate = d;
+        tabRoot.activeDate = new Date();
         tabRoot.isFirstLoad = true;
         tabRoot.requestDataUpdate();
     }
 
+    function selectApp(appClass, appName, appIcon, fromWeek) {
+        tabRoot.enteredAppFromWeek = !!fromWeek;
+        tabRoot.selectedAppClass = appClass;
+        tabRoot.selectedAppName = appName;
+        tabRoot.selectedAppIcon = appIcon || "";
+        if (fromWeek) tabRoot.isWeekView = false;
+        tabRoot.requestDataUpdate();
+    }
+
     function clearSelectedApp() {
+        let restoreWeek = tabRoot.enteredAppFromWeek;
+        tabRoot.enteredAppFromWeek = false;
         tabRoot.selectedAppClass = "";
         tabRoot.selectedAppName = "";
         tabRoot.selectedAppIcon = "";
+        if (restoreWeek) tabRoot.isWeekView = true;
         tabRoot.requestDataUpdate();
     }
 
     function changeToDate(clickedDateStr) {
         if (!clickedDateStr) return;
+        if (clickedDateStr > tabRoot.todayIso) return;
         let currentIso = getIsoDate(tabRoot.activeDate);
         if (clickedDateStr === currentIso) return;
         let dCurrent = new Date(currentIso + "T12:00:00");
@@ -382,7 +399,7 @@ GuideTab {
 
     Timer {
         id: firstLoadTimer
-        interval: 1000
+        interval: 400
         onTriggered: tabRoot.isFirstLoad = false
     }
 
@@ -477,8 +494,13 @@ GuideTab {
     readonly property int overallLimitSeconds: Number(wellbeingSettings.overallDailyLimit) || 0
     readonly property var appLimits: wellbeingSettings.appLimits || {}
     readonly property var excludedApps: wellbeingSettings.excludedApps || []
-    readonly property int selectedAppLimitSeconds: selectedAppClass !== "" ? (Number(appLimits[selectedAppClass]) || 0) : 0
+    readonly property int selectedAppLimitSeconds: selectedAppClass !== "" ? (Number(appLimits[appLimitKey(selectedAppClass)]) || 0) : 0
     readonly property int activeLimitSeconds: selectedAppClass !== "" ? selectedAppLimitSeconds : overallLimitSeconds
+
+    function isAppExcluded(appClass) {
+        let key = String(appClass || "").toLowerCase();
+        return excludedApps.some(function(c) { return String(c).toLowerCase() === key; });
+    }
 
     function updateWellbeingSetting(key, value) {
         let current = JSON.parse(JSON.stringify((Config.rawSettings && Config.rawSettings["wellbeing"]) || {}));
@@ -491,17 +513,61 @@ GuideTab {
         updateWellbeingSetting("overallDailyLimit", seconds);
     }
 
+    function appLimitKey(appClass) {
+        if (appLimits[appClass] !== undefined) return appClass;
+        let key = String(appClass || "").toLowerCase();
+        return Object.keys(appLimits).find(function(c) { return c.toLowerCase() === key; }) || appClass;
+    }
+
     function setAppLimit(appClass, seconds) {
         let limits = JSON.parse(JSON.stringify(appLimits));
-        if (seconds > 0) limits[appClass] = seconds;
-        else delete limits[appClass];
+        let target = appLimitKey(appClass);
+        let key = String(appClass).toLowerCase();
+        for (let c of Object.keys(limits)) {
+            if (c.toLowerCase() === key && (c !== target || seconds <= 0)) delete limits[c];
+        }
+        if (seconds > 0) limits[target] = seconds;
         updateWellbeingSetting("appLimits", limits);
     }
 
     function setAppExcluded(appClass, excluded) {
-        let list = excludedApps.filter(function(c) { return c !== appClass; });
+        let key = String(appClass).toLowerCase();
+        let list = excludedApps.filter(function(c) { return String(c).toLowerCase() !== key; });
         if (excluded) list.push(appClass);
         updateWellbeingSetting("excludedApps", list);
+    }
+
+    Timer {
+        id: undoClearTimer
+        interval: 6000
+        repeat: false
+        onTriggered: tabRoot.lastRemovedEntry = null
+    }
+
+    function removeAppLimit(appClass) {
+        let prev = Number(appLimits[appClass]) || 0;
+        if (prev > 0) {
+            let info = appInfo(appClass);
+            tabRoot.lastRemovedEntry = { type: "limit", appClass: appClass, seconds: prev, name: info.name };
+            undoClearTimer.restart();
+        }
+        setAppLimit(appClass, 0);
+    }
+
+    function removeExcludedApp(appClass) {
+        let info = appInfo(appClass);
+        tabRoot.lastRemovedEntry = { type: "exclude", appClass: appClass, seconds: 0, name: info.name };
+        undoClearTimer.restart();
+        setAppExcluded(appClass, false);
+    }
+
+    function undoLastRemoval() {
+        let entry = tabRoot.lastRemovedEntry;
+        if (!entry) return;
+        tabRoot.lastRemovedEntry = null;
+        undoClearTimer.stop();
+        if (entry.type === "limit") setAppLimit(entry.appClass, entry.seconds);
+        else if (entry.type === "exclude") setAppExcluded(entry.appClass, true);
     }
 
     property string appPickerMode: ""
@@ -511,8 +577,9 @@ GuideTab {
 
     function isAppTaken(appClass, mode) {
         let key = String(appClass).toLowerCase();
-        if (mode === "limit") return Object.keys(appLimits).some(function(c) { return c.toLowerCase() === key; });
-        return excludedApps.some(function(c) { return String(c).toLowerCase() === key; });
+        let inLimits = Object.keys(appLimits).some(function(c) { return c.toLowerCase() === key; });
+        let inExcluded = excludedApps.some(function(c) { return String(c).toLowerCase() === key; });
+        return inLimits || inExcluded;
     }
 
     function applyPickedApp(appClass) {
@@ -534,7 +601,7 @@ GuideTab {
             let a = allKnownApps[i];
             add(a.class, a.name, a.icon, a.class);
         }
-        if (typeof DesktopEntries !== "undefined" && DesktopEntries.applications && DesktopEntries.applications.values) {
+        if (DesktopEntries.applications && DesktopEntries.applications.values) {
             let entries = DesktopEntries.applications.values;
             for (let i = 0; i < entries.length; i++) {
                 let e = entries[i];
@@ -570,12 +637,39 @@ GuideTab {
     function formatTimeList(secs) {
         let h = Math.floor(secs / 3600);
         let m = Math.floor((secs % 3600) / 60);
-        if (h > 0) return I18n.t("guide.wellbeing.time_hm", { "h": h, "m": m.toString().padStart(2, '0') });
+        if (h > 0) return I18n.t("guide.wellbeing.time_hm", { "h": h, "m": m.toString().padStart(2, "0") });
         return I18n.t("guide.wellbeing.time_m", { "m": m });
     }
 
-    Shortcut { sequence: "Left"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? -7 : -1) }
-    Shortcut { sequence: "Right"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? 7 : 1) }
-    Shortcut { sequence: "Home"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(-7) }
-    Shortcut { sequence: "End"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(7) }
+    function formatTooltipTime(secs) {
+        if (secs > 0 && secs < 60) return "<" + I18n.t("guide.wellbeing.time_m", { "m": 1 });
+        return formatTimeList(secs);
+    }
+
+    function formatHalfHourMark(slotIndex) {
+        let totalMins = slotIndex * 30;
+        let h = Math.floor(totalMins / 60) % 24;
+        let m = totalMins % 60;
+        if (DateTime.is12Hour) {
+            let ampm = h >= 12 ? I18n.t("guide.wellbeing.pm") : I18n.t("guide.wellbeing.am");
+            let h12 = h % 12;
+            let hh = h12 ? h12 : 12;
+            return m === 0 ? (hh + " " + ampm) : (hh + ":" + String(m).padStart(2, "0") + " " + ampm);
+        }
+        return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+    }
+
+    function formatHalfHourRange(slotIndex) {
+        return formatHalfHourMark(slotIndex) + " - " + formatHalfHourMark(slotIndex + 1);
+    }
+
+    readonly property bool shortcutsActive: tabRoot.visible
+        && !tabRoot.isSettingsView
+        && tabRoot.appPickerMode === ""
+        && !tabRoot.rootObj.searchActive
+        && tabRoot.rootObj.openModalCount === 0
+
+    Shortcut { sequence: "Left"; enabled: tabRoot.shortcutsActive; onActivated: tabRoot.changeDay(tabRoot.isWeekView && tabRoot.selectedAppClass === "" ? -7 : -1) }
+    Shortcut { sequence: "Right"; enabled: tabRoot.shortcutsActive && tabRoot.canStepForward; onActivated: tabRoot.changeDay(tabRoot.isWeekView && tabRoot.selectedAppClass === "" ? 7 : 1) }
+    Shortcut { sequence: "Home"; enabled: tabRoot.shortcutsActive && !tabRoot.isTodaySelected; onActivated: tabRoot.goToToday() }
 }

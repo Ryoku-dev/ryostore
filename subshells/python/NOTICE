@@ -5,8 +5,7 @@ contributors (https://github.com/ilyamiro/serpantinum). It is a modified
 version: the QML surfaces are ported near-verbatim, while the data plane runs
 through Ryoku's window-manager seam, settings daemon, palette and services.
 
-This port tracks Serpantinum at commit 492ed93 (release 2.6.4 plus the
-clipboard and flake commits after it on master). It includes the upstream
+This port tracks Serpantinum at commit 1fc3d84 on master. It includes the upstream
 bars, faces, media surfaces, calendar dashboard, guide and standalone settings
 window, launcher, policy prompt presentation, quick actions, notification
 card styles, wellbeing views, widget-face library and the opt-in Christmas
@@ -22,6 +21,11 @@ seam), Brightness over Ryoku's display devices (replacing serpantinum-core),
 Connectivity over Ryoku's network and Bluetooth services, and Gamma over
 Ryoku's night light (replacing serpantinum-gamma and the old BlueLight seam).
 CPU, RAM and temperature histories are sampled from Ryoku's system readings.
+Python 1.5.3 moved it from 492ed93 to 1fc3d84 with the Store's three-way
+merge: the video, uptime, screen time and calendar widgets, the reworked
+panels and settings and the privacy indicator. Upstream's plugin marketplace
+and self-updater are not taken.
+
 Weather and location still come from Ryoku's daemon weather service and
 Ryoku's location and unit settings. Not taken: the serpantinum-core,
 serpantinum-audio and serpantinum-gamma binaries, app theming (Matugen

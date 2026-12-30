@@ -1,6 +1,9 @@
 """Serpantinum `WidgetRegistry.qml`: the `types` object, one widget per key and
-one roster size per variant whose face file exists."""
+one roster size per variant whose face file exists. Since upstream took plugins,
+`types` merges them into the `builtinTypes` literal, which is what it ships."""
 from __future__ import annotations
+
+import re
 
 from .jsliteral import I18nRef
 from .model import DEFAULT_ICON, DeriveError, Extraction, Widget, check_keys, join, literal, load_json, parent, text
@@ -8,9 +11,10 @@ from .model import DEFAULT_ICON, DeriveError, Extraction, Widget, check_keys, jo
 OUTPUT = "roster"
 ENTRY_KEYS = {"translations"}
 # `category` and `picker` group widgets in Serpantinum's own picker; `props` and
-# `circleMask` configure a variant's face. None of them changes the roster sizes.
-TYPE_KEYS = {"name", "icon", "category", "picker", "defaultWidth", "defaultHeight", "defaultVariant", "variants", "additionalSettings", "requiresFilePicker"}
-VARIANT_KEYS = {"file", "icon", "label", "props", "circleMask"}
+# `circleMask` configure a variant's face, the `default*` keys its first size. None
+# of them changes the roster sizes.
+TYPE_KEYS = {"name", "icon", "category", "picker", "defaultWidth", "defaultHeight", "defaultVariant", "variants", "additionalSettings", "requiresFilePicker", "defaultWidthRatio", "defaultHeightRatio"}
+VARIANT_KEYS = {"file", "icon", "label", "props", "circleMask", "defaultWidth", "defaultHeight"}
 
 
 def _translate(value: object, strings: dict | None, label: str) -> str:
@@ -36,7 +40,8 @@ def extract(source, entry: dict) -> Extraction:
         strings = load_json(source.file(text(entry["translations"], "derive.translations")), entry["translations"])
         if not isinstance(strings, dict):
             raise DeriveError(f"{entry['translations']}: expected an object")
-    types = literal(path, "types", origin)
+    declared = re.search(r"(?m)^[ \t]*(?:readonly[ \t]+)?property[ \t]+var[ \t]+builtinTypes[ \t]*:", path.read_text(encoding="utf-8"))
+    types = literal(path, "builtinTypes" if declared else "types", origin)
     if not isinstance(types, dict) or not types:
         raise DeriveError(f"{origin}: `types` is not a non-empty object")
     result = Extraction(widgets=[])

@@ -100,7 +100,7 @@ Item {
         const span = root.vertical ? root.height : root.width;
         const d = Math.abs(animPosition - lastPosition) * span;
         lastPosition = animPosition;
-        if (!handleGlass.active || d < 0.05) return;
+        if (!root.visible || !handleGlass.active || d < 0.05) return;
         flow = Math.min(1, flow + d / 28);
         if (!flowDecay.running) flowDecay.start();
     }
@@ -108,6 +108,11 @@ Item {
     FrameAnimation {
         id: flowDecay
         onTriggered: {
+            if (!root.visible) {
+                root.flow = 0;
+                stop();
+                return;
+            }
             root.flow *= Math.pow(0.88, frameTime / 0.016);
             if (root.flow < 0.01) {
                 root.flow = 0;
@@ -117,7 +122,7 @@ Item {
     }
 
     Behavior on animPosition {
-        enabled: !root.isDragging
+        enabled: root.visible && !root.isDragging
         NumberAnimation {
             duration: 250
             easing.type: Easing.OutCubic
@@ -125,6 +130,7 @@ Item {
     }
 
     property bool isHoveredOrHighlighted: (sliderMa.containsMouse || root.action_highlight) && root.enabled
+    property bool valueBubbleVisible: false
     property bool handleShouldShow: root.enabled && (root.alwaysShowHandle || root.isDragging)
 
     property real targetScale: {
@@ -165,7 +171,6 @@ Item {
     }
 
     function playTickThrottled(vol) {
-        if (typeof Sounds === "undefined") return;
         let now = Date.now();
         if (now - root._lastTickTime >= 50) {
             root._lastTickTime = now;
@@ -227,6 +232,7 @@ Item {
             width: root.vertical ? bgTrack.width : Math.max(0, Math.min(bgTrack.width, handle.x + handle.width))
             height: root.vertical ? Math.max(0, Math.min(bgTrack.height, bgTrack.height - handle.y)) : bgTrack.height
             opacity: root.animPosition > 0.001 ? 1.0 : 0.0
+            visible: opacity > 0.001
 
             HyperionShape.StyleRect {
                 anchors.fill: parent
@@ -262,13 +268,8 @@ Item {
     }
 
     HyperionShape.StyleRect {
-        anchors.fill: parent
-        radius: root.cornerRadius
-        color: "transparent"
-    }
-
-    Rectangle {
         id: handle
+        visible: root.targetScale > 0.001
         readonly property int textLength: handleText.text ? handleText.text.length : 0
         readonly property real fontScale: textLength <= 2 ? 1.0 : Math.max(0.65, 1.0 - (textLength - 2) * 0.09)
         readonly property real textPadding: Math.min(10, Math.max(4, Math.round(root.handleSize * 0.25)))
@@ -345,8 +346,16 @@ Item {
             radius: parent.radius
             color: AuditTheme.Theme.onSurface
             opacity: handle.flashOpacity
-            visible: !handleGlass.active
-            PropertyAnimation on opacity { id: handleFlashAnim; to: 0; duration: 250; easing.type: Easing.OutCubic }
+            visible: !handleGlass.active && handle.flashOpacity > 0.001
+        }
+
+        NumberAnimation {
+            id: handleFlashAnim
+            target: handle
+            property: "flashOpacity"
+            to: 0
+            duration: 250
+            easing.type: Easing.OutCubic
         }
 
         Text {
@@ -363,78 +372,84 @@ Item {
         }
     }
 
-    HyperionShape.StyleRect {
-        id: valueBubble
-        property real previewVal: root.valueAtPos(sliderMa.mouseX, sliderMa.mouseY)
-        property bool shouldShow: root.showTooltip && !root.isDragging && root.isHoveredOrHighlighted && (root.valueFormatter(previewVal) !== root.valueFormatter(root.effectiveValue))
+    Loader {
+        id: valueBubbleLoader
+        active: root.showTooltip && (root.isHoveredOrHighlighted || root.valueBubbleVisible)
+        sourceComponent: Rectangle {
+            id: valueBubble
+            property real previewVal: root.valueAtPos(sliderMa.mouseX, sliderMa.mouseY)
+            property bool shouldShow: root.showTooltip && !root.isDragging && root.isHoveredOrHighlighted && (root.valueFormatter(previewVal) !== root.valueFormatter(root.effectiveValue))
 
-        visible: opacity > 0.001
-        opacity: shouldShow ? 1.0 : 0.0
-        scale: shouldShow ? 1.0 : 0.85
+            visible: opacity > 0.001
+            opacity: shouldShow ? 1.0 : 0.0
+            scale: shouldShow ? 1.0 : 0.85
+            onVisibleChanged: root.valueBubbleVisible = visible
+            Component.onCompleted: root.valueBubbleVisible = visible
 
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 250
-                easing.type: Easing.OutQuint
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 250
+                    easing.type: Easing.OutQuint
+                }
             }
-        }
-        Behavior on scale {
-            NumberAnimation {
-                duration: 250
-                easing.type: Easing.OutBack
+            Behavior on scale {
+                NumberAnimation {
+                    duration: 250
+                    easing.type: Easing.OutBack
+                }
             }
-        }
 
-        width: bubbleText.contentWidth + 16
-        height: 22
-        radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
-        color: root.accentColor
+            width: bubbleText.contentWidth + 16
+            height: 22
+            radius: 8
+            color: root.accentColor
 
-        property real targetCenter: root.vertical
-            ? Math.max(0, Math.min(root.height, sliderMa.mouseY))
-            : Math.max(0, Math.min(root.width, sliderMa.mouseX))
+            property real targetCenter: root.vertical
+                ? Math.max(0, Math.min(root.height, sliderMa.mouseY))
+                : Math.max(0, Math.min(root.width, sliderMa.mouseX))
 
-        x: root.vertical
-            ? handle.x - width - 8
-            : Math.max(0, Math.min(root.width - width, targetCenter - width / 2))
-        y: root.vertical
-            ? Math.max(0, Math.min(root.height - height, targetCenter - height / 2))
-            : handle.y - height - 8
+            x: root.vertical
+                ? handle.x - width - 8
+                : Math.max(0, Math.min(root.width - width, targetCenter - width / 2))
+            y: root.vertical
+                ? Math.max(0, Math.min(root.height - height, targetCenter - height / 2))
+                : handle.y - height - 8
 
-        Behavior on x {
-            enabled: !root.isDragging && !root.vertical
-            NumberAnimation {
-                duration: 90
-                easing.type: Easing.OutCubic
+            Behavior on x {
+                enabled: !root.isDragging && !root.vertical
+                NumberAnimation {
+                    duration: 90
+                    easing.type: Easing.OutCubic
+                }
             }
-        }
-        Behavior on y {
-            enabled: !root.isDragging && root.vertical
-            NumberAnimation {
-                duration: 90
-                easing.type: Easing.OutCubic
+            Behavior on y {
+                enabled: !root.isDragging && root.vertical
+                NumberAnimation {
+                    duration: 90
+                    easing.type: Easing.OutCubic
+                }
             }
-        }
 
-        Rectangle {
-            width: 8
-            height: 8
-            color: parent.color
-            rotation: 45
-            x: root.vertical ? parent.width - 4 : (parent.width - width) / 2
-            y: root.vertical ? (parent.height - height) / 2 : parent.height - 4
-        }
+            Rectangle {
+                width: 8
+                height: 8
+                color: parent.color
+                rotation: 45
+                x: root.vertical ? parent.width - 4 : (parent.width - width) / 2
+                y: root.vertical ? (parent.height - height) / 2 : parent.height - 4
+            }
 
-        Text {
-            id: bubbleText
-            anchors.fill: parent
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            text: root.valueFormatter(valueBubble.previewVal)
-            color: Qt.hsla(root.accentColor.hslHue, root.accentColor.hslSaturation, 0.12, 1.0)
-            font.family: ThemeBackend.fontFamily
-            font.weight: Font.Bold
-            font.pixelSize: 11
+            Text {
+                id: bubbleText
+                anchors.fill: parent
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                text: root.valueFormatter(valueBubble.previewVal)
+                color: Qt.hsla(root.accentColor.hslHue, root.accentColor.hslSaturation, 0.12, 1.0)
+                font.family: ThemeBackend.fontFamily
+                font.weight: Font.Bold
+                font.pixelSize: 11
+            }
         }
     }
 

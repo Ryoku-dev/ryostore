@@ -52,6 +52,16 @@ Item {
     readonly property color dockLauncherAccent: Ryoku.Theme.primary
     readonly property color dockLauncherOnAccent: Ryoku.Theme.onPrimary
 
+    function isAccentValue(value) {
+        let v = String(value || "");
+        return accentNames.indexOf(v) !== -1 || /^#[0-9a-fA-F]{6}$/.test(v);
+    }
+
+    function accentColor(value) {
+        let v = String(value || "");
+        return v.charAt(0) === "#" ? v : root[v];
+    }
+
     function mix(a, b, t) {
         return Qt.rgba(a.r + (b.r - a.r) * t,
                        a.g + (b.g - a.g) * t,

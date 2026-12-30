@@ -72,6 +72,7 @@ BarPillFaceBase {
 
     Text {
         visible: root.showName
+        textFormat: Text.PlainText
         text: root.isVertical ? (root.effectiveName.length > 6 ? (root.effectiveName.substring(0, 5) + "…") : root.effectiveName) : root.effectiveName
         font.family: ThemeBackend.fontFamily
         font.pixelSize: root.isVertical ? s(root.isCompact ? 9 : 10) : s(root.isCompact ? 11 : 12)
@@ -118,7 +119,7 @@ BarPillFaceBase {
                     compact: root.isCompact
                     hovered: wifiPill.isHoveredOrHighlighted
                     active: wifiPill.isActive
-                    running: root.isFaceVisible
+                    running: root.isFaceVisible && root.barShown
                     mirrored: I18n.rtl
                     seed: 11
                     bulbColor: Festive.blue
@@ -153,7 +154,7 @@ BarPillFaceBase {
                     compact: root.isCompact
                     hovered: wifiSide.isHoveredOrHighlighted
                     active: root.isActive
-                    running: root.isFaceVisible
+                    running: root.isFaceVisible && root.barShown
                     mirrored: I18n.rtl
                     seed: 11
                     bulbColor: Festive.blue
