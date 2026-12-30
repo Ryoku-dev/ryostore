@@ -100,6 +100,8 @@ Item {
         readonly property real beamStrength: Settings.o.sweepStrength / 100
         readonly property color beamColor: /^#[0-9a-fA-F]{6}$/.test(Settings.o.sweepColor) ? Settings.o.sweepColor : "transparent"
         readonly property color accent: Theme.accent
+        readonly property real ice: Theme.ryoku ? 0 : 1
+        readonly property real day: Theme.light ? 1 : 0
 
         fragmentShader: Qt.resolvedUrl("../shaders/crystal.frag.qsb")
 

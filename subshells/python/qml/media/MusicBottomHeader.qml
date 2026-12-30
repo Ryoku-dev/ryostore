@@ -17,17 +17,16 @@ RowLayout {
     Switch {
         id: bottomSectionSwitch
         Layout.preferredHeight: root.s(26)
-        readonly property real fullWidth: root.s(224) + root.s(36) * Math.min(3, root.pluginTabs.length)
-        Layout.preferredWidth: fullWidth
+        Layout.preferredWidth: root.s(224)
         Layout.minimumWidth: root.s(168)
-        Layout.maximumWidth: fullWidth
+        Layout.maximumWidth: root.s(224)
         implicitHeight: root.s(26)
-        implicitWidth: fullWidth
+        implicitWidth: root.s(224)
         options: [
-            I18n.t("music.equalizer", "Equalizer"),
-            I18n.t("music.audio.title", "Audio"),
-            I18n.t("music.lyrics", "Lyrics")
-        ].concat(root.pluginTabs.map(tab => tab.icon))
+            typeof I18n !== "undefined" ? I18n.t("music.equalizer", "Equalizer") : "Equalizer",
+            typeof I18n !== "undefined" ? I18n.t("music.audio.title", "Audio") : "Audio",
+            typeof I18n !== "undefined" ? I18n.t("music.lyrics", "Lyrics") : "Lyrics"
+        ]
         currentIndex: 0
         accentColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
         baseColor: Festive.decorations
@@ -44,8 +43,7 @@ RowLayout {
                 root.toggleAudioTest();
             }
             root.updateLyricsSubscription();
-            root.pluginTab = currentIndex > 2 ? root.pluginTabs[currentIndex - 3].key : "";
-            if (currentIndex >= 2) {
+            if (currentIndex === 2) {
                 root.toEqAnim.stop();
                 root.toAudioAnim.stop();
                 root.toLyricsAnim.restart();
@@ -82,8 +80,8 @@ RowLayout {
         horizontalPadding: root.s(8)
         buttonIcon: root.audioTestRunning ? "󰓛" : "󰋋"
         buttonText: root.audioTestRunning
-            ? (I18n.t("music.audio.stop_test", "Stop"))
-            : (I18n.t("music.audio.test", "Test"))
+            ? (typeof I18n !== "undefined" ? I18n.t("music.audio.stop_test", "Stop") : "Stop")
+            : (typeof I18n !== "undefined" ? I18n.t("music.audio.test", "Test") : "Test")
         textFontSize: root.s(11.5)
         iconFontSize: root.s(12)
         accentColor: root.audioTestRunning
@@ -109,7 +107,7 @@ RowLayout {
         cornerRadius: ThemeBackend.borderRadius
         horizontalPadding: root.s(12)
         contentAlignment: Qt.AlignLeft
-        buttonText: I18n.t("music.eq.dynamic", "Dynamic")
+        buttonText: typeof I18n !== "undefined" ? I18n.t("music.eq.dynamic", "Dynamic") : "Dynamic"
         textFontSize: root.s(11.5)
         clickSound: dynamicEqToggle.toggleSound
         accentColor: ThemeBackend.surface0
@@ -140,7 +138,6 @@ RowLayout {
 
     ClickButton {
         id: actionBtn
-        visible: bottomSectionSwitch.currentIndex < 3
         Layout.preferredHeight: root.s(26)
         Layout.preferredWidth: root.actionBtnCurrentWidth
         implicitWidth: root.actionBtnCurrentWidth
@@ -151,10 +148,10 @@ RowLayout {
             : (bottomSectionSwitch.currentIndex === 1 ? "󰑐" : "")
         buttonText: {
             if (bottomSectionSwitch.currentIndex === 2) {
-                return I18n.t("music.select_local_file", "Select file");
+                return typeof I18n !== "undefined" ? I18n.t("music.select_local_file", "Select file") : "Select file";
             }
             if (bottomSectionSwitch.currentIndex === 1) {
-                return I18n.t("music.audio.reset", "Reset");
+                return typeof I18n !== "undefined" ? I18n.t("music.audio.reset", "Reset") : "Reset";
             }
             return root.eqData && root.eqData.pending ? I18n.t("music.eq.apply") : I18n.t("music.eq.saved");
         }
@@ -180,7 +177,7 @@ RowLayout {
         enabled: bottomSectionSwitch.currentIndex === 2
             ? (root.hasTargetPlayer && !Lyrics.loading)
             : (bottomSectionSwitch.currentIndex === 1
-                ? (Math.abs(root.liveBalance) >= 0.005 || root.eqData.mono === true || root.eqData.swap === true || String(root.eqData.dynamics || "off") !== "off")
+                ? (Math.abs(root.balanceSlider.value) >= 0.005 || root.eqData.mono === true || root.eqData.swap === true || String(root.eqData.dynamics || "off") !== "off")
                 : !(root.eqData && root.eqData.dyneq === true))
         opacity: bottomSectionSwitch.currentIndex === 2
             ? (root.hasTargetPlayer && !Lyrics.loading ? 1.0 : 0.45)
@@ -219,7 +216,7 @@ RowLayout {
             id: presetLabelText
             anchors.verticalCenter: parent.verticalCenter
             x: root.s(12) + (root.s(24) * root.presetSlideProgress)
-            text: root.pluginPreset ? root.pluginPreset.name : root.eqData && root.eqData.preset ? I18n.t("music.presets." + root.eqData.preset.toLowerCase()) : I18n.t("music.presets.flat")
+            text: root.eqData && root.eqData.preset ? I18n.t("music.presets." + root.eqData.preset.toLowerCase()) : I18n.t("music.presets.flat")
             color: ThemeBackend.subtext0
             font.family: ThemeBackend.fontFamily
             font.pixelSize: root.s(13)

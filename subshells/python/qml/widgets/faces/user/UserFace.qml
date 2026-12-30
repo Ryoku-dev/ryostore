@@ -13,7 +13,6 @@ Item {
     clip: true
 
     property bool previewMode: false
-    property real surfaceOpacity: 1.0
 
     property real minWidth: 220
     property real minHeight: 130
@@ -29,13 +28,12 @@ Item {
     HyperionShape.StyleRect {
         id: cardBg
         anchors.fill: parent
-        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.clampedBorderRadius
         clipContent: true
 
         WallpaperBlur {
             z: -1
-            opacity: root.surfaceOpacity
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare
@@ -43,7 +41,6 @@ Item {
 
         Loader {
             active: Festive.decorations
-            opacity: root.surfaceOpacity
             anchors.fill: parent
             z: 0
             sourceComponent: Rectangle {
@@ -76,7 +73,7 @@ Item {
                         size: Scaler.s(70)
                         cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(12)) : Scaler.s(12)
                         imageRadius: cornerRadius
-                        source: Caching.fileUrl(SystemInfo.avatarPath)
+                        source: SystemInfo.avatarPath !== "" ? "file://" + SystemInfo.avatarPath : ""
                         backgroundColor: SystemInfo.avatarPath === "" ? ThemeBackend.surface1 : "transparent"
 
                         Text {
@@ -120,7 +117,7 @@ Item {
                         contentAlignment: Qt.AlignLeft
                         buttonIcon: ""
                         iconFontSize: Scaler.s(15)
-                        buttonText: SystemInfo.username !== "" ? SystemInfo.username : I18n.t("syspanel.user.default_name", "User")
+                        buttonText: SystemInfo.username !== "" ? SystemInfo.username : "User"
                         textFontSize: Scaler.s(12)
                         accentColor: ThemeBackend.surface1
                         bgOpacity: ThemeBackend.elementOpacity
@@ -150,7 +147,7 @@ Item {
                             contentAlignment: Qt.AlignLeft
                             buttonIcon: ""
                             iconFontSize: Scaler.s(15)
-                            buttonText: I18n.t("widgets.user.lock", "Lock")
+                            buttonText: "Lock"
                             textFontSize: Scaler.s(12)
                             accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.22)) : ThemeBackend.surface1
                             bgOpacity: ThemeBackend.elementOpacity
@@ -182,9 +179,9 @@ Item {
 
                 Repeater {
                     model: [
-                        { cmd: "sleep", icon: "󰒲", weight: 1.0 },
-                        { cmd: "reboot", icon: "󰑓", weight: 2.0 },
-                        { cmd: "poweroff", icon: "", weight: 3.0 }
+                        { cmd: "sleep", icon: "󰒲", weight: 1.0, color: ThemeBackend.blue },
+                        { cmd: "reboot", icon: "󰑓", weight: 2.0, color: ThemeBackend.peach },
+                        { cmd: "poweroff", icon: "", weight: 3.0, color: ThemeBackend.red }
                     ]
 
                     delegate: FillButton {
@@ -200,7 +197,7 @@ Item {
                         iconFontSize: Scaler.s(16)
                         accentColor: Festive.decorations
                             ? (modelData.cmd === "sleep" ? Festive.blue : (modelData.cmd === "reboot" ? Festive.gold : Festive.red))
-                            : (modelData.cmd === "sleep" ? ThemeBackend.blue : (modelData.cmd === "reboot" ? ThemeBackend.peach : ThemeBackend.red))
+                            : modelData.color
                         baseColor: ThemeBackend.surface1
                         hoverColor: ThemeBackend.surface2 !== undefined ? ThemeBackend.surface2 : Qt.lighter(ThemeBackend.surface1, 1.12)
                         bgOpacity: ThemeBackend.elementOpacity

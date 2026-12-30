@@ -222,7 +222,7 @@ Item {
                 if (data && Conv.CATEGORIES.indexOf(data.convCategory) !== -1) root.convCategory = data.convCategory;
                 if (data && data.convPairs && typeof data.convPairs === "object") root.convPairs = data.convPairs;
                 if (data && typeof data.convAmount === "string") root.convAmount = data.convAmount;
-            } catch (e) { console.warn("Calculator: restoring saved state failed", e); }
+            } catch (e) {}
         }
         convInput.text = root.convAmount;
         root.stateLoaded = true;
@@ -238,7 +238,7 @@ Item {
                 root.ratesUpdated = Number(data.ts) || 0;
                 root.ratesStatus = "ok";
             }
-        } catch (e) { console.warn("Calculator: restoring cached rates failed", e); }
+        } catch (e) {}
         root.ratesLoaded = true;
         root.refreshRatesIfStale();
     }
@@ -263,8 +263,8 @@ Item {
     function applyFetchedRates(rawText) {
         let parsed = null;
         try {
-            if ((rawText || "").trim() !== "") parsed = Conv.parseRates(JSON.parse(rawText));
-        } catch (e) { console.warn("Calculator: parsing fetched rates failed", e); }
+            parsed = Conv.parseRates(JSON.parse(rawText));
+        } catch (e) {}
         if (!parsed || Object.keys(parsed.rates).length === 0) {
             root.ratesStatus = Object.keys(root.rates).length > 0 ? "stale" : "error";
             return;

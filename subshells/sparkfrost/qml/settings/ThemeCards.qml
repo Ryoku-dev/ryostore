@@ -20,12 +20,12 @@ Item {
             })))
     readonly property int per: 3
 
-    implicitHeight: grid.implicitHeight + 2 * 14
+    implicitHeight: grid.implicitHeight + 6 + 20
 
     Grid {
         id: grid
-        x: 16
-        y: 14
+        x: 20
+        y: 6
         columns: root.per
         spacing: 10
 
@@ -43,7 +43,7 @@ Item {
                 readonly property var worn: Theme.dress(card.look.edition, card.look.accent === "wallpaper" && card.from === "theme" ? "wallpaper" : card.from)
                 readonly property color accent: card.from !== "theme" || card.look.accent === "wallpaper" ? card.worn.main : card.look.accent === "custom" && card.look.accentCustom ? card.look.accentCustom : Theme.accents[card.look.accent] ?? Theme.accents.ice
                 readonly property color ink: card.from !== "theme" ? card.worn.metal : card.rk ? "#CDC4BA" : "#D7C396"
-                width: (root.width - 32 - (root.per - 1) * grid.spacing) / root.per
+                width: (root.width - 40 - (root.per - 1) * grid.spacing) / root.per
                 height: 112
                 scale: mouse.pressed ? 0.98 : 1
                 activeFocusOnTab: true

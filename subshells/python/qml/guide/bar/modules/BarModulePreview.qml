@@ -2,7 +2,6 @@ import QtQuick
 import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../"
-import "../../../bar"
 import "../../../reusables"
 
 HyperionShape.StyleRect {
@@ -16,8 +15,6 @@ HyperionShape.StyleRect {
     property string variantId: ""
     property real sideHeight: 120
     property var widget: null
-    property string moduleId: ""
-    readonly property bool isPlugin: BarModuleRegistry.isPluginModule(moduleId)
 
     readonly property bool faceMissing: faceLoader.status === Loader.Error || !faceLoader.item
 
@@ -28,19 +25,7 @@ HyperionShape.StyleRect {
 
     onWidgetComponentChanged: rebuildWidget()
     onWidgetChanged: if (faceLoader.item) faceLoader.item.widget = widget
-    Component.onCompleted: {
-        rebuildWidget();
-        loadPluginFace();
-    }
-
-    function loadPluginFace() {
-        if (!isPlugin) return;
-        if (onScreen) BarModuleRegistry.applyFace(faceLoader, moduleId, source, { "module": widget, "widget": widget });
-        else faceLoader.source = "";
-    }
-
-    onSourceChanged: loadPluginFace()
-    onOnScreenChanged: loadPluginFace()
+    Component.onCompleted: rebuildWidget()
 
     Layout.fillWidth: true
     implicitHeight: rootObj.s(tab.isSideBar ? sideHeight : 72)
@@ -48,21 +33,19 @@ HyperionShape.StyleRect {
     color: ThemeBackend.glassActive ? ThemeBackend.faded(ThemeBackend.base) : Qt.darker(ThemeBackend.mantle, 1.1)
     clipContent: true
 
-    readonly property bool onScreen: box.tab.inView(box)
-
     WallpaperBlur {
         z: -1
         anchors.fill: parent
         radius: parent.radius
         standalone: true
-        surfaceEnabled: !ThemeBackend.liquidGlass && box.onScreen
+        surfaceEnabled: !ThemeBackend.liquidGlass && tab.inView(parent)
     }
 
     GlassFill {
         z: -1
         anchors.fill: parent
         radius: parent.radius
-        allowed: box.onScreen
+        allowed: tab.inView(parent)
         tintColor: ThemeBackend.base
     }
 
@@ -77,25 +60,26 @@ HyperionShape.StyleRect {
             height: item ? item.implicitHeight : 0
             scale: Math.min(1.0, Math.min((box.width - rootObj.s(16)) / Math.max(1, width), (box.height - rootObj.s(16)) / Math.max(1, height)))
             asynchronous: false
-            active: box.isPlugin || box.onScreen
-            source: box.isPlugin ? "" : box.source
+            property bool seen: false
+            readonly property bool wanted: box.tab.inView(parent)
+            active: seen || wanted
+            onWantedChanged: if (wanted) seen = true
+            Component.onCompleted: if (wanted) seen = true
+            source: box.source
 
             onLoaded: {
                 if (item) {
                     item.width = Qt.binding(function() { return item.implicitWidth; });
                     item.height = Qt.binding(function() { return item.implicitHeight; });
                     item.widget = box.widget;
-                    if (box.isPlugin && item.variant !== undefined) {
-                        item.variant = Qt.binding(() => box.variantId || BarModuleRegistry.getModuleVariant(box.moduleId));
-                    }
                 }
             }
         }
 
         Loader {
             anchors.fill: parent
-            active: box.fallback !== null && box.onScreen && box.faceMissing
-            visible: active
+            active: box.fallback !== null
+            visible: box.faceMissing
             sourceComponent: box.fallback
             onLoaded: item.variantId = box.variantId
         }

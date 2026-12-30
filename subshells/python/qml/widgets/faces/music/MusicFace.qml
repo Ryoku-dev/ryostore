@@ -17,9 +17,8 @@ Item {
     anchors.fill: parent
 
     property bool previewMode: false
-    property real surfaceOpacity: 1.0
 
-    readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
+    readonly property bool christmasRunning: Festive.decorations && root.visible
     readonly property real decorU: Math.max(0.5, Math.min(root.width, root.height) / 140)
 
     property real minWidth: 150
@@ -47,14 +46,20 @@ Item {
     property bool autoFit: true
 
 
-    property bool isVisVisible: visible && showBars && showVisualizer && !previewMode
+    property bool isVisVisible: visible && showBars
 
-    SubscriptionGate {
-        id: spectrumGate
-        target: Spectrum
-        acquire: "registerConsumer"
-        release: "unregisterConsumer"
-        wanted: root.isVisVisible
+    property bool isSubscribed: false
+
+    onIsVisVisibleChanged: updateSubscription()
+
+    function updateSubscription() {
+        if (isVisVisible && !isSubscribed) {
+            isSubscribed = true;
+            Spectrum.registerConsumer();
+        } else if (!isVisVisible && isSubscribed) {
+            isSubscribed = false;
+            Spectrum.unregisterConsumer();
+        }
     }
 
     function updateVisibility() {
@@ -72,7 +77,17 @@ Item {
         else if (height <= 48) showBars = false;
     }
 
-    Component.onCompleted: updateVisibility()
+    Component.onCompleted: {
+        updateVisibility();
+        updateSubscription();
+    }
+
+    Component.onDestruction: {
+        if (isSubscribed) {
+            isSubscribed = false;
+            Spectrum.unregisterConsumer();
+        }
+    }
 
     onHeightChanged: updateVisibility()
     onWidthChanged: updateVisibility()
@@ -94,12 +109,11 @@ Item {
     HyperionShape.StyleRect {
         id: bgContainer
         anchors.fill: parent
-        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.borderRadius
 
         WallpaperBlur {
             z: -1
-            opacity: root.surfaceOpacity
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare
@@ -107,7 +121,6 @@ Item {
 
         Loader {
             active: Festive.decorations
-            opacity: root.surfaceOpacity
             anchors.fill: parent
             sourceComponent: Rectangle {
                 radius: bgContainer.radius
@@ -126,18 +139,16 @@ Item {
             anchors.fill: parent
             radius: bgContainer.radius
             visible: false
-            layer.enabled: root.visible && root.showBars && root.showVisualizer && width > 0 && height > 0
+            layer.enabled: true
         }
 
         Item {
             anchors.fill: parent
-            visible: root.showBars && root.showVisualizer
-            layer.enabled: bgMask.layer.enabled
+            visible: root.showBars
+            layer.enabled: true
             layer.effect: MultiEffect {
                 maskEnabled: true
                 maskSource: bgMask
-                maskThresholdMin: 0.5
-                maskSpreadAtMin: 1.0
             }
 
             Visualizer {
@@ -145,7 +156,7 @@ Item {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 height: Math.max(20, parent.height * 0.55)
-                active: spectrumGate.active
+                active: root.isSubscribed
                 count: root.activeBars
                 spacing: root.barSpacing
                 rise: 0.5
@@ -186,19 +197,16 @@ Item {
                     anchors.fill: parent
                     radius: artRect.radius
                     visible: false
-                    layer.enabled: root.visible && root.showArt && artImg.opacity > 0.001 && width > 0 && height > 0
+                    layer.enabled: true
                 }
 
                 Item {
                     id: artMaskedContainer
                     anchors.fill: parent
-                    visible: artImg.opacity > 0.001
-                    layer.enabled: artMask.layer.enabled
+                    layer.enabled: true
                     layer.effect: MultiEffect {
                         maskEnabled: true
                         maskSource: artMask
-                        maskThresholdMin: 0.5
-                        maskSpreadAtMin: 1.0
                     }
 
                     BoundedImage {
@@ -258,7 +266,7 @@ Item {
                     anchors.top: parent.top
                     anchors.left: parent.left
                     anchors.right: parent.right
-                    text: root.isMediaActive ? (MprisController.trackTitle || I18n.t("music.unknown_track", "Unknown track")) : I18n.t("music.nothing_playing")
+                    text: root.isMediaActive ? (MprisController.trackTitle || "Unknown Track") : I18n.t("music.nothing_playing")
                     color: ThemeBackend.text
                     font.family: ThemeBackend.fontFamily
                     font.weight: Font.Black
@@ -273,7 +281,7 @@ Item {
                     anchors.topMargin: Math.max(1, root.dynSpacing * 0.2)
                     anchors.left: parent.left
                     anchors.right: parent.right
-                    text: root.isMediaActive ? (MprisController.trackArtist || I18n.t("music.unknown_artist", "Unknown artist")) : ""
+                    text: root.isMediaActive ? (MprisController.trackArtist || "Unknown Artist") : ""
                     font.family: ThemeBackend.fontFamily
                     font.weight: Font.Medium
                     font.pixelSize: root.subSize

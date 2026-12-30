@@ -11,13 +11,17 @@ Item {
     // How far out of sight still counts, px: the next rows stay reachable
     // with Tab and are ready before they come in.
     property real near: 260
-    property bool seen: true
+    // Nothing before the page has its height, or its first picture would draw
+    // every tag and slider on it.
+    property bool seen: false
     property Item page: null
 
     visible: false
     function look() {
         const p = root.page;
-        if (!p || !root.what || p.finding || p.height < 1) {
+        if (p && p.height < 1)
+            return;
+        if (!p || !root.what || p.finding) {
             root.seen = true;
             return;
         }

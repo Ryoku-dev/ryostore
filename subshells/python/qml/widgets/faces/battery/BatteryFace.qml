@@ -13,7 +13,6 @@ Item {
     clip: true
 
     property bool previewMode: false
-    property real surfaceOpacity: 1.0
 
     property real minWidth: 160
     property real minHeight: 60
@@ -58,7 +57,7 @@ Item {
     }
 
     Behavior on animCapacity {
-        enabled: root.visible && !root.previewMode
+        enabled: root.visible
         NumberAnimation { duration: 1200; easing.type: Easing.OutQuint }
     }
 
@@ -101,8 +100,8 @@ Item {
     }
 
     readonly property string timeString: {
-        if (!hasBattery) return I18n.t("syspanel.battery.not_found", "No battery found");
-        if (!UPower.displayDevice.ready) return I18n.t("lock.unknown", "Unknown");
+        if (!hasBattery) return "No battery found";
+        if (!UPower.displayDevice.ready) return "Unknown";
         if (UPower.displayDevice.state === UPowerDeviceState.FullyCharged) return I18n.t("syspanel.battery.fully_charged");
         let secs = isCharging ? UPower.displayDevice.timeToFull : UPower.displayDevice.timeToEmpty;
         let h = Math.floor(secs / 3600);
@@ -118,13 +117,12 @@ Item {
     HyperionShape.StyleRect {
         id: bgContainer
         anchors.fill: parent
-        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity * root.surfaceOpacity)
+        color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.borderRadius
         clipContent: true
 
         WallpaperBlur {
             z: -1
-            opacity: root.surfaceOpacity
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare
@@ -196,7 +194,7 @@ Item {
                         font.weight: Font.Black
                         font.pixelSize: Math.max(Scaler.s(14), Math.min(Scaler.s(24), root.height * 0.26))
                         color: bRoot.contentTextColor
-                        text: root.hasBattery ? (Math.round(root.animCapacity) + "%") : I18n.t("syspanel.battery.not_found", "No battery found")
+                        text: root.hasBattery ? (Math.round(root.animCapacity) + "%") : "No battery found"
                         elide: Text.ElideRight
                         Layout.fillWidth: true
                     }

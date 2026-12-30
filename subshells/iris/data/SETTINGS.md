@@ -2,7 +2,7 @@
 
 Generated from `settings-map.json` by `tests/test_settings_map.py --write-doc`; do not edit.
 
-## Shared: one value, changed from either side (69 rows)
+## Shared: one value, changed from either side (70 rows)
 
 | Option | What it does | Ryoku setting | Page |
 | --- | --- | --- | --- |
@@ -73,10 +73,11 @@ Generated from `settings-map.json` by `tests/test_settings_map.py --write-doc`; 
 | `sounds.notifications` | Play a sound | `sounds.events.notification.enabled` | sounds |
 | `sounds.volume` | Alert volume | `sounds.volume` | sounds |
 | `time.format` | Clock | `general.clock_format_24_h` | time-language |
+| `wallpapers.directory` | Wallpapers folder | `file:ryogami.library` | wallpaper-colours |
 | `weather.city` | Place | `weatherLocation` | time-language |
 | `weather.useUSCS` | Fahrenheit | `weatherUnit` | time-language |
 
-## Ryoku's: Shima's Settings opens the page (221 rows)
+## Ryoku's: Shima's Settings opens the page (220 rows)
 
 | Option | What it does | Ryoku setting | Page |
 | --- | --- | --- | --- |
@@ -296,7 +297,6 @@ Generated from `settings-map.json` by `tests/test_settings_map.py --write-doc`; 
 | `waffles.background.useMainWallpaper` | Use main wallpaper. Ryogami draws the wallpaper |  | wallpaper-colours |
 | `waffles.background.wallpaperPath` | Empty = use main wallpaper. Ryogami draws the wallpaper |  | wallpaper-colours |
 | `waffles.lock.**` | Ryoku keeps the lock screen; Waffle's lock is not ported |  | lock-screen |
-| `wallpapers.directory` | Wallpapers folder. Ryogami owns the wallpaper library | `file:ryogami.library` | wallpaper-colours |
 | `weather.enableGPS` | Use GPS when there is one. Ryoku's location setting is a place name or the network address |  | time-language |
 | `weather.fetchInterval` | Check every. Ryoku's weather service decides how often it fetches |  | time-language |
 | `weather.manualLat` | Latitude. Ryoku's location setting is a place name or the network address |  | time-language |

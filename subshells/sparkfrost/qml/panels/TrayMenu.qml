@@ -13,7 +13,30 @@ Item {
     property var item: null
     // The entries that led to the submenu on show; empty at the top level.
     property var path: []
-    readonly property var handle: root.path.length > 0 ? root.path[root.path.length - 1] : (root.item?.menu ?? null)
+    // Ryoku hands the whole menu over as a tree; Quickshell opens it level
+    // by level.
+    readonly property bool tree: Tray.ryoku
+    readonly property var handle: root.tree ? null : (root.path.length > 0 ? root.path[root.path.length - 1] : (root.item?.menu ?? null))
+    readonly property var lines: {
+        if (!root.tree)
+            return [];
+        let at = root.item?.tree;
+        // By number, so a menu that changes while open stays where it was.
+        for (const step of root.path)
+            at = at?.children?.find(c => c.id === step.id);
+        return (at?.children ?? []).filter(c => c.visible !== false).map(c => ({
+                    id: c.id,
+                    text: c.label ?? "",
+                    isSeparator: c.type === "separator",
+                    icon: c.iconName ? Quickshell.iconPath(c.iconName, true) : "",
+                    enabled: c.enabled !== false,
+                    buttonType: c.toggleType === "checkmark" ? QsMenuButtonType.CheckBox : (c.toggleType === "radio" ? QsMenuButtonType.RadioButton : QsMenuButtonType.None),
+                    checkState: c.toggleState === 1 ? Qt.Checked : Qt.Unchecked,
+                    hasChildren: (c.children?.length ?? 0) > 0
+                }));
+    }
+    Component.onCompleted: if (root.tree)
+        root.item?.fillMenu()
 
     // An entry was picked: the panel closes, as a menu does.
     signal done
@@ -43,18 +66,18 @@ Item {
         Line {
             visible: root.path.length > 0
             width: parent.width
-            text:"‹  " + I18n.t("trayBack") + " · " + Tray.label(root.path.length > 0 ? root.path[root.path.length - 1].text : "")
+            text: "‹  " + I18n.t("trayBack") + ": " + Tray.label(root.path.length > 0 ? root.path[root.path.length - 1].text : "")
             dim: true
             onPicked: root.path = root.path.slice(0, -1)
         }
 
         Repeater {
-            model: opener.children
+            model: root.tree ? root.lines : opener.children
 
             delegate: Item {
                 id: entry
 
-                required property QsMenuEntry modelData
+                required property var modelData
 
                 width: list.width
                 height: entry.modelData.isSeparator ? 9 : line.height
@@ -82,7 +105,10 @@ Item {
                             root.path = [...root.path, entry.modelData];
                             return;
                         }
-                        entry.modelData.triggered();
+                        if (root.tree)
+                            root.item.pick(entry.modelData.id);
+                        else
+                            entry.modelData.triggered();
                         root.done();
                     }
                 }

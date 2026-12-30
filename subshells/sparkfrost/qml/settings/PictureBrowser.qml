@@ -280,6 +280,7 @@ true
                     onPicked: v => root.sort = v
                 }
                 Btn {
+                    ends: false
                     text: I18n.t("pbSystem")
                     onClicked: {
                         const cb = root.callback;
@@ -316,6 +317,7 @@ true
                 model: root.places
 
                 Btn {
+                    ends: false
                     required property var modelData
                     text: modelData.label
                     icon: modelData.icon
@@ -327,6 +329,7 @@ true
                 model: clips.apps
 
                 Btn {
+                    ends: false
                     required property var modelData
                     text: modelData.name + " · " + modelData.count
                     icon: "layout"
@@ -342,6 +345,7 @@ true
                 model: (Settings.o.recentPicDirs ?? []).filter(d => !root.places.some(p => p.path === d))
 
                 Btn {
+                    ends: false
                     required property var modelData
                     text: Privacy.on ? "…/" + String(modelData).split("/").pop() : root.shortPath(modelData)
                     icon: "star"
@@ -495,6 +499,8 @@ true
                             source: tile.fileUrl
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
+                            // Read as it plays: some are hundreds of large frames.
+                            cache: false
                             playing: true
                         }
                     }
@@ -607,10 +613,12 @@ true
                     onPicked: v => root.cover = v
                 }
                 Btn {
+                    ends: false
                     text: I18n.t("cancel")
                     onClicked: root.close()
                 }
                 Btn {
+                    ends: false
                     text: I18n.t("choose")
                     primary: true
                     enabledState: root.selected !== "" && clips.preparing !== 1

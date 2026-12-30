@@ -97,6 +97,14 @@ Scope {
         onTriggered: overlayScope.eventPath = overlayScope.eventDir + "/limit_event.json"
     }
 
+    Dim {
+        active: overlayScope.shown
+        opacity: 0.55
+        blockInput: true
+        duration: 250
+        namespace: "serpantinum-wellbeing-dim"
+    }
+
     Variants {
         model: overlayScope.mounted ? Quickshell.screens : []
 
@@ -105,7 +113,7 @@ Scope {
             required property var modelData
 
             screen: modelData
-            visible: overlayScope.shown || card.opacity > 0.001 || backdrop.opacity > 0
+            visible: overlayScope.shown || card.opacity > 0.001
             color: "transparent"
 
             anchors {
@@ -162,7 +170,7 @@ Scope {
                             asynchronous: true
                             mipmap: true
                             sourceSize: Qt.size(Math.ceil(overlayScope.s(52) * (Screen.devicePixelRatio || 1)), Math.ceil(overlayScope.s(52) * (Screen.devicePixelRatio || 1)))
-                            visible: status === Image.Ready && !AppMatcher.iconMissing(appIcon)
+                            visible: status === Image.Ready && !AppMatcher.iconMissing(source)
                             source: overlayScope.iconSource(overlayScope.iconName)
                         }
 

@@ -4,7 +4,6 @@ import Quickshell
 import "../../"
 import "../../reusables"
 import "../../reusables/guide"
-import "../plugins"
 
 // Ryoku: upstream's community banner is kept (it leads to the Community presets tab),
 // with Ryoku's "Desktop appearance" row below it, which opens Ryoku Settings › Style;
@@ -14,7 +13,6 @@ ThemeTabState {
     id: themeTabRoot
 
     property alias fontDropdown: appearanceSection.fontDropdown
-    property alias scrollView: scrollView
 
     property real gridAvailableWidth: Math.max(0, scrollView.contentColumn.width - rootObj.s(24))
     property real tileWidth: Math.max(rootObj.s(80), (gridAvailableWidth - 3 * rootObj.s(10)) / 4)
@@ -36,7 +34,7 @@ ThemeTabState {
         id: scrollView
         rootObj: themeTabRoot.rootObj
 
-        ThemeCommunityBanner { tab: themeTabRoot; scrollView: scrollView }
+        ThemeCommunityBanner { tab: themeTabRoot }
 
         SettingsBlob {
             Layout.fillWidth: true
@@ -53,10 +51,8 @@ ThemeTabState {
 
         ThemeAppearanceSection { id: appearanceSection; tab: themeTabRoot }
 
-        ThemeChristmasRow { tab: themeTabRoot; scrollView: scrollView }
+        ThemeChristmasRow { tab: themeTabRoot }
 
-        ThemePresetsSection { tab: themeTabRoot; scrollView: scrollView }
-
-        PluginCards { page: "appearance"; tab: themeTabRoot }
+        ThemePresetsSection { tab: themeTabRoot }
     }
 }

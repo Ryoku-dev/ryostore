@@ -19,6 +19,9 @@ RowLayout {
     Layout.preferredHeight: rootObj.s(36)
     spacing: rootObj.s(8)
 
+    opacity: header.tab.introHeader
+    transform: Translate { y: rootObj.s(-20) * (1 - header.tab.introHeader) }
+
     IconButton {
         visible: header.tab.isSettingsView || header.inApp
         Layout.preferredWidth: rootObj.s(32)
@@ -35,41 +38,18 @@ RowLayout {
         }
     }
 
-    TextMetrics {
-        id: dayMetrics
-        font.family: ThemeBackend.fontFamily
-        font.pixelSize: rootObj.s(12)
-        text: I18n.t("guide.wellbeing.day")
-    }
-
-    TextMetrics {
-        id: weekMetrics
-        font.family: ThemeBackend.fontFamily
-        font.pixelSize: rootObj.s(12)
-        text: I18n.t("guide.wellbeing.week")
-    }
-
     Switch {
         id: modeSwitch
         visible: !header.tab.isSettingsView && !header.inApp
-        implicitWidth: Math.max(rootObj.s(150), Math.ceil(Math.max(dayMetrics.width, weekMetrics.width)) * 2 + rootObj.s(44))
-        Layout.preferredWidth: implicitWidth
+        Layout.preferredWidth: rootObj.s(150)
         Layout.preferredHeight: rootObj.s(32)
-        activeFocusOnTab: visible
         options: [I18n.t("guide.wellbeing.day"), I18n.t("guide.wellbeing.week")]
         accentColor: ThemeBackend.mauve
         textColor: ThemeBackend.subtext0
         cornerRadius: ThemeBackend.borderRadius
-        baseColor: activeFocus ? ThemeBackend.surface1 : ThemeBackend.surface0
+        baseColor: Qt.alpha(ThemeBackend.surface0, 0.6)
         fontPixelSize: rootObj.s(12)
         onToggled: function(i) { header.tab.isWeekView = i === 1; }
-
-        Keys.onPressed: function(event) {
-            if (event.key === Qt.Key_Left || event.key === Qt.Key_Right || event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                header.tab.isWeekView = !header.tab.isWeekView;
-                event.accepted = true;
-            }
-        }
 
         Binding {
             target: modeSwitch
@@ -121,13 +101,9 @@ RowLayout {
         Layout.preferredHeight: rootObj.s(30)
         Layout.maximumHeight: rootObj.s(30)
 
-        readonly property real sideReserved: todayButton.shown
-            ? (todayButton.width + rootObj.s(8))
-            : (todayCompactBtn.shown ? (todayCompactBtn.width + rootObj.s(8)) : 0)
-
         Text {
             anchors.centerIn: parent
-            width: Math.max(0, parent.width - 2 * parent.sideReserved)
+            width: Math.max(0, parent.width - 2 * (todayButton.width + rootObj.s(8)))
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -148,8 +124,7 @@ RowLayout {
             opacity: shown ? 1.0 : 0.0
             visible: opacity > 0
             enabled: shown
-            action_highlight: activeFocus
-            Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
             height: rootObj.s(30)
             horizontalPadding: rootObj.s(12)
             cornerRadius: ThemeBackend.borderRadius
@@ -159,30 +134,10 @@ RowLayout {
             buttonText: I18n.t("guide.wellbeing.today")
             onClicked: header.tab.goToToday()
         }
-
-        IconButton {
-            id: todayCompactBtn
-            readonly property bool shown: header.compact && !header.tab.isTodaySelected
-            anchors.left: parent.left
-            anchors.verticalCenter: parent.verticalCenter
-            opacity: shown ? 1.0 : 0.0
-            visible: opacity > 0
-            enabled: shown
-            action_highlight: activeFocus
-            Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
-            size: rootObj.s(30)
-            cornerRadius: ThemeBackend.borderRadius
-            buttonIcon: "󰃶"
-            iconFontSize: rootObj.s(15)
-            accentColor: ThemeBackend.surface0
-            textColor: isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.subtext0
-            onClicked: header.tab.goToToday()
-        }
     }
 
     IconButton {
         visible: header.showNav
-        enabled: header.tab.canStepForward
         Layout.preferredWidth: rootObj.s(30)
         Layout.preferredHeight: rootObj.s(30)
         size: rootObj.s(30)
@@ -195,7 +150,6 @@ RowLayout {
     }
 
     IconButton {
-        visible: !header.tab.isSettingsView
         Layout.preferredWidth: rootObj.s(32)
         Layout.preferredHeight: rootObj.s(32)
         size: rootObj.s(32)

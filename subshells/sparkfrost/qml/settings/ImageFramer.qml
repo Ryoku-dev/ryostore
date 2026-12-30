@@ -367,6 +367,7 @@ Item {
                     color: Theme.text3
                 }
                 Btn {
+                    ends: false
                     anchors.verticalCenter: parent.verticalCenter
                     size: 26
                     text: I18n.t("mirror")
@@ -383,14 +384,17 @@ Item {
                 spacing: 8
 
                 Btn {
+                    ends: false
                     text: I18n.t("reset")
                     onClicked: root.frame = root.centred()
                 }
                 Btn {
+                    ends: false
                     text: I18n.t("cancel")
                     onClicked: root.finish(false)
                 }
                 Btn {
+                    ends: false
                     text: I18n.t("apply")
                     onClicked: root.finish(true)
                 }
