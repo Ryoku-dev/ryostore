@@ -1094,8 +1094,8 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ba3ec2a0b8729c462f74c1306345b6902c706de94a3a4b9f57790bbe0f9da0b8",
-      "size": 62275,
+      "sha256": "a77e8b03099e22baf4f0ff78f93601d89a97ceeba0f4ac105327aa8821bb5bbe",
+      "size": 67848,
       "source": "data/upstream/divergence.json"
     },
     {
@@ -1294,8 +1294,8 @@
       "destination": "qml/components/sidebar/hakuspace-sidebar/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cfd6562f18a23220a4a839aaa5eb12fdce88cfd87cf3065ee2f6d1ba3fa229c9",
-      "size": 1415,
+      "sha256": "df1d7a535328dad79aba5fb89b9b83b9f8fb28713d8930505d96f53234a9bfe6",
+      "size": 1497,
       "source": "qml/components/sidebar/hakuspace-sidebar/Main.qml"
     },
     {
@@ -4408,7 +4408,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4198565,
+      "bytes": 4204220,
       "files": [
         "adapters/qml/hakuspace/services/AgendaStore.qml",
         "adapters/qml/hakuspace/services/AppState.qml",
@@ -5378,7 +5378,7 @@
       ]
     },
     "sidebar/hakuspace-sidebar": {
-      "bytes": 1422991,
+      "bytes": 1423073,
       "files": [
         "qml/components/sidebar/hakuspace-sidebar/Main.qml",
         "qml/hakuspace/components/base/FloatingTooltip.qml",

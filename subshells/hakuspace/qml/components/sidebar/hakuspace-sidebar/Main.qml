@@ -14,8 +14,9 @@ Item {
     property real availableHeight: 0
     readonly property string placement: "top-left"
     signal closeRequested()
-    implicitWidth: Math.round(420 * us)
-    implicitHeight: Math.round(470 * us)
+    // Upstream's board is two columns, wide and short, as its HakuMenu shows it.
+    implicitWidth: Math.round(660 * us)
+    implicitHeight: Math.round(340 * us)
     Rectangle { anchors.fill: parent; radius: Theme.largeRadius; color: Theme.surface }
     HakuMenu.ControlCenter {
         anchors.fill: parent

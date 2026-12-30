@@ -2273,7 +2273,7 @@
       "id": "hakuspace",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "82289ad268dcfcc36c4e9b1b969aeef7e4b3ee5be66cd91eb703f554965ea023",
+      "manifestSha256": "b9ff299bd3b92d2aa8aef274714906c1f038453e0d7141302034b3e4bb79a630",
       "metadata": {
         "standaloneBar": true
       },
@@ -2437,7 +2437,7 @@
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 4198565,
+          "bytes": 4204220,
           "files": 490,
           "name": "HakuSpace"
         },
@@ -2782,7 +2782,7 @@
           "name": "HakuSpace"
         },
         "sidebar/hakuspace-sidebar": {
-          "bytes": 1422991,
+          "bytes": 1423073,
           "files": 131,
           "name": "HakuSpace Control Center"
         },
