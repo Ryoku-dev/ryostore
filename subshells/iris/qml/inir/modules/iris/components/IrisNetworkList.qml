@@ -176,6 +176,15 @@ ColumnLayout {
         }
     }
 
+    IrisButton {
+        Layout.fillWidth: true
+        Layout.topMargin: 2 * root.d
+        quiet: true
+        implicitHeight: Math.round(34 * root.d)
+        buttonRadius: root.rowRadius
+        text: Translation.tr("VPN")
+        onClicked: Vpn.openList()
+    }
     // Everything past joining (disconnect, forget, edit a saved network) lives in the system's network settings,
     // which Material's Details opens too.
     IrisButton {

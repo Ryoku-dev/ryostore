@@ -3143,6 +3143,10 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ansi/modules/VersionPane.qml"
     },
+    "qml/inir/modules/ansi/modules/VpnPane.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ansi/modules/VpnPane.qml"
+    },
     "qml/inir/modules/ansi/modules/WallpapersPane.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ansi/modules/WallpapersPane.qml"
@@ -5081,6 +5085,10 @@
       "class": "transformed-only",
       "upstream": "modules/common/widgets/ToolbarTextField.qml"
     },
+    "qml/inir/modules/common/widgets/UpdateMark.qml": {
+      "class": "identical",
+      "upstream": "modules/common/widgets/UpdateMark.qml"
+    },
     "qml/inir/modules/common/widgets/VerticalButtonGroup.qml": {
       "class": "transformed-only",
       "upstream": "modules/common/widgets/VerticalButtonGroup.qml"
@@ -5579,9 +5587,12 @@
       "upstream": "snowarch/inir-hub:families/ii/bar/ScrollHint.qml"
     },
     "qml/inir/modules/ii/bar/ShellUpdateIndicator.qml": {
-      "class": "patched",
-      "lines": 4,
+      "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/bar/ShellUpdateIndicator.qml"
+    },
+    "qml/inir/modules/ii/bar/ShellUpdateSummary.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/bar/ShellUpdateSummary.qml"
     },
     "qml/inir/modules/ii/bar/StyledPopup.qml": {
       "class": "transformed-only",
@@ -5746,6 +5757,10 @@
     "qml/inir/modules/ii/barM3/ScrollHint.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/barM3/ScrollHint.qml"
+    },
+    "qml/inir/modules/ii/barM3/ShellUpdate.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/barM3/ShellUpdate.qml"
     },
     "qml/inir/modules/ii/barM3/StyledPopup.qml": {
       "class": "transformed-only",
@@ -7459,6 +7474,10 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/AndroidVoiceSearch.qml"
     },
+    "qml/inir/modules/ii/sidebarRight/quickToggles/androidStyle/AndroidVpnToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/AndroidVpnToggle.qml"
+    },
     "qml/inir/modules/ii/sidebarRight/quickToggles/androidStyle/qmldir": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/androidStyle/qmldir"
@@ -7499,6 +7518,10 @@
     "qml/inir/modules/ii/sidebarRight/quickToggles/classicStyle/QuickToggleButton.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/classicStyle/QuickToggleButton.qml"
+    },
+    "qml/inir/modules/ii/sidebarRight/quickToggles/classicStyle/VpnToggle.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/sidebarRight/quickToggles/classicStyle/VpnToggle.qml"
     },
     "qml/inir/modules/ii/sidebarRight/quickToggles/classicStyle/qmldir": {
       "class": "transformed-only",
@@ -7551,6 +7574,18 @@
     "qml/inir/modules/ii/sidebarRight/volumeMixer/qmldir": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/sidebarRight/volumeMixer/qmldir"
+    },
+    "qml/inir/modules/ii/sidebarRight/vpn/VpnDialog.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/sidebarRight/vpn/VpnDialog.qml"
+    },
+    "qml/inir/modules/ii/sidebarRight/vpn/VpnItem.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/sidebarRight/vpn/VpnItem.qml"
+    },
+    "qml/inir/modules/ii/sidebarRight/vpn/qmldir": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/sidebarRight/vpn/qmldir"
     },
     "qml/inir/modules/ii/sidebarRight/weather/WeatherDetailWidget.qml": {
       "class": "transformed-only",
@@ -9097,6 +9132,10 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/iris/components/IrisVisualizer.qml"
     },
+    "qml/inir/modules/iris/components/IrisVpnList.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/iris/components/IrisVpnList.qml"
+    },
     "qml/inir/modules/iris/components/IrisWallpaperView.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/iris/components/IrisWallpaperView.qml"
@@ -10424,8 +10463,7 @@
       "upstream": "snowarch/inir-hub:families/iris/stage/CardHeader.qml"
     },
     "qml/inir/modules/iris/stage/IrisCardContent.qml": {
-      "class": "patched",
-      "lines": 2,
+      "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/iris/stage/IrisCardContent.qml"
     },
     "qml/inir/modules/iris/stage/IrisStage.qml": {
@@ -11131,7 +11169,7 @@
       "upstream": "snowarch/inir-hub:families/nihil/background/qmldir"
     },
     "qml/inir/modules/nihil/bar/BarParts.js": {
-      "class": "identical",
+      "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/nihil/bar/BarParts.js"
     },
     "qml/inir/modules/nihil/bar/NihilBar.qml": {
@@ -11172,7 +11210,7 @@
     },
     "qml/inir/modules/nihil/control/ControlList.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": 4,
       "upstream": "snowarch/inir-hub:families/nihil/control/ControlList.qml"
     },
     "qml/inir/modules/nihil/control/NihilControl.qml": {
@@ -11480,6 +11518,14 @@
     "qml/inir/modules/nihil/settings/qmldir": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/nihil/settings/qmldir"
+    },
+    "qml/inir/modules/nihil/shellUpdate/NihilShellUpdate.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/nihil/shellUpdate/NihilShellUpdate.qml"
+    },
+    "qml/inir/modules/nihil/shellUpdate/qmldir": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/nihil/shellUpdate/qmldir"
     },
     "qml/inir/modules/nihil/stage/NihilStage.qml": {
       "class": "identical",
@@ -13358,8 +13404,7 @@
       "upstream": "modules/shared/sessionScreen/qmldir"
     },
     "qml/inir/modules/shared/shellUpdate/ShellUpdateOverlay.qml": {
-      "class": "patched",
-      "lines": 6,
+      "class": "transformed-only",
       "upstream": "modules/shared/shellUpdate/ShellUpdateOverlay.qml"
     },
     "qml/inir/modules/shared/shellUpdate/qmldir": {
@@ -13622,6 +13667,18 @@
     "qml/inir/modules/waffle/actionCenter/volumeControl/qmldir": {
       "class": "identical",
       "upstream": "snowarch/inir-hub:families/waffle/actionCenter/volumeControl/qmldir"
+    },
+    "qml/inir/modules/waffle/actionCenter/vpn/VpnControl.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/actionCenter/vpn/VpnControl.qml"
+    },
+    "qml/inir/modules/waffle/actionCenter/vpn/WVpnItem.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/actionCenter/vpn/WVpnItem.qml"
+    },
+    "qml/inir/modules/waffle/actionCenter/vpn/qmldir": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/actionCenter/vpn/qmldir"
     },
     "qml/inir/modules/waffle/actionCenter/wifi/WWifiNetworkItem.qml": {
       "class": "transformed-only",
@@ -15734,6 +15791,10 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/bar/SearchButton.qml"
     },
+    "qml/inir/modules/waffle/bar/ShellUpdateButton.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/bar/ShellUpdateButton.qml"
+    },
     "qml/inir/modules/waffle/bar/StartButton.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/bar/StartButton.qml"
@@ -16688,6 +16749,14 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/settings/search-index.generated.json"
     },
+    "qml/inir/modules/waffle/shellUpdate/WaffleShellUpdate.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/shellUpdate/WaffleShellUpdate.qml"
+    },
+    "qml/inir/modules/waffle/shellUpdate/qmldir": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/shellUpdate/qmldir"
+    },
     "qml/inir/modules/waffle/startMenu/AllAppsContent.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/startMenu/AllAppsContent.qml"
@@ -17369,7 +17438,7 @@
     },
     "qml/inir/services/GlobalActions.qml": {
       "class": "patched",
-      "lines": 39,
+      "lines": 40,
       "upstream": "services/GlobalActions.qml"
     },
     "qml/inir/services/Hub.qml": {
@@ -17852,17 +17921,17 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1255,
+  "patchedLines": 1243,
   "revisions": {
-    "snowarch/iNiR": "38c686f530695a143e4345338fa119705c1bbfd0",
-    "snowarch/inir-hub": "934a56fa572e5b8dd3864fa8a251a85bea2f5325"
+    "snowarch/iNiR": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
+    "snowarch/inir-hub": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4"
   },
   "schema": 1,
   "summary": {
     "adapter": 153,
-    "identical": 1506,
-    "patched": 172,
+    "identical": 1507,
+    "patched": 169,
     "ryoku-only": 141,
-    "transformed-only": 2520
+    "transformed-only": 2540
   }
 }

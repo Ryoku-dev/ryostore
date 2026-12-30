@@ -760,6 +760,17 @@ ContentPage {
                         text: Translation.tr("Number of columns for the Android-style quick settings grid")
                     }
                 }
+
+                SettingsSwitch {
+                    setting: "vpn.quickToggle"
+                    buttonIcon: "vpn_key"
+                    text: Translation.tr("VPN button in quick controls")
+                    checked: Config.options?.vpn?.quickToggle ?? true
+                    onCheckedChanged: Config.setNestedValue("vpn.quickToggle", checked)
+                    StyledToolTip {
+                        text: Translation.tr("For the classic buttons and the control panel. The Android grid adds it in its edit mode.")
+                    }
+                }
             }
 
 

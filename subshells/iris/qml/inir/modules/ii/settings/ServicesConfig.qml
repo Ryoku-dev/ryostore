@@ -712,12 +712,7 @@ ContentPage {
 
                             StyledText {
                                 text: {
-                                    if (ShellUpdates.isUpdating) {
-                                        if (ShellUpdates.updateStepMessage.length > 0) {
-                                            return Translation.tr(ShellUpdates.updateStepMessage) + (ShellUpdates.updateStep > 0 ? " (" + ShellUpdates.updateStep + "/" + ShellUpdates.updateTotalSteps + ")" : "")
-                                        }
-                                        return Translation.tr("Updating…")
-                                    }
+                                    if (ShellUpdates.isUpdating) return [ShellUpdates.updateStage || Translation.tr("Updating…"), ShellUpdates.progressText].filter(text => text.length > 0).join(" ")
                                     if (ShellUpdates.isChecking) return Translation.tr("Checking for updates…")
                                     if (ShellUpdates.repoDiverged) return Translation.tr("Repository history changed")
                                     if (ShellUpdates.hasUpdate) return Translation.tr("Update available")
@@ -777,111 +772,25 @@ ContentPage {
                         }
                     }
 
-                    // Version comparison row
-                    RowLayout {
+                    StyledText {
                         visible: ShellUpdates.localCommit.length > 0
-                        spacing: 8
                         Layout.fillWidth: true
-
-                        Rectangle {
-                            Layout.fillWidth: true
-                            implicitHeight: localCommitCol.implicitHeight + 12
-                            radius: Appearance.rounding.small
-                            color: Appearance.colors.colLayer2
-                            border.width: 1
-                            border.color: Appearance.colors.colLayer0Border
-
-                            ColumnLayout {
-                                id: localCommitCol
-                                anchors {
-                                    fill: parent
-                                    margins: 6
-                                }
-                                spacing: 2
-
-                                StyledText {
-                                    text: Translation.tr("Current")
-                                    font.pixelSize: Appearance.font.pixelSize.smallest
-                                    color: Appearance.colors.colSubtext
-                                }
-                                StyledText {
-                                    text: ShellUpdates.localCommit || "—"
-                                    font {
-                                        pixelSize: Appearance.font.pixelSize.smaller
-                                        family: Appearance.font.family.monospace
-                                        weight: Font.Medium
-                                    }
-                                    color: Appearance.colors.colOnSurface
-                                }
-                            }
-                        }
-
-                        MaterialSymbol {
-                            visible: ShellUpdates.hasUpdate && ShellUpdates.remoteCommit.length > 0
-                            text: "arrow_forward"
-                            iconSize: Appearance.font.pixelSize.normal
-                            color: Appearance.colors.colPrimary
-                        }
-
-                        Rectangle {
-                            visible: ShellUpdates.hasUpdate && ShellUpdates.remoteCommit.length > 0
-                            Layout.fillWidth: true
-                            implicitHeight: remoteCommitCol.implicitHeight + 12
-                            radius: Appearance.rounding.small
-                            color: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.88)
-                            border.width: 1
-                            border.color: ColorUtils.transparentize(Appearance.colors.colPrimary, 0.7)
-
-                            ColumnLayout {
-                                id: remoteCommitCol
-                                anchors {
-                                    fill: parent
-                                    margins: 6
-                                }
-                                spacing: 2
-
-                                StyledText {
-                                    text: Translation.tr("Available")
-                                    font.pixelSize: Appearance.font.pixelSize.smallest
-                                    color: Appearance.colors.colPrimary
-                                    opacity: 0.8
-                                }
-                                StyledText {
-                                    text: ShellUpdates.remoteCommit || "—"
-                                    font {
-                                        pixelSize: Appearance.font.pixelSize.smaller
-                                        family: Appearance.font.family.monospace
-                                        weight: Font.DemiBold
-                                    }
-                                    color: Appearance.colors.colPrimary
-                                }
-                            }
-                        }
+                        text: [[ShellUpdates.localVersion, ShellUpdates.localCommit], ShellUpdates.hasUpdate ? [ShellUpdates.remoteVersion, ShellUpdates.remoteCommit] : []]
+                            .map(side => side.filter(text => text.length > 0).join(" · ")).filter(text => text.length > 0).join("  →  ")
+                        elide: Text.ElideRight
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        color: Appearance.colors.colOnSurface
                     }
 
-                    // Latest commit message
-                    RowLayout {
-                        visible: ShellUpdates.latestMessage.length > 0 && ShellUpdates.hasUpdate
-                        spacing: 6
-                        Layout.fillWidth: true
-
-                        MaterialSymbol {
-                            text: "notes"
-                            iconSize: Appearance.font.pixelSize.smaller
-                            color: Appearance.colors.colSubtext
-                            Layout.alignment: Qt.AlignTop
-                        }
+                    Repeater {
+                        model: ShellUpdates.hasUpdate && !ShellUpdates.isUpdating ? ShellUpdates.highlights : []
                         StyledText {
+                            required property var modelData
                             Layout.fillWidth: true
-                            text: ShellUpdates.latestMessage
-                            font {
-                                pixelSize: Appearance.font.pixelSize.smallest
-                                family: Appearance.font.family.monospace
-                            }
+                            text: modelData.text
+                            wrapMode: Text.Wrap
+                            font.pixelSize: Appearance.font.pixelSize.smaller
                             color: Appearance.colors.colSubtext
-                            wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                            maximumLineCount: 3
-                            elide: Text.ElideRight
                         }
                     }
 
@@ -1014,11 +923,7 @@ ContentPage {
                                 color: Appearance.colors.colOnPrimary
                             }
                             StyledText {
-                                text: ShellUpdates.isUpdating
-                                    ? (ShellUpdates.updateStepMessage.length > 0
-                                        ? Translation.tr(ShellUpdates.updateStepMessage) + "…"
-                                        : Translation.tr("Updating…"))
-                                    : (ShellUpdates.repoDiverged ? Translation.tr("Repair & Update") : Translation.tr("Update Now"))
+                                text: ShellUpdates.isUpdating ? Translation.tr("Updating…") : ShellUpdates.actionLabel
                                 font {
                                     pixelSize: Appearance.font.pixelSize.smaller
                                     weight: Font.DemiBold

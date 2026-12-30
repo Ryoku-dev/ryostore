@@ -158,6 +158,10 @@ Singleton {
         root.controlSection = section
         root.show(target)
     }
+    function openVpn(): void {
+        if (root.page === "control") root.controlSection = "vpn"
+        else root.fromBar("control", GlobalStates.focusedScreen?.name ?? "", -1, "vpn")
+    }
     function toggleOn(which: string, output: string): void {
         root.sidebar = ""
         root.askedOn = output

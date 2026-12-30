@@ -21,6 +21,7 @@ GroupButton {
     required property real baseCellHeight
     required property real cellSpacing
     required property int cellSize
+    readonly property bool told: root.expandedSize && root.baseWidth >= 120
     baseWidth: root.baseCellWidth * cellSize + cellSpacing * (cellSize - 1)
     baseHeight: root.baseCellHeight
 
@@ -175,12 +176,40 @@ GroupButton {
         }
 
         MaterialSymbol {
-            anchors.centerIn: parent
+            id: mark
+            x: root.told ? 12 : Math.round((parent.width - width) / 2)
+            anchors.verticalCenter: parent.verticalCenter
             fill: root.toggled ? 1 : 0
             animateFill: true
             iconSize: 24
             color: root.colIcon
             text: root.buttonIcon
+        }
+        // A wide tile has the room to say what it is and how it stands.
+        Column {
+            visible: root.told
+            anchors.left: mark.right
+            anchors.leftMargin: 10
+            anchors.right: parent.right
+            anchors.rightMargin: 10
+            anchors.verticalCenter: parent.verticalCenter
+            StyledText {
+                width: parent.width
+                elide: Text.ElideRight
+                text: root.name
+                font.pixelSize: Appearance.font.pixelSize.small
+                font.weight: Font.Medium
+                color: root.colText
+            }
+            StyledText {
+                width: parent.width
+                visible: text.length > 0
+                elide: Text.ElideRight
+                text: root.statusText
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                color: root.colText
+                opacity: 0.8
+            }
         }
     }
 

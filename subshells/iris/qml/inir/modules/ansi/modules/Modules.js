@@ -19,6 +19,7 @@ var list = [
     { id: "processes", of: "System", title: "Processes", file: "ProcessesPane.qml", cols: 66, rows: 20 },
     { id: "network", of: "System", title: "Network", file: "NetworkPane.qml", cols: 50, rows: 17 },
     { id: "bluetooth", of: "System", title: "Bluetooth", file: "BluetoothPane.qml", cols: 46, rows: 13 },
+    { id: "vpn", of: "System", title: "VPN", file: "VpnPane.qml", cols: 46, rows: 11 },
     { id: "battery", of: "System", title: "Power", file: "BatteryPane.qml", cols: 46, rows: 11 },
     { id: "controls", of: "Desktop", title: "Controls", file: "ControlsPane.qml", cols: 46, rows: 19 },
     { id: "notices", of: "Desktop", title: "Notifications", file: "NoticesPane.qml", cols: 58, rows: 19 },
@@ -68,6 +69,6 @@ var parts = [
     { id: "record", label: "Screen recording", opens: "" }, { id: "awake", label: "Keep awake", opens: "" },
     { id: "scheme", label: "Dark or light", opens: "" }, { id: "caps", label: "Caps Lock", opens: "" },
     { id: "release", label: "New version", opens: "version" },
-    { id: "vpn", label: "VPN", opens: "network" }, { id: "launcher", label: "Launcher", opens: "launcher" }
+    { id: "vpn", label: "VPN", opens: "vpn" }, { id: "launcher", label: "Launcher", opens: "launcher" }
 ]
 function part(id) { return parts.find(function (item) { return item.id === id }) || null }

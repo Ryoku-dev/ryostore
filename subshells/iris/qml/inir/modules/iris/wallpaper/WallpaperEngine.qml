@@ -52,7 +52,9 @@ Item {
     // Every live catalog (MotionBGs as "live", MoeWalls, LiveWallpapers4Free) searches and applies the same way.
     readonly property bool liveSource: Wallhaven.isLive(root.provider)
     readonly property var onlineSources: !root.onlineEnabled ? []
-        : Array.from(root.options?.sources ?? ["wallhaven", "live"]).map(id => root.sourceCatalog[String(id)]).filter(Boolean)
+        : Array.from(root.options?.sources ?? ["wallhaven", "live"]).concat([root.asked]).filter((id, at, all) => all.indexOf(id) === at)
+            .map(id => root.sourceCatalog[String(id)]).filter(Boolean)
+    property string asked: ""   // a catalog `browse` named that is not among the picked ones
     readonly property var sources: [
         { id: "library", label: Translation.tr("Library"), glyph: "wallpaper", web: false },
         { id: "favorites", label: Translation.tr("Favourites"), glyph: "favorite", web: false }
@@ -450,7 +452,9 @@ Item {
         { label: Translation.tr("Sakura"), tags: ["tag:sakura"] },
         { label: Translation.tr("Night"), tags: ["tag:night"] }
     ]
-    readonly property var discoveries: root.liveSource ? root.liveDiscoveries
+    // DesktopHut doesn't rate its anime art: with suggestive art off it opens on the subjects it can show.
+    readonly property var discoveries: root.provider === "desktophut" && !root.suggestive && Wallhaven.subjects ? Wallhaven.subjects(root.provider)
+        : root.liveSource ? root.liveDiscoveries
         : root.source === "wallhaven" ? root.wallhavenDiscoveries
         : root.source === "yandere" ? root.yandereDiscoveries
         : root.source === "konachan" ? root.konachanDiscoveries : []
@@ -503,8 +507,10 @@ Item {
     Connections {
         target: Wallhaven
         function onResponseFinished(): void {
-            if (!root.online || root.series === null || root.onlineImages.length > 0 || Wallhaven.runningRequests > 0) return
-            if (root.seriesAttempt + 1 >= root.seriesQueries.length) return
+            if (!root.online || Wallhaven.runningRequests > 0) return
+            // A short page, or one the filter thinned, never fills the view, and a view with nothing to scroll asks for nothing.
+            if (root.onlineImages.length < 60 && root.onlinePage < 6 && !root.onlineExhausted && (root.series === null || root.onlineImages.length > 0)) { Qt.callLater(root.loadMore); return }
+            if (root.series === null || root.onlineImages.length > 0 || root.seriesAttempt + 1 >= root.seriesQueries.length) return
             root.seriesAttempt += 1
             root.searchOnline(1, true)
         }
@@ -635,6 +641,7 @@ Item {
         if (requested.length === 0) return
         GlobalStates.wallpaperSelectorSource = ""
         GlobalStates.wallpaperSelectorQuery = ""
+        if (root.sourceCatalog[requested]) root.asked = requested
         const next = !root.offered(requested) ? "library" : requested
         const wantedSeries = GlobalStates.wallpaperSelectorSeries
         if (wantedSeries !== null) {

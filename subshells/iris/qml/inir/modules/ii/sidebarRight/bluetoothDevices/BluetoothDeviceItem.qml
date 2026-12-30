@@ -37,7 +37,7 @@ DialogListItem {
             MaterialSymbol {
                 iconSize: Appearance.font.pixelSize.larger
                 text: Icons.getBluetoothDeviceMaterialSymbol(root.device?.icon || "")
-                color: Appearance.inirEverywhere ? Appearance.inir.colTextSecondary : Appearance.colSecondaryActionIcon
+                color: root.markInk
             }
 
             ColumnLayout {
@@ -45,7 +45,7 @@ DialogListItem {
                 Layout.fillWidth: true
                 StyledText {
                     Layout.fillWidth: true
-                    color: Appearance.colors.colOnLayer1
+                    color: root.ink
                     elide: Text.ElideRight
                     text: root.device?.name || Translation.tr("Unknown device")
                 }
@@ -55,7 +55,7 @@ DialogListItem {
                     Layout.fillWidth: true
                     StyledText {
                         font.pixelSize: Appearance.font.pixelSize.smaller
-                        color: Appearance.inirEverywhere ? Appearance.inir.colTextSecondary : Appearance.colors.colSubtext
+                        color: root.quietInk
                         elide: Text.ElideRight
                         text: {
                             if (!root.device?.paired) return "";

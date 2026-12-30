@@ -46,6 +46,37 @@ Singleton {
     readonly property bool selfUpdateSupported: true
     readonly property bool managedExternally: false
 
+    // The run's own figures, from the same file.
+    property real updateProgress: 0
+    property string updateStage: ""
+    readonly property string updateDetail: ""
+    readonly property string progressText: root.updateProgress > 0 ? Math.round(root.updateProgress * 100) + "%" : ""
+
+    // What every family's surface says, so each only draws it.
+    readonly property bool canUpdate: root.hasUpdate && !root.isUpdating
+    readonly property string headline: "Ryoku " + (root.hasUpdate && root.remoteVersion.length > 0 ? root.remoteVersion : root.localVersion)
+    readonly property string standing: [root.isUpdating ? Translation.tr("Updating…")
+        : !root.hasUpdate ? Translation.tr("Up to date")
+        : root.localVersion !== root.remoteVersion ? Translation.tr("You have %1").arg(root.localVersion) : "",
+        root.currentBranch].filter(text => text.length > 0).join(" · ")
+    readonly property string actionLabel: Translation.tr("Update")
+    // Updating opens Ryoku Settings in its own window, so a panel that asked for it closes.
+    readonly property bool opensTerminal: true
+    readonly property string trouble: root.lastError
+    readonly property var notices: []
+    // Ryoku's pending changes, in the rows upstream's news list draws: { row, text, area, columns }.
+    readonly property var newsRows: Array.from(Ryoku.Updates.commits ?? [])
+        .map(change => String(change?.name ?? "")).filter(text => text.length > 0)
+        .map(text => ({ row: "note", text: text, area: "", columns: false }))
+    readonly property var highlights: root.newsRows.slice(0, 4)
+    function details(): var {
+        return [{ name: Translation.tr("Version"), text: root.localVersion },
+            { name: Translation.tr("Installed commit"), text: root.localCommit },
+            { name: Translation.tr("Branch"), text: root.currentBranch },
+            ...Array.from(Ryoku.Updates.commits ?? []).map(change => ({ name: String(change?.new ?? ""), text: String(change?.name ?? ""), end: "" }))]
+            .filter(fact => fact.text.length > 0)
+    }
+
     readonly property string dismissedCommit: Config.options?.shellUpdates?.dismissedCommit ?? ""
     readonly property bool isDismissed: root.dismissedCommit.length > 0 && root.dismissedCommit === root.remoteCommit
     readonly property bool showUpdate: root.hasUpdate && !root.isDismissed && !root.isUpdating
@@ -63,7 +94,7 @@ Singleton {
     readonly property string recentLocalLog: ""
     readonly property var localModifications: []
     readonly property string localModificationsError: ""
-    readonly property string lastError: ""
+    property string lastError: ""
     readonly property int updateStep: 0
     readonly property int updateTotalSteps: 0
     readonly property string updateStepMessage: ""
@@ -102,8 +133,12 @@ Singleton {
         printErrors: false
         onFileChanged: reload()
         onLoaded: {
-            try { root.runPhase = String(JSON.parse(text() || "{}").phase ?? "idle") }
-            catch (e) { root.runPhase = "idle" }
+            let run = {}
+            try { run = JSON.parse(text() || "{}") } catch (e) {}
+            root.runPhase = String(run.phase ?? "idle")
+            root.updateProgress = root.isUpdating ? Number(run.progress ?? 0) : 0
+            root.updateStage = root.isUpdating ? String(run.label ?? "") : ""
+            root.lastError = root.runPhase === "error" ? String(run.error ?? "") : ""
         }
         onLoadFailed: root.runPhase = "idle"
     }

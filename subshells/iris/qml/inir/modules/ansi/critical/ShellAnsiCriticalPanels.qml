@@ -17,7 +17,7 @@ Item {
 
     AnsiVerbs {}
 
-    /// ANSi's surfaces: `board`, `launcher`, `leader` (a letter for everything), `power`, and every module by its name (`clock`, `calendar`, `agenda`, `day`, `weather`, `media`, `visualizer`, `lyrics`, `audio`, `system`, `processes`, `network`, `bluetooth`, `battery`, `controls`, `notices`, `workspaces`, `clipboard`, `wallpapers`, `todo`, `notes`, `timer`, `news`, `world`, `screentime`, `fetch`, `sky`, `keys`, `journal`, `scene`, `assistant`, `characters`, `calculator`, `packages`, `disks`, `year`, `elements`, `version`, `snake`, and your commands as `cmd:ID`).
+    /// ANSi's surfaces: `board`, `launcher`, `leader` (a letter for everything), `power`, and every module by its name (`clock`, `calendar`, `agenda`, `day`, `weather`, `media`, `visualizer`, `lyrics`, `audio`, `system`, `processes`, `network`, `bluetooth`, `vpn`, `battery`, `controls`, `notices`, `workspaces`, `clipboard`, `wallpapers`, `todo`, `notes`, `timer`, `news`, `world`, `screentime`, `fetch`, `sky`, `keys`, `journal`, `scene`, `assistant`, `characters`, `calculator`, `packages`, `disks`, `year`, `elements`, `version`, `snake`, and your commands as `cmd:ID`).
     ///
     /// ```kdl
     /// Mod+D { spawn "inir" "ansi" "toggle" "board"; }

@@ -357,7 +357,7 @@ Generated from `settings-map.json` by `tests/test_settings_map.py --write-doc`; 
 | `windows.centerTitle` | Center title. No reader: Shima's windows are drawn by Ryoku's compositor |  |  |
 | `windows.showTitlebar` | Client-side decoration for shell apps. No reader: Shima's windows are drawn by Ryoku's compositor |  |  |
 
-## Shima's own (459 rows)
+## Shima's own (460 rows)
 
 | Option | What it does | Ryoku setting | Page |
 | --- | --- | --- | --- |
@@ -595,6 +595,7 @@ Generated from `settings-map.json` by `tests/test_settings_map.py --write-doc`; 
 | `overview.activeScreenOnly` | Show only on active screen (multi-monitor) |  |  |
 | `overview.allAppsGrid` | Show an all-apps grid instead of the workspace overview |  |  |
 | `overview.allAppsGridMode` | "minimal" (alphabetical) or "folder" (by category) |  |  |
+| `overview.appList` | A plain launcher: the field over every app, the most used first |  |  |
 | `overview.backgroundBlurEnable` | Background blur enable |  |  |
 | `overview.backgroundBlurRadius` | Background blur radius |  |  |
 | `overview.backgroundDim` | Background dim |  |  |
@@ -759,7 +760,7 @@ Generated from `settings-map.json` by `tests/test_settings_map.py --write-doc`; 
 | `voiceSearch.openaiModel` | Openai model |  |  |
 | `voiceSearch.provider` | auto \| local \| groq \| gemini \| openai |  |  |
 | `vpn.details` | Connection details |  |  |
-| `vpn.quickToggle` | VPN button in quick controls |  |  |
+| `vpn.quickToggle` | Quick toggle |  |  |
 | `waffles.**` | Waffle's own look and behaviour |  |  |
 | `waffles.background.widgets.clock.timeFormat` | Time format |  |  |
 | `waffles.bar.bottom` | Taskbar |  |  |

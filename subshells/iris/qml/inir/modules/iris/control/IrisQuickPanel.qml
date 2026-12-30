@@ -290,6 +290,7 @@ ColumnLayout {
                     anchors.margins: 6 * root.d
                     implicitHeight: root.picker === "network" ? networkList.implicitHeight
                         : root.picker === "bluetooth" ? bluetoothList.implicitHeight
+                        : root.picker === "vpn" ? vpnList.implicitHeight
                         : root.picker === "display" ? displayList.implicitHeight
                         : root.picker === "system" ? systemList.implicitHeight : deviceList.implicitHeight
                     IrisDeviceList { id: deviceList; rowRadius: root.listRadius; width: parent.width; visible: root.picker === "devices" }
@@ -297,6 +298,7 @@ ColumnLayout {
                     IrisSystemList { id: systemList; rowRadius: root.listRadius; width: parent.width; visible: root.picker === "system" }
                     IrisNetworkList { id: networkList; rowRadius: root.listRadius; width: parent.width; visible: root.picker === "network" }
                     IrisBluetoothList { id: bluetoothList; rowRadius: root.listRadius; width: parent.width; visible: root.picker === "bluetooth" }
+                    IrisVpnList { id: vpnList; rowRadius: root.listRadius; width: parent.width; visible: root.picker === "vpn" }
                 }
             }
 

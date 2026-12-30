@@ -11,6 +11,7 @@ QtObject {
         owner: "ansi",
         dev: { close: () => AnsiState.close() },
         controlPanel: { toggle: () => AnsiState.toggle("controls"), open: () => AnsiState.open("controls"), close: () => AnsiState.close() },
+        vpn: { open: () => AnsiState.open("vpn") },
         overview: {
             toggle: () => AnsiState.toggle("launcher"),
             open: () => AnsiState.open("launcher"),

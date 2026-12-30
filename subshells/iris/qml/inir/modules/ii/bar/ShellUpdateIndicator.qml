@@ -13,9 +13,11 @@ import inir.modules.common.functions
 MouseArea {
     id: root
 
-    visible: implicitWidth > 0
-    implicitWidth: (ShellUpdates.showUpdate || ShellUpdates.isUpdating) ? pill.width : 0
-    implicitHeight: Appearance.sizes.barHeight
+    property bool vertical: false
+    readonly property bool wanted: ShellUpdates.showUpdate || ShellUpdates.isUpdating
+    visible: root.vertical ? root.wanted : implicitWidth > 0
+    implicitWidth: root.vertical ? Appearance.sizes.verticalBarWidth : root.wanted ? pill.width : 0
+    implicitHeight: root.vertical ? pill.height : Appearance.sizes.barHeight
 
     Behavior on implicitWidth {
         enabled: Appearance.animationsEnabled
@@ -23,7 +25,7 @@ MouseArea {
     }
 
     hoverEnabled: true
-    cursorShape: ShellUpdates.isUpdating ? Qt.ArrowCursor : Qt.PointingHandCursor
+    cursorShape: Qt.PointingHandCursor
     acceptedButtons: Qt.LeftButton | Qt.RightButton
 
     readonly property color accentColor: Appearance.angelEverywhere ? Appearance.angel.colPrimary
@@ -32,13 +34,8 @@ MouseArea {
         : Appearance.colors.colPrimary
 
     onClicked: (mouse) => {
-        if (ShellUpdates.isUpdating) return;
-
-        if (mouse.button === Qt.RightButton) {
-            ShellUpdates.dismiss()
-        } else {
-            ShellUpdates.openOverlay()
-        }
+        if (mouse.button === Qt.LeftButton) ShellUpdates.openOverlay()
+        else if (!ShellUpdates.isUpdating) ShellUpdates.dismiss()
     }
 
     // Easter egg: long-press instead of clicking and she takes the credit
@@ -94,326 +91,33 @@ MouseArea {
         }
     }
 
-    RowLayout {
+    GridLayout {
         id: contentRow
         anchors.centerIn: pill
-        spacing: 5
+        columns: root.vertical ? 1 : -1
+        columnSpacing: 5
+        rowSpacing: 2
 
-        MaterialSymbol {
-            id: updateIcon
-            text: ShellUpdates.isUpdating ? "progress_activity" : "upgrade"
-            iconSize: Appearance.font.pixelSize.normal
-            color: root.accentColor
-            Layout.alignment: Qt.AlignVCenter
-
-            RotationAnimation on rotation {
-                loops: Animation.Infinite
-                running: ShellUpdates.isUpdating
-                from: 0
-                to: 360
-                duration: 1200
-            }
-
-            SequentialAnimation on opacity {
-                loops: Animation.Infinite
-                running: !ShellUpdates.isUpdating && root.containsMouse
-                NumberAnimation { to: 0.5; duration: 800; easing.type: Easing.InOutSine }
-                NumberAnimation { to: 1.0; duration: 800; easing.type: Easing.InOutSine }
-            }
+        UpdateMark {
+            Layout.alignment: Qt.AlignCenter
+            size: 14
+            ink: Appearance.colors.colOnLayer0
+            accent: root.accentColor
+            track: Qt.alpha(ink, 0.24)
+            progress: ShellUpdates.isUpdating ? ShellUpdates.updateProgress : 1
         }
-
         StyledText {
-            text: {
-                if (ShellUpdates.isUpdating) {
-                    if (ShellUpdates.updateStep > 0 && ShellUpdates.updateTotalSteps > 0) {
-                        return ShellUpdates.updateStep + "/" + ShellUpdates.updateTotalSteps
-                    }
-                    return "" // Just spinner if no steps known
-                }
-                return ShellUpdates.commitsBehind > 0
-                    ? ShellUpdates.commitsBehind.toString()
-                    : "!"
-            }
-            visible: text !== ""
-            font.pixelSize: Appearance.font.pixelSize.smaller
+            Layout.alignment: Qt.AlignCenter
+            visible: text.length > 0
+            text: ShellUpdates.isUpdating ? ShellUpdates.progressText : ""
+            font.pixelSize: root.vertical ? Appearance.font.pixelSize.smallest : Appearance.font.pixelSize.smaller
             font.weight: Font.DemiBold
             color: root.accentColor
-            Layout.alignment: Qt.AlignVCenter
         }
     }
 
-    // Hover popup — follows BatteryPopup / ResourcesPopup pattern
     StyledPopup {
-        id: updatePopup
         hoverTarget: root
-
-        // Wrapper caps implicitWidth so StyledPopup doesn't grow unbounded
-        // (monospace hashes + branch names exceed the visual area otherwise)
-        Item {
-            readonly property real minW: 220
-            readonly property real maxW: 280
-            anchors.centerIn: parent
-            width: Math.min(Math.max(columnContent.implicitWidth, minW), maxW)
-            height: columnContent.implicitHeight
-            implicitWidth: width
-            implicitHeight: height
-            clip: true
-
-            ColumnLayout {
-                id: columnContent
-                width: parent.width
-                spacing: 6
-
-                // Header row
-                Row {
-                    spacing: 5
-
-                    MaterialSymbol {
-                        anchors.verticalCenter: parent.verticalCenter
-                        fill: 0
-                        font.weight: Font.Medium
-                        text: ShellUpdates.isUpdating ? "progress_activity" : "deployed_code_update"
-                        iconSize: Appearance.font.pixelSize.large
-                        color: Appearance.colors.colOnSurfaceVariant
-
-                        RotationAnimation on rotation {
-                            loops: Animation.Infinite
-                            running: ShellUpdates.isUpdating && updatePopup.active
-                            from: 0
-                            to: 360
-                            duration: 1200
-                        }
-                    }
-
-                    StyledText {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: ShellUpdates.isUpdating ? Translation.tr("Updating...") : Translation.tr("Ryoku Update")
-                        font {
-                            weight: Font.Medium
-                            pixelSize: Appearance.font.pixelSize.normal
-                        }
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                }
-
-                // Update progress
-                RowLayout {
-                    visible: ShellUpdates.isUpdating
-                    spacing: 5
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-
-                    MaterialSymbol {
-                        text: "info"
-                        iconSize: Appearance.font.pixelSize.large
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        text: ShellUpdates.updateStepMessage.length > 0 ? Translation.tr(ShellUpdates.updateStepMessage) : Translation.tr("Processing...")
-                        color: Appearance.colors.colOnSurfaceVariant
-                        elide: Text.ElideRight
-                    }
-                    StyledText {
-                        visible: ShellUpdates.updateStep > 0 && ShellUpdates.updateTotalSteps > 0
-                        text: Translation.tr("Step") + " " + ShellUpdates.updateStep + "/" + ShellUpdates.updateTotalSteps
-                        color: Appearance.colors.colOnSurfaceVariant
-                        font.weight: Font.DemiBold
-                    }
-                }
-
-                // Commits behind
-                RowLayout {
-                    visible: !ShellUpdates.isUpdating
-                    spacing: 5
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-
-                    MaterialSymbol {
-                        text: ShellUpdates.repoDiverged ? "history" : "download"
-                        iconSize: Appearance.font.pixelSize.large
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        text: ShellUpdates.repoDiverged ? Translation.tr("History:") : Translation.tr("Behind:")
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        horizontalAlignment: Text.AlignRight
-                        elide: Text.ElideRight
-                        text: ShellUpdates.repoDiverged
-                            ? Translation.tr("changed upstream")
-                            : ShellUpdates.commitsBehind > 0
-                            ? (ShellUpdates.commitsBehind + " " + Translation.tr("commit(s)"))
-                            : Translation.tr("Update available")
-                        color: ShellUpdates.commitsBehind > 10
-                            ? (Appearance.m3colors?.m3error ?? Appearance.colors.colOnSurfaceVariant)
-                            : Appearance.colors.colOnSurfaceVariant
-                        font.weight: Font.Medium
-                    }
-                }
-
-                // Version row
-                RowLayout {
-                    visible: !ShellUpdates.isUpdating && ShellUpdates.localVersion.length > 0 && ShellUpdates.remoteVersion.length > 0 && ShellUpdates.remoteVersion !== ShellUpdates.localVersion
-                    spacing: 5
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-
-                    MaterialSymbol {
-                        text: "tag"
-                        iconSize: Appearance.font.pixelSize.large
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        text: Translation.tr("Version:")
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        horizontalAlignment: Text.AlignRight
-                        elide: Text.ElideMiddle
-                        text: ShellUpdates.localVersion + "  →  " + ShellUpdates.remoteVersion
-                        font {
-                            family: Appearance.font.family.monospace
-                            weight: Font.Medium
-                        }
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                }
-
-                // Commit comparison row
-                RowLayout {
-                    visible: !ShellUpdates.isUpdating
-                    spacing: 5
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-
-                    MaterialSymbol {
-                        text: "commit"
-                        iconSize: Appearance.font.pixelSize.large
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        text: Translation.tr("Commit:")
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        horizontalAlignment: Text.AlignRight
-                        elide: Text.ElideMiddle
-                        text: (ShellUpdates.localCommit || "\u2014") +
-                            (ShellUpdates.remoteCommit.length > 0 ? ("  →  " + ShellUpdates.remoteCommit) : "")
-                        font {
-                            family: Appearance.font.family.monospace
-                            weight: Font.Medium
-                        }
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                }
-
-                // Branch row
-                RowLayout {
-                    visible: !ShellUpdates.isUpdating && ShellUpdates.currentBranch.length > 0
-                    spacing: 5
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-
-                    MaterialSymbol {
-                        text: "account_tree"
-                        iconSize: Appearance.font.pixelSize.large
-                        color: ShellUpdates.isNonMainBranch
-                            ? Appearance.colors.colTertiary
-                            : Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        text: Translation.tr("Branch:")
-                        color: Appearance.colors.colOnSurfaceVariant
-                    }
-                    StyledText {
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        horizontalAlignment: Text.AlignRight
-                        elide: Text.ElideMiddle
-                        text: ShellUpdates.currentBranch
-                        font.family: Appearance.font.family.monospace
-                        color: ShellUpdates.isNonMainBranch
-                            ? Appearance.colors.colTertiary
-                            : Appearance.colors.colOnSurfaceVariant
-                    }
-                }
-
-                // Non-main branch hint
-                StyledText {
-                    visible: ShellUpdates.isNonMainBranch && !ShellUpdates.isUpdating
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    text: Translation.tr("You are on a non-release branch. Updates track this branch.")
-                    font.pixelSize: Appearance.font.pixelSize.smallest
-                    color: Appearance.colors.colTertiary
-                    wrapMode: Text.WordWrap
-                    opacity: 0.85
-                }
-
-                StyledText {
-                    visible: ShellUpdates.repoDiverged && !ShellUpdates.isUpdating
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-                    text: Translation.tr("Repair & Update will only auto-realign a clean checkout when Git recorded a forced upstream rewrite.")
-                    font.pixelSize: Appearance.font.pixelSize.smallest
-                    color: Appearance.colors.colWarning
-                    wrapMode: Text.WordWrap
-                }
-
-                // Error display
-                RowLayout {
-                    spacing: 5
-                    visible: !ShellUpdates.isUpdating && ShellUpdates.lastError.length > 0
-                    Layout.fillWidth: true
-                    Layout.minimumWidth: 0
-
-                    MaterialSymbol {
-                        text: "error"
-                        color: Appearance.m3colors?.m3error ?? Appearance.colors.colOnSurfaceVariant
-                        iconSize: Appearance.font.pixelSize.large
-                    }
-                    StyledText {
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        text: ShellUpdates.lastError
-                        font.pixelSize: Appearance.font.pixelSize.smallest
-                        color: Appearance.m3colors?.m3error ?? Appearance.colors.colOnSurfaceVariant
-                        wrapMode: Text.WordWrap
-                    }
-                }
-
-                // Separator
-                Rectangle {
-                    visible: !ShellUpdates.isUpdating
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 1
-                    Layout.topMargin: 2
-                    Layout.bottomMargin: 2
-                    color: Appearance.angelEverywhere ? Appearance.angel.colBorderSubtle
-                        : Appearance.inirEverywhere ? (Appearance.inir?.colBorder ?? Appearance.colors.colLayer0Border)
-                        : Appearance.colors.colLayer0Border
-                    opacity: 0.5
-                }
-
-                // Hint
-                StyledText {
-                    visible: !ShellUpdates.isUpdating
-                    text: Translation.tr("Click for details · Right-click to dismiss")
-                    font.pixelSize: Appearance.font.pixelSize.smallest
-                    color: Appearance.colors.colOnSurfaceVariant
-                    opacity: 0.6
-                }
-            }
-        }
+        ShellUpdateSummary {}
     }
 }

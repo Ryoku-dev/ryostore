@@ -231,6 +231,7 @@ Item {
                 Layout.maximumWidth: slot.windowsPart && !bar.vertical ? slot.implicitWidth : Number.POSITIVE_INFINITY
                 Layout.maximumHeight: slot.windowsPart && bar.vertical ? slot.implicitHeight : Number.POSITIVE_INFINITY
                 visible: slot.modelData === "weather" ? Weather.enabled
+                    : slot.modelData === "update" ? ShellUpdates.showUpdate || ShellUpdates.isUpdating
                     : slot.modelData === "notifications" ? NihilState.availablePage("today")
                     : slot.modelData === "media" ? (!!MprisController.activePlayer || NihilState.separatePanels) && (Config.options?.nihil?.modules?.media ?? true)
                     : slot.modelData === "focus" ? (Config.options?.nihil?.modules?.focus ?? true)
@@ -238,7 +239,7 @@ Item {
                     : slot.modelData === "clipboard" ? (Config.options?.enabledPanels ?? []).includes("nClipboard")
                     : slot.modelData === "wallpapers" ? (Config.options?.enabledPanels ?? []).includes("nWallpapers") : true
                 sourceComponent: slot.spring ? spacerPart : ({ weather: weatherPart, notifications: notificationsPart, logo: logoPart, workspaces: workspacesPart, windows: windowsPart, media: mediaPart,
-                                    tray: trayPart, status: statusPart, clock: clockPart, power: powerPart, focus: focusPart, calculator: calculatorPart, clipboard: clipboardPart, wallpapers: wallpapersPart })[slot.modelData] ?? null
+                                    tray: trayPart, update: updatePart, status: statusPart, clock: clockPart, power: powerPart, focus: focusPart, calculator: calculatorPart, clipboard: clipboardPart, wallpapers: wallpapersPart })[slot.modelData] ?? null
             }
         }
     }
@@ -788,6 +789,28 @@ Item {
                     font.weight: Font.DemiBold
                     color: clock.foreground
                 }
+            }
+        }
+    }
+
+    // iNiR's own update, its mark lit as far as it goes. Right click leaves it for later.
+    Component {
+        id: updatePart
+        BarKey {
+            id: renewal
+            name: ShellUpdates.headline + " · " + (ShellUpdates.isUpdating && ShellUpdates.updateStage.length > 0 ? ShellUpdates.updateStage + " " + ShellUpdates.progressText : ShellUpdates.standing)
+            highlighted: ShellUpdates.overlayOpen
+            onClicked: mouse => {
+                if (mouse.button !== Qt.RightButton) ShellUpdates.openOverlay()
+                else if (!ShellUpdates.isUpdating) ShellUpdates.dismiss()
+            }
+            UpdateMark {
+                anchors.centerIn: parent
+                size: NihilStyle.s(17)
+                ink: renewal.foreground
+                accent: renewal.highlighted ? NihilStyle.accentText : NihilStyle.accent
+                track: Qt.alpha(ink, 0.24)
+                progress: ShellUpdates.isUpdating ? ShellUpdates.updateProgress : 1
             }
         }
     }

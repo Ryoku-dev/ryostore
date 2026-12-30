@@ -12,7 +12,7 @@ Pane {
     readonly property var asked: root.nets.find(ap => ap.askingPassword || ap.ssid === root.asking) ?? null
     rawStatus: !(Network.wifiDevice && Network.wifiScanning) && !Network.ethernet && Network.wifiEnabled
     status: Network.wifiDevice && Network.wifiScanning ? Translation.tr("Searching") : Network.ethernet ? Translation.tr("Cable") : !Network.wifiEnabled ? Translation.tr("Off") : Network.networkName
-    hints: !Network.wifiDevice ? "" : "⏎ " + Translation.tr("Connect") + "  r " + Translation.tr("Search") + "  w wi-fi"
+    hints: !Network.wifiDevice ? "v vpn" : "⏎ " + Translation.tr("Connect") + "  r " + Translation.tr("Search") + "  w wi-fi  v vpn"
     readonly property bool wanted: root.live && root.visible && Network.wifiEnabled
     // What goes through, under the list: coming in above the line, going out below it.
     readonly property bool watched: root.live && root.visible
@@ -34,6 +34,7 @@ Pane {
         ap.active ? Network.disconnectWifiNetwork() : Network.connectToWifiNetwork(ap)
     }
     function key(event: var): bool {
+        if (event.key === Qt.Key_V) { Vpn.openList(); return true }
         if (event.key === Qt.Key_W) { Network.toggleWifi(); return true }
         if (event.key === Qt.Key_R) { Network.rescanWifi(); return true }
         return Network.wifiEnabled ? list.key(event) : false

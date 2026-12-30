@@ -1751,6 +1751,14 @@
     {
       "chord": "",
       "command": [],
+      "id": "upstream-03c69b2409dabf28",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "03c69b2409dabf28",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
       "id": "upstream-9d72bf6e5d7610e7",
       "reason": "vpn IPC. Users select a VPN profile in network settings before changing its state.",
       "sourceId": "9d72bf6e5d7610e7",
@@ -5293,7 +5301,7 @@
         }
       ],
       "path": "qml/inir/modules/iris/bar/IrisBar.qml",
-      "sha256": "75e6fb42f7b11df27b0d013c5ada092ec560e65951a06e469fcbe1e6ae5880a4"
+      "sha256": "cf4a1258d6bf92b2fa60a24563dbe4599a619a791e3f8d6e76a700b6f7bf6158"
     },
     {
       "inventory": [
@@ -5345,13 +5353,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "cc768d4f936a7553",
-          "line": 697,
+          "line": 698,
           "source": "qml/inir/GlobalStates.qml",
           "target": "zoom"
         }
       ],
       "path": "qml/inir/GlobalStates.qml",
-      "sha256": "bef86d4aded26436c62a12139231cfba3d8132f477e425e2f6915d991df85566"
+      "sha256": "6f5e46705b02e1c571a96c31ed12ad9d78683b71dae301cb1958fec8bcf5bbf8"
     },
     {
       "inventory": [
@@ -6018,15 +6026,22 @@
       "inventory": [
         {
           "chord": "",
+          "definition": "+ 'uuid=$(grep -oE \"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\" <<< \"$said\" | head -1); '",
+          "id": "03c69b2409dabf28",
+          "line": 207,
+          "source": "qml/inir/services/Vpn.qml"
+        },
+        {
+          "chord": "",
           "definition": "IpcHandler {",
           "id": "9d72bf6e5d7610e7",
-          "line": 379,
+          "line": 463,
           "source": "qml/inir/services/Vpn.qml",
           "target": "vpn"
         }
       ],
       "path": "qml/inir/services/Vpn.qml",
-      "sha256": "646c758af61a2f6fa319aa071c03575784ae773b0aeda71dc1bc73208efa2203"
+      "sha256": "c09089e8de31c4666ba48d2fbf406e35c4ead6083fdf1e336af9b2739ce240ff"
     },
     {
       "inventory": [
@@ -6076,7 +6091,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "621d0ca71dba76d8",
-          "line": 381,
+          "line": 384,
           "source": "qml/inir/ShimaShell.qml",
           "target": "bar"
         },
@@ -6084,7 +6099,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "4088f4d168924dca",
-          "line": 410,
+          "line": 413,
           "source": "qml/inir/ShimaShell.qml",
           "target": "osdVolume"
         },
@@ -6092,7 +6107,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "5f9d09eb01950f99",
-          "line": 425,
+          "line": 428,
           "source": "qml/inir/ShimaShell.qml",
           "target": "shimaOsd"
         },
@@ -6100,7 +6115,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "0046f5c92d0fa15d",
-          "line": 458,
+          "line": 461,
           "source": "qml/inir/ShimaShell.qml",
           "target": "customWidgets"
         },
@@ -6108,7 +6123,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "fc488de76be31472",
-          "line": 489,
+          "line": 492,
           "source": "qml/inir/ShimaShell.qml",
           "target": "controlPanel"
         },
@@ -6116,7 +6131,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "6b789b54dfb39b36",
-          "line": 506,
+          "line": 509,
           "source": "qml/inir/ShimaShell.qml",
           "target": "dashboard"
         },
@@ -6124,7 +6139,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "7322b99a0e2878a6",
-          "line": 518,
+          "line": 521,
           "source": "qml/inir/ShimaShell.qml",
           "target": "sidebarLeft"
         },
@@ -6132,7 +6147,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3fbebfaed952580b",
-          "line": 557,
+          "line": 560,
           "source": "qml/inir/ShimaShell.qml",
           "target": "sidebarRight"
         },
@@ -6140,7 +6155,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "8fe4a399715a9a4b",
-          "line": 568,
+          "line": 571,
           "source": "qml/inir/ShimaShell.qml",
           "target": "mediaControls"
         },
@@ -6148,7 +6163,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "8b00a38cdc05ba50",
-          "line": 585,
+          "line": 588,
           "source": "qml/inir/ShimaShell.qml",
           "target": "search"
         },
@@ -6156,7 +6171,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "47fec8e03722126e",
-          "line": 598,
+          "line": 601,
           "source": "qml/inir/ShimaShell.qml",
           "target": "taskview"
         },
@@ -6164,7 +6179,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "746dc106aadbc3db",
-          "line": 625,
+          "line": 628,
           "source": "qml/inir/ShimaShell.qml",
           "target": "orbit"
         },
@@ -6172,7 +6187,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "22d55827ca107c94",
-          "line": 693,
+          "line": 696,
           "source": "qml/inir/ShimaShell.qml",
           "target": "settings"
         },
@@ -6180,7 +6195,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "6ade7a520d78a8c8",
-          "line": 739,
+          "line": 742,
           "source": "qml/inir/ShimaShell.qml",
           "target": "settingsNav"
         },
@@ -6188,7 +6203,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "0ce95a12cc50f8aa",
-          "line": 779,
+          "line": 782,
           "source": "qml/inir/ShimaShell.qml",
           "target": "greeting"
         },
@@ -6196,7 +6211,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3b0eb1980b40fca1",
-          "line": 849,
+          "line": 852,
           "source": "qml/inir/ShimaShell.qml",
           "target": "colorPicker"
         },
@@ -6204,7 +6219,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "39830731ddd7a8e6",
-          "line": 861,
+          "line": 864,
           "source": "qml/inir/ShimaShell.qml",
           "target": "osk"
         },
@@ -6212,7 +6227,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3dfa3f5224284f4b",
-          "line": 877,
+          "line": 880,
           "source": "qml/inir/ShimaShell.qml",
           "target": "overlay"
         },
@@ -6220,7 +6235,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "2c41643c6348c306",
-          "line": 912,
+          "line": 915,
           "source": "qml/inir/ShimaShell.qml",
           "target": "session"
         },
@@ -6228,7 +6243,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3adc2a677cefc08c",
-          "line": 927,
+          "line": 930,
           "source": "qml/inir/ShimaShell.qml",
           "target": "cheatsheet"
         },
@@ -6236,7 +6251,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "899dc912305dea69",
-          "line": 942,
+          "line": 945,
           "source": "qml/inir/ShimaShell.qml",
           "target": "clipboard"
         },
@@ -6244,7 +6259,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3067ab3edb6ec27c",
-          "line": 969,
+          "line": 972,
           "source": "qml/inir/ShimaShell.qml",
           "target": "overview"
         },
@@ -6252,13 +6267,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "b71977c194391418",
-          "line": 1446,
+          "line": 1449,
           "source": "qml/inir/ShimaShell.qml",
           "target": "panelFamily"
         }
       ],
       "path": "qml/inir/ShimaShell.qml",
-      "sha256": "52dadcec199c31018bcf14025c6b9cbc144f0ae04ab7a5547038bb3e0658ca9a"
+      "sha256": "3e5b73b9aabedad28264b1b9ff6915b89a774ff376d02d557f7cbefea7753256"
     },
     {
       "inventory": [
@@ -6272,7 +6287,7 @@
         }
       ],
       "path": "qml/inir/modules/ansi/critical/ShellAnsiCriticalPanels.qml",
-      "sha256": "28d3569d257c3265fe4fe20d542bf04b6d52f98b1cc1f4c02a78b0ab355623c0"
+      "sha256": "15ee425cb3241f9c7cdef7400c0aa4d1c00a9d8efa35d7143af96bfa22b9438d"
     },
     {
       "inventory": [
@@ -7489,7 +7504,7 @@
         }
       ],
       "path": "qml/inir/modules/nihil/dashboard/NihilDashboard.qml",
-      "sha256": "dee3f1ac6e46394e39c47048361a59964d691e733e84599b954a861e2f4c574c"
+      "sha256": "e770790c549981b1e8a5bbc305a52407713f4e6c74959e87a92280a69d7079cd"
     },
     {
       "inventory": [
@@ -7902,26 +7917,26 @@
           "chord": "ESCAPE",
           "definition": "Shortcut { sequence: \"Escape\"; onActivated: win.enlarged ? win.togglePreview() : win.dismiss() }",
           "id": "92bf0cdf934beffb",
-          "line": 160,
+          "line": 167,
           "source": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml"
         },
         {
           "chord": "CTRL+F",
           "definition": "Shortcut { sequence: \"Ctrl+F\"; onActivated: { input.forceActiveFocus(); input.selectAll() } }",
           "id": "952c8e8cedb94d2c",
-          "line": 161,
+          "line": 168,
           "source": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml"
         },
         {
           "chord": "CTRL+TAB",
           "definition": "Shortcut { sequence: \"Ctrl+Tab\"; onActivated: win.chooseSource(win.providers[(win.providers.indexOf(win.provider)+1)%win.providers.length]) }",
           "id": "6ae6467f6d4cec3d",
-          "line": 162,
+          "line": 169,
           "source": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml"
         }
       ],
       "path": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml",
-      "sha256": "fb6f51b9e1f7257d64f6b566d134dd8058d57271db5bc797966082faee72fba7"
+      "sha256": "0a159581d5b60569165d202f281cb171be93905413a3a2439d05b797f509c7bc"
     },
     {
       "inventory": [
@@ -8464,13 +8479,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "bd83d32f412b8a0d",
-          "line": 112,
+          "line": 147,
           "source": "qml/inir/services/ShellUpdates.qml",
           "target": "shellUpdate"
         }
       ],
       "path": "qml/inir/services/ShellUpdates.qml",
-      "sha256": "1b9b8de8b33a34c74b5d7ec89c4bc4e4b9d1c94be9d46a1e294af186c1d251d7"
+      "sha256": "fcfbc7894951cb5ebbff0403331df3d24d1a722240af5e35ca56fed1b90c9ad8"
     },
     {
       "inventory": [

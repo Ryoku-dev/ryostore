@@ -55,6 +55,8 @@ Scope {
     property var _undoService
     // The community hub answers `inir hub …` from any family; it does nothing until asked.
     property var _hubService
+    // `inir vpn …` answers a key even where no surface shows a VPN.
+    property var _vpnService
     property var _niriAnimationPresetsService
     property var _calendarSyncService
     property var _todoService
@@ -76,6 +78,7 @@ Scope {
         root._autostartService = Autostart
         root._undoService = Undo
         root._hubService = Hub
+        root._vpnService = Vpn
         root._niriAnimationPresetsService = NiriAnimationPresets
         if (!Plugins.flag(Plugins.active, "lazyServices")) {
             root._calendarSyncService = CalendarSync
