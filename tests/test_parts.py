@@ -273,6 +273,15 @@ class ClosureTest(unittest.TestCase):
                 (5, False, ("qml/assets/x.png",)),
             })
 
+    def test_imports_under_a_hash_pragma_still_count(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            closure = self.closure(Path(temp), {
+                "qml/a/Main.qml": '#pragma ComponentBehavior: Bound\nimport "../lib"\nimport QtQuick\nPill {}\n',
+                "qml/lib/Pill.qml": "import QtQuick\nItem {}\n",
+            })
+            self.assertEqual(closure.reach(["qml/a/Main.qml"])[0], {"qml/a/Main.qml", "qml/lib/Pill.qml"})
+
     def test_singletons_and_qualified_imports(self) -> None:
         import tempfile
         with tempfile.TemporaryDirectory() as temp:

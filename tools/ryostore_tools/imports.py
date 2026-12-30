@@ -63,7 +63,8 @@ def qml_header(text: str) -> list[QmlImport]:
             in_comment = "*/" not in stripped
             continue
         # QML imports precede the root object; later "import" lines are string content.
-        if stripped and not stripped.startswith(("//", "import", "pragma")):
+        # Qt accepts a `#pragma` line, so the imports under one still count
+        if stripped and not stripped.startswith(("//", "import", "pragma", "#")):
             break
         match = _QML_IMPORT.match(line)
         if match is not None:
