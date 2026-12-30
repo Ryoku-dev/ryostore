@@ -294,12 +294,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/components/shared/Utilities.qml
 
-- L53 `IpcHandler {`; keys: dynamic (2b8cedef56e27cfb)
+- L75 `IpcHandler {`; keys: dynamic (2b8cedef56e27cfb)
 
 ### qml/hakuspace/components/NavigationPanel.qml
 
-- L1368 `Shortcut {`; keys: dynamic (feec8b91a67360e9)
-- L1369 `sequences: [StandardKey.Cancel]`; keys: dynamic (c785612f04a6a429)
+- L1347 `Shortcut {`; keys: dynamic (feec8b91a67360e9)
+- L1348 `sequences: [StandardKey.Cancel]`; keys: dynamic (c785612f04a6a429)
 
 ### qml/hakuspace/components/hakumenu/HakuMenuRoot.qml
 

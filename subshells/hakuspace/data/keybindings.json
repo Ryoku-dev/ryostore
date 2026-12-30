@@ -2403,36 +2403,36 @@
     {
       "inventory": [
         {
+          "id": "2b8cedef56e27cfb",
+          "source": "qml/components/shared/Utilities.qml",
+          "line": 75,
           "chord": "",
           "definition": "IpcHandler {",
-          "id": "2b8cedef56e27cfb",
-          "line": 53,
-          "source": "qml/components/shared/Utilities.qml",
           "target": "hakuspace"
         }
       ],
       "path": "qml/components/shared/Utilities.qml",
-      "sha256": "618c5b2e852a7c234460c7d1071623ee474c4aff0d80299bb8fb524ff512283c"
+      "sha256": "571176f5a267b8dfc1159ce5bc54e004f64240e7942e32e93a3811ad34fce64d"
     },
     {
       "inventory": [
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "feec8b91a67360e9",
-          "line": 1368,
-          "source": "qml/hakuspace/components/NavigationPanel.qml"
+          "source": "qml/hakuspace/components/NavigationPanel.qml",
+          "line": 1347,
+          "chord": "",
+          "definition": "Shortcut {"
         },
         {
-          "chord": "",
-          "definition": "sequences: [StandardKey.Cancel]",
           "id": "c785612f04a6a429",
-          "line": 1369,
-          "source": "qml/hakuspace/components/NavigationPanel.qml"
+          "source": "qml/hakuspace/components/NavigationPanel.qml",
+          "line": 1348,
+          "chord": "",
+          "definition": "sequences: [StandardKey.Cancel]"
         }
       ],
       "path": "qml/hakuspace/components/NavigationPanel.qml",
-      "sha256": "fe13bd48a0f2623a975190c02962faddc62e456d5d94f30e826a7366467610a5"
+      "sha256": "278a1a76572044e0379fe0126226cdcf02f5886b543162c7525130d555978090"
     },
     {
       "inventory": [
