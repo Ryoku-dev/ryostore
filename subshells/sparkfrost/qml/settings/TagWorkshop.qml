@@ -344,6 +344,7 @@ Column {
         Row {
             spacing: Theme.s3
             Btn {
+                ends: false
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.t("tagColorAuto2")
                 primary: root.cur.frameColor === ""
@@ -505,6 +506,7 @@ Column {
         Row {
             spacing: Theme.s3
             Btn {
+                ends: false
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.t("tagCaps")
                 primary: root.cur.caps
@@ -520,6 +522,7 @@ Column {
                     })
             }
             Btn {
+                ends: false
                 visible: root.cur.ink !== ""
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.t("tagInkWhite")
@@ -559,6 +562,7 @@ Column {
                     })
             }
             Btn {
+                ends: false
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.t("tagItalic")
                 primary: root.cur.italic
@@ -747,6 +751,7 @@ Column {
                                 })
                         }
                         Btn {
+                            ends: false
                             text: I18n.t("tagColorAuto")
                             onClicked: {
                                 Tags.editFx(fxRow.modelData, {
@@ -805,6 +810,7 @@ Column {
             width: parent.width
             spacing: 10
             Btn {
+                ends: false
                 text: I18n.t("frameClassic")
                 primary: !Tags.ribbon
                 onClicked: Settings.o.ribbonTag = ""
@@ -832,10 +838,12 @@ Column {
         visible: Tags.custom
 
         Btn {
+            ends: false
             text: I18n.t("tagDuplicate")
             onClicked: Tags.addFrom(root.cur, true)
         }
         Btn {
+            ends: false
             id: del
             property bool armed: false
             text: del.armed ? I18n.t("confirm") : I18n.t("tagDelete")

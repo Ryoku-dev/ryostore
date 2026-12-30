@@ -1,7 +1,7 @@
 #version 440
 #extension GL_GOOGLE_include_directive : require
 // An energy gauge: a pointed frame with a chevron at each end, a scale of
-// small teeth in groups along the top, a fill that flows and ends in a
+// small teeth in groups along the lit part, a fill that flows and ends in a
 // flare, crystal splinters at the ends of the lit part and sparks that
 // lift off it. Drawn in the middle of the item, which is taller for them.
 #ifndef SQ_
@@ -91,7 +91,7 @@ void main() {
     float yy = cy - H - 4.6 - p.y;
     float tooth = clamp(1.15 - tx, 0.0, 1.0) * clamp(yy + 0.5, 0.0, 1.0) * clamp(th - yy + 0.5, 0.0, 1.0) * gap * step(x0 - 1.0, p.x) * step(p.x, x1 + 1.0);
     vec3 tc = mix(line.rgb, mix(tone.rgb, vec3(1.0), 0.25), litT);
-    float tA = tooth * mix(0.28, 0.95, litT);
+    float tA = tooth * 0.95 * litT;
     o = vec4(tc, 1.0) * tA + o * (1.0 - tA);
 
     // The head: a flare and a standing splinter; a small one at the start.

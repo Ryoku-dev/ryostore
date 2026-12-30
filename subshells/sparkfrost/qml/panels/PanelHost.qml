@@ -88,6 +88,15 @@ PanelWindow {
         }
     }
 
+    // For the notifications, which stand beside the open panel.
+    readonly property var span: win.shown && room.width > 0 ? {
+        from: frame.wantedX,
+        to: frame.wantedX + frame.panelWidth,
+        of: room.width
+    } : null
+    onSpanChanged: if (win.span)
+        ShellState.panelSpan = win.span
+
     screen: win.targetScreen
     visible: win.shown || win.lingering
     // The whole screen under the bar: while a panel is open a click anywhere

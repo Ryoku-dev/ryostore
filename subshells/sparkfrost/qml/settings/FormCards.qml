@@ -32,11 +32,11 @@ Item {
         }
     ]
 
-    implicitHeight: 2 * 132 + 10 + 2 * 14
+    implicitHeight: 2 * 132 + 10 + 6 + 20
 
     Grid {
-        x: 16
-        y: 14
+        x: 20
+        y: 6
         columns: 2
         spacing: 10
 
@@ -48,7 +48,7 @@ Item {
                 required property var modelData
                 readonly property bool chosen: Theme.barStyle === card.modelData.key
 
-                width: (root.width - 32 - 10) / 2
+                width: (root.width - 40 - 10) / 2
                 height: 132
 
                 Rectangle {
@@ -214,10 +214,9 @@ Item {
                 Txt {
                     x: 14
                     y: 68
-                    text: card.modelData.name.toUpperCase()
+                    text: card.modelData.name
                     weight: Font.DemiBold
-                    font.pixelSize: 13
-                    font.letterSpacing: 1.6
+                    font.pixelSize: 15
                     color: card.chosen ? Theme.select : Theme.text1
                 }
                 Txt {

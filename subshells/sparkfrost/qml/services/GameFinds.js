@@ -1,4 +1,5 @@
 .pragma library
+.import "HikariLink.js" as Hikari
 
 // Which game a launcher started, read from the marks launchers leave on the
 // processes they start, and where each launcher keeps its pictures. The
@@ -9,7 +10,7 @@
 // Prints "env <pid>/environ:NAME=value", "cmd <pid>/cmdline:argument",
 // "dir <pid>/… <path>" and "com <pid>/comm:name" lines.
 const scanScript = `cd /proc || exit 0
-marks='^(SteamAppId|SteamGameId|HEROIC_APP_NAME|HEROIC_APP_RUNNER|HEROIC_APP_SOURCE|INST_NAME|INST_DIR)=.'
+marks='^(SteamAppId|SteamGameId|HEROIC_APP_NAME|HEROIC_APP_RUNNER|HEROIC_APP_SOURCE|HIKARI_APP_NAME|HIKARI_STORE|INST_NAME|INST_DIR)=.'
 env=$(grep -azHsE "$marks" [0-9]*/environ 2>/dev/null | tr '\\n\\0' ' \\n')
 cmd=$({ grep -azHsE '^-epicapp=.|^lutris-wrapper: .' [0-9]*/cmdline; grep -azHsE -A1 '(^|/)(lutris-wrapper|bottles-cli)$|^(-p|--program)$' [0-9]*/cmdline; } 2>/dev/null | tr '\\n\\0' ' \\n' | grep -aE 'epicapp=|lutris|bottles|^[0-9]+/cmdline-')
 dir=$(find [0-9]*/cwd [0-9]*/exe -maxdepth 0 -lname '*/apps/*' -printf '%p %l\\n' 2>/dev/null | grep -E '/itch(io)?/')
@@ -28,6 +29,13 @@ const helpers = /^(steam|reaper|wine|services\.exe|winedevice|explorer\.exe|plug
 const outsiders = /^(firefox|chrom|brave|vivaldi|opera|zen|librewolf|msedge|discord|vesktop|spotify|obs|quickshell|qs$)/i;
 
 function markOf(m) {
+    if (m.HIKARI_APP_NAME && m.HIKARI_STORE && m.HIKARI_STORE !== "steam")
+        return {
+            launcher: "hikari",
+            store: Hikari.storeName(m.HIKARI_STORE),
+            id: m.HIKARI_APP_NAME,
+            key: Hikari.keyOf(m.HIKARI_STORE, m.HIKARI_APP_NAME)
+        };
     if (m.HEROIC_APP_NAME) {
         const runner = m.HEROIC_APP_RUNNER || "legendary";
         return {
@@ -159,7 +167,7 @@ function readScan(text) {
         const g = markOf(marks[pid]);
         if (!g)
             continue;
-        g.key = g.launcher === "steam" ? g.id : g.launcher + ":" + (g.runner ? g.runner + ":" : "") + g.id;
+        g.key = g.key ? g.key : g.launcher === "steam" ? g.id : g.launcher + ":" + (g.runner ? g.runner + ":" : "") + g.id;
         const known = games[g.key] ?? (games[g.key] = Object.assign(g, {
                 procs: []
             }));

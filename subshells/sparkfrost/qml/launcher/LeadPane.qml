@@ -5,15 +5,13 @@ import "../common"
 import "../services"
 
 // The picked thing in full, in the launcher's right card: a game's art under
-// its logo, or a program's icon in a turning medallion before the sun, with
-// its number; what it is; and what can be done with it (Tab goes there).
+// its logo, or a program's icon in a turning medallion before the sun;
+// what it is; and what can be done with it (Tab goes there).
 Item {
     id: root
 
     property var item: null
     property var plate: null
-    // Which one of the list it is.
-    property int number: 1
     readonly property int pad: 16
     // The art gives way to the steps when there is little room.
     // The list of ways takes its place.
@@ -80,22 +78,6 @@ Item {
             clip: true
             opacity: Math.min(1, stage.height / 90)
 
-            // Its number and how many there are, large and faint, one on
-            // either side.
-            Repeater {
-                model: 2
-                Txt {
-                    required property int index
-                    visible: !root.wide
-                    x: (index === 0 ? 0.13 : 0.87) * stage.width - width / 2
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.verticalCenterOffset: -6
-                    text: String(index === 0 ? root.number : (root.plate?.found ?? 0)).padStart(2, "0")
-                    font.pixelSize: Math.round(Math.min(stage.height * 0.5, 64))
-                    weight: Font.Light
-                    color: Theme.alpha(Theme.text1, index === 0 ? 0.30 : 0.13)
-                }
-            }
             // A program's: Ryoku's sun coming up over the sea, or a star of ice
             // out of the clouds.
             ShaderEffect {
@@ -265,8 +247,8 @@ Item {
                 Rectangle {
                     anchors.fill: parent
                     color: step.on ? Theme.alpha(Theme.lift, 0.95) : (over.containsMouse ? Theme.hover : Theme.alpha(Theme.raised, 0.5))
-                    border.width: 1
-                    border.color: step.on ? Theme.khaki : (over.containsMouse ? Theme.hoverEdge : Theme.hairline)
+                    border.width: step.on ? 1 : 0
+                    border.color: Theme.khaki
                 }
                 Rectangle {
                     width: 2
@@ -302,11 +284,10 @@ Item {
                     height: parent.height
                     Txt {
                         id: key
-                        visible: !step.ticks
+                        visible: !step.ticks && step.index === 0
                         anchors.verticalCenter: parent.verticalCenter
-                        text: step.index === 0 ? "Enter" : String(step.index + 1).padStart(2, "0")
-                        mono: true
-                        font.pixelSize: 10
+                        text: "Enter"
+                        font.pixelSize: 11
                         color: step.on ? Theme.gold : Theme.text3
                     }
                     Rectangle {
