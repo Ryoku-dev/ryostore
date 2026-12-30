@@ -846,8 +846,8 @@
       "destination": "adapters/qml/end4pc/services/HyprlandConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7e9d07ee48d9a575131cdaf2f1d5565ef816ea0283d4c83f02d2fd6432ec7622",
-      "size": 31182,
+      "sha256": "9b2ca868a8fe076cff2c3226f2f3733f78aee34c115fb70edbce42708b2c41f8",
+      "size": 31408,
       "source": "adapters/qml/end4pc/services/HyprlandConfig.qml"
     },
     {
@@ -910,8 +910,8 @@
       "destination": "adapters/qml/end4pc/services/MaterialThemeLoader.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7d3ea8eefd330dbc6b61384e11bf99902db1ab089d6aa9f2c3bc977240f80911",
-      "size": 610,
+      "sha256": "1e4eb2a7cd032b51cf11fed16da05d1cdb86df094f85d65bfc40082bcb996d6e",
+      "size": 1424,
       "source": "adapters/qml/end4pc/services/MaterialThemeLoader.qml"
     },
     {
@@ -934,8 +934,8 @@
       "destination": "adapters/qml/end4pc/services/NiriConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e33e9401be47f7d23f95ace8af7093cc164b50912ea4186c90f1d564133dcdb8",
-      "size": 11403,
+      "sha256": "6d3dca57cb6727da8cd5bb67326cde603887caf4bf1587303ad5b6013865b0ae",
+      "size": 11535,
       "source": "adapters/qml/end4pc/services/NiriConfig.qml"
     },
     {
@@ -1014,8 +1014,8 @@
       "destination": "adapters/qml/end4pc/services/SystemTheming.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "59c55a77ac14bc6afd413a5ec587721976a9489b734966b1dd3a6b3afd8b7ec0",
-      "size": 1569,
+      "sha256": "95981bdc5f943e30fb19ce3d4b7b8f0a4e9b6467ac8a59d4a381e8d224651075",
+      "size": 1979,
       "source": "adapters/qml/end4pc/services/SystemTheming.qml"
     },
     {
@@ -9278,7 +9278,7 @@
       ]
     },
     "desktop": {
-      "bytes": 12027718,
+      "bytes": 12029300,
       "files": [
         "adapters/qml/end4pc/compat/hyprland/qmldir",
         "adapters/qml/end4pc/modules/common/Directories.qml",

@@ -117,7 +117,9 @@ Singleton {
 
     Connections {
         target: HyprlandConfig
-        function onReloaded() {
+        // a read, and an edit made elsewhere (the cursor theme row goes
+        // through SystemTheming), both show on the page
+        function onDocChanged() {
             root.pull();
         }
     }

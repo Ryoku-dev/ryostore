@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import "../modules/common"
+import "."
 
 // Icon, GTK and cursor themes and app colour templates are Ryoku's
 // (Hub > Style). The lists mirror what SystemAppearance knows and every apply
@@ -43,8 +44,15 @@ Singleton {
         SystemAppearance.handOff()
     }
 
+    // The pointer theme and size are leaves of Ryoku's desktop store; saving
+    // it re-applies the live cursor. "" (Default) returns to Ryoku's default.
     function applyCursorTheme(theme, size) {
-        SystemAppearance.handOff()
+        if (String(theme ?? "") === "")
+            HyprlandConfig.reset("cursor:theme")
+        else
+            HyprlandConfig.set("cursor:theme", theme)
+        if (size !== undefined && size !== null && Number(size) > 0)
+            HyprlandConfig.set("cursor:size", size)
     }
 
     function regenerateMatugenConfig() {

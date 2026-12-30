@@ -1332,7 +1332,7 @@
       "id": "end-4-pc",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "8a73fd8715a0e2468006e53bd8f941e9b8229f8488c32df285ec12f5b4218b3b",
+      "manifestSha256": "9f3a867f3abf7bd2df43ef90c6e2a04a663ae346f49da2a88dad112fb682493c",
       "metadata": {
         "standaloneBar": true
       },
@@ -1431,7 +1431,7 @@
           "name": "Tokyo Night Light"
         },
         "desktop": {
-          "bytes": 12027718,
+          "bytes": 12029300,
           "files": 1067,
           "name": "end-4-PC"
         },
