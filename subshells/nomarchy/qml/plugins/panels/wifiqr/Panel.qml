@@ -289,6 +289,7 @@ Item {
           // itself clear of them.
           PlatformShape.StyleRect {
             id: qrCanvas
+            shadowSection: "popups"
             readonly property int moduleSize: root.qrSize > 0
               ? Math.max(4, Math.floor(Style.space(240) / root.qrSize))
               : 0

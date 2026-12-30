@@ -89,10 +89,10 @@ PanelWindow {
     if (!geometryReady) revealFallbackReady = false
     syncRevealFallback()
   }
-  onStrictReadyChanged: {
-    if (strictReady) focusConfirmed = true
-    syncRevealFallback()
+  onStrictFocusMatchChanged: {
+    if (strictFocusMatch) focusConfirmed = true
   }
+  onStrictReadyChanged: syncRevealFallback()
 
   onContentReadyChanged: {
     contentRevealed = false

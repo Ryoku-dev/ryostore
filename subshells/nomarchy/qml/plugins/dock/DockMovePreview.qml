@@ -3,6 +3,8 @@ import Quickshell
 import Quickshell.Wayland
 import nomarchy.Commons
 import nomarchy.Commons as Commons
+import nomarchy.Ui
+import "DockModel.js" as DockModel
 
 // Where the dock would land while it is dragged by its apps button: an
 // outline of it on the nearest edge, jumping between edges as the pointer
@@ -42,9 +44,7 @@ PanelWindow {
     right: true
   }
 
-  Rectangle {
-    readonly property real thickness: preview.dock ? preview.dock.moveThickness : 0
-    readonly property real length: preview.dock ? preview.dock.moveLength : 0
+  CornerRectangle {
     readonly property real gap: Style.spacing.xs
 
     visible: preview.edge !== ""
@@ -54,8 +54,8 @@ PanelWindow {
     y: preview.edge === "top" ? gap
       : preview.edge === "bottom" ? preview.height - gap - height
       : Math.round((preview.height - height) / 2)
-    width: preview.vertical ? thickness : length
-    height: preview.vertical ? length : thickness
+    width: preview.vertical ? thickness : thickness * slots
+    height: preview.vertical ? thickness * slots : thickness
     radius: Style.cornerRadius
     color: Qt.rgba(Commons.Color.accent.r, Commons.Color.accent.g, Commons.Color.accent.b, 0.18)
     border.color: Commons.Color.accent
