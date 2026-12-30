@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 
-FORMAT = 4                      # raise it when a prepared folder has to be made again
+FORMAT, SHOWS = 5, 4            # raise the first when a prepared folder has to be made again, both when the stage can't show the old one
 MAX_FILES, MAX_BYTES = 400, 400 << 20
 HOME = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "ryoku/eridu/agents"
 
@@ -46,10 +46,10 @@ def moves(name: str) -> str:
 
 
 def ready(folder: Path, fresh: bool = False) -> bool:
-    """fresh: made from the moves this version ships, too; one who is not can still be shown until the new ones are made"""
+    """fresh: made by this version, from the moves it ships; one who is not can still be shown until the new one is made"""
     try:
         made = json.loads((folder / "ready.json").read_text())
-        return made["format"] == FORMAT and (not fresh or moves(folder.name) in ("", made.get("moves")))
+        return made["format"] >= SHOWS and (not fresh or made["format"] == FORMAT and moves(folder.name) in ("", made.get("moves")))
     except (OSError, ValueError, KeyError):
         return False
 

@@ -1,5 +1,6 @@
 """The agent tool: archives from the network, the roster, the poses and the cloth."""
 import array
+from collections import Counter
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -18,7 +19,7 @@ import zlib
 ITEM = Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ITEM / "bin"))
-from eridu import capture, motion, moves, pmx  # noqa: E402
+from eridu import capture, motion, moves, pmx, smooth  # noqa: E402
 
 loader = importlib.machinery.SourceFileLoader("eridu_agent", str(ITEM / "bin/eridu-agent"))
 tool = importlib.util.module_from_spec(importlib.util.spec_from_loader("eridu_agent", loader))
@@ -330,6 +331,21 @@ class Shipped(unittest.TestCase):
                     off = max(math.hypot(*(b - (a + e) / 2 for a, b, e in zip(q[k - 1], q[k], q[k + 1]))) for k in range(1, len(q) - 1))
                     self.assertLess(math.degrees(4 * off), 6, (who, c["name"], name))
 
+    def test_what_they_carry_swings_after_a_turn(self):
+        # tank and backpack sat as if nailed on: less than one degree once the body stood
+        for who, thing, on in (("burnice", "Ctr_Weapon", "上半身2"), ("burnice", "Ctr_Can_01", "上半身1"), ("anby", "背包", "上半身2"), ("harumasa", "Skn_Walkman", "下半身"), ("rina", "左领结", "首")):
+            d = capture.load(ITEM / "data/moves" / f"{who}.bin")
+            turn = dict(zip(d["bones"], d["turns_"]))
+
+            def lean(r):
+                a, b = ([c[r] / 32767 for c in turn[x]] for x in (on, thing))
+                return motion.qmul((-a[0], -a[1], -a[2], a[3]), b)
+            for c in d["clips"]:
+                end = c["start"] + c["count"]
+                q = [lean(r) for r in (range(c["start"], end, 3) if c["loop"] else range(end - 72, end - 15, 2))]
+                most = max(math.degrees(2 * math.acos(min(1, abs(sum(x * y for x, y in zip(a, b)))))) for a in q for b in q)
+                self.assertGreater(most, 2.5 if c["loop"] else 5, (who, thing, c["name"]))
+
     def test_a_hand_keeps_its_grip(self):
         # Anby's open hand lay beside her sword and the stock ran through the wrist; Harumasa's bow lay across his forearm
         def seen(turn, thing, r):
@@ -359,12 +375,18 @@ class Shipped(unittest.TestCase):
         # an update once left everyone with the moves they had first installed
         with tempfile.TemporaryDirectory() as d:
             home = Path(d) / "ryoku/eridu/agents"
-            for who, made in (("jane", hashlib.sha256((ITEM / "data/moves/jane.bin").read_bytes()).hexdigest()), ("jufufu", "older")):
+            now = lambda who: hashlib.sha256((ITEM / f"data/moves/{who}.bin").read_bytes()).hexdigest()
+            for who, made, form in (("jane", now("jane"), tool.FORMAT), ("jufufu", "older", tool.FORMAT), ("anby", now("anby"), tool.SHOWS), ("rina", now("rina"), 3)):
                 (home / who).mkdir(parents=True)
-                (home / who / "ready.json").write_text(json.dumps({"format": 4, "moves": made}))
+                (home / who / "ready.json").write_text(json.dumps({"format": form, "moves": made}))
             r = subprocess.run([sys.executable, ITEM / "bin/eridu-agent", "list"], env=dict(os.environ, XDG_DATA_HOME=d), capture_output=True, text=True, check=True)
             told = json.loads(r.stdout)
-            self.assertEqual((sorted(told["ready"]), told["stale"]), (["jane", "jufufu"], ["jufufu"]))
+            self.assertEqual((sorted(told["ready"]), told["stale"]), (["anby", "jane", "jufufu"], ["anby", "jufufu"]))   # one made by an older version stays on the stage meanwhile
+
+    def test_a_body_made_again_has_a_new_name(self):
+        # Qt keeps a mesh by its file name: after an update the stage showed the old body with the new moves
+        self.assertRegex((ITEM / "bin/eridu/build.py").read_text(), r'body = f"body-\{zlib\.crc32\(vb\)')
+        self.assertIn("root.info.mesh", (ITEM / "qml/stage/Agent.qml").read_text())
 
     def test_a_locked_agent_is_not_fetched(self):
         locked = next(a["id"] for a in AGENTS if not a.get("open"))
@@ -373,6 +395,56 @@ class Shipped(unittest.TestCase):
             self.assertEqual(r.returncode, 1)
             self.assertIn("failed", r.stdout)
             self.assertEqual(list(Path(d).rglob("*.zip")), [])
+
+
+class Round(unittest.TestCase):
+    def mesh(self, pos, nor, idx, counts=None):
+        n = len(pos)
+        return {"pos": list(pos), "nor": list(nor), "uv": [(0, 0)] * n, "joints": [[0, 0, 0, 0]] * n, "weights": [[1, 0, 0, 0]] * n, "edges": [1] * n,
+                "idx": array.array("I", idx), "materials": [{"count": c} for c in counts or [len(idx)]]}
+
+    def tube(self, r, sides=8, tall=4.0, at=0):
+        ring = [(math.cos(k * math.tau / sides), math.sin(k * math.tau / sides)) for k in range(sides)]
+        pos = [(r * x, y, r * z) for y in (0.0, tall / 2, tall) for x, z in ring]
+        idx = [at + v for h in (0, sides) for k in range(sides) for v in (h + k, h + sides + k, h + (k + 1) % sides, h + (k + 1) % sides, h + sides + k, h + sides + (k + 1) % sides)]
+        return pos, [(x, 0.0, z) for _ in range(3) for x, z in ring], idx
+
+    def test_a_coarse_sleeve_comes_out_round_and_whole(self):
+        pos, nor, idx = self.tube(2.0)
+        m = self.mesh(pos, nor, idx, [30, len(idx) - 30])
+        flat = 2.0 * math.cos(math.pi / 8)          # how near the middle of a side is before
+        pairs = smooth.smooth(m)
+        near = [math.hypot(*((m["pos"][t[e]][c] + m["pos"][t[(e + 1) % 3]][c]) / 2 for c in (0, 2))) for t in zip(*[iter(m["idx"])] * 3) for e in range(3)]
+        self.assertGreater(min(near), flat + 0.7 * (2.0 - flat))
+        self.assertLess(max(near), 2.03)
+        self.assertEqual((sum(x["count"] for x in m["materials"]), len(pairs)), (len(m["idx"]), len(m["pos"]) - len(pos)))
+        spot = {}
+        at = [spot.setdefault(tuple(round(c, 4) for c in p), len(spot)) for p in m["pos"]]
+        sides = Counter(tuple(sorted((at[t[e]], at[t[(e + 1) % 3]]))) for t in zip(*[iter(m["idx"])] * 3) for e in range(3))
+        self.assertEqual({y for (a, b), c in sides.items() if c == 1 for y in (round(m["pos"][at.index(a)][1], 3),)}, {0.0, 4.0})      # open at its two ends only
+
+    def test_a_plate_with_cut_corners_stays_flat(self):
+        # a name tag once came out as a barrel
+        rim = [(-1, -1.9), (-0.9, -2), (0.9, -2), (1, -1.9), (1, 1.9), (0.9, 2), (-0.9, 2), (-1, 1.9)]
+        out = [(x / math.hypot(x, y), y / math.hypot(x, y)) for x, y in rim]
+        pos = [(x, y, z) for z in (0.15, -0.15) for x, y in rim]
+        nor = [(x * 0.3, y * 0.3, z) for z in (0.95, -0.95) for x, y in out]
+        idx = [v for k in range(1, 7) for v in (0, k, k + 1, 8, 9 + k, 8 + k)] + [v for k in range(8) for v in (k, 8 + k, (k + 1) % 8, (k + 1) % 8, 8 + k, 8 + (k + 1) % 8)]
+        m = self.mesh(pos, nor, idx)
+        smooth.smooth(m)
+        for c, most in enumerate((1, 2, 0.15)):
+            self.assertLess(max(abs(p[c]) for p in m["pos"]), most + 0.05)
+
+    def test_what_lies_under_something_stays_under_it(self):
+        # a bullet once swelled through its loop
+        pos, nor, idx = self.tube(2.0)
+        out, aside = (math.cos(math.pi / 8), math.sin(math.pi / 8)), (-math.sin(math.pi / 8), math.cos(math.pi / 8))
+        strap = [(1.9 * out[0] + w * aside[0], y, 1.9 * out[1] + w * aside[1]) for w, y in ((-0.4, 1), (0.4, 1), (0.4, 3), (-0.4, 3))]
+        m = self.mesh(pos + strap, nor + [(out[0], 0.0, out[1])] * 4, idx + [24, 25, 26, 24, 26, 27])
+        made = smooth.once(m)
+        under = [p[0] * out[0] + p[2] * out[1] for p in m["pos"][28:] if 1 < p[1] < 3 and abs(p[0] * aside[0] + p[2] * aside[1]) < 0.3 and p[0] * out[0] + p[2] * out[1] > 0]
+        self.assertTrue(made and under)
+        self.assertLess(max(under), 1.9)
 
 
 class Held(unittest.TestCase):

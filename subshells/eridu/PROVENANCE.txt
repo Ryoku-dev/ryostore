@@ -19,6 +19,8 @@ Their terms: no passing on, no taking parts for other models, no commercial use,
 changes to physics, weights, colours, spheres and toons are allowed. Eridu fetches the archive a person picks from the
 publisher's own server, checks it against the sum below, and prepares it on that person's computer. The modeller's
 readme is kept beside it in ~/.local/share/ryoku/eridu/agents/<id>/readme.txt.
+For the big picture on the stage that copy's coarse edges are drawn rounder there (bin/eridu/smooth.py); the archive itself stays as it was and
+nothing changed is ever passed on.
 6081cbc6b568babe04c9ea858e993e6160baa330d5dce87b837b5898513b8633  ellen      https://activity.hdslb.com/blackboard/static/20240703/40370b1512d054e187721bf3fb452961/fFm31ndHAO.zip
 91f63d5f1d3edfe61d35ada55cc3ddfe8d2ac9b21149f33fd70a751c245d8ead  miyabi     https://activity.hdslb.com/blackboard/static/20241216/47cd746cc81b48cbb337ce6f1976bcab/qOXyji3wYu.zip
 b10041a1a752590d4dd73364c502f11fe076f177df3222a78269fd5da93c20a5  jane       https://activity.hdslb.com/blackboard/static/20240904/47cd746cc81b48cbb337ce6f1976bcab/RoL6mVzkCH.zip

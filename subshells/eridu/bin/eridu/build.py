@@ -1,4 +1,4 @@
-"""Turn one downloaded agent into the folder the shell loads: body.mesh, moves.bin, agent.json, textures."""
+"""Turn one downloaded agent into the folder the shell loads: body-SUM.mesh, moves.bin, agent.json, textures."""
 from __future__ import annotations
 
 import array
@@ -7,7 +7,7 @@ import struct
 import zlib
 from pathlib import Path
 
-from . import capture, motion, moves, pmx
+from . import capture, motion, moves, pmx, smooth
 
 SCALE = 10.0
 
@@ -77,6 +77,7 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
         if thing is None:
             raise ValueError(f"{how['file']} is not in the archive")
         pmx.join(m, pmx.read_pmx(thing), how, "" if thing.parent == model.parent else f"{thing.parent.relative_to(model.parent)}/")
+    whole, made = len(m["pos"]), smooth.smooth(m)
     out.mkdir(parents=True, exist_ok=True)
     bones = m["bones"]
     find = {b["name"]: i for i, b in reversed(list(enumerate(bones)))}
@@ -129,6 +130,9 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
         base.extend((p[0] * s, p[1] * s, p[2] * s, 1.0))
     for key, names in pmx.FACE:
         offs = pmx.morph_offsets(m, names)
+        for k, (a, b) in enumerate(made, whole) if offs else ():
+            if a in offs or b in offs:
+                offs[k] = tuple((x + y) / 2 for x, y in zip(offs.get(a, (0, 0, 0)), offs.get(b, (0, 0, 0))))
         faces.append(key if offs else "")
         a = array.array("f", base)
         for i, d in (offs or {}).items():
@@ -136,7 +140,8 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
                 a[4 * i + c] += d[c] * s
         tb += pmx.square(a).tobytes()
     say("shaping")
-    pmx.write_mesh(out / "body.mesh", bytes(vb), 80, attrs, index.tobytes(), subsets, bytes(tb), [("attr_pos", F, 4, 0)], len(faces))
+    body = f"body-{zlib.crc32(vb):08x}.mesh"       # Qt keeps a mesh by its name: an agent made again on a running stage kept the old body
+    pmx.write_mesh(out / body, bytes(vb), 80, attrs, index.tobytes(), subsets, bytes(tb), [("attr_pos", F, 4, 0)], len(faces))
 
     say("dressing")
     want = {k for x in mats for k in (x["tex"], x["sphere"], x["toon"]) if k >= 0}
@@ -169,8 +174,8 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
     table, clips, rows = capture.table(rig, taken, used) if taken else motion.bake(rig, moves.clips(agent), used=used)
     (out / "moves.bin").write_bytes(table.tobytes())
     hp = rig.rest[find["頭"]]
-    info = {"height": round(rig.height, 2), "head": [round(c, 3) for c in hp], "bones": len(used), "rows": rows, "clips": clips, "faces": faces,
-            "materials": mats, "vertices": n, "triangles": len(index) // 3, "about": m["comment"] or m["commentEn"]}
+    info = {"mesh": body, "height": round(rig.height, 2), "head": [round(c, 3) for c in hp], "bones": len(used), "rows": rows, "clips": clips, "faces": faces,
+            "gloss": agent.get("gloss", 0.5), "materials": mats, "vertices": n, "triangles": len(index) // 3, "about": m["comment"] or m["commentEn"]}
     if taken:
         info.update(eye=taken["eye"], turns=taken["turns"], shots=[x["frame"] for x in taken["shots"]])
     (out / "agent.json").write_text(json.dumps(info, ensure_ascii=False))

@@ -183,7 +183,9 @@ Item {
     component Paint: Skin {
         property real rim: 0
         property real flatness: ["face", "line", "eye", "mouth"].includes(mat.kind) ? 1 : mat.kind === "skin" ? 0.25 : 0
-        property real shine: mat.kind === "hair" ? 1 : mat.kind === "cloth" ? 0.6 : 0
+        property real shine: mat.kind === "hair" ? 1 : mat.kind === "cloth" ? 0.6 * Math.min(1, leather * 2) : 0
+        property real fold: 0.8 * Math.min(1, leather * 2)
+        property real leather: root.info?.gloss ?? 0.5
         property vector3d sun: Qt.vector3d(-0.45, 0.62, 0.72)
         property vector3d back: Qt.vector3d(0.9, 0.35, -0.5)
         property color shadeTint: mat.kind === "skin" ? "#f0c0b8" : "#a9a3c4"
@@ -234,7 +236,7 @@ Item {
                 delegate: Model {
                     id: body
                     required property var modelData
-                    source: root.dir + "/body.mesh"
+                    source: root.dir + "/" + (root.info.mesh ?? "body.mesh")
                     castsShadows: false
                     receivesShadows: false
                     morphTargets: root.info.faces.map(() => blank.createObject(body))
