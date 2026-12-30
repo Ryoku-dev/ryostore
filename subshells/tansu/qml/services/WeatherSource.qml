@@ -3,6 +3,7 @@ import QtQuick
 import shell.services as Ryoku
 import "."
 import "../modules/common/functions/OpenMeteo.js" as OM
+import "../modules/common/functions/AqiMath.js" as AM
 
 // Ryoku adapter for upstream's WeatherSource: the bar's weather pill, its
 // dropdown (WeatherPopup.qml) and the desktop weather card read the reading
@@ -121,6 +122,63 @@ Scope {
     // Where: Ryoku's weather location (set in Ryoku Hub).
     readonly property string location: Ryoku.Weather.location
     readonly property var place: Ryoku.Weather.hasData ? ({ label: root.areaText }) : null
+
+    // Air quality from the same daemon reading: the European index and the three pollutants it keeps, so no
+    // request of its own. Upstream reads the US index for six; the bands below are the European ones.
+    readonly property bool airEnabled: SettingsService.flag("weather.air")
+    readonly property var air: airState
+
+    QtObject {
+        id: airState
+
+        readonly property var reading: Ryoku.Weather.air
+        readonly property bool enabled: root.airEnabled
+        readonly property bool ready: airState.enabled && airState.reading !== null && airState.reading.available === true
+        readonly property var aqi: airState.ready ? airState.reading.eaqi : null
+        readonly property string aqiText: AM.aqiText(airState.aqi)
+        // Where the drawn scales end: the last European band opens at 100.
+        readonly property int scaleMax: 120
+        // The European index's own concentration bands, 20 points of index each.
+        readonly property var bands: ({ pm2_5: [0, 10, 20, 25, 50, 75, 800], pm10: [0, 20, 40, 50, 100, 150, 1200],
+            ozone: [0, 50, 100, 130, 240, 380, 800] })
+        function subIndex(key, value) {
+            const b = airState.bands[key]
+            let i = 0
+            while (i < 5 && value > b[i + 1])
+                i++
+            return Math.round(20 * (i + Math.min(1, (value - b[i]) / (b[i + 1] - b[i]))))
+        }
+        readonly property var pollutants: !airState.ready ? [] : [["pm2_5", "pm25"], ["pm10", "pm10"], ["ozone", "ozone"]].map(p => {
+            const value = Number(airState.reading[p[1]]) || 0
+            const sub = airState.subIndex(p[0], value)
+            return { key: p[0], label: AM.LABELS[p[0]], name: AM.NAMES[p[0]], value: value, unit: "µg/m³", sub: sub,
+                valueText: value + " µg/m³", subText: AM.aqiText(sub) }
+        })
+        // The worst of the three is named only when it reaches the overall index's band: the daemon's index
+        // also counts two gases it does not list.
+        readonly property var worst: airState.pollutants.reduce((a, b) => a === null || b.sub > a.sub ? b : a, null)
+        readonly property bool named: airState.worst !== null && airState.levelFor(airState.worst.sub) === airState.level
+        readonly property string dominant: airState.named ? airState.worst.key : ""
+        readonly property var dominantInfo: airState.named ? airState.worst : ({ label: "—", valueText: "", sub: null })
+
+        readonly property var levels: AM.LEVELS.map((level, i) => Object.assign({}, level,
+            { max: [19, 39, 59, 79, 99, 99999][i], status: ["Good", "Fair", "Moderate", "Poor", "Very poor", "Extremely poor"][i] }))
+        readonly property int levelIndex: airState.ready ? airState.levels.findIndex(level => airState.aqi <= level.max) : -1
+        readonly property var level: airState.levelFor(airState.aqi)
+        function levelFor(v) {
+            const found = AM.num(v) === null ? undefined : airState.levels.find(level => v <= level.max)
+            return found || AM.NONE
+        }
+
+        readonly property bool loading: root.loading
+        readonly property bool noPlace: !Ryoku.Weather.hasData
+        readonly property bool failed: !airState.ready && !root.loading
+        readonly property string problemText: root.problemText || "Air quality unavailable"
+        readonly property string placeLabel: root.areaText
+        readonly property string updatedText: root.updatedText
+
+        function refresh() { root.refresh() }
+    }
 
     // The daemon keeps its own poll; this copy being on screen changes nothing.
     property bool polling: true

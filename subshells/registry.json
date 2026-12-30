@@ -10259,7 +10259,7 @@
       "id": "tansu",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "36e12b7d37a1cfa5cabef87f56545db61bad3714a2a4e2cfc1cc3d1a02846c4b",
+      "manifestSha256": "9e0eab92445f6574a349df5ffeca26162cc9a7b363d17e5e0dfc549f8cc49bfc",
       "metadata": {
         "standaloneBar": true
       },
@@ -10268,93 +10268,93 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 4294457,
-          "files": 1883,
+          "bytes": 4378884,
+          "files": 1889,
           "name": "Tansu"
         },
         "cheatsheet/tansu-cheatsheet": {
-          "bytes": 3703676,
-          "files": 1808,
+          "bytes": 3736167,
+          "files": 1812,
           "name": "Tansu Cheatsheet"
         },
         "colorscheme/tansu-monochrome": {
-          "bytes": 142824,
-          "files": 36,
+          "bytes": 145564,
+          "files": 37,
           "name": "Tansu Monochrome"
         },
         "desktop": {
-          "bytes": 47242810,
-          "files": 2233,
+          "bytes": 47411266,
+          "files": 2242,
           "name": "Tansu"
         },
         "desktopWidgets/tansu-widgets": {
-          "bytes": 4612308,
-          "files": 1866,
+          "bytes": 4678064,
+          "files": 1870,
           "name": "Tansu Widgets"
         },
         "dock/tansu-dock": {
-          "bytes": 3994616,
-          "files": 1838,
+          "bytes": 4027107,
+          "files": 1842,
           "name": "Tansu Dock"
         },
         "launcher/tansu-phone": {
-          "bytes": 4012926,
-          "files": 1834,
+          "bytes": 4045417,
+          "files": 1838,
           "name": "Tansu Phone"
         },
         "lockscreen/tansu-lock": {
-          "bytes": 3729759,
-          "files": 1813,
+          "bytes": 3762250,
+          "files": 1817,
           "name": "Tansu Lock Screen"
         },
         "notification/tansu-notification": {
-          "bytes": 3628675,
-          "files": 1807,
+          "bytes": 3661166,
+          "files": 1811,
           "name": "Tansu Notifications"
         },
         "osd/tansu-osd": {
-          "bytes": 3622528,
-          "files": 1806,
+          "bytes": 3655019,
+          "files": 1810,
           "name": "Tansu OSD"
         },
         "overview/tansu-overview": {
-          "bytes": 1010894,
-          "files": 137,
+          "bytes": 1043385,
+          "files": 141,
           "name": "Tansu Overview"
         },
         "polkit/tansu-polkit": {
-          "bytes": 3609499,
-          "files": 1803,
+          "bytes": 3641990,
+          "files": 1807,
           "name": "Tansu Password Prompt"
         },
         "powerMenu/tansu-power": {
-          "bytes": 3632684,
-          "files": 1803,
+          "bytes": 3665175,
+          "files": 1807,
           "name": "Tansu Power Rail"
         },
         "preset/tansu-default": {
-          "bytes": 142409,
-          "files": 36,
+          "bytes": 145149,
+          "files": 37,
           "name": "Tansu"
         },
         "preset/tansu-monochrome": {
-          "bytes": 142564,
-          "files": 36,
+          "bytes": 145304,
+          "files": 37,
           "name": "Tansu Monochrome"
         },
         "recording/tansu-recording": {
-          "bytes": 3602916,
-          "files": 1802,
+          "bytes": 3635407,
+          "files": 1806,
           "name": "Tansu Recording Pill"
         },
         "settings/tansu-settings": {
-          "bytes": 150574,
-          "files": 36,
+          "bytes": 153314,
+          "files": 37,
           "name": "Tansu"
         },
         "wallpaperPicker/tansu-wallpapers": {
-          "bytes": 4245935,
-          "files": 1859,
+          "bytes": 4278426,
+          "files": 1863,
           "name": "Tansu Wallpapers"
         }
       },
@@ -10434,7 +10434,7 @@
       ],
       "upstream": "https://github.com/Blapples/SekaiPop",
       "upstreamTracked": true,
-      "version": "3.1.4",
+      "version": "3.1.5",
       "widgets": {
         "tansu-widgets": [
           {

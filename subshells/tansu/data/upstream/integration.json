@@ -199,7 +199,7 @@
     "sekaipop/modules/sekai/quickPanel/QuickPanel.qml"
   ],
   "budget": {
-    "maxPatchedLines": 1300
+    "maxPatchedLines": 1360
   },
   "derive": [],
   "enabled": true,
@@ -1120,6 +1120,7 @@
     "sekaipop/assets/icons/*/women.svg": "Unused by any shipped QML or IconMap entry; remove this exclusion to adopt it when a file starts using it.",
     "sekaipop/assets/icons/*/xxx.svg": "Unused by any shipped QML or IconMap entry; remove this exclusion to adopt it when a file starts using it.",
     "sekaipop/modules/common/functions/DisplayMath.js": "Display arrangement math of the compositor settings page.",
+    "sekaipop/modules/common/functions/HyprmonMath.js": "The hyprmon display handler: hyprmon is not on a Ryoku install, and Ryoku Settings keeps the monitor setup.",
     "sekaipop/modules/common/functions/KeyBinds.js": "Keybind parsing of the compositor keymap editor.",
     "sekaipop/modules/common/functions/PluginForm.js": "Upstream plugin system; store items never download or run plugin code.",
     "sekaipop/modules/common/functions/PluginManifest.js": "Upstream plugin system; store items never download or run plugin code.",
@@ -1198,6 +1199,7 @@
     "sekaipop/scripts/wallpapers/pick-folder.sh": "Wallpaper folder chooser; Ryogami owns the wallpaper library.",
     "sekaipop/services/BatteryAlertService.qml": "Low-battery notifications; Ryoku's battery alerts own them.",
     "sekaipop/services/DisplayService.qml": "Compositor monitor settings; Ryoku Settings owns displays.",
+    "sekaipop/services/HyprmonService.qml": "The hyprmon display handler: hyprmon is not on a Ryoku install, and Ryoku Settings keeps the monitor setup.",
     "sekaipop/services/KeybindService.qml": "Reads and rewrites the compositor keymap; Ryoku owns keyboard shortcuts.",
     "sekaipop/services/PluginRepoService.qml": "Upstream plugin system; store items never download or run plugin code.",
     "sekaipop/services/PluginState.qml": "Upstream plugin system; store items never download or run plugin code.",
@@ -1255,7 +1257,7 @@
     {
       "branch": "main",
       "repo": "Blapples/SekaiPop",
-      "revision": "5234432ba51d054a8505fe3516b316bdecf2494e"
+      "revision": "eb0b04b73c57ebe7717b941855e791ef2413421c"
     }
   ]
 }

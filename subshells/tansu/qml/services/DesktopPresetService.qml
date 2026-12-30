@@ -141,6 +141,10 @@ Singleton {
         "battery.alerts",      // and whether the low-battery warnings are on
         "weather.fahrenheit",
         "weather.location",
+        "weather.air",         // whether the air quality shows is the person's, like the weather's place
+        "google.enabled",      // the Google account is the person's, not the look's
+        "google.calendars",
+        "google.gcalcliPath",
         "calendar.marks",
         "dock.filesCommand",
         "dock.filesMode",

@@ -82,6 +82,14 @@ Singleton {
     readonly property bool themeLoaded: true
     readonly property bool touched: true
     readonly property var customColors: null
+    // Upstream's named palettes of the Palette tool: Ryoku's colours are chosen in Hub, so there are none.
+    readonly property var customList: []
+    readonly property string nextCustomName: ""
+    function customIdFor(colors) { return "" }
+    function isCustom(id) { return false }
+    function customName(id) { return "" }
+    function renameCustom(id, name) { return false }
+    function deleteCustom(id) { return false }
     readonly property var matugenPalette: null
     readonly property bool matugenInstalled: false
     readonly property var lockPalette: root.palette

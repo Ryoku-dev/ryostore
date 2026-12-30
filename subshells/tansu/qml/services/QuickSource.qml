@@ -603,12 +603,15 @@ Scope {
                 name: Ryoku.BtLink.label(d),
                 connected: d.connected === true,
                 paired: d.paired === true,
-                battery: Ryoku.BtLink.batteryLevel(d)
+                battery: Ryoku.BtLink.batteryLevel(d),
+                icon: String(d.icon || "")
             })
         }
         out.sort((a, b) => (b.connected - a.connected) || (b.paired - a.paired) || a.name.localeCompare(b.name))
         return out
     }
+    // The battery popup counts itself in here; Ryoku's device list is live, so nothing has to poll.
+    property int bluetoothBatteryWatchers: 0
     property bool bluetoothScanning: false
     property bool bluetoothManualScanning: false
     property bool bluetoothDialogOpen: false
