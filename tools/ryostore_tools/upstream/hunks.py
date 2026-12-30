@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 
 from ..parts import _lex
+from . import sides
 
 
 MARK = 60
@@ -65,7 +66,8 @@ def _words(ours: str, base: str, theirs: str) -> str | None:
     return None if count else merged.replace("\n", "").replace("\x01", "\n")
 
 
-def _settle(ours: str, base: str, theirs: str) -> tuple[str, str] | None:
+def _settle(ours: str, base: str, theirs: str, port: set[str] | None = None) -> tuple[str, str] | None:
+    """`port` is the stripped lines of Ryoku's whole file, given for code, where the rules of `sides` hold."""
     squeezed = ["".join(text.split()) for text in (ours, base, theirs)]
     if squeezed[0] == squeezed[2] or squeezed[1] == squeezed[2]:
         return ours, "only the spacing differs"
@@ -80,17 +82,21 @@ def _settle(ours: str, base: str, theirs: str) -> tuple[str, str] | None:
         return ours, "upstream edited lines Ryoku had removed; they stay out"
     if all(rows) and (merged := _words(ours, base, theirs)) is not None:
         return merged, "both sides changed different words"
+    if port is not None:
+        return (sides.around(ours, base, theirs) or sides.unguarded(ours, base, theirs)
+                or sides.gone(ours, base, theirs, port, lambda one, other: _likeness(one, other) >= ALIKE))
     return None
 
 
-def merge(base: bytes, ours: bytes, theirs: bytes) -> tuple[bytes, list[dict], list[dict]]:
+def merge(base: bytes, ours: bytes, theirs: bytes, path: str = "") -> tuple[bytes, list[dict], list[dict]]:
     """(merged file, places still open, places settled). An open place holds Ryoku's text in the file."""
     _, text = _git_merge(ours, base, theirs)
     pieces, line, end = [], 1, 0
+    port = {row.strip() for row in ours.decode(errors="replace").splitlines()} if path.endswith((".qml", ".js", ".mjs")) else None
     places, settled = [], []
     for match in HUNK.finditer(text):
         ours_text, base_text, theirs_text = match.groups()
-        answer = _settle(ours_text, base_text, theirs_text)
+        answer = _settle(ours_text, base_text, theirs_text, port)
         before, chosen = text[end:match.start()], answer[0] if answer else ours_text
         line += before.count("\n")
         if answer:

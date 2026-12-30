@@ -9,7 +9,7 @@ from .model import Integration, local_path
 
 
 _IMPORT = re.compile(r"""(?m)^([ \t]*(?:\.?import[ \t]+|(?:import|export)\b[^'"\n]*?\bfrom[ \t]+))(["'])(?!/)([^"'\n:]+)\2""")
-_CODE = (".qml", ".js", ".mjs", ".py", ".sh", ".json", ".toml")
+CODE = (".qml", ".js", ".mjs", ".py", ".sh", ".json", ".toml")
 _COMMENT = re.compile(r"(?m)^[ \t]*(?://|\*|/\*|#).*$")
 def links(integration: Integration, sources: dict) -> dict[tuple[str, str], str]:
     """(repo, upstream path) of each folder symlink at head -> the upstream path of the folder it names."""
@@ -106,7 +106,7 @@ def unused_tests(new, others) -> set[str]:
     a comment or a document that mentions a test is not a use."""
     tests = {target for target in new if "tests" in target.split("/")[:-1]}
     for path, text in others if tests else ():
-        if not (path.endswith(_CODE) or posixpath.basename(path) == "qmldir"):
+        if not (path.endswith(CODE) or posixpath.basename(path) == "qmldir"):
             continue
         text = _COMMENT.sub("", text)
         # a whole folder: imported, or named as the start of a computed path

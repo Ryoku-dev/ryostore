@@ -15,7 +15,7 @@ from ryostore_tools.upstream import cli
 from ryostore_tools.upstream.cli import derive_inputs, tracked_items, upstream_new
 from ryostore_tools.upstream.merge import merge_bytes, plan_update
 from ryostore_tools.upstream.report import markdown, record
-from ryostore_tools.upstream.model import CONFLICTS, LOCK, Integration, UpstreamError, conflict_problems
+from ryostore_tools.upstream.model import CONFLICTS, LOCK, Integration, UpstreamError, conflict_problems, UNMERGED
 from ryostore_tools.upstream.source import blob_id
 from ryostore_tools.upstream.status import divergence
 from ryostore_tools.upstream.transform import apply as transform
@@ -399,7 +399,20 @@ class UpstreamTests(unittest.TestCase):
         self.assertNotIn("qml/Clock.qml", result.writes)
         self.assertEqual(result.writes["qml/Other.qml"], b"b\n")
         self.assertEqual([c["reason"] for c in result.conflicts], ["refused"])
+        # upstream's change is not in the held file: the row has to say so, or fixing the check loses it
+        self.assertTrue(result.conflicts[0]["unmerged"])
         self.assertTrue(result.advanced)
+
+    def test_held_file_lists_the_places_both_sides_changed(self):
+        (self.item / "qml/Clock.qml").write_bytes(b"top\nryoku\nend\n")
+        source = Source({"src/Clock.qml": b"top\nbase\nend\n"}, {"src/Clock.qml": b"top\nupstream fix\nend\n"})
+        result = plan_update(self.item, Integration.parse(self.config), {REPO: source}, {"qml/Clock.qml": "refused"})
+        [row] = result.conflicts
+        self.assertEqual((row["kind"], row["unmerged"]), ("store", True))
+        self.assertIn("upstream fix", row["places"][0]["upstream"])
+        (self.item / "data/upstream").mkdir(parents=True, exist_ok=True)
+        (self.item / "data/upstream/conflicts.json").write_text(json.dumps({"schema": 1, "conflicts": result.conflicts}))
+        self.assertIn(UNMERGED, conflict_problems(self.item)[0])
 
     def test_adapter_overlay_overwrites_its_target(self):
         self.config["adapters"] = [{"target": "qml/Host.qml", "reason": "Ryoku entry point"}]

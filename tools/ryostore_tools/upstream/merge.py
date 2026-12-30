@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 import tomllib
 
-from . import causes, follow, hunks
-from .folders import broken, listings
+from . import causes, follow, hunks, jsonkeys, loads, moves
+from .folders import _entry, broken, listings
 from .gaps import adapter_gaps
 from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
                     local_path, lock_value)
@@ -60,7 +60,7 @@ class Merge:
     settled: list[dict] = field(default_factory=list)
 
 
-def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None) -> Merge:
+def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None, path: str = "") -> Merge:
     if ours == theirs or base == theirs:
         return Merge(ours)
     if base == ours:
@@ -74,9 +74,11 @@ def merge_bytes(base: bytes | None, ours: bytes | None, theirs: bytes | None) ->
     if any(b"\0" in content for content in (base, ours, theirs)):
         return Merge(problem="binary changes require review")
     try:
-        content, places, settled = hunks.merge(base, ours, theirs)
+        content, places, settled = hunks.merge(base, ours, theirs, path)
     except ValueError as error:
         return Merge(problem=f"overlapping upstream and local edits ({error})")
+    if path.endswith(".json") and (places or settled) and (keyed := jsonkeys.merge(base, ours, theirs)) is not None:
+        return Merge(keyed, settled=[{"line": 0, "how": "both sides' keys are in, merged key by key"}])
     return Merge(content, None, places, settled)
 
 
@@ -356,22 +358,35 @@ class _Planner:
             self.conflict(key_new, target, f"upstream file would replace the existing local file {target}", "source")
             self.keep(target_old, ref, base)
             return
+        transforms = integration.transforms(key_new)
+        ours = path_old.read_bytes() if path_old is not None and path_old.exists() else None
+        shipped = base
+        if ours is None and target_old not in self.lock:
+            base = None  # never shipped, so there is nothing of Ryoku's to merge with
+        incoming = transform(transforms, target, theirs)
+        was = transform(transforms, target_old or target, base)
+        mine = ours
+        if ours is not None and was is not None and target_old and target != target_old:
+            mine = moves.rebase_imports(ours, was, target_old, target, lambda place: local_path(self.item, place).exists())
+        merge = merge_bytes(was, mine, incoming, target)
         if held:
             self.refused[target] = theirs or b""
             row["disposition"] = "conflict"
-            self.conflict(key_new, target_old or target, kind="store", **causes.split(held))
-            self.keep(target_old, ref, base)
+            # the file keeps its old text, so upstream's change is still to be merged: say so, with the overlaps
+            lost = {}
+            if mine is not None and (merge.places or merge.problem or merge.content != mine):
+                lost = {"unmerged": True, **({"places": merge.places} if merge.places else {})}
+            self.conflict(key_new, target_old or target, kind="store", **causes.split(held), **lost)
+            self.keep(target_old, ref, shipped)
             return
-        transforms = integration.transforms(key_new)
-        ours = path_old.read_bytes() if path_old is not None and path_old.exists() else None
-        if ours is None and target_old not in self.lock:
-            base = None  # never shipped, so there is nothing of Ryoku's to merge with
-        merge = merge_bytes(transform(transforms, target_old or target, base), ours, transform(transforms, target, theirs))
         merged, problem = merge.content, merge.problem
+        mixed = bool(ours and merged and merged not in (mine, incoming))
         if merge.places and target != target_old:
             problem = f"{len(merge.places)} overlapping edit(s) in a file upstream also moved to {target}"
-        elif (merge.places or merge.settled) and ours and merged and not hunks.fits(target, ours, merged):
+        elif mixed and not hunks.fits(target, mine, merged):
             problem = f"{len(merge.places)} overlapping edit(s), and the rest does not fit without them, so the file is as Ryoku had it"
+        elif mixed and (twice := loads.repeats(target, merged, mine, incoming)):
+            problem = f"the merge declares {', '.join(twice[:3])} twice, so the file would not load and is as Ryoku had it"
         if problem:
             row["disposition"] = "conflict"
             self.conflict(key_new, target_old or target, problem, "removed" if theirs is None else "merge", **({"kept": merge.places} if merge.places else {}))
@@ -465,9 +480,11 @@ class _Planner:
             for path, data in (self.refused | result.writes).items():
                 if data is not None and "tests" not in path.split("/")[:-1]:
                     yield path, data.decode(errors="replace")
-            for path in (p for root in ("qml", "data", "bin") for p in sorted((self.item / root).rglob("*"))):
+            for path in (p for root in ("qml", "data", "bin", "tests") for p in sorted((self.item / root).rglob("*"))):
                 name = path.relative_to(self.item).as_posix()
-                if name not in result.writes and not name.startswith("data/upstream/") and "tests" not in name.split("/")[:-1] and path.is_file():
+                # only what could name a test is read; the item's own tests/ counts, tests folders inside the port do not
+                if (name not in result.writes and not name.startswith("data/upstream/") and "tests" not in name.split("/")[1:-1]
+                        and (name.endswith(follow.CODE) or path.name == "qmldir") and path.is_file()):
                     yield name, path.read_text(errors="replace")
             if (self.item / "item.toml").is_file():
                 yield "item.toml", local_path(self.item, "item.toml").read_text()
@@ -481,6 +498,42 @@ class _Planner:
         result.adopted = [t for t in result.adopted if t not in out]
         result.conflicts = [c for c in result.conflicts if c["target"] not in out]
         self.resolved.update(out)
+
+    def drops(self) -> None:
+        """A file upstream removed goes too when Ryoku's copy changed nothing of substance and nothing names it."""
+        rows = {}
+        for row in self.result.conflicts:
+            entry = self.lock.get(row["target"] or "")
+            if row["kind"] != "removed" or not entry:
+                continue
+            path = local_path(self.item, row["target"])
+            base = self.read_base((entry["upstream"], entry["since"], entry["path"]))
+            if path.is_file() and base is not None and moves.cosmetic(transform(self.integration.transforms(row["path"]), row["target"], base), path.read_bytes()):
+                rows[row["target"]] = row
+        if not rows:
+            return
+        gone = moves.unused(self.item, set(rows), self.result.writes)
+        if not gone:
+            return
+        for target in sorted(gone):
+            self.result.writes[target] = None
+            self.lock.pop(target)
+            self.resolved.add(target)
+            self.incoming[target] = ([target, rows[target]["path"]], None)
+            self.result.conflicts.remove(rows[target])
+            self.result.settled.append({"file": target, "line": 0, "how": "upstream removed it, nothing uses it and Ryoku had only changed imports or spelling; it is gone"})
+        for change in self.result.changes:
+            if change["local"] in gone:
+                change["disposition"] = "deleted upstream"
+        # listings() rewrites only Ryoku's own qmldir files, so the others lose the line here.
+        for found in sorted((self.item / "qml").rglob("qmldir")):
+            name = found.relative_to(self.item).as_posix()
+            if self.integration.adapter(name):
+                continue
+            text = (self.result.writes.get(name) or found.read_bytes()).decode()
+            kept = "".join(line for line in text.splitlines(keepends=True) if _entry(line, name.rsplit("/", 1)[0]) not in gone)
+            if kept != text:
+                self.result.writes[name] = kept.encode()
 
     def folders(self) -> None:
         """Ryoku's `qmldir` files follow the types that came, moved and went; a file that lost one is a conflict."""
@@ -607,6 +660,7 @@ def plan_update(item: Path, integration: Integration, sources: dict, held: dict[
     result.settled += [{"file": file, "line": 0, "how": how} for how, files in moves for file in sorted(files)
                        if result.writes.get(file) is not None]
     planner.adapters()
+    planner.drops()
     planner.folders()
     planner.shortcuts()
     planner.needs()

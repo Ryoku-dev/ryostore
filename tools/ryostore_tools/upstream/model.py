@@ -24,6 +24,7 @@ IPC_TARGET = r"[A-Za-z_][A-Za-z0-9_-]*"
 TRANSFORM = re.compile(rf"(?:imports:(?:(?:root-uri->({MODULE}):([A-Za-z0-9_.@/-]+))|(drop-same-folder-qml)|({MODULE})(?:->(?:({MODULE})|relative:([A-Za-z0-9_./-]+))|@([0-9]+(?:\.[0-9]+)?)))|names:({MODULE})->({MODULE})@({MODULE})|ipc:({IPC_TARGET})->({IPC_TARGET})|words:([A-Za-z]+)->([A-Za-z]+))")
 TARGET_ROOTS = ("qml/", "bin/", "data/")
 STORE_CHECK = "not allowed by the store's checks: "
+UNMERGED = "upstream's change is not in this file yet, so merge it too before you resolve it"
 FIELDS = {"schema", "enabled", "reason", "origin", "upstreams", "rules", "exceptions", "excluded", "adapters",
           "identityExclusions", "bindingSources"}
 OPTIONAL = {"budget", "derive", "generate", "transform", "watch"}
@@ -361,8 +362,11 @@ def conflict_problems(item: Path) -> list[str]:
     except UpstreamError as error:
         return [f"{CONFLICTS}: {error}"]
     def text(row: dict) -> str:
-        files = [f"{f['target']} ({'; '.join(f['also'])})" if f.get("also") else f["target"] for f in row.get("files", [])]
-        return "; ".join([row["reason"], *row.get("also", [])]) + (": " + ", ".join(files) if files else "")
+        def more(entry: dict) -> list[str]:
+            return [*entry.get("also", []), *([UNMERGED] if entry.get("unmerged") else [])]
+
+        files = [f"{f['target']} ({'; '.join(more(f))})" if more(f) else f["target"] for f in row.get("files", [])]
+        return "; ".join([row["reason"], *more(row)]) + (": " + ", ".join(files) if files else "")
 
     return [f"{CONFLICTS}: unresolved upstream conflict in {row.get('target') or row['path']}: {text(row)} "
             f"(resolve it, then run tools/upstream.py resolve {item.name} {row.get('target') or row['path']})" for row in conflicts]
