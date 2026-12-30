@@ -7,5 +7,6 @@ Item {
     property var opts: ({})
     default property alias content: body.data
     Capsule { anchors.fill: parent; radius: Look.px(30); rim: Look.px(6); dotted: true }
+    Ear {}
     Item { id: body; anchors.fill: parent; anchors.margins: Look.px(18) }
 }

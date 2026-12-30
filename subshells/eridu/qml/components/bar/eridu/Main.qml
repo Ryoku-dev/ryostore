@@ -22,6 +22,7 @@ PanelWindow {
     Reserve { screen: win.modelData; top: true; tall: win.tucks ? 0 : win.implicitHeight }
     mask: Region { width: win.width; height: win.out ? win.height : Look.px(3) }
     Timer { id: linger; interval: 500 }
+    Ear {}
     WlrLayershell.namespace: "eridu-bar"
     Component.onCompleted: { Ryoku.Shells.activeBarEdge = "top"; Ryoku.Sysinfo.setActive(win, true); Stagehand.setBar(output, true) }
     Component.onDestruction: { Ryoku.Sysinfo.setActive(win, false); Stagehand.setBar(output, false) }

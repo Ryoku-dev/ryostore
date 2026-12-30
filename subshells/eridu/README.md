@@ -20,7 +20,8 @@ lock screen, power, wallpapers, clipboard and widgets.
 - The lock on the name plate, or Stage in the settings, holds them inside their own strip: they step back as far as a pose
   needs, so nothing of them lies over a window. On an empty workspace they come forward again.
 - They look at your pointer anywhere on the screen on Hyprland and Umbriel. niri does not tell where it is, so there
-  they notice it only when it is over them. Nothing of your screen is read, only the pointer's place.
+  they follow it over the desktop, the bar and themselves, not over windows. Nothing of your screen is read, only the
+  pointer's place.
 - Super+. opens Eridu's own settings: stage, colours, bar, dock, launcher, widgets, messages and motion.
 - Terminal, in there, turns on a fastfetch greeting with your agent's card. Off gives your own file back. Turn it and the
   widgets off before you leave Eridu.
