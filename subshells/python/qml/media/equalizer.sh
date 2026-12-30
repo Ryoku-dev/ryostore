@@ -10,6 +10,17 @@ PRESET_FILE="$PRESET_DIR/${PRESET_NAME}.json"
 TEST_FILE="$QS_RUN_MUSIC/channel_test.wav"
 TEST_PID_FILE="$QS_RUN_MUSIC/channel_test.pid"
 
+# EasyEffects serves python only while a part of python is in use (Ryoku's shells
+# index). OWNED holds what to undo then: the service or process python started, or
+# the preset a person's own EasyEffects had. RESUME: undone, redo when python is back.
+SELF="$(realpath "${BASH_SOURCE[0]}")"
+OWNED="$QS_RUN_MUSIC/eq_owned"
+RESUME="$QS_RUN_MUSIC/eq_resume"
+SHELLS_INDEX="${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/store/shells.json"
+
+# every load of python asks to resume: nothing recorded, nothing touched
+case $1 in resume|watch) [ -e "$OWNED" ] || [ -e "$RESUME" ] || exit 0 ;; esac
+
 mkdir -p "$PRESET_DIR"
 
 declare -A PRESETS=(
@@ -30,19 +41,83 @@ elif ! jq -e 'has("balance") and has("mono") and has("swap") and has("dynamics")
         echo "$updated" > "$STATE_FILE"
 fi
 
+python_in_use() {
+    [ -r "$SHELLS_INDEX" ] || return 0
+    jq -e 'any(.items[]?; .id == "python" and .inUse)' "$SHELLS_INDEX" >/dev/null 2>&1
+    [ $? != 1 ] # only a clear no ends it, not a file that cannot be read
+}
+
+easyeffects_running() { pgrep -x easyeffects >/dev/null 2>&1; }
+process_start() { sed 's/.*) //' "/proc/$1/stat" 2>/dev/null | cut -d' ' -f20; }
+still_ours() { [ "$(cat "/proc/$1/comm" 2>/dev/null)" = easyeffects ] && [ "$(process_start "$1")" = "$2" ]; }
+last_preset() { timeout 5 easyeffects -a output 2>/dev/null | grep . | tail -n 1; }
+# the timeout ends a call that found no instance and would otherwise stay as one
+load_preset() { timeout 10 easyeffects -l "$1" >/dev/null 2>&1 8>&- 9>&- & }
+
+start_watch() { setsid -f "$SELF" watch >/dev/null 2>&1 8>&-; }
+
+claim_easyeffects() {
+    local kind="" detail="" previous
+    { read -r kind; read -r detail; } 2>/dev/null < "$OWNED"
+    # our process is gone, so whatever runs now is not ours
+    [ "$kind" = pid ] && ! still_ours $detail && rm -f "$OWNED"
+    rm -f "$RESUME"
+
+    if easyeffects_running; then
+        if [ ! -s "$OWNED" ]; then
+            previous=$(last_preset)
+            [ -z "$previous" ] || [ "$previous" = "$PRESET_NAME" ] ||
+                printf 'preset\n%s\n' "$previous" > "$OWNED"
+        fi
+    elif command -v ryoku-host >/dev/null 2>&1 &&
+         ryoku-host svc --user start ee-eq.service >/dev/null 2>&1 8>&-; then
+        echo service > "$OWNED"
+    else
+        easyeffects -w -l "$PRESET_NAME" >/dev/null 2>&1 8>&- &
+        printf 'pid\n%s %s\n' "$!" "$(process_start $!)" > "$OWNED"
+    fi
+
+    for _ in $(seq 25); do
+        easyeffects_running && break
+        sleep 0.2
+    done
+    [ -s "$OWNED" ] && start_watch
+    sleep 0.3
+    easyeffects_running
+}
+
 ensure_easyeffects() {
-    if pgrep -x easyeffects >/dev/null 2>&1; then
-        return 0
-    fi
+    { flock 8; claim_easyeffects; } 8>"$QS_RUN_MUSIC/eq.lock"
+}
 
-    if command -v ryoku-host >/dev/null 2>&1 &&
-       ryoku-host svc --user start ee-eq.service >/dev/null 2>&1; then
-        sleep 0.5
-        return 0
-    fi
+release_easyeffects() {
+    local kind="" detail=""
+    { read -r kind; read -r detail; } 2>/dev/null < "$OWNED"
+    rm -f "$OWNED"
+    case $kind in
+        service) ryoku-host svc --user stop ee-eq.service >/dev/null 2>&1 8>&- 9>&- || return 0 ;;
+        pid) still_ours $detail && kill "${detail%% *}" 2>/dev/null || return 0 ;;
+        preset)
+            easyeffects_running && [ "$(last_preset)" = "$PRESET_NAME" ] || return 0
+            load_preset "$detail"
+            ;;
+        *) return 0 ;;
+    esac
+    : > "$RESUME"
+}
 
-    easyeffects -w -l "$PRESET_NAME" >/dev/null 2>&1 &
-    sleep 0.5
+watch_python() {
+    exec 9>"$QS_RUN_MUSIC/eq_watch.lock"
+    flock -n 9 || return 0
+    while [ -s "$OWNED" ]; do
+        if ! python_in_use; then
+            { flock 8; python_in_use || release_easyeffects; } 8>"$QS_RUN_MUSIC/eq.lock"
+            continue
+        fi
+        # the index is replaced on every switch; the timeout covers one between check and wait
+        inotifywait -qq -t 10 -e close_write -e moved_to "$(dirname "$SHELLS_INDEX")" >/dev/null 2>&1 9>&- ||
+            [ $? = 2 ] || sleep 5 9>&-
+    done
 }
 
 apply_eq() {
@@ -250,8 +325,7 @@ except Exception:
     mv -f "$PRESET_FILE.tmp.$$" "$PRESET_FILE" ||
     rm -f "$PRESET_FILE.tmp.$$"
 
-    ensure_easyeffects
-    easyeffects -l "$PRESET_NAME" >/dev/null 2>&1 &
+    ensure_easyeffects && load_preset "$PRESET_NAME"
 }
 
 save_preset() {
@@ -443,6 +517,18 @@ case $cmd in
 
     "stop_test")
         stop_test
+        ;;
+
+    "resume")
+        if [ -s "$OWNED" ]; then
+            start_watch # the watcher went with a restart
+        elif [ -e "$RESUME" ] && python_in_use; then
+            ensure_easyeffects && load_preset "$PRESET_NAME"
+        fi
+        ;;
+
+    "watch")
+        watch_python
         ;;
 
     "preset")

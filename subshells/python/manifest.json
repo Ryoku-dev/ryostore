@@ -1614,7 +1614,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "768797b276baef2d1c8b5085773c59b81126130e6d47fce23bed0800472ac623",
+      "sha256": "a0352e295f7426285fd379d08106a84360b136820d2f724aa61affc5540b2bf6",
       "size": 7755,
       "source": "item.toml"
     },
@@ -6702,8 +6702,8 @@
       "destination": "qml/media/equalizer.sh",
       "install": true,
       "mode": "0755",
-      "sha256": "4287b3bc2051a69702641fa167ef263a5af7472013b3ba8d32d04378d8ee4379",
-      "size": 13103,
+      "sha256": "4106834ac74221d90eec91aebc83ecb6a39c2bdfe2eaa46e3cb6b0065582ecf7",
+      "size": 16543,
       "source": "qml/media/equalizer.sh"
     },
     {
@@ -8494,8 +8494,8 @@
       "destination": "qml/singletons/system/Caching.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9f1d6507b5d3a4c2ad4e18bac77ece05bbbcec0f67b3196e521a714589e0ea9e",
-      "size": 3917,
+      "sha256": "48cb17bd74852ff52e30778abe82fd462a77417933592c14f06e7729f7e122de",
+      "size": 4107,
       "source": "qml/singletons/system/Caching.qml"
     },
     {
@@ -10115,6 +10115,14 @@
       "source": "tests/test_contract.py"
     },
     {
+      "destination": "tests/test_equalizer_release.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dddf39d68163468a4dffe6cd64639cfa93568ffa240b1a9761b3197ea7087c5d",
+      "size": 6345,
+      "source": "tests/test_equalizer_release.py"
+    },
+    {
       "destination": "tests/validation.md",
       "install": true,
       "mode": "0644",
@@ -10126,7 +10134,7 @@
   "id": "python",
   "parts": {
     "bar": {
-      "bytes": 71950622,
+      "bytes": 71954252,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -10769,7 +10777,7 @@
       ]
     },
     "clipboard/python-clipboard": {
-      "bytes": 71983785,
+      "bytes": 71987415,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -12103,7 +12111,7 @@
       ]
     },
     "desktop": {
-      "bytes": 89255928,
+      "bytes": 89265903,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",
@@ -13256,11 +13264,12 @@
         "tests/settings_check.py",
         "tests/test_actions.py",
         "tests/test_contract.py",
+        "tests/test_equalizer_release.py",
         "tests/validation.md"
       ]
     },
     "desktopWidgets/python": {
-      "bytes": 71940022,
+      "bytes": 71943652,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -13929,7 +13938,7 @@
       ]
     },
     "dock/python": {
-      "bytes": 71883026,
+      "bytes": 71886656,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -14566,7 +14575,7 @@
       ]
     },
     "launcher/python": {
-      "bytes": 72357859,
+      "bytes": 72361489,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -15217,7 +15226,7 @@
       ]
     },
     "notification/python-notifications": {
-      "bytes": 71886103,
+      "bytes": 71889733,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -15855,7 +15864,7 @@
       ]
     },
     "osd/python-osd": {
-      "bytes": 71884947,
+      "bytes": 71888577,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -16493,7 +16502,7 @@
       ]
     },
     "polkit/python-polkit": {
-      "bytes": 71891113,
+      "bytes": 71894743,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -17709,7 +17718,7 @@
       ]
     },
     "sidebar/python-syspanel": {
-      "bytes": 71885062,
+      "bytes": 71888692,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -18347,7 +18356,7 @@
       ]
     },
     "wallpaperPicker/python-wallpapers": {
-      "bytes": 74228469,
+      "bytes": 74232099,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -23587,5 +23596,5 @@
       "polkit"
     ]
   },
-  "version": "1.5.3"
+  "version": "1.5.4"
 }

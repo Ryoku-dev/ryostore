@@ -19,6 +19,9 @@ QtObject {
         return u;
     }
 
+    // The equalizer's EasyEffects follows python in and out of use (media/equalizer.sh).
+    Component.onCompleted: Quickshell.execDetached([payloadDir + "/media/equalizer.sh", "resume"])
+
     readonly property string home: Quickshell.env("HOME") || ""
     readonly property string xdgRuntimeDir: Quickshell.env("XDG_RUNTIME_DIR") || ""
     readonly property string xdgConfigHome: Quickshell.env("XDG_CONFIG_HOME") || (home + "/.config")
