@@ -28,13 +28,13 @@ Item {
     property bool blink: false
     property string tooltip: ""
     property Component tooltipComponent: null
-    property real iconFontSize: compactVisual ? ScreenGeometry.leftIconSize : Theme.fontSize
-    property color foregroundColor: hovered ? Theme.onAccentColor
-                                            : (urgent ? "#ff3333" : (isAccent ? Theme.accent : Theme.fg))
+    property real iconFontSize: compactVisual ? ScreenGeometry.leftIconSize : Math.max(13, Theme.fontSize + 1)
+    property color foregroundColor: hovered ? Theme.onAccentColor : urgent ? "#ff3333" : (isAccent ? Theme.accent : Theme.fg)
     property int borderWidth: 0
     property string borderColor: "transparent"
     property int blinkDuration: HAnimation.normal
     property real visualScale: 1.0
+    property string hoverSound: "ui.hover"
 
     signal clicked()
     signal rightClicked()
@@ -47,7 +47,7 @@ Item {
         else TooltipManager.show(hitRegion, root.tooltip, root.tooltipComponent);
     }
 
-    color: hovered ? Theme.surfaceHi : Theme.surface
+    color: hovered ? Theme.accent : Theme.surface
     
     radius: Theme.radius
     border.width: borderWidth
@@ -95,7 +95,6 @@ Item {
     Behavior on implicitWidth {
         NumberAnimation { duration: HAnimation.slow; easing.bezierCurve: HAnimation.moduleCurve }
     }
-    // Animates module background color on hover enter and exit.
     Behavior on color {
         ColorAnimation { duration: HAnimation.slow; easing.bezierCurve: HAnimation.moduleCurve }
     }
@@ -103,14 +102,15 @@ Item {
     Row {
         id: row
         anchors.centerIn: parent
-        spacing: Theme.gap
+        spacing: Theme.spaceXs
         scale: root.visualScale
         
         Text {
             id: iconLabel
+            anchors.verticalCenter: parent.verticalCenter
             visible: root.icon !== ""
             text: root.icon
-            font.family: Theme.fontFamily
+            font.family: Theme.iconFontFamily
             font.pixelSize: root.iconFontSize
             font.weight: Font.Bold
             color: root.foregroundColor
@@ -119,6 +119,7 @@ Item {
         
         Text {
             id: textLabel
+            anchors.verticalCenter: parent.verticalCenter
             visible: root.text !== ""
             text: root.text
             font.family: Theme.fontFamily
@@ -136,6 +137,7 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onEntered: {
             root.hovered = true
+            if (root.hoverSound.length > 0) SoundEffects.play(root.hoverSound)
             root.requestTooltip()
         }
         onExited: {
