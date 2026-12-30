@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 import subprocess
 
 from .model import ANNOUNCEMENT, REPORT, CONFIG, Integration, UpstreamError, local_path
@@ -29,6 +30,18 @@ def publication_pending(root: Path, base: str, item_id: str) -> bool:
     if not local_path(root, prefix + ANNOUNCEMENT).is_file():
         return False
     return bool(git(root, "diff", "--name-only", f"{base}...HEAD", "--", prefix + ANNOUNCEMENT, prefix + REPORT).stdout.strip())
+
+
+def released_version(root: Path, ref: str, item_id: str) -> str | None:
+    shown = git(root, "show", f"{ref}:subshells/{item_id}/item.toml", check=False)
+    found = re.search(r'^version = "([\d.]+)"$', shown.stdout, re.MULTILINE)
+    return found[1] if found else None
+
+
+def draft_landed(root: Path, base: str, item_id: str) -> bool:
+    """A draft is on GitHub and the branch made from today's base adds nothing to the base: its content is in."""
+    return (git(root, "show-ref", "--verify", "--quiet", f"refs/remotes/origin/upstream/{item_id}", check=False).returncode == 0
+            and git(root, "diff", "--quiet", base, "HEAD", check=False).returncode == 0)
 
 
 BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"

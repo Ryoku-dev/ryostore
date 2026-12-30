@@ -10,29 +10,18 @@ from .report import local_commits, markdown, record
 from .repository import preflight_outputs
 
 
-PAUSE_REASON = 'downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."'
-
-
-def paused_metadata(metadata: str) -> str:
-    """Bump the port's patch version and keep downloads paused until the owner accepts the update. A version that
-    already waits for acceptance reached nobody, so a newer update reuses it."""
-    if PAUSE_REASON in metadata.splitlines() and "downloadPaused = true" in metadata.splitlines():
-        return metadata
+def bumped(metadata: str, released: str | None) -> str:
+    """The port's next patch version, once per update: a version the base does not have yet reached nobody.
+    The bot never pauses a download. `build.py --check` keeps an update with open points out of the Store."""
     version = re.search(r'^version = "(\d+)\.(\d+)\.(\d+)"$', metadata, re.MULTILINE)
     if not version:
         raise UpstreamError("Cannot safely bump the port's patch version")
-    metadata = metadata[:version.start()] + f'version = "{version[1]}.{version[2]}.{int(version[3]) + 1}"' + metadata[version.end():]
-    if not re.search(r"^downloadPaused\s*=", metadata, re.MULTILINE):
-        first_table = re.search(r"^\[", metadata, re.MULTILINE)
-        offset = first_table.start() if first_table else len(metadata)
-        return metadata[:offset] + "downloadPaused = true\n" + PAUSE_REASON + "\n\n" + metadata[offset:]
-    metadata = re.sub(r"^downloadPaused\s*=.*$", "downloadPaused = true", metadata, flags=re.MULTILINE)
-    if re.search(r"^downloadPauseReason\s*=", metadata, re.MULTILINE):
-        return re.sub(r"^downloadPauseReason\s*=.*$", PAUSE_REASON, metadata, count=1, flags=re.MULTILINE)
-    return metadata.replace("downloadPaused = true", "downloadPaused = true\n" + PAUSE_REASON, 1)
+    if released is not None and released != ".".join(version.groups()):
+        return metadata
+    return metadata[:version.start()] + f'version = "{version[1]}.{version[2]}.{int(version[3]) + 1}"' + metadata[version.end():]
 
 
-def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePlan, validate=None, generate=None, derive=None) -> dict:
+def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePlan, validate=None, generate=None, derive=None, released: str | None = None) -> dict:
     """Write the plan transactionally: runtime files, lock, conflicts, advanced pins, derived contributions and
     generated outputs. Any failure restores every touched file."""
     if plan.disabled:
@@ -47,7 +36,7 @@ def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePla
     if plan.advanced:
         # Derived files follow this file's key order, so it keeps the one its author wrote.
         writes[CONFIG] = (json.dumps(integration.with_revisions(plan.revisions), indent=2, ensure_ascii=False) + "\n").encode()
-        writes["item.toml"] = paused_metadata(writes.get("item.toml", (item / "item.toml").read_bytes()).decode()).encode()
+        writes["item.toml"] = bumped(writes.get("item.toml", (item / "item.toml").read_bytes()).decode(), released).encode()
     previous_credits = json.loads((item / CREDITS).read_text()) if (item / CREDITS).exists() else {"schema": 1, "upstream": [], "local": []}
     for field, rows in (("upstream", plan.commits), ("local", contributors)):
         merged = {row["sha"]: row for row in previous_credits[field]}

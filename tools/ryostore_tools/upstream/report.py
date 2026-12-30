@@ -261,7 +261,7 @@ def _body(item_id: str, report: dict, room: int) -> str:
               "- [ ] Load each part alone and together, then unload everything.",
               "- [ ] Look at changed screens in both Ryoku designs and both palettes, and capture them.",
               "- [ ] Measure the new version.",
-              "- [ ] Owner review; downloads stay paused until then.", "",
+              "- [ ] Owner review. Once merged, unstable users get this version; stable users when `stable.json` names it.", "",
               "The steps are in `docs/upstream-maintenance.md`.", ""]
     credit = _listed(report["upstreamCommits"], room // 240, lambda c: f"- [{c['sha'][:12]}]({c['url']}) — {inline(c['author'])}: {inline(c['subject'])}")
     lines += _folded(f"Contributor credit: {_many(len(report['upstreamCommits']), 'upstream commit')}", credit)

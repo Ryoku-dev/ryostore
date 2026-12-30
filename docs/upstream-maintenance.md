@@ -269,8 +269,9 @@ tree is read as that file; a link to a folder is a decision. Symlinked output
 files or parents are refused before any file is written. Policy changes to `integration.json` must be
 reviewed on the base branch first; only the pins move on the rolling branch.
 
-Clean updates bump the port's patch version and pause downloads until the owner
-accepts them. A version that is already waiting for acceptance is reused. Shima's separately assembled optional runtime keeps its own
+Each update bumps the port's patch version once: a version the base does not have
+yet is reused. The bot never pauses a download. Open points keep an update out of
+the Store, because `build.py --check` fails until they are settled. Shima's separately assembled optional runtime keeps its own
 `data/runtime/upstream.json` pin, patches and integrity checks; this tool does
 not advance it.
 
@@ -305,7 +306,9 @@ python3 -B tools/upstream.py discover-pin iris --write
 base branch. Its matrix is `tools/upstream.py list --json`, every item with an
 integration that tracks an upstream, so a new port joins without a workflow
 edit. Items run one at a time. Each item has one rolling `upstream/<id>` draft
-PR; the bot never merges it.
+PR; the bot never merges it. When the content of a draft reaches the base by
+hand, the next run finds nothing left to add, closes the draft and deletes its
+branch.
 
 The workflow reads trusted tools from the base branch and works in a separate
 candidate checkout. A branch that only the bot has committed to restarts from the

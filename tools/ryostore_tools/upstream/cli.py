@@ -21,7 +21,8 @@ from .merge import plan_update
 from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, Integration, UpstreamError, glob_match,
                     json_bytes, load_conflicts, load_lock, local_path, lock_value, safe_glob)
 from .report import STORE_CHECK, local_commits, markdown, record
-from .repository import advance_branch, check_policy, commit_candidate, git, preflight_outputs, publication_pending
+from .repository import (advance_branch, check_policy, commit_candidate, draft_landed, git, preflight_outputs, publication_pending,
+                         released_version)
 from .source import GitSource
 
 
@@ -151,8 +152,11 @@ def refused_files(item: Path, integration: Integration, plan, error: Exception) 
 
 def update(args, root: Path, item: Path, integration: Integration) -> int:
     if args.command == "publish":
-        body = (item / ANNOUNCEMENT).read_text()
         client = GitHub(os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN", ""))
+        if draft_landed(root, f"origin/{args.base}", item.name):
+            print(client.close_landed(root, f"upstream/{item.name}", args.base))
+            return 0
+        body = (item / ANNOUNCEMENT).read_text()
         try:
             pr = client.publish(root, item.name, f"upstream/{item.name}", args.base, body)
         except PullRequestRefused as error:
@@ -185,7 +189,10 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
         print(f"{item.name}: no port update")
         if args.command == "prepare":
             output("changed", "false")
-            output("publish", "true" if publication_pending(root, f"origin/{args.base}", item.name) else "false")
+            base = f"origin/{args.base}"
+            waiting = publication_pending(root, base, item.name) or (
+                not merge_problem and not plan.disabled and draft_landed(root, base, item.name))
+            output("publish", "true" if waiting else "false")
         return 0
     new, notes = upstream_new(item, integration, sources)
     if debt := item_keybinding_problems(item, acceptance=True):
@@ -227,13 +234,14 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
         fresh.warnings += notes
         return fresh
 
+    released = released_version(root, f"origin/{args.base}" if args.command == "prepare" else "HEAD", item.name)
     while report is None:
         added = [p for p, user in literal.items() if user not in held and plan.writes.get(p, local_path(item, p).is_file()) not in (None, False)]
         if added:
             plan.writes["item.toml"] = shared.declare(local_path(item, "item.toml").read_text(), added).encode()
             plan.settled[:] = [s for s in plan.settled if s["how"] != SHARED] + [{"file": p, "line": 0, "how": SHARED} for p in added]
         try:
-            report = apply_plan(root, item, integration, plan, *steps, derive=derive_step)
+            report = apply_plan(root, item, integration, plan, *steps, derive=derive_step, released=released)
         except OpenWork as work:
             plan.todo = work.args[0]
         except Exception as error:
@@ -257,7 +265,7 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
             plan.writes.clear()
             plan.revisions = dict(plan.pins)
             plan.revision = plan.previous
-            report = apply_plan(root, item, integration, plan, *steps)
+            report = apply_plan(root, item, integration, plan, *steps, released=released)
     if args.command == "merge":
         print(json.dumps({"item": item.name, "files": len(plan.writes), "conflicts": len(report["conflicts"]),
                           "toFix": len(report["todo"]), "blockers": len(report["blockers"]), "pinAdvanced": plan.advanced}))

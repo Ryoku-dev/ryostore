@@ -14,9 +14,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.upstream import cli
 from ryostore_tools.upstream.github import GitHub, GitHubError, PullRequestRefused, update_body
 from ryostore_tools.upstream.model import ANNOUNCEMENT, Integration, UpstreamError
-from ryostore_tools.upstream.repository import BOT_EMAIL, advance_branch, git
+from ryostore_tools.upstream.repository import BOT_EMAIL, advance_branch, draft_landed, git, released_version
 from ryostore_tools.upstream.source import GitSource
-from ryostore_tools.upstream.apply import apply_plan
+from ryostore_tools.upstream.apply import apply_plan, bumped
 from ryostore_tools.upstream.merge import UpdatePlan
 
 
@@ -192,6 +192,32 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual((item / "qml/Clock.qml").read_bytes(), b"original")
         self.assertEqual((item / "item.toml").read_bytes(), before)
         self.assertFalse((item / "data/upstream/integration.json").exists())
+
+    def test_a_version_is_bumped_once_and_no_download_is_paused(self):
+        released = 'version = "1.1.1"\n'
+        self.assertEqual(bumped(released, "1.1.1"), 'version = "1.1.2"\n')
+        self.assertEqual(bumped('version = "1.1.2"\n', "1.1.1"), 'version = "1.1.2"\n')
+        self.assertEqual(bumped(released, None), 'version = "1.1.2"\n')
+        item = self.root / "subshells/python"
+        item.mkdir(parents=True, exist_ok=True)
+        (item / "item.toml").write_text(released)
+        self.commit("Release")
+        self.assertEqual(released_version(self.root, "HEAD", "python"), "1.1.1")
+        self.assertIsNone(released_version(self.root, "HEAD", "missing"))
+
+    def test_a_draft_that_landed_by_hand_is_closed_and_its_branch_deleted(self):
+        base = git(self.root, "rev-parse", "HEAD").stdout.strip()
+        self.assertFalse(draft_landed(self.root, base, "python"))  # no draft anywhere
+        git(self.root, "update-ref", "refs/remotes/origin/upstream/python", base)
+        self.assertTrue(draft_landed(self.root, base, "python"))
+        client = OfflineGitHub()
+        client.request = mock.Mock(side_effect=[{"object": {"sha": base}}, [{"number": 7, "base": {"ref": "unstable-dev"}}], {}, {}, None])
+        client.close_landed(self.root, "upstream/python", "unstable-dev")
+        self.assertEqual([call.args[0] for call in client.request.call_args_list], ["GET", "GET", "POST", "PATCH", "DELETE"])
+        # somebody pushed since: nothing is closed
+        client.request = mock.Mock(side_effect=[{"object": {"sha": "f" * 40}}])
+        client.close_landed(self.root, "upstream/python", "unstable-dev")
+        self.assertEqual(client.request.call_count, 1)
 
     def test_manual_pr_notes_are_preserved(self):
         current = "Maintainer notes\n<!-- ryoku-upstream:start -->old<!-- ryoku-upstream:end -->\nMore notes"

@@ -125,6 +125,18 @@ class GitHub:
             pr = self.request("PATCH", f"/repos/{self.repository}/pulls/{pr['number']}", {"body": rendered + stamp})
         return pr
 
+    def close_landed(self, root: Path, branch: str, base: str) -> str:
+        """The draft's content reached the base by hand: close it and delete its branch, unless somebody pushed since."""
+        seen = git(root, "rev-parse", f"origin/{branch}").stdout.strip()
+        if self.request("GET", f"/repos/{self.repository}/git/ref/heads/{branch}")["object"]["sha"] != seen:
+            return f"{branch} moved while this ran; the next run looks again"
+        if pr := self.find_pull_request(branch, base):
+            self.request("POST", f"/repos/{self.repository}/issues/{pr['number']}/comments",
+                         {"body": f"This update is already on `{base}`, so the draft is closed."})
+            self.request("PATCH", f"/repos/{self.repository}/pulls/{pr['number']}", {"state": "closed"})
+        self.request("DELETE", f"/repos/{self.repository}/git/refs/heads/{branch}")
+        return f"{branch}: its content is on {base}; the draft is closed and the branch deleted"
+
     def failures(self, run: str) -> tuple[dict[str, dict[str, str]], int, list[str]]:
         """What stopped each item in a run, as reason -> item -> job page, how many jobs it had, and which items ran."""
         jobs = self.request("GET", f"/repos/{self.repository}/actions/runs/{run}/jobs?per_page=100")["jobs"]
