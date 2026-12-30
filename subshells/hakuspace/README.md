@@ -22,7 +22,8 @@ Ryoku Hub and mixed with other designs; the **HakuSpace** preset
 | Level capsule (volume, microphone, brightness) | osd | `hakuspace-osd` |
 | Notification card | notification | `hakuspace-notification` |
 | Settings | settings | `hakuspace-settings` |
-| Accent presets (Slate Blue, Green, Peach, Yellow, Pink, White, Grey) | colorscheme | `hakuspace-<accent>` |
+| Accent presets (24, from Slate Blue to Grey, each dark and light) | colorscheme | `hakuspace-<accent>` |
+| 18 desktop widgets (clocks, calendar, notes, media, audio wave, controls, meters) | desktop widgets | `hakuspace-widgets` |
 
 The bar, HakuMenu, clipboard and power parts also host HakuSpace's floating
 utilities (action layer, temporary note, task manager, tray and app menus,
@@ -38,6 +39,11 @@ through Ryoku's lock process, and notifications come from Ryoku's notification
 server, with Ryoku's column and timing. Windows and workspaces are read through
 Ryoku's Wm facade, so every part runs on Hyprland, niri and Wayfire.
 
+The desktop widgets are placed, moved and resized with Ryoku's own widget editor
+(`ryoku-shell hub open widgets`, also opened by the bar's widgets button). The
+dock and app menus list each app's windows with previews; minimising is not
+offered, since Ryoku's compositors have no such action.
+
 The item's own verbs are the IPC target `hakuspace`: `tempNote`,
 `taskManager`, `notifications`, `windowNext`, `windowPrevious` and
 `windowCommit` (`qs -c shell ipc call hakuspace <verb>`). Bind chords to them
@@ -50,7 +56,10 @@ HakuSpace's settings live in `~/.config/ryoku/subshells/hakuspace/settings.json`
 (upstream's `hikai-shell.json` document, plus the Taskbar layout, launcher pin
 and font). Hub renders them on its Subshell settings page from
 `data/settings/hakuspace-settings.json`. Idle, light and dark, and notification
-popup placement are Ryoku's and are not offered here.
+popups and their timing are Ryoku's and are not offered here.
+
+Interface sounds are off until you turn them on (Sounds page). While they are on,
+one small Python process from the item plays them; it uses no network.
 
 Moving over from upstream: the first time the settings file is missing,
 HakuSpace copies `~/hakucfg/hikai/hikai-shell.json` (or
@@ -69,8 +78,17 @@ captures replace them.
 
 ## Not ported
 
-These need something Ryoku does not host yet:
+Ryoku already does these, so the item does not:
 
+- upstream's settings window (its settings are on Hub's Subshell settings page);
+- upstream's own widget grid and drawer (Ryoku's widget editor places them);
+- desktop icons and random wallpaper, and the Classic (Waybar) mode.
+
+These need something Ryoku does not ship or host yet:
+
+- the AI agent panel (it needs an outside agent program and account);
+- window modes and the title bar plugin (`hyprbar`, a Hyprland plugin);
+- wired screen sharing (needs `wl-mirror`);
 - the Cava underbar (a second Quickshell process with its own cava); the bar's
   audio wave uses Ryoku's spectrum instead;
 - the task manager's process table, so End and Kill are unavailable;

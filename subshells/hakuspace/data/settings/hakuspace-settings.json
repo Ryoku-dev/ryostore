@@ -15,9 +15,14 @@
       "rows": [
         {"id": "surfaceTone", "section": "theme", "label": "Surface tone", "control": "segmented", "key": "appearance.surfaceTone", "default": "dark",
          "detail": "Choose the background tone used by shell panels. Colours and light or dark follow Settings › Appearance › Style.",
-         "options": [{"value": "ink", "label": "Ink"}, {"value": "dark", "label": "Dark"}, {"value": "soft", "label": "Soft"}]},
+         "options": [{"value": "ink", "label": "Ink"}, {"value": "dark", "label": "Dark"}, {"value": "soft", "label": "Soft"}, {"value": "slate", "label": "Slate"}]},
         {"id": "baseRadius", "section": "shape", "label": "Shell radius", "control": "slider", "key": "appearance.baseRadius", "default": 12, "min": 0, "max": 24, "step": 1, "unit": "px",
          "detail": "Round the corners of shell panels and controls. Used with the Subshell design style; Ryoku style uses Lithic's corners."},
+        {"id": "edgeEmphasis", "section": "shape", "label": "Panel edge emphasis", "control": "toggle", "key": "appearance.workareaEdgeEmphasis", "default": true, "detail": "Set panels off from the windows beside them."},
+        {"id": "edgeBorder", "section": "shape", "label": "Panel edge border", "control": "toggle", "key": "appearance.workareaEdgeBorder", "default": true},
+        {"id": "edgeBorderColor", "section": "shape", "label": "Panel edge colour", "control": "segmented", "key": "appearance.workareaEdgeBorderColor", "default": "default", "options": [{"value": "default", "label": "Default"}, {"value": "accent", "label": "Accent"}]},
+        {"id": "edgeShadow", "section": "shape", "label": "Panel edge shadow", "control": "toggle", "key": "appearance.workareaEdgeShadow", "default": true},
+        {"id": "screenEnabled", "section": "screen", "label": "Rounded screen", "control": "toggle", "key": "roundedScreen.enabled", "default": true, "detail": "Frame the desktop with rounded corners and a border."},
         {"id": "screenRadius", "section": "screen", "label": "Screen corner radius", "control": "slider", "key": "roundedScreen.radius", "default": 20, "min": 0, "max": 24, "step": 1, "unit": "px",
          "detail": "Round the outer corners of the desktop frame."},
         {"id": "screenBorder", "section": "screen", "label": "Screen border", "control": "stepper", "key": "roundedScreen.borderThickness", "default": 4, "min": 0, "max": 6, "step": 1, "unit": "px",
@@ -42,6 +47,7 @@
         {"id": "statusEdge", "section": "layout", "label": "Status bar edge", "control": "segmented", "key": "chrome.statusEdge", "default": "top",
          "detail": "Put the status bar along the top or the left edge.",
          "options": [{"value": "top", "label": "Top Bar"}, {"value": "left", "label": "Left Bar"}]},
+        {"id": "barVisibility", "section": "layout", "label": "Bar visibility", "control": "segmented", "key": "chrome.barVisibilityMode", "default": "always", "detail": "Keep the bar on screen or reveal it when the pointer reaches its edge.", "options": [{"value": "always", "label": "Always visible"}, {"value": "autohide", "label": "Auto hide"}]},
         {"id": "taskbar", "section": "layout", "label": "Taskbar", "control": "toggle", "key": "desktop.taskbar", "default": false,
          "detail": "Replace the status bar with a bottom Taskbar holding the apps and the status modules. The HakuSpace dock steps aside while it is on."},
         {"id": "workspaces", "section": "modules", "label": "Workspaces", "control": "toggle", "key": "topbar.workspaces", "default": true,
@@ -60,6 +66,9 @@
          "detail": "Show the expandable drawer for power profile, wallpaper workspace and screen recorder."},
         {"id": "clock", "section": "modules", "label": "Clock", "control": "toggle", "key": "topbar.clock", "default": true,
          "detail": "Show the date and time on the status bar."},
+        {"id": "clock24h", "section": "modules", "label": "24-hour clock", "control": "toggle", "key": "topbar.clock24h", "default": true},
+        {"id": "clockSeconds", "section": "modules", "label": "Show seconds", "control": "toggle", "key": "topbar.clockSeconds", "default": false},
+        {"id": "weekStart", "section": "modules", "label": "Week starts on", "control": "segmented", "key": "topbar.weekStart", "default": "monday", "options": [{"value": "monday", "label": "Monday"}, {"value": "sunday", "label": "Sunday"}]},
         {"id": "notifications", "section": "modules", "label": "Notifications", "control": "toggle", "key": "topbar.notifications", "default": true,
          "detail": "Show the notification indicator and notification center button."},
         {"id": "center", "section": "center", "label": "Center module", "control": "toggle", "key": "topbar.center", "default": true,
@@ -67,7 +76,7 @@
         {"id": "centerPromptEnabled", "section": "center", "label": "Periodic messages", "control": "toggle", "key": "topbar.centerPromptEnabled", "default": true,
          "detail": "Now and then show a greeting, encouragement or sarcastic remark in the center module."},
         {"id": "centerPromptInterval", "section": "center", "label": "Message every", "control": "stepper", "key": "topbar.centerPromptInterval", "default": 300, "min": 10, "max": 86400, "step": 10, "unit": "s"},
-        {"id": "centerPromptDuration", "section": "center", "label": "Show message for", "control": "stepper", "key": "topbar.centerPromptDuration", "default": 10, "min": 3, "max": 120, "step": 1, "unit": "s"},
+        {"id": "centerPromptDuration", "section": "center", "label": "Show message for", "control": "stepper", "key": "topbar.centerPromptDuration", "default": 20, "min": 3, "max": 120, "step": 1, "unit": "s"},
         {"id": "navigationOpenTrigger", "section": "navigation", "label": "Logo trigger", "control": "segmented", "key": "chrome.navigationOpenTrigger", "default": "hover",
          "detail": "Open Navigation when the logo is hovered, or enlarge it on hover and open on click.",
          "options": [{"value": "hover", "label": "Hover"}, {"value": "click", "label": "Hover + Click"}]}
@@ -90,6 +99,7 @@
          "options": [{"value": "1.00", "label": "1.00"}, {"value": "1.05", "label": "1.05"}, {"value": "1.10", "label": "1.10"}]},
         {"id": "hakuMenuTabStyle", "section": "hakumenu", "label": "Tab style", "control": "segmented", "key": "chrome.hakuMenuTabStyle", "default": "underline",
          "options": [{"value": "underline", "label": "Underline"}, {"value": "pill", "label": "Pill"}]},
+        {"id": "hakuMenuAnimation", "section": "hakumenu", "label": "Open animation", "control": "segmented", "key": "chrome.hakuMenuAnimation", "default": "expand", "options": [{"value": "expand", "label": "Expand"}, {"value": "slide", "label": "Slide"}, {"value": "reveal", "label": "Reveal"}]},
         {"id": "actionLayerAnimation", "section": "action", "label": "Open and close animation", "control": "picker", "key": "chrome.actionLayerAnimation", "default": "scale",
          "detail": "The transition used when the action, clipboard and power layers open and close.",
          "options": [{"value": "scale", "label": "Scale"}, {"value": "fade", "label": "Fade"}, {"value": "unfold", "label": "Rounded Clip Unfold"}, {"value": "blur", "label": "Blur"}, {"value": "slide", "label": "Slide"}]}
@@ -119,6 +129,22 @@
          "options": [{"value": "autohide", "label": "Auto hide"}, {"value": "always", "label": "Always visible"}]},
         {"id": "exclusiveSpace", "section": "dockbar", "label": "Reserve screen space", "control": "toggle", "key": "dock.exclusiveSpace", "default": false,
          "detail": "Reserve space for the Dockbar so windows do not cover it."}
+      ]
+    },
+    {
+      "id": "sounds",
+      "title": "Sounds",
+      "icon": "volume_up",
+      "sections": [
+        {"id": "sound", "title": "Interface Sounds"}
+      ],
+      "rows": [
+        {"id": "soundEnabled", "section": "sound", "label": "Interface sounds", "control": "toggle", "key": "sound.enabled", "default": false, "detail": "Play HakuSpace's sounds for its panels and controls. Ryoku's own notification sounds stay as they are."},
+        {"id": "soundVolume", "section": "sound", "label": "Volume", "control": "slider", "key": "sound.volume", "default": 70, "min": 0, "max": 100, "step": 1, "unit": "%"},
+        {"id": "soundSystem", "section": "sound", "label": "System events", "control": "toggle", "key": "sound.system", "default": true},
+        {"id": "soundPanels", "section": "sound", "label": "Panels", "control": "toggle", "key": "sound.panels", "default": true},
+        {"id": "soundControls", "section": "sound", "label": "Controls", "control": "toggle", "key": "sound.controls", "default": true},
+        {"id": "soundHover", "section": "sound", "label": "Hover", "control": "toggle", "key": "sound.hover", "default": true}
       ]
     }
   ]

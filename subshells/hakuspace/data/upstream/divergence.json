@@ -4,10 +4,52 @@
     "over": false
   },
   "files": {
+    "data/colorschemes/hakuspace-amber.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-berry-rose.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-cobalt.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-coral-red.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-crimson.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-deep-teal.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-forest.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-graphite.json": {
+      "class": "ryoku-only"
+    },
     "data/colorschemes/hakuspace-green.json": {
       "class": "ryoku-only"
     },
     "data/colorschemes/hakuspace-grey.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-indigo.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-ink-black.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-lavender.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-mint.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-ochre.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-olive.json": {
       "class": "ryoku-only"
     },
     "data/colorschemes/hakuspace-peach.json": {
@@ -16,7 +58,31 @@
     "data/colorschemes/hakuspace-pink.json": {
       "class": "ryoku-only"
     },
+    "data/colorschemes/hakuspace-plum.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-rose.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-royal-indigo.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-sage.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-silver.json": {
+      "class": "ryoku-only"
+    },
     "data/colorschemes/hakuspace-slate-blue.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-teal.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-terracotta.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/hakuspace-white-ink.json": {
       "class": "ryoku-only"
     },
     "data/colorschemes/hakuspace-white.json": {
@@ -25,7 +91,55 @@
     "data/colorschemes/hakuspace-yellow.json": {
       "class": "ryoku-only"
     },
+    "data/presets/hakuspace-amber-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-amber.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-berry-rose-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-berry-rose.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-cobalt-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-cobalt.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-coral-red-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-coral-red.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-crimson-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-crimson.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-deep-teal-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-deep-teal.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/hakuspace-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-forest-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-forest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-graphite-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-graphite.json": {
       "class": "ryoku-only"
     },
     "data/presets/hakuspace-green-light.json": {
@@ -40,6 +154,42 @@
     "data/presets/hakuspace-grey.json": {
       "class": "ryoku-only"
     },
+    "data/presets/hakuspace-indigo-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-indigo.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-ink-black-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-ink-black.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-lavender-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-lavender.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-mint-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-mint.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-ochre-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-ochre.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-olive-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-olive.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/hakuspace-peach-light.json": {
       "class": "ryoku-only"
     },
@@ -52,10 +202,58 @@
     "data/presets/hakuspace-pink.json": {
       "class": "ryoku-only"
     },
+    "data/presets/hakuspace-plum-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-plum.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-rose-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-rose.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-royal-indigo-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-royal-indigo.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-sage-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-sage.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-silver-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-silver.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/hakuspace-slate-blue-light.json": {
       "class": "ryoku-only"
     },
     "data/presets/hakuspace-slate-blue.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-teal-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-teal.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-terracotta-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-terracotta.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-white-ink-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-white-ink.json": {
       "class": "ryoku-only"
     },
     "data/presets/hakuspace-white-light.json": {
@@ -1173,7 +1371,8 @@
       "upstream": "src/home/.config/quickshell/hakuspace/components/windownav/WindowPreview.qml"
     },
     "qml/hakuspace/config/Defaults.js": {
-      "class": "identical",
+      "class": "patched",
+      "lines": null,
       "upstream": "src/home/.config/quickshell/hakuspace/config/Defaults.js"
     },
     "qml/hakuspace/config/Design.qml": {
@@ -1437,9 +1636,9 @@
   "summary": {
     "adapter": 67,
     "dropped": 6,
-    "identical": 255,
-    "patched": 15,
-    "ryoku-only": 23,
+    "identical": 254,
+    "patched": 16,
+    "ryoku-only": 89,
     "unverified": 10
   }
 }
