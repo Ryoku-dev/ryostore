@@ -7,6 +7,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -307,6 +308,52 @@ class Shipped(unittest.TestCase):
                         if min(m, n) > 12:
                             off = math.degrees(math.acos(max(-1, min(1, sum(x * y for x, y in zip(u, v))))))
                             self.assertLess(off, 35, (a["id"], c["name"], finger, r))
+
+    def test_nothing_goes_into_the_body(self):
+        # hair, straps and weapons of four agents ran through them: the depth check had been left out. A model cannot be here, so the
+        # moves carry what was measured (cm2 of skin deeper than 6 mm, a held pose each) and the sum of the motion it was measured on
+        for who in (a["id"] for a in AGENTS if a.get("open") and a["id"] not in ("jane", "jufufu")):      # those two were cleared by hand, before the tool
+            line, _, body = (ITEM / "data/moves" / f"{who}.bin").read_bytes().partition(b"\n")
+            told = json.loads(line).get("clear", {})
+            self.assertEqual(told.get("of"), hashlib.sha256(body).hexdigest()[:16], f"{who}: new moves, measure them again")
+            self.assertEqual(len(told["cm2"]), len(json.loads(line)["shots"]))
+            # the most is what stays unseen under a coat; the four that were reported had up to 1570
+            self.assertLess(max(told["cm2"]), 1050, who)
+
+    def test_nothing_trembles_in_a_held_pose(self):
+        for who in (a["id"] for a in AGENTS if a.get("open") and a["id"] not in ("jane", "jufufu")):
+            d = capture.load(ITEM / "data/moves" / f"{who}.bin")
+            for name, turn in zip(d["bones"], d["turns_"]):
+                for c in (c for c in d["clips"] if c["loop"]):
+                    q = [[v[r] / 32767 for v in turn] for r in range(c["start"], c["start"] + c["count"])]
+                    # how far a frame is from the middle of its neighbours, in degrees
+                    off = max(math.hypot(*(b - (a + e) / 2 for a, b, e in zip(q[k - 1], q[k], q[k + 1]))) for k in range(1, len(q) - 1))
+                    self.assertLess(math.degrees(4 * off), 6, (who, c["name"], name))
+
+    def test_a_hand_keeps_its_grip(self):
+        # Anby's open hand lay beside her sword and the stock ran through the wrist; Harumasa's bow lay across his forearm
+        def seen(turn, thing, r):
+            a, b = ([c[r] / 32767 for c in t] for t in (thing, turn))
+            return motion.qmul((-a[0], -a[1], -a[2], a[3]), b)
+        for who, hand, thing, first in (("anby", "右手首", "prop0", (-0.377, 0.156, 0.532, 0.742)), ("harumasa", "左手首", "prop0", (0.369, -0.869, 0.323, -0.065))):      # the hold read off the film
+            d = capture.load(ITEM / "data/moves" / f"{who}.bin")
+            turn = dict(zip(d["bones"], d["turns_"]))
+            for r in range(0, d["rows"], 5):
+                same = abs(sum(x * y for x, y in zip(first, seen(turn[hand], turn[thing], r))))
+                self.assertLess(math.degrees(2 * math.acos(min(1, same))), 25, (who, r))
+
+    def test_a_long_skirt_hides_the_legs(self):
+        # one of Rina's legs came out of the side of the skirt: both have to lie along it
+        d = capture.load(ITEM / "data/moves/rina.bin")
+        turn = dict(zip(d["bones"], d["turns_"]))
+        skirt = [b for b in turn if re.fullmatch(r"Q_\d+_\d+", b)]
+        self.assertGreater(len(skirt), 100)
+        down = lambda b, r: motion.qrot(tuple(c[r] / 32767 for c in turn[b]), (0, -1, 0))
+        for r in range(0, d["rows"], 10):
+            hang = [sum(x) for x in zip(*(down(b, r) for b in skirt))]
+            for leg in ("左足", "右足"):
+                off = math.degrees(math.acos(sum(x * y for x, y in zip(hang, down(leg, r))) / math.hypot(*hang)))
+                self.assertLess(off, 20, (leg, r))
 
     def test_new_moves_make_a_prepared_agent_stale(self):
         # an update once left everyone with the moves they had first installed

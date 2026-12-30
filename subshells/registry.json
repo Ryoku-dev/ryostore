@@ -1622,7 +1622,7 @@
       "id": "eridu",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "8311d095dadb30b4184586104b505c29ba9fe34a588a3a44d87d7dbbaca38766",
+      "manifestSha256": "478fa3c3ff0ba7775f0a7e0aa85d8b20e23d142f20c546c4936f6f1942173b9f",
       "metadata": {
         "standaloneBar": true
       },
@@ -1656,7 +1656,7 @@
           "name": "Eridu White"
         },
         "desktop": {
-          "bytes": 14041192,
+          "bytes": 16168882,
           "files": 231,
           "name": "Eridu"
         },
@@ -1813,7 +1813,7 @@
         "widgets"
       ],
       "upstream": "",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "widgets": {
         "eridu-widgets": [
           {
