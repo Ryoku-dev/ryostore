@@ -71,7 +71,8 @@ def unused(item: Path, gone: set[str], writes: dict[str, bytes | None]) -> set[s
     while True:
         live = [_COMMENTS.sub("", text) if path.endswith((".qml", ".js", ".mjs")) else text
                 for path, text in texts.items() if path not in result and posixpath.basename(path) != "qmldir"]
-        used = {path for path in result if any(re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text)
+        # the plain `in` first: a regex per name and file takes many minutes on a port of thousands of files
+        used = {path for path in result if any(name in text and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text)
                                                for name in names[path] for text in live)}
         if not used:
             return result
