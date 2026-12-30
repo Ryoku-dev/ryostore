@@ -57,7 +57,9 @@ PanelWindow {
         whirl.restart();
     }
     readonly property bool asleep: Ryoku.Presence.dark || Wm.outputHasFullscreen(win.output)
-    readonly property bool busySpace: (spaces[spot]?.occupied ?? false)
+    readonly property var here: spaces.find(w => w.active) ?? null
+    property bool busySpace: false
+    onHereChanged: if (here) busySpace = here.occupied === true      // between two workspaces there can be a moment with none
 
     // ---- backdrop: a leaning black panel with the agent's name crawling over it
     Item {
@@ -133,7 +135,8 @@ PanelWindow {
                 span: Agents.current.span ?? null
                 strip: win.keeps - Look.px(8)
                 inside: Prefs.inside && win.busySpace ? 1 : 0        // with nothing open there is nothing to keep off
-                Behavior on inside { NumberAnimation { duration: Look.ms(520); easing.type: Easing.InOutCubic } }
+                // over the same moment as the turn's own change of framing, so it is one movement
+                Behavior on inside { SequentialAnimation { PauseAnimation { duration: Look.ms(100) } NumberAnimation { duration: Look.ms(750); easing.type: Easing.InOutQuad } } }
                 fps: Ryoku.Perf.onBattery || Ryoku.Perf.saver ? Math.min(20, Prefs.fps) : Prefs.fps
                 lively: grip.pressed || spring.running || whirl.running || flash > 0
                 // full: the whole figure stands on the floor ring; close: from the thighs up, as on the agent screen

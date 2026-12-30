@@ -274,14 +274,17 @@ class Shipped(unittest.TestCase):
                 self.assertTrue(0.5 < agent.get("reach", 0) < 2.2, agent["id"])
 
     def test_every_open_agent_can_be_kept_off_the_windows(self):
-        # the lock sizes her to these: how far right she is in each pose, and through each turn
+        # the lock sizes them to the widest of these: how far right they are in each pose
         for agent in (a for a in AGENTS if a.get("open")):
             with self.subTest(agent["id"]):
-                span, poses = agent["span"], len(capture.load(ITEM / "data/moves" / f"{agent['id']}.bin")["shots"])
-                self.assertEqual((len(span["idle"]), len(span["go"])), (poses, poses))
-                self.assertEqual({len(way) for way in span["go"]}, {14})
-                for x in span["idle"] + sum(span["go"], []):
+                self.assertEqual(len(agent["span"]), len(capture.load(ITEM / "data/moves" / f"{agent['id']}.bin")["shots"]))
+                for x in agent["span"]:
                     self.assertTrue(0.2 < x <= agent["reach"] + 0.03, x)
+
+    def test_a_locked_agent_keeps_one_size(self):
+        # it once followed every pose and swing: they zoomed in and out at each change of workspace
+        fits = re.search(r"real fits: (.*)", (ITEM / "qml/stage/Agent.qml").read_text())[1]
+        self.assertNotRegex(fits, r"root\.(now|pose|clock|moveRow|idleRow|frame)\b")
 
     def test_every_wheel_goes_through_roll(self):
         # on Wayland Qt calls a mouse wheel a touchpad, and a bare WheelHandler takes only a mouse: Super+Tab did not scroll

@@ -39,18 +39,13 @@ Item {
     property real zoom: 1
     property real mid: width / 2     // where in this item the middle of the stage is
     property vector3d frame: Qt.vector3d(0, 0, 1)
-    // kept off the windows: the picture shrinks towards the foot of the screen's edge until their furthest sleeve ends at `strip`
-    property var span: null          // how far right they reach in each pose and along each turn, in heights of this item at zoom 1
+    // kept off the windows: the picture shrinks towards the foot of the screen's edge until the widest of their held poses ends at `strip`.
+    // One size for all of them: it once followed every pose and swing, and they pulsed in and out at each change of workspace.
+    property var span: null          // how far right they reach in each pose, in heights of this item at zoom 1
     property real strip: 0
     property real inside: 0          // 0 free, 1 kept inside
-    property real edge: 0
-    readonly property real shrink: root.poses && root.span ? 1 - root.inside * (1 - Math.min(1, root.strip / (root.mid + root.edge / root.zoom * height))) : 1
-    function reachNow() {
-        const k = Math.max(0, root.pose), g = root.span.go[k];
-        if (!root.now) return root.span.idle[k];
-        const p = Math.min(1, root.nowAt / root.now.length) * (g.length - 1), i = Math.min(g.length - 2, Math.floor(p));
-        return g[i] + (g[i + 1] - g[i]) * (p - i);
-    }
+    readonly property real fits: root.span ? Math.max(0.5, Math.min(1, root.strip / (root.mid + Math.max(...root.span) / root.zoom * height))) : 1
+    readonly property real shrink: root.poses ? 1 - root.inside * (1 - root.fits) : 1
     function next() {
         if (!root.poses) return;
         if (root.now && root.nowAt < root.turning) { root.due = 1; return }
@@ -80,7 +75,6 @@ Item {
         const idle = root.clip(root.poses ? "idle" + Math.max(0, root.pose) : "idle");
         root.idleRow = idle.start + ((root.clock % idle.length + idle.length) % idle.length) / idle.length * (idle.count - 1);
         if (root.poses) root.frame = root.framing(root.now ? root.nowAt : 9);
-        if (root.poses && root.span) root.edge += (root.reachNow() - root.edge) * (root.edge ? 1 - Math.exp(-dt * 14) : 1);
         if (root.now) {
             root.nowAt += dt * (root.due ? 1.7 : 1);
             const c = root.now;
@@ -170,7 +164,6 @@ Item {
         root.clock = root.idleRow = root.moveRow = 0;      // a row of the one before means nothing here
         root.pose = -1;          // the first turn brings them into their first pose
         root.due = 0;
-        root.edge = 0;
         root.heed = 0;
         root.table = null;
         if (root.moves_) { root.moves_.destroy(); root.moves_ = null }

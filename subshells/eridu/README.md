@@ -17,8 +17,8 @@ lock screen, power, wallpapers, clipboard and widgets.
 - First, choose an agent. The model (8 to 14 MB) comes from the official event page and is prepared on your
   computer. The other 23 agents are locked until their own moves are as good. Change agent whenever you like.
 - Drag your agent to turn them. Right click them for the list of agents.
-- The lock on the name plate, or Stage in the settings, holds them inside their own strip: they step back as far as a pose
-  needs, so nothing of them lies over a window. On an empty workspace they come forward again.
+- The lock on the name plate, or Stage in the settings, holds them inside their own strip, a size smaller, so nothing of
+  them lies over a window. On an empty workspace the lock lets go; where windows are, it holds again.
 - They look at your pointer anywhere on the screen on Hyprland and Umbriel. niri does not tell where it is, so there
   they follow it over the desktop, the bar and themselves, not over windows. Nothing of your screen is read, only the
   pointer's place.
