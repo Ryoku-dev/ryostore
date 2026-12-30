@@ -55,7 +55,7 @@ def qml_header(text: str) -> list[QmlImport]:
     imports: list[QmlImport] = []
     in_comment = False
     for number, line in enumerate(text.splitlines(), start=1):
-        stripped = line.strip()
+        stripped = line.strip().lstrip("; ")  # a `;` may end the import above from the next line
         if in_comment:
             in_comment = "*/" not in stripped
             continue
@@ -66,7 +66,7 @@ def qml_header(text: str) -> list[QmlImport]:
         # Qt accepts a `#pragma` line, so the imports under one still count
         if stripped and not stripped.startswith(("//", "import", "pragma", "#")):
             break
-        match = _QML_IMPORT.match(line)
+        match = _QML_IMPORT.match(stripped)
         if match is not None:
             alias = _QUALIFIER.search(match.group("rest"))
             imports.append(QmlImport(number, match.group("uri"), match.group("path"), alias is not None, alias.group("alias") if alias else None))

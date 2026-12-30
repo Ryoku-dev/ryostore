@@ -828,6 +828,7 @@ class _Item:
             optional = set(qml_modules) - PLATFORM_MODULES
             if optional:
                 problems.extend(parts.guarded_problems(self.directory, self.label, [path for path, _ in files], shell_block, optional))
+            problems.extend(parts.singleton_problems(self.directory, self.label, [path for path, _ in files], shell_block["modules"]))
             plan = self.part_plan(shell_block, files, name, fonts)
             problems.extend(plan.problems(self.label))
         manifest: dict[str, Any] = {
