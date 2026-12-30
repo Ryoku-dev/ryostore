@@ -901,7 +901,6 @@ BarWidget {
   component TrayIcon: Item {
     id: trayIconRoot
     required property var icon
-    property color color: root.foreground
     readonly property bool symbolic: root.iconIsSymbolic(icon)
 
     Image {
@@ -922,7 +921,7 @@ BarWidget {
     // keeps the source's lightness, so a dark fill stayed dark on a dark bar.
     Rectangle {
       anchors.fill: trayIconImage
-      color: trayIconRoot.color
+      color: root.foreground
       visible: trayIconRoot.symbolic
       layer.enabled: trayIconRoot.symbolic
       layer.effect: MultiEffect {
@@ -962,7 +961,6 @@ BarWidget {
     }
 
     TrayIcon {
-      color: root.bar ? root.bar.barForeground : root.foreground
       x: Math.round((parent.width - width) / 2)
       y: Math.round((parent.height - height) / 2)
       width: Style.bar.iconSize

@@ -49,9 +49,11 @@ def _reconcile(item: Path, folder: str, merged: str, writes: dict[str, bytes | N
     kept, listed = [], set()
     for line in merged.splitlines():
         entry = _entry(line, folder)
-        if entry is None or posixpath.basename(entry) in present:
+        home = entry is None or posixpath.dirname(entry) == folder
+        # A line may list a type of a neighbouring folder (`../glyph/Art.qml`): look for it there.
+        if entry is None or posixpath.basename(entry) in (present if home else _present(item, posixpath.dirname(entry), writes, "")):
             kept.append(line)
-            if entry is not None:
+            if entry is not None and home:
                 listed.add(posixpath.basename(entry))
     for name in sorted(present - listed):
         if not name.endswith(".qml") or not name[:1].isupper():

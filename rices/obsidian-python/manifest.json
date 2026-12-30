@@ -14,40 +14,32 @@
       "destination": "fastfetch.jsonc",
       "install": true,
       "mode": "0644",
-      "sha256": "ee534a76dac6a528b457b064ce722b271cf26db8a20e048a9abbd7d1fdf62389",
-      "size": 2194,
+      "sha256": "60f6bce792f58e211b1e0ff0edd96325ec86983031de283fe30f3c2231ff8982",
+      "size": 2212,
       "source": "fastfetch.jsonc"
     },
     {
       "destination": "item.toml",
       "install": false,
       "mode": "0644",
-      "sha256": "6d2fb44014e36e07aab7308a4ec7ac74d4d7e6ac1368dd80c94daa4964b13bb1",
+      "sha256": "1673b16f31c02a385e273810a1fd22166344b40413c1139625a2ca22aec55992",
       "size": 550,
       "source": "item.toml"
-    },
-    {
-      "destination": "palette.json",
-      "install": true,
-      "mode": "0644",
-      "sha256": "3960140cfd946ede326a1cf80489e94ef547420211a9eb156a476cb7ba508ae1",
-      "size": 1452,
-      "source": "palette.json"
     },
     {
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "22278b8bf5434bab22efa1626a4c8d7095cac5b3adf32539bdc2a6f69965d810",
-      "size": 57872,
+      "sha256": "1d2250e2619ebfd734c18625acdf33bd18a568217342f434b17aa8e2a8fa9971",
+      "size": 56218,
       "source": "preview.webp"
     },
     {
       "destination": "rice.json",
       "install": true,
       "mode": "0644",
-      "sha256": "75da6e8dc23145b8400416c54b2013c4b1c8f54faf2325e3859e038ead67e781",
-      "size": 115679,
+      "sha256": "62261e7718be44e874f86fb0ae31fb9109566928ab4eff132b450af1e405e45f",
+      "size": 116095,
       "source": "rice.json"
     },
     {
@@ -69,5 +61,5 @@
   ],
   "id": "obsidian-python",
   "schema": 1,
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

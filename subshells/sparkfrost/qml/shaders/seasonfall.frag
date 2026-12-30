@@ -23,11 +23,13 @@ layout(std140, binding = 0) uniform buf {
     vec4 ink;
     vec4 accent;
     vec4 fire;
+    vec4 calm;      // two rows of words, from and to: nothing drifts there
 };
 
 #include "engrave.glsl"
 #include "flora.glsl"
 
+float row(float y, vec2 r) { return smoothstep(r.x - 16.0, r.x, y) * (1.0 - smoothstep(r.y, r.y + 16.0, y)); }
 float cover(float d) { return clamp(0.5 - d, 0.0, 1.0); }
 
 void main() {
@@ -36,6 +38,7 @@ void main() {
     vec3 pink = mix(ink.rgb, accent.rgb, 0.42), amber = vec3(0.95, 0.76, 0.36);
     float side = abs(px.x / size.x - 0.5) * 2.0;
     float dim = mix(0.45, 1.0, smoothstep(0.35, 0.95, side)) * strength;
+    dim *= 1.0 - 0.9 * max(row(px.y, calm.xy), row(px.y, calm.zw));
     float inside = cover(max(cut - px.x - px.y, cut - (size.x - px.x) - (size.y - px.y)) * 0.7071 + 1.0);
 
     // On the wind, near and far.

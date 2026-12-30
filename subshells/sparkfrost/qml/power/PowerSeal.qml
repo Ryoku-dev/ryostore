@@ -104,8 +104,8 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.digit
             mono: true
-            font.pixelSize: 12
-            color: root.blend(Theme.text3, Theme.gold, root.lit)
+            font.pixelSize: 14
+            color: root.blend(Theme.text2, Theme.gold, root.lit)
         }
     }
 

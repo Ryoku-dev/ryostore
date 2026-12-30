@@ -25,12 +25,12 @@
       "version": "1.0.0"
     },
     {
-      "accent": "#83A598",
+      "accent": "#c4c4c4",
       "author": "AmogusMc1477",
       "description": "A clean monochrome dark setup built around the Obsidian color scheme and the Python island bar style. Features crisp high-contrast pills, rounded floating islands, and a minimal distraction-free layout tailored for niri.\n\nWallpaper: flxxcky wallhaven\n\nChanges your colours, windows, bar and shell, launcher, desktop widgets, terminal prompt, wallpaper, cursor, fastfetch and lock screen. Never your keys, window rules or startup programs. You can undo it.",
       "id": "obsidian-python",
       "manifest": "manifest.json",
-      "manifestSha256": "e5656c5637cbc9d0f47e1ad6f593dbabeeb86cee8d947a3b4bcfc6c43a35ef36",
+      "manifestSha256": "a1e60c37b68447ca6318e2537301ba9d4e07f9048f7b01d1ebe6423aad7671eb",
       "name": "obsidian-python",
       "official": false,
       "path": "rices/obsidian-python",
@@ -39,12 +39,12 @@
         "screenshots/1.webp"
       ],
       "summary": "A clean monochrome dark setup built around the Obsidian color scheme and the Python island bar style.",
-      "surface": "#282828",
+      "surface": "#0c0c0c",
       "tags": [
         "lithic"
       ],
       "upstream": "https://github.com/AmogusMc1477",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "accent": "#9fc7fb",

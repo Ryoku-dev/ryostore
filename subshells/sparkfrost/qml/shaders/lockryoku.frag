@@ -79,7 +79,7 @@ float cloud(vec2 q, float up, float low) {
 // The sky without the sun's disc, in light. `up` from the horizon, in heights.
 vec3 heaven(vec2 q, float up, vec3 red, vec3 ink) {
     float r = length(q);
-    float low = smoothstep(0.42, 0.0, up);
+    float low = (1.0 - smoothstep(0.0, 0.42, up));
     vec3 c = mix(vec3(0.0030, 0.0024, 0.0030), red * 0.050 + vec3(0.004, 0.0015, 0.001), low * low);
     c += red * (0.105 * exp(-max(0.0, r - R) * 9.0) + 0.016 * exp(-max(0.0, r - R) * 2.2)) * grown;
     return c;
@@ -97,12 +97,20 @@ void main() {
     float here = shown * smoothstep(0.0, 0.6, grown);
     float flick = 0.90 + 0.06 * sin(t * 6.7) * sin(t * 3.9) + 0.07 * (eNoise(vec2(t * 7.0, 1.0)) - 0.5) + 0.35 * exp(-key * 2.5) + busy * 0.3 * sin(t * 6.0);
     vec2 uv = art.xy + (qt_TexCoord0 + look * vec2(0.0022, 0.0)) * art.zw;
+    // The same place as q gives, but fixed to the painting, on a screen of any
+    // shape: what belongs to something painted is put down by it.
+    vec2 g_ = vec2((uv.x - 0.5) * 2.33364, uv.y - 0.4);
+    float gu = size.y / art.w;
     vec2 lu = clamp(uv + vec2(0.0, (1.0 - grown) * -0.02), 0.0, 1.0);
     // The boat rides the swell, its bow a little after its stern.
     vec2 bo = (lu - vec2(0.6530, 0.8800)) / vec2(0.088, 0.075);
-    float rides = smoothstep(1.15, 0.80, max(abs(bo.x), abs(bo.y)));
+    float rides = (1.0 - smoothstep(0.80, 1.15, max(abs(bo.x), abs(bo.y))));
     float swell = (sin(t * 0.85) * 0.0011 + sin(t * 1.27 + 1.0) * 0.0004 + bo.x * 0.0011 * sin(t * 0.72 + 0.8)) * rides;
     lu.y += swell;
+    // The wind in the papers that hang from the gate's rope.
+    vec2 ro = (lu - vec2(0.2835, 0.700)) / vec2(0.050, 0.036);
+    if (max(abs(ro.x), abs(ro.y)) < 1.0)
+        lu.x += 0.0012 * (1.0 - smoothstep(0.75, 1.0, abs(ro.x))) * smoothstep(-0.85, 0.75, ro.y) * (1.0 - smoothstep(0.86, 1.0, ro.y)) * (sin(t * 1.35 + lu.x * 150.0) + 0.5 * sin(t * 2.4 + lu.x * 90.0)) * (0.7 + 0.3 * sin(t * 0.21));
     vec3 paint = texture(mask, lu).rgb;
     vec3 c = vec3(0.0);
 
@@ -123,6 +131,15 @@ void main() {
             float hh = eHash(id + 11.0), arm = 0.6 + 3.6 * hh * hh * hh;
             c += link * exp(-min(e.x, e.y) * 2.2) * smoothstep(arm + 0.7, arm - 0.3, max(e.x, e.y)) * smoothstep(R + 0.05, R + 0.32, rr) * smoothstep(0.05, 0.35, up) * (0.30 + 0.24 * sin(t * (0.7 + h * 4.0) + h * 80.0));
         }
+        // Now and then one of them falls.
+        float turnN = floor(t / 17.0), age_ = t - turnN * 17.0;
+        if (age_ < 1.1 && up > 0.3) {
+            float h1 = eHash(vec2(turnN, 5.0)), side = h1 < 0.5 ? -1.0 : 1.0;
+            vec2 from = vec2(side * (0.36 + 0.30 * fract(h1 * 7.3)), -0.36 + 0.10 * fract(h1 * 31.0)), way = normalize(vec2(side, 0.42));
+            vec2 e = q - from - way * age_ * 0.24;
+            float back = -dot(e, way), off_ = abs(dot(e, vec2(-way.y, way.x))) * unit;
+            c += link * exp(-off_ * off_ * 0.9) * step(0.0, back) * exp(-back * 22.0) * smoothstep(0.0, 0.15, age_) * (1.0 - smoothstep(0.5, 1.1, age_)) * 0.9;
+        }
         // The sun, cut in lines toward its foot; its face not quite even.
         float disc = cov(ds), low = smoothstep(-0.25, 1.0, ps.y / R);
         float cut_ = burin(px.y + sin(px.x * 0.018 + t * 0.35) * 1.4, 7.0, 1.0 - 0.60 * low);
@@ -139,7 +156,7 @@ void main() {
         float past = step(floor(turn_ + 0.5), minute + 0.01);
         c = mix(c, link, cov(near - 0.35 - 0.3 * five) * step(R + 0.010, rr) * step(rr, R + 0.018 + 0.008 * five) * (0.12 + 0.62 * past));
         // Clouds pass before the sun's foot, their edges burning.
-        float lowly = smoothstep(0.45, 0.05, up);
+        float lowly = (1.0 - smoothstep(0.05, 0.45, up));
         float d0 = min(1.0, cloud(q, up, lowly));
         if (d0 > 0.0) {
             vec2 to = normalize(-ps + 1e-4) * 0.016;
@@ -148,7 +165,7 @@ void main() {
             vec3 body = vec3(0.0065, 0.0050, 0.0055) + lred * 0.020 * lowly;
             body += lred * lit * 0.66 + lin(vec3(1.0, 0.60, 0.38)) * lit * lit * 0.36;
             // Open round the clock, or nobody could read it.
-            float veil = d0 * mix(1.0, 0.0, smoothstep(R + 0.02, R - 0.10, rr) * smoothstep(0.17, 0.05, q.y)) * grown;
+            float veil = d0 * mix(1.0, 0.0, smoothstep(R + 0.02, R - 0.10, rr) * (1.0 - smoothstep(0.05, 0.17, q.y))) * grown;
             c = mix(c, body, veil * 0.86);
         }
         // Cranes in a loose line, each beating its wings in its own time.
@@ -177,6 +194,34 @@ void main() {
             col = mix(col, lred, step(head, 0.0) * step(l.y, -0.13));
             c = mix(c, col * (0.65 + 0.35 * step(l.y, arch)), cov(d * uu) * grown * 0.92);
         }
+        // Two junks far out, homeward bound, a lamp at each bow.
+        if ((0.36 - g_.y) < 0.06 && g_.x > 0.17 && g_.x < 0.34)
+        for (int i = 0; i < 2; i++) {
+            float f = float(i), sc = 0.0165 - 0.0060 * f;
+            vec2 l = (g_ - vec2(0.262 - 0.052 * f + 0.010 * sin(t * 0.013 + f), 0.36 - 0.0085 - 0.0015 * f + 0.0004 * sin(t * 0.8 + f * 2.0))) / sc;
+            if (abs(l.x) > 1.7 || l.y > 0.6 || l.y < -2.8)
+                continue;
+            float uu = gu * sc;
+            l.x += 0.030 * l.y * sin(t * 0.6 + f * 2.0);
+            // Battened sails: the great one, its back edge a bow, and a small one before it.
+            float d = 9.0;
+            for (int j = 0; j < 2; j++) {
+                float g = float(j);
+                vec2 m = (l - vec2(0.18 - 0.86 * g, -0.42)) / (1.0 - 0.42 * g);
+                float high = clamp(-m.y / 1.95, 0.0, 1.0);
+                float left_ = -0.40 + 0.10 * high, right_ = 0.52 + 0.16 * sin(high * 2.6) - 0.30 * high * high + 0.035 * abs(sin(high * 15.7));
+                float one_ = max(max(left_ - m.x, m.x - right_), max(m.y, -m.y - 1.95 - 0.22 * m.x)) * (1.0 - 0.42 * g);
+                float rib = 0.5 - abs(fract(high * 5.0 + 0.10 * m.x) - 0.5);
+                vec3 cloth = mix(vec3(0.012, 0.006, 0.006), lred * 0.13 + link * 0.012, smoothstep(left_, right_, m.x) * smoothstep(0.04, 0.16, rib));
+                c = mix(c, cloth, cov(one_ * uu) * 0.94 * grown);
+                d = min(d, one_);
+            }
+            float mast = max(abs(l.x - 0.10) - 0.022, max(l.y, -l.y - 2.55));
+            float keel = max(max(l.y - 0.10, -l.y - 0.16 - 0.26 * l.x * l.x), abs(l.x + 0.04) - 1.05 - 0.55 * -l.y);
+            c = mix(c, vec3(0.009, 0.005, 0.005), cov(min(mast, keel) * uu) * grown);
+            vec2 lamp = l - vec2(-1.06, -0.62);
+            c += FIRE * flick * (exp(-dot(lamp, lamp) * 60.0) * 1.6 + exp(-dot(lamp, lamp) * 6.0) * 0.16) * grown;
+        }
     } else {
         // ── The sea, laid out as the eye sees it: near waves large, far ones
         // fine, and past a pixel only their shine.
@@ -187,7 +232,7 @@ void main() {
         float amp = 1.0, fr = 0.55, seen = 0.0;
         vec2 way = vec2(0.30, 1.0);
         for (int i = 0; i < 6; i++) {
-            float keep = smoothstep(1.4, 0.35, fr * dist * dist / unit * 0.9);
+            float keep = (1.0 - smoothstep(0.35, 1.4, fr * dist * dist / unit * 0.9));
             vec2 p = w * vec2(0.55, 1.0) * fr + way * t * (0.20 + 0.10 * float(i));
             float e = 0.11, h0 = eNoise(p);
             n += vec2(eNoise(p + vec2(e, 0.0)) - h0, eNoise(p + vec2(0.0, e)) - h0) / e * amp * keep;
@@ -230,6 +275,68 @@ void main() {
         float cosi = k / sqrt(k * k + 1.39 + q.x * q.x) + n.y * 0.02;
         float fres = 0.06 + 0.94 * pow(clamp(1.0 - cosi, 0.0, 1.0), 4.0);
         c = m * fres * 1.12 + vec3(0.0020, 0.0016, 0.0018) + lred * 0.006;
+        // Rings where the gate, the cranes' stone and the boat stand in it.
+        for (int i = 0; i < 4; i++) {
+            vec3 at_ = i == 0 ? vec3(-0.655, 0.118, 0.030) : i == 1 ? vec3(-0.366, 0.114, 0.012) : i == 2 ? vec3(-0.262, 0.100, 0.036) : vec3(0.360, 0.172, 0.150);
+            vec2 e = vec2(max(abs(g_.x - at_.x) - at_.z, 0.0), ((g_.y - 0.36) - at_.y) * 4.4);
+            float rr_ = length(e);
+            if (rr_ > 0.12)
+                continue;
+            float wave = 0.5 + 0.5 * sin(rr_ * 300.0 - t * 1.9 + 2.6 * eNoise(vec2(g_.x * 30.0, t * 0.5 + at_.x * 9.0)));
+            c += (lred * 0.42 + link * 0.10) * qu(wave) * exp(-rr_ * 26.0) * smoothstep(0.0, 0.010, rr_) * grown;
+        }
+        // Carp under the near water, going round one another without haste.
+        if (k > 0.115 && abs(q.x) < 0.30)
+        for (int i = 0; i < 4; i++) {
+            float f = float(i), h1 = eHash(vec2(f, 13.0)), way_ = i == 2 ? -1.0 : 1.0;
+            float a = t * (0.085 + 0.030 * h1) * way_ + f * 1.75 + 0.35 * sin(t * 0.11 + f), len = 0.032 + 0.009 * h1;
+            // The water lies flat before the eye: round it is wide and shallow.
+            vec2 r_ = vec2(0.078 + 0.030 * h1, 0.021);
+            vec2 at_ = vec2((f < 1.5 ? -0.105 : 0.070) + r_.x * cos(a), hzn + 0.183 + r_.y * sin(a));
+            vec2 e = q - at_ + vec2(0.0011 * sin(q.y * 240.0 + t * 1.3), 0.0);
+            if (max(abs(e.x), abs(e.y) * 2.5) > len * 1.35)
+                continue;
+            vec2 dir = normalize(vec2(-sin(a) * r_.x, cos(a) * r_.y * 2.5) * way_), l = vec2(e.x, e.y * 2.5);
+            l = vec2(dot(l, dir), dot(l, vec2(-dir.y, dir.x))) / len;
+            // It swims from the shoulders back.
+            float back = clamp(0.45 - l.x, 0.0, 1.6);
+            l.y += 0.085 * back * back * sin(t * 2.6 + l.x * 2.4 + f * 2.0);
+            float along = clamp((l.x + 0.74) / 1.62, 0.0, 1.0);
+            float body_ = abs(l.y) - 0.262 * pow(along, 0.62) * sqrt(max(0.0, 1.0 - qu(along))) * 1.12;
+            body_ = max(body_, abs(l.x - 0.07) - 0.81);
+            float fan = clamp((-0.62 - l.x) / 0.42, 0.0, 1.0);
+            float tail = max(max(abs(l.y) - 0.035 - 0.27 * fan * sqrt(fan), l.x + 0.62), -l.x - 1.04 + 0.26 * (1.0 - smoothstep(0.0, 0.24, abs(l.y))));
+            vec2 w = vec2(l.x - 0.36, abs(l.y) - 0.15);
+            w = vec2(w.x * 0.80 + w.y * 0.60, w.y * 0.80 - w.x * 0.60);
+            float fin = (length(w * vec2(2.3, 1.0) - vec2(0.0, 0.13)) - 0.15) * 0.6;
+            float px_ = len * unit * 0.75;
+            float spot = smoothstep(0.44, 0.52, eNoise(l * vec2(2.6, 2.2) + f * 11.0 + 3.0));
+            vec3 white = lin(vec3(0.96, 0.88, 0.80)), orange = lin(vec3(0.98, 0.36, 0.08));
+            vec3 skin = i == 1 ? lin(vec3(0.98, 0.62, 0.16)) : i == 3 ? orange : mix(white, orange, spot);
+            skin *= 0.45 + 0.55 * (1.0 - smoothstep(-0.16, 0.0, body_));
+            skin *= 1.0 - 0.7 * exp(-dot((vec2(l.x - 0.70, abs(l.y) - 0.10)) * 26.0, (vec2(l.x - 0.70, abs(l.y) - 0.10)) * 26.0));
+            // Below the light on the water, now nearer, now deeper.
+            float seen_ = (0.60 + 0.16 * sin(t * 0.17 + f * 2.2)) * (0.80 + 0.35 * (1.0 - smoothstep(-0.3, 0.2, streak * 2.0))) * grown;
+            c *= 1.0 - 0.45 * (1.0 - smoothstep(-0.15, 0.30, min(body_, tail))) * seen_;
+            c = mix(c, skin * 0.42 + lred * 0.10, cov(min(tail, fin) * px_) * seen_ * 0.62);
+            c = mix(c, skin * 0.80 + lred * 0.05, cov(body_ * px_) * seen_);
+        }
+        // Leaves that have come down ride the water.
+        for (int i = 0; i < 6; i++) {
+            float f = float(i), h1 = eHash(vec2(f, 47.0)), h2 = fract(h1 * 53.7), kk = 0.045 + 0.165 * fract(f * 0.618 + 0.2), side = 0.5 * size.x / unit + 0.05;
+            vec2 at_ = vec2((fract(h1 + t * (0.0009 + 0.0010 * h2)) * 2.0 - 1.0) * side, hzn + kk + 0.0012 * sin(t * (0.6 + 0.4 * h2) + f));
+            float r = 0.0060 + 0.050 * kk;
+            vec2 e = (q - at_) / r;
+            if (max(abs(e.x), abs(e.y) * 2.2) > 1.3)
+                continue;
+            float dark = (1.0 - smoothstep(0.2, 1.2, length(e * vec2(1.0, 2.2) - vec2(0.0, 0.25))));
+            vec2 l = turn(vec2(e.x, e.y * 2.2), h1 * 6.28 + 0.5 * sin(t * 0.13 + f * 3.0));
+            c *= 1.0 - 0.35 * dark * grown;
+            if (max(abs(l.x), abs(l.y)) < 0.98) {
+                vec4 lf = texture(leaves, vec2((clamp(l.x * 0.49 + 0.5, 0.02, 0.98) + floor(h2 * 4.0)) / 4.0, l.y * 0.49 + 0.5));
+                c = mix(c, lin(lf.rgb / max(lf.a, 0.02)) * (0.85 + 0.35 * exp(-abs(q.x) * 4.0)), lf.a * 0.95 * grown);
+            }
+        }
         // ── Paper lanterns set on the water for those who are far away: they
         // drift out past the gate, each with its light broken under it.
         // One to a stretch of water, so only the two nearest are looked at.
@@ -278,7 +385,15 @@ void main() {
         vec3 m = paint;
         vec3 l = lin(texture(land, lu).rgb) * 1.35;
         l += lin(m.ggg) * mix(lred, lin(vec3(1.0, 0.62, 0.42)), 0.22) * 1.55;
-        l += lin(m.bbb) * FIRE * flick * 2.1;
+        float lit_ = flick;
+        // Someone goes by behind the paper windows of the house on the left,
+        // and in the pagoda a floor grows dim while another is lit.
+        if (up > 0.0 && abs(lu.x - 0.185) < 0.050 && abs(lu.y - 0.745) < 0.022) {
+            float walk = mix(0.138, 0.232, clamp((fract(t / 31.0) * 31.0 - 4.0) / 13.0, 0.0, 1.0));
+            lit_ *= 1.0 - 0.82 * exp(-sq((lu.x - walk + 0.0016 * (1.0 - smoothstep(0.728, 0.735, lu.y))) / (0.0030 - 0.0012 * (1.0 - smoothstep(0.732, 0.738, lu.y)))));
+        } else if (abs(lu.x - 0.760) < 0.034 && lu.y > 0.47 && lu.y < 0.69)
+            lit_ *= 0.38 + 0.72 * smoothstep(0.30, 0.52, eNoise(vec2(floor((lu.y - 0.470) / 0.0440) * 7.3, t * 0.045)));
+        l += lin(m.bbb) * FIRE * lit_ * 2.1;
         // The sun's light eats into the edges that stand before it.
         l += lred * 0.055 * exp(-max(0.0, length(ps) - R) * 7.0) * step(0.0, up);
         c = mix(c, l + c * (1.0 - m.r), here);
@@ -289,6 +404,35 @@ void main() {
         float high = exp(-sq((up - 0.075) * 20.0)) * smoothstep(0.42, 0.75, fbm(vec2(q.x * 2.0 + t * 0.011 + 8.0, up * 22.0)));
         c = mix(c, lred * 0.11 + link * 0.050, clamp(bank * 0.95 + high * 0.34, 0.0, 0.75) * smoothstep(0.2, 0.9, grown));
     }
+
+    // Smoke from two hearths, leaning with the wind.
+    if ((0.36 - g_.y) > 0.03 && (0.36 - g_.y) < 0.30 && abs(g_.x) > 0.44)
+    for (int i = 0; i < 2; i++) {
+        vec2 from = i == 0 ? vec2(-0.742, 0.303) : vec2(0.862, 0.300);
+        float h = from.y - g_.y;
+        if (h < 0.0 || h > 0.24)
+            continue;
+        float wide_ = 0.0035 + 0.085 * h, mid = from.x + 0.30 * h * h * 4.0 + 0.012 * sin(h * 26.0 - t * 0.42 + float(i)) * smoothstep(0.0, 0.12, h);
+        float e = (g_.x - mid) / wide_;
+        if (abs(e) > 2.2)
+            continue;
+        float puff = fbm(vec2(e * 0.85 + float(i) * 9.0, h * 34.0 - t * 0.30));
+        c = mix(c, lred * 0.12 + link * 0.115, clamp(exp(-e * e * 1.1) * smoothstep(0.18, 0.72, puff) * smoothstep(0.0, 0.010, h) * exp(-h * 9.0) * 0.62, 0.0, 0.6) * here);
+    }
+    // Snow blown off the mountain's top.
+    if (abs(g_.x + 0.255) < 0.17 && abs(g_.y - 0.102) < 0.045) {
+        float go_ = (g_.x + 0.405) / 0.30, e = (g_.y - 0.109 + 0.024 * go_ - 0.006 * sin(g_.x * 22.0 - t * 0.35)) / (0.004 + 0.018 * max(go_, 0.0));
+        float dust = fbm(vec2(g_.x * 15.0 - t * 0.17, g_.y * 46.0 + t * 0.02));
+        c = mix(c, link * 0.30 + lred * 0.16, exp(-e * e) * smoothstep(0.30, 0.75, dust) * smoothstep(0.0, 0.12, go_) * (1.0 - smoothstep(0.25, 1.0, go_)) * 0.80 * here);
+    }
+    // Moths about the stone lantern.
+    vec2 mo = (g_ - vec2(0.763, 0.424)) * gu;
+    if (dot(mo, mo) < 5200.0 * sq(gu / 1080.0))
+        for (int i = 0; i < 4; i++) {
+            float f = float(i), a = t * (1.1 + 0.37 * f) + f * 1.9;
+            vec2 e = mo - vec2(cos(a) + 0.45 * sin(a * 2.7 + f), 0.62 * sin(a * 1.31) + 0.35 * cos(a * 3.3)) * (24.0 + 7.0 * f) * gu / 1080.0;
+            c += lin(vec3(1.0, 0.80, 0.50)) * exp(-dot(e * vec2(0.6 + 0.4 * abs(sin(t * 19.0 + f)), 1.0), e) * 0.42) * 0.55 * here;
+        }
 
     // Fireflies over the reeds and the near rocks, one to a square at most.
     if (up < 0.15 && up > -0.27 && abs(q.x) > 0.30) {
@@ -330,7 +474,7 @@ void main() {
         float s = q.x < 0.0 ? 0.0 : 1.0;
         vec2 bu = art.xy + (qt_TexCoord0 + look * vec2(0.0075, 0.0045)) * art.zw;
         float reach_ = abs(bu.x - 0.5);
-        float free = smoothstep(0.50, 0.16, reach_) + bu.y * 0.8;       // how far from where it is held
+        float free = (1.0 - smoothstep(0.16, 0.50, reach_)) + bu.y * 0.8;       // how far from where it is held
         float gust = 0.6 + 0.4 * sin(t * 0.21 + s);
         vec2 mv = vec2(sin(t * 0.62 + 1.7 * s + bu.y * 5.0), cos(t * 0.53 + 2.1 * s + bu.x * 6.0)) * vec2(0.0026, 0.0040) * free * gust;
         // Each leaf besides, a little.

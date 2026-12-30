@@ -9,7 +9,7 @@ WidgetButton {
   property real slotSize: Style.bar.iconSlot
   property real opticalSize: Style.bar.iconCanvas
   property real iconSize: Math.min(Style.bar.iconSize, opticalSize)
-  property real visualIconSize: Style.bar.iconSize
+  readonly property real visualIconSize: Style.bar.iconSize
   readonly property real canvasSize: Math.max(visualIconSize, opticalSize)
   property string labelText: ""
   property bool debugOpticalBounds: Quickshell.env("OMARCHY_DEBUG_BAR_ICONS") === "1"
@@ -87,7 +87,7 @@ WidgetButton {
         anchors.fill: parent
         visible: root.iconComponent === null
         text: root.text
-        fontFamily: root.iconFontFamily
+        fontFamily: root.fontFamily
         fontSize: root.fontSize
         paintedSize: root.visualIconSize
         color: root.active && root.useActiveColor ? root.activeColor : root.foreground

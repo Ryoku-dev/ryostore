@@ -31,7 +31,6 @@ ToolTip {
   padding: 0
 
   background: BorderSurface {
-    shadowSection: "tooltip"
     color: root.panelBackground
     borderSpec: root.panelBorderSpec
     radius: Style.cornerRadius

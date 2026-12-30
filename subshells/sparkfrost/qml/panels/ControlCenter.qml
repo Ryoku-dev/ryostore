@@ -123,18 +123,9 @@ Column {
                 weight: Font.Medium
             }
             Txt {
-                text: "·"
+                text: I18n.t("upFor") + " " + Sys.formatUptime(Sys.uptime)
                 font.pixelSize: 13
-                color: Theme.text3
-            }
-            Txt {
-                text: I18n.cap(I18n.t("upFor"))
-                font.pixelSize: 12
-                color: Theme.gold
-            }
-            Txt {
-                text: Sys.formatUptime(Sys.uptime)
-                font.pixelSize: 12
+                color: Theme.text2
             }
         }
     }
@@ -274,6 +265,7 @@ Column {
 
             GlyphBtn {
                 id: muteBtn
+                x: -7
                 anchors.verticalCenter: parent.verticalCenter
                 icon: Audio.muted ? "volumeMute" : "volume"
                 iconSize: 18
@@ -282,7 +274,7 @@ Column {
                 onClicked: Audio.toggleMute()
             }
             Slider {
-                x: muteBtn.width + 6
+                x: muteBtn.width + 1
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - x - 40
                 from: 0
@@ -409,7 +401,7 @@ Column {
         order: 10
 
         Txt {
-            text: "+" + (Mixer.streams.length - 3) + " · " + I18n.t("mixer")
+            text: "+" + (Mixer.streams.length - 3) + ", " + I18n.t("mixer")
             font.pixelSize: 12
             color: moreMouse.containsMouse ? Theme.select : Theme.gold
 
@@ -465,7 +457,7 @@ Column {
     SectionLabel {
         visible: Notifs.count > 0
         width: root.width
-        text: I18n.t("notifications") + " · " + Notifs.count
+        text: I18n.t("notifications") + " (" + Notifs.count + ")"
         action: I18n.t("clearAll")
         order: 11
         onActionClicked: Notifs.clearAll()
@@ -495,9 +487,8 @@ Column {
 
         Txt {
             text: I18n.t("cpu") + " " + Math.round(Sys.cpu * 100) + "%    " + I18n.t("ram") + " " + Sys.formatBytes(Sys.memUsed, true) + " / " + Sys.formatBytes(Sys.memTotal, true) + (Thermals.cpu > 0 ? "    " + Math.round(Thermals.cpu) + " °C" : "")
-            mono: true
-            font.pixelSize: 10
-            color: Theme.alpha(Theme.text2, 0.7)
+            font.pixelSize: 12
+            color: Theme.text2
         }
     }
 }

@@ -190,7 +190,10 @@ Column {
 
                     sourceComponent: TrayMenu {
                         item: app.modelData
-                        onDone: ShellState.close()
+                        onDone: {
+                            root.menuOf = null;
+                            ShellState.close();
+                        }
                     }
                 }
             }

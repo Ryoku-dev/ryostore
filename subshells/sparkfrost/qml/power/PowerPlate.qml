@@ -283,33 +283,14 @@ FocusScope {
                 color: Theme.text2
             }
         }
-        Row {
+        KeyHints {
             anchors.horizontalCenter: parent.horizontalCenter
             y: root.height - height - Math.max(24, root.height * 0.045)
-            spacing: 26
+            spacing: 22
             opacity: root.part(0.5, 0.5)
-
-            Repeater {
-                model: [["← →", "pwKeyPick"], ["Enter", "pwKeyDo"], ["Esc", "lnKeyClose"]]
-
-                delegate: Row {
-                    id: hint
-                    required property var modelData
-                    spacing: 8
-                    Txt {
-                        text: hint.modelData[0]
-                        mono: true
-                        font.pixelSize: 12
-                        // Under it is the ink, dark by day too.
-                        color: Theme.light && Theme.ryoku ? "#D9B98C" : Theme.gold
-                    }
-                    Txt {
-                        text: I18n.t(hint.modelData[1])
-                        font.pixelSize: 12
-                        color: Theme.light && Theme.ryoku ? "#CDC4BA" : Theme.text2
-                    }
-                }
-            }
+            keys: [["← →", "pwKeyPick"], ["Enter", "pwKeyDo"], ["Esc", "lnKeyClose"]]
+            // Under it is the ink, dark by day too.
+            wordColor: Theme.light && Theme.ryoku ? "#CDC4BA" : Theme.text1
         }
     }
 }

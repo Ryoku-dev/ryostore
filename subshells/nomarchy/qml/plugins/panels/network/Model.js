@@ -53,15 +53,11 @@ function parseActiveApSignal(raw) {
 // login page. Never execute or automatically open an untrusted Location header.
 var captivePortalUrl = "http://ping.omacom.io/nm-check.txt"
 
-function connectivityState(kind, connectivity, states, checksEnabled, limitedSettled, portalIface) {
+function connectivityState(kind, connectivity, states, checksEnabled, limitedSettled) {
   if (kind === "disconnected") return "none"
   // Ignore stale cached results when the operator has disabled probing.
   if (!checksEnabled) return "unknown"
   if (connectivity === states.Portal) return "portal"
-  // NetworkManager ranks Limited (3) above Portal (2), so on a multi-NIC host
-  // with another Limited link global connectivity stays Limited even while one
-  // link reports portal. Promote non-Full states when a link reports portal.
-  if (connectivity !== states.Full && portalIface) return "portal"
   // NetworkManager reports Limited for every fresh link until its first probe
   // answers, so it is only an outage once it has held.
   if (connectivity === states.Limited) return limitedSettled ? "limited" : "unknown"
@@ -453,29 +449,14 @@ function networkFailureReason(reason, needsCredentials, reasons, tr) {
 
 // Whether a failed connect should reopen the passphrase prompt. NoSecrets
 // means credentials are missing only for a network that actually uses them.
-// An auth timeout means the saved passphrase is wrong, and on personal
-// WPA3/SAE a wrong passphrase can fail before association and reach
-// NetworkManager as WifiNetworkLost ("ssid-not-found"), so reprompt there too
-// -- omarchy-network-wifi overwrites the stored PSK on submit. Enterprise
-// profiles are excluded from WifiNetworkLost so out-of-range failures do not
-// prompt to create a new PEAP profile.
-function shouldRepromptPassphrase(reason, needsCredentials, reasons, isEnterprise) {
+// An auth timeout on such a network means the saved passphrase is wrong (the
+// same profile a first failed attempt leaves behind as "known"), so the user
+// needs a chance to re-enter it -- connectWithPsk overwrites the stored PSK on
+// submit.
+function shouldRepromptPassphrase(reason, needsCredentials, reasons) {
   var r = reasons || {}
   if (!needsCredentials) return false
-  if (reason === r.NoSecrets || reason === r.WifiAuthTimeout) return true
-  return !isEnterprise && reason === r.WifiNetworkLost
-}
-
-// NetworkManager failures also fail rollcall, even with a working driver.
-function parseWifiRollcallMissing(raw) {
-  try {
-    var report = JSON.parse(raw)
-    return Array.isArray(report.checks) && report.checks.some(function(check) {
-      return check && check.id === "wifi" && check.result === "fail" && check.reason === "no-interface"
-    })
-  } catch (e) {
-    return false
-  }
+  return reason === r.NoSecrets || reason === r.WifiAuthTimeout
 }
 
 if (typeof module !== "undefined") {
@@ -511,9 +492,7 @@ if (typeof module !== "undefined") {
     enterpriseConnectScript: enterpriseConnectScript,
     requiresCredentials: requiresCredentials,
     canForgetNetwork: canForgetNetwork,
-    wifiCredentialValidationError: wifiCredentialValidationError,
     networkFailureReason: networkFailureReason,
-    shouldRepromptPassphrase: shouldRepromptPassphrase,
-    parseWifiRollcallMissing: parseWifiRollcallMissing
+    shouldRepromptPassphrase: shouldRepromptPassphrase
   }
 }

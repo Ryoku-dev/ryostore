@@ -37,16 +37,12 @@ Item {
   property int applySerial: 0
   property string doneFile: ""
   property string filterText: ""
-  // The group of themes that is open, if one is.
-  property string group: ""
   property var doneFilesToRelease: []
   // Themes and backgrounds open from rows the shell already holds, so the
   // picker shows without waiting on a directory scan; each open refreshes them
   // behind it.
   property string themeRows: ""
   property bool themeMode: false
-  // A caller's generic picker over theme previews, opened with --theme-delete.
-  property bool themeDeleteMode: false
   property bool themeOpenPending: false
   property string backgroundRows: ""
   property bool backgroundMode: false
@@ -164,15 +160,15 @@ Item {
     var path = currentPath()
     if (!path) return filterText ? Commons.I18n.t("common.noMatches") : ""
 
-    return ImagePickerModel.isMore(path) ? Commons.I18n.t("imagePicker.moreThemes") : labelForPath(path)
+    return labelForPath(path)
   }
 
   function itemMatches(index) {
-    return ImagePickerModel.itemMatches(imageArray, index, filterText, group)
+    return ImagePickerModel.itemMatches(imageArray, index, filterText)
   }
 
   function firstMatchingIndex() {
-    return ImagePickerModel.firstMatchingIndex(imageArray, filterText, group)
+    return ImagePickerModel.firstMatchingIndex(imageArray, filterText)
   }
 
   function disarmPointer() {
@@ -225,18 +221,10 @@ Item {
     disarmPointer()
     filterText = nextFilterText
 
-    // The card for more themes matches everything, so it gives way to a theme.
-    var next = ImagePickerModel.isMore(currentPath()) ? firstMatchingIndex()
-      : ImagePickerModel.nextSelectedIndexForFilter(imageArray, selectedIndex, filterText, group)
-    if (next >= 0) selectedIndex = next
-  }
-
-  // Opens a group, or leaves it with "", and selects path if it's there.
-  function showGroup(name, path) {
-    disarmPointer()
-    filterText = ""
-    group = name
-    selectedIndex = ImagePickerModel.nextSelectedIndexForFilter(imageArray, ImagePickerModel.indexForSelectedImage(imageArray, path), "", name)
+    if (!itemMatches(selectedIndex)) {
+      var first = ImagePickerModel.nextSelectedIndexForFilter(imageArray, selectedIndex, filterText)
+      if (first >= 0) selectedIndex = first
+    }
   }
 
   function releaseNextDoneFile() {
@@ -254,19 +242,8 @@ Item {
   }
 
   function applySelected() {
-    if ((themeMode || themeDeleteMode) && (deleteThemeProc.running || awaitingDeleteRefresh)) return
+    if (themeMode && (deleteThemeProc.running || awaitingDeleteRefresh)) return
     var path = currentPath()
-
-    if (ImagePickerModel.isMore(path)) {
-      cancel()
-      shell.summon("omarchy.theme-browser", JSON.stringify({ search: filterText }))
-      return
-    }
-
-    if (ImagePickerModel.isGroup(path)) {
-      showGroup(labelForPath(path), currentThemePreview() || selectedImage)
-      return
-    }
 
     if (themeMode) {
       themeMode = false
@@ -336,10 +313,8 @@ Item {
     var newImages = ImagePickerModel.loadRows(rows)
 
     root.loadedImageRows = rows
-    // Its themes may be gone.
-    if (!newImages.some(function(image) { return image.group === root.group })) root.group = ""
     var nextIndex = root.indexForSelectedImage(newImages)
-    root.selectedIndex = ImagePickerModel.nextSelectedIndexForFilter(newImages, nextIndex, root.filterText, root.group)
+    root.selectedIndex = ImagePickerModel.nextSelectedIndexForFilter(newImages, nextIndex, root.filterText)
     root.neighborImagesEnabled = false
     root.imageArray = newImages
     root.imagesLoaded = true
@@ -363,7 +338,6 @@ Item {
 
     requestSerial += 1
     themeMode = false
-    themeDeleteMode = false
     themeOpenPending = false
     backgroundMode = false
     backgroundOpenPending = false
@@ -377,7 +351,6 @@ Item {
     showLabels = nextShowLabels === true || nextShowLabels === "true"
     filterable = nextFilterable === true || nextFilterable === "true"
     filterText = ""
-    group = ""
     layoutSettled = false
     disarmPointer()
 
@@ -412,7 +385,7 @@ Item {
 
   property var imageArray: []
   onImageArrayChanged: disarmPointer()
-  readonly property var matchingImageIndices: ImagePickerModel.matchingIndices(imageArray, filterText, group)
+  readonly property var matchingImageIndices: ImagePickerModel.matchingIndices(imageArray, filterText)
   onMatchingImageIndicesChanged: updateVisibleItems()
   onSelectedIndexChanged: updateVisibleItems()
   // Ryoku: no boot intro to prepare per theme; Ryoku owns the boot splash.
@@ -427,23 +400,6 @@ Item {
       var item = imageCards.itemAt(i)
       if (item && item.selected && item.previewReady) neighborImagesEnabled = true
     }
-  }
-
-  function imageCardAt(x, y) {
-    var top = null
-    for (var i = 0; i < imageCards.count; i++) {
-      var item = imageCards.itemAt(i)
-      if (!item || !item.visible || item.height <= 0) continue
-      var localY = y - item.y
-      if (localY < 0 || localY >= item.height) continue
-      var t = localY / item.height
-      var left = item.topLeft + (item.bottomLeft - item.topLeft) * t
-      var right = item.topRight + (item.bottomRight - item.topRight) * t
-      var localX = x - item.x
-      if (localX < left || localX >= right) continue
-      if (!top || item.z >= top.z) top = item
-    }
-    return top
   }
 
   ListModel { id: visibleImages }
@@ -514,7 +470,7 @@ Item {
       if (rows) {
         openBackgroundRows()
       } else {
-        Util.notify(Commons.I18n.t("theme.noBackground"), "", "low")
+        Util.execDetached("omarchy-notification-send \"$(omarchy-i18n theme.noBackground)\" -t 2000")
       }
     } else if (changed && backgroundMode && opened) {
       if (rows) {
@@ -524,7 +480,7 @@ Item {
       } else {
         backgroundMode = false
         root.opened = false
-        Util.notify(Commons.I18n.t("theme.noBackground"), "", "low")
+        Util.execDetached("omarchy-notification-send \"$(omarchy-i18n theme.noBackground)\" -t 2000")
       }
     }
   }
@@ -550,7 +506,7 @@ Item {
   }
 
   function canDeleteSelectedTheme() {
-    return (themeMode || themeDeleteMode) && !deleteThemeProc.running && !awaitingDeleteRefresh && stockThemesKnown && ImagePickerModel.canDeleteTheme(selectedThemeName(), extraThemeNames, stockThemeNames)
+    return themeMode && !deleteThemeProc.running && !awaitingDeleteRefresh && stockThemesKnown && ImagePickerModel.canDeleteTheme(selectedThemeName(), extraThemeNames, stockThemeNames)
   }
 
   function requestDeleteSelectedTheme() {
@@ -573,26 +529,19 @@ Item {
     pendingDeleteTheme = ""
     if (!name || deleteThemeProc.running) return
     // Keep the user's place in the list once the deleted theme is gone.
-    if (name === selectedThemeName()) deleteSelectionPath = ImagePickerModel.replacementSelectionPath(imageArray, selectedIndex, filterText, group)
+    if (name === selectedThemeName()) deleteSelectionPath = ImagePickerModel.replacementSelectionPath(imageArray, selectedIndex, filterText)
     deleteThemeProc.command = ["omarchy-theme-remove", name]
     deleteThemeProc.running = true
   }
 
-  // The card that opens the theme browser comes after every theme.
-  function withMoreThemes(rows) {
-    return rows.trim() + "\nmore:\t" + scriptPath("more-themes.webp")
-  }
-
   function updateThemeRows(rows) {
-    // Measured against the rows on screen: the theme switcher's generic open
-    // shows rows that never pass through themeRows.
-    var changed = rows !== imageRows
+    var changed = rows !== themeRows
     themeRows = rows
 
     if (themeOpenPending) {
       themeOpenPending = false
       if (rows) openThemeRows()
-    } else if (changed && rows && (themeMode || themeDeleteMode) && opened) {
+    } else if (changed && rows && themeMode && opened) {
       // A theme was added or removed since the rows were last read. Keep the
       // user's place in the carousel rather than jumping back to the current;
       // a just-deleted selection lands on the theme before it.
@@ -608,8 +557,6 @@ Item {
     id: themeNameFile
     path: root.stateHome + "/ryoku/subshells/nomarchy/current/theme.name"
     watchChanges: true
-    // A theme installed since the rows were read is there at the next open.
-    onLoaded: if (root.themeRows && !root.currentThemePreview()) root.refreshThemeRows()
     onFileChanged: {
       reload()
       root.backgroundRowsGeneration += 1
@@ -679,7 +626,7 @@ Item {
     property bool queued: false
     command: ["omarchy-theme-switcher", "--print-rows"]
     stdout: StdioCollector {
-      onStreamFinished: root.updateThemeRows(root.withMoreThemes(String(text || "")))
+      onStreamFinished: root.updateThemeRows(String(text || "").trim())
     }
     onExited: {
       if (queued) {
@@ -746,7 +693,7 @@ Item {
   }
 
   function selectedImageIndex() {
-    return ImagePickerModel.nextSelectedIndexForFilter(imageArray, indexForSelectedImage(imageArray), filterText, group)
+    return indexForSelectedImage(imageArray)
   }
 
   Process {
@@ -880,8 +827,6 @@ Item {
             if (event.key === Qt.Key_Escape) {
               if (root.filterText) {
                 root.updateFilter("")
-              } else if (root.group) {
-                root.showGroup("", "group:" + root.group)
               } else {
                 root.cancel()
               }
@@ -924,13 +869,9 @@ Item {
               readonly property string fileName: imageData ? imageData.fileName : ""
               readonly property string thumbnailPath: imageData ? imageData.thumbnailPath : ""
 
-              // The themes in a group, side by side on its card.
-              readonly property var strips: imageData && imageData.previews || []
-              property int stripsReady: 0
-
               readonly property bool selected: imageIndex === root.selectedIndex
               readonly property bool previewReady: image.status === Image.Ready || image.status === Image.Error
-              readonly property bool previewSettled: !thumbnailPath || (previewReady && stripsReady >= strips.length)
+              readonly property bool previewSettled: !thumbnailPath || previewReady
               onPreviewSettledChanged: if (previewSettled) root.maybeReveal()
               onSelectedChanged: if (selected && previewReady) root.neighborImagesEnabled = true
 
@@ -1004,94 +945,9 @@ Item {
                   onStatusChanged: if (item.selected && (status === Image.Ready || status === Image.Error)) root.neighborImagesEnabled = true
                 }
 
-                Repeater {
-                  model: item.strips
-
-                  Item {
-                    id: strip
-                    required property int index
-                    required property string modelData
-                    readonly property real bandWidth: (item.width - item.skAbs) / item.strips.length
-                    readonly property real leftTop: root.skewOffset >= 0 ? item.skAbs : 0
-                    readonly property real leftBottom: root.skewOffset >= 0 ? 0 : item.skAbs
-                    readonly property real overlap: index < item.strips.length - 1 ? 2 : 0
-
-                    visible: item.selected
-                    x: bandWidth * index
-                    width: Math.ceil(bandWidth + item.skAbs + overlap)
-                    height: item.height
-
-                    // Anti-aliased parallelogram mask matching the outer card, instead
-                    // of a sheared `clip: true` stencil which staircases the diagonal.
-                    Item {
-                      id: stripMask
-                      anchors.fill: parent
-                      visible: false
-                      layer.enabled: item.selected && maskShape.layer.enabled
-
-                      Shape {
-                        anchors.fill: parent
-                        antialiasing: true
-                        preferredRendererType: Shape.CurveRenderer
-                        ShapePath {
-                          fillColor: "white"
-                          strokeColor: "transparent"
-                          startX: strip.leftTop; startY: 0
-                          PathLine { x: strip.leftTop + strip.bandWidth + strip.overlap; y: 0 }
-                          PathLine { x: strip.leftBottom + strip.bandWidth + strip.overlap; y: strip.height }
-                          PathLine { x: strip.leftBottom; y: strip.height }
-                          PathLine { x: strip.leftTop; y: 0 }
-                        }
-                      }
-                    }
-
-                    Image {
-                      anchors.fill: parent
-                      layer.enabled: stripMask.layer.enabled
-                      layer.smooth: true
-                      layer.effect: MultiEffect {
-                        maskEnabled: true
-                        maskSource: stripMask
-                        maskThresholdMin: 0.3
-                        maskSpreadAtMin: 0.3
-                      }
-                      source: image.source != "" ? Util.fileUrl(strip.modelData) : ""
-                      sourceSize.height: image.sourceSize.height
-                      fillMode: Image.PreserveAspectCrop
-                      asynchronous: true
-                      cache: false
-                      smooth: true
-                      onStatusChanged: if (status === Image.Ready || status === Image.Error) item.stripsReady += 1
-                    }
-                  }
-                }
-
                 Rectangle {
                   anchors.fill: parent
                   color: Util.alpha(root.dimColor, item.selected ? 0 : 0.42)
-                }
-              }
-
-              Rectangle {
-                anchors.centerIn: parent
-                visible: ImagePickerModel.isMore(item.filePath)
-                width: item.selected ? Style.space(140) : Style.space(56)
-                height: width
-                radius: width / 2
-                color: Util.alpha(root.dimColor, 0.7)
-
-                Repeater {
-                  model: [0, 90]
-
-                  Rectangle {
-                    required property int modelData
-                    anchors.centerIn: parent
-                    width: parent.width * 0.4
-                    height: parent.width * 0.06
-                    radius: height / 2
-                    rotation: modelData
-                    color: root.foreground
-                  }
                 }
               }
 
@@ -1141,12 +997,12 @@ Item {
 
         Text {
           textFormat: Text.PlainText
-          visible: root.filterable && text !== ""
+          visible: root.filterable && root.filterText
           anchors.top: selectedLabel.bottom
           anchors.topMargin: Style.space(8)
           anchors.horizontalCenter: carousel.horizontalCenter
           width: root.expandedWidth
-          text: root.filterText || root.group
+          text: root.filterText
           color: root.foreground
           opacity: 0.85
           style: Text.Outline
@@ -1168,16 +1024,7 @@ Item {
         anchors.fill: parent
         enabled: root.scrubAnchor !== null
         cursorShape: Qt.PointingHandCursor
-        onClicked: function(mouse) {
-          var point = scrubBand.mapToItem(carousel, mouse.x, mouse.y)
-          var clicked = root.imageCardAt(point.x, point.y)
-          if (clicked && !clicked.selected) {
-            root.disarmPointer()
-            root.select(clicked.imageIndex)
-          } else {
-            root.applySelected()
-          }
-        }
+        onClicked: root.applySelected()
       }
 
       HoverHandler {

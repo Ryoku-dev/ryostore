@@ -3,7 +3,6 @@ import QtQuick.Layouts
 import Quickshell
 import Ryoku.Ui.Singletons
 import nomarchy.Commons
-import nomarchy.Commons as Commons
 import nomarchy.Ui
 
 BarWidget {

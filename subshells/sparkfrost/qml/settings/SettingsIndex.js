@@ -128,6 +128,21 @@ var pages = [
             ["wsMusic", "spaces visual sound motion", ""],
         ] },
     ] },
+    { page: "dock", sections: [
+        { key: "secDock", tags: "visual system", words: "dock taskbar bara aplicatii apps pinned fixate", extra: false, rows: [
+            ["dock", "visual system", "taskbar bara aplicatii programe pinned"],
+            ["dockEdge", "visual", "jos stanga dreapta sus bottom left right top pozitie position"],
+            ["dockSize", "visual", "marime mare mic size big small icons"],
+            ["dockHide", "visual", "ascunde autohide auto hide"],
+            ["dockMagnify", "visual motion", "marire zoom hover"],
+        ] },
+        { key: "secWindows", tags: "system visual", words: "ferestre windows overview expose super tab alt", extra: true, rows: [
+            ["winEffect", "motion", "gheata cerneala animatie"],
+            ["winShots", "visual", "poze imagini preview"],
+            ["winLive", "motion perf", "live"],
+            ["winDim", "visual", "intuneric fundal"],
+        ] },
+    ] },
     { page: "launcher", sections: [
         { key: "secLnOpen", tags: "system", words: "launcher lansator super space", extra: false, rows: [
             ["lnKey", "system", "super space launcher lansator tasta key shortcut ryoku"],
@@ -148,24 +163,12 @@ var pages = [
         ] },
         { key: "secLnFind", tags: "system", words: "launcher lansator search cautare", extra: false, rows: [
             ["launcherGames", "game", "launcher lansator steam heroic lutris epic gog jocuri"],
+            ["hikari", "game system", "hikari hikarid launcher jocuri games ryoku epic gog steam"],
             ["launcherWeb", "system", "launcher lansator google duckduckgo brave internet"],
             ["launcherWays", "system", "launcher lansator administrator root sandbox offline gamemode mangohud"],
             ["clipKeep", "system", "launcher lansator clipboard copiere copiate istoric history lipire paste"],
             ["launcherHideTitles", "system", "launcher lansator titluri titles ferestre windows ascunde hide privacy streaming screenshot poza"],
             ["launcherLearn", "system", "launcher lansator istoric history favorite privacy"],
-        ] },
-        { key: "secWindows", tags: "system visual", words: "ferestre windows overview expose super tab alt", extra: true, rows: [
-            ["winEffect", "motion", "gheata cerneala animatie"],
-            ["winShots", "visual", "poze imagini preview"],
-            ["winLive", "motion perf", "live"],
-            ["winDim", "visual", "intuneric fundal"],
-        ] },
-        { key: "secPower", tags: "system visual", words: "oprire inchide shutdown power reboot", extra: false, rows: [
-            ["powerTry", "system", "oprire repornire deconectare adormire shutdown reboot logout sleep"],
-            ["powerEffect", "motion", "gheata cerneala animatie"],
-            ["powerAsk", "system", "confirmare sigur confirm"],
-            ["powerSkip", "system", "butoane ascunde"],
-            ["powerDim", "visual", "intuneric fundal"],
         ] },
     ] },
     { page: "identity", sections: [
@@ -260,11 +263,6 @@ var pages = [
             ["gameCost", "game perf", ""],
         ] },
     ] },
-    { page: "language", sections: [
-        { key: "tab_language", tags: "text", words: "", extra: false, rows: [
-            ["interfaceLanguage", "text", "limba romana engleza japoneza"],
-        ] },
-    ] },
     { page: "motion", sections: [
         { key: "secMotion", tags: "motion", words: "", extra: false, rows: [
             ["speed", "motion perf", "viteza repede incet"],
@@ -292,7 +290,10 @@ var pages = [
             ["plateRim", "visual motion color", ""],
         ] },
     ] },
-    { page: "weather", sections: [
+    { page: "region", sections: [
+        { key: "tab_language", tags: "text", words: "", extra: false, rows: [
+            ["interfaceLanguage", "text", "limba romana engleza japoneza"],
+        ] },
         { key: "secPlace", tags: "sky", words: "", extra: false, rows: [
             ["city", "sky", "oras locatie meteo"],
             ["units", "sky info", ""],
@@ -325,6 +326,13 @@ var pages = [
             ["healthRow", "system", ""],
             ["crashRow", "system", ""],
         ] },
+        { key: "secPower", tags: "system visual", words: "oprire inchide shutdown power reboot", extra: false, rows: [
+            ["powerTry", "system", "oprire repornire deconectare adormire shutdown reboot logout sleep"],
+            ["powerEffect", "motion", "gheata cerneala animatie"],
+            ["powerAsk", "system", "confirmare sigur confirm"],
+            ["powerSkip", "system", "butoane ascunde"],
+            ["powerDim", "visual", "intuneric fundal"],
+        ] },
         { key: "secPresets", tags: "system", words: "", extra: false, rows: [
             ["guide", "system", "ghid inceput tutorial first run welcome start"],
             ["bkSave", "system", "salveaza backup save restore copie rezerva restaurare inapoi undo"],
@@ -334,6 +342,30 @@ var pages = [
         ] },
     ] },
 ];
+
+// Seldom changed: these rows wait behind "More" at the foot of their section,
+// and these sections start folded. The search finds them all the same.
+var fine = {
+    appearance: "themeKeep themeFetch paletteFollow accentCustom wallpaper solidPanels frost hyprBlur lightSweep highContrast",
+    bar: "skyShow skyBranch yearShow skyScene skyFill barJoin skyMoon skyMist skyDays skyBirthday skyDayTry skyTry waveLook waveColor waveSize iceCold barScene statusSize statDials barDrives tempSensor barSky barThreads barIce barIceParts barEnds clockFlourish starRings starDisc starTails starMotes starGlow starSpeed starGlint starMusic wsMin wsWindows wsTrail wsFlow wsTwinkle wsMusic",
+    dock: "winLive winDim",
+    launcher: "launcherOpenSpeed launcherDim launcherSky launcherFall launcherHome launcherShelf launcherIcons launcherLead launcherWays launcherHideTitles launcherLearn",
+    identity: "avatarSize weFolder bannerFxAmount bannerShade profileId tagCentre tagLock ribbon",
+    sound: "smoothing peakMeters artEdge webCovers osdPlace mediaHideTitles programArt hearMode hearMaxSpl volCap lyricsRead lyricsLine lyricsSize lyricsShift",
+    game: "gameHyprFx gameSky gameStats",
+    motion: "sceneStars sceneOrbits sceneHaze plateFlare plateGrow plateRunners plateOpenSpeed lightSweep sweepEvery sweepStrength sweepColor plateRim",
+    system: "popStay popEffect lockBreak streamAuto powerSkip powerDim exportPreset importPreset"
+};
+var quiet = "secBackdrop secOutput secLoud secSmooth secGameCost secHealth";
+function has(list, key) {
+    return (" " + list + " ").indexOf(" " + key + " ") >= 0;
+}
+function isFine(page, key) {
+    return has(fine[page] || "", key);
+}
+function isQuiet(key) {
+    return has(quiet, key);
+}
 
 function plain(s) {
     return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
