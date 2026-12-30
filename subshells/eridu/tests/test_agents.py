@@ -247,6 +247,12 @@ class Shipped(unittest.TestCase):
                     self.assertGreater(abs(sum(c[first] * c[last] for c in turn)) / 32767 ** 2, 0.999, (a["id"], k, d["bones"][b]))
                     self.assertTrue(all(abs(sum(c[r] ** 2 for c in turn) / 32767 ** 2 - 1) < 0.001 for r in range(first, last, 7)))
 
+    def test_every_open_agent_says_how_far_they_reach(self):
+        # the stage is cut at this distance: without it a tail ends in a straight line on a tall screen
+        for agent in AGENTS:
+            if agent.get("open"):
+                self.assertTrue(0.5 < agent.get("reach", 0) < 2, agent["id"])
+
     def test_a_tail_is_calm_in_a_pose_and_never_flips_in_a_turn(self):
         for a in (a for a in AGENTS if a.get("open")):
             d = capture.load(ITEM / "data/moves" / f"{a['id']}.bin")

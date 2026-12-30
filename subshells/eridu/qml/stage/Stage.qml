@@ -11,7 +11,8 @@ PanelWindow {
     required property var modelData
     readonly property string output: modelData?.name ?? ""
     readonly property real wide: Math.round(Math.min((modelData?.width ?? 1920) * 0.36, Look.px(({ slim: 400, normal: 480, wide: 570 })[Prefs.width] || 480)))
-    readonly property real over: Math.round(wide * (agent.poses ? 1.15 : 0.26))     // how far hair, arms and knives may reach over the windows; only `touch` takes clicks
+    // how far hair, tails and knives reach over the windows; only `touch` takes clicks. A pose grows with the screen's height, not with `wide`.
+    readonly property real over: Math.round(agent.poses ? Math.min((modelData?.width ?? 1920) - wide, (Agents.current.reach ?? 1.3) / agent.zoom * height - wide / 2) : wide * 0.26)
 
     screen: modelData
     color: "transparent"
