@@ -211,9 +211,11 @@ For every upstream commit range the bot:
    lines the bot could all add, because the port has their files (a type that
    arrives later is listed wherever upstream lists it); and a new file under an
    adapter glob such as `qml/scripts/**` that nothing names, which is listed as
-   "not carried". A `broken` row is also left out when the file is held or
-   removed in the same run and upstream's new text no longer uses the type. It
-   also lists a conflict on
+   "not carried" and kept in `data/upstream/uncarried.json`, so it is asked
+   about when a later change starts naming it. A file that is held or removed in
+   the same run, and whose update no longer uses the type that is gone, gets no
+   `broken` row of its own: its row says that the old copy is broken until then.
+   It also lists a conflict on
    the adapter when merged files start using properties, functions or signals
    that upstream has and the adapter lacks. Such a file parses and then fails
    while the shell runs, so add the members to the adapter before resolving it;

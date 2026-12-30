@@ -6,7 +6,7 @@ import unittest
 
 from test_upstream import HEAD, PIN, REPO, Source, UpstreamTests as Base
 from ryostore_tools.upstream.merge import plan_update
-from ryostore_tools.upstream.model import LOCK, Integration
+from ryostore_tools.upstream.model import LOCK, UNCARRIED, Integration
 from ryostore_tools.upstream.report import markdown, record
 
 
@@ -80,6 +80,33 @@ class UncarriedRules(CarryTests):
         result = self.run_plan({}, after, ["qml/scripts/**"])
         self.assertEqual(result.uncarried, [])
         self.assertEqual(sorted(row["target"] for row in result.conflicts), ["qml/scripts/camera_watch.py", "qml/scripts/procs.py"])
+
+    def later(self, before, after):
+        """The run after one that left qml/scripts/watch.py out."""
+        self.put(UNCARRIED, b'{"schema": 1, "files": ["qml/scripts/watch.py"]}\n')
+        self.put("qml/Privacy.qml", b"Item {}\n")
+        before = {"src/Privacy.qml": b"Item {}\n", "src/scripts/watch.py": b"x = 1\n", **before}
+        return self.run_plan(before, {**before, **after}, ["qml/scripts/**", "qml/Privacy.qml"])
+
+    def test_the_files_left_out_are_remembered(self):
+        result = self.run_plan({}, {"src/scripts/watch.py": b"x = 1\n"}, ["qml/scripts/**"])
+        self.assertEqual(json.loads(result.writes[UNCARRIED])["files"], ["qml/scripts/watch.py"])
+
+    def test_a_later_change_that_names_a_left_out_file_gets_it_asked_about(self):
+        result = self.later({}, {"src/Privacy.qml": b'Process { command: ["python3", "watch.py"] }\n'})
+        self.assertEqual(sorted(row["target"] for row in result.conflicts), ["qml/Privacy.qml", "qml/scripts/watch.py"])
+        self.assertIsNone(result.writes[UNCARRIED])
+
+    def test_a_left_out_file_upstream_edits_is_still_not_asked_about(self):
+        result = self.later({}, {"src/scripts/watch.py": b"x = 2\n"})
+        self.assertEqual((result.conflicts, result.uncarried), ([], []))
+        self.assertNotIn(UNCARRIED, result.writes)
+
+    def test_a_left_out_file_upstream_removes_is_forgotten(self):
+        self.put(UNCARRIED, b'{"schema": 1, "files": ["qml/scripts/watch.py"]}\n')
+        result = self.run_plan({"src/scripts/watch.py": b"x = 1\n"}, {}, ["qml/scripts/**"])
+        self.assertEqual(result.conflicts, [])
+        self.assertIsNone(result.writes[UNCARRIED])
 
     def test_a_script_the_port_runs_by_a_computed_name_stays_a_row(self):
         self.put("qml/Updater.qml", b'command: ["bash", root + "/migrations/" + name]\n')

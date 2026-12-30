@@ -13,7 +13,7 @@ from . import carry, causes, follow, hunks, jsonkeys, loads, moves
 from ..imports import _COMMENTS
 from .folders import _entry, broken, listings
 from .gaps import adapter_gaps
-from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
+from .model import (ADAPTERS, CONFLICTS, LOCK, UNCARRIED, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock, load_uncarried,
                     local_path, lock_value)
 from .needs import new_needs
 from .shortcuts import OUTSIDE, describe, label, refresh, undecided
@@ -122,6 +122,8 @@ class _Planner:
         self.resolved: set[str] = set()
         self.carried_qmldirs: dict[str, tuple] = {}
         self.candidates: dict[str, tuple] = {}
+        self.unasked = load_uncarried(item)  # left out earlier because nothing named them
+        self.still_unasked = set(self.unasked)
         self.adapter_news: list[str] = []  # the lines upstream added to files Ryoku already owns
         self.by_path = {(row["upstream"], row["path"]): target for target, row in self.lock.items()}
         self.pins = {u.repo: u.revision for u in integration.upstreams}
@@ -348,9 +350,11 @@ class _Planner:
             if base != theirs:
                 seen = (target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
                 is_qmldir = target.endswith("qmldir")
-                if (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
+                unasked = target in self.unasked or target_old in self.unasked
+                if ((unasked or status == "A" and ref is None) and not is_qmldir and "*" in adapter["target"]
                         and not local_path(self.item, target).exists() and not local_path(self.item, f"{ADAPTERS}/{target}").exists()):
-                    self.candidates[target] = (key_new, base, theirs, row)
+                    if theirs is not None:  # else upstream removed a file the port never had
+                        self.candidates[target] = (key_new, None, theirs, row)
                     return
                 if theirs is not None and not is_qmldir:
                     old_lines = set((base or b"").splitlines())
@@ -496,7 +500,17 @@ class _Planner:
             self.settle(seen, "the qmldir has upstream's new lines" + left)
 
     def uncarried(self) -> None:
-        """A new file in a folder Ryoku owns, that nothing Ryoku has or gets would load, is listed and not asked about."""
+        """A new file in a folder Ryoku owns, that nothing Ryoku has or gets would load, is listed and not asked about.
+        It is remembered, so a later change that starts naming it gets it asked about."""
+        for target in sorted(self.unasked - set(self.candidates)):
+            owner = self.after.get(target)
+            if not owner or not self.integration.adapter(target) or local_path(self.item, target).exists():
+                continue
+            source = self.sources[owner[0]]
+            theirs = source.read(source.head, self.integration.upstream(owner[0]).repo_path(owner[1]))
+            if theirs is not None:
+                self.candidates[target] = (self.integration.key(*owner), None, theirs, {})
+        self.still_unasked = set()
         if not self.candidates:
             return
         texts = [path.read_text(errors="replace") for path in self.item.rglob("*") if path.is_file() and not path.is_symlink()
@@ -509,7 +523,9 @@ class _Planner:
         for target, (key, base, theirs, row) in sorted(self.candidates.items()):
             if target in skipped:
                 row["disposition"] = "not carried"
-                self.result.uncarried.append(target)
+                self.still_unasked.add(target)
+                if target not in self.unasked:
+                    self.result.uncarried.append(target)
             else:
                 self.adapter_carry(target, key, None, base, theirs)
 
@@ -735,6 +751,8 @@ class _Planner:
         conflicts = result.conflicts = causes.fold(conflicts)
         if conflicts != self.listed:
             result.writes[CONFLICTS] = json_bytes({"schema": 1, "conflicts": conflicts}) if conflicts else None
+        if self.still_unasked != self.unasked:
+            result.writes[UNCARRIED] = json_bytes({"schema": 1, "files": sorted(self.still_unasked)}) if self.still_unasked else None
         if json.dumps(self.lock, sort_keys=True) != self.original_lock:
             result.writes[LOCK] = json_bytes(lock_value(self.lock))
         if self.ledger != self.original_ledger:
