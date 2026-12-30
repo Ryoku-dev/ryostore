@@ -253,6 +253,12 @@ class Shipped(unittest.TestCase):
             if agent.get("open"):
                 self.assertTrue(0.5 < agent.get("reach", 0) < 2, agent["id"])
 
+    def test_every_wheel_goes_through_roll(self):
+        # on Wayland Qt calls a mouse wheel a touchpad, and a bare WheelHandler takes only a mouse: Super+Tab did not scroll
+        bare = [str(f.relative_to(ITEM)) for f in (ITEM / "qml").rglob("*.qml") if f.name != "Roll.qml" and "WheelHandler" in f.read_text()]
+        self.assertEqual(bare, [])
+        self.assertIn("acceptedDevices: PointerDevice.AllDevices", (ITEM / "qml/kit/Roll.qml").read_text())
+
     def test_a_tail_is_calm_in_a_pose_and_never_flips_in_a_turn(self):
         for a in (a for a in AGENTS if a.get("open")):
             d = capture.load(ITEM / "data/moves" / f"{a['id']}.bin")

@@ -14,7 +14,7 @@ Item {
     implicitWidth: spaces.length * (cell + gap) - gap + Look.px(34); implicitHeight: Look.px(40)
     Behavior on implicitWidth { NumberAnimation { duration: Look.quick; easing.type: Easing.OutCubic } }
     Capsule { anchors.fill: parent; rim: Look.px(3); fill: Look.void_ }
-    WheelHandler { onWheel: e => Wm.cycleWorkspace(e.angleDelta.y > 0 ? -1 : 1) }
+    Roll { onRolled: by => Wm.cycleWorkspace(by) }
     Item {
         id: tray
         x: Look.px(17); width: parent.width - x * 2; height: Look.px(28); anchors.verticalCenter: parent.verticalCenter

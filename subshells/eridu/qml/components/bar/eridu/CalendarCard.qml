@@ -51,7 +51,7 @@ Item {
         else return;
         e.accepted = true;
     }
-    WheelHandler { acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad; onWheel: e => root.turn(e.angleDelta.y > 0 ? -1 : 1) }
+    Roll { onRolled: by => root.turn(by) }
 
     // ---- the folder tabs
     Row {

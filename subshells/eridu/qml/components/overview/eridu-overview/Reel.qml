@@ -34,6 +34,7 @@ PanelWindow {
         return s ? Wm.windowsOnWorkspace(s.id).slice().sort((a, b) => a.x - b.x || a.y - b.y || String(a.id).localeCompare(String(b.id))) : [];
     }
     function go(d) { if (spaces.length) win.at = (win.at + d + spaces.length) % spaces.length }
+    function roll(d) { win.at = Math.max(0, Math.min(win.spaces.length - 1, win.at + d)) }     // by hand it stops at the ends
     function cyclePick(d) {
         const n = windowsOf(at).length;
         if (n) win.pick = win.pick < 0 ? (d > 0 ? 0 : n - 1) : (win.pick + d + n) % n;
@@ -77,6 +78,16 @@ PanelWindow {
     Item {
         id: all
         anchors.fill: parent
+        Roll { onRolled: by => win.roll(by) }
+        DragHandler {
+            id: pull
+            target: null
+            yAxis.enabled: false
+            readonly property real by: active ? activeTranslation.x : 0
+            property real last: 0
+            onActiveTranslationChanged: if (active) last = activeTranslation.x
+            onActiveChanged: if (active) last = 0; else if (Math.abs(last) > win.step * 0.2) win.roll(-Math.sign(last) * Math.max(1, Math.round(Math.abs(last) / win.step)))
+        }
         Item {
             id: keys
             focus: true
@@ -122,8 +133,8 @@ PanelWindow {
             // centre a short reel; a long one follows the choice without ever showing blank film at an end
             readonly property real edge: (width - win.width) / 2 + Look.px(90)
             readonly property real lead: run <= width - edge * 2 ? (width - run) / 2 : Math.max(width - edge - run, Math.min(edge, width / 2 - win.fw / 2 - win.at * win.step))
-            property real slide: lead
-            Behavior on slide { enabled: win.k > 0.9; NumberAnimation { duration: Look.swift; easing.type: Easing.BezierSpline; easing.bezierCurve: Look.enter } }
+            property real slide: lead + pull.by
+            Behavior on slide { enabled: win.k > 0.9 && !pull.active; NumberAnimation { duration: Look.swift; easing.type: Easing.BezierSpline; easing.bezierCurve: Look.enter } }
 
             Rectangle { anchors.fill: parent; color: Look.hair }
             Rectangle { width: parent.width; height: Look.px(4); color: Look.rim }
@@ -142,7 +153,6 @@ PanelWindow {
                     }
                 }
             }
-            WheelHandler { onWheel: e => win.go(e.angleDelta.y > 0 || e.angleDelta.x > 0 ? -1 : 1) }
 
             Repeater {
                 id: frames
