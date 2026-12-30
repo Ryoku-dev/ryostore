@@ -513,13 +513,6 @@
       "reason": "1 s tick of the clock the bar always shows; no process."
     },
     {
-      "item": "subshells/python",
-      "check": "timer",
-      "file": "qml/widgets/faces/notes/NotesFace.qml",
-      "key": "Timer@1",
-      "reason": "10 s relative-time ticker of the notes widget face; no process."
-    },
-    {
       "item": "subshells/oxta",
       "check": "timer",
       "file": "qml/modules/lockscreen/LockScreen.qml",

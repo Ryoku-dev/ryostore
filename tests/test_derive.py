@@ -241,6 +241,17 @@ class DeriveTests(unittest.TestCase):
         self.assertIn("desktopWidgets.text matches no derived widget", warnings)
         self.assertEqual(result["new"], ["widget visualizer", "widget github"])
 
+    def test_serpantinum_registry_reads_the_builtin_literal_behind_plugin_merging(self):
+        merged = SERPANTINUM_REGISTRY.replace("property var types:", "property var builtinTypes:", 1).replace(
+            "property var builtinTypes:", "property var types: Object.assign({}, builtinTypes, pluginTypes)\n    readonly property var builtinTypes:", 1)
+        write(self.upstream, "w/WidgetRegistry.qml", merged)
+        write(self.upstream, "en.json", json.dumps(
+            {"widgets": {"types": {"visualizer": "Visualizer"}}, "quickactions": {"systemusage": {"cpu": "CPU"}}}))
+        write(self.upstream, "w/faces/visualizer/VisualizerFace.qml")
+        integration = {"derive": [{"extractor": "serpantinum-widget-registry", "from": "w/WidgetRegistry.qml", "translations": "en.json"}]}
+        result = derive(self.item, integration, self.upstream, write=False)
+        self.assertEqual([r["id"] for r in result["roster"]], ["visualizer"])
+
     def test_untranslated_key_without_default_fails(self):
         write(self.upstream, "w/WidgetRegistry.qml", SERPANTINUM_REGISTRY)
         write(self.upstream, "w/faces/visualizer/VisualizerFace.qml")
