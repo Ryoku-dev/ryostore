@@ -323,7 +323,7 @@ Column {
 
             // The thread's height over a row at x, px from the row's middle.
             function sway(x, row) {
-                return 9 * Math.sin(x / sky.width * Math.PI * 1.5 + row * 2.2 + 0.5);
+                return (root.low ? 3 : 9) * Math.sin(x / sky.width * Math.PI * 1.5 + row * 2.2 + 0.5);
             }
             function at(row, x) {
                 return 34 + row * sky.cellH + sky.sway(x, row);
@@ -460,7 +460,7 @@ Column {
                     }
                     Txt {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        y: 64
+                        y: root.low ? 60 : 64
                         width: Math.min(implicitWidth, parent.width - 8)
                         horizontalAlignment: Text.AlignHCenter
                         text: root.labelFor(cell.modelData)
@@ -489,9 +489,8 @@ Column {
     }
 
     // ── Power: first click arms, second runs.
-    Rule {
+    Divider {
         width: root.width
-        color: Theme.alpha(Theme.text1, 0.22)
     }
     Reveal {
         width: root.width

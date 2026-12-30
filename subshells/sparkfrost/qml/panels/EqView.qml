@@ -139,7 +139,7 @@ Item {
 
             Item {
                 width: col.width
-                height: 40
+                height: 58
 
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
@@ -147,35 +147,27 @@ Item {
                     spacing: 2
 
                     Txt {
-                        text: I18n.t("equalizer")
-                        font.pixelSize: 14
-                        weight: Font.DemiBold
-                        color: root.on ? Theme.select : Theme.text1
-                    }
-                    Txt {
                         width: parent.width
                         text: root.on ? I18n.t("eqOnSystem") : I18n.t("eqOffNote")
-                        font.pixelSize: 11
-                        color: Theme.text3
+                        font.pixelSize: 14
+                        color: root.on ? Theme.select : Theme.text1
                         wrapMode: Text.Wrap
                         maximumLineCount: 2
                     }
                     Txt {
                         visible: Eq.preampDb < 0
                         width: parent.width
-                        text: I18n.t("headroom") + " " + Eq.preampDb.toFixed(1).replace("-", "−") + " dB · " + I18n.t("equalLoud")
-                        mono: true
-                        font.pixelSize: 10
-                        color: Theme.gold
+                        text: I18n.t("headroom") + " " + Eq.preampDb.toFixed(1).replace("-", "−") + " dB, " + I18n.t("equalLoud")
+                        font.pixelSize: 12
+                        color: Theme.text2
                         elide: Text.ElideRight
                     }
                     // The layer of the device it plays into, and the bass
                     // given back at low volume; a click opens their settings.
                     Txt {
                         width: parent.width
-                        text: I18n.t("eqLayer") + ": " + I18n.t("layer_" + Eq.deviceLayer) + (Eq.loudDb > 0 ? " · " + I18n.t("eqLoudNow") + " +" + Eq.loudDb.toFixed(1) + " dB" : "")
-                        mono: true
-                        font.pixelSize: 10
+                        text: I18n.t("eqLayer") + ": " + I18n.t("layer_" + Eq.deviceLayer) + (Eq.loudDb > 0 ? ", " + I18n.t("eqLoudNow") + " +" + Eq.loudDb.toFixed(1) + " dB" : "")
+                        font.pixelSize: 12
                         color: layerMouse.containsMouse ? Theme.select : Theme.text3
                         elide: Text.ElideRight
 
@@ -352,21 +344,15 @@ Item {
                 Txt {
                     anchors.left: parent.left
                     anchors.bottom: parent.bottom
-                    text: I18n.t("eqSubBass")
-                    mono: true
-                    font.pixelSize: 9
-                    font.capitalization: Font.AllUppercase
-                    font.letterSpacing: 1
+                    text: I18n.cap(I18n.t("eqSubBass"))
+                    font.pixelSize: 11
                     color: Theme.text3
                 }
                 Txt {
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
-                    text: I18n.t("eqAir")
-                    mono: true
-                    font.pixelSize: 9
-                    font.capitalization: Font.AllUppercase
-                    font.letterSpacing: 1
+                    text: I18n.cap(I18n.t("eqAir"))
+                    font.pixelSize: 11
                     color: Theme.text3
                 }
 

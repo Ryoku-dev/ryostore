@@ -1,0 +1,7 @@
+[
+  { "id": "clock",    "prefix": "eriduClock",    "label": "Eridu Clock",      "kind": "face", "sizes": ["default"], "icon": "schedule",       "style": "original" },
+  { "id": "agent",    "prefix": "eriduAgent",    "label": "Eridu Agent Card", "kind": "face", "sizes": ["default"], "icon": "badge",          "style": "original" },
+  { "id": "disc",     "prefix": "eriduDisc",     "label": "Eridu Disc",       "kind": "face", "sizes": ["default"], "icon": "album",          "style": "original" },
+  { "id": "schedule", "prefix": "eriduSchedule", "label": "Eridu Schedule",   "kind": "face", "sizes": ["default"], "icon": "calendar_month", "style": "original" },
+  { "id": "weather",  "prefix": "eriduWeather",  "label": "Eridu Weather",    "kind": "face", "sizes": ["default"], "icon": "partly_cloudy_day", "style": "original" }
+]

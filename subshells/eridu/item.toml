@@ -1,0 +1,73 @@
+#:schema ../../schema/item.schema.json
+
+id = "eridu"
+name = "Eridu"
+version = "1.1.0"
+summary = "A Zenless Zone Zero fan desktop with a live 3D agent on stage"
+description = "Jane Doe, Ju Fufu, Anby, Rina, Burnice or Harumasa stands on the left of your screen in 3D: they breathe, blink, glance at your windows, and turn into their next pose, weapon in hand, when you change workspace, while a film strip behind them winds to the next frame. Windows tile beside them, and clicks go through to the windows. More agents follow later. Everything around them is drawn new in the style of the game's own menus: black moulded capsules, volt yellow, leaning tiles, giant crawling letters. A free fan work, not made or endorsed by HoYoverse."
+license = "GPL-3.0-only"
+authors = ["neur0map"]
+tags = ["subshell", "3d", "anime", "game", "top", "launcher", "dock", "lockscreen", "widgets"]
+origin = "ryoku-original"
+official = true
+ryoku = "2.0"
+accent = "#F0E608"
+surface = "#0C0C0C"
+preview = "preview.webp"
+screenshots = ["screenshots/pose.webp", "screenshots/windows.webp", "screenshots/agents.webp", "screenshots/settings.webp", "screenshots/launcher.webp", "screenshots/control.webp", "screenshots/power.webp", "screenshots/lock.webp", "screenshots/white.webp", "screenshots/desktop.webp"]
+listed = true
+
+[access]
+network = "Downloads the 3D model of an agent from the official event page's file server (hdslb.com), only when you pick that agent, and once more when an update brings that agent new moves."
+cache = "Keeps the agents you fetched, prepared for the stage, in ~/.local/share/ryoku/eridu; removing one on the agent screen deletes it."
+commands = "Runs its own eridu-agent tool (Python) to fetch and prepare agents, and Ryoku's own commands for wallpapers and power."
+files = "Reads ~/.face for your picture and the wallpaper folder for the wallpaper picker. Its terminal greeting, only when you turn it on, replaces ~/.config/fastfetch/config.jsonc and gives your own file back when you turn it off."
+settings = "Stores its preferences in ~/.config/ryoku/subshells/eridu/settings.json."
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/eridu/Main.qml"
+settingsWindow = "qml/settings/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+shared = ["qml/kit", "qml/select/faces", "data/fonts", "data/agents.json", "bin/eridu-agent", "bin/eridu", "data/wallpapers", "data/fastfetch"]
+barInclude = ["qml/kit"]
+
+[[provides.preset]]
+id = "eridu-default"
+name = "Eridu"
+description = "The complete Eridu desktop: the agent's stage, bar, launcher, dock, notifications, menus, lock screen, widgets, and the volt colours."
+file = "data/presets/eridu-default.json"
+
+[[provides.desktopWidgets]]
+id = "eridu-widgets"
+name = "Eridu Widgets"
+description = "A clock, an agent card with this computer's load, a disc player, the month and the weather."
+roster = "qml/components/desktopWidgets/eridu-widgets/roster.json"
+widget = "qml/components/desktopWidgets/eridu-widgets/Widget.qml"
+options = "qml/components/desktopWidgets/eridu-widgets/options"
+
+[[provides.colorscheme]]
+id = "eridu-volt"
+name = "Eridu Volt"
+description = "Black, greys and one acid yellow."
+file = "data/colorschemes/eridu-volt.json"
+
+[[provides.colorscheme]]
+id = "eridu-white"
+name = "Eridu White"
+description = "White plastic, soft greys and the same acid yellow."
+file = "data/colorschemes/eridu-white.json"
+
+[[provides.settings]]
+id = "eridu-settings"
+name = "Eridu"
+file = "data/settings/eridu-settings.json"
+
+[[fonts]]
+family = "Poppins"
+files = ["data/fonts/Poppins-Medium.ttf", "data/fonts/Poppins-SemiBold.ttf", "data/fonts/Poppins-Bold.ttf", "data/fonts/Poppins-ExtraBold.ttf", "data/fonts/Poppins-ExtraBoldItalic.ttf"]
+license = "OFL-1.1"
+licenseFile = "data/fonts/OFL-Poppins.txt"

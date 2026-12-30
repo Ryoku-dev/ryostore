@@ -262,10 +262,12 @@ Column {
                 spacing: Theme.s2
 
                 Btn {
+                    ends: false
                     text: I18n.t("tagDuplicate")
                     onClicked: Frames.addFrom(own.d)
                 }
                 Btn {
+                    ends: false
                     id: del
                     property bool armed: false
                     text: del.armed ? I18n.t("confirm") : I18n.t("frameDelete")

@@ -78,11 +78,16 @@ Item {
         active: root.animated && root.play && Theme.live
 
         sourceComponent: AnimatedImage {
+            id: moving
             source: root.shown
             fillMode: root.fillMode
             // Kept whole in memory only while it is short: a long one is
-            // read as it plays (240 frames of a clip would take 500 MB).
-            cache: still.frameCount * still.implicitWidth * still.implicitHeight < 8000000
+            // read as it plays (240 frames of a clip would take 500 MB). Its
+            // frames come at the file's own size, however small it is shown,
+            // and that is known only once it is open.
+            cache: false
+            onStatusChanged: if (moving.status === Image.Ready && !moving.cache && moving.frameCount * moving.implicitWidth * moving.implicitHeight < 8000000)
+                Qt.callLater(() => moving.cache = true)
             smooth: true
             playing: true
             // Like every other motion, it follows the speed setting.

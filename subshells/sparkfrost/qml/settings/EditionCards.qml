@@ -9,11 +9,11 @@ Item {
 
     // The cards' height.
     property int cell: 150
-    implicitHeight: root.cell + 2 * 14
+    implicitHeight: root.cell + 6 + 20
 
     Row {
-        x: 16
-        y: 14
+        x: 20
+        y: 6
         spacing: 10
 
         Repeater {
@@ -25,7 +25,7 @@ Item {
                 readonly property bool rk: card.modelData === "ryoku"
                 readonly property var worn: Theme.dress(card.modelData, Theme.colours)
                 readonly property bool chosen: Editions.current === card.modelData
-                width: (root.width - 32 - 10) / 2
+                width: (root.width - 40 - 10) / 2
                 height: root.cell
 
                 Rectangle {
@@ -78,10 +78,9 @@ Item {
                 Txt {
                     x: 18
                     y: 64
-                    text: I18n.t("edition_" + card.modelData).toUpperCase()
+                    text: I18n.t("edition_" + card.modelData)
                     weight: Font.DemiBold
-                    font.pixelSize: 15
-                    font.letterSpacing: 1.8
+                    font.pixelSize: 17
                     color: card.rk ? "#E6DED4" : "#F8F4E7"
                 }
                 Txt {
