@@ -331,7 +331,9 @@ GitHub accepted the dispatch; it does not claim tests passed. Unchanged runs
 preserve ready status and do not dispatch again. If dispatch succeeds but its
 marker cannot be saved, retry may dispatch that commit twice.
 
-The PR body starts with one line of counts, then lists in this order: what the
+The pull request is titled `Update <name>` and says in a few plain sentences what
+is left for a person. The full list is `data/upstream/UPDATE.md` on the branch: it
+starts with one line of counts, then lists in this order: what the
 update needs that Ryoku does not ship, blockers, what changes for people, the
 decisions, the files to merge by hand with their lines, and the checks that still
 fail. Settled overlaps, new files, shortcut changes and upstream authors are

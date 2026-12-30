@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 
 from ..catalogue import CatalogueError, ID_PATTERN, generate_category, load_item
 from ..keybindings import item_keybinding_problems
@@ -18,9 +19,9 @@ from .extractors.model import DeriveError
 from .generate import GenerateError, generate
 from .github import GitHub, PullRequestRefused
 from .merge import plan_update
-from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, Integration, UpstreamError, glob_match,
+from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, REPORT, Integration, UpstreamError, glob_match,
                     json_bytes, load_conflicts, load_lock, local_path, lock_value, safe_glob)
-from .report import STORE_CHECK, local_commits, markdown, record
+from .report import STORE_CHECK, description, local_commits, markdown, record
 from .repository import (advance_branch, check_policy, commit_candidate, draft_landed, git, preflight_outputs, publication_pending,
                          released_version)
 from .source import GitSource
@@ -156,9 +157,11 @@ def update(args, root: Path, item: Path, integration: Integration) -> int:
         if draft_landed(root, f"origin/{args.base}", item.name):
             print(client.close_landed(root, f"upstream/{item.name}", args.base))
             return 0
-        body = (item / ANNOUNCEMENT).read_text()
+        link = f"https://github.com/{client.repository}/blob/upstream/{item.name}/subshells/{item.name}/{ANNOUNCEMENT}"
+        body = description(json.loads((item / REPORT).read_text()), link)
+        name = tomllib.loads((item / "item.toml").read_text())["name"]
         try:
-            pr = client.publish(root, item.name, f"upstream/{item.name}", args.base, body)
+            pr = client.publish(root, item.name, f"upstream/{item.name}", args.base, body, title=f"Update {name}")
         except PullRequestRefused as error:
             print(str(error))
             return 0

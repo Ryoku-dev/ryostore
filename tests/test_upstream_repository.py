@@ -13,7 +13,7 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.upstream import cli
 from ryostore_tools.upstream.github import GitHub, GitHubError, PullRequestRefused, update_body
-from ryostore_tools.upstream.model import ANNOUNCEMENT, Integration, UpstreamError
+from ryostore_tools.upstream.model import ANNOUNCEMENT, REPORT, Integration, UpstreamError
 from ryostore_tools.upstream.repository import BOT_EMAIL, advance_branch, draft_landed, git, released_version
 from ryostore_tools.upstream.source import GitSource
 from ryostore_tools.upstream.apply import apply_plan, bumped
@@ -383,7 +383,7 @@ class RepositoryTests(unittest.TestCase):
         client.notice("7", "unstable-dev")
         body = issues[0]["body"]
         self.assertIn("| iris | 2 commits, 1 port file touched, 1 conflict, 1 problem to fix | `upstream/iris` |", body)
-        self.assertIn("?expand=1&title=%5Bupstream%5D%20Update%20iris", body)
+        self.assertIn("?expand=1&title=Update%20iris", body)
         self.assertNotIn("python", body)
         self.assertIn("Allow GitHub Actions to create and approve pull requests", body)
         reports["python"] = {"changes": [], "conflicts": [], "todo": [], "upstreamCommits": []}
@@ -412,9 +412,11 @@ class RepositoryTests(unittest.TestCase):
         args = mock.Mock(command="publish", item="python", root=str(self.root), base="main")
         (self.root / "subshells/python" / ANNOUNCEMENT).parent.mkdir(parents=True, exist_ok=True)
         (self.root / "subshells/python" / ANNOUNCEMENT).write_text("notes")
+        (self.root / "subshells/python" / REPORT).write_text(json.dumps({"upstreams": [{"repo": "example/shell"}], "conflicts": []}))
+        (self.root / "subshells/python/item.toml").write_text('name = "Python"\n')
         with mock.patch.dict("os.environ", {"GITHUB_REPOSITORY": "example/store", "GH_TOKEN": "t"}), \
              mock.patch.object(cli, "GitHub") as client_class, mock.patch("builtins.print"):
-            client = client_class.return_value = mock.Mock()
+            client = client_class.return_value = mock.Mock(repository="example/store")
             client.publish.side_effect = PullRequestRefused("POST", "/repos/example/store/pulls", 403, "not permitted")
             self.assertEqual(cli.update(args, self.root, self.root / "subshells/python", mock.Mock()), 0)
             client.publish.side_effect = GitHubError("POST", "/repos/example/store/anything", 403, "other")

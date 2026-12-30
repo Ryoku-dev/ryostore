@@ -192,6 +192,28 @@ def _news(commits: list[dict]) -> list[str]:
     return _listed(features, 12) + ([f"- Plus {_many(len(fixes), 'fix', 'fixes')}, such as: {inline(fixes[0])}"] if fixes else [])
 
 
+def description(report: dict, link: str) -> str:
+    """The pull request's description, in the voice of docs/pr-voice.md: what a person has left to do. The long
+    work list is `markdown`, which the branch carries."""
+    kinds = {row.get("kind") for row in report["conflicts"]}
+    # a held file keeps its old text, so upstream's change there is a hand merge too
+    lost = any(f.get("unmerged") for row in report["conflicts"] for f in row.get("files", [row]))
+    left = [text for found, text in ((kinds & {"merge"} or lost, "merge some files by hand"),
+                                     (kinds - {"merge"}, "make a few decisions"),
+                                     (report.get("todo"), "fix some checks that still fail"),
+                                     (report.get("blockers"), "clear what blocks the update")) if found]
+    repos = " and ".join(row["repo"] for row in report["upstreams"])
+    said = f"The bot brought in what is new from {repos}"
+    if left:
+        steps = ", ".join(left[:-1]) + (" and " if len(left) > 1 else "") + left[-1]
+        said += f", but you need to {steps} before this can be merged"
+    else:
+        said += ", and nothing is left to merge by hand. Try it on a screen before you merge it"
+    if needs := sorted({row["name"] for row in report.get("needs", [])}):
+        said += ". It also wants things Ryoku does not ship, like " + ", ".join(map(inline, needs[:2]))
+    return f"{said}\n\nThe full list for you: {link}"
+
+
 def markdown(item_id: str, report: dict) -> str:
     for room in ROOM:
         body = _body(item_id, report, room)
