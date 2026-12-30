@@ -1,0 +1,36 @@
+{
+  "components": {
+    "bar": "eridu",
+    "dock": "eridu-dock",
+    "launcher": "eridu-launcher",
+    "overview": "eridu-overview",
+    "sidebar": "eridu-control",
+    "notification": "eridu-notification",
+    "osd": "eridu-osd",
+    "recording": "eridu-recording",
+    "polkit": "eridu-polkit",
+    "powerMenu": "eridu-power",
+    "lockscreen": "eridu-lock",
+    "wallpaperPicker": "eridu-wallpapers",
+    "clipboard": "eridu-clipboard",
+    "cheatsheet": "eridu-cheatsheet"
+  },
+  "settings": {
+    "dock.enabled": true
+  },
+  "system": {
+    "mode": "dark",
+    "colorscheme": "eridu-volt",
+    "fonts": {
+      "ui": "Poppins"
+    },
+    "windows": {
+      "gapsIn": 6,
+      "gapsOut": 12,
+      "rounding": 16,
+      "borderSize": 4,
+      "activeBorder": "primary",
+      "inactiveBorder": "#272828"
+    }
+  }
+}

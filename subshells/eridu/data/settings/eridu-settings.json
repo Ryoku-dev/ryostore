@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "stage",
+      "title": "Stage",
+      "icon": "person",
+      "sections": [
+        {
+          "id": "stage",
+          "title": "Stage"
+        },
+        {
+          "id": "agent",
+          "title": "The agent"
+        }
+      ],
+      "rows": [
+        {
+          "id": "stage",
+          "section": "stage",
+          "label": "Agent on the desktop",
+          "control": "segmented",
+          "key": "stage",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "On"
+            },
+            {
+              "value": "off",
+              "label": "Off"
+            }
+          ]
+        },
+        {
+          "id": "width",
+          "section": "stage",
+          "label": "Width of the stage",
+          "control": "segmented",
+          "key": "width",
+          "default": "normal",
+          "options": [
+            {
+              "value": "slim",
+              "label": "Slim"
+            },
+            {
+              "value": "normal",
+              "label": "Normal"
+            },
+            {
+              "value": "wide",
+              "label": "Wide"
+            }
+          ]
+        },
+        {
+          "id": "pose",
+          "section": "stage",
+          "label": "Camera",
+          "control": "segmented",
+          "key": "pose",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "Whole"
+            },
+            {
+              "value": "close",
+              "label": "Close"
+            }
+          ]
+        },
+        {
+          "id": "gaze",
+          "section": "agent",
+          "label": "Looks at your windows",
+          "control": "toggle",
+          "key": "gaze",
+          "default": true
+        },
+        {
+          "id": "talk",
+          "section": "agent",
+          "label": "Says a line now and then",
+          "control": "toggle",
+          "key": "talk",
+          "default": true
+        },
+        {
+          "id": "spin",
+          "section": "agent",
+          "label": "Spins when the workspace changes",
+          "control": "toggle",
+          "key": "spin",
+          "default": true
+        },
+        {
+          "id": "crawl",
+          "section": "agent",
+          "label": "Moving name behind the agent",
+          "control": "toggle",
+          "key": "crawl",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "desktop",
+      "title": "Desktop",
+      "icon": "desktop_windows",
+      "sections": [
+        {
+          "id": "motion",
+          "title": "Motion"
+        },
+        {
+          "id": "parts",
+          "title": "Size"
+        }
+      ],
+      "rows": [
+        {
+          "id": "motion",
+          "section": "motion",
+          "label": "How much moves",
+          "control": "segmented",
+          "key": "motion",
+          "default": "full",
+          "options": [
+            {
+              "value": "full",
+              "label": "Full"
+            },
+            {
+              "value": "calm",
+              "label": "Calm"
+            },
+            {
+              "value": "still",
+              "label": "Still"
+            }
+          ]
+        },
+        {
+          "id": "fps",
+          "section": "motion",
+          "label": "Agent at rest, frames per second",
+          "control": "segmented",
+          "key": "fps",
+          "default": 60,
+          "options": [
+            {
+              "value": 15,
+              "label": "15"
+            },
+            {
+              "value": 30,
+              "label": "30"
+            },
+            {
+              "value": 60,
+              "label": "60"
+            }
+          ]
+        },
+        {
+          "id": "size",
+          "section": "parts",
+          "label": "Size of everything",
+          "control": "slider",
+          "key": "size",
+          "default": 1,
+          "min": 0.8,
+          "max": 1.3,
+          "step": 0.05
+        }
+      ]
+    },
+    {
+      "id": "parts",
+      "title": "Parts",
+      "icon": "widgets",
+      "sections": [
+        {
+          "id": "bar",
+          "title": "Bar"
+        },
+        {
+          "id": "dock",
+          "title": "Dock"
+        },
+        {
+          "id": "launcher",
+          "title": "Launcher"
+        }
+      ],
+      "rows": [
+        {
+          "id": "bar",
+          "section": "bar",
+          "label": "Bar",
+          "control": "segmented",
+          "key": "bar",
+          "default": "always",
+          "options": [
+            {
+              "value": "always",
+              "label": "Stays"
+            },
+            {
+              "value": "auto",
+              "label": "Hides"
+            }
+          ]
+        },
+        {
+          "id": "clock",
+          "section": "bar",
+          "label": "Hours",
+          "control": "segmented",
+          "key": "clock",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Yours"
+            },
+            {
+              "value": "24",
+              "label": "24"
+            },
+            {
+              "value": "12",
+              "label": "12"
+            }
+          ]
+        },
+        {
+          "id": "seconds",
+          "section": "bar",
+          "label": "Seconds in the clock",
+          "control": "toggle",
+          "key": "seconds",
+          "default": false
+        },
+        {
+          "id": "barMedia",
+          "section": "bar",
+          "label": "Music and window title",
+          "control": "toggle",
+          "key": "barMedia",
+          "default": true
+        },
+        {
+          "id": "barTray",
+          "section": "bar",
+          "label": "Tray icons",
+          "control": "toggle",
+          "key": "barTray",
+          "default": true
+        },
+        {
+          "id": "barLoad",
+          "section": "bar",
+          "label": "Processor and memory",
+          "control": "toggle",
+          "key": "barLoad",
+          "default": true
+        },
+        {
+          "id": "barSound",
+          "section": "bar",
+          "label": "Volume",
+          "control": "toggle",
+          "key": "barSound",
+          "default": true
+        },
+        {
+          "id": "dock",
+          "section": "dock",
+          "label": "Dock",
+          "control": "segmented",
+          "key": "dock",
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Hides"
+            },
+            {
+              "value": "always",
+              "label": "Stays"
+            },
+            {
+              "value": "off",
+              "label": "Off"
+            }
+          ]
+        },
+        {
+          "id": "dockSize",
+          "section": "dock",
+          "label": "Dock size",
+          "control": "slider",
+          "key": "dockSize",
+          "default": 1,
+          "min": 0.7,
+          "max": 1.3,
+          "step": 0.05
+        },
+        {
+          "id": "dockNames",
+          "section": "dock",
+          "label": "Names over the icons",
+          "control": "toggle",
+          "key": "dockNames",
+          "default": true
+        },
+        {
+          "id": "dockAgent",
+          "section": "dock",
+          "label": "The agent's own key",
+          "control": "toggle",
+          "key": "dockAgent",
+          "default": true
+        },
+        {
+          "id": "columns",
+          "section": "launcher",
+          "label": "Tiles in a row",
+          "control": "segmented",
+          "key": "columns",
+          "default": 0,
+          "options": [
+            {
+              "value": 0,
+              "label": "Fit"
+            },
+            {
+              "value": 4,
+              "label": "4"
+            },
+            {
+              "value": 5,
+              "label": "5"
+            },
+            {
+              "value": 6,
+              "label": "6"
+            }
+          ]
+        },
+        {
+          "id": "lean",
+          "section": "launcher",
+          "label": "Leaning wall",
+          "control": "toggle",
+          "key": "lean",
+          "default": true
+        },
+        {
+          "id": "web",
+          "section": "launcher",
+          "label": "Web search",
+          "control": "segmented",
+          "key": "web",
+          "default": "duckduckgo",
+          "options": [
+            {
+              "value": "duckduckgo",
+              "label": "DuckDuckGo"
+            },
+            {
+              "value": "google",
+              "label": "Google"
+            },
+            {
+              "value": "brave",
+              "label": "Brave"
+            },
+            {
+              "value": "startpage",
+              "label": "Startpage"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

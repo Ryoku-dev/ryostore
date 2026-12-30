@@ -1616,6 +1616,235 @@
       }
     },
     {
+      "accent": "#F0E608",
+      "author": "neur0map",
+      "description": "Jane Doe or Ju Fufu stands on the left of your screen in 3D: she breathes, blinks, glances at your windows, and turns into her next pose, knife or claws out, when you change workspace, while a film strip behind her winds to the next frame. Windows tile beside her, and clicks go through her to them. More agents follow later. Everything around them is drawn new in the style of the game's own menus: black moulded capsules, volt yellow, leaning tiles, giant crawling letters. A free fan work, not made or endorsed by HoYoverse.\n\nWhat it touches\nNetwork: Downloads the 3D model of an agent from the official event page's file server (hdslb.com), only when you pick that agent, and once more when an update brings that agent new moves.\nRuns other programs: Runs its own eridu-agent tool (Python) to fetch and prepare agents, and Ryoku's own commands for wallpapers and power.\nCache: Keeps the agents you fetched, prepared for the stage, in ~/.local/share/ryoku/eridu; removing one on the agent screen deletes it.\nYour files: Reads ~/.face for your picture and the wallpaper folder for the wallpaper picker. Its terminal greeting, only when you turn it on, replaces ~/.config/fastfetch/config.jsonc and gives your own file back when you turn it off.\nOther settings: Stores its preferences in ~/.config/ryoku/subshells/eridu/settings.json.",
+      "id": "eridu",
+      "license": "GPL-3.0-only",
+      "manifest": "manifest.json",
+      "manifestSha256": "0f9e534fe696ab58892293a30b6557e22e3bc237fc9f2a42e95baf806e76dfb4",
+      "metadata": {
+        "standaloneBar": true
+      },
+      "name": "Eridu",
+      "official": true,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 3352269,
+          "files": 122,
+          "name": "Eridu"
+        },
+        "cheatsheet/eridu-cheatsheet": {
+          "bytes": 3279465,
+          "files": 95,
+          "name": "Eridu Handbook"
+        },
+        "clipboard/eridu-clipboard": {
+          "bytes": 3282622,
+          "files": 95,
+          "name": "Eridu Clipboard"
+        },
+        "colorscheme/eridu-volt": {
+          "bytes": 3267059,
+          "files": 94,
+          "name": "Eridu Volt"
+        },
+        "colorscheme/eridu-white": {
+          "bytes": 3266678,
+          "files": 94,
+          "name": "Eridu White"
+        },
+        "desktop": {
+          "bytes": 9197999,
+          "files": 226,
+          "name": "Eridu"
+        },
+        "desktopWidgets/eridu-widgets": {
+          "bytes": 3284555,
+          "files": 106,
+          "name": "Eridu Widgets"
+        },
+        "dock/eridu-dock": {
+          "bytes": 3288964,
+          "files": 98,
+          "name": "Eridu Dock"
+        },
+        "launcher/eridu-launcher": {
+          "bytes": 3304941,
+          "files": 99,
+          "name": "Eridu App Select"
+        },
+        "lockscreen/eridu-lock": {
+          "bytes": 3285303,
+          "files": 94,
+          "name": "Eridu Lock Screen"
+        },
+        "notification/eridu-notification": {
+          "bytes": 3275960,
+          "files": 94,
+          "name": "Eridu Messages"
+        },
+        "osd/eridu-osd": {
+          "bytes": 3271773,
+          "files": 94,
+          "name": "Eridu Meters"
+        },
+        "overview/eridu-overview": {
+          "bytes": 3288584,
+          "files": 96,
+          "name": "Eridu Workspaces"
+        },
+        "polkit/eridu-polkit": {
+          "bytes": 3278116,
+          "files": 95,
+          "name": "Eridu Permission"
+        },
+        "powerMenu/eridu-power": {
+          "bytes": 3284849,
+          "files": 97,
+          "name": "Eridu Power"
+        },
+        "preset/eridu-default": {
+          "bytes": 3267114,
+          "files": 94,
+          "name": "Eridu"
+        },
+        "recording/eridu-recording": {
+          "bytes": 3272019,
+          "files": 94,
+          "name": "Eridu On Air"
+        },
+        "settings/eridu-settings": {
+          "bytes": 3275176,
+          "files": 94,
+          "name": "Eridu"
+        },
+        "sidebar/eridu-control": {
+          "bytes": 3319204,
+          "files": 107,
+          "name": "Eridu Control Menu"
+        },
+        "wallpaperPicker/eridu-wallpapers": {
+          "bytes": 3285011,
+          "files": 95,
+          "name": "Eridu Wallpapers"
+        }
+      },
+      "path": "subshells/eridu",
+      "preview": "preview.webp",
+      "provides": {
+        "cheatsheet": [
+          "eridu-cheatsheet"
+        ],
+        "clipboard": [
+          "eridu-clipboard"
+        ],
+        "colorscheme": [
+          "eridu-volt",
+          "eridu-white"
+        ],
+        "desktopWidgets": [
+          "eridu-widgets"
+        ],
+        "dock": [
+          "eridu-dock"
+        ],
+        "launcher": [
+          "eridu-launcher"
+        ],
+        "lockscreen": [
+          "eridu-lock"
+        ],
+        "notification": [
+          "eridu-notification"
+        ],
+        "osd": [
+          "eridu-osd"
+        ],
+        "overview": [
+          "eridu-overview"
+        ],
+        "polkit": [
+          "eridu-polkit"
+        ],
+        "powerMenu": [
+          "eridu-power"
+        ],
+        "preset": [
+          "eridu-default"
+        ],
+        "recording": [
+          "eridu-recording"
+        ],
+        "settings": [
+          "eridu-settings"
+        ],
+        "sidebar": [
+          "eridu-control"
+        ],
+        "wallpaperPicker": [
+          "eridu-wallpapers"
+        ]
+      },
+      "screenshots": [
+        "screenshots/pose.webp",
+        "screenshots/windows.webp",
+        "screenshots/agents.webp",
+        "screenshots/settings.webp",
+        "screenshots/launcher.webp",
+        "screenshots/control.webp",
+        "screenshots/power.webp",
+        "screenshots/lock.webp",
+        "screenshots/white.webp",
+        "screenshots/desktop.webp"
+      ],
+      "summary": "A Zenless Zone Zero fan desktop with a live 3D agent on stage",
+      "surface": "#0C0C0C",
+      "tags": [
+        "subshell",
+        "3d",
+        "anime",
+        "game",
+        "top",
+        "launcher",
+        "dock",
+        "lockscreen",
+        "widgets"
+      ],
+      "upstream": "",
+      "version": "1.0.0",
+      "widgets": {
+        "eridu-widgets": [
+          {
+            "icon": "schedule",
+            "id": "clock",
+            "label": "Eridu Clock"
+          },
+          {
+            "icon": "badge",
+            "id": "agent",
+            "label": "Eridu Agent Card"
+          },
+          {
+            "icon": "album",
+            "id": "disc",
+            "label": "Eridu Disc"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "schedule",
+            "label": "Eridu Schedule"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather",
+            "label": "Eridu Weather"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#0067c0",
       "author": "aethctl",
       "description": "A Windows 11-inspired bottom taskbar and application launcher using genuine Linux applications and Ryoku services.",
