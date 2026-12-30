@@ -17,7 +17,7 @@ JsonObject {
     property int glassOpacity: 72
     property int glassEdge: 8 // strength of the light on a native glass edge, %
     property bool framed: false // M3 bar and dock share a continuous desktop frame
-    property int factoryLook: 2 // the factory look a file was moved to (ConfigMigrations.js)
+    property int factoryLook: 3 // the factory look a file was moved to (ConfigMigrations.js)
     property JsonObject bar: JsonObject {
         // Options for bar.appearanceStyle === "pill": the morphing centre
         // island that replaces the bar and grows on hover.

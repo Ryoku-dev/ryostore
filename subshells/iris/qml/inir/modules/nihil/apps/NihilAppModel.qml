@@ -26,7 +26,7 @@ QtObject {
     readonly property int pageSize: Math.max(1, root.columns * root.rows)
     readonly property string order: root.options.order ?? "custom"
     readonly property string content: root.options.content ?? "noFavorites"
-    readonly property var usage: root.options.usage ?? ({})
+    readonly property var usage: AppSearch.uses
     readonly property bool _keepsGaps: root.order === "custom" && (root.options.incompletePages ?? false)
 
     readonly property string _typed: root.query.trim().toLowerCase()
@@ -91,6 +91,12 @@ QtObject {
         return Array.from(held)
     }
 
+    // Every app of the kind on show, without folders or pages, for the launcher that opens as a list.
+    function listed(): var {
+        return root._apps.filter(app => root.kind === "all" || app.kinds.includes(root.kind)).sort(root._byUsage)
+    }
+
+    Component.onCompleted: AppSearch.adoptUses("nihil.apps.usage")
     onQueryChanged: root.page = 0
     onKindChanged: root.page = 0
     onPageCountChanged: root.page = root.shownPage
@@ -102,9 +108,6 @@ QtObject {
     function launch(app: var): void {
         if (app?.kind !== "app")
             return
-        const counts = Object.assign({}, root.usage)
-        counts[app.id] = (counts[app.id] ?? 0) + 1
-        Config.setNestedValue("nihil.apps.usage", counts)
         AppSearch.launchEntry(app.entry)
     }
 

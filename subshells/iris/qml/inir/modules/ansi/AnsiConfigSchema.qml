@@ -233,6 +233,7 @@ JsonObject {
         property bool preview: true
         // What it lists before a word is written: "recent" or "windows".
         property string home: "recent"
+        // Times opened, from before every launcher shared one count: AppSearch takes it over.
         property var usage: ({})
     }
     property JsonObject wallpapers: JsonObject {

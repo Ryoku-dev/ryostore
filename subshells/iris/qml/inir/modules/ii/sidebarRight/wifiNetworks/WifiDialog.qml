@@ -105,6 +105,11 @@ WindowDialog {
             }
         }
 
+        DialogButton {
+            buttonText: Translation.tr("VPN")
+            onClicked: Vpn.openList()
+        }
+
         Item {
             Layout.fillWidth: true
         }

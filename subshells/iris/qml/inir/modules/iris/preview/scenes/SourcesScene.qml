@@ -20,7 +20,6 @@ PreviewScene {
     readonly property bool weather: sourcesRoot.opt("weather.enable", false) === true
     readonly property bool fahrenheit: sourcesRoot.opt("weather.useUSCS", false) === true
     readonly property bool calendars: sourcesRoot.opt("calendar.externalSync.enable", false) === true
-    readonly property bool vpn: sourcesRoot.opt("vpn.quickToggle", false) === true
     readonly property bool updates: sourcesRoot.opt("shellUpdates.enabled", true) === true
     readonly property bool gpu: sourcesRoot.opt("resources.monitorGpu", true) === true
     // The card being refreshed now.

@@ -10,6 +10,7 @@ var list = [
     { id: "clipboard", label: "Clipboard", glyph: "clipboard", zone: "off" },
     { id: "wallpapers", label: "Wallpapers", glyph: "image", zone: "off" },
     { id: "tray", label: "Tray", glyph: "category", zone: "end" },
+    { id: "update", label: "New Shima", glyph: "download", zone: "end", note: "Only while one waits" },
     { id: "status", label: "Status", glyph: "wifi", zone: "end", note: "Network, Bluetooth, sound and battery" },
     { id: "clock", label: "Clock", glyph: "clock", zone: "end" },
     { id: "power", label: "Power", glyph: "power", zone: "end" },
@@ -29,7 +30,13 @@ function arranged(asked) {
     var known = Array.from(asked || []).map(String).filter(function (id, at, all) {
         return ids.indexOf(id) >= 0 && all.indexOf(id) === at
     })
-    return known.concat(ids.filter(function (id) { return known.indexOf(id) < 0 }))
+    // A part newer than the order kept stands where it would by itself: before the one that follows it.
+    for (var at = ids.length - 1; at >= 0; at--) {
+        if (known.indexOf(ids[at]) >= 0) continue
+        var next = known.indexOf(ids[at + 1])
+        known.splice(next < 0 ? known.length : next, 0, ids[at])
+    }
+    return known
 }
 
 function placeOf(asked, id) {

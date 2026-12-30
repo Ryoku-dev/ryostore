@@ -979,9 +979,33 @@ Item {
         Component {
             id: shellUpdateBody
             Item {
+                Ring {
+                    visible: !root.dotted && ShellUpdates.isUpdating
+                    anchors.fill: parent
+                    anchors.margins: 2 * root.d + root.platedInset
+                    tint: root.highlight
+                    progress: ShellUpdates.updateProgress
+                }
+                IrisDotRing {
+                    visible: root.dotted && ShellUpdates.isUpdating
+                    anchors.fill: parent
+                    anchors.margins: 2 * root.d + root.platedInset
+                    outlineRadius: root.edgeRings ? IrisStyle.concentric(IrisStyle.pieceRadius(root.width), (root.width - width) / 2, 2) : 0
+                    fillColor: root.ink
+                    emptyColor: IrisStyle.unlit(root.ink)
+                    value: ShellUpdates.updateProgress
+                }
+                IrisNumber {
+                    visible: ShellUpdates.isUpdating
+                    anchors.centerIn: parent
+                    text: String(Math.round(ShellUpdates.updateProgress * 100))
+                    pixelSize: Math.round(13 * root.d)
+                    weight: IrisStyle.weight(Font.DemiBold)
+                    color: root.ink
+                }
                 Item {
                     id: shellUpdateFace
-                    visible: root.kind === "shellUpdate"
+                    visible: root.kind === "shellUpdate" && !ShellUpdates.isUpdating
                     anchors.fill: parent
                     // An update can wait for days, and drawn in place this orbit held the whole chassis at the display rate
                     // all that time, over a fullscreen game too (the chassis rises to Overlay there and the Island only

@@ -10,6 +10,7 @@ import inir.modules.common.functions
 import inir.modules.waffle.looks
 import inir.modules.waffle.actionCenter
 import inir.modules.waffle.actionCenter.mainPage
+import inir.modules.waffle.actionCenter.vpn
 
 WBarAttachedPanelContent {
     id: root
@@ -59,6 +60,17 @@ WBarAttachedPanelContent {
 
                 Component.onCompleted: {
                     ActionCenterContext.stackView = this;
+                    Qt.callLater(stackView.answer)
+                }
+                Component { id: vpnPage; VpnControl {} }
+                function answer(): void {
+                    if (ActionCenterContext.page !== "vpn") return
+                    ActionCenterContext.page = ""
+                    stackView.push(vpnPage)
+                }
+                Connections {
+                    target: ActionCenterContext
+                    function onAsked(): void { stackView.answer() }
                 }
 
                 MouseArea {
