@@ -66,7 +66,7 @@ def unused(item: Path, gone: set[str], writes: dict[str, bytes | None]) -> set[s
         if posixpath.basename(path) == "qmldir":
             for line in text.splitlines():
                 if (entry := _entry(line, posixpath.dirname(path))) in names:
-                    names[entry].add(line.split()[-3] if len(line.split()) > 2 else line.split()[0])
+                    names[entry].add(next(w for w in line.split() if w not in ("singleton", "internal")))
     result = set(gone)
     while True:
         live = [_COMMENTS.sub("", text) if path.endswith((".qml", ".js", ".mjs")) else text

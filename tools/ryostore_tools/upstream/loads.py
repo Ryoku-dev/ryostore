@@ -9,7 +9,8 @@ from ..parts import _lex
 
 TOKEN = re.compile(r"""(?mx) (?P<open>\{) | (?P<close>\})
     | (?<![\w.])id[ \t]*:[ \t]*(?P<id>[a-z_]\w*)(?=[ \t\r]*(?:$|[;}]))
-    | ^[ \t]*(?:(?:default|required|readonly)[ \t]+)*(?:property[ \t]+[\w.<>]+|function|signal)[ \t]+(?P<member>[A-Za-z_]\w*)""")
+    | ^[ \t]*(?:(?:default|required|readonly)[ \t]+)*(?:property[ \t]+[\w.<>]+|function|signal)[ \t]+(?P<member>[A-Za-z_]\w*)
+    | ^[ \t]*(?!id\b)(?P<bound>[A-Za-z_][\w.]*)[ \t]*:""")
 # What opens a new set of ids: an explicit, inline or delegate component.
 SCOPE = re.compile(r"(?:\bComponent|\bcomponent\s+\w+\s*:\s*[\w.]+|\b(?:delegate|sourceComponent)\s*:\s*[\w.]+)\s*$")
 
@@ -29,8 +30,10 @@ def _twice(data: bytes) -> set[tuple[str, str]]:
                 scopes.pop()
         elif found["id"]:
             seen["id", scopes[-1], found["id"]] += 1
-        else:
+        elif found["member"]:
             seen["member", blocks[-1], found["member"]] += 1
+        else:
+            seen["bound", blocks[-1], found["bound"]] += 1
     return {(kind, name) for (kind, _, name), count in seen.items() if count > 1}
 
 

@@ -74,6 +74,16 @@ class TwiceDeclared(unittest.TestCase):
         merged = self.ONE.replace(b"}\n}\n", b"}\n    Component {\n        Rectangle {\n            id: btnShape\n        }\n    }\n}\n")
         self.assertEqual(loads.repeats("FlipIcon.qml", merged, self.ONE, self.ONE), [])
 
+    def test_a_binding_both_sides_added_is_not_written_twice(self):
+        base = b'Item {\n    color: "a"\n}\n'
+        ours = b'Item {\n    color: "r"\n    radius: 8\n}\n'
+        theirs = b'Item {\n    color: "a"\n    radius: 4\n}\n'
+        merged = merge_bytes(base, ours, theirs, "qml/X.qml")
+        self.assertEqual(loads.repeats("qml/X.qml", merged.content, ours, theirs), ["radius"])
+        # once per object is normal, also beside a declared property of that name and in another object
+        fine = b'Item {\n    property int radius\n    radius: 4\n    Item {\n        radius: 8\n        id: a\n    }\n}\n'
+        self.assertEqual(loads.repeats("qml/X.qml", fine, b"", b""), [])
+
 
 class Gone(unittest.TestCase):
     BASE = b'Item {\n    command: ["hyprctl", "switchxkblayout"]\n    running: true\n}\n'
@@ -122,6 +132,13 @@ class Removed(unittest.TestCase):
     def test_a_removed_file_with_an_edit_of_ryokus_stays(self):
         result = self.removed(self.OLD.replace(b"a ", b"Ryoku "))
         self.assertEqual([row["kind"] for row in result.conflicts], ["removed"])
+
+
+    def test_a_type_with_its_own_name_in_the_qmldir_is_searched_by_it(self):
+        (self.item / "qml/qmldir").write_bytes(b"singleton Time Clock.qml\n")
+        (self.item / "qml/User.qml").write_bytes(b"Item { text: Time.now }\n")
+        (self.item / "qml/Clock.qml").write_bytes(self.OLD)
+        self.assertEqual(moves.unused(self.item, {"qml/Clock.qml"}, {}), set())
 
 
 class Moved(unittest.TestCase):
