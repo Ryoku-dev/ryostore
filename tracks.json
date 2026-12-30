@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "7633d03937f6e5eb166dddc8aa21076bae7aed1d",
+  "from": "7fa40a1f75202fc3e9f8bc26346766a24dd2a8fe",
   "rices": [
     {
       "id": "bernina",
@@ -19098,15 +19098,15 @@
       "id": "sparkfrost",
       "stable": null,
       "unstable": {
-        "commit": "1338d0b0f355edf9e2f71de40eec934a2744b9fc",
+        "commit": "7fa40a1f75202fc3e9f8bc26346766a24dd2a8fe",
         "row": {
           "accent": "#7cc8d4",
           "author": "BRSDaniel2",
-          "description": "A top bar and menus of ice, gold and starlight. The bar comes in four styles, with a landscape that follows the hour, the season and the weather, or waves that follow your music. Around it: a launcher with your games, a control center, a mixer with a volume and an output for each program, an equalizer, and a profile with your own frames, tags and banner. One click turns it all into the Ryoku edition: bone lines on black and a red sun. By night, by day, in your own shade or by the wallpaper. Over a hundred settings, in English, Romanian and Japanese. It rests when nobody looks.\n\nWhat it touches\nNetwork: The weather of the city you set, at first the one your time zone is named after (Open-Meteo). The cover of what you play and of your Steam games when none is on disk. The speed test (Cloudflare) and a web search only when you start them. The words of the song, only while the sound panel or the lyrics line shows them: its title and artist go to lrclib.net (from a browser only what looks like a song; for a video it does not know, the captions come from YouTube with yt-dlp, or a small copy of the video is read on your computer and deleted); one switch turns it off. No account, no telemetry.\nRuns other programs: Reads the state of the computer (nmcli, sensors, nvidia-smi, lsblk) and does what you press: opens programs, moves a program's sound to another output (pw-metadata), locks or powers off, opens Ryoku's own Updates page, asks Ryogami over its local socket for your wallpapers and puts up the one you pick, has ffmpeg and the wallpaper engine Ryoku uses (skwd-wall-vk) make small copies of them once, in the background. Once after an install or an update it draws its effects unseen for some seconds, so the graphics driver has them ready.\nCache: Keeps covers, still pictures of animated banners, of each wallpaper a small picture, an ink drawing and, if it moves, a few seconds of film made from it, and the lyrics found in ~/.cache/sparkfrost, so they are fetched once.\nYour files: Lists your picture folders while you choose a portrait, a banner or a program's picture, and reads the game launchers' libraries to show your games. Only if you turn on sharp covers, it looks up the title that plays in the browser's history. Keeps copies of its own settings, and writes or reads a settings file in your home folder when you press Export or Import. Among the tag settings, Save writes your tags to a file in your home folder; Load looks for such files (sparkfrost-tags-*.json) there, in Downloads and in Documents, and reads the one you pick or type.\nOther settings: Reads the launcher choices you made in Ryoku (~/.config/ryoku/launcher.json), so its own launcher follows them, and the colours and brightness of the wallpaper Ryoku measured (~/.cache/ryoku). It never writes there.\nClipboard: Copies the result of a sum when you pick it in the launcher. Only if you turn on Copied things, it reads each text and picture you copy and lists them in the launcher, so you can copy them again. They stay in the shell's memory, are never saved or sent, and are gone when it stops or you turn it off; what a password manager marks as secret is skipped. Off at first.\nNotifications: Shows Ryoku's notifications in the control center and clears them when you ask.\nMicrophone: Shows and changes the volume of your microphones and which one is the default. The mixer's meter reads the level while it is open. Nothing is recorded.\nScreen capture: Shows a small picture of each open window on the page of all windows (SUPER + Tab). The pictures stay in memory while the page is open and are never saved or sent.",
+          "description": "A top bar and menus of ice, gold and starlight. The bar comes in four styles, with a landscape that follows the hour, the season and the weather, or waves that follow your music. Around it: a launcher with your games, a dock, a control center, a mixer with a volume and an output for each program, an equalizer, and a profile with your own frames, tags and banner. One click turns it all into the Ryoku edition: bone lines on black and a red sun. By night, by day, in your own shade or by the wallpaper. Over a hundred settings, in English, Romanian and Japanese. It rests when nobody looks.\n\nWhat it touches\nNetwork: The weather of the city you set, at first the one your time zone is named after (Open-Meteo). The cover of what you play and of your Steam games when none is on disk. The speed test (Cloudflare) and a web search only when you start them. The words of the song, only while the sound panel or the lyrics line shows them: its title and artist go to lrclib.net (from a browser only what looks like a song; for a video it does not know, the captions come from YouTube with yt-dlp, or a small copy of the video is read on your computer and deleted); one switch turns it off. No account, no telemetry.\nRuns other programs: Reads the state of the computer (nmcli, sensors, nvidia-smi, lsblk) and does what you press: opens programs, moves a program's sound to another output (pw-metadata), locks or powers off, opens Ryoku's own Updates page, asks Ryogami over its local socket for your wallpapers and puts up the one you pick, has ffmpeg and the wallpaper engine Ryoku uses (skwd-wall-vk) make small copies of them once, in the background. Once after an install or an update it draws its effects unseen for some seconds, so the graphics driver has them ready. A sign-in screen comes with it, which nothing puts on by itself: you run two commands for it, and Ryoku asks for your password.\nCache: Keeps covers, still pictures of animated banners, of each wallpaper a small picture, an ink drawing and, if it moves, a few seconds of film made from it, and the lyrics found in ~/.cache/sparkfrost, so they are fetched once.\nYour files: Lists your picture folders while you choose a portrait, a banner or a program's picture, and reads the game launchers' libraries to show your games. When Ryoku's own game launcher Hikari runs, asks it over its local socket for its games, and to start or stop the one you pick; one switch turns it off. Only if you turn on sharp covers, it looks up the title that plays in the browser's history. Keeps copies of its own settings, and writes or reads a settings file in your home folder when you press Export or Import. Among the tag settings, Save writes your tags to a file in your home folder; Load looks for such files (sparkfrost-tags-*.json) there, in Downloads and in Documents, and reads the one you pick or type.\nOther settings: Reads the launcher choices you made in Ryoku (~/.config/ryoku/launcher.json), so its own launcher follows them, and the colours and brightness of the wallpaper Ryoku measured (~/.cache/ryoku). It never writes there.\nClipboard: Copies the result of a sum when you pick it in the launcher. Only if you turn on Copied things, it reads each text and picture you copy and lists them in the launcher, so you can copy them again. They stay in the shell's memory, are never saved or sent, and are gone when it stops or you turn it off; what a password manager marks as secret is skipped. Off at first.\nNotifications: Shows Ryoku's notifications in the control center and clears them when you ask.\nMicrophone: Shows and changes the volume of your microphones and which one is the default. The mixer's meter reads the level while it is open. Nothing is recorded.\nScreen capture: Shows a small picture of each open window on the page of all windows (SUPER + Tab). The pictures stay in memory while the page is open and are never saved or sent.",
           "id": "sparkfrost",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "948957006f4e30f63011c6149786a9484400ff01aa098956847f7c59879d3aaa",
+          "manifestSha256": "b01c36715744ac4bb8b1d9acab4884c2efacf62af759316465f61d6187b9c974",
           "metadata": {
             "standaloneBar": true
           },
@@ -19115,54 +19115,62 @@
           "origin": "ryoku-original",
           "parts": {
             "bar": {
-              "bytes": 12818522,
-              "files": 347,
+              "bytes": 12882924,
+              "files": 350,
               "name": "SparkFrost"
             },
             "desktop": {
-              "bytes": 17388382,
-              "files": 461,
+              "bytes": 17021343,
+              "files": 497,
+              "name": "SparkFrost"
+            },
+            "dock/sparkfrost-dock": {
+              "bytes": 2741493,
+              "files": 143,
               "name": "SparkFrost"
             },
             "launcher/sparkfrost": {
-              "bytes": 2877436,
-              "files": 142,
+              "bytes": 2935240,
+              "files": 148,
               "name": "SparkFrost"
             },
             "lockscreen/sparkfrost-lock": {
-              "bytes": 11065036,
-              "files": 147,
+              "bytes": 11127327,
+              "files": 150,
               "name": "SparkFrost"
             },
             "lockscreen/sparkfrost-lock-ryoku": {
-              "bytes": 11065196,
-              "files": 148,
+              "bytes": 11127487,
+              "files": 151,
               "name": "SparkFrost Red Sun"
             },
             "overview/sparkfrost-windows": {
-              "bytes": 2636755,
-              "files": 129,
+              "bytes": 2678844,
+              "files": 133,
               "name": "SparkFrost"
             },
             "powerMenu/sparkfrost-power": {
-              "bytes": 2560845,
-              "files": 112,
+              "bytes": 2598730,
+              "files": 116,
               "name": "SparkFrost"
             },
             "preset/sparkfrost-default": {
-              "bytes": 52458,
+              "bytes": 53158,
               "files": 7,
               "name": "SparkFrost"
             },
             "wallpaperPicker/sparkfrost-walls": {
-              "bytes": 2649017,
-              "files": 122,
+              "bytes": 2686495,
+              "files": 126,
               "name": "SparkFrost"
             }
           },
           "path": "subshells/sparkfrost",
           "preview": "preview.webp",
           "provides": {
+            "dock": [
+              "sparkfrost-dock"
+            ],
             "launcher": [
               "sparkfrost"
             ],
@@ -19189,6 +19197,7 @@
             "screenshots/lock-ice.webp",
             "screenshots/lock-ryoku.webp",
             "screenshots/launcher.webp",
+            "screenshots/dock.webp",
             "screenshots/profile.webp",
             "screenshots/settings.webp",
             "screenshots/day.webp",
@@ -19212,7 +19221,7 @@
             "wuthering-waves"
           ],
           "upstream": "https://github.com/BRSDaniel2/ryoku-subshell-sparkfrost",
-          "version": "0.67.4"
+          "version": "0.72.0"
         }
       }
     },
