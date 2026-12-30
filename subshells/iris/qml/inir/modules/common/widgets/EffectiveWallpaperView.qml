@@ -20,12 +20,6 @@ Item {
     property Item sharedTexture: null
     property Component gradeComponent: null
     property bool mipmapped: false
-    // The filtering of the still on screen. It turns with the picture decoded for it: the one shown meanwhile
-    // (retainWhileLoading) is already uploaded and cannot change.
-    readonly property bool filterWanted: !root.provideTexture || root.mipmapped
-    property bool filtered: false
-    function settleFilter(): void { if (still.status !== Image.Loading) root.filtered = root.filterWanted }
-    onFilterWantedChanged: Qt.callLater(root.settleFilter)
     property int revealDuration: Appearance.animationsEnabled ? 160 : 0
     property string stillOverride: ""
     readonly property Item pictureItem: content
@@ -209,9 +203,7 @@ Item {
 
             Image {
                 id: still
-                Component.onCompleted: root.filtered = root.filterWanted
                 onStatusChanged: {
-                    root.settleFilter()
                     root.followStill()
                     glyphs.pictureInvalidated()
                     root.refreshMap()
@@ -227,10 +219,10 @@ Item {
                 cache: !root.wearsGlyphs && (!root.provideTexture || root.mipmapped)
                 // Mipmapped, 2 px over the asked size: a plain copy elsewhere at that size would share its texture (IrisImage).
                 sourceSize: root.fillMode === Image.Tile || root.fillMode === Image.Pad ? Qt.size(0, 0)
-                    : glyphs.item?.readSize ?? (root.provideTexture && !root.mipmapped ? root.decodeSize
+                    : glyphs.item?.readSize ?? (root.provideTexture ? root.decodeSize
                     : Qt.size(root.decodeSize.width > 0 ? root.decodeSize.width + 2 : 0, root.decodeSize.height > 0 ? root.decodeSize.height + 2 : 0))
                 // Lenses request mipmaps explicitly; ordinary samplers keep their own unfiltered texture.
-                mipmap: root.filtered
+                mipmap: !root.provideTexture || root.mipmapped
             }
 
             NumberAnimation {

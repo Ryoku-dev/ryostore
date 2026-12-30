@@ -56,7 +56,6 @@ Column {
             Txt {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.value
-                mono: true
             }
         }
     }
@@ -72,7 +71,6 @@ Column {
         width: parent.width
         horizontalAlignment: Text.AlignRight
         text: root.note
-        mono: true
         color: Theme.text3
     }
 }

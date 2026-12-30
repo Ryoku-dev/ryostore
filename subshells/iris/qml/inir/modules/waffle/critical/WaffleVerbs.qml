@@ -1,5 +1,4 @@
 import QtQuick
-import inir.modules.waffle.actionCenter
 import inir
 import inir.modules.common
 import inir.services
@@ -32,7 +31,6 @@ QtObject {
             open: () => { WaffleState.actionCenterOpen = true },
             close: () => { WaffleState.actionCenterOpen = false }
         },
-        vpn: { open: () => { ActionCenterContext.ask("vpn"); WaffleState.actionCenterOpen = true } },
         overview: {
             toggle: () => { GlobalStates.searchOpen = !GlobalStates.searchOpen },
             open: () => { GlobalStates.searchOpen = true },

@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Eridu Lock Screen"
+description = "The loading screen: a black column with the time, your wallpaper in grey until you type."

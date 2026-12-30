@@ -10,21 +10,15 @@ import inir.modules.nihil.style
 import inir.modules.nihil.state
 
 // What the launcher's search finds. As a list: launchers and open windows on the page itself, or only the windows, or
-// only the recent files, when that is what was asked for. As a filter: the app grid itself, narrowed in place. A launcher
-// that opens as a list is this one too, with every app before a word is typed. The search field keeps the keys and sends
-// its arrows and Enter here.
+// only the recent files, when that is what was asked for. As a filter: the app grid itself, narrowed in place. The search
+// field keeps the keys and sends its arrows and Enter here.
 Item {
     id: root
 
     readonly property var options: Config.options?.nihil?.results ?? ({})
     readonly property string scope: NihilState.searchScope
-    // The launcher opens as a list: the kind of app on show, and every app while nothing is typed.
-    readonly property bool listed: (Config.options?.nihil?.apps?.view ?? "grid") === "list"
-    property string kind: "all"
-    readonly property var kindsHeld: catalog.kindsHeld
-    readonly property bool browsing: root.listed && root.scope === "all" && root.words.length === 0
-    readonly property bool asGrid: !root.listed && root.scope === "all" && (root.options.appsMode ?? "view") === "filter"
-    readonly property real rowHeight: NihilStyle.s(root.listed ? 48 : 60) + (root.options.iconSize ?? 0)
+    readonly property bool asGrid: root.scope === "all" && (root.options.appsMode ?? "view") === "filter"
+    readonly property real rowHeight: NihilStyle.s(60) + (root.options.iconSize ?? 0)
     readonly property int most: Config.options?.nihil?.search?.maxRows ?? 5
     readonly property string words: NihilState.query.trim().toLowerCase()
     readonly property bool dotted: root.words.startsWith("..")
@@ -79,9 +73,7 @@ Item {
             return root.windows
         if (root.scope === "recent")
             return root.recents
-        if (root.browsing)
-            return catalog.listed()
-        const apps = catalog.items.slice(0, root.listed ? 40 : root.most)
+        const apps = catalog.items.slice(0, root.most)
         return root.sums.concat((root.options.windowsOrder ?? "last") === "first" ? [...root.windows, ...apps] : [...apps, ...root.windows])
     }
     property int current: 0
@@ -150,7 +142,6 @@ Item {
     NihilAppModel {
         id: catalog
         query: NihilState.query
-        kind: root.kind
     }
 
     FileView {
@@ -182,8 +173,6 @@ Item {
     ListView {
         id: list
         anchors.fill: parent
-        // The list of every app ends on a whole row.
-        anchors.bottomMargin: root.listed ? parent.height % root.rowHeight : 0
         clip: true
         interactive: contentHeight > height
         boundsBehavior: Flickable.StopAtBounds
@@ -216,7 +205,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !row.isFile && !row.isSum
                 appId: row.isFile || row.isSum ? "" : (row.modelData.icon || row.modelData.id)
-                size: root.rowHeight - NihilStyle.s(root.listed ? 18 : 24)
+                size: root.rowHeight - NihilStyle.s(24)
             }
             NIcon {
                 anchors.centerIn: mark

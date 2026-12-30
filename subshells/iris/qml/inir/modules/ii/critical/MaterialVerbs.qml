@@ -16,7 +16,6 @@ QtObject {
 
     readonly property var verbs: ({
         owner: "ii",
-        vpn: { open: () => { GlobalStates.requestVpnDialog = true; if (!GlobalStates.sidebarRightOpen) GlobalStates.openSidebarRight("") } },
         overview: {
             get toggle() { return root._launcher("toggle") },
             get open() { return root._launcher("open") },

@@ -12,4 +12,6 @@ geometry (ScreenGeom, used by MacBar's glass backdrop and MacDock's windows) so 
 window that is being torn down. MacShell itself now gives each window its own glass backdrop, which covers the rest of
 that crash fix. The Control Center's Wi-Fi and Bluetooth tiles open their lists, which keep their own on/off
 switches (MacBar.qml), as 0.4.2 did.
+0.7.3 carries MacShell pull request 87 (not merged upstream yet) for the Wi-Fi and Bluetooth rounds: EventWatch.qml and
+the nmcli and gdbus watchers in MacBar.qml, and the Trash watcher ending with the shell in MacDock.qml.
 0.4.2 and earlier: see git history; screenshots/ are 0.4.1 captures.

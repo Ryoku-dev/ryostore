@@ -253,7 +253,7 @@ Loader {
     } }
     Component { id: updates; Part { wanted: Updates.available && Updates.count > 0; name: "upd"; value: String(Updates.count); tone: Updates.updateStronglyAdvised ? Tui.red : Updates.updateAdvised ? Tui.yellow : Tui.fg } }
     Component { id: release; Part { wanted: ShellUpdates.showUpdate || ShellUpdates.isUpdating; name: "ryoku"; tone: Tui.accent
-        value: ShellUpdates.isUpdating ? ShellUpdates.progressText || "…" : "↑" + (ShellUpdates.remoteVersion !== ShellUpdates.localVersion ? ShellUpdates.remoteVersion : ShellUpdates.commitsBehind) } }
+        value: ShellUpdates.isUpdating ? "…" : "↑" + (ShellUpdates.remoteVersion !== ShellUpdates.localVersion ? ShellUpdates.remoteVersion : ShellUpdates.commitsBehind) } }
     Component { id: uptime; Part { name: "up"; value: String(DateTime.uptimeDisplay).replace(/ /g, "").replace(/,/g, " "); tone: Tui.soft } }
     Component { id: gpu; Meter { name: "gpu"; wanted: ResourceUsage.gpuUsage > 0 || ResourceUsage.gpuPower >= 0; reading: ResourceUsage.gpuUsage } }
     Component { id: speed; Part {

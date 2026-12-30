@@ -209,7 +209,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | network IPC. This service publishes state and contextual controls. A status query has no visible keyboard action. |
 | dynamic / unnamed | not ported | excluded | privacy IPC. This service publishes state and contextual controls. A status query has no visible keyboard action. |
 | dynamic / unnamed | ryoku-shell ipc call undo undo | ported | The shell&#x27;s &#x27;undo&#x27; calls over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | vpn IPC. Users select a VPN profile in network settings before changing its state. |
 | dynamic / unnamed | not ported | excluded | widgetpower IPC. This service publishes state and contextual controls. A status query has no visible keyboard action. |
 | dynamic / unnamed | qs -c shell ipc call ytmusic playPause | ported | The loaded component exposes ytmusic.playPause() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
@@ -633,7 +632,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/GlobalStates.qml
 
-- L698 `IpcHandler {`; keys: dynamic (cc768d4f936a7553)
+- L697 `IpcHandler {`; keys: dynamic (cc768d4f936a7553)
 
 ### qml/inir/modules/iris/bar/island/FaceMark.qml
 
@@ -783,8 +782,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/Vpn.qml
 
-- L207 `+ &#x27;uuid=$(grep -oE &quot;[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}&quot; &lt;&lt;&lt; &quot;$said&quot; \| head -1); &#x27;`; keys: dynamic (03c69b2409dabf28)
-- L463 `IpcHandler {`; keys: dynamic (9d72bf6e5d7610e7)
+- L379 `IpcHandler {`; keys: dynamic (9d72bf6e5d7610e7)
 
 ### qml/inir/services/WidgetPowerManager.qml
 
@@ -800,29 +798,29 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/ShimaShell.qml
 
-- L384 `IpcHandler {`; keys: dynamic (621d0ca71dba76d8)
-- L413 `IpcHandler {`; keys: dynamic (4088f4d168924dca)
-- L428 `IpcHandler {`; keys: dynamic (5f9d09eb01950f99)
-- L461 `IpcHandler {`; keys: dynamic (0046f5c92d0fa15d)
-- L492 `IpcHandler {`; keys: dynamic (fc488de76be31472)
-- L509 `IpcHandler {`; keys: dynamic (6b789b54dfb39b36)
-- L521 `IpcHandler {`; keys: dynamic (7322b99a0e2878a6)
-- L560 `IpcHandler {`; keys: dynamic (3fbebfaed952580b)
-- L571 `IpcHandler {`; keys: dynamic (8fe4a399715a9a4b)
-- L588 `IpcHandler {`; keys: dynamic (8b00a38cdc05ba50)
-- L601 `IpcHandler {`; keys: dynamic (47fec8e03722126e)
-- L628 `IpcHandler {`; keys: dynamic (746dc106aadbc3db)
-- L696 `IpcHandler {`; keys: dynamic (22d55827ca107c94)
-- L742 `IpcHandler {`; keys: dynamic (6ade7a520d78a8c8)
-- L782 `IpcHandler {`; keys: dynamic (0ce95a12cc50f8aa)
-- L852 `IpcHandler {`; keys: dynamic (3b0eb1980b40fca1)
-- L864 `IpcHandler {`; keys: dynamic (39830731ddd7a8e6)
-- L880 `IpcHandler {`; keys: dynamic (3dfa3f5224284f4b)
-- L915 `IpcHandler {`; keys: dynamic (2c41643c6348c306)
-- L930 `IpcHandler {`; keys: dynamic (3adc2a677cefc08c)
-- L945 `IpcHandler {`; keys: dynamic (899dc912305dea69)
-- L972 `IpcHandler {`; keys: dynamic (3067ab3edb6ec27c)
-- L1449 `IpcHandler {`; keys: dynamic (b71977c194391418)
+- L381 `IpcHandler {`; keys: dynamic (621d0ca71dba76d8)
+- L410 `IpcHandler {`; keys: dynamic (4088f4d168924dca)
+- L425 `IpcHandler {`; keys: dynamic (5f9d09eb01950f99)
+- L458 `IpcHandler {`; keys: dynamic (0046f5c92d0fa15d)
+- L489 `IpcHandler {`; keys: dynamic (fc488de76be31472)
+- L506 `IpcHandler {`; keys: dynamic (6b789b54dfb39b36)
+- L518 `IpcHandler {`; keys: dynamic (7322b99a0e2878a6)
+- L557 `IpcHandler {`; keys: dynamic (3fbebfaed952580b)
+- L568 `IpcHandler {`; keys: dynamic (8fe4a399715a9a4b)
+- L585 `IpcHandler {`; keys: dynamic (8b00a38cdc05ba50)
+- L598 `IpcHandler {`; keys: dynamic (47fec8e03722126e)
+- L625 `IpcHandler {`; keys: dynamic (746dc106aadbc3db)
+- L693 `IpcHandler {`; keys: dynamic (22d55827ca107c94)
+- L739 `IpcHandler {`; keys: dynamic (6ade7a520d78a8c8)
+- L779 `IpcHandler {`; keys: dynamic (0ce95a12cc50f8aa)
+- L849 `IpcHandler {`; keys: dynamic (3b0eb1980b40fca1)
+- L861 `IpcHandler {`; keys: dynamic (39830731ddd7a8e6)
+- L877 `IpcHandler {`; keys: dynamic (3dfa3f5224284f4b)
+- L912 `IpcHandler {`; keys: dynamic (2c41643c6348c306)
+- L927 `IpcHandler {`; keys: dynamic (3adc2a677cefc08c)
+- L942 `IpcHandler {`; keys: dynamic (899dc912305dea69)
+- L969 `IpcHandler {`; keys: dynamic (3067ab3edb6ec27c)
+- L1446 `IpcHandler {`; keys: dynamic (b71977c194391418)
 
 ### qml/inir/modules/ansi/critical/ShellAnsiCriticalPanels.qml
 
@@ -1155,9 +1153,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml
 
-- L167 `Shortcut { sequence: &quot;Escape&quot;; onActivated: win.enlarged ? win.togglePreview() : win.dismiss() }`; keys: ESCAPE (92bf0cdf934beffb)
-- L168 `Shortcut { sequence: &quot;Ctrl+F&quot;; onActivated: { input.forceActiveFocus(); input.selectAll() } }`; keys: CTRL+F (952c8e8cedb94d2c)
-- L169 `Shortcut { sequence: &quot;Ctrl+Tab&quot;; onActivated: win.chooseSource(win.providers[(win.providers.indexOf(win.provider)+1)%win.providers.length]) }`; keys: CTRL+TAB (6ae6467f6d4cec3d)
+- L160 `Shortcut { sequence: &quot;Escape&quot;; onActivated: win.enlarged ? win.togglePreview() : win.dismiss() }`; keys: ESCAPE (92bf0cdf934beffb)
+- L161 `Shortcut { sequence: &quot;Ctrl+F&quot;; onActivated: { input.forceActiveFocus(); input.selectAll() } }`; keys: CTRL+F (952c8e8cedb94d2c)
+- L162 `Shortcut { sequence: &quot;Ctrl+Tab&quot;; onActivated: win.chooseSource(win.providers[(win.providers.indexOf(win.provider)+1)%win.providers.length]) }`; keys: CTRL+TAB (6ae6467f6d4cec3d)
 
 ### qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorRouter.qml
 

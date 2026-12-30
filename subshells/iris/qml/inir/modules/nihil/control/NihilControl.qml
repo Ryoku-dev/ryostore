@@ -21,20 +21,14 @@ Item {
     property var screen: null
     property bool open: false
     property string section: ""
-    // Beside the controls a section is the list on show; in one column it takes their place.
-    function land(): void {
-        root.from = null
-        root.page = root.narrow ? root.section : ""
-        if (!root.narrow && ["wifi", "bluetooth", "vpn", "output", "input"].includes(root.section)) root.listed = root.section
-    }
-    onSectionChanged: if (root.open) root.land()
+    onSectionChanged: if (root.open) { root.from = null; root.page = root.section }
     onNarrowChanged: if (!root.narrow) root.page = ""
 
-    // The list on show: "wifi", "bluetooth", "vpn", "output" or "input". Empty is the controls themselves.
+    // The list on show: "wifi", "bluetooth", "output" or "input". Empty is the controls themselves.
     property string page: ""
     // What held the keys when a list opened: they go back to it when the list closes.
     property Item from: null
-    onOpenChanged: { root.from = null; if (root.open) root.land() }
+    onOpenChanged: { root.from = null; if (root.open) root.page = root.section }
     function show(page: string): void {
         if (!root.narrow) {
             root.listed = page
@@ -246,7 +240,6 @@ Item {
             options: [
                 ...(Network.wifiDevice ? [{ value: "wifi", label: Translation.tr("Wi-Fi") }] : []),
                 ...(BluetoothStatus.available ? [{ value: "bluetooth", label: Translation.tr("Bluetooth") }] : []),
-                ...(Vpn.available || root.listed === "vpn" ? [{ value: "vpn", label: Translation.tr("VPN") }] : []),
                 { value: "output", label: Translation.tr("Output") },
                 { value: "input", label: Translation.tr("Input") }
             ]
@@ -266,7 +259,7 @@ Item {
         direct: root.narrow && root.section.length > 0
         plain: !root.narrow
         active: root.open
-        onPicked: page => { if (root.narrow) root.page = page; else root.listed = page }
+        onPicked: page => root.page = page
         onBack: { if (root.narrow && root.page.length > 0 && root.section.length === 0) root.page = ""; else NihilState.dismiss() }
     }
 
@@ -325,7 +318,7 @@ Item {
                 }
             }
 
-            Flow {
+            Row {
                 id: radios
                 width: parent.width
                 spacing: NihilStyle.spacing
@@ -358,17 +351,6 @@ Item {
                     usable: bt.available
                     onTapped: bt.mainAction()
                     onOpened: root.show("bluetooth")
-                }
-                // Only where there is a VPN: the column keeps its shape for everybody else.
-                NTile {
-                    visible: Vpn.available
-                    width: parent.width
-                    glyph: Vpn.connected ? "shield_check" : "shield"
-                    name: Translation.tr("VPN")
-                    note: Vpn.summary
-                    on: Vpn.connected
-                    onTapped: Vpn.toggle()
-                    onOpened: root.show("vpn")
                 }
             }
 

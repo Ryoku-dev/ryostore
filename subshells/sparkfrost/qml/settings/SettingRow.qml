@@ -1,5 +1,6 @@
 import QtQuick
 import "../common"
+import "SettingsIndex.js" as Index
 
 // Label and description on the left, the control on the right, a hairline
 // under every row but the last. Rows rise in one after another.
@@ -19,22 +20,33 @@ Item {
     // On the search page, a row that was not found takes no room.
     property Item page: null
     readonly property bool finding: (root.page?.only ?? null) !== null && root.key !== ""
-    readonly property bool hit: !root.finding || root.page.only[root.key] === true
+    readonly property bool hit: root.finding ? root.page.only[root.key] === true : !root.tucked
+    // Seldom changed (SettingsIndex.js): it waits behind "More".
+    property Item section: null
+    readonly property bool fine: root.key !== "" && Index.isFine(root.page?.pageKey ?? "", root.key)
+    readonly property bool tucked: root.fine && !root.finding && root.section !== null && !root.section.more
     height: root.hit ? root.implicitHeight : 0
     clip: !root.hit
     // Not for now, but in its place.
     property bool off: false
     enabled: root.hit && !root.off
-    implicitHeight: Math.max(64, texts.implicitHeight + 2 * Theme.s3, slot.childrenRect.height + 2 * Theme.s3)
+    // A control that would leave the words a sliver goes under them.
+    readonly property bool stacked: root.width - 2 * Theme.s5 - Theme.s6 - slot.width < 150
+    implicitHeight: root.stacked ? texts.implicitHeight + slot.height + 3 * Theme.s3 : Math.max(64, texts.implicitHeight + 2 * Theme.s3, slot.height + 2 * Theme.s3)
     transform: Translate {
         id: shift
     }
 
     Component.onCompleted: {
         let p = root.parent;
-        while (p && p.settingsPage !== true)
+        while (p && p.settingsPage !== true) {
+            if (p.settingsSection === true)
+                root.section = p;
             p = p.parent;
+        }
         root.page = p;
+        if (root.section && root.fine)
+            root.section.fines = root.section.fines.concat([root]);
         // Set once, not bound: another speed of motion would hide it again.
         if (Theme.k > 0) {
             root.opacity = 0;
@@ -43,10 +55,15 @@ Item {
         }
     }
 
+    onTuckedChanged: if (!root.tucked && Theme.k > 0 && root.opacity === 1) {
+        root.opacity = 0;
+        shift.y = 8;
+        enter.start();
+    }
     SequentialAnimation {
         id: enter
         PauseAnimation {
-            duration: root.baseDelay * 0.5 + Theme.entrance(Math.min(6, root.index)) * 0.6
+            duration: (root.fine ? 0 : root.baseDelay) * 0.5 + Theme.entrance(root.fine ? 0 : Math.min(6, root.index)) * 0.6
         }
         ParallelAnimation {
             NumberAnimation {
@@ -75,11 +92,9 @@ Item {
         id: texts
         opacity: root.off ? 0.4 : 1
         visible: eye.seen
-        anchors.left: parent.left
-        anchors.leftMargin: Theme.s5
-        anchors.right: slot.left
-        anchors.rightMargin: Theme.s6
-        anchors.verticalCenter: parent.verticalCenter
+        x: Theme.s5
+        y: root.stacked ? Theme.s3 : Math.round((root.height - height) / 2)
+        width: root.stacked ? root.width - 2 * Theme.s5 : slot.x - Theme.s6 - Theme.s5
         spacing: 2
 
         Txt {
@@ -139,9 +154,8 @@ Item {
         id: slot
         opacity: root.off ? 0.4 : 1
         visible: eye.seen
-        anchors.right: parent.right
-        anchors.rightMargin: Theme.s5
-        anchors.verticalCenter: parent.verticalCenter
+        x: root.stacked ? Theme.s5 : root.width - Theme.s5 - width
+        y: root.stacked ? root.height - Theme.s3 - height : Math.round((root.height - height) / 2)
         width: childrenRect.width
         height: childrenRect.height
     }

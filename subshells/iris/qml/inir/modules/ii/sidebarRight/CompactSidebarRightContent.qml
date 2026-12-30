@@ -31,7 +31,6 @@ import inir.modules.ii.sidebarRight.quickToggles
 import inir.modules.ii.sidebarRight.quickToggles.classicStyle
 import inir.modules.ii.sidebarRight.bluetoothDevices
 import inir.modules.ii.sidebarRight.nightLight
-import inir.modules.ii.sidebarRight.vpn
 import inir.modules.ii.sidebarRight.hotspot
 import inir.modules.ii.sidebarRight.volumeMixer
 import inir.modules.ii.sidebarRight.wifiNetworks
@@ -70,7 +69,6 @@ Item {
     property bool showEventsDialog: false
     property bool showHotspotDialog: false
     property bool showNightLightDialog: false
-    property bool showVpnDialog: false
     property bool showWifiDialog: false
     property bool editMode: false
     property bool layoutEditMode: false // Edit mode for reordering Controls sections
@@ -147,15 +145,7 @@ Item {
         GlobalStates.sidebarRightRequestedWidget = ""
     }
 
-    // Asked from outside, maybe before this side was loaded.
-    function vpnAsked(): void {
-        if (!GlobalStates.requestVpnDialog) return
-        GlobalStates.requestVpnDialog = false
-        root.showWifiDialog = false
-        root.showVpnDialog = true
-    }
     Component.onCompleted: {
-        root.vpnAsked()
         Notifications.ensureInitialized()
         handleRequestedWidget()
     }
@@ -760,7 +750,6 @@ Item {
                 root.showAudioInputDialog  = false
                 root.showNightLightDialog  = false
                 root.showHotspotDialog     = false
-                root.showVpnDialog         = false
                 root.eventsDialogEditEvent = null
             }
         }
@@ -772,7 +761,6 @@ Item {
                 root.showWifiDialog = true
             }
         }
-        function onRequestVpnDialogChanged() { root.vpnAsked() }
         function onRequestBluetoothDialogChanged() {
             if (GlobalStates.requestBluetoothDialog) {
                 GlobalStates.requestBluetoothDialog = false
@@ -1670,7 +1658,6 @@ Item {
                                             function onOpenBluetoothDialog()   { root.showBluetoothDialog   = true }
                                             function onOpenNightLightDialog()  { root.showNightLightDialog  = true }
                                             function onOpenHotspotDialog()     { root.showHotspotDialog     = true }
-                                            function onOpenVpnDialog()         { root.showVpnDialog         = true }
                                             function onOpenWifiDialog()        { root.showWifiDialog        = true }
                                         }
                                     }
@@ -1688,7 +1675,6 @@ Item {
                                             function onOpenBluetoothDialog()   { root.showBluetoothDialog   = true }
                                             function onOpenNightLightDialog()  { root.showNightLightDialog  = true }
                                             function onOpenHotspotDialog()     { root.showHotspotDialog     = true }
-                                            function onOpenVpnDialog()         { root.showVpnDialog         = true }
                                             function onOpenWifiDialog()        { root.showWifiDialog        = true }
                                         }
                                     }
@@ -1826,10 +1812,6 @@ Item {
     ToggleDialog {
         shownPropertyString: "showHotspotDialog"
         dialog: HotspotDialog {}
-    }
-    ToggleDialog {
-        shownPropertyString: "showVpnDialog"
-        dialog: VpnDialog {}
     }
     ToggleDialog {
         shownPropertyString: "showWifiDialog"

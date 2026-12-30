@@ -82,13 +82,11 @@ PanelSurface {
                 if (vpnTile.holding) Vpn.keepAlive()
                 else Vpn.releaseKeepAlive()
             }
-            visible: Vpn.available && (Config.options?.vpn?.quickToggle ?? true)
+            visible: Vpn.available && (Config.options?.vpn?.quickToggle ?? false)
             icon: Vpn.connected ? "vpn_lock" : "vpn_key_off"
             active: Vpn.connected
-            onClicked: {
-                GlobalStates.controlPanelOpen = false
-                Vpn.openList()
-            }
+            enabled: !Vpn.busy
+            onClicked: Vpn.toggle()
             onVisibleChanged: vpnTile.syncHold()
             Component.onCompleted: vpnTile.syncHold()
             Component.onDestruction: if (vpnTile.holding) Vpn.releaseKeepAlive()

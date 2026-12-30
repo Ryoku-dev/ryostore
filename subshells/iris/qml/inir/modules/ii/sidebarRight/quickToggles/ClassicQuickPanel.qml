@@ -54,10 +54,5 @@ AbstractQuickPanel {
         GameMode {}
         
         CloudflareWarp {}
-
-        VpnToggle {
-            visible: Vpn.available && (Config.options?.vpn?.quickToggle ?? true)
-            onOpened: root.openVpnDialog()
-        }
     }
 }

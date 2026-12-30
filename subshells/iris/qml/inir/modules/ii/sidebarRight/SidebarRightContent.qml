@@ -23,7 +23,6 @@ import inir.modules.ii.sidebarRight.calendar
 import inir.modules.ii.sidebarRight.todo
 import inir.modules.ii.sidebarRight.hotspot
 import inir.modules.ii.sidebarRight.nightLight
-import inir.modules.ii.sidebarRight.vpn
 import inir.modules.ii.sidebarRight.volumeMixer
 import inir.modules.ii.sidebarRight.wifiNetworks
 import inir.modules.common.pill
@@ -52,7 +51,6 @@ Item {
     property bool showEventsDialog: false
     property bool showHotspotDialog: false
     property bool showNightLightDialog: false
-    property bool showVpnDialog: false
     property bool showWifiDialog: false
     property bool editMode: false
     property string expandedWidgetType: ""
@@ -75,7 +73,7 @@ Item {
 
     readonly property bool anyDialogOpen: showAudioOutputDialog || showAudioInputDialog
         || showBluetoothDialog || showEventsDialog || showHotspotDialog
-        || showNightLightDialog || showVpnDialog || showWifiDialog || root.detailOpen
+        || showNightLightDialog || showWifiDialog || root.detailOpen
     // Collapse the notification zone (and the panel around it) when there is
     // nothing to show. Dialogs re-expand so they keep their full canvas.
     readonly property bool notifsCollapsed: (Config.options?.material?.sidebar?.collapseEmptyNotifications ?? false)
@@ -365,7 +363,6 @@ Item {
                 root.showAudioInputDialog = false;
                 root.showNightLightDialog = false;
                 root.showHotspotDialog = false;
-                root.showVpnDialog = false;
                 root.eventsDialogEditEvent = null;
             }
         }
@@ -377,7 +374,6 @@ Item {
                 root.showWifiDialog = true
             }
         }
-        function onRequestVpnDialogChanged() { root.vpnAsked() }
         function onRequestBluetoothDialogChanged() {
             if (GlobalStates.requestBluetoothDialog) {
                 GlobalStates.requestBluetoothDialog = false
@@ -405,15 +401,7 @@ Item {
         }
     }
 
-    // Asked from outside, maybe before this side was loaded.
-    function vpnAsked(): void {
-        if (!GlobalStates.requestVpnDialog) return
-        GlobalStates.requestVpnDialog = false
-        root.showWifiDialog = false
-        root.showVpnDialog = true
-    }
     Component.onCompleted: {
-        root.vpnAsked()
         if (GlobalStates.sidebarRightOpen) {
             _entranceCascadeTimer.start()
         } else {
@@ -960,7 +948,6 @@ Item {
                             function onOpenBluetoothDialog() { root.showBluetoothDialog = true }
                             function onOpenNightLightDialog() { root.showNightLightDialog = true }
                             function onOpenHotspotDialog() { root.showHotspotDialog = true }
-                            function onOpenVpnDialog() { root.showVpnDialog = true }
                             function onOpenWifiDialog() { root.showWifiDialog = true }
                             function onOpenEventsDialog(editEvent) {
                                 root.eventsDialogEditEvent = editEvent
@@ -1197,11 +1184,6 @@ Item {
     ToggleDialog {
         shownPropertyString: "showHotspotDialog"
         dialog: HotspotDialog {}
-    }
-
-    ToggleDialog {
-        shownPropertyString: "showVpnDialog"
-        dialog: VpnDialog {}
     }
 
     ToggleDialog {

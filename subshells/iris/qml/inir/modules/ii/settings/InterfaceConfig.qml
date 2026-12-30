@@ -2300,39 +2300,28 @@ ContentPage {
         title: Translation.tr("Overview")
 
         SettingsGroup {
-            ContentSubsection {
-                title: Translation.tr("Under the search")
-
-                ConfigSelectionArray {
-                    id: underSearch
-                    setting: ["overview.enable", "overview.appList", "overview.allAppsGrid", "overview.dashboard.enable"]
-                    readonly property var over: Config.options?.overview
-                    currentValue: over?.dashboard?.enable ? "dashboard" : over?.appList ? "list" : over?.allAppsGrid ? "grid"
-                        : over?.enable ?? true ? "workspaces" : "nothing"
-                    onSelected: newValue => Config.setNestedValues({
-                        "overview.enable": newValue === "workspaces",
-                        "overview.appList": newValue === "list",
-                        "overview.allAppsGrid": newValue === "grid",
-                        "overview.dashboard.enable": newValue === "dashboard"
-                    })
-                    options: [
-                        { displayName: Translation.tr("Workspaces"), icon: "overview_key", value: "workspaces" },
-                        { displayName: Translation.tr("App list"), icon: "list", value: "list" },
-                        { displayName: Translation.tr("App grid"), icon: "apps", value: "grid" },
-                        { displayName: Translation.tr("Dashboard"), icon: "dashboard", value: "dashboard" },
-                        { displayName: Translation.tr("Nothing"), icon: "search", value: "nothing" }
-                    ]
+            SettingsSwitch {
+                setting: "overview.enable"
+                buttonIcon: "check"
+                text: Translation.tr("Enable")
+                checked: Config.options?.overview?.enable ?? true
+                enabled: !(Config.options?.overview?.dashboard?.enable ?? false)
+                onCheckedChanged: Config.setNestedValue("overview.enable", checked)
+                StyledToolTip {
+                    text: Translation.tr("Enable the app launcher and workspace overview (Super+Space)")
                 }
-                ConfigSelectionArray {
-                    setting: "overview.allAppsGridMode"
-                    visible: underSearch.currentValue === "grid"
-                    currentValue: Config.options?.overview?.allAppsGridMode ?? "minimal"
-                    onSelected: newValue => Config.setNestedValue("overview.allAppsGridMode", newValue)
-                    options: [
-                        { displayName: Translation.tr("Alphabetical (A-Z)"), icon: "sort_by_alpha", value: "minimal" },
-                        { displayName: Translation.tr("By category"), icon: "folder", value: "folder" }
-                    ]
+            }
+            SettingsSwitch {
+                setting: "overview.dashboard.enable"
+                buttonIcon: "dashboard"
+                text: Translation.tr("Dashboard panel")
+                checked: Config.options?.overview?.dashboard?.enable ?? false
+                onCheckedChanged: {
+                    Config.setNestedValue("overview.dashboard.enable", checked)
+                    if (checked)
+                        Config.setNestedValue("overview.enable", false)
                 }
+                StyledToolTip { text: Translation.tr("Show a control center dashboard below workspace previews") }
             }
             SettingsSwitch {
                 setting: "overview.dashboard.showToggles"
@@ -2373,6 +2362,34 @@ ContentPage {
                 checked: Config.options?.overview?.dashboard?.showSystem ?? true
                 onCheckedChanged: Config.setNestedValue("overview.dashboard.showSystem", checked)
                 visible: Config.options?.overview?.dashboard?.enable ?? false
+            }
+            ContentSubsection {
+                title: Translation.tr("All-apps grid")
+
+                SettingsSwitch {
+                    setting: "overview.allAppsGrid"
+                    buttonIcon: "apps"
+                    text: Translation.tr("Show all-apps grid")
+                    checked: Config.options?.overview?.allAppsGrid ?? false
+                    enabled: !(Config.options?.overview?.dashboard?.enable ?? false)
+                    onCheckedChanged: Config.setNestedValue("overview.allAppsGrid", checked)
+                    StyledToolTip {
+                        text: Translation.tr("Replace workspace previews with a scrollable grid of all installed applications")
+                    }
+                }
+
+                ConfigSelectionArray {
+                    setting: "overview.allAppsGridMode"
+                    currentValue: Config.options?.overview?.allAppsGridMode ?? "minimal"
+                    enabled: (Config.options?.overview?.allAppsGrid ?? false) && !(Config.options?.overview?.dashboard?.enable ?? false)
+                    onSelected: (newValue) => {
+                        Config.setNestedValue("overview.allAppsGridMode", newValue)
+                    }
+                    options: [
+                        { displayName: Translation.tr("Alphabetical (A-Z)"), icon: "sort_by_alpha", value: "minimal" },
+                        { displayName: Translation.tr("By category"), icon: "folder", value: "folder" }
+                    ]
+                }
             }
             SettingsSwitch {
                 setting: "overview.centerIcons"

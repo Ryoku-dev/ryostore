@@ -106,12 +106,11 @@ JsonObject {
             property string windows: "start"
             property string media: "center"
             property string tray: "end"
-            property string update: "end"
             property string status: "end"
             property string clock: "end"
             property string power: "end"
         }
-        property list<string> order: ["logo", "workspaces", "windows", "media", "focus", "calculator", "clipboard", "wallpapers", "tray", "update", "status", "clock", "power", "weather", "notifications", "spacer", "spacer2"]
+        property list<string> order: ["logo", "workspaces", "windows", "media", "focus", "calculator", "clipboard", "wallpapers", "tray", "status", "clock", "power", "weather", "notifications", "spacer", "spacer2"]
         // "dots" or "numbers".
         property string workspaceStyle: "dots"
         // The open windows of the workspace, at most this many; fewer when the bar has no room.
@@ -275,8 +274,6 @@ JsonObject {
     // Profiles saved over the four presets: { id: { "dash.position": value, ... } }.
     property var savedProfiles: ({})
     property JsonObject apps: JsonObject {
-        // "grid" is pages of icons and folders; "list" is every app in rows, the most used first.
-        property string view: "grid"
         // "vertical" turns pages up and down, as the compositor stacks workspaces; "horizontal" turns them sideways.
         property string orientation: "vertical"
         // -1 fits the page; otherwise pixels, 32 to 256.
@@ -308,7 +305,7 @@ JsonObject {
         property list<string> customOrder: []
         // [{ id, name, apps: [desktop ids] }]
         property list<var> folders: []
-        // Times opened, from before every launcher shared one count: AppSearch takes it over.
+        // Desktop id to times opened.
         property var usage: ({})
     }
     property JsonObject folders: JsonObject {

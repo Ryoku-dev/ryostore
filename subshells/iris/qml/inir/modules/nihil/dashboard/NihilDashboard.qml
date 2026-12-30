@@ -383,7 +383,7 @@ FocusScope {
                     onLoaded: {
                         pageLoader.item.screen = dashboard.screen
                         pageLoader.item.slim = Qt.binding(() => dashboard.individual)
-                        if (dashboard.carried === "control") pageLoader.item.section = Qt.binding(() => dashboard.individual || !pageLoader.item?.narrow ? dashboard.section : "")
+                        if (dashboard.carried === "control") pageLoader.item.section = Qt.binding(() => dashboard.individual ? dashboard.section : "")
                         pageLoader.item.open = Qt.binding(() => dashboard.open && dashboard.page === dashboard.carried)
                         arrive.restart()
                         dashboard.forceActiveFocus()

@@ -117,7 +117,10 @@ Singleton {
             }
         }
         root.drives = drives;
+        root.vain = root.cpu <= 0;
     }
+    // lm_sensors knows no processor either: only a panel's list is worth it.
+    property bool vain: false
 
     Cmd {
         id: sensors
@@ -187,10 +190,11 @@ Singleton {
 
     readonly property bool slow: ShellState.quiet && root.watchers === 0
     Timer {
-        // Every 10 s in game mode and while nobody sees the bar.
-        interval: root.slow || (AmbientClock.resting && root.watchers === 0) ? 10000 : 2000
+        // Every 10 s in game mode, and where the bar's reading takes a program
+        // of its own; not at all while nobody sees the bar.
+        interval: root.watchers === 0 && (root.slow || root.cpuPath === "") ? 10000 : 2000
         repeat: true
-        running: root.active && !ShellState.retired && !(root.slow && Settings.o.gameStats === "off")
+        running: root.active && !ShellState.retired && !(root.slow && Settings.o.gameStats === "off") && (root.watchers > 0 || (!AmbientClock.resting && !(root.vain && root.cpuPath === "" && !root.wantsNvme)))
         triggeredOnStart: true
         onTriggered: {
             // Without lm_sensors the kernel's files have to do.

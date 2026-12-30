@@ -106,16 +106,7 @@ Item {
                     AppLauncher.launchNetworkSettings(Network.ethernet)
                 }
             }
-            FooterMoreButton {
-                anchors {
-                    verticalCenter: parent.verticalCenter
-                    right: scan.left
-                }
-                text: Translation.tr("VPN")
-                onClicked: Vpn.openList()
-            }
             WBorderlessButton {
-                id: scan
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.right: parent.right
                 anchors.rightMargin: 12

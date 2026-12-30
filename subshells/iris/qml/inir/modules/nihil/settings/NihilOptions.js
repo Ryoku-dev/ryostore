@@ -288,9 +288,6 @@ var pages = [
     {
         id: "apps", summary: "How the app grid is laid out and sorted", title: "App grid", glyph: "apps",
         sections: [
-            { title: "The launcher", rows: [
-                choice("apps.view", "Opens as", [["grid", "App grid"], ["list", "App list"]])
-            ] },
             { title: "Pages", module: "modules.appGrid", rows: [
                 choice("apps.orientation", "Pages turn", [["vertical", "Up and down"], ["horizontal", "Sideways"]]),
                 toggle("apps.center", "Centre the icons on the page"),

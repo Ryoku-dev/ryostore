@@ -2,7 +2,6 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 
 // The last cover each track published, so a player created later shows it at once, with the same
 // URL, instead of resolving it again behind a placeholder.
@@ -13,26 +12,7 @@ Singleton {
     readonly property int limit: 64
 
     function lookup(key: string): var {
-        const entry = root.entries[key] ?? null
-        if (!entry || !entry.base.startsWith("file://") || root._onDisk(entry.base)) return entry
-        // The cache was emptied under the shell: that URL would show a hole until the next track.
-        const next = Object.assign({}, root.entries)
-        delete next[key]
-        root.entries = next
-        return null
-    }
-
-    function _onDisk(url: string): bool {
-        probe.path = "" // a failed reload keeps the last file's bytes
-        probe.path = decodeURIComponent(url.slice(7))
-        return probe.data().byteLength > 0
-    }
-
-    FileView {
-        id: probe
-        preload: false
-        blockLoading: true
-        printErrors: false
+        return root.entries[key] ?? null
     }
 
     function remember(key: string, base: string, source: string): void {

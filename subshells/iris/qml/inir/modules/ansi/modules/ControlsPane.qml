@@ -58,8 +58,7 @@ Pane {
         anchors.fill: parent
         active: root.active
         model: root.lines
-        // Enter on the VPN opens its list; Space is its switch.
-        onUsed: index => { if (root.lines[index]?.toggle === vpn) Vpn.openList(); else root.use(root.lines[index]) }
+        onUsed: index => root.use(root.lines[index])
         delegate: TRow {
             id: row
             required property var modelData

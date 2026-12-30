@@ -5005,8 +5005,9 @@
   },
   {
    "path": "wallpapers.directory",
-   "kind": "ryoku",
+   "kind": "shared",
    "ryoku": "file:ryogami.library",
+   "via": "ryogami settings set paths.wallpaper; read ~/.config/ryoku/ryogami.json",
    "page": "wallpaper-colours",
    "reason": "Ryogami owns the wallpaper library"
   },

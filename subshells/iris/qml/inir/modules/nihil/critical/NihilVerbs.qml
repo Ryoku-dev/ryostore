@@ -18,7 +18,6 @@ QtObject {
             open: () => NihilState.show("control"),
             close: () => { NihilState.controlOpen = false }
         },
-        vpn: { open: () => NihilState.openVpn() },
         overview: {
             toggle: () => NihilState.toggleLauncher(),
             open: () => NihilState.openLauncher(),

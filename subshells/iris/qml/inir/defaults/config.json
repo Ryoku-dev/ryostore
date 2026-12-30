@@ -1322,7 +1322,6 @@
     },
     "overview": {
         "activeScreenOnly": true,
-        "appList": false,
         "allAppsGrid": false,
         "allAppsGridMode": "minimal",
         "backgroundBlurEnable": true,
@@ -1730,7 +1729,7 @@
         "filterPassive": true
     },
     "vpn": {
-        "quickToggle": true,
+        "quickToggle": false,
         "details": false
     },
     "shellUpdates": {
@@ -3190,7 +3189,7 @@
         "retentionDays": 30
     },
     "material": {
-        "factoryLook": 3,
+        "factoryLook": 2,
         "style": {
             "globalStyle": "material",
             "island": {

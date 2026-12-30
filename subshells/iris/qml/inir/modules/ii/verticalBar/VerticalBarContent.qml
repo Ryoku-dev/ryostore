@@ -726,11 +726,6 @@ Item { // Bar content region
                 Layout.fillHeight: true 
             }
 
-            Bar.ShellUpdateIndicator {
-                vertical: true
-                Layout.fillWidth: true
-            }
-
             Bar.SysTray {
                 vertical: true
                 Layout.fillWidth: true

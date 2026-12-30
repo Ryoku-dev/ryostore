@@ -6,8 +6,8 @@ import inir.modules.common
 import inir.modules.nihil.style
 import inir.modules.nihil.state
 
-// The launcher, a page of the sheet: the search on top, the kinds of app under it and the grid, or a plain list of every
-// app. Typing turns either into what was found. The field keeps the keys the whole time and steers whatever is on show. A panel of its own is as large
+// The launcher, a page of the sheet: the search on top, the kinds of app under it and the grid. Typing turns the grid into
+// what was found. The field keeps the keys the whole time and steers whatever is on show. A panel of its own is as large
 // as five columns and four rows of apps, or the columns and rows set for them.
 FocusScope {
     id: root
@@ -19,8 +19,6 @@ FocusScope {
     readonly property var options: Config.options?.nihil?.apps ?? ({})
     readonly property bool searching: NihilState.view === "search"
         && (NihilState.query.length > 0 || NihilState.searchScope !== "all")
-    readonly property bool listed: (root.options.view ?? "grid") === "list"
-    readonly property bool rows: root.searching || root.listed
     readonly property real pad: NihilStyle.s(16)
     // In a panel of its own the icons keep one size, so the panel can be as large as its grid.
     readonly property real icon: (root.options.iconSize ?? -1) > 0 ? root.options.iconSize : NihilStyle.s(48)
@@ -39,7 +37,7 @@ FocusScope {
         { id: "games", word: Translation.tr("Games") },
         { id: "work", word: Translation.tr("Work") },
         { id: "system", word: Translation.tr("System") }
-    ].filter(item => item.id === "all" || ((root.listed ? results.item : grid.item)?.kindsHeld ?? []).includes(item.id))
+    ].filter(item => item.id === "all" || (grid.item?.kindsHeld ?? []).includes(item.id))
     readonly property var scopes: [
         { id: "all", word: Translation.tr("All") },
         { id: "windows", word: Translation.tr("Windows") },
@@ -82,12 +80,10 @@ FocusScope {
         }
     }
     Keys.onPressed: event => {
-        if (event.key !== Qt.Key_PageDown && event.key !== Qt.Key_PageUp)
+        if (root.searching || (event.key !== Qt.Key_PageDown && event.key !== Qt.Key_PageUp))
             return
-        const by = event.key === Qt.Key_PageDown ? 1 : -1
         NihilState.keysChose()
-        if (root.rows) results.item?.step(by * 6)
-        else grid.item?.turn(by)
+        grid.item?.turn(event.key === Qt.Key_PageDown ? 1 : -1)
         event.accepted = true
     }
 
@@ -120,9 +116,9 @@ FocusScope {
             NihilState.setQuery(text)
         }
         onRotated: by => root.rotate(by)
-        onEntered: root.rows ? results.item?.activateFirst() : grid.item?.activateFirst()
-        onStepped: by => root.rows ? results.item?.step(by) : grid.item?.step(by * (grid.item?.columns ?? 1))
-        onWalked: by => root.rows ? results.item?.step(by) : grid.item?.step(by)
+        onEntered: root.searching ? results.item?.activateFirst() : grid.item?.activateFirst()
+        onStepped: by => root.searching ? results.item?.step(by) : grid.item?.step(by * (grid.item?.columns ?? 1))
+        onWalked: by => root.searching ? results.item?.step(by) : grid.item?.step(by)
     }
 
     // The kinds of app, or what a search looks through.
@@ -183,7 +179,7 @@ FocusScope {
         Loader {
             id: grid
             anchors.fill: parent
-            active: !root.listed
+            active: root.options !== undefined
             visible: !root.searching
             sourceComponent: NihilApps {
                 takesKeys: false
@@ -195,9 +191,8 @@ FocusScope {
         Loader {
             id: results
             anchors.fill: parent
-            active: root.rows
+            active: root.searching
             source: "NihilSearchResults.qml"
         }
-        Binding { target: results.item; property: "kind"; value: root.kind; when: results.item !== null }
     }
 }

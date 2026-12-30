@@ -13,11 +13,9 @@ import inir.modules.common.functions
 MouseArea {
     id: root
 
-    property bool vertical: false
-    readonly property bool wanted: ShellUpdates.showUpdate || ShellUpdates.isUpdating
-    visible: root.vertical ? root.wanted : implicitWidth > 0
-    implicitWidth: root.vertical ? Appearance.sizes.verticalBarWidth : root.wanted ? pill.width : 0
-    implicitHeight: root.vertical ? pill.height : Appearance.sizes.barHeight
+    visible: implicitWidth > 0
+    implicitWidth: (ShellUpdates.showUpdate || ShellUpdates.isUpdating) ? pill.width : 0
+    implicitHeight: Appearance.sizes.barHeight
 
     Behavior on implicitWidth {
         enabled: Appearance.animationsEnabled
@@ -25,7 +23,7 @@ MouseArea {
     }
 
     hoverEnabled: true
-    cursorShape: Qt.PointingHandCursor
+    cursorShape: ShellUpdates.isUpdating ? Qt.ArrowCursor : Qt.PointingHandCursor
     acceptedButtons: Qt.LeftButton | Qt.RightButton
 
     readonly property color accentColor: Appearance.angelEverywhere ? Appearance.angel.colPrimary
@@ -34,8 +32,13 @@ MouseArea {
         : Appearance.colors.colPrimary
 
     onClicked: (mouse) => {
-        if (mouse.button === Qt.LeftButton) ShellUpdates.openOverlay()
-        else if (!ShellUpdates.isUpdating) ShellUpdates.dismiss()
+        if (ShellUpdates.isUpdating) return;
+
+        if (mouse.button === Qt.RightButton) {
+            ShellUpdates.dismiss()
+        } else {
+            ShellUpdates.openOverlay()
+        }
     }
 
     // Easter egg: long-press instead of clicking and she takes the credit
@@ -91,32 +94,57 @@ MouseArea {
         }
     }
 
-    GridLayout {
+    RowLayout {
         id: contentRow
         anchors.centerIn: pill
-        columns: root.vertical ? 1 : -1
-        columnSpacing: 5
-        rowSpacing: 2
+        spacing: 5
 
-        UpdateMark {
-            Layout.alignment: Qt.AlignCenter
-            size: 14
-            ink: Appearance.colors.colOnLayer0
-            accent: root.accentColor
-            track: Qt.alpha(ink, 0.24)
-            progress: ShellUpdates.isUpdating ? ShellUpdates.updateProgress : 1
+        MaterialSymbol {
+            id: updateIcon
+            text: ShellUpdates.isUpdating ? "progress_activity" : "upgrade"
+            iconSize: Appearance.font.pixelSize.normal
+            color: root.accentColor
+            Layout.alignment: Qt.AlignVCenter
+
+            RotationAnimation on rotation {
+                loops: Animation.Infinite
+                running: ShellUpdates.isUpdating
+                from: 0
+                to: 360
+                duration: 1200
+            }
+
+            SequentialAnimation on opacity {
+                loops: Animation.Infinite
+                running: !ShellUpdates.isUpdating && root.containsMouse
+                NumberAnimation { to: 0.5; duration: 800; easing.type: Easing.InOutSine }
+                NumberAnimation { to: 1.0; duration: 800; easing.type: Easing.InOutSine }
+            }
         }
+
         StyledText {
-            Layout.alignment: Qt.AlignCenter
-            visible: text.length > 0
-            text: ShellUpdates.isUpdating ? ShellUpdates.progressText : ""
-            font.pixelSize: root.vertical ? Appearance.font.pixelSize.smallest : Appearance.font.pixelSize.smaller
+            text: {
+                if (ShellUpdates.isUpdating) {
+                    if (ShellUpdates.updateStep > 0 && ShellUpdates.updateTotalSteps > 0) {
+                        return ShellUpdates.updateStep + "/" + ShellUpdates.updateTotalSteps
+                    }
+                    return "" // Just spinner if no steps known
+                }
+                return ShellUpdates.commitsBehind > 0
+                    ? ShellUpdates.commitsBehind.toString()
+                    : "!"
+            }
+            visible: text !== ""
+            font.pixelSize: Appearance.font.pixelSize.smaller
             font.weight: Font.DemiBold
             color: root.accentColor
+            Layout.alignment: Qt.AlignVCenter
         }
     }
 
+    // Hover popup — follows BatteryPopup / ResourcesPopup pattern
     StyledPopup {
+        id: updatePopup
         hoverTarget: root
 
         // Wrapper caps implicitWidth so StyledPopup doesn't grow unbounded

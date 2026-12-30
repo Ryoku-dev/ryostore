@@ -616,7 +616,7 @@ Scope {
         }
         /// Arrange the Control Center in place (drag controls, resize them from a corner, add or take them out):
         /// `edit`, `done`, `toggle`, `undo`, `tab:<controls|layouts|panel>` to open the side library on that page,
-        /// `expand:<display|system|devices|network|bluetooth|vpn|none>` to open the Control Center with that expansion
+        /// `expand:<display|system|devices|network|bluetooth|none>` to open the Control Center with that expansion
         /// unfolded, or a layout (`iris`, `discs`, `compact`, `glance`, `studio`, `everything`)
         function control(action: string): string {
             if (IrisControlOptions.presets.some(preset => preset.id === action)) {
@@ -626,8 +626,8 @@ Scope {
             if (action === "undo") return IrisControlOptions.undo() ? "undone" : "nothing to undo"
             if (action.startsWith("expand:")) {
                 const list = action.slice(7)
-                if (!["display", "system", "devices", "network", "bluetooth", "vpn", "none"].includes(list))
-                    return "Unknown expansion. One of: display, system, devices, network, bluetooth, vpn, none"
+                if (!["display", "system", "devices", "network", "bluetooth", "none"].includes(list))
+                    return "Unknown expansion. One of: display, system, devices, network, bluetooth, none"
                 if (!GlobalStates.controlPanelOpen) {
                     IrisState.morphOwner = ""
                     GlobalStates.controlPanelOpen = true

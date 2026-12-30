@@ -166,8 +166,7 @@ WSettingsPage {
                 WThemeTile {
                     required property var modelData
                     preset: modelData
-                    // Never below zero: a grid with no room left would answer its own cells for ever.
-                    width: Math.max(0, Math.floor((themeGrid.width - themeGrid.columnSpacing * (themeGrid.columns - 1)) / themeGrid.columns))
+                    width: Math.floor((themeGrid.width - themeGrid.columnSpacing * (themeGrid.columns - 1)) / themeGrid.columns)
                 }
             }
         }

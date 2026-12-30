@@ -581,7 +581,6 @@ MouseArea {
                             bottomInset: extraOptions.implicitHeight
                             shown: GlobalStates.wallpaperSelectorOpen
                             onLanded: path => root.selectWallpaperPath(path)
-                            onCleared: filterField.text = ""
                         }
                     }
 

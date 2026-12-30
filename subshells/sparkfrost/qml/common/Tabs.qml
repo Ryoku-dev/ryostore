@@ -2,9 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// Tabs as in the game's menus: plain labels on a hairline; the chosen one
-// turns pale yellow behind a gold diamond, and a 2 px khaki line glides
-// under it from the last one.
+// Tabs: plain labels on a hairline, and a 2 px line that glides under the
+// chosen one from the last.
 Item {
     id: root
 
@@ -39,7 +38,7 @@ Item {
                 required property int index
                 readonly property bool on: tab.modelData.value === root.current
 
-                width: label.implicitWidth + 12
+                width: label.implicitWidth
                 height: row.height
                 activeFocusOnTab: true
                 Accessible.role: Accessible.PageTab
@@ -47,33 +46,8 @@ Item {
                 Keys.onReturnPressed: root.picked(tab.modelData.value)
                 Keys.onSpacePressed: root.picked(tab.modelData.value)
 
-                Rectangle {
-                    anchors.verticalCenter: label.verticalCenter
-                    x: 0
-                    width: 5
-                    height: 5
-                    rotation: 45
-                    antialiasing: true
-                    color: Theme.gold
-                    opacity: tab.on ? 1 : 0
-                    scale: tab.on ? 1 : 0.2
-
-                    Behavior on opacity {
-                        NumberAnimation {
-                            duration: Theme.t200
-                        }
-                    }
-                    Behavior on scale {
-                        NumberAnimation {
-                            duration: Theme.t300
-                            easing.type: Easing.OutBack
-                        }
-                    }
-                }
-
                 Txt {
                     id: label
-                    x: 12
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.verticalCenterOffset: -1
                     text: tab.modelData.label

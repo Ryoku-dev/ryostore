@@ -33,7 +33,8 @@ Singleton {
 
     property int watchers: 0
     readonly property bool slow: ShellState.quiet && root.watchers === 0
-    readonly property bool active: !ShellState.retired && root.available && (root.watchers > 0 || Settings.o.statGpu || Settings.o.tempSensor === "gpu") && !(root.slow && Settings.o.gameStats === "off")
+    // With nobody at the screen, or no bar to be seen, only a panel asks.
+    readonly property bool active: !ShellState.retired && root.available && (root.watchers > 0 || (!AmbientClock.resting && (Settings.o.statGpu || Settings.o.tempSensor === "gpu"))) && !(root.slow && Settings.o.gameStats === "off")
 
     function watch(on) {
         root.watchers = Math.max(0, root.watchers + (on ? 1 : -1));
@@ -155,8 +156,8 @@ Singleton {
     }
 
     Timer {
-        // Every 10 s in game mode and while nobody sees the bar.
-        interval: root.slow || (AmbientClock.resting && root.watchers === 0) ? 10000 : 2000
+        // Every 10 s in game mode.
+        interval: root.slow ? 10000 : 2000
         repeat: true
         running: root.active && root.vendor !== "nvidia"
         triggeredOnStart: true

@@ -350,9 +350,6 @@ Item {
     component ControlState: Item {
         id: ctl
         property string moduleId: ""
-        // A wide tile's disc is its switch and the rest of the tile its list. Alone, a VPN's disc is the way to the list.
-        property bool keyed: false
-        readonly property bool lists: ctl.moduleId === "vpn" && !(ctl.keyed && Vpn.available)
         readonly property QtObject model: modelLoader.item
         Loader {
             id: modelLoader
@@ -393,8 +390,7 @@ Item {
             : ctl.moduleId === "record" ? ctl.recording
             : ctl.moduleId === "devices" ? root.picker === "devices"
             : Boolean(ctl.model?.toggled ?? false)
-        // A VPN button with no VPN still opens its list, which says what to add.
-        readonly property bool ready: ctl.moduleId === "record" || ctl.moduleId === "devices" || ctl.moduleId === "vpn"
+        readonly property bool ready: ctl.moduleId === "record" || ctl.moduleId === "devices"
             || Boolean(ctl.model?.available ?? true)
         readonly property color tint: IrisControlOptions.tintFor(ctl.moduleId)
         readonly property color ink: !ctl.ready ? IrisStyle.textTertiary
@@ -403,18 +399,17 @@ Item {
         // the page of its category.
         readonly property string expands: ctl.moduleId === "network" ? "network"
             : ctl.moduleId === "bluetooth" ? "bluetooth"
-            : ctl.moduleId === "vpn" ? "vpn"
             : IrisControlOptions.categoryOf(ctl.moduleId) === "display" ? "display"
             : IrisControlOptions.categoryOf(ctl.moduleId) === "system" ? "system"
             : IrisControlOptions.categoryOf(ctl.moduleId) === "sound" ? "devices" : ""
-        readonly property bool listOnClick: ["network", "bluetooth", "vpn"].includes(ctl.moduleId)
+        readonly property bool listOnClick: ctl.moduleId === "network" || ctl.moduleId === "bluetooth"
         // A connection's name when it says something: a cable's is NetworkManager's generic "Wired connection 1",
         // so a wired network reads Ethernet.
         readonly property string caption: ctl.moduleId === "network" && Network.ethernet && !Network.wifi ? Translation.tr("Ethernet")
             : ["network", "bluetooth", "vpn", "hotspot"].includes(ctl.moduleId) && ctl.lit && ctl.detail.length > 0 ? ctl.detail : ctl.label
         function activate(): void {
             if (!ctl.ready || root.editing) return
-            if (ctl.moduleId === "devices" || ctl.lists) { root.togglePicker(ctl.moduleId); return }
+            if (ctl.moduleId === "devices") { root.picker = root.picker === "devices" ? "" : "devices"; return }
             if (ctl.moduleId === "record") {
                 const args = Directories.recordCommand.slice()
                 args.push(...(ctl.recording ? ["--stop"] : ["--fullscreen", "--sound"]))
@@ -484,7 +479,7 @@ Item {
     component ControlFace: Item {
         id: face
         property string moduleId: ""
-        ControlState { id: faceState; moduleId: face.moduleId; keyed: face.wide }
+        ControlState { id: faceState; moduleId: face.moduleId }
         readonly property bool wide: width >= root.cell * 1.5 && height < root.unit * 1.5
         readonly property bool disc: IrisControlOptions.roundControls && !face.wide
         readonly property real labelHeight: IrisControlOptions.labelled ? Math.round(16 * root.d) : 0

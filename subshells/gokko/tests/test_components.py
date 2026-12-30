@@ -131,6 +131,16 @@ class ComponentContract(unittest.TestCase):
             for target in re.findall(r'^\s*target:\s*"([^"]+)"', path.read_text(), re.MULTILINE):
                 self.assertTrue(target.startswith("macshell-"), f"{path.relative_to(ITEM)}: {target}")
 
+    def test_network_rounds_listen_before_they_poll(self):
+        """#297: asking nmcli and bluetoothctl every 6 s was about 176 programs a minute."""
+        bar = (ITEM / "qml/macshell/MacBar.qml").read_text()
+        for watch, refresh in (("wifiWatch", "refreshWifi"), ("btWatch", "refreshBt")):
+            self.assertIn(f"EventWatch {{ id: {watch};", bar)
+            self.assertRegex(bar, rf"interval: {watch}\.alive \? 60000 : 6000;[^\n]*root\.{refresh}\(\)")
+        self.assertTrue((ITEM / "qml/macshell/EventWatch.qml").is_file())
+        manifest = (ITEM / "manifest.json").read_text()
+        self.assertIn("qml/macshell/EventWatch.qml", manifest)
+
     def test_full_bundle_identity_owns_icon_changes(self):
         script = (ITEM / "bin" / "gokko-icons.py").read_text()
         self.assertIn("get('subshell')", script)

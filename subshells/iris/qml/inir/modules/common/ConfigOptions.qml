@@ -2128,7 +2128,6 @@ JsonAdapter {
         property bool closeAfterWindowMove: true
         property bool showPreviews: false // Show window thumbnails in overview
         property bool activeScreenOnly: true // Show only on active screen (multi-monitor)
-        property bool appList: false // A plain launcher: the field over every app, the most used first
         property bool allAppsGrid: false // Show an all-apps grid instead of the workspace overview
         property string allAppsGridMode: "minimal" // "minimal" (alphabetical) or "folder" (by category)
         property JsonObject dashboard: JsonObject {
@@ -2556,8 +2555,9 @@ JsonAdapter {
         property int stronglyAdviseUpdateThreshold: 200
     }
     property JsonObject vpn: JsonObject {
-        // Material's VPN button in the classic quick controls and the control panel, where there is a VPN.
-        property bool quickToggle: true
+        // The VPN button in the Control Center / quick controls. Off by default:
+        // it changes the toggle grid's shape, so it is asked for, not assumed.
+        property bool quickToggle: false
         // The VPN card's details: addresses, name, account, exit node, devices and live traffic.
         property bool details: false
     }

@@ -15,9 +15,6 @@ preview = "preview.webp"
 official = true
 screenshots = ["screenshots/families/iris.png", "screenshots/families/material.png", "screenshots/families/waffle.png", "screenshots/families/nihil.png", "screenshots/families/ansi.png", "screenshots/subshell/welcome.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/subshell/widgets.png", "screenshots/extras/notification.png", "screenshots/extras/clipboard.png", "screenshots/extras/cheatsheet.png"]
 
-downloadPaused = true
-downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
-
 [access]
 network = "Panels you open fetch from the net: wallpaper sites, news, anime, lyrics, music and video search, and the AI chat with your own keys."
 commands = "Runs Ryoku's commands and, for single features, programs you may have installed: mpv, yt-dlp, ani-cli, flatpak, whisper, tailscale, trans, qalc, fastfetch, ydotool, hyprlock or swaylock."

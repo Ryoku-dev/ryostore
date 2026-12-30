@@ -167,7 +167,6 @@ Rectangle {
         Tray {}
         TimerButton {}
         UpdatesButton {}
-        ShellUpdateButton {}
         SystemButton {}
         TimeButton {}
         DesktopPeekButton {}
