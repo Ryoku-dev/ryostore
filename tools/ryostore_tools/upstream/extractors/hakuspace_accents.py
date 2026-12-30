@@ -2,7 +2,10 @@
 
 HakuSpace is monochrome plus one accent. `config/UiCatalog.js` lists the
 offered accents as `var accentPresets = [...]` (`label`, `hex`; the
-`isPicker` row is the free colour picker and is skipped). `config/Design.qml`
+`isPicker` row is the free colour picker and is skipped), or since 7a0659f as
+two `["label", "hex"]` lists in `accentPresetsForMode`, one per mode; both
+become schemes. The entry's `retired` list (`label`, `hex`) keeps the schemes
+upstream dropped, so a person who applied one still has it. `config/Design.qml`
 holds the fixed light and dark surface, ink and status tokens.
 
 Upstream's `accent_palette.py` turns a seed into a dark-mode and a light-mode
@@ -20,11 +23,11 @@ from __future__ import annotations
 import colorsys
 import re
 
-from .jsliteral import LiteralError, read_var
+from .jsliteral import LiteralError, read_palette_ternary, read_var
 from .model import DeriveError, Extraction, Palette, check_keys, color, slug, text
 
 OUTPUT = "colorscheme"
-ENTRY_KEYS = {"design"}
+ENTRY_KEYS = {"design", "retired"}
 
 PRESET_KEYS = {"isPicker", "label", "secondary", "icon", "hex"}
 TOKENS = (
@@ -102,8 +105,16 @@ def extract(source, entry: dict) -> Extraction:
     label = entry["from"]
     design_from = text(entry.get("design"), "design")
     try:
-        presets = read_var(source.file(entry["from"], entry.get("local")).read_text(encoding="utf-8"), "accentPresets")
-    except (OSError, UnicodeDecodeError, LiteralError) as error:
+        catalog = source.file(entry["from"], entry.get("local")).read_text(encoding="utf-8")
+        lists = read_palette_ternary(catalog, "accentPresetsForMode")
+        if lists is None:
+            presets = read_var(catalog, "accentPresets")
+        else:
+            presets = [{"isPicker": False, "label": label_, "hex": "#" + str(value)}
+                       for light in (1, 0) for label_, value in lists[light]]
+        for row in entry.get("retired") or []:
+            presets.append({"isPicker": False, **row})
+    except (OSError, UnicodeDecodeError, LiteralError, TypeError, ValueError) as error:
         raise DeriveError(f"{label}: {error}") from error
     if not isinstance(presets, list) or not presets:
         raise DeriveError(f"{label}: `accentPresets` must be a non-empty array")

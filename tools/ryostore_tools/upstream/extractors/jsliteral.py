@@ -324,3 +324,18 @@ def read_var(text: str, name: str) -> object:
     if len(matches) != 1:
         raise LiteralError(f"expected exactly one top-level `var {name} =`, found {len(matches)}")
     return _read_at(text, matches[0].end(), name)
+
+
+def read_palette_ternary(text: str, function: str) -> tuple[list, list] | None:
+    """The two array literals of `flag ? [...] : [...]` inside `function <name>`,
+    in source order; None when the file has no such function."""
+    start = re.search(rf"(?m)^function[ \t]+{re.escape(function)}[ \t]*\(", text)
+    if not start:
+        return None
+    ternary = re.compile(r"\?[ \t\r\n]*(?=\[)").search(text, start.end())
+    if not ternary:
+        raise LiteralError(f"`{function}`: expected `flag ? [...] : [...]`")
+    parser = _Parser(text, ternary.end())
+    first = parser.array()
+    parser.lexer.expect(":")
+    return first, parser.array()
