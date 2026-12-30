@@ -91,7 +91,6 @@ These need something Ryoku does not ship or host yet:
 - wired screen sharing (needs `wl-mirror`);
 - the Cava underbar (a second Quickshell process with its own cava); the bar's
   audio wave uses Ryoku's spectrum instead;
-- the task manager's process table, so End and Kill are unavailable;
 - removable drives in the dock;
 - the image editor (screenshot notifications open the file in the default app);
 - video wallpaper playback and cache settings (Ryogami's own).
