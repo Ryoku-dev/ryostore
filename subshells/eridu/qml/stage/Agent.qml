@@ -10,7 +10,8 @@ Item {
     property color accent: "#ff2d6f"
     property bool running: true
     property real turn: 0            // degrees, dragged by hand
-    property vector2d gaze: Qt.vector2d(0, 0)   // -1..1, where the pointer is
+    property vector2d gaze: Qt.vector2d(0, 0)   // -1..1, for those without poses of their own
+    property var point: null         // the pointer, in this item's own dots
     property real flash: 0
     property color flashColor: "white"
     property real frameY: 100
@@ -103,13 +104,55 @@ Item {
         for (const m of ["smile", "happy", "open", "wink"]) root.mood[m] = (root.mood[m] || 0) + (((root.wish[m] || 0) - (root.mood[m] || 0)) * k);
         root.faceA = Qt.vector4d(Math.max(root.blink * (1 - root.mood.happy), 0), root.mood.smile, root.mood.wink, root.mood.happy);
         root.faceB = Qt.vector4d(root.mood.open, 0, 0, 0);
-        root.lookX += (root.gaze.x - root.lookX) * k;
-        root.lookY += (root.gaze.y - root.lookY) * k;
+        if (root.poses) { root.follow(dt); return }
+        root.lookX += (root.gaze.x * 0.42 - root.lookX) * k;
+        root.lookY += (root.gaze.y * 0.24 - root.lookY) * k;
+        root.eyes = Qt.vector2d(root.lookX * 1.3, root.lookY * 1.25);
     }
-    property real lookX: 0
+
+    // ---- following the pointer: the eyes are there first, the head comes after and takes most of the way
+    property real lookX: 0           // the head's own turn, radians
     property real lookY: 0
+    property vector2d eyes: Qt.vector2d(0, 0)
+    property real heed: 0            // 0 they look where the pose looks, 1 at the pointer
+    property real rested: 99         // since the pointer last moved
+    property vector2d spin_: Qt.vector2d(0, 0)
+    onPointChanged: root.rested = 0
+    // from their eyes to the pointer, as their skull sees it: radians to their left and up
+    function bearing() {
+        const row = Math.round(root.now && root.nowMix > 0.5 ? root.moveRow : root.idleRow);
+        const at = (row * root.info.bones + root.info.skull) * 8, b = root.table, h = root.info.head;
+        const half = root.turn * Math.PI / 360, stage = Qt.quaternion(Math.cos(half), 0, Math.sin(half), 0);
+        const skull = stage.times(Qt.quaternion(b[at + 3], b[at], b[at + 1], b[at + 2]));
+        const from = skull.times(Qt.vector3d(h[0], h[1] + 7, h[2] + 6)).plus(stage.times(Qt.vector3d(b[at + 4], b[at + 5], b[at + 6])));
+        // the pointer hangs in the air a third of the way from them to you
+        const dot = lens.dot / root.shrink, deep = 0.65 * (lens.position.z - from.z) / lens.clipNear;
+        const to = lens.position.plus(Qt.vector3d(lens.left + root.point.x * dot, lens.top - root.point.y * dot, -lens.clipNear).times(deep));
+        const d = skull.conjugated().times(to.minus(from));
+        return Qt.vector2d(Math.atan2(d.x, d.z), Math.atan2(d.y, Math.hypot(d.x, d.z)));
+    }
+    function follow(dt) {
+        const soft = (v, most) => most * Math.tanh(v / most), hold = (v, most) => Math.max(-most, Math.min(most, v));
+        root.rested += dt;
+        let to = Qt.vector2d(0, 0), heed = 0;
+        if (root.point && root.table && root.info.skull >= 0) {
+            to = root.bearing();
+            // not in the middle of a turn, not over their shoulder, and a pointer left alone is soon forgotten
+            if (root.rested < 7 && !(root.now && root.nowAt < root.turning)) heed = Math.max(0, Math.min(1, (2.2 - Math.abs(to.x)) / 0.75));
+        }
+        root.heed += (heed - root.heed) * (1 - Math.exp(-dt * 5));
+        const goal = Qt.vector2d(soft(to.x * 0.7, 0.66) * root.heed, soft(to.y * 0.62, to.y < 0 ? 0.24 : 0.34) * root.heed);
+        // a spring without overshoot, solved exactly, so a slow picture rate cannot shake it
+        const w = 8, e = Math.exp(-w * dt), off = Qt.vector2d(root.lookX, root.lookY).minus(goal), t = root.spin_.plus(off.times(w)).times(dt);
+        root.spin_ = root.spin_.minus(t.times(w)).times(e);
+        root.lookX = goal.x + (off.x + t.x) * e;
+        root.lookY = goal.y + (off.y + t.y) * e;
+        const see = Qt.vector2d(hold((to.x - root.lookX) * 1.1, 0.55) * root.heed, hold((to.y - root.lookY) * 0.8, 0.3) * root.heed);
+        if (root.heed > 0.5 && see.minus(root.eyes).length() > 0.4 && root.blinkIn > 0.3 && root.blinkIn < 4) root.blinkIn = 0.16;      // a long jump of the eyes goes with a blink
+        root.eyes = root.eyes.plus(see.minus(root.eyes).times(1 - Math.exp(-dt * 20)));
+    }
     readonly property quaternion lookQ: {
-        const far = root.poses ? 0.5 : 1, y = root.lookX * 0.42 * far, x = -root.lookY * 0.24 * far;
+        const y = root.lookX, x = -root.lookY;
         const sy = Math.sin(y / 2), cy = Math.cos(y / 2), sx = Math.sin(x / 2), cx = Math.cos(x / 2);
         return Qt.quaternion(cy * cx, cy * sx, sy * cx, -sy * sx);
     }
@@ -128,6 +171,8 @@ Item {
         root.pose = -1;          // the first turn brings them into their first pose
         root.due = 0;
         root.edge = 0;
+        root.heed = 0;
+        root.table = null;
         if (root.moves_) { root.moves_.destroy(); root.moves_ = null }
         if (!root.dir.toString()) return;
         const from = root.dir;
@@ -142,6 +187,7 @@ Item {
             b.onreadystatechange = () => {
                 if (b.readyState !== XMLHttpRequest.DONE || !b.response || from !== root.dir) return;
                 root.moves_ = motion.createObject(root, { across: info.bones * 2, down: info.rows, bytes: b.response });
+                root.table = new Float32Array(b.response);
                 root.info = info;
             };
             b.send();
@@ -152,6 +198,7 @@ Item {
 
     // One per agent: a texture that changes size in place keeps its old size on the card, and the next body comes out in shards.
     property Texture moves_: null
+    property var table: null         // the same numbers, for asking where the head is
     Component {
         id: motion
         Texture {
@@ -181,7 +228,8 @@ Item {
         property real rowB: root.moveRow
         property real mixB: root.nowMix
         property quaternion look: root.lookQ
-        property vector2d eyes: Qt.vector2d(root.lookX * 0.55, root.lookY * 0.3)
+        property vector2d eyes: root.eyes
+        property real heed: root.heed
         property vector3d headAt: root.info ? Qt.vector3d(root.info.head[0], root.info.head[1], root.info.head[2]) : Qt.vector3d(0, 0, 0)
         property vector4d faceA: root.faceA
         property vector4d faceB: root.faceB

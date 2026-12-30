@@ -1,5 +1,6 @@
 """The agent tool: archives from the network, the roster, the poses and the cloth."""
 import array
+import contextlib
 from collections import Counter
 import hashlib
 import importlib.machinery
@@ -9,9 +10,12 @@ import math
 import os
 from pathlib import Path
 import re
+import socket
+import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 import zipfile
 import zlib
@@ -19,7 +23,7 @@ import zlib
 ITEM = Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ITEM / "bin"))
-from eridu import capture, motion, moves, pmx, smooth  # noqa: E402
+from eridu import build, capture, motion, moves, pmx, smooth  # noqa: E402
 
 loader = importlib.machinery.SourceFileLoader("eridu_agent", str(ITEM / "bin/eridu-agent"))
 tool = importlib.util.module_from_spec(importlib.util.spec_from_loader("eridu_agent", loader))
@@ -498,6 +502,63 @@ class Held(unittest.TestCase):
         self.assertEqual((m["bones"][2]["name"], m["bones"][2]["parent"], len(m["pos"])), ("prop1", 0, 7))
         for a, b in zip(m["pos"][4], (5, 10, 4.5)):
             self.assertAlmostEqual(a, b)
+
+
+class Looking(unittest.TestCase):
+    """The pointer, as a compositor tells it, and what turns with the head."""
+    def told(self, kinds, say=()):
+        with tempfile.TemporaryDirectory() as d, socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+            s.bind(f"{d}/wl")
+            s.listen()
+            word = lambda t: struct.pack("=I", len(t) + 1) + t.encode() + b"\0" * (4 - len(t) % 4)
+
+            def compositor():
+                c = s.accept()[0]
+                send = lambda who, what, body: c.sendall(struct.pack("=II", who, (len(body) + 8) << 16 | what) + body)
+                rest, screen, named = b"", 0, {}
+                with c, contextlib.suppress(ConnectionResetError):      # it leaves with words unread
+                    while got := c.recv(4096):
+                        rest += got
+                        while len(rest) >= 8 and len(rest) >= (size := struct.unpack_from("=I", rest, 4)[0] >> 16):
+                            who, what, body, rest = *(lambda a, b: (a, b & 0xFFFF))(*struct.unpack_from("=II", rest)), rest[8:size], rest[size:]
+                            if (who, what) == (1, 1):
+                                for i, (kind, version) in enumerate(kinds):
+                                    send(2, 0, struct.pack("=I", i) + word(kind) + struct.pack("=I", version))
+                            elif (who, what) == (1, 0):
+                                send(3, 0, struct.pack("=I", 0))
+                            elif (who, what) == (2, 0):
+                                kind, new = kinds[struct.unpack_from("=I", body)[0]][0], struct.unpack_from("=I", body, len(body) - 4)[0]
+                                named[new] = kind
+                                if kind == "wl_output":
+                                    send(new, 0, struct.pack("=iiiii", 0, 0, 600, 340, 0) + word("a maker") + word("m") + struct.pack("=i", 1))      # stands on its side
+                                    send(new, 1, struct.pack("=Iiii", 1, 2560, 1440, 60000))
+                                    send(new, 4, word("DP-2"))
+                            elif named.get(who) == "ext_image_copy_capture_manager_v1" and what == 1:
+                                session = struct.unpack_from("=I", body)[0]
+                                c.sendall(b"".join(struct.pack(f"=II{len(n)}i", session, 8 + 4 * len(n) << 16 | event, *n) for event, n in say))      # in one burst
+                                c.shutdown(socket.SHUT_WR)
+
+            threading.Thread(target=compositor, daemon=True).start()
+            return subprocess.run([sys.executable, ITEM / "bin/eridu/pointer.py"], env=dict(os.environ, XDG_RUNTIME_DIR=d, WAYLAND_DISPLAY="wl"), capture_output=True, text=True, timeout=20)
+
+    ALL = [("wl_seat", 9), ("wl_output", 4), ("ext_output_image_capture_source_manager_v1", 1), ("ext_image_copy_capture_manager_v1", 1)]
+
+    def test_the_pointer_is_told_in_the_screens_own_pixels(self):
+        r = self.told(self.ALL, [(0, ()), (2, (10, 20)), (2, (700, 1300))])
+        self.assertEqual((r.returncode, r.stdout), (0, "DP-2 700 1300 1440 2560\n"), r.stderr)      # of one burst, the last
+
+    def test_a_pointer_that_left_is_told_once(self):
+        self.assertEqual(self.told(self.ALL, [(2, (10, 20)), (1, ())]).stdout, "DP-2\n")
+
+    def test_a_compositor_that_does_not_tell_ends_it(self):
+        self.assertEqual(self.told(self.ALL[:2]).returncode, 3)
+
+    def test_the_ends_of_long_hair_stay_when_the_head_turns(self):
+        self.assertEqual([build.along(x) for x in (-20, 0, 35, 90)], [1, 1, 0, 0])
+        self.assertGreater(build.along(10), build.along(20))
+
+    def test_the_lock_holds_only_where_windows_are(self):
+        self.assertRegex((ITEM / "qml/stage/Stage.qml").read_text(), r"inside: Prefs\.inside && win\.busySpace \? 1 : 0")
 
 
 if __name__ == "__main__":

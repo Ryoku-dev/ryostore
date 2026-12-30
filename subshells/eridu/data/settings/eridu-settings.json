@@ -86,7 +86,7 @@
         {
           "id": "gaze",
           "section": "agent",
-          "label": "Looks at your windows",
+          "label": "Looks at your pointer",
           "control": "toggle",
           "key": "gaze",
           "default": true

@@ -5,8 +5,8 @@ windows tile beside them: Jane Doe, Ju Fufu, Anby, Rina, Burnice, Harumasa or Mi
 
 ## What it does
 
-They breathe, blink, glance at your windows and never stand quite still. Change workspace and they turn into their
-next pose: Jane with her knife, Ju Fufu with her claws, Anby with her sword, Rina with her two Bangboo, Burnice with
+They breathe, blink, follow your pointer with their eyes and head, and never stand quite still. Change workspace and
+they turn into their next pose: Jane with her knife, Ju Fufu with her claws, Anby with her sword, Rina with her two Bangboo, Burnice with
 her flamethrowers, Harumasa with his bow and blade, Miyabi with her katana. The film strip behind them winds on. They
 may reach over a window, and clicks go through to it. The lock on the name plate keeps them off your windows. Every
 menu is drawn new in the style of the game's own: launcher, workspaces, dock, control menu, notifications, volume,
@@ -18,7 +18,9 @@ lock screen, power, wallpapers, clipboard and widgets.
   computer. The other 23 agents are locked until their own moves are as good. Change agent whenever you like.
 - Drag your agent to turn them. Right click them for the list of agents.
 - The lock on the name plate, or Stage in the settings, holds them inside their own strip: they step back as far as a pose
-  needs, so nothing of them lies over a window.
+  needs, so nothing of them lies over a window. On an empty workspace they come forward again.
+- They look at your pointer anywhere on the screen on Hyprland and Umbriel. niri does not tell where it is, so there
+  they notice it only when it is over them. Nothing of your screen is read, only the pointer's place.
 - Super+. opens Eridu's own settings: stage, colours, bar, dock, launcher, widgets, messages and motion.
 - Terminal, in there, turns on a fastfetch greeting with your agent's card. Off gives your own file back. Turn it and the
   widgets off before you leave Eridu.

@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True
 
-FORMAT, SHOWS = 5, 4            # raise the first when a prepared folder has to be made again, both when the stage can't show the old one
+FORMAT, SHOWS = 6, 4            # raise the first when a prepared folder has to be made again, both when the stage can't show the old one
 MAX_FILES, MAX_BYTES = 400, 400 << 20
 HOME = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "ryoku/eridu/agents"
 

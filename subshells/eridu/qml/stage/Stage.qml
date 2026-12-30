@@ -132,7 +132,7 @@ PanelWindow {
                 zoom: Prefs.pose === "close" ? 1.2 : 1.5
                 span: Agents.current.span ?? null
                 strip: win.keeps - Look.px(8)
-                inside: Prefs.inside ? 1 : 0
+                inside: Prefs.inside && win.busySpace ? 1 : 0        // with nothing open there is nothing to keep off
                 Behavior on inside { NumberAnimation { duration: Look.ms(520); easing.type: Easing.InOutCubic } }
                 fps: Ryoku.Perf.onBattery || Ryoku.Perf.saver ? Math.min(20, Prefs.fps) : Prefs.fps
                 lively: grip.pressed || spring.running || whirl.running || flash > 0
@@ -152,13 +152,21 @@ PanelWindow {
         target: whirl; property: "t"; from: 0; to: 1; duration: 1050
     }
 
-    // ---- where they look: the pointer when it is here, the windows when there are some, you otherwise
+    // ---- where they look: the pointer, wherever it is on this screen; where the compositor keeps that to itself, only while it is over the stage
     HoverHandler { id: near_; onPointChanged: if (Prefs.gaze) win.watch() }
+    Connections {
+        target: Pointing
+        function onMoved(output, x, y) {
+            if (output === win.output && Prefs.gaze) agent.point = Qt.vector2d(x * win.modelData.width, y * win.modelData.height - win.modelData.height + win.height);
+        }
+    }
+    Connections { target: Prefs; function onGazeChanged() { agent.point = null; win.watch() } }
     onBusySpaceChanged: win.watch()
     function watch() {
         if (!Prefs.gaze) { agent.gaze = Qt.vector2d(0, 0); return }
         if (near_.hovered) {
             const p = near_.point.position;
+            if (!Pointing.live) agent.point = Qt.vector2d(p.x, p.y);
             agent.gaze = Qt.vector2d(Math.max(-1, Math.min(1, (p.x - win.wide / 2) / (win.wide * 0.5))), Math.max(-1, Math.min(1, (win.height * 0.2 - p.y) / (win.height * 0.5))));
         } else agent.gaze = agent.poses ? Qt.vector2d(0, 0) : Qt.vector2d(win.busySpace ? 0.3 : -0.15, 0);
     }

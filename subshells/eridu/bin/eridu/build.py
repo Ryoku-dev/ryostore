@@ -66,6 +66,12 @@ def kind_of(name: str) -> str:
     return "cloth"
 
 
+def along(below: float) -> float:
+    """How much of the head's look a point goes along with, by how far it hangs below the chin: the ends of long hair stay."""
+    low = min(1.0, max(0.0, below / 35))
+    return 1 - low * low * (3 - 2 * low)
+
+
 def build(model: Path, out: Path, agent: dict, say=print) -> dict:
     s = SCALE
     say("reading")
@@ -85,6 +91,7 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
     head = subtree(bones, [find.get("頭", -1)])
     eyes = subtree(bones, [find.get("両目", -1), find.get("左目", -1), find.get("右目", -1)])
     neck = find.get("首", -1)
+    chin = m["bones"][find["頭"]]["pos"][1] * s - 10
 
     used = sorted({j for js, ws in zip(m["joints"], m["weights"]) for j, w in zip(js, ws) if w > 0})
     slot = {b: i for i, b in enumerate(used)}
@@ -93,6 +100,7 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
     pack = struct.Struct("<3f3f2f4i4f4f").pack
     for p, q, t, j, w, e in zip(m["pos"], m["nor"], m["uv"], m["joints"], m["weights"], m["edges"]):
         hw = sum(x if b in head else 0.4 * x if b == neck else 0.0 for b, x in zip(j, w) if x > 0)
+        hw *= along(chin - p[1] * s)
         ew = sum(x for b, x in zip(j, w) if x > 0 and b in eyes)
         vb += pack(p[0] * s, p[1] * s, p[2] * s, *q, *t, *(slot.get(b, 0) for b in j), *w, hw, ew, 1.0, e)
     F, I = pmx.FLOAT32, pmx.INT32
@@ -175,7 +183,7 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
     table, clips, rows = capture.table(rig, taken, used) if taken else motion.bake(rig, moves.clips(agent), used=used)
     (out / "moves.bin").write_bytes(table.tobytes())
     hp = rig.rest[find["頭"]]
-    info = {"mesh": body, "height": round(rig.height, 2), "head": [round(c, 3) for c in hp], "bones": len(used), "rows": rows, "clips": clips, "faces": faces,
+    info = {"mesh": body, "height": round(rig.height, 2), "head": [round(c, 3) for c in hp], "bones": len(used), "skull": slot.get(find["頭"], -1), "rows": rows, "clips": clips, "faces": faces,
             "gloss": agent.get("gloss", 0.5), "materials": mats, "vertices": n, "triangles": len(index) // 3, "about": m["comment"] or m["commentEn"]}
     if taken:
         info.update(eye=taken["eye"], turns=taken["turns"], shots=[x["frame"] for x in taken["shots"]])

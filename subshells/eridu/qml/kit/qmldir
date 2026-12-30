@@ -2,6 +2,7 @@ singleton Look 1.0 Look.qml
 singleton Prefs 1.0 Prefs.qml
 singleton Agents 1.0 Agents.qml
 singleton Stagehand 1.0 Stagehand.qml
+singleton Pointing 1.0 Pointing.qml
 Act 1.0 Act.qml
 Backdrop 1.0 Backdrop.qml
 Band 1.0 Band.qml

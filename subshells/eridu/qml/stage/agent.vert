@@ -54,7 +54,7 @@ void MAIN()
     if (COLOR.r > 0.5) {
         fa = clamp(fa + mix(facing(rowA, 0), facing(rowB, 0), mixB), 0.0, 1.0);
         fb = clamp(fb + mix(facing(rowA, 4), facing(rowB, 4), mixB), 0.0, 1.0);
-        ey += mix(facing(rowA, 8), facing(rowB, 8), mixB).xy;
+        ey += mix(facing(rowA, 8), facing(rowB, 8), mixB).xy * (1.0 - heed);
     }
     fa.x = min(fa.x, 1.0 - fa.y);      // smiling eyes are shut already
     p += fa.x * (MORPH_POSITION(0) - VERTEX) + fa.y * (MORPH_POSITION(1) - VERTEX)

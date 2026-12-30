@@ -29,12 +29,12 @@ Column {
         Choice { key: "stage"; label: I18n.tr("Agent on the desktop"); note: I18n.tr("Off gives the whole screen back to your windows"); options: [["left", I18n.tr("On")], ["off", I18n.tr("Off")]] }
         Choice { visible: root.on; key: "width"; label: I18n.tr("Width of the stage"); options: [["slim", I18n.tr("Slim")], ["normal", I18n.tr("Normal")], ["wide", I18n.tr("Wide")]] }
         Choice { visible: root.on; key: "pose"; label: I18n.tr("Camera"); options: [["full", I18n.tr("Whole")], ["close", I18n.tr("Close")]] }
-        Switch { visible: root.on; key: "inside"; label: I18n.tr("Keep the agent off the windows"); note: I18n.tr("They step back until sleeves and weapons end beside your windows") }
+        Switch { visible: root.on; key: "inside"; label: I18n.tr("Keep the agent off the windows"); note: I18n.tr("They step back while windows are open, and come forward on an empty workspace") }
     }
     Group {
         visible: root.on
         title: I18n.tr("The agent")
-        Switch { key: "gaze"; label: I18n.tr("Looks at your windows") }
+        Switch { key: "gaze"; label: I18n.tr("Looks at your pointer") }
         Switch { key: "talk"; label: I18n.tr("Says a line now and then") }
         Switch { key: "spin"; label: I18n.tr("Spins when the workspace changes") }
         Switch { key: "crawl"; label: I18n.tr("Moving name behind the agent") }
