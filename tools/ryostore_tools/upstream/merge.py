@@ -633,19 +633,19 @@ class _Planner:
         self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path)), self.owned_listings))
         self.qmldirs()
         for path, name, place in broken(self.item, self.result.writes, self.modules):
-            if self.type_dropped(path, name):
-                self.result.settled.append({"file": path, "line": 0, "how": f"uses {name}, which upstream {'moved' if place else 'removed'}; "
-                                            "the file is held or removed, and upstream's new text no longer uses it"})
+            said = f"uses {name}, which upstream {'moved to ' + place if place else 'removed'}"
+            if row := self.waiting_row(path, name):
+                row.setdefault("also", []).append(f"its old copy {said}, so it is broken until this is done")
                 continue
-            self.conflict(path, path, f"uses {name}, which upstream {'moved to ' + place if place else 'removed'}", "broken")
+            self.conflict(path, path, said, "broken")
 
-    def type_dropped(self, path: str, name: str) -> bool:
-        """Whether the file waits on its own row and what upstream has for it now no longer names the type."""
+    def waiting_row(self, path: str, name: str) -> dict | None:
+        """The row of a held or removed file whose update no longer names the type, so it needs no row of its own."""
         held = path in self.refused
-        if not held and not any(row["target"] == path and row["kind"] == "removed" for row in self.result.conflicts):
-            return False
         theirs = self.refused[path].decode(errors="replace") if held else ""
-        return not re.search(rf"\b{re.escape(name)}\b", _COMMENTS.sub("", theirs))
+        if re.search(rf"\b{re.escape(name)}\b", _COMMENTS.sub("", theirs)):
+            return None
+        return next((row for row in self.result.conflicts if row["target"] == path and (held or row["kind"] == "removed")), None)
 
     def keep(self, target, ref, base) -> None:
         """A conflicted or moved file keeps its old content, so its merge base stays where it was."""

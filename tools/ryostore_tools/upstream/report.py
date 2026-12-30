@@ -141,7 +141,7 @@ def _decisions(conflicts: list[dict]) -> list[str]:
             elif kind in ("inir-options", "inir-helper-verbs", "folders"):
                 lines.append(f"- [ ] `{inline(name)}`: " + ", ".join(inline(item) for item in items[:15]) + more)
             else:
-                lines.append(f"- [ ] `{inline(name)}`")
+                lines.append(f"- [ ] `{inline(name)}`" + "".join(f"; {inline(_short(a))}" for a in row.get("also", [])))
         if len(rows) > 40:
             lines.append(f"- ... and {len(rows) - 40} more, in `data/upstream/conflicts.json`")
         lines.append("")

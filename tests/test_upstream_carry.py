@@ -123,10 +123,20 @@ class BrokenRule(CarryTests):
         before = {"src/Sizes.qml": b"Item {}\n", "src/Sidebar.qml": b"Item { Sizes {} }\n"}
         return self.run_plan(before, {"src/Sidebar.qml": new}, ["qml/**/qmldir", "qml/qmldir"], {"qml/Sidebar.qml": "refused"})
 
-    def test_a_held_file_whose_new_text_drops_the_type_gets_no_second_row(self):
+    def test_a_held_file_whose_new_text_drops_the_type_says_its_copy_is_broken(self):
         result = self.plan_sidebar(b"Item { Tokens {} }\n")
-        self.assertNotIn("broken", [row["kind"] for row in result.conflicts])
-        self.assertIn("qml/Sidebar.qml", [row["file"] for row in result.settled])
+        (row,) = [row for row in result.conflicts if row["target"] == "qml/Sidebar.qml"]
+        self.assertIn("its old copy uses Sizes, which upstream removed", row["also"][-1])
+        self.assertIn("its old copy uses Sizes", markdown("test-shell", record(result, Integration.parse(self.config), [])))
+
+    def test_a_removed_file_ryoku_edited_says_its_copy_is_broken(self):
+        self.put("qml/Sidebar.qml", b"Item { Sizes {} }\n// Ryoku's own\nRectangle {}\n")
+        before = {"src/Sizes.qml": b"Item {}\n", "src/Sidebar.qml": b"Item { Sizes {} }\n"}
+        result = self.run_plan(before, {}, ["qml/**/qmldir", "qml/qmldir"])
+        (row,) = [row for row in result.conflicts if row["target"] == "qml/Sidebar.qml"]
+        self.assertEqual(row["kind"], "removed")
+        self.assertIn("its old copy uses Sizes, which upstream removed", row["also"][-1])
+        self.assertIn("its old copy uses Sizes", markdown("test-shell", record(result, Integration.parse(self.config), [])))
 
     def test_a_held_file_that_still_uses_the_type_stays_a_row(self):
         result = self.plan_sidebar(b"Item { Sizes { big: true } }\n")
