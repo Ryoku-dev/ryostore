@@ -121,8 +121,24 @@ Scope {
         root.animateRequested();
     }
 
+    // Defer resident PanelWindow creation until after any active preset switch
+    // settles so mapping the full-screen layer never stalls a preset transition.
+    // Opening the card immediately bypasses this via `root.shown`.
+    property bool _warmReady: false
+    Timer {
+        id: warmWindowTimer
+        interval: 350
+        repeat: false
+        running: GlobalStates.controlCenterActive
+            && root.targetScreen !== null
+            && !root._warmReady
+            && !PresetTransition.active
+            && !GlobalStates.presetHoldMotion
+        onTriggered: root._warmReady = true
+    }
+
     Loader {
-        active: GlobalStates.controlCenterActive && root.targetScreen !== null
+        active: GlobalStates.controlCenterActive && root.targetScreen !== null && (root.shown || root._warmReady)
         sourceComponent: PanelWindow {
             id: panelWindow
 
@@ -148,6 +164,21 @@ Scope {
             // The whole free area (what every exclusive zone leaves), so a click anywhere
             // off the card lands here and closes it. Mapped once and kept: closed, its input
             // mask is empty and it draws nothing.
+            // A bottom dock reserves its strip across the whole screen while covering only the
+            // middle of it. Where the card is clear of the dock itself, the window reaches
+            // under that strip (a negative margin undoes the zone) and the card can use it.
+            readonly property real dockStrip: {
+                const dock = GlobalStates.dockInsets[root.monitorName];
+                if (root.edge !== "top" || !dock || dock.side !== "bottom" || !(dock.reserved > 0) || !(dock.length > 0))
+                    return 0;
+                const cardLeft = root.reserved[0] + panelWindow.cardX;
+                const dockLeft = (panelWindow.screen.width - dock.length) / 2;
+                const clear = cardLeft >= dockLeft + dock.length + root.gap
+                    || cardLeft + root.cardWidth <= dockLeft - root.gap;
+                return clear ? dock.reserved : 0;
+            }
+            margins.bottom: -panelWindow.dockStrip
+
             readonly property real cardX: {
                 if (root.edge === "left")
                     return root.gap;

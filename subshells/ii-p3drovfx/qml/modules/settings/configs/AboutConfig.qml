@@ -6,8 +6,9 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 import "../../../services"
+import "../../../services/maintenance"
 import "../../common"
-import "../../common/functions"
+import "about"
 import "../../common/widgets"
 import "../../../services/shellUpdateSummary"
 import "../../../services/featureDeps"
@@ -30,6 +31,7 @@ Item {
 
     property alias contentY: page.contentY
     property alias activeSubPage: subPageOverlay.activeSubPage
+    readonly property real horizontalBleed: root.QsWindow.window?.settingsController?.contentPadding ?? 8
 
     // People who contributed to this fork, as credited by its author, read
     // from CONTRIBUTORS.json at the top of the ii folder: GitHub login,
@@ -92,7 +94,6 @@ Item {
 
     readonly property bool hasUpdate: ShellUpdates.hasUpdate
     readonly property bool checking: ShellUpdates.checking
-    readonly property int behind: ShellUpdates.commitsBehind
     readonly property string forkLabel: ShellUpdates.forkLabel(ShellUpdates.activeFork)
     readonly property bool onP3drovfx: ShellUpdates.activeFork === "p3drovfx" || ShellUpdates.activeFork === "mine"
     readonly property string shortCommit: ShellUpdates.activeCommit.substring(0, 7)
@@ -331,17 +332,12 @@ Item {
     ContentPage {
         id: page
         anchors.fill: parent
+        horizontalBleed: root.horizontalBleed
         forceWidth: false
         opacity: subPageOverlay.slideProgress
         visible: opacity > 0
 
-        // ── Identity: fork, branch, commit, and whether the remote moved ──
-        //
-        // The logo is the card. It spans the card's height on the left, and
-        // everything else - name, branch, status, actions - sits in one column
-        // beside it, so the mark is never a small badge above a row of buttons.
-        Rectangle {
-            id: hero
+        UpdateHero {
             Layout.fillWidth: true
             implicitHeight: heroRow.implicitHeight + 48
             radius: Appearance.rounding.normal
@@ -684,6 +680,27 @@ Item {
                     truncated: root.hasUpdate && ShellUpdates.commitsTruncated
                     rowColor: Appearance.colors.colLayer1
                     rowHoverColor: Appearance.colors.colLayer1Hover
+                }
+            }
+        }
+
+        AppSettingsSection {
+            visible: (Config.options?.policies?.phone ?? 1) !== 0
+            Layout.topMargin: 22
+            Layout.bottomMargin: 8
+            title: Translation.tr("Featured")
+            symbol: "campaign"
+
+            LaunchBanner {
+                Layout.fillWidth: true
+                script: "render_iitools_launch_banner.py"
+                art: "iitools-launch-banner.png"
+                tip: Translation.tr("Connect an iPhone or iPad")
+                onClicked: {
+                    const settings = root.QsWindow.window?.settingsController;
+                    const index = settings?.pageIndexById?.("devicesPhone") ?? -1;
+                    if (index >= 0)
+                        settings.openDestination(index, "devices/IiToolsConfig.qml", Translation.tr("iPhone, iPad and other devices"));
                 }
             }
         }

@@ -1,6 +1,7 @@
 import QtQuick
 import "../../../../.."
 import "../../../../../services"
+import "../../../../../services/imageBrowsers"
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../../../services/phoneMicService"
@@ -38,7 +39,7 @@ Item {
         }
     }
     Connections {
-        target: root.animeEnabled ? Booru : null
+        target: PanelSchedule.afterFirstPaint && root.animeEnabled ? Booru : null
         function onResponseFinished() {
             if (GlobalStates.sidebarLeftOpen)
                 return;

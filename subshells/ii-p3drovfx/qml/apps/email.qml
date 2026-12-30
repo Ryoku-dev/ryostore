@@ -32,7 +32,7 @@ ApplicationWindow {
     minimumWidth: 900
     minimumHeight: 600
     title: "Email"
-    color: Config.options?.appearance?.transparency?.enable ? Appearance.colors.colLayer0 : Appearance.m3colors.m3background
+    color: Appearance.windowColor(Config.options?.appearance?.transparency?.enable ? Appearance.colors.colLayer0 : Appearance.m3colors.m3background)
 
     onClosing: Qt.quit()
 
@@ -107,6 +107,53 @@ ApplicationWindow {
             root.raise();
             root.requestActivate();
         }
+        /**
+         * Opens one message by id (the calendar dashboard's email links,
+         * "<account>|<message>"). Switches to the account when it is known;
+         * the body is fetched by id, so the message need not be in the list.
+         */
+        function openMessage(account: string, messageId: string): void {
+            const id = String(messageId ?? "").trim();
+            const wanted = String(account ?? "").trim().toLowerCase();
+            const index = (EmailService.accounts ?? []).findIndex(item => String(item?.email ?? "").toLowerCase() === wanted);
+            if (index >= 0 && index !== EmailService.activeAccountIndex)
+                EmailService.switchAccount(index);
+            if (id.length === 0 || !EmailService.authenticated) {
+                root.raise();
+                root.requestActivate();
+                return;
+            }
+            const model = emailInbox.model;
+            let found = null;
+            for (let i = 0; model && i < model.count; i++) {
+                const item = model.get(i);
+                if (item.id === id || item.threadId === id) {
+                    found = item;
+                    break;
+                }
+            }
+            if (root.emailOpen && root.emailActive)
+                emailContent.startClose();
+            root.selectedSubject = found?.subject ?? "";
+            root.selectedFrom = found?.from ?? "";
+            root.selectedSnippet = found?.snippet ?? "";
+            root.selectedIcon = found ? IconRules.classify(found.subject, found.from, found.snippet) : "mail";
+            root.selectedDate = found?.date ?? "";
+            root.selectedUnread = false;
+            root.selectedLabelsString = found?.labelsString ?? "";
+            root.selectedMessageId = found?.id ?? id;
+            root.selectedThreadId = found?.threadId ?? "";
+            root.selectedIsStack = false;
+            root.emailOpenStartX = 0;
+            root.emailOpenStartY = 0;
+            root.emailOpenStartWidth = root.width;
+            root.emailOpenStartHeight = root.height;
+            root.emailOpen = true;
+            root.emailActive = true;
+            EmailService.fetchEmailBody(root.selectedMessageId);
+            root.raise();
+            root.requestActivate();
+        }
         function quit(): void {
             Qt.quit();
         }
@@ -120,14 +167,6 @@ ApplicationWindow {
 
     Item {
         anchors.fill: parent
-
-        Rectangle {
-            anchors.fill: parent
-            color: "transparent"
-            radius: Appearance.rounding.windowRounding
-            border.width: 1
-            border.color: Appearance.colors.colOutlineVariant
-        }
 
         RowLayout {
             anchors.fill: parent
@@ -163,11 +202,12 @@ ApplicationWindow {
                 }
 
                 readonly property bool useTriageView: EmailService.tasksModeEnabled && (root.activeTab === "inbox" || root.activeTab === "all_inboxes")
+                readonly property bool showMailboxLoading: EmailService.loading && emailInbox.model.count === 0 && EmailService.authenticated && root.activeTab !== "settings"
 
                 TriageView {
                     id: triageView
                     anchors.fill: parent
-                    visible: EmailService.authenticated && root.activeTab !== "settings" && parent.useTriageView
+                    visible: EmailService.authenticated && parent.useTriageView && !parent.showMailboxLoading
                     opacity: (root.emailActive || root.activeTab === "compose") ? 0.0 : 1.0
                     scale: (root.emailActive || root.activeTab === "compose") ? 0.95 : 1.0
                     enabled: visible && !root.emailActive && root.activeTab !== "compose"
@@ -416,7 +456,7 @@ ApplicationWindow {
                 Rectangle {
                     anchors.fill: parent
                     color: Config.options.appearance.transparency.enable ? Appearance.colors.colLayer0 : Appearance.m3colors.m3surfaceContainerLow
-                    visible: EmailService.loading && emailInbox.model.count === 0 && EmailService.authenticated && root.activeTab !== "settings"
+                    visible: parent.showMailboxLoading
                     z: 100
                     radius: Appearance.rounding.windowRounding
 

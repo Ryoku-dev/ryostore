@@ -18,8 +18,6 @@ Scope {
     id: bar
 
     readonly property bool lockUsesFade: Config.options.appearance.fakeScreenRounding === 3
-    readonly property real lockTransitionProgress: GlobalStates.lockBarTransitionProgress
-    readonly property bool lockTransitionActive: lockTransitionProgress > 0.01
     readonly property real lockSlideDistance: Appearance.sizes.verticalBarWindowWidth + Appearance.rounding.screenRounding
     readonly property real lockSlideOffsetX: Config.options.bar.bottom ? lockSlideDistance : -lockSlideDistance
 
@@ -36,31 +34,28 @@ Scope {
             // Preserve the mapped PanelWindow through lock entry so the
             // compositor does not reflow the screen while WlSessionLock appears.
             // Edit Mode holds the bar mapped and revealed, as Bar.qml does.
-            active: (GlobalStates.barOpen || GlobalStates.editMode) && !GlobalStates.connectModeActive && !GlobalStates.isMediaModeActiveForScreen(barLoader.modelData ? barLoader.modelData.name : "")
+            active: (GlobalStates.barOpen || GlobalStates.editMode) && !GlobalStates.connectModeActive && GlobalStates.mediaEdgeHideFor(barLoader.modelData?.name ?? "") < 1
             component: Scope {
                 id: barScope
 
                 property HyprlandMonitor hyprMonitor: Hyprland.monitorFor(barLoader.modelData)
 
-                PanelWindow {
+                ExclusiveZoneReserver {
                     id: barSpaceReserver
                     screen: barLoader.modelData
-                    anchors {
-                        left: !Config.options.bar.bottom
-                        right: Config.options.bar.bottom
-                        top: true
-                        bottom: true
-                    }
-                    exclusionMode: ExclusionMode.Normal
+                    namespace: "quickshell:verticalBarSpaceReserver"
+                    anchorLeft: !Config.options.bar.bottom
+                    anchorRight: Config.options.bar.bottom
+                    anchorTop: true
+                    anchorBottom: true
+                    fallbackImplicitWidth: Appearance.sizes.verticalBarWindowWidth + Appearance.rounding.screenRounding
 
                     property real targetZone: Appearance.sizes.baseVerticalBarWidth + (BarInteraction.cornerStyle === 1 ? Appearance.sizes.hyprlandGapsOut : 0)
                     property real minZone: Config.options.appearance.fakeScreenRounding === 3 ? Config.options.appearance.wrappedFrameThickness : 0
 
-                    exclusiveZone: (Config.options.bar.autoHide.enable && !Config.options.bar.autoHide.pushWindows) ? minZone : Math.max(minZone, targetZone - (barRoot ? barRoot.hiddenAmount : 0))
-
-                    implicitWidth: Appearance.sizes.verticalBarWindowWidth + Appearance.rounding.screenRounding
-                    color: "transparent"
-                    mask: Region {}
+                    exclusiveZone: Math.round((Config.options.bar.autoHide.enable && !Config.options.bar.autoHide.pushWindows)
+                        ? minZone
+                        : Math.max(minZone, targetZone - (barRoot ? barRoot.hiddenAmount : 0)))
                 }
 
                 PanelWindow { // Bar window
@@ -164,12 +159,12 @@ Scope {
                         }
                     }
                     // ── Shell edge slide ─────────────────────────────────
-                    // Only the placement swap moves this bar off screen; a
-                    // fullscreen window is handled by the compositor stacking
+                    // Placement swaps and returning to media mode move the bar.
+                    // A fullscreen window is handled by the compositor stacking
                     // (see the note on barRoot above). The direction comes from
                     // the live config, so the bar exits through the edge it is
                     // on and the horizontal bar takes over from the other side.
-                    readonly property real shellHide: GlobalStates.barPlacementSwapProgress
+                    readonly property real shellHide: Math.max(GlobalStates.barPlacementSwapProgress, GlobalStates.mediaEdgeHideFor(barRoot.screen?.name ?? ""))
                     readonly property real shellSlideX: (Config.options.bar.bottom ? 1 : -1)
                         * shellHide * (Appearance.sizes.verticalBarWindowWidth + Appearance.rounding.screenRounding)
                     readonly property bool shellSeated: shellHide < 0.999
@@ -177,6 +172,7 @@ Scope {
                     // ── Hover delay trigger ───────────────────────────────────────
                     property bool hoverTriggered: false
                     readonly property int hoverDelay: Config.options.bar.autoHide.hoverDelay ?? 0
+                    readonly property bool sidebarKeepsBarVisible: GlobalStates.sidebarKeepsBarVisibleFor(barRoot.screen?.name ?? "", BarPlacement.bottom ? "right" : "left")
 
                     Timer {
                         id: hoverOpenTimer
@@ -189,7 +185,7 @@ Scope {
                         target: hoverRegion
                         function onContainsMouseChanged() {
                             if (hoverRegion.containsMouse) {
-                                if (barRoot.hoverDelay <= 0 || barRoot.hiddenAmount < 1 || barRoot.superShow || GlobalStates.sidebarKeepsBarVisible) {
+                                if (barRoot.hoverDelay <= 0 || barRoot.hiddenAmount < 1 || barRoot.superShow || barRoot.sidebarKeepsBarVisible) {
                                     barRoot.hoverTriggered = true;
                                 } else {
                                     hoverOpenTimer.restart();
@@ -202,7 +198,20 @@ Scope {
                     }
 
                     property bool superShow: false
-                    property bool mustShow: hoverTriggered || superShow || GlobalStates.sidebarKeepsBarVisible || GlobalStates.editMode || GlobalStates.anyBarPopupOpen
+                    LockEdgeMotion {
+                        id: barMotion
+                        session: GlobalStates
+                        screenName: barLoader.modelData?.name ?? ""
+                        progress: barRoot.lockTransitionProgress
+                        previewFade: bar.lockUsesFade
+                        bottom: false
+                        aligned: false
+                        shown: barRoot.shellSeated && barRoot.hiddenAmount < Appearance.sizes.verticalBarWindowWidth - 1
+                        span: barRoot.height
+                        thickness: Appearance.sizes.verticalBarWindowWidth
+                        inset: 0
+                    }
+                    property bool mustShow: barMotion.holdOpen || hoverTriggered || superShow || sidebarKeepsBarVisible || GlobalStates.editMode || GlobalStates.anyBarPopupOpen
                     property real hiddenAmount: (Config.options.bar.autoHide.enable && !mustShow) ? Appearance.sizes.verticalBarWindowWidth : 0
                     Behavior on hiddenAmount {
                         animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(barRoot)
@@ -211,6 +220,8 @@ Scope {
                     exclusionMode: ExclusionMode.Ignore
                     exclusiveZone: 0
                     WlrLayershell.namespace: "quickshell:verticalBar"
+
+                    BarStartupFrame {}
                     // WlrLayershell.layer: WlrLayer.Overlay // TODO: enable this when bar can reliably hide when fullscreen without crashing
 
                     mask: Region {
@@ -260,9 +271,9 @@ Scope {
                         hoverEnabled: true
                         anchors.fill: parent
                         visible: barRoot.shellSeated
-                        opacity: bar.lockUsesFade ? 1.0 - barRoot.lockTransitionProgress : 1.0
+                        opacity: barMotion.alpha
                         transform: Translate {
-                            x: (bar.lockUsesFade ? 0 : bar.lockSlideOffsetX * barRoot.lockTransitionProgress) + barRoot.shellSlideX
+                            x: bar.lockSlideOffsetX * barMotion.slide + barRoot.shellSlideX
                         }
 
                         Item {

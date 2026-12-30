@@ -85,7 +85,7 @@ Item {
     readonly property string networkKind: {
         if (GlobalStates.dashboardWifiDialogOpen)
             return "wifi";
-        if (NetworkState.accessPointMode)
+        if (Hotspot.running)
             return "hotspot";
         if (Network.ethernet || root.wiredConnecting)
             return "ethernet";
@@ -150,7 +150,7 @@ Item {
     readonly property string wifiCue: {
         if (GlobalStates.dashboardWifiDialogOpen)
             return "searching";
-        if (NetworkState.accessPointMode)
+        if (Hotspot.running)
             return "hotspot";
         if (Network.ethernet)
             return "wired";
