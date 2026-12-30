@@ -48,6 +48,15 @@ Singleton {
         file.writeAdapter();
     }
 
+    // the space the desktop leaves around windows
+    property real gap: 12
+    FileView {
+        path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/ryoku/desktop.json"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: { try { root.gap = JSON.parse(text()).desktop.appearance.gapsOut ?? 12 } catch (e) {} }
+    }
     FileView {
         id: file
         path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/ryoku/subshells/eridu/settings.json"

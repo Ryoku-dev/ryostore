@@ -59,6 +59,16 @@ PanelWindow {
     readonly property bool asleep: Ryoku.Presence.dark || Wm.outputHasFullscreen(win.output)
     readonly property var here: spaces.find(w => w.active) ?? null
     property bool busySpace: false
+    // Locked, they stand behind the windows: same size and place, what reaches further ends where the first window begins.
+    // Where the compositor does not say where that is (niri), it is the free strip and the gap beside it.
+    readonly property bool behind: Prefs.inside && busySpace
+    readonly property real firstWindow: {
+        const least = keeps + Prefs.gap, left = modelData?.x ?? 0;
+        const at = Wm.windowsOnWorkspace(here?.id ?? "").filter(w => !w.floating && w.width > 0 && w.x - left >= keeps).map(w => w.x - left);
+        return at.length ? Math.min(...at) : least;
+    }
+    property real edge: behind ? Math.min(width, firstWindow) : width
+    Behavior on edge { NumberAnimation { duration: Look.ms(320); easing.type: Easing.OutCubic } }
     onHereChanged: if (here) busySpace = here.occupied === true      // between two workspaces there can be a moment with none
 
     // ---- backdrop: a leaning black panel with the agent's name crawling over it
@@ -115,10 +125,10 @@ PanelWindow {
     }
     Whirl { id: far; anchors.fill: agentBox; t: whirl.t; way: win.way }
 
-    // locked, nothing of them crosses into the windows: they fit by themselves, the clip is for a hand that turns them
+    // the lock cuts them at the first window's edge, so they stand behind it
     Item {
-        width: Prefs.inside && agent.inside === 1 ? win.keeps : win.width; height: win.height
-        clip: Prefs.inside && agent.inside === 1
+        width: win.edge; height: win.height
+        clip: width < win.width
         Item {
             id: agentBox
             readonly property real floorAt: 0.925
@@ -132,11 +142,6 @@ PanelWindow {
                 turn: 0
                 mid: win.wide / 2 - agentBox.x
                 zoom: Prefs.pose === "close" ? 1.2 : 1.5
-                span: Agents.current.span ?? null
-                strip: win.keeps - Look.px(8)
-                inside: Prefs.inside && win.busySpace ? 1 : 0        // with nothing open there is nothing to keep off
-                // over the same moment as the turn's own change of framing, so it is one movement
-                Behavior on inside { SequentialAnimation { PauseAnimation { duration: Look.ms(100) } NumberAnimation { duration: Look.ms(750); easing.type: Easing.InOutQuad } } }
                 fps: Ryoku.Perf.onBattery || Ryoku.Perf.saver ? Math.min(20, Prefs.fps) : Prefs.fps
                 lively: grip.pressed || spring.running || whirl.running || flash > 0
                 // full: the whole figure stands on the floor ring; close: from the thighs up, as on the agent screen

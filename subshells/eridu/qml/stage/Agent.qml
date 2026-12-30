@@ -39,13 +39,6 @@ Item {
     property real zoom: 1
     property real mid: width / 2     // where in this item the middle of the stage is
     property vector3d frame: Qt.vector3d(0, 0, 1)
-    // kept off the windows: the picture shrinks towards the foot of the screen's edge until the widest of their held poses ends at `strip`.
-    // One size for all of them: it once followed every pose and swing, and they pulsed in and out at each change of workspace.
-    property var span: null          // how far right they reach in each pose, in heights of this item at zoom 1
-    property real strip: 0
-    property real inside: 0          // 0 free, 1 kept inside
-    readonly property real fits: root.span ? Math.max(0.5, Math.min(1, root.strip / (root.mid + Math.max(...root.span) / root.zoom * height))) : 1
-    readonly property real shrink: root.poses ? 1 - root.inside * (1 - root.fits) : 1
     function next() {
         if (!root.poses) return;
         if (root.now && root.nowAt < root.turning) { root.due = 1; return }
@@ -120,7 +113,7 @@ Item {
         const skull = stage.times(Qt.quaternion(b[at + 3], b[at], b[at + 1], b[at + 2]));
         const from = skull.times(Qt.vector3d(h[0], h[1] + 7, h[2] + 6)).plus(stage.times(Qt.vector3d(b[at + 4], b[at + 5], b[at + 6])));
         // the pointer hangs in the air a third of the way from them to you
-        const dot = lens.dot / root.shrink, deep = 0.65 * (lens.position.z - from.z) / lens.clipNear;
+        const dot = lens.dot, deep = 0.65 * (lens.position.z - from.z) / lens.clipNear;
         const to = lens.position.plus(Qt.vector3d(lens.left + root.point.x * dot, lens.top - root.point.y * dot, -lens.clipNear).times(deep));
         const d = skull.conjugated().times(to.minus(from));
         return Qt.vector2d(Math.atan2(d.x, d.z), Math.atan2(d.y, Math.hypot(d.x, d.z)));
@@ -280,8 +273,8 @@ Item {
             readonly property real dot: 2 * half / Math.max(1, view.height)
             position: root.info?.eye ? Qt.vector3d(...root.info.eye) : Qt.vector3d(0, 0, 0)
             clipNear: 20; clipFar: 2000
-            left: root.frame.x * clipNear - root.mid * dot; right: left + view.width * dot / root.shrink
-            bottom: root.frame.y * clipNear - half; top: bottom + 2 * half / root.shrink
+            left: root.frame.x * clipNear - root.mid * dot; right: left + view.width * dot
+            bottom: root.frame.y * clipNear - half; top: bottom + 2 * half
         }
         PerspectiveCamera { id: cam; position: Qt.vector3d(0, root.frameY, root.distance); fieldOfView: root.fov; clipNear: 20; clipFar: 2000 }
         Node {

@@ -273,18 +273,11 @@ class Shipped(unittest.TestCase):
             if agent.get("open"):
                 self.assertTrue(0.5 < agent.get("reach", 0) < 2.2, agent["id"])
 
-    def test_every_open_agent_can_be_kept_off_the_windows(self):
-        # the lock sizes them to the widest of these: how far right they are in each pose
-        for agent in (a for a in AGENTS if a.get("open")):
-            with self.subTest(agent["id"]):
-                self.assertEqual(len(agent["span"]), len(capture.load(ITEM / "data/moves" / f"{agent['id']}.bin")["shots"]))
-                for x in agent["span"]:
-                    self.assertTrue(0.2 < x <= agent["reach"] + 0.03, x)
-
-    def test_a_locked_agent_keeps_one_size(self):
-        # it once followed every pose and swing: they zoomed in and out at each change of workspace
-        fits = re.search(r"real fits: (.*)", (ITEM / "qml/stage/Agent.qml").read_text())[1]
-        self.assertNotRegex(fits, r"root\.(now|pose|clock|moveRow|idleRow|frame)\b")
+    def test_the_lock_never_changes_their_size(self):
+        # sized to fit beside the windows they zoomed at each change of workspace, then stood there tiny; now the windows cover them
+        lens = (ITEM / "qml/stage/Agent.qml").read_text().split("id: lens")[1].split("}")[0]
+        self.assertNotRegex(lens, "inside|behind|shrink|strip")
+        self.assertRegex((ITEM / "qml/stage/Stage.qml").read_text(), r"behind: Prefs\.inside && busySpace\n")
 
     def test_every_wheel_goes_through_roll(self):
         # on Wayland Qt calls a mouse wheel a touchpad, and a bare WheelHandler takes only a mouse: Super+Tab did not scroll
@@ -559,9 +552,6 @@ class Looking(unittest.TestCase):
     def test_the_ends_of_long_hair_stay_when_the_head_turns(self):
         self.assertEqual([build.along(x) for x in (-20, 0, 35, 90)], [1, 1, 0, 0])
         self.assertGreater(build.along(10), build.along(20))
-
-    def test_the_lock_holds_only_where_windows_are(self):
-        self.assertRegex((ITEM / "qml/stage/Stage.qml").read_text(), r"inside: Prefs\.inside && win\.busySpace \? 1 : 0")
 
 
 if __name__ == "__main__":
