@@ -7,10 +7,8 @@ Rectangle {
     property color backgroundColor: Theme.bgTertiary
     property int contentPadding: Constants.sizeLg
     property int cardRadius: Constants.sizeSm
-    property bool interactionPressed: false
     property bool useBorder: true
     property color borderColor: Theme.border
-    property int colorAnimationDuration: Constants.animFast
     default property alias content: innerContainer.data
 
     signal clicked(var mouse)
@@ -39,7 +37,6 @@ Rectangle {
     }
     color: root.backgroundColor
     radius: root.cardRadius
-    scale: enabled && interactionPressed ? Constants.cardPressedScale : 1
 
     Item {
         id: innerContainer
@@ -48,17 +45,9 @@ Rectangle {
         anchors.margins: root.contentPadding
     }
 
-    Behavior on scale {
-        NumberAnimation {
-            duration: root.interactionPressed ? Constants.animUltraFast : Constants.animFast
-            easing.type: Easing.OutCubic
-        }
-
-    }
-
     Behavior on color {
         ColorAnimation {
-            duration: root.colorAnimationDuration
+            duration: Constants.animFast
         }
 
     }

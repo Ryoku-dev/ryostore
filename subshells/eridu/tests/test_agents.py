@@ -1,0 +1,352 @@
+"""The agent tool: archives from the network, the roster, the poses and the cloth."""
+import array
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+import zlib
+
+ITEM = Path(__file__).resolve().parent.parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ITEM / "bin"))
+from eridu import capture, motion, moves, pmx  # noqa: E402
+
+loader = importlib.machinery.SourceFileLoader("eridu_agent", str(ITEM / "bin/eridu-agent"))
+tool = importlib.util.module_from_spec(importlib.util.spec_from_loader("eridu_agent", loader))
+loader.exec_module(tool)
+AGENTS = json.loads((ITEM / "data/agents.json").read_text(encoding="utf-8"))["agents"]
+
+
+class Archives(unittest.TestCase):
+    def setUp(self):
+        self.dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+    def pack(self, name, flag=None):
+        path = self.dir / "a.zip"
+        with zipfile.ZipFile(path, "w") as z:
+            info = zipfile.ZipInfo(name)
+            z.writestr(info, b"x")
+        return path
+
+    def test_a_name_outside_the_folder_is_refused(self):
+        for name in ("../evil.pmx", "a/../../evil.pmx", "/etc/evil", "..\\evil.pmx"):
+            with self.subTest(name), self.assertRaises(ValueError):
+                tool.unpack(self.pack(name), self.dir / "out")
+        self.assertFalse((self.dir / "evil.pmx").exists())
+
+    def test_gbk_names_are_read(self):
+        # zipfile writes cp437 for these letters; the real archives hold the GBK bytes of the same name
+        path = self.pack("x" * 10)
+        raw = path.read_bytes().replace(b"x" * 10, "艾莲.pmx".encode("gbk") + b"xx")
+        path.write_bytes(raw)
+        tool.unpack(path, self.dir / "out")
+        self.assertEqual([p.name for p in (self.dir / "out").iterdir()], ["艾莲.pmxxx"])
+
+    def test_unicode_names_stay(self):
+        tool.unpack(self.pack("tex/颜.png"), self.dir / "out")
+        self.assertTrue((self.dir / "out/tex/颜.png").is_file())
+
+    def test_too_many_files_are_refused(self):
+        path = self.dir / "b.zip"
+        with zipfile.ZipFile(path, "w") as z:
+            for i in range(tool.MAX_FILES + 1):
+                z.writestr(str(i), b"")
+        with self.assertRaises(ValueError):
+            tool.unpack(path, self.dir / "out")
+
+
+class Roster(unittest.TestCase):
+    def test_every_agent_is_complete_and_credited(self):
+        self.assertEqual(len({a["id"] for a in AGENTS}), len(AGENTS))
+        for a in AGENTS:
+            with self.subTest(a["id"]):
+                self.assertTrue(a["url"].split("/")[2].endswith(".hdslb.com"))
+                self.assertRegex(a["sha256"], r"^[0-9a-f]{64}$")
+                self.assertTrue(a["by"] and a["line"] and a["full"] and a["faction"])
+                self.assertIn(a["element"], ("fire", "electric", "ice", "physical", "ether"))
+                self.assertIn(a.get("stance", "ease"), moves.STANCES)
+                self.assertTrue((ITEM / f"qml/select/faces/{a['id']}.webp").is_file())
+
+    def test_no_model_ships(self):
+        self.assertEqual([p for p in ITEM.rglob("*") if p.suffix.lower() in (".pmx", ".mesh", ".zip", ".tga", ".vmd")], [])
+
+
+class Moves(unittest.TestCase):
+    def test_a_face_shape_fills_its_square_texture(self):
+        # Qt slices the shapes by side * side; unfilled ones turned every face but the first into shards
+        for corners in (1, 4, 5, 10, 47211):
+            layer = pmx.square(array.array("f", [0.5] * corners * 4))
+            side = math.ceil(math.sqrt(corners))
+            self.assertEqual(len(layer), side * side * 4)
+            self.assertEqual(layer[corners * 4 - 1], 0.5)
+
+    def test_the_terminal_greeting_gives_the_own_file_back(self):
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(os.environ, HOME=d, XDG_CONFIG_HOME=d + "/c", XDG_DATA_HOME=d + "/s")
+            mine = Path(d, "c/fastfetch/config.jsonc")
+            mine.parent.mkdir(parents=True)
+            mine.write_text("mine")
+            for step in ("on", "light", "on", "off"):
+                subprocess.run([sys.executable, ITEM / "bin/eridu-agent", "terminal", step], env=env, check=True)
+                self.assertEqual(mine.read_text() == "mine", step == "off")
+                if step != "off":
+                    json.loads(mine.read_text().split("\n", 1)[1])
+            mine.write_text("edited since")
+            subprocess.run([sys.executable, ITEM / "bin/eridu-agent", "terminal", "off"], env=env, check=True)
+            self.assertEqual(mine.read_text(), "edited since")
+
+    def test_moves_start_and_end_in_the_stance(self):
+        for name, stand in moves.STANCES.items():
+            for clip in (moves.spin(stand, 1), moves.spin(stand, -1)):
+                a, b = clip(0.0), clip(1.9)
+                turn = b.pop("yaw") - a.pop("yaw", 0.0)
+                self.assertAlmostEqual(abs(turn), 360, msg=name)
+                self.assertEqual(a, b, name)
+
+    def test_the_idle_loop_closes(self):
+        clip = moves.clips({"stance": "hip"})[0]
+        a, b = clip["pose"](0.0), clip["pose"](clip["length"])
+        for key in a:
+            x, y = (v if isinstance(v, tuple) else (v,) for v in (a[key], b[key]))
+            for p, q in zip(x, y):
+                self.assertAlmostEqual(p, q, places=6)
+
+
+def bone(name, pos, parent):
+    return {"name": name, "pos": pos, "parent": parent}
+
+
+def rig(chain, body):
+    bones = [bone("上半身", (0, 12, 0), -1), bone("頭", (0, 17, 0), 0)]
+    bodies = [{"bone": 0, "name": "", "size": body, "pos": (0, 12, 0), "rot": (0, 0, 0), "mode": 0, "shape": 0, "mass": 1}]
+    for i, pos in enumerate(chain):
+        bones.append(bone(f"c{i}", pos, len(bones) - 1 if i else 0))
+        bodies.append({"bone": len(bones) - 1, "name": "", "size": (0.1, 0.1, 0.1), "pos": pos, "rot": (0, 0, 0), "mode": 1, "shape": 0, "mass": 1})
+    return motion.Rig({"bones": bones, "bodies": bodies, "pos": [(0, 20, 0)]}, 10)
+
+
+def settle(r, seconds, dt=1 / 60):
+    cloth = motion.Cloth(r)
+    world = [motion.QI] * len(r.bones)
+    place = list(r.rest)
+    seen = []
+    for f in range(int(seconds / dt)):
+        cloth.step(world, place, dt, calm=0.86)
+        seen.append([cloth.now[i] for i in r.springs])
+    return seen
+
+
+class Cloth(unittest.TestCase):
+    def test_a_hem_that_touches_the_body_comes_to_rest(self):
+        # it used to keep the speed of every push and swing about four times a second for ever
+        r = rig([(0, 13 - i, 1.0 - 0.25 * i) for i in range(5)], (2.0, 2.0, 2.0))
+        seen = settle(r, 6)
+        last = seen[-60:]
+        for k in range(len(last[0])):
+            for axis in range(3):
+                line = [f[k][axis] for f in last]
+                self.assertLess(max(line) - min(line), 0.05)
+
+    def test_a_straight_tail_hangs_and_other_chains_keep_their_shape(self):
+        tail = rig([(0, 11, -1 - 0.6 * i) for i in range(14)], (1, 1, 1))
+        self.assertEqual(len(tail.curl), 14)
+        end = settle(tail, 4)[-1]
+        self.assertLess(end[-1][1], 110 - 25)
+        hair = rig([(0, 16 - 0.6 * i, -1) for i in range(14)], (1, 1, 1))
+        self.assertEqual(hair.curl, {})
+
+    def test_long_hair_goes_round_the_body_in_a_turn(self):
+        # a ponytail used to swing straight through the chest when the agent turned their back
+        r = rig([(0, 16 - 0.6 * i, -1.5 - 0.1 * i) for i in range(16)], (1, 1, 1))
+        cloth, place = motion.Cloth(r), list(r.rest)
+        self.assertEqual(len(cloth.behind), 16)
+        worst = 9.0
+        for f in range(150):
+            q = motion.qaxis((0, 1, 0), math.pi * min(1.0, max(0, f - 60) / 40))
+            world = [q] * len(r.bones)
+            cloth.step(world, place, 1 / 60)
+            if f > 20:
+                worst = min(worst, *(motion.dot(motion.sub(cloth.now[i], place[0]), motion.qrot(q, (0, 0, -1))) for i in r.springs))
+        self.assertGreater(worst, 0)
+
+    def test_everything_stays_finite(self):
+        r = rig([(0, 13 - i, 0.0) for i in range(6)], (3, 3, 3))
+        self.assertTrue(all(math.isfinite(c) for f in settle(r, 2) for p in f for c in p))
+
+
+class Captured(unittest.TestCase):
+    def write(self, turns, at, clips, **more):
+        """turns: per row the world turn of each bone; the file keeps steps"""
+        raw = array.array("f", [v for row in at for v in row])
+        steps = array.array("h")
+        for bone in range(len(turns[0])):
+            for c in range(4):
+                line = [round(row[bone][c] * 32767) for row in turns]
+                steps.extend(((b - a + 32768) & 65535) - 32768 for a, b in zip([0] + line, line))
+        raw.extend(v for spot in more.pop("spots", []) for v in spot)
+        head = {"v": 2, "eye": [0, 20, 170], "bones": ["上半身", "頭"], "waist": "上半身", "rows": len(turns), "clips": clips,
+                "shots": [{"blink": 0.02, "face": {"smile": 0.5}, "frame": [0, 0, 1]}], **more}
+        self.file.write_bytes(json.dumps(head).encode() + b"\n" + zlib.compress(raw.tobytes() + steps.tobytes()))
+
+    def setUp(self):
+        self.rig = rig([(0, 13 - i, 1.0) for i in range(3)], (1, 1, 1))
+        self.file = Path(self.enterContext(tempfile.TemporaryDirectory())) / "a.bin"
+        self.turns = [[motion.qaxis((0, 1, 0), 2.0 * k), motion.QI] for k in range(4)]    # wide steps go past what a short holds
+        clip = {"name": "go0", "start": 0, "count": 4, "length": 0.05, "loop": False, "fps": 60}
+        self.write(self.turns, [(1, 120, 0, 1)] * 4, [clip])
+
+    def test_the_turns_come_back_and_hanging_bones_follow(self):
+        table, clips, rows = capture.table(self.rig, capture.load(self.file), list(range(len(self.rig.bones))))
+        self.assertEqual((rows, clips[0]["count"], len(table)), (4, 4, 4 * 8 * len(self.rig.bones)))
+        for r, row in enumerate(self.turns):
+            for bone, want in ((0, row[0]), (1, row[1]), (2, row[0]), (4, row[0])):
+                k = (r * len(self.rig.bones) + bone) * 8
+                self.assertGreater(abs(sum(a * b for a, b in zip(table[k:k + 4], want))), 0.99999)
+        # the waist stands where the file says
+        self.assertAlmostEqual(table[4], 1, places=3)
+
+    def test_a_thing_that_floats_is_where_the_file_says(self):
+        self.rig = rig([(0, 13, 1.0)], (1, 1, 1))
+        self.rig.bones[2]["name"] = "prop0"
+        self.rig.id["prop0"] = 2
+        clip = {"name": "go0", "start": 0, "count": 4, "length": 0.05, "loop": False, "fps": 60}
+        self.write(self.turns, [(1, 120, 0, 1)] * 4, [clip], free=["prop0"], spots=[(10 * r, 90, -5) for r in range(4)])
+        table, _, _ = capture.table(self.rig, capture.load(self.file), [2])
+        rest = self.rig.rest[2]
+        for r in range(4):
+            q, p = tuple(table[r * 8:r * 8 + 4]), table[r * 8 + 4:r * 8 + 7]
+            for got, want in zip(motion.add(motion.qrot(q, rest), p), (10 * r, 90, -5)):
+                self.assertAlmostEqual(got, want, places=2)
+
+    def test_a_cut_off_or_swollen_file_is_refused(self):
+        whole = self.file.read_bytes()
+        self.file.write_bytes(whole[:-6])
+        with self.assertRaises(ValueError):
+            capture.load(self.file)
+        head, _, _ = whole.partition(b"\n")
+        self.file.write_bytes(head + b"\n" + zlib.compress(b"\0" * 10_000_000))
+        with self.assertRaises(ValueError):
+            capture.load(self.file)
+
+    def test_what_they_hold_is_put_away_far_from_the_stage(self):
+        # hidden inside the body, the blade used to stick out of their clothes
+        self.rig = rig([(0, 13, 1.0)], (1, 1, 1))
+        self.rig.bones[2]["name"] = "prop0"
+        self.rig.id["prop0"] = 2
+        self.write(self.turns, [(0, 120, 0, 1), (0, 120, 0, 0)] * 2, [{"name": "go0", "start": 0, "count": 4, "length": 0.05, "loop": False, "fps": 60}])
+        table, _, _ = capture.table(self.rig, capture.load(self.file), [2])
+        self.assertGreater(table[5], -2000)
+        self.assertLess(table[8 + 5], -4000)
+
+
+class Shipped(unittest.TestCase):
+    def test_every_open_agent_has_moves_whose_loops_close(self):
+        for a in (a for a in AGENTS if a.get("open")):
+            d = capture.load(ITEM / "data/moves" / f"{a['id']}.bin")
+            clips = {c["name"]: c for c in d["clips"]}
+            self.assertEqual(len(d["turns"]), len(d["shots"]))
+            for k in range(len(d["shots"])):
+                go, idle = clips[f"go{k}"], clips[f"idle{k}"]
+                self.assertLess(d["turns"][k], go["length"])
+                last, first = idle["start"] + idle["count"] - 1, idle["start"]
+                for b, turn in enumerate(d["turns_"]):
+                    self.assertGreater(abs(sum(c[first] * c[last] for c in turn)) / 32767 ** 2, 0.999, (a["id"], k, d["bones"][b]))
+                    self.assertTrue(all(abs(sum(c[r] ** 2 for c in turn) / 32767 ** 2 - 1) < 0.001 for r in range(first, last, 7)))
+
+    def test_every_open_agent_says_how_far_they_reach(self):
+        # the stage is cut at this distance: without it a tail ends in a straight line on a tall screen
+        for agent in AGENTS:
+            if agent.get("open"):
+                self.assertTrue(0.5 < agent.get("reach", 0) < 2.2, agent["id"])
+
+    def test_every_wheel_goes_through_roll(self):
+        # on Wayland Qt calls a mouse wheel a touchpad, and a bare WheelHandler takes only a mouse: Super+Tab did not scroll
+        bare = [str(f.relative_to(ITEM)) for f in (ITEM / "qml").rglob("*.qml") if f.name != "Roll.qml" and "WheelHandler" in f.read_text()]
+        self.assertEqual(bare, [])
+        self.assertIn("acceptedDevices: PointerDevice.AllDevices", (ITEM / "qml/kit/Roll.qml").read_text())
+
+    def test_a_tail_is_calm_in_a_pose_and_never_flips_in_a_turn(self):
+        for a in (a for a in AGENTS if a.get("open")):
+            d = capture.load(ITEM / "data/moves" / f"{a['id']}.bin")
+            for name, turn in zip(d["bones"], d["turns_"]):
+                if not name.startswith("尾"):
+                    continue
+                for c in d["clips"]:
+                    rows = range(c["start"], c["start"] + c["count"] - 1)
+                    # a tip that whips round reaches 48 over some eight frames; a flip is 90 and more in one
+                    step = max(2 * math.acos(min(1, abs(sum(q[r] * q[r + 1] for q in turn)) / 32767 ** 2)) for r in rows)
+                    self.assertLess(math.degrees(step), 5 if c["loop"] else 60, (a["id"], c["name"], name))
+
+    def test_a_finger_bends_like_a_hinge(self):
+        # a tracked fingertip once bent 41 degrees sideways: a stump with a ball on it
+        def bend(a, b, r):
+            ax, ay, az, aw = (-a[0][r], -a[1][r], -a[2][r], a[3][r])
+            bx, by, bz, bw = (c[r] for c in b)
+            v = [aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw]
+            w = aw * bw - ax * bx - ay * by - az * bz
+            n = math.hypot(*v)
+            return math.degrees(2 * math.atan2(n, abs(w))), [math.copysign(c / max(n, 1), c * w) for c in v]
+        for a in (a for a in AGENTS if a.get("open")):
+            d = capture.load(ITEM / "data/moves" / f"{a['id']}.bin")
+            turn = dict(zip(d["bones"], d["turns_"]))
+            for finger in (s + f for s in "左右" for f in ("人指", "中指", "薬指", "小指")):
+                one = turn.get(finger + "１") or turn[finger[0] + "手首"]     # a joint that stays with its parent is not stored
+                two = turn.get(finger + "２") or one
+                three = turn.get(finger + "３") or two
+                for c in (c for c in d["clips"] if c["loop"]):
+                    for r in range(c["start"], c["start"] + c["count"], 30):
+                        (m, u), (n, v) = bend(one, two, r), bend(two, three, r)
+                        if min(m, n) > 12:
+                            off = math.degrees(math.acos(max(-1, min(1, sum(x * y for x, y in zip(u, v))))))
+                            self.assertLess(off, 35, (a["id"], c["name"], finger, r))
+
+    def test_new_moves_make_a_prepared_agent_stale(self):
+        # an update once left everyone with the moves they had first installed
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d) / "ryoku/eridu/agents"
+            for who, made in (("jane", hashlib.sha256((ITEM / "data/moves/jane.bin").read_bytes()).hexdigest()), ("jufufu", "older")):
+                (home / who).mkdir(parents=True)
+                (home / who / "ready.json").write_text(json.dumps({"format": 4, "moves": made}))
+            r = subprocess.run([sys.executable, ITEM / "bin/eridu-agent", "list"], env=dict(os.environ, XDG_DATA_HOME=d), capture_output=True, text=True, check=True)
+            told = json.loads(r.stdout)
+            self.assertEqual((sorted(told["ready"]), told["stale"]), (["jane", "jufufu"], ["jufufu"]))
+
+    def test_a_locked_agent_is_not_fetched(self):
+        locked = next(a["id"] for a in AGENTS if not a.get("open"))
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, ITEM / "bin/eridu-agent", "install", locked], env=dict(os.environ, HOME=d, XDG_DATA_HOME=d), capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("failed", r.stdout)
+            self.assertEqual(list(Path(d).rglob("*.zip")), [])
+
+
+class Held(unittest.TestCase):
+    def test_a_thing_is_laid_into_the_hand(self):
+        m = {"bones": [bone("hand", (5, 10, 0), -1)], "pos": [(0, 0, 0)], "nor": [(0, 1, 0)], "uv": [(0, 0)], "joints": [[0, 0, 0, 0]], "weights": [[1, 0, 0, 0]],
+             "edges": [1], "textures": ["a.png"], "idx": array.array("H", []), "materials": []}
+        mat = {"name": "blade", "tex": 0, "sphere": -1, "toon": -1, "count": 6}
+        k = {"bones": [bone("l", (0, 0, 0), -1), bone("r", (0, 0, 0), -1)], "pos": [(0, 0, 1)] * 3 + [(0, 0, 9)] * 3, "nor": [(0, 0, 1)] * 6, "uv": [(0, 0)] * 6,
+             "joints": [[0, 0, 0, 0]] * 3 + [[1, 0, 0, 0]] * 3, "weights": [[1, 0, 0, 0]] * 6, "edges": [1] * 6, "textures": ["b.png"], "idx": array.array("H", range(6)), "materials": [mat]}
+        pmx.join(m, k, {"hand": "hand", "bones": [0], "ring": [0, 0, 0], "at": [0, 1, 0], "turn": motion.qaxis((0, 1, 0), math.pi / 2)}, "x/")
+        self.assertEqual(len(m["pos"]), 4)      # the pair's other half stays away
+        for a, b in zip(m["pos"][1], (6, 11, 0)):
+            self.assertAlmostEqual(a, b)
+        self.assertEqual((m["bones"][1]["name"], m["bones"][1]["parent"], list(m["idx"])), ("prop0", 0, [1, 2, 3]))
+        self.assertEqual((m["materials"][0]["count"], m["textures"][m["materials"][0]["tex"]]), (3, "x/b.png"))
+        # one for the other hand too, half the size: its bones go on counting
+        pmx.join(m, k, {"hand": "hand", "bones": [1], "ring": [0, 0, 0], "at": [0, 0, 0], "turn": motion.QI, "size": 0.5}, "x/")
+        self.assertEqual((m["bones"][2]["name"], m["bones"][2]["parent"], len(m["pos"])), ("prop1", 0, 7))
+        for a, b in zip(m["pos"][4], (5, 10, 4.5)):
+            self.assertAlmostEqual(a, b)
+
+
+if __name__ == "__main__":
+    unittest.main()

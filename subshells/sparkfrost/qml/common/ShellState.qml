@@ -40,6 +40,8 @@ Singleton {
     }
     property var panelScreen: null
     property real anchorX: 0
+    // Where the open panel stands across its screen, unscaled: from, to, of.
+    property var panelSpan: null
     property bool settingsOpen: false
     // The first-run guide (guide/).
     property bool guideOpen: false
@@ -49,6 +51,13 @@ Singleton {
     property bool settingsAside: false
     property var settingsScreen: null
     property string settingsTab: "appearance"
+    // Pages that are now part of another.
+    readonly property var settingsMoved: ({
+            language: "region",
+            weather: "region"
+        })
+    // Sections shown whole (SettingsSection.qml).
+    property var settingsMore: ({})
     // A section to go to on that page ("secTags"), once.
     property string settingsAt: ""
     // Bumped by the panel host at every opening and every switch between
@@ -68,6 +77,8 @@ Singleton {
     signal windowsAsked(string output)
     // The power menu; Ryoku opens the one you chose there.
     signal powerAsked(string output)
+    // The launcher, on its own; Ryoku opens its own way.
+    signal launcherAsked(string output)
     property bool quiet: false
     // How many notifications there were when the control center last closed:
     // the ones above that count are new.
@@ -185,10 +196,14 @@ Singleton {
         root.openPanel = "";
         root.settingsAt = section ?? "";
         if (tab)
-            root.settingsTab = tab;
+            root.settingsTab = root.settingsMoved[tab] ?? tab;
         root.settingsScreen = root.focusedScreen();
         root.settingsOpen = true;
     }
+
+    // One full-screen surface at a time: the launcher, the windows, the
+    // wallpapers and the power menu each leave when another comes up.
+    signal fronted(var who)
 
     function closeAll() {
         root.openPanel = "";

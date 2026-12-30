@@ -18,7 +18,6 @@ Item {
     readonly property bool _windowVisible: widget ? widget._windowVisible : false
     readonly property bool forceVisible: widget ? widget.forceVisible : false
     property alias contentSlot: contentLayoutContainer
-    readonly property real blurRadius: mainContainer.currentRadius
     property alias container: mainContainer
     property bool isHandover: false
     property bool isClosing: false
@@ -92,9 +91,7 @@ Item {
         IslandStyle.IslandBackground {
             anchors.fill: parent
             radius: mainContainer.currentRadius
-            enableShadow: SettingsService.barIslandMode && !isHandover && mainContainer.opacity > 0
-            shadowWidth: root.bounceProgress < 1 ? Math.max(mainContainer.fromWidth, root.preferredWidth) : width
-            shadowHeight: root.bounceProgress < 1 ? Math.max(mainContainer.fromHeight, root.preferredHeight) : height
+            enableShadow: SettingsService.barIslandMode && !isHandover
         }
 
         Item {

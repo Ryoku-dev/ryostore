@@ -212,7 +212,7 @@ ColumnLayout {
                 model: menuRoot.activeChildren
 
                 delegate: TrayMenuItemDelegate {
-                    trayMenu: menuRoot
+                    menuRoot: menuRoot
                 }
 
             }

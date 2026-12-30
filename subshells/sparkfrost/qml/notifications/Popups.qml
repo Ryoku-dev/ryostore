@@ -38,8 +38,38 @@ Scope {
         PanelWindow {
             id: win
 
-            readonly property string side: Settings.o.popSide
-            readonly property bool ccHere: win.side === "right" && ShellState.openPanel === "cc" && ShellState.panelScreen === win.screen
+            // An open panel keeps its place: the cards stand beside it, or
+            // across from it when there is no room beside it.
+            readonly property int room: list.width + 2 * 14
+            readonly property var span: ShellState.panelOpen && ShellState.panelScreen === win.screen ? ShellState.panelSpan : null
+            readonly property var place: {
+                const want = Settings.o.popSide, s = win.span;
+                const free = {
+                    side: want,
+                    off: 0
+                };
+                if (!s)
+                    return free;
+                const need = win.room, right = s.of - s.to, mid = (s.of - need) / 2;
+                const covered = want === "right" ? right < need : want === "left" ? s.from < need : s.from < mid + need && s.to > mid;
+                if (!covered)
+                    return free;
+                const wide = Math.max(right, s.from);
+                if (wide < need)
+                    return free;
+                // Its own side when that has room, else the wider one.
+                const at = want === "left" ? "left" : "right";
+                if ((at === "right" ? right : s.from) >= need)
+                    return {
+                        side: at,
+                        off: 0
+                    };
+                return {
+                    side: at,
+                    off: at === "right" ? s.of - s.from : s.to
+                };
+            }
+            readonly property string side: win.place.side
 
             screen: root.screen
             anchors {
@@ -48,7 +78,8 @@ Scope {
                 left: win.side === "left"
             }
             margins {
-                right: win.ccHere ? (420 + 2 * Theme.panelGap) * Theme.zoom : 0
+                right: win.side === "right" ? win.place.off * Theme.zoom : 0
+                left: win.side === "left" ? win.place.off * Theme.zoom : 0
             }
             // Room for the pieces to fall in; clicks beside the cards go through.
             implicitWidth: 470 * Theme.zoom

@@ -1,6 +1,8 @@
 import QtQuick
+import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
-import QtQuick.Templates as T
+import Quickshell.Services.Mpris
 import "../../../Core"
 import "../../../Core/Components"
 import "../../../Core/Services"
@@ -9,85 +11,169 @@ ColumnLayout {
     id: progressRoot
 
     property bool isVisibleOnScreen: true
-    readonly property var player: MprisService.activePlayer
-    readonly property real duration: player && player.length > 0 ? player.length : 0
-    readonly property real elapsed: duration > 0 ? Math.max(0, Math.min(player.position, duration)) : 0
 
     Layout.fillWidth: true
     spacing: Constants.size3Xs
-    Layout.topMargin: Constants.size2Xs
+    Layout.topMargin: Constants.size3Xs
 
-    Timer {
-        interval: MprisService.positionInterval
-        running: progressRoot.visible && progressRoot.isVisibleOnScreen && MprisService.isPlaying
-        triggeredOnStart: true
-        repeat: true
-        onTriggered: progressRoot.player?.positionChanged()
-    }
+    Item {
+        id: progressArea
 
-    CavaConsumer {
-        active: progressRoot.visible && progressRoot.isVisibleOnScreen
-    }
+        readonly property real rawProgress: (MprisService.activePlayer && MprisService.activePlayer.length > 0) ? (MprisService.activePlayer.position / MprisService.activePlayer.length) : 0
+        property real seekProgress: 0
+        readonly property real currentProgress: seekMouseArea.pressed ? seekProgress : Math.max(0, Math.min(1, rawProgress))
+        property real lastRawProgress: 0
+        property bool isDiscontinuous: false
+        readonly property bool isInteractive: seekMouseArea.containsMouse || seekMouseArea.pressed
+        readonly property real trackHeight: isInteractive ? 5 : 3
 
-    T.Slider {
-        id: seek
-
-        function updateProgress() {
-            advance.stop();
-            const delta = (position - wave.progress) * to;
-            if (pressed || !progressRoot.isVisibleOnScreen || !MprisService.isPlaying || Constants.durationFactor === 0 || delta <= 0 || delta > 2 * MprisService.positionInterval / 1000) {
-                wave.progress = position;
-            } else {
-                advance.to = position;
-                advance.start();
+        onRawProgressChanged: {
+            let diff = rawProgress - lastRawProgress;
+            if (diff < 0 || diff > 0.04) {
+                isDiscontinuous = true;
+                discontinuousTimer.restart();
             }
+            lastRawProgress = rawProgress;
         }
-
         Layout.fillWidth: true
-        implicitHeight: wave.implicitHeight
-        enabled: progressRoot.duration > 0 && progressRoot.player.canSeek
-        to: progressRoot.duration || 1
-        value: progressRoot.elapsed
-        wheelEnabled: false
-        Accessible.name: "Playback position"
-        onMoved: {
-            if (enabled)
-                progressRoot.player.position = value;
+        Layout.preferredHeight: Constants.sizeMd
 
-        }
-        onPositionChanged: updateProgress()
-        Component.onCompleted: wave.progress = position
-        hoverEnabled: true
+        Timer {
+            id: discontinuousTimer
 
-        HoverHandler {
-            cursorShape: Qt.PointingHandCursor
+            interval: 50
+            onTriggered: progressArea.isDiscontinuous = false
         }
 
-        background: MusicCavaBars {
-            id: wave
+        // Background Track
+        Rectangle {
+            id: bgTrack
+
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            height: progressArea.trackHeight
+            radius: height / 2
+            color: Theme.fg
+            opacity: 0.15
+
+            Behavior on height {
+                NumberAnimation {
+                    duration: Constants.animFast
+                    easing.type: Easing.OutQuad
+                }
+
+            }
+
+        }
+
+        // Active Elapsed Progress
+        Rectangle {
+            id: activeTrack
+
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            height: progressArea.trackHeight
+            radius: height / 2
+            color: Theme.accent
+            width: Math.max(0, Math.min(parent.width, progressArea.currentProgress * parent.width))
+
+            Behavior on height {
+                NumberAnimation {
+                    duration: Constants.animFast
+                    easing.type: Easing.OutQuad
+                }
+
+            }
+
+            Behavior on width {
+                enabled: !seekMouseArea.pressed && MprisService.isPlaying && progressRoot.isVisibleOnScreen && !progressArea.isDiscontinuous
+
+                NumberAnimation {
+                    duration: Constants.animExpressive * 2
+                    easing.type: Easing.Linear
+                }
+
+            }
+
+        }
+
+        // Playhead Thumb / Handle
+        Rectangle {
+            id: thumb
+
+            x: Math.max(0, Math.min(parent.width - width, (progressArea.currentProgress * parent.width) - (width / 2)))
+            anchors.verticalCenter: parent.verticalCenter
+            width: seekMouseArea.pressed ? 12 : (seekMouseArea.containsMouse ? 10 : 6)
+            height: width
+            radius: width / 2
+            color: Theme.accent
+            visible: MprisService.activePlayer !== null
+            scale: progressArea.currentProgress > 0.001 ? 1 : 0
+            layer.enabled: progressArea.isInteractive
+
+            Behavior on width {
+                NumberAnimation {
+                    duration: Constants.animFast
+                    easing.type: Easing.OutQuad
+                }
+
+            }
+
+            Behavior on scale {
+                NumberAnimation {
+                    duration: Constants.animFast
+                    easing.type: Easing.OutBack
+                }
+
+            }
+
+            Behavior on x {
+                enabled: !seekMouseArea.pressed && MprisService.isPlaying && progressRoot.isVisibleOnScreen && !progressArea.isDiscontinuous
+
+                NumberAnimation {
+                    duration: Constants.animExpressive * 2
+                    easing.type: Easing.Linear
+                }
+
+            }
+
+            layer.effect: MultiEffect {
+                shadowEnabled: true
+                shadowColor: Theme.accent
+                blurMax: (Constants.size2Xs + 2) * 2
+                shadowBlur: 1
+                shadowVerticalOffset: 0
+                shadowHorizontalOffset: 0
+                opacity: 0.4
+            }
+
+        }
+
+        MouseArea {
+            id: seekMouseArea
+
+            function updateSeek(mouse) {
+                if (!MprisService.activePlayer || !MprisService.activePlayer.canSeek)
+                    return ;
+
+                var p = Math.max(0, Math.min(1, mouse.x / width));
+                progressArea.seekProgress = p;
+                MprisService.activePlayer.position = p * MprisService.activePlayer.length;
+            }
 
             anchors.fill: parent
-            playing: progressRoot.visible && progressRoot.isVisibleOnScreen && CavaService.isCavaActive
-            samples: playing ? CavaService.cavaData : []
-            progress: 0
-
-            NumberAnimation on progress {
-                id: advance
-
-                running: false
-                duration: MprisService.positionInterval
-                easing.type: Easing.Linear
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            preventStealing: true
+            onPressed: (mouse) => {
+                updateSeek(mouse);
             }
+            onPositionChanged: (mouse) => {
+                if (pressed)
+                    updateSeek(mouse);
 
-        }
-
-        handle: Rectangle {
-            visible: seek.enabled && (seek.hovered || seek.pressed)
-            x: seek.position * (seek.width - width)
-            width: Constants.size3Xs
-            height: seek.height
-            radius: width / 2
-            color: Theme.fg
+            }
         }
 
     }
@@ -96,9 +182,14 @@ ColumnLayout {
         Layout.fillWidth: true
 
         ThemedText {
-            text: MprisService.formatTime(seek.pressed ? seek.value : progressRoot.elapsed)
-            customSize: Constants.captionSize
-            color: Qt.alpha(Theme.fg, Constants.secondaryTextOpacity)
+            text: {
+                if (seekMouseArea.pressed && MprisService.activePlayer && MprisService.activePlayer.length > 0)
+                    return MprisService.formatTime(progressArea.seekProgress * MprisService.activePlayer.length);
+
+                return MprisService.formatTime(MprisService.activePlayer ? MprisService.activePlayer.position : 0);
+            }
+            customSize: Constants.sizeXs
+            color: Theme.muted
         }
 
         Item {
@@ -106,16 +197,9 @@ ColumnLayout {
         }
 
         ThemedText {
-            readonly property real remaining: Math.max(0, progressRoot.duration - (seek.pressed ? seek.value : progressRoot.elapsed))
-
-            text: durationHover.hovered && progressRoot.duration > 0 ? "−" + MprisService.formatTime(remaining) : MprisService.formatTime(progressRoot.duration)
-            customSize: Constants.captionSize
-            color: Qt.alpha(Theme.fg, Constants.secondaryTextOpacity)
-
-            HoverHandler {
-                id: durationHover
-            }
-
+            text: MprisService.formatTime(MprisService.activePlayer ? MprisService.activePlayer.length : 0)
+            customSize: Constants.sizeXs
+            color: Theme.muted
         }
 
     }

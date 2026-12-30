@@ -1,16 +1,12 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Shapes
 import "../common"
 import "../services"
 
-// The plate a dropdown panel sits on, with the panel inside: placed under
-// the bar item it opened from, sized to its contents, faded and lowered
-// in. On the plate, the game's furniture: a rule from a
-// dot along the top that bends down the right side, a dotted rule down the
-// left with a point of light that runs down it on opening, and the plate's
-// code with a barcode in the corner. PanelHost puts it in a window.
+// The plate a dropdown panel sits on: placed under the bar item it opened
+// from, sized to its contents, faded and lowered in. PanelHost puts it in a
+// window.
 Crystal {
     id: root
 
@@ -34,26 +30,11 @@ Crystal {
             "tray": 360,
             "battery": 360
         })
-    // The plate's corner code, as the game prints one on its screens.
-    readonly property var codes: ({
-            "cc": "CC-01",
-            "media": "SN-02",
-            "calendar": "CL-03",
-            "network": "NT-04",
-            "thermals": "TH-05",
-            "storage": "ST-06",
-            "gpu": "GP-07",
-            "terminal": "TM-00",
-            "tray": "TR-08",
-            "battery": "BT-09"
-        })
+    // Each panel has its own sky, by its place here.
+    readonly property var skies: ["cc", "media", "calendar", "network", "thermals", "storage", "gpu", "terminal", "tray", "battery"]
     // The equalizer page is laid out wide, its picture beside the bands.
     readonly property int panelWidth: root.current === "media" && ShellState.soundTab === "eq" ? 860 : (root.widths[root.current] ?? 412)
-    // Room on the left for the marker that sits outside a selected row.
-    readonly property int padLeft: 32
-    readonly property int padRight: 28
-    readonly property int padTop: 24
-    readonly property int padBottom: 34
+    readonly property int pad: 24
 
     // Where the bar item is, in the plate's own measure.
     readonly property real under: ShellState.anchorX < 0 ? -1 : ShellState.anchorX / Theme.zoom
@@ -67,12 +48,10 @@ Crystal {
 
     cut: 12
     tint: Theme.panel
-    // Each panel has its own sky.
     scene: true
-    sceneSeed: {
-        const i = Object.keys(root.codes).indexOf(root.current);
-        return ((i + 1) * 0.381966) % 1;
-    }
+    // Ice's line of stars would run through the words.
+    constellation: Theme.ryoku
+    sceneSeed: ((root.skies.indexOf(root.current) + 1) * 0.381966) % 1
     sceneMirrored: root.current === "terminal" || root.current === "network" || root.current === "gpu"
     sceneRunning: root.shown
     sceneAim: over.hovered ? Qt.point(over.point.position.x / root.width * 2 - 1, over.point.position.y / root.height * 2 - 1) : Qt.point(0, 0)
@@ -83,7 +62,7 @@ Crystal {
     x: root.wantedX
     y: Theme.panelGap + (root.shown ? 0 : -8)
     width: root.panelWidth
-    height: Math.min(content.implicitHeight + root.padTop + root.padBottom, root.areaHeight - 2 * Theme.panelGap)
+    height: Math.min(content.implicitHeight + 2 * root.pad, root.areaHeight - 2 * Theme.panelGap)
     opacity: root.shown ? 1 : 0
     anchor: root.under < 0 ? 0.85 : Math.max(0.08, Math.min(0.92, (root.under - root.x) / Math.max(1, root.width)))
 
@@ -127,127 +106,40 @@ Crystal {
         }
     }
 
-    // The point of light down the dotted rule, once per opening.
-    Connections {
-        target: ShellState
-        function onPanelEpochChanged() {
-            if (root.shown && Theme.k > 0)
-                runnerStart.restart();
-        }
-    }
-    // Once the contents have set the plate's height.
-    Timer {
-        id: runnerStart
-        interval: Math.round(140 * Theme.k)
-        onTriggered: runnerAnim.restart()
-    }
-
     HoverHandler {
         id: over
     }
 
-    Item {
-        id: furniture
+    // A press between the controls is not a press outside the panel.
+    MouseArea {
         anchors.fill: parent
+        acceptedButtons: Qt.AllButtons
+    }
 
-        Shape {
-            anchors.fill: parent
-            preferredRendererType: Shape.CurveRenderer
-
-            ShapePath {
-                strokeColor: Theme.alpha(Theme.text1, 0.26)
-                strokeWidth: 1
-                fillColor: "transparent"
-                PathSvg {
-                    path: `M 22 10 L ${root.width - 44} 10 Q ${root.width - 12} 10 ${root.width - 12} 42 L ${root.width - 12} ${Math.min(170, root.height * 0.4)}`
-                }
+    // Quiet behind the words; the scene shows at the foot.
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: 3
+        gradient: Gradient {
+            GradientStop {
+                position: 0
+                color: Theme.alpha(Theme.panel, 0.8)
             }
-        }
-        Rectangle {
-            x: 17
-            y: 7.5
-            width: 5
-            height: 5
-            radius: 2.5
-            color: Theme.alpha(Theme.text1, 0.5)
-        }
-        Rectangle {
-            x: root.width - 14.5
-            y: Math.min(170, root.height * 0.4)
-            width: 5
-            height: 5
-            radius: 2.5
-            color: Theme.alpha(Theme.text1, 0.5)
-        }
-
-        Column {
-            id: dots
-            x: 10
-            y: 44
-            spacing: 6
-
-            Repeater {
-                model: Math.max(0, Math.floor((root.height - 100) / 8))
-
-                delegate: Rectangle {
-                    width: 2
-                    height: 2
-                    radius: 1
-                    color: Theme.asMain(Qt.rgba(0.647, 0.714, 0.757, 0.4))
-                }
+            GradientStop {
+                position: 0.7
+                color: Theme.alpha(Theme.panel, 0.62)
             }
-        }
-        Star {
-            id: runner
-            x: 11 - width / 2
-            y: dots.y
-            size: 10
-            stretchY: 1.6
-            color: Theme.select
-            glow: 1
-            opacity: 0
-        }
-
-        Row {
-            x: 18
-            y: root.height - 18
-            spacing: 3
-
-            Repeater {
-                model: 2
-
-                delegate: Rectangle {
-                    width: 3
-                    height: 3
-                    radius: 1.5
-                    color: Theme.asMain(Qt.rgba(0.647, 0.714, 0.757, 0.8))
-                }
-            }
-        }
-        Row {
-            anchors.right: parent.right
-            anchors.rightMargin: 22
-            y: root.height - 20
-            spacing: 8
-
-            Txt {
-                anchors.verticalCenter: parent.verticalCenter
-                text: "SF · " + (root.codes[root.current] ?? "00")
-                mono: true
-                font.pixelSize: 9
-                font.letterSpacing: 1.2
-                color: Theme.alpha(Theme.text1, 0.4)
-            }
-            Barcode {
-                anchors.verticalCenter: parent.verticalCenter
+            GradientStop {
+                position: 1
+                color: Theme.alpha(Theme.panel, 0)
             }
         }
     }
 
     Flickable {
         anchors.fill: parent
-        anchors.topMargin: root.padTop
-        anchors.bottomMargin: root.padBottom
+        anchors.topMargin: root.pad
+        anchors.bottomMargin: root.pad
         contentHeight: content.implicitHeight
         clip: true
         boundsBehavior: Flickable.StopAtBounds
@@ -257,8 +149,8 @@ Crystal {
         Loader {
             id: content
             asynchronous: root.patient
-            x: root.padLeft
-            width: root.width - root.padLeft - root.padRight
+            x: root.pad
+            width: root.width - 2 * root.pad
             sourceComponent: {
                 switch (root.current) {
                 case "cc":
@@ -283,38 +175,6 @@ Crystal {
                     return battery;
                 }
                 return null;
-            }
-        }
-    }
-
-    ParallelAnimation {
-        id: runnerAnim
-
-        NumberAnimation {
-            property: "y"
-            target: runner
-            from: dots.y - runner.height / 2
-            to: dots.y + dots.height - runner.height / 2
-            duration: Math.max(1, Math.round(1100 * Theme.k))
-            easing.type: Easing.InOutCubic
-        }
-        SequentialAnimation {
-            NumberAnimation {
-                property: "opacity"
-                target: runner
-                from: 0
-                to: 1
-                duration: Math.max(1, Theme.t200)
-            }
-            PauseAnimation {
-                duration: Math.round(600 * Theme.k)
-            }
-            NumberAnimation {
-                property: "opacity"
-                target: runner
-                from: 1
-                to: 0
-                duration: Math.max(1, Theme.t300)
             }
         }
     }

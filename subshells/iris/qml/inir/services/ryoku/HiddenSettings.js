@@ -264,7 +264,6 @@ var rows = {
     "waffles.background.useMainWallpaper": "wallpaper-colours",
     "waffles.background.wallpaperPath": "wallpaper-colours",
     "waffles.lock.**": "lock-screen",
-    "wallpapers.directory": "wallpaper-colours",
     "weather.enableGPS": "time-language",
     "weather.fetchInterval": "time-language",
     "weather.manualLat": "time-language",

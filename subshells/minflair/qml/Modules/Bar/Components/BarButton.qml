@@ -17,17 +17,16 @@ Rectangle {
     property bool hasBackground: false
     property color backgroundColor: Theme.bgSecondary
     property color hoverBackgroundColor: Theme.bgTertiary
-    readonly property int buttonHeight: DisplayProfileService.gameModeActive ? SettingsService.barWidgetHeight : Constants.barIndicatorHeight
 
-    implicitHeight: hasBackground ? buttonHeight : (svgIcon.implicitHeight > 0 ? svgIcon.implicitHeight : iconSize)
+    implicitHeight: hasBackground ? SettingsService.barWidgetHeight : (svgIcon.implicitHeight > 0 ? svgIcon.implicitHeight : iconSize)
     implicitWidth: hasBackground ? height : (svgIcon.implicitWidth > 0 ? svgIcon.implicitWidth : iconSize)
-    Layout.preferredHeight: implicitHeight
+    Layout.preferredHeight: hasBackground ? SettingsService.barWidgetHeight : implicitHeight
     Layout.preferredWidth: implicitWidth
     radius: DisplayProfileService.gameModeActive ? 0 : (hasBackground ? height / 2 : Constants.sizeLg)
     color: hasBackground ? ((mouseArea.containsMouse || mouseArea.pressed) ? hoverBackgroundColor : backgroundColor) : "transparent"
-    border.width: DisplayProfileService.gameModeActive && hasBackground ? Constants.hairline : 0
-    border.color: Theme.border
-    scale: DisplayProfileService.gameModeActive ? 1 : mouseArea.pressed ? Constants.controlPressedScale : (!hasBackground && mouseArea.containsMouse ? 1.05 : 1)
+    border.width: (DisplayProfileService.gameModeActive && hasBackground) ? 1 : 0
+    border.color: (DisplayProfileService.gameModeActive && hasBackground) ? Theme.border : "transparent"
+    scale: DisplayProfileService.gameModeActive ? 1 : (mouseArea.pressed ? 0.95 : (mouseArea.containsMouse ? 1.05 : 1))
 
     SvgIcon {
         id: svgIcon
@@ -43,7 +42,6 @@ Rectangle {
         id: mouseArea
 
         anchors.fill: parent
-        anchors.margins: root.hasBackground ? (root.buttonHeight - SettingsService.barWidgetHeight) / 2 : 0
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: {

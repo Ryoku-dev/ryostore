@@ -9,7 +9,7 @@ import "../../../Core/Services"
 Item {
     id: root
 
-    property int animationDuration: CompositorService.shellAnimationsEnabled ? Constants.animExpressive : 0
+    property int animationDuration: HyprlandService.enableAnimations ? Constants.animExpressive : 0
     property int customHeight: 0
     readonly property int actualHeight: customHeight > 0 ? customHeight : SettingsService.barWidgetHeight
     readonly property var easeCurve: [0.25, 0.1, 0.25, 1, 1, 1]
@@ -24,7 +24,7 @@ Item {
     states: [
         State {
             name: "running"
-            when: RecorderService.counting
+            when: RecorderService.running
 
             PropertyChanges {
                 target: root
@@ -35,7 +35,7 @@ Item {
         },
         State {
             name: "hidden"
-            when: !RecorderService.counting
+            when: !RecorderService.running
 
             PropertyChanges {
                 target: root
@@ -119,7 +119,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
 
                         SequentialAnimation on opacity {
-                            running: root.visible && RecorderService.counting && Constants.durationFactor > 0
+                            running: RecorderService.running && Constants.durationFactor > 0
                             loops: Animation.Infinite
 
                             NumberAnimation {
@@ -157,7 +157,6 @@ Item {
                     id: clickArea
 
                     anchors.fill: parent
-                    enabled: RecorderService.counting
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {

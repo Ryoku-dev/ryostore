@@ -112,7 +112,7 @@ Crystal {
                 if (root.shelving)
                     out.push({
                         kind: "covers",
-                        items: Apps.games.slice(0, root.coverPer),
+                        items: Apps.games,
                         per: root.coverPer,
                         shelf: true
                     });
@@ -207,6 +207,7 @@ Crystal {
         glide.stop();
         root.settle();
         list.positionViewAtBeginning();
+        strip.reset();
     }
     function moveRow(by) {
         let r = root.row;
@@ -223,7 +224,9 @@ Crystal {
         // as wide as both cards.
         const from = root.rows[root.row], to = root.rows[r];
         const a = from?.per ?? 1, b = to.per, wide = l => l?.shelf || !root.leading ? 1 : 0.5;
-        root.pick(r, a === b && wide(from) === wide(to) ? root.col : Math.floor(Math.min(0.999, (root.col + 0.5) / a * wide(from) / wide(to)) * b));
+        // Of the shelf, only what is in sight counts.
+        const col = root.col - (from?.shelf ? strip.first : 0);
+        root.pick(r, a === b && wide(from) === wide(to) ? col : Math.floor(Math.max(0, Math.min(0.999, (col + 0.5) / a * wide(from) / wide(to))) * b) + (to.shelf ? strip.first : 0));
     }
     function moveCol(by) {
         const n = root.rows[root.row]?.items?.length ?? 0;
@@ -237,7 +240,9 @@ Crystal {
     }
     // The list glides to what was picked.
     function reach() {
-        if (!root.shelved)
+        if (root.shelved)
+            strip.show(root.col);
+        else
             root.slide(() => list.positionViewAtIndex(root.row, ListView.Contain));
     }
     function slide(place) {
@@ -350,7 +355,7 @@ Crystal {
         }
         const first = {
             app: ["lnOpen", "arrowUpRight"],
-            game: ["lnPlay", "play"],
+            game: open.length > 0 ? ["lnGo", "arrowUpRight"] : ["lnPlay", "play"],
             window: ["lnGo", "arrowUpRight"],
             action: ["lnRun", it.glyph],
             alarm: ["alStart", "alarm"],
@@ -376,6 +381,8 @@ Crystal {
         if (it.kind === "app")
             for (const a of Array.from(it.entry.actions ?? []).slice(0, 6))
                 add(a.name, "chevronRight", () => root.take(it, a));
+        if (it.kind === "game" && it.game.hikari && Hikari.stateOf(it.game.key) !== "")
+            add(I18n.t("hkStop"), "x", () => Hikari.stop(it.game));
         if (it.kind === "app" || it.kind === "game")
             add(I18n.t(Apps.pinned(it.id) ? "lnUnpin" : "lnPin"), "star", () => Apps.pin(it.id));
         if (it.kind === "copy") {
@@ -589,6 +596,8 @@ Crystal {
         readonly property color ink: land.ink
         readonly property color accent: land.accent
         readonly property color fire: land.fire
+        // Nothing drifts through the words: the keys, and the games' title.
+        readonly property vector4d calm: Qt.vector4d(root.height - 36, root.height - 12, root.shelf ? shelfBox.y : -99, root.shelf ? shelfBox.y + 30 : -99)
         fragmentShader: Qt.resolvedUrl("../shaders/seasonfall.frag.qsb")
     }
     Landscape {
@@ -611,12 +620,14 @@ Crystal {
     }
 
     // ── The line
-    MarkedBox {
+    Rectangle {
         x: line.x
         y: line.y
         width: line.width
         height: line.height
-        lit: root.query !== "" || mark.hit > 0
+        color: Theme.alpha(Theme.deepest, 0.92)
+        border.width: 1
+        border.color: Theme.alpha(Theme.khaki, root.query !== "" || mark.hit > 0 ? 0.7 : 0.35)
     }
     Item {
         id: line
@@ -767,7 +778,7 @@ Crystal {
         height: 32
         PageTabs {
             anchors.horizontalCenter: parent.horizontalCenter
-            width: Math.min(parent.width, 124 * root.tabs.length)
+            width: Math.min(parent.width, Math.max(124 * root.tabs.length, implicitWidth))
             height: 32
             options: root.tabs.map(t => ({
                         label: I18n.t("lnTab_" + t),
@@ -928,17 +939,9 @@ Crystal {
                 width: parent.width
                 height: parent.height
                 item: root.picked
-                number: root.numberOf(root.row, root.col)
                 plate: root
             }
         }
-    }
-    // Which one it is, counted from the first.
-    function numberOf(row, col) {
-        let n = col + 1;
-        for (let i = 0; i < row; i++)
-            n += root.rows[i]?.items?.length ?? 0;
-        return n;
     }
 
     // ── The games, under both cards
@@ -957,103 +960,50 @@ Crystal {
             height: 30
             text: I18n.t("lnGames")
         }
-        PickFrame {
-            readonly property real cell: parent.width / root.coverPer
-            visible: root.shelved
-            tight: true
-            epoch: root.picks
-            opacity: root.inSteps ? 0.45 : 1
-            x: (root.coverPer - (shelfBox.games?.items.length ?? 0)) / 2 * cell + root.col * cell + 5
-            y: 35
-            width: cell - 10
-            height: root.shelfHeight - 40
-            Behavior on x {
-                enabled: root.shelved
-                NumberAnimation {
-                    duration: root.glideTime
-                    easing.type: Easing.OutCubic
-                }
-            }
+        StripBar {
+            anchors.right: parent.right
+            anchors.rightMargin: 1
+            y: 2
+            strip: strip
         }
-        LauncherRow {
+        GameStrip {
+            id: strip
             y: 30
             width: parent.width
             height: root.shelfHeight - 30
-            line: shelfBox.games
-            at: root.rows.length - 1
-            plate: root
+            games: shelfBox.games?.items ?? []
+            cell: width / root.coverPer
+            at: root.shelved ? root.col : 0
+            framed: root.shelved
+            dim: root.inSteps
+            epoch: root.picks
+            onHovered: (i, where) => root.point(root.rows.length - 1, i, where)
+            onSettled: i => {
+                if (root.shelved)
+                    root.pick(root.row, i);
+            }
+            onChosen: (i, button) => root.press(root.rows.length - 1, i, button)
         }
     }
 
     // ── The keys
-    Row {
+    KeyHints {
         id: hints
         anchors.horizontalCenter: parent.horizontalCenter
-        y: root.height - 33
-        spacing: root.width < 1100 ? 10 : 14
-        Repeater {
-            // The signs a line can begin with stay, whatever the width.
-            model: root.calc ? [["Enter", "lnKeyCopy"], ["Tab", "lnKeyCarry"], ["Esc", "lnKeyClose"]] : [["Enter", "lnKeyOpen"]].concat(root.leading ? [["Shift Enter", "lnKeyWays"]] : [], [["Tab", root.leading ? "lnKeyMore" : "lnKeyTab"]], root.width < 940 ? [] : [["Ctrl D", "lnKeyPin"], ["Alt 1–9", "lnKeyQuick"]], [["=", "lnKeyCalc"], ["?", "lnKeyWeb"], ["/", "lnKeyDo"], ["Esc", "lnKeyClose"]]).filter(k => k[0] !== "?" || Apps.engines[Settings.o.launcherWeb])
-            delegate: Row {
-                id: hint
-                required property var modelData
-                readonly property bool sign: ["=", "?", "/"].includes(hint.modelData[0])
-                spacing: 6
-                Rectangle {
-                    width: Math.max(18, cap.implicitWidth + 10)
-                    height: 18
-                    anchors.verticalCenter: parent.verticalCenter
-                    color: hint.sign && way.containsMouse ? Theme.hover : Theme.alpha(Theme.deepest, 0.7)
-                    border.width: 1
-                    border.color: hint.sign && way.containsMouse ? Theme.accent : Theme.alpha(Theme.khaki, 0.4)
-                    MouseArea {
-                        id: way
-                        width: hint.width
-                        height: hint.height
-                        enabled: hint.sign
-                        hoverEnabled: true
-                        cursorShape: hint.sign ? Qt.PointingHandCursor : Qt.ArrowCursor
-                        onClicked: root.begins(hint.modelData[0])
-                    }
-                    Txt {
-                        id: cap
-                        anchors.centerIn: parent
-                        text: hint.modelData[0]
-                        mono: true
-                        font.pixelSize: 10
-                        color: Theme.gold
-                    }
-                }
-                Txt {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: I18n.t(hint.modelData[1])
-                    font.pixelSize: 11
-                    color: Theme.text3
-                }
-            }
+        y: root.height - 34
+        signs: ["=", "?", "/"]
+        // Before you type, the ways to begin; then what the keys do with it.
+        keys: {
+            const open = ["Enter", "lnKeyOpen"], leave = ["Esc", "lnKeyClose"];
+            if (root.calc)
+                return [["Enter", "lnKeyCopy"], ["Tab", "lnKeyCarry"], leave];
+            const next = ["Tab", root.leading ? "lnKeyMore" : "lnKeyTab"];
+            if (root.query === "")
+                return [open, next, ["=", "lnKeyCalc"]].concat(Apps.engines[Settings.o.launcherWeb] ? [["?", "lnKeyWeb"]] : [], [["/", "lnKeyDo"], leave]);
+            return [open].concat(root.leading ? [["Shift Enter", "lnKeyWays"]] : [], [next, ["Ctrl D", "lnKeyPin"], ["Alt 1–9", "lnKeyQuick"], leave]);
         }
+        onPressed: sign => root.begins(sign)
     }
-    Txt {
-        x: root.pad
-        y: root.height - 30
-        visible: hints.x - x > width + 14
-        text: "SF · LN-09"
-        mono: true
-        font.pixelSize: 9
-        font.letterSpacing: 1.2
-        color: Theme.alpha(Theme.text1, 0.4)
-    }
-    Txt {
-        x: root.width - root.pad - width
-        y: root.height - 30
-        visible: hints.x - root.pad > width + 14
-        text: I18n.t("lnFound").replace("%1", String(root.found).padStart(3, "0"))
-        mono: true
-        font.pixelSize: 9
-        font.letterSpacing: 1.2
-        color: Theme.alpha(Theme.text1, 0.4)
-    }
-
     // ── The way in and out
     InkFall {
         id: fall

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
 import "../../../Core"
@@ -18,7 +19,7 @@ RowLayout {
 
     SvgIconButton {
         icon: "player-shuffle"
-        iconSize: Constants.sizeMd
+        iconSize: Constants.sizeSm
         flat: true
         iconColor: playerControls.isShuffleActive ? Theme.accent : (MprisService.activePlayer !== null ? Theme.fg : Theme.muted)
         disabled: MprisService.activePlayer === null
@@ -33,7 +34,7 @@ RowLayout {
 
     SvgIconButton {
         icon: "player-previous"
-        iconSize: Constants.sizeLg
+        iconSize: Constants.sizeMd
         flat: true
         iconColor: MprisService.activePlayer !== null ? Theme.fg : Theme.muted
         disabled: MprisService.activePlayer === null
@@ -50,37 +51,17 @@ RowLayout {
 
     // PROMINENT PLAY/PAUSE
     Rectangle {
-        width: Constants.size4Xl
-        height: width
-        radius: width / 2
-        color: Qt.alpha(Theme.bg, 0)
-        scale: playHover.pressed ? Constants.controlPressedScale : playHover.containsMouse ? Constants.controlHoverScale : 1
-
-        Rectangle {
-            anchors.fill: parent
-            radius: width / 2
-            rotation: -45
-            antialiasing: true
-
-            gradient: Gradient {
-                GradientStop {
-                    position: 0
-                    color: Theme.accent
-                }
-
-                GradientStop {
-                    position: 1
-                    color: Theme.accentComplementary
-                }
-
-            }
-
-        }
+        width: Constants.size3Xl
+        height: Constants.size3Xl
+        radius: Constants.size2Xl
+        color: Theme.accent
+        scale: playHover.hovered ? 1.05 : 1
+        layer.enabled: true
 
         SvgIcon {
             anchors.centerIn: parent
             icon: MprisService.isPlaying ? "player-pause" : "player-play"
-            iconSize: Constants.sizeXl
+            iconSize: Constants.sizeLg
             iconColor: Theme.bg
             flat: true
         }
@@ -110,6 +91,16 @@ RowLayout {
 
         }
 
+        layer.effect: MultiEffect {
+            shadowEnabled: true
+            shadowColor: Theme.accent
+            blurMax: Constants.sizeMd * 2
+            shadowBlur: 1
+            shadowVerticalOffset: 0
+            shadowHorizontalOffset: 0
+            opacity: 0.5
+        }
+
     }
 
     Item {
@@ -118,7 +109,7 @@ RowLayout {
 
     SvgIconButton {
         icon: "player-next"
-        iconSize: Constants.sizeLg
+        iconSize: Constants.sizeMd
         flat: true
         iconColor: MprisService.activePlayer !== null ? Theme.fg : Theme.muted
         disabled: MprisService.activePlayer === null
@@ -135,7 +126,7 @@ RowLayout {
 
     SvgIconButton {
         icon: playerControls.currentLoopState === 1 ? "player-loop-once" : "player-loop"
-        iconSize: Constants.sizeMd
+        iconSize: Constants.sizeSm
         flat: true
         iconColor: (playerControls.currentLoopState !== 0) ? Theme.accent : (MprisService.activePlayer !== null ? Theme.fg : Theme.muted)
         disabled: MprisService.activePlayer === null

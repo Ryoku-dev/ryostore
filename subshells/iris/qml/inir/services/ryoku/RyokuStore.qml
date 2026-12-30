@@ -100,6 +100,13 @@ Scope {
         } else if (source === "nm") {
             store._hotspotWrites[name.slice(8)] = String(out)
             hotspotWait.restart()
+        } else if (key === "file:ryogami.library") {
+            const held = store._folder(store._folders.wallpaper), folder = store._folder(out)
+            // An emptied field, or one that names no folder, leaves Ryogami's as it is and shows it again.
+            store._other[key] = folder || held
+            store._seen = ""
+            Qt.callLater(store._refresh)
+            if (folder && folder !== held) libraryWrite.exec(["ryogami", "settings", "set", "paths.wallpaper", folder])
         } else if (key === "file:ryoshot.saveDir") {
             let data = {}
             try { data = JSON.parse(ryoshot.text() || "{}") } catch (e) {}
@@ -483,6 +490,24 @@ Scope {
     }
     property var _outputs: ({})
     property var _folders: ({})
+    // A folder as a person writes it (~/Walls, file:///my%20walls, a slash at the end), as every reader needs it.
+    function _folder(text) {
+        let path = String(text ?? "").trim()
+        if (/^file:\/\//.test(path)) {
+            path = path.replace(/^file:\/\/(localhost(?=\/))?/, "")
+            try { path = decodeURIComponent(path) } catch (e) {}
+        }
+        path = path.replace(/^~(?=\/|$)/, () => Quickshell.env("HOME"))
+        return path.startsWith("/") ? path.replace(/\/+$/, "") || "/" : ""
+    }
+    Process {
+        id: libraryWrite
+        onExited: code => {
+            if (code === 0) return
+            console.warn("[Config] Ryogami refused the wallpaper folder")
+            store._source("file:ryogami.", { library: store._folder(store._folders.wallpaper) })
+        }
+    }
     function _home(path) { return String(path ?? "").replace(/^~(?=\/)/, Quickshell.env("HOME")) }
     FileView {
         path: store.configHome + "/ryoku/ryogami.json"
@@ -491,7 +516,7 @@ Scope {
         onFileChanged: reload()
         onLoaded: {
             try { store._folders = JSON.parse(text()).paths ?? {} } catch (e) { return }
-            store._source("file:ryogami.", { library: store._home(store._folders.wallpaper) })
+            store._source("file:ryogami.", { library: store._folder(store._folders.wallpaper) })
         }
     }
     readonly property var _screens: Quickshell.screens

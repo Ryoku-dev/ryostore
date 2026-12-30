@@ -16,49 +16,18 @@ AppContainer {
 
         SettingSegmented {
             label: "Style"
-            description: "Choose the desktop bar layout"
+            description: "Choose between Convex or Island"
             model: [{
                 "text": "Convex",
                 "value": "convex"
             }, {
                 "text": "Island",
                 "value": "island"
-            }, {
-                "text": "Edge",
-                "value": "edge"
             }]
-            currentValue: AppState.selectedBarStyle
+            currentValue: SettingsService.barStyle
             onActivated: (value) => {
-                AppState.switchBarStyle(value);
+                SettingsService.barStyle = value;
             }
-        }
-
-    }
-
-    AppGroup {
-        title: "Bar Indicators"
-        icon: "widgets"
-
-        SettingToggle {
-            label: "Active Application"
-            description: "Show the application name next to the workspaces"
-            bindTarget: SettingsService
-            bindProperty: "barShowApp"
-        }
-
-        SettingToggle {
-            label: "System Rings"
-            description: "Show CPU, memory, battery and volume when space permits"
-            bindTarget: SettingsService
-            bindProperty: "barShowMeters"
-        }
-
-        SettingToggle {
-            label: "Secondary Screen Bar"
-            description: "Also show the bar on non-primary monitors"
-            visible: Quickshell.screens.length > 1
-            bindTarget: SettingsService
-            bindProperty: "barShowSecondary"
         }
 
     }
@@ -144,25 +113,6 @@ AppContainer {
     AppGroup {
         title: "Workspaces"
         icon: "slider"
-
-        SettingSegmented {
-            label: "Indicators"
-            description: SettingsService.workspaceStyle === "kanji" && !SettingsService.workspaceKanjiFont ? "Showing numbers until a Japanese font is available" : "Choose how workspaces appear on the bar"
-            model: [{
-                "text": "Kanji",
-                "value": "kanji"
-            }, {
-                "text": "Numbers",
-                "value": "numbers"
-            }, {
-                "text": "Dots",
-                "value": "dots"
-            }]
-            currentValue: SettingsService.workspaceStyle
-            onActivated: (value) => {
-                return SettingsService.workspaceStyle = value;
-            }
-        }
 
         SettingSpinBox {
             label: "Number of Workspaces"

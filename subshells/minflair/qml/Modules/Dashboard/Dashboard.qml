@@ -8,8 +8,6 @@ import "../../Core/Windows"
 Item {
     id: root
 
-    readonly property Item blurItem: contentLoader.item?.blurItem ?? null
-
     property string widgetId: "dashboard"
     property bool isOpen: false
     readonly property bool _visible: contentLoader.item ? contentLoader.item._visible : false
@@ -19,28 +17,30 @@ Item {
     signal fullyClosed()
 
     onIsOpenChanged: {
-        if (contentLoader.item)
-            contentLoader.item.isOpen = isOpen;
+        if (contentLoader.item && contentLoader.item.isOpen !== root.isOpen)
+            contentLoader.item.isOpen = root.isOpen;
+
     }
 
     Loader {
         id: contentLoader
 
         anchors.fill: parent
-        // Prepare the layout before the first slide, then reuse it in Convex.
-        // Release paused decoders only after the incoming bar has settled.
-        active: false
-        Binding on active {
-            when: root.enabled || AppState.barSlideProgress === 1
-            value: root.enabled
-            restoreMode: Binding.RestoreNone
-        }
-        asynchronous: !root.isOpen
         sourceComponent: sidebarComponent
-        onLoaded: item.isOpen = root.isOpen
+        onStatusChanged: {
+            if (status === Loader.Ready && item)
+                item.isOpen = root.isOpen;
+
+        }
     }
 
     Connections {
+        function onIsOpenChanged() {
+            if (contentLoader.item && root.isOpen !== contentLoader.item.isOpen)
+                root.isOpen = contentLoader.item.isOpen;
+
+        }
+
         function onWidgetOpened() {
             root.widgetOpened();
         }
@@ -65,11 +65,11 @@ Item {
             id: sidebarWindow
 
             widgetId: root.widgetId
+            isOpen: root.isOpen
             anchors.fill: parent
-            convexShadow: true
             positionAtLeft: true
             backgroundColor: Theme.bg
-            preferredWidth: sideContent.implicitWidth + (Constants.sizeLg * 2) + Constants.sizeXs
+            preferredWidth: sideContent.implicitWidth + (Constants.sizeLg * 2) + 8
             contentHeight: sideContent.implicitHeight
 
             Flickable {
@@ -105,4 +105,9 @@ Item {
         }
 
     }
+
+    Binding on isOpen {
+        value: AppState.isWidgetOpen(root.widgetId)
+    }
+
 }

@@ -18,6 +18,3 @@ singleton SystemInfoService 1.0 SystemInfoService.qml
 singleton SystemStats 1.0 SystemStats.qml
 singleton UpdateService 1.0 UpdateService.qml
 singleton WallpaperManager 1.0 WallpaperManager.qml
-CavaConsumer 1.0 CavaConsumer.qml
-singleton ProfileService 1.0 ProfileService.qml
-WallpaperPoster 1.0 WallpaperPoster.qml

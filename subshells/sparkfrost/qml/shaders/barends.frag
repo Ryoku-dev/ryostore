@@ -186,9 +186,11 @@ void main() {
     float over_ = mix(breaks, mix(mix(0.42, 1.0, melts), 0.12, smoothstep(50.0, 0.0, clock_)), join);
     if (parts.y > 0.01 && over_ > 0.01) {
         float a = s * parts.y * smoothstep(0.0, 0.25, over_), big = over_ * mix(0.85, 1.0, min(more - 0.0, 1.0));
+        // Short over the words and signs, so none hangs into them.
+        big *= 1.0 - 0.62 * smoothstep(W + 6.0, W - 30.0, x);
         vec2 p = vec2(x, y);
         o = icicles(o, p + vec2(3.0, 0.0), 8.0, 3.0, 9.5 * big + 1.5, 3.0, 0.60, deep, cold, a * 0.85);
-        o = icicles(o, p, 17.0, 5.0, 21.0 * big + 1.0, 23.0, 1.0, deep, cold, a);
+        o = icicles(o, p, 17.0, min(5.0, 4.0 + 6.0 * big), 21.0 * big + 1.0, 23.0, 1.0, deep, cold, a);
         // Its lip: thick and thin, light under it.
         float lipY = 1.4 + 2.2 * over_ * (0.55 + 0.45 * eNoise(vec2(x * 0.06, 2.0))) + 0.7 * over_ * eNoise(vec2(x * 0.31, 5.0));
         float in_ = clamp(lipY - y + 0.5, 0.0, 1.0);

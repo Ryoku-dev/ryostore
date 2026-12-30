@@ -46,7 +46,6 @@ Column {
             Txt {
                 visible: Sys.swapTotal > 0
                 text: I18n.t("swap") + "  " + Sys.formatBytes(Sys.swapUsed, true) + " / " + Sys.formatBytes(Sys.swapTotal, true)
-                mono: true
                 color: Theme.text3
             }
         }
@@ -106,18 +105,18 @@ Column {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     text: Sys.formatBytes(drive.info.size ?? 0, false)
-                    mono: true
                     color: Theme.text2
                 }
             }
             Txt {
                 visible: text !== ""
                 width: parent.width
-                text: [Storage.title(drive.info) !== drive.info.model ? drive.info.model : "", drive.info.fs, Privacy.on ? "" : (drive.info.mounts ?? []).join(", ")].filter(s => s).join(" · ")
-                mono: true
-                color: Theme.text3
+                // One that is not in use says so, and is done in two lines.
+                text: [Storage.title(drive.info) !== drive.info.model ? drive.info.model : "", drive.info.fs, Privacy.on ? "" : (drive.info.mounts ?? []).join(", "), drive.mounted ? "" : I18n.t("notMounted"), !drive.mounted && drive.state_.temp > 0 ? Math.round(drive.state_.temp) + " °C" : "", !drive.mounted && drive.state_.failing ? I18n.t("driveFailing") : ""].filter(s => s).join(" · ")
+                color: !drive.mounted && drive.state_.failing ? Theme.severityColor(2) : Theme.text3
             }
             Row {
+                visible: drive.mounted
                 spacing: Theme.s4
 
                 Column {
@@ -127,15 +126,14 @@ Column {
                     MeterRow {
                         width: parent.width
                         label: I18n.t("full")
-                        value: drive.mounted ? (drive.info.percent > 0 && drive.info.percent < 1 ? "<1%" : Math.round(drive.info.percent) + "%") : "–"
-                        ratio: drive.mounted ? drive.info.percent / 100 : 0
-                        level: drive.mounted ? Theme.severity(drive.info.used, drive.info.total) : 0
+                        value: drive.info.percent > 0 && drive.info.percent < 1 ? "<1%" : Math.round(drive.info.percent) + "%"
+                        ratio: drive.info.percent / 100
+                        level: Theme.severity(drive.info.used, drive.info.total)
                         words: false
                     }
                     Txt {
                         width: parent.width
-                        text: drive.mounted ? Sys.formatBytes(drive.info.used, true) + " / " + Sys.formatBytes(drive.info.total, true) : I18n.t("notMounted")
-                        mono: true
+                        text: Sys.formatBytes(drive.info.used, true) + " / " + Sys.formatBytes(drive.info.total, true)
                         font.pixelSize: Theme.fsMeta
                         color: Theme.text3
                     }
@@ -160,11 +158,12 @@ Column {
                 }
             }
             Facts {
+                visible: drive.mounted
                 width: parent.width
                 facts: [
                     {
                         label: I18n.t("free"),
-                        value: drive.mounted ? Sys.formatBytes(drive.info.free, true) : "–"
+                        value: Sys.formatBytes(drive.info.free, true)
                     },
                     {
                         label: I18n.t("diskRead"),
@@ -208,7 +207,6 @@ Column {
                 Txt {
                     width: parent.width - 4
                     text: fact.it.value ?? ""
-                    mono: true
                     color: fact.it.level > 0 ? Theme.severityColor(fact.it.level) : Theme.text1
                 }
             }

@@ -1,19 +1,19 @@
 {
   "files": {
     "qml/Core/Components/ActionMenu.qml": {
-      "blob": "73701289edad95f936dfd372543bc81c82657579",
+      "blob": "fa742d9ceed73f690a09ff292ab1334906b5d2a4",
       "path": "config/quickshell/Core/Components/ActionMenu.qml",
-      "sha256": "ddde2b9444fa7bfe70691b660010ca4ed4c87b82725c111ff3e41b0002680cb1",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "645be802ccf1861349046e18c10f41981757b50d02db0c6398cf72bb5d483fe2",
+      "sha256": "3de8029fdc8efcb847e53ddf37559837d20fff3a25ae26b2e065f903d4fcac0c",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "cb419e18845a620b425e1b6728f353c63922f2f8ad91ce3bc75360deeee81079",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/AnimatedMinflair.qml": {
-      "blob": "7a1a42e5adb1efeef6e9c4a8b91775b52706b613",
+      "blob": "d0fec719f4e4c8180790f5719e8af24ec62b5c40",
       "path": "config/quickshell/Core/Components/AnimatedMinflair.qml",
-      "sha256": "d66e237f3712adc8c270e6dc41e8730620c97098c183f08c97769fa09f05522d",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "432b6fb97b52d43513d2af41c4697ae1e19ee41c02b9fe2157aac96c7e4a6f8c",
+      "sha256": "7fae7aaa7a6cba2b656f88f3f281aee3394f90da25720d660cc1feecf495b18a",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "c852c98187c60a8293ee91cc9465b85ae5d7bb276f8a960d89845b2c969b6723",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/AppContainer.qml": {
@@ -25,59 +25,35 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/AppGroup.qml": {
-      "blob": "73c0d76aa6c8ae1d41f9ea6caef6e1f0720505d2",
+      "blob": "c6f94a7d3e97df00fa7a696df0a41e747e1e823b",
       "path": "config/quickshell/Core/Components/AppGroup.qml",
-      "sha256": "1e3f09d7bd19aa3bee0409b99c8283d8251ff6ccd449f6123fc8b318e11a0cd7",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6a4f9b2756f56e976ecf1d6db1f80e94f1cbdc6ee527e25e4a3b336588cc435c",
+      "sha256": "357e073f3b9adacda372f70bc724e77da1afb54e597e65aa21aa87d0928b89c2",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "55979f1e64544094500f9c7d693d4b4ad62eb8b7a560f8d0b0c1f318e5dde4fd",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/AppHeader.qml": {
-      "blob": "5cf1d9fd702762381a0138f59f8322ae7d4b4797",
+      "blob": "93d272c6ede8519752cd6b42f22ca78c18b6e387",
       "path": "config/quickshell/Core/Components/AppHeader.qml",
-      "sha256": "1e1b177d0992772f740b393164aa26b75e8fa96ac1fa413d621ebf1ce0937eb3",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "2452aff04280004c89d8c5855d76e7789f3198355fcee4f81907ed9760af21d0",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/AppSearchBar.qml": {
-      "blob": "2d868f101b3db6361ff10ae43a213007361034f0",
-      "path": "config/quickshell/Core/Components/AppSearchBar.qml",
-      "sha256": "35fbf646df3f39fe66d3b90d9751262811361e8917e2bb3cc28f1860dd7b95e7",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "57ff06a0b56ffc1689a34f39c45982990d1c5d54220de1b269295f8c4f376dec",
+      "sha256": "b1b07f7fd5ee1fd4a931a6bc3ee4a39f33d8b07d88c0e677b525d6edcd89215b",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "279c52039e4c6be7a20b914b7135a3355767069c4afea88695dd9ee2c4939417",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/AppSidebar.qml": {
-      "blob": "0679960d0aea6f997caa25e3753459495fec77b3",
+      "blob": "c325563c05574677c40e4641de493327588ebc3f",
       "path": "config/quickshell/Core/Components/AppSidebar.qml",
-      "sha256": "8b625cb002992e938186bf89b20b58b2f39864488850ce69077550a62c7ca04b",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6261cefe07f188c72e57f70d87b127acf80a9378f46f1692bd9b36b859d94450",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/AudioVolumeSlider.qml": {
-      "blob": "9d6b0668e505237a1883ce2a9517300e6e90541f",
-      "path": "config/quickshell/Core/Components/AudioVolumeSlider.qml",
-      "sha256": "efd45e7efd06dbf5c479a1d3316ebfc05a7afa3b77b29e504a601e9b6dd57fef",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "482cf34539b8e3e7d54ed48e21940900b5eca840187a31387d7bc4d61745df3b",
+      "sha256": "41077697ada04f6ecdf8f2de99d01b65b362e98536af6daddd9da545ce867914",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "4cfa591aa2d967adc635bb43ecd19e4464e73fef7dd25a825d30df658521e0e5",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/Card.qml": {
-      "blob": "d3e827487c97b64bd230e7fca0500eea7e33fe44",
+      "blob": "d3ef5ef03849aaa6d649f5e00af18503d47fe05a",
       "path": "config/quickshell/Core/Components/Card.qml",
-      "sha256": "d291c5ea27c60e1184bd928797808cdeecf9d238ac44989f1633ba18c24fdd73",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "b463e6ca1368d7fdf8b9c4b7db37752c7d56a49b04b53eb8cf94ca803ae98c96",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ConvexShadow.qml": {
-      "blob": "8cf953780ada27d6734eece9fa7b3f32f6922478",
-      "path": "config/quickshell/Core/Components/ConvexShadow.qml",
-      "sha256": "6e837c373d0d6a83c43a5a329c0d4b31127be5eecc75c863ace653c0767c2c48",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f99a027a17db9a2c0b2292a8675f2b2130e527625106f190c96ae73a2e598d2e",
+      "sha256": "0992383ddc25626f80995899ceb87ec6d1b2b974abf5482c0ac040f2b847fab8",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "3d00be194fa7aa1c5f323566d72761915d60a044910318e5caa05b0740367c77",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/Divider.qml": {
@@ -88,44 +64,12 @@
       "transformed": "b51cfae8588915d18d85bfa710927df3a48334afd9c604b42a0b4f8098ed1452",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Core/Components/EventRefresh.qml": {
-      "blob": "c2221a6e096d0764e209095e573a1e8877f0d5c9",
-      "path": "config/quickshell/Core/Components/EventRefresh.qml",
-      "sha256": "b6cf2c21ab23ae2dcb8c36a6625e12ee9e0ae0879019625c4ae65d7510b2ada7",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "b6cf2c21ab23ae2dcb8c36a6625e12ee9e0ae0879019625c4ae65d7510b2ada7",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/FallbackImage.qml": {
-      "blob": "27e5219df6c8c349b351719dd72a92dd1a7af723",
-      "path": "config/quickshell/Core/Components/FallbackImage.qml",
-      "sha256": "145072ca234d092c9077d7961de60cd22b907e065c1d2b02e411370bcf4668ba",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "145072ca234d092c9077d7961de60cd22b907e065c1d2b02e411370bcf4668ba",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Core/Components/GhostEmptyState.qml": {
-      "blob": "830e51e177a0fa1c89fb0b732407a0d97962c91f",
+      "blob": "7dbeb4231417983696936a0895c00961bf7e11c2",
       "path": "config/quickshell/Core/Components/GhostEmptyState.qml",
-      "sha256": "506f3afe632da4b7db0135c64b0eaa40175cd28c74d54a2521cf1a70867bae04",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ed479422612d577a554b01a4095924bfd8fd4b1c7405a82d5886d986f6cb9c51",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ImageCropEditor.qml": {
-      "blob": "3d1b98e26a387faf0d3bc6b9fee7489a4fa52b50",
-      "path": "config/quickshell/Core/Components/ImageCropEditor.qml",
-      "sha256": "542e974a6750a56cd89d37ac3c212cf692a6362f707399d1443a0f29e6c0df3e",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ae1ac9b366d1ededfcba6995b4aeeba122083e760669c3f1d3118554a79b0b80",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ImageCropFrame.qml": {
-      "blob": "f33fc2c291b098ca8bd71ef20b624d058791674a",
-      "path": "config/quickshell/Core/Components/ImageCropFrame.qml",
-      "sha256": "f8e2e82b2da282ab6407f4eb069e4107cf2c2148d0df1bf764cc587eadc80471",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "7f1fbb2242b2b614adb53542becb8ebd80b2dee62476b646a4375b127cc54866",
+      "sha256": "b775ad33e2f1ea2a957789968bb0201e1690b88264097964ad83f4cc1a62fa4c",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "ae30eff225c9bafe49a300c020acaf683709ff17c3716b60cbf88b4e097d5ab8",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/InfoRow.qml": {
@@ -136,76 +80,12 @@
       "transformed": "f803e521bcd16ced7002c613fd560cfda8ddf0f65aed3c9a1fd029b330d8eb1f",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Core/Components/LoopingVideo.qml": {
-      "blob": "879b10a7edc7f76e66b5828969c9fb6df67981c4",
-      "path": "config/quickshell/Core/Components/LoopingVideo.qml",
-      "sha256": "12c206735c6431cfe05ed5da3b6d1fd55ab406cbbcd67760982e778049cfc16b",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "12c206735c6431cfe05ed5da3b6d1fd55ab406cbbcd67760982e778049cfc16b",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Core/Components/PageTransitionView.qml": {
-      "blob": "b1772b32ba664e41b402f4c56d13a993deef010b",
+      "blob": "808da7b83b24c57eb040f5b82b57c0f027ad3ffb",
       "path": "config/quickshell/Core/Components/PageTransitionView.qml",
-      "sha256": "f415ae82db2fc1e205f36d8ca16a2e7b2ae6ff9c51b34f1ab25f1663f4009968",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ecb67c9cae2f9736e1c08273d7874dbac17b6d22770cc46233ab0321163d70a0",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/PositionedImage.qml": {
-      "blob": "ab3f1e5d725bcee793713ac60540d283ecc8861b",
-      "path": "config/quickshell/Core/Components/PositionedImage.qml",
-      "sha256": "d333fc9c4295cb21301f07c7ba0babe873e1d72e3191ab0495899bf3bcb809d9",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "d333fc9c4295cb21301f07c7ba0babe873e1d72e3191ab0495899bf3bcb809d9",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ProfileAvatar.qml": {
-      "blob": "348f74fb5329bf102228f259cd020c469bf0e8d2",
-      "path": "config/quickshell/Core/Components/ProfileAvatar.qml",
-      "sha256": "c17f9b7ea97f81f6346adbb7eb3aa51575e538ec1a2dadfffb9b362b1de5cfef",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "a9e83dfbc88a916df33771fe464ccd67168b71177f7b609a7d06a90b95562858",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ProfileBanner.qml": {
-      "blob": "90898f8b135978914b2f496caf3e0d0a3a7f274b",
-      "path": "config/quickshell/Core/Components/ProfileBanner.qml",
-      "sha256": "db30312495e0b09d0ed1589b217cbc3d3f9873143356f9b4a03b8246acd5e304",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "0afd3c5372e3c4c0e288bafbd8dada1050e6350a891f721a1feb32d3b5c25960",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ProfileCard.qml": {
-      "blob": "da771ba63401168017091ea89dff551466953ae8",
-      "path": "config/quickshell/Core/Components/ProfileCard.qml",
-      "sha256": "ad8334e730e88924ecd3b8a963983050986706d8da606a11160581938b8323bb",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "c1ff90b22096a462840d67e3cf753ee62b71411c54f000a1b9deeb980404b29e",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ProfileEditBadge.qml": {
-      "blob": "a34cad87a441e197fd013b1f4834414859600aff",
-      "path": "config/quickshell/Core/Components/ProfileEditBadge.qml",
-      "sha256": "639c97ea92d8f6472513724d634b65d52a7cd411bc8cf2b954fa71a2359dba31",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "03be86619c51671b683073c795b3f2cce4a5f3e7997ff489ea24c0aaa55d8fa1",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ProfileMedia.qml": {
-      "blob": "0d631e9f94a43cf2ca6e14903316929ba2679949",
-      "path": "config/quickshell/Core/Components/ProfileMedia.qml",
-      "sha256": "379a6123c3d2d9cf7ccd56dc485e929d6d0d74ff6791272de3d20a166fad442d",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "78a96795b356096a70dd1ce370fbea636d6f92822ffa1c83bffefd426bb218a0",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ProgressRing.qml": {
-      "blob": "3fcbb83307e73417703bb7b6b6172f54200df250",
-      "path": "config/quickshell/Core/Components/ProgressRing.qml",
-      "sha256": "8bfc83cf4eaeb7971aef85cf42c9f7f6230fd5315a7273edbf636bc0df424fd7",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "10928ad5fc1d7297182727134271374a6fe200502646f048106685c7ea4e2f18",
+      "sha256": "2b6ed1e74fed2815b6e83ac741478a1305b9b67212ff009843938d8a447f926b",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "cb444a2daec43c067a4a5a79d01a5cff7dba19a0e373883143a53c4b7c7d3aca",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/SettingRowTemplate.qml": {
@@ -217,43 +97,27 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/SidebarNavItem.qml": {
-      "blob": "5109a12378e50f8884edb33269e35bedd71433a3",
+      "blob": "c61acd1f540b23bfdc3aeaadb4f843bc6ccced30",
       "path": "config/quickshell/Core/Components/SidebarNavItem.qml",
-      "sha256": "a6efd2f36ce197584700efa66320c9380ea0a451aab524ba4826f81ffe546c76",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "7610eb1896ff94995507c7411ba1e3698a093abf4eba503d2d00851da46c29f8",
+      "sha256": "245499dd766fe564500ce66c51ad55e61265aebc8d745cf45ffd2cba888e6b6b",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "5989cdd0a745c808779ed1bd32e8e219e16fc6442894d28fda2d37b48a4d4510",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/SidebarNavRow.qml": {
-      "blob": "c988849fd10b15d5192961d701af3659bc5d10c1",
+      "blob": "caa34905b0d3b9953f55cde9bd1a24e012634e23",
       "path": "config/quickshell/Core/Components/SidebarNavRow.qml",
-      "sha256": "8a39cbe7bf8005c66f2138c2b01908d3437502aaf870843b65b5478104f574f3",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "87ee67212be1346ed506b7c6efa256ebb202eb4a74097abbeea5e4321c97bc77",
+      "sha256": "25883306cb06fd0441c5aa24aaee8d7a049eb7d305db4ba39ae2f51b1cb8c944",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "0cd9f82f7d94c92a969c9149b443323017ec5a6ad917cad09e0093fbf129595d",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/SidebarSectionLabel.qml": {
-      "blob": "efceceb22cbf11b6ddac7570cc3f349a0862b86d",
+      "blob": "b1c7cedbb261168d1288507f7dd5376b802aa26b",
       "path": "config/quickshell/Core/Components/SidebarSectionLabel.qml",
-      "sha256": "a072237408371637770350466aa50174090b03d58a9e369adcd060874b20f482",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "e56ecc208d8d9ff4de23bf47c966963351147c8dcd5a9a1a40d5e6256de634fb",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/SliderTrack.qml": {
-      "blob": "e0b04008921cd05e8623dbc439d7f7fc73a7598d",
-      "path": "config/quickshell/Core/Components/SliderTrack.qml",
-      "sha256": "e8347edcde74702970de102c65a234c8bc61451e3d790336d53f669762e46b19",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "a85ed4d652c5df3ec81e1a47e6f68a17f85368965299fb034e5840f2ea576c76",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/SurfaceBlurRegion.qml": {
-      "blob": "33e93fecd5daf7f917200832f5110cd5037bf4cd",
-      "path": "config/quickshell/Core/Components/SurfaceBlurRegion.qml",
-      "sha256": "07c57e898161c9db2673025bc69977e6ded8597260d59373dbe4a48f8feb0a26",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "38bb149041317d2135f48ed4100194d4dcb64134c68f088ee5a2285cc2d49580",
+      "sha256": "5a37f0e621cc84583c6f76e2a8dc921346b47ad9cc477a9a4b5eaf417bbaffa6",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "a3053e5930840775fe1d71ea7f9d06b90b08d6d6fe835b5112306e7b7e4f3a46",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/SvgIcon.qml": {
@@ -265,67 +129,59 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/SvgIconButton.qml": {
-      "blob": "3af588d774fe1229d0e46919dd69088168a3c13b",
+      "blob": "c070a26a6b771f323920473faed8203d8a51aa8a",
       "path": "config/quickshell/Core/Components/SvgIconButton.qml",
-      "sha256": "4c1d97042a8029e796ba24129f321d456690b7776ecc055c7c2b9227a7218874",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "eeb067a7c88dd948ee9f33b75aa6d4a3df5a6c531d72126440c8932f4fa25ca2",
+      "sha256": "efe6238268d716ad9ed5147a5e5e8da02be597f90caad0c5f545aade8b444333",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "f638f2466d7630dda51458be64503d61c05db4883448f8eae384f3fa83ed04ea",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/ThemedButton.qml": {
-      "blob": "bd059b19012debae31b8fad90e34090e818b23ca",
+      "blob": "752d9519eb6c2e7a956260c9c4235d4c45cdd94e",
       "path": "config/quickshell/Core/Components/ThemedButton.qml",
-      "sha256": "ad53a22291016119ecc3758c45de45286e115a0c649f594ba605421e8b5595c5",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "b370f26aa2a56f943723ac97c5c51f9b18ca954e6dfff2af74883c2ab9447250",
+      "sha256": "48c30c498421a918d2a10cea5b990414d35f8a51f62933ae1c5c3dea23af47af",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "c3bf26a82ee1633333d241f3928b07cf0df97dd0f6147e9dec2c2871a1facb50",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/ThemedSearchBar.qml": {
-      "blob": "eb4ab70f2187657f5c4c3d0b24dc6e0bcb0786de",
+      "blob": "4381183b29f94252cdbec62d477efd04e4782cc9",
       "path": "config/quickshell/Core/Components/ThemedSearchBar.qml",
-      "sha256": "953b846c71e83aea22c5ee98547402dd64e8f0fde5a66fd5f43b117aa3c8194d",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "e39ae08bb05f32820bc99bf0857f02c8a772754d4ef0c596b1b5884d8f95cb28",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/ThemedSegmented.qml": {
-      "blob": "c487748ed5ff1708f96b810411f45778f1f3b451",
-      "path": "config/quickshell/Core/Components/ThemedSegmented.qml",
-      "sha256": "f518ab0b9d3de6e0d2454be7ac55677bfdf80d9f8376c711817d3aa06c680669",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "7adb522d3f1f6d6a25182b556c7a7b94db0dfd14d92fc8bff4f1da701a981b52",
+      "sha256": "2e81b86d5020d02df8fb0a0bdf4ccb052b0ed501dca39109d4d9fadffdf81432",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d2f4e54d41ef28737cf308afb8a575f651cdcc5f0f4e74bca27ab1e0a8a810b9",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/ThemedSelect.qml": {
-      "blob": "d34cc20c9d7da93ae4752856136ed99a0ddba9ff",
+      "blob": "3dba049d95e64ec669588bd0a6aa0c803acb3230",
       "path": "config/quickshell/Core/Components/ThemedSelect.qml",
-      "sha256": "be4ed47fdfd2e48b25ea8ad41dc59816539cdcce56a7810bf9273b182961f435",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "923aec7e624f59b8a4cbb9c10c79c6d8a03c8bd9749eed74430207bcc7ee31e1",
+      "sha256": "5b943d10969897d479f586902433a33d7af7d4528a7de9d2625a6c8a4d0b46e7",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "9b889f278fdd0c4e89946ef8ae6cb64295db651a53be227ac41142d9a1a7740c",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/ThemedShadow.qml": {
-      "blob": "73bbdf3c07dfbeffd724bf0962feb98a34dc2a2a",
+      "blob": "1a125fae800e209581c5e6fb03f7cc1f885b5058",
       "path": "config/quickshell/Core/Components/ThemedShadow.qml",
-      "sha256": "4808b7fe7e841a7f389c9b7e14e8c449f99c19fe5bd78c79aaa8a490f6f3c851",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "3c280db2e185f4c1f888db9eb00953670c15f41932f2a40576e999833391046c",
+      "sha256": "c9d1c3f067eff13b746bd2c270d48d838d426b3c3734aa523dc410deb7210906",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d96d550f7725c2de776e674ac9f60d31f1d1ccf11caecb0990806fe84da77d6b",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/ThemedSlider.qml": {
-      "blob": "448db898fe3e669dd38c596cf79abdc00abaaaa4",
+      "blob": "43c396de9cfb7106a3d9cbe9db30518ff9c22de2",
       "path": "config/quickshell/Core/Components/ThemedSlider.qml",
-      "sha256": "912b2a320840951751d118188dc016a96b74e69a9cdf6bb80095c0f2f2286afe",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "d0055bc307b5249805ab299fbf8bb0d0c6c9c44d82f2bbcfc5c54d5d6c78c4bf",
+      "sha256": "996878afc7d52dcdeb173547d80acd3951e83b2a6046e91ef880745b637c2e6b",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d7c9128ae459cc3d894f387f448ea21d01280359712a391552e0fedae661b7a2",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/ThemedText.qml": {
-      "blob": "1f543b6954f2d37ea2231e1fbc141914a5c0c7da",
+      "blob": "a5758676d4d42dc216dfe39933a2c40312e52600",
       "path": "config/quickshell/Core/Components/ThemedText.qml",
-      "sha256": "cca12c8b36d15382a75b10163eb2182c87c3918da7261fa199909bcb660f92ef",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ca0bc5a5015c4fef956341ca8aca717d9a62a820b98878c9aa8d8643da1a5c41",
+      "sha256": "7cf49d4f71532a06e8abaf44b5141ece58e987d336eb3c4403cbb007dfd83135",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "efc8483f4459e330dfe8ea81bfd6cfcfbaefe1780eb957a84a3a4ca50fee6b85",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/ThemedTextField.qml": {
@@ -337,51 +193,35 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/ThemedTooltip.qml": {
-      "blob": "8638f2af0ce8ae38fe6864e1b0be0f86991c64fa",
+      "blob": "0576a297d8f169c134dede57d55b36fd07bf20b5",
       "path": "config/quickshell/Core/Components/ThemedTooltip.qml",
-      "sha256": "db4c27964c179e281701283b8b857bab659f01cf624f7c7ec016dacecb351ec1",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "9664cb51c3fbb60279b42ce5608eef8d053474cce55ba1e23166ca7e773a88f3",
+      "sha256": "b6a455622586695c8cd11c3aafb709a37ffb7ac590288834c606161b38fc5899",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "ba8f8502245ed0f853b1a53a532165dff9bc391bd8356f592f848666af0d7f9a",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Components/TypewriterText.qml": {
-      "blob": "78bb913eec4fec7c3308d754b63c3d4aa17cb9d4",
+      "blob": "f89d236050ffa94265d7c94442850559a540f98d",
       "path": "config/quickshell/Core/Components/TypewriterText.qml",
-      "sha256": "0a9fde4ac7b71ce9923aa9985d01318e295adc4e45f5328175afffdde30a9c38",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "0e9bd5cebe394a0a0d01e136c25c31f078fbd9b978c0c6d9aae3a4e9abad1d9a",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Components/WallpaperStill.qml": {
-      "blob": "eeaf3ce09beec2611ae3446ba0802ab2fafa04bd",
-      "path": "config/quickshell/Core/Components/WallpaperStill.qml",
-      "sha256": "735cbdfa23ad20c7b492de6340090df2f6f0416bea620ecae6c15a9599aab7b7",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "5303be11b251cc8f294457fe5692bbd8df8a399f4ee375e0217ab05446fb4873",
+      "sha256": "d9752544a03cb1793b8bc35f5c44337632fd7e63a09625092c768a85003069fa",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "2a071a0f74d7c1535aaf05a4dfba2490c6c06e9c06faed64b2afda4e808442c4",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Constants.qml": {
-      "blob": "c1d1355f79170e54c6b67f2ec60fb18b60217163",
+      "blob": "7e85207d8ad8d72e40aa0985982c333534a5af1a",
       "path": "config/quickshell/Core/Constants.qml",
-      "sha256": "85e055723817a1113eedfb6a7d1b235b9a451ea46fb668c2a601e7d310c3762c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "4b644f6019a3983efd6df81f463c30982dac030f1624c604385e012f9c2209d1",
+      "sha256": "ec4a62ff00cedc99859d2837f704b5d6b82e2ab887209e5ebdf4a49b917986de",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "1efc95149406babf0069b8307ba00ef088327eeb67e9a7a243f93f03e9853479",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Services/AppState.qml": {
-      "blob": "6f8cc0de81aebb71f67b2fbe159bf622945f3701",
+      "blob": "14b111faa77df2a85ee43a4acfe7e4e1d938ce8e",
       "path": "config/quickshell/Core/Services/AppState.qml",
-      "sha256": "6edb436a83494e0ba372b67bcae61a3b91a394212145b61cc06b9a9795ca16ac",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "c6c73a338bfea9d9cd7ebf5f35d25d88fd570c4405a84669431b2003d6acd952",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Services/CavaConsumer.qml": {
-      "blob": "5d4bffd4778fa990a268748a83376606d6fd069d",
-      "path": "config/quickshell/Core/Services/CavaConsumer.qml",
-      "sha256": "8287d8427157034b3280a6eedb7f9281fd8429120b14eb9fbf8b1da3177323e6",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "c0f292931235ab5720cef3ac798ab3e49b5a55fa016638948090ca25c66a68ec",
+      "sha256": "77e964c1362e51f3ea99b3c6a6555b0597f75108139c6021b4c5bc9060c9766b",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "539482358548d83a5f85abaa915e40a81c41009f90294a8ae68f4bad328c0466",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Services/NotificationData.qml": {
@@ -392,28 +232,12 @@
       "transformed": "fd2cdecd8800050f5a50fb164fda61c80e30f6e519b2c52bbc1f6fde34cdf148",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Core/Services/ProfileService.qml": {
-      "blob": "b79f555690d3c9855d5611585bd15642a8151bd0",
-      "path": "config/quickshell/Core/Services/ProfileService.qml",
-      "sha256": "04d899d3c1192d9eeab0fcdbe1d9897b12631b06224362c5d6153902709029a0",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "4bd97acde3fdf696e3ca6c1cfe5a07897b9b31bc51e64274e4724c66ed0cb621",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Core/Services/QuoteService.qml": {
       "blob": "7d1b7a860901c24c0782fe3eb58d87d3b9e5f899",
       "path": "config/quickshell/Core/Services/QuoteService.qml",
       "sha256": "4561c2db270b4ff351ddbd6bed631465a9767e2c4e9c6774307f06b43eea3f24",
       "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
       "transformed": "4561c2db270b4ff351ddbd6bed631465a9767e2c4e9c6774307f06b43eea3f24",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Services/WallpaperPoster.qml": {
-      "blob": "b4a40e9026408322e49a3b5917eda0e6fc77d968",
-      "path": "config/quickshell/Core/Services/WallpaperPoster.qml",
-      "sha256": "c6072fe10701580f7bbc0b00484b17e9d80cf9badc9ac898b14965c739739ab1",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "c6072fe10701580f7bbc0b00484b17e9d80cf9badc9ac898b14965c739739ab1",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Utils/ColorUtils.qml": {
@@ -449,51 +273,35 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Windows/AppWindow.qml": {
-      "blob": "45f535e21c732f7dc297558e7b7dea214f153153",
+      "blob": "3377d699aab2a9d3dc2e94e0ddd3480a69109df7",
       "path": "config/quickshell/Core/Windows/AppWindow.qml",
-      "sha256": "e0854cdf4ac081746cb11bfbab2af50ec0cf53eb8651d5307b26d69bd3f84ccb",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "0af14ed09c24e249bf283b9cbc8a53876f41fd16f1ee6dd1cbedefab5c4458cf",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Windows/DeploymentNotice.qml": {
-      "blob": "a2bff6956ba495f702d9b5ed04c9cce723cb471a",
-      "path": "config/quickshell/Core/Windows/DeploymentNotice.qml",
-      "sha256": "bc6cc65a6a2f0b9e358b738644e81bbcdf8b32f4b117f3d3267010d0690eb42a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "653f6e1236d453281f896323109748405930390c4694780ce888c07813886abd",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Core/Windows/DeploymentNoticeContent.qml": {
-      "blob": "417f66a57440c8a477e0a2e54d1fd9062d02bda9",
-      "path": "config/quickshell/Core/Windows/DeploymentNoticeContent.qml",
-      "sha256": "0dd9ce15ae0db9f545d06e7396f9c78b498b83269ca1afa4769a6574ba27caa0",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "91e6ed1a6f0107cbdea3793d4d6c13a0a53c3208c15f63c58a306bad78426a72",
+      "sha256": "8e978233931b66fa2dbfa39f358a8fb032c26f96e84e9ee0b4a721c0933f85fd",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d301dce43473cc40664cd8ce9a6e761d2271adb2fd4d6640092b67197a57c446",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Windows/OverlayStyles/IslandOverlayStyle.qml": {
-      "blob": "d179233aedbee35d369467c737ad87b40ac3aee9",
+      "blob": "aea96247b744bb27a0e1e60768f67c73177fb45e",
       "path": "config/quickshell/Core/Windows/OverlayStyles/IslandOverlayStyle.qml",
-      "sha256": "2a797f0a431f4f4e5815145daffa350b85fa574e833c6b6c7f4d396f047b0f10",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "0939f84b44ceab20bd8da89f4c970aedf689e7e96c452f24a6ba44c34280e6de",
+      "sha256": "94977880e8a7a5aa6bd3e2b9cdb5bbeb8167981d1c21a0a02a24404acef3cc36",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "e903d75b7f011e6ed0d7ba245835ea1186458afb9c62ee93589913fe7f797eca",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Windows/OverlayWindow.qml": {
-      "blob": "a8fd3eacb19dd8684f5569ac37696258d9a363e2",
+      "blob": "77f78bac9bcfdbea30ceb93df4be808e6c662adc",
       "path": "config/quickshell/Core/Windows/OverlayWindow.qml",
-      "sha256": "2008276edc99e5b004b719d5d518125fb003849b483a0502c8593ae2cfc5d843",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "41695a897acd6601a071c614f8d908517ac4bffa3933cacb06984d6225ca4d65",
+      "sha256": "16068bdc91737eb653b19630ff0733c1bbed1273904d56b82a221c88201ff124",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "4ecabb53645330cfa3494e8244c7d80a77b4ff872b45adefbaf9d2991f20e4ee",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Windows/SidebarWindow.qml": {
-      "blob": "15231ddd76910028f5b70ddd59a89e289e80592e",
+      "blob": "991e53c5d434ecfe4ca7128231c4fab48256871b",
       "path": "config/quickshell/Core/Windows/SidebarWindow.qml",
-      "sha256": "4d253aa8816b5740dcebb89ff6ce7a1e5902ad61eca63b242819b35825e5f9ba",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "17963e2751f6df525f2c8472ec1c522375f30a22ab87a292a146cf848d567b66",
+      "sha256": "b40609b0f751391d2ea1b62fb5f117fa0864580e5d741310c3d5b2536410231e",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "1c197edeac8a44207589fb90c9b461ba2252ba6fc5e14950f18640ba02a1695c",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Windows/WidgetLoader.qml": {
@@ -505,11 +313,11 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Bar.qml": {
-      "blob": "58c895db31c29e03c8909a450135ec1b830672d6",
+      "blob": "64bc88804aace421b5c84b842200ae0f2e4721e2",
       "path": "config/quickshell/Modules/Bar/Bar.qml",
-      "sha256": "6a1875e989f86d8240a567953227ea50038a99112b65b37e614495f0ebbf8622",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "e1ff256e3bb56a431c6e0bfbe8a84fdfab314e6eb71272f2e90044cb9c8603ca",
+      "sha256": "39fb1778ae4ecb2acbb2f53a68d3d67eb78c1b91d733fbb331ab34fa93e97470",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "97c4b265768e921fc6dc32afb06826d27d3b4d9595fd5a9af99e6e8d9717bd1c",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/BarOverlayWindow.qml": {
@@ -521,107 +329,83 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/BarStyleConfig.qml": {
-      "blob": "3763882723ead140fc5945c0de1697e0ea3f72c3",
+      "blob": "645a37a51652c1214a5de7b5ea4a9cb665f28204",
       "path": "config/quickshell/Modules/Bar/BarStyleConfig.qml",
-      "sha256": "64bc859a69d0bc97c286464e50fbc7b5319f388dfcb06c994bcf110881195ae7",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6e35857ce9f5fb05b83b9dd3435f1b1c7151968d6e61ad8d69407120d76dfd13",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Bar/Components/ActiveApp.qml": {
-      "blob": "6fc93944fd51bf8be5a13a83d82e3e76971a0d26",
-      "path": "config/quickshell/Modules/Bar/Components/ActiveApp.qml",
-      "sha256": "3821270049383e867f9f5d8188b98295693f5c45c30310195defb3351f48bfef",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "1014aad253ac7cbd83aa66538d6dca59641c0699d3acf33d67b9530394bf83ff",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Bar/Components/AnimatedBarItem.qml": {
-      "blob": "2327ceb60d56decc48118b0a4a92540042aa270d",
-      "path": "config/quickshell/Modules/Bar/Components/AnimatedBarItem.qml",
-      "sha256": "0a2e11c6f1d43cff60af773e42f53101cab2fa7042524c605dd21cb3730bbc4c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "52b6aa437b176aa811a5e0c0515fdcb7ae6941fb9055c2bdc6b17efd26b7a659",
+      "sha256": "3006ab5583f8c635afb1929b7b94bd681270a397740c904c34844b96566d8b0f",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "9b9e4fed22b53c4b2c3325de3f6cf246a90efdb7bcd98b31bda33ff1654fd0fd",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/BarButton.qml": {
-      "blob": "f109c80cb7576233b0f6aa9a86291a281fe77631",
+      "blob": "974f6b5b21da072c76b5df89425ee62ac5a0128d",
       "path": "config/quickshell/Modules/Bar/Components/BarButton.qml",
-      "sha256": "a1c60c81db98c7db667e29108e6c63dba0bc785be73cf7cf8ee4e92f79a29b03",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f9d553c0477747e97e6594ac2ec1821008d4907f4cb7be10b45a11c789c39381",
+      "sha256": "e93b90ee6ba32dc623a1dc61dbd8c0740e2d5f8f395061a8868a78055233fdbb",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "b3dc3877cc251f9bc3f7a44fb96d9d3348b09cf026d025093eda3c6c6c615552",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/BarCenterSection.qml": {
-      "blob": "54ba72508e0f909e4557edb14b027f7282cdb18b",
+      "blob": "c52787ca06df168ce0ffa0a0ba775de4c8199ca1",
       "path": "config/quickshell/Modules/Bar/Components/BarCenterSection.qml",
-      "sha256": "9c19b793e7558466ae153970e924fde6e176e8c1872db29d7c579b018108b940",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6570b70a120afa34359189d02970701058ee3bd5eb3fc54e50263a0118effa0c",
+      "sha256": "89c90919ae309c7ad47e3a344cc625cc88e172f9fe6a964df5d84c7b3329bb62",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "ddbeb06170265aecff7c8dceed4a350ff281f71b928e874dc766d9426d4459ec",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/BarLeftSection.qml": {
-      "blob": "480a7254087739cf3a9ede7a2eec2b1899d11286",
+      "blob": "9dfb468f3e666de40c5d698d3f4b5262a62b9746",
       "path": "config/quickshell/Modules/Bar/Components/BarLeftSection.qml",
-      "sha256": "ac732597c8a580861fade965202be9840b263434c3272e7c059de32d6e87893a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "79aa7c9dee80a19f7cf8f3be5af8da01fe1eca9c48c24991f0109ba6005080a4",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Bar/Components/BarMeters.qml": {
-      "blob": "dec3b7238d3aa0e427adc02871084315e760dbff",
-      "path": "config/quickshell/Modules/Bar/Components/BarMeters.qml",
-      "sha256": "ec19e4de2a8aa9503ae326875b6920ba8ce9b931b68658ec4bb427aec23956c9",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "1b5c374eedc6b2638fd906577200ba2a675c1688339d81f163cd5d99ff7ec62c",
+      "sha256": "59f3a5b2b82bf273e1fdf07af3ef0489c09f17773584860355d8c67e9889fce3",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d9d53056cb4041c70556b1ca3b39f16d87c2b4bb5dcc38b4539d115bcff53260",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/BarRightSection.qml": {
-      "blob": "bf0b372bcb67bc844a3d3950ff41505a28c0ecca",
+      "blob": "b4b7b497940621d2c2b252690119d561b702be48",
       "path": "config/quickshell/Modules/Bar/Components/BarRightSection.qml",
-      "sha256": "06ca92bfdc92fb847bc6756002866ce1181830c72bb28fca5d64f188e8a7c00e",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "4721e31d52bb192b1b7fc43c3b09ca4e47d128be0d7a50636257c445eee8ea07",
+      "sha256": "483d406c05eadc0da68ba26219c035b0096a11aef21e87e4367488b80def472b",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "416542a28eedabc3d1c3e9d05236a1da40e5a369381e23aff20e0c913e4d2528",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/BarWidgetLoader.qml": {
-      "blob": "388f536cc4e0071c3035fad94a0f12c7bde463cc",
+      "blob": "abf3980088651dc7b73bd018ae377e5a415be248",
       "path": "config/quickshell/Modules/Bar/Components/BarWidgetLoader.qml",
-      "sha256": "71125172094a60ec0b8a021c1f2b3405ea0f05d600d6168922135f6dfe0b098f",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "1c973ec53157d473896fc6339b28ce3783034368dfc53dfbc83b38270962928a",
+      "sha256": "41132ff8579d811d3583b6f649d3bd22a0ac0c5cdb59f675e81da1f9ca17cf3e",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d99ea04a7f5a9563b07a9ce8d9031d68c7dc9b13faa4bd076ed10b517a951c79",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/BaseNotifLayer.qml": {
-      "blob": "14c24aa4563e7217d56da7ed8284e8f7a0649faf",
+      "blob": "89d5c3100a42165d0758e049893a7d55176d53e9",
       "path": "config/quickshell/Modules/Bar/Components/BaseNotifLayer.qml",
-      "sha256": "413b6199c4058fea15886e542efe8979d05355f746c42a2467bd8e96bbdd87dd",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6af140a827b80ef00d09c8220a6fee5104f8b59ad037c875284ffaeeeed51615",
+      "sha256": "05ed8f9742edeca64431c8d02a3aeeb0408680cd825fed8d38bef31d8e913b32",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "4a7f4267a8479c30017af8b76dd8aadecf964fd31a4687f91e57574c88465b34",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/ClockButton.qml": {
-      "blob": "a21d208a4e2c1d92a37e074f0bddfad7fb67f6c8",
+      "blob": "dcaed5257a1adc5bbf081a4d10b07691b4e1cf80",
       "path": "config/quickshell/Modules/Bar/Components/ClockButton.qml",
-      "sha256": "f7db322267613afd20b36ee03f5a0517d86d9df13320b87fe25eed83a990cc6c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "93eac0cafc0c352c8c994be78edb3f8649d5ee9405f4c2ca687e76706a618983",
+      "sha256": "2a508906f41c704048b5a5c91f03a6f91ad7bfcb54a28c48fa6feedf4e1d6cf4",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "1fdb940a1c5f33d22b2d825f92260cdab941393a2e8b5ff4a210c84201788892",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/ControlCenterButton.qml": {
-      "blob": "b22c1db834a10194b102677f94f66bba9e734dff",
+      "blob": "4d85f3d4ffdc6073b523030b12f93ad5e94ced24",
       "path": "config/quickshell/Modules/Bar/Components/ControlCenterButton.qml",
-      "sha256": "87365bf24080a4c0c6eb8dff8e248011b16f051d247fa9a7b7be860204e535ff",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "d5a37df64733ebe94d11b6ee0ae132e075c935377cd8496bdbfac61fa6deed41",
+      "sha256": "93d6e4eca58ff5b0565928957a3e1c4b24de5056d6624374859f438c5c8a9d71",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "a69ce1ffa9c3c51ccdb9e25f31847b23c4e5d0cbb7833781fb11b935f2193fdb",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/MediaButton.qml": {
-      "blob": "e944a61bfd45d6f9c51a2e602d08ae096a929c37",
+      "blob": "95749aa04bd4264d0bae8f7da092b55f1fae4443",
       "path": "config/quickshell/Modules/Bar/Components/MediaButton.qml",
-      "sha256": "c23d6061817881e76a34eb777f5a26d6ad2b7e4c881fbb53f7ca945d0d6b84ef",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "7f40091bec3d1f733cfb05f410bc80ef8b87527df93d6e49132cc598440c53c8",
+      "sha256": "f4f52081a69bc8fcec762ed030d1ba90632bbfc738d3705e839819d67454eec1",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "3738165dc95610c1b9fefd73d95aa52f1ad366f1384335ef8b67fd4b766ee8ef",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/MinflairButton.qml": {
@@ -633,19 +417,19 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/MiniCavaBars.qml": {
-      "blob": "c48eed70b7c4554d1fcfc871e177959be0050cc6",
+      "blob": "3574e3cf6983e5f1130cff91987cf52bc5e1b103",
       "path": "config/quickshell/Modules/Bar/Components/MiniCavaBars.qml",
-      "sha256": "a87f3ced7010beb6951423742eeb0c3a0635e90d42aa6c6f1efe6956494377bf",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "eb6be1de75fe4be3a7b6ac51857a13e035fa6018cf3bcff186e6bc22291bb255",
+      "sha256": "188972dcc499ef472bb87cda8416be9d4f430f8d2de2cb2b474d34c5e7fb437e",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "85cc51e1552779e5fa227821530d7e58be148b14e979fdc31201bfe106d5c055",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/NotificationsButton.qml": {
-      "blob": "a71a42bbf7598aba9c124107dda39a677be42257",
+      "blob": "3a9cec49889b766b9108c7790ffc8e094780a8b2",
       "path": "config/quickshell/Modules/Bar/Components/NotificationsButton.qml",
-      "sha256": "c704b2a44806cc07ea934e8b98cf7c3c67aa9d58120a177eb9878de80883522a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "1ba46fabb9174fed581998be98ed3102184d499225bd1dffdef7721dd40d2e0c",
+      "sha256": "323109412aabc8ae41e4d3763c3f4ebc63551d475e4ff9beba306cb357d59c15",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "9866ed19042f87de7011bbe309d2a8f3afc9cb1e4335a9fda2939fa2d6e15af4",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/NotificationsIcon.qml": {
@@ -656,44 +440,28 @@
       "transformed": "4b31e74dea393aa663aaf551b8c704d9219bfaae0c07bb0643d758c37cdd1234",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/Bar/Components/PanelFocusGrab.qml": {
-      "blob": "ec6d75be9a622b905d8b79c32c7ec5960225f06b",
-      "path": "config/quickshell/Modules/Bar/Components/PanelFocusGrab.qml",
-      "sha256": "a1272264d63e45a7d6165e1ddaa60a344aa7f80f6512fbc3fc21f5a80d4d3a01",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "12ab4635a7ebe1c534dd9ee3262612766ffedf646f65ba388f3c6c009617fd75",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Modules/Bar/Components/PowerButton.qml": {
-      "blob": "c4dd3b1527a7970af39c7af3de1de171b44c18c4",
+      "blob": "0960d30dc4ce8fb31fdbe47c858097efca71cfa6",
       "path": "config/quickshell/Modules/Bar/Components/PowerButton.qml",
-      "sha256": "50bfa0a2232188845c951bfab6567ed6a2d847a2805679854843883aba2f5a14",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "983892df24111c74c6eba0a226f52a4ffccd3048aa6c0294386d9401bb7a4cf2",
+      "sha256": "f3a453fdc5a7a718e9e05b445ef9e7bb0c5852d11bf5a9cdecb4df23f77fd29b",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "50282946122c354587875a659feb110df15b76e41cca71ad19b24b6b59d73099",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/RecordingIndicator.qml": {
-      "blob": "00ccdd8e5f653a4f7f253754d6533e6e58cf2a95",
+      "blob": "036aa672d64f64477070d057a24acb01505eaa89",
       "path": "config/quickshell/Modules/Bar/Components/RecordingIndicator.qml",
-      "sha256": "064cfbbfe2d2f7f9b6b7b09e7b9cecc35fd5c4a6c9a61365e80808158bffeffc",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "5ca0eae2046781c40e08d5c94be11903c55d9be6eeaca79c788e6d11f8681771",
+      "sha256": "47ef80569cc3a78ea7a82d11eb527f0e97cec7c02e576297465d1769a17ea4dd",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "49f6f53a0af2648b2711adcc9bf2c75d7228de037dc5f0e6aa2387132792a715",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/SystemTrayGroup.qml": {
-      "blob": "f8f58b38484b4e9f4aea4ae22ef9fbb4fa182bd6",
+      "blob": "a572dc7bc033733fbf29864f4c1191490b5b8050",
       "path": "config/quickshell/Modules/Bar/Components/SystemTrayGroup.qml",
-      "sha256": "78d78a3e7d9887ce26921d862ac99938d421303f6f3de3de86fa05df40a761ca",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "69817f96f8c0e4fafe33ddbbc1a61d737cd8c6cb5b5814b64fa2b6378a4ff5ef",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Bar/Components/TrayCapsule.qml": {
-      "blob": "8b08eb596cd68fda5d167ebdecfa0bfee05d9b3b",
-      "path": "config/quickshell/Modules/Bar/Components/TrayCapsule.qml",
-      "sha256": "8ded96fedcc0adef7ca78c3dfaec801568bde9d5943c74a677530d76e701fa36",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "8b554b83e3c0597c208efd203c8094050222d351315a91d62c6a0f085573e721",
+      "sha256": "9948196b8d7e69c458c38c6ea058a3364637df553bbfc7123809e9d8e69c9b3b",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "9448f9cc7d700db3a641e1e7de1f0d209f8fbeed0dc22f9b6077fec780b56378",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Components/Workspaces.qml": {
@@ -705,35 +473,35 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexBar.qml": {
-      "blob": "7e6726ae0db93a6179b676a47aa913bd5b6208c3",
+      "blob": "c6c2335dc3abb4f69c069d60fc9e9bdd587a5c50",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexBar.qml",
-      "sha256": "6e2a2a232140a1eef13ba405bf5a69eacd7986e9d55dc76eaad8379acf867f49",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ff325a6721a1aef0c391ffe9923f520d8bf8c80b2cce2c8d7f5ce73546475b7a",
+      "sha256": "2b07a004049938e781128df90a013f39e9790abd6ffeefb161683b1a6a46e652",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "bdabbedbc30c8c42319fb0431d2d2ba79344e8bd1ed8945a46f449be1e72ae20",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexBottomHost.qml": {
-      "blob": "53900d333e76b9d74a1daf92a16e11e59ebf888c",
+      "blob": "5ae4f0e130317ebff9f74fadf10eaa253cf3eed9",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexBottomHost.qml",
-      "sha256": "3af7995285e67b80c7604bc3e0a44c3a055c61f1f4ec9dc9453b120e7c8643f7",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "8e7bc5c3e04a134ba779d422f1e0e11862bf8529723193eaa814e3fd9576f58c",
+      "sha256": "c1aa07669d563a013ea146bf7fb94e89fde52460e7321183a8964c63d49c8e07",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "31018b8dd314f85fa9a6166c960b4fe3999c29416248d3113ed52abd6b5e73be",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexCenter.qml": {
-      "blob": "2d2fdc17f6e04ae4bfbe56eb50eaae8b9ccd8715",
+      "blob": "fa090b50e9cea84e8285aa5db0f2184d5a976319",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexCenter.qml",
-      "sha256": "5f12863a6d68b793f5dad149877d14348c43bd8c2c3a70b6f571da2db2e41070",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "d42bbb1cfd5a06ffe54ef24cec69ff4af3ec26b9f2e0419910e7ca08db0374c4",
+      "sha256": "1b53549c7d0d983f413404e6dd28885a9b8aa366e92ddb1b01db6490dcde2c75",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "34ceff60eb8b98e9f6448fe53c21ea6a199c50ed7c069be12a643c42a1174f19",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexCenterPanel.qml": {
-      "blob": "5e261056b20e6e61c0d7e29b0b3db1128794e723",
+      "blob": "1a594c6d1fc513aa3278066f41575bf281228e1a",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexCenterPanel.qml",
-      "sha256": "60e4bf62365c92f55876fb3f8e405a21320a84936ff4e2dac5376456b45a3a08",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "2cf8e0934480339abeb0eff642c4f264c49506b9502da6c99ef71ab397df4c43",
+      "sha256": "5670d946b352190f2d4550ca3ae1e55cbf5c4142362cac270f5a5932990edff8",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "563eb03634a36e84695be2d69cdf3e2120bab626d4360813bbf6ef45084acd2d",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexDesktop.qml": {
@@ -745,91 +513,59 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexDrawerShape.qml": {
-      "blob": "e9c2c3c9f6b1d436fe6635ec5b28baaacce401df",
+      "blob": "b2b5f5ce5319af74611706b7c16897fec9b6ea24",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexDrawerShape.qml",
-      "sha256": "0761a27c0d1458e64cacfde6eaa9ebdc0b4d7d5750c8b0d06e8fb334c6a35ebd",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "75aa4e29d620c2ec549567e4dbc1f96e0a0c1f55d4ad0504b0b7fd926c0b7878",
+      "sha256": "9dd4bb0da33b6b1610ca7e67b8c8da8db0a95beedc098dfefede7b25c6436800",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "4b5caaeb7cbf3933148dbfe34dab89cba274f311b9d246171bf2738efad8ac2c",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexExclusions.qml": {
-      "blob": "2bda83cd4e8ab1b0a2458a87b2f17fd49c4c57f2",
+      "blob": "917b8c5f0771f66c66d2be2b77289460069f568d",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexExclusions.qml",
-      "sha256": "6a09ab67d841105bf50fd4d223dcf6d44a5a4dbc262bf4eb1e9648d8b530722c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "041c8cb3754ec47000667ba0721af3a22d98df379cf1fecbddbec4dbd193707d",
+      "sha256": "7d67eaaf3d561062b6f8099d4fc073eac8e46e63aacaeb4d3cf631856f961ba1",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "be4d0d2ff1d6829945f32b63d6d5f433bdcb4b6e1b46f21099c000561e3d8cfb",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexFrameBezel.qml": {
-      "blob": "a4074f5ae7d9f0a3a6fd3009b27f81db1047a03b",
+      "blob": "fdb7b982956e3b343f1e088d887c50a09126282e",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexFrameBezel.qml",
-      "sha256": "fbff3075f38ffadbaa289c3766e9b080034a2119906982474337268ddfa6deec",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f9d992deb526959ea38dfb9e2a57b0a8a4217cd54f83e461d34e02200bd6a3a8",
+      "sha256": "b450e29c76c29f15802f0c5927b9ae2b266d022da13571b34224c9d529a0f1e6",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d24ede7f1db5c85f4b307d8e1b9b5f15de09e52aa1f645190a07a477521af38f",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexNotifLayer.qml": {
-      "blob": "2b35ff25ec806ede64b71a889bb8cb7ae179ad99",
+      "blob": "dbd1b693aeb24f6b70a01d8af6d6b76640f2f2d8",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexNotifLayer.qml",
-      "sha256": "8b02b03099c2b380d221a684ab5b22c6c721abaada927d2adae1a843feec12c5",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "dee10550a90257eb15f6e7eebaedc2e7457b2658fda7a6da6215323b351e5e5d",
+      "sha256": "095739b76145668d3935516bbb116e88956ad8d9d19aeaf3d052faa094395d00",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "9185980f71659adc63a051662bd223d2ce4feffe20866f132fa5f682adb0f418",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexPanels.qml": {
-      "blob": "0cc4db1b618f92f303b5941c7439efafd8d57e05",
+      "blob": "9972728946f7f99a26c54f8e3c2498b432119bdd",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexPanels.qml",
-      "sha256": "5e4b0480cc38595f276374c99d50f1b133473558ff4c240e93d99fd3d5c59347",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "eeb70d276d76b86a61ad484670802459dc5935cd5eb645dd3978edc580e4a11a",
+      "sha256": "4e8bec93930dd50bfe2a052e490a063e91fdcb2aeb07e36dcf89bac7322eca4f",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "1c34fdac35c1539fb8d8a2e84dd9f6e64a97e6ffbde741ba74c3068062787d92",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexRightHost.qml": {
-      "blob": "3bb021a4ae5a9d1a791f73ecad09d9dab4ccc4cf",
+      "blob": "eea2428e306cc90b34444709e70abf24e49ed35a",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexRightHost.qml",
-      "sha256": "6f20b7e78660a4ebc37e17df38619b7e677e339ee3508d259bb8684542df805c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "2102e36bd18e85878b12f56594c99fa4554dcdf0e7dceca2be4968373fbf180c",
+      "sha256": "fce3df9692fad52d5c8d1a906fe18a2bf8ffa5797700fa1a41aa29b0ed519261",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "14bb41c121383cd4940ff684756fa9cd52b13352a625bb5cf461fe27f8dfc222",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Convex/ConvexShape.qml": {
-      "blob": "acf13aa8e968e7e8b761bee43d8c5fa8bee29049",
+      "blob": "7ab301eca82ea877749ce2725f2b416f5360d2c9",
       "path": "config/quickshell/Modules/Bar/Styles/Convex/ConvexShape.qml",
-      "sha256": "aeafc3fa4b92ce9a24198a83960fa71d2eb952651411d4b75a57393045867d1c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "731726e606f2c96bb6260e1d94e4b655e578af26eccdc82b433d0cb47577cb0f",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Bar/Styles/Convex/SidebarBlurRegion.qml": {
-      "blob": "65a885a183bd54f274540ed8f3a245b1643956e8",
-      "path": "config/quickshell/Modules/Bar/Styles/Convex/SidebarBlurRegion.qml",
-      "sha256": "c0954d4f16f47663af86f8d3c48aac38794e8558adf7ff76525ef82ec773326c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "3f3e24f60ad94e7820488cc251caf55e2536474bc2523c5a0253b5e39ccf770f",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Bar/Styles/Edge/EdgeBar.qml": {
-      "blob": "92f1e837ee7f3f39020fa6ce752fe4c90f8bfad9",
-      "path": "config/quickshell/Modules/Bar/Styles/Edge/EdgeBar.qml",
-      "sha256": "9c592b16fa36f64cc792d1602090c5952952a35d160426b509cd44c06c0029b2",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "4b90343515064bda14a5ae6dce1916a45b0e4e1b68d9fc1edbf1bcfbb53eb03c",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Bar/Styles/Edge/EdgeBarRegion.qml": {
-      "blob": "5cf70c459f8dce51171b22e53da8b35be7c1368b",
-      "path": "config/quickshell/Modules/Bar/Styles/Edge/EdgeBarRegion.qml",
-      "sha256": "7761d6b44bb38bc0939a62a05eec853cc5d35551c795f52a10bbd25b815c32b0",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "d45755089d5abde00574392954610be204cfea6baeb0290636ae9b8718d9f217",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Bar/Styles/Edge/EdgeFeedback.qml": {
-      "blob": "84e2828f0a99a3015dae96bf6ccc0c01d7f72252",
-      "path": "config/quickshell/Modules/Bar/Styles/Edge/EdgeFeedback.qml",
-      "sha256": "ce50ce509b9ed7d7283a9bf486dff2561d5209a570d17a91efa7dac169a269c5",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "0c8615d8d5c3ce8b1527667cf727eb68271d0e66a46104b14defb28c63ea3f09",
+      "sha256": "30cf8ce1ea3307b9ee76cdfdf1374387443d4944bbb2365e566899941ebe4e50",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "6698a28cc8c3bdd243fb8722d45a6226c9ddce9b12f1739bd37372ed045f8b6f",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Gaming/GamingBar.qml": {
@@ -841,67 +577,67 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Gaming/GamingOverlay.qml": {
-      "blob": "5a6e11182fc83e0bf9f618281a334ee8a89a609f",
+      "blob": "ea6dca1bae8a1c56569ebe6771069023a0b1837b",
       "path": "config/quickshell/Modules/Bar/Styles/Gaming/GamingOverlay.qml",
-      "sha256": "14fa657c810ab362214a1d08c1ca5d54ba608caf38401564bd14e1560e53dcf7",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "9019a0f1c5a72383563c698bc5099b9485cd4448b4fc5e4a78c4b04638327f92",
+      "sha256": "3be2ae6f56bb6fc4cd51f41062f84e543132586b119166f341816614b8ba878d",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d796581ada07dd516c89b83a28a00b17151e1c694c51de639595184a97bc9ac2",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Island/IslandBackground.qml": {
-      "blob": "0ec041c92d85c5700bb68fc8856fbabda243e2a5",
+      "blob": "e1d0c30dbd434858db55167c722aed3912cb429d",
       "path": "config/quickshell/Modules/Bar/Styles/Island/IslandBackground.qml",
-      "sha256": "e7dc5c5ec82c6cd57a355c9ddbaad28d991fc8b2b6b7695254644e8cdaf324c4",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "5a4aaa0e101033ff6c75ab75c9768026c69f6fec41db15779bde94dc9184cb17",
+      "sha256": "ded348a4cacbb2de8e4fbcd8fb1753e0f482c03117bc09bad9437056fae13cad",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "e828cc557ae965e259f953fe7265ea9910c7b650cffefb13d70782a0a2ca3201",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Island/IslandBar.qml": {
-      "blob": "777232b0948648e1f62ee946767ce097cdc0497b",
+      "blob": "111c36c69af1198f5928b85cfdc22b4f00d33128",
       "path": "config/quickshell/Modules/Bar/Styles/Island/IslandBar.qml",
-      "sha256": "a160eddede711dbd41f80e4ab186b4f568c68394cf7d80f0caf48e96c6ad0ddf",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "b58970c0d765b058753936dc989e8f873f375a722b7a1fc0fef1d07ee39d21a8",
+      "sha256": "5c90e9a0d2eed1ac354f6d4fd99f9cde4357cd70302e9b31d9a61101fe517cca",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "63a84075af01a83566a61e8c3e6795546eba909bae09d34c19ce773e84d310e6",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Island/IslandCenterPill.qml": {
-      "blob": "9643317b317e8fcd24c3a460df08cd2a4d9192fa",
+      "blob": "053cf8c13f7a44e86a48580b473a83f52e99643e",
       "path": "config/quickshell/Modules/Bar/Styles/Island/IslandCenterPill.qml",
-      "sha256": "896b7647d5f3d6adf695dc99b68238e267d5d9e9a87049e98820bb8e5c13f662",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6af191887de8f42c55f7b9815b571c172739039dd7db1947a226542b08b1c4f8",
+      "sha256": "2b7199c34ef1105d8096aacc5564bddb1e2701607fdf9077d68977e3b80c4173",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "caa1a8ec154d77b4346022ceb789135baa2d69210b72183dc3bef3ea444c1f9b",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Island/IslandClock.qml": {
-      "blob": "16f56cb653e1cad468b5671e4c876d68aa06303b",
+      "blob": "05993074b748d805be020e1bca734f7f086b9eae",
       "path": "config/quickshell/Modules/Bar/Styles/Island/IslandClock.qml",
-      "sha256": "5a8cac2d2e7723dced355439a9e98c7ea0ccef053f835ed9e5c33a6723751990",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6ab967c6430c4a0bd662bbc0fd966fa40272f3452bb992aaea7d2a119da1dc89",
+      "sha256": "eb8f548286c3666407fd12ea39e110b0e2b88b0837f9e6fc938d348f4bf40149",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "087440e5492dc258eecbde6db3756fc229c8bf7f6a5160244d2f8af767c94200",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Island/IslandComponents.qml": {
-      "blob": "6ebe6cdca8f2aa71b2eb72b3593df9d33bc75996",
+      "blob": "c18666e3d7187223034a0cbed3c54036f79c1492",
       "path": "config/quickshell/Modules/Bar/Styles/Island/IslandComponents.qml",
-      "sha256": "e3131db38739349f8f7bdf12c8483605484dc503ad02bf924e201150d3370193",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "32d87f902cbf05dd0c2814c210b76b0af4f4dc303a109d16cf62f39272b4e1ba",
+      "sha256": "a9037eaca9a034fac42356948adfbb166f97e21827aa6f26fb499f81a254637d",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "72306735385b1af87265007bb52d856374d2861c6dea1847ead6da6a548a4dd4",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Island/IslandLeftPill.qml": {
-      "blob": "a5807e2c6ac3746c49fd9776c94e87b709129668",
+      "blob": "0d58df60871b9a3315a90675fc62e4a1db18e967",
       "path": "config/quickshell/Modules/Bar/Styles/Island/IslandLeftPill.qml",
-      "sha256": "60bade2f989836779cb9e27c66cd42ff3759e0002e88171d81b7b9326a8f4bf2",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ba5ff745be904c9a69425b4bdefff249f7c84c38832044abf7bb7f97f498157c",
+      "sha256": "44f1288c49ee297b4f98cb0d06c0623ae2d0eef38a8656859ba486414c3e77a1",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "b15959655718ffc1690693947f583e37941b870356500f3b643ba287fd3adc0a",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Island/IslandMediaArt.qml": {
-      "blob": "69f9f96dde48c1d6b53f16d556dc5adf349dce71",
+      "blob": "232ffa628ec3e051b5b496d576fe505126b1d6b9",
       "path": "config/quickshell/Modules/Bar/Styles/Island/IslandMediaArt.qml",
-      "sha256": "cf482f4057469a47433377a839f667c83007c936ca51a8c43502e9b25aa077a8",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "fca468cb22e03a5be3f03db78378d4c92fd244e6d53b0db2f9554116b76a771f",
+      "sha256": "8afe5e3eadcbc5530ad057d8fae29c7130c27445d501bb48970dcc77b12cd356",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "fe99e7860ef06a1713db7e027852191aaa3607f631eb6634d5648e55b9508d67",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Styles/Island/IslandNotifLayer.qml": {
@@ -912,20 +648,12 @@
       "transformed": "4da79e82956e590b25063cb9e2a0a7ddd40f348ef5df073bc0665b533df9a6b3",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/Bar/Styles/Island/IslandPanelHost.qml": {
-      "blob": "a428a90f03f03b7537086c6341f7bb13ac40b16b",
-      "path": "config/quickshell/Modules/Bar/Styles/Island/IslandPanelHost.qml",
-      "sha256": "3d43caa807d732bd67021330a12914a8cc20f70e8ea63e9d8933864b4f6beddb",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "3d43caa807d732bd67021330a12914a8cc20f70e8ea63e9d8933864b4f6beddb",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Modules/Bar/Styles/Island/IslandRightPill.qml": {
-      "blob": "47eca6dbb70f8bfbb5d1f684f7c9e53a6c6bd241",
+      "blob": "34a13f8a6bb81931b80a19a390512e2e880cde1c",
       "path": "config/quickshell/Modules/Bar/Styles/Island/IslandRightPill.qml",
-      "sha256": "4f38cc825ade71cc3371624a6accb7db78b76219eec863a38dccb292f853d00e",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "983983aa436fed69d07c804db677ba142522872e99803791583d83b9b7f2034b",
+      "sha256": "53b7b09ca90a711bbda446c9944f3996c07132436509bd7b16c0aa6194e4f789",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d3977b207b298e5efa525d6c115ce3b0bc6d680ab5a96f262e93d7fac7fc3b56",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Widgets/SystemTray/SystemTray.qml": {
@@ -937,35 +665,35 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Widgets/SystemTray/TrayItem.qml": {
-      "blob": "6dc8d44bfcdfdb98d7be0cf98d46ac6fabe4534e",
+      "blob": "6de0eaf32a015e61a0c1c452bbe62e578931c0c1",
       "path": "config/quickshell/Modules/Bar/Widgets/SystemTray/TrayItem.qml",
-      "sha256": "a04afafe69c0300ae26205f7b374b316b2f9062be528c341d552cf27b4bc903a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "8aa16a01c9b0b6bd66e500f5a37fd8fbf63c234f4f14a96a149f25717fd26bbb",
+      "sha256": "bdf9711c5c03da453568512d38a757105cd1ab669236bd8fcc9390ce7323ecc1",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "907e9658ef8c04dc06da0ba5cb962cbb2e808f55344227265bfbbcf833735a55",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Widgets/SystemTray/TrayMenu.qml": {
-      "blob": "5d00a47eb09b86dd9ae7b1c78fb645a7571dd395",
+      "blob": "c9a75dc51751c845bd2677958cc74cefae8ee3e8",
       "path": "config/quickshell/Modules/Bar/Widgets/SystemTray/TrayMenu.qml",
-      "sha256": "9435f2ed6ec1dc8e0eba92126b7521bd33200d259e3eb8ad4267f19f6b819ac2",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "c8cd5a7562ca8fc9a537da16d8af20d28875f4b352c28441be99959363cf8bac",
+      "sha256": "8776c8730031836504b22c4faaec2ba568ee404de1b3f15de22f51ad5299ffc1",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "bf6d12418f2617286e809a52eb5fe3b4edd5136c3f8960dd7f6435fe698f159c",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Bar/Widgets/SystemTray/TrayMenuItemDelegate.qml": {
-      "blob": "9297ec4a93861242d05fa3e1c191ebb7ca662eac",
+      "blob": "a039a0f1d9b72c41fc3a75470a354911bf172499",
       "path": "config/quickshell/Modules/Bar/Widgets/SystemTray/TrayMenuItemDelegate.qml",
-      "sha256": "cb904b1768de17289de28f3b3d9232d154ae4a9525b3962ab68f2900b8c4651c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "553870adb462e06f53fa2b7bcc2bd7d00df086ae100dba5af67b3d69febb57ba",
+      "sha256": "dff26c248ba9a1dc3b37acebb41a488d16e5b4453768d3c84134030c7e31dfd2",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "6488bebf6e2a1431538d7e76f72eba069fd2bfa1fee79ea6e8f364fa3285d16b",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Calendar/CalendarWidget.qml": {
-      "blob": "ee4e2e55f17adeef57aae0ab6597dfa5fe739810",
+      "blob": "feae14b16f7f613a6cbd627c0d902fefccddbed1",
       "path": "config/quickshell/Modules/Calendar/CalendarWidget.qml",
-      "sha256": "e3fca37a5632dc1e8a42b9a60e24bd17e31c9b4c07f45b4ea85efb7c4d6170f8",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "22b41ecbd438253b5c0f74800e550204533adb551f844afe09d3a810bd5f1e7b",
+      "sha256": "75234a58ac1c5602adc9380e5c00e281a6fd8f233ae61bc6e854e8399fc9b5e2",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "a26cbe3498719c26ae0309d90822009a3ab2155322ce1fe2179522255c3faf87",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Clipboard/Clipboard.qml": {
@@ -977,19 +705,11 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Clipboard/ClipboardContent.qml": {
-      "blob": "9dfa133b17e701392b5b58bf03650426cd25e551",
+      "blob": "a3bee946136537a38c59a48d4e671004473794d4",
       "path": "config/quickshell/Modules/Clipboard/ClipboardContent.qml",
-      "sha256": "219670c88b0dda12347f79b9b7b287511b9599ead9d580804bdfbdb22fb6bdc0",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ed528c4e46631ea8799fa5d53eceffbf0eee0b45fb2617728c28e1ade65f6801",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Clipboard/Components/ClipboardImage.qml": {
-      "blob": "36805d7acd071c47ee752086142b8cadfd0efbcd",
-      "path": "config/quickshell/Modules/Clipboard/Components/ClipboardImage.qml",
-      "sha256": "153afd650fa4d2634a0690f8446ba64f99414ae71e214f5278feb0155e8b032e",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "079036999f461e1a0380b1aa9874a1c4852ca7b85bed2dcd599f3b0f9c2f23c3",
+      "sha256": "c3222cd109c28c371c291222d70c98087d1a194b35f23a8c61b88dbcf0b0d284",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "5fb9dfff311fcc56defd89f6edfe01ecabdc17bf3c9169b3586eb651134e2859",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Clipboard/Components/ClipboardItemDelegate.qml": {
@@ -1009,19 +729,19 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ControlCenter/ControlCenterContent.qml": {
-      "blob": "82b2c28e7718b925161370839c064281bf078f99",
+      "blob": "ecdc67d5ff1b6984d0986cdb58d733264058fe6f",
       "path": "config/quickshell/Modules/ControlCenter/ControlCenterContent.qml",
-      "sha256": "a83085060e8939b33eed32da91a60e9fa9bdb2fea86446058009d65690604d6c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "106f3ee38ac2d7e588eb41957245e941e8634985ac2849baa438e4dfdb8f8f35",
+      "sha256": "0beab67beb37a27c85b0e34d169f53eaf5224c2413652a6fb5a86a02b72a629a",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "c6e237daa49b3b67f9e63e316ae66c465afd1092e94495e65ac80871d2603de0",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ControlCenter/Widgets/PerformanceWidget/PerformanceWidget.qml": {
-      "blob": "6edb95638624ec65031f1361e7f8d09a51a2bf7d",
+      "blob": "d5ee89dea97d8ce8bb8ddea2a335c0b1683ec822",
       "path": "config/quickshell/Modules/ControlCenter/Widgets/PerformanceWidget/PerformanceWidget.qml",
-      "sha256": "58d78f621cba78acc1b2e61aaa57ba6d7c13ff14d2a8dce66922e3410e2b0044",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "d1fee8f023bf9a6c0e4b63ef8e025c93925a3d1a9ff5f212c18ec782a5c820df",
+      "sha256": "71cf19f3cdb18a165b41470616680c664a79126dffe3fbc503fd185a55173aa5",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "8d249fd819d49c3360a58b33437f19e9fc132a98422d149429ad92598533d6de",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/BluetoothList.qml": {
@@ -1040,28 +760,20 @@
       "transformed": "2078f2a27fcf48c7a7529da1ef3b3ee227cd65ff5dcf2d444a24ed05a1022b83",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/ConnectionList.qml": {
-      "blob": "195c0788d3e5a10fdf930a696e80123e87b6a1e2",
-      "path": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/ConnectionList.qml",
-      "sha256": "51ad75db097754618d247dec3585624373a2635c6439e169560714102a5f29f8",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "c0db0d8b8d2c2ddb91f83c9985b0e542fb745641683b8aebd2135b1370f39f92",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/ControlCenterListDelegate.qml": {
-      "blob": "4260227359dc11d937351a646ba6bf8ed756ad25",
+      "blob": "9652521ad17aa8045e96099a21a3dfbff2b07d56",
       "path": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/ControlCenterListDelegate.qml",
-      "sha256": "366be3550b77052f5ad7a3ffbf991cc80274d3044a9b523d5e92de8f5e6adaa5",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "3f8fe79751e6d1132ddef189bdbbe4ee97197a6478118ea0da2229a7fc24e876",
+      "sha256": "8fad4f75596591a5f2eeb0892783c795d2ae0ca5035f84a233443b29096b272a",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "ad09122f3e7930888665fa354ba78f59b273cce607c0d10d5d1b59807557d1e1",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml": {
-      "blob": "a10afdd1cd63731bf5d64747c03d0e40048a556c",
+      "blob": "450563d3d82e40c3f9a469b4609ed58e74ff7085",
       "path": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/GameModeControl.qml",
-      "sha256": "732abdd054f093b0819649913b512eca72f75acb348905ac37dc207b257ce421",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "d205e93fa9d60975f0229e0abedcadcbb424906bd4e2b75f0c9a117a98f21592",
+      "sha256": "59cbb9b68ce0e95ec9d3d5670f2e6fc071e6ef358c9bfbf5b80d4b2a097e2dcc",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "cc06118a99d6c0f2967b33d6761ce7781b2c8bf53ef01cc6f6efdeff43cb122b",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/NightLightControl.qml": {
@@ -1073,19 +785,19 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/QuickSettingsTile.qml": {
-      "blob": "29273e599523a6c1338cffd26fd1b09ad994c5f0",
+      "blob": "2c229a2f6160da15e80bf1f0c9f63cbaba40c878",
       "path": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/QuickSettingsTile.qml",
-      "sha256": "3a3e715d04865c75db0ee87f3cba3d2a2d700584a2c91215f7cb41b798d69f60",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ddac16cfa7e7f734ff5455a681d9a617bdfc654b16972358b753f42a3b7c8bfa",
+      "sha256": "d19b00307dd2cfd39c8004f720f353f4612e18ebc55b02f844eb0ac8d532546c",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "74ed8525500e8d9160046d35efe7f2bb7e21df97f1b4f44881e4cf5f771837a0",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/SliderCard.qml": {
-      "blob": "c84f7ea613a12c2b06c80784b5d6bef99201a7ef",
-      "path": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/SliderCard.qml",
-      "sha256": "aa3b1ba8d92defbe64dd993fa974b728fd8d7e2ff55b2afae6b699b2b28f4ffb",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "eb30f8bfa17b5b180163ed99bed95f2bc8ae4690002eb7b0788df7a938554b65",
+    "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/VolumeSlider.qml": {
+      "blob": "e6f7ff029b35168d358de88313e552f5be7919cd",
+      "path": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/Components/VolumeSlider.qml",
+      "sha256": "206f57738ba6c13d1c1d0d2373ee1ebf0f3af1efb20d8ad643152ce798ab2ab8",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "0e9fb5cc1696ae25c3bd8552059d7b76f8676c6483aaae09c00ce1e9869cd316",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ControlCenter/Widgets/QuickSettings/Components/WifiList.qml": {
@@ -1097,75 +809,51 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ControlCenter/Widgets/QuickSettings/QuickSettings.qml": {
-      "blob": "ecc480e0ad4dac977ce23b707214519e448a7684",
+      "blob": "272b0ee9c9bbdea520e3ddde720fa91fbb342495",
       "path": "config/quickshell/Modules/ControlCenter/Widgets/QuickSettings/QuickSettings.qml",
-      "sha256": "55af7c862d63d1a9bb8ad79f127ddc315716823ce191bae0e8e454e229357b83",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "56338b5588fcd1ff6f963c40453073aa38cc0702263971c03b6b3492c08785f5",
+      "sha256": "9c7a508d39089c1a9c0ea0dc3c4b279f91809918c6499c86785e9800346751e8",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "08d212db0cc86d2c944ce297cf57d3f8844da28e0ba8e86b14ebf9ee816114a6",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Dashboard/Dashboard.qml": {
-      "blob": "ebee7e422da5b0cf31a84da99f1e033b7e77e395",
+      "blob": "c4ca2ae03e0f2cb51e23ea33bd573bd4420c2731",
       "path": "config/quickshell/Modules/Dashboard/Dashboard.qml",
-      "sha256": "30feff87788ebd901b467f6d1ca828e1bd04eaafecfd6243a2594c8ba5bcb52b",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "52e21ea3c9fcfedc96023f7b006548aea8e10ddae54d8faa0973cb1b94dd9380",
+      "sha256": "f7fa831faa81325cc711e91bf78bc78cf1df6f121561ac202ee94e86655fc498",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "4f3dd99047756c0493492490a61c2137e927764002531dc079e47e743a331ace",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Dashboard/DashboardContent.qml": {
-      "blob": "7e95976038cc754e43274919f79104554d3d9cee",
+      "blob": "7b93ade09afa36294608ce597a1c2e80c4e6ec20",
       "path": "config/quickshell/Modules/Dashboard/DashboardContent.qml",
-      "sha256": "45fa60a2f25489db5becc1f228d5da19b6ca8f95979c0b848168a001a8eb525b",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f17ed7ae1c393d87ca3d06981b261da91e94d371975ab18c2191e0c750171e2f",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Dashboard/DashboardHeader.qml": {
-      "blob": "7efd9f620251ffb919f87daae40873528978a362",
-      "path": "config/quickshell/Modules/Dashboard/DashboardHeader.qml",
-      "sha256": "0d5b958f0c293facb56bd1429547ab3f9056f0ac48ff081f42ce6e31329007e0",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "0241d969234551c2a2e9faa87c79e2d4a9fe62584bb397a246b4585e2241cd10",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Dashboard/DashboardWeather.qml": {
-      "blob": "df9828c4e00ff3a8423aa239508a91518f5184ec",
-      "path": "config/quickshell/Modules/Dashboard/DashboardWeather.qml",
-      "sha256": "906a6f2a5a369fec9d55d6aa409b376bc41420f472e600c00b33614e82149cc9",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "da98ddf01eb7696f4daa2ec27db7c9d622ff7e421a44b5f5e6049746b5590dd2",
+      "sha256": "829eaf3f5479175761283fabd4b0e6c92ab67d798e3f8559676c4fdc2e72a651",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d59dc95431d21d1e04565038e7688250ac5c08e287568251c6adb7693bd59a6a",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Dashboard/GithubContributionsWidget.qml": {
-      "blob": "a2a17ca6111d4f6cb22f397c80d0b4cd292c5e7a",
+      "blob": "1f1996435439f792091325cebf7dd04e540b465a",
       "path": "config/quickshell/Modules/Dashboard/GithubContributionsWidget.qml",
-      "sha256": "47250ae12d69aa73b69b4be11363afea97685af75074b39e05be6319cd3e4253",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "adced54ff90247ffa7039d6ab6b5a55852ae47c0b78d660a65588dfbfdb9d5dd",
+      "sha256": "5c42f848806566aa543ea075c928d59c043e2ab7b092f6a62a27b38b31313b14",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "79db8a533f6997bdd73f9ba8dd684397bba03e0ccdbf1ddf778d646281a2d866",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Dashboard/GithubWidget.qml": {
-      "blob": "809e9bcbbd54e9f85c1029ac29b7ef407eb7a882",
+      "blob": "2b953ed2f1ec54aad2067868b46ccc3e631da03f",
       "path": "config/quickshell/Modules/Dashboard/GithubWidget.qml",
-      "sha256": "8627c0d7e3e9ae0bf6d367aaad5ab02625a93e686a8051ed4bb0083290e1e084",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "c0cfdb0c00e05499a90b79bcc25509854185b577a0d9adbdc8cd1e536cc1759b",
+      "sha256": "5ce1cf503fc24eb28ab35d5ec3b356e89e1cf3625c3f4b773ecd841865d592ff",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "6e45bfedd00db010ab8b5cce2ef2a0f506a1fbcfbaa7d4e8214af2439be9ceb1",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Dashboard/QuoteWidget.qml": {
-      "blob": "f93916b5a954577425e632a7a088e7ddc2d68f05",
+      "blob": "fa0828d87450fc584283d87b710a1ecdc0781d34",
       "path": "config/quickshell/Modules/Dashboard/QuoteWidget.qml",
-      "sha256": "5442323a6b3027d7cf7f2dae181fa876691d972a2033c05e1fb605bf2acd7d7d",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "58320c60a29dc9d76b8bb2a835cffb0ae6f17e7e1966bd1fb24d8927c40e6099",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Dashboard/SystemUsageSummary.qml": {
-      "blob": "6e6033e58817b5c7e22d6945c4e7f366a3589679",
-      "path": "config/quickshell/Modules/Dashboard/SystemUsageSummary.qml",
-      "sha256": "8a8297bbc2318442aaf05ffc5fffc58d9434cb9ca31dae17398aee160407635f",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "49b0d84927b35dc216559a6a4eb8be1396f965bd73c3169df045cb7a33295117",
+      "sha256": "621226829ec989d625e95261911e638b804d7fe1b084532fede48409d8005945",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "c180f45bc86a6ccb2ef0d24bcae9ef8c0edc3e3118ec7337fd8d60a00483b077",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Dashboard/UpdatesCard.qml": {
@@ -1193,11 +881,11 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/KeybindsCheatSheet/Components/KeybindsList.qml": {
-      "blob": "36494d66d35f164771459e96272b318d5b6b0f91",
+      "blob": "4037fa395f59e5828ff1834af49f42f6a712c110",
       "path": "config/quickshell/Modules/KeybindsCheatSheet/Components/KeybindsList.qml",
-      "sha256": "26ef19d22cc827742c519571d2b05dccd59a0ef21c053812de1cef78e4863af1",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ab25b98a5083e16ea595880815685b301ce1bf13d5fe1d16ceaf561a6f84f389",
+      "sha256": "0533fe14398349a2dd0a59bada8027dafe92e7702ee0a5f9ffc4c633d9e96717",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "02a69616f945d9a7955dcc7627d4f3476d7c503e478037e419fcd7bf582eb014",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/KeybindsCheatSheet/Components/KeybindsSidebar.qml": {
@@ -1225,11 +913,11 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Launcher/Components/LauncherItemDelegate.qml": {
-      "blob": "4e88e2133809710e5c2c514b0ac746f5a6942758",
+      "blob": "10f7f7dda5dd4d8f5844d12f7266197678032c23",
       "path": "config/quickshell/Modules/Launcher/Components/LauncherItemDelegate.qml",
-      "sha256": "5626c5244454c73e749093ddcf76e7a81bc4a18117ea6b8d8d422db00a782078",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "357d8984fc5264f65d63126b7cefceae42d2cb331148cd663683abb99c5953ef",
+      "sha256": "c1c1e8766a4127c0fce30d46a81f6a0c4babb9c11ae3649c8eccefc63235a02d",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "e0f1390fbe54e13adcd37e6d9ce742a0dff335bbc20e3910c665036fdb24e96c",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Launcher/Launcher.qml": {
@@ -1249,19 +937,19 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/LockScreen/Components/AuthBox.qml": {
-      "blob": "b1bb2927ca582355716864d35abf5e961a745913",
+      "blob": "684a71c5270d61ddb4772248cfe455532c1ecea6",
       "path": "config/quickshell/Modules/LockScreen/Components/AuthBox.qml",
-      "sha256": "9691b4f35bfdda80aa7bcfec6af24d5cd2a8c16f0373eed6dc293b7361af57a5",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "b5ed617edccf8c7f92721366c3adba4f0193d840ed6901826bd125c7e9ccec21",
+      "sha256": "5249cd5a7c37321fa16376580a8e77168d77157809fa70e7240157f2db9514a9",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "fa58edd08a669c0091703e37c20dd3a76cf38b0ab220fc4d4e2b9f8cb6f6fa0d",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/LockScreen/Components/Background.qml": {
-      "blob": "ffa51cd2c929773673d808db40986f594613d7b6",
+      "blob": "06e4afe8038ad15e942b3e4e32e70494ac2c92ed",
       "path": "config/quickshell/Modules/LockScreen/Components/Background.qml",
-      "sha256": "04dc7408435f5968e82798917809818b518a97d49be6e3fd356d4cb5c4e5baba",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "4eb505c92572578c17300c8ecc4aee89b8df603e7df060c5a8684928d20876b0",
+      "sha256": "0d6e0e580ed8bcdcf2d3ecc37b7bce13ae5804b05ba557c9748feb30f4a2436c",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "fbd92b6f0beb4683891c002f9714d70d3feeb391118f4b7b7ee9ee46b76d30d7",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/LockScreen/Components/ClockGroup.qml": {
@@ -1272,100 +960,68 @@
       "transformed": "4de1c5e30b41a90c064c080aaa13572fbd8495ef72483f98d9745d7037ec9f4b",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/LockScreen/Components/LockContent.qml": {
-      "blob": "d3808e5994a7ea4aabe481dc733dd441980f0396",
-      "path": "config/quickshell/Modules/LockScreen/Components/LockContent.qml",
-      "sha256": "7c5eac7915e0825a9bf96254fa9154a3330e0cc4851532f25385f801a8288e4a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "7cb161760b54ecb033b4af8f175674734c8b67f03928459b88e3467d67a82513",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/LockScreen/Components/LockControls.qml": {
-      "blob": "8ab21eab7d81ec950d1a6b4cbce4f6ca5c85ca48",
-      "path": "config/quickshell/Modules/LockScreen/Components/LockControls.qml",
-      "sha256": "1efde473ad9ebe1cf992e277a3cb028ca3ba8addd96c8546a1621758e7f37f02",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "c0b219a88fa64059fed1015a5ee8bad46ef6e22bfd186289b435ccddfb16296c",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Modules/Music/Components/MusicCavaBars.qml": {
-      "blob": "29b647cfa9f52eecc2e64b7e127be6c4d4701db5",
+      "blob": "957907e9c3cebea9c35fcb2cc1a6229d3fa878a0",
       "path": "config/quickshell/Modules/Music/Components/MusicCavaBars.qml",
-      "sha256": "7b5a78cdd45ba2b3ea733f86a53654f78583055bfc4170a1ca30705886fab588",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "e176fb7da65018d1cf8f68f43154e68222afec426baf6b22148285a2f43decef",
+      "sha256": "3b46f8aeb968a492f596f040946fe9388d678d9b514113e904ebd8d3063962f5",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "24b66cb4cf421b4bc596f479ac63d480bfcbcf37b744f6801346b1df8af2876e",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Music/Components/MusicPlayerControls.qml": {
-      "blob": "78ec80216a1b04585d25328a83aa066efa4bfc55",
+      "blob": "d84a9449383e8e69cc2ade6f005e93a672d421b4",
       "path": "config/quickshell/Modules/Music/Components/MusicPlayerControls.qml",
-      "sha256": "48e19ff0ae00622aaef8e5a51f797554aa16870a9c1fa3c1d41d9ed67738cecb",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "11f217f7b3d5aee1767533d112e7921449e4c43e806c5eff5acb4360059040e0",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Music/Components/MusicPlayerPicker.qml": {
-      "blob": "ce5265236a1934dd97de2fd360463294ce73d3fc",
-      "path": "config/quickshell/Modules/Music/Components/MusicPlayerPicker.qml",
-      "sha256": "9ccd88cb25fa554c834c2dbc73f5ff90393be45e5f0638bcda97b20b1ea06685",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "9fc046c1f4f8eb628cfa87d630c02eddf004e0c16677ee13b037b6d0451258f8",
+      "sha256": "18137c3bcb3b8d76447bb20b409a832095b3afa1955a1599d4f51f0407e29285",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d9ab15f3112fe4aba17ef20950953f8f29fc63cf6a34675b50ecfa382a356bab",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Music/Components/MusicProgressBar.qml": {
-      "blob": "2eb146e8e06ee373f63c382dda92a3b02e7acab4",
+      "blob": "953b95f24fa122ce21129e430f5b84f9e38bd19e",
       "path": "config/quickshell/Modules/Music/Components/MusicProgressBar.qml",
-      "sha256": "38f35de8f36f59245da0515efb9584187eca3446209d21a8385484c38bf662b1",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6cb713c61b65176c57c96b827810a094c4cba96076db141cefe6145193690ff6",
+      "sha256": "94c8a2dfb88461c134c99a627e3830276b44cec3f60a2af0ab409cb87d7b8959",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d86c435c5e67d0b2c252fa5dc484f190e7b13cf4caf7f75133720ebb6587b337",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Music/MiniMusicWidget.qml": {
-      "blob": "4af19ce9abd0c8db354b358d061b5d16af072598",
+      "blob": "0e45371b55f1e123d08e3d19d0888adea369a6e0",
       "path": "config/quickshell/Modules/Music/MiniMusicWidget.qml",
-      "sha256": "811836483149f22793bd8a4184e3eddd1a7639b43fc7646210980e964cd7b406",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6392d80ba5e25539e43f46e521869458a74ad1a17d7c9b45be6d34698ff611da",
+      "sha256": "a90b4db3cf89430cb15d7b07def0fdbf5ec821b32f80187b4ae5daf0aee5c1c4",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "42f30261ec0ade290239f73149f31c31d8200bbe40a0e0a1077e89caeacce9e7",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/NotificationCenter/Components/NotificationGroupDelegate.qml": {
-      "blob": "0e9633cf20bca8cbbf483d1e3b52cd4e402f32c3",
+      "blob": "e4eaa562f682e0a47873c2bb1fe636d52c13713c",
       "path": "config/quickshell/Modules/NotificationCenter/Components/NotificationGroupDelegate.qml",
-      "sha256": "4042c660562fc41c2daeb927dc616fd11a6c7b641718f7c8c98519b976a52156",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "32b62cbc6c58f6c171dda40b5b831fd5d8757fb9ad4543e543a8f225a981cacd",
+      "sha256": "2436f10777591f7dfd5d93fbdbaffe2b746428061fe9630e8323b56465db448f",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "565fd724a4626881f7790f75f1f70aae9dc5f7c75fd71a3d8ab01e564a5655e9",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/NotificationCenter/Components/NotificationItemDelegate.qml": {
-      "blob": "9550e25166c7823735bee692c77108a08535cc0c",
+      "blob": "35df1d8a3af9fb419a0b4aa31ba01edac80a3714",
       "path": "config/quickshell/Modules/NotificationCenter/Components/NotificationItemDelegate.qml",
-      "sha256": "fb700e8fab5198de337e7a7f8cd0a7ef7da05a8ba2e560f35027333b207a0c9c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "3513bcea6c45e1743280a060ebc6015c3ad65f0c075b1cd4ca914e06ac05bf1c",
+      "sha256": "866a3afe383bb51c90f61576e96df7ddccfa2becb5905fd640b60fc8780f6dc3",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "cecb73639e402b805a4f42bc83d5ff1df5ab91c1f28a424da00a5130dc58d349",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/NotificationCenter/NotificationCenter.qml": {
-      "blob": "a001f6c17f17bcab5d041deb3e29384480d9074c",
+      "blob": "73330762ff1d0cff62c72482c40ab39b8511b63d",
       "path": "config/quickshell/Modules/NotificationCenter/NotificationCenter.qml",
-      "sha256": "e191f776b802861346c6c77703b85197fec90a65d2bcec71303b4b504cbf056a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "64affa221863115a20c4516bde98c860f50040a801cd342b59b8fc1d8303b2d2",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Notifications/Components/NotificationContentRow.qml": {
-      "blob": "557ed9af3b91585ccaf632f32b18fa63d7a910ae",
-      "path": "config/quickshell/Modules/Notifications/Components/NotificationContentRow.qml",
-      "sha256": "8ac6e8e6a3f3116785738d6efef8b47a631535d6bb11297fa269180cd8437a3c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "292c8d2e3668c85a952e5591a1fb9494c70ef684a12bc9b0a9a6d1961439c5c0",
+      "sha256": "e70e833554133f4d737e37c26d7f182565ea06bdb35cb0998b7ba5be8a8e312e",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "b1c7bb80162ddbdca6c5229e04cf7e8cdbe156106dcbeba07691d935c7f97356",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Notifications/Components/NotificationIcon.qml": {
-      "blob": "bc768d9bd8fad416480f1c4cec11e591fea78a9b",
+      "blob": "7d90afb74fff6facb16caab7e02e684236336d0a",
       "path": "config/quickshell/Modules/Notifications/Components/NotificationIcon.qml",
-      "sha256": "1cd7f2c6a84855b729af7b948fdc84132f21e5b02984c87b9b7da7de34188d79",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "1f1084eb7429fa6e2031527e1d9ec73c44735939757f3d6c851f276f924b804b",
+      "sha256": "a088c42222261e177a1a72f7fe89691b96ef4bcafa41f5548f72b5676c87cbee",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "3c9082ae356a36ad77699ad1c977bd7889e4412d0917268cc6ae08c135c8603c",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Notifications/Components/NotificationProgressBar.qml": {
@@ -1377,11 +1033,11 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Notifications/NotificationDelegateContent.qml": {
-      "blob": "5a744c83db08a2051b9b3dc76d5f4a7ca142fb98",
+      "blob": "320a73469687d01b0ae040d922f5f3db4c882a8a",
       "path": "config/quickshell/Modules/Notifications/NotificationDelegateContent.qml",
-      "sha256": "1cf8c81d8e45d20b9ad4edc25e8e287f618fcfbb1f96d2410b3a064a34f289d8",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "9523f8150e66926feb417cf0df4a8e837688674aaa4a67dc26bec6465827fb6f",
+      "sha256": "313aacd222b147920a6212421eb39eb2eec60a86a82ab545f75d115d0d9daa18",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "53ed9e6681f8ca4c003c1709b70c0d78730b24c99694d2a9bb7cbb7e02a348b8",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Pomodoro/Components/PomodoroConfig.qml": {
@@ -1400,60 +1056,36 @@
       "transformed": "90d12fe8fcfcf440ad2399ffdf122c36e2ecdaea4235646b633de2cf79891c55",
       "upstream": "t4lentles5/minflair"
     },
+    "qml/Modules/Pomodoro/Components/PomodoroRing.qml": {
+      "blob": "26fc84a39a50b441fc8c753ad8d8d15be210d862",
+      "path": "config/quickshell/Modules/Pomodoro/Components/PomodoroRing.qml",
+      "sha256": "36cc750854838ce1b1a2d8c6aba0957a47b2109c29d7435b7395cab30c55c371",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "5428cca93139bead1f494f294d824aa0e0b3a34e56fd5f6730c3de4877caf36b",
+      "upstream": "t4lentles5/minflair"
+    },
     "qml/Modules/Pomodoro/Components/PomodoroTimer.qml": {
-      "blob": "73b6c884c72dd8abba75cc5a14600b7c63c93fa9",
+      "blob": "309629e0b34702e9e633b1c4e35f7ac7e0e55280",
       "path": "config/quickshell/Modules/Pomodoro/Components/PomodoroTimer.qml",
-      "sha256": "cf34572dfdd4caa3b3d55979bd47cc27b169335c827f8ebfd1ae8bd49189c540",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "391087ce6df173bd4a86554318e6cced28ee30e38eba824b02611a4fd477e578",
+      "sha256": "8a499a494f06ac7bff9144b551c407a1911e2dcb2f86194ab5f77d92bbce7ea9",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "4dacab2fa924f78f72c3cbb13ed62c711e63187f5b01d153c22b785e217e03ed",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Pomodoro/Pomodoro.qml": {
-      "blob": "858b0ee44d84c9edf52a07a0dd756b6d8bffbc74",
+      "blob": "1017c323bcc31244085d9b99b7a380a1d62876a9",
       "path": "config/quickshell/Modules/Pomodoro/Pomodoro.qml",
-      "sha256": "de70a79e774837a1e158549b805a82ebd8dea7aa9f5b59bd8a433e95b01e9ad5",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "027f16a92b3cbccad36b5cf38687157e6296c5e19fa15ace64987627c63013ab",
+      "sha256": "27ab6e4a4b1f1bdc1e30c41b8b0c230f154d25921910dcc5030b175b3bd5a19d",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "11c0c481a29d27ee09e85f4dbe23d15ecb9a018654ba7c454882d2b8c5d10593",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/PowerMenu/PowerMenuContent.qml": {
-      "blob": "bfdb974c656c6ca70302b323aea43aa0b27235d3",
+      "blob": "e458e2e056ad93d9764bf1b9fe0b7a5e36128c07",
       "path": "config/quickshell/Modules/PowerMenu/PowerMenuContent.qml",
-      "sha256": "041277126f14c27267524efccdfd3c82178514ff0ebba7a23dba01ddb8a23d29",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f500216da534f4a884b3bae3b848359d116b823a999cb9fc5aef1ce97fa92304",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/ScreenCapture/Components/CaptureController.qml": {
-      "blob": "6de12b8116eee35dda2028ebd67b6f25198bfb8c",
-      "path": "config/quickshell/Modules/ScreenCapture/Components/CaptureController.qml",
-      "sha256": "2178ef733c4e85e39303ec428d842e28cc2da6b9f0147cb20e3ca3012e1659e3",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "5d91de5aef6bac9169bb031a96a9ed3d4b0c47aa0edabaa118332c1700d88e8a",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/ScreenCapture/Components/CaptureCountdown.qml": {
-      "blob": "c7474e3d2e787d09882f956b537a9ea7fccae6d5",
-      "path": "config/quickshell/Modules/ScreenCapture/Components/CaptureCountdown.qml",
-      "sha256": "cc455d3fbe8bcb305b2f69f1aa5ac61f09b052f4b297ae7377300f4e8ec9109a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "16bc92cf3daf9327dabd79c8181b85b0631f41c370cc2a3e134afb9af7e58678",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/ScreenCapture/Components/CaptureToolbar.qml": {
-      "blob": "20babb38450ec3691c9e4c6021bd6bad92d4f678",
-      "path": "config/quickshell/Modules/ScreenCapture/Components/CaptureToolbar.qml",
-      "sha256": "5917e2656a863bb0d9eaebb7261cd922f108a1221e358ec03e6447e067814fc2",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "5e57eb737228e04ac787842a4c07defc8570bb1b72d4490f6dd2b5cb1e2b1ceb",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/ScreenCapture/Components/RecordingControls.qml": {
-      "blob": "85b61fff94430d436a48f1a1b411b338c4970683",
-      "path": "config/quickshell/Modules/ScreenCapture/Components/RecordingControls.qml",
-      "sha256": "768e57544c0790ff62bf2ef07773d4204f2d6ca3bd375366f4219e1d3e578695",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "66d91aaf7857afe998e8360dd7206e5f20101f39993c3b61e798012f4e0a11da",
+      "sha256": "cfa78600596e516152230b926823b15fcfa02f28b8102871c12950b8d3fb04b1",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "edb77b5631dd7527c42618a004bf3b5625fc07c6a1aa59bc6bcf61ed3bcbbc5a",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/ScreenCapture/ScreenCaptureContent.qml": {
@@ -1464,44 +1096,12 @@
       "transformed": "d4dae6bb48bdf402669466b51afec5602661f432c4ade041428f5664228b28b2",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/Settings/AudioSettings/AudioSettings.qml": {
-      "blob": "d0353ada253aae95e4fb5e98e9f4ff475ba29a93",
-      "path": "config/quickshell/Modules/Settings/AudioSettings/AudioSettings.qml",
-      "sha256": "2c6e16158e4e541df6de2b5974bc34c589c4343ba5ee4722386e62d20feb7b7c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "e8e57d58073c581aa47433652b00ff7fa2d52977da8d21f487138159e0854d2b",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Settings/AudioSettings/Components/AudioDeviceSection.qml": {
-      "blob": "8734e2045953390181f44b261163171f8ba5734c",
-      "path": "config/quickshell/Modules/Settings/AudioSettings/Components/AudioDeviceSection.qml",
-      "sha256": "de366b21f888c993d6363e0aeae7bdc7e1ceb8c2bb621a5dc117413a513ba31e",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "7e5bef0dc843d5883e2ac9a19fd91962e63317e83444f3fa0f65c4ce938f8b40",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Settings/AudioSettings/Components/AudioMixer.qml": {
-      "blob": "350625ae23b374900ad650e4fe562f2fe19babb0",
-      "path": "config/quickshell/Modules/Settings/AudioSettings/Components/AudioMixer.qml",
-      "sha256": "68f83846f3bde0f2fb565a2ec0f8d225b1df982337b62ce1a39bbde9c4a1cc83",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f369d3f96530fc24e3b5b85f2c1d328230bfd4d59e657d7519183cd041eab8b9",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Settings/AudioSettings/Components/AudioStreamDelegate.qml": {
-      "blob": "a49d8fa9c35b4c839421fd2827ed358bafaba35c",
-      "path": "config/quickshell/Modules/Settings/AudioSettings/Components/AudioStreamDelegate.qml",
-      "sha256": "765fdbd4cc8ac1fa1910b331c3eb4661af091a5201c645168c04e0d697d83322",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f1c412a3473d58a5c7bec78fcee4fb4a94a1123d4099e4e93adfdb3376274c65",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Modules/Settings/BarSettings/BarSettings.qml": {
-      "blob": "ffe7c2d85b4f199ecb5409607c618afff6f817b1",
+      "blob": "aaa4133275cb62ca5ab9926a97280b3469fea6cc",
       "path": "config/quickshell/Modules/Settings/BarSettings/BarSettings.qml",
-      "sha256": "9bee6e63a98ead4b5b747ca85400f87d83b833e649326072073781f846ac8a1d",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "752cde72764897f32ebc167084ffa473364d05bbd2da1a1c88406039b7de3b90",
+      "sha256": "4996a820388a31d4193e05f7db644cfe1519605045a34d182a4dd36e5ee843cd",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d309d554141e11e8e393e97b5f5c64d883433b362b0bca29dca8dbd8e18c6f7e",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/Components/ColorVariantPicker.qml": {
@@ -1512,20 +1112,12 @@
       "transformed": "7f8936200b630e76bb7b510080f05aad192f9ea0a238b9dca88b6b706fdecca2",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/Settings/Components/NiriSettings.qml": {
-      "blob": "26add5f95951d9c9def0b53c0f26ed1729eb5d14",
-      "path": "config/quickshell/Modules/Settings/Components/NiriSettings.qml",
-      "sha256": "f75c43acad635ee26de79d6eca4667183dc15a0745455b6a3bc893837cd17987",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "0ed5ef4416aee6582f844eea87e0201a114e6545954c91ef380ee74885cb0326",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Modules/Settings/Components/SettingSegmented.qml": {
-      "blob": "9da5bd32b63b95eeb458945e4532d7a61b81447c",
+      "blob": "723ab15a7dc31bce9026bd5ee737d7762dd1b014",
       "path": "config/quickshell/Modules/Settings/Components/SettingSegmented.qml",
-      "sha256": "3af034a7391c467576badcf4f4b703e985582198376dc18d034f2b13ff903c39",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "10a6447c682cfb5794deb599333030af64fc95dac0a8c05989d4ad924ba3f6f2",
+      "sha256": "efcc6438954bd285d07149a4d4a905fa85b278d6db39e07d15dbfe67a8589db5",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "9e38e02e6c71e110f979f81911d8d672807254abfef1640cbc03303693f29987",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/Components/SettingSpinBox.qml": {
@@ -1537,19 +1129,19 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/Components/SettingToggle.qml": {
-      "blob": "d07fd2c63f55408cdfdd84cf100b838b53c1dc19",
+      "blob": "727762f57f5fca5a0f5b49321a14b371713370a6",
       "path": "config/quickshell/Modules/Settings/Components/SettingToggle.qml",
-      "sha256": "c1431dd40b702e5a78bf1edb7cc0db001732542911b652b048af7face6dfdc80",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "a24cad589d99d480e108177f41bba6d026ab154c2684a1b6060fe51bd1a46be6",
+      "sha256": "43d5320facf67cd12f917c8640379ef11d143244d68e0fa99c41bdf20676b8d5",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "1961d483526a4c13f27f713bd0b394565c5f0352f77dcc3b9d9b02a0709a278c",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/Components/SettingsSidebar.qml": {
-      "blob": "2481abd388b170ee111e91967892d133464944ec",
+      "blob": "0684701e0ca45b943916e4b6630fd7bdbcdbe5ca",
       "path": "config/quickshell/Modules/Settings/Components/SettingsSidebar.qml",
-      "sha256": "9b2201842ae9ec7be087c3bdfc3dd6d5ff2ae3516a633fa2ba0742933f7e33e1",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "bf27aef42e22ac7746c408c3269b854f2cdeb05424bfdb5677ba9f77d98e7aa2",
+      "sha256": "16951837ae107114450d8ec6d120f924f7ab397902838d050e03c36a69b1a5b6",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "c2e26c5e6642ba19a5f185c077e5c609bd8bceb0c0907dab689bb2a72caed15e",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/EffectsSettings/EffectsSettings.qml": {
@@ -1569,27 +1161,19 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/IntegrationsSettings/IntegrationsSettings.qml": {
-      "blob": "64d0aa5518c535da0c082c7d9f23f3de8eda528b",
+      "blob": "4f10d18692060766971c2833e7146159966ea0ae",
       "path": "config/quickshell/Modules/Settings/IntegrationsSettings/IntegrationsSettings.qml",
-      "sha256": "23a60ffc9ee5d7056aa792c4d56c44266d2a8a95fda22dda74698ff42f85c21e",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "462421332a20da89ee4b2022e2453ff65b620134d72f46d58044ee447094565a",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Settings/IntegrationsSettings/WeatherSettings.qml": {
-      "blob": "2f5ec540e41aaa1a7d93feb5696d4ae26560b789",
-      "path": "config/quickshell/Modules/Settings/IntegrationsSettings/WeatherSettings.qml",
-      "sha256": "9d7cf717c0b37b90a097013b60ced24edf725124206552b038d90babdbc7fb25",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ec6859c1d85db3d3efc07eda6dee20aba80dbc3ff4ebae5cdc8163bcc6db35c1",
+      "sha256": "cc14ca8305cf4b29be7f0e42d4e99495e77597357f2ac42d9d5260aaaeb291fa",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "736d4f3fb0ff3e5616daaf3f602f430159d94b25813e23ce1639a36f96c50c48",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/MouseSettings/MouseSettings.qml": {
-      "blob": "206aa8e7956855a6fd0fa571ef8f148415adb83b",
+      "blob": "ec83ce40751492638bbced4f85d6c38256585dd5",
       "path": "config/quickshell/Modules/Settings/MouseSettings/MouseSettings.qml",
-      "sha256": "bd24af36a7e282aeb60ca7c5dc2821e41dcd47735bdf7a7925903aab2d453f3c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f262e24e87a20af1c3369c0be88d43bf1c87bceb315359b182a410d89aa7ce5d",
+      "sha256": "be2d308c0f9637ab5e223d1901cf2aec2dc255145b78525536c94f406b54520d",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "0834ff34ab10dfe5da387ae6f513146978a2bac916a723cd20b9a128d82727e3",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/PersonalizationSettings/PersonalizationSettings.qml": {
@@ -1600,36 +1184,12 @@
       "transformed": "773c6497ae0a5f05d14f44c6bf48024d21cb71759dfac983083403562eb55697",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/Settings/ProfileSettings/ProfileField.qml": {
-      "blob": "effb52625bb2b183240c22859fde634af9fdcc78",
-      "path": "config/quickshell/Modules/Settings/ProfileSettings/ProfileField.qml",
-      "sha256": "57990be3f62cf0eae3f9c1ba59fce2693555043fb561dab7a9a8b69491d41f57",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "516c62b47905650f2afded0854dda63a3c664fa367559c488084b9b71f24cb6a",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Settings/ProfileSettings/ProfileImageSetting.qml": {
-      "blob": "231bcc1016bae6462eae42ab9c2b473c95bb8790",
-      "path": "config/quickshell/Modules/Settings/ProfileSettings/ProfileImageSetting.qml",
-      "sha256": "8f2007913f6bcfd3933ab3300e5f27856f2b61ca5335154c582f7341f8950f09",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "eac6b2da9c6dafb221f22ea283c774e4f00148fd5230568d952fef28a201fde9",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/Modules/Settings/ProfileSettings/ProfileSettings.qml": {
-      "blob": "a514b4514a025650b9569deff051b30f18e44036",
-      "path": "config/quickshell/Modules/Settings/ProfileSettings/ProfileSettings.qml",
-      "sha256": "9a41ef2b7c570ddcade3c7d5af2a39b735ab89699c37e20988d6d305bde05027",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "547003522488395c5b14980572bc29d369f90f6ab611037fb69d7069603f7fa7",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/Modules/Settings/Settings.qml": {
-      "blob": "663e72e4e6393887e3354df37b66a30d7dcc5996",
+      "blob": "f7a4878cb2c650cb098cb25a0962300ea11dbfc3",
       "path": "config/quickshell/Modules/Settings/Settings.qml",
-      "sha256": "ef1bb78ed8fa7ee172e07abd5f7bd358c6a59e64c9bd38a8897c8fc4974edced",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "abb33cb8a02461a773f3c561c02e8f4d4aecc6984a37fc9b9b14f32f97553641",
+      "sha256": "26292f2c0acc60eefedfc97002f1ac55570468ac7ebffcbc3e27562bd816cda7",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "d1640dec1329724a14484a5c95faee98020083b1c950da618624ddc15cbb87f6",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/SystemInfo/SystemInfo.qml": {
@@ -1640,12 +1200,20 @@
       "transformed": "e025a444e9251e2bebdd60e24687588a2b04c8c9bb60e409cef23198f298206a",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/Settings/WallpaperSettings/Components/NativeWallpaperPreview.qml": {
-      "blob": "190a654bad2addee857471a2e2533a8039546974",
-      "path": "config/quickshell/Modules/Settings/WallpaperSettings/Components/NativeWallpaperPreview.qml",
-      "sha256": "8a24e90658ba7d4d6bd0cdf213aca6be48a236491fa5ce1fa801b50e353a186a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "36d9ec9a2dfb990ec41bc690a1eb96025cd0bc73639fa286400d3025853fc5f0",
+    "qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropFrame.qml": {
+      "blob": "b57a9d91208d6f6485de11ce797ae1f24cc05b14",
+      "path": "config/quickshell/Modules/Settings/WallpaperSettings/Components/WallpaperCropFrame.qml",
+      "sha256": "d98372f74c52ba9568684d47688650005328e399688c2a6f6f2c18d136596c19",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "45141fb93a706bec84ffb00cbebb6c9f7c5dcdb9c7d586e0aea63fbcd264fe35",
+      "upstream": "t4lentles5/minflair"
+    },
+    "qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropPositionBar.qml": {
+      "blob": "defa862bda3bbd003c88a35448e1546934b9b95c",
+      "path": "config/quickshell/Modules/Settings/WallpaperSettings/Components/WallpaperCropPositionBar.qml",
+      "sha256": "99494e06954afa804f6fdfde63d498b0dd24dd342794f35a78ff9eeeef2b1213",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "5d9ac2dcb4cefcc3a6d0b2c60d701ec988853e4ccc11a3812c0613b084884bea",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/WallpaperSettings/Components/WallpaperCropPreview.qml": {
@@ -1657,11 +1225,11 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/WallpaperSettings/WallpaperSettings.qml": {
-      "blob": "fadf15c651ef19634c1e243fb36f67f1dff1064c",
+      "blob": "41b81b8b1fb10450bc8775eb585923c42ae144e9",
       "path": "config/quickshell/Modules/Settings/WallpaperSettings/WallpaperSettings.qml",
-      "sha256": "e43ae0a3d2dc336de0fabe71fcd5addd1b935422a78e67e5d5af663a270795e5",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "af7f41cfbe08fe787260340d8d3e7b652c81048089783f0b0b3aa305edb50178",
+      "sha256": "63d9302c31a5484ef51336b9761b81f738b8955b4aa42fac1a498b965a41fbaf",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "9e0ddc7d7c3cb4b68e88d9d07e85ea4ecc6668c6c2d14462a2b961c1ca8bee83",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/Settings/WindowSettings/WindowSettings.qml": {
@@ -1672,28 +1240,68 @@
       "transformed": "b50a1bbf77510488da126de33c6a8b2548f31d0e5628e7cd3ba7a5109ba5476c",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/Wallpaper/Components/WallpaperSurface.qml": {
-      "blob": "cd34c7512f54f681c6a593964274fc556a88854e",
-      "path": "config/quickshell/Modules/Wallpaper/Components/WallpaperSurface.qml",
-      "sha256": "958199ac638fac0bf7454c269070070e2197e3fdea4fa29ccc4eef64eb1bb10b",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "aac2c6d2fd7ec713234c8744b12d7ee56f31f41ccff7ab4c82dc8b9cdd651def",
+    "qml/Modules/SystemUsage/CpuCard.qml": {
+      "blob": "844e2ae96a1848e918dee26fac78effd7cf5b182",
+      "path": "config/quickshell/Modules/SystemUsage/CpuCard.qml",
+      "sha256": "fbc950ff49ff5a23f48777f7e7f4c868b273753626e4a46fffc4db4571bf29cc",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "bae0110dfa5649ea3005862606c9ab9e7c5c09d30482af691c4f0ed9fc45a056",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/Modules/Wallpaper/WallpaperRenderer.qml": {
-      "blob": "6633912552846bcccbdb17ba986760d95c483dba",
-      "path": "config/quickshell/Modules/Wallpaper/WallpaperRenderer.qml",
-      "sha256": "0144ee9f8d55d994e517535c4cf6e5403b67826debae2c61ba109f115c78b870",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "289f826d93e014db3da1ab00e769fd9f37b7662135043212e1ba115b747c2c28",
+    "qml/Modules/SystemUsage/GpuCard.qml": {
+      "blob": "43609a71c53b6019b6d70281714563fe14e5307f",
+      "path": "config/quickshell/Modules/SystemUsage/GpuCard.qml",
+      "sha256": "63091b8c9f536f94a65f8a0934907faa0ccdb67fe747791641ae60a3025c2d4a",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "5658a37d9529ce1b08723d621fc6d8afda2e9547417744c215de01c908f9cadb",
+      "upstream": "t4lentles5/minflair"
+    },
+    "qml/Modules/SystemUsage/MemoryCard.qml": {
+      "blob": "3f2ae229ef41d1656f804a25d9c372c970f6e5cc",
+      "path": "config/quickshell/Modules/SystemUsage/MemoryCard.qml",
+      "sha256": "4eab740e84ac9ee2418f2604ec7f129acd00cfcde715a1f028b1e8727896954e",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "58ff05274d3f81cb8ad08c2ea72c182c7e8315dedc73c352d0dd9a68f5061660",
+      "upstream": "t4lentles5/minflair"
+    },
+    "qml/Modules/SystemUsage/StorageCard.qml": {
+      "blob": "81332e8eb79725124a0730ba436c4f83c73f15cb",
+      "path": "config/quickshell/Modules/SystemUsage/StorageCard.qml",
+      "sha256": "3d7072b1a2fe98c418038578ca82f454ec0270a5535cfd4b1ae80f33120045ed",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "ca0d9b13f059b252930b668f178ad50412b8aba44475a3a32ee3fa691676b2da",
+      "upstream": "t4lentles5/minflair"
+    },
+    "qml/Modules/SystemUsage/SystemUsageCard.qml": {
+      "blob": "bcd68153050748ba7ce06a7408ecd21237067e49",
+      "path": "config/quickshell/Modules/SystemUsage/SystemUsageCard.qml",
+      "sha256": "07bdaf45c5a21132e36778c7d682c544286c4d9055d021ed66e0cadeaafe6096",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "0bd808516cc324912c2942391e5d9482d92e486fb0699d6c40d46c21d1b7ccc3",
+      "upstream": "t4lentles5/minflair"
+    },
+    "qml/Modules/SystemUsage/SystemUsageContent.qml": {
+      "blob": "e83a371c2488efadbe7d559350b3a7ebd4cd6d39",
+      "path": "config/quickshell/Modules/SystemUsage/SystemUsageContent.qml",
+      "sha256": "0d80c203cbcbd151d1e30c2f25c0d2f49dc75f85ce98b86ba6198b45f60efe00",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "9ac8d3ec4452312e9a7ee4029aaa66a44fd218dbf94b7fe61e6530f44626fcf7",
+      "upstream": "t4lentles5/minflair"
+    },
+    "qml/Modules/SystemUsage/SystemUsageMetric.qml": {
+      "blob": "95acff49963018632a9eda21c6fb33af404024b0",
+      "path": "config/quickshell/Modules/SystemUsage/SystemUsageMetric.qml",
+      "sha256": "630e953b293697aa94dccb18fd782153e06306ace0a2cca7a2edad8c62035e7d",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "75298a003f07ea8f58b40f5ba07d66103589b8f0af47c6eea36e784e6b14ef69",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/WallpaperSelector/Components/WallpaperCardDelegate.qml": {
-      "blob": "b1a6aa5fd45e87926ec00bbdd40f728f04eedefb",
+      "blob": "0eb97fbe3c532b813422082ade42c03635a37c7c",
       "path": "config/quickshell/Modules/WallpaperSelector/Components/WallpaperCardDelegate.qml",
-      "sha256": "d7b9db808bb8ae15b6b88704d9958f88b3753951672e6442fe1fc3d3384ca5c4",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "442a2fa56f3262f27b6a2b358113325ed8852cb6736ee164e2b3830a4ad004a2",
+      "sha256": "96bcf177e686dfee5d33c543bf04e639c984389493dbcabe4e1e7ad528764f50",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "e6240b55285ac0ae78caca98beb2e30042a65289e1ac83e02987c9ba74154633",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Modules/WallpaperSelector/WallpaperSelector.qml": {
@@ -1744,14 +1352,6 @@
       "transformed": "43afc4fac2a6f5fa84be0cc55754d1409f8051ec1ca39b3df74eb2d0568348d5",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/assets/arrow-up-right.svg": {
-      "blob": "be026e2514897a56b2e9cbdd53d8834f2a37474c",
-      "path": "config/quickshell/assets/arrow-up-right.svg",
-      "sha256": "42b21c1767627462b183d37ce3de74ef4c7c4bfb213b23359a5f460ac3bd88ac",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "42b21c1767627462b183d37ce3de74ef4c7c4bfb213b23359a5f460ac3bd88ac",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/assets/bar-filled.svg": {
       "blob": "5932fc12054ec60903841d033702070d18f9cf3f",
       "path": "config/quickshell/assets/bar-filled.svg",
@@ -1766,22 +1366,6 @@
       "sha256": "f808582b4c54a06a61b5ba7ab82568bb5e43ff1af37cebc50c9c26bbe15d7dc8",
       "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
       "transformed": "f808582b4c54a06a61b5ba7ab82568bb5e43ff1af37cebc50c9c26bbe15d7dc8",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/battery.svg": {
-      "blob": "fe659f94fd1810c0726922defd318f5420bd9228",
-      "path": "config/quickshell/assets/battery.svg",
-      "sha256": "484d045f847aaac22ea3e8461270817b4a392c272469f4e9f30c2a19c0c156e9",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "484d045f847aaac22ea3e8461270817b4a392c272469f4e9f30c2a19c0c156e9",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/bell-check.svg": {
-      "blob": "958b1ba80f83bb90a5fc391e220252ab59cacdee",
-      "path": "config/quickshell/assets/bell-check.svg",
-      "sha256": "5fcbc7047e421967d76567f2c2c18c651f55c82a6adb42a8c8333aadcdf3f130",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "5fcbc7047e421967d76567f2c2c18c651f55c82a6adb42a8c8333aadcdf3f130",
       "upstream": "t4lentles5/minflair"
     },
     "qml/assets/bell-dot.svg": {
@@ -1830,14 +1414,6 @@
       "sha256": "d11fdc2d6c5be63b41802d1d57ad6c975105961a5d400dfa37a5835201c56f4a",
       "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
       "transformed": "d11fdc2d6c5be63b41802d1d57ad6c975105961a5d400dfa37a5835201c56f4a",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/calculator.svg": {
-      "blob": "961483b344499b576e04f52066e20195decf28ce",
-      "path": "config/quickshell/assets/calculator.svg",
-      "sha256": "d9b5c39e0c53042e1c787438788462e9506a9f364e3915c19bec21373eb94645",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "d9b5c39e0c53042e1c787438788462e9506a9f364e3915c19bec21373eb94645",
       "upstream": "t4lentles5/minflair"
     },
     "qml/assets/calendar.svg": {
@@ -1960,46 +1536,6 @@
       "transformed": "c4c5a4f4b5267811d3c7349997bf28d3e02b174f419127b414013aa1058d754e",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/assets/cloud-fog.svg": {
-      "blob": "501495d41657ea891402ba3758242cc47cbc0c1d",
-      "path": "config/quickshell/assets/cloud-fog.svg",
-      "sha256": "ac15f75a563c7e258300ba539065230c0f8f9f337a44f2640dc3ba88f5fa17fb",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "ac15f75a563c7e258300ba539065230c0f8f9f337a44f2640dc3ba88f5fa17fb",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/cloud-rain.svg": {
-      "blob": "35e214a54a322484f9128134578798fcf26a3633",
-      "path": "config/quickshell/assets/cloud-rain.svg",
-      "sha256": "45a23497ead5ce77089c1142657320623b6f6e8d4b6798669c31afdb7f64b88a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "45a23497ead5ce77089c1142657320623b6f6e8d4b6798669c31afdb7f64b88a",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/cloud-snow.svg": {
-      "blob": "12a9755e03431bb8e38b1258285c2ecabc953fe4",
-      "path": "config/quickshell/assets/cloud-snow.svg",
-      "sha256": "e7fb21e0468edff9dcce10c4360deb40b78a88c8cf684a62baadfdd8c4030b89",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "e7fb21e0468edff9dcce10c4360deb40b78a88c8cf684a62baadfdd8c4030b89",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/cloud-storm.svg": {
-      "blob": "148385bc15e668c24b362bb09e0c7957487904d8",
-      "path": "config/quickshell/assets/cloud-storm.svg",
-      "sha256": "679e8cc18ec75c711bcbfc30f72e0ea505845786b460e33f85a53c298ad925bb",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "679e8cc18ec75c711bcbfc30f72e0ea505845786b460e33f85a53c298ad925bb",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/cloud.svg": {
-      "blob": "1013a79f856196b67e7ddb9a83d5a587fa11bc73",
-      "path": "config/quickshell/assets/cloud.svg",
-      "sha256": "bf927afaf7922c91928751960dabcff8fe32c481598ac6f21e5d704de82b1ad8",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "bf927afaf7922c91928751960dabcff8fe32c481598ac6f21e5d704de82b1ad8",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/assets/code.svg": {
       "blob": "ea41e21a8ccb94b1feec9de56d5644ff4544fa19",
       "path": "config/quickshell/assets/code.svg",
@@ -2046,14 +1582,6 @@
       "sha256": "f33a2b20df9db01fff742f779926e994fd3def6082699462a5701063a1fd8b3b",
       "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
       "transformed": "f33a2b20df9db01fff742f779926e994fd3def6082699462a5701063a1fd8b3b",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/corner-down-left.svg": {
-      "blob": "65462ea2ee763c21dbfd943af7e48a054ff28de5",
-      "path": "config/quickshell/assets/corner-down-left.svg",
-      "sha256": "a7901241bd20eb172c4b0ec2da36ff6198e01a5ea4c3d271d5a946c502f990a4",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "a7901241bd20eb172c4b0ec2da36ff6198e01a5ea4c3d271d5a946c502f990a4",
       "upstream": "t4lentles5/minflair"
     },
     "qml/assets/cpu.svg": {
@@ -2280,28 +1808,12 @@
       "transformed": "bbde65917aba0798170931d67ded3071ee7f2d1b11e6b9527d259a62087ecdc3",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/assets/moon-stars.svg": {
-      "blob": "b7a5cfab87517a79cd468137fb71ce6f6c6a00c1",
-      "path": "config/quickshell/assets/moon-stars.svg",
-      "sha256": "5def40b93521cae3c6141e465c3d573e1499697bf1d6c97817892f7e33bbed2a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "5def40b93521cae3c6141e465c3d573e1499697bf1d6c97817892f7e33bbed2a",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/assets/moon.svg": {
-      "blob": "05ab58a1ed924fff93ccbf9ef58145af78af0395",
+      "blob": "2e477d185750c38aac047fd18551d13de88515a3",
       "path": "config/quickshell/assets/moon.svg",
-      "sha256": "13a8923a35840329c08b9bddee689ca3a95f96626259757db9a02bcf96a13e63",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "13a8923a35840329c08b9bddee689ca3a95f96626259757db9a02bcf96a13e63",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/movie.svg": {
-      "blob": "e39c88c7ea083e5e81ff91575227a04517493b8f",
-      "path": "config/quickshell/assets/movie.svg",
-      "sha256": "9886ad9c2e134f293abef758cc9f6bb2d198d41946f49661ca0b3537ebef9832",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "9886ad9c2e134f293abef758cc9f6bb2d198d41946f49661ca0b3537ebef9832",
+      "sha256": "7d139c6216763b4863881a1baafc32a5f41e66914a71b850ce2284fd60f43118",
+      "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
+      "transformed": "7d139c6216763b4863881a1baafc32a5f41e66914a71b850ce2284fd60f43118",
       "upstream": "t4lentles5/minflair"
     },
     "qml/assets/music.svg": {
@@ -2326,14 +1838,6 @@
       "sha256": "633806c3c1c84fec8deb890be0c7a635389ca57877f0c9a4aa523c3d3242aa03",
       "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
       "transformed": "633806c3c1c84fec8deb890be0c7a635389ca57877f0c9a4aa523c3d3242aa03",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/pencil.svg": {
-      "blob": "5768817c46f32395b0f7c0ee4706b01e5c2cc28f",
-      "path": "config/quickshell/assets/pencil.svg",
-      "sha256": "f305b8827df976bf24d614d8bbcc3dea54d7d4c33c8110bd51bc2beb3c5addd8",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "f305b8827df976bf24d614d8bbcc3dea54d7d4c33c8110bd51bc2beb3c5addd8",
       "upstream": "t4lentles5/minflair"
     },
     "qml/assets/picture-spark.svg": {
@@ -2432,14 +1936,6 @@
       "transformed": "1556e1fd8d9b530de6d3fd392c4b2da068c00ac8ac2ad39dc8e936491aa08543",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/assets/profile.svg": {
-      "blob": "7cd60aab7d9d5ac67ab9de560863a419b64aa733",
-      "path": "config/quickshell/assets/profile.svg",
-      "sha256": "b0c22c8bd23efdaf3e96d11d84e832d3c1cbb7e880dffe74991daddf9ef4ea8f",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "b0c22c8bd23efdaf3e96d11d84e832d3c1cbb7e880dffe74991daddf9ef4ea8f",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/assets/quote.svg": {
       "blob": "2ae064fbf9bc84011e9c93e79f67bcd14bdf42b5",
       "path": "config/quickshell/assets/quote.svg",
@@ -2504,14 +2000,6 @@
       "transformed": "966743bec025dba35c8a9a47fb3c2fba83a9334af4c708993dc1e749af33452f",
       "upstream": "t4lentles5/minflair"
     },
-    "qml/assets/settings.svg": {
-      "blob": "b9ddc8a0c7cbb233025e54ea5cd0381d1a0a8333",
-      "path": "config/quickshell/assets/settings.svg",
-      "sha256": "8bcfdd69d11eaba68b7d364a4d44cc3e6f251c8165588d6ab36345549f986c05",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "8bcfdd69d11eaba68b7d364a4d44cc3e6f251c8165588d6ab36345549f986c05",
-      "upstream": "t4lentles5/minflair"
-    },
     "qml/assets/slider.svg": {
       "blob": "aebc405e680fa301d043f59357375efec2a1aa2b",
       "path": "config/quickshell/assets/slider.svg",
@@ -2574,14 +2062,6 @@
       "sha256": "d02481b34a4f7ec98e62414569d015addb1f684f90f41e4c84c18adffb9809ee",
       "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
       "transformed": "d02481b34a4f7ec98e62414569d015addb1f684f90f41e4c84c18adffb9809ee",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/terminal-2.svg": {
-      "blob": "f18598c38055060f90ad87825d267993d7645558",
-      "path": "config/quickshell/assets/terminal-2.svg",
-      "sha256": "75f2ccea6a8726c79f0808da18a73745297a6daefd90a4cbd9ee054779c9341a",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "75f2ccea6a8726c79f0808da18a73745297a6daefd90a4cbd9ee054779c9341a",
       "upstream": "t4lentles5/minflair"
     },
     "qml/assets/touchpad.svg": {
@@ -2710,14 +2190,6 @@
       "sha256": "f29302f78289c40962a5c83f56b6b5029c0bf3fbeb81c20866a53ed56653443e",
       "since": "0410b148eb8dc314ae428e2906251966839e0fb9",
       "transformed": "f29302f78289c40962a5c83f56b6b5029c0bf3fbeb81c20866a53ed56653443e",
-      "upstream": "t4lentles5/minflair"
-    },
-    "qml/assets/world.svg": {
-      "blob": "aa07577eb70101ee8a2fd4c29e1b7552afb0b16a",
-      "path": "config/quickshell/assets/world.svg",
-      "sha256": "6e49ca61909b8935c2b09da09635b8c535858e5ccf8343828755f04601cd8335",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "6e49ca61909b8935c2b09da09635b8c535858e5ccf8343828755f04601cd8335",
       "upstream": "t4lentles5/minflair"
     },
     "qml/assets/x.svg": {
