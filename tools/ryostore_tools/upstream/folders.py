@@ -7,6 +7,7 @@ import re
 
 from ..imports import _COMMENTS
 from ..parts import Closure
+from .carry import entry as _entry, type_name as _type
 
 
 _SINGLETON = re.compile(r"(?m)^\s*pragma\s+Singleton\b")
@@ -22,18 +23,6 @@ class Planned(Closure):
     def text(self, path: str) -> str:
         data = self.writes.get(path)
         return data.decode(errors="replace") if data is not None else super().text(path)
-
-
-def _entry(line: str, folder: str) -> str | None:
-    """The file a `[singleton] Type 1.0 File.qml` line lists."""
-    words = line.split()
-    return posixpath.normpath(posixpath.join(folder, words[-1])) if len(words) > 1 and words[-1].endswith((".qml", ".js", ".mjs")) else None
-
-
-def _type(line: str) -> str:
-    """The type a `[singleton|internal] Type [1.0] File.qml` line names."""
-    words = line.split()
-    return words[1] if words[0] in ("singleton", "internal") else words[0]
 
 
 def _types(text: str, folder: str) -> set[str]:

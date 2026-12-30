@@ -16,6 +16,12 @@ from ..platform import PLATFORM_MODULES, SHIPPED_PROGRAMS, SHIPPED_PYTHON
 # The store's own check reports every direct compositor call.
 COMPOSITORS = {"hyprctl", "niri"}
 MODULE, PROGRAM, PYTHON, SERVICE = "QML module", "program", "Python package", "service"
+CONFIGURATION = "Quickshell configuration"
+# The configurations a Ryoku install has: the folders with a shell.qml under ~/.config/quickshell.
+RYOKU_CONFIGS = frozenset({"hub", "keys-hint", "reload-cover", "ryopin", "ryoshot", "shell", "welcome"})
+# `qs -c name` in a command line, and the same as a list, `["qs", "-c", "name"]`. A computed name is not seen.
+_QS_LINE = re.compile(r"""(?<![\w.-])(?:qs|quickshell)(?:[ \t]+-[abd-z]+)*[ \t]+(?:-[a-z]*c|--config)(?:[ \t]+|=)\\?["']?([A-Za-z][\w-]*)(?![\w$-])""")
+_QS_LIST = re.compile(r"""["'](?:qs|quickshell)["']\s*,\s*(?:["']-[abd-z]+["']\s*,\s*)*["'](?:-[a-z]*c|--config)["']\s*,\s*["']([A-Za-z][\w-]*)["']""")
 _QUOTED = r""""(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`"""
 _NAME = r"[a-z0-9][\w.+-]*\w\+*"
 _RUN = re.compile(r"(?:\bcommand\s*[:=]|\bexecDetached\(|\.exec\()([^\n]*(?:\n[^\n;{}]*){0,2})")
@@ -24,6 +30,7 @@ _HEAD = re.compile(r"(?:^|[?:]|\|\|)\s*\[\s*(?:\w+\.)*(\w+)\s*[,\]]")
 _DECLARED = re.compile(r"\bproperty\s+(?:string|var)\s+(\w+)\s*:\s*([^\n]+)")
 _SCRIPT = re.compile(rf"[\"'](?:/bin/|/usr/bin/)?(?:ba|da|z|fi)?sh[\"']\s*,\s*[\"']-\w*c[\"']\s*,\s*({_QUOTED})")
 _PROBE = re.compile(rf"\b(?:command -v|which|type -P)\s+[\"']?({_NAME})(?![\w.+-]*[$/{{])")
+_PYTHON_RUN = re.compile(rf"\bsubprocess\.(?:run|Popen|call|check_call|check_output)\(\s*\[\s*[\"'](?:/usr/bin/|/bin/)?({_NAME})[\"']")
 _PYTHON_PROBE = re.compile(rf"\bwhich\(\s*[\"']({_NAME})[\"']")
 _WORD = re.compile(r"[\"'`]([a-z][a-z0-9_-]{2,})[\"'`]")
 _TALK = re.compile(r"(?i)\b(?:needs|requires?|install|run)\s+[`'\"]?([a-z][a-z0-9_-]{2,})|\b([a-z][a-z0-9_-]{2,})[`'\"]?\s+(?:is(?:n't| not)|was not|not)\s+(?:installed|found|available|on the)|\b([a-z][a-z0-9_-]{2,}) from the PATH")
@@ -112,7 +119,10 @@ def uses(path: str, text: str) -> set[tuple[str, str]]:
         for quoted in _SCRIPT.findall(text):
             found |= {(PROGRAM, name) for name in shell_programs(re.sub(r"\\(.)", lambda m: {"n": "\n", "t": " "}.get(m[1], m[1]), quoted[1:-1]))}
     elif path.endswith(".py"):
-        found |= {(PROGRAM, name) for name in _PYTHON_PROBE.findall(text)}
+        found |= {(PROGRAM, name) for name in _PYTHON_PROBE.findall(text) + _PYTHON_RUN.findall(text)}
+    if not path.endswith(".md"):
+        code = re.sub(r"(?m)^[ \t]*#.*$", "", text) if script or path.endswith(".py") else text
+        found |= {(CONFIGURATION, name) for name in _QS_LINE.findall(code) + _QS_LIST.findall(code) if name not in RYOKU_CONFIGS}
     if script or path.endswith((".qml", ".js", ".mjs", ".py")):
         found |= {(SERVICE, name) for name in _UNIT.findall(text) + _BUS.findall(text)}
     return found
@@ -139,7 +149,7 @@ def new_needs(item: Path, incoming: dict[str, list[str]], modules: list[str]) ->
         wanted.setdefault((PROGRAM, word), [path for path in paths if path in texts] or paths)
     rows = []
     for (kind, name), paths in sorted(wanted.items()):
-        if (kind, name) in known or name in here:
+        if (kind, name) in known or kind != CONFIGURATION and name in here:
             continue
         if kind == MODULE and (name in PLATFORM_MODULES or reserved(name) or name.split(".")[0] in own):
             continue

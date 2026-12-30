@@ -5,9 +5,12 @@ import difflib
 import hashlib
 import json
 from pathlib import Path
+import posixpath
+import re
 import tomllib
 
-from . import causes, follow, hunks, jsonkeys, loads, moves
+from . import carry, causes, follow, hunks, jsonkeys, loads, moves
+from ..imports import _COMMENTS
 from .folders import _entry, broken, listings
 from .gaps import adapter_gaps
 from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
@@ -44,6 +47,7 @@ class UpdatePlan:
     binding_changes: list[dict] = field(default_factory=list)
     settled: list[dict] = field(default_factory=list)
     needs: list[dict] = field(default_factory=list)
+    uncarried: list[str] = field(default_factory=list)
 
     @property
     def advanced(self) -> bool:
@@ -116,6 +120,9 @@ class _Planner:
         toml = local_path(item, "item.toml")
         self.modules = tomllib.loads(toml.read_text()).get("shell", {}).get("modules", []) if toml.is_file() else []
         self.resolved: set[str] = set()
+        self.carried_qmldirs: dict[str, tuple] = {}
+        self.candidates: dict[str, tuple] = {}
+        self.adapter_news: list[str] = []  # the lines upstream added to files Ryoku already owns
         self.by_path = {(row["upstream"], row["path"]): target for target, row in self.lock.items()}
         self.pins = {u.repo: u.revision for u in integration.upstreams}
         self.links = follow.links(integration, sources)
@@ -339,7 +346,19 @@ class _Planner:
         if adapter:
             row["disposition"] = "Ryoku adapter"
             if base != theirs:
-                self.adapter_carry(target, key_new, ref, base, theirs)
+                seen = (target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
+                is_qmldir = target.endswith("qmldir")
+                if (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
+                        and not local_path(self.item, target).exists() and not local_path(self.item, f"{ADAPTERS}/{target}").exists()):
+                    self.candidates[target] = (key_new, base, theirs, row)
+                    return
+                if theirs is not None and not is_qmldir:
+                    old_lines = set((base or b"").splitlines())
+                    self.adapter_news.append(b"\n".join(line for line in theirs.splitlines() if line not in old_lines).decode(errors="replace"))
+                if is_qmldir and theirs is not None:
+                    self.carried_qmldirs[target] = (key_new, ref, base, seen)
+                elif not self.already_carried(base, seen):
+                    self.adapter_carry(target, key_new, ref, base, theirs)
                 return
             if owner in (None, (repo, new)):
                 self.record(target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
@@ -421,6 +440,79 @@ class _Planner:
         self.resolved.update({target, target_old or target})
         self.record(target_old, target, upstream, source, new, theirs, transforms)
 
+    def listed_before(self, target: str) -> bool:
+        """An earlier carry row may hold changes older than this run's base, so only a person closes it."""
+        return any(row.get("target") == target for row in self.previous_conflicts)
+
+    def settle(self, seen: tuple, how: str) -> None:
+        """List an adapter's change as settled and move its merge base on."""
+        self.result.settled.append({"file": seen[1], "line": 0, "how": how})
+        self.record(*seen)
+
+    def already_carried(self, base, seen) -> bool:
+        """Ryoku's copy already holds upstream's change. A copy equal to upstream stays listed: it could be merged."""
+        _, target, _, _, _, theirs, transforms = seen
+        path = local_path(self.item, target)
+        if theirs is None or self.listed_before(target) or not path.is_file():
+            return False
+        ours, new = path.read_bytes(), transform(transforms, target, theirs)
+        old = None if base is None else transform(transforms, target, base)
+        if ours == new or not carry.applied(old, new, ours):
+            return False
+        self.settle(seen, "the Ryoku adapter already has upstream's change")
+        return True
+
+    def present(self, path: str) -> bool:
+        """Whether the port holds `path` once this update is written."""
+        return self.result.writes[path] is not None if path in self.result.writes else (self.item / path).is_file()
+
+    def current(self, path: str) -> str | None:
+        if not self.present(path):
+            return None
+        data = self.result.writes.get(path)
+        return (data if data is not None else local_path(self.item, path).read_bytes()).decode()
+
+    def qmldirs(self) -> None:
+        """Upstream's new `qmldir` lines for files the port holds. Runs after the bot's own upkeep of those files."""
+        for target, (key, ref, base, seen) in sorted(self.carried_qmldirs.items()):
+            _, _, upstream, _, new, theirs, transforms = seen
+            folder, there = posixpath.dirname(target), posixpath.dirname(new)
+
+            def excluded(file, upstream=upstream, folder=folder, there=there):
+                path = posixpath.normpath(posixpath.join(there, posixpath.relpath(file, folder or ".")))
+                return not self.present(file) and self.integration.excluded(self.integration.key(upstream.repo, path)) is not None
+
+            ours = self.current(target)
+            done = carry.qmldir(None if base is None else transform(transforms, target, base), transform(transforms, target, theirs),
+                                ours, folder, self.present, excluded)
+            if done and done[0] != ours:
+                self.result.writes[target] = done[0].encode()
+            if not done or done[3] or self.listed_before(target):
+                self.adapter_carry(target, key, ref, base, theirs)
+                if done and done[1]:
+                    self.result.settled.append({"file": target, "line": 0, "how": "upstream's new qmldir lines for files the port has were added; the rest is listed"})
+                continue
+            left = f"; left out with their excluded files: {', '.join(carry.type_name(line) for line in done[2])}" if done[2] else ""
+            self.settle(seen, "the qmldir has upstream's new lines" + left)
+
+    def uncarried(self) -> None:
+        """A new file in a folder Ryoku owns, that nothing Ryoku has or gets would load, is listed and not asked about."""
+        if not self.candidates:
+            return
+        texts = [path.read_text(errors="replace") for path in self.item.rglob("*") if path.is_file() and not path.is_symlink()
+                 and path.stat().st_size < 1 << 20 and "data/upstream" not in path.as_posix()]
+        texts += [data.decode(errors="replace") for data in list(self.result.writes.values()) + list(self.refused.values()) if data]
+        texts += self.adapter_news
+        for row in self.result.conflicts:
+            texts += [place["upstream"] for place in row.get("places", []) + row.get("kept", [])]
+        skipped = carry.unnamed({target: found[2] for target, found in self.candidates.items()}, texts)
+        for target, (key, base, theirs, row) in sorted(self.candidates.items()):
+            if target in skipped:
+                row["disposition"] = "not carried"
+                self.result.uncarried.append(target)
+            else:
+                self.adapter_carry(target, key, None, base, theirs)
+
     def adapter_carry(self, target, key, ref, base, theirs) -> None:
         """Upstream changed a file's text while Ryoku owns the port copy: list the change every run until a
         person runs resolve, and say which of the added lines the adapter already has."""
@@ -428,7 +520,8 @@ class _Planner:
         diff = [line for line in difflib.unified_diff(lines(base), lines(theirs), lineterm="", n=3)][2:]
         added = [line[1:].strip().rstrip(",") for line in diff if line.startswith("+") and not line.startswith("+++")]
         path = local_path(self.item, target)
-        ours = path.read_bytes().decode(errors="replace") if path.is_file() else ""
+        ours = self.current(target) if target.endswith("qmldir") else path.read_bytes().decode(errors="replace") if path.is_file() else None
+        ours = ours or ""
         has = [line for line in added if line and line in ours]
         merged = theirs is not None and transform(self.integration.transforms(key), target, theirs) == (path.read_bytes() if path.is_file() else None)
         note = (f"upstream changed the source of Ryoku adapter {target} since {ref[1][:12] if ref else 'the first look'}: "
@@ -538,8 +631,21 @@ class _Planner:
     def folders(self) -> None:
         """Ryoku's `qmldir` files follow the types that came, moved and went; a file that lost one is a conflict."""
         self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path)), self.owned_listings))
+        self.qmldirs()
         for path, name, place in broken(self.item, self.result.writes, self.modules):
+            if self.type_dropped(path, name):
+                self.result.settled.append({"file": path, "line": 0, "how": f"uses {name}, which upstream {'moved' if place else 'removed'}; "
+                                            "the file is held or removed, and upstream's new text no longer uses it"})
+                continue
             self.conflict(path, path, f"uses {name}, which upstream {'moved to ' + place if place else 'removed'}", "broken")
+
+    def type_dropped(self, path: str, name: str) -> bool:
+        """Whether the file waits on its own row and what upstream has for it now no longer names the type."""
+        held = path in self.refused
+        if not held and not any(row["target"] == path and row["kind"] == "removed" for row in self.result.conflicts):
+            return False
+        theirs = self.refused[path].decode(errors="replace") if held else ""
+        return not re.search(rf"\b{re.escape(name)}\b", _COMMENTS.sub("", theirs))
 
     def keep(self, target, ref, base) -> None:
         """A conflicted or moved file keeps its old content, so its merge base stays where it was."""
@@ -662,6 +768,7 @@ def plan_update(item: Path, integration: Integration, sources: dict, held: dict[
     planner.adapters()
     planner.drops()
     planner.folders()
+    planner.uncarried()
     planner.shortcuts()
     planner.needs()
     planner.adapter_gaps()
