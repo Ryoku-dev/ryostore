@@ -12,6 +12,7 @@ Singleton {
     readonly property alias stage: a.stage
     readonly property alias width: a.width
     readonly property alias pose: a.pose
+    readonly property alias inside: a.inside
     readonly property alias motion: a.motion
     readonly property alias spin: a.spin
     readonly property alias gaze: a.gaze
@@ -61,6 +62,7 @@ Singleton {
             property string stage: "left"         // left, off
             property string width: "normal"       // slim, normal, wide
             property string pose: "full"          // full, close
+            property bool inside: false           // the agent stays off the windows
             property string motion: "full"        // full, calm, still
             property bool spin: true
             property bool gaze: true

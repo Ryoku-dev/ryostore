@@ -113,27 +113,36 @@ PanelWindow {
     }
     Whirl { id: far; anchors.fill: agentBox; t: whirl.t; way: win.way }
 
+    // locked, nothing of them crosses into the windows: they fit by themselves, the clip is for a hand that turns them
     Item {
-        id: agentBox
-        readonly property real floorAt: 0.925
-        x: agent.poses ? 0 : -win.over; width: win.wide + win.over * (agent.poses ? 1 : 2); height: win.height
-        Agent {
-            id: agent
-            anchors.fill: parent
-            dir: Agents.dirOf(Prefs.agent)
-            accent: Agents.accent
-            running: win.visible && !win.asleep && !Look.still
-            turn: 0
-            mid: win.wide / 2 - agentBox.x
-            zoom: Prefs.pose === "close" ? 1.2 : 1.5
-            fps: Ryoku.Perf.onBattery || Ryoku.Perf.saver ? Math.min(20, Prefs.fps) : Prefs.fps
-            lively: grip.pressed || spring.running || whirl.running || flash > 0
-            // full: the whole figure stands on the floor ring; close: from the thighs up, as on the agent screen
-            readonly property real tall: Prefs.pose === "close" ? 112 : Math.max(205, (info?.height ?? 0) * 1.16)
-            distance: tall / 2 / Math.tan(fov * Math.PI / 360)
-            frameY: Prefs.pose === "close" ? (info?.height ?? 190) - tall * 0.40 : tall * (0.5 - (1 - agentBox.floorAt))
-            onReadyChanged: if (ready) { flash = 1; if (Look.still) step(0.03); else Qt.callLater(win.greet) }      // a moment later, when it is known that they have poses of their own
-            onFinished: c => { if (c === "hello") agent.wish = {} }
+        width: Prefs.inside && agent.inside === 1 ? win.keeps : win.width; height: win.height
+        clip: Prefs.inside && agent.inside === 1
+        Item {
+            id: agentBox
+            readonly property real floorAt: 0.925
+            x: agent.poses ? 0 : -win.over; width: win.wide + win.over * (agent.poses ? 1 : 2); height: win.height
+            Agent {
+                id: agent
+                anchors.fill: parent
+                dir: Agents.dirOf(Prefs.agent)
+                accent: Agents.accent
+                running: win.visible && !win.asleep && !Look.still
+                turn: 0
+                mid: win.wide / 2 - agentBox.x
+                zoom: Prefs.pose === "close" ? 1.2 : 1.5
+                span: Agents.current.span ?? null
+                strip: win.keeps - Look.px(8)
+                inside: Prefs.inside ? 1 : 0
+                Behavior on inside { NumberAnimation { duration: Look.ms(520); easing.type: Easing.InOutCubic } }
+                fps: Ryoku.Perf.onBattery || Ryoku.Perf.saver ? Math.min(20, Prefs.fps) : Prefs.fps
+                lively: grip.pressed || spring.running || whirl.running || flash > 0
+                // full: the whole figure stands on the floor ring; close: from the thighs up, as on the agent screen
+                readonly property real tall: Prefs.pose === "close" ? 112 : Math.max(205, (info?.height ?? 0) * 1.16)
+                distance: tall / 2 / Math.tan(fov * Math.PI / 360)
+                frameY: Prefs.pose === "close" ? (info?.height ?? 190) - tall * 0.40 : tall * (0.5 - (1 - agentBox.floorAt))
+                onReadyChanged: if (ready) { flash = 1; if (Look.still) step(0.03); else Qt.callLater(win.greet) }      // a moment later, when it is known that they have poses of their own
+                onFinished: c => { if (c === "hello") agent.wish = {} }
+            }
         }
     }
     Whirl { id: near; anchors.fill: agentBox; t: whirl.t; way: win.way; front: true }
@@ -218,6 +227,7 @@ PanelWindow {
             onSwitchAsked: Stagehand.openSelect(win.output)
             onHelloAsked: win.greet()
             onPoseAsked: Prefs.set("pose", Prefs.pose === "full" ? "close" : "full")
+            onLockAsked: Prefs.set("inside", !Prefs.inside)
         }
     }
     Arrival { x: 0; width: win.wide; height: win.height; visible: Agents.known && (!Agents.has || Agents.busy !== ""); onPickAsked: Stagehand.openSelect(win.output) }

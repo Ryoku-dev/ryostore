@@ -269,6 +269,16 @@ class Shipped(unittest.TestCase):
             if agent.get("open"):
                 self.assertTrue(0.5 < agent.get("reach", 0) < 2.2, agent["id"])
 
+    def test_every_open_agent_can_be_kept_off_the_windows(self):
+        # the lock sizes her to these: how far right she is in each pose, and through each turn
+        for agent in (a for a in AGENTS if a.get("open")):
+            with self.subTest(agent["id"]):
+                span, poses = agent["span"], len(capture.load(ITEM / "data/moves" / f"{agent['id']}.bin")["shots"])
+                self.assertEqual((len(span["idle"]), len(span["go"])), (poses, poses))
+                self.assertEqual({len(way) for way in span["go"]}, {14})
+                for x in span["idle"] + sum(span["go"], []):
+                    self.assertTrue(0.2 < x <= agent["reach"] + 0.03, x)
+
     def test_every_wheel_goes_through_roll(self):
         # on Wayland Qt calls a mouse wheel a touchpad, and a bare WheelHandler takes only a mouse: Super+Tab did not scroll
         bare = [str(f.relative_to(ITEM)) for f in (ITEM / "qml").rglob("*.qml") if f.name != "Roll.qml" and "WheelHandler" in f.read_text()]
@@ -435,6 +445,16 @@ class Round(unittest.TestCase):
         for c, most in enumerate((1, 2, 0.15)):
             self.assertLess(max(abs(p[c]) for p in m["pos"]), most + 0.05)
 
+    def test_a_sheet_of_paper_keeps_its_corners(self):
+        # the paper streamers on Miyabi's sword came out as beads
+        rim = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+        pos = [(x, y, z) for z in (0.02, -0.02) for x, y in rim] * 2
+        nor = [(0, 0, z) for z in (1, -1) for _ in rim] + [(x * 0.7071, y * 0.7071, 0) for _ in (1, -1) for x, y in rim]
+        idx = [0, 1, 2, 0, 2, 3, 4, 6, 5, 4, 7, 6] + [8 + v for k in range(4) for v in (k, 4 + k, (k + 1) % 4, (k + 1) % 4, 4 + k, 4 + (k + 1) % 4)]
+        m = self.mesh(pos, nor, idx)
+        smooth.smooth(m)
+        self.assertLess(max(abs(c) for p in m["pos"] for c in p[:2]), 1.001)
+
     def test_what_lies_under_something_stays_under_it(self):
         # a bullet once swelled through its loop
         pos, nor, idx = self.tube(2.0)
@@ -445,6 +465,19 @@ class Round(unittest.TestCase):
         under = [p[0] * out[0] + p[2] * out[1] for p in m["pos"][28:] if 1 < p[1] < 3 and abs(p[0] * aside[0] + p[2] * aside[1]) < 0.3 and p[0] * out[0] + p[2] * out[1] > 0]
         self.assertTrue(made and under)
         self.assertLess(max(under), 1.9)
+
+    def test_a_lining_lies_inside_its_coat(self):
+        # both lay on the same spot, and the emblem on the back of the coat showed through the lining
+        pos, nor, idx = self.tube(2.0)
+        inner = [v for t in zip(*[iter(idx)] * 3) for v in (t[0], t[2], t[1])]
+        for coat, lining in ((idx, inner), (inner, idx)):       # files wind their triangles either way
+            m = self.mesh(pos, nor, coat + lining, [len(idx)] * 2)
+            m["materials"][0]["twoSided"], m["materials"][1]["twoSided"] = True, False
+            smooth.line(m)
+            far = [math.hypot(m["pos"][v][0], m["pos"][v][2]) for v in m["idx"]]
+            self.assertAlmostEqual(min(far[:len(idx)]), 2.0, 5)
+            self.assertTrue(all(1.98 < r < 1.99 for r in far[len(idx):]))
+            self.assertEqual({len(m[k]) for k in ("pos", "nor", "uv", "joints", "weights", "edges")}, {len(pos) + len(set(idx))})
 
 
 class Held(unittest.TestCase):

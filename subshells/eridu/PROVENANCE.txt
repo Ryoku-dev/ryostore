@@ -19,7 +19,7 @@ Their terms: no passing on, no taking parts for other models, no commercial use,
 changes to physics, weights, colours, spheres and toons are allowed. Eridu fetches the archive a person picks from the
 publisher's own server, checks it against the sum below, and prepares it on that person's computer. The modeller's
 readme is kept beside it in ~/.local/share/ryoku/eridu/agents/<id>/readme.txt.
-For the big picture on the stage that copy's coarse edges are drawn rounder there (bin/eridu/smooth.py); the archive itself stays as it was and
+For the big picture on the stage that copy's coarse edges are drawn rounder there, and a coat's lining lies a millimetre inside it (bin/eridu/smooth.py); the archive itself stays as it was and
 nothing changed is ever passed on.
 6081cbc6b568babe04c9ea858e993e6160baa330d5dce87b837b5898513b8633  ellen      https://activity.hdslb.com/blackboard/static/20240703/40370b1512d054e187721bf3fb452961/fFm31ndHAO.zip
 91f63d5f1d3edfe61d35ada55cc3ddfe8d2ac9b21149f33fd70a751c245d8ead  miyabi     https://activity.hdslb.com/blackboard/static/20241216/47cd746cc81b48cbb337ce6f1976bcab/qOXyji3wYu.zip
@@ -73,13 +73,13 @@ SAM 3D Body by Meta, as above. Hair, tail, jacket and pass card were played out 
 Neither the video, the tools nor their weights are in this item. The file holds joint angles and places only. The held poses, face,
 the living tail and the breeze are Eridu's own. Her claw cuffs are part of the archive above and go onto her hands on the person's computer.
 
-MOVES data/moves/anby.bin, rina.bin, burnice.bin, harumasa.bin
-The three poses of each and the turns between them follow their menu animations in the game, traced from two public videos: the one by
+MOVES data/moves/anby.bin, rina.bin, burnice.bin, harumasa.bin, miyabi.bin
+The poses of each, three or four, and the turns between them follow their menu animations in the game, traced from two public videos: the one by
 Elehayym named above, and a zoomed-out view by Unsorted Gaming Archive (https://youtu.be/BVV2u8mdUME), filmed with the mod
 https://gamebanana.com/mods/597945. The original animations: (C) miHoYo. The bodies were tracked with SAM 3D Body by Meta, as above, and
 laid over both views. Hair and clothes were played out in Unity 6 with the modeller's own bodies and joints. Neither the videos, the mod,
 the tools nor their weights are in this item. The files hold joint angles and places only. The living held poses, faces and the breeze are
-Eridu's own. Anby's sword and the two Bangboo beside Rina are part of the archives above and are put in place on the person's computer.
+Eridu's own. Anby's sword, Miyabi's katana and the two Bangboo beside Rina are part of the archives above and are put in place on the person's computer.
 
 DRAWN FOR ERIDU BY neur0map (GPL-3.0-only, see NOTICE)
 The wallpaper, patterns, shapes, element marks, the other agents' poses and motion, and every line of code. No file of the

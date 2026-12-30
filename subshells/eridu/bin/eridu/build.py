@@ -78,6 +78,7 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
             raise ValueError(f"{how['file']} is not in the archive")
         pmx.join(m, pmx.read_pmx(thing), how, "" if thing.parent == model.parent else f"{thing.parent.relative_to(model.parent)}/")
     whole, made = len(m["pos"]), smooth.smooth(m)
+    smooth.line(m)
     out.mkdir(parents=True, exist_ok=True)
     bones = m["bones"]
     find = {b["name"]: i for i, b in reversed(list(enumerate(bones)))}

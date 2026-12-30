@@ -49,7 +49,7 @@ Column {
             what: I18n.tr("Released for MikuMikuDance on the game's official event pages. Eridu does not contain them: your computer fetches the ones you pick and prepares them for the stage. Their makers forbid passing them on, taking parts from them, selling them and using them in adult works.") }
         Credit { role: I18n.tr("Jane's and Ju Fufu's poses and turns"); who: "miHoYo / unit_one, Elehayym"; url: "https://youtu.be/eEf-MVUxko0"
             what: I18n.tr("They follow her menu animation in the game, traced from the videos by unit_one and Elehayym (youtu.be/ipmfI06v3QE) with SAM 3D Body by Meta. Hair and tie were played out in Blender with mmd_tools.") }
-        Credit { role: I18n.tr("Anby's, Rina's, Burnice's and Harumasa's poses and turns"); who: "miHoYo / Elehayym, Unsorted Gaming Archive"; url: "https://youtu.be/BVV2u8mdUME"
+        Credit { role: I18n.tr("Anby's, Rina's, Burnice's, Harumasa's and Miyabi's poses and turns"); who: "miHoYo / Elehayym, Unsorted Gaming Archive"; url: "https://youtu.be/BVV2u8mdUME"
             what: I18n.tr("They follow their menu animations in the game, traced from the videos by Elehayym (youtu.be/ipmfI06v3QE) and Unsorted Gaming Archive with SAM 3D Body by Meta. Hair and clothes were played out in Unity.") }
         Credit { role: I18n.tr("Stage, light, cloth and the other movements"); who: "neur0map"; what: I18n.tr("Drawn and animated for Eridu. The portraits are pictures of the models above.") }
         Grid {

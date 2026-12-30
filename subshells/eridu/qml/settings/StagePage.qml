@@ -29,6 +29,7 @@ Column {
         Choice { key: "stage"; label: I18n.tr("Agent on the desktop"); note: I18n.tr("Off gives the whole screen back to your windows"); options: [["left", I18n.tr("On")], ["off", I18n.tr("Off")]] }
         Choice { visible: root.on; key: "width"; label: I18n.tr("Width of the stage"); options: [["slim", I18n.tr("Slim")], ["normal", I18n.tr("Normal")], ["wide", I18n.tr("Wide")]] }
         Choice { visible: root.on; key: "pose"; label: I18n.tr("Camera"); options: [["full", I18n.tr("Whole")], ["close", I18n.tr("Close")]] }
+        Switch { visible: root.on; key: "inside"; label: I18n.tr("Keep the agent off the windows"); note: I18n.tr("They step back until sleeves and weapons end beside your windows") }
     }
     Group {
         visible: root.on

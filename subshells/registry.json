@@ -1618,11 +1618,11 @@
     {
       "accent": "#F0E608",
       "author": "neur0map",
-      "description": "Jane Doe, Ju Fufu, Anby, Rina, Burnice or Harumasa stands on the left of your screen in 3D: they breathe, blink, glance at your windows, and turn into their next pose, weapon in hand, when you change workspace, while a film strip behind them winds to the next frame. Windows tile beside them, and clicks go through to the windows. More agents follow later. Everything around them is drawn new in the style of the game's own menus: black moulded capsules, volt yellow, leaning tiles, giant crawling letters. A free fan work, not made or endorsed by HoYoverse.\n\nWhat it touches\nNetwork: Downloads the 3D model of an agent from the official event page's file server (hdslb.com), only when you pick that agent, and once more when an update brings that agent new moves.\nRuns other programs: Runs its own eridu-agent tool (Python) to fetch and prepare agents, and Ryoku's own commands for wallpapers and power.\nCache: Keeps the agents you fetched, prepared for the stage, in ~/.local/share/ryoku/eridu; removing one on the agent screen deletes it.\nYour files: Reads ~/.face for your picture and the wallpaper folder for the wallpaper picker. Its terminal greeting, only when you turn it on, replaces ~/.config/fastfetch/config.jsonc and gives your own file back when you turn it off.\nOther settings: Stores its preferences in ~/.config/ryoku/subshells/eridu/settings.json.",
+      "description": "Jane Doe, Ju Fufu, Anby, Rina, Burnice, Harumasa or Miyabi stands on the left of your screen in 3D: they breathe, blink, glance at your windows, and turn into their next pose, weapon in hand, when you change workspace, while a film strip behind them winds to the next frame. Windows tile beside them, clicks go through to the windows, and one click on the name plate keeps the agent off them. More agents follow later. Everything around them is drawn new in the style of the game's own menus: black moulded capsules, volt yellow, leaning tiles, giant crawling letters. A free fan work, not made or endorsed by HoYoverse.\n\nWhat it touches\nNetwork: Downloads the 3D model of an agent from the official event page's file server (hdslb.com), only when you pick that agent, and once more when an update brings that agent new moves.\nRuns other programs: Runs its own eridu-agent tool (Python) to fetch and prepare agents, and Ryoku's own commands for wallpapers and power.\nCache: Keeps the agents you fetched, prepared for the stage, in ~/.local/share/ryoku/eridu; removing one on the agent screen deletes it.\nYour files: Reads ~/.face for your picture and the wallpaper folder for the wallpaper picker. Its terminal greeting, only when you turn it on, replaces ~/.config/fastfetch/config.jsonc and gives your own file back when you turn it off.\nOther settings: Stores its preferences in ~/.config/ryoku/subshells/eridu/settings.json.",
       "id": "eridu",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "11457f46cb65f9bc9bd2b6d19a443988b08f7adaa66fa626661b577d4e5cecd5",
+      "manifestSha256": "5f6c6797e141342ed486f2a37148131a8c394a95d7bca439c17f13e57bcf6612",
       "metadata": {
         "standaloneBar": true
       },
@@ -1631,102 +1631,102 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 3364609,
+          "bytes": 3369872,
           "files": 124,
           "name": "Eridu"
         },
         "cheatsheet/eridu-cheatsheet": {
-          "bytes": 3291518,
+          "bytes": 3296587,
           "files": 97,
           "name": "Eridu Handbook"
         },
         "clipboard/eridu-clipboard": {
-          "bytes": 3294675,
+          "bytes": 3299744,
           "files": 97,
           "name": "Eridu Clipboard"
         },
         "colorscheme/eridu-volt": {
-          "bytes": 3279112,
+          "bytes": 3284181,
           "files": 96,
           "name": "Eridu Volt"
         },
         "colorscheme/eridu-white": {
-          "bytes": 3278731,
+          "bytes": 3283800,
           "files": 96,
           "name": "Eridu White"
         },
         "desktop": {
-          "bytes": 16261769,
-          "files": 232,
+          "bytes": 18411958,
+          "files": 233,
           "name": "Eridu"
         },
         "desktopWidgets/eridu-widgets": {
-          "bytes": 3296608,
+          "bytes": 3301677,
           "files": 108,
           "name": "Eridu Widgets"
         },
         "dock/eridu-dock": {
-          "bytes": 3301017,
+          "bytes": 3306086,
           "files": 100,
           "name": "Eridu Dock"
         },
         "launcher/eridu-launcher": {
-          "bytes": 3316994,
+          "bytes": 3322063,
           "files": 101,
           "name": "Eridu App Select"
         },
         "lockscreen/eridu-lock": {
-          "bytes": 3297356,
+          "bytes": 3302425,
           "files": 96,
           "name": "Eridu Lock Screen"
         },
         "notification/eridu-notification": {
-          "bytes": 3288013,
+          "bytes": 3293082,
           "files": 96,
           "name": "Eridu Messages"
         },
         "osd/eridu-osd": {
-          "bytes": 3283826,
+          "bytes": 3288895,
           "files": 96,
           "name": "Eridu Meters"
         },
         "overview/eridu-overview": {
-          "bytes": 3301204,
+          "bytes": 3306273,
           "files": 98,
           "name": "Eridu Workspaces"
         },
         "polkit/eridu-polkit": {
-          "bytes": 3290169,
+          "bytes": 3295238,
           "files": 97,
           "name": "Eridu Permission"
         },
         "powerMenu/eridu-power": {
-          "bytes": 3296902,
+          "bytes": 3301971,
           "files": 99,
           "name": "Eridu Power"
         },
         "preset/eridu-default": {
-          "bytes": 3279167,
+          "bytes": 3284236,
           "files": 96,
           "name": "Eridu"
         },
         "recording/eridu-recording": {
-          "bytes": 3284072,
+          "bytes": 3289141,
           "files": 96,
           "name": "Eridu On Air"
         },
         "settings/eridu-settings": {
-          "bytes": 3287229,
+          "bytes": 3292513,
           "files": 96,
           "name": "Eridu"
         },
         "sidebar/eridu-control": {
-          "bytes": 3331257,
+          "bytes": 3336326,
           "files": 109,
           "name": "Eridu Control Menu"
         },
         "wallpaperPicker/eridu-wallpapers": {
-          "bytes": 3297064,
+          "bytes": 3302133,
           "files": 97,
           "name": "Eridu Wallpapers"
         }
@@ -1813,7 +1813,7 @@
         "widgets"
       ],
       "upstream": "",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "widgets": {
         "eridu-widgets": [
           {

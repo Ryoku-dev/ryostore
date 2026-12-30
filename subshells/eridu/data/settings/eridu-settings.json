@@ -76,6 +76,14 @@
           ]
         },
         {
+          "id": "inside",
+          "section": "stage",
+          "label": "Keep the agent off the windows",
+          "control": "toggle",
+          "key": "inside",
+          "default": false
+        },
+        {
           "id": "gaze",
           "section": "agent",
           "label": "Looks at your windows",

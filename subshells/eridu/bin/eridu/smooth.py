@@ -72,6 +72,8 @@ def once(m: dict) -> list:
             if tk[1][(tk[1].index(i) + 1) % 3] == j and tl[1][(tl[1].index(i) + 1) % 3] == j:
                 fold = -fold                               # the two are wound against each other
             ok = ok and fold > FOLD
+            d = sub(place[j], place[i])
+            ok = ok and (fold > TURN or dot(d, d) > 0.2 * min(size[k], size[l]))     # the corner of a sheet of paper, however it is shaded
         if ok:
             for x, y in pair:
                 boss[top(x)] = top(y)
@@ -192,3 +194,33 @@ def once(m: dict) -> list:
 
 def smooth(m: dict, rounds: int = 2) -> list:
     return [pair for _ in range(rounds) for pair in once(m)]
+
+
+def line(m: dict, gap: float = 1 / 80) -> None:
+    """A lining is drawn from its own side only and lies exactly on the cloth, so the cloth's print shows through it.
+    It moves a millimetre to the side it is seen from; `gap` is in the model's units."""
+    pos, idx, parts, at = m["pos"], m["idx"], [], 0
+    for mat in m["materials"]:
+        parts.append((mat, at, at + mat["count"]))
+        at += mat["count"]
+    cloth = {tuple(round(c, 4) for c in pos[k]) for mat, a, b in parts if mat.get("twoSided", True) for k in idx[a:b]}
+    out = sum(dot(cross(sub(pos[j], pos[i]), sub(pos[k], pos[i])), m["nor"][i]) for mat, a, b in parts if mat.get("twoSided", True) for i, j, k in zip(*[iter(idx[a:b])] * 3))
+    way = 1 if out > 0 else -1          # which side of a triangle is its front in this file
+    for mat, a, b in parts:
+        if mat.get("twoSided", True):
+            continue
+        face = {}
+        for i, j, k in zip(*[iter(idx[a:b])] * 3):
+            n = cross(sub(pos[j], pos[i]), sub(pos[k], pos[i]))
+            for v in (i, j, k):
+                face[v] = tuple(x + y for x, y in zip(face.get(v, (0, 0, 0)), n))
+        new = {}
+        for v, n in face.items():
+            if tuple(round(c, 4) for c in pos[v]) in cloth and dot(n, n) > 0:
+                new[v] = len(pos)
+                u = unit(n)
+                pos.append(tuple(p + way * gap * c for p, c in zip(pos[v], u)))
+                for key in ("nor", "uv", "joints", "weights", "edges"):
+                    m[key].append(m[key][v])
+        for e in range(a, b):
+            idx[e] = new.get(idx[e], idx[e])
