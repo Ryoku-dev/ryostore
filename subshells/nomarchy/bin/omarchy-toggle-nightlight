@@ -193,7 +193,7 @@ case $name in
     exec "${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/nomarchy/bin/omarchy-plugin-$action" "$id"
     ;;
   omarchy-weather-status) exec curl -fsS 'https://wttr.in/?format=3' ;;
-  omarchy-voxtype-config) exec ryoku-shell voice ;;
+  omarchy-voxtype-config) exec ryoku-shell hub open voice-typing ;;
   omarchy-voxtype-status) pgrep -x voxtype >/dev/null && echo running || echo stopped ;;
   omarchy-reminder) exec omarchy-shell nomarchy toggle omarchy.reminders '{}' ;;
   omarchy-agent-account-add)

@@ -1164,6 +1164,16 @@ Variants {
                         NumberAnimation { duration: 300; easing.type: Easing.OutCubic }
                     }
 
+                    // Ryoku: upstream DockContainer's plugin parts; "dock.item" draws after the apps.
+                    PluginParts {
+                        id: dockParts
+                        place: "dock.item"
+                        shown: dockWindow.visible
+                    }
+                    readonly property int partCount: dockWindow.editMode ? 0 : dockParts.ready.length
+                    readonly property int appTotal: dockAppsModel.count + (dockWindow.showRunningApps ? runningAppsModel.count : 0)
+                    readonly property int partSlots: partCount > 0 ? partCount + (appTotal > 0 ? 1 : 0) : 0
+
                     readonly property int placeholderCount: 6
                     property int totalItemCount: {
                         if (dockWindow.editMode) {
@@ -1172,7 +1182,7 @@ Variants {
                         let pinned = dockAppsModel.count;
                         let running = dockWindow.showRunningApps ? runningAppsModel.count : 0;
                         let hasSep = (pinned > 0 && running > 0);
-                        return pinned + (hasSep ? 1 : 0) + running;
+                        return pinned + (hasSep ? 1 : 0) + running + dockContainer.partSlots;
                     }
                     property int effectiveItemCount: {
                         if (dockWindow.enableScrolling && totalItemCount > 0) {
@@ -1247,16 +1257,16 @@ Variants {
                         let pinned = dockAppsModel.count;
                         let running = (dockWindow.showRunningApps && !dockWindow.editMode) ? runningAppsModel.count : 0;
                         let hasSep = (pinned > 0 && running > 0);
-                        let totalCount = pinned + running + (hasSep ? 1 : 0);
+                        let totalCount = pinned + running + (hasSep ? 1 : 0) + dockContainer.partSlots;
                         if (dockWindow.enableScrolling && totalCount > 0) {
                             let vis = Math.min(totalCount, Math.max(1, dockWindow.dockVisibleElements));
                             return vis * itemSize + Math.max(0, vis - 1) * itemSpacing;
                         }
                         let sepThickness = dockWindow.s(1);
-                        let appCount = pinned + running;
+                        let appCount = pinned + running + dockContainer.partCount;
                         if (appCount === 0) return 0;
                         let appsLen = appCount * itemSize;
-                        let sepLen = hasSep ? sepThickness : 0;
+                        let sepLen = (hasSep ? sepThickness : 0) + (dockContainer.partSlots > dockContainer.partCount ? sepThickness : 0);
                         let spacingsLen = Math.max(0, totalCount - 1) * itemSpacing;
                         return appsLen + sepLen + spacingsLen;
                     }
@@ -2441,6 +2451,36 @@ Variants {
                                                 }
                                             }
                                         }
+                                    }
+                                }
+
+                                // Ryoku: the plugins' dock items, behind their own separator.
+                                Item {
+                                    visible: dockContainer.partSlots > dockContainer.partCount
+                                    Layout.preferredWidth: visible ? (dockWindow.isVertical ? dockWindow.s(dockWindow.dockElementSize) : dockWindow.s(1)) : 0
+                                    Layout.preferredHeight: visible ? (dockWindow.isVertical ? dockWindow.s(1) : dockWindow.s(dockWindow.dockElementSize)) : 0
+                                    Layout.alignment: Qt.AlignCenter
+
+                                    BarKit.StyleRect {
+                                        anchors.centerIn: parent
+                                        width: dockWindow.isVertical ? Math.round(dockWindow.s(dockWindow.dockElementSize) * 0.5) : 1
+                                        height: dockWindow.isVertical ? 1 : Math.round(dockWindow.s(dockWindow.dockElementSize) * 0.5)
+                                        radius: AuditTheme.Theme.designRadius(1, AuditTheme.Theme.cuts.token)
+                                        color: Qt.alpha(ThemeBackend.dockLauncherSurface2, 0.7)
+                                    }
+                                }
+
+                                Repeater {
+                                    model: dockContainer.partCount > 0 ? dockParts.ready : []
+
+                                    delegate: DockPartButton {
+                                        required property var modelData
+                                        required property int index
+                                        host: dockWindow
+                                        dock: dockContainer
+                                        part: modelData.item
+                                        partIcon: modelData.entry.icon
+                                        itemIndex: dockContainer.appTotal + 2 + index
                                     }
                                 }
                             }

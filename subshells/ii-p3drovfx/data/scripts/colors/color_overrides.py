@@ -24,9 +24,12 @@ import re
 import subprocess
 import sys
 
-from materialyoucolor.hct import Hct
-from materialyoucolor.palettes.tonal_palette import TonalPalette
-from materialyoucolor.utils.color_utils import argb_from_rgb, rgba_from_argb
+try:
+    from materialyoucolor.hct import Hct
+    from materialyoucolor.palettes.tonal_palette import TonalPalette
+    from materialyoucolor.utils.color_utils import argb_from_rgb, rgba_from_argb
+except ImportError:  # not on Ryoku; `schemes` and `theme` only need matugen
+    pass
 
 KEY_ROLES = ("primary", "secondary", "tertiary", "surface")
 HEX_RE = re.compile(r"^#?[0-9a-fA-F]{6}$")

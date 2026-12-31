@@ -2,7 +2,7 @@
   "files": {
     "bin/omarchy": {
       "path": "bin/omarchy",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-agent": {
@@ -520,7 +520,7 @@
     },
     "bin/omarchy-restart-shell": {
       "path": "bin/omarchy-restart-shell",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-setup-security-fingerprint": {
@@ -636,12 +636,17 @@
     },
     "bin/omarchy-update": {
       "path": "bin/omarchy-update",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-update-available": {
       "path": "bin/omarchy-update-available",
       "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "upstream": "basecamp/omarchy"
+    },
+    "bin/omarchy-voxtype-config": {
+      "path": "bin/omarchy-voxtype-config",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "bin/omarchy-weather-icon": {
@@ -1484,7 +1489,7 @@
     },
     "data/default/omarchy/omarchy-menu.jsonc": {
       "path": "default/omarchy/omarchy-menu.jsonc",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "data/default/omarchy/shortcuts": {
@@ -1505,7 +1510,7 @@
     },
     "data/default/themed/shell.toml.tpl": {
       "path": "default/themed/shell.toml.tpl",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/afterglow/colors.toml": {
@@ -1974,7 +1979,7 @@
     },
     "qml/Host.qml": {
       "path": "shell/shell.qml",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "qml/covers/ShutdownCover.qml": {
@@ -3277,7 +3282,7 @@
     },
     "qml/plugins/dock/DockWindow.qml": {
       "path": "shell/plugins/dock/DockWindow.qml",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/emojis/EmojiSearch.js": {
@@ -3540,11 +3545,8 @@
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/clock/BarWidget.qml": {
-      "blob": "08eb4567e3698ea3d554a687b2a178d7d1e1f274",
       "path": "shell/plugins/panels/clock/BarWidget.qml",
-      "sha256": "6c3d7c7ff7c856337f20b185c45a12660f8212645955285e375026a6748d9ec4",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
-      "transformed": "9075701ed8fc7d02ae87b0c98646867ea046a2165373fa045c0c9e5da6146e39",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/clock/Model.js": {
@@ -3830,7 +3832,7 @@
     },
     "qml/plugins/panels/network/Panel.qml": {
       "path": "shell/plugins/panels/network/Panel.qml",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/panels/network/manifest.json": {
@@ -4004,7 +4006,7 @@
     },
     "qml/plugins/services/battery/Service.qml": {
       "path": "shell/plugins/services/battery/Service.qml",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/services/battery/manifest.json": {
@@ -4045,6 +4047,11 @@
       "sha256": "7d31e2e9cb8476fca4703e44b29e0e5faed4f44ed0565b58ecd7b36a78757cd0",
       "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
       "transformed": "7d31e2e9cb8476fca4703e44b29e0e5faed4f44ed0565b58ecd7b36a78757cd0",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/visible-hotkeys/VisibleHotkeys.qml": {
+      "path": "shell/plugins/visible-hotkeys/VisibleHotkeys.qml",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "qml/plugins/visible-hotkeys/manifest.json": {
@@ -4123,7 +4130,7 @@
     },
     "qml/services/ThemeLayout.js": {
       "path": "shell/services/ThemeLayout.js",
-      "since": "93063398379c01d5b9fa3e21bb6b31f39112235f",
+      "since": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "upstream": "basecamp/omarchy"
     },
     "qml/services/desktop-entries.sh": {

@@ -631,8 +631,47 @@ QtObject {
     }
 
     // Opens centered settings panel on the specified screen.
-    function openSettings(screenName) {
-        RyokuSession.openHub("subshell-settings")
+    function openSettings(screenName, category) {
+        closeAgent()
+        settingsPendingExternalCmd = null
+        settingsReturnScreenName = ""
+        settingsReturnCategory = ""
+        settingsScreenName = screenName
+        if (category) settingsGroup = category
+        settingsOpen = true
+        claimInteraction("settings", screenName)
+    }
+
+    // Temporarily closes Settings, waits for full visual release, runs an external tool, then reopens Settings.
+    function runExternalFromSettings(category, command) {
+        if (!settingsOpen || settingsExternalProc.running || !Array.isArray(command) || !command.length) return false
+        settingsReturnScreenName = settingsScreenName
+        settingsReturnCategory = category || ""
+        settingsPendingExternalCmd = command
+        closeSettings()
+        return true
+    }
+
+    // Launches the queued external command once Settings has fully finished closing.
+    function notifySettingsReleased() {
+        if (settingsOpen || !settingsPendingExternalCmd || settingsExternalProc.running) return
+        var cmd = settingsPendingExternalCmd
+        settingsPendingExternalCmd = null
+        settingsExternalProc.command = cmd
+        settingsExternalProc.running = true
+    }
+
+    property Process settingsExternalProc: Process {
+        onExited: {
+            var screenName = root.settingsReturnScreenName
+            var category = root.settingsReturnCategory
+            root.settingsReturnScreenName = ""
+            root.settingsReturnCategory = ""
+            if (!screenName || !Quickshell.screens.length) return
+            var exists = Quickshell.screens.some(function(s) { return s.name === screenName })
+            if (!exists) screenName = Quickshell.screens[0].name
+            root.openSettings(screenName, category)
+        }
     }
 
     // Toggles centered settings panel visibility for the specified screen.

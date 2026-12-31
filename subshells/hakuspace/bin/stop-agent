@@ -1,0 +1,15 @@
+#!/bin/sh
+# Stops the agent's model server when HakuSpace is switched away, with the maker's
+# own command and the same folders the panel gives it. --check: 1 while it serves.
+part=${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/hakuspace/parts/tensey-agent
+[ -d "$part/src/tensey_agent" ] && [ ! -L "$part" ] || exit 0
+agent() {
+    keeps=$part/../../data
+    env XDG_CONFIG_HOME="$keeps/config" XDG_DATA_HOME="$keeps/share" XDG_STATE_HOME="$keeps/state" \
+        XDG_CACHE_HOME="$keeps/cache" python3 -I -B "$part/src/tensey_agent" --json "$1" 2>/dev/null
+}
+if [ "${1:-}" = --check ]; then
+    ! agent status | grep -qE '"state": *"(ready|restart required)"'
+    exit
+fi
+agent stop >/dev/null || :

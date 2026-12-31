@@ -48,11 +48,50 @@ preferences without replacing canonical files. See README.md for the entry map.
 No Omarchy trademark, logo or endorsement is claimed. Omarchy is not responsible
 for this modified port.
 
-Omarchy's theme backgrounds (themes/<name>/backgrounds/) are not included, and
-the theme presets set no wallpaper. The images are third-party artwork that
-Omarchy publishes without a licence for each image (for example
-catppuccin/1-totoro.webp and lumon/01-united-in-severance.webp). Omarchy's MIT
-licence covers its own work, not that art.
+The cursor drawings in data/themes/*/cursors and the control settings in
+data/themes/*/shell.toml of the five retro themes are Omarchy's (MIT).
+bin/omarchy-theme-extras follows its default/cursors/render.py. On a click it
+fetches those themes' icons, fonts and sound from the same repository: ChicagoFLF
+(public domain), Omadore (SIL OFL 1.1) and MicroKnight (GPL with font exception).
+The themes' own icon fonts carry no licence of their own and fall under Omarchy's MIT.
+
+Intro and loop videos are not included either; on a click, those listed in
+data/videos.json are fetched from omacom/omarchy-themes-intros and
+omacom/omarchy-themes-loops (MIT). The Vantablack intro is signed @samdape.
+
+Omarchy's theme backgrounds are not included, and the theme presets set no
+wallpaper. On a click, the pictures listed in data/backgrounds.json are fetched
+from omacom/omarchy-themes-backgrounds (MIT). Pictures whose owner is plainly
+someone else (for example catppuccin/1-totoro.webp and
+lumon/01-united-in-severance.webp) are not offered.
+
+
+Giants theme portraits. The pictures of the Giants theme are fetched on a click like the rest, but the
+portraits inside them keep their own licences, not MIT. Wallpapers made from a CC BY-SA portrait are shared
+under that same licence. Edgar F. Codd's picture is not offered (a non-free portrait).
+
+- Alan Turing: AI-made illustration, reference photo by Elliott & Fry (public domain),
+  https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg
+- Claude Shannon: Bell Telephone Laboratories / Tekniska museet, public domain,
+  https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069.jpg
+- John von Neumann: Los Alamos National Laboratory, public domain,
+  https://commons.wikimedia.org/wiki/File:HD.3F.191_(11239892036).jpg
+- Grace Hopper: U.S. Navy / James S. Davis, public domain,
+  https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg
+- Frances E. Allen: Rama, CC BY-SA 2.0 fr (https://creativecommons.org/licenses/by-sa/2.0/fr/),
+  https://commons.wikimedia.org/wiki/File:Allen_mg_2541-c.jpg
+- John McCarthy: null0, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/),
+  https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg
+- Edsger Dijkstra: Andreas F. Borchert, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/),
+  https://commons.wikimedia.org/wiki/File:Edsger_Dijkstra_1994.jpg
+- Tony Hoare: Rama, CC BY-SA 2.0 fr (https://creativecommons.org/licenses/by-sa/2.0/fr/),
+  https://commons.wikimedia.org/wiki/File:Sir_Tony_Hoare_IMG_5102.jpg
+- Donald Knuth: orcmid, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/),
+  https://commons.wikimedia.org/wiki/File:2012-06-16_Don_Knuth_on_An_Algorithmic_View_of_the_Universe.jpg
+- Ken Thompson: AI-made illustration, reference photo by A.C.Diller, CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg
+- Dennis Ritchie: Denise Panyik-Dale, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/),
+  https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_(right)_Receiving_Japan_Prize.jpeg
 
 The Omarchy OSD's `osd` IPC target (plugins/osd/Osd.qml), which Ryoku answers
 itself, is `nomarchy-osd`; the omarchy-shell helpers and the app library's

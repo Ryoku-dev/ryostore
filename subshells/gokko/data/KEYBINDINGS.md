@@ -128,7 +128,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/macshell/MacDock.qml
 
 - L745 `Shortcut { sequences: [&quot;Escape&quot;, &quot;Ctrl+W&quot;]; onActivated: prefsWindow.visible = false }`; keys: ESCAPE / CTRL+W (ea8399142f8dd6b0)
-- L4456 `+ &quot;d=\&quot;${XDG_DATA_HOME:-$HOME/.local/share}/Trash\&quot;; &quot;`; keys: dynamic (b8a4ed6cb7cf93b4)
+- L4458 `+ &quot;d=\&quot;${XDG_DATA_HOME:-$HOME/.local/share}/Trash\&quot;; &quot;`; keys: dynamic (b8a4ed6cb7cf93b4)
 
 ### qml/macshell/MacWidgets.qml
 

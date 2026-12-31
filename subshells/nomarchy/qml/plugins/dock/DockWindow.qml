@@ -62,7 +62,7 @@ PanelWindow {
   }
   // An auto dock is glassy once its workspace has a window, and clear on
   // the wallpaper of an empty one.
-  readonly property bool glassy: !!dock && !inBar && (dock.background === "glassy" || (dock.background === "auto" && occupied))
+  readonly property bool glassy: !!dock && (dock.background === "glassy" || (dock.background === "auto" && occupied))
   // Off, it still comes out for minimized windows nothing else brings back.
   // Ryoku: the Stage Editor framing this screen keeps the dock out and drawn,
   // fullscreen or auto-hide or not, as it does every dock design.
@@ -81,17 +81,16 @@ PanelWindow {
   readonly property bool tucked: autohide && !(revealed || menuOpen || dragging || movingDock || holdOpen || insertIndex >= 0)
   readonly property bool contentShown: shown && !tucked
 
-  readonly property int gap: inBar ? 0 : Style.spacing.xs
-  readonly property int fullIconInset: inBar ? Style.spacing.xs : Style.spacing.md
+  readonly property int gap: Style.spacing.xs
   // A theme's icons go no larger than lets the default apps fit a small screen.
   readonly property int fullIconSize: Math.round(Math.max(16, Math.min(64, Number(Border.value("dock", "icon-size")) || 36)) * Style.fontScale)
-  readonly property int fullSlotSize: inBar ? dock.shell.bar.barSizeFor(screen.name) : fullIconSize + fullIconInset * 2
+  readonly property int fullSlotSize: fullIconSize + Style.spacing.md * 2
   // Shrinks when more apps than fit are on the dock. The window's length is the
   // room the bar leaves, and its thickness stays that of full slots.
   readonly property int slotSize: DockModel.slotSize(fullSlotSize, (vertical ? window.height : window.width) - gap * 2, (dock ? dock.itemModel.count : 0) + (externalDragging ? 2 : 1))
   // Each slot includes the gap at the screen edge. These offsets keep the
   // icons and shelf inset when the extra space comes before them.
-  readonly property int iconInset: Math.round(fullIconInset * slotSize / fullSlotSize)
+  readonly property int iconInset: Math.round(Style.spacing.md * slotSize / fullSlotSize)
   readonly property int iconSize: slotSize - iconInset * 2
   readonly property int leftInset: position === "left" ? gap : 0
   readonly property int topInset: position === "top" ? gap : 0
@@ -99,11 +98,11 @@ PanelWindow {
   readonly property real pulseOpacity: 0.7
   // Room inward of the dock for its menus: the tallest, the apps button's,
   // has five rows.
-  readonly property int popupRoom: Style.spacing.popupRowHeight * 5 + menu.contentTopInset + menu.contentBottomInset + gap * 2
+  readonly property int popupRoom: Style.spacing.popupRowHeight * 5 + Style.spacing.sm * 2 + Style.normalBorderWidth * 2 + gap * 2
   // A submenu opens beside the menu, which a vertical dock needs the width for.
   // It is as wide as the widest choice any of the submenus holds, so none is
   // clipped by the window, and the window does not resize as one opens.
-  readonly property int submenuRoom: Math.max(Style.space(140), Math.ceil(submenu.widestOf(false))) + submenu.contentLeftInset + submenu.contentRightInset + gap
+  readonly property int submenuRoom: Math.max(Style.space(140), Math.ceil(submenu.widestOf(false))) + Style.spacing.sm * 2 + Style.normalBorderWidth * 2 + gap
   // Icons pop away from the screen edge.
   readonly property int popOrigin: position === "top" ? Item.Top
     : position === "left" ? Item.Left
@@ -202,7 +201,6 @@ PanelWindow {
     window.dock.moveScreen = null
   }
   // The bar's edge, which the dock keeps off. A hidden bar holds none.
-  readonly property bool inBar: !!dock && dock.inBar && barEdge !== ""
   // Ryoku: the dock works it out, from the Nomarchy bar or Ryoku's own.
   readonly property string barEdge: dock ? dock.barEdge : ""
 
@@ -368,9 +366,9 @@ PanelWindow {
   WlrLayershell.layer: window.stageEditing ? WlrLayer.Overlay : WlrLayer.Top
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
   // Kept clear of the bar's reserved edge, without reserving one of its own:
-  // floating windows go where they are put. In the bar it is on that edge.
+  // floating windows go where they are put.
+  exclusionMode: ExclusionMode.Normal
   exclusiveZone: 0
-  exclusionMode: window.inBar ? ExclusionMode.Ignore : ExclusionMode.Normal
 
   anchors {
     top: window.surfaceEdge !== "bottom"
@@ -980,8 +978,8 @@ PanelWindow {
     readonly property bool running: !!item && item.windows.length > 0
 
     visible: window.contentShown && (!!item || window.settingsMenu)
-    width: Math.max(Style.space(140), menuColumn.implicitWidth) + contentLeftInset + contentRightInset
-    height: menuColumn.implicitHeight + contentTopInset + contentBottomInset
+    width: Math.max(Style.space(140), menuColumn.implicitWidth) + padding * 2
+    height: menuColumn.implicitHeight + padding * 2
     x: window.popupX(window.menuSlot, menu)
     y: window.popupY(window.menuSlot, menu)
     radius: Style.cornerRadius
@@ -1023,7 +1021,7 @@ PanelWindow {
 
       PopupMenuRow {
         id: visibilityRow
-        visible: window.settingsMenu && !window.inBar
+        visible: window.settingsMenu
         text: Commons.I18n.t("dock.visibility")
         submenu: true
         submenuBefore: window.submenuBefore
@@ -1034,7 +1032,7 @@ PanelWindow {
 
       PopupMenuRow {
         id: backgroundRow
-        visible: window.settingsMenu && !window.inBar
+        visible: window.settingsMenu
         text: Commons.I18n.t("dock.background")
         submenu: true
         submenuBefore: window.submenuBefore
@@ -1093,8 +1091,8 @@ PanelWindow {
       : null
 
     visible: menu.visible && window.settingsMenu && !!row
-    width: Math.max(Style.space(140), Math.ceil(widestOf(true))) + contentLeftInset + contentRightInset
-    height: submenuColumn.implicitHeight + contentTopInset + contentBottomInset
+    width: Math.max(Style.space(140), Math.ceil(widestOf(true))) + padding * 2
+    height: submenuColumn.implicitHeight + padding * 2
     x: window.submenuX(submenu)
     y: window.submenuY(row, submenu)
     radius: Style.cornerRadius

@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# omarchy:summary=Download a theme from Omarchy's community catalogue
+# omarchy:args=[--agreed] <theme-name>
+"""A community theme is data: only its colours and pictures are kept.
+
+community_parts.py downloads the repository at the commit the catalogue names; this takes
+colour lines and images out of it and throws the rest away. Nothing in it is run.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+CATALOG = os.environ.get("OMARCHY_THEME_CATALOG_URL", "https://cdn.themes.omarchy.org/v1")
+SLUG = re.compile(r"[a-z0-9_][a-z0-9._+-]*")
+LINE = re.compile(r'\s*(mode\s*=\s*"(dark|light)"|[a-z][a-z0-9_]*\s*=\s*"#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?")?\s*(#.*)?')
+IMAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._+()-]*\.(png|jpe?g|webp)", re.IGNORECASE)
+HERE = Path(__file__).resolve().parent
+
+
+def community():
+    data = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    return Path(data, "ryoku", "community-parts", "nomarchy")
+
+
+def parts(*args):
+    done = subprocess.run([sys.executable, str(HERE / "community_parts.py"), "nomarchy", *args],
+                          capture_output=True, text=True)
+    answer = json.loads(done.stdout or "{}")
+    if not answer.get("ok"):
+        sys.exit(f"Error: {answer.get('error', 'the download failed')}".replace("\n", " "))
+    return answer
+
+
+def keep(source, target):
+    """The colour lines and pictures of a downloaded theme, and nothing else."""
+    def plain(path):  # no link anywhere between the theme's folder and the file
+        return path.is_file() and path.resolve() == source.resolve() / path.relative_to(source)
+
+    colors = source / "colors.toml"
+    if not plain(colors):
+        sys.exit("Error: This theme has no colors.toml, so there is nothing to apply.")
+    lines = colors.read_text(encoding="utf-8", errors="replace").splitlines()
+    (target / "colors.toml").write_text("".join(f"{line}\n" for line in lines if LINE.fullmatch(line)), encoding="utf-8")
+    if plain(source / "light.mode"):
+        (target / "light.mode").touch()
+    for picture in [*source.glob("preview.*"), *source.glob("backgrounds/*")]:
+        if plain(picture) and IMAGE.fullmatch(picture.name):
+            (target / picture.relative_to(source)).parent.mkdir(exist_ok=True)
+            shutil.copyfile(picture, target / picture.relative_to(source))
+
+
+def fetch(name):
+    if not SLUG.fullmatch(name):
+        sys.exit(f"Error: '{name}' is not a theme name.")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f"{CATALOG}/themes/{name}.json",
+                                    headers={"User-Agent": "ryoku-subshell"}), timeout=20) as response:
+            entry = json.loads(response.read(1 << 20))
+        repo = re.fullmatch(r"https://github\.com/([^/]+/[^/]+?)(\.git)?/?", entry["repo"]).group(1)
+        commit = entry["commit"]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        sys.exit(f"Error: themes.omarchy.org lists no version of '{name}'.")
+    theme = community() / "themes" / name
+    marker = theme / ".commit"
+    if marker.is_file() and marker.read_text().strip() == commit:
+        return
+    part = parts("install", repo, "--commit", commit, "--name", name)["part"]
+    new = theme.with_name(f".{name}.new")
+    try:
+        shutil.rmtree(new, ignore_errors=True)
+        new.mkdir(parents=True)
+        keep(Path(part["path"]), new)
+        (new / ".commit").write_text(commit + "\n")
+        shutil.rmtree(theme, ignore_errors=True)
+        new.rename(theme)
+    finally:
+        shutil.rmtree(new, ignore_errors=True)
+        parts("remove", name)
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args[:1] == ["--agreed"]:  # the caller's page showed the warning
+        parts("agree")
+        args = args[1:]
+    if len(args) != 1:
+        sys.exit("Usage: omarchy-theme-fetch [--agreed] <theme-name>")
+    fetch(args[0])

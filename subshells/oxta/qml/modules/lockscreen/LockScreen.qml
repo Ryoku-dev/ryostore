@@ -180,6 +180,11 @@ FocusScope {
 
         property date currentTime: new Date()
 
+        // Ryoku: no edition ships the clock's face, so the lock brings its own.
+        FontLoader {
+            source: Qt.resolvedUrl("../../assets/fonts/LeagueGothic.ttf")
+        }
+
         Row {
             id: clockRow
             spacing: 0

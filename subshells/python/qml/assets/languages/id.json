@@ -1731,6 +1731,112 @@
         "interval": "Setiap 15 menit"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "Pasang",
+        "cancel": "Batal",
+        "permissions": "Plugin ini meminta akses ke",
+        "no_permissions": "Plugin ini tidak meminta izin",
+        "failed": "Plugin tidak dapat dibaca",
+        "installing": "Memasang plugin...",
+        "updating": "Memperbarui plugin..."
+      },
+      "installed": {
+        "title": "Plugin terpasang",
+        "count": "{count} terpasang",
+        "empty": "Belum ada plugin yang terpasang",
+        "empty_marketplace": "Temukan plugin di pasar",
+        "browse": "Jelajahi plugin",
+        "filter": "Filter plugin terpasang",
+        "no_results": "Tidak ada plugin yang cocok dengan pencarian"
+      },
+      "update": {
+        "check": "Periksa pembaruan",
+        "none": "Semua plugin sudah terbaru",
+        "available": "{count} pembaruan tersedia",
+        "button": "Perbarui",
+        "all": "Perbarui semua",
+        "new_permissions": "Beberapa pembaruan meminta izin baru",
+        "others": "Perbarui yang lain"
+      },
+      "source": {
+        "bundled": "Bawaan",
+        "nix": "Nix"
+      },
+      "problems_count": "{count} masalah",
+      "safe": {
+        "title": "Nonaktifkan semua plugin",
+        "desc": "Tidak memuat plugin apa pun, berguna saat shell bermasalah",
+        "env_notice": "Mode aman aktif melalui SERPANTINUM_NO_PLUGINS=1",
+        "paused_notice": "Semua plugin dijeda",
+        "reenable": "Aktifkan kembali",
+        "crash_notice": "Shell mogok dua kali berturut-turut, jadi plugin dimatikan sampai Anda menyalakannya atau memulai ulang shell"
+      },
+      "problems": "Masalah",
+      "revoked_notice": "Tidak dimuat, plugin ini telah dicabut",
+      "unchecked_notice": "Belum diperiksa oleh Serpantinum. Hanya dapat diperbarui dari terminal",
+      "permissions": "Izin",
+      "unknown_permission": "Izin tidak dikenal",
+      "reload": "Muat ulang",
+      "open_folder": "Buka folder",
+      "open_log": "Buka log",
+      "remove": "Hapus",
+      "remove_data": "Hapus beserta data",
+      "confirm_click": "Klik lagi untuk mengonfirmasi",
+      "settings": "Pengaturan plugin",
+      "settings_unavailable": "Aktifkan plugin untuk melihat pengaturannya",
+      "contributions": "Menyediakan",
+      "contrib": {
+        "barModules": "Modul bar",
+        "widgets": "Widget",
+        "windows": "Jendela",
+        "popups": "Popup",
+        "launcher": "Penyedia peluncur",
+        "quickActions": "Aksi cepat",
+        "settingsTabs": "Tab pengaturan",
+        "settingsCards": "Kartu pengaturan",
+        "menuItems": "Item menu",
+        "additions": "Tambahan pada jendela",
+        "ipc": "Metode IPC"
+      },
+      "additions": {
+        "title": "Di jendela shell",
+        "desc": "Matikan yang tidak ingin Anda lihat",
+        "desktop_menu": "Menu desktop"
+      },
+      "managed_nix": "Dikelola oleh Nix",
+      "live_reload": "Muat ulang langsung",
+      "badge": {
+        "checked": "Diperiksa",
+        "local": "Lokal",
+        "unchecked": "Belum diperiksa",
+        "revoked": "Dicabut",
+        "disabled": "Nonaktif"
+      },
+      "popup": {
+        "title": "Pasang plugin ini?",
+        "update_title": "Perbarui plugin ini?",
+        "already": "Plugin ini sudah terpasang",
+        "done": "Plugin terpasang",
+        "checked": "Diperiksa oleh Serpantinum",
+        "adds": "Yang ditambahkan",
+        "new": "Baru",
+        "no_sandbox": "Plugin tidak dijalankan dalam sandbox. Plugin berjalan dengan akses penuh Anda, dan mematikan sebuah izin hanya mematikan fungsi bantu shell yang terkait.",
+        "open_settings": "Buka pengaturan",
+        "close": "Tutup",
+        "failed": "Plugin tidak dapat dipasang",
+        "not_approved": "Hanya plugin dari pasar yang dapat dipasang di sini",
+        "revoked": "Plugin ini telah dicabut dari pasar",
+        "updated": "Plugin diperbarui",
+        "updated_many": "Semua plugin diperbarui",
+        "reloading": "Memuat ulang shell..."
+      },
+      "programs": {
+        "title": "Program yang digunakan",
+        "missing": "tidak terpasang",
+        "optional": "opsional"
+      }
+    },
     "ryoku": {
       "not_offered": "Tidak tersedia di Ryoku"
     }
@@ -3412,7 +3518,7 @@
       },
       "theme-control": {
         "label": "Kontrol tema",
-        "desc": "Beralih preset tema dan warna Matugen"
+        "desc": "Beralih preset tema, warna Matugen, dan ikon shell"
       },
       "power": {
         "label": "Aksi daya",

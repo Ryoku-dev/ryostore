@@ -5,12 +5,25 @@ DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
 CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
 OMARCHY_ROOT=${OMARCHY_PATH:-$DATA_HOME/ryoku/nomarchy}
 
-printf '%s\n' 'Wallpaper (Ryoku)'
-{
+COMMUNITY_THEMES=$DATA_HOME/ryoku/community-parts/nomarchy/themes
+
+# --folders prints each theme's folder name, for the pickers that go on to read the folder.
+folders() {
   if [[ -d $CONFIG_HOME/omarchy/themes ]]; then
     find -H "$CONFIG_HOME/omarchy/themes" -mindepth 1 -maxdepth 1 \( -type d -o -type l \) -printf '%f\n'
   fi
   if [[ -d $OMARCHY_ROOT/themes ]]; then
     find -H "$OMARCHY_ROOT/themes" -mindepth 1 -maxdepth 1 -type d -printf '%f\n'
   fi
-} | LC_ALL=C sort -u | grep -v '^ryoku$' | sed -E 's/(^|-)([a-z])/\1\u\2/g; s/-/ /g'
+  if [[ -d $COMMUNITY_THEMES ]]; then
+    find "$COMMUNITY_THEMES" -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n'
+  fi
+}
+
+if [[ ${1:-} == --folders ]]; then
+  folders | LC_ALL=C sort -u
+  exit
+fi
+
+printf '%s\n' 'Wallpaper (Ryoku)'
+folders | LC_ALL=C sort -u | grep -v '^ryoku$' | sed -E 's/(^|-)([a-z])/\1\u\2/g; s/-/ /g'

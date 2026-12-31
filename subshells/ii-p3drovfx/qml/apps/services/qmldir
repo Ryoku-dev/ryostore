@@ -36,3 +36,12 @@ singleton GitService 1.0 GitService.qml
 singleton LatexRenderer 1.0 LatexRenderer.qml
 singleton StudyService 1.0 StudyService.qml
 singleton WellbeingService 1.0 WellbeingService.qml
+singleton CalculatorService 1.0 CalculatorService.qml
+singleton WeatherAppService 1.0 WeatherAppService.qml
+singleton LyricsService 1.0 LyricsService.qml
+singleton VitalsService 1.0 VitalsService.qml
+singleton VitalsTypes 1.0 VitalsTypes.qml
+singleton SoundService 1.0 SoundService.qml
+singleton SpacesService 1.0 SpacesService.qml
+singleton SpecialDates 1.0 SpecialDates.qml
+singleton ProgramsService 1.0 ProgramsService.qml

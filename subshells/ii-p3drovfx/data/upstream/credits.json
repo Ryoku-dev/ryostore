@@ -79,6 +79,151 @@
       "author": "carlos",
       "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
       "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "23c1981272fe8a5ccb129d268939d0ebc7bb4870",
+      "subject": "[subshells] ii-p3drovfx 1.3.4: programs"
+    },
+    {
+      "author": "carlos",
+      "sha": "fd4fbfd88e0b7ce8bba71b4f51d8fd0dc56a5856",
+      "subject": "[catalogue] ii-p3drovfx 1.3.3: regenerate on today's unstable-dev"
+    },
+    {
+      "author": "carlos",
+      "sha": "a16ff5d991e6b8bfe4ed7802c388e16e2395f10a",
+      "subject": "[subshells] ii-p3drovfx 1.3.3: no button that ends the shell"
+    },
+    {
+      "author": "carlos",
+      "sha": "8481a5e5e67be6604cd15c4a056c2cbec35900cf",
+      "subject": "[catalogue] ii-p3drovfx: renew three stale shortcut ledger entries"
+    },
+    {
+      "author": "carlos",
+      "sha": "a976f55a4347207a65078d577ff9fd4c911ba4b0",
+      "subject": "[catalogue] ii-p3drovfx 1.3.2: regenerate after music"
+    },
+    {
+      "author": "carlos",
+      "sha": "6fd12f9d2c68025db6adb658e4fc8e7ffffad05b",
+      "subject": "[subshells] ii-p3drovfx: card notes on their own line, no pins without an app"
+    },
+    {
+      "author": "carlos",
+      "sha": "fb3520b47745f3ee940ec4e36d753a47fdae1f92",
+      "subject": "[subshells] ii-p3drovfx: announce the shortcuts of 1.3.1"
+    },
+    {
+      "author": "carlos",
+      "sha": "9249e3c52a6fdcdf15ae8207168335a770acda3d",
+      "subject": "[subshells] ii-p3drovfx 1.3.1: extensions, pictures, readable labels"
+    },
+    {
+      "author": "carlos",
+      "sha": "a0c7265d11f72560230d12a3689d75e5efef45a0",
+      "subject": "[subshells] ii-p3drovfx: pin apps Ryoku ships, readable section text"
+    },
+    {
+      "author": "carlos",
+      "sha": "a35ef5126358991605f83e19eda2a1a1795aba7a",
+      "subject": "[subshells] ii-p3drovfx: fetch product pictures on click, readable fonts"
+    },
+    {
+      "author": "carlos",
+      "sha": "a98e090270349bdf7acccf64ed0a71725fc02a90",
+      "subject": "[subshells] ii-p3drovfx: say what an extension needs before it is added"
+    },
+    {
+      "author": "carlos",
+      "sha": "eff8cb30e7c4a96e743e53985063b422cb9a585b",
+      "subject": "[subshells] ii-p3drovfx: ask for the parts once per shell start"
+    },
+    {
+      "author": "carlos",
+      "sha": "cb36cd0963537fd8c59bfdd0e6073b0da510ebaa",
+      "subject": "[catalogue] ii-p3drovfx 1.3.0: regenerate on today's unstable-dev"
+    },
+    {
+      "author": "carlos",
+      "sha": "a8b49c0bd2538ae1f139e090f5b2646aa69f4d4c",
+      "subject": "[subshells] ii-p3drovfx: pass widget inputs only where declared"
+    },
+    {
+      "author": "carlos",
+      "sha": "69eb0cda1e07cbd9ef10b861af5a57492403ad8c",
+      "subject": "[subshells] ii-p3drovfx: others' parts load, and widgets have desktop slots"
+    },
+    {
+      "author": "carlos",
+      "sha": "741a088f2835914c7305864aa571382f77fdc319",
+      "subject": "[catalogue] ii-p3drovfx: generated files after the rebase"
+    },
+    {
+      "author": "carlos",
+      "sha": "8be57a813623594a367f395009011a7940c261e7",
+      "subject": "[subshells] ii-p3drovfx: one switch also turns desktop widgets off"
+    },
+    {
+      "author": "carlos",
+      "sha": "5a6f12b40eccf82d80ed5fcc3f1f12f750654c57",
+      "subject": "[subshells] ii-p3drovfx: the maker's theme files; guard newly enabled ones"
+    },
+    {
+      "author": "carlos",
+      "sha": "1c44aeb17f580716600bc1293f65ab9105b201d4",
+      "subject": "[subshells] ii-p3drovfx: space sessions run; say why homes stay out"
+    },
+    {
+      "author": "carlos",
+      "sha": "e7b70fbb4f83e82ed80186eabe3c5a8e1013bc27",
+      "subject": "[subshells] ii-p3drovfx: extensions from the maker's list, after a yes"
+    },
+    {
+      "author": "carlos",
+      "sha": "200bb29aa3fd434776c8b6255a17b8131109e026",
+      "subject": "[subshells] ii-p3drovfx 1.3.1: music"
+    },
+    {
+      "author": "carlos",
+      "sha": "647d864eecd01d94b552b0ab3ce6b230cede75dc",
+      "subject": "[subshells] ii-p3drovfx 1.3.0: calculator, weather, notes, text editor, video, camera and system monitor"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ae3fc8f78ff24848aaef5fb1a478d83351d7367",
+      "subject": "[subshells] ii-p3drovfx: the Nagasaki card shows all four digits"
+    },
+    {
+      "author": "carlos",
+      "sha": "352bd58949a87c8d056e96fa47a7c9159951f91d",
+      "subject": "[subshells] ii-p3drovfx: fetched fonts survive an update; three pictures out"
+    },
+    {
+      "author": "carlos",
+      "sha": "7660970964e5c12c4b527140b6dac96955baf6cc",
+      "subject": "[subshells] ii-p3drovfx: three fonts without a licence to pass on come out"
+    },
+    {
+      "author": "carlos",
+      "sha": "e86ec0f3d9505b25cc6e0634acbc543dbc1fc625",
+      "subject": "[catalogue] ii-p3drovfx: downloads open again"
+    },
+    {
+      "author": "carlos",
+      "sha": "6c4866a35b101c73498d7c69639645a84cf71fff",
+      "subject": "[subshells] ii-p3drovfx: no default-app offers that cannot be undone"
+    },
+    {
+      "author": "carlos",
+      "sha": "b4d2e9f32b8b15c1d4f553fff70790c53d52d7c2",
+      "subject": "[catalogue] ii-p3drovfx: shortcut ledger for the click-only helpers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6393787aec492cc5abe519285506fffb117795e0",
+      "subject": "[subshells] ii-p3drovfx 1.2.5: follow P3DROVFX to b729625, apps open again"
     }
   ],
   "schema": 1,
@@ -3766,6 +3911,42 @@
       "sha": "b72962513c8abd42add38139e1837ddd20915fac",
       "subject": "fix(wallpaper): fix wallpaper transition animation with animated wallpapers",
       "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b72962513c8abd42add38139e1837ddd20915fac"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "d91336672224b3b9edec67e57dbdcca032e96f78",
+      "subject": "fix(lock): land the unlock blur on zero so the depth effect comes back",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d91336672224b3b9edec67e57dbdcca032e96f78"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "0e66c412732c5ff60518fe9730d3a91bdc4dd1e8",
+      "subject": "fix(lock): keep lock-only widgets off the neural expressive lock screen",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/0e66c412732c5ff60518fe9730d3a91bdc4dd1e8"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "e2fce6965b0f14832d9815b8063da7ed27f059fe",
+      "subject": "fix(filemanager): resolve Steam launcher fallbacks and surface launch errors",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e2fce6965b0f14832d9815b8063da7ed27f059fe"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "2098725d20688f9a994c7eadefff744039b0f07f",
+      "subject": "fix(hyprland): persist shortcut edits to custom/keybinds.lua and release moved stock keys",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2098725d20688f9a994c7eadefff744039b0f07f"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4e8d2d0cf3fc2cb94458966b341980cf72cb6303",
+      "subject": "fix(background): keep liquid glass and depth cutout active during parallax",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4e8d2d0cf3fc2cb94458966b341980cf72cb6303"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "subject": "fix(iiLink): clear stale quiet state on reconnect",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3eba68abad3c02b56f55e3919fb1854369ad6d0c"
     }
   ]
 }

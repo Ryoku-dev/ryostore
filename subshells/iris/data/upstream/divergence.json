@@ -10265,7 +10265,7 @@
     },
     "qml/inir/modules/iris/settings/IrisHubPage.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 7,
       "upstream": "snowarch/inir-hub:families/iris/settings/IrisHubPage.qml"
     },
     "qml/inir/modules/iris/settings/IrisKeyboardMap.qml": {
@@ -13488,7 +13488,8 @@
       "upstream": "modules/shared/wallpaperSelector/WallpaperSelector.qml"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorContent.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 1,
       "upstream": "modules/shared/wallpaperSelector/WallpaperSelectorContent.qml"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorRouter.qml": {
@@ -16648,7 +16649,7 @@
     },
     "qml/inir/modules/waffle/settings/pages/WHubPage.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 7,
       "upstream": "snowarch/inir-hub:families/waffle/settings/pages/WHubPage.qml"
     },
     "qml/inir/modules/waffle/settings/pages/WInterfacePage.qml": {
@@ -17125,6 +17126,9 @@
     "qml/inir/scripts/colors/sync-system-fonts.sh": {
       "class": "adapter"
     },
+    "qml/inir/scripts/community_parts.py": {
+      "class": "adapter"
+    },
     "qml/inir/scripts/daemon/keyboard_lock_state_daemon.py": {
       "class": "adapter"
     },
@@ -17216,6 +17220,12 @@
       "class": "adapter"
     },
     "qml/inir/scripts/shima/launch.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/shima/maker_hub.json": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/shima/makerhub.py": {
       "class": "adapter"
     },
     "qml/inir/scripts/shima/media.py": {
@@ -17438,7 +17448,7 @@
     },
     "qml/inir/services/GlobalActions.qml": {
       "class": "patched",
-      "lines": 40,
+      "lines": 39,
       "upstream": "services/GlobalActions.qml"
     },
     "qml/inir/services/Hub.qml": {
@@ -17921,17 +17931,17 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1243,
+  "patchedLines": 1249,
   "revisions": {
     "snowarch/iNiR": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
     "snowarch/inir-hub": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4"
   },
   "schema": 1,
   "summary": {
-    "adapter": 153,
+    "adapter": 156,
     "identical": 1507,
-    "patched": 169,
+    "patched": 170,
     "ryoku-only": 141,
-    "transformed-only": 2540
+    "transformed-only": 2539
   }
 }

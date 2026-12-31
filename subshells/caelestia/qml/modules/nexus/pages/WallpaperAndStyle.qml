@@ -3,7 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import shell.services as Ryoku
 import "../../../port/components"
+import "../../../port/core"
 import "../../../config"
 import "../../../port/i18n"
 import "../../../port/scheme"
@@ -121,6 +123,20 @@ PageBase {
             onClicked: Quickshell.execDetached(["ryogami", "wallpaper", "settings"])
         }
 
+        // the change itself is drawn by port/WallpaperTransitions.qml, on a Ryoku that hands it over
+        NavRow {
+            readonly property bool handOver: Ryoku.Shells.wallpaperOverlay !== undefined
+            readonly property string transition: CUtils.enumToString(Config.background, "wallpaperTransition") ?? ""
+
+            Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
+            icon: "animation"
+            text: Tr.tr("Wallpaper transition")
+            subtext: handOver ? Tr.tr("%1, click for the next one").arg(transition.replace(/([a-z])([A-Z])/g, "$1 $2")) : Tr.tr("Needs a newer Ryoku")
+            // ponytail: one row that steps through the 27, a scrolling list if people ask for one
+            onClicked: if (handOver)
+                GlobalConfig.background.wallpaperTransition = (Config.background.wallpaperTransition + 1) % 27
+        }
+
         ToggleRow {
             Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
 
@@ -129,16 +145,6 @@ PageBase {
             subtext: Tr.tr("Base %1, layers %2").arg(Tokens.transparency.base).arg(Tokens.transparency.layers)
             checked: Tokens.transparency.enabled
             onToggled: GlobalConfig.appearance.transparency.enabled = checked
-        }
-
-        ToggleRow {
-            Layout.topMargin: Tokens.spacing.extraSmall / 2 - parent.spacing
-
-            text: Tr.tr("Blur")
-            subtext: Tr.tr("Blur shell surfaces")
-            disabled: !Tokens.transparency.enabled
-            checked: Tokens.transparency.blurEnabled
-            onToggled: GlobalConfig.appearance.transparency.blurEnabled = checked
         }
 
         ToggleRow {

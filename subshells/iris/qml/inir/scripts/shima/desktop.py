@@ -189,7 +189,7 @@ def update(args):
 
 
 def webengine(args):
-    return core.fail("shima: Qt WebEngine is a package (ryoku-host pkg install qt6-webengine); "
+    return core.fail("shima: Qt WebEngine is a package (ryoku-pkg-add qt6-webengine); "
                      "install it in Ryoku Settings", 1)
 
 

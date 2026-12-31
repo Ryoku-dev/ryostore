@@ -86,3 +86,4 @@ WallpaperLayerProvider 1.0 display/WallpaperLayerProvider.qml
 ColorPicker 1.0 inputs/ColorPicker.qml
 ColorPickerPopup 1.0 inputs/ColorPickerPopup.qml
 AccentSelector 1.0 inputs/AccentSelector.qml
+StretchSpring 1.0 behavior/StretchSpring.qml

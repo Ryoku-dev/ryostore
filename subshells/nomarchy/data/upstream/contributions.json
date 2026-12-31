@@ -7,6 +7,11 @@
       "file": "data/colorschemes/nomarchy-retro-82.json"
     },
     {
+      "id": "nomarchy-bound",
+      "name": "Bound",
+      "file": "data/colorschemes/nomarchy-bound.json"
+    },
+    {
       "id": "nomarchy-catppuccin",
       "name": "Catppuccin",
       "file": "data/colorschemes/nomarchy-catppuccin.json"
@@ -87,6 +92,36 @@
       "file": "data/colorschemes/nomarchy-nord.json"
     },
     {
+      "id": "nomarchy-omac-os-9",
+      "name": "Omac Os 9",
+      "file": "data/colorschemes/nomarchy-omac-os-9.json"
+    },
+    {
+      "id": "nomarchy-omac-os-x",
+      "name": "Omac Os X",
+      "file": "data/colorschemes/nomarchy-omac-os-x.json"
+    },
+    {
+      "id": "nomarchy-omadore-64",
+      "name": "Omadore 64",
+      "file": "data/colorschemes/nomarchy-omadore-64.json"
+    },
+    {
+      "id": "nomarchy-omarchy-95",
+      "name": "Omarchy 95",
+      "file": "data/colorschemes/nomarchy-omarchy-95.json"
+    },
+    {
+      "id": "nomarchy-omiga-workbench",
+      "name": "Omiga Workbench",
+      "file": "data/colorschemes/nomarchy-omiga-workbench.json"
+    },
+    {
+      "id": "nomarchy-ristretto",
+      "name": "Ristretto",
+      "file": "data/colorschemes/nomarchy-ristretto.json"
+    },
+    {
       "id": "nomarchy-rose-pine",
       "name": "Rose Pine",
       "file": "data/colorschemes/nomarchy-rose-pine.json"
@@ -123,6 +158,12 @@
       "name": "Afterglow",
       "file": "data/presets/nomarchy-retro-82.json",
       "description": "Omarchy's Afterglow theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-bound",
+      "name": "Bound",
+      "file": "data/presets/nomarchy-bound.json",
+      "description": "Omarchy's Bound theme: its colours in dark mode, a solid top bar and its window borders. Its window layout and bottom bar are not in yet."
     },
     {
       "id": "nomarchy-catppuccin",
@@ -221,6 +262,42 @@
       "description": "Omarchy's Nord theme: its colours in dark mode and its window borders."
     },
     {
+      "id": "nomarchy-omac-os-9",
+      "name": "Omac Os 9",
+      "file": "data/presets/nomarchy-omac-os-9.json",
+      "description": "Omarchy's Omac Os 9 theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-omac-os-x",
+      "name": "Omac Os X",
+      "file": "data/presets/nomarchy-omac-os-x.json",
+      "description": "Omarchy's Omac Os X theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-omadore-64",
+      "name": "Omadore 64",
+      "file": "data/presets/nomarchy-omadore-64.json",
+      "description": "Omarchy's Omadore 64 theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-omarchy-95",
+      "name": "Omarchy 95",
+      "file": "data/presets/nomarchy-omarchy-95.json",
+      "description": "Omarchy's Omarchy 95 theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-omiga-workbench",
+      "name": "Omiga Workbench",
+      "file": "data/presets/nomarchy-omiga-workbench.json",
+      "description": "Omarchy's Omiga Workbench theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-ristretto",
+      "name": "Ristretto",
+      "file": "data/presets/nomarchy-ristretto.json",
+      "description": "Omarchy's Ristretto theme: its colours in dark mode and its window borders."
+    },
+    {
       "id": "nomarchy-rose-pine",
       "name": "Rose Pine",
       "file": "data/presets/nomarchy-rose-pine.json",
@@ -282,6 +359,14 @@
       "description": "Image-grid selector overlay used for wallpapers, themes, and any other directory of images",
       "folder": "shell/plugins/image-picker",
       "entry": null
+    },
+    {
+      "kind": "lockscreen",
+      "id": "nomarchy-lock",
+      "name": "Lock",
+      "description": "",
+      "folder": "shell/plugins/lock",
+      "entry": "qml/components/lockscreen/nomarchy-lock/Main.qml"
     },
     {
       "kind": "notification",

@@ -3,7 +3,7 @@
 // one "System appearance" key that opens Ryoku Settings › Appearance
 // (`ryoku-shell hub open style`), and the wallpaper library (folders, thumbnails,
 // video playback, rotation, parallax and transitions) is Ryogami's, opened with
-// `ryogami wallpaper ui`. The plugins card is gone (no plugins in this item).
+// `ryogami wallpaper ui`.
 // Widgets, Desktop Focus, Low-end mode, the dock cards and Effects are upstream's.
 import QtQuick
 import Quickshell
@@ -409,6 +409,12 @@ SettingsPage {
             detail: "Drag widgets around"
             onActivated: if (page.host) page.host.desktopEditRequested()
         }
+    }
+
+    // Desktop widget plugins (services/PluginService.qml, docs/PLUGIN-SETTINGS.md): what is
+    // installed, what did not load and why, and each plugin's settings.
+    SettingsPluginsCard {
+        settingsPage: page
     }
 
     // Desktop Focus Mode (services/FocusService.qml, modules/sekai/desktopWidgets/FocusGate.qml):

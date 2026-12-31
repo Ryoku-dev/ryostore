@@ -9,6 +9,7 @@ import nomarchy.Commons
 import nomarchy.Commons as Commons
 import nomarchy.Ui
 import shell.services as Ryoku
+import Ryoku.Ui.Singletons as RyokuUi
 
 import nomarchy
 import "plugins/bar"
@@ -151,6 +152,8 @@ Item {
   property bool localPluginNeedsReload: false
   // Ryoku: the session lock is Ryoku's, so its state comes from Presence.
   property bool sessionLocked: Ryoku.Presence.locked
+  // A clock that ran down across a suspend reads old until its next tick.
+  onSessionLockedChanged: if (!sessionLocked) ClockSync.resync()
   property string _sessionLockPublisherId: ""
 
   Timer {
@@ -259,6 +262,11 @@ Item {
       "defaultsPath=" + shell.defaultsPath,
       "userConfigPath=" + shell.userConfigPath)
     pluginRegistry.firstPartyDir = shell.firstPartyPluginsDir
+    pluginRegistry.binDir = shell.omarchyPath + "/bin"
+    // A retro theme's cursor lasts one session and its sound plays at its start.
+    Quickshell.execDetached([shell.omarchyPath + "/bin/omarchy-theme-extras", "login"])
+    // And a theme picture's colours, which Ryogami drops when it puts the picture back.
+    Quickshell.execDetached([shell.omarchyPath + "/bin/omarchy-theme-backgrounds", "login"])
     // Ryoku: once the runtime has said whether this host carries the bar.
     Qt.callLater(shell.startStartupCover)
     pluginRegistry.shellConfigProvider = function() { return shell.shellConfig }
@@ -298,6 +306,14 @@ Item {
   }
   readonly property string activeBarSourceUrl: activeBarId === defaultBarId ? "" : shell.pluginRegistry.entryPointUrl(activeBarManifest, "bar")
   property var bar: null
+  // A new wallpaper writes its tone here. The bar works its text color out again; it only
+  // watched the theme.
+  FileView {
+    path: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/ryoku/wallpaper-tone.json"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: if (shell.bar && typeof shell.bar.scheduleTransparentForegroundRefresh === "function") shell.bar.scheduleTransparentForegroundRefresh()
+  }
 
   onSelectedBarIdChanged: if (failedBarId !== "") failedBarId = ""
 
@@ -323,6 +339,19 @@ Item {
 
   function isActiveBarOption(pluginId) {
     return String(pluginId || "") === shell.activeBarId
+  }
+
+  // Ryoku: the built-in bar's widgetActive reads slot.registered, which its slots no
+  // longer have, so it is always false and adding a widget looked failed. The
+  // slot's widget host has it. Bar.qml stays as is: its reviewed hash is pinned.
+  function widgetShown(id) {
+    var bar = shell.bar
+    if (!bar) return false
+    if (!bar.moduleSlots) return typeof bar.widgetActive === "function" && bar.widgetActive(id)
+    return bar.moduleSlots.some(function(slot) {
+      return !!(slot && slot.host && slot.host.registered && slot.activeItem)
+        && bar.canonicalWidgetId(slot.moduleName) === bar.canonicalWidgetId(id)
+    })
   }
 
   function configureBar(target, manifest) {
@@ -1133,7 +1162,7 @@ Item {
     if (id === "omarchy.menu") return false
     if (id === "omarchy.osd") return shell.extrasEnabled && (Ryoku.Config.nomarchy?.osd ?? true)
     if (id === "omarchy.reminders") return false
-    if (["omarchy.emojis", "omarchy.image-picker"].includes(id)) return shell.extrasEnabled
+    if (["omarchy.emojis", "omarchy.image-picker", "omarchy.theme-browser"].includes(id)) return shell.extrasEnabled
     return shell.barEnabled || shell.extrasEnabled
   }
   onExtrasEnabledChanged: { _syncServices(); syncPanelEntries() }
@@ -1615,6 +1644,7 @@ Item {
           // state off `service`. Hand them the matching singleton if one was
           // loaded.
           if ("service" in item) item.service = shell.serviceFor(panelEntry.pluginId)
+          if ("ryokuWallpaperLabel" in item) item.ryokuWallpaperLabel = RyokuUi.I18n.tr("Wallpaper (Ryoku)")
           shell.registerPanelLoader(panelEntry.pluginId, this)
         }
         onStatusChanged: {
@@ -1622,9 +1652,10 @@ Item {
             // Loader.errorString() reflects the source-load failure even when
             // sourceComponent is null. Surface both so the user sees something
             // actionable instead of a panel that silently refuses to open.
-            var detail = errorString && errorString() ? errorString() : ""
-            if (!detail && sourceComponent) detail = sourceComponent.errorString()
-            console.warn("panel plugin " + panelEntry.pluginId + " failed to load:", detail)
+            // Ryoku: Loader has no errorString(), and a plugin that cannot open says so.
+            console.warn("panel plugin " + panelEntry.pluginId + " failed to load:", sourceComponent ? sourceComponent.errorString() : "")
+            if (panelEntry.manifest && !panelEntry.manifest.__isFirstParty)
+              Quickshell.execDetached(["notify-send", "-a", "Nomarchy", (panelEntry.manifest.name || panelEntry.pluginId) + " could not be opened", "The plugin does not load. Remove it under Setup > Plugins."])
             shell.hide(panelEntry.pluginId)
           }
         }
@@ -2071,8 +2102,7 @@ Item {
         var isBarOption = Array.isArray(kinds) && kinds.indexOf("bar") !== -1
         var isBarWidget = Array.isArray(kinds) && kinds.indexOf("bar-widget") !== -1
         var active = isBarOption ? shell.isActiveBarOption(id)
-          : (isBarWidget && shell.bar && typeof shell.bar.widgetActive === "function"
-            ? shell.bar.widgetActive(id) : false)
+          : (isBarWidget && shell.widgetShown(id))
         var metadata = plugins[id].omarchy
         var clonedFrom = Util.isPlainObject(metadata) ? String(metadata.clonedFrom || "") : ""
         var blocked = !plugins[id].__isFirstParty && plugins[id].__compatOk !== true

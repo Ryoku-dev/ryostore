@@ -1,0 +1,295 @@
+{
+  "local": [
+    {
+      "author": "carlos",
+      "sha": "f7c29d9fe8b5d8c33f9c28bb2e77c02235002238",
+      "subject": "wip: take the plugin system back before merging"
+    },
+    {
+      "author": "carlos",
+      "sha": "55757584bfbb513690ca2a187e1ca12927590c68",
+      "subject": "[subshells] python 1.5.6: a widget on its own no longer keeps EasyEffects running"
+    },
+    {
+      "author": "carlos",
+      "sha": "cc2f402261fee0d8179d7f5c204893457c8b16e4",
+      "subject": "[subshells] Python 1.5.5: Super+. opens Python's own settings window"
+    },
+    {
+      "author": "carlos",
+      "sha": "26db49dd20089983b8c5ed4c8dedbfab2a65fb1f",
+      "subject": "[subshells] Python 1.5.4: EasyEffects stops with the subshell"
+    },
+    {
+      "author": "carlos",
+      "sha": "6f3b8ee099dd69c4eefe87600df45d803b8fd628",
+      "subject": "[subshells] Python 1.5.3: Serpantinum up to 1fc3d84"
+    },
+    {
+      "author": "carlos",
+      "sha": "729f953aa9ec05b2a034d209131f9ecbba6d0b80",
+      "subject": "[subshells] Record Python's edited volume panel in its key ledger"
+    },
+    {
+      "author": "carlos",
+      "sha": "30cd56919f2a3c5e6664618144553d0407fec0cf",
+      "subject": "[subshells] Fix four reported faults in three subshells"
+    },
+    {
+      "author": "carlos",
+      "sha": "6248857d425343bf682d9b14076ac6c86efa644d",
+      "subject": "[subshells] Python 1.5.1: keep accents readable on the badge clock"
+    },
+    {
+      "author": "carlos",
+      "sha": "daec354b68d16b0de11d3d452955203aa0c8a907",
+      "subject": "[subshells] Stop Tansu and Python tests requiring a measurement"
+    },
+    {
+      "author": "carlos",
+      "sha": "8cf8641bac2b3b01ac910f09abd3ededf1b1a2ba",
+      "subject": "[catalogue] Credit upstream authors and recognize team submissions"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "73d8c239484a079332050e2e4836a8e3fb23421d",
+      "subject": "Record the shortcut sources the upstream updates changed"
+    },
+    {
+      "author": "carlos",
+      "sha": "c587178974e52728f77137fd9880fb733c6b155c",
+      "subject": "Python: drop the updater's review report from the item"
+    },
+    {
+      "author": "carlos",
+      "sha": "faa50c52f2570c9ca8039799d308952882032987",
+      "subject": "Python: update to Serpantinum 492ed93f (2.6.4+)"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "bebf0883e472042d25d4dc74371236f54bc821fb",
+      "subject": "Let items offer every part on its own and follow upstream per file"
+    },
+    {
+      "author": "carlos",
+      "sha": "ee113a416e3cf2e25e444ae4d20e40d7e13a347b",
+      "subject": "Bring Python and Shima desktop widgets up to upstream and Ryoku styles"
+    },
+    {
+      "author": "carlos",
+      "sha": "afb404c98522019e4a9c19834c7b28a3bf00f69d",
+      "subject": "Port the qsbar and Python bar fixes from Ryoku unstable"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c6dfe7f009e2fbcd82448eb735574915023b7c3",
+      "subject": "[tooling] Add protected upstream subshell maintenance"
+    },
+    {
+      "author": "carlos",
+      "sha": "eb7cd8e894c8ba7bc3840ba2f153ea87f141b063",
+      "subject": "[ryoku] Modularize Hyperion subshells and desktop designs"
+    },
+    {
+      "author": "carlos",
+      "sha": "3ef8aa04646c89a03b7e7d8bc5c9279ad07440c2",
+      "subject": "[ryoku] Separate subshell bundles and appearance components"
+    },
+    {
+      "author": "carlos",
+      "sha": "25a88906016a701ddf49c350ab89f63f75dfcf5e",
+      "subject": "Load the moved Python launcher and dock icons from files"
+    },
+    {
+      "author": "carlos",
+      "sha": "48448d817c55e1aa6a5f6b90a7f7c538c4e8c470",
+      "subject": "Measure the updated Python, QS Bar and Shima items"
+    },
+    {
+      "author": "carlos",
+      "sha": "00a7d91d5593893c738a6b46c998be523730dd84",
+      "subject": "Follow the update notification choice in QS Bar and Python"
+    },
+    {
+      "author": "carlos",
+      "sha": "ae9d8bb3c8904b48509fba46e96e5ab5c8926f4e",
+      "subject": "Share Bluetooth discovery between Python's popups"
+    },
+    {
+      "author": "carlos",
+      "sha": "df5bd696990c8392412c15baba9fc606c5fd8c21",
+      "subject": "Load Python's theme icons from files"
+    },
+    {
+      "author": "carlos",
+      "sha": "968a2866d70db47ce52e2aeefe79d38637044ab8",
+      "subject": "Let Python's Matugen choice replace preset colours"
+    },
+    {
+      "author": "carlos",
+      "sha": "490a79a6d224196fc9bfb20b6f1e584f05dbae8d",
+      "subject": "Bring Python's media, blur and network fixes from unstable"
+    },
+    {
+      "author": "carlos",
+      "sha": "fe1c7e781198d28471e8060016abc6c718d76bce",
+      "subject": "Add the subshells"
+    }
+  ],
+  "schema": 1,
+  "upstream": [
+    {
+      "author": "ilyamiro",
+      "sha": "3b0dd41c9b2964dd57e5679ac0677fef02f90644",
+      "subject": "feat(website): show new plugins among trending ones and suggest smaller ones",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3b0dd41c9b2964dd57e5679ac0677fef02f90644"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "205ea3bafbb55a77d05c1021a23fc890ebb363d1",
+      "subject": "fix: make Shift+Tab work in the file picker, screenshot overlay and color picker",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/205ea3bafbb55a77d05c1021a23fc890ebb363d1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "62983a19b527e4584d30f785b7236571cda0b3f8",
+      "subject": "fix(plugins): open popups under the plugin's bar module when opened from the launcher, menu or command line",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/62983a19b527e4584d30f785b7236571cda0b3f8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "71c8ddecb78786f86b9fab514fabe3741ff322c5",
+      "subject": "feat(plugins): list plugins in their own column with their settings on the right",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/71c8ddecb78786f86b9fab514fabe3741ff322c5"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e7a7794d4b3ec4115e169f550d7604ca54b26049",
+      "subject": "feat(plugins): put the filter and update buttons in one header, widen the plugin column and always keep a plugin selected",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e7a7794d4b3ec4115e169f550d7604ca54b26049"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6165ad1014521de50705128edcef651b735e4072",
+      "subject": "feat(plugins): show disabled plugins in grey with a label and move the filter and disable switch into the header",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6165ad1014521de50705128edcef651b735e4072"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6459af8db740d7372f6b685cfe979f78d76d304e",
+      "subject": "feat: stretch the selection between sidebar rows and fill it with the accent colour in the settings",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6459af8db740d7372f6b685cfe979f78d76d304e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ee0afe2a19a5c374e1ee6d40730b7457126b2ea0",
+      "subject": "feat(plugins): remember the selected plugin and open the plugins page faster",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ee0afe2a19a5c374e1ee6d40730b7457126b2ea0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9d846198e137be0b175fb2a7647edb6cb6fb103c",
+      "subject": "feat(plugins): let plugins change the icons of the shell right away",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9d846198e137be0b175fb2a7647edb6cb6fb103c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "33947e946c809d008034ef73ca51d03851a6897d",
+      "subject": "docs: tell plugin authors to stop their programs when the permission is taken away",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/33947e946c809d008034ef73ca51d03851a6897d"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9f423578ad91a6f8d3b16dc7fee433a2c5348eb8",
+      "subject": "docs: allow plugins of one author to share a preview style",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9f423578ad91a6f8d3b16dc7fee433a2c5348eb8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "9b5856ec82985d623043b6fdba40c130bb4202e8",
+      "subject": "chore(aur): bundle Ski 0.8.0",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/9b5856ec82985d623043b6fdba40c130bb4202e8"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "17b6a29f5bab87d31bce352e8f2457b320c0c3e4",
+      "subject": "chore(install): require Ski 0.8.0",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/17b6a29f5bab87d31bce352e8f2457b320c0c3e4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "522d6d015d01d651890bdbc060dcffc84c21799a",
+      "subject": "docs: warn plugin authors about blur inside a card and previews in another language",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/522d6d015d01d651890bdbc060dcffc84c21799a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "8ea94f1e9f5742ba53a1014043ef038d8e88e2ca",
+      "subject": "feat(website): add replies to preset and plugin comments",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/8ea94f1e9f5742ba53a1014043ef038d8e88e2ca"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "ea6b5fcc8fc50a7caf0060e9594c59c022866186",
+      "subject": "fix(popouts): prevent a crash when a screen is unplugged with the desktop menu open",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/ea6b5fcc8fc50a7caf0060e9594c59c022866186"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "18100ca85260ba05542913b69337b18537668107",
+      "subject": "fix: load WebP images by adding the Qt image formats package",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/18100ca85260ba05542913b69337b18537668107"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "496ab4543fcb83d07ff4200b2b774bd08b4b3155",
+      "subject": "fix(update): keep an inactive release from overwriting the saved version (fixes #758)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/496ab4543fcb83d07ff4200b2b774bd08b4b3155"
+    }
+  ]
+}

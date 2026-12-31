@@ -92,6 +92,20 @@ Singleton {
 
     function requestOpen() {
         root.openRequested()
+        toolEntry.open(toolEntry.focusedScreen())
+    }
+
+    // Upstream's shell.qml builds the tool; the port's parts have no shell.qml,
+    // so the service builds it, only while it is open.
+    ActivationEntry {
+        id: toolEntry
+        name: "paletteTool"
+    }
+
+    LazyLoader {
+        active: ComponentActivation.paletteToolActive
+        source: "../modules/tansu/palette/PaletteTool.qml"
+        onItemChanged: if (item) toolEntry.attach(item)
     }
 
     // ===== looking (these never touch the theme) =====

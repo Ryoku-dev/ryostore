@@ -114,7 +114,15 @@ AbstractBackgroundWidget {
                 }
 
                 // Dynamic image source without hardcoded absolute string
-                readonly property string budsImageSource: Qt.resolvedUrl("../../../../../assets/images/devices/pixel_buds.png")
+                readonly property string budsImageSource: MakerPictures.url("pixel_buds.png")
+
+                MaterialSymbol { // Ryoku: until the maker's picture is fetched
+                    anchors.centerIn: parent
+                    visible: parent.budsImageSource === ""
+                    text: "earbuds"
+                    iconSize: Math.min(parent.width, parent.height) * 0.5
+                    color: Appearance.colors.colOnSurfaceVariant
+                }
 
                 // Source composition item for feathering & soft edge blur
                 Item {

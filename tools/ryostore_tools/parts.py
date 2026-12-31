@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .behaviour import C_TOKENS, path_matches
-from .imports import js_import, own_module, qml_header, qmldir_import
+from .imports import js_import, own_module, qml_header, qmldir_import, reserved
 from .platform import KIND_FAMILIES
 
 
@@ -35,6 +35,7 @@ LOADABLE = frozenset({
 })
 _CODE = frozenset({".qml", ".js", ".mjs"})
 _TYPE_NAME = re.compile(r"\b[A-Z][A-Za-z0-9_]*\b")
+_SINGLETON_USE = re.compile(r"(?<![\w.])([A-Z]\w*)\s*\.")
 _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 # a file name's extension: a dot after the name's own first character, then a short word
 _EXTENSION = re.compile(r"(?<=[^./])\.[A-Za-z][A-Za-z0-9]{0,7}$")
@@ -561,6 +562,47 @@ def guarded_problems(item_dir: Path, label: str, files: Iterable[str], shell: di
         "open the file with a Loader source or Qt.createComponent, and do without it when it does not load"
         for path, why in sorted(needed.items())
     ]
+
+
+def singleton_problems(item_dir: Path, label: str, files: Iterable[str], modules: list[str]) -> list[str]:
+    """A singleton a qmldir registers in a folder the file does not import is a plain type there: the
+    file compiles, and every use of it fails when it runs."""
+    closure = Closure(item_dir, files, modules)
+    homes: dict[str, set[str]] = {}
+    for path in closure.files:
+        if posixpath.basename(path) != "qmldir":
+            continue
+        entries, singletons, _ = _qmldir_entries(closure.text(path))
+        for name in singletons:
+            if (target := closure.join(posixpath.dirname(path), entries.get(name, ""))) in closure.files:
+                homes.setdefault(name, set()).add(target)
+    problems = []
+    for path in sorted(closure.files):
+        # only qml/ runs from where it lies; adapters/ holds sources the upstream bot copies there
+        if not homes or not path.startswith("qml/") or not path.endswith(".qml"):
+            continue
+        text = closure.text(path)
+        header = qml_header(text)
+        # ponytail: a module from outside the item (Ryoku's own) may give the same name, so such a file is
+        # skipped; a list of Ryoku's singleton names in shipped.json would let it be read too
+        if any(entry.uri and not entry.alias and not reserved(entry.uri) and not own_module(item_dir, modules, entry.uri)
+               and not entry.uri.startswith(("Qt", "Quickshell")) for entry in header):
+            continue
+        code = re.sub(r"(?m)^[ \t]*import\b.*", "", _lex(text)[0])
+        used = set(_SINGLETON_USE.findall(code)) & homes.keys()
+        used -= {entry.alias for entry in header} | {posixpath.basename(path)[:-4]}
+        for name in sorted(used):
+            beside = closure.text(posixpath.join(posixpath.dirname(path), name + ".qml"))
+            # a `typeof Name` guard means the file knows the name may be missing
+            if beside.startswith("pragma Singleton") or "\npragma Singleton" in beside or re.search(rf"\btypeof\s+{name}\b", code):
+                continue
+            if any(edge in homes[name] or posixpath.basename(edge) == name + ".qml" for edge in closure.edges(path)[0]):
+                continue
+            line = next(number for number, row in enumerate(code.splitlines(), 1) if re.search(rf"\b{name}\s*\.", row))
+            folders = sorted({posixpath.relpath(posixpath.dirname(home), posixpath.dirname(path)) for home in homes[name]})
+            problems.append(f"{label}/{path}:{line}: {name} is a singleton of a folder this file does not import, so every use "
+                            f"of it fails when it runs; import {' or '.join(repr(folder) for folder in folders)}")
+    return problems
 
 
 def roster_paths(closure: Closure, roster: str, widget: str, records: list[dict[str, Any]], folders: Iterable[str] = ()) -> tuple[list[str], list[Dynamic], set[str]]:

@@ -737,6 +737,28 @@ PanelWindow {
         }
     }
 
+    // The plugins' popups, one per plugin entry that has a Popup.qml (PluginPopup.qml builds
+    // the plugin's card the first time it opens).
+    Instantiator {
+        model: win.pluginEntries.filter(e => e.st.plugin.files.popup)
+
+        delegate: PluginPopup {
+            required property var modelData
+            key: modelData.key
+            st: modelData.st
+            // Starts closed and opens a beat later, like the built-in popups.
+            property bool ready: false
+            Component.onCompleted: Qt.callLater(() => ready = true)
+            open: win.pluginPopup === modelData.key && ready && !!anchorItem && anchorItem.visible
+            parentWindow: win
+            anchorItem: statusBar.pluginItems[modelData.key] ?? null
+            onCloseRequested: {
+                if (win.pluginPopup === modelData.key)
+                    win.pluginPopup = ""
+            }
+        }
+    }
+
     // The weather card under the weather pill.
     LazyLoader {
         id: weatherPopupLazy

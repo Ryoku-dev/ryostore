@@ -50,6 +50,20 @@ QtObject {
     readonly property string serpantinumDir: payloadDir
     readonly property string qsDir: payloadDir
 
+    // Plugins and everything they keep live in one folder that goes with python.
+    readonly property string partsDir: xdgDataHome + "/ryoku/community-parts/python"
+    readonly property string pluginsDir: partsDir + "/plugins"
+    readonly property string pluginsLock: partsDir + "/plugins.lock.json"
+    readonly property string pluginPlaces: partsDir + "/plugin-places.json"
+    readonly property string pluginWidgetPlaces: partsDir + "/plugin-widget-places.json"
+    readonly property string pluginsNixLock: partsDir + "/plugins.nix.json"
+    readonly property string pluginsStaging: partsDir + "/staging"
+    readonly property string pluginDataRoot: partsDir + "/data"
+    readonly property string pluginCacheRoot: partsDir + "/cache"
+    readonly property string pluginRegistryCache: partsDir + "/registry"
+    readonly property string pluginRunRoot: runDir + "/plugins"
+    readonly property string coreBinary: scriptsPath + "/plugin_core.py"
+
     function fileUrl(path) {
         let p = String(path || "");
         if (p === "" || /^[a-z]+:/.test(p)) return p;

@@ -27,14 +27,10 @@ const absent = {
         "data/scripts/thermal/install.sh",
         "data/scripts/startup/ii-startup.py", "qml/modules/common/panels/lock/pam"],
     "upstream's optional file, written by the reader or their build": ["qml/.env", "qml/.active-commit"],
-    "video player app left out; its switch is off": ["data/scripts/video/launch.sh"],
     "Liquid Glass and sand transition plugins left out; no page or tile opens them": [
         "qml/integrations/hyprglass/panels.lua", "data/scripts/hyprglass/build-hyprglass-plugin.sh",
         "data/scripts/wallpapers/build-sand-transition-plugin.sh"],
-    "music app left out; the section shows only with that switch on": [
-        "data/scripts/ytmusic/disk_space.py", "data/scripts/ytmusic/download_options.json"],
     "web app page not shipped; web devices are not offered": ["data/scripts/iiLink/web"],
-    "system monitor app left out; its switch is off": ["data/scripts/sysmon/run.sh"],
 };
 const known = new Set(Object.values(absent).flat()), seen = new Set();
 

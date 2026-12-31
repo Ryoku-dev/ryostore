@@ -1,0 +1,62 @@
+import QtQuick
+import "../../services"
+import "../motion" as Motion
+
+Rectangle {
+    id: root
+    required property var options
+    property var value
+    property Item shortcutTarget: null
+    signal chosen(var value)
+    height: implicitHeight
+    implicitHeight: Theme.comfortableControlHeight + Theme.spaceXs * 2
+    radius: Theme.radiusMd
+    color: Theme.surfaceQuiet
+    Item {
+        id: lane
+        anchors.fill: parent; anchors.margins: Theme.spaceXs
+        // Indexed edges preserve the morph through rapid changes and resizing.
+        Motion.SelectionPill {
+            objectName: "settings-segment-selection"
+            targetIndex: root.options.findIndex(option => option.value === root.value)
+            slotCount: root.options.length
+            slotSpacing: segments.spacing
+            shown: targetIndex >= 0 && slotCount > 0
+            radius: Theme.radiusSm
+        }
+        Row {
+            id: segments
+            anchors.fill: parent
+            spacing: Theme.spaceXs
+            Repeater {
+                model: root.options
+                delegate: SettingsActionButton {
+                    required property var modelData
+                    settingsNavGroup: root
+                    width: Math.max(0, (segments.width - segments.spacing * (root.options.length - 1)) / root.options.length)
+                    height: segments.height
+                    text: modelData.label
+                    selected: root.value === modelData.value
+                    radius: Theme.radiusSm
+                    idleColor: "transparent"
+                    // The shared pill owns selection; buttons keep only text and input.
+                    selectedColor: "transparent"
+                    focusColor: "transparent"
+                    selectedOverridesHover: true
+                    // Parent container already dims disabled controls; avoid double-fading labels over the accent pill.
+                    disabledOpacity: 1
+                    selectedForegroundColor: Theme.onAccentColor
+                    focusForegroundColor: hoverForegroundColor
+                    activeFocusOnTab: true; focused: activeFocus
+                    Accessible.role: Accessible.RadioButton
+                    Accessible.name: modelData.label
+                    Accessible.checked: selected
+                    Keys.forwardTo: root.shortcutTarget ? [root.shortcutTarget] : []
+                    onClicked: root.chosen(modelData.value)
+                    Keys.onReturnPressed: clicked()
+                    Keys.onSpacePressed: clicked()
+                }
+            }
+        }
+    }
+}

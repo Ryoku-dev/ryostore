@@ -86,7 +86,7 @@ AndroidWidgetTileBase {
 
     FontLoader {
         id: ledFont
-        source: Qt.resolvedUrl("../../../../../assets/fonts/LED Dot-Matrix.ttf")
+        source: MakerFonts.led
     }
 
     Timer {
@@ -118,6 +118,7 @@ AndroidWidgetTileBase {
                 text: root.trackTitle.toUpperCase()
                 color: root.colText
                 font.family: ledFont.name
+                font.variableAxes: ({"ROND": 100, "wght": 900}) // the Doto stand-in, heavy
                 font.pixelSize: Math.max(12, Math.min(18, Math.round(root.surface.height * 0.13)))
                 font.weight: Font.Light
                 elide: Text.ElideRight

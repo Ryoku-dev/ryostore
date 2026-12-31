@@ -38,7 +38,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "7973a8f9d2394293d02e546c3833a4c81932de5bafed3c3e1f774e714ddaaf90",
+      "sha256": "8ea5ddfc8aa171c6ec2d7c97c96d1864c8d6f2f3e1a10da945260c00ed1e9c99",
       "size": 3918,
       "source": "data/keybindings.json"
     },
@@ -62,8 +62,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "7dff0a3832b4d05e3292149e5b1909ba04e4b5ec34a0697020feeb519acf0ab1",
-      "size": 1227,
+      "sha256": "59db2b48d197c36a395cebfe95a82cf4293d7506d7cb419824e0fc7de3f7d870",
+      "size": 1268,
       "source": "item.toml"
     },
     {
@@ -177,6 +177,14 @@
       "sha256": "62e3ff9733a758183e444572016613229e2d09daaf85c19eb41df405202d6d55",
       "size": 31053,
       "source": "qml/KarumaSchema.js"
+    },
+    {
+      "destination": "qml/KarumaSheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "168bcaf90564472b4d8911a704514447ad8b47a7c908460f7f2f01a774dea92c",
+      "size": 198,
+      "source": "qml/KarumaSheet.qml"
     },
     {
       "destination": "qml/KarumaTray.qml",
@@ -366,8 +374,8 @@
       "destination": "qml/components/bar/karuma/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0b9895955b49486fa5705ad15950d71a13a25f17fead852fdb7ae69e4b9a15af",
-      "size": 89699,
+      "sha256": "33a14fa6bdab06886e0c8d7eecf03544e8c1c95f61c4a68c7f7c981a5b2687d0",
+      "size": 89743,
       "source": "qml/components/bar/karuma/Main.qml"
     },
     {
@@ -390,9 +398,17 @@
       "destination": "qml/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "18000137fd0c58bf840fd172c2bfe3d1d333d555f4d04d1c3a298c7faea2d679",
-      "size": 578,
+      "sha256": "3315e2cd3b04149149753da53a0ccf14a1ce06e08c5f6fa8a317d8504989375d",
+      "size": 616,
       "source": "qml/qmldir"
+    },
+    {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e111c047672c8aba4558f3fe6a7eae73213d79a3c7447bf78e98d07b28dda21",
+      "size": 448,
+      "source": "qml/settings/Main.qml"
     },
     {
       "destination": "screenshots/bar.webp",
@@ -486,7 +502,7 @@
   "id": "karuma",
   "parts": {
     "bar": {
-      "bytes": 2006801,
+      "bytes": 2007570,
       "files": [
         "qml/ActionButton.qml",
         "qml/BarSurface.qml",
@@ -501,6 +517,7 @@
         "qml/KarumaPlugins.qml",
         "qml/KarumaProfiles.qml",
         "qml/KarumaSchema.js",
+        "qml/KarumaSheet.qml",
         "qml/KarumaTray.qml",
         "qml/LevelRow.qml",
         "qml/PaperButton.qml",
@@ -516,11 +533,12 @@
         "qml/assets/fonts/SpaceGrotesk.ttf",
         "qml/assets/fonts/YujiBoku.ttf",
         "qml/components/bar/karuma/Main.qml",
-        "qml/qmldir"
+        "qml/qmldir",
+        "qml/settings/Main.qml"
       ]
     },
     "core": {
-      "bytes": 11214,
+      "bytes": 11255,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -529,7 +547,7 @@
       ]
     },
     "desktop": {
-      "bytes": 5227871,
+      "bytes": 5228640,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -549,6 +567,7 @@
         "qml/KarumaPlugins.qml",
         "qml/KarumaProfiles.qml",
         "qml/KarumaSchema.js",
+        "qml/KarumaSheet.qml",
         "qml/KarumaTray.qml",
         "qml/KarumaTrayMenu.qml",
         "qml/LevelRow.qml",
@@ -576,6 +595,7 @@
         "qml/components/sidebar/karuma-quick/Main.qml",
         "qml/components/sidebar/karuma-quick/component.toml",
         "qml/qmldir",
+        "qml/settings/Main.qml",
         "screenshots/bar.webp",
         "screenshots/capture.json",
         "screenshots/desktop.webp",
@@ -590,25 +610,26 @@
       ]
     },
     "preset/karuma-default": {
-      "bytes": 11309,
+      "bytes": 11350,
       "files": [
         "data/presets/karuma-default.json"
       ]
     },
     "settings/karuma-settings": {
-      "bytes": 22644,
+      "bytes": 22685,
       "files": [
         "data/settings/karuma-settings.json"
       ]
     },
     "sidebar/karuma-quick": {
-      "bytes": 1658208,
+      "bytes": 1658485,
       "files": [
         "qml/Eyebrow.qml",
         "qml/InkMath.js",
         "qml/KarumaConfig.qml",
         "qml/KarumaPalette.qml",
         "qml/KarumaSchema.js",
+        "qml/KarumaSheet.qml",
         "qml/LevelRow.qml",
         "qml/PaperButton.qml",
         "qml/PopupFrame.qml",
@@ -1207,7 +1228,8 @@
       "hubEditor": "",
       "ipc": "karuma"
     },
+    "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.3.0"
+  "version": "1.3.1"
 }

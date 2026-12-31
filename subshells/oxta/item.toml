@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "oxta"
 name = "0xta"
-version = "0.3.1"
+version = "0.3.3"
 summary = "Ambxst's unified bar, island and dock, in Ryoku colours"
 description = """Based on Ambxst by Axenide (https://github.com/Axenide/Ambxst). One unified panel per screen: the bar with its workspaces, tray, clock and pomodoro, the island that morphs into the launcher, dashboard and tools, and the dock, in Ambxst's gradient and halftone styles over Ryoku's palette. Its bar works on its own beside other designs, and its parts can be picked one by one."""
 license = "AGPL-3.0-only"
@@ -29,7 +29,7 @@ owns = []
 modules = []
 # I18n loads qml/translations/<language>.json by name; PresetsService (a services
 # singleton every part compiles) reads each preset's author from its info.json.
-shared = ["qml/translations/*.json", "data/source/presets/*/info.json"]
+shared = ["qml/translations/*.json", "data/source/presets/*/info.json", "qml/assets/fonts/LeagueGothic.ttf", "qml/assets/fonts/OFL-LeagueGothic.txt"]
 
 [[provides.lockscreen]]
 id = "oxta-lockscreen"

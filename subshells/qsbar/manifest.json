@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "ff26c6f0f4ab3874fad6cb0e308332e24ab987d25103e724a8210941fe1093c4",
-      "size": 1403,
+      "sha256": "574270cd7a76ea6c89979e9714017b4d45db09ac4c8cb533094f0f18ec7957ef",
+      "size": 1444,
       "source": "item.toml"
     },
     {
@@ -91,6 +91,14 @@
       "source": "qml/IconMap.js"
     },
     {
+      "destination": "qml/QsbarSettings.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0dc39d2ef6a195a66c741fc80a1acd6ca61e9d1d60314c87c60656ba504ed04",
+      "size": 168,
+      "source": "qml/QsbarSettings.qml"
+    },
+    {
       "destination": "qml/RyokuPower.js",
       "install": true,
       "mode": "0644",
@@ -118,8 +126,8 @@
       "destination": "qml/VariantRoot.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6a21698cf8dd590f3774deac646deae05d3eefccf257d9115180ebe9174f8afb",
-      "size": 13157,
+      "sha256": "554dff4d87486b00a487b69f9211926796005acf5968dadf649af7894414290d",
+      "size": 13264,
       "source": "qml/VariantRoot.qml"
     },
     {
@@ -1198,8 +1206,8 @@
       "destination": "qml/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "a02e6c848927024b361d2015d531482d26d31298aba09cca318a4d73d3af823b",
-      "size": 114,
+      "sha256": "8de9d0a2e2c25095b817a19ad13dee8b4d2620e7195026cd5d06e2ee4d1920a6",
+      "size": 156,
       "source": "qml/qmldir"
     },
     {
@@ -1209,6 +1217,14 @@
       "sha256": "2e9f8753949508dba8a9d67999fcaebc2340a1b413cd13988670d97e917f8ade",
       "size": 2205,
       "source": "qml/quotes.txt"
+    },
+    {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "429e412d2a063ea2547157cbeed9c19eda8ee06d07b7a9ac0033f30c89bf926e",
+      "size": 477,
+      "source": "qml/settings/Main.qml"
     },
     {
       "destination": "qml/shaders/logo-tint.frag.qsb",
@@ -1358,11 +1374,12 @@
   "id": "qsbar",
   "parts": {
     "bar": {
-      "bytes": 1520989,
+      "bytes": 1521824,
       "files": [
         "qml/BarPlugins.qml",
         "qml/BarSlot.qml",
         "qml/IconMap.js",
+        "qml/QsbarSettings.qml",
         "qml/RyokuPower.js",
         "qml/Theme.qml",
         "qml/V1BarSlot.qml",
@@ -1489,12 +1506,13 @@
         "qml/panels/qmldir",
         "qml/qmldir",
         "qml/quotes.txt",
+        "qml/settings/Main.qml",
         "qml/shaders/logo-tint.frag.qsb",
         "qml/shaders/stream.frag.qsb"
       ]
     },
     "core": {
-      "bytes": 16397,
+      "bytes": 16438,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1503,7 +1521,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4971721,
+      "bytes": 4972556,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1512,6 +1530,7 @@
         "qml/BarPlugins.qml",
         "qml/BarSlot.qml",
         "qml/IconMap.js",
+        "qml/QsbarSettings.qml",
         "qml/RyokuPower.js",
         "qml/Theme.qml",
         "qml/V1BarSlot.qml",
@@ -1652,6 +1671,7 @@
         "qml/panels/qmldir",
         "qml/qmldir",
         "qml/quotes.txt",
+        "qml/settings/Main.qml",
         "qml/shaders/logo-tint.frag.qsb",
         "qml/shaders/stream.frag",
         "qml/shaders/stream.frag.qsb",
@@ -1673,13 +1693,13 @@
       ]
     },
     "preset/qsbar-default": {
-      "bytes": 16499,
+      "bytes": 16540,
       "files": [
         "data/presets/qsbar-default.json"
       ]
     },
     "wallpaperPicker/qsbar-picker": {
-      "bytes": 134479,
+      "bytes": 134520,
       "files": [
         "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
         "qml/core/PickerRequest.qml",
@@ -1743,7 +1763,8 @@
       "hubEditor": "",
       "ipc": "qsbar"
     },
+    "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.5.0"
+  "version": "1.5.1"
 }

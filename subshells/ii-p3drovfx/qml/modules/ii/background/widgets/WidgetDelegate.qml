@@ -77,6 +77,8 @@ Item {
         ? delegateRoot._liveOnThisMonitor
         : (delegateRoot.exiting && delegateRoot._wasOnThisMonitor)
     visible: delegateRoot.onThisMonitor
+    // The lock draws a fixed card here instead of the widgets: a lock-only one has no turn.
+    property bool lockOnlyHidden: false
     required property real wallpaperScale
     required property bool wallpaperSafetyTriggered
     required property bool lockAnimationActive
@@ -163,13 +165,14 @@ Item {
 
     function getExtUrl(extId) {
         let entry = WidgetExtensionManager.installedWidgets[extId];
-        if (!entry)
+        // Ryoku: off means off: not before the start check, not after "Turn all off".
+        if (!entry || !entry.enabled || !WidgetExtensionManager.allowed)
             return "";
 
         let wj = entry.widgetJson || {
         };
         let qmlFile = wj.component || (wj.widget && wj.widget.component ? wj.widget.component : "main.qml");
-        return "file://" + entry.installedPath + "/" + qmlFile;
+        return "file://" + Directories.adaptedPart(entry.installedPath) + "/" + qmlFile;
     }
 
     FadeLoader {
@@ -230,7 +233,7 @@ Item {
         active: delegateRoot.onThisMonitor && (widgetLoader.keepAlive || widgetLoader.shown)
         shown: !widgetLoader.lockLayout ? (delegateRoot.lockBehavior !== "lockOnly")
             : (delegateRoot.lockBehavior === "center" || delegateRoot.lockBehavior === "keep" || delegateRoot.lockBehavior === "custom"
-                || delegateRoot.lockBehavior === "lockOnly")
+                || (delegateRoot.lockBehavior === "lockOnly" && !delegateRoot.lockOnlyHidden))
         // source is set by delegateRoot.syncWidgetLoader(); a URL that fails to
         // load leaves the loader empty, like an unknown id did before.
         Component.onCompleted: {

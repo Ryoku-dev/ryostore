@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Omarchy's theme pictures, got on a click from the maker's own repository and set through Ryogami.
+
+    omarchy-theme-backgrounds get [theme|all]   download, checked against data/backgrounds.json
+    omarchy-theme-backgrounds apply <theme>     show the theme's first picture, if it has any
+    omarchy-theme-backgrounds next              the current theme's next picture
+    omarchy-theme-backgrounds restore [--check] the person's own wallpaper back, if ours still shows
+    omarchy-theme-backgrounds videos [theme|all] download intros and loops, after showing their size
+    omarchy-theme-backgrounds intros <on|off>   play an intro when its picture is chosen, or never
+    omarchy-theme-backgrounds remember          note your colour scheme, before a theme changes it
+    omarchy-theme-backgrounds login             the theme's colours again, after a start
+
+A loop takes its still's place as a Ryogami video wallpaper. An intro plays once over the desktop
+when its still is newly chosen, in mpv, and any key or click ends it.
+"""
+import hashlib
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import community_parts as parts  # noqa: E402
+
+
+def xdg(name, fallback):
+    value = os.environ.get(name) or ""
+    return Path(value) if os.path.isabs(value) else Path.home() / fallback
+
+
+CATALOG = json.loads((Path(__file__).resolve().parent.parent / "data/backgrounds.json").read_text())
+VIDEOS = json.loads((Path(__file__).resolve().parent.parent / "data/videos.json").read_text())
+STATE = xdg("XDG_STATE_HOME", ".local/state") / "ryoku/subshells/nomarchy"
+INTROS_OFF = STATE / "intros-off"
+# Every key and button ends the intro; moving the pointer does not.
+KEYS = Path(__file__).resolve().parent.parent / "data/intro-keys.conf"
+CONFIG = xdg("XDG_CONFIG_HOME", ".config")
+ITEM = Path(__file__).resolve().parent.parent
+# Ryoku's colour scheme from before a theme, and the names that mean "from the wallpaper".
+BEFORE = STATE / "scheme-before"
+FOLLOWS = ("", "Default", "Wallpaper")
+# mpv listens here while an intro plays, so it can be told to end.
+PLAYING = Path(os.environ.get("XDG_RUNTIME_DIR") or STATE) / "nomarchy-intro.sock"
+
+
+def say(text):
+    print(text)
+    if command := shutil.which("notify-send"):
+        subprocess.run([command, "-a", "Nomarchy", "Theme pictures", text], check=False, timeout=10)
+
+
+def current_theme():
+    try:
+        return (STATE / "current/theme.name").read_text().strip()
+    except OSError:
+        return ""
+
+
+def pictures(theme):
+    if not theme or "/" in theme or theme.startswith("."):
+        return []
+    home = parts.home_of("nomarchy")
+    folders = [CONFIG / "omarchy/backgrounds" / theme, home / "packs" / f"bg-{theme}", home / "themes" / theme / "backgrounds"]
+    return [str(f) for folder in folders for f in sorted(folder.glob("*"))
+            if f.suffix.lower() in (".webp", ".jpg", ".jpeg", ".png") and f.is_file()]
+
+
+def video(theme, kind, still):
+    """The downloaded intro or loop of one still, "" without one."""
+    found = parts.home_of("nomarchy") / "packs" / f"video-{theme}" / f"{kind}-{Path(still).stem}.mp4"
+    return str(found) if found.is_file() else ""
+
+
+def missing_videos(themes):
+    home = parts.home_of("nomarchy")
+    return [(theme, kind, name, digest, size) for theme in themes for kind, key in (("intro", "intros"), ("loop", "loops"))
+            for name, (digest, size) in VIDEOS[key]["themes"].get(theme, {}).items()
+            if not (home / "packs" / f"video-{theme}" / f"{kind}-{name}").is_file()]
+
+
+def videos(wanted):
+    known = sorted({*VIDEOS["intros"]["themes"], *VIDEOS["loops"]["themes"]})
+    themes = known if wanted == "all" else [wanted or current_theme()]
+    if not set(themes) & set(known):
+        say(f"Omarchy has no videos for {themes[0] or 'this theme'} that can be offered.")
+        return 0
+    todo = missing_videos(themes)
+    if not todo:
+        say("All of them are here already.")
+        return 0
+    count = {kind: sum(t[1] == kind for t in todo) for kind in ("intro", "loop")}
+    print(f"{count['intro']} intro and {count['loop']} loop videos, {sum(t[4] for t in todo) / 1e6:.1f} MB, from "
+          f"github.com/{VIDEOS['intros']['repo']} and {VIDEOS['loops']['repo']} (MIT).\n"
+          "Their pictures come too if they are not here yet (up to 133 MB more for all themes)."
+          + ("\nThe Vantablack intro is signed @samdape." if "vantablack" in themes else ""))
+    try:
+        if input("Download? [y/N] ").strip().lower() != "y":
+            return 0
+    except EOFError:
+        return 1
+    for theme in themes:
+        if theme in CATALOG["themes"] and not (parts.home_of("nomarchy") / "packs" / f"bg-{theme}").is_dir():
+            if get(theme):
+                return 1
+    for theme, kind, name, digest, _ in todo:
+        source = VIDEOS[f"{kind}s"]
+        url = f"https://raw.githubusercontent.com/{source['repo']}/{source['commit']}/{theme}/{name}"
+        try:
+            parts.run(["nomarchy", "fetch", f"video-{theme}", f"{kind}-{name}", url, digest])
+        except (parts.Refused, OSError) as error:
+            say(f"Stopped at {theme}/{name}: {error}")
+            return 1
+    say(f"{len(todo)} videos added.")
+    # The picture already on the desktop stays; it gets its loop. Theirs is not replaced.
+    set_last = read_record().get("set")
+    if set_last and set_last not in shown().values():
+        return 0
+    found, last = pictures(current_theme()), read_record().get("still")
+    return show(last if last in found else found[0], current_theme()) if found else 0
+
+
+def stop_intro():
+    """End an intro still playing, through mpv's own socket: nothing is stopped by name or number."""
+    with socket.socket(socket.AF_UNIX) as player:
+        try:
+            player.connect(str(PLAYING))
+            player.sendall(b"quit\n")
+        except OSError:
+            pass  # none is playing
+
+
+def play(intro):
+    """Start the intro over everything and leave it to end by itself."""
+    if not shutil.which("mpv"):
+        say("Intro videos need mpv.")
+        return
+    subprocess.Popen(["mpv", "--no-config", "--no-audio", "--no-terminal", "--fs", "--ontop", "--no-border",
+                      "--no-osc", "--osd-level=0", "--panscan=1.0", "--force-window=immediate",
+                      "--no-input-default-bindings", f"--input-conf={KEYS}", f"--input-ipc-server={PLAYING}",
+                      "--title=Nomarchy intro", "--", intro],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    # It covers the desktop before the still changes underneath it.
+    time.sleep(0.7)
+
+
+def get(wanted):
+    themes = sorted(CATALOG["themes"]) if wanted == "all" else [wanted or current_theme()]
+    home = parts.home_of("nomarchy")
+    todo = [(t, n, h) for t in themes for n, h in CATALOG["themes"].get(t, {}).items()
+            if not (f := home / "packs" / f"bg-{t}" / n).is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != h]
+    if not todo:
+        say("All of them are here already." if any(t in CATALOG["themes"] for t in themes)
+            else f"Omarchy has no pictures for {themes[0] or 'this theme'} that can be offered.")
+    else:
+        say(f"Getting {len(todo)} pictures from github.com/{CATALOG['repo']} ({CATALOG['license']}).")
+        for theme, name, digest in todo:
+            url = f"https://raw.githubusercontent.com/{CATALOG['repo']}/{CATALOG['commit']}/{theme}/{name}"
+            try:
+                parts.run(["nomarchy", "fetch", f"bg-{theme}", name, url, digest])
+            except (parts.Refused, OSError) as error:
+                say(f"Stopped at {theme}/{name}: {error}")
+                return 1
+        say(f"{len(todo)} pictures added.")
+    for theme in themes:  # CC BY pictures name their authors where a person gets them
+        if credits := CATALOG.get("credits", {}).get(theme):
+            say(f"{theme.title()} portraits: {'; '.join(credits)}. Links: "
+                f"https://github.com/{CATALOG['repo']}/blob/{CATALOG['commit']}/CREDITS.md")
+    apply(current_theme())
+    return 0
+
+
+def shown():
+    """Each screen's wallpaper as Ryogami records it."""
+    cache = ""
+    try:
+        cache = json.loads((CONFIG / "ryoku/ryogami.json").read_text())["paths"]["cache"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    folder = Path(os.path.expanduser(cache)) if cache else xdg("XDG_CACHE_HOME", ".cache") / "ryogami"
+    try:
+        outputs = json.loads((folder / "outputs.json").read_text())
+        # Ryogami writes paths under HOME with "~".
+        return {s: os.path.expanduser(r["path"]) for s, r in outputs.items() if r.get("path")}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def read_record():
+    try:
+        return json.loads((STATE / "wallpaper.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def put(screen, path):
+    subprocess.run(["ryogami", "wallpaper", "set", "--screen", screen, path], check=True, timeout=60)
+
+
+def theirs(record, now):
+    """What each screen goes back to. "*" is every screen without its own entry, and setting
+    it drops those entries, so what was there before is carried along with each later pick."""
+    picks = {s: p for s, p in now.items() if p != record.get("set")}
+    return now if not now or "*" in picks else {**record.get("before", {}), **picks}
+
+
+def scheme():
+    """Ryoku's colour scheme as it is set now."""
+    try:
+        return str(json.loads((CONFIG / "ryoku/shell.json").read_text())["theme"]["theme"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+
+
+def set_scheme(name):
+    if shutil.which("ryoku-shell"):
+        subprocess.run(["ryoku-shell", "theme", name], check=False, timeout=30, capture_output=True)
+
+
+def preset_scheme(theme):
+    """The scheme of the theme's preset, "" for a theme without one."""
+    preset = "retro-82" if theme == "afterglow" else theme
+    try:
+        return json.loads((ITEM / "data/presets" / f"nomarchy-{preset}.json").read_text())["system"]["colorscheme"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+
+
+def keep_colours(wanted, path, seconds=20):
+    """Ryogami moves Ryoku to the wallpaper's colours after any picture it is given, ours too,
+    unless the person fixed a colour policy there. This puts the wanted ones back while the
+    same picture is showing: the theme's on ours, the person's own on theirs (path "")."""
+    first, left = shown(), seconds * 5
+    while left > 0 and read_record().get("set", "") == path and shown() == first and (not path or set(first.values()) == {path}):
+        if scheme() in FOLLOWS:
+            set_scheme(wanted)
+            left = min(left, 15)  # it moves once a picture; a choice made by hand after that stays
+        time.sleep(0.2)
+        left -= 1
+    return 0
+
+
+def watch_colours(wanted, path):
+    # Ryogami acts a moment after the picture is up, so this waits in the background.
+    subprocess.Popen([sys.executable, __file__, "colours", wanted, path], stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def show(still, theme):
+    if not shutil.which("ryogami"):
+        say("Setting a wallpaper needs Ryogami, which is not running here.")
+        return 1
+    record = read_record()
+    before = theirs(record, shown()) or record.get("before", {})
+    # Only for a still newly chosen: choosing the theme again or updating it plays nothing.
+    intro = video(theme, "intro", still)
+    if still != record.get("still"):
+        stop_intro()
+        if intro and not INTROS_OFF.exists():
+            play(intro)
+    path = video(theme, "loop", still) or still
+    was = scheme()
+    put("*", path)
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "wallpaper.json").write_text(json.dumps({"before": before, "set": path, "still": still}) + "\n")
+    # A scheme picked by hand stays; otherwise the theme's own, which a theme without a preset lacks.
+    wanted = was if was not in FOLLOWS and not was.startswith("nomarchy-") else preset_scheme(theme)
+    if wanted:
+        watch_colours(wanted, path)
+    return 0
+
+
+def apply(theme):
+    found = pictures(theme)
+    return show(found[0], theme) if found else 0
+
+
+def following():
+    found = pictures(current_theme())
+    if not found:
+        say("This theme has no pictures yet. Get them under Appearance > Background.")
+        return 0
+    last = read_record().get("still")
+    return show(found[(found.index(last) + 1) % len(found)] if last in found else found[0], current_theme())
+
+
+def restore(check=False):
+    record, now = read_record(), shown()
+    ours = [screen for screen, path in now.items() if record and path == record.get("set")]
+    if check:
+        return 1 if ours else 0
+    stop_intro()
+    if ours:
+        back = theirs(record, now)
+        # "*" first, then the screens that had or picked their own; without it, only ours.
+        for screen in sorted(back if "*" in ours else ours, key=lambda s: s != "*"):
+            path = back.get(screen) or back.get("*")
+            if path and os.path.isfile(path):
+                put(screen, path)
+    (STATE / "wallpaper.json").unlink(missing_ok=True)
+    # And the colour scheme from before the first theme, unless the person chose since.
+    try:
+        was = BEFORE.read_text()
+    except OSError:
+        return 0
+    if was and (scheme().startswith("nomarchy-") or ours and scheme() in FOLLOWS):
+        set_scheme(was)
+        if ours and was not in FOLLOWS:
+            watch_colours(was, "")
+    BEFORE.unlink(missing_ok=True)
+    return 0
+
+
+def main(args):
+    command, rest = (args[0] if args else ""), args[1:]
+    if command == "get":
+        return get(rest[0] if rest else "")
+    if command == "apply" and rest:
+        return apply(rest[0])
+    if command == "next":
+        return following()
+    if command == "restore":
+        return restore("--check" in rest)
+    if command == "remember":
+        now = scheme()
+        if not BEFORE.exists() and not now.startswith("nomarchy-"):
+            STATE.mkdir(parents=True, exist_ok=True)
+            BEFORE.write_text(now)
+        return 0
+    if command == "colours" and len(rest) == 2:
+        return keep_colours(*rest)
+    if command == "login":
+        # Ryogami puts the picture back at a start, and moves the colours with it.
+        wanted = preset_scheme(current_theme())
+        return keep_colours(wanted, read_record().get("set"), 60) if wanted and read_record().get("set") else 0
+    if command == "has":
+        return 0 if pictures(current_theme()) else 1
+    if command == "videos":
+        return videos(rest[0] if rest else "")
+    if command == "videos-has":
+        return 0 if missing_videos([current_theme()]) else 1
+    if command == "intros" and rest and rest[0] in ("on", "off"):
+        STATE.mkdir(parents=True, exist_ok=True)
+        INTROS_OFF.touch() if rest[0] == "off" else INTROS_OFF.unlink(missing_ok=True)
+        return 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -10,6 +10,7 @@ import re
 CONFIG = "data/upstream/integration.json"
 CANDIDATE = "data/upstream/integration.candidate.json"
 LOCK = "data/upstream/lock.json"
+UNCARRIED = "data/upstream/uncarried.json"
 CONFLICTS = "data/upstream/conflicts.json"
 DIVERGENCE = "data/upstream/divergence.json"
 REPORT = "data/upstream/report.json"
@@ -343,6 +344,15 @@ def lock_value(files: dict[str, dict]) -> dict:
 
 def json_bytes(value) -> bytes:
     return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
+
+
+def load_uncarried(item: Path) -> set[str]:
+    """`uncarried.json`: new upstream files left out because nothing named them. Every run asks that again."""
+    value = read_json(item, UNCARRIED, {"schema": 1, "files": []})
+    if not isinstance(value, dict) or value.get("schema") != 1 or not isinstance(value.get("files"), list) \
+            or not all(isinstance(name, str) and allowed_target(name) for name in value["files"]):
+        raise UpstreamError("Invalid uncarried.json")
+    return set(value["files"])
 
 
 def load_conflicts(item: Path) -> list[dict]:

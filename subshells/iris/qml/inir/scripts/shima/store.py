@@ -130,8 +130,11 @@ def _package_command(action: str, manager: str, package: str):
     if manager == "flatpak":
         flatpak = "install" if verb == "install" else "uninstall"
         return ["flatpak", flatpak, "-y", "--", package], ""
-    aur = verb == "install" and manager in ("yay", "paru", "auto-aur")
-    return ["ryoku-host", "pkg", verb, *(["--aur"] if aur else []), package], ""
+    # The desktop's helpers ask for the sudo password in this terminal; ryoku-host itself does not.
+    if verb == "remove":
+        return ["ryoku-pkg-remove", package], ""
+    aur = manager in ("yay", "paru", "auto-aur")
+    return ["ryoku-pkg-aur-add" if aur else "ryoku-pkg-add", package], ""
 
 
 def terminal(args):

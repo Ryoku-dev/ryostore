@@ -3,4 +3,6 @@
 unset LD_LIBRARY_PATH PYTHONHOME PYTHONPATH
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 venv="${ILLOGICAL_IMPULSE_VIRTUAL_ENV:-${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/.venv}"
-exec "$(eval echo "$venv")/bin/python3" "$(dirname "$(readlink -f "$0")")/color_overrides.py" "$@"
+py="$(eval echo "$venv")/bin/python3"
+[[ -x $py ]] || py=python3 # Ryoku has no such environment
+exec "$py" "$(dirname "$(readlink -f "$0")")/color_overrides.py" "$@"

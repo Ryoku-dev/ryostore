@@ -8,6 +8,7 @@ import "../../guide" as Settings
 import shell.services as Ryoku
 import "../../reusables/behavior" as Lazy
 import "../../screenshot" as Shot
+import "../../plugins" as Plugins
 
 Item {
     id: runtime
@@ -47,7 +48,10 @@ Item {
         }
     }
 
+    // Installed plugins run while any python part is in use, and unload with it.
     onInUseChanged: {
+        if (inUse) PluginManager.start();
+        else PluginManager.stop();
         if (!inUse) {
             panelRequested = false;
             settings.hide();
@@ -105,6 +109,23 @@ Item {
             if (runtime.panels && runtime.panels.isVisible) return;
             runtime.panelRequested = false;
         });
+    }
+
+    LazyLoader {
+        active: runtime.inUse
+        Plugins.PluginWindows {}
+    }
+    LazyLoader {
+        active: runtime.inUse && PluginDesktop.placed.length > 0
+        Plugins.PluginDesktopLayer {}
+    }
+    LazyLoader {
+        active: runtime.inUse
+        Plugins.PluginIpc {}
+    }
+    LazyLoader {
+        active: runtime.inUse && PluginInstaller.popupOpen
+        PluginInstallPopup {}
     }
 
     Settings.SettingsWindow { id: settings }

@@ -1,0 +1,26 @@
+{
+  "components": {
+    "launcher": "nomarchy",
+    "lockscreen": "nomarchy-lock",
+    "notification": "nomarchy-notifications",
+    "osd": "nomarchy-osd",
+    "polkit": "nomarchy-polkit",
+    "powerMenu": "nomarchy-system"
+  },
+  "settings": {},
+  "system": {
+    "mode": "dark",
+    "colorscheme": "nomarchy-bound",
+    "windows": {
+      "activeBorder": "#fff6e4",
+      "inactiveBorder": "#001317",
+      "rounding": 12,
+      "shadow": {
+        "enabled": true,
+        "range": 1,
+        "color": "#001317",
+        "opacity": 1.0
+      }
+    }
+  }
+}

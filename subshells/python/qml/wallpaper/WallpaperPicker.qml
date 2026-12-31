@@ -408,6 +408,43 @@ HostedPanel {
         onTriggered: window.flushSearchBatch()
     }
 
+    PluginParts {
+        id: sourceParts
+        place: "wallpaper.source"
+        shown: window.visible
+    }
+
+    // The search script asks for a page; the plugin picked as the source answers it.
+    property string activeSource: ""
+
+    function askSource(page, session) {
+        let answered = false;
+        let done = list => {
+            if (answered || session !== window.searchSessionId) return;
+            answered = true;
+            let results = list ? Array.from(list).filter(it => it && /^https?:/.test(it.image)).map(it => ({
+                "image": String(it.image),
+                "thumb": String(it.thumb || it.image),
+                "referer": String(it.referer || ""),
+                "width": Number(it.width) || 0,
+                "height": Number(it.height) || 0,
+                "title": String(it.title || "")
+            })) : null;
+            window.sendSearchCommand("page " + JSON.stringify(results));
+        };
+        let part = sourceParts.ready.find(part => part.entry.key === window.activeSource);
+        if (!part) {
+            done(null);
+            return;
+        }
+        try {
+            part.item.search(window.searchQuery, page, done);
+        } catch (e) {
+            part.entry.context.log.error("wallpaper search failed: " + e);
+            done(null);
+        }
+    }
+
     Process {
         id: searchProcess
         running: false
@@ -436,6 +473,8 @@ HostedPanel {
                     if (nextState === "waiting") {
                         Qt.callLater(window.maybeRequestMoreSearch);
                     }
+                } else if (msg.type === "page") {
+                    window.askSource(msg.page, window.searchSessionId);
                 } else if (msg.type === "item" && msg.item) {
                     window.queueSearchItem(msg.item);
                 }
@@ -1005,7 +1044,10 @@ HostedPanel {
 
         let rawSearchDir = decodeURIComponent(window.searchDir.replace(/^file:\/\//, ""));
         let currentSession = window.searchSessionId;
-        let provider = Config.getSetting("wallpaperSearchProvider", "ddg") === "wallhaven" ? "wallhaven" : "ddg";
+        let provider = Config.getSetting("wallpaperSearchProvider", "ddg");
+        window.activeSource = sourceParts.ready.some(part => part.entry.key === provider) ? provider : "";
+        if (window.activeSource !== "") provider = "plugin";
+        else if (provider !== "wallhaven") provider = "ddg";
         let dpr = (typeof Screen !== "undefined" && Screen.devicePixelRatio > 0) ? Screen.devicePixelRatio : 1;
         let screenW = Math.max(1, Math.round(((typeof Screen !== "undefined" && Screen.width > 0) ? Screen.width : 1920) * dpr));
         let screenH = Math.max(1, Math.round(((typeof Screen !== "undefined" && Screen.height > 0) ? Screen.height : 1080) * dpr));

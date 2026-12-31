@@ -4,7 +4,8 @@
 One file, written here (tools/community_parts.py) and copied unchanged into each item
 that needs it. It downloads one GitHub repository at one commit, refuses what is not a
 plain file inside its own folder, and keeps everything under
-$XDG_DATA_HOME/ryoku/subshells/<item>/community, which goes when the item is removed.
+$XDG_DATA_HOME/ryoku/community-parts/<item>. Not inside ryoku/subshells/<item>: a Store
+update swaps that folder whole. Removing the item deletes it from the desktop's side.
 It never runs anything it downloads. git does the download and checks every object
 against the commit's hash.
 
@@ -96,7 +97,7 @@ def home_of(item):
     data = os.environ.get("XDG_DATA_HOME") or ""
     if not os.path.isabs(data):
         data = os.path.join(os.path.expanduser("~"), ".local", "share")
-    return Path(data, "ryoku", "subshells", checked(ITEM, item, "item"), "community")
+    return Path(data, "ryoku", "community-parts", checked(ITEM, item, "item"))
 
 
 @contextmanager

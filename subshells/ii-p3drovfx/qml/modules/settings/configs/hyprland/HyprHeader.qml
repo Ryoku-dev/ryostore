@@ -67,7 +67,7 @@ RowLayout {
             visible: root.subtitle.length > 0
             text: root.subtitle
             font.pixelSize: Appearance.font.pixelSize.smaller
-            color: root.alert ? Appearance.colors.colError : Appearance.colors.colSubtext
+            color: root.alert ? Appearance.colors.colError : Appearance.colors.colOnSurfaceVariant // Ryoku: readable
             elide: Text.ElideRight
         }
     }

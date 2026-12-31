@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# omarchy:summary=Install a theme from Omarchy's community catalogue and use it
+# omarchy:args=[--agreed] <theme-name>
+set -euo pipefail
+
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+"$SCRIPT_DIR/omarchy-theme-fetch" "$@"
+exec "$SCRIPT_DIR/omarchy-theme-set" "${@: -1}"

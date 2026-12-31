@@ -64,7 +64,7 @@ Rectangle {
                     text: root.subtitle
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.font.pixelSize.smaller
-                    color: Appearance.colors.colSubtext
+                    color: Appearance.colors.colOnSurfaceVariant // Ryoku: readable
                 }
             }
 

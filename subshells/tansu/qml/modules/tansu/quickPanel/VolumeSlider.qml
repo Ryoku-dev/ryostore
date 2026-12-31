@@ -14,7 +14,7 @@ import "../phone"
 // rather than traced from a frame.
 //
 // Pure UI (no Quickshell imports): QuickPanelFace.qml feeds it `value`
-// (0-100, the real system volume, from QuickSource.qml) and reads
+// (0-maxValue, the real system volume, from QuickSource.qml) and reads
 // changes back out through `moved` while the user drags or taps the
 // track. Clicking anywhere on the cap — not the track — is a separate
 // click, wired to `iconClicked` (the existing mute toggle); it doesn't
@@ -31,7 +31,8 @@ Item {
     property string label: ""
     property string icon: ""   // Material Symbols Rounded name
     property bool muted: false
-    property real value: 0   // 0-100, the real state fed in from outside
+    property real value: 0   // 0-maxValue, the real state fed in from outside
+    property real maxValue: 100   // top of the scale, e.g. 150 with audio boost
 
     // Brightness has no mute to toggle and no dialog to open on right-click
     // — its cap was a button that did nothing when clicked, just taking up
@@ -324,7 +325,7 @@ Item {
         color: mt.pSurfaceDivider
 
         Rectangle {
-            width: parent.width * Math.max(0, Math.min(1, root.shownValue / 100))
+            width: parent.width * Math.max(0, Math.min(1, root.shownValue / root.maxValue))
             height: parent.height
             radius: 7
             gradient: Gradient {
@@ -355,7 +356,7 @@ Item {
 
             function setFromX(mx) {
                 const p = Math.max(0, Math.min(1, mx / track.width))
-                root.dragValue = p * 100
+                root.dragValue = p * root.maxValue
                 root.moved(root.dragValue)
                 // No Behavior runs while dragging (see above) -- the
                 // track's width is set straight from the pointer every

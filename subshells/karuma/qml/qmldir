@@ -19,3 +19,4 @@ KarumaTray KarumaTray.qml
 KarumaTrayMenu KarumaTrayMenu.qml
 RailSurface RailSurface.qml
 KarumaProfiles KarumaProfiles.qml
+singleton KarumaSheet KarumaSheet.qml

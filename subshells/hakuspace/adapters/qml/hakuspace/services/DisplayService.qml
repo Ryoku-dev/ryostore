@@ -12,4 +12,11 @@ QtObject {
     function toggleNightLight() { RyokuBridge.toggleNightLight() }
     function setNightLight(enabled) { if (enabled !== nightLightEnabled) toggleNightLight() }
     function refreshNightLight() {}
+    // nothing of the displays is edited here
+    readonly property bool anyBusy: false
+    readonly property bool dirty: false
+    readonly property string anyError: ""
+    readonly property string draftProblem: ""
+    function applyPendingDrafts() {}
+    function discardDrafts() {}
 }

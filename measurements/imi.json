@@ -1,46 +1,45 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.167,
-      "gpuMB": 227.8,
-      "launchesPerMin": 2.0,
+      "cpuPct": 0.533,
+      "gpuMB": 139.0,
+      "launchesPerMin": 20.0,
       "processes": 1,
-      "pssMB": 303.5,
-      "unseenPidsPerMin": 1.0,
-      "wakeupsPerSec": 22.8
+      "pssMB": 237.6,
+      "unseenPidsPerMin": 6.0,
+      "wakeupsPerSec": 142.3
     },
     "item": {
-      "cpuPct": 0.167,
-      "gpuMB": 225.5,
-      "launchesPerMin": 3.0,
+      "cpuPct": 0.567,
+      "gpuMB": 137.3,
+      "launchesPerMin": 21.0,
       "processes": 1,
-      "pssMB": 395.8,
-      "unseenPidsPerMin": 7.0,
-      "wakeupsPerSec": 27.4
+      "pssMB": 320.0,
+      "unseenPidsPerMin": 4.0,
+      "wakeupsPerSec": 144.1
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.0,
-    "gpuMB": -2.3,
+    "cpuPct": 0.03,
+    "gpuMB": -1.7,
     "launchesPerMin": 1.0,
-    "pssMB": 92.3,
-    "wakeupsPerSec": 4.6
+    "pssMB": 82.4,
+    "wakeupsPerSec": 1.8
   },
   "id": "imi",
   "leftoverProcesses": [],
   "machine": {
-    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 [Radeon 740M / 760M / 780M Graphics] (rev c1)",
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Raphael [Radeon 610M] (rev cb)",
     "outputs": [
-      "WAYLAND-1 1280x720",
       "HEADLESS-2 1920x1080"
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-19T19:28:59-05:00",
-  "ryoku": "1:2.0.4.r7791.ga541903-5",
+  "measuredAt": "2026-12-31T23:11:03+00:00",
+  "ryoku": "2.1.2.r8902.gdcba2e9 (container without root, Hyprland on a headless tinywl host)",
   "tier": "heavy",
-  "version": "2.4.1",
+  "version": "2.4.5",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

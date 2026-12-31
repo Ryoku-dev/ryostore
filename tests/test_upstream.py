@@ -60,6 +60,9 @@ class Source:
     def commits(self, old, new):
         return [{"sha": "d" * 40, "author": "Upstream Contributor", "subject": "Improve clock", "url": f"https://github.com/{REPO}/commit/" + "d" * 40}]
 
+    def touched(self, old, new):
+        return {"d" * 40: list(self.trees.get(new, {}))}
+
 
 def git(root, *args):
     return subprocess.run(("git", "-C", str(root)) + args, capture_output=True, text=True, check=True)
@@ -377,6 +380,17 @@ class UpstreamTests(unittest.TestCase):
         result = self.plan(Source({"src/Clock.qml": before, "src/Config.qml": upstream}, {"src/Clock.qml": user, "src/Config.qml": upstream}), before)
         return [" ".join(c["items"]) for c in result.conflicts if c["target"] == "qml/Config.qml"]
 
+    def test_a_file_ryoku_keeps_different_lacks_what_new_code_calls(self):
+        # python: upstream's new code called WallpaperBlur.pokeTrack(), which Ryoku's copy of the file did not have
+        (self.item / "qml/Blur.qml").write_bytes(b"Item {\n  function ryoku() {}\n}\n")
+        (self.item / "qml/Clock.qml").write_bytes(b"Item {}\n")
+        blur = b"Item {\n  function pokeTrack() {}\n}\n"
+        source = Source({"src/Clock.qml": b"Item {}\n", "src/Blur.qml": blur},
+                        {"src/Clock.qml": b"Item {\n  onXChanged: Blur.pokeTrack()\n}\n", "src/Blur.qml": blur})
+        result = plan_update(self.item, Integration.parse(self.config), {REPO: source})
+        [row] = [c for c in result.conflicts if c["kind"] == "adapter"]
+        self.assertEqual((row["target"], row["items"]), ("qml/Blur.qml", ["pokeTrack (used by qml/Clock.qml)"]))
+
     def test_merged_file_using_what_the_adapter_lacks_is_a_conflict(self):
         adapter = b"Singleton {\n  property bool old\n}\n"
         found = self.gaps(adapter, b"Item { visible: Config.glow && Config.old }\n")
@@ -445,6 +459,18 @@ class UpstreamTests(unittest.TestCase):
         result = self.plan(Source({"src/Clock.qml": b"upstream"}, {}), b"local contribution")
         self.assertTrue(result.conflicts)
         self.assertNotIn("qml/Clock.qml", result.writes)
+
+    def test_removed_file_whose_values_moved_is_left_open(self):
+        # Omarchy moved Ristretto's colours into theme.toml; the bot deleted colors.toml and the theme lost them.
+        self.config["rules"] = [{"from": "themes/*/colors.toml", "to": "data/themes/*/colors.toml"}]
+        colors = b'accent = "#f38d70"\nmuted = "#72696a"\nbackground = "#2c2525"\nforeground = "#e6d9db"\n'
+        ours = self.item / "data/themes/r/colors.toml"
+        ours.parent.mkdir(parents=True)
+        ours.write_bytes(colors)
+        for said, kept in ((b"[colors]\n" + colors.replace(b"f38d70", b"de772d"), True), (b"name = 'another thing'\n", False)):
+            result = self.plan(Source({"themes/r/colors.toml": colors}, {"themes/r/theme.toml": said}), None)
+            self.assertEqual("data/themes/r/colors.toml" not in result.writes, kept)
+            self.assertEqual([row["kind"] for row in result.conflicts], ["moved"] if kept else [])
 
     def test_file_moved_to_a_second_upstream_is_kept(self):
         self.config["upstreams"].append({"repo": "example/hub", "branch": "main", "revision": PIN})

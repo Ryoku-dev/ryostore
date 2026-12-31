@@ -14,16 +14,16 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "cebb7cf5fb1aa018527410c9eb6f219c7efbfb27c74748b0a33fcf65af086f4b",
-      "size": 2895,
+      "sha256": "4a0760fe2fbb309a39a1cea50cd87232762c552e72e33b8ef6d8f033d4314667",
+      "size": 5705,
       "source": "NOTICE"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "e814106af97dd62fe162dd4d58b8876494f7f741f13c54721c96635faa59b844",
-      "size": 10007,
+      "sha256": "05c783e6e35161363c683025ca1ca72d0db6d5c341d8acb3f15de679a806c5ae",
+      "size": 13814,
       "source": "README.md"
     },
     {
@@ -35,11 +35,19 @@
       "source": "bin/activate"
     },
     {
+      "destination": "bin/community_parts.py",
+      "install": true,
+      "mode": "0755",
+      "sha256": "05ee6e4393acb6ab3b1ccf114c63196bb40c6989e5f6f2d19f6bcde1ca03f13d",
+      "size": 23243,
+      "source": "bin/community_parts.py"
+    },
+    {
       "destination": "bin/deactivate",
       "install": true,
       "mode": "0755",
-      "sha256": "abbb3ec1b8b8039cbe1700030485bca59cc72080dc0b0d658afcf603eb33a59a",
-      "size": 982,
+      "sha256": "c2ddc4e7e161da85af8bbf486e80023d963aa94ee273451cef2e060dafe30cfe",
+      "size": 1697,
       "source": "bin/deactivate"
     },
     {
@@ -49,6 +57,14 @@
       "sha256": "166c2d228f0a1dddaf2b08a999b0de8f786e0c807a546032761708f970216704",
       "size": 1977,
       "source": "bin/migrate-settings"
+    },
+    {
+      "destination": "bin/nomarchy-plugins",
+      "install": true,
+      "mode": "0755",
+      "sha256": "029ec6b895abda0d4302c43a1b0e0a05ad46a8010b589d9a17c447e03ae208a5",
+      "size": 3369,
+      "source": "bin/nomarchy-plugins"
     },
     {
       "destination": "bin/omarchy",
@@ -286,8 +302,8 @@
       "destination": "bin/omarchy-bar-text-color",
       "install": true,
       "mode": "0755",
-      "sha256": "cadaf12089d3d3f579163599b05018cedf52eef5ffe28de66f3f978d6760c09d",
-      "size": 15759,
+      "sha256": "92d24a52dec66096abf87d8ea1a7b9a4621999f6ed13f9773948ee9362872b5d",
+      "size": 15757,
       "source": "bin/omarchy-bar-text-color"
     },
     {
@@ -878,80 +894,80 @@
       "destination": "bin/omarchy-plugin",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin"
     },
     {
       "destination": "bin/omarchy-plugin-add",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-add"
     },
     {
       "destination": "bin/omarchy-plugin-catalog",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-catalog"
     },
     {
       "destination": "bin/omarchy-plugin-disable",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-disable"
     },
     {
       "destination": "bin/omarchy-plugin-enable",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-enable"
     },
     {
       "destination": "bin/omarchy-plugin-list",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-list"
     },
     {
       "destination": "bin/omarchy-plugin-remove",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-remove"
     },
     {
       "destination": "bin/omarchy-plugin-rescan",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-rescan"
     },
     {
       "destination": "bin/omarchy-plugin-update",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-update"
     },
     {
       "destination": "bin/omarchy-plugin-validate",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "476c57af90a2d1091677405e588ea4c68d28ab04cb799cf78165cf1d1463434f",
+      "size": 19764,
       "source": "bin/omarchy-plugin-validate"
     },
     {
@@ -1038,8 +1054,8 @@
       "destination": "bin/omarchy-shell",
       "install": true,
       "mode": "0755",
-      "sha256": "90b800b582b9f1810019dfbffccef246f0483b9db5b7646426f42fa225f4fa6a",
-      "size": 2570,
+      "sha256": "8f5059f183960475574d838f1ef91ad1f9817d85752e918ed982757fc8f929b6",
+      "size": 2907,
       "source": "bin/omarchy-shell"
     },
     {
@@ -1123,6 +1139,22 @@
       "source": "bin/omarchy-tailscale-send"
     },
     {
+      "destination": "bin/omarchy-theme-backgrounds",
+      "install": true,
+      "mode": "0755",
+      "sha256": "46c5be72535b341cb041c4a680cb773a6d849c7fa9920c3c2351979029946c82",
+      "size": 15282,
+      "source": "bin/omarchy-theme-backgrounds"
+    },
+    {
+      "destination": "bin/omarchy-theme-catalog",
+      "install": true,
+      "mode": "0755",
+      "sha256": "123bacc4e6a85b3bfa3a02b96bfb1ed8c45fcaf53a001ee5bb233c7ec3d6255d",
+      "size": 1795,
+      "source": "bin/omarchy-theme-catalog"
+    },
+    {
       "destination": "bin/omarchy-theme-color",
       "install": true,
       "mode": "0755",
@@ -1139,27 +1171,51 @@
       "source": "bin/omarchy-theme-current"
     },
     {
+      "destination": "bin/omarchy-theme-extras",
+      "install": true,
+      "mode": "0755",
+      "sha256": "aefd366ae540d47a4a6f8fb09b4a10de8b5a0525c81e2f560b550479de83804f",
+      "size": 17247,
+      "source": "bin/omarchy-theme-extras"
+    },
+    {
+      "destination": "bin/omarchy-theme-fetch",
+      "install": true,
+      "mode": "0755",
+      "sha256": "3115ebfe612525ab7b1238bf5e1cd1bd3316ed7c847f9a2ce7093dc6b95a3e88",
+      "size": 3970,
+      "source": "bin/omarchy-theme-fetch"
+    },
+    {
+      "destination": "bin/omarchy-theme-install",
+      "install": true,
+      "mode": "0755",
+      "sha256": "445ea0ebb12ef8c50b3b1e95abec12cd5803d0a75d2542bb158dc3e945d28796",
+      "size": 308,
+      "source": "bin/omarchy-theme-install"
+    },
+    {
       "destination": "bin/omarchy-theme-list",
       "install": true,
       "mode": "0755",
-      "sha256": "8162d31e9603463dea2c9a9c92dacf131cbf1eebb2277eb9c4aaec23fc548848",
-      "size": 597,
+      "sha256": "8bab3ca198ea52de2642285e6465d5c0366b3b7b55801831f32a6d4b6bc0de55",
+      "size": 982,
       "source": "bin/omarchy-theme-list"
     },
     {
       "destination": "bin/omarchy-theme-remove",
       "install": true,
       "mode": "0755",
-      "sha256": "65885883ca068ca1a2857cfe797197d50984bad2b99648b35a3b43b062491e71",
-      "size": 1820,
+      "sha256": "c20ef1d0ad24e1a8f4717f65be92d2503a59d9f37998cd8e6798385da48ca72d",
+      "size": 2041,
       "source": "bin/omarchy-theme-remove"
     },
     {
       "destination": "bin/omarchy-theme-set",
       "install": true,
       "mode": "0755",
-      "sha256": "740c7eccc8a50bc86183448f686e1f7d55630a7ee9b7465e6495c45d8e67cda3",
-      "size": 5037,
+      "sha256": "c6e685fc4ada66572ff9e1105f7c8446f540c27442987d58af64454792253055",
+      "size": 6201,
       "source": "bin/omarchy-theme-set"
     },
     {
@@ -1174,9 +1230,17 @@
       "destination": "bin/omarchy-theme-switcher",
       "install": true,
       "mode": "0755",
-      "sha256": "3a2d6328367855a1388524f34929308c6abb57207ac80a875f76b5a0337a6a22",
-      "size": 4143,
+      "sha256": "691107018baaa0df0a0980845d790f9b13d2771a18fe9170de7547f07232b55c",
+      "size": 4480,
       "source": "bin/omarchy-theme-switcher"
+    },
+    {
+      "destination": "bin/omarchy-theme-update",
+      "install": true,
+      "mode": "0755",
+      "sha256": "50b4ea461b9dd6e126e4feb014d34ba14ebfe41618a807da6d3e100b5a028d1a",
+      "size": 699,
+      "source": "bin/omarchy-theme-update"
     },
     {
       "destination": "bin/omarchy-toggle-bar",
@@ -1198,8 +1262,8 @@
       "destination": "bin/omarchy-toggle-nightlight",
       "install": true,
       "mode": "0755",
-      "sha256": "cadaf12089d3d3f579163599b05018cedf52eef5ffe28de66f3f978d6760c09d",
-      "size": 15759,
+      "sha256": "41718fc8ac6dc34f2ad4a5e64ebce0a99753af956761576712dd6194ebe06aa8",
+      "size": 15775,
       "source": "bin/omarchy-toggle-nightlight"
     },
     {
@@ -1294,8 +1358,8 @@
       "destination": "bin/palette",
       "install": true,
       "mode": "0755",
-      "sha256": "84f6b68c25f1e32a464823baa1c13fc4c3a813af3bdb90a60c77309dcc2c6ac5",
-      "size": 4789,
+      "sha256": "a361159a1ceaef7920e67e7ee8efa496d50d34a071b6965bd7fca69de2809efd",
+      "size": 4964,
       "source": "bin/palette"
     },
     {
@@ -1310,9 +1374,25 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "540593744c2a89ab610aecc472a213435ea9772180bceef0801191d3b692f316",
-      "size": 109243,
+      "sha256": "dc5bb12fc8b7e6c19c0dad7027ff7d282d1592e56f2c6be2badf5d1bd352ce6c",
+      "size": 109541,
       "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/backgrounds.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1427c60f55b2ea144ca61ee9f284f678e9ba3ecffaf2e09876af87e770c4d8a9",
+      "size": 11175,
+      "source": "data/backgrounds.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-bound.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b25dd17ed20748ffa70dbe0294b98dd4059ccb5fc4b42e539dbbbcd3c2c1375",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-bound.json"
     },
     {
       "destination": "data/colorschemes/nomarchy-catppuccin-latte.json",
@@ -1443,12 +1523,60 @@
       "source": "data/colorschemes/nomarchy-nord.json"
     },
     {
+      "destination": "data/colorschemes/nomarchy-omac-os-9.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a8a25ee0007ef7f425b3add2d9daf51ed4a864e6a34ce34a8941fc2485128e7",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-omac-os-9.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-omac-os-x.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "296b37eb7f5c5cb3c3732eb3b5f7e6d44dca8865229dd69ccb60f73e0b8fa5b7",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-omac-os-x.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-omadore-64.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e88431ce6f385198477b2014f644262a1f02bcca1bb3c1abc6b73cc20620176",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-omadore-64.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-omarchy-95.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d98ec5020a76a0924f2179940f045edea700372413a60adb78692f7eb93b504",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-omarchy-95.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-omiga-workbench.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ba248336a54a00ecdf7b84d46d7989b74653445b44e62ba1c8998e0cb273b1e",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-omiga-workbench.json"
+    },
+    {
       "destination": "data/colorschemes/nomarchy-retro-82.json",
       "install": true,
       "mode": "0644",
       "sha256": "c6810793b2b88ae2a7ba865f70aa0d3507d3508c59fb8082603211230b8b4bd3",
       "size": 424,
       "source": "data/colorschemes/nomarchy-retro-82.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-ristretto.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cfca7f336e984ba8ea6d36abb853e1e40133f21563ac95fea3909cb5c88ae778",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-ristretto.json"
     },
     {
       "destination": "data/colorschemes/nomarchy-rose-pine.json",
@@ -2342,8 +2470,8 @@
       "destination": "data/default/omarchy/omarchy-menu.jsonc",
       "install": true,
       "mode": "0644",
-      "sha256": "581a5722d0af084b689663aa255a8e6d90e5e60c7d9a1c00c369f8f4070cf57d",
-      "size": 17799,
+      "sha256": "bfe4e4cfe31e783664d3ba1dafeb3e396ce6835bae2ec50b9683308ae5be469c",
+      "size": 21673,
       "source": "data/default/omarchy/omarchy-menu.jsonc"
     },
     {
@@ -2366,208 +2494,272 @@
       "destination": "data/default/themed/shell.toml.tpl",
       "install": true,
       "mode": "0644",
-      "sha256": "14136c5a6b596650d1813ef7dcb9b01de857ef4dc80eda868d38bf8f5b7235d6",
-      "size": 12074,
+      "sha256": "9d687202d9167b82ca27b60f4d495468306e02ffe68f8b99018e24cec25e7a9d",
+      "size": 12076,
       "source": "data/default/themed/shell.toml.tpl"
+    },
+    {
+      "destination": "data/intro-keys.conf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "239fa78094b5a52e2d00484cc1ae3d378da07b76f05f8df35495819e4e13d215",
+      "size": 323,
+      "source": "data/intro-keys.conf"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1e343b05bca0fbc498965601cae63c774d4f510fb2ab8cf3c0826e4e20e11cd3",
-      "size": 205321,
+      "sha256": "77ede328d07412d8618b4035c4d0f4f99993e67522670c58a463f08c8ea3b50d",
+      "size": 205861,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-bound.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3d6093c0119643f5575aff3b003397f4a1d862c2a8781acb6333bb8a06671363",
+      "size": 559,
+      "source": "data/presets/nomarchy-bound.json"
     },
     {
       "destination": "data/presets/nomarchy-catppuccin-latte.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c616524ef18cfaa2b6c384724eb07396574d659ccc4e338f038a8839eb6267a3",
-      "size": 431,
+      "sha256": "1245d66efe66e3284e49bd35a245d0b772db79eb4c9c09ffa233094d2ca71a93",
+      "size": 499,
       "source": "data/presets/nomarchy-catppuccin-latte.json"
     },
     {
       "destination": "data/presets/nomarchy-catppuccin.json",
       "install": true,
       "mode": "0644",
-      "sha256": "bca8642d7a8039d8987c0b3873e168b1d8067853e6502a4a7c7a6dd2c9f5bda7",
-      "size": 424,
+      "sha256": "8e971bd24487d696c6180005558ed1e6b51e79e7606332b9f953825a870907cf",
+      "size": 492,
       "source": "data/presets/nomarchy-catppuccin.json"
     },
     {
       "destination": "data/presets/nomarchy-default.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ef3c7f31828e0407d8d1c809533bc3889d925a165964973d9b2c1b18820ee3a0",
-      "size": 248,
+      "sha256": "458756333c6984a1965a1bfd3cf07706455fb1c83349dbd70aba99f4a182a7fd",
+      "size": 316,
       "source": "data/presets/nomarchy-default.json"
     },
     {
       "destination": "data/presets/nomarchy-ethereal.json",
       "install": true,
       "mode": "0644",
-      "sha256": "07a72d9013b8ddb929f0740764b8b4d9b05717591da0186d73da838dcf7bf6aa",
-      "size": 422,
+      "sha256": "559e2ebb2024656c3f986321223fb65f20fbfd8b0ff8b48cfc1e3417672e2122",
+      "size": 490,
       "source": "data/presets/nomarchy-ethereal.json"
     },
     {
       "destination": "data/presets/nomarchy-everforest.json",
       "install": true,
       "mode": "0644",
-      "sha256": "154b9d293284f0652cf114f8e38797eb54be43cf716a14fb9a35e374bc2e9afe",
-      "size": 424,
+      "sha256": "b428a05a6fbb963f885202d6afb066cd2b434ebe55c15f6fbb1061298c48991d",
+      "size": 492,
       "source": "data/presets/nomarchy-everforest.json"
     },
     {
       "destination": "data/presets/nomarchy-flexoki-light.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b5159cd237112e825e821ecac82b19de6c066fd503c8da7d3758a7f0748f2f96",
-      "size": 428,
+      "sha256": "afaa02750dff51a9e0925f5990c723cb7e4447c32b39a2944fb0eb0d26155089",
+      "size": 496,
       "source": "data/presets/nomarchy-flexoki-light.json"
     },
     {
       "destination": "data/presets/nomarchy-giants.json",
       "install": true,
       "mode": "0644",
-      "sha256": "78a0945a547feec5302ba0c20ba4abc735bf881cda1c1c59e318dff7650a7573",
-      "size": 420,
+      "sha256": "4c71ae1f90a333e358fb013342d394488fc84731e1df1af765dec996f37cde75",
+      "size": 488,
       "source": "data/presets/nomarchy-giants.json"
     },
     {
       "destination": "data/presets/nomarchy-gruvbox.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b5fcca3ffa724fdd0e6dfaa945043331cd3c87c671bece019dae60a224ab5ef4",
-      "size": 421,
+      "sha256": "bae243b6d310649df1e72785e3b277b16559c42af28e70fb74a0f9022cbc66e6",
+      "size": 489,
       "source": "data/presets/nomarchy-gruvbox.json"
     },
     {
       "destination": "data/presets/nomarchy-hackerman.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d5e51888ef8abb121e6b91412ce468609838f588d18e1c7d23d5fcf96868b1fc",
-      "size": 423,
+      "sha256": "f7e8bad9bd274d2995d5cb062f20606ee313a4bbad9704965bb47705ae8832a7",
+      "size": 491,
       "source": "data/presets/nomarchy-hackerman.json"
     },
     {
       "destination": "data/presets/nomarchy-jade-horse.json",
       "install": true,
       "mode": "0644",
-      "sha256": "06bd95bbe0b2ff250a8a20b3b3faac62ab51c52bd8fce3ca64250e3be49a83e7",
-      "size": 424,
+      "sha256": "fab245ce9cc6488f9a4981974a1089ed6775719343a063531ac744d3acbde5dc",
+      "size": 492,
       "source": "data/presets/nomarchy-jade-horse.json"
     },
     {
       "destination": "data/presets/nomarchy-kanagawa.json",
       "install": true,
       "mode": "0644",
-      "sha256": "bfa3dd51afd7450e7750ca5e18a3bc97ff92a88433a70009628b8513e5ba5dca",
-      "size": 422,
+      "sha256": "961f4a2cd643a0bf26b468cc43836f905970c50fbad28db27341dfb09b13240e",
+      "size": 490,
       "source": "data/presets/nomarchy-kanagawa.json"
     },
     {
       "destination": "data/presets/nomarchy-last-horizon.json",
       "install": true,
       "mode": "0644",
-      "sha256": "6852fd82b5ec12d093310aa2130c5e488b59a1b69ac335d7f07fc646a50cab68",
-      "size": 426,
+      "sha256": "f1d2f678f0abad55986580fc11b28445d026aaf9c206ef49443043e2c6bd8569",
+      "size": 494,
       "source": "data/presets/nomarchy-last-horizon.json"
     },
     {
       "destination": "data/presets/nomarchy-lumon.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f043abf2fad9eed3641e7cfdc1e0b2e1a2f94aca54dd94ef71d8f8be16025e5f",
-      "size": 490,
+      "sha256": "be30c8518b9f63e551447372374ad52c6eed245563cca23df051123f6f77eff0",
+      "size": 558,
       "source": "data/presets/nomarchy-lumon.json"
     },
     {
       "destination": "data/presets/nomarchy-lupine.json",
       "install": true,
       "mode": "0644",
-      "sha256": "51cfa925568de52231abbce50266c7c1f92e7b7fd343253a1ae97b5b409578f2",
-      "size": 421,
+      "sha256": "56a737d8086e3cff6994f3d6e6847db6d8e13aff686e582313bf365a27184a33",
+      "size": 489,
       "source": "data/presets/nomarchy-lupine.json"
     },
     {
       "destination": "data/presets/nomarchy-matte-black.json",
       "install": true,
       "mode": "0644",
-      "sha256": "802f5b85f853b134ede9b6f54351c4539b6b1147d2587ba7ff041f16141eb0c9",
-      "size": 425,
+      "sha256": "9ab34aeb2eff4bb6413d31cbdf714702cbd3f7b3af03149fd715d2111422c000",
+      "size": 493,
       "source": "data/presets/nomarchy-matte-black.json"
     },
     {
       "destination": "data/presets/nomarchy-miasma.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0ea8223a243a383a3919cd18c75507600c631252578bd0c6228d99efe7bf2b91",
-      "size": 420,
+      "sha256": "3f7b33adf4cfaa6c5784e37ff2c96a7e6922b342933ecfadfe23fa98107a363e",
+      "size": 488,
       "source": "data/presets/nomarchy-miasma.json"
     },
     {
       "destination": "data/presets/nomarchy-nord.json",
       "install": true,
       "mode": "0644",
-      "sha256": "6b2a073f66b9b49c48581be3cfdd2368aeda91712f30a5e9a108f45c97e6dabe",
-      "size": 418,
+      "sha256": "5dee527128e1aeed40ce0402c949baefb2f004dfe6dd39125ac7ed1ba918782e",
+      "size": 486,
       "source": "data/presets/nomarchy-nord.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-omac-os-9.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "40b96a8682250d4cbf4ebba169d46ee3cf5f850b7f6a8183ce6de863620a9d46",
+      "size": 492,
+      "source": "data/presets/nomarchy-omac-os-9.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-omac-os-x.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9b381461436cf85aa285160aaa7b5e90dc94784b087de50baa0a7ec58e7e7af",
+      "size": 492,
+      "source": "data/presets/nomarchy-omac-os-x.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-omadore-64.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb10bf22ea5c8a7b9f86aa103a5065a542f193eaf76ae16a47a2bfcc33a1c7e1",
+      "size": 492,
+      "source": "data/presets/nomarchy-omadore-64.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-omarchy-95.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "28d912c2bb73289db965f02eb70f51e4b25400a936ab745efb6eaecf23aad840",
+      "size": 493,
+      "source": "data/presets/nomarchy-omarchy-95.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-omiga-workbench.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d61ca508461b4bbf135b394dc42acadc863748c9552a7601a589a093c660bb9c",
+      "size": 498,
+      "source": "data/presets/nomarchy-omiga-workbench.json"
     },
     {
       "destination": "data/presets/nomarchy-retro-82.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0beb5681f1d7e3f1dd0d6b33b4a751374b4e996df7a73f30edccec399d0f8945",
-      "size": 422,
+      "sha256": "01b26669f49ab125638465e380782d14bcf0e2af1de74a8c1a0b5bcb3f739432",
+      "size": 490,
       "source": "data/presets/nomarchy-retro-82.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-ristretto.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a41e6df18c9a666e7350f61752ae901608b79aabcf4e5f6d3893f5c118b8979f",
+      "size": 491,
+      "source": "data/presets/nomarchy-ristretto.json"
     },
     {
       "destination": "data/presets/nomarchy-rose-pine.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0e22662af38134710c850740ad18082036f232690fe5c2fff9adf1e232fd1161",
-      "size": 424,
+      "sha256": "4847c72905f3991c988bd772cf081250e2a76fed39656f626161a8fb4c7d6171",
+      "size": 492,
       "source": "data/presets/nomarchy-rose-pine.json"
     },
     {
       "destination": "data/presets/nomarchy-solitude.json",
       "install": true,
       "mode": "0644",
-      "sha256": "543e62500491f39acc38cdfc8a324aabcbcfa978e876ace2a7007897754bc6b6",
-      "size": 422,
+      "sha256": "aa27147c39b3920819bb2df96458723707d4bfb42bea4d330adfc8a9ffb6a03c",
+      "size": 490,
       "source": "data/presets/nomarchy-solitude.json"
     },
     {
       "destination": "data/presets/nomarchy-starship.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a8d44bf5515e4af51c365263a0ce834fff319710a7c166596fd039273e08a778",
-      "size": 422,
+      "sha256": "1c7fd9ba5b3b3564a5e61996033e7dc3b764097c4ac8e2f00068ff5bda75ae3a",
+      "size": 490,
       "source": "data/presets/nomarchy-starship.json"
     },
     {
       "destination": "data/presets/nomarchy-tokyo-night.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b5e3fcbe8db9389eebfcff14163aed8631da89d2dc0a05462140e8102f6d87f5",
-      "size": 425,
+      "sha256": "38ee12619d7fbd688785ea1394dd56dbff9899fc6d7454dffcd6974eb0b6c1f1",
+      "size": 493,
       "source": "data/presets/nomarchy-tokyo-night.json"
     },
     {
       "destination": "data/presets/nomarchy-vantablack.json",
       "install": true,
       "mode": "0644",
-      "sha256": "e0e8f7dd49d4d702f6e587ef65ee64b749d8ca0f3c52c3eda01dff101183d84c",
-      "size": 424,
+      "sha256": "0a004e2fc9a714c959a3b548dd097879ac915db14d246bbcf8cfa37c3cbb2c76",
+      "size": 492,
       "source": "data/presets/nomarchy-vantablack.json"
     },
     {
       "destination": "data/presets/nomarchy-white.json",
       "install": true,
       "mode": "0644",
-      "sha256": "92c8a55c77efb97f3647387b77e8864cbfc27d27c53c60e68e02a95b23279e34",
-      "size": 420,
+      "sha256": "46c04e94de1143f6cae17900b8a17ba54170c050b5d4919316c6910845c16fb0",
+      "size": 488,
       "source": "data/presets/nomarchy-white.json"
     },
     {
@@ -2587,11 +2779,35 @@
       "source": "data/themes/afterglow/preview.png"
     },
     {
+      "destination": "data/themes/bound/bar-background",
+      "install": true,
+      "mode": "0644",
+      "sha256": "328975f24457d58da82eb3d42151ced7f78a04209724bc41f20c51ce49e45c0b",
+      "size": 7,
+      "source": "data/themes/bound/bar-background"
+    },
+    {
+      "destination": "data/themes/bound/colors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8b0f8cda1f3cad792d37bb39671e80cfc2b997d46fce27fbaee5b3bfe91faae7",
+      "size": 593,
+      "source": "data/themes/bound/colors.toml"
+    },
+    {
+      "destination": "data/themes/bound/hyprland.lua",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a26d0bb1041d94754397e2f839e51bdf44db52ae38ab9f110f3f90585c1e46aa",
+      "size": 417,
+      "source": "data/themes/bound/hyprland.lua"
+    },
+    {
       "destination": "data/themes/bound/preview.png",
       "install": true,
       "mode": "0644",
-      "sha256": "95e8318451d95110919da104e1d93866c86feac0ef491db1cd0daaec17f23e47",
-      "size": 569952,
+      "sha256": "7b27647783be2a92cc15af6fac9d3b577a9d5cc054c7dce272ca867d9f3dd70a",
+      "size": 118731,
       "source": "data/themes/bound/preview.png"
     },
     {
@@ -2875,12 +3091,884 @@
       "source": "data/themes/nord/preview.png"
     },
     {
+      "destination": "data/themes/omac-os-9/colors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d501dd6f77185619be888ed34c5ef022a1a4e3b83bd3f66c9f2aafc6799863a9",
+      "size": 676,
+      "source": "data/themes/omac-os-9/colors.toml"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/alias.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a1e7a7348f50a27be160260b054e31dcca29773c017f5b31ed199be005b7b105",
+      "size": 1008,
+      "source": "data/themes/omac-os-9/cursors/alias.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/all-scroll.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a9db803d1646a01dcd587497329af69ee0abda52e488ebd46d8d4e2c28e6738b",
+      "size": 1178,
+      "source": "data/themes/omac-os-9/cursors/all-scroll.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/cell.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f7c0e28e8cb5244964073bfd07ce23528a7f50c973409b677cf162f6c00d4a5",
+      "size": 403,
+      "source": "data/themes/omac-os-9/cursors/cell.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/col-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f335fa3d0f9989a408a34a5d48dce217d05e6f627ad4a746f089e3a3a0d2defb",
+      "size": 809,
+      "source": "data/themes/omac-os-9/cursors/col-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/context-menu.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2543af601f0bdeecd9933592011ae8848ee8b4845b2fbcd13f7aa065d6188f4b",
+      "size": 923,
+      "source": "data/themes/omac-os-9/cursors/context-menu.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/copy.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "091228371c4980cf5d1b238aea4158f9387b8f85ea7912e5a97f8dee43658e43",
+      "size": 896,
+      "source": "data/themes/omac-os-9/cursors/copy.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/crosshair.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "324a9728944b6b7179adca8a23c93d7d95bfce978e8a5148ab0d7e61e6150257",
+      "size": 412,
+      "source": "data/themes/omac-os-9/cursors/crosshair.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/cursors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d553c0b0b02c87f2207270eba086f516314c555fafcc232a1238b55cdb6cfa2b",
+      "size": 676,
+      "source": "data/themes/omac-os-9/cursors/cursors.toml"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/default.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "840f90a6fa52566ad143df0cbae60a0161a69aa9bb89c37dfaa25a7371a31d25",
+      "size": 656,
+      "source": "data/themes/omac-os-9/cursors/default.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/e-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "927cec444d6b03cf8ca93f1dddd200b50e314cb16a1252c94a9168ae1e53239b",
+      "size": 728,
+      "source": "data/themes/omac-os-9/cursors/e-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/ew-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "927cec444d6b03cf8ca93f1dddd200b50e314cb16a1252c94a9168ae1e53239b",
+      "size": 728,
+      "source": "data/themes/omac-os-9/cursors/ew-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/grab.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b50e5a43497a2c5beec042083fd7fadb7b555e4a4b95bec70593e45f5c7bd80d",
+      "size": 854,
+      "source": "data/themes/omac-os-9/cursors/grab.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/grabbing.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "02aa47cc5c1e77c85ecb8d4b41cd155728c66edb528dafa8bace172d3b9831a5",
+      "size": 789,
+      "source": "data/themes/omac-os-9/cursors/grabbing.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/help.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9582ea1ce9abdc4b3d500d77dff8fa4485d35dd1d2670a5285d4d708ad7575a",
+      "size": 986,
+      "source": "data/themes/omac-os-9/cursors/help.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/move.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f1aaa615345657f84a127d783f2c9de382c73105e46fd9d82f8b5c98b4d53fa",
+      "size": 1251,
+      "source": "data/themes/omac-os-9/cursors/move.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/n-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea302d6a113df9178a442c8aabb41d5fc4f8827c89d280a444b6fc7ae1963685",
+      "size": 819,
+      "source": "data/themes/omac-os-9/cursors/n-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/ne-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f3906f7b4d5313be416933cecfab38c634c50cfe76f25814c32f33f732b7021",
+      "size": 831,
+      "source": "data/themes/omac-os-9/cursors/ne-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/nesw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f3906f7b4d5313be416933cecfab38c634c50cfe76f25814c32f33f732b7021",
+      "size": 831,
+      "source": "data/themes/omac-os-9/cursors/nesw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/no-drop.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d3c8fa7835e4f7fcbe43f2980e3709b531fa9417b59d92cea0c73bee1d0018c",
+      "size": 1344,
+      "source": "data/themes/omac-os-9/cursors/no-drop.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/not-allowed.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee3c2fd8cfcdebd90707331e8de1b397ad16d2ba86c1e436935986f5f3b29040",
+      "size": 1280,
+      "source": "data/themes/omac-os-9/cursors/not-allowed.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/ns-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea302d6a113df9178a442c8aabb41d5fc4f8827c89d280a444b6fc7ae1963685",
+      "size": 819,
+      "source": "data/themes/omac-os-9/cursors/ns-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/nw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fab280ee1cbf66ab70bd261485427380b87051a2719a2a5db2e5df191bd84235",
+      "size": 829,
+      "source": "data/themes/omac-os-9/cursors/nw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/nwse-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fab280ee1cbf66ab70bd261485427380b87051a2719a2a5db2e5df191bd84235",
+      "size": 829,
+      "source": "data/themes/omac-os-9/cursors/nwse-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/pointer.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "109ba0e5957ad8d7c3f1678f91c9899eacdcb28404aecc5fbc3251359acacd01",
+      "size": 750,
+      "source": "data/themes/omac-os-9/cursors/pointer.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/progress-0.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "54c64448cc19cd4cdfe6798a99e83d74a4676ca64244713f6198f3b0709413c2",
+      "size": 1302,
+      "source": "data/themes/omac-os-9/cursors/progress-0.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/progress-1.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "51c63006393866e2288db119cdb8f970f07d88550ba15900d0b9a405fc9c1ab2",
+      "size": 1334,
+      "source": "data/themes/omac-os-9/cursors/progress-1.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/progress-2.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9bbfb83d8a160d7410c0c3b4de22223dbc46f8b45df8de903a2a46c419772872",
+      "size": 1334,
+      "source": "data/themes/omac-os-9/cursors/progress-2.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/progress-3.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fa8bcdbecf6475fc599f8027f9f240def15b7fcfe1d8855958a646da2b03d7af",
+      "size": 1334,
+      "source": "data/themes/omac-os-9/cursors/progress-3.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/progress-4.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "13bcff452401dcacba153b022ad6d63c71b68a6d643ecaa8cefbeda9ec3750e0",
+      "size": 1318,
+      "source": "data/themes/omac-os-9/cursors/progress-4.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/progress-5.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1a752a4625811aef1619ba930c75564f35b5d3c85578cc7ff0ba8a1485e218cf",
+      "size": 1334,
+      "source": "data/themes/omac-os-9/cursors/progress-5.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/progress-6.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a38ec004ee7f29a22290a73a7e366baff37cc61fbdbc8ff1b2cfc33ea2bc28b",
+      "size": 1334,
+      "source": "data/themes/omac-os-9/cursors/progress-6.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/progress-7.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "725d94da083768a76d99022ccb2c67d960a394d2292f13a3275cce02277a80d0",
+      "size": 1334,
+      "source": "data/themes/omac-os-9/cursors/progress-7.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/row-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "855d0880e353e5678bbbf4de1cf9bc02a86f69fb2d6c760f3aa4e106fd552d31",
+      "size": 885,
+      "source": "data/themes/omac-os-9/cursors/row-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/s-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea302d6a113df9178a442c8aabb41d5fc4f8827c89d280a444b6fc7ae1963685",
+      "size": 819,
+      "source": "data/themes/omac-os-9/cursors/s-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/se-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fab280ee1cbf66ab70bd261485427380b87051a2719a2a5db2e5df191bd84235",
+      "size": 829,
+      "source": "data/themes/omac-os-9/cursors/se-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/sw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f3906f7b4d5313be416933cecfab38c634c50cfe76f25814c32f33f732b7021",
+      "size": 831,
+      "source": "data/themes/omac-os-9/cursors/sw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "307443cedcea88d76f9c07bb54f04d7292b6bfe083c4d60e34ea6069a0d043c0",
+      "size": 589,
+      "source": "data/themes/omac-os-9/cursors/text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/vertical-text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7fcd67ba8de1b7f04d336c13e4506b067ddbf4993a459ddc86bb45c2bb7fb808",
+      "size": 566,
+      "source": "data/themes/omac-os-9/cursors/vertical-text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/w-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "927cec444d6b03cf8ca93f1dddd200b50e314cb16a1252c94a9168ae1e53239b",
+      "size": 728,
+      "source": "data/themes/omac-os-9/cursors/w-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/wait-0.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0719b0a2aac17422cf79f5bb3b5597f3b95d24251fd23f54f78771578bfe21ea",
+      "size": 1024,
+      "source": "data/themes/omac-os-9/cursors/wait-0.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/wait-1.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "69f73f89e792e76c579f0b3bf7b2d0dd15cc6b9f08f37309194cca6c32c88430",
+      "size": 1149,
+      "source": "data/themes/omac-os-9/cursors/wait-1.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/wait-2.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3230b94f47c91de2329d4c337cac425c5dc1be84c7139b79a2b9be159962aa6",
+      "size": 1078,
+      "source": "data/themes/omac-os-9/cursors/wait-2.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/wait-3.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d2853797eff9417d06b3818263f9340f7ffc2c3eb4cba16c8dca6eec0845e39",
+      "size": 1158,
+      "source": "data/themes/omac-os-9/cursors/wait-3.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/wait-4.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b273f903b4bd3695927b43f16e3969cacb729c8a39d7bea6f81a9f035804eb09",
+      "size": 1030,
+      "source": "data/themes/omac-os-9/cursors/wait-4.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/wait-5.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0100395a23e32e5e71a916168f880966a484c3d65f3d2bf6958ce2660e6dae9f",
+      "size": 1081,
+      "source": "data/themes/omac-os-9/cursors/wait-5.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/wait-6.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c34182ee4f7d3520133f8467fb8aaa486bc6022ff15df26c4cab68b9911a2932",
+      "size": 1039,
+      "source": "data/themes/omac-os-9/cursors/wait-6.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/wait-7.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d689463fdd291a5d8a30f6e61dfb63b95c75cfd11c1d5d01aff545f615fb993",
+      "size": 1051,
+      "source": "data/themes/omac-os-9/cursors/wait-7.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/zoom-in.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "393a6ed50cf8478c47406f873bf0d545376b5be9bc65f61e2a4371ee459c38f7",
+      "size": 1250,
+      "source": "data/themes/omac-os-9/cursors/zoom-in.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-9/cursors/zoom-out.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "67feb98b3afc0b30883ddd7ab6af8e34cec02dbb8228face11ddddb54f039e40",
+      "size": 1144,
+      "source": "data/themes/omac-os-9/cursors/zoom-out.svg.tpl"
+    },
+    {
       "destination": "data/themes/omac-os-9/preview.png",
       "install": true,
       "mode": "0644",
       "sha256": "06f3b52d3e8ab211df05b0636c11deca5dff23096e68ba732f03bdd5025b5be3",
       "size": 79160,
       "source": "data/themes/omac-os-9/preview.png"
+    },
+    {
+      "destination": "data/themes/omac-os-9/shell.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31e93f6fa815fbeaebb741761a680a56f495fe6a23a1f8f20bb4f5ea7a61762f",
+      "size": 3626,
+      "source": "data/themes/omac-os-9/shell.toml"
+    },
+    {
+      "destination": "data/themes/omac-os-x/colors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8bc5992e8a3d37ebd4e6b54d3ce6cd14a8532fd3d2dfee245eafc691d01f81d8",
+      "size": 676,
+      "source": "data/themes/omac-os-x/colors.toml"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/alias.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e9b764bd6bcea2c908f089d9323dd8e56819559a21beef8ac2813f2616cc892",
+      "size": 608,
+      "source": "data/themes/omac-os-x/cursors/alias.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/all-scroll.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc99c41b4060c3ee12f80470c47ed5627dedbfd23fd3a8cc0a421296a871e063",
+      "size": 518,
+      "source": "data/themes/omac-os-x/cursors/all-scroll.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/cell.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7cab34ee1edc8a2aec437f85442c02f14fba61353f4e06966bda19f2aca7b75e",
+      "size": 282,
+      "source": "data/themes/omac-os-x/cursors/cell.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/col-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "954cb66adaa398c407bb9ba0534f90468fa33633d2964c9469e94ac858f2427b",
+      "size": 396,
+      "source": "data/themes/omac-os-x/cursors/col-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/context-menu.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "06be2fc6eda688e8aadbcb77fc3ab489d54116aa226335296fdd159fd3fc0fb5",
+      "size": 505,
+      "source": "data/themes/omac-os-x/cursors/context-menu.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/copy.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "abeea9119d645ad234de71d7541d8ab3dff87c1226dc0148c9c2465906c9122c",
+      "size": 572,
+      "source": "data/themes/omac-os-x/cursors/copy.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/crosshair.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "181c712a1ea7b7cf18c8887ce210878b0a76f9a21ffac2ec186710b83917cd58",
+      "size": 222,
+      "source": "data/themes/omac-os-x/cursors/crosshair.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/cursors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dda1a1eb081a645e9ac1f74b6fcf85ca67d4afa1cb7a7624dd08546dd4509f97",
+      "size": 676,
+      "source": "data/themes/omac-os-x/cursors/cursors.toml"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/default.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2842b30aa38ac0fb09783b2f0d110f0f115c06eed39e8bcf6566f29285b3ed51",
+      "size": 282,
+      "source": "data/themes/omac-os-x/cursors/default.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/e-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd783e110ce46d2762963ef1955952289bf79c5000be1926707ff10cec049bbd",
+      "size": 344,
+      "source": "data/themes/omac-os-x/cursors/e-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/ew-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd783e110ce46d2762963ef1955952289bf79c5000be1926707ff10cec049bbd",
+      "size": 344,
+      "source": "data/themes/omac-os-x/cursors/ew-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/grab.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ef5ae8c5ddedbb971ee9093e6513c792dc8ee2cb1c8cc965db204b7238cbe4e2",
+      "size": 653,
+      "source": "data/themes/omac-os-x/cursors/grab.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/grabbing.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aeaa3a7e5d68cb4bc9655db0d3d8e173f291a04a3b83212e8d2864ed5effa51a",
+      "size": 662,
+      "source": "data/themes/omac-os-x/cursors/grabbing.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/help.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8dacad5dc9ff012bdec8cecb7eb620751739c6ae69cdfa3cd8d697b8a415bc0f",
+      "size": 626,
+      "source": "data/themes/omac-os-x/cursors/help.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/move.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45502b0510f366aef3cd604b50909e6328a50df67eda4dd17c9bb766fea7f78a",
+      "size": 576,
+      "source": "data/themes/omac-os-x/cursors/move.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/n-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c04f21f8d3f58583d9edee909678c93f3b378e5f0b003ff3d6ed7c4e52960b3e",
+      "size": 344,
+      "source": "data/themes/omac-os-x/cursors/n-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/ne-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f79ba3ef6dcd2fcebc51fad5afc66f6ed147ce9d99630f938a161f72dc1286f3",
+      "size": 390,
+      "source": "data/themes/omac-os-x/cursors/ne-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/nesw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f79ba3ef6dcd2fcebc51fad5afc66f6ed147ce9d99630f938a161f72dc1286f3",
+      "size": 390,
+      "source": "data/themes/omac-os-x/cursors/nesw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/no-drop.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "439d92a726cc24aa157d09bc3eb0a0d570e21b86668ae1b39d8a873585babdc3",
+      "size": 570,
+      "source": "data/themes/omac-os-x/cursors/no-drop.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/not-allowed.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bad730b565f19da5f63731db87be91dd388f8f43de5f61cf98ecb65c554c231e",
+      "size": 468,
+      "source": "data/themes/omac-os-x/cursors/not-allowed.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/ns-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c04f21f8d3f58583d9edee909678c93f3b378e5f0b003ff3d6ed7c4e52960b3e",
+      "size": 344,
+      "source": "data/themes/omac-os-x/cursors/ns-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/nw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a0f2f1af29adcdec981dd7d2efce1609d2d3d069874e2b123161d13118301806",
+      "size": 390,
+      "source": "data/themes/omac-os-x/cursors/nw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/nwse-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a0f2f1af29adcdec981dd7d2efce1609d2d3d069874e2b123161d13118301806",
+      "size": 390,
+      "source": "data/themes/omac-os-x/cursors/nwse-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/pointer.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a0eaf2de31dbc22926c076baec482d03d14f28a07b9d7c33d563a1b36a1d043f",
+      "size": 657,
+      "source": "data/themes/omac-os-x/cursors/pointer.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-0.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c672e6e864f9e8383fe22659689fcf99690df4b1a2422842eb64dea6b541393",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-0.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-1.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e1518d14922cace5b47a1497a1fd4dd39fb32273cf48075c7e565ef2f0ca739",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-1.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-10.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b39391d693aa0b7a79fb4a4732994f9951f2afadf04fe8cfad0249e43efa44a4",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-10.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-11.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "317f49e31ebc8e7f9663d4b8bd3660fed0c00331acb1ffc45412f5579c21829e",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-11.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-2.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1256d2b946199f674a0f3b701f87ea4df86b3d2252cec5539ccc3ff93e521e1d",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-2.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-3.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74340d8d9d0461813ac60ad07f2427c7acbd09ff066cecbb12346954b08b50f0",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-3.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-4.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4adf1839d55cfccb97596b52aca09eb82c2ec4e826951bd722368d041cdac296",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-4.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-5.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c4b7c233c8dba0c275f08ee6331c16f61b9b3dece51e7cfbfd34e9950afa593b",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-5.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-6.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20a2ad50b06ccf6b3df114647b86f3009056c15f3ade8d2b69992e324872d492",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-6.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-7.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d28d8ddfd4aab1a8b8baa5267819508371306c475910fdc5cea48f0cd91c1855",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-7.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-8.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "48653fe6996b58d8b474e75da150b5418e9e5a02735cf21deb20172f2baf43a3",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-8.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/progress-9.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2bc6dd012f7923da3c0adbfc1057505053ba7680941260dca12fdfc254478b1b",
+      "size": 1943,
+      "source": "data/themes/omac-os-x/cursors/progress-9.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/row-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d89e255059d90b25de6d57ee6cfb3fd0307083bd18049403b4088f471c4464a7",
+      "size": 396,
+      "source": "data/themes/omac-os-x/cursors/row-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/s-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c04f21f8d3f58583d9edee909678c93f3b378e5f0b003ff3d6ed7c4e52960b3e",
+      "size": 344,
+      "source": "data/themes/omac-os-x/cursors/s-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/se-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a0f2f1af29adcdec981dd7d2efce1609d2d3d069874e2b123161d13118301806",
+      "size": 390,
+      "source": "data/themes/omac-os-x/cursors/se-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/sw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f79ba3ef6dcd2fcebc51fad5afc66f6ed147ce9d99630f938a161f72dc1286f3",
+      "size": 390,
+      "source": "data/themes/omac-os-x/cursors/sw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5adc3bc4491d38efd5227df2087ebd23fbfbd53111dad1f4a3bf5ca375d2aff3",
+      "size": 402,
+      "source": "data/themes/omac-os-x/cursors/text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/vertical-text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e6a58902909205b0c723d12526b27b5a3d878ee5a72d5e107e2a2afb690c8ec1",
+      "size": 402,
+      "source": "data/themes/omac-os-x/cursors/vertical-text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/w-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd783e110ce46d2762963ef1955952289bf79c5000be1926707ff10cec049bbd",
+      "size": 344,
+      "source": "data/themes/omac-os-x/cursors/w-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-0.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb4d689027e778d5ef3d1da8e00a6f47de7ed5b5bdd1d569acf8161e4f8520c9",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-0.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-1.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "95994a435cbd87c34ff3286b90b2dc2096d906f8afe2d2be1706f16ef70594aa",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-1.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-10.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a9505975feb8c725a98b81488c3b8cca578165300a1234b1dc4953659bb31cfb",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-10.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-11.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d75f205d28ca6d8063169caf8771f4de7c8392e99ac412ace317f697e83b001d",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-11.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-2.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "80ace8caebbe59bc53c746929ab16c3f488df0c29711e111ca18a086bc199fca",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-2.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-3.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ae6c748312a248265d8ce6a2b54591cd5f00213ec143cf3dc4cbe174c85be511",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-3.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-4.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3cf2fe9ac361fb7a11c63fc26a35b17ebdfb692162cf5ec348b9b6f294f42c88",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-4.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-5.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e4e2b8be9d2713cf9783b03227b0ddfc3f0977b0ca9b74704a41aa829fc5f351",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-5.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-6.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "24219b8cd1990785b77fb8fbadf50a2e55ff127191b86b2f2bc9da2839795577",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-6.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-7.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "75b66f1a8dde35fa6b1a34e67d852607eab04c204df7ca8e04daabb0f189f1b3",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-7.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-8.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b971c491085a7b703956ba5d5b5191f060da07c039ae188a122be8fe094fdfcc",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-8.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/wait-9.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44994c5e1883fd8e0f91145e70e49f8724ca05579ba2288b490e11f10630e8bf",
+      "size": 1540,
+      "source": "data/themes/omac-os-x/cursors/wait-9.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/zoom-in.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "adb6e4217378c8a8d1eb97d9d3d137cde98cb182462e8d81041504c6e929c043",
+      "size": 669,
+      "source": "data/themes/omac-os-x/cursors/zoom-in.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omac-os-x/cursors/zoom-out.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "692f8452015475497039c8f8af9efff05f86bf68f09436a6203e3a4c6543a469",
+      "size": 661,
+      "source": "data/themes/omac-os-x/cursors/zoom-out.svg.tpl"
     },
     {
       "destination": "data/themes/omac-os-x/preview.png",
@@ -2891,12 +3979,684 @@
       "source": "data/themes/omac-os-x/preview.png"
     },
     {
+      "destination": "data/themes/omac-os-x/shell.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a9de558cc208b0ac8d74a069b37fb67473845e38e3a47944ca2ab8fb2b18b0c",
+      "size": 3751,
+      "source": "data/themes/omac-os-x/shell.toml"
+    },
+    {
+      "destination": "data/themes/omadore-64/colors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e33dd5085f453f79861c235417528446bdf73090bb854d5a18e5206aabdd8514",
+      "size": 675,
+      "source": "data/themes/omadore-64/colors.toml"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/alias.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2084a9a98ace1282a090205501a62964ac07b459df1adf3b947deeabafe8d75c",
+      "size": 1334,
+      "source": "data/themes/omadore-64/cursors/alias.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/all-scroll.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fbf03c5d1c185bf0393dd05e6bf76ef2c9a4ec82bab6034ded8399f9aa633231",
+      "size": 819,
+      "source": "data/themes/omadore-64/cursors/all-scroll.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/cell.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0a2943e9155833bbb3f69065d47b7ee9f91d21eed979cc45ce7f1c2d3deb72d",
+      "size": 387,
+      "source": "data/themes/omadore-64/cursors/cell.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/col-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8715be2b92922f661ad0a60ebe8b38a68df10f853e27d2f812e40df2d60a1aed",
+      "size": 714,
+      "source": "data/themes/omadore-64/cursors/col-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/context-menu.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8d4de0481fce9cb1a08ab091ce67dbc78e694ceace410ee294a7f3f4c3ecd490",
+      "size": 1334,
+      "source": "data/themes/omadore-64/cursors/context-menu.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/copy.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a34928d814e15a773fcd4dd8316bf8885c9d6efe4d33b1d2c257ea51ff19a6b1",
+      "size": 1334,
+      "source": "data/themes/omadore-64/cursors/copy.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/crosshair.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8619bbb59afbfe7642b7b3fedb6506ef374266440bf6c08ec885fa4195d57b2e",
+      "size": 435,
+      "source": "data/themes/omadore-64/cursors/crosshair.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/cursors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a2be364207c3c41f633544618d47ca39deeba0f52c6bd9bc7f2967116d43fc4a",
+      "size": 656,
+      "source": "data/themes/omadore-64/cursors/cursors.toml"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/default.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fb6e254d62d67263a8829be2963f255983856cdcf9c0a94eae16a0911f5dcaed",
+      "size": 816,
+      "source": "data/themes/omadore-64/cursors/default.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/e-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05092eb8bdb22d91fd0924c6c3bf35d1e76a4dcd9a0dc36e3d31bfdc2403ac77",
+      "size": 751,
+      "source": "data/themes/omadore-64/cursors/e-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/ew-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05092eb8bdb22d91fd0924c6c3bf35d1e76a4dcd9a0dc36e3d31bfdc2403ac77",
+      "size": 751,
+      "source": "data/themes/omadore-64/cursors/ew-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/grab.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0181f53ec62971a154f10aa526c439c27a787486a9684b2e7947a7ffac5d31ca",
+      "size": 746,
+      "source": "data/themes/omadore-64/cursors/grab.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/grabbing.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b81feb682dd220b5777cfe43e12d9f5e0cf24c7921081aedbf9bee41ca4477c0",
+      "size": 702,
+      "source": "data/themes/omadore-64/cursors/grabbing.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/help.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7b720f9aeab4b8dd969f79acde32c119be1ffa30196f9cc695f36517b35239c",
+      "size": 1671,
+      "source": "data/themes/omadore-64/cursors/help.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/move.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1164ad81ec7d374d677c1afc14a53249b24c3abaf0836bc55ce356f1abe61026",
+      "size": 934,
+      "source": "data/themes/omadore-64/cursors/move.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/n-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9fe90a32eee3f70225daf0067eb00fb5b1c9a3f97ebf7db5634e1f87e2fe1072",
+      "size": 757,
+      "source": "data/themes/omadore-64/cursors/n-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/ne-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92329c3c8920fcf006ed9175184eb61fb4f7898f5d86d4956b2e4cb568f331ba",
+      "size": 745,
+      "source": "data/themes/omadore-64/cursors/ne-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/nesw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92329c3c8920fcf006ed9175184eb61fb4f7898f5d86d4956b2e4cb568f331ba",
+      "size": 745,
+      "source": "data/themes/omadore-64/cursors/nesw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/no-drop.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4d1b73bebb64b32091f0ba7fd7e2034b7eb71c85b5a2344722d41434bbbe76e3",
+      "size": 1270,
+      "source": "data/themes/omadore-64/cursors/no-drop.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/not-allowed.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "73c2b0d68202055d16e27317016101af64868577877542de63f9519955986559",
+      "size": 806,
+      "source": "data/themes/omadore-64/cursors/not-allowed.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/ns-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9fe90a32eee3f70225daf0067eb00fb5b1c9a3f97ebf7db5634e1f87e2fe1072",
+      "size": 757,
+      "source": "data/themes/omadore-64/cursors/ns-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/nw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "472d740ff6611fc83134a651dd6510b29433a0d798195c86fc165f1cf33b91ed",
+      "size": 695,
+      "source": "data/themes/omadore-64/cursors/nw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/nwse-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "472d740ff6611fc83134a651dd6510b29433a0d798195c86fc165f1cf33b91ed",
+      "size": 695,
+      "source": "data/themes/omadore-64/cursors/nwse-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/pointer.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a73713f9ef8a40449c4e15efd403f7854a34be2785fe109d37cfa44d5cf2083e",
+      "size": 702,
+      "source": "data/themes/omadore-64/cursors/pointer.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/progress.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b25291cf71ce993bf5123c6c8bc07bf5156be64cb89d4ccacccd711b7108f8f7",
+      "size": 2471,
+      "source": "data/themes/omadore-64/cursors/progress.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/row-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9b6cc329ceeef91d404bbfde39840db33bb4bb36697d0e06005a1b40c0a69058",
+      "size": 748,
+      "source": "data/themes/omadore-64/cursors/row-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/s-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9fe90a32eee3f70225daf0067eb00fb5b1c9a3f97ebf7db5634e1f87e2fe1072",
+      "size": 757,
+      "source": "data/themes/omadore-64/cursors/s-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/se-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "472d740ff6611fc83134a651dd6510b29433a0d798195c86fc165f1cf33b91ed",
+      "size": 695,
+      "source": "data/themes/omadore-64/cursors/se-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/sw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92329c3c8920fcf006ed9175184eb61fb4f7898f5d86d4956b2e4cb568f331ba",
+      "size": 745,
+      "source": "data/themes/omadore-64/cursors/sw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d1d232278061fed7c407a6874cbbc77e7a5a734151f0d89e29ca8f58f5978275",
+      "size": 406,
+      "source": "data/themes/omadore-64/cursors/text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/vertical-text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cbb25a4c5199c6f2d27dbebab62a7510d4b11d8ce7bdc50978e24425a13c529f",
+      "size": 391,
+      "source": "data/themes/omadore-64/cursors/vertical-text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/w-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05092eb8bdb22d91fd0924c6c3bf35d1e76a4dcd9a0dc36e3d31bfdc2403ac77",
+      "size": 751,
+      "source": "data/themes/omadore-64/cursors/w-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/wait.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8e757fdd3db599ac32ee6528440c08cb92c2d213829c7c0f8e46c605b1118c2c",
+      "size": 667,
+      "source": "data/themes/omadore-64/cursors/wait.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/zoom-in.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b21eb1a554d91d9c5efe8004b8143e5d739273b07651f3bfc7ab4d5297cbe14d",
+      "size": 783,
+      "source": "data/themes/omadore-64/cursors/zoom-in.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omadore-64/cursors/zoom-out.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50be6a9fbf3476cc28bac621d92b13e90c10ad840280e1de087c82400e2236e1",
+      "size": 702,
+      "source": "data/themes/omadore-64/cursors/zoom-out.svg.tpl"
+    },
+    {
       "destination": "data/themes/omadore-64/preview.png",
       "install": true,
       "mode": "0644",
       "sha256": "b83b19c572b5fd22f9113bea076a8966e9cbe0e4f498c090f02e6f34528eab9a",
       "size": 43184,
       "source": "data/themes/omadore-64/preview.png"
+    },
+    {
+      "destination": "data/themes/omadore-64/shell.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de49ef58edf66ce3cb09d4270154617a43b6babb3ff51a03f718ef54248f6fdc",
+      "size": 3155,
+      "source": "data/themes/omadore-64/shell.toml"
+    },
+    {
+      "destination": "data/themes/omarchy-95/colors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd4e6cd5841bbd30d7481cdc8be923f81542a2568637c31de175131a4e25907e",
+      "size": 676,
+      "source": "data/themes/omarchy-95/colors.toml"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/alias.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "21582a9f341ff509940facaaf3cc6d43bebb12ece47dd8cab52345b43fe49279",
+      "size": 992,
+      "source": "data/themes/omarchy-95/cursors/alias.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/all-scroll.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fc0164cd5f940cc2c1ca131c1c5e4cb99e303443c502b469c148aa7cd92a7072",
+      "size": 1178,
+      "source": "data/themes/omarchy-95/cursors/all-scroll.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/cell.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f7c0e28e8cb5244964073bfd07ce23528a7f50c973409b677cf162f6c00d4a5",
+      "size": 403,
+      "source": "data/themes/omarchy-95/cursors/cell.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/col-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f563f9ee04cef06fb1582cbf3e7949d514e0d6da209e857df68a5f5efb849f72",
+      "size": 809,
+      "source": "data/themes/omarchy-95/cursors/col-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/context-menu.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "43f1d4296bb66b20da08b21dec28576cb03d0da465021c53d6f6c26075abe5c0",
+      "size": 939,
+      "source": "data/themes/omarchy-95/cursors/context-menu.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/copy.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14499f9f5316f41f3c29698446c5273e79a06cf73402e37c48d046e1d0bc67a8",
+      "size": 880,
+      "source": "data/themes/omarchy-95/cursors/copy.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/crosshair.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "324a9728944b6b7179adca8a23c93d7d95bfce978e8a5148ab0d7e61e6150257",
+      "size": 412,
+      "source": "data/themes/omarchy-95/cursors/crosshair.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/cursors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa8c512278b747ab20945b3b8c91ab07654c905fe4cba70bc9be5fcbdc6b2846",
+      "size": 676,
+      "source": "data/themes/omarchy-95/cursors/cursors.toml"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/default.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "653108af2485482a2e163752f98ae363aaf881c919748e73ac71bcf2c6bb3600",
+      "size": 656,
+      "source": "data/themes/omarchy-95/cursors/default.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/e-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bdeb1c00e4623d9d0919136846c2481d8f9f74d8c3567e3c3b0b20aa01a12aac",
+      "size": 728,
+      "source": "data/themes/omarchy-95/cursors/e-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/ew-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bdeb1c00e4623d9d0919136846c2481d8f9f74d8c3567e3c3b0b20aa01a12aac",
+      "size": 728,
+      "source": "data/themes/omarchy-95/cursors/ew-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/grab.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f2a239041e0c2554b10e62096c7df31180203de4cb38c5b8e9d0f817f1ecf9c1",
+      "size": 715,
+      "source": "data/themes/omarchy-95/cursors/grab.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/grabbing.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f7d38e376839857b400b62d2a9a4b0cca7c3db22a1ed5a77c8a4622cdc30aca",
+      "size": 666,
+      "source": "data/themes/omarchy-95/cursors/grabbing.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/help.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "350173138f831a016f236531adfa824ea4a7f95e538fef7edbe437add4e50454",
+      "size": 986,
+      "source": "data/themes/omarchy-95/cursors/help.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/move.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "41ffff22b0824169a83300730cfa4cf38acdedbcee7e2743a25910b0adaaf088",
+      "size": 1251,
+      "source": "data/themes/omarchy-95/cursors/move.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/n-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0fe6ac6a79e087b08562117712c79fcd5f2285ba6b091897f6282664e075b3a3",
+      "size": 819,
+      "source": "data/themes/omarchy-95/cursors/n-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/ne-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c8b86d04d43cccf5c7ded67c378fb89c1d55f8ac8d93eea112d73068db23b686",
+      "size": 831,
+      "source": "data/themes/omarchy-95/cursors/ne-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/nesw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c8b86d04d43cccf5c7ded67c378fb89c1d55f8ac8d93eea112d73068db23b686",
+      "size": 831,
+      "source": "data/themes/omarchy-95/cursors/nesw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/no-drop.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "37a775d0013bb90e6e8b351bfc9e823f59352570343aa97019261cfe35f3fc9c",
+      "size": 1403,
+      "source": "data/themes/omarchy-95/cursors/no-drop.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/not-allowed.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee3c2fd8cfcdebd90707331e8de1b397ad16d2ba86c1e436935986f5f3b29040",
+      "size": 1280,
+      "source": "data/themes/omarchy-95/cursors/not-allowed.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/ns-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0fe6ac6a79e087b08562117712c79fcd5f2285ba6b091897f6282664e075b3a3",
+      "size": 819,
+      "source": "data/themes/omarchy-95/cursors/ns-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/nw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "552b099f196dfd6edccbeb0b81178b324fece55a90dd26dbff17a99067a1f50d",
+      "size": 829,
+      "source": "data/themes/omarchy-95/cursors/nw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/nwse-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "552b099f196dfd6edccbeb0b81178b324fece55a90dd26dbff17a99067a1f50d",
+      "size": 829,
+      "source": "data/themes/omarchy-95/cursors/nwse-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/pointer.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c85551ecb7bce652fee31458266d5725a7aca34056576c9cd1ec2b1c6418bdd9",
+      "size": 611,
+      "source": "data/themes/omarchy-95/cursors/pointer.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/progress-0.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f43851be33d81f4f054e8fae4dbfb82ddc0038b9188d93a0db0cd3e5479a6a58",
+      "size": 1242,
+      "source": "data/themes/omarchy-95/cursors/progress-0.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/progress-1.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ba43ad12448915a925542b36907721e5d5a60ce871805e4f3ef08857cbd74097",
+      "size": 1274,
+      "source": "data/themes/omarchy-95/cursors/progress-1.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/progress-2.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c1e5912d597ce28f7a5c254bbd6abe6124098bb2e722862e34191262f264e51",
+      "size": 1258,
+      "source": "data/themes/omarchy-95/cursors/progress-2.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/progress-3.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a2e306074efd1ed639df2cbcc2fd7e5420f1d00997c0ae3b5dfb1df1c2be4c3b",
+      "size": 1194,
+      "source": "data/themes/omarchy-95/cursors/progress-3.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/row-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e8c26d7b4bb7a45145070260b0017d35c1950fb4d875bc2690fa865a6a8cb02",
+      "size": 885,
+      "source": "data/themes/omarchy-95/cursors/row-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/s-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0fe6ac6a79e087b08562117712c79fcd5f2285ba6b091897f6282664e075b3a3",
+      "size": 819,
+      "source": "data/themes/omarchy-95/cursors/s-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/se-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "552b099f196dfd6edccbeb0b81178b324fece55a90dd26dbff17a99067a1f50d",
+      "size": 829,
+      "source": "data/themes/omarchy-95/cursors/se-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/sw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c8b86d04d43cccf5c7ded67c378fb89c1d55f8ac8d93eea112d73068db23b686",
+      "size": 831,
+      "source": "data/themes/omarchy-95/cursors/sw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "307443cedcea88d76f9c07bb54f04d7292b6bfe083c4d60e34ea6069a0d043c0",
+      "size": 589,
+      "source": "data/themes/omarchy-95/cursors/text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/vertical-text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7fcd67ba8de1b7f04d336c13e4506b067ddbf4993a459ddc86bb45c2bb7fb808",
+      "size": 566,
+      "source": "data/themes/omarchy-95/cursors/vertical-text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/w-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bdeb1c00e4623d9d0919136846c2481d8f9f74d8c3567e3c3b0b20aa01a12aac",
+      "size": 728,
+      "source": "data/themes/omarchy-95/cursors/w-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/wait-0.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a6a136de46a962ef51936fccdda3ed9a0f34ecf3d1b0394dee344e4685178c93",
+      "size": 831,
+      "source": "data/themes/omarchy-95/cursors/wait-0.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/wait-1.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e64bc3e66ae3eb02a8f3d3e350570b35be5b5aa109ffa5079a3e41eb4d513d6a",
+      "size": 861,
+      "source": "data/themes/omarchy-95/cursors/wait-1.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/wait-2.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12d6c8d77369c6f31948a15188e6451e0eda1c2417a2c83bfebb697f3682a264",
+      "size": 861,
+      "source": "data/themes/omarchy-95/cursors/wait-2.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/wait-3.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e772f2f590b214b20f84efad65d47d6a4f5c1f60dd8b0a2322baa10d900f4742",
+      "size": 849,
+      "source": "data/themes/omarchy-95/cursors/wait-3.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/wait-4.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "435fb4ef818502aeb147199c48dc4481319949f9f262318894ed2444408fbbb6",
+      "size": 820,
+      "source": "data/themes/omarchy-95/cursors/wait-4.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/wait-5.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58ad1bfe73cd674f88e108f16c456612cad7fcc3c21385bd110678604a322832",
+      "size": 819,
+      "source": "data/themes/omarchy-95/cursors/wait-5.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/wait-6.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f2ef9f431159b419172cabc9fb393b28ef8c8cc41471ea71ade756337265d08a",
+      "size": 819,
+      "source": "data/themes/omarchy-95/cursors/wait-6.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/wait-7.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "10bf52cb4a0f9bd8868883cb23eb7ce87752fc40c12ca4baa596debaec9f7579",
+      "size": 803,
+      "source": "data/themes/omarchy-95/cursors/wait-7.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/zoom-in.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "393a6ed50cf8478c47406f873bf0d545376b5be9bc65f61e2a4371ee459c38f7",
+      "size": 1250,
+      "source": "data/themes/omarchy-95/cursors/zoom-in.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omarchy-95/cursors/zoom-out.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "67feb98b3afc0b30883ddd7ab6af8e34cec02dbb8228face11ddddb54f039e40",
+      "size": 1144,
+      "source": "data/themes/omarchy-95/cursors/zoom-out.svg.tpl"
     },
     {
       "destination": "data/themes/omarchy-95/preview.png",
@@ -2907,6 +4667,302 @@
       "source": "data/themes/omarchy-95/preview.png"
     },
     {
+      "destination": "data/themes/omarchy-95/shell.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e95c0e79a9e218ad1662653acda4559d176c70c6cc21e32a503419ef02e304b6",
+      "size": 3776,
+      "source": "data/themes/omarchy-95/shell.toml"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/colors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9457128d3482c93686ae5598f1af297e27ffb3c13f617e2e5000ed7901bf5e3c",
+      "size": 676,
+      "source": "data/themes/omiga-workbench/colors.toml"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/alias.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c91151152d1529509c2d3ff37dd4c1f7a5c50a98032404fb38a90d1daec1ed96",
+      "size": 876,
+      "source": "data/themes/omiga-workbench/cursors/alias.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/all-scroll.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ae760a2ed6a6150ec324b3ccdf8d5a96dee1bc0cb9390eccb375eeb96930dba6",
+      "size": 819,
+      "source": "data/themes/omiga-workbench/cursors/all-scroll.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/cell.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dac9f507855ce92825df349f8997e8565a2ff336969c91d15dfe46cd7ddc1721",
+      "size": 387,
+      "source": "data/themes/omiga-workbench/cursors/cell.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/col-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45287c0327256d79de40c791bc0346f932276345ede2a35f9edca59c941fe76e",
+      "size": 714,
+      "source": "data/themes/omiga-workbench/cursors/col-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/context-menu.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8385fb7940c09ea3676350694fbb33d8fc027aacbc519e99494c124ddd2eaf6b",
+      "size": 762,
+      "source": "data/themes/omiga-workbench/cursors/context-menu.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/copy.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "19cc46db3ccd191dcc6d9fffc0af04ea07f787a107a121e6064af630878fd2bc",
+      "size": 780,
+      "source": "data/themes/omiga-workbench/cursors/copy.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/crosshair.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "76d0d5ddd03d73ba6e0ef02bfa1e010031bfb8f06d9724c6a77a709dde5542fc",
+      "size": 435,
+      "source": "data/themes/omiga-workbench/cursors/crosshair.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/cursors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "efd7bc5f7e565ae3e1dd5ad0c8770516f593c8a225beeb6c3447870d69e67ec5",
+      "size": 656,
+      "source": "data/themes/omiga-workbench/cursors/cursors.toml"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/default.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ed43ebbbcc5fc4c30b16bc4186c240f59ffd26d022478fe487811ab00e46e41",
+      "size": 817,
+      "source": "data/themes/omiga-workbench/cursors/default.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/e-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c0aae5ca8c0097ff8499fca9852315d0a333390cf8de23b449c0320c85efe28b",
+      "size": 751,
+      "source": "data/themes/omiga-workbench/cursors/e-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/ew-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c0aae5ca8c0097ff8499fca9852315d0a333390cf8de23b449c0320c85efe28b",
+      "size": 751,
+      "source": "data/themes/omiga-workbench/cursors/ew-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/grab.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "53c9e1ddfa62bbad832d3e56a1b2da31b4138f734777db4671bcdb6d985c4fc9",
+      "size": 746,
+      "source": "data/themes/omiga-workbench/cursors/grab.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/grabbing.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52a73a2f3881db4f7345cba38b551d77e7599c1c1aec627ff98f67558f9415e2",
+      "size": 702,
+      "source": "data/themes/omiga-workbench/cursors/grabbing.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/help.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6c7bc3649eb2c9c05c94fbe30daad5850d8597473ba2981ee45fa2ba10dd1b67",
+      "size": 858,
+      "source": "data/themes/omiga-workbench/cursors/help.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/move.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7d3cb04f96e9ef21a6d9f4966a00ca276374daa88c00fc69e1a11b221e6ccad7",
+      "size": 934,
+      "source": "data/themes/omiga-workbench/cursors/move.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/n-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6687b59a33c3336b38effdf3ce97585160ee8a3c59481c71a913e84da9a7d165",
+      "size": 757,
+      "source": "data/themes/omiga-workbench/cursors/n-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/ne-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8f24b39995cdbe3270e02fa8b61d488dc2ba7c93f253db01456fad04fb491ac",
+      "size": 745,
+      "source": "data/themes/omiga-workbench/cursors/ne-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/nesw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8f24b39995cdbe3270e02fa8b61d488dc2ba7c93f253db01456fad04fb491ac",
+      "size": 745,
+      "source": "data/themes/omiga-workbench/cursors/nesw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/no-drop.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2d14f36f6cc01b2a9ff2d00eb52d5e69b14875944817a80d1e014b62bc25ca3c",
+      "size": 799,
+      "source": "data/themes/omiga-workbench/cursors/no-drop.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/not-allowed.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ad2e51aea81ecdb6ec41987b5f2e711351344ebe668b7dd6fa2538d1268b3152",
+      "size": 806,
+      "source": "data/themes/omiga-workbench/cursors/not-allowed.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/ns-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6687b59a33c3336b38effdf3ce97585160ee8a3c59481c71a913e84da9a7d165",
+      "size": 757,
+      "source": "data/themes/omiga-workbench/cursors/ns-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/nw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55474becb9fa5230e0d73f7f51eb93a06ccad2c41961cec5802a33f84a592921",
+      "size": 695,
+      "source": "data/themes/omiga-workbench/cursors/nw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/nwse-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55474becb9fa5230e0d73f7f51eb93a06ccad2c41961cec5802a33f84a592921",
+      "size": 695,
+      "source": "data/themes/omiga-workbench/cursors/nwse-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/pointer.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5419561d5566a00436e2294905ded78919d80715795d008d9bacb82342d530c",
+      "size": 702,
+      "source": "data/themes/omiga-workbench/cursors/pointer.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/progress.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c8ed2cf3f68d7f61bf59f11b6150a3102509424243e4507c64b0e4dbc20c1b14",
+      "size": 795,
+      "source": "data/themes/omiga-workbench/cursors/progress.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/row-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18067c9ecf3c0b8b09dc94332ef08612303a9917c6a6ebe92b18e29d006370f6",
+      "size": 748,
+      "source": "data/themes/omiga-workbench/cursors/row-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/s-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6687b59a33c3336b38effdf3ce97585160ee8a3c59481c71a913e84da9a7d165",
+      "size": 757,
+      "source": "data/themes/omiga-workbench/cursors/s-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/se-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55474becb9fa5230e0d73f7f51eb93a06ccad2c41961cec5802a33f84a592921",
+      "size": 695,
+      "source": "data/themes/omiga-workbench/cursors/se-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/sw-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8f24b39995cdbe3270e02fa8b61d488dc2ba7c93f253db01456fad04fb491ac",
+      "size": 745,
+      "source": "data/themes/omiga-workbench/cursors/sw-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "70e668989fb840fb60583f5126637535c5a19ecc2c6a2f2e09df680607c68a01",
+      "size": 406,
+      "source": "data/themes/omiga-workbench/cursors/text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/vertical-text.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bf56a083a94122644c347d78e47468d20e51abf5b5799e4f58eeaebf9724212b",
+      "size": 391,
+      "source": "data/themes/omiga-workbench/cursors/vertical-text.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/w-resize.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c0aae5ca8c0097ff8499fca9852315d0a333390cf8de23b449c0320c85efe28b",
+      "size": 751,
+      "source": "data/themes/omiga-workbench/cursors/w-resize.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/wait.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0d061ad01c9804e5a31fc9790b12eaae33aee1bd6af26f5906cdc4e16704800",
+      "size": 667,
+      "source": "data/themes/omiga-workbench/cursors/wait.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/zoom-in.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d24ab36e8adeeed24d70825ffc0e9996fb278fbd64483ef002cdd7ec9738c467",
+      "size": 783,
+      "source": "data/themes/omiga-workbench/cursors/zoom-in.svg.tpl"
+    },
+    {
+      "destination": "data/themes/omiga-workbench/cursors/zoom-out.svg.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "edb18efe07d38bc95506de24fd0496f968454ffdb2a0c77f29864a28882fcb64",
+      "size": 702,
+      "source": "data/themes/omiga-workbench/cursors/zoom-out.svg.tpl"
+    },
+    {
       "destination": "data/themes/omiga-workbench/preview.png",
       "install": true,
       "mode": "0644",
@@ -2915,11 +4971,27 @@
       "source": "data/themes/omiga-workbench/preview.png"
     },
     {
+      "destination": "data/themes/omiga-workbench/shell.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c16be8aff2bc1d210a1a184e81dbcb080bd881463a3686321eb1398020c78ecb",
+      "size": 3068,
+      "source": "data/themes/omiga-workbench/shell.toml"
+    },
+    {
+      "destination": "data/themes/ristretto/colors.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0f0e0a82d4afcd718676792048e1cbc4eacb1f78aa2fda9cc1c67944a3b37960",
+      "size": 593,
+      "source": "data/themes/ristretto/colors.toml"
+    },
+    {
       "destination": "data/themes/ristretto/preview.png",
       "install": true,
       "mode": "0644",
-      "sha256": "9989bf4c847fb8faf76857c1f450710f0bad63582ed0caa33692453abceaa454",
-      "size": 34464,
+      "sha256": "0d017d98b389ed3d0dc3425a65f4a9192e2f449e1312792f6f2d262281b4c257",
+      "size": 187507,
       "source": "data/themes/ristretto/preview.png"
     },
     {
@@ -2990,8 +5062,8 @@
       "destination": "data/themes/tokyo-night/preview.png",
       "install": true,
       "mode": "0644",
-      "sha256": "290c034a6918d729c62f6fdb88385e0ffce468dd62d53fdee275955dd0e8fb1e",
-      "size": 306365,
+      "sha256": "cb24820e38e3e7e0a84cc551d625d790c9c4b1321c911f771c050583ddbf3500",
+      "size": 536615,
       "source": "data/themes/tokyo-night/preview.png"
     },
     {
@@ -3035,35 +5107,27 @@
       "source": "data/themes/white/preview.png"
     },
     {
-      "destination": "data/upstream/UPDATE.md",
+      "destination": "data/upstream/contrib-overrides.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ee1957983d40f748cc1765cb20ac42c16ea508ed479074a7a08f9204d37d80d4",
-      "size": 30222,
-      "source": "data/upstream/UPDATE.md"
-    },
-    {
-      "destination": "data/upstream/conflicts.json",
-      "install": true,
-      "mode": "0644",
-      "sha256": "d46f26f6536b3591af44e20331618b16b4a896ae654ed5d7a4bd132e60295cfa",
-      "size": 24885,
-      "source": "data/upstream/conflicts.json"
+      "sha256": "ac6c014246c912d2d4df7bb441894ce9482526454b0c7e854647a3736a152ee6",
+      "size": 228,
+      "source": "data/upstream/contrib-overrides.json"
     },
     {
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a4d0322a7b1058474efd5b33ff5f501f2b041555dbd3eba26bf0f6e1627a7063",
-      "size": 9674,
+      "sha256": "78f9daacfc89cfa59942b39c4cf66fcca209cabdc30712d8a2b06793198790c6",
+      "size": 12506,
       "source": "data/upstream/contributions.json"
     },
     {
       "destination": "data/upstream/credits.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1c2b5fc847129eb7800296a77cff318a184d9d7417be7acda166097efd6dae25",
-      "size": 21408,
+      "sha256": "8154d6cd395cd9d064ed9cb22b157df9c7d8fc96f89bc6123986db6aecccd028",
+      "size": 22183,
       "source": "data/upstream/credits.json"
     },
     {
@@ -3078,32 +5142,32 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3e7b7a66a9c70eaabc245c153339644adfa84a974ad0f80dbd4ee053d8174da8",
-      "size": 21394,
+      "sha256": "93c695ed55f0e8800b65549267dae214199ba9d834bd59df7d38a672d9595c4d",
+      "size": 24220,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "71e136d99c38fc34ff615e0e145a69675fbc1be21ea579dc57e423123b4e0df2",
-      "size": 209253,
+      "sha256": "3f07f369b5d69353f3b5c24cf0e3a4c876ae5a00b9d246ac455c643d7aa36769",
+      "size": 209430,
       "source": "data/upstream/lock.json"
     },
     {
-      "destination": "data/upstream/report.json",
+      "destination": "data/videos.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ae519553156883589674992136b2558847ae288041f12a99719a6555607d1e5b",
-      "size": 277484,
-      "source": "data/upstream/report.json"
+      "sha256": "3aef43a939f85f8188f4dd922bd85d741b4da76d9a5769743a14e962464bed30",
+      "size": 3417,
+      "source": "data/videos.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "81f16c4eeb4035c9978233efe9d0c2a45d748e3aab4d53b5bf2ea02615af5c22",
-      "size": 4192,
+      "sha256": "cc41e3560263320621b6e8f620a09b0b7d0521b80a85be569eb92eb6cb30055f",
+      "size": 5105,
       "source": "item.toml"
     },
     {
@@ -3118,8 +5182,8 @@
       "destination": "qml/Host.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8008fc18f60ed324859ad68bfcbd885d5b28d0c04ec3562d00650488eb35051f",
-      "size": 86231,
+      "sha256": "b5b41e6733ffee9461d297b55ed88382c8c4e03c5cee342957f099ddb923367b",
+      "size": 88219,
       "source": "qml/Host.qml"
     },
     {
@@ -3187,6 +5251,14 @@
       "source": "qml/components/launcher/nomarchy/Preview.qml"
     },
     {
+      "destination": "qml/components/lockscreen/nomarchy-lock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "68e3c65d6728fa8731ec07e777bbc05f5d3691dc6ea5afaf7c99c9040261eaf6",
+      "size": 2055,
+      "source": "qml/components/lockscreen/nomarchy-lock/Main.qml"
+    },
+    {
       "destination": "qml/components/notification/nomarchy-notifications/Main.qml",
       "install": true,
       "mode": "0644",
@@ -3217,6 +5289,30 @@
       "sha256": "8adce612bc9e156cfc9bbf4e8b51522962fd0d78fd8ffe61ba527a9daf10eaf3",
       "size": 568,
       "source": "qml/components/osd/nomarchy-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/nomarchy-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e4bd536768995f683e1372c2fa8235687e63d6b115f8a0ba0c47caaf67128291",
+      "size": 12371,
+      "source": "qml/components/polkit/nomarchy-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/nomarchy-polkit/PolkitModel.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d005b503775694081974e2ee7acbf40f7447bde04752e4c0ecb0a21bc4326af",
+      "size": 5139,
+      "source": "qml/components/polkit/nomarchy-polkit/PolkitModel.js"
+    },
+    {
+      "destination": "qml/components/polkit/nomarchy-polkit/requester.py",
+      "install": true,
+      "mode": "0755",
+      "sha256": "2241e812a41ea859fce30b5528e4c32e6963c1f9c68fa25d4dd26c63afb2016e",
+      "size": 4959,
+      "source": "qml/components/polkit/nomarchy-polkit/requester.py"
     },
     {
       "destination": "qml/components/powerMenu/nomarchy-system/Main.qml",
@@ -3310,8 +5406,8 @@
       "destination": "qml/nomarchy/Commons/Color.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0820c16ed96247c2e4ae04608cdccd666ba6ea51ff824127e91396205af2c379",
-      "size": 12604,
+      "sha256": "542320ed4ea477221ee245eb3553fb6edf7cdd9df4db14c6dd782789f37c7282",
+      "size": 12946,
       "source": "qml/nomarchy/Commons/Color.qml"
     },
     {
@@ -3414,8 +5510,8 @@
       "destination": "qml/nomarchy/Commons/Style.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "34aac02ae526f9b77c4b7fdbc16603a6171a4e70e526b3d42321b897165fa6c6",
-      "size": 24192,
+      "sha256": "d318b732c791993edd7b35ffb7c75c641e1c94b66e341f5b9845466f9900b3cf",
+      "size": 25360,
       "source": "qml/nomarchy/Commons/Style.qml"
     },
     {
@@ -3617,22 +5713,6 @@
       "sha256": "ac3a2c96b8a7a53f9494de1976a0f2dfb921d4d121d84274f44204a5983cde29",
       "size": 5674,
       "source": "qml/nomarchy/Ui/IconContentBounds.qml"
-    },
-    {
-      "destination": "qml/nomarchy/Ui/KeyCap.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "442d8f7a2c832ab335cb69dee42364dd58f1f63e829d949be842dc87c1f7e3f6",
-      "size": 3449,
-      "source": "qml/nomarchy/Ui/KeyCap.qml"
-    },
-    {
-      "destination": "qml/nomarchy/Ui/KeyCaps.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "7544557daf1566e62e8f4a6dcc947061593e4930c2ffff43567785c9bea94674",
-      "size": 1474,
-      "source": "qml/nomarchy/Ui/KeyCaps.qml"
     },
     {
       "destination": "qml/nomarchy/Ui/KeyboardPanel.qml",
@@ -3862,8 +5942,8 @@
       "destination": "qml/nomarchy/Ui/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "eec97663fda98b3489bf326f70067af60598930e86f1a2bab832c3ab2abaaa69",
-      "size": 1630,
+      "sha256": "c774415c1fb1f543df69b254c254d36d503cd89a754f5c48683bcfad80f24e02",
+      "size": 1584,
       "source": "qml/nomarchy/Ui/qmldir"
     },
     {
@@ -4350,8 +6430,8 @@
       "destination": "qml/plugins/bar/Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "02a61439b44f4b7a1f3daa3010307581154a0b5ecb0704e9ee1a181dccd92eee",
-      "size": 150346,
+      "sha256": "956c84875f00d2dc938b013933c4ca6724867ea5c2dd90d5c15160c40772a5ef",
+      "size": 150598,
       "source": "qml/plugins/bar/Bar.qml"
     },
     {
@@ -4670,16 +6750,16 @@
       "destination": "qml/plugins/dock/AppGrid.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cd26bfad02e5518b27f942331f710df1ed93ce68b3ee68c08f005dcbe2606d8d",
-      "size": 21617,
+      "sha256": "0015b726d318a72406f01621bb3b18f036097f70f86c6cd44fdf9c00188be5be",
+      "size": 21567,
       "source": "qml/plugins/dock/AppGrid.qml"
     },
     {
       "destination": "qml/plugins/dock/Dock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c20afbb6f167214bedf1771990491b561ffecce83ec23b0c3e7e977366a43280",
-      "size": 17717,
+      "sha256": "6f4d247fef5f6542ce9558f488f4971589f980df2ef5a04a444b30589beb9026",
+      "size": 17546,
       "source": "qml/plugins/dock/Dock.qml"
     },
     {
@@ -4710,8 +6790,8 @@
       "destination": "qml/plugins/dock/DockWindow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d5d9b0bf5639754a953c454865a5c7e2d72fc543e31216a2c1303ba68cdc4f97",
-      "size": 48829,
+      "sha256": "9930dbd8c620c5fefbf1288d2a26efadc8dc1291330ff6d5523361c555123b98",
+      "size": 48409,
       "source": "qml/plugins/dock/DockWindow.qml"
     },
     {
@@ -4758,8 +6838,8 @@
       "destination": "qml/plugins/image-picker/ImagePicker.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d2de932539aa40abdb5be575ab1b2d881e7c4060e4cb4fe6497dfa6cfb8bbc3f",
-      "size": 43050,
+      "sha256": "2b9637b25eec6a7c7baf742cdbc7d4670b69bdce778f9e52fa401830eed9a010",
+      "size": 43440,
       "source": "qml/plugins/image-picker/ImagePicker.qml"
     },
     {
@@ -4795,6 +6875,14 @@
       "source": "qml/plugins/image-picker/manifest.json"
     },
     {
+      "destination": "qml/plugins/image-picker/more-themes.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d05b23308ce6c0be71e66f0ffd0b80e3251c6af319dc01595bb124fbef9e525",
+      "size": 53180,
+      "source": "qml/plugins/image-picker/more-themes.webp"
+    },
+    {
       "destination": "qml/plugins/local-models/Models.qml",
       "install": true,
       "mode": "0644",
@@ -4811,11 +6899,19 @@
       "source": "qml/plugins/local-models/README.md"
     },
     {
+      "destination": "qml/plugins/lock/LockView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "411bf8af6e8f57bcd5f045a1f02a723de6e426dbec9ba46aef66bd1a1784d763",
+      "size": 20366,
+      "source": "qml/plugins/lock/LockView.qml"
+    },
+    {
       "destination": "qml/plugins/menu/BarWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4f6e0daf34af8dfe23a0f4ce056e460dc242bada9597d429b02a4a0385555861",
-      "size": 1927,
+      "sha256": "305651d992b163f070765894b2424b0c7e9c5f6cdf4fc16a56a30f52b9877ea5",
+      "size": 2093,
       "source": "qml/plugins/menu/BarWidget.qml"
     },
     {
@@ -5014,8 +7110,8 @@
       "destination": "qml/plugins/panels/clock/BarWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "be919c16bf311e64a1fb0277073b897c682a6d4b8cdfbe74427253c1d1174958",
-      "size": 7649,
+      "sha256": "4efa8a789f1c248369e8dce08e99faafab8c1d92c694ffc9102df80286ae294d",
+      "size": 7689,
       "source": "qml/plugins/panels/clock/BarWidget.qml"
     },
     {
@@ -5310,8 +7406,8 @@
       "destination": "qml/plugins/panels/monitor/Panel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c300efa6d7ae401bdea942c4bd518cf299c5e0c0049ac5aec09e60c4bfe6dcdb",
-      "size": 73459,
+      "sha256": "d4917686dd10c90175cc38d310faac1fc9b36c12c7959709f581a6d4df898dbb",
+      "size": 73409,
       "source": "qml/plugins/panels/monitor/Panel.qml"
     },
     {
@@ -5350,8 +7446,8 @@
       "destination": "qml/plugins/panels/network/Panel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "76b30f2ca7219dc7d0408b70aad3215259b19fa2713bad71ab0f4273c0e9e3f3",
-      "size": 100571,
+      "sha256": "63aaa62ddb2b5637ec0f441b717a2bc3cb12fcabbfe9f231671c3f7dd655fcb4",
+      "size": 100671,
       "source": "qml/plugins/panels/network/Panel.qml"
     },
     {
@@ -5542,8 +7638,8 @@
       "destination": "qml/plugins/services/battery/Service.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "efdc718e184f33715b960fc6746870ee74be17ed088dedb041ae62cc13dfb546",
-      "size": 3849,
+      "sha256": "9d742fe6f44d4c512e5808785e1e499eedb1a7763c40239b574834c72c492848",
+      "size": 3873,
       "source": "qml/plugins/services/battery/Service.qml"
     },
     {
@@ -5587,12 +7683,28 @@
       "source": "qml/plugins/services/media/manifest.json"
     },
     {
-      "destination": "qml/plugins/visible-hotkeys/manifest.json",
+      "destination": "qml/plugins/theme-browser/ThemeBrowser.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "64424880967a327629347b4f0945793d817b420ef72428f3f95bd9d426e019bc",
-      "size": 291,
-      "source": "qml/plugins/visible-hotkeys/manifest.json"
+      "sha256": "9a2ba080b6f9175d983b6f9c7e8a127dff48c8d9ef835cd259359e9f8b6aebc2",
+      "size": 20992,
+      "source": "qml/plugins/theme-browser/ThemeBrowser.qml"
+    },
+    {
+      "destination": "qml/plugins/theme-browser/ThemeBrowserModel.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ded20dba273768e31f5d03f07b45ba349e15a6cb83175e6ec7b5a533000da3e",
+      "size": 624,
+      "source": "qml/plugins/theme-browser/ThemeBrowserModel.js"
+    },
+    {
+      "destination": "qml/plugins/theme-browser/manifest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee37bb289bdbd097133e33de13868187c4e4dea9f8b777fbe987cf83ffbca3b2",
+      "size": 306,
+      "source": "qml/plugins/theme-browser/manifest.json"
     },
     {
       "destination": "qml/services/AppLibrary.qml",
@@ -5678,8 +7790,8 @@
       "destination": "qml/services/PluginRegistry.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c7c6839ece83a0abf9c9b49352296de45429b299ebf4f116d36c6d854a2d03a5",
-      "size": 42786,
+      "sha256": "0ab1f59cd813987888224c9482ab1673996376551d8b7d90209e9cdf27c45690",
+      "size": 43872,
       "source": "qml/services/PluginRegistry.qml"
     },
     {
@@ -5883,12 +7995,36 @@
       "source": "tests/private_desktop.py"
     },
     {
+      "destination": "tests/test_added_plugins.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52a279ae79b5f9ec616f035b39e61639fae06003d91bb403c17c8430edebb8ea",
+      "size": 7171,
+      "source": "tests/test_added_plugins.py"
+    },
+    {
+      "destination": "tests/test_community_theme.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a04cb4d3ce5c44525a87e2d51ed26ab1e2deabfedf510801af51bd391a19d387",
+      "size": 2917,
+      "source": "tests/test_community_theme.py"
+    },
+    {
       "destination": "tests/test_modular.py",
       "install": true,
       "mode": "0644",
       "sha256": "288574c4f128d69a1be345c9cc6e4f89e48350e633861d5329fd2de6286952c9",
       "size": 3141,
       "source": "tests/test_modular.py"
+    },
+    {
+      "destination": "tests/test_password_card.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "883dd2e8cbf0c83c776ce851a6a235b24d84669d00b246ae033771fb4820f04e",
+      "size": 978,
+      "source": "tests/test_password_card.py"
     },
     {
       "destination": "tests/test_private_settings.py",
@@ -5905,13 +8041,31 @@
       "sha256": "c38f72dc25741e929b2ee666bfb41759759374ef5e0eed5d12b89043302a97fc",
       "size": 1017,
       "source": "tests/test_settings_window.py"
+    },
+    {
+      "destination": "tests/test_theme_backgrounds.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ff9a0c2b0858a68a352cc7ab77776cec98a8a9262e751108f194e2789ea0bf1",
+      "size": 11972,
+      "source": "tests/test_theme_backgrounds.py"
+    },
+    {
+      "destination": "tests/test_theme_extras.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f4741f5e7bee960eaf2f90e453ed5c01f91a566ab1307eba38b628f139c773b",
+      "size": 10366,
+      "source": "tests/test_theme_extras.py"
     }
   ],
   "id": "nomarchy",
   "parts": {
     "bar": {
-      "bytes": 9124912,
+      "bytes": 9587644,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -6046,13 +8200,19 @@
         "bin/omarchy-system-stats",
         "bin/omarchy-system-wake",
         "bin/omarchy-tailscale-send",
+        "bin/omarchy-theme-backgrounds",
+        "bin/omarchy-theme-catalog",
         "bin/omarchy-theme-color",
         "bin/omarchy-theme-current",
+        "bin/omarchy-theme-extras",
+        "bin/omarchy-theme-fetch",
+        "bin/omarchy-theme-install",
         "bin/omarchy-theme-list",
         "bin/omarchy-theme-remove",
         "bin/omarchy-theme-set",
         "bin/omarchy-theme-set-templates",
         "bin/omarchy-theme-switcher",
+        "bin/omarchy-theme-update",
         "bin/omarchy-toggle-bar",
         "bin/omarchy-toggle-idle",
         "bin/omarchy-toggle-nightlight",
@@ -6099,6 +8259,7 @@
         "qml/nomarchy/Commons/WallClock.qml",
         "qml/nomarchy/Commons/WatchedFile.qml",
         "qml/nomarchy/Runtime.qml",
+        "qml/nomarchy/Ui/BackgroundMedia.qml",
         "qml/nomarchy/Ui/BarChip.qml",
         "qml/nomarchy/Ui/BarIconButton.qml",
         "qml/nomarchy/Ui/BarIconContent.qml",
@@ -6129,6 +8290,7 @@
         "qml/nomarchy/Ui/PanelSeparator.qml",
         "qml/nomarchy/Ui/PanelSlider.qml",
         "qml/nomarchy/Ui/PanelToolTip.qml",
+        "qml/nomarchy/Ui/PlacedWidgets.qml",
         "qml/nomarchy/Ui/PluginBarApi.qml",
         "qml/nomarchy/Ui/PointerMoveGate.qml",
         "qml/nomarchy/Ui/PopupCard.qml",
@@ -6257,8 +8419,10 @@
         "qml/plugins/image-picker/PreviewHold.qml",
         "qml/plugins/image-picker/list.sh",
         "qml/plugins/image-picker/manifest.json",
+        "qml/plugins/image-picker/more-themes.webp",
         "qml/plugins/local-models/Models.qml",
         "qml/plugins/local-models/README.md",
+        "qml/plugins/lock/LockView.qml",
         "qml/plugins/menu/BarWidget.qml",
         "qml/plugins/menu/Menu.qml",
         "qml/plugins/menu/MenuModel.js",
@@ -6356,7 +8520,9 @@
         "qml/plugins/services/media/MediaModel.js",
         "qml/plugins/services/media/Service.qml",
         "qml/plugins/services/media/manifest.json",
-        "qml/plugins/visible-hotkeys/manifest.json",
+        "qml/plugins/theme-browser/ThemeBrowser.qml",
+        "qml/plugins/theme-browser/ThemeBrowserModel.js",
+        "qml/plugins/theme-browser/manifest.json",
         "qml/services/AppLibrary.qml",
         "qml/services/AppSearch.js",
         "qml/services/AuthServiceStore.js",
@@ -6374,7 +8540,7 @@
       ]
     },
     "clipboard/nomarchy-clipboard": {
-      "bytes": 4680209,
+      "bytes": 4910887,
       "files": [
         "bin/omarchy-launch-versions",
         "bin/omarchy-remove-launcher-entry",
@@ -6421,146 +8587,188 @@
         "qml/services/qmldir"
       ]
     },
+    "colorscheme/nomarchy-bound": {
+      "bytes": 4671436,
+      "files": [
+        "data/colorschemes/nomarchy-bound.json"
+      ]
+    },
     "colorscheme/nomarchy-catppuccin": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-catppuccin.json"
       ]
     },
     "colorscheme/nomarchy-catppuccin-latte": {
-      "bytes": 4442269,
+      "bytes": 4671437,
       "files": [
         "data/colorschemes/nomarchy-catppuccin-latte.json"
       ]
     },
     "colorscheme/nomarchy-ethereal": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-ethereal.json"
       ]
     },
     "colorscheme/nomarchy-everforest": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-everforest.json"
       ]
     },
     "colorscheme/nomarchy-flexoki-light": {
-      "bytes": 4442269,
+      "bytes": 4671437,
       "files": [
         "data/colorschemes/nomarchy-flexoki-light.json"
       ]
     },
     "colorscheme/nomarchy-giants": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-giants.json"
       ]
     },
     "colorscheme/nomarchy-gruvbox": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-gruvbox.json"
       ]
     },
     "colorscheme/nomarchy-hackerman": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-hackerman.json"
       ]
     },
     "colorscheme/nomarchy-jade-horse": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-jade-horse.json"
       ]
     },
     "colorscheme/nomarchy-kanagawa": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-kanagawa.json"
       ]
     },
     "colorscheme/nomarchy-last-horizon": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-last-horizon.json"
       ]
     },
     "colorscheme/nomarchy-lumon": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-lumon.json"
       ]
     },
     "colorscheme/nomarchy-lupine": {
-      "bytes": 4442269,
+      "bytes": 4671437,
       "files": [
         "data/colorschemes/nomarchy-lupine.json"
       ]
     },
     "colorscheme/nomarchy-matte-black": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-matte-black.json"
       ]
     },
     "colorscheme/nomarchy-miasma": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-miasma.json"
       ]
     },
     "colorscheme/nomarchy-nord": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-nord.json"
       ]
     },
+    "colorscheme/nomarchy-omac-os-9": {
+      "bytes": 4671437,
+      "files": [
+        "data/colorschemes/nomarchy-omac-os-9.json"
+      ]
+    },
+    "colorscheme/nomarchy-omac-os-x": {
+      "bytes": 4671437,
+      "files": [
+        "data/colorschemes/nomarchy-omac-os-x.json"
+      ]
+    },
+    "colorscheme/nomarchy-omadore-64": {
+      "bytes": 4671436,
+      "files": [
+        "data/colorschemes/nomarchy-omadore-64.json"
+      ]
+    },
+    "colorscheme/nomarchy-omarchy-95": {
+      "bytes": 4671437,
+      "files": [
+        "data/colorschemes/nomarchy-omarchy-95.json"
+      ]
+    },
+    "colorscheme/nomarchy-omiga-workbench": {
+      "bytes": 4671437,
+      "files": [
+        "data/colorschemes/nomarchy-omiga-workbench.json"
+      ]
+    },
     "colorscheme/nomarchy-retro-82": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-retro-82.json"
       ]
     },
+    "colorscheme/nomarchy-ristretto": {
+      "bytes": 4671436,
+      "files": [
+        "data/colorschemes/nomarchy-ristretto.json"
+      ]
+    },
     "colorscheme/nomarchy-rose-pine": {
-      "bytes": 4442269,
+      "bytes": 4671437,
       "files": [
         "data/colorschemes/nomarchy-rose-pine.json"
       ]
     },
     "colorscheme/nomarchy-solitude": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-solitude.json"
       ]
     },
     "colorscheme/nomarchy-starship": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-starship.json"
       ]
     },
     "colorscheme/nomarchy-tokyo-night": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-tokyo-night.json"
       ]
     },
     "colorscheme/nomarchy-vantablack": {
-      "bytes": 4442268,
+      "bytes": 4671436,
       "files": [
         "data/colorschemes/nomarchy-vantablack.json"
       ]
     },
     "colorscheme/nomarchy-white": {
-      "bytes": 4442269,
+      "bytes": 4671437,
       "files": [
         "data/colorschemes/nomarchy-white.json"
       ]
     },
     "core": {
-      "bytes": 4441844,
+      "bytes": 4671012,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -6675,6 +8883,7 @@
         "data/default/themed/hyprland.lua.tpl",
         "data/default/themed/shell.toml.tpl",
         "data/themes/afterglow/colors.toml",
+        "data/themes/bound/colors.toml",
         "data/themes/catppuccin-latte/colors.toml",
         "data/themes/catppuccin/colors.toml",
         "data/themes/ethereal/colors.toml",
@@ -6691,6 +8900,238 @@
         "data/themes/matte-black/colors.toml",
         "data/themes/miasma/colors.toml",
         "data/themes/nord/colors.toml",
+        "data/themes/omac-os-9/colors.toml",
+        "data/themes/omac-os-9/cursors/alias.svg.tpl",
+        "data/themes/omac-os-9/cursors/all-scroll.svg.tpl",
+        "data/themes/omac-os-9/cursors/cell.svg.tpl",
+        "data/themes/omac-os-9/cursors/col-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/context-menu.svg.tpl",
+        "data/themes/omac-os-9/cursors/copy.svg.tpl",
+        "data/themes/omac-os-9/cursors/crosshair.svg.tpl",
+        "data/themes/omac-os-9/cursors/cursors.toml",
+        "data/themes/omac-os-9/cursors/default.svg.tpl",
+        "data/themes/omac-os-9/cursors/e-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/ew-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/grab.svg.tpl",
+        "data/themes/omac-os-9/cursors/grabbing.svg.tpl",
+        "data/themes/omac-os-9/cursors/help.svg.tpl",
+        "data/themes/omac-os-9/cursors/move.svg.tpl",
+        "data/themes/omac-os-9/cursors/n-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/ne-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/nesw-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/no-drop.svg.tpl",
+        "data/themes/omac-os-9/cursors/not-allowed.svg.tpl",
+        "data/themes/omac-os-9/cursors/ns-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/nw-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/nwse-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/pointer.svg.tpl",
+        "data/themes/omac-os-9/cursors/progress-0.svg.tpl",
+        "data/themes/omac-os-9/cursors/progress-1.svg.tpl",
+        "data/themes/omac-os-9/cursors/progress-2.svg.tpl",
+        "data/themes/omac-os-9/cursors/progress-3.svg.tpl",
+        "data/themes/omac-os-9/cursors/progress-4.svg.tpl",
+        "data/themes/omac-os-9/cursors/progress-5.svg.tpl",
+        "data/themes/omac-os-9/cursors/progress-6.svg.tpl",
+        "data/themes/omac-os-9/cursors/progress-7.svg.tpl",
+        "data/themes/omac-os-9/cursors/row-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/s-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/se-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/sw-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/text.svg.tpl",
+        "data/themes/omac-os-9/cursors/vertical-text.svg.tpl",
+        "data/themes/omac-os-9/cursors/w-resize.svg.tpl",
+        "data/themes/omac-os-9/cursors/wait-0.svg.tpl",
+        "data/themes/omac-os-9/cursors/wait-1.svg.tpl",
+        "data/themes/omac-os-9/cursors/wait-2.svg.tpl",
+        "data/themes/omac-os-9/cursors/wait-3.svg.tpl",
+        "data/themes/omac-os-9/cursors/wait-4.svg.tpl",
+        "data/themes/omac-os-9/cursors/wait-5.svg.tpl",
+        "data/themes/omac-os-9/cursors/wait-6.svg.tpl",
+        "data/themes/omac-os-9/cursors/wait-7.svg.tpl",
+        "data/themes/omac-os-9/cursors/zoom-in.svg.tpl",
+        "data/themes/omac-os-9/cursors/zoom-out.svg.tpl",
+        "data/themes/omac-os-9/shell.toml",
+        "data/themes/omac-os-x/colors.toml",
+        "data/themes/omac-os-x/cursors/alias.svg.tpl",
+        "data/themes/omac-os-x/cursors/all-scroll.svg.tpl",
+        "data/themes/omac-os-x/cursors/cell.svg.tpl",
+        "data/themes/omac-os-x/cursors/col-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/context-menu.svg.tpl",
+        "data/themes/omac-os-x/cursors/copy.svg.tpl",
+        "data/themes/omac-os-x/cursors/crosshair.svg.tpl",
+        "data/themes/omac-os-x/cursors/cursors.toml",
+        "data/themes/omac-os-x/cursors/default.svg.tpl",
+        "data/themes/omac-os-x/cursors/e-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/ew-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/grab.svg.tpl",
+        "data/themes/omac-os-x/cursors/grabbing.svg.tpl",
+        "data/themes/omac-os-x/cursors/help.svg.tpl",
+        "data/themes/omac-os-x/cursors/move.svg.tpl",
+        "data/themes/omac-os-x/cursors/n-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/ne-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/nesw-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/no-drop.svg.tpl",
+        "data/themes/omac-os-x/cursors/not-allowed.svg.tpl",
+        "data/themes/omac-os-x/cursors/ns-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/nw-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/nwse-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/pointer.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-0.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-1.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-10.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-11.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-2.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-3.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-4.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-5.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-6.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-7.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-8.svg.tpl",
+        "data/themes/omac-os-x/cursors/progress-9.svg.tpl",
+        "data/themes/omac-os-x/cursors/row-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/s-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/se-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/sw-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/text.svg.tpl",
+        "data/themes/omac-os-x/cursors/vertical-text.svg.tpl",
+        "data/themes/omac-os-x/cursors/w-resize.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-0.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-1.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-10.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-11.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-2.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-3.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-4.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-5.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-6.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-7.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-8.svg.tpl",
+        "data/themes/omac-os-x/cursors/wait-9.svg.tpl",
+        "data/themes/omac-os-x/cursors/zoom-in.svg.tpl",
+        "data/themes/omac-os-x/cursors/zoom-out.svg.tpl",
+        "data/themes/omac-os-x/shell.toml",
+        "data/themes/omadore-64/colors.toml",
+        "data/themes/omadore-64/cursors/alias.svg.tpl",
+        "data/themes/omadore-64/cursors/all-scroll.svg.tpl",
+        "data/themes/omadore-64/cursors/cell.svg.tpl",
+        "data/themes/omadore-64/cursors/col-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/context-menu.svg.tpl",
+        "data/themes/omadore-64/cursors/copy.svg.tpl",
+        "data/themes/omadore-64/cursors/crosshair.svg.tpl",
+        "data/themes/omadore-64/cursors/cursors.toml",
+        "data/themes/omadore-64/cursors/default.svg.tpl",
+        "data/themes/omadore-64/cursors/e-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/ew-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/grab.svg.tpl",
+        "data/themes/omadore-64/cursors/grabbing.svg.tpl",
+        "data/themes/omadore-64/cursors/help.svg.tpl",
+        "data/themes/omadore-64/cursors/move.svg.tpl",
+        "data/themes/omadore-64/cursors/n-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/ne-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/nesw-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/no-drop.svg.tpl",
+        "data/themes/omadore-64/cursors/not-allowed.svg.tpl",
+        "data/themes/omadore-64/cursors/ns-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/nw-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/nwse-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/pointer.svg.tpl",
+        "data/themes/omadore-64/cursors/progress.svg.tpl",
+        "data/themes/omadore-64/cursors/row-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/s-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/se-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/sw-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/text.svg.tpl",
+        "data/themes/omadore-64/cursors/vertical-text.svg.tpl",
+        "data/themes/omadore-64/cursors/w-resize.svg.tpl",
+        "data/themes/omadore-64/cursors/wait.svg.tpl",
+        "data/themes/omadore-64/cursors/zoom-in.svg.tpl",
+        "data/themes/omadore-64/cursors/zoom-out.svg.tpl",
+        "data/themes/omadore-64/shell.toml",
+        "data/themes/omarchy-95/colors.toml",
+        "data/themes/omarchy-95/cursors/alias.svg.tpl",
+        "data/themes/omarchy-95/cursors/all-scroll.svg.tpl",
+        "data/themes/omarchy-95/cursors/cell.svg.tpl",
+        "data/themes/omarchy-95/cursors/col-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/context-menu.svg.tpl",
+        "data/themes/omarchy-95/cursors/copy.svg.tpl",
+        "data/themes/omarchy-95/cursors/crosshair.svg.tpl",
+        "data/themes/omarchy-95/cursors/cursors.toml",
+        "data/themes/omarchy-95/cursors/default.svg.tpl",
+        "data/themes/omarchy-95/cursors/e-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/ew-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/grab.svg.tpl",
+        "data/themes/omarchy-95/cursors/grabbing.svg.tpl",
+        "data/themes/omarchy-95/cursors/help.svg.tpl",
+        "data/themes/omarchy-95/cursors/move.svg.tpl",
+        "data/themes/omarchy-95/cursors/n-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/ne-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/nesw-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/no-drop.svg.tpl",
+        "data/themes/omarchy-95/cursors/not-allowed.svg.tpl",
+        "data/themes/omarchy-95/cursors/ns-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/nw-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/nwse-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/pointer.svg.tpl",
+        "data/themes/omarchy-95/cursors/progress-0.svg.tpl",
+        "data/themes/omarchy-95/cursors/progress-1.svg.tpl",
+        "data/themes/omarchy-95/cursors/progress-2.svg.tpl",
+        "data/themes/omarchy-95/cursors/progress-3.svg.tpl",
+        "data/themes/omarchy-95/cursors/row-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/s-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/se-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/sw-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/text.svg.tpl",
+        "data/themes/omarchy-95/cursors/vertical-text.svg.tpl",
+        "data/themes/omarchy-95/cursors/w-resize.svg.tpl",
+        "data/themes/omarchy-95/cursors/wait-0.svg.tpl",
+        "data/themes/omarchy-95/cursors/wait-1.svg.tpl",
+        "data/themes/omarchy-95/cursors/wait-2.svg.tpl",
+        "data/themes/omarchy-95/cursors/wait-3.svg.tpl",
+        "data/themes/omarchy-95/cursors/wait-4.svg.tpl",
+        "data/themes/omarchy-95/cursors/wait-5.svg.tpl",
+        "data/themes/omarchy-95/cursors/wait-6.svg.tpl",
+        "data/themes/omarchy-95/cursors/wait-7.svg.tpl",
+        "data/themes/omarchy-95/cursors/zoom-in.svg.tpl",
+        "data/themes/omarchy-95/cursors/zoom-out.svg.tpl",
+        "data/themes/omarchy-95/shell.toml",
+        "data/themes/omiga-workbench/colors.toml",
+        "data/themes/omiga-workbench/cursors/alias.svg.tpl",
+        "data/themes/omiga-workbench/cursors/all-scroll.svg.tpl",
+        "data/themes/omiga-workbench/cursors/cell.svg.tpl",
+        "data/themes/omiga-workbench/cursors/col-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/context-menu.svg.tpl",
+        "data/themes/omiga-workbench/cursors/copy.svg.tpl",
+        "data/themes/omiga-workbench/cursors/crosshair.svg.tpl",
+        "data/themes/omiga-workbench/cursors/cursors.toml",
+        "data/themes/omiga-workbench/cursors/default.svg.tpl",
+        "data/themes/omiga-workbench/cursors/e-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/ew-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/grab.svg.tpl",
+        "data/themes/omiga-workbench/cursors/grabbing.svg.tpl",
+        "data/themes/omiga-workbench/cursors/help.svg.tpl",
+        "data/themes/omiga-workbench/cursors/move.svg.tpl",
+        "data/themes/omiga-workbench/cursors/n-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/ne-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/nesw-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/no-drop.svg.tpl",
+        "data/themes/omiga-workbench/cursors/not-allowed.svg.tpl",
+        "data/themes/omiga-workbench/cursors/ns-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/nw-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/nwse-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/pointer.svg.tpl",
+        "data/themes/omiga-workbench/cursors/progress.svg.tpl",
+        "data/themes/omiga-workbench/cursors/row-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/s-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/se-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/sw-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/text.svg.tpl",
+        "data/themes/omiga-workbench/cursors/vertical-text.svg.tpl",
+        "data/themes/omiga-workbench/cursors/w-resize.svg.tpl",
+        "data/themes/omiga-workbench/cursors/wait.svg.tpl",
+        "data/themes/omiga-workbench/cursors/zoom-in.svg.tpl",
+        "data/themes/omiga-workbench/cursors/zoom-out.svg.tpl",
+        "data/themes/omiga-workbench/shell.toml",
+        "data/themes/ristretto/colors.toml",
         "data/themes/rose-pine/colors.toml",
         "data/themes/solitude/colors.toml",
         "data/themes/starship/colors.toml",
@@ -6704,8 +9145,10 @@
       ]
     },
     "desktop": {
-      "bytes": 28818284,
+      "bytes": 28959531,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -6840,13 +9283,19 @@
         "bin/omarchy-system-stats",
         "bin/omarchy-system-wake",
         "bin/omarchy-tailscale-send",
+        "bin/omarchy-theme-backgrounds",
+        "bin/omarchy-theme-catalog",
         "bin/omarchy-theme-color",
         "bin/omarchy-theme-current",
+        "bin/omarchy-theme-extras",
+        "bin/omarchy-theme-fetch",
+        "bin/omarchy-theme-install",
         "bin/omarchy-theme-list",
         "bin/omarchy-theme-remove",
         "bin/omarchy-theme-set",
         "bin/omarchy-theme-set-templates",
         "bin/omarchy-theme-switcher",
+        "bin/omarchy-theme-update",
         "bin/omarchy-toggle-bar",
         "bin/omarchy-toggle-idle",
         "bin/omarchy-toggle-nightlight",
@@ -6863,6 +9312,8 @@
         "bin/omarchy-weather-status",
         "bin/run-local",
         "data/KEYBINDINGS.md",
+        "data/backgrounds.json",
+        "data/colorschemes/nomarchy-bound.json",
         "data/colorschemes/nomarchy-catppuccin-latte.json",
         "data/colorschemes/nomarchy-catppuccin.json",
         "data/colorschemes/nomarchy-ethereal.json",
@@ -6879,7 +9330,13 @@
         "data/colorschemes/nomarchy-matte-black.json",
         "data/colorschemes/nomarchy-miasma.json",
         "data/colorschemes/nomarchy-nord.json",
+        "data/colorschemes/nomarchy-omac-os-9.json",
+        "data/colorschemes/nomarchy-omac-os-x.json",
+        "data/colorschemes/nomarchy-omadore-64.json",
+        "data/colorschemes/nomarchy-omarchy-95.json",
+        "data/colorschemes/nomarchy-omiga-workbench.json",
         "data/colorschemes/nomarchy-retro-82.json",
+        "data/colorschemes/nomarchy-ristretto.json",
         "data/colorschemes/nomarchy-rose-pine.json",
         "data/colorschemes/nomarchy-solitude.json",
         "data/colorschemes/nomarchy-starship.json",
@@ -6890,7 +9347,9 @@
         "data/default/hypr/looknfeel.lua",
         "data/default/omarchy/omarchy-menu.jsonc",
         "data/default/omarchy/shortcuts",
+        "data/intro-keys.conf",
         "data/keybindings.json",
+        "data/presets/nomarchy-bound.json",
         "data/presets/nomarchy-catppuccin-latte.json",
         "data/presets/nomarchy-catppuccin.json",
         "data/presets/nomarchy-default.json",
@@ -6908,7 +9367,13 @@
         "data/presets/nomarchy-matte-black.json",
         "data/presets/nomarchy-miasma.json",
         "data/presets/nomarchy-nord.json",
+        "data/presets/nomarchy-omac-os-9.json",
+        "data/presets/nomarchy-omac-os-x.json",
+        "data/presets/nomarchy-omadore-64.json",
+        "data/presets/nomarchy-omarchy-95.json",
+        "data/presets/nomarchy-omiga-workbench.json",
         "data/presets/nomarchy-retro-82.json",
+        "data/presets/nomarchy-ristretto.json",
         "data/presets/nomarchy-rose-pine.json",
         "data/presets/nomarchy-solitude.json",
         "data/presets/nomarchy-starship.json",
@@ -6916,6 +9381,8 @@
         "data/presets/nomarchy-vantablack.json",
         "data/presets/nomarchy-white.json",
         "data/themes/afterglow/preview.png",
+        "data/themes/bound/bar-background",
+        "data/themes/bound/hyprland.lua",
         "data/themes/bound/preview.png",
         "data/themes/catppuccin-latte/preview.png",
         "data/themes/catppuccin/preview.png",
@@ -6950,14 +9417,13 @@
         "data/themes/tokyo-night/shell.lock.toml",
         "data/themes/vantablack/preview.png",
         "data/themes/white/preview.png",
-        "data/upstream/UPDATE.md",
-        "data/upstream/conflicts.json",
+        "data/upstream/contrib-overrides.json",
         "data/upstream/contributions.json",
         "data/upstream/credits.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
-        "data/upstream/report.json",
+        "data/videos.json",
         "preview.webp",
         "qml/Host.qml",
         "qml/Scene.qml",
@@ -6968,10 +9434,14 @@
         "qml/components/dock/nomarchy-dock/component.toml",
         "qml/components/launcher/nomarchy/Main.qml",
         "qml/components/launcher/nomarchy/Preview.qml",
+        "qml/components/lockscreen/nomarchy-lock/Main.qml",
         "qml/components/notification/nomarchy-notifications/Main.qml",
         "qml/components/notification/nomarchy-notifications/component.toml",
         "qml/components/osd/nomarchy-osd/Main.qml",
         "qml/components/osd/nomarchy-osd/component.toml",
+        "qml/components/polkit/nomarchy-polkit/Main.qml",
+        "qml/components/polkit/nomarchy-polkit/PolkitModel.js",
+        "qml/components/polkit/nomarchy-polkit/requester.py",
         "qml/components/powerMenu/nomarchy-system/Main.qml",
         "qml/components/powerMenu/nomarchy-system/component.toml",
         "qml/covers/CoverLogo.qml",
@@ -7021,8 +9491,6 @@
         "qml/nomarchy/Ui/FilterInput.qml",
         "qml/nomarchy/Ui/HeroButton.qml",
         "qml/nomarchy/Ui/IconContentBounds.qml",
-        "qml/nomarchy/Ui/KeyCap.qml",
-        "qml/nomarchy/Ui/KeyCaps.qml",
         "qml/nomarchy/Ui/KeyboardPanel.qml",
         "qml/nomarchy/Ui/MultiSelect.qml",
         "qml/nomarchy/Ui/NumberField.qml",
@@ -7166,8 +9634,10 @@
         "qml/plugins/image-picker/PreviewHold.qml",
         "qml/plugins/image-picker/list.sh",
         "qml/plugins/image-picker/manifest.json",
+        "qml/plugins/image-picker/more-themes.webp",
         "qml/plugins/local-models/Models.qml",
         "qml/plugins/local-models/README.md",
+        "qml/plugins/lock/LockView.qml",
         "qml/plugins/menu/BarWidget.qml",
         "qml/plugins/menu/Menu.qml",
         "qml/plugins/menu/MenuModel.js",
@@ -7265,7 +9735,9 @@
         "qml/plugins/services/media/MediaModel.js",
         "qml/plugins/services/media/Service.qml",
         "qml/plugins/services/media/manifest.json",
-        "qml/plugins/visible-hotkeys/manifest.json",
+        "qml/plugins/theme-browser/ThemeBrowser.qml",
+        "qml/plugins/theme-browser/ThemeBrowserModel.js",
+        "qml/plugins/theme-browser/manifest.json",
         "qml/services/AppLibrary.qml",
         "qml/services/AppSearch.js",
         "qml/services/AuthServiceStore.js",
@@ -7302,14 +9774,21 @@
         "tests/native.qml",
         "tests/native_check.py",
         "tests/private_desktop.py",
+        "tests/test_added_plugins.py",
+        "tests/test_community_theme.py",
         "tests/test_modular.py",
+        "tests/test_password_card.py",
         "tests/test_private_settings.py",
-        "tests/test_settings_window.py"
+        "tests/test_settings_window.py",
+        "tests/test_theme_backgrounds.py",
+        "tests/test_theme_extras.py"
       ]
     },
     "dock/nomarchy-dock": {
-      "bytes": 6425285,
+      "bytes": 6779863,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -7444,13 +9923,19 @@
         "bin/omarchy-system-stats",
         "bin/omarchy-system-wake",
         "bin/omarchy-tailscale-send",
+        "bin/omarchy-theme-backgrounds",
+        "bin/omarchy-theme-catalog",
         "bin/omarchy-theme-color",
         "bin/omarchy-theme-current",
+        "bin/omarchy-theme-extras",
+        "bin/omarchy-theme-fetch",
+        "bin/omarchy-theme-install",
         "bin/omarchy-theme-list",
         "bin/omarchy-theme-remove",
         "bin/omarchy-theme-set",
         "bin/omarchy-theme-set-templates",
         "bin/omarchy-theme-switcher",
+        "bin/omarchy-theme-update",
         "bin/omarchy-toggle-bar",
         "bin/omarchy-toggle-idle",
         "bin/omarchy-toggle-nightlight",
@@ -7511,8 +9996,10 @@
       ]
     },
     "launcher/nomarchy": {
-      "bytes": 6458200,
+      "bytes": 6817293,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -7647,13 +10134,19 @@
         "bin/omarchy-system-stats",
         "bin/omarchy-system-wake",
         "bin/omarchy-tailscale-send",
+        "bin/omarchy-theme-backgrounds",
+        "bin/omarchy-theme-catalog",
         "bin/omarchy-theme-color",
         "bin/omarchy-theme-current",
+        "bin/omarchy-theme-extras",
+        "bin/omarchy-theme-fetch",
+        "bin/omarchy-theme-install",
         "bin/omarchy-theme-list",
         "bin/omarchy-theme-remove",
         "bin/omarchy-theme-set",
         "bin/omarchy-theme-set-templates",
         "bin/omarchy-theme-switcher",
+        "bin/omarchy-theme-update",
         "bin/omarchy-toggle-bar",
         "bin/omarchy-toggle-idle",
         "bin/omarchy-toggle-nightlight",
@@ -7712,8 +10205,50 @@
         "qml/services/qmldir"
       ]
     },
+    "lockscreen/nomarchy-lock": {
+      "bytes": 4871900,
+      "files": [
+        "bin/omarchy-launch-versions",
+        "bin/omarchy-remove-launcher-entry",
+        "bin/run-local",
+        "qml/components/lockscreen/nomarchy-lock/Main.qml",
+        "qml/nomarchy/Commons/AudioNodes.qml",
+        "qml/nomarchy/Commons/AudioNodesModel.js",
+        "qml/nomarchy/Commons/Border.qml",
+        "qml/nomarchy/Commons/BorderGeometry.js",
+        "qml/nomarchy/Commons/ClockSync.qml",
+        "qml/nomarchy/Commons/Color.qml",
+        "qml/nomarchy/Commons/I18n.qml",
+        "qml/nomarchy/Commons/InputDevices.qml",
+        "qml/nomarchy/Commons/InputMethodProfile.js",
+        "qml/nomarchy/Commons/InputMethodState.qml",
+        "qml/nomarchy/Commons/IpcRegistry.qml",
+        "qml/nomarchy/Commons/MinimizedWindows.qml",
+        "qml/nomarchy/Commons/Numbers.js",
+        "qml/nomarchy/Commons/Plural.js",
+        "qml/nomarchy/Commons/PulseAudio.qml",
+        "qml/nomarchy/Commons/Shadow.qml",
+        "qml/nomarchy/Commons/ShadowGeometry.js",
+        "qml/nomarchy/Commons/Style.qml",
+        "qml/nomarchy/Commons/UntypedInput.qml",
+        "qml/nomarchy/Commons/Util.qml",
+        "qml/nomarchy/Commons/WatchedFile.qml",
+        "qml/nomarchy/Runtime.qml",
+        "qml/nomarchy/Ui/BackgroundMedia.qml",
+        "qml/nomarchy/Ui/BorderOverlay.qml",
+        "qml/nomarchy/Ui/BorderSurface.qml",
+        "qml/nomarchy/Ui/CornerRectangle.qml",
+        "qml/nomarchy/Ui/PlacedWidgets.qml",
+        "qml/nomarchy/Ui/SurfaceShadow.qml",
+        "qml/plugins/lock/LockView.qml",
+        "qml/services/AppLibrary.qml",
+        "qml/services/AppSearch.js",
+        "qml/services/desktop-entries.sh",
+        "qml/services/qmldir"
+      ]
+    },
     "notification/nomarchy-notifications": {
-      "bytes": 4710718,
+      "bytes": 4941733,
       "files": [
         "bin/omarchy-launch-versions",
         "bin/omarchy-notification-send",
@@ -7762,7 +10297,7 @@
       ]
     },
     "osd/nomarchy-osd": {
-      "bytes": 4653419,
+      "bytes": 4884434,
       "files": [
         "bin/omarchy-launch-versions",
         "bin/omarchy-notification-send",
@@ -7806,9 +10341,106 @@
         "qml/services/qmldir"
       ]
     },
-    "powerMenu/nomarchy-system": {
-      "bytes": 6457580,
+    "polkit/nomarchy-polkit": {
+      "bytes": 4998470,
       "files": [
+        "bin/omarchy-launch-versions",
+        "bin/omarchy-remove-launcher-entry",
+        "bin/run-local",
+        "qml/components/polkit/nomarchy-polkit/Main.qml",
+        "qml/components/polkit/nomarchy-polkit/PolkitModel.js",
+        "qml/components/polkit/nomarchy-polkit/requester.py",
+        "qml/nomarchy/Commons/AudioNodes.qml",
+        "qml/nomarchy/Commons/AudioNodesModel.js",
+        "qml/nomarchy/Commons/Border.qml",
+        "qml/nomarchy/Commons/BorderGeometry.js",
+        "qml/nomarchy/Commons/ClockSync.qml",
+        "qml/nomarchy/Commons/Color.qml",
+        "qml/nomarchy/Commons/I18n.qml",
+        "qml/nomarchy/Commons/InputDevices.qml",
+        "qml/nomarchy/Commons/InputMethodProfile.js",
+        "qml/nomarchy/Commons/InputMethodState.qml",
+        "qml/nomarchy/Commons/IpcRegistry.qml",
+        "qml/nomarchy/Commons/MinimizedWindows.qml",
+        "qml/nomarchy/Commons/Numbers.js",
+        "qml/nomarchy/Commons/Plural.js",
+        "qml/nomarchy/Commons/PulseAudio.qml",
+        "qml/nomarchy/Commons/Shadow.qml",
+        "qml/nomarchy/Commons/ShadowGeometry.js",
+        "qml/nomarchy/Commons/Style.qml",
+        "qml/nomarchy/Commons/UntypedInput.qml",
+        "qml/nomarchy/Commons/Util.qml",
+        "qml/nomarchy/Commons/WatchedFile.qml",
+        "qml/nomarchy/Runtime.qml",
+        "qml/nomarchy/Ui/BorderOverlay.qml",
+        "qml/nomarchy/Ui/BorderSurface.qml",
+        "qml/nomarchy/Ui/CornerRectangle.qml",
+        "qml/nomarchy/Ui/OpticalGlyph.qml",
+        "qml/nomarchy/Ui/SurfaceShadow.qml",
+        "qml/plugins/agents/assets/ace-step-light.svg",
+        "qml/plugins/agents/assets/ace-step.svg",
+        "qml/plugins/agents/assets/agy-light.svg",
+        "qml/plugins/agents/assets/agy.svg",
+        "qml/plugins/agents/assets/alibaba.svg",
+        "qml/plugins/agents/assets/bfl-light.svg",
+        "qml/plugins/agents/assets/bfl.svg",
+        "qml/plugins/agents/assets/claude.svg",
+        "qml/plugins/agents/assets/codex-light.svg",
+        "qml/plugins/agents/assets/codex.svg",
+        "qml/plugins/agents/assets/copilot-light.svg",
+        "qml/plugins/agents/assets/copilot.svg",
+        "qml/plugins/agents/assets/cursor-light.svg",
+        "qml/plugins/agents/assets/cursor.svg",
+        "qml/plugins/agents/assets/deepseek.svg",
+        "qml/plugins/agents/assets/devin-light.svg",
+        "qml/plugins/agents/assets/devin.svg",
+        "qml/plugins/agents/assets/fireworks.svg",
+        "qml/plugins/agents/assets/grok-light.svg",
+        "qml/plugins/agents/assets/grok.svg",
+        "qml/plugins/agents/assets/grokbot-light.svg",
+        "qml/plugins/agents/assets/grokbot.svg",
+        "qml/plugins/agents/assets/hermes-light.svg",
+        "qml/plugins/agents/assets/hermes.svg",
+        "qml/plugins/agents/assets/kimchi.svg",
+        "qml/plugins/agents/assets/kimi-light.svg",
+        "qml/plugins/agents/assets/kimi.svg",
+        "qml/plugins/agents/assets/local-light.svg",
+        "qml/plugins/agents/assets/local.svg",
+        "qml/plugins/agents/assets/meta-light.svg",
+        "qml/plugins/agents/assets/meta.svg",
+        "qml/plugins/agents/assets/minimax-light.svg",
+        "qml/plugins/agents/assets/minimax.svg",
+        "qml/plugins/agents/assets/mistral.svg",
+        "qml/plugins/agents/assets/muse-light.svg",
+        "qml/plugins/agents/assets/muse.svg",
+        "qml/plugins/agents/assets/nvidia.svg",
+        "qml/plugins/agents/assets/ollama-light.svg",
+        "qml/plugins/agents/assets/ollama.svg",
+        "qml/plugins/agents/assets/opencode-light.svg",
+        "qml/plugins/agents/assets/opencode.svg",
+        "qml/plugins/agents/assets/openrouter-light.svg",
+        "qml/plugins/agents/assets/openrouter.svg",
+        "qml/plugins/agents/assets/qwen.svg",
+        "qml/plugins/agents/assets/stability.svg",
+        "qml/plugins/agents/assets/synthetic-light.svg",
+        "qml/plugins/agents/assets/synthetic.svg",
+        "qml/plugins/agents/assets/tencent.svg",
+        "qml/plugins/agents/assets/thinkingmachines-light.svg",
+        "qml/plugins/agents/assets/thinkingmachines.svg",
+        "qml/plugins/agents/assets/vibe.svg",
+        "qml/plugins/agents/assets/zai-light.svg",
+        "qml/plugins/agents/assets/zai.svg",
+        "qml/services/AppLibrary.qml",
+        "qml/services/AppSearch.js",
+        "qml/services/desktop-entries.sh",
+        "qml/services/qmldir"
+      ]
+    },
+    "powerMenu/nomarchy-system": {
+      "bytes": 6816673,
+      "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -7943,13 +10575,19 @@
         "bin/omarchy-system-stats",
         "bin/omarchy-system-wake",
         "bin/omarchy-tailscale-send",
+        "bin/omarchy-theme-backgrounds",
+        "bin/omarchy-theme-catalog",
         "bin/omarchy-theme-color",
         "bin/omarchy-theme-current",
+        "bin/omarchy-theme-extras",
+        "bin/omarchy-theme-fetch",
+        "bin/omarchy-theme-install",
         "bin/omarchy-theme-list",
         "bin/omarchy-theme-remove",
         "bin/omarchy-theme-set",
         "bin/omarchy-theme-set-templates",
         "bin/omarchy-theme-switcher",
+        "bin/omarchy-theme-update",
         "bin/omarchy-toggle-bar",
         "bin/omarchy-toggle-idle",
         "bin/omarchy-toggle-nightlight",
@@ -8007,146 +10645,188 @@
         "qml/services/qmldir"
       ]
     },
+    "preset/nomarchy-bound": {
+      "bytes": 4671571,
+      "files": [
+        "data/presets/nomarchy-bound.json"
+      ]
+    },
     "preset/nomarchy-catppuccin": {
-      "bytes": 4442268,
+      "bytes": 4671504,
       "files": [
         "data/presets/nomarchy-catppuccin.json"
       ]
     },
     "preset/nomarchy-catppuccin-latte": {
-      "bytes": 4442275,
+      "bytes": 4671511,
       "files": [
         "data/presets/nomarchy-catppuccin-latte.json"
       ]
     },
     "preset/nomarchy-default": {
-      "bytes": 4442092,
+      "bytes": 4671328,
       "files": [
         "data/presets/nomarchy-default.json"
       ]
     },
     "preset/nomarchy-ethereal": {
-      "bytes": 4442266,
+      "bytes": 4671502,
       "files": [
         "data/presets/nomarchy-ethereal.json"
       ]
     },
     "preset/nomarchy-everforest": {
-      "bytes": 4442268,
+      "bytes": 4671504,
       "files": [
         "data/presets/nomarchy-everforest.json"
       ]
     },
     "preset/nomarchy-flexoki-light": {
-      "bytes": 4442272,
+      "bytes": 4671508,
       "files": [
         "data/presets/nomarchy-flexoki-light.json"
       ]
     },
     "preset/nomarchy-giants": {
-      "bytes": 4442264,
+      "bytes": 4671500,
       "files": [
         "data/presets/nomarchy-giants.json"
       ]
     },
     "preset/nomarchy-gruvbox": {
-      "bytes": 4442265,
+      "bytes": 4671501,
       "files": [
         "data/presets/nomarchy-gruvbox.json"
       ]
     },
     "preset/nomarchy-hackerman": {
-      "bytes": 4442267,
+      "bytes": 4671503,
       "files": [
         "data/presets/nomarchy-hackerman.json"
       ]
     },
     "preset/nomarchy-jade-horse": {
-      "bytes": 4442268,
+      "bytes": 4671504,
       "files": [
         "data/presets/nomarchy-jade-horse.json"
       ]
     },
     "preset/nomarchy-kanagawa": {
-      "bytes": 4442266,
+      "bytes": 4671502,
       "files": [
         "data/presets/nomarchy-kanagawa.json"
       ]
     },
     "preset/nomarchy-last-horizon": {
-      "bytes": 4442270,
+      "bytes": 4671506,
       "files": [
         "data/presets/nomarchy-last-horizon.json"
       ]
     },
     "preset/nomarchy-lumon": {
-      "bytes": 4442334,
+      "bytes": 4671570,
       "files": [
         "data/presets/nomarchy-lumon.json"
       ]
     },
     "preset/nomarchy-lupine": {
-      "bytes": 4442265,
+      "bytes": 4671501,
       "files": [
         "data/presets/nomarchy-lupine.json"
       ]
     },
     "preset/nomarchy-matte-black": {
-      "bytes": 4442269,
+      "bytes": 4671505,
       "files": [
         "data/presets/nomarchy-matte-black.json"
       ]
     },
     "preset/nomarchy-miasma": {
-      "bytes": 4442264,
+      "bytes": 4671500,
       "files": [
         "data/presets/nomarchy-miasma.json"
       ]
     },
     "preset/nomarchy-nord": {
-      "bytes": 4442262,
+      "bytes": 4671498,
       "files": [
         "data/presets/nomarchy-nord.json"
       ]
     },
+    "preset/nomarchy-omac-os-9": {
+      "bytes": 4671504,
+      "files": [
+        "data/presets/nomarchy-omac-os-9.json"
+      ]
+    },
+    "preset/nomarchy-omac-os-x": {
+      "bytes": 4671504,
+      "files": [
+        "data/presets/nomarchy-omac-os-x.json"
+      ]
+    },
+    "preset/nomarchy-omadore-64": {
+      "bytes": 4671504,
+      "files": [
+        "data/presets/nomarchy-omadore-64.json"
+      ]
+    },
+    "preset/nomarchy-omarchy-95": {
+      "bytes": 4671505,
+      "files": [
+        "data/presets/nomarchy-omarchy-95.json"
+      ]
+    },
+    "preset/nomarchy-omiga-workbench": {
+      "bytes": 4671510,
+      "files": [
+        "data/presets/nomarchy-omiga-workbench.json"
+      ]
+    },
     "preset/nomarchy-retro-82": {
-      "bytes": 4442266,
+      "bytes": 4671502,
       "files": [
         "data/presets/nomarchy-retro-82.json"
       ]
     },
+    "preset/nomarchy-ristretto": {
+      "bytes": 4671503,
+      "files": [
+        "data/presets/nomarchy-ristretto.json"
+      ]
+    },
     "preset/nomarchy-rose-pine": {
-      "bytes": 4442268,
+      "bytes": 4671504,
       "files": [
         "data/presets/nomarchy-rose-pine.json"
       ]
     },
     "preset/nomarchy-solitude": {
-      "bytes": 4442266,
+      "bytes": 4671502,
       "files": [
         "data/presets/nomarchy-solitude.json"
       ]
     },
     "preset/nomarchy-starship": {
-      "bytes": 4442266,
+      "bytes": 4671502,
       "files": [
         "data/presets/nomarchy-starship.json"
       ]
     },
     "preset/nomarchy-tokyo-night": {
-      "bytes": 4442269,
+      "bytes": 4671505,
       "files": [
         "data/presets/nomarchy-tokyo-night.json"
       ]
     },
     "preset/nomarchy-vantablack": {
-      "bytes": 4442268,
+      "bytes": 4671504,
       "files": [
         "data/presets/nomarchy-vantablack.json"
       ]
     },
     "preset/nomarchy-white": {
-      "bytes": 4442264,
+      "bytes": 4671500,
       "files": [
         "data/presets/nomarchy-white.json"
       ]
@@ -8193,6 +10873,29 @@
         }
       ],
       "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff7a59",
+              "mOnError": "#002731",
+              "mOnPrimary": "#002731",
+              "mOnSecondary": "#002731",
+              "mOnSurface": "#fff6e4",
+              "mOnSurfaceVariant": "#7da3a3",
+              "mOnTertiary": "#002731",
+              "mOutline": "#005457",
+              "mPrimary": "#ffce00",
+              "mSecondary": "#ff9eb5",
+              "mShadow": "#001317",
+              "mSurface": "#002731",
+              "mSurfaceVariant": "#0a3a44",
+              "mTertiary": "#00e8d4"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-bound.json",
+          "id": "nomarchy-bound",
+          "name": "Bound"
+        },
         {
           "data": {
             "dark": {
@@ -8563,6 +11266,121 @@
         },
         {
           "data": {
+            "light": {
+              "mError": "#b01010",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#000000",
+              "mOnSurfaceVariant": "#888888",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#ccccff",
+              "mPrimary": "#333399",
+              "mSecondary": "#7a2a8a",
+              "mShadow": "#bbbbbb",
+              "mSurface": "#ffffff",
+              "mSurfaceVariant": "#eeeeee",
+              "mTertiary": "#006a78"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-omac-os-9.json",
+          "id": "nomarchy-omac-os-9",
+          "name": "Omac Os 9"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#c0261c",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#000000",
+              "mOnSurfaceVariant": "#8a8a8a",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#b5d5ff",
+              "mPrimary": "#2563c4",
+              "mSecondary": "#8a2fa0",
+              "mShadow": "#d8d8d8",
+              "mSurface": "#ffffff",
+              "mSurfaceVariant": "#e8e8e8",
+              "mTertiary": "#0a6e80"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-omac-os-x.json",
+          "id": "nomarchy-omac-os-x",
+          "name": "Omac Os X"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#dd9083",
+              "mOnError": "#2d2173",
+              "mOnPrimary": "#2d2173",
+              "mOnSecondary": "#2d2173",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#9a90ec",
+              "mOnTertiary": "#2d2173",
+              "mOutline": "#4a3da0",
+              "mPrimary": "#d5df7c",
+              "mSecondary": "#d08fe0",
+              "mShadow": "#000000",
+              "mSurface": "#2d2173",
+              "mSurfaceVariant": "#4a3da0",
+              "mTertiary": "#8cc8d8"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-omadore-64.json",
+          "id": "nomarchy-omadore-64",
+          "name": "Omadore 64"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#800000",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#000000",
+              "mOnSurfaceVariant": "#808080",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#a6caf0",
+              "mPrimary": "#000080",
+              "mSecondary": "#800080",
+              "mShadow": "#808080",
+              "mSurface": "#ffffff",
+              "mSurfaceVariant": "#dfdfdf",
+              "mTertiary": "#007878"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-omarchy-95.json",
+          "id": "nomarchy-omarchy-95",
+          "name": "Omarchy 95"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#ffb0a0",
+              "mOnError": "#0055aa",
+              "mOnPrimary": "#0055aa",
+              "mOnSecondary": "#0055aa",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#88aacc",
+              "mOnTertiary": "#0055aa",
+              "mOutline": "#000022",
+              "mPrimary": "#ff8800",
+              "mSecondary": "#f0c0f0",
+              "mShadow": "#000022",
+              "mSurface": "#0055aa",
+              "mSurfaceVariant": "#1a66bb",
+              "mTertiary": "#a0f0f0"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-omiga-workbench.json",
+          "id": "nomarchy-omiga-workbench",
+          "name": "Omiga Workbench"
+        },
+        {
+          "data": {
             "dark": {
               "mError": "#f85525",
               "mOnError": "#05182e",
@@ -8583,6 +11401,29 @@
           "file": "data/colorschemes/nomarchy-retro-82.json",
           "id": "nomarchy-retro-82",
           "name": "Afterglow"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fd6883",
+              "mOnError": "#2c2525",
+              "mOnPrimary": "#2c2525",
+              "mOnSecondary": "#2c2525",
+              "mOnSurface": "#e6d9db",
+              "mOnSurfaceVariant": "#72696a",
+              "mOnTertiary": "#2c2525",
+              "mOutline": "#403e41",
+              "mPrimary": "#de772d",
+              "mSecondary": "#a8a9eb",
+              "mShadow": "#181414",
+              "mSurface": "#2c2525",
+              "mSurfaceVariant": "#3d2f2a",
+              "mTertiary": "#85dacc"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-ristretto.json",
+          "id": "nomarchy-ristretto",
+          "name": "Ristretto"
         },
         {
           "data": {
@@ -8745,6 +11586,14 @@
           ]
         }
       ],
+      "lockscreen": [
+        {
+          "description": "Omarchy's lock screen look over your wallpaper, inside Ryoku's lock.",
+          "entry": "qml/components/lockscreen/nomarchy-lock/Main.qml",
+          "id": "nomarchy-lock",
+          "name": "Nomarchy lock screen"
+        }
+      ],
       "notification": [
         {
           "description": "Omarchy's notification toast card.",
@@ -8761,6 +11610,14 @@
           "name": "Nomarchy"
         }
       ],
+      "polkit": [
+        {
+          "description": "Omarchy's password card, with the mark of the coding agent asking, on Ryoku's polkit agent.",
+          "entry": "qml/components/polkit/nomarchy-polkit/Main.qml",
+          "id": "nomarchy-polkit",
+          "name": "Nomarchy password prompt"
+        }
+      ],
       "powerMenu": [
         {
           "description": "Omarchy's System menu: lock, suspend, log out, reboot and shut down.",
@@ -8774,8 +11631,42 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-bound",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "#fff6e4",
+                "inactiveBorder": "#001317",
+                "rounding": 12,
+                "shadow": {
+                  "color": "#001317",
+                  "enabled": true,
+                  "opacity": 1.0,
+                  "range": 1
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Bound theme: its colours in dark mode, a solid top bar and its window borders. Its window layout and bottom bar are not in yet.",
+          "file": "data/presets/nomarchy-bound.json",
+          "id": "nomarchy-bound",
+          "name": "Bound"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -8801,8 +11692,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -8830,8 +11723,10 @@
               "clipboard": "nomarchy-clipboard",
               "dock": "nomarchy-dock",
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {}
@@ -8845,8 +11740,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -8872,8 +11769,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -8899,8 +11798,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -8926,8 +11827,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -8953,8 +11856,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -8980,8 +11885,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9007,8 +11914,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9034,8 +11943,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9061,8 +11972,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9088,8 +12001,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9118,8 +12033,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9145,8 +12062,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9172,8 +12091,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9199,8 +12120,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9226,8 +12149,155 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-omac-os-9",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Omac Os 9 theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-omac-os-9.json",
+          "id": "nomarchy-omac-os-9",
+          "name": "Omac Os 9"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-omac-os-x",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Omac Os X theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-omac-os-x.json",
+          "id": "nomarchy-omac-os-x",
+          "name": "Omac Os X"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-omadore-64",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Omadore 64 theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-omadore-64.json",
+          "id": "nomarchy-omadore-64",
+          "name": "Omadore 64"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-omarchy-95",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Omarchy 95 theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-omarchy-95.json",
+          "id": "nomarchy-omarchy-95",
+          "name": "Omarchy 95"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-omiga-workbench",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Omiga Workbench theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-omiga-workbench.json",
+          "id": "nomarchy-omiga-workbench",
+          "name": "Omiga Workbench"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9253,8 +12323,39 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-ristretto",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Ristretto theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-ristretto.json",
+          "id": "nomarchy-ristretto",
+          "name": "Ristretto"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9280,8 +12381,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9307,8 +12410,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9334,8 +12439,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9361,8 +12468,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9388,8 +12497,10 @@
           "data": {
             "components": {
               "launcher": "nomarchy",
+              "lockscreen": "nomarchy-lock",
               "notification": "nomarchy-notifications",
               "osd": "nomarchy-osd",
+              "polkit": "nomarchy-polkit",
               "powerMenu": "nomarchy-system"
             },
             "settings": {},
@@ -9427,5 +12538,5 @@
       "osd"
     ]
   },
-  "version": "1.4.4"
+  "version": "1.6.0"
 }

@@ -247,6 +247,9 @@ Singleton {
             "misc:middle_click_paste": { path: "desktop.input.middleClickPaste", kind: "bool" },
             "cursor:inactive_timeout": { path: "desktop.cursor.inactiveTimeout", kind: "int" },
             "cursor:hide_on_key_press": { path: "desktop.cursor.hideOnKeyPress", kind: "bool" },
+            // the pointer theme and size, for SystemTheming.applyCursorTheme
+            "cursor:theme": { path: "desktop.cursor.theme", kind: "str" },
+            "cursor:size": { path: "desktop.cursor.size", kind: "int" },
             "dwindle:preserve_split": { path: "wm.hyprland.dwindle.preserveSplit", kind: "bool" },
             "dwindle:smart_split": { path: "wm.hyprland.dwindle.smartSplit", kind: "bool" },
             "dwindle:force_split": { path: "wm.hyprland.dwindle.forceSplit", to: v => root.forceSplitNames[Number(v)] ?? "follow", from: v => Math.max(0, root.forceSplitNames.indexOf(v)) },

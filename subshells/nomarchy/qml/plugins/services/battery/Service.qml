@@ -27,7 +27,8 @@ Item {
   // Hourly screen-on, plugged-in and battery level tallies for the power
   // panel's last 24 hours (BatteryModel.recordUsage). Tallied in memory on the
   // battery check below and saved when the hour, the power source or the
-  // screen changes, so the disk is written a few times an hour at most.
+  // screen changes or the clock jumps, so the disk is written a few times an
+  // hour at most.
   // Ryoku: the screen state is Ryoku's presence (locked or displays powered
   // off reads as off) instead of omarchy-brightness-display's report.
   property var usage: ({})

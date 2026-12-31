@@ -97,6 +97,13 @@ def _python_imports(text: str) -> set[str]:
             ([a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) and not node.level else []) if name}
 
 
+def _started(text: str) -> set[str]:
+    """The first word of each command the code starts itself. A list inside another list, as in
+    `[..., ...(id ? ["uuid", id] : [])]`, is arguments."""
+    return {found[1] for run in _RUN.findall(text) for found in _FIRST.finditer(run)
+            if run[:found.start()].count("[") == run[:found.start()].count("]")}
+
+
 def uses(path: str, text: str) -> set[tuple[str, str]]:
     """(kind, name) of everything outside the item that `text`, a file or a piece of one, asks for."""
     found: set[tuple[str, str]] = set()
@@ -114,8 +121,7 @@ def uses(path: str, text: str) -> set[tuple[str, str]]:
     if script:
         found |= {(PROGRAM, name) for name in shell_programs(text)}
     elif path.endswith((".qml", ".js", ".mjs")):
-        for run in _RUN.findall(text):
-            found |= {(PROGRAM, name) for name in _FIRST.findall(run)}
+        found |= {(PROGRAM, name) for name in _started(text)}
         for quoted in _SCRIPT.findall(text):
             found |= {(PROGRAM, name) for name in shell_programs(re.sub(r"\\(.)", lambda m: {"n": "\n", "t": " "}.get(m[1], m[1]), quoted[1:-1]))}
     elif path.endswith(".py"):
@@ -145,7 +151,10 @@ def new_needs(item: Path, incoming: dict[str, list[str]], modules: list[str]) ->
     old = {path: _COMMENTS.sub("", text) for path, text in before.items() if path.endswith(code)}
     texts = {path: _COMMENTS.sub("", "\n".join(pieces)) for path, pieces in incoming.items() if path.endswith(code)}
     known |= {(PROGRAM, name) for name in kept_programs(old)}
-    for word, paths in (kept_programs(old | texts) | spoken_programs(texts, seen)).items():
+    kept = kept_programs(old | texts)
+    # Only these are certainly programs. A word from a message or a script's own names may be anything.
+    certain = set(kept).union(*map(_started, texts.values()), *(_PYTHON_RUN.findall("\n".join(p)) for path, p in incoming.items() if path.endswith(".py")))
+    for word, paths in (kept | spoken_programs(texts, seen)).items():
         wanted.setdefault((PROGRAM, word), [path for path in paths if path in texts] or paths)
     rows = []
     for (kind, name), paths in sorted(wanted.items()):
@@ -155,5 +164,5 @@ def new_needs(item: Path, incoming: dict[str, list[str]], modules: list[str]) ->
             continue
         if kind == PROGRAM and name in SHIPPED_PROGRAMS | COMPOSITORS or kind == PYTHON and (name in SHIPPED_PYTHON or name in sys.stdlib_module_names):
             continue
-        rows.append({"kind": kind, "name": name, "files": paths})
+        rows.append({"kind": kind, "name": name, "files": paths} | ({"run": True} if kind == PROGRAM and name in certain else {}))
     return rows

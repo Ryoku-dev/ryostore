@@ -7330,7 +7330,7 @@ Singleton {
                 property string launchAnimation: "bounce"
                 property string notificationAnimation: "bounce"
                 property string position: "auto"
-                property list<string> pinnedApps: ["org.kde.dolphin", "kitty"]
+                property list<string> pinnedApps: ["org.gnome.Nautilus", "kitty"] // Ryoku: apps it ships
                 property list<string> ignoredAppRegexes: []
                 property list<string> pinnedFiles: []
                 // Each entry is { id: string, apps: list<string> } and is
@@ -7341,7 +7341,7 @@ Singleton {
                 // is left, so turning the feature on no longer makes the dock
                 // undo every reorder.
                 property list<string> manualOrder: []
-                property list<string> order: ["pin", "app:org.kde.dolphin", "app:kitty", "runningApps", "media", "weather", "sports", "livePreview", "phone", "trash", "overview"]
+                property list<string> order: ["pin", "app:org.gnome.Nautilus", "app:kitty", "runningApps", "media", "weather", "sports", "livePreview", "phone", "trash", "overview"]
             }
 
             property JsonObject dockToPanel: JsonObject {
@@ -7543,7 +7543,7 @@ Singleton {
             }
 
             property JsonObject launcher: JsonObject {
-                property list<string> pinnedApps: ["org.kde.dolphin", "kitty", "cmake-gui"]
+                property list<string> pinnedApps: ["org.gnome.Nautilus", "kitty"] // Ryoku: apps it ships
 
                 /**
                  * KRunner-style typing: with nothing on screen to type into, the first
@@ -7902,7 +7902,7 @@ Singleton {
              * it returns all memory to the OS.
              */
             property JsonObject videoApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
@@ -7912,12 +7912,12 @@ Singleton {
              * Preferences live in `${Directories.appsState}/camera.json`.
              */
             property JsonObject cameraApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
             property JsonObject musicApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
                 property JsonObject downloads: JsonObject {
                     property bool configured: false
@@ -7970,7 +7970,7 @@ Singleton {
              * it returns all memory to the OS. Preferences live in `${Directories.appsState}/texteditor.json`.
              */
             property JsonObject textEditorApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
@@ -8065,21 +8065,21 @@ Singleton {
 
             // Standalone ii Programs (apps/programs.qml): installed programs and uninstalling them.
             property JsonObject programsApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
             // Standalone ii System Monitor (apps/monitor.qml). `history` keeps one line of readings a
             // minute while the app is closed, for its 1 h and 24 h charts and its heavy load warning.
             property JsonObject monitorApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
                 property bool history: true
             }
 
             // Standalone ii Calculator (apps/calculator.qml).
             property JsonObject calculatorApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
@@ -8087,7 +8087,7 @@ Singleton {
              * Standalone ii Weather app (apps/weather.qml).
              */
             property JsonObject weatherApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 

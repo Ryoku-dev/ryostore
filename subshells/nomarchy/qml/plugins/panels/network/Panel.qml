@@ -1061,7 +1061,10 @@ Panel {
   // A prompt can outlast its network's place in the scan results, and
   // NetworkManager may still find it, so these two go by SSID alone.
   function connectWithPassphrase(ssid, passphrase) {
-    runNetworkAction("connect", networkForSsid(ssid), function(network) { network.connectWithPsk(passphrase) })
+    runNetworkAction("connect", networkForSsid(ssid) || { name: ssid }, function(network) {
+      if (network.connectWithPsk) network.connectWithPsk(passphrase)
+      else runWifiCli(ssid, ["nmcli", "--ask", "device", "wifi", "connect", ssid], passphrase)
+    })
   }
 
   function connectEnterprise(ssid, identity, passphrase) {
@@ -2005,7 +2008,6 @@ Panel {
               text: sectionTitle
               foreground: (root.bar?.foreground ?? Commons.Color.foreground)
               fontFamily: (root.bar?.fontFamily ?? Style.font.family)
-              height: visible ? implicitHeight : 0
             }
 
             NetworkRow {

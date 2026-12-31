@@ -115,6 +115,10 @@ SettingsBlob {
         }
     }
 
+    ThemeMakerFonts {
+        tab: section.tab
+    }
+
     SettingsRow {
         rootObj: section.tab.rootObj
         settingId: "border_radius"

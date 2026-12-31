@@ -2477,6 +2477,26 @@
       "sha256": "012aa8497c9d04559951f557232e87002ab7a1a16946587c9d83f430e9cffa68"
     },
     {
+      "path": "qml/hakuspace/components/settings/WallpaperCachePanel.qml",
+      "sha256": "a9ef3283c47e7c269663c4baaf4d0ae2059a5ec7f6e7d3d904af280628cbaa30",
+      "inventory": [
+        {
+          "id": "bdaa70b94cbb2b85",
+          "source": "qml/hakuspace/components/settings/WallpaperCachePanel.qml",
+          "line": 108,
+          "chord": "",
+          "definition": "+ ((cacheRow.modelData.render || {}).width ? \" · \" + cacheRow.modelData.render.width + (\" \" + UiCatalog.icons.close + \" \") + cacheRow.modelData.render.height : \"\")"
+        },
+        {
+          "id": "cc9c0a949595fb08",
+          "source": "qml/hakuspace/components/settings/WallpaperCachePanel.qml",
+          "line": 109,
+          "chord": "",
+          "definition": "+ ((cacheRow.modelData.render || {}).fps > 0 ? \" · \" + Number(Number(cacheRow.modelData.render.fps).toFixed(2)) + \" FPS\" : \"\")"
+        }
+      ]
+    },
+    {
       "inventory": [
         {
           "chord": "",

@@ -42,7 +42,41 @@ Singleton {
     readonly property string wallpaperDir: root.configuredWallpaperDir !== "" ? root.configuredWallpaperDir
         : (root.scannedWallpaperDir !== "" ? root.scannedWallpaperDir : root.picturesDir + "/Wallpapers")
     readonly property string fallbackDir: ""
-    property var wallpaperPaths: []
+    property var libraryPaths: []
+    readonly property var wallpaperPaths: root.libraryPaths.concat(root.makerPaths)
+
+    // Ambxst's example wallpapers: fetched from the maker on a click, kept in the item's data.
+    property var makerPaths: []
+    property string makerError: ""
+    readonly property bool makerBusy: maker.running
+    readonly property string makerHelper: decodeURIComponent(Qt.resolvedUrl("../../scripts/community_parts.py").toString().replace("file://", ""))
+    function toggleMakerWallpapers() {
+        root.runMaker(root.makerPaths.length > 0 ? ["remove-pack", "maker-wallpapers"]
+            : ["pack", "maker-wallpapers", "Axenide/Ambxst", "--commit", "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+               "--dir", "assets/wallpapers_example"]);
+    }
+    function runMaker(args) {
+        if (maker.running)
+            return;
+        maker.command = ["python3", "-B", root.makerHelper, "oxta"].concat(args);
+        maker.running = true;
+    }
+    property Process maker: Process {
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let reply = null;
+                try {
+                    reply = JSON.parse(text);
+                } catch (e) {
+                    return;
+                }
+                root.makerError = reply.ok ? "" : String(reply.error);
+                const pack = reply.pack || (reply.packs || []).find(p => p.name === "maker-wallpapers");
+                if (pack || reply.packs)
+                    root.makerPaths = pack ? pack.files.map(f => pack.path + "/" + f) : [];
+            }
+        }
+    }
     property var subfolderFilters: []
     property var allSubdirs: []
     readonly property int currentIndex: root.wallpaperPaths.indexOf(root.currentWallpaper)
@@ -302,6 +336,7 @@ Singleton {
         root.tintEnabled = root.storedTint;
         root.pinnedScreens = StateService.get("wallpaperPinnedScreens", []) || [];
         root.mirrorMode();
+        root.runMaker(["packs"]);
     }
 
     Connections {
@@ -371,7 +406,7 @@ Singleton {
         }
         root.entriesByPath = byPath;
         root.scannedWallpaperDir = scanned;
-        root.wallpaperPaths = paths;
+        root.libraryPaths = paths;
         const subdirs = Object.keys(folders).sort((a, b) => a.localeCompare(b));
         root.allSubdirs = subdirs;
         if (JSON.stringify(subdirs) !== JSON.stringify(root.subfolderFilters))

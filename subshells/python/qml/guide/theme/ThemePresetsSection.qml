@@ -71,10 +71,9 @@ Rectangle {
             settingId: "colors"
             icon: "󰏘"
             title: I18n.t("guide.theme.colors.title")
-            // Ryoku: a theme is a store preset Ryoku applies to the whole desktop; custom
-            // palettes are Ryoku's, so upstream's "Create" opens Ryoku's colour scheme
-            // setting (ThemeTab.openThemeEditorForNew) instead of its theme editor.
-            description: qsTr("Choose a colour theme. Ryoku applies it to the whole desktop; Hub can restore your previous look.")
+            // Ryoku: a listed theme is a store preset Ryoku applies to the whole desktop; a theme made
+            // here (Create) colours Python's own surfaces.
+            description: qsTr("A listed theme colours the whole desktop, and Hub can restore your previous look. One you create colours Python only.")
             searchKeywords: "colors theme presets scheme palette matugen catppuccin"
             baseColor: "transparent"
             hoverColor: "transparent"

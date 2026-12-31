@@ -36,14 +36,35 @@ def _binding_change(row: dict) -> dict:
     return dict(_slim(row), removed=[r for r in old if r["definition"] not in after], added=[r for r in new if r["definition"] not in before])
 
 
+# What docs/pr-voice.md would not let the bot post, in a title of somebody else's.
+_UNQUOTABLE = re.compile(r"(?i)https?:|[;!`*<>|\\\[\]{}@#\"\u2013\u2014]|\b(?:translations?|[0-9a-f]{7,}|ensur\w+|seamless\w*|robust\w*|comprehensive\w*|leverag\w+|enhanc\w+|streamlin\w+|utili[sz]\w+|fuck\w*|shit\w*)\b")
+_PAPERWORK = re.compile(r"(?i)^(?:docs|manual|tests?)/|\.md$")
+
+
+def gain(commits: list[dict], touched: dict[str, list[str]], changes: list[dict]) -> str:
+    """The maker's newest title for something that came over whole: every file its commit changed is in the port as
+    the maker has it, or merged cleanly. Nothing when no title is sure, because a wrong promise is worse."""
+    clean = {row[key] for row in changes if row["disposition"] in ("adopted", "merged; local changes preserved") for key in ("old", "new")}
+    labelled = sum(bool(_SUBJECT.match(row["subject"])) for row in commits) * 3 >= len(commits)
+    for row in reversed(commits):
+        found = _SUBJECT.match(row["subject"])
+        if labelled and not (found and found[1].lower() == "feat") or not labelled and _CHORE.match(row["subject"]):
+            continue
+        said = re.sub(r"\s*\(#\d+\)$", "", found[2] if labelled else row["subject"]).strip().rstrip(".")
+        files = [name for name in touched.get(row["sha"], []) if not _PAPERWORK.search(name)]
+        if files and set(files) <= clean and 2 <= len(said.split()) <= 14 and not _UNQUOTABLE.search(said):
+            return said
+    return ""
+
+
 def record(plan: UpdatePlan, integration: Integration, contributors: list[dict]) -> dict:
     return {"schema": 2, "repository": integration.repository, "previous": plan.previous,
             "candidate": plan.candidate, "acceptedRevision": plan.revision,
             "upstreams": [{"repo": u.repo, "previous": u.revision, "candidate": plan.heads.get(u.repo, u.revision),
                            "accepted": plan.revisions.get(u.repo, u.revision)} for u in integration.upstreams],
-            "disabled": plan.disabled, "needs": plan.needs, "settled": plan.settled, "uncarried": plan.uncarried, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
+            "disabled": plan.disabled, "needs": plan.needs, "settled": plan.settled, "uncarried": plan.uncarried, "media": plan.media, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
             "warnings": plan.warnings, "adopted": plan.adopted, "new": plan.new, "changes": [_slim(row) for row in plan.changes],
-            "upstreamCommits": plan.commits, "localCommits": contributors,
+            "upstreamCommits": plan.commits, "gain": gain(plan.commits, plan.touched, plan.changes), "localCommits": contributors,
             "keybindingChanges": [_binding_change(row) for row in plan.binding_changes], "automaticMerge": False,
             "acceptance": {"native": "not run by updater", "measurements": "requires current record", "owner": "required"}}
 
@@ -74,6 +95,7 @@ DECISIONS = {
     "carry": "Upstream changed what a Ryoku adapter is made from: carry over what matters, then run resolve",
     "missing": "One missing module or folder stops several files: add it, or exclude the files",
     "removed": "Upstream removed a file Ryoku had edited: drop it, or keep it as Ryoku's own",
+    "moved": "Upstream moved what these files said elsewhere: carry the new values over, then run resolve",
     "broken": "A type these files use was removed or moved",
     "link": "Upstream links to a folder: add an import rule, or exclude it",
     "store": "Not allowed by the store's checks",
@@ -141,7 +163,7 @@ def _decisions(conflicts: list[dict]) -> list[str]:
             elif kind in ("inir-options", "inir-helper-verbs", "folders"):
                 lines.append(f"- [ ] `{inline(name)}`: " + ", ".join(inline(item) for item in items[:15]) + more)
             else:
-                lines.append(f"- [ ] `{inline(name)}`")
+                lines.append(f"- [ ] `{inline(name)}`" + "".join(f"; {inline(_short(a))}" for a in row.get("also", [])))
         if len(rows) > 40:
             lines.append(f"- ... and {len(rows) - 40} more, in `data/upstream/conflicts.json`")
         lines.append("")
@@ -192,6 +214,41 @@ def _news(commits: list[dict]) -> list[str]:
     return _listed(features, 12) + ([f"- Plus {_many(len(fixes), 'fix', 'fixes')}, such as: {inline(fixes[0])}"] if fixes else [])
 
 
+def description(report: dict, link: str) -> str:
+    """The pull request's description, in the voice of docs/pr-voice.md: what a person has left to do. The long
+    work list is `markdown`, which the branch carries."""
+    conflicts = report["conflicts"]
+    # a held file keeps its old text, so upstream's change there is a hand merge too
+    by_hand = {row.get("target") or row.get("path") for row in conflicts if row.get("kind") == "merge"}
+    by_hand |= {f.get("target") or f.get("path") for row in conflicts for f in row.get("files", [row]) if f.get("unmerged")}
+    waiting, todo, blockers = _waiting(conflicts), len(report.get("todo") or []), len(report.get("blockers") or [])
+    left = [text for count, text in ((len(by_hand), f"merge {_many(len(by_hand), 'file')} by hand"),
+                                     (waiting, f"make {_many(waiting, 'decision')}"),
+                                     (todo, f"fix {_many(todo, 'failing check')}"),
+                                     (blockers, f"clear {_many(blockers, 'blocker')}")) if count]
+    repos = " and ".join(row["repo"] for row in report["upstreams"])
+    said = f"The bot brought in what is new from {repos}"
+    if left:
+        steps = ", ".join(left[:-1]) + (" and " if len(left) > 1 else "") + left[-1]
+        said += f", but you need to {steps} before this can be merged"
+    else:
+        said += ", and nothing is left to merge by hand. Try it on a screen before you merge it"
+    said += "."
+    if got := report.get("gain"):
+        said += f' You get, in their words: "{got}".'
+    if needs := sorted({row["name"] for row in report.get("needs", []) if row.get("run") or row.get("kind") == MODULE}):
+        said += " It also wants things Ryoku does not ship, like " + " and ".join(map(inline, needs[:2])) + "."
+    if new := report.get("media", {}).get("left"):
+        names = ", ".join(inline(row.split(": ")[0].rsplit("/", 1)[-1]) for row in new[:2])
+        said += f" {_many(len(new), 'new picture, sound, font or theme', 'new pictures, sounds, fonts or themes')} of theirs did not come over, like {names}."
+    return f"{said}\n\nThe full list for you: {link}"
+
+
+def _waiting(conflicts: list[dict]) -> int:
+    return sum(len(row.get("items", [])) if row.get("kind") in ("shortcut", "inir-options", "inir-helper-verbs", "folders") else 1
+               for row in conflicts if row.get("kind") != "merge")
+
+
 def markdown(item_id: str, report: dict) -> str:
     for room in ROOM:
         body = _body(item_id, report, room)
@@ -205,7 +262,7 @@ def _body(item_id: str, report: dict, room: int) -> str:
     merges = [c for c in conflicts if c.get("kind") == "merge"]
     decisions = [c for c in conflicts if c.get("kind") != "merge"]
     places = sum(len(c.get("places") or c.get("kept") or [0]) for c in merges)
-    waiting = sum(len(c.get("items", [])) if c.get("kind") in ("shortcut", "inir-options", "inir-helper-verbs", "folders") else 1 for c in decisions)
+    waiting = _waiting(conflicts)
     lines = [f"## Upstream update: {item_id}", ""]
     for row in report["upstreams"]:
         lines.append(f"- [{row['repo']}](https://github.com/{row['repo']}): "
@@ -255,13 +312,18 @@ def _body(item_id: str, report: dict, room: int) -> str:
     if uncarried := report.get("uncarried", []):
         lines += _folded(_many(len(uncarried), "new upstream file") + " not carried",
                          ["They are new in a folder Ryoku owns, and nothing Ryoku has or gets names them.", "", *_listed(uncarried, 60)])
+    if (media := report.get("media", {})).get("theirs"):
+        lines += ["### Pictures, sounds, fonts and themes", "", f"The maker has {media['theirs']} of them and {media['here']} are here."]
+        if media["left"]:
+            lines += ["", "New since the last update and not here. Take each one along if its licence allows it:", "", *_listed(media["left"], 60)]
+        lines += [""]
     if shortcuts := [row for row in report["keybindingChanges"] if row["added"] or row["removed"]]:
         lines += _folded("Files with changed shortcut definitions", _listed(shortcuts, 60, lambda row: f"- {inline(row['new'])}: {len({r['definition'] for r in row['added']})} added or changed, {len({r['definition'] for r in row['removed']})} removed or changed"))
     lines += ["### Before accepting", "",
               "- [ ] Load each part alone and together, then unload everything.",
               "- [ ] Look at changed screens in both Ryoku designs and both palettes, and capture them.",
               "- [ ] Measure the new version.",
-              "- [ ] Owner review; downloads stay paused until then.", "",
+              "- [ ] Owner review. Once merged, unstable users get this version; stable users when `stable.json` names it.", "",
               "The steps are in `docs/upstream-maintenance.md`.", ""]
     credit = _listed(report["upstreamCommits"], room // 240, lambda c: f"- [{c['sha'][:12]}]({c['url']}) — {inline(c['author'])}: {inline(c['subject'])}")
     lines += _folded(f"Contributor credit: {_many(len(report['upstreamCommits']), 'upstream commit')}", credit)

@@ -1250,6 +1250,22 @@
       "reason": "Tansu's on-screen keyboard exposes toggle, show and hide through its own IPC target without registering a global chord. Super+K remains Ryoku's Kit shortcut.",
       "sourceId": "26b27c7399aa3e1a",
       "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "plugins",
+        "list"
+      ],
+      "id": "local-29261c4b3a88cc21",
+      "reason": "Tansu's plugin target `plugins` (list, reload, toggle, show, hide), as in the maker's shell. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "29261c4b3a88cc21",
+      "status": "ported"
     }
   ],
   "schema": 1,
@@ -1257,7 +1273,7 @@
     {
       "inventory": [],
       "path": "qml/services/QuickSource.qml",
-      "sha256": "6c06b3185d4f3b2a01c9850169966ce84cc94fe7316391137d0f62c58342a7e4"
+      "sha256": "cb781ac997f9765dd7b3190b79bfebbd869989b985114c0bfcc9041017fbf42a"
     },
     {
       "inventory": [],
@@ -1939,7 +1955,7 @@
         }
       ],
       "path": "qml/modules/tansu/quickPanel/QuickPanel.qml",
-      "sha256": "3e6ecc939d2f9827401a976f224032fb1da778f764913eaa8f557ba6616d23b7"
+      "sha256": "dcd30e26a3d44fdfe6a2d47f3cd2aac8328578a63fd4b328b8ffa772ef4a61f2"
     },
     {
       "inventory": [
@@ -2281,6 +2297,20 @@
       ],
       "path": "qml/services/KeyboardService.qml",
       "sha256": "0061e949e83c1e1de4871570f267d4a0c4e6ed6041acc58bb220e114606fd786"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "29261c4b3a88cc21",
+          "line": 264,
+          "source": "qml/services/PluginService.qml",
+          "target": "plugins"
+        }
+      ],
+      "path": "qml/services/PluginService.qml",
+      "sha256": "5832596eeb5f5a9b0fb7edc976ea2cf6d7525e2910b54a951f648ade20691948"
     }
   ]
 }

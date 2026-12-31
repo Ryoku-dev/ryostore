@@ -1,0 +1,292 @@
+{
+ "repo": "snowarch/inir-hub",
+ "commit": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
+ "widgets": [
+  {
+   "id": "afterglyph",
+   "name": "Afterglyph",
+   "summary": "Music, wallpaper, words and nine subjects as living glyphs, in sixteen styles",
+   "description": "What is playing, your wallpaper, a picture, a word or one of nine built-in subjects, drawn as glowing glyphs that never sit still: sixteen styles, every character set, palette and screen effect of Afterglyph. Drawn by the graphics card. Also a card in Waffle's Widgets panel.",
+   "authors": [
+    "snowarch"
+   ],
+   "license": "MIT",
+   "version": "2.2.1",
+   "tags": [
+    "art",
+    "music",
+    "wallpaper",
+    "glyphs"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "bt-devices",
+   "name": "Bluetooth",
+   "summary": "Your headset's battery, one-click connect that retries, sound that follows",
+   "description": "Your headset first: its battery as a ring, and where the sound plays. Every paired device is one click to connect, with tries again and a plain reason when it does not answer. When a headset connects the sound moves to it, with Undo in the notice; at 20 % and 10 % you hear about the battery. A list on the Shima Island, a card on the desktop.",
+   "authors": [
+    "lothesito"
+   ],
+   "license": "MIT",
+   "version": "1.0.0",
+   "tags": [
+    "bluetooth",
+    "headphones",
+    "battery",
+    "audio"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "countdown",
+   "name": "Countdown",
+   "summary": "Days left until a date you care about, in every family",
+   "description": "Days left until a date you care about. On the desktop in three sizes: the figure in a Material shape you pick with a wavy bar for the wait, or under Shima its Shima and Prism cards with the wait as a ruler whose tick for today is lit. Also a card in Material's sidebars, a line on the Shima Island and a card in Waffle's Widgets panel.",
+   "authors": [
+    "snowarch"
+   ],
+   "license": "MIT",
+   "version": "1.2.0",
+   "tags": [
+    "time",
+    "example"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "dev-stats",
+   "name": "Dev Stats",
+   "summary": "Your contribution graph on the desktop, in every family",
+   "description": "Your contribution graph on the desktop: GitHub, GitLab and Forgejo (Codeberg, Gitea), in five looks — squares, instrument, bars, this month, or today in a shape — with the streak that is still going, the longest one and the busiest day. A card on the desktop, a card in Material's sidebars, a line on the Shima Island and a card in Waffle's Widgets panel.",
+   "authors": [
+    "yukazakiri"
+   ],
+   "license": "MIT",
+   "version": "1.0.1",
+   "tags": [
+    "github",
+    "gitlab",
+    "forgejo",
+    "contributions",
+    "dev",
+    "heatmap"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "home-workout-tracker",
+   "name": "Home workout tracker",
+   "summary": "Track home exercise and private daily goals",
+   "description": "Log daily home exercise, manage your own catalogue and explore private history.",
+   "authors": [
+    "R4E08"
+   ],
+   "license": "MIT",
+   "version": "1.0.1",
+   "tags": [
+    "exercise",
+    "habits",
+    "productivity",
+    "health"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "hydration-tracker",
+   "name": "Hydration tracker",
+   "summary": "Log daily water and explore private hydration history",
+   "description": "Log water with one click, review your personal goal and pace, and explore private daily, calendar and trend history in a native Material window.",
+   "authors": [
+    "R4E08"
+   ],
+   "license": "MIT",
+   "version": "1.0.0",
+   "tags": [
+    "health",
+    "water",
+    "habits",
+    "productivity"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "inir-docker",
+   "name": "Docker",
+   "summary": "Docker containers with live CPU and memory",
+   "description": "Docker containers on your desktop in three layouts, with live CPU/memory monitoring, lifecycle controls, logs and RAM/CPU limit sliders.",
+   "authors": [
+    "yukazakiri"
+   ],
+   "license": "MIT",
+   "version": "0.6.2",
+   "tags": [
+    "docker",
+    "containers",
+    "system",
+    "dev"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "inir-scope-light",
+   "name": "Scope Light",
+   "summary": "Read-only network connections and systemd services",
+   "description": "A read-only desktop view of local network connections and systemd services.",
+   "authors": [
+    "alexandermarquesm"
+   ],
+   "license": "MIT",
+   "version": "1.0.0",
+   "tags": [
+    "network",
+    "system"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "inircam-widget",
+   "name": "Cameras",
+   "summary": "The camera panel's cameras, as a grid on the desktop",
+   "description": "The cameras from the camera panel, as a grid on the desktop. The panel does the work: this card asks it for the list, asks it to keep the frames running while the card is on screen, and paints what it writes. Click a tile to pin that camera.",
+   "authors": [
+    "yukazakiri"
+   ],
+   "license": "MIT",
+   "version": "1.0.2",
+   "tags": [
+    "camera",
+    "rtsp",
+    "video",
+    "widget"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "music-speed",
+   "name": "Music Speed",
+   "summary": "Slow down or speed up the music that plays, like turning a record",
+   "description": "Slow your music down or speed it up, from 50 to 150 percent. It works on the app that plays, such as Spotify or a browser, and turns it like a record: tempo and pitch move together, with no warble. Every app keeps its own speed. A card on the desktop and a slider on the Shima Island.",
+   "authors": [
+    "moon-cross"
+   ],
+   "license": "MIT",
+   "version": "1.2.0",
+   "tags": [
+    "music",
+    "speed",
+    "slowed",
+    "nightcore",
+    "spotify",
+    "audio"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "net-traffic",
+   "name": "Network",
+   "summary": "Your connection's traffic in and out, live, with its last minute drawn",
+   "description": "What comes in and goes out of your connection, second by second, and its last minute as a horizon: in above the line, out below it, on one scale. Names the link (Wi-Fi, Ethernet, VPN). Under Shima it wears the Shima, Prism or Material design.",
+   "authors": [
+    "snowarch"
+   ],
+   "license": "MIT",
+   "version": "1.0.0",
+   "tags": [
+    "network",
+    "traffic",
+    "speed",
+    "system"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "radio",
+   "name": "Radio",
+   "summary": "Live stations from anywhere in the world, one click to play",
+   "description": "Live stations from anywhere in the world. Press play and it finds one playing a genre you like, or anything at all; next takes you to another place. Shows the station, where it is and what it plays now. A card on the desktop, a player on the Shima Island, a card in Waffle's Widgets panel.",
+   "authors": [
+    "snowarch"
+   ],
+   "license": "MIT",
+   "version": "2.3.6",
+   "tags": [
+    "music",
+    "radio",
+    "discovery"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "sand-plate",
+   "name": "Sand Plate",
+   "summary": "Sand that jumps into patterns from your music, or into your own drawing",
+   "description": "Sand on a metal plate that jumps into patterns from the music that plays, the way it does on a real humming plate, and stays where it landed when you pause. Or draw something in its settings: the sand gathers into your drawing and keeps it until you clear it. In its own colours or your wallpaper's.",
+   "authors": [
+    "moon-cross"
+   ],
+   "license": "MIT",
+   "version": "1.0.0",
+   "tags": [
+    "music",
+    "sand",
+    "visualizer",
+    "drawing",
+    "cymatics",
+    "audio"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "shell-line",
+   "name": "Shell Line",
+   "summary": "Any command, drawn as a bar, a figure or lines",
+   "description": "Any command, kept fresh on the desktop or on the Shima Island. What it prints picks the look: a percentage gets a bar, a number gets a large figure, text gets lines. It only runs while it is on screen, and an error shows what the command said.",
+   "authors": [
+    "snowarch"
+   ],
+   "license": "MIT",
+   "version": "1.0.0",
+   "tags": [
+    "system",
+    "terminal",
+    "example"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "storage",
+   "name": "Storage",
+   "summary": "What is left on every drive, and the one about to fill first",
+   "description": "Every drive this computer has mounted: what is left on each and a bar of what it holds. A drive past nine tenths turns to the warning colour, and the card leads with it. Under Shima it wears the Shima, Prism or Material design.",
+   "authors": [
+    "snowarch"
+   ],
+   "license": "MIT",
+   "version": "1.0.1",
+   "tags": [
+    "storage",
+    "disk",
+    "system"
+   ],
+   "preview": "preview.webp"
+  },
+  {
+   "id": "workspaces",
+   "name": "Workspaces",
+   "summary": "Your workspaces and their windows as Niri lays them, a press away",
+   "description": "Your workspaces on the desktop as Niri lays them: one lane per workspace of the screen, its windows as wide as they are, the one in focus lit. Press a window to go to it, a lane to go to that workspace. Works on Niri and Umbriel; under Shima it wears the Shima, Prism or Material design.",
+   "authors": [
+    "snowarch"
+   ],
+   "license": "MIT",
+   "version": "1.0.1",
+   "tags": [
+    "niri",
+    "workspaces",
+    "windows"
+   ],
+   "preview": "preview.webp"
+  }
+ ]
+}

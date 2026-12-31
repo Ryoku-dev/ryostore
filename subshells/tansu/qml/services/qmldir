@@ -73,3 +73,5 @@ WeatherSource 1.0 WeatherSource.qml
 singleton WelcomeService 1.0 WelcomeService.qml
 singleton WidgetClones 1.0 WidgetClones.qml
 singleton GoogleCalendarService 1.0 GoogleCalendarService.qml
+singleton PluginRepoService 1.0 PluginRepoService.qml
+PluginState 1.0 PluginState.qml

@@ -2,6 +2,26 @@
   "local": [
     {
       "author": "carlos",
+      "sha": "c4bd74ed7ffe4e41bbf7c54b293a4ead00a8ebd5",
+      "subject": "[subshells] Nomarchy 1.5.0: the theme catalogue script finds bash through env"
+    },
+    {
+      "author": "carlos",
+      "sha": "bba70c44db533def4e4fa7f25d6722c8c43641a2",
+      "subject": "[subshells] Nomarchy 1.5.0: theme pictures and community themes, lock screen, password card"
+    },
+    {
+      "author": "carlos",
+      "sha": "a04cf9dfe05a7b69230bb7ddf8049adb0c895e28",
+      "subject": "[subshells] Nomarchy: renew the shortcut ledger entry of PluginRegistry.qml"
+    },
+    {
+      "author": "carlos",
+      "sha": "862c91e1f284f0f2ae60e234e08bcf93e84bfc92",
+      "subject": "[subshells] Nomarchy 1.4.4: added plugins follow the community rules"
+    },
+    {
+      "author": "carlos",
       "sha": "f3ad12e5b4c6af4b8f52269db40f952b85d58cac",
       "subject": "[subshells] Nomarchy 1.4.3: Super+. opens its Setup menu"
     },

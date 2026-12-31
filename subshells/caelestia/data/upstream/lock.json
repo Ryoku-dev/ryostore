@@ -2655,6 +2655,214 @@
       "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
       "upstream": "caelestia-dots/shell"
     },
+    "qml/port/shaders/chromatic-bloom.frag": {
+      "blob": "6c6095c9d1cd05e3d7eda1bc8ebab89bf2225b13",
+      "path": "plugin/src/Caelestia/Shaders/chromatic-bloom.frag",
+      "sha256": "a18c79686c39737ee4e19112dc42c06b9e2d0ce9c6afe8ad05aec9507c880289",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "a18c79686c39737ee4e19112dc42c06b9e2d0ce9c6afe8ad05aec9507c880289",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/colour-distance.frag": {
+      "blob": "b4ce86c2be33eab4ea6ad24ad16029193fab7de4",
+      "path": "plugin/src/Caelestia/Shaders/colour-distance.frag",
+      "sha256": "77d62b8df8a3b04a93a3a8ebbf2c7f19d78d2355cb606d45bad6fd572753675e",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "77d62b8df8a3b04a93a3a8ebbf2c7f19d78d2355cb606d45bad6fd572753675e",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/crosshatch.frag": {
+      "blob": "b9a549410b3715a4ad35c7cd8eadaedca15fa4e4",
+      "path": "plugin/src/Caelestia/Shaders/crosshatch.frag",
+      "sha256": "8a83b643aacaaf6ccb01517e7f12ac1fc8a240d51ced6243d5e89b619c6ba03e",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "8a83b643aacaaf6ccb01517e7f12ac1fc8a240d51ced6243d5e89b619c6ba03e",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/crosswarp.frag": {
+      "blob": "b411de7e4f56dc248d3e481ff590813d67185880",
+      "path": "plugin/src/Caelestia/Shaders/crosswarp.frag",
+      "sha256": "9397990d1da16377661d807c52ec761478224c92e99d0591950927eaf6d24672",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "9397990d1da16377661d807c52ec761478224c92e99d0591950927eaf6d24672",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/directional-wipe.frag": {
+      "blob": "231c11bdc11489c4bd1d93116cc5bc2ee7048ffb",
+      "path": "plugin/src/Caelestia/Shaders/directional-wipe.frag",
+      "sha256": "1711ab85c9163ad43f6731d01771739bd2251710403c71705b8a218cddf41d4f",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "1711ab85c9163ad43f6731d01771739bd2251710403c71705b8a218cddf41d4f",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/directional.frag": {
+      "blob": "64de3fa55a37d0ca78b05c7b56d2026864182d4f",
+      "path": "plugin/src/Caelestia/Shaders/directional.frag",
+      "sha256": "e841ff330689e15208f05dc3bea80ca6572768fca117eb34ebf18885bfb41698",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "e841ff330689e15208f05dc3bea80ca6572768fca117eb34ebf18885bfb41698",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/fade-colour.frag": {
+      "blob": "e9bc5951ef7973831e29391175fd6806e398044f",
+      "path": "plugin/src/Caelestia/Shaders/fade-colour.frag",
+      "sha256": "3d7b75405bb83acb3db1ac1b59762d32eaa5eb5b3caf627c6a73e8ef66584038",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "3d7b75405bb83acb3db1ac1b59762d32eaa5eb5b3caf627c6a73e8ef66584038",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/glitch-displace.frag": {
+      "blob": "d8fd1f4de5cf9ad7c103f4facfba0be642e09d4f",
+      "path": "plugin/src/Caelestia/Shaders/glitch-displace.frag",
+      "sha256": "2e20c64bffeea1f95b91dff87329dda0aa65f529ae40ff445228be6ae98bff05",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "2e20c64bffeea1f95b91dff87329dda0aa65f529ae40ff445228be6ae98bff05",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/glitch.frag": {
+      "blob": "bb2427926ea87b8567fda836a1f07ff70ddf2d9d",
+      "path": "plugin/src/Caelestia/Shaders/glitch.frag",
+      "sha256": "79c5a57bcde2bfb9a103e81a4d1addbacd797410655821f2fddc75da8034eef3",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "79c5a57bcde2bfb9a103e81a4d1addbacd797410655821f2fddc75da8034eef3",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/heat-melt.frag": {
+      "blob": "64b4d9c4a98e115e3dad7df1e5ae029a6f0f7b08",
+      "path": "plugin/src/Caelestia/Shaders/heat-melt.frag",
+      "sha256": "e5b51df981b941aa06c939403079c9047927de5099752eaa99e22b5a53da065e",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "e5b51df981b941aa06c939403079c9047927de5099752eaa99e22b5a53da065e",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/ink-splash.frag": {
+      "blob": "2e34046cda762e90385354294fc3f3a48f9a1993",
+      "path": "plugin/src/Caelestia/Shaders/ink-splash.frag",
+      "sha256": "e02717a5bfa675d513ec9a247bc295851bac52217bdc17813c22f28409f589ee",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "e02717a5bfa675d513ec9a247bc295851bac52217bdc17813c22f28409f589ee",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/inkwell-drop.frag": {
+      "blob": "dee7128a0dbaae450210e0694d47c49db3651b8f",
+      "path": "plugin/src/Caelestia/Shaders/inkwell-drop.frag",
+      "sha256": "2dbc4a371e64072abb05dc19f0d5eea0d9ff5a0a4b2e0549e376ceb0963eafde",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "2dbc4a371e64072abb05dc19f0d5eea0d9ff5a0a4b2e0549e376ceb0963eafde",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/iris.frag": {
+      "blob": "1509a521c2eae9baf2278a58f6966e57df21d9c5",
+      "path": "plugin/src/Caelestia/Shaders/iris.frag",
+      "sha256": "c6dba9d406e4fd675ee9be3ca6e401d94f6c52d9ba2c806c464f22bfa8752592",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "c6dba9d406e4fd675ee9be3ca6e401d94f6c52d9ba2c806c464f22bfa8752592",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/morph.frag": {
+      "blob": "78ed5f08c1868cc06429e7649c7214735a75b396",
+      "path": "plugin/src/Caelestia/Shaders/morph.frag",
+      "sha256": "f54ef9b76253ff920bd65213848135a77bb78e7df6b0daa8bb81773f05a0bd89",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "f54ef9b76253ff920bd65213848135a77bb78e7df6b0daa8bb81773f05a0bd89",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/parametric-glitch.frag": {
+      "blob": "ef1be02ab667e04e0a70c9505eab667ed11d52fc",
+      "path": "plugin/src/Caelestia/Shaders/parametric-glitch.frag",
+      "sha256": "88c1fc5b777abfd975232a7f1459cc2145f314251c1429330394c3b9a25fffbd",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "88c1fc5b777abfd975232a7f1459cc2145f314251c1429330394c3b9a25fffbd",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/perlin.frag": {
+      "blob": "9dedb091d5145731a267e5ad9e56d49785dbff0c",
+      "path": "plugin/src/Caelestia/Shaders/perlin.frag",
+      "sha256": "cda0e829f538bdc68d81dc0a0857810c4d85f3cff334bd950c8afd0573c9bc61",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "cda0e829f538bdc68d81dc0a0857810c4d85f3cff334bd950c8afd0573c9bc61",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/pixelate.frag": {
+      "blob": "0affa8b644c834b258ae352be9f7cf3178839ec3",
+      "path": "plugin/src/Caelestia/Shaders/pixelate.frag",
+      "sha256": "e954e7ede6aeecb8899b76505ed082ecfd843f646074c29048d0af11b962e68f",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "e954e7ede6aeecb8899b76505ed082ecfd843f646074c29048d0af11b962e68f",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/pixelfade-wave.frag": {
+      "blob": "128d923d5b4eaefe7c0f785d38f35b19caadcae5",
+      "path": "plugin/src/Caelestia/Shaders/pixelfade-wave.frag",
+      "sha256": "2fbe4cb047ba3e4674fb6b01f1469bc5dbbd634d4b9adea7ae2117803f9a6970",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "2fbe4cb047ba3e4674fb6b01f1469bc5dbbd634d4b9adea7ae2117803f9a6970",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/plasma-flow.frag": {
+      "blob": "8d948ad3f8d27a454bda7cf905f2d3ae1395fc10",
+      "path": "plugin/src/Caelestia/Shaders/plasma-flow.frag",
+      "sha256": "0023fd0b4d04161c9ad6515c72518d9d93767d645ae166193eaf60c0e8d82b5c",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "0023fd0b4d04161c9ad6515c72518d9d93767d645ae166193eaf60c0e8d82b5c",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/polka-dots-curtain.frag": {
+      "blob": "efe993df8708d61c55d6f04d4e499ebec99355fc",
+      "path": "plugin/src/Caelestia/Shaders/polka-dots-curtain.frag",
+      "sha256": "98c92e3f9ab0ab872955e145d48bd2886a68625ff1b8a6cf75abac8c6f25d818",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "98c92e3f9ab0ab872955e145d48bd2886a68625ff1b8a6cf75abac8c6f25d818",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/puzzle-right.frag": {
+      "blob": "6d8121cc0941bae466e32be70a395b00f787123f",
+      "path": "plugin/src/Caelestia/Shaders/puzzle-right.frag",
+      "sha256": "16e027ec197a65a21a0aa9f6bfd76b4c3019b8346a7b57e57baf1470be3153ca",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "16e027ec197a65a21a0aa9f6bfd76b4c3019b8346a7b57e57baf1470be3153ca",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/random-squares.frag": {
+      "blob": "9d45a2b2b387c82a3d207665a41466244890070c",
+      "path": "plugin/src/Caelestia/Shaders/random-squares.frag",
+      "sha256": "3438a355e4e1c299b39d6fe8915996d4f7437eb113b8285ec8d25d716fadcdcc",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "3438a355e4e1c299b39d6fe8915996d4f7437eb113b8285ec8d25d716fadcdcc",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/smoke.frag": {
+      "blob": "d5cb0401e0b76d6125ff650ca7fadfe6c6bd9585",
+      "path": "plugin/src/Caelestia/Shaders/smoke.frag",
+      "sha256": "e03d9caec92fc5a55d6288728bff25a739d6f57914f6cb0ec2ca83034a8dee75",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "e03d9caec92fc5a55d6288728bff25a739d6f57914f6cb0ec2ca83034a8dee75",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/soft-warp-fade.frag": {
+      "blob": "d9248e9524f81cdba180bb7d07794970c81ebd59",
+      "path": "plugin/src/Caelestia/Shaders/soft-warp-fade.frag",
+      "sha256": "dffc2338a04895bf95246e7c07cb35e1914ff34acc4f45e47ba009006aef9b3b",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "dffc2338a04895bf95246e7c07cb35e1914ff34acc4f45e47ba009006aef9b3b",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/voronoi-shatter.frag": {
+      "blob": "db2229abae1f86f8dd53f7c0e2836039714f7b3e",
+      "path": "plugin/src/Caelestia/Shaders/voronoi-shatter.frag",
+      "sha256": "fe17e10cbeed254c80bcb60ecef638655d24b246278c96cc751dd903ffcdfa39",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "fe17e10cbeed254c80bcb60ecef638655d24b246278c96cc751dd903ffcdfa39",
+      "upstream": "caelestia-dots/shell"
+    },
+    "qml/port/shaders/zoom-blur-pull.frag": {
+      "blob": "d976a3d6812b0945bdc5b692777d4144119df2e9",
+      "path": "plugin/src/Caelestia/Shaders/zoom-blur-pull.frag",
+      "sha256": "94f8f66d6dd900cdf30a5fc136841a43332d87d85d02c09d5751378f770b543f",
+      "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",
+      "transformed": "94f8f66d6dd900cdf30a5fc136841a43332d87d85d02c09d5751378f770b543f",
+      "upstream": "caelestia-dots/shell"
+    },
     "qml/port/state/PersistentState.qml": {
       "path": "plugin/src/Caelestia/State/rootnodes.hpp",
       "since": "d4880a2b7a95968ff5797bb2846e501e5335f730",

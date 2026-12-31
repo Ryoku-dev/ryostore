@@ -1377,7 +1377,7 @@ Singleton {
                 Quickshell.execDetached([
                     "bash", "-c",
                     "QDBUS=$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus); " +
-                    "$QDBUS org.kde.kdeconnect " + leafPath +
+                    "$QDBUS org.kde.kdeconnect " + root._shellQuote(leafPath) +
                     " org.kde.kdeconnect.device.notifications.notification.dismiss" +
                     " >/dev/null 2>&1 || true"
                 ])
@@ -1415,7 +1415,7 @@ Singleton {
         Quickshell.execDetached([
             "bash", "-c",
             "QDBUS=$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus); " +
-            "$QDBUS org.kde.kdeconnect " + leafPath +
+            "$QDBUS org.kde.kdeconnect " + root._shellQuote(leafPath) +
             " org.kde.kdeconnect.device.notifications.notification.dismiss" +
             " >/dev/null 2>&1 || true"
         ])
@@ -1545,8 +1545,8 @@ Singleton {
         Quickshell.execDetached([
             "bash", "-c",
             "QDBUS=$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus); " +
-            "$QDBUS org.kde.kdeconnect /modules/kdeconnect/devices/" +
-            devId + " org.kde.kdeconnect.device.acceptPairing " +
+            "$QDBUS org.kde.kdeconnect " +
+            root._shellQuote("/modules/kdeconnect/devices/" + devId) + " org.kde.kdeconnect.device.acceptPairing " +
             ">/dev/null 2>&1 || true"
         ])
         root._removePairingRequest(devId)
@@ -1560,8 +1560,8 @@ Singleton {
         Quickshell.execDetached([
             "bash", "-c",
             "QDBUS=$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus); " +
-            "$QDBUS org.kde.kdeconnect /modules/kdeconnect/devices/" +
-            devId + " org.kde.kdeconnect.device.cancelPairing " +
+            "$QDBUS org.kde.kdeconnect " +
+            root._shellQuote("/modules/kdeconnect/devices/" + devId) + " org.kde.kdeconnect.device.cancelPairing " +
             ">/dev/null 2>&1 || true"
         ])
         root._removePairingRequest(devId)
@@ -2156,10 +2156,10 @@ Singleton {
             Quickshell.execDetached([
                 "bash", "-c",
                 "QDBUS=$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus); "
-                + "MOUNT=$($QDBUS org.kde.kdeconnect /modules/kdeconnect/devices/"
-                + devId + "/sftp org.kde.kdeconnect.device.sftp.mountPoint 2>/dev/null); "
-                + "if [ -z \"$MOUNT\" ]; then MOUNT=$($QDBUS org.kde.kdeconnect /modules/kdeconnect/devices/"
-                + devId + "/sftp org.freedesktop.DBus.Properties.Get "
+                + "MOUNT=$($QDBUS org.kde.kdeconnect "
+                + root._shellQuote("/modules/kdeconnect/devices/" + devId + "/sftp") + " org.kde.kdeconnect.device.sftp.mountPoint 2>/dev/null); "
+                + "if [ -z \"$MOUNT\" ]; then MOUNT=$($QDBUS org.kde.kdeconnect "
+                + root._shellQuote("/modules/kdeconnect/devices/" + devId + "/sftp") + " org.freedesktop.DBus.Properties.Get "
                 + "org.kde.kdeconnect.device.sftp mountPoint 2>/dev/null "
                 + " | sed 's/^.*: \"\\(.*\\)\"/\\1/'); fi; "
                 + "if [ -n \"$MOUNT\" ]; then "
@@ -2414,7 +2414,7 @@ Singleton {
         Quickshell.execDetached([
             "bash", "-c",
             "QDBUS=$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus); " +
-            "$QDBUS org.kde.kdeconnect " + path + " " + fullMethod
+            "$QDBUS org.kde.kdeconnect " + root._shellQuote(path) + " " + fullMethod
                 + (argString.length > 0 ? " " + argString : "")
                 + " >/dev/null 2>&1 || true"
         ])
