@@ -76,6 +76,9 @@ the focused output and workspace through Ryoku's `Wm`.
 ii's `Config` is upstream's file, unchanged; it saves to
 `~/.config/ryoku/subshells/ii-p3drovfx/settings.json`, the file Hub's
 Subshell settings pages write (`data/settings/*.json`, one page per area).
+Generated colour previews and schemes are made by matugen and can differ from
+the maker's.
+
 Colours are never a setting: Appearance follows Ryoku's palette (Ryoku
 colours or the wallpaper, light or dark) through `MaterialThemeLoader`. ii's
 themes are its store presets: Edit Mode's swatches and presets, the light/dark

@@ -72,6 +72,15 @@ class NoVenv(unittest.TestCase):
             raw = re.findall(r"\$\{(?!q\(|processFilePath\(\)|StringUtils\.shellSingleQuoteEscape\(|String\(segmentLang)([^}]*)\}", line)
             self.assertEqual(raw, [], name)
 
+    def test_phone_commands_quote_their_paths(self):
+        services = SCRIPTS.parents[1] / "qml/services"
+        for name in ("KdeConnectService.qml", "PhoneCameraService.qml"):
+            code = (services / name).read_text()
+            self.assertNotRegex(code, r'org\.kde\.kdeconnect " \+ (leafPath|path)\b', name)
+            self.assertNotRegex(code, r'\n\s*"/modules/kdeconnect/devices/" \+ devId \+\s', name)
+            # nor is a device id glued into a shell string
+            self.assertNotRegex(code, r'\$QDBUS org\.kde\.kdeconnect /modules|\n\s*\+ devId \+ "/sftp', name)
+
 
 if __name__ == "__main__":
     unittest.main()
