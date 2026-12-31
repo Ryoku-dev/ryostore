@@ -56,6 +56,9 @@ Singleton {
 
     /// Creates the singleton in the shell; the registry does the rest.
     function load(): void {
+        // A second `start` would find the first one's crash mark and turn everything off.
+        if (root.startAsked)
+            return;
         root.startAsked = true;
         starter.running = true;
     }

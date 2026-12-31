@@ -90,6 +90,11 @@ class OffMeansOff(unittest.TestCase):
                       read("modules/ii/background/widgets/WidgetDelegate.qml"))
         self.assertIn("WidgetExtensionManager.disableAll();", read("services/ExtensionManager.qml"))
 
+    def test_load_starts_once(self):
+        qml = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "qml")
+        s = open(os.path.join(qml, "services/ExtensionManager.qml"), encoding="utf-8").read()
+        self.assertRegex(s, r"function load\(\): void \{\n(\s*//.*\n)*\s*if \(root\.startAsked\)\n\s*return;")
+
 
 if __name__ == "__main__":
     unittest.main()
