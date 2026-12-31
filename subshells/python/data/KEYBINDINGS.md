@@ -1001,7 +1001,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L122 `Shortcut {`; keys: dynamic (8622aa92c4494eeb)
 - L123 `sequence: &quot;Tab&quot;`; keys: TAB (d3047f141f6b1f82)
 - L131 `Shortcut {`; keys: dynamic (197e4e1ec9a31a54)
-- L132 `sequences: [&quot;Backtab&quot;, &quot;Shift+Tab&quot;]`; keys: BACKTAB / SHIFT+TAB (d3770cd1c332d0a5)
+- L132 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (4d756d60cee7b6ff)
 - L141 `Shortcut {`; keys: dynamic (e073b2583452da20)
 - L142 `sequences: [&quot;Return&quot;, &quot;Enter&quot;]`; keys: RETURN / ENTER (bb7e1b89b9296346)
 
@@ -1173,7 +1173,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L123 `Shortcut {`; keys: dynamic (1210d188a15b6679)
 - L124 `sequence: &quot;Tab&quot;`; keys: TAB (bc5070960c0ac135)
 - L132 `Shortcut {`; keys: dynamic (f94af6287c1fb6f0)
-- L133 `sequences: [&quot;Backtab&quot;, &quot;Shift+Tab&quot;]`; keys: BACKTAB / SHIFT+TAB (cefe498dcb681580)
+- L133 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (f0343b6850e4823e)
 - L142 `Shortcut {`; keys: dynamic (ec4d5e56c139880b)
 - L143 `sequences: [&quot;Return&quot;, &quot;Enter&quot;]`; keys: RETURN / ENTER (5145fc9c53edff70)
 
