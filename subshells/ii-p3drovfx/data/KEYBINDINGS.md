@@ -1479,7 +1479,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/extras/Main.qml
 
-- L383 `IpcHandler {`; keys: dynamic (cd27b1cd7b6acf23)
+- L378 `IpcHandler {`; keys: dynamic (cd27b1cd7b6acf23)
 
 ### qml/modules/common/idleDim/IdleDim.qml
 
