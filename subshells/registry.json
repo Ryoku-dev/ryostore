@@ -1332,7 +1332,7 @@
       "id": "end-4-pc",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "6046205bb947660bc77297223909c0251920f604d58c216f0ea4d5fd0072ac6e",
+      "manifestSha256": "9174d6c5da32813421d7b5332d4592bf99daf11dc3f0fbcf4cb6ae668258e1f5",
       "metadata": {
         "standaloneBar": true
       },
@@ -1341,243 +1341,243 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 6536562,
-          "files": 422,
+          "bytes": 6547919,
+          "files": 423,
           "name": "end-4-PC"
         },
         "clipboard/end-4-pc-clipboard": {
-          "bytes": 7093782,
-          "files": 248,
+          "bytes": 7105139,
+          "files": 249,
           "name": "end-4-PC clipboard"
         },
         "colorscheme/end-4-pc-catppuccin": {
-          "bytes": 4249643,
-          "files": 47,
+          "bytes": 4261000,
+          "files": 48,
           "name": "Catppuccin"
         },
         "colorscheme/end-4-pc-catppuccin-light": {
-          "bytes": 4249644,
-          "files": 47,
+          "bytes": 4261001,
+          "files": 48,
           "name": "Catppuccin Light"
         },
         "colorscheme/end-4-pc-dracula": {
-          "bytes": 4249643,
-          "files": 47,
+          "bytes": 4261000,
+          "files": 48,
           "name": "Dracula"
         },
         "colorscheme/end-4-pc-dracula-light": {
-          "bytes": 4249644,
-          "files": 47,
+          "bytes": 4261001,
+          "files": 48,
           "name": "Dracula Light"
         },
         "colorscheme/end-4-pc-everforest": {
-          "bytes": 4249643,
-          "files": 47,
+          "bytes": 4261000,
+          "files": 48,
           "name": "Everforest"
         },
         "colorscheme/end-4-pc-everforest-light": {
-          "bytes": 4249644,
-          "files": 47,
+          "bytes": 4261001,
+          "files": 48,
           "name": "Everforest Light"
         },
         "colorscheme/end-4-pc-gruvbox": {
-          "bytes": 4249643,
-          "files": 47,
+          "bytes": 4261000,
+          "files": 48,
           "name": "Gruvbox"
         },
         "colorscheme/end-4-pc-gruvbox-light": {
-          "bytes": 4249644,
-          "files": 47,
+          "bytes": 4261001,
+          "files": 48,
           "name": "Gruvbox Light"
         },
         "colorscheme/end-4-pc-nord": {
-          "bytes": 4249643,
-          "files": 47,
+          "bytes": 4261000,
+          "files": 48,
           "name": "Nord"
         },
         "colorscheme/end-4-pc-nord-light": {
-          "bytes": 4249644,
-          "files": 47,
+          "bytes": 4261001,
+          "files": 48,
           "name": "Nord Light"
         },
         "colorscheme/end-4-pc-onedark": {
-          "bytes": 4249643,
-          "files": 47,
+          "bytes": 4261000,
+          "files": 48,
           "name": "One Dark"
         },
         "colorscheme/end-4-pc-onedark-light": {
-          "bytes": 4249644,
-          "files": 47,
+          "bytes": 4261001,
+          "files": 48,
           "name": "One Dark Light"
         },
         "colorscheme/end-4-pc-rosepine": {
-          "bytes": 4249643,
-          "files": 47,
+          "bytes": 4261000,
+          "files": 48,
           "name": "Rosé Pine"
         },
         "colorscheme/end-4-pc-rosepine-light": {
-          "bytes": 4249644,
-          "files": 47,
+          "bytes": 4261001,
+          "files": 48,
           "name": "Rosé Pine Light"
         },
         "colorscheme/end-4-pc-tokyonight": {
-          "bytes": 4249643,
-          "files": 47,
+          "bytes": 4261000,
+          "files": 48,
           "name": "Tokyo Night"
         },
         "colorscheme/end-4-pc-tokyonight-light": {
-          "bytes": 4249644,
-          "files": 47,
+          "bytes": 4261001,
+          "files": 48,
           "name": "Tokyo Night Light"
         },
         "desktop": {
-          "bytes": 11875385,
-          "files": 1065,
+          "bytes": 11886742,
+          "files": 1066,
           "name": "end-4-PC"
         },
         "desktopWidgets/end-4-pc": {
-          "bytes": 5550985,
-          "files": 296,
+          "bytes": 5562342,
+          "files": 297,
           "name": "end-4-PC widgets"
         },
         "dock/end-4-pc-dock": {
-          "bytes": 5259278,
-          "files": 229,
+          "bytes": 5270635,
+          "files": 230,
           "name": "end-4-PC dock"
         },
         "launcher/end-4-pc-overview": {
-          "bytes": 7093737,
-          "files": 248,
+          "bytes": 7105094,
+          "files": 249,
           "name": "end-4-PC search"
         },
         "lockscreen/end-4-pc-lock": {
-          "bytes": 5230932,
-          "files": 229,
+          "bytes": 5242289,
+          "files": 230,
           "name": "end-4-PC lock screen"
         },
         "notification/end-4-pc-notificationpopup": {
-          "bytes": 5180545,
-          "files": 216,
+          "bytes": 5191902,
+          "files": 217,
           "name": "end-4-PC notifications"
         },
         "osd/end-4-pc-onscreendisplay": {
-          "bytes": 5141279,
-          "files": 206,
+          "bytes": 5152636,
+          "files": 207,
           "name": "end-4-PC OSD"
         },
         "overview/end-4-pc-overview": {
-          "bytes": 7093737,
-          "files": 248,
+          "bytes": 7105094,
+          "files": 249,
           "name": "end-4-PC overview"
         },
         "polkit/end-4-pc-polkit": {
-          "bytes": 5154634,
-          "files": 214,
+          "bytes": 5165991,
+          "files": 215,
           "name": "end-4-PC authentication"
         },
         "powerMenu/end-4-pc-sessionscreen": {
-          "bytes": 5157176,
-          "files": 208,
+          "bytes": 5168533,
+          "files": 209,
           "name": "end-4-PC session"
         },
         "preset/end-4-pc-catppuccin": {
-          "bytes": 4249800,
-          "files": 47,
+          "bytes": 4261157,
+          "files": 48,
           "name": "Catppuccin"
         },
         "preset/end-4-pc-catppuccin-light": {
-          "bytes": 4249807,
-          "files": 47,
+          "bytes": 4261164,
+          "files": 48,
           "name": "Catppuccin Light"
         },
         "preset/end-4-pc-default": {
-          "bytes": 4249720,
-          "files": 47,
+          "bytes": 4261077,
+          "files": 48,
           "name": "end-4-PC"
         },
         "preset/end-4-pc-dracula": {
-          "bytes": 4249797,
-          "files": 47,
+          "bytes": 4261154,
+          "files": 48,
           "name": "Dracula"
         },
         "preset/end-4-pc-dracula-light": {
-          "bytes": 4249804,
-          "files": 47,
+          "bytes": 4261161,
+          "files": 48,
           "name": "Dracula Light"
         },
         "preset/end-4-pc-everforest": {
-          "bytes": 4249800,
-          "files": 47,
+          "bytes": 4261157,
+          "files": 48,
           "name": "Everforest"
         },
         "preset/end-4-pc-everforest-light": {
-          "bytes": 4249807,
-          "files": 47,
+          "bytes": 4261164,
+          "files": 48,
           "name": "Everforest Light"
         },
         "preset/end-4-pc-gruvbox": {
-          "bytes": 4249797,
-          "files": 47,
+          "bytes": 4261154,
+          "files": 48,
           "name": "Gruvbox"
         },
         "preset/end-4-pc-gruvbox-light": {
-          "bytes": 4249804,
-          "files": 47,
+          "bytes": 4261161,
+          "files": 48,
           "name": "Gruvbox Light"
         },
         "preset/end-4-pc-nord": {
-          "bytes": 4249794,
-          "files": 47,
+          "bytes": 4261151,
+          "files": 48,
           "name": "Nord"
         },
         "preset/end-4-pc-nord-light": {
-          "bytes": 4249801,
-          "files": 47,
+          "bytes": 4261158,
+          "files": 48,
           "name": "Nord Light"
         },
         "preset/end-4-pc-onedark": {
-          "bytes": 4249797,
-          "files": 47,
+          "bytes": 4261154,
+          "files": 48,
           "name": "One Dark"
         },
         "preset/end-4-pc-onedark-light": {
-          "bytes": 4249804,
-          "files": 47,
+          "bytes": 4261161,
+          "files": 48,
           "name": "One Dark Light"
         },
         "preset/end-4-pc-rosepine": {
-          "bytes": 4249798,
-          "files": 47,
+          "bytes": 4261155,
+          "files": 48,
           "name": "Rosé Pine"
         },
         "preset/end-4-pc-rosepine-light": {
-          "bytes": 4249805,
-          "files": 47,
+          "bytes": 4261162,
+          "files": 48,
           "name": "Rosé Pine Light"
         },
         "preset/end-4-pc-tokyonight": {
-          "bytes": 4249800,
-          "files": 47,
+          "bytes": 4261157,
+          "files": 48,
           "name": "Tokyo Night"
         },
         "preset/end-4-pc-tokyonight-light": {
-          "bytes": 4249807,
-          "files": 47,
+          "bytes": 4261164,
+          "files": 48,
           "name": "Tokyo Night Light"
         },
         "settings/end-4-pc-settings": {
-          "bytes": 4290931,
-          "files": 47,
+          "bytes": 4302288,
+          "files": 48,
           "name": "end-4-PC"
         },
         "sidebar/end-4-pc-sidebarright": {
-          "bytes": 5825001,
-          "files": 400,
+          "bytes": 5836358,
+          "files": 401,
           "name": "end-4-PC sidebar"
         },
         "wallpaperPicker/end-4-pc-wallpaperselector": {
-          "bytes": 5325959,
-          "files": 243,
+          "bytes": 5337316,
+          "files": 244,
           "name": "end-4-PC wallpapers"
         }
       },
@@ -2113,7 +2113,7 @@
       "id": "gokko",
       "license": "MIT AND GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "0d68a7fb68a6265e033e477de7622198058bf8dd4c8972d6fb27fc2176c542ca",
+      "manifestSha256": "ce9ea52a213e6f53de137fd44afd92e898d0c10ddc774acbabb6cbef3bcee108",
       "metadata": {
         "standaloneBar": true
       },
@@ -2172,8 +2172,8 @@
           "name": "Yellow"
         },
         "desktop": {
-          "bytes": 10889036,
-          "files": 301,
+          "bytes": 10897796,
+          "files": 303,
           "name": "MacShell"
         },
         "desktopWidgets/gokko-widgets": {
@@ -6156,7 +6156,7 @@
       "id": "internet-angel",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "c55c47b9f6352e65e9a133e40f77302f4b35e68fad283d3ca75a2038dacb359a",
+      "manifestSha256": "3a1e62797f72761b40e3f20debda62f32b35f84d0a511925b286acc2b09ba73a",
       "metadata": {
         "standaloneBar": true
       },
@@ -6165,93 +6165,93 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 6945004,
-          "files": 236,
+          "bytes": 6945379,
+          "files": 237,
           "name": "Internet Angel"
         },
         "cheatsheet/internet-angel-cheatsheet": {
-          "bytes": 6736730,
-          "files": 215,
+          "bytes": 6737105,
+          "files": 216,
           "name": "Internet Angel README Shortcuts"
         },
         "colorscheme/internet-angel-pastel": {
-          "bytes": 6627603,
-          "files": 190,
+          "bytes": 6627978,
+          "files": 191,
           "name": "Windose 20 Pastel"
         },
         "desktop": {
-          "bytes": 8091286,
-          "files": 285,
+          "bytes": 8091661,
+          "files": 286,
           "name": "Internet Angel"
         },
         "desktopWidgets/internet-angel-widgets": {
-          "bytes": 6791704,
-          "files": 228,
+          "bytes": 6792079,
+          "files": 229,
           "name": "Internet Angel Widgets"
         },
         "dock/internet-angel-dock": {
-          "bytes": 6740230,
-          "files": 216,
+          "bytes": 6740605,
+          "files": 217,
           "name": "Internet Angel Shortcut Palette"
         },
         "launcher/internet-angel-launcher": {
-          "bytes": 6752130,
-          "files": 218,
+          "bytes": 6752505,
+          "files": 219,
           "name": "Internet Angel Start Menu"
         },
         "lockscreen/internet-angel-lock": {
-          "bytes": 6748701,
-          "files": 217,
+          "bytes": 6749076,
+          "files": 218,
           "name": "Internet Angel Login Screen"
         },
         "notification/internet-angel-notification": {
-          "bytes": 6733783,
-          "files": 215,
+          "bytes": 6734158,
+          "files": 216,
           "name": "Internet Angel Notifications"
         },
         "osd/internet-angel-osd": {
-          "bytes": 6735554,
-          "files": 216,
+          "bytes": 6735929,
+          "files": 217,
           "name": "Internet Angel OSD"
         },
         "overview/internet-angel-overview": {
-          "bytes": 6752885,
-          "files": 215,
+          "bytes": 6753260,
+          "files": 216,
           "name": "Internet Angel Task View"
         },
         "polkit/internet-angel-polkit": {
-          "bytes": 6743039,
-          "files": 217,
+          "bytes": 6743414,
+          "files": 218,
           "name": "Internet Angel Security Dialog"
         },
         "powerMenu/internet-angel-power": {
-          "bytes": 6744079,
-          "files": 216,
+          "bytes": 6744454,
+          "files": 217,
           "name": "Internet Angel Shut Down Dialog"
         },
         "preset/internet-angel-default": {
-          "bytes": 6627340,
-          "files": 190,
+          "bytes": 6627715,
+          "files": 191,
           "name": "Internet Angel (Windose 20)"
         },
         "recording/internet-angel-recording": {
-          "bytes": 6722034,
-          "files": 214,
+          "bytes": 6722409,
+          "files": 215,
           "name": "Internet Angel LIVE Indicator"
         },
         "settings/internet-angel-settings": {
-          "bytes": 6630454,
-          "files": 190,
+          "bytes": 6630829,
+          "files": 191,
           "name": "Internet Angel"
         },
         "sidebar/internet-angel-control": {
-          "bytes": 6777388,
-          "files": 219,
+          "bytes": 6777763,
+          "files": 220,
           "name": "Internet Angel Control Panel"
         },
         "wallpaperPicker/internet-angel-wallpapers": {
-          "bytes": 6765129,
-          "files": 218,
+          "bytes": 6765504,
+          "files": 219,
           "name": "Internet Angel Display Properties"
         }
       },

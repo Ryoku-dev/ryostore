@@ -1235,6 +1235,14 @@
       "source": "qml/maclock/fade.frag.qsb"
     },
     {
+      "destination": "qml/maclock/fonts/LICENSE-OpenRunde.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "size": 4380,
+      "source": "qml/maclock/fonts/LICENSE-OpenRunde.txt"
+    },
+    {
       "destination": "qml/maclock/fonts/OpenRunde-Regular.otf",
       "install": true,
       "mode": "0644",
@@ -1809,6 +1817,14 @@
       "sha256": "2bf85eb42b8bf603af9b56af4c6d81937f7273d6acbba5411e824adbf9bca552",
       "size": 54057,
       "source": "qml/macshell/assets/credits/vsoultann.png"
+    },
+    {
+      "destination": "qml/macshell/assets/fonts/LICENSE-OpenRunde.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "size": 4380,
+      "source": "qml/macshell/assets/fonts/LICENSE-OpenRunde.txt"
     },
     {
       "destination": "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
@@ -2785,7 +2801,7 @@
       ]
     },
     "desktop": {
-      "bytes": 10889036,
+      "bytes": 10897796,
       "files": [
         "bin/gokko-icons.py",
         "data/KEYBINDINGS.md",
@@ -2933,6 +2949,7 @@
         "qml/maclock/contourglow.frag.qsb",
         "qml/maclock/fade.frag",
         "qml/maclock/fade.frag.qsb",
+        "qml/maclock/fonts/LICENSE-OpenRunde.txt",
         "qml/maclock/fonts/OpenRunde-Regular.otf",
         "qml/maclock/fonts/OpenRunde-Semibold.otf",
         "qml/maclock/glasstext.frag",
@@ -3005,6 +3022,7 @@
         "qml/macshell/assets/credits/0-ss.jpg",
         "qml/macshell/assets/credits/aethctl.png",
         "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/LICENSE-OpenRunde.txt",
         "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
         "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
         "qml/macshell/assets/idle-music-note.png",
