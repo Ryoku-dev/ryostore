@@ -186,7 +186,7 @@
       "id": "caelestia",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "56ceadc28d5e74336bae789c29873412373368da3450cf27e5dba3e353dff591",
+      "manifestSha256": "d5ccd8147dce0735d82e9b18075c9d2b51be5de84ea93005d3eb0259b2c3f48f",
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
@@ -357,7 +357,7 @@
           "name": "Tokyonight Storm"
         },
         "desktop": {
-          "bytes": 7116422,
+          "bytes": 7117418,
           "files": 693,
           "name": "Caelestia"
         },

@@ -4062,8 +4062,8 @@
       "destination": "qml/port/WallpaperTransitions.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0477d6f24c5fb2a9a470a387b57ce088f2b8b5ab0fcb0f0dcfa675f763e994f9",
-      "size": 2773,
+      "sha256": "4377a518cba7672845cc59009d314187fc8fb652b53fab51d629241402d4f3a2",
+      "size": 3769,
       "source": "qml/port/WallpaperTransitions.qml"
     },
     {
@@ -5760,7 +5760,7 @@
       ]
     },
     "desktop": {
-      "bytes": 7116422,
+      "bytes": 7117418,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/caelestia-catppuccin-frappe.json",
