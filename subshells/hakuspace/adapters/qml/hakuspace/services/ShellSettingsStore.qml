@@ -114,6 +114,7 @@ QtObject {
     readonly property string underbarColor: extras.underbar.color === "surface" ? "surface" : "accent"
     readonly property string underbarPosition: ["top", "bottom", "left", "right"].indexOf(extras.underbar.position) >= 0 ? extras.underbar.position : "top"
     readonly property int underbarHeight: Math.round(Math.max(32, Math.min(300, extras.underbar.height)))
+    readonly property string wallpaperTransition: ["random", "fade", "wipe", "grow", "ryoku"].indexOf(extras.wallpaper.transition) >= 0 ? extras.wallpaper.transition : "random"
 
     // Produce independent snapshots so Discard never shares mutable nested objects.
     function defaults() {
@@ -121,7 +122,8 @@ QtObject {
     }
     function extraDefaults() {
         return {desktop: {taskbar: false, menuPinIndex: 0}, font: {family: "monospace", size: 14},
-                underbar: {enabled: false, color: "accent", position: "top", height: 72}}
+                underbar: {enabled: false, color: "accent", position: "top", height: 72},
+                wallpaper: {transition: "random"}}
     }
     // Mirror the backend contract before applying or accepting a response.
     function validate(draft) {

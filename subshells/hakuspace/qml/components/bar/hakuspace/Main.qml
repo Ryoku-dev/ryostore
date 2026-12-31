@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import shell.services as Ryoku
 import "../../../hakuspace/services"
 import "../../../hakuspace/components" as Components
 import "../../../hakuspace/components/agent" as Agent
@@ -64,6 +65,11 @@ Item {
     Base.LifecycleLoader {
         requested: CavaService.enabled
         Components.CavaUnderbarWindow { modelData: root.modelData }
+    }
+    // The maker's wallpaper change, on an older Ryoku without the hand-off nothing.
+    LazyLoader {
+        active: root.modelData === Quickshell.screens[0] && Ryoku.Shells.wallpaperOverlay !== undefined
+        WallpaperTransitions {}
     }
     Shared.Utilities {}
     LazyLoader {
