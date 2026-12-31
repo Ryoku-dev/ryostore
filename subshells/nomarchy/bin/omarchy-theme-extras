@@ -1,0 +1,441 @@
+#!/usr/bin/env python3
+"""Cursors, app icons, lettering and startup sound of Omarchy's retro themes, only while one is on.
+
+    omarchy-theme-extras get [theme]          download the theme's art from the maker, on a click
+    omarchy-theme-extras stage <theme> <toml> name its fonts in the theme being set
+    omarchy-theme-extras apply <theme>        show what the theme brings; your own comes back otherwise
+    omarchy-theme-extras restore [--check]    your own cursor and icons back
+    omarchy-theme-extras again                put the theme's cursor back after Ryoku's palette change
+    omarchy-theme-extras login                apply again after a start, and play the sound if on
+    omarchy-theme-extras startup <on|off|play>
+    omarchy-theme-extras has                  is there art to download for the current theme
+
+The cursor rendering follows Omarchy's default/cursors/render.py (MIT), drawn with rsvg-convert.
+"""
+import contextlib
+import fcntl
+import hashlib
+import json
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+import tomllib
+import zlib
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import community_parts as parts  # noqa: E402
+
+
+def xdg(name, fallback):
+    value = os.environ.get(name) or ""
+    return Path(value) if os.path.isabs(value) else Path.home() / fallback
+
+
+ITEM = Path(__file__).resolve().parent.parent
+REPO, COMMIT = "omacom/omarchy", "3592a454522c48d4b1f18565bd222bce54d9c110"
+RETRO = ("omac-os-9", "omac-os-x", "omadore-64", "omarchy-95", "omiga-workbench")
+STATE = xdg("XDG_STATE_HOME", ".local/state") / "ryoku/subshells/nomarchy"
+DATA = xdg("XDG_DATA_HOME", ".local/share")
+ICONS = DATA / "icons"
+APPS = ICONS / "hicolor/scalable/apps"
+# AppLibrary.qml rescans the icons when this file changes.
+REVISION = Path.home() / ".local/state/omarchy/current/icons.revision"
+BEFORE = STATE / "cursor-before"
+# What Ryoku's Settings said when ours went on: a different value later was picked by hand.
+RYOKU_WAS = STATE / "cursor-ryoku"
+RYOKU_STORE = xdg("XDG_CONFIG_HOME", ".config") / "ryoku/desktop.json"
+# The theme asked for last; drawing cursors takes seconds and an older one must not win.
+WANTED = STATE / "cursor-wanted"
+SOUND_ON = STATE / "startup-sound-on"
+SIZES = (24, 32, 48, 64, 96)
+ADWAITA = Path("/usr/share/icons/Adwaita/cursors")
+SCHEMA = "org.gnome.desktop.interface"
+# CSS / cursor-shape-v1 names, X11 cursorfont names and toolkit aliases.
+ALIASES = {
+    "default": "left_ptr arrow top_left_arrow right_ptr draft_large draft_small",
+    "pointer": "hand hand1 hand2 pointing_hand 9d800788f1b08800ae810202380a0822 e29285e634086352946a0e7090d73106",
+    "text": "xterm ibeam",
+    "vertical-text": "vertical_text",
+    "crosshair": "cross cross_reverse diamond_cross tcross plus target",
+    "cell": "",
+    "move": "fleur all-resize size_all dnd-move 4498f0e0c1937ffe01fd06f973665830 9081237383d90e509aa00f00170e968f",
+    "all-scroll": "",
+    "grab": "openhand open_hand 9141b49c8149039304290b508d208c40",
+    "grabbing": "closedhand closed_hand 05e88622050804100c20044060000000",
+    "wait": "watch clock",
+    "progress": "left_ptr_watch half-busy 08e8e1c95fe2fc01f976f1e063a24ccd 3ecb610c1bf2410f44200f48c40d3599",
+    "not-allowed": "X_cursor forbidden crossed_circle circle 03b6e0fcb3499374a867c041f52298f0",
+    "no-drop": "dnd-none dnd-no-drop",
+    "copy": "dnd-copy 1081e37283d90000800003c07f3ef6bf 6407b0e94181790501fd1e167b474872",
+    "alias": "dnd-link link 3085a0e285430894940527032f8b26df 640fb0e74195791501fd1ed57b41487f",
+    "help": "question_arrow whats_this left_ptr_help dnd-ask 5c6cd98b3f3ebcb1f9c7f1c204630408",
+    "context-menu": "",
+    "zoom-in": "zoom_in",
+    "zoom-out": "zoom_out",
+    "ew-resize": "sb_h_double_arrow h_double_arrow size_hor 028006030e0e7ebffc7f7070c0600140",
+    "ns-resize": "sb_v_double_arrow v_double_arrow size_ver 00008160000006810000408080010102",
+    "nwse-resize": "bd_double_arrow size_fdiag c7088f0f3e6c8088236ef8e1e3e70000",
+    "nesw-resize": "fd_double_arrow size_bdiag fcf1c3c7cd4491d801f1e1c78f100000",
+    "col-resize": "split_h",
+    "row-resize": "split_v",
+    "n-resize": "top_side sb_up_arrow",
+    "s-resize": "bottom_side sb_down_arrow",
+    "w-resize": "left_side sb_left_arrow",
+    "e-resize": "right_side sb_right_arrow",
+    "nw-resize": "top_left_corner",
+    "ne-resize": "top_right_corner",
+    "sw-resize": "bottom_left_corner",
+    "se-resize": "bottom_right_corner",
+}
+
+
+def say(text):
+    print(text)
+    if command := shutil.which("notify-send"):
+        subprocess.run([command, "-a", "Nomarchy", "Theme", text], check=False, timeout=10)
+
+
+def run(*command, **options):
+    return subprocess.run(command, check=False, timeout=30, **options)
+
+
+def current_theme():
+    try:
+        return (STATE / "current/theme.name").read_text().strip()
+    except OSError:
+        return ""
+
+
+def art(theme):
+    return parts.home_of("nomarchy") / "packs" / f"art-{theme}"
+
+
+def pixels(png, size):
+    """rsvg-convert's 8-bit RGBA picture as the premultiplied ARGB32 Xcursor wants."""
+    data, at = b"", 8
+    while at < len(png):
+        length, kind = struct.unpack(">I4s", png[at:at + 8])
+        if kind == b"IHDR" and png[at + 8:at + 21] != struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0):
+            raise ValueError("rsvg-convert drew something else than asked")
+        data += png[at + 8:at + 8 + length] if kind == b"IDAT" else b""
+        at += length + 12
+    raw, stride = zlib.decompress(data), size * 4
+    above, out = bytearray(stride), bytearray()
+    for y in range(size):
+        kind, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for i in range(stride):
+            a, b, c = line[i - 4] if i >= 4 else 0, above[i], above[i - 4] if i >= 4 else 0
+            if kind == 4:  # Paeth: whichever neighbour is nearest to a + b - c
+                add = min((a, b, c), key=lambda v: abs(a + b - c - v))
+            else:
+                add = (0, a, b, (a + b) // 2)[kind]
+            line[i] = (line[i] + add) & 255
+        above = line
+        for i in range(0, stride, 4):
+            red, green, blue, alpha = line[i:i + 4]
+            out += bytes(((blue * alpha + 127) // 255, (green * alpha + 127) // 255, (red * alpha + 127) // 255, alpha))
+    return bytes(out)
+
+
+def xcursor(x, y, delay, pictures):
+    count = len(SIZES) * len(pictures)
+    header, data = bytearray(struct.pack("<4sIII", b"Xcur", 16, 0x10000, count)), bytearray()
+    for size in SIZES:
+        for svg in pictures:
+            png = subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(size)],
+                                 input=svg, capture_output=True, check=True, timeout=30).stdout
+            header += struct.pack("<III", 0xfffd0002, size, 16 + 12 * count + len(data))
+            data += struct.pack("<9I", 36, 0xfffd0002, size, 1, size, size, round(x * size / 24), round(y * size / 24), delay)
+            data += pixels(png, size)
+    return bytes(header + data)
+
+
+def cursors(theme):
+    """The theme's cursors as an Xcursor theme in the icons folder; its name, or None."""
+    folder = ITEM / "data/themes" / theme / "cursors"
+    if theme not in RETRO or not folder.is_dir():
+        return None
+    files = sorted(folder.iterdir())
+    digest = hashlib.sha256(Path(__file__).read_bytes() + b"".join(f.read_bytes() for f in files)).hexdigest()
+    name = f"nomarchy-{theme}"
+    target = ICONS / name
+    marker = target / ".nomarchy-cursor"
+    if marker.is_file() and marker.read_text() == digest:
+        return name
+    spec = tomllib.loads((folder / "cursors.toml").read_text())
+    ICONS.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=ICONS) as tmp:
+        stage = Path(tmp) / name
+        (stage / "cursors").mkdir(parents=True)
+        for shape, aliases in ALIASES.items():
+            path = stage / "cursors" / shape
+            if shape in spec:
+                x, y, delay, frames = spec[shape] if len(spec[shape]) == 4 else [*spec[shape], 50, 1]
+                pictures = [(folder / (f"{shape}-{i}.svg.tpl" if frames > 1 else f"{shape}.svg.tpl")).read_bytes()
+                            for i in range(frames)]
+                path.write_bytes(xcursor(x, y, delay, pictures))
+            elif (ADWAITA / shape).is_file():
+                shutil.copyfile(ADWAITA / shape, path)
+            else:
+                path.symlink_to("default")
+            for alias in aliases.split():
+                (stage / "cursors" / alias).symlink_to(shape)
+        (stage / "index.theme").write_text(f"[Icon Theme]\nName={name}\nInherits=Adwaita\n")
+        (stage / ".nomarchy-cursor").write_text(digest)
+        if marker.is_file():
+            shutil.rmtree(target)
+        stage.rename(target)
+    return name
+
+
+def get_setting(key):
+    return run("gsettings", "get", SCHEMA, key, capture_output=True, text=True).stdout.strip().strip("'")
+
+
+def wm(*act):
+    """The compositor's pointer, through Ryoku; niri takes none this way and keeps the GTK part."""
+    if shutil.which("ryoku"):
+        run("ryoku", "wm", "act", *act, capture_output=True)
+
+
+def set_cursor(theme, size):
+    run("gsettings", "set", SCHEMA, "cursor-theme", theme)
+    run("gsettings", "set", SCHEMA, "cursor-size", size)
+    wm("cursor.set", theme, size)
+
+
+def ryoku_cursor():
+    try:
+        saved = json.loads(RYOKU_STORE.read_text())["desktop"]["cursor"]
+        return f"{saved.get('theme')} {saved.get('size')}"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return ""
+
+
+def picked_by_hand():
+    """Did the person choose a cursor since ours went on? Then it stays until the next theme."""
+    try:
+        was, before = RYOKU_WAS.read_text(), BEFORE.read_text().split("\n")[0]
+    except OSError:
+        return False
+    now = get_setting("cursor-theme")
+    return ryoku_cursor() != was or bool(now) and not now.startswith("nomarchy-") and now != before
+
+
+def use_cursor(name):
+    if not shutil.which("gsettings"):
+        return
+    now, size = get_setting("cursor-theme"), get_setting("cursor-size")
+    size = size if size.isdigit() else "24"
+    if not now:  # nothing to give back later, so nothing is changed
+        return
+    if not now.startswith("nomarchy-"):
+        STATE.mkdir(parents=True, exist_ok=True)
+        BEFORE.write_text(f"{now}\n{size}\n")
+    RYOKU_WAS.write_text(ryoku_cursor())
+    set_cursor(name, size)
+
+
+def own_cursor_back():
+    try:
+        theme, size = BEFORE.read_text().split("\n")[:2]
+    except (OSError, ValueError):
+        return
+    # Only if ours is still the one: a cursor picked since then stays.
+    if shutil.which("gsettings") and get_setting("cursor-theme").startswith("nomarchy-"):
+        set_cursor(theme, size)
+        wm("cursor.reassert")  # Ryoku's Settings have the last word
+    BEFORE.unlink(missing_ok=True)
+    RYOKU_WAS.unlink(missing_ok=True)
+
+
+def our_cursor_folders():
+    return [f for f in ICONS.glob("nomarchy-*") if (f / ".nomarchy-cursor").is_file()]
+
+
+def our_icon_links():
+    packs = str(parts.home_of("nomarchy") / "packs") + "/art-"
+    return [f for f in APPS.glob("*.svg") if f.is_symlink() and os.readlink(f).startswith(packs)]
+
+
+def icons(theme):
+    """Omarchy's way: the theme's app icons in the person's hicolor folder, never over one there."""
+    changed = our_icon_links()
+    for link in changed:
+        link.unlink()
+    found = sorted((art(theme) / "icons").glob("*.svg")) if theme in RETRO else []
+    for icon in found:
+        APPS.mkdir(parents=True, exist_ok=True)
+        link = APPS / icon.name
+        if not link.exists() and not link.is_symlink():
+            link.symlink_to(icon)
+    if changed or found:
+        stamp = time.time_ns()
+        REVISION.parent.mkdir(parents=True, exist_ok=True)
+        REVISION.write_text(f"{stamp} {stamp}\n")
+
+
+@contextlib.contextmanager
+def alone():
+    STATE.mkdir(parents=True, exist_ok=True)
+    with open(STATE / "extras.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def wanted():
+    try:
+        return WANTED.read_text()
+    except OSError:
+        return ""
+
+
+def apply(theme, at_login=False):
+    with alone():
+        WANTED.write_text(theme)
+        icons(theme)
+    name = None
+    if theme in RETRO:
+        if shutil.which("rsvg-convert"):
+            name = cursors(theme)  # seconds the first time, so outside the lock
+        else:
+            say("This theme's cursors need rsvg-convert, from librsvg.")
+    with alone():
+        latest = wanted()
+        if latest == theme:
+            if not name:
+                own_cursor_back()
+            elif not (at_login and picked_by_hand()):
+                use_cursor(name)
+        # Ours for any other theme go, also one drawn too late.
+        for folder in our_cursor_folders():
+            if folder.name != f"nomarchy-{latest}":
+                shutil.rmtree(folder)
+    return 0
+
+
+def again():
+    """Ryoku sets the person's own pointer again after every palette change, and a retro theme's
+    preset is one. Ours goes back on while its theme is, unless one was picked by hand."""
+    theme = current_theme()
+    name = f"nomarchy-{theme}"
+    if theme not in RETRO:
+        return 0
+    # More than once: Ryoku recolours its pointer first, which can take a few seconds.
+    for pause in (0, 2, 5):
+        time.sleep(pause)
+        with alone():
+            if wanted() != theme or picked_by_hand():
+                return 0
+            if (ICONS / name / ".nomarchy-cursor").is_file():  # or still being drawn
+                use_cursor(name)
+    return 0
+
+
+def restore(check=False):
+    if check:
+        return 1 if BEFORE.exists() or our_icon_links() or our_cursor_folders() else 0
+    had_links = bool(our_icon_links())
+    apply("")
+    if had_links:
+        REVISION.unlink(missing_ok=True)
+    return 0
+
+
+def stage(theme, shell_toml):
+    if theme in RETRO and (art(theme) / "fonts").is_dir():
+        with open(shell_toml, "a", encoding="utf-8") as file:
+            file.write(f'\n[fonts]\nfolder = "{theme}"\n')
+    return 0
+
+
+def get(theme):
+    theme = theme or current_theme()
+    if theme not in RETRO:
+        say("Only Omarchy's retro themes bring art of their own.")
+        return 0
+    say(f"Getting this theme's art from github.com/{REPO} (MIT; its fonts carry their own free licences).")
+    try:
+        parts.run(["nomarchy", "pack", f"art-{theme}", REPO, "--commit", COMMIT,
+                   "--dir", f"themes/{theme}", "--only", "svg,ttf,ttc,ogg"])
+    except (parts.Refused, OSError) as error:
+        say(f"The art could not be downloaded: {error}")
+        return 1
+    if theme == current_theme():
+        run(str(ITEM / "bin/omarchy-theme-set"), theme)
+    say("The art is here.")
+    return 0
+
+
+def play():
+    sound = art(current_theme()) / "startup.ogg"
+    if current_theme() not in RETRO or not sound.is_file() or not shutil.which("pw-play"):
+        return 0
+    # At login there is nothing to play on until WirePlumber has found a sink.
+    for _ in range(20):
+        if not shutil.which("wpctl") or run("wpctl", "inspect", "@DEFAULT_AUDIO_SINK@", capture_output=True).returncode == 0:
+            break
+        time.sleep(0.5)
+    try:
+        subprocess.run(["pw-play", "--volume=0.25", str(sound)], check=False, timeout=2.5, capture_output=True)
+    except subprocess.TimeoutExpired:
+        pass
+    return 0
+
+
+def startup(word):
+    if word == "off":
+        SOUND_ON.unlink(missing_ok=True)
+        return 0
+    if word == "on":
+        STATE.mkdir(parents=True, exist_ok=True)
+        SOUND_ON.touch()
+        if current_theme() not in RETRO or not (art(current_theme()) / "startup.ogg").is_file():
+            say("On. It sounds with a retro theme whose art you downloaded.")
+    return play()
+
+
+def login():
+    apply(current_theme(), at_login=True)
+    # Once a session, not on every restart of the shell.
+    stamp = Path(os.environ.get("XDG_RUNTIME_DIR") or "/nonexistent") / "nomarchy-startup-sound"
+    if SOUND_ON.exists() and stamp.parent.is_dir() and not stamp.exists():
+        stamp.touch()
+        play()
+    return 0
+
+
+def main(args):
+    command, rest = (args[0] if args else ""), args[1:]
+    if command == "get":
+        return get(rest[0] if rest else "")
+    if command == "stage" and len(rest) == 2:
+        return stage(*rest)
+    if command == "apply" and rest:
+        # theme-set does not wait for this, so a failure is said here or nowhere.
+        try:
+            return apply(rest[0])
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError, zlib.error) as error:
+            say(f"This theme's cursors or icons could not be applied: {error}")
+            return 1
+    if command == "again":
+        return again()
+    if command == "restore":
+        return restore("--check" in rest)
+    if command == "login":
+        return login()
+    if command == "startup" and rest and rest[0] in ("on", "off", "play"):
+        return startup(rest[0])
+    if command == "has":
+        return 0 if current_theme() in RETRO and not art(current_theme()).is_dir() else 1
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

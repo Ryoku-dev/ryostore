@@ -48,6 +48,13 @@ preferences without replacing canonical files. See README.md for the entry map.
 No Omarchy trademark, logo or endorsement is claimed. Omarchy is not responsible
 for this modified port.
 
+The cursor drawings in data/themes/*/cursors and the control settings in
+data/themes/*/shell.toml of the five retro themes are Omarchy's (MIT).
+bin/omarchy-theme-extras follows its default/cursors/render.py. On a click it
+fetches those themes' icons, fonts and sound from the same repository: ChicagoFLF
+(public domain), Omadore (SIL OFL 1.1) and MicroKnight (GPL with font exception).
+The themes' own icon fonts carry no licence of their own and fall under Omarchy's MIT.
+
 Omarchy's theme backgrounds are not included, and the theme presets set no
 wallpaper. On a click, the pictures listed in data/backgrounds.json are fetched
 from omacom/omarchy-themes-backgrounds (MIT). Pictures whose owner is plainly

@@ -261,6 +261,8 @@ Item {
       "userConfigPath=" + shell.userConfigPath)
     pluginRegistry.firstPartyDir = shell.firstPartyPluginsDir
     pluginRegistry.binDir = shell.omarchyPath + "/bin"
+    // A retro theme's cursor lasts one session and its sound plays at its start.
+    Quickshell.execDetached([shell.omarchyPath + "/bin/omarchy-theme-extras", "login"])
     // Ryoku: once the runtime has said whether this host carries the bar.
     Qt.callLater(shell.startStartupCover)
     pluginRegistry.shellConfigProvider = function() { return shell.shellConfig }
