@@ -15,7 +15,10 @@ Item {
     readonly property bool usePasswordChars: !PolkitService.flow?.responseVisible ?? true
 
     property bool animateIn: false
-    Component.onCompleted: animateIn = true
+    Component.onCompleted: {
+        animateIn = true
+        inputField.forceActiveFocus() // the window Loader is a focus scope
+    }
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Escape) {

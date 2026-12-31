@@ -1150,7 +1150,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "a65db42996ff111928ea58b58e370e8221128963a8b92637539d8b1f01adcf59",
+      "sha256": "8ea542fbf690e37768f54f5238cb4b26ce170cd48f5b5e4914651a8585568a7b",
       "size": 3980,
       "source": "item.toml"
     },
@@ -11494,8 +11494,8 @@
       "destination": "qml/extras/polkit/PolkitContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "663b3eca0cb719bcbd5718f0bdf32ecced99b3a2c7b4efa224aea9172507b130",
-      "size": 17418,
+      "sha256": "48caeea31c9450f3ca940bd08463e6be6494af5d6515e65c7d35bef4733ba765",
+      "size": 17510,
       "source": "qml/extras/polkit/PolkitContent.qml"
     },
     {
@@ -16774,8 +16774,8 @@
       "destination": "qml/shared/common/widgets/FullscreenPolkitWindow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7e55d95e50333be67147a5e6ae0f8453d1d77b0b7ea1ab25430096bbfae2d2ce",
-      "size": 1285,
+      "sha256": "d7b58d5c9b24e24f5ab4ab5008b28d77c6148b2da3a66c62c04bd07aa0f8e283",
+      "size": 1361,
       "source": "qml/shared/common/widgets/FullscreenPolkitWindow.qml"
     },
     {
@@ -23287,7 +23287,7 @@
       ]
     },
     "desktop": {
-      "bytes": 51981554,
+      "bytes": 51981722,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/imi-amber-crt.json",
@@ -23904,7 +23904,7 @@
       ]
     },
     "polkit/imi-polkit": {
-      "bytes": 41812124,
+      "bytes": 41812292,
       "files": [
         "qml/components/polkit/imi-polkit/Main.qml",
         "qml/extras/polkit/Polkit.qml",
@@ -27461,5 +27461,5 @@
     "settingsWindow": "qml/settings/Controller.qml",
     "standaloneBar": true
   },
-  "version": "2.4.4"
+  "version": "2.4.5"
 }
