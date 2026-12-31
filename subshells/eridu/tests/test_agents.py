@@ -279,6 +279,23 @@ class Shipped(unittest.TestCase):
         self.assertNotRegex(lens, "inside|behind|shrink|strip")
         self.assertRegex((ITEM / "qml/stage/Stage.qml").read_text(), r"behind: Prefs\.inside && busySpace\n")
 
+    def test_anchors_only_name_a_parent_or_a_sibling(self):
+        # Qt drops any other anchor with a mere warning: the swirl of a turn was gone once the agent stood in a box of its own
+        lost = []
+        for f in (ITEM / "qml").rglob("*.qml"):
+            open_, ids, uses, n = [0], {}, [], 0
+            for m in re.finditer(r'"(?:[^"\\\n]|\\.)*"|//[^\n]*|(\{)|(\})|\bid: (\w+)|\banchors\.(?:fill|centerIn|left|right|top|bottom|\w+Center|baseline): (\w+)', f.read_text()):
+                if m[1]:
+                    n += 1; open_.append(n)
+                elif m[2]:
+                    open_.pop()
+                elif m[3]:
+                    ids[m[3]] = tuple(open_)
+                elif m[4]:
+                    uses.append((m[4], tuple(open_)))
+            lost += [f"{f.relative_to(ITEM)}: {who}" for who, at in uses if who in ids and ids[who] not in (at[:-1], at[:-1] + ids[who][-1:])]
+        self.assertEqual(lost, [])
+
     def test_every_wheel_goes_through_roll(self):
         # on Wayland Qt calls a mouse wheel a touchpad, and a bare WheelHandler takes only a mouse: Super+Tab did not scroll
         bare = [str(f.relative_to(ITEM)) for f in (ITEM / "qml").rglob("*.qml") if f.name != "Roll.qml" and "WheelHandler" in f.read_text()]

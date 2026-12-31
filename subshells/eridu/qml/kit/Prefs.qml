@@ -48,14 +48,21 @@ Singleton {
         file.writeAdapter();
     }
 
-    // the space the desktop leaves around windows
+    // the desktop's own: the space around windows, and whether niri puts a lone column in the middle
     property real gap: 12
+    property bool centred: true
     FileView {
         path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/ryoku/desktop.json"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
-        onLoaded: { try { root.gap = JSON.parse(text()).desktop.appearance.gapsOut ?? 12 } catch (e) {} }
+        onLoaded: {
+            try {
+                const d = JSON.parse(text());
+                root.gap = d.desktop?.appearance?.gapsOut ?? 12;
+                root.centred = d.wm?.niri?.alwaysCenterSingleColumn ?? true;
+            } catch (e) {}
+        }
     }
     FileView {
         id: file

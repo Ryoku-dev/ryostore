@@ -60,12 +60,17 @@ PanelWindow {
     readonly property var here: spaces.find(w => w.active) ?? null
     property bool busySpace: false
     // Locked, they stand behind the windows: same size and place, what reaches further ends where the first window begins.
-    // Where the compositor does not say where that is (niri), it is the free strip and the gap beside it.
+    // niri does not say where that is: a lone column stands in the middle of the free space, more of them begin beside the strip.
+    // ponytail: two narrow columns that do not fill the space may stand further right; exact once niri names a tile's place.
     readonly property bool behind: Prefs.inside && busySpace
     readonly property real firstWindow: {
         const least = keeps + Prefs.gap, left = modelData?.x ?? 0;
-        const at = Wm.windowsOnWorkspace(here?.id ?? "").filter(w => !w.floating && w.width > 0 && w.x - left >= keeps).map(w => w.x - left);
-        return at.length ? Math.min(...at) : least;
+        const tiled = Wm.windowsOnWorkspace(here?.id ?? "").filter(w => !w.floating && w.width > 0);
+        const at = tiled.filter(w => w.x - left >= keeps).map(w => w.x - left);
+        if (at.length) return Math.min(...at);
+        // one column: all as wide, and together no taller than the screen
+        const lone = Prefs.centred && tiled.length > 0 && tiled.every(w => w.width === tiled[0].width) && tiled.reduce((sum, w) => sum + w.height, 0) <= (modelData?.height ?? 0);
+        return lone ? Math.max(least, (keeps + (modelData?.width ?? 0) - tiled[0].width) / 2) : least;
     }
     property real edge: behind ? Math.min(width, firstWindow) : width
     Behavior on edge { NumberAnimation { duration: Look.ms(320); easing.type: Easing.OutCubic } }
@@ -123,12 +128,12 @@ PanelWindow {
         Rectangle { anchors.centerIn: parent; width: parent.width * 0.78; height: width; radius: width / 2; color: "transparent"; border.width: Look.px(3); border.color: "#60ffffff" }
         transform: Scale { origin.x: floor.width / 2; origin.y: floor.height / 2; xScale: 1 + 0.14 * Math.sin(Math.PI * whirl.t); yScale: xScale * 0.17 }
     }
-    Whirl { id: far; anchors.fill: agentBox; t: whirl.t; way: win.way }
 
     // the lock cuts them at the first window's edge, so they stand behind it
     Item {
         width: win.edge; height: win.height
         clip: width < win.width
+        Whirl { id: far; anchors.fill: agentBox; t: whirl.t; way: win.way }
         Item {
             id: agentBox
             readonly property real floorAt: 0.925
@@ -152,8 +157,8 @@ PanelWindow {
                 onFinished: c => { if (c === "hello") agent.wish = {} }
             }
         }
+        Whirl { id: near; anchors.fill: agentBox; t: whirl.t; way: win.way; front: true }
     }
-    Whirl { id: near; anchors.fill: agentBox; t: whirl.t; way: win.way; front: true }
     NumberAnimation {
         id: whirl
         property real t: 1
