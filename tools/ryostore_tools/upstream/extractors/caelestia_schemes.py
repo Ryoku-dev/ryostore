@@ -1,7 +1,9 @@
 """Caelestia's colour schemes (caelestia-dots/cli `data/schemes/<name>/<flavour>/<mode>.txt`) to Ryoku colour schemes.
 
 Each file is one Material 3 palette, a `<role> <RRGGBB>` line per role, for one
-scheme name, flavour and mode (`dark` or `light`); `caelestia scheme set -n
+scheme name, flavour and mode (`dark` or `light`); the maker's library
+(caelestia-dots/lib `src/scheme/data`) keeps them now, without the two roles Material
+retired: surfaceVariant reads as surfaceContainerHighest and shadow as black. `caelestia scheme set -n
 <name> -f <flavour> -m <mode>` wears it. A name and flavour become one Ryoku
 scheme whose dark and light blocks are that flavour's two files. The flavour is
 left out of the id when it is the scheme's base one (`default`, `medium`,
@@ -22,6 +24,7 @@ ENTRY_KEYS: set[str] = set()
 LINE = re.compile(r"([A-Za-z][A-Za-z0-9_]*) ([0-9A-Fa-f]{6})")
 BASE_FLAVOURS = {"default", "medium", "main"}
 MODES = {"dark", "light"}
+RETIRED = {"surfaceVariant": "surfaceContainerHighest"}
 ROLE_MAP = {
     "mPrimary": "primary", "mOnPrimary": "onPrimary", "mSecondary": "secondary", "mOnSecondary": "onSecondary",
     "mTertiary": "tertiary", "mOnTertiary": "onTertiary", "mError": "error", "mOnError": "onError",
@@ -45,6 +48,10 @@ def _roles(path, label: str) -> dict[str, str]:
         if found.group(1) in roles:
             raise DeriveError(f"{label}:{number}: duplicate role {found.group(1)!r}")
         roles[found.group(1)] = "#" + found.group(2).lower()
+    for role, stand_in in RETIRED.items():
+        if stand_in in roles:
+            roles.setdefault(role, roles[stand_in])
+    roles.setdefault("shadow", "#000000")
     missing = sorted(set(ROLE_MAP.values()) - set(roles))
     if missing:
         raise DeriveError(f"{label}: missing role {missing[0]!r}")
