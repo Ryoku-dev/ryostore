@@ -6184,7 +6184,7 @@
       "id": "internet-angel",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "3a1e62797f72761b40e3f20debda62f32b35f84d0a511925b286acc2b09ba73a",
+      "manifestSha256": "a1f84167445c3500ed992908d04a6b2b18cd07d35c3826b4747453848177e95d",
       "metadata": {
         "standaloneBar": true
       },
@@ -6193,7 +6193,7 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 6945379,
+          "bytes": 6945524,
           "files": 237,
           "name": "Internet Angel"
         },
@@ -6208,7 +6208,7 @@
           "name": "Windose 20 Pastel"
         },
         "desktop": {
-          "bytes": 8091661,
+          "bytes": 8091806,
           "files": 286,
           "name": "Internet Angel"
         },
@@ -6273,7 +6273,7 @@
           "name": "Internet Angel"
         },
         "sidebar/internet-angel-control": {
-          "bytes": 6777763,
+          "bytes": 6777908,
           "files": 220,
           "name": "Internet Angel Control Panel"
         },
@@ -6358,7 +6358,7 @@
         "windose"
       ],
       "upstream": "https://github.com/dodo986/ryoku-subshell-internet-angel",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "widgets": {
         "internet-angel-widgets": [
           {
