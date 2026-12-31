@@ -30,8 +30,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "0ab0cc1fcc4741656c6832b3035d5550037f2d2dd088c5ebda4bc37cb13f465c",
-      "size": 171285,
+      "sha256": "4af43a10c76d1c6075923c111071c5f1dc0be1e222fbfe1dcf754df494c44073",
+      "size": 172424,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -1174,8 +1174,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "93b27a71f7cf44bdf1f1900a7b019a09d6597ac614ed6dfbabc1513c4489d0b4",
-      "size": 399402,
+      "sha256": "01f270ad3094404cfcb902187a075d6bae6935bfc4b46d5a4a5fb2cf764f6d80",
+      "size": 400689,
       "source": "data/keybindings.json"
     },
     {
@@ -54930,7 +54930,7 @@
       ]
     },
     "desktop": {
-      "bytes": 96889383,
+      "bytes": 96891809,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/ii-p3drovfx-amber-crt.json",

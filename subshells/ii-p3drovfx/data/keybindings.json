@@ -6505,6 +6505,22 @@
       "reason": "Rebuilds ii's own Quickshell package; Ryoku ships and updates Quickshell, so the service is left out.",
       "sourceId": "23d28418cddb16a7",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ii-2555e05700559b2c",
+      "reason": "todo IPC. Every method takes a payload supplied by the caller.",
+      "sourceId": "2555e05700559b2c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ii-d1bcc080add43b69",
+      "reason": "phoneShare IPC. It reports the route or sends files the caller names; no visible keyboard action.",
+      "sourceId": "d1bcc080add43b69",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -9300,7 +9316,7 @@
         {
           "id": "4e81a7f11a734849",
           "source": "qml/services/IiLinkService.qml",
-          "line": 6542,
+          "line": 6511,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "iiLink"
@@ -9308,14 +9324,14 @@
         {
           "id": "d1bcc080add43b69",
           "source": "qml/services/IiLinkService.qml",
-          "line": 6782,
+          "line": 6751,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "phoneShare"
         }
       ],
       "path": "qml/services/IiLinkService.qml",
-      "sha256": "b739a0af090b0a0278beb4c95548a32658b38d235d006a80b55bf4b2365b1933"
+      "sha256": "8202fa00c67f777b3268f411837e48adeba8a0504330c2b1448c65502170dd34"
     },
     {
       "inventory": [
@@ -10052,14 +10068,14 @@
         {
           "id": "248d68cb3aeb367b",
           "source": "qml/services/TouchGestureService.qml",
-          "line": 1170,
+          "line": 1155,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "touchGestures"
         }
       ],
       "path": "qml/services/TouchGestureService.qml",
-      "sha256": "83ae027d0f56ddf303138bae7f1924a584a5ac9fdedee876397915ca16a12430"
+      "sha256": "a5d5fb2f1854cd95a6640fe566ec9820a3083e51bfbff86645ac5944e9adcb33"
     },
     {
       "inventory": [
@@ -12037,7 +12053,7 @@
         {
           "id": "878f4fa6416f61e8",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 188,
+          "line": 123,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "email"
@@ -12045,7 +12061,7 @@
         {
           "id": "b17c2b982b00d695",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 208,
+          "line": 143,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "emailOpen"
@@ -12053,7 +12069,7 @@
         {
           "id": "8eec32b7415a27c3",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 214,
+          "line": 149,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "calendarOpen"
@@ -12061,7 +12077,7 @@
         {
           "id": "082dcb03e202fbaa",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 220,
+          "line": 155,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "clock"
@@ -12069,7 +12085,7 @@
         {
           "id": "068b7321ef200b42",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 244,
+          "line": 179,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockOpen"
@@ -12077,7 +12093,7 @@
         {
           "id": "e06555477631fe29",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 250,
+          "line": 185,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockToggle"
@@ -12085,7 +12101,7 @@
         {
           "id": "7e2e230de11fc9de",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 256,
+          "line": 191,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockClose"
@@ -12093,7 +12109,7 @@
         {
           "id": "ea1acf75965c7be3",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 262,
+          "line": 197,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "gallery"
@@ -12101,7 +12117,7 @@
         {
           "id": "462a550cfe3f9745",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 300,
+          "line": 235,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "galleryOpen"
@@ -12109,7 +12125,7 @@
         {
           "id": "c356caba8e6ac3a7",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 306,
+          "line": 241,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "filemanager"
@@ -12117,14 +12133,14 @@
         {
           "id": "85696eeabcab3db1",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 326,
+          "line": 261,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "fileManagerOpen"
         }
       ],
       "path": "qml/ryoku/StandaloneApps.qml",
-      "sha256": "407f364ccf9071248a67b0307ccefe4823937bf24a6d1bb48f0940ced3cca0ad"
+      "sha256": "74fb528cf83f8545692d93fd73d7c0f4afee0ea748e43374df4f5cb7637e6736"
     },
     {
       "inventory": [
@@ -12355,6 +12371,33 @@
       ],
       "path": "qml/services/WellbeingService.qml",
       "sha256": "5c3ae293759734f334cc391fc78646aac62a198f7ccd49caafb9ab5555d9b96c"
+    },
+    {
+      "inventory": [
+        {
+          "id": "d2bad0e25ce361af",
+          "source": "qml/modules/common/utils/ScreenshotAction.qml",
+          "line": 97,
+          "chord": "",
+          "definition": "+ `${cleanup}`];"
+        }
+      ],
+      "path": "qml/modules/common/utils/ScreenshotAction.qml",
+      "sha256": "3d3b3cf0d6cc4430e3e326ddc1b28f08bd64e9dae5185e1cecb2b4bf5b1bf369"
+    },
+    {
+      "inventory": [
+        {
+          "id": "2555e05700559b2c",
+          "source": "qml/services/Todo.qml",
+          "line": 1044,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "todo"
+        }
+      ],
+      "path": "qml/services/Todo.qml",
+      "sha256": "86a6cda850886ec4db6d962e8f5b6030c9029ad42f726f7bc3b8db95ec5dfc2f"
     }
   ]
 }

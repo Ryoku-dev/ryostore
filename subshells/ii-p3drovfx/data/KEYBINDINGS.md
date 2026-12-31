@@ -647,64 +647,67 @@ Unported definitions below are audit findings, not working shortcut claims.
 | ${HKBESCAPELUASTRING(COMBO)} | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | NO VALID KEYBINDS FOUND. USE LUA HL.BIND(...), HYPRLAND.CONF (BIND = ...), OR SUPER+KEY: DISPATCHER [ARG]. | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
+| dynamic / unnamed | hyprctl dispatch global quickshell:cheatsheetToggle | ported | Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | hyprctl dispatch global quickshell:cheatsheetOpen | ported | Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | hyprctl dispatch global quickshell:cheatsheetClose | ported | Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
+| dynamic / unnamed | not ported | excluded | appSearch IPC: search diagnostics that need arguments or only report. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
-| dynamic / unnamed | not ported | unported | New in an upstream update: record its working command, or why it is left out. |
+| dynamic / unnamed | qs -c shell ipc call hotspot stop | ported | The loaded component exposes hotspot.stop() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
+| dynamic / unnamed | qs -c shell ipc call iiLinkUsb rescan | ported | The loaded component exposes iiLinkUsb.rescan() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
+| dynamic / unnamed | not ported | excluded | fileTransfer IPC. Its method requires caller-supplied arguments. |
+| dynamic / unnamed | not ported | excluded | spaceSession IPC. Every method requires caller-supplied arguments. |
+| dynamic / unnamed | qs -c shell ipc call wellbeing takeBreak | ported | The loaded component exposes wellbeing.takeBreak() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
+| dynamic / unnamed | not ported | excluded | Rebuilds ii&#x27;s own Quickshell package; Ryoku ships and updates Quickshell, so the service is left out. |
+| dynamic / unnamed | not ported | excluded | todo IPC. Every method takes a payload supplied by the caller. |
+| dynamic / unnamed | not ported | excluded | phoneShare IPC. It reports the route or sends files the caller names; no visible keyboard action. |
 
 ## Upstream definitions
 
 ### qml/GlobalStates.qml
 
-- L1856 `IpcHandler {`; keys: dynamic (7923a3dc7e26c33d)
-- L1888 `IpcHandler {`; keys: dynamic (1db27704cadaf2be)
-- L1908 `IpcHandler {`; keys: dynamic (e794a142b458681a)
-- L1952 `IpcHandler {`; keys: dynamic (ecca019ba13942b9)
-- L1979 `GlobalShortcut {`; keys: dynamic (0456140836f5e310)
-- L2028 `IpcHandler {`; keys: dynamic (717acbf4d39586c4)
-- L2065 `GlobalShortcut {`; keys: dynamic (3436c3e49ffb0eae)
-- L2248 `IpcHandler {`; keys: dynamic (31bc45941f3bcd5f)
-- L2272 `IpcHandler {`; keys: dynamic (4f8683ae2aad0449)
-- L2288 `IpcHandler {`; keys: dynamic (afa67f9976c3ccfd)
-- L2309 `IpcHandler {`; keys: dynamic (93d23af65ff0b9fb)
-- L2344 `GlobalShortcut {`; keys: dynamic (f2fa7007b0127654)
-- L2931 `IpcHandler {`; keys: dynamic (e522320e1d2f9fe1)
-- L3507 `IpcHandler {`; keys: dynamic (e9a566fd75e0bcdf)
-- L3653 `IpcHandler {`; keys: dynamic (94c253dd536b518a)
-- L3672 `GlobalShortcut {`; keys: dynamic (721f759ea85b171d)
-- L3678 `GlobalShortcut {`; keys: dynamic (49a8f57a223f1e2e)
-- L3685 `IpcHandler {`; keys: dynamic (62ba6a06e6421471)
-- L3703 `IpcHandler {`; keys: dynamic (1eef4be4c33f2853)
-- L3716 `IpcHandler {`; keys: dynamic (a4fea2a0b504662e)
-- L3733 `IpcHandler {`; keys: dynamic (240bfec6e7d3dbf0)
-- L3747 `GlobalShortcut {`; keys: dynamic (b3c20b7e9a1746cf)
-- L3754 `GlobalShortcut {`; keys: dynamic (882331028618ff96)
-- L3761 `GlobalShortcut {`; keys: dynamic (1435f7a9ed413b75)
-- L3770 `GlobalShortcut {`; keys: dynamic (9281a59032246182)
-- L3777 `GlobalShortcut {`; keys: dynamic (7d90b7d20a9e1d0a)
-- L3784 `GlobalShortcut {`; keys: dynamic (4171a591f1eb25ad)
-- L3792 `GlobalShortcut {`; keys: dynamic (74014a9180fb7e9f)
-- L3811 `IpcHandler {`; keys: dynamic (bde675e1099dae7e)
-- L3827 `GlobalShortcut {`; keys: dynamic (c7741e770d642e93)
-- L3834 `IpcHandler {`; keys: dynamic (0ec8e03fa9c1d32f)
+- L2075 `IpcHandler {`; keys: dynamic (7923a3dc7e26c33d)
+- L2107 `IpcHandler {`; keys: dynamic (1db27704cadaf2be)
+- L2127 `IpcHandler {`; keys: dynamic (e794a142b458681a)
+- L2171 `IpcHandler {`; keys: dynamic (ecca019ba13942b9)
+- L2198 `GlobalShortcut {`; keys: dynamic (0456140836f5e310)
+- L2247 `IpcHandler {`; keys: dynamic (717acbf4d39586c4)
+- L2284 `GlobalShortcut {`; keys: dynamic (3436c3e49ffb0eae)
+- L2466 `IpcHandler {`; keys: dynamic (31bc45941f3bcd5f)
+- L2544 `IpcHandler {`; keys: dynamic (4f8683ae2aad0449)
+- L2560 `IpcHandler {`; keys: dynamic (afa67f9976c3ccfd)
+- L2581 `IpcHandler {`; keys: dynamic (93d23af65ff0b9fb)
+- L2616 `GlobalShortcut {`; keys: dynamic (f2fa7007b0127654)
+- L3201 `IpcHandler {`; keys: dynamic (e522320e1d2f9fe1)
+- L3773 `IpcHandler {`; keys: dynamic (e9a566fd75e0bcdf)
+- L3915 `IpcHandler {`; keys: dynamic (94c253dd536b518a)
+- L3934 `GlobalShortcut {`; keys: dynamic (721f759ea85b171d)
+- L3940 `GlobalShortcut {`; keys: dynamic (49a8f57a223f1e2e)
+- L3947 `IpcHandler {`; keys: dynamic (62ba6a06e6421471)
+- L3965 `IpcHandler {`; keys: dynamic (1eef4be4c33f2853)
+- L3978 `IpcHandler {`; keys: dynamic (a4fea2a0b504662e)
+- L3995 `IpcHandler {`; keys: dynamic (240bfec6e7d3dbf0)
+- L4009 `GlobalShortcut {`; keys: dynamic (b3c20b7e9a1746cf)
+- L4016 `GlobalShortcut {`; keys: dynamic (882331028618ff96)
+- L4023 `GlobalShortcut {`; keys: dynamic (1435f7a9ed413b75)
+- L4032 `GlobalShortcut {`; keys: dynamic (9281a59032246182)
+- L4039 `GlobalShortcut {`; keys: dynamic (7d90b7d20a9e1d0a)
+- L4046 `GlobalShortcut {`; keys: dynamic (4171a591f1eb25ad)
+- L4054 `GlobalShortcut {`; keys: dynamic (74014a9180fb7e9f)
+- L4073 `IpcHandler {`; keys: dynamic (bde675e1099dae7e)
+- L4089 `GlobalShortcut {`; keys: dynamic (c7741e770d642e93)
+- L4096 `IpcHandler {`; keys: dynamic (0ec8e03fa9c1d32f)
 
 ### qml/modules/common/Appearance.qml
 
-- L413 `+ &quot;\|\| hyprctl eval &#x27;hl.config({ decoration = { blur = { enabled = true } } })&#x27;&quot;]`; keys: dynamic (82a5b7757139640e)
+- L300 `+ &quot;groupbar = { [&#x27;col.active&#x27;] = &#x27;&quot; + hyprActive + &quot;&#x27; } }&quot;);`; keys: dynamic (4a9a037206030f32)
+- L435 `+ &quot;\|\| hyprctl eval &#x27;hl.config({ decoration = { blur = { enabled = true } } })&#x27;&quot;]`; keys: dynamic (82a5b7757139640e)
 
 ### qml/modules/common/DevToolsRegistry.qml
 
@@ -876,11 +879,11 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/modules/ii/onScreenDisplay/OnScreenDisplay.qml
 
-- L282 `GlobalShortcut {`; keys: dynamic (8156fd83e8e1e10c)
-- L288 `GlobalShortcut {`; keys: dynamic (5aee68e8ef10c2a3)
-- L1245 `IpcHandler {`; keys: dynamic (10a5309f98c22060)
-- L1273 `GlobalShortcut {`; keys: dynamic (3478e9391d1fea59)
-- L1279 `GlobalShortcut {`; keys: dynamic (de63b5d7075fb39a)
+- L262 `GlobalShortcut {`; keys: dynamic (8156fd83e8e1e10c)
+- L268 `GlobalShortcut {`; keys: dynamic (5aee68e8ef10c2a3)
+- L1225 `IpcHandler {`; keys: dynamic (10a5309f98c22060)
+- L1253 `GlobalShortcut {`; keys: dynamic (3478e9391d1fea59)
+- L1259 `GlobalShortcut {`; keys: dynamic (de63b5d7075fb39a)
 
 ### qml/modules/ii/onScreenDisplay/minimalist/MinimalistOsd.qml
 
@@ -1028,7 +1031,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/modules/tablet/setup/TabletHelperSetup.qml
 
-- L120 `IpcHandler {`; keys: dynamic (e63a21ff5b9c511d)
+- L108 `IpcHandler {`; keys: dynamic (e63a21ff5b9c511d)
 
 ### qml/modules/waffle/bar/WaffleBar.qml
 
@@ -1152,7 +1155,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/IiLinkService.qml
 
-- L5676 `IpcHandler {`; keys: dynamic (4e81a7f11a734849)
+- L6511 `IpcHandler {`; keys: dynamic (4e81a7f11a734849)
+- L6751 `IpcHandler {`; keys: dynamic (d1bcc080add43b69)
 
 ### qml/services/KdeConnectService.qml
 
@@ -1318,7 +1322,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/TouchGestureService.qml
 
-- L1170 `IpcHandler {`; keys: dynamic (248d68cb3aeb367b)
+- L1155 `IpcHandler {`; keys: dynamic (248d68cb3aeb367b)
 
 ### qml/services/TypeToSearch.qml
 
@@ -1330,7 +1334,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/Wallpapers.qml
 
-- L769 `IpcHandler {`; keys: dynamic (e368746f91a014d6)
+- L770 `IpcHandler {`; keys: dynamic (e368746f91a014d6)
 
 ### qml/services/WindowSwitcher.qml
 
@@ -1489,7 +1493,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/modules/ii/background/BackgroundRoot.qml
 
-- L996 `GlobalShortcut {`; keys: dynamic (342c7c0f4b3e7377)
+- L992 `GlobalShortcut {`; keys: dynamic (342c7c0f4b3e7377)
 
 ### qml/modules/ii/cheatsheet/commands/CheatsheetCommands.qml
 
@@ -1580,10 +1584,10 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/modules/ii/regionSelector/RegionSelection.qml
 
-- L1031 `Shortcut {`; keys: dynamic (62a0607ce70b35ad)
-- L1032 `sequence: &quot;Escape&quot;`; keys: ESCAPE (c4ba0464e25a18b8)
-- L1036 `Shortcut {`; keys: dynamic (e14e2fbc7215d132)
-- L1037 `sequence: &quot;Ctrl+Z&quot;`; keys: CTRL+Z (6803339d9bb991f9)
+- L1037 `Shortcut {`; keys: dynamic (62a0607ce70b35ad)
+- L1038 `sequence: &quot;Escape&quot;`; keys: ESCAPE (c4ba0464e25a18b8)
+- L1042 `Shortcut {`; keys: dynamic (e14e2fbc7215d132)
+- L1043 `sequence: &quot;Ctrl+Z&quot;`; keys: CTRL+Z (6803339d9bb991f9)
 
 ### qml/modules/ii/regionSelector/RegionSelector.qml
 
@@ -1685,17 +1689,17 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/ryoku/StandaloneApps.qml
 
-- L154 `IpcHandler {`; keys: dynamic (878f4fa6416f61e8)
-- L174 `GlobalShortcut {`; keys: dynamic (b17c2b982b00d695)
-- L180 `GlobalShortcut {`; keys: dynamic (8eec32b7415a27c3)
-- L186 `IpcHandler {`; keys: dynamic (082dcb03e202fbaa)
-- L210 `GlobalShortcut {`; keys: dynamic (068b7321ef200b42)
-- L216 `GlobalShortcut {`; keys: dynamic (e06555477631fe29)
-- L222 `GlobalShortcut {`; keys: dynamic (7e2e230de11fc9de)
-- L228 `IpcHandler {`; keys: dynamic (ea1acf75965c7be3)
-- L266 `GlobalShortcut {`; keys: dynamic (462a550cfe3f9745)
-- L272 `IpcHandler {`; keys: dynamic (c356caba8e6ac3a7)
-- L292 `GlobalShortcut {`; keys: dynamic (85696eeabcab3db1)
+- L123 `IpcHandler {`; keys: dynamic (878f4fa6416f61e8)
+- L143 `GlobalShortcut {`; keys: dynamic (b17c2b982b00d695)
+- L149 `GlobalShortcut {`; keys: dynamic (8eec32b7415a27c3)
+- L155 `IpcHandler {`; keys: dynamic (082dcb03e202fbaa)
+- L179 `GlobalShortcut {`; keys: dynamic (068b7321ef200b42)
+- L185 `GlobalShortcut {`; keys: dynamic (e06555477631fe29)
+- L191 `GlobalShortcut {`; keys: dynamic (7e2e230de11fc9de)
+- L197 `IpcHandler {`; keys: dynamic (ea1acf75965c7be3)
+- L235 `GlobalShortcut {`; keys: dynamic (462a550cfe3f9745)
+- L241 `IpcHandler {`; keys: dynamic (c356caba8e6ac3a7)
+- L261 `GlobalShortcut {`; keys: dynamic (85696eeabcab3db1)
 
 ### qml/apps/calendar/dashboard/spaces/SpaceSheet.qml
 
@@ -1748,8 +1752,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/WellbeingService.qml
 
-- L81 `IpcHandler {`; keys: dynamic (855c7761ae29f4f3)
+- L83 `IpcHandler {`; keys: dynamic (855c7761ae29f4f3)
 
-### qml/services/maintenance/QuickshellRebuild.qml
+### qml/modules/common/utils/ScreenshotAction.qml
 
-- L49 `IpcHandler {`; keys: dynamic (23d28418cddb16a7)
+- L97 `+ &#x27;${cleanup}&#x27;];`; keys: dynamic (d2bad0e25ce361af)
+
+### qml/services/Todo.qml
+
+- L1044 `IpcHandler {`; keys: dynamic (2555e05700559b2c)
