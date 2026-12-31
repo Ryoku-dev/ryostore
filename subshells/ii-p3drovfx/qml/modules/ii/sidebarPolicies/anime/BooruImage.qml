@@ -29,7 +29,7 @@ Button {
     property string previewSourceUrl: root.imageData?.preview_url ?? root.imageData?.sample_url ?? root.imageData?.file_url ?? ""
     property string previewFileName: {
         const url = root.previewSourceUrl;
-        const base = url ? decodeURIComponent(url.substring(url.lastIndexOf('/') + 1)) : "";
+        const base = url ? decodeURIComponent(url.substring(url.lastIndexOf('/') + 1)).split('/').pop() : "";
         return base || root.fileName;
     }
     property string filePath: `${root.previewDownloadPath}/${root.previewFileName}`

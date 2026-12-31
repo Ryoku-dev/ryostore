@@ -42534,8 +42534,8 @@
       "destination": "qml/modules/ii/sidebarPolicies/anime/BooruImage.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "7fafaa743f918f621a4ac7ef888e4717c80a990a8f9717707ad3b9cae201c228",
-      "size": 9134,
+      "sha256": "f730af6a7517c7efffb4d260b5c3404ea1ddce0a3a44a93cab3220c78b3121cd",
+      "size": 9151,
       "source": "qml/modules/ii/sidebarPolicies/anime/BooruImage.qml"
     },
     {
@@ -62323,7 +62323,7 @@
       ]
     },
     "desktop": {
-      "bytes": 101763145,
+      "bytes": 101763162,
       "files": [
         "data/KEYBINDINGS.md",
         "data/apps.json",
