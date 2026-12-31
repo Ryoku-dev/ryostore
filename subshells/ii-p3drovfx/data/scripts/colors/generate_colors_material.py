@@ -2,16 +2,10 @@
 import argparse
 import math
 import json
+import os
 import re
+import subprocess
 import sys
-from PIL import Image
-from materialyoucolor.quantize import QuantizeCelebi
-from materialyoucolor.score.score import Score
-from materialyoucolor.hct import Hct
-from materialyoucolor.dynamiccolor.material_dynamic_colors import MaterialDynamicColors
-from materialyoucolor.utils.color_utils import (rgba_from_argb, argb_from_rgb, argb_from_rgba)
-from materialyoucolor.utils.math_utils import (sanitize_degrees_double, difference_degrees, rotation_direction)
-
 parser = argparse.ArgumentParser(description='Color generation script')
 parser.add_argument('--path', type=str, default=None, help='generate colorscheme from image')
 parser.add_argument('--size', type=int , default=128 , help='bitmap image size')
@@ -34,6 +28,68 @@ parser.add_argument('--all-previews', type=str, default=None, help='generate pre
 parser.add_argument('--request-token', type=str, default=None, help='file whose content must still equal --request-value when the all-previews write completes')
 parser.add_argument('--request-value', type=str, default=None, help='token this invocation was launched with, used to detect a superseding wallpaper switch')
 args = parser.parse_args()
+
+# The shell only asks for previews. Matugen, which Ryoku ships, makes them; the
+# Material library further down is not installed on Ryoku.
+def matugen_preview(scheme):
+    if scheme in ('auto', 'scheme-auto'):
+        scheme = 'scheme-tonal-spot'
+    elif scheme == 'scheme-intense':
+        scheme = 'scheme-fidelity'
+    source = ['image', args.path, '--source-color-index', '0'] if args.path else ['color', 'hex', args.color]
+    out = subprocess.run(['bash', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'matugen.sh'),
+                          *source, '--dry-run', '-q', '-j', 'hex', '-t', scheme],
+                         check=True, capture_output=True, text=True).stdout
+    colors = json.loads(out)['colors']
+    return {role: colors[role][args.mode]['color']
+            for role in ('primary', 'primary_container', 'secondary', 'tertiary')}
+
+if args.preview:
+    print(json.dumps(matugen_preview(args.scheme)))
+    sys.exit(0)
+
+if args.all_previews:
+    from concurrent.futures import ThreadPoolExecutor
+    all_schemes = ['scheme-auto', 'scheme-content', 'scheme-tonal-spot', 'scheme-fidelity', 'scheme-intense', 'scheme-vibrant', 'scheme-fruit-salad', 'scheme-expressive', 'scheme-rainbow', 'scheme-neutral', 'scheme-monochrome']
+    with ThreadPoolExecutor() as pool:
+        previews = dict(zip(all_schemes, pool.map(matugen_preview, all_schemes)))
+    if args.request_token and args.request_value:
+        try:
+            with open(args.request_token, 'r') as f:
+                current_token = f.read().strip()
+        except Exception:
+            current_token = None
+        try:
+            is_stale = current_token is not None and int(current_token) > int(args.request_value)
+        except ValueError:
+            is_stale = False
+        if is_stale:
+            print(
+                "Skipping stale all-previews write (superseded by a newer wallpaper change)",
+                file=sys.stderr,
+            )
+            sys.exit(75)
+
+    try:
+        out_dir = os.path.dirname(args.all_previews)
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+        tmp_path = args.all_previews + ".tmp"
+        with open(tmp_path, 'w') as f:
+            json.dump(previews, f, indent=2)
+        os.replace(tmp_path, args.all_previews)
+    except Exception as e:
+        print(f"Error saving all previews: {e}")
+    sys.exit(0)
+
+from PIL import Image
+from materialyoucolor.quantize import QuantizeCelebi
+from materialyoucolor.score.score import Score
+from materialyoucolor.hct import Hct
+from materialyoucolor.dynamiccolor.material_dynamic_colors import MaterialDynamicColors
+from materialyoucolor.utils.color_utils import (rgba_from_argb, argb_from_rgb, argb_from_rgba)
+from materialyoucolor.utils.math_utils import (sanitize_degrees_double, difference_degrees, rotation_direction)
+
 
 rgba_to_hex = lambda rgba: "#{:02X}{:02X}{:02X}".format(rgba[0], rgba[1], rgba[2])
 argb_to_hex = lambda argb: "#{:02X}{:02X}{:02X}".format(*map(round, rgba_from_argb(argb)))
@@ -159,89 +215,6 @@ else:
         argb = hex_to_argb("#3b82f6")
         hct = Hct.from_int(argb)
 
-if args.all_previews:
-    import os
-    auto_scheme = resolve_auto_scheme(args.path)
-
-    def get_scheme_class(name):
-        if name == 'scheme-auto':
-            name = auto_scheme
-        if name == 'scheme-tonal-spot':
-            from materialyoucolor.scheme.scheme_tonal_spot import SchemeTonalSpot as S
-        elif name == 'scheme-fruit-salad':
-            from materialyoucolor.scheme.scheme_fruit_salad import SchemeFruitSalad as S
-        elif name == 'scheme-expressive':
-            from materialyoucolor.scheme.scheme_expressive import SchemeExpressive as S
-        elif name == 'scheme-monochrome':
-            from materialyoucolor.scheme.scheme_monochrome import SchemeMonochrome as S
-        elif name == 'scheme-rainbow':
-            from materialyoucolor.scheme.scheme_rainbow import SchemeRainbow as S
-        elif name == 'scheme-neutral':
-            from materialyoucolor.scheme.scheme_neutral import SchemeNeutral as S
-        elif name in ('scheme-fidelity', 'scheme-intense'):
-            from materialyoucolor.scheme.scheme_fidelity import SchemeFidelity as S
-        elif name == 'scheme-content':
-            from materialyoucolor.scheme.scheme_content import SchemeContent as S
-        elif name == 'scheme-vibrant':
-            from materialyoucolor.scheme.scheme_vibrant import SchemeVibrant as S
-        else:
-            from materialyoucolor.scheme.scheme_tonal_spot import SchemeTonalSpot as S
-        return S
-
-    all_schemes = ['scheme-auto', 'scheme-content', 'scheme-tonal-spot', 'scheme-fidelity', 'scheme-intense', 'scheme-vibrant', 'scheme-fruit-salad', 'scheme-expressive', 'scheme-rainbow', 'scheme-neutral', 'scheme-monochrome']
-    previews = {}
-    for s_name in all_schemes:
-        SClass = get_scheme_class(s_name)
-        s_obj = SClass(hct, darkmode, 0.0)
-        m_colors = {}
-        for c_key in vars(MaterialDynamicColors).keys():
-            c_item = getattr(MaterialDynamicColors, c_key)
-            if hasattr(c_item, "get_hct"):
-                m_colors[c_key] = rgba_to_hex(c_item.get_hct(s_obj).to_rgba())
-
-        if s_name == 'scheme-intense':
-            _intense_accent_tokens = ['primary', 'primaryContainer', 'secondary']
-            _accent_factor = 3.0 if not darkmode else 2.5
-            for token in _intense_accent_tokens:
-                if token in m_colors:
-                    argb_val = hex_to_argb(m_colors[token])
-                    m_colors[token] = argb_to_hex(boost_chroma_tone(argb_val, chroma=_accent_factor))
-
-        previews[s_name] = {
-            "primary": m_colors.get("primary", "transparent"),
-            "primary_container": m_colors.get("primaryContainer", "transparent"),
-            "secondary": m_colors.get("secondary", "transparent"),
-            "tertiary": m_colors.get("tertiary", "transparent")
-        }
-
-    if args.request_token and args.request_value:
-        try:
-            with open(args.request_token, 'r') as f:
-                current_token = f.read().strip()
-        except Exception:
-            current_token = None
-        try:
-            is_stale = current_token is not None and int(current_token) > int(args.request_value)
-        except ValueError:
-            is_stale = False
-        if is_stale:
-            print(
-                "Skipping stale all-previews write (superseded by a newer wallpaper change)",
-                file=sys.stderr,
-            )
-            sys.exit(75)
-
-    try:
-        out_dir = os.path.dirname(args.all_previews)
-        if out_dir:
-            os.makedirs(out_dir, exist_ok=True)
-        tmp_path = args.all_previews + ".tmp"
-        with open(tmp_path, 'w') as f:
-            json.dump(previews, f, indent=2)
-        os.replace(tmp_path, args.all_previews)
-    except Exception as e:
-        print(f"Error saving all previews: {e}")
-
 if args.scheme == 'scheme-auto':
     args.scheme = resolve_auto_scheme(args.path)
 
@@ -314,14 +287,6 @@ else:
     material_colors['successContainer'] = '#D1E8D5'
     material_colors['onSuccessContainer'] = '#0C1F13'
 
-if args.preview:
-    print(json.dumps({
-        "primary": material_colors.get("primary"),
-        "primary_container": material_colors.get("primaryContainer"),
-        "secondary": material_colors.get("secondary"),
-        "tertiary": material_colors.get("tertiary")
-    }))
-    exit(0)
 
 # Terminal Colors
 use_palette_roles = palette and (args.palette_mode or args.mode) == args.mode

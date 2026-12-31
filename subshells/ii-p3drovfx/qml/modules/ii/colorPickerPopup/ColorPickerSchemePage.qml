@@ -220,7 +220,7 @@ ColumnLayout {
             visible: root.generatorFailed
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignHCenter
-            text: Translation.tr("Needs the Python package materialyoucolor, which Ryoku does not install.")
+            text: Translation.tr("Matugen could not build schemes from this colour.")
         }
 
         ColumnLayout {

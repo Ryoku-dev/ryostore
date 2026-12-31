@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,6 +25,33 @@ class NoVenv(unittest.TestCase):
 
     def test_generator_does_not_start_in_the_maker_venv(self):
         self.assertNotIn("ILLOGICAL", (SCRIPTS / "colors/generate_colors_material.py").read_text().splitlines()[0])
+
+    def test_previews_need_only_matugen(self):
+        # -I and the poisoned modules: neither Material library nor Pillow, only a matugen
+        roles = ("primary", "primary_container", "secondary", "tertiary")
+        answer = {r: {"dark": {"color": "#111111"}, "light": {"color": "#eeeeee"}} for r in roles}
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "matugen"
+            fake.write_text("#!/bin/sh\n[ \"$1\" = --version ] && echo 'matugen 999.0' && exit\n"
+                            f"cat <<'J'\n{json.dumps({'colors': answer})}\nJ\n")
+            fake.chmod(0o755)
+            env = {"PATH": f"{tmp}:/usr/bin:/bin", "HOME": tmp}
+            run = ("import runpy, sys; sys.modules['materialyoucolor'] = sys.modules['PIL'] = None; "
+                   "sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')")
+
+            def colours(script, *args):
+                out = subprocess.run([sys.executable, "-I", "-c", run, str(SCRIPTS / "colors" / script), *args],
+                                     env=env, check=True, capture_output=True, text=True).stdout
+                return json.loads(out)
+
+            self.assertEqual(colours("generate_colors_material.py", "--path", "w.png", "--preview"),
+                             dict.fromkeys(roles, "#111111"))
+            target = Path(tmp) / "previews.json"
+            subprocess.run([sys.executable, "-I", "-c", run, str(SCRIPTS / "colors/generate_colors_material.py"),
+                            "--path", "w.png", "--mode", "light", "--all-previews", str(target)], env=env, check=True)
+            self.assertEqual(json.loads(target.read_text())["scheme-intense"], dict.fromkeys(roles, "#eeeeee"))
+            schemes = colours("color_overrides.py", "schemes", "--color", "#4285f4")
+            self.assertEqual(schemes["scheme-content"]["dark"]["primary"], "#111111")
 
 
 if __name__ == "__main__":
