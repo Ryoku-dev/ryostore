@@ -8065,7 +8065,7 @@ Singleton {
 
             // Standalone ii Programs (apps/programs.qml): installed programs and uninstalling them.
             property JsonObject programsApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 

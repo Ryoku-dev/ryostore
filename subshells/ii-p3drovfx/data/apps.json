@@ -6,6 +6,7 @@
   {"id": "music", "name": "Music", "icon": "multimedia-audio-player", "entry": "data/scripts/ytmusic/launch.sh", "args": []},
   {"id": "camera", "name": "Camera", "icon": "camera-photo", "entry": "qml/apps/ryoku/launch.sh", "args": ["open", "camera", "1", "-", "-", "open"]},
   {"id": "monitor", "name": "System Monitor", "icon": "utilities-system-monitor", "entry": "qml/apps/ryoku/launch.sh", "args": ["open", "monitor", "1", "-", "-", "open"]},
+  {"id": "programs", "name": "Programs", "icon": "system-software-install", "entry": "qml/apps/ryoku/launch.sh", "args": ["open", "programs", "1", "1240", "780", "open"]},
   {"id": "gallery", "name": "Gallery", "icon": "multimedia-photo-viewer", "entry": "qml/apps/ryoku/launch.sh", "args": ["open", "gallery", "1", "1240", "780", "open", ""]},
   {"id": "filemanager", "name": "Files", "icon": "system-file-manager", "entry": "qml/apps/ryoku/launch.sh", "args": ["open", "filemanager", "1", "1800", "860", "open", ""]}
 ]

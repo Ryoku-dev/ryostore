@@ -4218,6 +4218,14 @@
       "transformed": "8f9cdbc48d9725e88b1ed0e60f445e4ab78cda6ac94213d47b589afc480833dc",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
+    "data/scripts/programs/programs.py": {
+      "blob": "f1e495a2fe582d815e60c790852607163b5f6a54",
+      "path": "scripts/programs/programs.py",
+      "sha256": "454a87e72572ca259c2b192ba0349e6e3964bde538aeaa0aa922d52ef02426fe",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "454a87e72572ca259c2b192ba0349e6e3964bde538aeaa0aa922d52ef02426fe",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
     "data/scripts/rust-helpers.sh": {
       "blob": "5e4d723b07092bbc0f455a464625da90fbe5652e",
       "path": "scripts/rust-helpers.sh",
@@ -11744,6 +11752,62 @@
       "transformed": "be8be64a2d3c87af0b4c0241da0e6995acfa41c31dc67923e033c666d69c8a38",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
+    "qml/apps/programs.qml": {
+      "blob": "5d16dfc7fd5e6d428109cac807d60bb8239fdd1f",
+      "path": "apps/programs.qml",
+      "sha256": "71a694868e5e4822f5b14444ac9828a870eb2be882b052d14a7fa971e2fd79f5",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "a66c18a652be8084d9b3a529ec51147b19d3f872cb26662e49ea968c85f48cdb",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/ProgramsAppContent.qml": {
+      "blob": "cc5efde7b0497ba45cddea9cfb0565c592220e90",
+      "path": "apps/programs/ProgramsAppContent.qml",
+      "sha256": "a580ec40b1b5d0c77c3a1703e4c932daf2b53295c70cb103aa6a731cd5aa4acb",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "6bb91ecc006b700022acec968d3c3e7037ed223fd70ee3d73112d717b0dd59fc",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramIcon.qml": {
+      "blob": "b7c20ae7042b21562875bd969fce73a6e31e23b1",
+      "path": "apps/programs/components/ProgramIcon.qml",
+      "sha256": "eca6196ecc8fd47ef47bee5e79feb7ec1d251b059101c76159be4b665a88f966",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "b859a83f5ea70bfccf1f27968e5a972ae0b541a29cb329c6df5d4581e7e9f36c",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramRow.qml": {
+      "blob": "a92fc572d0f4d545519569ec6ac4980469654166",
+      "path": "apps/programs/components/ProgramRow.qml",
+      "sha256": "0777b62fab1464ffa193d66e2c7b5bcb0c5ba6763875eea0c11fe3df62a7ca22",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "fb8da5468a175ab0fc2d0571134492686ed2ae67136222622b8b61c53b882fdc",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramSheet.qml": {
+      "blob": "da942fe39f758b5ddbedd2966ff70b228d482ce9",
+      "path": "apps/programs/components/ProgramSheet.qml",
+      "sha256": "0614078129f867ba9be2d1532ed665445906978947886dbc5d000d0d08fc2728",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "bb638f298c2dd9d861518ef16f753d221061f2734f5e92978de5a4da145d3b07",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramsRail.qml": {
+      "blob": "9f62080533e923854ba446422327588d953c434c",
+      "path": "apps/programs/components/ProgramsRail.qml",
+      "sha256": "f031ff47e94fce92b9e4e6953b7105359dbe0ab476290fbc03cccc4538383bd9",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "f6b9ca74d6f941c50ae3d90b9ad9ab9525c6bbadb7d8cb58c78583ac71c0d491",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramsStyle.qml": {
+      "blob": "ed50b63ae11be78a0e6ec66c467b202595649a8e",
+      "path": "apps/programs/components/ProgramsStyle.qml",
+      "sha256": "63491d78aa179ad3dd55a392ddf59345688b233d6fbce589abf49327e7786514",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "a9f8590db522dac186b631cd8522d4a2a13eff6e92890b60d2226f2e5cec450e",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
     "qml/apps/services/Ai.qml": {
       "path": "apps/services/Ai.qml",
       "since": "b72962513c8abd42add38139e1837ddd20915fac",
@@ -11965,6 +12029,14 @@
       "sha256": "78980ec092285a586708ba30a6fdaa898bb405ed9fa96697f21618dd15aa7a65",
       "since": "b72962513c8abd42add38139e1837ddd20915fac",
       "transformed": "d4afc70603e70ee4350e030722bd11b09aa24515b8d3c446b589eec076d527a1",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/services/ProgramsService.qml": {
+      "blob": "cc6435a3ffcfbb075c73b8ab3d4d696bdada8d98",
+      "path": "apps/services/ProgramsService.qml",
+      "sha256": "256f6fa0513d34068ecc918659ec9e4b61442c50c35c2a563a76eee8f2332401",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "915742cd90a3353b8065e71f2cb3905c44837f009421d3f52815a357e51658f5",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/services/RemindersService.qml": {
@@ -24489,6 +24561,14 @@
       "since": "b72962513c8abd42add38139e1837ddd20915fac",
       "transformed": "b818476547978d04a7bd5fa97b8fc2be569995f3964763c6d632bb00e03ac9e6",
       "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/modules/common/widgets/shapes/.gitignore": {
+      "blob": "7f4826b46ff5b2b5be9e98b0a867f4441fc1aabc",
+      "path": ".gitignore",
+      "sha256": "d460e722bb2b9d894385ef1fc5d730bc9952fb801a12ccd257c3ddfbb7713db7",
+      "since": "e31ec4cb4ebf6a46b267f5c42eabf6874916fa16",
+      "transformed": "d460e722bb2b9d894385ef1fc5d730bc9952fb801a12ccd257c3ddfbb7713db7",
+      "upstream": "end-4/rounded-polygon-qmljs"
     },
     "qml/modules/common/widgets/shapes/LICENSE": {
       "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",

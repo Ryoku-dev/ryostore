@@ -44,3 +44,4 @@ singleton VitalsTypes 1.0 VitalsTypes.qml
 singleton SoundService 1.0 SoundService.qml
 singleton SpacesService 1.0 SpacesService.qml
 singleton SpecialDates 1.0 SpecialDates.qml
+singleton ProgramsService 1.0 ProgramsService.qml

@@ -255,10 +255,9 @@ Singleton {
     function openMusicApp() { root.callAppHost("openMusicApp", []); }
     function openTextEditorApp(path = "") { root.callAppHost("openTextEditorApp", [path]); }
     function openVideoApp(path = "") { root.callAppHost("openVideoApp", [path]); }
-    // The item does not ship ii's programs app: its switch is off and these do nothing.
-    function openProgramsApp(desktopId = ""): void {}
-    function closeProgramsApp(): void {}
-    function toggleProgramsApp(): void {}
+    function openProgramsApp(desktopId = ""): void { root.callAppHost("openProgramsApp", [desktopId]); }
+    function closeProgramsApp(): void { root.callAppHost("closeProgramsApp", []); }
+    function toggleProgramsApp(): void { root.callAppHost("toggleProgramsApp", []); }
     function openMonitorApp(page = ""): void { root.callAppHost("openMonitorApp", [page]); }
     function closeMonitorApp(): void { root.callAppHost("closeMonitorApp", []); }
     function toggleMonitorApp(): void { root.callAppHost("toggleMonitorApp", []); }

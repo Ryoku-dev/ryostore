@@ -539,6 +539,20 @@
       "sha256": "6e882f417fd055e173616732e41517fcb1c7d0d91af373d585345dba7c2c8fa5",
       "reason": "A test string naming a package manager; nothing is run.",
       "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/data/scripts/programs/programs.py",
+      "sha256": "1d4ce726a24dc67686b3796edc79edb9d37558250628e0792c9d0d61d6084a75",
+      "reason": "The Programs app reads what is installed with these package tools, without root, and removes through ryoku-pkg-remove.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/apps/programs/components/ProgramsStyle.qml",
+      "sha256": "a9f8590db522dac186b631cd8522d4a2a13eff6e92890b60d2226f2e5cec450e",
+      "reason": "The label shown for a program that came from a package tool; nothing is run.",
+      "expires": "2027-06-13"
     }
   ]
 }
