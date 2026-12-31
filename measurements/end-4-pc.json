@@ -1,45 +1,45 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.183,
-      "gpuMB": 123.2,
-      "launchesPerMin": 2.0,
+      "cpuPct": 0.55,
+      "gpuMB": 145.0,
+      "launchesPerMin": 20.0,
       "processes": 1,
-      "pssMB": 171.5,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 14.3
+      "pssMB": 240.7,
+      "unseenPidsPerMin": 5.0,
+      "wakeupsPerSec": 143.7
     },
     "item": {
-      "cpuPct": 0.217,
-      "gpuMB": 126.6,
-      "launchesPerMin": 2.0,
+      "cpuPct": 0.533,
+      "gpuMB": 156.6,
+      "launchesPerMin": 20.0,
       "processes": 1,
-      "pssMB": 176.0,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 12.2
+      "pssMB": 244.7,
+      "unseenPidsPerMin": 6.0,
+      "wakeupsPerSec": 141.1
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.03,
-    "gpuMB": 3.4,
+    "cpuPct": -0.02,
+    "gpuMB": 11.6,
     "launchesPerMin": 0.0,
-    "pssMB": 4.5,
-    "wakeupsPerSec": -2.1
+    "pssMB": 4.0,
+    "wakeupsPerSec": -2.6
   },
   "id": "end-4-pc",
   "leftoverProcesses": [],
   "machine": {
-    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Raphael [Radeon 610M] (rev cb)",
     "outputs": [
-      "winit 1280x800"
+      "HEADLESS-2 1920x1080"
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-14T17:32:57-05:00",
-  "ryoku": "hub-design/tree-sidebar-v1-975-g970f55265-dirty",
+  "measuredAt": "2026-12-31T23:16:21+00:00",
+  "ryoku": "2.1.2.r8902.gdcba2e9 (container without root, Hyprland on a headless tinywl host)",
   "tier": "light",
-  "version": "0.3.1",
+  "version": "0.3.4",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "9331427cc45bad6603cd3ca978435f8ab50faf29",
+  "from": "efec16b0ce2bcf3c65f07462bb398aff29211a6a",
   "rices": [
     {
       "id": "bernina",
@@ -3248,6 +3248,14 @@
           "manifest": "manifest.json",
           "manifestSha256": "ae45bc3f881a52ca444d80b6f8075de33ef8e42908f145306998e1d87587c944",
           "metadata": {
+            "resourceDelta": {
+              "cpuPct": -0.02,
+              "gpuMB": 11.6,
+              "launchesPerMin": 0.0,
+              "pssMB": 4.0,
+              "wakeupsPerSec": -2.6
+            },
+            "resourceTier": "light",
             "standaloneBar": true
           },
           "name": "end-4-PC",
@@ -10817,6 +10825,14 @@
           "manifest": "manifest.json",
           "manifestSha256": "32bcb0ae8a8d9906dc946eec3efee13edf913f3b85a6290855a0d485d3c22d1c",
           "metadata": {
+            "resourceDelta": {
+              "cpuPct": 0.03,
+              "gpuMB": -1.7,
+              "launchesPerMin": 1.0,
+              "pssMB": 82.4,
+              "wakeupsPerSec": 1.8
+            },
+            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "Imi",
