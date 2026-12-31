@@ -134,6 +134,21 @@ class EqualizerRelease(unittest.TestCase):
         self.in_use(False, listed=False)
         self.assertTrue(until(lambda: not self.running()), "EasyEffects stayed after python was removed")
 
+    def selected(self, **parts):
+        config = self.tmp / "config/ryoku"
+        config.mkdir(parents=True, exist_ok=True)
+        (config / "shell.json").write_text(json.dumps(parts))
+
+    def test_a_widget_alone_does_not_keep_it(self):
+        self.selected(bar="python", theme="python")
+        self.eq("preset", "Rock")
+        self.assertTrue(until(lambda: len(self.running()) == 1))
+        time.sleep(0.6)
+        self.assertEqual(len(self.running()), 1, "a selected python bar did not keep it")
+        # switched away, but a python widget placed by hand keeps the item in use
+        self.selected(bar="orpheus", theme="python", themePalette="python-night")
+        self.assertTrue(until(lambda: not self.running()), "EasyEffects stayed for a widget alone")
+
     def test_the_service_python_started_is_stopped(self):
         (self.stub / "has-service").touch()
         self.eq("preset", "Pop")

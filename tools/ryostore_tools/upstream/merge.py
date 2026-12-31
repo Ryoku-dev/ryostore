@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 import difflib
 import hashlib
@@ -13,10 +14,11 @@ from . import carry, causes, follow, hunks, jsonkeys, loads, moves
 from ..imports import _COMMENTS
 from .folders import _entry, broken, listings
 from .gaps import adapter_gaps
-from .model import (ADAPTERS, CONFLICTS, LOCK, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock,
+from .model import (ADAPTERS, CONFLICTS, LOCK, UNCARRIED, WATCH_READERS, Integration, UpstreamError, json_bytes, load_conflicts, load_lock, load_uncarried,
                     local_path, lock_value)
 from .needs import new_needs
 from .shortcuts import OUTSIDE, describe, label, refresh, undecided
+from .source import blob_id
 from .transform import apply as transform
 
 
@@ -48,6 +50,7 @@ class UpdatePlan:
     settled: list[dict] = field(default_factory=list)
     needs: list[dict] = field(default_factory=list)
     uncarried: list[str] = field(default_factory=list)
+    media: dict = field(default_factory=dict)
 
     @property
     def advanced(self) -> bool:
@@ -103,6 +106,11 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+# what a person sees or hears in a shell, apart from its code: pictures, films, sounds, fonts, colour themes and presets
+_MEDIA = re.compile(r"\.(png|jpe?g|webp|gif|svg|avif|bmp|ico|mp4|webm|ogg|oga|opus|wav|mp3|flac|ttf|otf|woff2?)$"
+                    r"|(^|/)(themes?|colou?r_?schemes?|schemes|presets)/.*\.(json|toml|ya?ml|conf|theme|colors|txt)$", re.I)
+
+
 class _Planner:
     def __init__(self, item: Path, integration: Integration, result: UpdatePlan, sources: dict, held: dict[str, str]):
         self.held = held
@@ -122,6 +130,8 @@ class _Planner:
         self.resolved: set[str] = set()
         self.carried_qmldirs: dict[str, tuple] = {}
         self.candidates: dict[str, tuple] = {}
+        self.unasked = load_uncarried(item)  # left out earlier because nothing named them
+        self.still_unasked = set(self.unasked)
         self.adapter_news: list[str] = []  # the lines upstream added to files Ryoku already owns
         self.by_path = {(row["upstream"], row["path"]): target for target, row in self.lock.items()}
         self.pins = {u.repo: u.revision for u in integration.upstreams}
@@ -348,9 +358,11 @@ class _Planner:
             if base != theirs:
                 seen = (target_old, target, upstream, source, new, theirs, integration.transforms(key_new))
                 is_qmldir = target.endswith("qmldir")
-                if (status == "A" and ref is None and theirs is not None and not is_qmldir and "*" in adapter["target"]
+                unasked = target in self.unasked or target_old in self.unasked
+                if ((unasked or status == "A" and ref is None) and not is_qmldir and "*" in adapter["target"]
                         and not local_path(self.item, target).exists() and not local_path(self.item, f"{ADAPTERS}/{target}").exists()):
-                    self.candidates[target] = (key_new, base, theirs, row)
+                    if theirs is not None:  # else upstream removed a file the port never had
+                        self.candidates[target] = (key_new, None, theirs, row)
                     return
                 if theirs is not None and not is_qmldir:
                     old_lines = set((base or b"").splitlines())
@@ -496,7 +508,17 @@ class _Planner:
             self.settle(seen, "the qmldir has upstream's new lines" + left)
 
     def uncarried(self) -> None:
-        """A new file in a folder Ryoku owns, that nothing Ryoku has or gets would load, is listed and not asked about."""
+        """A new file in a folder Ryoku owns, that nothing Ryoku has or gets would load, is listed and not asked about.
+        It is remembered, so a later change that starts naming it gets it asked about."""
+        for target in sorted(self.unasked - set(self.candidates)):
+            owner = self.after.get(target)
+            if not owner or not self.integration.adapter(target) or local_path(self.item, target).exists():
+                continue
+            source = self.sources[owner[0]]
+            theirs = source.read(source.head, self.integration.upstream(owner[0]).repo_path(owner[1]))
+            if theirs is not None:
+                self.candidates[target] = (self.integration.key(*owner), None, theirs, {})
+        self.still_unasked = set()
         if not self.candidates:
             return
         texts = [path.read_text(errors="replace") for path in self.item.rglob("*") if path.is_file() and not path.is_symlink()
@@ -509,7 +531,9 @@ class _Planner:
         for target, (key, base, theirs, row) in sorted(self.candidates.items()):
             if target in skipped:
                 row["disposition"] = "not carried"
-                self.result.uncarried.append(target)
+                self.still_unasked.add(target)
+                if target not in self.unasked:
+                    self.result.uncarried.append(target)
             else:
                 self.adapter_carry(target, key, None, base, theirs)
 
@@ -548,6 +572,31 @@ class _Planner:
         """The folder a mapped upstream link names."""
         source = self.sources[repo]
         return getattr(source, "links", {}).get(source.head, {}).get(self.integration.upstream(repo).repo_path(path))
+
+    def media(self) -> None:
+        """How many pictures, sounds, fonts and themes the maker has, how many the item has, and each new one it
+        does not have, with why. None is left out without a line."""
+        have = {blob_id(data) for data in self.result.writes.values() if data is not None}
+        have |= {blob_id(path.read_bytes()) for path in self.item.rglob("*") if path.is_file() and not path.is_symlink()}
+        theirs = here = 0
+        left = []
+        for upstream in self.integration.upstreams:
+            source = self.sources[upstream.repo]
+            old = {oid for _, oid in source.files(upstream.revision).values()}
+            for path, (_, oid) in sorted(source.files(source.head).items()):
+                if not _MEDIA.search(path):
+                    continue
+                theirs += 1
+                inside = upstream.item_path(path)
+                key = self.integration.key(upstream.repo, path if inside is None else inside)
+                target = inside and self.locate(upstream.repo, inside)
+                # by content, so a copy under another name counts; by place, so Ryoku's edited copy does
+                if oid in have or target and (self.result.writes[target] is not None if target in self.result.writes
+                                              else local_path(self.item, target).exists()):
+                    here += 1
+                elif oid not in old:
+                    left.append(f"{key}: {self.integration.excluded(key) or 'no place in the port yet'}")
+        self.result.media = {"theirs": theirs, "here": here, "left": left}
 
     def owned_listings(self) -> dict[str, bytes]:
         """Upstream's text, as the port would read it, of each `qmldir` Ryoku keeps."""
@@ -633,19 +682,19 @@ class _Planner:
         self.result.writes.update(listings(self.item, self.result.writes, lambda path: bool(self.integration.adapter(path)), self.owned_listings))
         self.qmldirs()
         for path, name, place in broken(self.item, self.result.writes, self.modules):
-            if self.type_dropped(path, name):
-                self.result.settled.append({"file": path, "line": 0, "how": f"uses {name}, which upstream {'moved' if place else 'removed'}; "
-                                            "the file is held or removed, and upstream's new text no longer uses it"})
+            said = f"uses {name}, which upstream {'moved to ' + place if place else 'removed'}"
+            if row := self.waiting_row(path, name):
+                row.setdefault("also", []).append(f"its old copy {said}, so it is broken until this is done")
                 continue
-            self.conflict(path, path, f"uses {name}, which upstream {'moved to ' + place if place else 'removed'}", "broken")
+            self.conflict(path, path, said, "broken")
 
-    def type_dropped(self, path: str, name: str) -> bool:
-        """Whether the file waits on its own row and what upstream has for it now no longer names the type."""
+    def waiting_row(self, path: str, name: str) -> dict | None:
+        """The row of a held or removed file whose update no longer names the type, so it needs no row of its own."""
         held = path in self.refused
-        if not held and not any(row["target"] == path and row["kind"] == "removed" for row in self.result.conflicts):
-            return False
         theirs = self.refused[path].decode(errors="replace") if held else ""
-        return not re.search(rf"\b{re.escape(name)}\b", _COMMENTS.sub("", theirs))
+        if re.search(rf"\b{re.escape(name)}\b", _COMMENTS.sub("", theirs)):
+            return None
+        return next((row for row in self.result.conflicts if row["target"] == path and (held or row["kind"] == "removed")), None)
 
     def keep(self, target, ref, base) -> None:
         """A conflicted or moved file keeps its old content, so its merge base stays where it was."""
@@ -678,7 +727,7 @@ class _Planner:
         self.result.needs = new_needs(self.item, incoming, self.modules)
 
     def adapter_gaps(self) -> None:
-        """Merged files that start using something upstream gave an adapter's source and the adapter lacks."""
+        """Merged files that start using something upstream has in a file Ryoku keeps different and that file lacks."""
         def text(data: bytes | None) -> str:
             return (data or b"").decode(errors="replace")
 
@@ -688,22 +737,28 @@ class _Planner:
 
         files = {target: (text(local(target)), text(data)) for target, data in self.result.writes.items()
                  if data is not None and target.endswith((".qml", ".js", ".mjs"))}
-        owners = {target: owner for target, owner in self.after.items() if target.endswith(".qml") and self.integration.adapter(target)}
+        # a type name two files share could mean either, so only adapters are trusted by name then
+        names = Counter(target.rsplit("/", 1)[-1] for target in self.after)
+        mentioned = {word for _, after in files.values() for word in re.findall(r"\w+", after)}
+        owners = {target: owner for target, owner in self.after.items() if target.endswith(".qml") and (
+            self.integration.adapter(target) or (names[target.rsplit("/", 1)[-1]] == 1 and local_path(self.item, target).is_file()
+                                                 and target.rsplit("/", 1)[-1][:-4] in mentioned))}
         if not files or not owners:
             return
         for upstream in self.integration.upstreams:
             self.sources[upstream.repo].prefetch(self.sources[upstream.repo].head, {upstream.repo_path(p) for r, p in owners.values() if r == upstream.repo})
-        adapters = {}
+        kept, own = {}, {target for target in owners if self.integration.adapter(target)}
         for target, (repo, path) in owners.items():
             ours = self.result.writes.get(target) or local(target)
             try:
                 theirs = self.sources[repo].read(self.sources[repo].head, self.integration.upstream(repo).repo_path(path))
             except UpstreamError:
                 continue
-            if ours is not None and theirs is not None:
-                adapters[target] = (text(ours), text(theirs))
-        for target, members in sorted(adapter_gaps(adapters, files).items()):
-            self.conflict(self.integration.key(*self.after[target]), target, f"the Ryoku adapter lacks {len(members)} member(s) that merged files now use", "adapter",
+            if ours is not None and theirs is not None and ours != theirs:
+                kept[target] = (text(ours), text(theirs))
+        for target, members in sorted(adapter_gaps(kept, files, own).items()):
+            who = "the Ryoku adapter" if target in own else "Ryoku's copy"
+            self.conflict(self.integration.key(*self.after[target]), target, f"{who} lacks {len(members)} member(s) that merged files now use", "adapter",
                           items=[f"{member} (used by {', '.join(sorted(paths)[:3])}{' and more' if len(paths) > 3 else ''})" for member, paths in sorted(members.items())])
 
     def watches(self) -> None:
@@ -735,6 +790,8 @@ class _Planner:
         conflicts = result.conflicts = causes.fold(conflicts)
         if conflicts != self.listed:
             result.writes[CONFLICTS] = json_bytes({"schema": 1, "conflicts": conflicts}) if conflicts else None
+        if self.still_unasked != self.unasked:
+            result.writes[UNCARRIED] = json_bytes({"schema": 1, "files": sorted(self.still_unasked)}) if self.still_unasked else None
         if json.dumps(self.lock, sort_keys=True) != self.original_lock:
             result.writes[LOCK] = json_bytes(lock_value(self.lock))
         if self.ledger != self.original_ledger:
@@ -772,6 +829,7 @@ def plan_update(item: Path, integration: Integration, sources: dict, held: dict[
     planner.shortcuts()
     planner.needs()
     planner.adapter_gaps()
+    planner.media()
     planner.watches()
     planner.finish()
     result.revision = result.revisions[integration.repository]

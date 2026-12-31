@@ -43,6 +43,10 @@ ContentPage {
         }
     }
 
+    MakerFontButton {
+        font: "nagasaki"
+    }
+
     ContentSection {
         title: Translation.tr("Nagasaki Clock Settings")
         icon: "schedule"

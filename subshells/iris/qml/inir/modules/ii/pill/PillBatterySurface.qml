@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell.Services.UPower
 import inir.modules.common
 import inir.services
 import inir.modules.common.pill
@@ -200,27 +199,6 @@ PillSurface {
                 visible: PillBattery.capacityWh >= 1
                 label: Translation.tr("Capacity")
                 value: PillBattery.capacityWh.toFixed(1) + " Wh"
-            }
-        }
-
-        // Without a daemon (TLP and the like) there is no mode to choose, and PowerProfiles is never touched.
-        Loader {
-            active: PowerProfilePersistence.available
-            visible: active
-            sourceComponent: Item {
-                implicitWidth: modes.width
-                implicitHeight: modes.height + 12 * root.s
-                SettingsSeg {
-                    id: modes
-                    y: 12 * root.s
-                    s: root.s
-                    flushLeft: true
-                    maxWidth: content.width + edgePad
-                    options: [{ value: PowerProfile.PowerSaver, label: Translation.tr("Saver") }, { value: PowerProfile.Balanced, label: Translation.tr("Balanced") }]
-                        .concat(PowerProfiles.hasPerformanceProfile ? [{ value: PowerProfile.Performance, label: Translation.tr("Performance") }] : [])
-                    value: PowerProfiles.profile
-                    onPicked: value => PowerProfiles.profile = value
-                }
             }
         }
     }

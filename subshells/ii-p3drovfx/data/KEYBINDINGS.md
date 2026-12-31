@@ -667,42 +667,43 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Rebuilds ii&#x27;s own Quickshell package; Ryoku ships and updates Quickshell, so the service is left out. |
 | dynamic / unnamed | not ported | excluded | todo IPC. Every method takes a payload supplied by the caller. |
 | dynamic / unnamed | not ported | excluded | phoneShare IPC. It reports the route or sends files the caller names; no visible keyboard action. |
+| dynamic / unnamed | not ported | excluded | widgetExtensionManager IPC. Every method requires caller-supplied arguments, and install is refused without the page&#x27;s confirmation. |
 
 ## Upstream definitions
 
 ### qml/GlobalStates.qml
 
-- L2075 `IpcHandler {`; keys: dynamic (7923a3dc7e26c33d)
-- L2107 `IpcHandler {`; keys: dynamic (1db27704cadaf2be)
-- L2127 `IpcHandler {`; keys: dynamic (e794a142b458681a)
-- L2171 `IpcHandler {`; keys: dynamic (ecca019ba13942b9)
-- L2198 `GlobalShortcut {`; keys: dynamic (0456140836f5e310)
-- L2247 `IpcHandler {`; keys: dynamic (717acbf4d39586c4)
-- L2284 `GlobalShortcut {`; keys: dynamic (3436c3e49ffb0eae)
-- L2466 `IpcHandler {`; keys: dynamic (31bc45941f3bcd5f)
-- L2544 `IpcHandler {`; keys: dynamic (4f8683ae2aad0449)
-- L2560 `IpcHandler {`; keys: dynamic (afa67f9976c3ccfd)
-- L2581 `IpcHandler {`; keys: dynamic (93d23af65ff0b9fb)
-- L2616 `GlobalShortcut {`; keys: dynamic (f2fa7007b0127654)
-- L3201 `IpcHandler {`; keys: dynamic (e522320e1d2f9fe1)
-- L3773 `IpcHandler {`; keys: dynamic (e9a566fd75e0bcdf)
-- L3915 `IpcHandler {`; keys: dynamic (94c253dd536b518a)
-- L3934 `GlobalShortcut {`; keys: dynamic (721f759ea85b171d)
-- L3940 `GlobalShortcut {`; keys: dynamic (49a8f57a223f1e2e)
-- L3947 `IpcHandler {`; keys: dynamic (62ba6a06e6421471)
-- L3965 `IpcHandler {`; keys: dynamic (1eef4be4c33f2853)
-- L3978 `IpcHandler {`; keys: dynamic (a4fea2a0b504662e)
-- L3995 `IpcHandler {`; keys: dynamic (240bfec6e7d3dbf0)
-- L4009 `GlobalShortcut {`; keys: dynamic (b3c20b7e9a1746cf)
-- L4016 `GlobalShortcut {`; keys: dynamic (882331028618ff96)
-- L4023 `GlobalShortcut {`; keys: dynamic (1435f7a9ed413b75)
-- L4032 `GlobalShortcut {`; keys: dynamic (9281a59032246182)
-- L4039 `GlobalShortcut {`; keys: dynamic (7d90b7d20a9e1d0a)
-- L4046 `GlobalShortcut {`; keys: dynamic (4171a591f1eb25ad)
-- L4054 `GlobalShortcut {`; keys: dynamic (74014a9180fb7e9f)
-- L4073 `IpcHandler {`; keys: dynamic (bde675e1099dae7e)
-- L4089 `GlobalShortcut {`; keys: dynamic (c7741e770d642e93)
-- L4096 `IpcHandler {`; keys: dynamic (0ec8e03fa9c1d32f)
+- L2071 `IpcHandler {`; keys: dynamic (7923a3dc7e26c33d)
+- L2103 `IpcHandler {`; keys: dynamic (1db27704cadaf2be)
+- L2123 `IpcHandler {`; keys: dynamic (e794a142b458681a)
+- L2167 `IpcHandler {`; keys: dynamic (ecca019ba13942b9)
+- L2194 `GlobalShortcut {`; keys: dynamic (0456140836f5e310)
+- L2243 `IpcHandler {`; keys: dynamic (717acbf4d39586c4)
+- L2280 `GlobalShortcut {`; keys: dynamic (3436c3e49ffb0eae)
+- L2462 `IpcHandler {`; keys: dynamic (31bc45941f3bcd5f)
+- L2540 `IpcHandler {`; keys: dynamic (4f8683ae2aad0449)
+- L2556 `IpcHandler {`; keys: dynamic (afa67f9976c3ccfd)
+- L2577 `IpcHandler {`; keys: dynamic (93d23af65ff0b9fb)
+- L2612 `GlobalShortcut {`; keys: dynamic (f2fa7007b0127654)
+- L3197 `IpcHandler {`; keys: dynamic (e522320e1d2f9fe1)
+- L3769 `IpcHandler {`; keys: dynamic (e9a566fd75e0bcdf)
+- L3911 `IpcHandler {`; keys: dynamic (94c253dd536b518a)
+- L3930 `GlobalShortcut {`; keys: dynamic (721f759ea85b171d)
+- L3936 `GlobalShortcut {`; keys: dynamic (49a8f57a223f1e2e)
+- L3943 `IpcHandler {`; keys: dynamic (62ba6a06e6421471)
+- L3961 `IpcHandler {`; keys: dynamic (1eef4be4c33f2853)
+- L3974 `IpcHandler {`; keys: dynamic (a4fea2a0b504662e)
+- L3991 `IpcHandler {`; keys: dynamic (240bfec6e7d3dbf0)
+- L4005 `GlobalShortcut {`; keys: dynamic (b3c20b7e9a1746cf)
+- L4012 `GlobalShortcut {`; keys: dynamic (882331028618ff96)
+- L4019 `GlobalShortcut {`; keys: dynamic (1435f7a9ed413b75)
+- L4028 `GlobalShortcut {`; keys: dynamic (9281a59032246182)
+- L4035 `GlobalShortcut {`; keys: dynamic (7d90b7d20a9e1d0a)
+- L4042 `GlobalShortcut {`; keys: dynamic (4171a591f1eb25ad)
+- L4050 `GlobalShortcut {`; keys: dynamic (74014a9180fb7e9f)
+- L4069 `IpcHandler {`; keys: dynamic (bde675e1099dae7e)
+- L4085 `GlobalShortcut {`; keys: dynamic (c7741e770d642e93)
+- L4092 `IpcHandler {`; keys: dynamic (0ec8e03fa9c1d32f)
 
 ### qml/modules/common/Appearance.qml
 
@@ -1478,7 +1479,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/extras/Main.qml
 
-- L383 `IpcHandler {`; keys: dynamic (cd27b1cd7b6acf23)
+- L378 `IpcHandler {`; keys: dynamic (cd27b1cd7b6acf23)
 
 ### qml/modules/common/idleDim/IdleDim.qml
 
@@ -1689,17 +1690,40 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/ryoku/StandaloneApps.qml
 
-- L123 `IpcHandler {`; keys: dynamic (878f4fa6416f61e8)
-- L143 `GlobalShortcut {`; keys: dynamic (b17c2b982b00d695)
-- L149 `GlobalShortcut {`; keys: dynamic (8eec32b7415a27c3)
-- L155 `IpcHandler {`; keys: dynamic (082dcb03e202fbaa)
-- L179 `GlobalShortcut {`; keys: dynamic (068b7321ef200b42)
-- L185 `GlobalShortcut {`; keys: dynamic (e06555477631fe29)
-- L191 `GlobalShortcut {`; keys: dynamic (7e2e230de11fc9de)
-- L197 `IpcHandler {`; keys: dynamic (ea1acf75965c7be3)
-- L235 `GlobalShortcut {`; keys: dynamic (462a550cfe3f9745)
-- L241 `IpcHandler {`; keys: dynamic (c356caba8e6ac3a7)
-- L261 `GlobalShortcut {`; keys: dynamic (85696eeabcab3db1)
+- L224 `IpcHandler {`; keys: dynamic (878f4fa6416f61e8)
+- L244 `GlobalShortcut {`; keys: dynamic (b17c2b982b00d695)
+- L250 `GlobalShortcut {`; keys: dynamic (8eec32b7415a27c3)
+- L256 `IpcHandler {`; keys: dynamic (082dcb03e202fbaa)
+- L276 `GlobalShortcut {`; keys: dynamic (068b7321ef200b42)
+- L282 `GlobalShortcut {`; keys: dynamic (e06555477631fe29)
+- L289 `IpcHandler {`; keys: dynamic (ea1acf75965c7be3)
+- L349 `IpcHandler {`; keys: dynamic (c356caba8e6ac3a7)
+- L365 `GlobalShortcut {`; keys: dynamic (7e2e230de11fc9de)
+- L371 `GlobalShortcut {`; keys: dynamic (462a550cfe3f9745)
+- L377 `GlobalShortcut {`; keys: dynamic (85696eeabcab3db1)
+- L383 `IpcHandler {`; keys: dynamic (934b1823dc3519cc)
+- L395 `GlobalShortcut {`; keys: dynamic (d95a85845d0cbde7)
+- L401 `IpcHandler {`; keys: dynamic (805542f31151a042)
+- L425 `GlobalShortcut {`; keys: dynamic (d53204694ba9c21a)
+- L431 `GlobalShortcut {`; keys: dynamic (f30e3199502047c4)
+- L437 `IpcHandler {`; keys: dynamic (63b07e5ebe2309dd)
+- L461 `GlobalShortcut {`; keys: dynamic (833e45cac10096f6)
+- L467 `IpcHandler {`; keys: dynamic (3734a25485e35d9d)
+- L483 `GlobalShortcut {`; keys: dynamic (fef10d34fc1c91cc)
+- L489 `IpcHandler {`; keys: dynamic (d631dfe78d91e5b1)
+- L501 `GlobalShortcut {`; keys: dynamic (49ea2972e756ec3d)
+- L507 `IpcHandler {`; keys: dynamic (b6efef5e4af716e0)
+- L519 `IpcHandler {`; keys: dynamic (3725968e9b134bbd)
+- L539 `GlobalShortcut {`; keys: dynamic (0a7bdf3035d236fa)
+- L545 `GlobalShortcut {`; keys: dynamic (f7ae8bfb69091e1d)
+- L551 `IpcHandler {`; keys: dynamic (8feac325b63d8205)
+- L575 `GlobalShortcut {`; keys: dynamic (56a1e8027535afd9)
+- L581 `GlobalShortcut {`; keys: dynamic (9d1a2502a8f67250)
+- L587 `GlobalShortcut {`; keys: dynamic (92448d57101b6a73)
+- L593 `IpcHandler {`; keys: dynamic (4869689a49d1f1c5)
+- L631 `GlobalShortcut {`; keys: dynamic (3995debbb5b4dd98)
+- L637 `IpcHandler {`; keys: dynamic (7edc69bc9cd9d82d)
+- L657 `GlobalShortcut {`; keys: dynamic (521bfbc2fd9bc4f4)
 
 ### qml/apps/calendar/dashboard/spaces/SpaceSheet.qml
 
@@ -1761,3 +1785,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/services/Todo.qml
 
 - L1044 `IpcHandler {`; keys: dynamic (2555e05700559b2c)
+
+### qml/services/WidgetExtensionManager.qml
+
+- L523 `IpcHandler {`; keys: dynamic (1b6b4d9a7662b495)

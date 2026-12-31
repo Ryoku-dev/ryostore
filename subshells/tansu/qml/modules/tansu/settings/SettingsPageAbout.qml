@@ -1,6 +1,6 @@
 // Ryoku adapter: rewritten from upstream's About / Update page. The Ryoku store
-// installs and updates this item, so upstream's Update card (UpdateService), its
-// plugin update / get cards and the Welcome tour (WelcomeService) are gone. The
+// installs and updates this item, so upstream's Update card (UpdateService) and its
+// Welcome tour (WelcomeService) are gone; its plugin update and get cards are here. The
 // version comes from the item's own qml/VERSION file; "What's new" is dropped
 // because the item ships no changelog for it to read.
 import QtQuick
@@ -76,7 +76,6 @@ SettingsPage {
 
         Column {
             width: page.fullWidth - 96 - 16
-            height: 96
             spacing: 2
 
             Text {
@@ -129,6 +128,33 @@ SettingsPage {
                 onClicked: Qt.openUrlExternally(page.upstreamUrl)
             }
         }
+    }
+
+    // The plugins' own update and getting new ones (docs/PLUGIN-INSTALL.md).
+    SettingsPluginsUpdate {
+        id: pluginsCard
+        settingsPage: page
+    }
+
+    SettingsGetPlugins {
+        id: getCard
+        settingsPage: page
+    }
+
+    // Desktop > Plugins' "Update in About" lands on the Plugins card.
+    function takeTarget() {
+        const t = PluginRepoService.aboutTarget
+        if (t === "" || !page.visible)
+            return
+        PluginRepoService.aboutTarget = ""
+        Qt.callLater(() => page.scrollToItem(t === "get" ? getCard : pluginsCard))
+    }
+
+    onVisibleChanged: if (visible) Qt.callLater(page.takeTarget)
+
+    Connections {
+        target: PluginRepoService
+        function onAboutTargetChanged() { page.takeTarget() }
     }
 
     SectionCard {

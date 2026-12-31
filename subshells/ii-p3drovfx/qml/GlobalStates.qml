@@ -116,18 +116,10 @@ Singleton {
     /// is closed is not lost.
     property string notesAppPendingNote: ""
 
-    function openNotes(noteId = ""): void {
-        root.notesAppPendingNote = String(noteId ?? "");
-        root.notesAppOpen = true;
-    }
-
-    function closeNotesApp(): void {
-        root.notesAppOpen = false;
-    }
-
-    function toggleNotesApp(): void {
-        root.notesAppOpen = !root.notesAppOpen;
-    }
+    // Ryoku: as upstream, Notes is its own app (apps/notes.qml), so `notesAppOpen` stays false.
+    function openNotes(noteId = ""): void { root.callAppHost("openNotesApp", [noteId]); }
+    function closeNotesApp(): void { root.callAppHost("closeNotesApp", []); }
+    function toggleNotesApp(): void { root.callAppHost("toggleNotesApp", []); }
 
     /// The clock app window. Built on demand and destroyed on close, like the notes app.
     property bool clockAppOpen: false
@@ -247,25 +239,29 @@ Singleton {
         root.vitalsAppOpen = !root.vitalsAppOpen;
     }
 
-    // The item ships none of ii's calculator, programs, monitor, weather, camera,
-    // music, text editor or video apps.
-    // Their switches are off and these do nothing; the names stay for the callers.
-    function openCameraApp() {}
-    function openMusicApp() {}
-    function openTextEditorApp(path = "") {}
-    function openVideoApp(path = "") {}
-    function openCalculatorApp(page = "", expression = ""): void {}
-    function closeCalculatorApp(): void {}
-    function toggleCalculatorApp(): void {}
+    property bool calculatorAppOpen: false
+    property string calculatorAppPendingPage: ""
+    function openCalculatorApp(page = "", expression = ""): void { root.callAppHost("openCalculatorApp", [page, expression]); }
+    function closeCalculatorApp(): void { root.callAppHost("closeCalculatorApp", []); }
+    function toggleCalculatorApp(): void { root.callAppHost("toggleCalculatorApp", []); }
+
+    property bool weatherAppOpen: false
+    property string weatherAppPendingPage: ""
+    function openWeatherApp(page = ""): void { root.callAppHost("openWeatherApp", [page]); }
+    function closeWeatherApp(): void { root.callAppHost("closeWeatherApp", []); }
+    function toggleWeatherApp(): void { root.callAppHost("toggleWeatherApp", []); }
+
+    function openCameraApp() { root.callAppHost("openCameraApp", []); }
+    function openMusicApp() { root.callAppHost("openMusicApp", []); }
+    function openTextEditorApp(path = "") { root.callAppHost("openTextEditorApp", [path]); }
+    function openVideoApp(path = "") { root.callAppHost("openVideoApp", [path]); }
+    // The item does not ship ii's programs app: its switch is off and these do nothing.
     function openProgramsApp(desktopId = ""): void {}
     function closeProgramsApp(): void {}
     function toggleProgramsApp(): void {}
-    function openMonitorApp(page = ""): void {}
-    function closeMonitorApp(): void {}
-    function toggleMonitorApp(): void {}
-    function openWeatherApp(page = ""): void {}
-    function closeWeatherApp(): void {}
-    function toggleWeatherApp(): void {}
+    function openMonitorApp(page = ""): void { root.callAppHost("openMonitorApp", [page]); }
+    function closeMonitorApp(): void { root.callAppHost("closeMonitorApp", []); }
+    function toggleMonitorApp(): void { root.callAppHost("toggleMonitorApp", []); }
 
     property bool mediaControlsOpen: false
     property bool mediaControlsPinned: false

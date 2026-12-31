@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import "../../../config"
 import "../../../port/i18n"
+import "../../../port/scheme"
 import "../../../port/services"
 import "../../../components/controls"
 import "../../../services"
@@ -197,6 +198,20 @@ PageBase {
             to: 120
             stepSize: 2
             onMoved: v => GlobalConfig.services.visualiserBars = v
+        }
+
+        ToggleRow {
+            text: Tr.tr("Smart scheme mode")
+            subtext: Tr.tr("Pick light or dark mode based on the wallpaper")
+            checked: Colours.smartMode
+            onToggled: Colours.setSmartMode(checked)
+        }
+
+        ToggleRow {
+            text: Tr.tr("Smart scheme flavour")
+            subtext: Tr.tr("Derive the dynamic scheme flavour from the wallpaper")
+            checked: LibConfig.smartFlavour
+            onToggled: LibConfig.smartFlavour = checked
         }
 
         SelectRow {

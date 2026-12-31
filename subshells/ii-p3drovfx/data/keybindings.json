@@ -6521,6 +6521,14 @@
       "reason": "phoneShare IPC. It reports the route or sends files the caller names; no visible keyboard action.",
       "sourceId": "d1bcc080add43b69",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ii-1b6b4d9a7662b495",
+      "reason": "widgetExtensionManager IPC. Every method requires caller-supplied arguments, and install is refused without the page's confirmation.",
+      "sourceId": "1b6b4d9a7662b495",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -6530,7 +6538,7 @@
         {
           "id": "7923a3dc7e26c33d",
           "source": "qml/GlobalStates.qml",
-          "line": 2075,
+          "line": 2071,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "pickColor"
@@ -6538,7 +6546,7 @@
         {
           "id": "1db27704cadaf2be",
           "source": "qml/GlobalStates.qml",
-          "line": 2107,
+          "line": 2103,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "launchVideoEditor"
@@ -6546,7 +6554,7 @@
         {
           "id": "e794a142b458681a",
           "source": "qml/GlobalStates.qml",
-          "line": 2127,
+          "line": 2123,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "videoEditorRender"
@@ -6554,7 +6562,7 @@
         {
           "id": "ecca019ba13942b9",
           "source": "qml/GlobalStates.qml",
-          "line": 2171,
+          "line": 2167,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "videoEditor"
@@ -6562,7 +6570,7 @@
         {
           "id": "0456140836f5e310",
           "source": "qml/GlobalStates.qml",
-          "line": 2198,
+          "line": 2194,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "videoEditorToggle"
@@ -6570,7 +6578,7 @@
         {
           "id": "717acbf4d39586c4",
           "source": "qml/GlobalStates.qml",
-          "line": 2247,
+          "line": 2243,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "recordingToolbar"
@@ -6578,7 +6586,7 @@
         {
           "id": "3436c3e49ffb0eae",
           "source": "qml/GlobalStates.qml",
-          "line": 2284,
+          "line": 2280,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "recordingToolbarToggle"
@@ -6586,7 +6594,7 @@
         {
           "id": "31bc45941f3bcd5f",
           "source": "qml/GlobalStates.qml",
-          "line": 2466,
+          "line": 2462,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "settings"
@@ -6594,7 +6602,7 @@
         {
           "id": "4f8683ae2aad0449",
           "source": "qml/GlobalStates.qml",
-          "line": 2544,
+          "line": 2540,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "welcome"
@@ -6602,7 +6610,7 @@
         {
           "id": "afa67f9976c3ccfd",
           "source": "qml/GlobalStates.qml",
-          "line": 2560,
+          "line": 2556,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "cheatsheet"
@@ -6610,7 +6618,7 @@
         {
           "id": "93d23af65ff0b9fb",
           "source": "qml/GlobalStates.qml",
-          "line": 2581,
+          "line": 2577,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "ii-p3drovfx-osd"
@@ -6618,7 +6626,7 @@
         {
           "id": "f2fa7007b0127654",
           "source": "qml/GlobalStates.qml",
-          "line": 2616,
+          "line": 2612,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "settingsToggle"
@@ -6626,7 +6634,7 @@
         {
           "id": "e522320e1d2f9fe1",
           "source": "qml/GlobalStates.qml",
-          "line": 3201,
+          "line": 3197,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "ii-p3drovfx-phone"
@@ -6634,7 +6642,7 @@
         {
           "id": "e9a566fd75e0bcdf",
           "source": "qml/GlobalStates.qml",
-          "line": 3773,
+          "line": 3769,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "searchPanel"
@@ -6642,7 +6650,7 @@
         {
           "id": "94c253dd536b518a",
           "source": "qml/GlobalStates.qml",
-          "line": 3915,
+          "line": 3911,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "sidebarRight"
@@ -6650,7 +6658,7 @@
         {
           "id": "721f759ea85b171d",
           "source": "qml/GlobalStates.qml",
-          "line": 3934,
+          "line": 3930,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "appDrawerToggle"
@@ -6658,7 +6666,7 @@
         {
           "id": "49a8f57a223f1e2e",
           "source": "qml/GlobalStates.qml",
-          "line": 3940,
+          "line": 3936,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "recentsToggle"
@@ -6666,7 +6674,7 @@
         {
           "id": "62ba6a06e6421471",
           "source": "qml/GlobalStates.qml",
-          "line": 3947,
+          "line": 3943,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "appDrawer"
@@ -6674,7 +6682,7 @@
         {
           "id": "1eef4be4c33f2853",
           "source": "qml/GlobalStates.qml",
-          "line": 3965,
+          "line": 3961,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "tabletApp"
@@ -6682,7 +6690,7 @@
         {
           "id": "a4fea2a0b504662e",
           "source": "qml/GlobalStates.qml",
-          "line": 3978,
+          "line": 3974,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "recents"
@@ -6690,7 +6698,7 @@
         {
           "id": "240bfec6e7d3dbf0",
           "source": "qml/GlobalStates.qml",
-          "line": 3995,
+          "line": 3991,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "sidebarLeft"
@@ -6698,7 +6706,7 @@
         {
           "id": "b3c20b7e9a1746cf",
           "source": "qml/GlobalStates.qml",
-          "line": 4009,
+          "line": 4005,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarRightToggle"
@@ -6706,7 +6714,7 @@
         {
           "id": "882331028618ff96",
           "source": "qml/GlobalStates.qml",
-          "line": 4016,
+          "line": 4012,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarRightOpen"
@@ -6714,7 +6722,7 @@
         {
           "id": "1435f7a9ed413b75",
           "source": "qml/GlobalStates.qml",
-          "line": 4023,
+          "line": 4019,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarRightClose"
@@ -6722,7 +6730,7 @@
         {
           "id": "9281a59032246182",
           "source": "qml/GlobalStates.qml",
-          "line": 4032,
+          "line": 4028,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarLeftToggle"
@@ -6730,7 +6738,7 @@
         {
           "id": "7d90b7d20a9e1d0a",
           "source": "qml/GlobalStates.qml",
-          "line": 4039,
+          "line": 4035,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarLeftOpen"
@@ -6738,7 +6746,7 @@
         {
           "id": "4171a591f1eb25ad",
           "source": "qml/GlobalStates.qml",
-          "line": 4046,
+          "line": 4042,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarLeftClose"
@@ -6746,7 +6754,7 @@
         {
           "id": "74014a9180fb7e9f",
           "source": "qml/GlobalStates.qml",
-          "line": 4054,
+          "line": 4050,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "workspaceNumber"
@@ -6754,7 +6762,7 @@
         {
           "id": "bde675e1099dae7e",
           "source": "qml/GlobalStates.qml",
-          "line": 4073,
+          "line": 4069,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "editMode"
@@ -6762,7 +6770,7 @@
         {
           "id": "c7741e770d642e93",
           "source": "qml/GlobalStates.qml",
-          "line": 4089,
+          "line": 4085,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "editModeToggle"
@@ -6770,14 +6778,14 @@
         {
           "id": "0ec8e03fa9c1d32f",
           "source": "qml/GlobalStates.qml",
-          "line": 4096,
+          "line": 4092,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "mediaMode"
         }
       ],
       "path": "qml/GlobalStates.qml",
-      "sha256": "5e6469cc40fe0d1d97c0592103c2bbfa16179804b866241186b0120870f0bacd"
+      "sha256": "88652e5cb7e7182c459cdc41d0db4be3321440d0b41ab6b320ee3c700d4befc8"
     },
     {
       "inventory": [
@@ -10948,14 +10956,14 @@
         {
           "id": "cd27b1cd7b6acf23",
           "source": "qml/extras/Main.qml",
-          "line": 383,
+          "line": 378,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "panelFamily"
         }
       ],
       "path": "qml/extras/Main.qml",
-      "sha256": "5d55ec1223a905c6f41bb7689b376d985066cb0e849cc59d5283ffcc83b543d0"
+      "sha256": "5e2d0cc7a910bde65b028ba7d978fce6253dfe4eb302f8228e5fcf1b73e0825e"
     },
     {
       "inventory": [
@@ -11755,7 +11763,7 @@
         }
       ],
       "path": "qml/modules/ii/vitals/VitalsApp.qml",
-      "sha256": "975fa9693cdc62981fdbfa0f5e7ff0110bf1c115c8e37a81048b2768993657c4"
+      "sha256": "d0e9d4c970bd1913a5e0f5415813d68757118203d43fa965a869a5f032e6d1c8"
     },
     {
       "inventory": [
@@ -12053,94 +12061,278 @@
         {
           "id": "878f4fa6416f61e8",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 123,
+          "line": 224,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "calculatorApp"
+        },
+        {
+          "id": "b17c2b982b00d695",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 244,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "calculatorAppOpen"
+        },
+        {
+          "id": "8eec32b7415a27c3",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 250,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "calculatorAppToggle"
+        },
+        {
+          "id": "082dcb03e202fbaa",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 256,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "weatherApp"
+        },
+        {
+          "id": "068b7321ef200b42",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 276,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "weatherAppOpen"
+        },
+        {
+          "id": "e06555477631fe29",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 282,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "weatherAppToggle"
+        },
+        {
+          "id": "ea1acf75965c7be3",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 289,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "notes"
+        },
+        {
+          "id": "c356caba8e6ac3a7",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 349,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "aiTask"
+        },
+        {
+          "id": "7e2e230de11fc9de",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 365,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "notesOpen"
+        },
+        {
+          "id": "462a550cfe3f9745",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 371,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "notesToggle"
+        },
+        {
+          "id": "85696eeabcab3db1",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 377,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "notesClose"
+        },
+        {
+          "id": "934b1823dc3519cc",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 383,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "cameraApp"
+        },
+        {
+          "id": "d95a85845d0cbde7",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 395,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "cameraOpen"
+        },
+        {
+          "id": "805542f31151a042",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 401,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "monitorApp"
+        },
+        {
+          "id": "d53204694ba9c21a",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 425,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "monitorAppOpen"
+        },
+        {
+          "id": "f30e3199502047c4",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 431,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "monitorAppToggle"
+        },
+        {
+          "id": "63b07e5ebe2309dd",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 437,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "music"
+        },
+        {
+          "id": "833e45cac10096f6",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 461,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "musicOpen"
+        },
+        {
+          "id": "3734a25485e35d9d",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 467,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "video"
+        },
+        {
+          "id": "fef10d34fc1c91cc",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 483,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "videoOpen"
+        },
+        {
+          "id": "d631dfe78d91e5b1",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 489,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "texteditor"
+        },
+        {
+          "id": "49ea2972e756ec3d",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 501,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "textEditorOpen"
+        },
+        {
+          "id": "b6efef5e4af716e0",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 507,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "soundPreview"
+        },
+        {
+          "id": "3725968e9b134bbd",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 519,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "email"
         },
         {
-          "id": "b17c2b982b00d695",
+          "id": "0a7bdf3035d236fa",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 143,
+          "line": 539,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "emailOpen"
         },
         {
-          "id": "8eec32b7415a27c3",
+          "id": "f7ae8bfb69091e1d",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 149,
+          "line": 545,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "calendarOpen"
         },
         {
-          "id": "082dcb03e202fbaa",
+          "id": "8feac325b63d8205",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 155,
+          "line": 551,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "clock"
         },
         {
-          "id": "068b7321ef200b42",
+          "id": "56a1e8027535afd9",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 179,
+          "line": 575,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockOpen"
         },
         {
-          "id": "e06555477631fe29",
+          "id": "9d1a2502a8f67250",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 185,
+          "line": 581,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockToggle"
         },
         {
-          "id": "7e2e230de11fc9de",
+          "id": "92448d57101b6a73",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 191,
+          "line": 587,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockClose"
         },
         {
-          "id": "ea1acf75965c7be3",
+          "id": "4869689a49d1f1c5",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 197,
+          "line": 593,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "gallery"
         },
         {
-          "id": "462a550cfe3f9745",
+          "id": "3995debbb5b4dd98",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 235,
+          "line": 631,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "galleryOpen"
         },
         {
-          "id": "c356caba8e6ac3a7",
+          "id": "7edc69bc9cd9d82d",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 241,
+          "line": 637,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "filemanager"
         },
         {
-          "id": "85696eeabcab3db1",
+          "id": "521bfbc2fd9bc4f4",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 261,
+          "line": 657,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "fileManagerOpen"
         }
       ],
       "path": "qml/ryoku/StandaloneApps.qml",
-      "sha256": "74fb528cf83f8545692d93fd73d7c0f4afee0ea748e43374df4f5cb7637e6736"
+      "sha256": "257941e8497771fbfcf65204af1669b2fee5663c306cd7c94f059b441be753f2"
     },
     {
       "inventory": [
@@ -12398,6 +12590,20 @@
       ],
       "path": "qml/services/Todo.qml",
       "sha256": "86a6cda850886ec4db6d962e8f5b6030c9029ad42f726f7bc3b8db95ec5dfc2f"
+    },
+    {
+      "inventory": [
+        {
+          "id": "1b6b4d9a7662b495",
+          "source": "qml/services/WidgetExtensionManager.qml",
+          "line": 523,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "widgetExtensionManager"
+        }
+      ],
+      "path": "qml/services/WidgetExtensionManager.qml",
+      "sha256": "0befdaa32935f25d9423314634e12c98aaff9324f8234a114e0aae42caac9bc4"
     }
   ]
 }

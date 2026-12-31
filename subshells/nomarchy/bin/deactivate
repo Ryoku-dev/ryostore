@@ -27,6 +27,9 @@ for path in "$data_home" "$local_bin"; do
   }
 done
 
+# The person's own wallpaper back, if a theme picture of ours still shows.
+python3 "$RYOKU_ITEM_DIR/bin/omarchy-theme-backgrounds" restore $( (( check )) && echo --check ) || { (( ! check )) || exit 1; }
+
 for link in "$local_bin"/omarchy "$local_bin"/omarchy-*; do
   [[ -L $link ]] || continue
   target=$(readlink -- "$link")
@@ -36,5 +39,13 @@ for link in "$local_bin"/omarchy "$local_bin"/omarchy-*; do
   fi
   rm -f -- "$link"
 done
+
+# OMARCHY_PATH's own links into this item; activation makes them again.
+for link in "$root"/{bin,config,default,themes} "$root"/shell/{shell.qml,services,plugins,Commons,Ui}; do
+  [[ -L $link ]] || continue
+  (( check )) && exit 1
+  rm -f -- "$link"
+done
+(( check )) || rmdir -- "$root/shell" "$root" 2>/dev/null || true
 
 exit 0

@@ -7,7 +7,7 @@
   "icon": "visibility",
   "art": "iris",
   "glyph": "dust",
-  "version": "2.33.196",
+  "version": "2.33.192",
   "provides": "modules/iris",
   "wears": ["iris.appearance.design"],
   "parts": {
@@ -16,7 +16,6 @@
     "panels": "ShellIrisPanelsImpl.qml",
     "greeting": "screens/IrisWelcome.qml",
     "closeConfirm": "closeConfirm/IrisCloseConfirmContent.qml",
-    "onlineWallpapers": "wallpaper/IrisOnlineGallery.qml",
     "editStage": "edit/IrisEditStage.qml",
     "lockSurface": "lock/IrisLockSurface.qml",
     "widgetFace.agenda": "widgets/IrisAgendaFace.qml",

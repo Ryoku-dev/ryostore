@@ -6,7 +6,7 @@ import unittest
 
 from test_upstream import HEAD, PIN, REPO, Source, UpstreamTests as Base
 from ryostore_tools.upstream.merge import plan_update
-from ryostore_tools.upstream.model import LOCK, Integration
+from ryostore_tools.upstream.model import LOCK, UNCARRIED, Integration
 from ryostore_tools.upstream.report import markdown, record
 
 
@@ -81,6 +81,33 @@ class UncarriedRules(CarryTests):
         self.assertEqual(result.uncarried, [])
         self.assertEqual(sorted(row["target"] for row in result.conflicts), ["qml/scripts/camera_watch.py", "qml/scripts/procs.py"])
 
+    def later(self, before, after):
+        """The run after one that left qml/scripts/watch.py out."""
+        self.put(UNCARRIED, b'{"schema": 1, "files": ["qml/scripts/watch.py"]}\n')
+        self.put("qml/Privacy.qml", b"Item {}\n")
+        before = {"src/Privacy.qml": b"Item {}\n", "src/scripts/watch.py": b"x = 1\n", **before}
+        return self.run_plan(before, {**before, **after}, ["qml/scripts/**", "qml/Privacy.qml"])
+
+    def test_the_files_left_out_are_remembered(self):
+        result = self.run_plan({}, {"src/scripts/watch.py": b"x = 1\n"}, ["qml/scripts/**"])
+        self.assertEqual(json.loads(result.writes[UNCARRIED])["files"], ["qml/scripts/watch.py"])
+
+    def test_a_later_change_that_names_a_left_out_file_gets_it_asked_about(self):
+        result = self.later({}, {"src/Privacy.qml": b'Process { command: ["python3", "watch.py"] }\n'})
+        self.assertEqual(sorted(row["target"] for row in result.conflicts), ["qml/Privacy.qml", "qml/scripts/watch.py"])
+        self.assertIsNone(result.writes[UNCARRIED])
+
+    def test_a_left_out_file_upstream_edits_is_still_not_asked_about(self):
+        result = self.later({}, {"src/scripts/watch.py": b"x = 2\n"})
+        self.assertEqual((result.conflicts, result.uncarried), ([], []))
+        self.assertNotIn(UNCARRIED, result.writes)
+
+    def test_a_left_out_file_upstream_removes_is_forgotten(self):
+        self.put(UNCARRIED, b'{"schema": 1, "files": ["qml/scripts/watch.py"]}\n')
+        result = self.run_plan({"src/scripts/watch.py": b"x = 1\n"}, {}, ["qml/scripts/**"])
+        self.assertEqual(result.conflicts, [])
+        self.assertIsNone(result.writes[UNCARRIED])
+
     def test_a_script_the_port_runs_by_a_computed_name_stays_a_row(self):
         self.put("qml/Updater.qml", b'command: ["bash", root + "/migrations/" + name]\n')
         result = self.run_plan({}, {"src/scripts/migrations/one.sh": b"true\n"}, ["qml/scripts/**"])
@@ -123,10 +150,20 @@ class BrokenRule(CarryTests):
         before = {"src/Sizes.qml": b"Item {}\n", "src/Sidebar.qml": b"Item { Sizes {} }\n"}
         return self.run_plan(before, {"src/Sidebar.qml": new}, ["qml/**/qmldir", "qml/qmldir"], {"qml/Sidebar.qml": "refused"})
 
-    def test_a_held_file_whose_new_text_drops_the_type_gets_no_second_row(self):
+    def test_a_held_file_whose_new_text_drops_the_type_says_its_copy_is_broken(self):
         result = self.plan_sidebar(b"Item { Tokens {} }\n")
-        self.assertNotIn("broken", [row["kind"] for row in result.conflicts])
-        self.assertIn("qml/Sidebar.qml", [row["file"] for row in result.settled])
+        (row,) = [row for row in result.conflicts if row["target"] == "qml/Sidebar.qml"]
+        self.assertIn("its old copy uses Sizes, which upstream removed", row["also"][-1])
+        self.assertIn("its old copy uses Sizes", markdown("test-shell", record(result, Integration.parse(self.config), [])))
+
+    def test_a_removed_file_ryoku_edited_says_its_copy_is_broken(self):
+        self.put("qml/Sidebar.qml", b"Item { Sizes {} }\n// Ryoku's own\nRectangle {}\n")
+        before = {"src/Sizes.qml": b"Item {}\n", "src/Sidebar.qml": b"Item { Sizes {} }\n"}
+        result = self.run_plan(before, {}, ["qml/**/qmldir", "qml/qmldir"])
+        (row,) = [row for row in result.conflicts if row["target"] == "qml/Sidebar.qml"]
+        self.assertEqual(row["kind"], "removed")
+        self.assertIn("its old copy uses Sizes, which upstream removed", row["also"][-1])
+        self.assertIn("its old copy uses Sizes", markdown("test-shell", record(result, Integration.parse(self.config), [])))
 
     def test_a_held_file_that_still_uses_the_type_stays_a_row(self):
         result = self.plan_sidebar(b"Item { Sizes { big: true } }\n")

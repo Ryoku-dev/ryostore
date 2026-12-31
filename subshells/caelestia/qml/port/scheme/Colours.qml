@@ -24,6 +24,14 @@ Singleton {
             return "tonal-spot";
         }
     }
+    // Ryoku's "smart" mode picks light or dark from the wallpaper, and is what it starts on.
+    readonly property bool smartMode: {
+        try {
+            return (JSON.parse(matugen.text()).mode ?? "smart") === "smart";
+        } catch (error) {
+            return true;
+        }
+    }
     property bool light
     readonly property int mode: light ? ColoursImpl.Light : ColoursImpl.Dark
     property var roles: ({})
@@ -110,6 +118,12 @@ Singleton {
     function setMode(mode: int): void {
         Quickshell.execDetached(["ryoku-hub", "desktop", "matugen", "set", JSON.stringify({
                 mode: mode === ColoursImpl.Light ? "light" : "dark"
+            })]);
+    }
+
+    function setSmartMode(on: bool): void {
+        Quickshell.execDetached(["ryoku-hub", "desktop", "matugen", "set", JSON.stringify({
+                mode: on ? "smart" : light ? "light" : "dark"
             })]);
     }
 

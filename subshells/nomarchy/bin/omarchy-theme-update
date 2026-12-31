@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# omarchy:summary=Update the installed community themes to the catalogue's version
+set -uo pipefail
+
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+THEMES=${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/nomarchy/themes
+current=$(cat "${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/subshells/nomarchy/current/theme.name" 2>/dev/null)
+failed=0
+
+for theme in "$THEMES"/*/; do
+  [[ -d $theme ]] || continue
+  name=$(basename "$theme")
+  "$SCRIPT_DIR/omarchy-theme-fetch" "$name" || { failed=1; continue; }
+  # The desktop runs on a copy of the theme in use.
+  [[ $name != "$current" ]] || "$SCRIPT_DIR/omarchy-theme-set" "$name" || failed=1
+done
+exit $failed

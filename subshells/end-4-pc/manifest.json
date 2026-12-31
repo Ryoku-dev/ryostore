@@ -846,8 +846,8 @@
       "destination": "adapters/qml/end4pc/services/HyprlandConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7e9d07ee48d9a575131cdaf2f1d5565ef816ea0283d4c83f02d2fd6432ec7622",
-      "size": 31182,
+      "sha256": "9b2ca868a8fe076cff2c3226f2f3733f78aee34c115fb70edbce42708b2c41f8",
+      "size": 31408,
       "source": "adapters/qml/end4pc/services/HyprlandConfig.qml"
     },
     {
@@ -910,8 +910,8 @@
       "destination": "adapters/qml/end4pc/services/MaterialThemeLoader.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7d3ea8eefd330dbc6b61384e11bf99902db1ab089d6aa9f2c3bc977240f80911",
-      "size": 610,
+      "sha256": "1e4eb2a7cd032b51cf11fed16da05d1cdb86df094f85d65bfc40082bcb996d6e",
+      "size": 1424,
       "source": "adapters/qml/end4pc/services/MaterialThemeLoader.qml"
     },
     {
@@ -934,8 +934,8 @@
       "destination": "adapters/qml/end4pc/services/NiriConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e33e9401be47f7d23f95ace8af7093cc164b50912ea4186c90f1d564133dcdb8",
-      "size": 11403,
+      "sha256": "6d3dca57cb6727da8cd5bb67326cde603887caf4bf1587303ad5b6013865b0ae",
+      "size": 11535,
       "source": "adapters/qml/end4pc/services/NiriConfig.qml"
     },
     {
@@ -1014,8 +1014,8 @@
       "destination": "adapters/qml/end4pc/services/SystemTheming.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "59c55a77ac14bc6afd413a5ec587721976a9489b734966b1dd3a6b3afd8b7ec0",
-      "size": 1569,
+      "sha256": "95981bdc5f943e30fb19ce3d4b7b8f0a4e9b6467ac8a59d4a381e8d224651075",
+      "size": 1979,
       "source": "adapters/qml/end4pc/services/SystemTheming.qml"
     },
     {
@@ -1470,23 +1470,23 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "363792b159c1afac20d8bb6e0d57c064aeff07e8b17425c17c428d461353aeb2",
-      "size": 24806,
+      "sha256": "5bf299800ae5366698c8c352e67f0f88106ad8704bc62037411ce0a2bb2f588a",
+      "size": 24644,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f1ae732a39522accf634834a2fc768fccf9c180c1608cbeba8d879bddfc8c66f",
-      "size": 318795,
+      "sha256": "bd8ae501e8f9ea7a077a8564f617412e7efa87f3b918750c415332e556deac11",
+      "size": 319237,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "8361082b17787d3977ae51358d401682e8ab8822e78e8521476d839d00251648",
+      "sha256": "37c4bcdef6b5d659e6c8698934e7a4bce7b5f376d39398e859519daf0e681d95",
       "size": 5867,
       "source": "item.toml"
     },
@@ -1713,6 +1713,14 @@
       "sha256": "d9835d9e79cc3bc22aa389f0a71a165864686c1f483e3a73a6cf7e9a07a8cc86",
       "size": 6406,
       "source": "qml/end4pc/GlobalStates.qml"
+    },
+    {
+      "destination": "qml/end4pc/assets/fonts/LICENSE-MaterialSymbols.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "size": 11357,
+      "source": "qml/end4pc/assets/fonts/LICENSE-MaterialSymbols.txt"
     },
     {
       "destination": "qml/end4pc/assets/fonts/MaterialSymbolsLite.ttf",
@@ -2017,6 +2025,14 @@
       "sha256": "3fe80468b6a3e531a5b5b5fb7fae6fabdb8daeb9f3aa4413a54736f5df665f2f",
       "size": 3192,
       "source": "qml/end4pc/assets/icons/ubuntu-symbolic.svg"
+    },
+    {
+      "destination": "qml/end4pc/assets/images/default_wallpaper.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ca63d4f4f1fcc5a5ad842ceb826b461707c7dbcc8bc189cafd52e7589ec2ab2",
+      "size": 140518,
+      "source": "qml/end4pc/assets/images/default_wallpaper.png"
     },
     {
       "destination": "qml/end4pc/assets/material_symbols_rounded.json",
@@ -7390,8 +7406,8 @@
       "destination": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelectorContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9c711f2002abb2d7c22fdf93ab5c12752902252483b4c39e35b785be826af6a3",
-      "size": 47647,
+      "sha256": "6b38ad4aae47df27446ff296610012eac3ebdcf43e96afe4106be79b92adcc2d",
+      "size": 47825,
       "source": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelectorContent.qml"
     },
     {
@@ -8526,7 +8542,7 @@
   "id": "end-4-pc",
   "parts": {
     "bar": {
-      "bytes": 6536562,
+      "bytes": 6547919,
       "files": [
         "qml/components/bar/end-4-pc/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -8907,7 +8923,7 @@
       ]
     },
     "clipboard/end-4-pc-clipboard": {
-      "bytes": 7093782,
+      "bytes": 7105139,
       "files": [
         "qml/components/clipboard/end-4-pc-clipboard/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -9114,109 +9130,110 @@
       ]
     },
     "colorscheme/end-4-pc-catppuccin": {
-      "bytes": 4249643,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-catppuccin.json"
       ]
     },
     "colorscheme/end-4-pc-catppuccin-light": {
-      "bytes": 4249644,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-catppuccin-light.json"
       ]
     },
     "colorscheme/end-4-pc-dracula": {
-      "bytes": 4249643,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-dracula.json"
       ]
     },
     "colorscheme/end-4-pc-dracula-light": {
-      "bytes": 4249644,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-dracula-light.json"
       ]
     },
     "colorscheme/end-4-pc-everforest": {
-      "bytes": 4249643,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-everforest.json"
       ]
     },
     "colorscheme/end-4-pc-everforest-light": {
-      "bytes": 4249644,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-everforest-light.json"
       ]
     },
     "colorscheme/end-4-pc-gruvbox": {
-      "bytes": 4249643,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-gruvbox.json"
       ]
     },
     "colorscheme/end-4-pc-gruvbox-light": {
-      "bytes": 4249644,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-gruvbox-light.json"
       ]
     },
     "colorscheme/end-4-pc-nord": {
-      "bytes": 4249643,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-nord.json"
       ]
     },
     "colorscheme/end-4-pc-nord-light": {
-      "bytes": 4249644,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-nord-light.json"
       ]
     },
     "colorscheme/end-4-pc-onedark": {
-      "bytes": 4249643,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-onedark.json"
       ]
     },
     "colorscheme/end-4-pc-onedark-light": {
-      "bytes": 4249644,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-onedark-light.json"
       ]
     },
     "colorscheme/end-4-pc-rosepine": {
-      "bytes": 4249643,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-rosepine.json"
       ]
     },
     "colorscheme/end-4-pc-rosepine-light": {
-      "bytes": 4249644,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-rosepine-light.json"
       ]
     },
     "colorscheme/end-4-pc-tokyonight": {
-      "bytes": 4249643,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-tokyonight.json"
       ]
     },
     "colorscheme/end-4-pc-tokyonight-light": {
-      "bytes": 4249644,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-tokyonight-light.json"
       ]
     },
     "core": {
-      "bytes": 4249219,
+      "bytes": 4260576,
       "files": [
         "LICENSE",
         "NOTICE",
         "README.md",
         "data/end4pc/schemes/_template.json",
         "item.toml",
+        "qml/end4pc/assets/fonts/LICENSE-MaterialSymbols.txt",
         "qml/end4pc/assets/fonts/MaterialSymbolsLite.ttf",
         "qml/end4pc/assets/fonts/handwriting/Caveat.ttf",
         "qml/end4pc/assets/fonts/handwriting/DancingScript.ttf",
@@ -9261,7 +9278,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11875385,
+      "bytes": 12029300,
       "files": [
         "adapters/qml/end4pc/compat/hyprland/qmldir",
         "adapters/qml/end4pc/modules/common/Directories.qml",
@@ -9500,6 +9517,7 @@
         "qml/end4pc/assets/icons/openrouter-symbolic.svg",
         "qml/end4pc/assets/icons/spark-symbolic.svg",
         "qml/end4pc/assets/icons/ubuntu-symbolic.svg",
+        "qml/end4pc/assets/images/default_wallpaper.png",
         "qml/end4pc/assets/material_symbols_rounded.json",
         "qml/end4pc/assets/sounds/football-corner.ogg",
         "qml/end4pc/assets/sounds/football-goal.ogg",
@@ -10285,7 +10303,7 @@
       ]
     },
     "desktopWidgets/end-4-pc": {
-      "bytes": 5550985,
+      "bytes": 5562342,
       "files": [
         "qml/components/desktopWidgets/end-4-pc/Widget.qml",
         "qml/components/desktopWidgets/end-4-pc/roster.json",
@@ -10540,7 +10558,7 @@
       ]
     },
     "dock/end-4-pc-dock": {
-      "bytes": 5259278,
+      "bytes": 5270635,
       "files": [
         "qml/components/dock/end-4-pc-dock/Main.qml",
         "qml/components/dock/end-4-pc-dock/Options.qml",
@@ -10728,7 +10746,7 @@
       ]
     },
     "launcher/end-4-pc-overview": {
-      "bytes": 7093737,
+      "bytes": 7105094,
       "files": [
         "qml/components/launcher/end-4-pc-overview/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10935,7 +10953,7 @@
       ]
     },
     "lockscreen/end-4-pc-lock": {
-      "bytes": 5230932,
+      "bytes": 5242289,
       "files": [
         "qml/components/lockscreen/end-4-pc-lock/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11123,7 +11141,7 @@
       ]
     },
     "notification/end-4-pc-notificationpopup": {
-      "bytes": 5180545,
+      "bytes": 5191902,
       "files": [
         "qml/components/notification/end-4-pc-notificationpopup/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11298,7 +11316,7 @@
       ]
     },
     "osd/end-4-pc-onscreendisplay": {
-      "bytes": 5141279,
+      "bytes": 5152636,
       "files": [
         "qml/components/osd/end-4-pc-onscreendisplay/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11463,7 +11481,7 @@
       ]
     },
     "overview/end-4-pc-overview": {
-      "bytes": 7093737,
+      "bytes": 7105094,
       "files": [
         "qml/components/overview/end-4-pc-overview/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11670,7 +11688,7 @@
       ]
     },
     "polkit/end-4-pc-polkit": {
-      "bytes": 5154634,
+      "bytes": 5165991,
       "files": [
         "qml/components/polkit/end-4-pc-polkit/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11843,7 +11861,7 @@
       ]
     },
     "powerMenu/end-4-pc-sessionscreen": {
-      "bytes": 5157176,
+      "bytes": 5168533,
       "files": [
         "qml/components/powerMenu/end-4-pc-sessionscreen/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -12010,115 +12028,115 @@
       ]
     },
     "preset/end-4-pc-catppuccin": {
-      "bytes": 4249800,
+      "bytes": 4261157,
       "files": [
         "data/presets/end-4-pc-catppuccin.json"
       ]
     },
     "preset/end-4-pc-catppuccin-light": {
-      "bytes": 4249807,
+      "bytes": 4261164,
       "files": [
         "data/presets/end-4-pc-catppuccin-light.json"
       ]
     },
     "preset/end-4-pc-default": {
-      "bytes": 4249720,
+      "bytes": 4261077,
       "files": [
         "data/presets/end-4-pc-default.json"
       ]
     },
     "preset/end-4-pc-dracula": {
-      "bytes": 4249797,
+      "bytes": 4261154,
       "files": [
         "data/presets/end-4-pc-dracula.json"
       ]
     },
     "preset/end-4-pc-dracula-light": {
-      "bytes": 4249804,
+      "bytes": 4261161,
       "files": [
         "data/presets/end-4-pc-dracula-light.json"
       ]
     },
     "preset/end-4-pc-everforest": {
-      "bytes": 4249800,
+      "bytes": 4261157,
       "files": [
         "data/presets/end-4-pc-everforest.json"
       ]
     },
     "preset/end-4-pc-everforest-light": {
-      "bytes": 4249807,
+      "bytes": 4261164,
       "files": [
         "data/presets/end-4-pc-everforest-light.json"
       ]
     },
     "preset/end-4-pc-gruvbox": {
-      "bytes": 4249797,
+      "bytes": 4261154,
       "files": [
         "data/presets/end-4-pc-gruvbox.json"
       ]
     },
     "preset/end-4-pc-gruvbox-light": {
-      "bytes": 4249804,
+      "bytes": 4261161,
       "files": [
         "data/presets/end-4-pc-gruvbox-light.json"
       ]
     },
     "preset/end-4-pc-nord": {
-      "bytes": 4249794,
+      "bytes": 4261151,
       "files": [
         "data/presets/end-4-pc-nord.json"
       ]
     },
     "preset/end-4-pc-nord-light": {
-      "bytes": 4249801,
+      "bytes": 4261158,
       "files": [
         "data/presets/end-4-pc-nord-light.json"
       ]
     },
     "preset/end-4-pc-onedark": {
-      "bytes": 4249797,
+      "bytes": 4261154,
       "files": [
         "data/presets/end-4-pc-onedark.json"
       ]
     },
     "preset/end-4-pc-onedark-light": {
-      "bytes": 4249804,
+      "bytes": 4261161,
       "files": [
         "data/presets/end-4-pc-onedark-light.json"
       ]
     },
     "preset/end-4-pc-rosepine": {
-      "bytes": 4249798,
+      "bytes": 4261155,
       "files": [
         "data/presets/end-4-pc-rosepine.json"
       ]
     },
     "preset/end-4-pc-rosepine-light": {
-      "bytes": 4249805,
+      "bytes": 4261162,
       "files": [
         "data/presets/end-4-pc-rosepine-light.json"
       ]
     },
     "preset/end-4-pc-tokyonight": {
-      "bytes": 4249800,
+      "bytes": 4261157,
       "files": [
         "data/presets/end-4-pc-tokyonight.json"
       ]
     },
     "preset/end-4-pc-tokyonight-light": {
-      "bytes": 4249807,
+      "bytes": 4261164,
       "files": [
         "data/presets/end-4-pc-tokyonight-light.json"
       ]
     },
     "settings/end-4-pc-settings": {
-      "bytes": 4290931,
+      "bytes": 4302288,
       "files": [
         "data/settings/end-4-pc-settings.json"
       ]
     },
     "sidebar/end-4-pc-sidebarright": {
-      "bytes": 5825001,
+      "bytes": 5836358,
       "files": [
         "qml/components/sidebar/end-4-pc-sidebarright/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -12477,7 +12495,7 @@
       ]
     },
     "wallpaperPicker/end-4-pc-wallpaperselector": {
-      "bytes": 5325959,
+      "bytes": 5337494,
       "files": [
         "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -15628,5 +15646,5 @@
     "settingsWindow": "qml/extras/SettingsController.qml",
     "standaloneBar": true
   },
-  "version": "0.3.2"
+  "version": "0.3.3"
 }

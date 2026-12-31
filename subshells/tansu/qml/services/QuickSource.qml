@@ -93,8 +93,10 @@ Scope {
     readonly property var sourceAudio: Ryoku.Audio.source ? Ryoku.Audio.source.audio : null
     readonly property bool speakerOn: root.sinkAudio ? !root.sinkAudio.muted : false
     readonly property bool microphoneOn: root.sourceAudio ? !root.sourceAudio.muted : false
-    // 0-100.
-    readonly property real speakerVolume: root.sinkAudio ? Math.round(root.sinkAudio.volume * 100) : 0
+    // Ryoku's audio boost lets the speaker reach 150%; without it it stops at 100%.
+    readonly property real speakerVolumeMax: Ryoku.Config.audio?.boost === true ? 150 : 100
+    // 0-speakerVolumeMax; the microphone stays 0-100.
+    readonly property real speakerVolume: root.sinkAudio ? Math.min(root.speakerVolumeMax, Math.round(root.sinkAudio.volume * 100)) : 0
     readonly property real microphoneVolume: root.sourceAudio ? Math.round(root.sourceAudio.volume * 100) : 0
 
     // ===== brightness =====
@@ -497,7 +499,7 @@ Scope {
 
     function setSpeakerVolume(percent) {
         if (root.sinkAudio)
-            root.sinkAudio.volume = Math.max(0, Math.min(1, percent / 100))
+            Ryoku.Audio.setNodeVolume(Ryoku.Audio.sink, Math.max(0, Math.min(root.speakerVolumeMax, percent)) / 100)
     }
 
     function setMicrophoneVolume(percent) {

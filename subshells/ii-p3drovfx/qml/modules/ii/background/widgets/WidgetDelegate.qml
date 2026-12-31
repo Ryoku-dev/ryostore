@@ -163,13 +163,14 @@ Item {
 
     function getExtUrl(extId) {
         let entry = WidgetExtensionManager.installedWidgets[extId];
-        if (!entry)
+        // Ryoku: off means off: not before the start check, not after "Turn all off".
+        if (!entry || !entry.enabled || !WidgetExtensionManager.allowed)
             return "";
 
         let wj = entry.widgetJson || {
         };
         let qmlFile = wj.component || (wj.widget && wj.widget.component ? wj.widget.component : "main.qml");
-        return "file://" + entry.installedPath + "/" + qmlFile;
+        return "file://" + Directories.adaptedPart(entry.installedPath) + "/" + qmlFile;
     }
 
     FadeLoader {

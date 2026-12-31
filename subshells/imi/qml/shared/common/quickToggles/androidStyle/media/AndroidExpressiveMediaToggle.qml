@@ -85,11 +85,6 @@ AndroidWidgetTileBase {
     readonly property string artUrl: MprisController.artUrl
     readonly property string artSource: CoverArt.source(root.artUrl)
 
-    FontLoader {
-        id: ledFont
-        source: Qt.resolvedUrl("../../../../../assets/fonts/LED Dot-Matrix.ttf")
-    }
-
     Timer {
         running: root.player?.playbackState == MprisPlaybackState.Playing
         interval: 500
@@ -118,7 +113,8 @@ AndroidWidgetTileBase {
                 Layout.fillWidth: true
                 text: root.trackTitle.toUpperCase()
                 color: root.colText
-                font.family: ledFont.name
+                font.family: DotFont.family
+                font.variableAxes: DotFont.axes
                 font.pixelSize: Math.max(12, Math.min(18, Math.round(root.surface.height * 0.13)))
                 font.weight: Font.Light
                 elide: Text.ElideRight

@@ -44,7 +44,14 @@ fi
 python_in_use() {
     [ -r "$SHELLS_INDEX" ] || return 0
     jq -e 'any(.items[]?; .id == "python" and .inUse)' "$SHELLS_INDEX" >/dev/null 2>&1
-    [ $? != 1 ] # only a clear no ends it, not a file that cannot be read
+    [ $? != 1 ] || return 1 # only a clear no ends it, not a file that cannot be read
+    # a widget placed by hand keeps the item in use but has no equalizer: only a
+    # selected part (bar, subshell, dock, launcher and so on) does
+    local config=${XDG_CONFIG_HOME:-$HOME/.config}/ryoku
+    [ -r "$config/shell.json" ] || return 0
+    cat "$config/shell.json" "$config/launcher.json" 2>/dev/null |
+        jq -se 'any(.[] | del(.theme, .themePalette) | .. | strings; . == "python" or startswith("python-"))' >/dev/null 2>&1
+    [ $? != 1 ]
 }
 
 easyeffects_running() { pgrep -x easyeffects >/dev/null 2>&1; }

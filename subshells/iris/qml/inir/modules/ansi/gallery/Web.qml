@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Window
-import Quickshell
 import inir.services
 import inir.modules.common
 import inir.modules.common.widgets
@@ -49,7 +48,7 @@ Item {
     // With nothing written, one of these; the first is what the catalog has on top.
     readonly property var ideas: root.provider === "desktophut" && Wallhaven.subjects ? Wallhaven.subjects(root.provider).map(one => [one.label, one.tags[0]])
         : root.moving ? [["Top"], ["Anime", "tag:anime"], ["Pixel art", "tag:pixel"], ["Cyberpunk", "tag:cyberpunk"], ["Rain", "tag:rain"], ["Night", "tag:night"], ["Sakura", "tag:sakura"], ["Lofi", "tag:lofi"]]
-        : root.haven ? [["Top"], ["Anime", "", "010"], ["Landscape", "landscape"], ["Ricing", "linux"], ["Pixel art", "pixel art"], ["Cyberpunk", "cyberpunk"], ["Minimal", "minimal"], ["Dark", "dark"], ["Nature", "nature", "100"], ["Outer space", "space", "100"], ["Abstract", "abstract"]]
+        : root.haven ? [["Top"], ["Anime", "", "010"], ["Landscape", "landscape"], ["Ricing", "linux"], ["Pixel art", "pixel art"], ["Cyberpunk", "cyberpunk"], ["Minimal", "minimal"], ["Dark", "dark"], ["Nature", "nature", "100"], ["Space", "space", "100"], ["Abstract", "abstract"]]
         : [["Top"], ["Landscape", "landscape"], ["Sky", "sky"], ["City", "city"], ["Night", "night"]]
     property int idea: 0
     property string colour: ""      // one of the marked picture's, asked for by itself
@@ -174,7 +173,7 @@ Item {
                 keyNavigationEnabled: false
                 highlightFollowsCurrentItem: false
                 cacheBuffer: cellHeight * 2
-                model: ScriptModel { values: root.images; objectProp: "id" }
+                model: root.images
                 onCurrentIndexChanged: { grid.positionViewAtIndex(grid.currentIndex, GridView.Contain); if (grid.count > 0 && grid.currentIndex >= grid.count - grid.across * 2) root.more() }
                 onAtYEndChanged: if (grid.atYEnd && grid.count > 0) root.more()
                 delegate: THand {
@@ -190,7 +189,7 @@ Item {
                     Accessible.name: String(cell.modelData.title || cell.modelData.slug || cell.modelData.id || "")
                     // One press marks it and shows it large; a second one, or two together, wears it.
                     onClicked: { if (cell.on) root.shelf.bring(root.entry, false); else grid.currentIndex = cell.index }
-                    CatalogImageSource { id: small; remote: String(cell.modelData.preview_url ?? cell.modelData.sample_url ?? ""); status: thumb.failed ? Image.Error : Image.Null }
+                    CatalogImageSource { id: small; remote: String(cell.modelData.preview_url ?? cell.modelData.sample_url ?? "") }
                     Rectangle { anchors.fill: thumb; anchors.margins: -3; visible: cell.on; color: Tui.accent }
                     Rectangle { anchors.fill: thumb; color: Tui.track }
                     // Written in cells while it lands, and then as it is: here one has to see what one takes.
@@ -226,7 +225,7 @@ Item {
                 height: frame.body.height
                 visible: root.here !== null
                 readonly property int tall: Math.min(Math.round(width * 9 / 16 / Tui.ch), Tui.rows(height) - 12)
-                CatalogImageSource { id: large; remote: rested.image ? String(rested.image.sample_url ?? rested.image.preview_url ?? "") : ""; status: shot.failed ? Image.Error : Image.Null }
+                CatalogImageSource { id: large; remote: rested.image ? String(rested.image.sample_url ?? rested.image.preview_url ?? "") : "" }
                 Timer { id: rested; property var image: null; interval: 120; onTriggered: { rested.image = root.here; settled.steady = false; settled.restart(); details.restart() } }
                 Timer { id: settled; property bool steady: false; interval: 380; onTriggered: steady = true }
                 // Its own page says its tags; asked for once the hand rests.

@@ -8,5 +8,6 @@
   {"id":"user","prefix":"tansuUser","label":"Tansu User Card","kind":"face","sizes":["default"],"icon":"account_circle","gloss":"名札"},
   {"id":"palette","prefix":"tansuPalette","label":"Tansu Palette","kind":"face","sizes":["full","2x2"],"icon":"palette","gloss":"色"},
   {"id":"lyrics","prefix":"tansuLyrics","label":"Tansu Lyrics","kind":"face","sizes":["default"],"icon":"lyrics","gloss":"歌詞"},
-  {"id":"visualizer","prefix":"tansuVisualizer","label":"Tansu Visualizer","kind":"face","sizes":["keycaps","bars","aurora","ring","dots","mirror","tide","ribbons","scope","pulse"],"icon":"graphic_eq","gloss":"音波"}
+  {"id":"visualizer","prefix":"tansuVisualizer","label":"Tansu Visualizer","kind":"face","sizes":["keycaps","bars","aurora","ring","dots","mirror","tide","ribbons","scope","pulse"],"icon":"graphic_eq","gloss":"音波"},
+  {"id":"plugins","prefix":"tansuPlugins","label":"Tansu Plugin Widgets","kind":"face","sizes":["default"],"icon":"extension","gloss":"拡張"}
 ]

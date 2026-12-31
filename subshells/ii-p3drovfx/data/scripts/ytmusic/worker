@@ -2,7 +2,7 @@
 # Resolve the pinned environment, then release uv while the backend runs.
 set -eu
 base=$(cd "$(dirname "$0")" && pwd)
-python=$("$base/backend.py" --python-path)
+python="${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/ii-p3drovfx/music/venv/bin/python"
 export PATH="${python%/*}:$PATH"
 # yt-dlp solves the signatures of YouTube with node, which runs out of memory with 160 MB.
 [[ ${1:-} != --audio* && ${1:-} != --clip && ${1:-} != --download ]] || export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=384 --max-semi-space-size=4}"

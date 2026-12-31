@@ -1,7 +1,8 @@
-"""Find members that merged upstream files expect from a Ryoku adapter that does not have them.
+"""Find members that merged upstream files expect from a file Ryoku keeps different and that it does not have.
 
-An adapter is never merged, so an upstream file can start using a property or function that upstream
-added to the file the adapter replaces. That parses, and then fails while the shell runs."""
+An adapter is never merged, and a merge or a held row can keep Ryoku's text of any other file, so an upstream
+file can start using a property or function that upstream added there. That parses, and then fails while the
+shell runs."""
 from __future__ import annotations
 
 import re
@@ -44,17 +45,18 @@ def used(text: str, name: str, members: set[str]) -> set[str]:
     return found
 
 
-def adapter_gaps(adapters: dict[str, tuple[str, str]], files: dict[str, tuple[str, str]]) -> dict[str, dict[str, list[str]]]:
-    """adapter -> missing member -> files that newly use it. `adapters` maps a port file to its own and its upstream
-    text; `files` maps a merged port file to its previous and new text. Uses that were there before are not news."""
+def adapter_gaps(kept: dict[str, tuple[str, str]], files: dict[str, tuple[str, str]], own=()) -> dict[str, dict[str, list[str]]]:
+    """kept file -> missing member -> files that newly use it. `kept` maps a port file to Ryoku's and upstream's
+    text; `files` maps a merged port file to its previous and new text. Uses that were there before are not news,
+    and neither are uses in the adapters (`own`)."""
     result: dict[str, dict[str, list[str]]] = {}
-    for target, (ours, theirs) in adapters.items():
+    for target, (ours, theirs) in kept.items():
         name = target.rsplit("/", 1)[-1].removesuffix(".qml")
         lacking = declared(theirs) - declared(ours) if _NAME.fullmatch(name) else set()
         if not lacking:
             continue
         for path, (before, after) in files.items():
-            if path in adapters or name not in after:
+            if path == target or path in own or name not in after:
                 continue
             for member in used(after, name, lacking) - used(before, name, lacking):
                 result.setdefault(target, {}).setdefault(member, []).append(path)

@@ -1095,6 +1095,42 @@ Item {
             onClicked: status_Bar.weatherClicked()
         }
 
+        // The plugins' entries: one per plugin with a bar entry, each placed in its zone and
+        // slot like the pills above. (An Instantiator, not a Repeater: each entry is parented
+        // to its own zone, which a Repeater's delegates must not be.)
+        Instantiator {
+            model: status_Bar.pluginEntries
+
+            delegate: PluginBarItem {
+                required property var modelData
+                key: modelData.key
+                st: modelData.st
+                parent: status_Bar.zoneItem(modelData.key)
+                Layout.row: status_Bar.vertical ? status_Bar.slotOf(modelData.key) : 0
+                Layout.column: status_Bar.vertical ? 0 : status_Bar.slotOf(modelData.key)
+                Layout.alignment: status_Bar.crossAlign
+                transform: Translate { y: status_Bar.liftY }
+                enabledHere: status_Bar.shows(modelData.key) && !status_Bar.tighterV
+                vertical: status_Bar.vertical
+                barPosition: status_Bar.barPosition
+                popupOpen: status_Bar.pluginPopupOpen === modelData.key
+                onClicked: status_Bar.pluginClicked(modelData.key)
+            }
+
+            onObjectAdded: (index, object) => {
+                const m = Object.assign({}, status_Bar.pluginItems)
+                m[object.key] = object
+                status_Bar.pluginItems = m
+            }
+
+            onObjectRemoved: (index, object) => {
+                const m = Object.assign({}, status_Bar.pluginItems)
+                if (m[object.key] === object)
+                    delete m[object.key]
+                status_Bar.pluginItems = m
+            }
+        }
+
         // Today's date; click opens the calendar dropdown
         // (CalendarPopup.qml, hung off this by Bar.qml).
         DateIndicator {

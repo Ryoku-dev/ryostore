@@ -154,6 +154,27 @@ ContentPage {
             }
         }
 
+        ContentSubsection {
+            title: Translation.tr("Dot-matrix title font")
+            icon: "blur_on"
+
+            RippleButtonWithIcon {
+                enabled: !DotFont.busy
+                materialIcon: DotFont.fetched ? "delete" : "download"
+                mainText: DotFont.fetched ? Translation.tr("Go back to Doto")
+                    : Translation.tr("Download the maker's LED font")
+                onClicked: DotFont.fetched ? DotFont.remove() : DotFont.download()
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                color: Appearance.colors.colSubtext
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                text: DotFont.error || Translation.tr("LED Dot-Matrix comes from P3DROVFX's repository on GitHub. It has no licence we can pass on, so it is not shipped.")
+            }
+        }
+
         ConfigSwitch {
             buttonIcon: "crop_free"
             text: Translation.tr("Use fixed size")

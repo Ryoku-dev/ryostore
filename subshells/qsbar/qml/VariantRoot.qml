@@ -361,6 +361,12 @@ Item {
     LazyLoader { active: theme.mediaBrowserVisible && theme.pickerStyle === "hearthstone";                             MediaBrowserHearthstone  { root: theme } }
     LazyLoader { active: theme.mediaBrowserVisible && theme.pickerStyle === "carousel";                                MediaBrowserCarousel     { root: theme } }
 
+    Binding {
+        target: QsbarSettings
+        property: "center"
+        value: controlCenter
+    }
+
     SettingsIpc {
         theme: theme
         controlCenter: controlCenter

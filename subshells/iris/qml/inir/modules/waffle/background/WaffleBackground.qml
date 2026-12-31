@@ -121,7 +121,7 @@ Variants {
         readonly property var editCard: DesktopEditStage.cardFor(panelRoot.outputName, panelRoot.width, panelRoot.height)
         readonly property bool ownsEditFocus: panelRoot.editing
             && (GlobalStates.focusedScreen?.name ?? panelRoot.outputName) === panelRoot.outputName
-        WlrLayershell.keyboardFocus: PolkitService.active || GlobalStates.filePickerOpen ? WlrKeyboardFocus.None : panelRoot.ownsEditFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : panelRoot.ownsEditFocus ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         onEditingChanged: {
             if (panelRoot.editing)
                 DesktopEditStage.look = (Lattice.dark ? "dark-" : "light-") + "waffle"

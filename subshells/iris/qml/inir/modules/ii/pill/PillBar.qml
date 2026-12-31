@@ -383,7 +383,7 @@ Scope {
             readonly property bool overlayPresentation: modal
                 || pill.mode === "osd" || pill.mode === "toast"
             WlrLayershell.layer: overlayPresentation ? WlrLayer.Overlay : WlrLayer.Top
-            WlrLayershell.keyboardFocus: PolkitService.active || GlobalStates.filePickerOpen || desktopEditInput ? WlrKeyboardFocus.None : surfaceOpen || pill.held
+            WlrLayershell.keyboardFocus: PolkitService.active || desktopEditInput ? WlrKeyboardFocus.None : surfaceOpen || pill.held
                 ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             WlrLayershell.namespace: "inir-pill"
 

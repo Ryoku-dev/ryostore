@@ -22,6 +22,8 @@ Rectangle {
     property bool checked: false
     property bool showSwitch: true
     property bool configurable: false
+    /// Ryoku: a line of its own above the footer, for what a person should know first.
+    property string note: ""
     default property alias footer: footerRow.data
 
     signal toggled(bool value)
@@ -126,6 +128,16 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.minimumHeight: 12
+        }
+
+        StyledText {
+            Layout.fillWidth: true
+            Layout.bottomMargin: 10
+            visible: root.note !== ""
+            text: root.note
+            wrapMode: Text.WordWrap
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: root.colContent
         }
 
         RowLayout {

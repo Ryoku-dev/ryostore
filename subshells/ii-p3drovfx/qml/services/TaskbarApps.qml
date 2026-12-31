@@ -427,8 +427,14 @@ Singleton {
         }
 
         const values = []
-        for (const [key, value] of pinnedMap)
+        // Ryoku: a pin whose app is not installed stays in the config and out of sight, not a
+        // missing-icon square. Reading the list makes it come back once the app is installed.
+        const known = PanelSchedule.afterFirstPaint && DesktopEntries.applications.values.length > 0
+        for (const [key, value] of pinnedMap) {
+            if (known && value.toplevels.length === 0 && !root.shellActionForAppId(key) && !DesktopEntries.heuristicLookup(key))
+                continue
             values.push({ appId: key, toplevels: value.toplevels, pinned: true })
+        }
         for (const [key, value] of unpinnedMap)
             values.push({ appId: key, toplevels: value.toplevels, pinned: false })
         return values

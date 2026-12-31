@@ -3,8 +3,10 @@
     "clipboard": "nomarchy-clipboard",
     "dock": "nomarchy-dock",
     "launcher": "nomarchy",
+    "lockscreen": "nomarchy-lock",
     "notification": "nomarchy-notifications",
     "osd": "nomarchy-osd",
+    "polkit": "nomarchy-polkit",
     "powerMenu": "nomarchy-system"
   },
   "settings": {}

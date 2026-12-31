@@ -14,6 +14,10 @@ QtObject {
   // Set by shell.qml at startup so we can also scan bundled first-party plugins.
   property string firstPartyDir: ""
 
+  // Ryoku: the item's scripts, for the added plugins' switch and crash mark.
+  property string binDir: ""
+  property bool started: false
+
   // Wired by shell.qml so the registry can read the canonical shell.json
   // without owning file IO itself. shellConfigProvider returns the current
   // effective shell config; shellConfigMutator takes a function that receives
@@ -787,6 +791,8 @@ QtObject {
   // stops that never run this (a killed or crashed shell).
   Component.onDestruction: {
     destroying = true
+    // Ryoku: leaving on purpose is not a crash; drop the mark even before the 8 seconds are up.
+    if (started) Quickshell.execDetached(["python3", binDir + "/community_parts.py", "nomarchy", "loaded"])
     localPluginWatcherRestart.stop()
     localPluginWatcher.running = false
   }
@@ -900,13 +906,14 @@ QtObject {
       + "  for old in \"$root/$name-\"????????????????; do [[ \"$old\" == \"$dest\" || ! -e \"$old\" ]] || rm -rf -- \"$old\"; done; "
       + "  emit_record stage \"$sub\" \"$dest\"; "
       + "}; "
-      + "sweep_stages() { local dir=\"$1\" root=\"$2\" stage name; "
+      + "sweep_stages() { local root=\"$1\" stage name; shift; "
       + "  [[ -d \"$root\" ]] || return 0; "
       + "  for stage in \"$root\"/*; do "
       + "    [[ -e \"$stage\" ]] || continue; "
       + "    if [[ \"$stage\" == *.tmp.* ]]; then rm -rf -- \"$stage\"; continue; fi; "
       + "    name=\"${stage##*/}\"; name=\"${name%-*}\"; "
-      + "    [[ -f \"$dir/$name/manifest.json\" ]] || rm -rf -- \"$stage\"; "
+      + "    local dir found=0; for dir in \"$@\"; do [[ ! -f \"$dir/$name/manifest.json\" ]] || found=1; done; "
+      + "    (( found )) || rm -rf -- \"$stage\"; "
       + "  done; "
       + "}; "
       + "scan_thirdparty() { local dir=\"$1\" cache=\"${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-compat\" stages=\"${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-plugins\" result stamp; "
@@ -918,12 +925,22 @@ QtObject {
       + "    stage_copy \"$sub\" \"$stamp\" \"$stages\"; "
       + "    emit_manifest thirdparty \"$sub/manifest.json\"; "
       + "  done; "
-      + "  sweep_stages \"$dir\" \"$stages\"; "
       + "}; "
       + "scan_firstparty \"$0\"; "
-      + "scan_thirdparty \"$1\""
-    scanProcess.command = ["bash", "-c", script, registry.firstPartyDir, registry.pluginsDir]
+      // Ryoku: nomarchy-plugins names the folders to load, none when they are switched off.
+      + "mapfile -t added < <(python3 \"$1\" \"$2\" | jq -r '.dirs[]'); "
+      + "for dir in \"${added[@]}\"; do scan_thirdparty \"$dir\"; done; "
+      + "sweep_stages \"${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-plugins\" \"${added[@]}\""
+    scanProcess.command = ["bash", "-c", script, registry.firstPartyDir, registry.binDir + "/nomarchy-plugins", started ? "list" : "start"]
+    started = true
     scanProcess.running = true
+  }
+
+  // A plugin that takes the shell down while loading leaves the mark, and the next start keeps all off.
+  property Timer loadedMark: Timer {
+    interval: 8000
+    running: registry.started && !registry.scanning
+    onTriggered: Quickshell.execDetached(["python3", registry.binDir + "/community_parts.py", "nomarchy", "loaded"])
   }
 
   function ensureUserDir() {

@@ -187,3 +187,4 @@ singleton WorldClockService 1.0 WorldClockService.qml
 singleton XdgDesktopPortal 1.0 XdgDesktopPortal.qml
 singleton XkbCatalog 1.0 XkbCatalog.qml
 singleton Ydotool 1.0 Ydotool.qml
+singleton DotFont 1.0 DotFont.qml

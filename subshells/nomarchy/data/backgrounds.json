@@ -1,0 +1,146 @@
+{
+ "repo": "omacom/omarchy-themes-backgrounds",
+ "commit": "adcd8a03c90679fbceb816d90cb67e7e7a579583",
+ "license": "MIT",
+ "themes": {
+  "afterglow": {
+   "0-the-forgotten-boat.webp": "add7b2b51eecd2f2fce2e2d8e9f0bfc75d32ab6124704b49f427e6149cc4e391",
+   "1-the-whale.webp": "9f4ba6af0cd051c9a669f1e89690f562812b34bf2332b6e6ec3b73fd126c9a6a",
+   "2-the-glasshouse.webp": "6f90da6d2e949f7e0015baf0734925f2aacafc26b98dcdd3a27d2ce973f954c0",
+   "3-the-canyon.webp": "fab4d014af4e60e51ffd78ada6f09c5d1a7ce382a91cc52f9f4449d57bd89aa9",
+   "4-the-observatory.webp": "29d3ac8b0148c31fe428982a18e3923d2f5eea74253f62576938cc7d2ba6d339"
+  },
+  "catppuccin": {
+   "2-waves.webp": "5fe347ef9814dbf1d5bc73a96381b8fe4908ed0f7e4293d2c3c8d860b46041ce",
+   "3-blue-eye.webp": "70743c244575253b72f17978060f87239e0125575195f64e288479666129954a"
+  },
+  "catppuccin-latte": {
+   "1-color-fade.webp": "bb1661affc66d8f0ad8669978aa5b36cf186e5be39d3de23e5207200c9b52417",
+   "2-satin-ribbon.webp": "ac30b4543c9e4e1a7cc9d39971dd273a1406b9f7ac0cbdc070925cd9b097e6ad",
+   "3-frosted-veils.webp": "4a6430ce4217589b592ed1ad5b0aebaff3de907ebfc4848486b4be64fd19b7f8",
+   "4-pastel-contours.webp": "1d96a69add22268a39e6b17b438430caf129f2194881599a636bcb4e77516ecb",
+   "5-petal-bloom.webp": "3355f905d1c8f1f0a2632a76276fb315204e7b461702ab9efdcd535a52062ee8"
+  },
+  "ethereal": {
+   "1-cosmic.webp": "e3241507d4ba5cc25ae4bdf746401e4b65ce7a06cead4d83c49461587addab63",
+   "2-roadster-starlight.webp": "97f82191a641e592802af707ae9c24705f821c6e5d347243be4ad8a9d5f45e34",
+   "3-carina-nebula.webp": "f05a1f7cdcff6ecb5f8e35e409f6236f41857344001963e25ad63f8d37f50c1a",
+   "4-orion-nebula.webp": "12b1de22fec0798bae995ec59664624077f83a963b6d04c2fbe43d3667c43d25"
+  },
+  "everforest": {
+   "1-the-cedar-path.webp": "aef099f4b7bf98c5088fc660937f8cc882afa680c5a3be92758f1ca046b4eff2",
+   "2-the-basalt-ravine.webp": "e9e3df9115a037979b9082a7bfc1282270895c19412876aff75f43c2345bfb72",
+   "3-the-valley-cabin.webp": "c376ed1d0437b353fa18f6b0cada75102e5a6e3edcf5f44568d3d9c45e90ac47"
+  },
+  "flexoki-light": {
+   "1-ink-orbit.webp": "aeb87b743377d5b7d4c6cf43aea53b94dfe26f29f406c01a523446c7c8017303",
+   "2-arch-horizon.webp": "495e7448750628668ad4a426fc83fa7fd4f26888133da606f829be104e7d989c",
+   "3-prism-eclipse.webp": "773677539e87d4576f8c64ed5fd7100b9d73cd38ea364aaac51b1c4eedd86807"
+  },
+  "gruvbox": {
+   "1-the-backwater.jpg": "13cfc6ae370af984c08a820ff81b56a0febb0fbfe9712a6db128b94d14ecaac6",
+   "2-rain-in-an-oak-forest.webp": "301d4ebc6f8a1e2a5f5defe323853f3bc53f0c5de20d00b908947d5ab2c13b3e",
+   "3-ordrup-krat.webp": "05cdb1b0f97168bf8e2ee583c7e93d2fb09b14f8f0a7a31c7f66afc9d43bd6ff",
+   "4-february-fill-dyke.webp": "89abedeb2d2dc6f4117250c49ca7b7845dd82bcc1b5af5d79a6826bad8ffb722",
+   "5-november-morning.webp": "bc2f5a50d15cef50b1db8c7f1916d173a972b41ddd2fc8dae3f8a3c10de9b973"
+  },
+  "hackerman": {
+   "1-synth-scape.jpg": "c7d2594935f204e0df1b43dfe7a12389ea1c1d3fd8e57a92a9f08497f27a377e",
+   "2-vector-city-highway.webp": "c2b5d912e68e62317412b9425579bc9627c7954979a9242f7a78c4bf77241165",
+   "3-data-monolith.webp": "4500cb22f3da20bd1d9a0331b5a21edb557974a3a4f6753bcf921cb948bb4390"
+  },
+  "jade-horse": {
+   "01-carved-jade-horse.webp": "568b39fd1bef34c86fabf2976ee30c630f1fa05073a391b054363c2ebe74d8e4",
+   "02-mountain-horses.webp": "3fc2f5a9ea8235bdf02a4b53f0dc25c4b6cc87e38c62747e8d913931a553434e",
+   "03-ink-horse.webp": "ed0f12ab8190ff261276cc17a157ea41110ff6e7cb313cc60f7d65efd7ca596d"
+  },
+  "kanagawa": {
+   "1-kanagawa.jpg": "9b817d717688539f0db87603b661992839c3cbb5d4918a02a4efc05c9f88b27d",
+   "2-red-fuji.webp": "2253372fcbc797dafb9d35fac86a362fb1443861eb8c0ac9678ff8d566908d42"
+  },
+  "last-horizon": {
+   "1-eyes-wide.webp": "53cc2eea25bd75435d77d2b3cc9339841dfdcd5a52c51a1e02dda14a3e527bd4",
+   "2-orbital-cupola.webp": "9d7febc6ece1ea4ed9c138d51b89cf868b3cf8d5e93fe39fb7ad1d4d64b2b62d",
+   "3-night-watch-bridge.webp": "45aff0eaa72995be1c06a0bdcf6036fdc1fbc33cea84482c328a0834053b3cab"
+  },
+  "lumon": {
+   "02-severed-corridor.webp": "8798e4940047cda2bca03d86c543383561dc8b184429d70ac5ab5a23968de5a1",
+   "03-elevator-threshold.webp": "c33a199c2ecd7c3dcccfb8054c712411a1e14ca29f9686f5b6541188368ca1fe",
+   "04-subterranean-atrium.webp": "375b0805f5b34ea4ef859f7aca8c53986994666fdb960558d5eb9de6090ac7ee"
+  },
+  "lupine": {
+   "01-cherry-blossom-bokeh.webp": "f66b97847a9a9b8a73d1cae25ab46383611bacf6645633ca63ba9a65fe078f22",
+   "02-cherry-blossom-white.webp": "10b730ca340668cb339e541abaec578acf4fa9b303be7a44215950369db2b2aa",
+   "04-elegant-blue-wave.webp": "434ee95fe2291d7d729c8f2a35bbb4bbbab58ede4dc9fe84dd2972ef1e7fdf57",
+   "05-abstract-wave.webp": "6a64ee29fa0e1055e84065ec75e62408b3f62c0bd9e9242787957c8b7a66b62c"
+  },
+  "matte-black": {
+   "0-ship-at-sea.jpg": "55fa691adfd3fb8a9102b826a28d8de679938f04879799da499b8ace2fe039ac",
+   "2-cliffside-lighthouse.webp": "e8e06f9e7690b41a51b90f8cda8f333a671e61d2f8904fbb0fb5aace6c0bbfae",
+   "3-abyssal-leviathan.webp": "c6f1ba3a5b3a42cc4fa6d77102a28f972cbe3c2cef95353dc003a77b097b2618"
+  },
+  "nord": {
+   "0-city-view.webp": "b649b9082dd4b75ab232c2d4981b4ee6f42df2b822785dbc9e3a939e6e8e2894",
+   "1-rooftop-view.webp": "dfdfb795ac02d5baf6ef18412ddddb6f8378dd5e9762a0f5fbfe4901a0f917d5",
+   "2-station-platform.webp": "c19c7ac8ce15ef1cbffcefdc93fbc467defd421f8eead0b9f52c6b95c2275fc3"
+  },
+  "omac-os-9": {
+   "1-lavender.webp": "0b2423043701176d13b1831c131575e257b2d4671df8813708f607f764663eca",
+   "2-dusk.webp": "330f339fca7b3f5aafce363c36eb5b1dd30c85a65ebb48a229ad4abeac37f99b",
+   "3-fog.webp": "3d0ec670f53ee7656e3b268995c6e4e8e5af72307e01cbdd9d867cb5905b93b0",
+   "4-platinum-blue.webp": "4aa3df4e271f23abeae01bc493c02bb4ee32ac6025fdd2d6097db0c9a3002acf",
+   "5-platinum-grid.webp": "a8468690d4d85ced68b1807d047a741e87fc860691d1152f1a9db67ed30d3ff4",
+   "6-bondi-twill.webp": "e2c7b5aade1635bd79b3b1c8291256ef25d710bcf9620e86d4d1d2a4c5470ba0"
+  },
+  "omac-os-x": {
+   "1-toothpaste.webp": "d172a0206c1a2eadf228c077e03f3843714eac0c628ad1a8af33dee7bee4fd9c",
+   "2-gel.webp": "eadf460ec264f2bedea2e041eae034224f3fec30b5a96080858d899e85bc4b79",
+   "3-water.webp": "4777b530bfaa0c7ea991b2e219bc0c0c8469aee98cb2e631747c73e757b72c56",
+   "4-gradient.webp": "9768fda1387d097a5245cc784b6dbac747273fee09dfed93744568b5e7450cd2"
+  },
+  "omadore-64": {
+   "1-ready.webp": "79f6d2be9de646ed58deabfd4cc4d4fd89f97ea5caac7634ca02ba17d51a0e9a",
+   "2-ten-print.webp": "f0a5dccdf7c0aa855e3715f998bf6ddc466f4356e507c4d2bb62731dbb2c590d"
+  },
+  "omarchy-95": {
+   "1-teal.webp": "1580bb2796a24a8c9c6b4cadb4df44da97b28a4499dc3c7bba1df2cf95348034"
+  },
+  "omiga-workbench": {
+   "1-blue.webp": "5696c84f07d567512df40d8bb47ae0be1cd1a98bd803431f459f746f6f57e397"
+  },
+  "ristretto": {
+   "1-sunup.webp": "961f222a34e4e7ff3993889e09fd7d7148d186ed1f1fa6d0763f70b3e3ddd81e",
+   "2-switchback.webp": "5e1e8a538bd9ada38b474137623acd93042eb26cf574ef7095a261121d481b0b",
+   "3-loop.webp": "95b0fb6a558a5c6ddb779c1fc1e0bab814b693a11a0b93e651b16b4bd6320a2f",
+   "4-foothills.webp": "e1f9496e73a9262a52d7667c3465e07e5a8d5d349689815efde74f0f1cfcf804",
+   "5-round-the-bend.webp": "d4b690f9c13ce35c7e46013508937f8f2ffe4da5ec7c9ff2ebad8d05a48b0d9e",
+   "6-moonrise.webp": "d29c5d5571f17a24a9045b5cd5da9c1c28e0e3dd88e5bac7f479cfa4a6c57bdb",
+   "7-ripple.webp": "32a67ef83515d050c37972fed8ff0c2cbc307049d756aee71fbeb4e2cbe313c0"
+  },
+  "rose-pine": {
+   "1-misty-mountain-valley.webp": "dc12e8e429ef881971967b47d7631f81f3fe12625a2b1406e79e0fd0839eb63e",
+   "2-pine-rose-canopy.webp": "cc06a5e67cbda771e9e0d14084ddc3913a6f7a3cdb529db948dca04bc843cf2e",
+   "3-dawn-lake-boats.webp": "b6adc9dc5ad8b97233ac5217242cf6133adf1cffc0971aef09638fb396351a55",
+   "4-morning-cranes.webp": "edeb291db9b2efc94d6086b3171f0703e4361e99fcde0fd4ec77414efd8c53a5",
+   "5-koi-lotus-pond.webp": "9ec4be740cdef67c1c64a4fe087bd9a76b456e132c7278561f1fc067171390b9"
+  },
+  "tokyo-night": {
+   "1-winding-road.webp": "51d4017313a5d6afed72c8b1f03333e551bb946b572d8fb67d4db3bd2e8128d7",
+   "3-swirl-buck.webp": "fb01f7975acf70160a566c7617f09954e49263ce0050af4f6677bfb60cbb291e",
+   "4-sunset-lake.webp": "f7d8797958b1bba02e7e0d19e0c4ff80b4dc8cf6a6b3db0396d8e34196d2b041",
+   "5-omakub.webp": "b86b8242bf3cbcc0181b85fcafb207bab9b3da6fc86dde8a9f4c752bd56fe3c1",
+   "6-oma-cityscape.jpg": "22e1d639722b33fa6f0d3ac2733450b4bae961b481f5665cb16397bc5f714e5c"
+  },
+  "vantablack": {
+   "0-dot-hands.webp": "a78f51412bbf1597c41e541addd1eeba605e1236372627a2d4339605027bff6b",
+   "1-twisted-stairs.webp": "fce8118ed8dbf4485c91ea56ede9c30eab396412abd06a8ef5aeeb7536dd6770",
+   "2-layers-deep.webp": "68d7cec1a68b0dc04953af58cefa88d30cbf325792f9e21b01bb5e6527589547",
+   "3-layers-stacked.webp": "191ec38daaf73664c8a9489c273579ac0e7f3ecf3e4a8b338e86b77141cefac1"
+  },
+  "white": {
+   "1-white.webp": "e4e53f15be66ab4e120966db54901d2f14cfd122386c154054a9b999eba5823d",
+   "2-white.webp": "ea8d54a92bb3cccd824219f88175b62a676ad4cd6a610563f63a847e3a61d79a",
+   "3-white.webp": "913a5eed700b0635aad5e8d0dd9b0113447778392475d7c1bfb6202e7af71fbd"
+  }
+ }
+}

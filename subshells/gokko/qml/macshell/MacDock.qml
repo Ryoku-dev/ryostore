@@ -1521,7 +1521,7 @@ Scope {
                 }
                 SLabel {
                     t: pal
-                    text: I18n.tr("If you turn both off, reopen this window with:  qs -c MacShell ipc call settings open")
+                    text: I18n.tr("If you turn both off, reopen this window with Super+.")
                 }
 
                 SCard {
@@ -4229,6 +4229,8 @@ Scope {
     property string lastSig: ""
 
     // ───────────── LOGIC ─────────────
+    readonly property bool prefsShown: prefsWindow.visible
+
     function openPrefs(pane) {
         if (!settingsEnabled) return;
         if (bar) {

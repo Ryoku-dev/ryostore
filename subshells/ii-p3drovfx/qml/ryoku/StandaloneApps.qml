@@ -5,6 +5,10 @@ import Quickshell.Io
 import Quickshell.Wayland
 import ".."
 import "../modules/common"
+import "../services"
+import "../services/notes"
+import "../services/aiCore"
+import "../services/dictationService"
 
 // The desktop and bar hold one shared host; independent parts do not ship its apps.
 Scope {
@@ -14,7 +18,7 @@ Scope {
         if (GlobalStates.appHost === root)
             GlobalStates.appHost = null;
         // Nothing of an app stays behind when the shell goes or changes.
-        for (const app of ["calendar", "clock", "email", "filemanager", "gallery"])
+        for (const app of ["calculator", "calendar", "camera", "clock", "email", "filemanager", "gallery", "monitor", "music", "notes", "texteditor", "video", "weather"])
             root.call(app, "quit");
     }
 
@@ -116,8 +120,400 @@ Scope {
             [`II_FILEMANAGER_INITIAL_PATH=${cleanPath}`], [newTab ? "openTab" : "open", cleanPath]);
     }
 
+    function openNotesApp(noteId = ""): void {
+        if (!(Config.options?.notes?.enable ?? true))
+            return;
+        const cleanNote = String(noteId ?? "").trim();
+        root.start("notes", Config.options?.notes, ["-", "-"], [`II_NOTES_INITIAL_NOTE=${cleanNote}`], ["open", cleanNote]);
+    }
+
+    function closeNotesApp(): void {
+        root.call("notes", "quit");
+    }
+
+    function toggleNotesApp(): void {
+        root.toggle("notes", Config.options?.notes);
+    }
+
+    function openCameraApp(): void {
+        if (!(Config.options?.cameraApp?.enable ?? true))
+            return;
+        root.start("camera", Config.options?.cameraApp, ["-", "-"], [], ["open"]);
+    }
+
+    function openMonitorApp(page = ""): void {
+        if (!(Config.options?.monitorApp?.enable ?? true))
+            return;
+        const id = /^[a-z]+$/.test(String(page ?? "")) ? String(page) : "";
+        root.start("monitor", Config.options?.monitorApp, ["-", "-"], [`II_MONITOR_PAGE=${id}`], id ? ["page", id] : ["open"]);
+    }
+
+    function closeMonitorApp(): void {
+        root.call("monitor", "quit");
+    }
+
+    function toggleMonitorApp(): void {
+        root.toggle("monitor", Config.options?.monitorApp);
+    }
+
+    // Video and the text editor come with the maker's own start scripts.
+    function script(folder, settings, args): void {
+        if (!(settings?.enable ?? true))
+            return;
+        Quickshell.execDetached(["bash", `${Directories.scriptPath}/${folder}/launch.sh`,
+            (settings?.openFloating ?? true) ? "--floating" : "--tiling", ...args]);
+    }
+
+    function openMusicApp(): void {
+        root.script("ytmusic", Config.options?.musicApp, []);
+    }
+
+    function openVideoApp(path = ""): void {
+        const cleanPath = String(path ?? "").trim();
+        root.script("video", Config.options?.videoApp, cleanPath ? ["--", cleanPath] : []);
+    }
+
+    function openTextEditorApp(path = ""): void {
+        const cleanPath = String(path ?? "").trim();
+        root.script("texteditor", Config.options?.textEditorApp, cleanPath ? [cleanPath] : []);
+    }
+
     function quitCalendar(): void {
         root.call("calendar", "quit");
+    }
+
+    function openCalculatorApp(page = "", expression = ""): void {
+        if (!(Config.options?.calculatorApp?.enable ?? true))
+            return;
+        const cleanPage = ["calc", "history", "convert", "settings"].includes(page) ? page : "";
+        const text = String(expression ?? "");
+        root.start("calculator", Config.options?.calculatorApp, ["420", "820"],
+            [`II_CALCULATOR_INITIAL_PAGE=${cleanPage}`, `II_CALCULATOR_EXPR=${encodeURIComponent(text)}`],
+            text ? ["openExpr", text] : ["open", cleanPage]);
+    }
+
+    function openWeatherApp(page = ""): void {
+        if (!(Config.options?.weatherApp?.enable ?? true))
+            return;
+        const cleanPage = String(page ?? "").trim();
+        root.start("weather", Config.options?.weatherApp, ["-", "-"], [`II_WEATHER_INITIAL_PAGE=${cleanPage}`], ["open", cleanPage]);
+    }
+
+    function toggle(app, settings): void {
+        if (!(settings?.enable ?? true))
+            return;
+        Quickshell.execDetached(["sh", root.launcher, "toggle", app, (settings?.openFloating ?? true) ? "1" : "0"]);
+    }
+
+    function closeCalculatorApp(): void {
+        root.call("calculator", "quit");
+    }
+
+    function toggleCalculatorApp(): void {
+        root.toggle("calculator", Config.options?.calculatorApp);
+    }
+
+    function closeWeatherApp(): void {
+        root.call("weather", "quit");
+    }
+
+    function toggleWeatherApp(): void {
+        root.toggle("weather", Config.options?.weatherApp);
+    }
+
+    IpcHandler {
+        target: "calculatorApp"
+
+        function open(): void {
+            root.openCalculatorApp("");
+        }
+
+        function openPage(page: string): void {
+            root.openCalculatorApp(page);
+        }
+
+        function quit(): void {
+            root.closeCalculatorApp();
+        }
+
+        function toggle(): void {
+            root.toggleCalculatorApp();
+        }
+    }
+
+    GlobalShortcut {
+        name: "calculatorAppOpen"
+        description: "Opens the standalone ii Calculator app"
+        onPressed: root.openCalculatorApp("")
+    }
+
+    GlobalShortcut {
+        name: "calculatorAppToggle"
+        description: "Toggles the standalone ii Calculator app"
+        onPressed: root.toggleCalculatorApp()
+    }
+
+    IpcHandler {
+        target: "weatherApp"
+
+        function open(): void {
+            root.openWeatherApp("");
+        }
+
+        function openPage(page: string): void {
+            root.openWeatherApp(page);
+        }
+
+        function quit(): void {
+            root.closeWeatherApp();
+        }
+
+        function toggle(): void {
+            root.toggleWeatherApp();
+        }
+    }
+
+    GlobalShortcut {
+        name: "weatherAppOpen"
+        description: "Opens the standalone ii Weather app"
+        onPressed: root.openWeatherApp("")
+    }
+
+    GlobalShortcut {
+        name: "weatherAppToggle"
+        description: "Toggles the standalone ii Weather app"
+        onPressed: root.toggleWeatherApp()
+    }
+
+    // What the notes app asks the shell to do, and the ways in upstream gives it.
+    IpcHandler {
+        target: "notes"
+
+        function open(): void {
+            root.openNotesApp("");
+        }
+
+        function openNote(noteId: string): void {
+            root.openNotesApp(noteId);
+        }
+
+        function close(): void {
+            root.closeNotesApp();
+        }
+
+        function quit(): void {
+            root.closeNotesApp();
+        }
+
+        function toggle(): void {
+            root.toggleNotesApp();
+        }
+
+        function capture(text: string): string {
+            const result = NotesService.create("", String(text ?? ""), null);
+            return result.ok ? "ok" : String(result.error ?? "failed");
+        }
+
+        function trash(noteId: string): string {
+            return NotesService.deleteNote(String(noteId ?? "")) ? "ok" : "unknownNote";
+        }
+
+        function list(): string {
+            return NotesService.notes.map(note => `${note.id}\t${note.title}`).join("\n");
+        }
+
+        function setState(key: string, valueJson: string): void {
+            const clean = String(key ?? "").trim();
+            if (!clean || !Persistent.ready || !Persistent.states.notes)
+                return;
+            let val;
+            try {
+                val = JSON.parse(valueJson);
+            } catch (e) {
+                return;
+            }
+            if (Persistent.states.notes[clean] !== undefined)
+                Persistent.states.notes[clean] = val;
+        }
+
+        function toggleDriveBackup(): void {
+            NotesSync.toggleDriveBackup();
+        }
+
+        function toggleDictation(): void {
+            DictationService.toggle();
+        }
+    }
+
+    // AI text in the apps runs in the shell, which holds the keys and the models.
+    IpcHandler {
+        target: "aiTask"
+
+        function info(): string {
+            return Ai.aiTaskInfo();
+        }
+
+        function start(taskId: string, specPath: string): string {
+            return Ai.startBridgeTask(String(taskId ?? ""), String(specPath ?? ""));
+        }
+
+        function cancel(taskId: string): string {
+            return Ai.cancelBridgeTask(String(taskId ?? ""));
+        }
+    }
+
+    GlobalShortcut {
+        name: "notesOpen"
+        description: "Opens the standalone Notes app"
+        onPressed: root.openNotesApp("")
+    }
+
+    GlobalShortcut {
+        name: "notesToggle"
+        description: "Toggles the standalone Notes app"
+        onPressed: root.toggleNotesApp()
+    }
+
+    GlobalShortcut {
+        name: "notesClose"
+        description: "Closes the standalone Notes app"
+        onPressed: root.closeNotesApp()
+    }
+
+    IpcHandler {
+        target: "cameraApp"
+
+        function open(): void {
+            root.openCameraApp();
+        }
+
+        function quit(): void {
+            root.call("camera", "quit");
+        }
+    }
+
+    GlobalShortcut {
+        name: "cameraOpen"
+        description: "Opens the standalone Camera app"
+        onPressed: root.openCameraApp()
+    }
+
+    IpcHandler {
+        target: "monitorApp"
+
+        function open(): void {
+            root.openMonitorApp("");
+        }
+
+        function openPage(page: string): void {
+            root.openMonitorApp(page);
+        }
+
+        function close(): void {
+            root.closeMonitorApp();
+        }
+
+        function quit(): void {
+            root.closeMonitorApp();
+        }
+
+        function toggle(): void {
+            root.toggleMonitorApp();
+        }
+    }
+
+    GlobalShortcut {
+        name: "monitorAppOpen"
+        description: "Opens the standalone System Monitor app"
+        onPressed: root.openMonitorApp("")
+    }
+
+    GlobalShortcut {
+        name: "monitorAppToggle"
+        description: "Toggles the standalone System Monitor app"
+        onPressed: root.toggleMonitorApp()
+    }
+
+    IpcHandler {
+        target: "music"
+
+        function open(): void {
+            root.openMusicApp();
+        }
+
+        function quit(): void {
+            root.call("music", "quit");
+        }
+
+        function toggle(): void {
+            root.call("music", "toggle");
+        }
+
+        function next(): void {
+            root.call("music", "next");
+        }
+
+        function previous(): void {
+            root.call("music", "previous");
+        }
+    }
+
+    GlobalShortcut {
+        name: "musicOpen"
+        description: "Opens the standalone Music app"
+        onPressed: root.openMusicApp()
+    }
+
+    IpcHandler {
+        target: "video"
+
+        function open(): void {
+            root.openVideoApp("");
+        }
+
+        function openPath(path: string): void {
+            root.openVideoApp(path);
+        }
+
+        function quit(): void {
+            root.call("video", "quit");
+        }
+    }
+
+    GlobalShortcut {
+        name: "videoOpen"
+        description: "Opens the standalone Video player"
+        onPressed: root.openVideoApp("")
+    }
+
+    IpcHandler {
+        target: "texteditor"
+
+        function open(path: string): void {
+            root.openTextEditorApp(path);
+        }
+
+        function quit(): void {
+            root.call("texteditor", "quit");
+        }
+    }
+
+    GlobalShortcut {
+        name: "textEditorOpen"
+        description: "Opens the standalone Text editor"
+        onPressed: root.openTextEditorApp("")
+    }
+
+    IpcHandler {
+        target: "soundPreview"
+
+        function event(theme: string, name: string): void {
+            SoundService.preview(theme, name);
+        }
+
+        function file(path: string): void {
+            SoundService.previewFile(path);
+        }
     }
 
     IpcHandler {

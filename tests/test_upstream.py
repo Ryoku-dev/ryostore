@@ -377,6 +377,17 @@ class UpstreamTests(unittest.TestCase):
         result = self.plan(Source({"src/Clock.qml": before, "src/Config.qml": upstream}, {"src/Clock.qml": user, "src/Config.qml": upstream}), before)
         return [" ".join(c["items"]) for c in result.conflicts if c["target"] == "qml/Config.qml"]
 
+    def test_a_file_ryoku_keeps_different_lacks_what_new_code_calls(self):
+        # python: upstream's new code called WallpaperBlur.pokeTrack(), which Ryoku's copy of the file did not have
+        (self.item / "qml/Blur.qml").write_bytes(b"Item {\n  function ryoku() {}\n}\n")
+        (self.item / "qml/Clock.qml").write_bytes(b"Item {}\n")
+        blur = b"Item {\n  function pokeTrack() {}\n}\n"
+        source = Source({"src/Clock.qml": b"Item {}\n", "src/Blur.qml": blur},
+                        {"src/Clock.qml": b"Item {\n  onXChanged: Blur.pokeTrack()\n}\n", "src/Blur.qml": blur})
+        result = plan_update(self.item, Integration.parse(self.config), {REPO: source})
+        [row] = [c for c in result.conflicts if c["kind"] == "adapter"]
+        self.assertEqual((row["target"], row["items"]), ("qml/Blur.qml", ["pokeTrack (used by qml/Clock.qml)"]))
+
     def test_merged_file_using_what_the_adapter_lacks_is_a_conflict(self):
         adapter = b"Singleton {\n  property bool old\n}\n"
         found = self.gaps(adapter, b"Item { visible: Config.glow && Config.old }\n")

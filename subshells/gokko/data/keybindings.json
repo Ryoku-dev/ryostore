@@ -918,12 +918,12 @@
           "chord": "",
           "definition": "+ \"d=\\\"${XDG_DATA_HOME:-$HOME/.local/share}/Trash\\\"; \"",
           "id": "b8a4ed6cb7cf93b4",
-          "line": 4456,
+          "line": 4458,
           "source": "qml/macshell/MacDock.qml"
         }
       ],
       "path": "qml/macshell/MacDock.qml",
-      "sha256": "016ae8c713f225d18308084bf81b99082acaacb3d4aa8c24b752cf165c385404"
+      "sha256": "c94a39a272187e37a644107b03eba292f6f283703623ee5aecc2fa46e0a60f74"
     },
     {
       "inventory": [

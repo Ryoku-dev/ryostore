@@ -75,8 +75,8 @@ case sends the actual `notify-send -i dialog-warning` regression.
 Some old optional Imi settings links refer to files missing in its original
 Store item: BarScrollActionsConfig, BarTooltipsConfig, BarPopupsConfig,
 PerfMonitorConfig and DockWorkspaceConfig. These are not certified by the
-checks above. The optional expressive media font LED Dot-Matrix.ttf is also
-absent upstream. Imi was measured at its current version on nested Hyprland in
+checks above. The media titles use Doto; the maker's LED Dot-Matrix loads on a
+click in the media player settings. Imi was measured at its current version on nested Hyprland in
 the Hyperion lab on 2026-12-01; downloads are open to Hyperion testers.
 
 ## Live Hyperion appearance

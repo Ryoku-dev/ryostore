@@ -8,9 +8,10 @@
 # strings are its English ones.
 OMARCHY_PATH=${OMARCHY_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/nomarchy}
 THEMES_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/themes"
+COMMUNITY_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/nomarchy/themes"
 
 if [[ -z $1 ]]; then
-  mapfile -t extra_themes < <(find "$THEMES_DIR" -mindepth 1 -maxdepth 1 -type d ! -xtype l -printf '%f\n' 2>/dev/null)
+  mapfile -t extra_themes < <(find "$THEMES_DIR" "$COMMUNITY_DIR" -mindepth 1 -maxdepth 1 -type d ! -xtype l ! -name '.*' -printf '%f\n' 2>/dev/null)
 
   if (( ${#extra_themes[@]} > 0 )); then
     mapfile -t extra_themes < <(printf '%s\n' "${extra_themes[@]}" | sort)
@@ -24,7 +25,7 @@ else
 fi
 
 # The name omarchy-theme-list shows (My Theme) finds its folder (my-theme) when no folder has that exact name.
-if [[ ! -d $THEMES_DIR/$THEME_NAME && ! -d $OMARCHY_PATH/themes/$THEME_NAME ]]; then
+if [[ ! -d $THEMES_DIR/$THEME_NAME && ! -d $COMMUNITY_DIR/$THEME_NAME && ! -d $OMARCHY_PATH/themes/$THEME_NAME ]]; then
   THEME_NAME=$(echo "$THEME_NAME" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
 fi
 THEME_PATH="$THEMES_DIR/$THEME_NAME"
@@ -34,6 +35,8 @@ THEME_PATH="$THEMES_DIR/$THEME_NAME"
 if [[ -z $THEME_NAME || $THEME_NAME == .* || $THEME_NAME == */* ]]; then
   exit 1
 fi
+
+[[ -d $THEME_PATH ]] || THEME_PATH="$COMMUNITY_DIR/$THEME_NAME"
 
 # Check if theme exists before attempting removal
 if [[ ! -d $THEME_PATH ]]; then

@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "876a1b4e54c73ce68612b6dbadf4d98438ef1e114ed52605a00312fd363e7acf",
-      "size": 3615,
+      "sha256": "f0c4d58b9ee1fcc3f8fb65237f82abc07bb419b8889603947718e9f359f160a1",
+      "size": 4014,
       "source": "PROVENANCE.txt"
     },
     {
@@ -1150,7 +1150,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "4fb060d527c0124a97b2806c64cc2df55c8b95c688723a4cdaabf9280cda8a2b",
+      "sha256": "8fc99cd9c08e5ecd3e7c2e5f89f5d22fbd10c8b5bd28f2a8bce230fb7beb79f0",
       "size": 3980,
       "source": "item.toml"
     },
@@ -1201,6 +1201,22 @@
       "sha256": "d7f5615f3da153d9529073af78768fe2d0c09cbac10d352d116fdaa22b6052b4",
       "size": 1789283,
       "source": "qml/assets/data/material_symbols.json"
+    },
+    {
+      "destination": "qml/assets/fonts/Doto-OFL.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "26a7b58bdba6cda8a78ca6e8b3791d8013b8abc6d5e6519f84193893aee02020",
+      "size": 4382,
+      "source": "qml/assets/fonts/Doto-OFL.txt"
+    },
+    {
+      "destination": "qml/assets/fonts/Doto.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6f4fe7d37853b91df3698daa84cde2dbe1c9695d88c986e6510134910337d426",
+      "size": 456924,
+      "source": "qml/assets/fonts/Doto.ttf"
     },
     {
       "destination": "qml/assets/fonts/GoogleSansFlex.ttf",
@@ -8182,8 +8198,8 @@
       "destination": "qml/bar/widgets/media/ExpressiveMediaCard.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7c17e02481aaa2d5ef50e0c7900fa8ecd3766f24d314d24be22a60cdd3650c39",
-      "size": 18032,
+      "sha256": "8db2f387c899cf4c9ae4014b9c1c3cb57b753c614d681e1b3dae89fb3a1042b8",
+      "size": 17963,
       "source": "qml/bar/widgets/media/ExpressiveMediaCard.qml"
     },
     {
@@ -12411,6 +12427,14 @@
       "source": "qml/scripts/clock/timezones.py"
     },
     {
+      "destination": "qml/scripts/community_parts.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05ee6e4393acb6ab3b1ccf114c63196bb40c6989e5f6f2d19f6bcde1ca03f13d",
+      "size": 23243,
+      "source": "qml/scripts/community_parts.py"
+    },
+    {
       "destination": "qml/scripts/desktop_shortcuts.py",
       "install": true,
       "mode": "0755",
@@ -13110,8 +13134,8 @@
       "destination": "qml/settings/configs/widgets/MediaPlayerConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cf045a29db565fa97a09e74fe5ffe7d4b57e33e9f3b6f8b83f1b4a00a936074d",
-      "size": 10523,
+      "sha256": "a5282c1a32a42d6bcb9c32870f5a799744d2fd439f40b0e07f5fcbe4e09dc125",
+      "size": 11444,
       "source": "qml/settings/configs/widgets/MediaPlayerConfig.qml"
     },
     {
@@ -15902,8 +15926,8 @@
       "destination": "qml/shared/common/quickToggles/androidStyle/media/AndroidExpressiveMediaToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "73e085ed5400860ad92be87b0a7d2479336b11547c420c1ae128d8c459f04f4f",
-      "size": 20752,
+      "sha256": "6bcf8961a19779428d690bc57ac861a570a4609e917cae8416c39c7e71d1a4de",
+      "size": 20677,
       "source": "qml/shared/common/quickToggles/androidStyle/media/AndroidExpressiveMediaToggle.qml"
     },
     {
@@ -19003,6 +19027,14 @@
       "source": "qml/shared/services/DockerService.qml"
     },
     {
+      "destination": "qml/shared/services/DotFont.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d6140e02e135b178372030314965d0dab621dfafc8884677d585011c95ac5148",
+      "size": 2070,
+      "source": "qml/shared/services/DotFont.qml"
+    },
+    {
       "destination": "qml/shared/services/EarbudsControlService.qml",
       "install": true,
       "mode": "0644",
@@ -20510,8 +20542,8 @@
       "destination": "qml/shared/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "0168aeb43b4165e97c59d8d4eba080a6b22be3198ebfd077c318a66ca1ca3068",
-      "size": 8952,
+      "sha256": "eca954f724e01f88a4647974e1e9b825717d04f22a67929a7db9a078aa43b492",
+      "size": 8986,
       "source": "qml/shared/services/qmldir"
     },
     {
@@ -20718,8 +20750,8 @@
       "destination": "tests/README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "7243940127d5b397ea03945e919ffa2fd6c0f4fd10ab23a8e55a34f14b91ca19",
-      "size": 4626,
+      "sha256": "a1ea656e04a609e462f494644826f64111ecb3bdaba1366a68e4f0a324b20020",
+      "size": 4648,
       "source": "tests/README.md"
     },
     {
@@ -20830,7 +20862,7 @@
   "id": "imi",
   "parts": {
     "bar": {
-      "bytes": 45779375,
+      "bytes": 46267273,
       "files": [
         "qml/bar/Bar.qml",
         "qml/bar/BarContent.qml",
@@ -20925,409 +20957,409 @@
       ]
     },
     "colorscheme/imi-amber-crt": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-amber-crt.json"
       ]
     },
     "colorscheme/imi-angel": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-angel.json"
       ]
     },
     "colorscheme/imi-angel-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-angel-light.json"
       ]
     },
     "colorscheme/imi-ayu": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-ayu.json"
       ]
     },
     "colorscheme/imi-bauhaus": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-bauhaus.json"
       ]
     },
     "colorscheme/imi-bauhaus-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-bauhaus-light.json"
       ]
     },
     "colorscheme/imi-blueprint": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-blueprint.json"
       ]
     },
     "colorscheme/imi-braun": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-braun.json"
       ]
     },
     "colorscheme/imi-braun-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-braun-light.json"
       ]
     },
     "colorscheme/imi-cobalt2": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-cobalt2.json"
       ]
     },
     "colorscheme/imi-cursor": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-cursor.json"
       ]
     },
     "colorscheme/imi-dracula": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-dracula.json"
       ]
     },
     "colorscheme/imi-everforest": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-everforest.json"
       ]
     },
     "colorscheme/imi-everforest-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-everforest-light.json"
       ]
     },
     "colorscheme/imi-flexoki": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-flexoki.json"
       ]
     },
     "colorscheme/imi-frappe": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-frappe.json"
       ]
     },
     "colorscheme/imi-game-boy": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-game-boy.json"
       ]
     },
     "colorscheme/imi-github": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-github.json"
       ]
     },
     "colorscheme/imi-gruber-darker": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-gruber-darker.json"
       ]
     },
     "colorscheme/imi-gruvbox": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-gruvbox.json"
       ]
     },
     "colorscheme/imi-gruvbox-hard": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-gruvbox-hard.json"
       ]
     },
     "colorscheme/imi-gruvbox-hard-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-gruvbox-hard-light.json"
       ]
     },
     "colorscheme/imi-gruvbox-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-gruvbox-light.json"
       ]
     },
     "colorscheme/imi-gruvbox-materi-99ad": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-gruvbox-materi-99ad.json"
       ]
     },
     "colorscheme/imi-gruvbox-material": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-gruvbox-material.json"
       ]
     },
     "colorscheme/imi-gruvbox-soft": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-gruvbox-soft.json"
       ]
     },
     "colorscheme/imi-gruvbox-soft-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-gruvbox-soft-light.json"
       ]
     },
     "colorscheme/imi-hazard": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-hazard.json"
       ]
     },
     "colorscheme/imi-kanagawa": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-kanagawa.json"
       ]
     },
     "colorscheme/imi-kodak": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-kodak.json"
       ]
     },
     "colorscheme/imi-latte": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-latte.json"
       ]
     },
     "colorscheme/imi-legal-pad": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-legal-pad.json"
       ]
     },
     "colorscheme/imi-legal-pad-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-legal-pad-light.json"
       ]
     },
     "colorscheme/imi-macchiato": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-macchiato.json"
       ]
     },
     "colorscheme/imi-material-ocean": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-material-ocean.json"
       ]
     },
     "colorscheme/imi-matrix": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-matrix.json"
       ]
     },
     "colorscheme/imi-melange": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-melange.json"
       ]
     },
     "colorscheme/imi-melange-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-melange-light.json"
       ]
     },
     "colorscheme/imi-mercury": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-mercury.json"
       ]
     },
     "colorscheme/imi-mocha": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-mocha.json"
       ]
     },
     "colorscheme/imi-monokai-pro": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-monokai-pro.json"
       ]
     },
     "colorscheme/imi-monokai-pro-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-monokai-pro-light.json"
       ]
     },
     "colorscheme/imi-nord": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-nord.json"
       ]
     },
     "colorscheme/imi-nothing-os": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-nothing-os.json"
       ]
     },
     "colorscheme/imi-one-dark": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-one-dark.json"
       ]
     },
     "colorscheme/imi-one-dark-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-one-dark-light.json"
       ]
     },
     "colorscheme/imi-open-code": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-open-code.json"
       ]
     },
     "colorscheme/imi-orng": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-orng.json"
       ]
     },
     "colorscheme/imi-osaka-jade": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-osaka-jade.json"
       ]
     },
     "colorscheme/imi-oxocarbon": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-oxocarbon.json"
       ]
     },
     "colorscheme/imi-oxocarbon-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-oxocarbon-light.json"
       ]
     },
     "colorscheme/imi-poimandres": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-poimandres.json"
       ]
     },
     "colorscheme/imi-rose-pine": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-rose-pine.json"
       ]
     },
     "colorscheme/imi-sakura": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-sakura.json"
       ]
     },
     "colorscheme/imi-samurai": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-samurai.json"
       ]
     },
     "colorscheme/imi-solarized": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-solarized.json"
       ]
     },
     "colorscheme/imi-solarized-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-solarized-light.json"
       ]
     },
     "colorscheme/imi-synthwave84": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-synthwave84.json"
       ]
     },
     "colorscheme/imi-teenage-engine-d391": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-teenage-engine-d391.json"
       ]
     },
     "colorscheme/imi-teenage-engineering": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-teenage-engineering.json"
       ]
     },
     "colorscheme/imi-thinkpad": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-thinkpad.json"
       ]
     },
     "colorscheme/imi-tokyo-night": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-tokyo-night.json"
       ]
     },
     "colorscheme/imi-tokyo-night-light": {
-      "bytes": 45091579,
+      "bytes": 45579477,
       "files": [
         "data/colorschemes/imi-tokyo-night-light.json"
       ]
     },
     "colorscheme/imi-vercel": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-vercel.json"
       ]
     },
     "colorscheme/imi-vesper": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-vesper.json"
       ]
     },
     "colorscheme/imi-zen-burn": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-zen-burn.json"
       ]
     },
     "colorscheme/imi-zen-garden": {
-      "bytes": 45091578,
+      "bytes": 45579476,
       "files": [
         "data/colorschemes/imi-zen-garden.json"
       ]
     },
     "core": {
-      "bytes": 45091154,
+      "bytes": 45579052,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -21337,6 +21369,8 @@
         "qml/CONTRIBUTORS.json",
         "qml/GlobalStates.qml",
         "qml/assets/data/material_symbols.json",
+        "qml/assets/fonts/Doto-OFL.txt",
+        "qml/assets/fonts/Doto.ttf",
         "qml/assets/fonts/GoogleSansFlex.ttf",
         "qml/assets/fonts/JetBrainsMonoNerdFont-Regular.ttf",
         "qml/assets/fonts/LICENSE-JetBrainsMonoNerdFont.txt",
@@ -22489,6 +22523,7 @@
         "qml/scripts/calendar/vdirsyncer_reauth.py",
         "qml/scripts/calendar/vdirsyncer_sync.py",
         "qml/scripts/clock/timezones.py",
+        "qml/scripts/community_parts.py",
         "qml/scripts/desktop_shortcuts.py",
         "qml/scripts/gdrive/check_rclone.sh",
         "qml/scripts/gdrive/drive_info.py",
@@ -23149,6 +23184,7 @@
         "qml/shared/services/DockLivePreviewService.qml",
         "qml/shared/services/DockPresets.qml",
         "qml/shared/services/DockerService.qml",
+        "qml/shared/services/DotFont.qml",
         "qml/shared/services/EarbudsControlService.qml",
         "qml/shared/services/EasyEffects.qml",
         "qml/shared/services/EmailService.qml",
@@ -23341,7 +23377,7 @@
       ]
     },
     "desktop": {
-      "bytes": 55280216,
+      "bytes": 55768067,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/imi-amber-crt.json",
@@ -23940,25 +23976,25 @@
       ]
     },
     "dock/ii": {
-      "bytes": 45091836,
+      "bytes": 45579734,
       "files": [
         "qml/components/dock/ii/Main.qml"
       ]
     },
     "notification/imi-notification": {
-      "bytes": 45093204,
+      "bytes": 45581102,
       "files": [
         "qml/components/notification/imi-notification/Main.qml"
       ]
     },
     "osd/imi-osd": {
-      "bytes": 45094856,
+      "bytes": 45582754,
       "files": [
         "qml/components/osd/imi-osd/Main.qml"
       ]
     },
     "polkit/imi-polkit": {
-      "bytes": 45110795,
+      "bytes": 45598693,
       "files": [
         "qml/components/polkit/imi-polkit/Main.qml",
         "qml/extras/polkit/Polkit.qml",
@@ -23967,422 +24003,422 @@
       ]
     },
     "powerMenu/imi-session": {
-      "bytes": 45108321,
+      "bytes": 45596219,
       "files": [
         "qml/components/powerMenu/imi-session/Main.qml",
         "qml/extras/sessionScreen/SessionScreen.qml"
       ]
     },
     "preset/imi-amber-crt": {
-      "bytes": 45091463,
+      "bytes": 45579361,
       "files": [
         "data/presets/imi-amber-crt.json"
       ]
     },
     "preset/imi-angel": {
-      "bytes": 45091459,
+      "bytes": 45579357,
       "files": [
         "data/presets/imi-angel.json"
       ]
     },
     "preset/imi-angel-light": {
-      "bytes": 45091466,
+      "bytes": 45579364,
       "files": [
         "data/presets/imi-angel-light.json"
       ]
     },
     "preset/imi-ayu": {
-      "bytes": 45091457,
+      "bytes": 45579355,
       "files": [
         "data/presets/imi-ayu.json"
       ]
     },
     "preset/imi-bauhaus": {
-      "bytes": 45091462,
+      "bytes": 45579360,
       "files": [
         "data/presets/imi-bauhaus.json"
       ]
     },
     "preset/imi-bauhaus-light": {
-      "bytes": 45091468,
+      "bytes": 45579366,
       "files": [
         "data/presets/imi-bauhaus-light.json"
       ]
     },
     "preset/imi-blueprint": {
-      "bytes": 45091463,
+      "bytes": 45579361,
       "files": [
         "data/presets/imi-blueprint.json"
       ]
     },
     "preset/imi-braun": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-braun.json"
       ]
     },
     "preset/imi-braun-light": {
-      "bytes": 45091466,
+      "bytes": 45579364,
       "files": [
         "data/presets/imi-braun-light.json"
       ]
     },
     "preset/imi-cobalt2": {
-      "bytes": 45091461,
+      "bytes": 45579359,
       "files": [
         "data/presets/imi-cobalt2.json"
       ]
     },
     "preset/imi-cursor": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-cursor.json"
       ]
     },
     "preset/imi-default": {
-      "bytes": 45091389,
+      "bytes": 45579287,
       "files": [
         "data/presets/imi-default.json"
       ]
     },
     "preset/imi-dracula": {
-      "bytes": 45091461,
+      "bytes": 45579359,
       "files": [
         "data/presets/imi-dracula.json"
       ]
     },
     "preset/imi-everforest": {
-      "bytes": 45091464,
+      "bytes": 45579362,
       "files": [
         "data/presets/imi-everforest.json"
       ]
     },
     "preset/imi-everforest-light": {
-      "bytes": 45091471,
+      "bytes": 45579369,
       "files": [
         "data/presets/imi-everforest-light.json"
       ]
     },
     "preset/imi-flexoki": {
-      "bytes": 45091461,
+      "bytes": 45579359,
       "files": [
         "data/presets/imi-flexoki.json"
       ]
     },
     "preset/imi-frappe": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-frappe.json"
       ]
     },
     "preset/imi-game-boy": {
-      "bytes": 45091462,
+      "bytes": 45579360,
       "files": [
         "data/presets/imi-game-boy.json"
       ]
     },
     "preset/imi-github": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-github.json"
       ]
     },
     "preset/imi-gruber-darker": {
-      "bytes": 45091467,
+      "bytes": 45579365,
       "files": [
         "data/presets/imi-gruber-darker.json"
       ]
     },
     "preset/imi-gruvbox": {
-      "bytes": 45091461,
+      "bytes": 45579359,
       "files": [
         "data/presets/imi-gruvbox.json"
       ]
     },
     "preset/imi-gruvbox-hard": {
-      "bytes": 45091466,
+      "bytes": 45579364,
       "files": [
         "data/presets/imi-gruvbox-hard.json"
       ]
     },
     "preset/imi-gruvbox-hard-light": {
-      "bytes": 45091473,
+      "bytes": 45579371,
       "files": [
         "data/presets/imi-gruvbox-hard-light.json"
       ]
     },
     "preset/imi-gruvbox-light": {
-      "bytes": 45091468,
+      "bytes": 45579366,
       "files": [
         "data/presets/imi-gruvbox-light.json"
       ]
     },
     "preset/imi-gruvbox-materi-99ad": {
-      "bytes": 45091474,
+      "bytes": 45579372,
       "files": [
         "data/presets/imi-gruvbox-materi-99ad.json"
       ]
     },
     "preset/imi-gruvbox-material": {
-      "bytes": 45091470,
+      "bytes": 45579368,
       "files": [
         "data/presets/imi-gruvbox-material.json"
       ]
     },
     "preset/imi-gruvbox-soft": {
-      "bytes": 45091466,
+      "bytes": 45579364,
       "files": [
         "data/presets/imi-gruvbox-soft.json"
       ]
     },
     "preset/imi-gruvbox-soft-light": {
-      "bytes": 45091473,
+      "bytes": 45579371,
       "files": [
         "data/presets/imi-gruvbox-soft-light.json"
       ]
     },
     "preset/imi-hazard": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-hazard.json"
       ]
     },
     "preset/imi-kanagawa": {
-      "bytes": 45091462,
+      "bytes": 45579360,
       "files": [
         "data/presets/imi-kanagawa.json"
       ]
     },
     "preset/imi-kodak": {
-      "bytes": 45091459,
+      "bytes": 45579357,
       "files": [
         "data/presets/imi-kodak.json"
       ]
     },
     "preset/imi-latte": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-latte.json"
       ]
     },
     "preset/imi-legal-pad": {
-      "bytes": 45091464,
+      "bytes": 45579362,
       "files": [
         "data/presets/imi-legal-pad.json"
       ]
     },
     "preset/imi-legal-pad-light": {
-      "bytes": 45091470,
+      "bytes": 45579368,
       "files": [
         "data/presets/imi-legal-pad-light.json"
       ]
     },
     "preset/imi-macchiato": {
-      "bytes": 45091463,
+      "bytes": 45579361,
       "files": [
         "data/presets/imi-macchiato.json"
       ]
     },
     "preset/imi-material-ocean": {
-      "bytes": 45091468,
+      "bytes": 45579366,
       "files": [
         "data/presets/imi-material-ocean.json"
       ]
     },
     "preset/imi-matrix": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-matrix.json"
       ]
     },
     "preset/imi-melange": {
-      "bytes": 45091461,
+      "bytes": 45579359,
       "files": [
         "data/presets/imi-melange.json"
       ]
     },
     "preset/imi-melange-light": {
-      "bytes": 45091468,
+      "bytes": 45579366,
       "files": [
         "data/presets/imi-melange-light.json"
       ]
     },
     "preset/imi-mercury": {
-      "bytes": 45091461,
+      "bytes": 45579359,
       "files": [
         "data/presets/imi-mercury.json"
       ]
     },
     "preset/imi-mocha": {
-      "bytes": 45091459,
+      "bytes": 45579357,
       "files": [
         "data/presets/imi-mocha.json"
       ]
     },
     "preset/imi-monokai-pro": {
-      "bytes": 45091465,
+      "bytes": 45579363,
       "files": [
         "data/presets/imi-monokai-pro.json"
       ]
     },
     "preset/imi-monokai-pro-light": {
-      "bytes": 45091472,
+      "bytes": 45579370,
       "files": [
         "data/presets/imi-monokai-pro-light.json"
       ]
     },
     "preset/imi-nord": {
-      "bytes": 45091458,
+      "bytes": 45579356,
       "files": [
         "data/presets/imi-nord.json"
       ]
     },
     "preset/imi-nothing-os": {
-      "bytes": 45091464,
+      "bytes": 45579362,
       "files": [
         "data/presets/imi-nothing-os.json"
       ]
     },
     "preset/imi-one-dark": {
-      "bytes": 45091462,
+      "bytes": 45579360,
       "files": [
         "data/presets/imi-one-dark.json"
       ]
     },
     "preset/imi-one-dark-light": {
-      "bytes": 45091469,
+      "bytes": 45579367,
       "files": [
         "data/presets/imi-one-dark-light.json"
       ]
     },
     "preset/imi-open-code": {
-      "bytes": 45091463,
+      "bytes": 45579361,
       "files": [
         "data/presets/imi-open-code.json"
       ]
     },
     "preset/imi-orng": {
-      "bytes": 45091458,
+      "bytes": 45579356,
       "files": [
         "data/presets/imi-orng.json"
       ]
     },
     "preset/imi-osaka-jade": {
-      "bytes": 45091464,
+      "bytes": 45579362,
       "files": [
         "data/presets/imi-osaka-jade.json"
       ]
     },
     "preset/imi-oxocarbon": {
-      "bytes": 45091463,
+      "bytes": 45579361,
       "files": [
         "data/presets/imi-oxocarbon.json"
       ]
     },
     "preset/imi-oxocarbon-light": {
-      "bytes": 45091470,
+      "bytes": 45579368,
       "files": [
         "data/presets/imi-oxocarbon-light.json"
       ]
     },
     "preset/imi-poimandres": {
-      "bytes": 45091464,
+      "bytes": 45579362,
       "files": [
         "data/presets/imi-poimandres.json"
       ]
     },
     "preset/imi-rose-pine": {
-      "bytes": 45091463,
+      "bytes": 45579361,
       "files": [
         "data/presets/imi-rose-pine.json"
       ]
     },
     "preset/imi-sakura": {
-      "bytes": 45091461,
+      "bytes": 45579359,
       "files": [
         "data/presets/imi-sakura.json"
       ]
     },
     "preset/imi-samurai": {
-      "bytes": 45091461,
+      "bytes": 45579359,
       "files": [
         "data/presets/imi-samurai.json"
       ]
     },
     "preset/imi-solarized": {
-      "bytes": 45091463,
+      "bytes": 45579361,
       "files": [
         "data/presets/imi-solarized.json"
       ]
     },
     "preset/imi-solarized-light": {
-      "bytes": 45091470,
+      "bytes": 45579368,
       "files": [
         "data/presets/imi-solarized-light.json"
       ]
     },
     "preset/imi-synthwave84": {
-      "bytes": 45091465,
+      "bytes": 45579363,
       "files": [
         "data/presets/imi-synthwave84.json"
       ]
     },
     "preset/imi-teenage-engine-d391": {
-      "bytes": 45091474,
+      "bytes": 45579372,
       "files": [
         "data/presets/imi-teenage-engine-d391.json"
       ]
     },
     "preset/imi-teenage-engineering": {
-      "bytes": 45091474,
+      "bytes": 45579372,
       "files": [
         "data/presets/imi-teenage-engineering.json"
       ]
     },
     "preset/imi-thinkpad": {
-      "bytes": 45091462,
+      "bytes": 45579360,
       "files": [
         "data/presets/imi-thinkpad.json"
       ]
     },
     "preset/imi-tokyo-night": {
-      "bytes": 45091465,
+      "bytes": 45579363,
       "files": [
         "data/presets/imi-tokyo-night.json"
       ]
     },
     "preset/imi-tokyo-night-light": {
-      "bytes": 45091472,
+      "bytes": 45579370,
       "files": [
         "data/presets/imi-tokyo-night-light.json"
       ]
     },
     "preset/imi-vercel": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-vercel.json"
       ]
     },
     "preset/imi-vesper": {
-      "bytes": 45091460,
+      "bytes": 45579358,
       "files": [
         "data/presets/imi-vesper.json"
       ]
     },
     "preset/imi-zen-burn": {
-      "bytes": 45091462,
+      "bytes": 45579360,
       "files": [
         "data/presets/imi-zen-burn.json"
       ]
     },
     "preset/imi-zen-garden": {
-      "bytes": 45091464,
+      "bytes": 45579362,
       "files": [
         "data/presets/imi-zen-garden.json"
       ]
     },
     "recording/imi-recording": {
-      "bytes": 45093980,
+      "bytes": 45581878,
       "files": [
         "qml/components/recording/imi-recording/Main.qml"
       ]
@@ -27515,5 +27551,5 @@
     "settingsWindow": "qml/settings/Controller.qml",
     "standaloneBar": true
   },
-  "version": "2.4.2"
+  "version": "2.4.3"
 }

@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import inir
 import inir.modules.common
 import inir.services
 
@@ -28,7 +27,7 @@ PanelWindow {
     anchors { top: true; bottom: true; left: true; right: true }
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell:" + root.namespace
-    WlrLayershell.keyboardFocus: root.open && root.keys && !PolkitService.active && !GlobalStates.filePickerOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: root.open && root.keys && !PolkitService.active ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     BackgroundEffect.blurRegion: CompositorService.blurRegions && Tui.nativeBlur ? zone : null
     Region { id: zone; regions: root.blurs }
 

@@ -656,7 +656,7 @@ var strings = {
     "Enter your password to unlock": "Introduce tu contraseña para desbloquear",
 
     // Keys used by the QML code but with no Russian entry in upstream ru.js (kept for coverage)
-    "If you turn both off, reopen this window with:  qs -c MacShell ipc call settings open": "Si desactivas ambos, reabre esta ventana con:  qs -c MacShell ipc call settings open",
+    "If you turn both off, reopen this window with Super+.": "Si desactivas ambos, reabre esta ventana con Super+.",
     "Bind the Print key:  bind = , Print, exec, qs -c MacShell ipc call screenshot region.  Choose… needs zenity, kdialog or yad; otherwise type the path. Screenshots need grim.": "Vincula Impr: bind = , Print, exec, qs -c MacShell ipc call screenshot region. Elegir… necesita zenity, kdialog o yad; si no, escribe la ruta. Las capturas necesitan grim.",
     "Reset to default": "Restablecer valores",
     "Automatic scaling": "Escalado automático",

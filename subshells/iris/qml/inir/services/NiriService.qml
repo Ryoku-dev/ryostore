@@ -67,8 +67,6 @@ Singleton {
         : (Config.options?.gameMode?.niriWindowListUpdateIntervalMs ?? 50))
 
     property bool inOverview: false
-    // The niri that runs, 26.12 as 2612; 0 until it answers and under any other compositor.
-    property int version: 0
     readonly property bool singleWindowFullWidthEnabled: Config.options?.compositor?.autoExpandSingleTilingWindow ?? false
 
     property int currentKeyboardLayoutIndex: 0
@@ -113,7 +111,6 @@ Singleton {
                 return
             }
             send('"EventStream"')
-            versionReader.running = true
             fetchOutputs()
             refreshOverviewHotCorners()
         }
@@ -141,35 +138,6 @@ Singleton {
         id: requestSocket
         path: root.socketPath
         connected: CompositorService.niriNative
-    }
-
-    Process {
-        id: versionReader
-        command: ["niri", "msg", "--json", "version"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const said = String(text).match(/"compositor":\s*"(\d+)\.(\d+)/)
-                root.version = said ? Number(said[1]) * 100 + Number(said[2]) : 0
-            }
-        }
-    }
-    // What niri 26.12 brings goes once in the person's niri config, and comes out under an older niri, which would
-    // refuse the whole file. A block they delete stays deleted. The older one is looked at on every start: the config
-    // may come from another machine, where niri is newer.
-    readonly property string _rulesWanted: root.version >= 2612 ? "26.12" : ""
-    property bool _rulesLooked: false
-    readonly property bool _rulesDue: root.version > 0 && Persistent.ready && !root._rulesLooked
-        && (root._rulesWanted === "" || Persistent.states.niri.rulesFor !== root._rulesWanted)
-    on_RulesDueChanged: if (root._rulesDue) versionRules.running = true
-    Process {
-        id: versionRules
-        command: [Directories.accelPath, "niri-config", "sync-version-rules", root._rulesWanted || "0.0"]
-        onExited: code => {
-            root._rulesLooked = true
-            if (code === 0) Persistent.states.niri.rulesFor = root._rulesWanted
-            // Two files change: niri can read between them, and then waits for a third change that never comes.
-            if (root.configLoadFailed) root.reloadCompositorConfig()
-        }
     }
 
     function invalidateModel(): void {

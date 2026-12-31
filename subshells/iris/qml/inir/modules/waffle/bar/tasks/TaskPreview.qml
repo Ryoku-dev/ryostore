@@ -99,7 +99,6 @@ PopupWindow {
                         required property var modelData
                         toplevel: modelData
                         live: root.visible
-                        onBrought: root.close()
                     }
                 }
             }

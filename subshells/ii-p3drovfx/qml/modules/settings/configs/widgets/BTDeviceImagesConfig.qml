@@ -53,6 +53,22 @@ ContentPage {
         property string pendingMac: ""
         readonly property string manageScript: Directories.shellPath("scripts/services/manage_device_image.sh")
 
+        // Ryoku: the maker's own product pictures, fetched on this click.
+        RippleButtonWithIcon {
+            enabled: !MakerPictures.busy && !MakerPictures.have
+            materialIcon: MakerPictures.have ? "check" : "download"
+            mainText: MakerPictures.have ? Translation.tr("Using the maker's device pictures") : Translation.tr("Get the maker's device pictures")
+            onClicked: MakerPictures.fetch()
+        }
+        StyledText {
+            Layout.fillWidth: true
+            visible: !MakerPictures.have
+            text: MakerPictures.error || Translation.tr("From the maker's repository. They show other companies' products.")
+            wrapMode: Text.WordWrap
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: Appearance.colors.colOnSurfaceVariant
+        }
+
         Item {
             Layout.fillWidth: true
             Layout.fillHeight: true

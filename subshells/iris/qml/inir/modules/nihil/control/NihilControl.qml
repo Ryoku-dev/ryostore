@@ -520,19 +520,26 @@ Item {
                 }
             }
 
-            // What the battery has left; a press opens the rest of it, with the power mode.
-            NButton {
+            // What the battery has left.
+            Row {
                 id: foot
                 visible: root.machine.length > 0
-                width: Math.min(implicitWidth, controls.width)
-                height: NihilStyle.s(28)
-                tone: "transparent"
-                icon: Battery.isCharging ? "battery_charging_full" : "battery_full"
-                iconSize: NihilStyle.s(16)
-                label: root.machine
-                ink: Battery.isLowAndNotCharging ? NihilStyle.danger : NihilStyle.textSecondary
-                Accessible.name: Translation.tr("Battery") + ", " + root.machine
-                onClicked: root.show("battery")
+                spacing: NihilStyle.s(8)
+                leftPadding: NihilStyle.s(2)
+                height: NihilStyle.s(20)
+                NIcon {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Battery.isCharging ? "battery_charging_full" : "battery_full"
+                    size: NihilStyle.s(16)
+                    color: Battery.isLowAndNotCharging ? NihilStyle.danger : NihilStyle.textSecondary
+                }
+                NText {
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.min(implicitWidth, controls.width - NihilStyle.s(28))
+                    text: root.machine
+                    font.pixelSize: NihilStyle.textSmall
+                    color: NihilStyle.textSecondary
+                }
             }
         }
     }

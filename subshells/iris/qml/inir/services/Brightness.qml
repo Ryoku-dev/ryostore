@@ -4,7 +4,6 @@ pragma ComponentBehavior: Bound
 // From https://github.com/caelestia-dots/shell with modifications.
 // License: GPLv3
 
-import inir
 import inir.modules.common
 import inir.modules.common.functions
 import inir.services
@@ -294,20 +293,12 @@ Singleton {
         }
     }
 
-    // On NVIDIA, GL calls wait while ddcutil is on the bus: the first detect runs once the welcome is gone.
-    readonly property bool _canDetect: GlobalStates.desktopReady && !GlobalStates.bootGreetingOpen && !root.asleep
-    property bool _detectHeld: false
-    on_CanDetectChanged: if (root._canDetect && root._detectHeld) root._detectDdc()
-
-    function _detectDdc(): void {
-        root._detectHeld = !root._canDetect
-        if (root._detectHeld)
+    onMonitorsChanged: {
+        if (root.asleep)
             return
         ddcProc.running = false
         ddcProc.running = true
     }
-
-    onMonitorsChanged: root._detectDdc()
 
     Process {
         id: backlightDetectProc

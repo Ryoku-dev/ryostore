@@ -284,6 +284,14 @@
       "entry": null
     },
     {
+      "kind": "lockscreen",
+      "id": "nomarchy-lock",
+      "name": "Lock",
+      "description": "",
+      "folder": "shell/plugins/lock",
+      "entry": "qml/components/lockscreen/nomarchy-lock/Main.qml"
+    },
+    {
       "kind": "notification",
       "id": "nomarchy-notifications",
       "name": "Notifications",
