@@ -390,7 +390,6 @@
     "src/quickshell/guide/theme/PresetsTab.qml": "An empty upstream placeholder tab that nothing opens.",
     "src/quickshell/guide/theme/ThemeAppsTab.qml": "Serpantinum's app theming writes Matugen templates into other apps' configs; Ryoku's palette bridge themes apps, so the app list, its popups and templates are not ported.",
     "src/quickshell/guide/theme/ThemeCommunityBanner.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
-    "src/quickshell/guide/theme/ThemeEditor.qml": "Serpantinum's custom-theme editor writes palettes of its own; on Ryoku a theme is a store preset and custom colours are chosen in Ryoku's Appearance › Style, which the Theme tab opens.",
     "src/quickshell/guide/theme/ThemePresetCache.js": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
     "src/quickshell/guide/theme/ThemeWallpaperDirRow.qml": "Wallpaper folder setting; Ryogami owns wallpapers.",
     "src/quickshell/guide/theme/ThemeWallpaperPreview.qml": "Wallpaper preview and picker; Ryogami owns wallpapers.",

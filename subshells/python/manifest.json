@@ -30,7 +30,7 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "6e3f6b5a692f6d5a512370907c72d21cf629ce5c38a66854019816d9cc6da95c",
+      "sha256": "76f4d3b1fcd8821028614ecf2b2e8e64f2e92d3ba6b58e52688ecf0ef3e0bcbe",
       "size": 132707,
       "source": "data/KEYBINDINGS.md"
     },
@@ -798,7 +798,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1391654fdb17cc811a61ef670989a37573708d33d686950184779dc0a3afe4ff",
+      "sha256": "4d4dd4f83119832bb4d6407a5e459fb4a9b9afcdd426ebbf2057dce7c03946a5",
       "size": 285342,
       "source": "data/keybindings.json"
     },
@@ -1606,23 +1606,23 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "27945b7aa51cafe4cc76f3c44a257e293ead879c90b8039deb6bf8eeee5e4584",
-      "size": 43471,
+      "sha256": "48b797ef6f8e86decd5726a38724f7fa8504dc12cea1639463fc164d94dc6d1f",
+      "size": 43231,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "104f6966d5dfae78de0508c2a7057307f0e9e41c7101739e5d512d87a711e958",
-      "size": 334728,
+      "sha256": "21068f1cd7046a28c3a31765ee7c5910788f04c35721ca97cf7e3bd0bec0c519",
+      "size": 334936,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "fff585793f123710d3e8c166c8e1e0d30a0457c80478c835f69b6522b90b7345",
+      "sha256": "5701ac5ec1a3070d7db2d56d9c3570060215e10e4d6beff256f3e6c5be41f314",
       "size": 7970,
       "source": "item.toml"
     },
@@ -5979,6 +5979,14 @@
       "source": "qml/guide/theme/ThemeCommunityBanner.qml"
     },
     {
+      "destination": "qml/guide/theme/ThemeEditor.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7650444303f13228be9b1c6dae112b9c51734a57fdb6fda58e078bd2e7512042",
+      "size": 15574,
+      "source": "qml/guide/theme/ThemeEditor.qml"
+    },
+    {
       "destination": "qml/guide/theme/ThemeMakerFonts.qml",
       "install": true,
       "mode": "0644",
@@ -6006,24 +6014,24 @@
       "destination": "qml/guide/theme/ThemePresetsSection.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "35d1f591f88aeb8e21b7016d1614b6a1d1a5da40074c33b9d8e297cbf94cb1d1",
-      "size": 5458,
+      "sha256": "62624ae8e59d98835eb77364d94cadb130c1b9cf43fbaf584d1f38540c891763",
+      "size": 5378,
       "source": "qml/guide/theme/ThemePresetsSection.qml"
     },
     {
       "destination": "qml/guide/theme/ThemeTab.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6fadf31531bb6339ea26cd2924f5656a9dbddd0ee03e29d133c4e1d268a3aef9",
-      "size": 2147,
+      "sha256": "92bf32783c2146d66dfb07785cb2bd76c843e9c3f12f3a34b3f376ff3d18effc",
+      "size": 2528,
       "source": "qml/guide/theme/ThemeTab.qml"
     },
     {
       "destination": "qml/guide/theme/ThemeTabState.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c231c95c0ecb068d0cd6a9194ba31f1ebb9917f83256eba7e7a90a12e562c48b",
-      "size": 11672,
+      "sha256": "16eff7f54a1de26a3a32892da053bbd80368e26c9fcead6da488669eb0e6263b",
+      "size": 12844,
       "source": "qml/guide/theme/ThemeTabState.qml"
     },
     {
@@ -9150,8 +9158,8 @@
       "destination": "qml/singletons/system/CommunityPresets.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "53f55f9c79e2433b7a60226ca63ee172ef8280b6dc4c92a567fea027fd6902e0",
-      "size": 46585,
+      "sha256": "07c3c5e7ed520f16e33d4d5bdb7868ccc9a881392add55d266c2e86873569bbf",
+      "size": 47268,
       "source": "qml/singletons/system/CommunityPresets.qml"
     },
     {
@@ -9366,8 +9374,8 @@
       "destination": "qml/singletons/theme/ThemeBackend.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1b89e8dfa4a687aaf267c9b76ac0981b70669e719eee7f8b8b21efd50b30481e",
-      "size": 8250,
+      "sha256": "dcfe1374220940a41bfc0507cfc3cfd2ba141a2760ba21a8383d364958ae9850",
+      "size": 9251,
       "source": "qml/singletons/theme/ThemeBackend.qml"
     },
     {
@@ -10803,6 +10811,14 @@
       "source": "tests/test_plugin_reach.py"
     },
     {
+      "destination": "tests/test_preset_colours.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c589686a8921d61a90117ad4d0ad680b1b3c44edcb60ba7858bb26747edb72f7",
+      "size": 694,
+      "source": "tests/test_preset_colours.py"
+    },
+    {
       "destination": "tests/test_shipped_art.py",
       "install": true,
       "mode": "0644",
@@ -10822,7 +10838,7 @@
   "id": "python",
   "parts": {
     "bar": {
-      "bytes": 74274639,
+      "bytes": 74293370,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -11040,6 +11056,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -11511,7 +11528,7 @@
       ]
     },
     "clipboard/python-clipboard": {
-      "bytes": 74307163,
+      "bytes": 74325894,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -11731,6 +11748,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -12902,7 +12920,7 @@
       ]
     },
     "desktop": {
-      "bytes": 89548167,
+      "bytes": 89567560,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",
@@ -13542,6 +13560,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -14129,12 +14148,13 @@
         "tests/test_fonts.py",
         "tests/test_plugin_core.py",
         "tests/test_plugin_reach.py",
+        "tests/test_preset_colours.py",
         "tests/test_shipped_art.py",
         "tests/validation.md"
       ]
     },
     "desktopWidgets/python": {
-      "bytes": 74263400,
+      "bytes": 74282131,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -14378,6 +14398,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -14848,7 +14869,7 @@
       ]
     },
     "dock/python": {
-      "bytes": 74206404,
+      "bytes": 74225135,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -15060,6 +15081,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -15530,7 +15552,7 @@
       ]
     },
     "launcher/python": {
-      "bytes": 74681237,
+      "bytes": 74699968,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -15744,6 +15766,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -16226,7 +16249,7 @@
       ]
     },
     "notification/python-notifications": {
-      "bytes": 74209481,
+      "bytes": 74228212,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -16439,6 +16462,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -16909,7 +16933,7 @@
       ]
     },
     "osd/python-osd": {
-      "bytes": 74208325,
+      "bytes": 74227056,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -17122,6 +17146,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -17592,7 +17617,7 @@
       ]
     },
     "polkit/python-polkit": {
-      "bytes": 74214491,
+      "bytes": 74233222,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -17805,6 +17830,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -18853,7 +18879,7 @@
       ]
     },
     "sidebar/python-syspanel": {
-      "bytes": 74208440,
+      "bytes": 74227171,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -19066,6 +19092,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -19536,7 +19563,7 @@
       ]
     },
     "wallpaperPicker/python-wallpapers": {
-      "bytes": 74444428,
+      "bytes": 74463159,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -19750,6 +19777,7 @@
         "qml/guide/theme/ThemeChristmasRow.qml",
         "qml/guide/theme/ThemeChristmasScenery.qml",
         "qml/guide/theme/ThemeCommunityBanner.qml",
+        "qml/guide/theme/ThemeEditor.qml",
         "qml/guide/theme/ThemeMakerFonts.qml",
         "qml/guide/theme/ThemePresetDelegate.qml",
         "qml/guide/theme/ThemePresetTile.qml",
@@ -24814,5 +24842,5 @@
       "polkit"
     ]
   },
-  "version": "1.7.0"
+  "version": "1.8.0"
 }

@@ -7642,219 +7642,219 @@
     {
       "inventory": [
         {
-          "chord": "",
-          "definition": "+ \"fail() { rm -rf \\\"$tmp\\\"; exit \\\"$1\\\"; }\\n\"",
           "id": "b77320a406f8511c",
-          "line": 655,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 663,
+          "chord": "",
+          "definition": "+ \"fail() { rm -rf \\\"$tmp\\\"; exit \\\"$1\\\"; }\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"proto=\\\"$7\\\"; base=\\\"${5%/*}\\\"\\n\"",
           "id": "c5069e265f367df6",
-          "line": 656,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"dl() { curl -fsSL --max-filesize \\\"$3\\\" --connect-timeout 15 --max-time \\\"${4:-180}\\\" --proto \\\"$proto\\\" --proto-redir =https -o \\\"$tmp/$2\\\" \\\"$1\\\"; }\\n\"",
-          "id": "8bd0ef2008df527c",
-          "line": 657,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"imgs=$(jq -r '(.images // {}) | to_entries[] | .key as $k | (.value.file // \\\"\\\") as $f | select(($k | test(\\\"^image-[0-5]$\\\")) and ($f | test(\\\"^image-[0-5][.](jpg|png)$\\\")) and ($f | startswith($k + \\\".\\\")) and ((.value.sha256 // \\\"\\\") | test(\\\"^[0-9a-f]{64}$\\\"))) | $f + \\\" \\\" + .value.sha256' \\\"$tmp/preset.json\\\") || fail 13\\n\"",
-          "id": "c25f314212275298",
+          "source": "qml/singletons/system/CommunityPresets.qml",
           "line": 664,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "chord": "",
+          "definition": "+ \"proto=\\\"$7\\\"; base=\\\"${5%/*}\\\"\\n\""
         },
         {
+          "id": "8bd0ef2008df527c",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 665,
           "chord": "",
-          "definition": "+ \"video=\\\"${10##*/}\\\"\\n\"",
-          "id": "090d740e864630f1",
+          "definition": "+ \"dl() { curl -fsSL --max-filesize \\\"$3\\\" --connect-timeout 15 --max-time \\\"${4:-180}\\\" --proto \\\"$proto\\\" --proto-redir =https -o \\\"$tmp/$2\\\" \\\"$1\\\"; }\\n\""
+        },
+        {
+          "id": "c25f314212275298",
+          "source": "qml/singletons/system/CommunityPresets.qml",
           "line": 672,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "chord": "",
+          "definition": "+ \"imgs=$(jq -r '(.images // {}) | to_entries[] | .key as $k | (.value.file // \\\"\\\") as $f | select(($k | test(\\\"^image-[0-5]$\\\")) and ($f | test(\\\"^image-[0-5][.](jpg|png)$\\\")) and ($f | startswith($k + \\\".\\\")) and ((.value.sha256 // \\\"\\\") | test(\\\"^[0-9a-f]{64}$\\\"))) | $f + \\\" \\\" + .value.sha256' \\\"$tmp/preset.json\\\") || fail 13\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"if [ -n \\\"${10}\\\" ]; then\\n\"",
-          "id": "9bdf7243291cf90a",
-          "line": 673,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"    dl \\\"${10}\\\" \\\"$video\\\" 52M 900 || fail 12\\n\"",
-          "id": "28495d6ec85184c3",
-          "line": 674,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"    [ \\\"$(sha256sum \\\"$tmp/$video\\\" | cut -d' ' -f1)\\\" = \\\"${11}\\\" ] || fail 14\\n\"",
-          "id": "f9ca64d8c6e082fd",
-          "line": 675,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"for f in \\\"$dir\\\"/image-*; do [ -f \\\"$f\\\" ] && { cp -f \\\"$f\\\" \\\"$9/$2-${f##*/}\\\" || exit 17; }; done\\n\"",
-          "id": "31ccc0925a002b50",
+          "id": "090d740e864630f1",
+          "source": "qml/singletons/system/CommunityPresets.qml",
           "line": 680,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "chord": "",
+          "definition": "+ \"video=\\\"${10##*/}\\\"\\n\""
         },
         {
+          "id": "9bdf7243291cf90a",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 681,
           "chord": "",
-          "definition": "+ \"files = {k: v for k, v in json.loads(files).items() if os.path.isfile(v)}\\n\"",
+          "definition": "+ \"if [ -n \\\"${10}\\\" ]; then\\n\""
+        },
+        {
+          "id": "28495d6ec85184c3",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 682,
+          "chord": "",
+          "definition": "+ \"    dl \\\"${10}\\\" \\\"$video\\\" 52M 900 || fail 12\\n\""
+        },
+        {
+          "id": "f9ca64d8c6e082fd",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 683,
+          "chord": "",
+          "definition": "+ \"    [ \\\"$(sha256sum \\\"$tmp/$video\\\" | cut -d' ' -f1)\\\" = \\\"${11}\\\" ] || fail 14\\n\""
+        },
+        {
+          "id": "31ccc0925a002b50",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 688,
+          "chord": "",
+          "definition": "+ \"for f in \\\"$dir\\\"/image-*; do [ -f \\\"$f\\\" ] && { cp -f \\\"$f\\\" \\\"$9/$2-${f##*/}\\\" || exit 17; }; done\\n\""
+        },
+        {
           "id": "97405dda363f7983",
-          "line": 700,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 708,
+          "chord": "",
+          "definition": "+ \"files = {k: v for k, v in json.loads(files).items() if os.path.isfile(v)}\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"names = {os.path.splitext(k[7:])[0] for k in files if k.startswith('images/')}\\n\"",
           "id": "40384362031ef834",
-          "line": 701,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 709,
+          "chord": "",
+          "definition": "+ \"names = {os.path.splitext(k[7:])[0] for k in files if k.startswith('images/')}\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"    snap = doc.get('snapshot') if isinstance(doc.get('snapshot'), dict) else {}\\n\"",
           "id": "51aa7f3b320dc735",
-          "line": 764,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 772,
+          "chord": "",
+          "definition": "+ \"    snap = doc.get('snapshot') if isinstance(doc.get('snapshot'), dict) else {}\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"        layers.append({'file': key + '.png', 'x': layer['x'], 'y': layer['y'], 'w': layer['w'], 'h': layer['h']})\\n\"",
           "id": "8623998f2ba700ee",
-          "line": 778,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"    print(json.dumps({\\n\"",
-          "id": "e9b0770e5ee8f8a8",
-          "line": 780,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"        'images': {os.path.splitext(n[7:])[0]: n for n in sorted(present) if n.startswith('images/')},\\n\"",
-          "id": "624c5baaf36d0eb2",
-          "line": 785,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"        'snapshot': {'width': width, 'height': height, 'layers': layers}\\n\"",
-          "id": "14c2cbc9a62baca6",
+          "source": "qml/singletons/system/CommunityPresets.qml",
           "line": 786,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "chord": "",
+          "definition": "+ \"        layers.append({'file': key + '.png', 'x': layer['x'], 'y': layer['y'], 'w': layer['w'], 'h': layer['h']})\\n\""
         },
         {
+          "id": "e9b0770e5ee8f8a8",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 788,
           "chord": "",
-          "definition": "+ \"imgs=\\\"$9\\\"; imgdir=\\\"${10}\\\"; id=\\\"${11}\\\"\\n\"",
+          "definition": "+ \"    print(json.dumps({\\n\""
+        },
+        {
+          "id": "624c5baaf36d0eb2",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 793,
+          "chord": "",
+          "definition": "+ \"        'images': {os.path.splitext(n[7:])[0]: n for n in sorted(present) if n.startswith('images/')},\\n\""
+        },
+        {
+          "id": "14c2cbc9a62baca6",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 794,
+          "chord": "",
+          "definition": "+ \"        'snapshot': {'width': width, 'height': height, 'layers': layers}\\n\""
+        },
+        {
           "id": "b90ef5b5eb1842f9",
-          "line": 796,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"fail() { rm -rf \\\"$tmp\\\"; exit \\\"$1\\\"; }\\n\"",
-          "id": "6cbab366e5cbbf17",
-          "line": 798,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"cmd=(magick \\\"${limits[@]}\\\")\\n\"",
-          "id": "709df0a814539d5a",
-          "line": 801,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"    case \\\"${wall##*.}\\\" in\\n\"",
-          "id": "324b15b0cdf54ce5",
+          "source": "qml/singletons/system/CommunityPresets.qml",
           "line": 804,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "chord": "",
+          "definition": "+ \"imgs=\\\"$9\\\"; imgdir=\\\"${10}\\\"; id=\\\"${11}\\\"\\n\""
         },
         {
+          "id": "6cbab366e5cbbf17",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 806,
           "chord": "",
-          "definition": "+ \"        mp4|webm|mkv|mov) fmt=PNG; video=\\\"video.${wall##*.}\\\" ;;\\n\"",
+          "definition": "+ \"fail() { rm -rf \\\"$tmp\\\"; exit \\\"$1\\\"; }\\n\""
+        },
+        {
+          "id": "709df0a814539d5a",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 809,
+          "chord": "",
+          "definition": "+ \"cmd=(magick \\\"${limits[@]}\\\")\\n\""
+        },
+        {
+          "id": "324b15b0cdf54ce5",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 812,
+          "chord": "",
+          "definition": "+ \"    case \\\"${wall##*.}\\\" in\\n\""
+        },
+        {
           "id": "b95e21c629ab6fbe",
-          "line": 808,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 816,
+          "chord": "",
+          "definition": "+ \"        mp4|webm|mkv|mov) fmt=PNG; video=\\\"video.${wall##*.}\\\" ;;\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"        magick \\\"${limits[@]}\\\" \\\"$fmt:$still[0]\\\" -auto-orient -strip -background black -alpha remove -alpha off -resize '3840x3840>' -quality 92 \\\"$tmp/wallpaper.jpg\\\" || fail 22\\n\"",
           "id": "8338f66804dedd38",
-          "line": 819,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 827,
+          "chord": "",
+          "definition": "+ \"        magick \\\"${limits[@]}\\\" \\\"$fmt:$still[0]\\\" -auto-orient -strip -background black -alpha remove -alpha off -resize '3840x3840>' -quality 92 \\\"$tmp/wallpaper.jpg\\\" || fail 22\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"        cmd+=(\\\"$tmp/wallpaper.jpg\\\" -resize \\\"${pw}x${ph}^\\\" -gravity center -extent \\\"${pw}x${ph}\\\")\\n\"",
           "id": "a625d1c29c69c755",
-          "line": 820,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 828,
+          "chord": "",
+          "definition": "+ \"        cmd+=(\\\"$tmp/wallpaper.jpg\\\" -resize \\\"${pw}x${ph}^\\\" -gravity center -extent \\\"${pw}x${ph}\\\")\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"        cmd+=(-size \\\"${pw}x${ph}\\\" \\\"xc:$bg\\\")\\n\"",
           "id": "1d272775b6a62626",
-          "line": 822,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 830,
+          "chord": "",
+          "definition": "+ \"        cmd+=(-size \\\"${pw}x${ph}\\\" \\\"xc:$bg\\\")\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"    cmd+=(-size \\\"${pw}x${ph}\\\" \\\"xc:$bg\\\")\\n\"",
           "id": "c5ffa04dd71ed23a",
-          "line": 826,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"    case \\\"${f##*.}\\\" in\\n\"",
-          "id": "d9bb2ccddf131037",
+          "source": "qml/singletons/system/CommunityPresets.qml",
           "line": 834,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "chord": "",
+          "definition": "+ \"    cmd+=(-size \\\"${pw}x${ph}\\\" \\\"xc:$bg\\\")\\n\""
         },
         {
+          "id": "d9bb2ccddf131037",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 842,
           "chord": "",
-          "definition": "+ \"    magick \\\"${limits[@]}\\\" \\\"$fmt:$src/$f[0]\\\" -auto-orient -strip -resize '2048x2048>' \\\"$tmp/$name.$out\\\" || fail 22\\n\"",
+          "definition": "+ \"    case \\\"${f##*.}\\\" in\\n\""
+        },
+        {
           "id": "e5c8c5773f83145b",
-          "line": 840,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 848,
+          "chord": "",
+          "definition": "+ \"    magick \\\"${limits[@]}\\\" \\\"$fmt:$src/$f[0]\\\" -auto-orient -strip -resize '2048x2048>' \\\"$tmp/$name.$out\\\" || fail 22\\n\""
         },
         {
-          "chord": "",
-          "definition": "+ \"\\\"${cmd[@]}\\\" || fail 23\\n\"",
           "id": "ba7fbb58f829c8cc",
-          "line": 843,
-          "source": "qml/singletons/system/CommunityPresets.qml"
-        },
-        {
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 851,
           "chord": "",
-          "definition": "+ \"for f in \\\"$dir\\\"/image-*; do [ -f \\\"$f\\\" ] && { cp -f \\\"$f\\\" \\\"$imgdir/$id-${f##*/}\\\" || exit 26; }; done\\n\"",
-          "id": "cd8f47f41861897a",
-          "line": 847,
-          "source": "qml/singletons/system/CommunityPresets.qml"
+          "definition": "+ \"\\\"${cmd[@]}\\\" || fail 23\\n\""
         },
         {
+          "id": "cd8f47f41861897a",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 855,
+          "chord": "",
+          "definition": "+ \"for f in \\\"$dir\\\"/image-*; do [ -f \\\"$f\\\" ] && { cp -f \\\"$f\\\" \\\"$imgdir/$id-${f##*/}\\\" || exit 26; }; done\\n\""
+        },
+        {
+          "id": "1d4a6bb960e31aa9",
+          "source": "qml/singletons/system/CommunityPresets.qml",
+          "line": 980,
           "chord": "",
           "definition": "IpcHandler {",
-          "id": "1d4a6bb960e31aa9",
-          "line": 972,
-          "source": "qml/singletons/system/CommunityPresets.qml",
           "target": "python-presets"
         }
       ],
       "path": "qml/singletons/system/CommunityPresets.qml",
-      "sha256": "53f55f9c79e2433b7a60226ca63ee172ef8280b6dc4c92a567fea027fd6902e0"
+      "sha256": "07c3c5e7ed520f16e33d4d5bdb7868ccc9a881392add55d266c2e86873569bbf"
     },
     {
       "inventory": [

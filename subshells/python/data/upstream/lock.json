@@ -2922,6 +2922,11 @@
       "transformed": "13f57ca7afc47b9cf1cea0b2158df5daa02402a10ed6436cafae7347ffded567",
       "upstream": "ilyamiro/serpantinum"
     },
+    "qml/guide/theme/ThemeEditor.qml": {
+      "path": "src/quickshell/guide/theme/ThemeEditor.qml",
+      "since": "496ab4543fcb83d07ff4200b2b774bd08b4b3155",
+      "upstream": "ilyamiro/serpantinum"
+    },
     "qml/guide/theme/ThemePresetDelegate.qml": {
       "blob": "dbb3674c7b8ae8cb3774e798f3fad7fee7ea0c91",
       "path": "src/quickshell/guide/theme/ThemePresetDelegate.qml",

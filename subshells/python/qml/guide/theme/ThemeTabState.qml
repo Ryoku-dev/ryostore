@@ -127,8 +127,9 @@ GuideTab {
     property var userPresets: []
     property string themeSearchText: ""
 
-    // The active theme is the one Ryoku applied last (ThemeBackend.appliedPreset).
+    // The active theme: one made in the editor, else the one Ryoku applied last (ThemeBackend.appliedPreset).
     readonly property string currentPreset: {
+        if (themeSettings.customTheme) return themeSettings.customTheme.name;
         for (let i = 0; i < systemPresets.length; i++) {
             let p = systemPresets[i];
             if (!p.isDivider && p.preset === ThemeBackend.appliedPreset) return p.name;
@@ -136,7 +137,27 @@ GuideTab {
         return "";
     }
 
-    property var filteredUserPresets: []
+    readonly property var filteredUserPresets: {
+        let txt = themeSearchText.trim().toLowerCase();
+        return userPresets.filter(p => txt === "" || p.name.toLowerCase().indexOf(txt) !== -1);
+    }
+
+    JsonStateFile {
+        id: customThemesState
+        path: Caching.stateDir + "/custom_themes.json"
+        onLoaded: (json) => themeTabRoot.userPresets = JSON.parse(json) || []
+    }
+
+    function saveCustomTheme(theme) {
+        userPresets = userPresets.filter(p => p.name !== theme.name).concat([theme]);
+        customThemesState.save(userPresets);
+    }
+
+    function deleteCustomTheme(name) {
+        if (currentPreset === name) themeCfg.set("customTheme", null);
+        userPresets = userPresets.filter(p => p.name !== name);
+        customThemesState.save(userPresets);
+    }
 
     property var filteredSystemPresets: {
         let txt = themeSearchText.trim().toLowerCase();
@@ -193,9 +214,15 @@ GuideTab {
     }
 
     // Ryoku applies the theme's preset (python-<theme>) to the whole desktop and keeps
-    // "Restore my previous look" in Hub.
+    // "Restore my previous look" in Hub. A theme made in the editor colours Python only.
     function applyPreset(modelData) {
-        if (!modelData || !modelData.preset) return;
+        if (!modelData) return;
+        if (modelData.isCustom === true) {
+            themeCfg.set("customTheme", { "name": modelData.name, "colors": modelData.colors });
+            return;
+        }
+        if (!modelData.preset) return;
+        themeCfg.set("customTheme", null);
         Quickshell.execDetached(["ryoku-shell", "shells", "apply", "python", modelData.preset]);
     }
 
@@ -227,7 +254,7 @@ GuideTab {
     function updateModeSetting(mode) {
         let current = String(ThemeBackend.appliedPreset || "");
         let sibling = current.replace(/-(dark|light)$/, "-" + mode);
-        if (sibling !== current && systemPresets.some(p => !p.isDivider && p.preset === sibling)) {
+        if (!themeSettings.customTheme && sibling !== current && systemPresets.some(p => !p.isDivider && p.preset === sibling)) {
             Quickshell.execDetached(["ryoku-shell", "shells", "apply", "python", sibling]);
             return;
         }
