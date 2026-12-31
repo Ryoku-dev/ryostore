@@ -22,8 +22,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "975b1cedff7da102b57cddc64f8f147363681770704203a32e80d5e5b063d6a1",
-      "size": 2710,
+      "sha256": "9b7a8adde9103b872db8d4d0aea1d1cf9a3b654d32f8f5e594b64c1109fdab16",
+      "size": 3038,
       "source": "PROVENANCE.txt"
     },
     {
@@ -1526,7 +1526,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "4e4ef355dac4a5de80bc5e7f1fa7d9ac2e156e4c7e625d907d9eca1321e89c4b",
+      "sha256": "53e8a79d89880e31d9bd474e2a1a47ffeb323fad128331e8ef32e37415936dfe",
       "size": 3080,
       "source": "item.toml"
     },
@@ -3166,8 +3166,8 @@
       "destination": "qml/modules/services/OxtaWallpapers.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b8856de4e7fc141f98a6552bc8792e41c2fc6cb74e4be08387d80e8b208090d2",
-      "size": 19309,
+      "sha256": "0556e5bef5f8ec8b96d61b71a630bb57929e8eb67410691a458f490d09547d9f",
+      "size": 20905,
       "source": "qml/modules/services/OxtaWallpapers.qml"
     },
     {
@@ -3854,8 +3854,8 @@
       "destination": "qml/modules/widgets/dashboard/wallpapers/WallpapersTab.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bf90ac948740d6f8a67dfe0001dc4a829775601b30c931f06ad0578db2a51e37",
-      "size": 54296,
+      "sha256": "e42551ef519f2ef32e5f3b62d49ac0ede146b6a651e847045bfd3bc07cbf7c00",
+      "size": 55661,
       "source": "qml/modules/widgets/dashboard/wallpapers/WallpapersTab.qml"
     },
     {
@@ -4203,6 +4203,14 @@
       "source": "qml/modules/widgets/tools/qmldir"
     },
     {
+      "destination": "qml/scripts/community_parts.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05ee6e4393acb6ab3b1ccf114c63196bb40c6989e5f6f2d19f6bcde1ca03f13d",
+      "size": 23243,
+      "source": "qml/scripts/community_parts.py"
+    },
+    {
       "destination": "qml/translations/en.json",
       "install": true,
       "mode": "0644",
@@ -4310,7 +4318,7 @@
   "id": "oxta",
   "parts": {
     "bar": {
-      "bytes": 20051682,
+      "bytes": 20078214,
       "files": [
         "data/fonts/IosevkaNerdFontMono-Regular.ttf",
         "data/fonts/OFL-Iosevka.txt",
@@ -4560,11 +4568,12 @@
         "qml/modules/widgets/tools/ToolsMenu.qml",
         "qml/modules/widgets/tools/ToolsMenuView.qml",
         "qml/modules/widgets/tools/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "clipboard/oxta-clipboard": {
-      "bytes": 2707674,
+      "bytes": 2732841,
       "files": [
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
@@ -4700,83 +4709,84 @@
         "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb",
         "qml/modules/widgets/launcher/LauncherView.qml",
         "qml/modules/widgets/launcher/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "colorscheme/oxta-ayu": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-ayu.json"
       ]
     },
     "colorscheme/oxta-catppuccin": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-catppuccin.json"
       ]
     },
     "colorscheme/oxta-everforest": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-everforest.json"
       ]
     },
     "colorscheme/oxta-github": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-github.json"
       ]
     },
     "colorscheme/oxta-gruvbox": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-gruvbox.json"
       ]
     },
     "colorscheme/oxta-kanagawa": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-kanagawa.json"
       ]
     },
     "colorscheme/oxta-nord": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-nord.json"
       ]
     },
     "colorscheme/oxta-paradise": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-paradise.json"
       ]
     },
     "colorscheme/oxta-posterpole": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-posterpole.json"
       ]
     },
     "colorscheme/oxta-rose-pine": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-rose-pine.json"
       ]
     },
     "colorscheme/oxta-tokyonight": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-tokyonight.json"
       ]
     },
     "colorscheme/oxta-yoru": {
-      "bytes": 219036,
+      "bytes": 219364,
       "files": [
         "data/colorschemes/oxta-yoru.json"
       ]
     },
     "core": {
-      "bytes": 218190,
+      "bytes": 218518,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -4799,7 +4809,7 @@
       ]
     },
     "desktop": {
-      "bytes": 22356631,
+      "bytes": 22383163,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/oxta-ayu.json",
@@ -5312,6 +5322,7 @@
         "qml/modules/widgets/tools/ToolsMenu.qml",
         "qml/modules/widgets/tools/ToolsMenuView.qml",
         "qml/modules/widgets/tools/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version",
         "screenshots/caelestiax.webp",
         "screenshots/desktop.webp",
@@ -5324,7 +5335,7 @@
       ]
     },
     "dock/oxta-dock": {
-      "bytes": 1839339,
+      "bytes": 1864506,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5449,11 +5460,12 @@
         "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/dashboard/wallpapers/palette.frag.qsb",
         "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "launcher/oxta-launcher": {
-      "bytes": 2707200,
+      "bytes": 2732367,
       "files": [
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
@@ -5588,11 +5600,12 @@
         "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb",
         "qml/modules/widgets/launcher/LauncherView.qml",
         "qml/modules/widgets/launcher/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "lockscreen/oxta-lockscreen": {
-      "bytes": 1850889,
+      "bytes": 1876056,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5719,11 +5732,12 @@
         "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb",
         "qml/modules/widgets/dashboard/widgets/LockPlayer.qml",
         "qml/modules/widgets/dashboard/widgets/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "notification/oxta-notification": {
-      "bytes": 1821380,
+      "bytes": 1846547,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5845,11 +5859,12 @@
         "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
         "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
         "qml/modules/widgets/dashboard/controls/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "osd/oxta-osd": {
-      "bytes": 1787207,
+      "bytes": 1812374,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5964,11 +5979,12 @@
         "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
         "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
         "qml/modules/widgets/dashboard/controls/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "overview/oxta-overview": {
-      "bytes": 1903584,
+      "bytes": 1928751,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6096,11 +6112,12 @@
         "qml/modules/widgets/overview/ScrollingOverview.qml",
         "qml/modules/widgets/overview/ScrollingWorkspace.qml",
         "qml/modules/widgets/overview/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "powerMenu/oxta-powermenu": {
-      "bytes": 1804480,
+      "bytes": 1829647,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6218,65 +6235,66 @@
         "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/powermenu/PowerMenu.qml",
         "qml/modules/widgets/powermenu/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "preset/oxta-caelestiax": {
-      "bytes": 237734,
+      "bytes": 238062,
       "files": [
         "data/presets/oxta-caelestiax.json"
       ]
     },
     "preset/oxta-default": {
-      "bytes": 237759,
+      "bytes": 238087,
       "files": [
         "data/presets/oxta-default.json"
       ]
     },
     "preset/oxta-dotsquared": {
-      "bytes": 238108,
+      "bytes": 238436,
       "files": [
         "data/presets/oxta-dotsquared.json"
       ]
     },
     "preset/oxta-frutiger-aero": {
-      "bytes": 240155,
+      "bytes": 240483,
       "files": [
         "data/presets/oxta-frutiger-aero.json"
       ]
     },
     "preset/oxta-frutiger-aqua": {
-      "bytes": 241470,
+      "bytes": 241798,
       "files": [
         "data/presets/oxta-frutiger-aqua.json"
       ]
     },
     "preset/oxta-gnome": {
-      "bytes": 237911,
+      "bytes": 238239,
       "files": [
         "data/presets/oxta-gnome.json"
       ]
     },
     "preset/oxta-liquid-glass": {
-      "bytes": 239402,
+      "bytes": 239730,
       "files": [
         "data/presets/oxta-liquid-glass.json"
       ]
     },
     "preset/oxta-manga": {
-      "bytes": 237915,
+      "bytes": 238243,
       "files": [
         "data/presets/oxta-manga.json"
       ]
     },
     "preset/oxta-retro": {
-      "bytes": 237934,
+      "bytes": 238262,
       "files": [
         "data/presets/oxta-retro.json"
       ]
     },
     "recording/oxta-recording": {
-      "bytes": 1803090,
+      "bytes": 1828257,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6392,17 +6410,18 @@
         "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
         "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
         "qml/modules/widgets/dashboard/controls/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "settings/oxta-settings": {
-      "bytes": 237473,
+      "bytes": 237801,
       "files": [
         "data/settings/oxta-settings.json"
       ]
     },
     "sidebar/oxta-widgets": {
-      "bytes": 1919799,
+      "bytes": 1944966,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6537,11 +6556,12 @@
         "qml/modules/widgets/dashboard/widgets/calendar/layout.js",
         "qml/modules/widgets/dashboard/widgets/calendar/qmldir",
         "qml/modules/widgets/dashboard/widgets/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     },
     "wallpaperPicker/oxta-wallpapers": {
-      "bytes": 1876839,
+      "bytes": 1903371,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6660,6 +6680,7 @@
         "qml/modules/widgets/dashboard/wallpapers/SchemeSelector.qml",
         "qml/modules/widgets/dashboard/wallpapers/WallpapersTab.qml",
         "qml/modules/widgets/dashboard/wallpapers/qmldir",
+        "qml/scripts/community_parts.py",
         "qml/version"
       ]
     }
@@ -13725,5 +13746,5 @@
     "settingsWindow": "qml/modules/widgets/config/Main.qml",
     "standaloneBar": true
   },
-  "version": "0.3.1"
+  "version": "0.3.2"
 }

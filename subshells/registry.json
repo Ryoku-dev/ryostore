@@ -8357,7 +8357,7 @@
       "id": "oxta",
       "license": "AGPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "4f6fe4b5b5f1139ebfc22c21100e9354f493e13d0bf2cff53f6b7ab958585dfe",
+      "manifestSha256": "6e93629b6d67ccd1e2a9cfb0d27dd7470f5dd35e30c9fae1ea34608ccf83132f",
       "metadata": {
         "standaloneBar": true
       },
@@ -8366,178 +8366,178 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 20051682,
-          "files": 267,
+          "bytes": 20078214,
+          "files": 268,
           "name": "0xta"
         },
         "clipboard/oxta-clipboard": {
-          "bytes": 2707674,
-          "files": 153,
+          "bytes": 2732841,
+          "files": 154,
           "name": "0xta Clipboard"
         },
         "colorscheme/oxta-ayu": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Ayu"
         },
         "colorscheme/oxta-catppuccin": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Catppuccin"
         },
         "colorscheme/oxta-everforest": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Everforest"
         },
         "colorscheme/oxta-github": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "GitHub"
         },
         "colorscheme/oxta-gruvbox": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Gruvbox"
         },
         "colorscheme/oxta-kanagawa": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Kanagawa"
         },
         "colorscheme/oxta-nord": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Nord"
         },
         "colorscheme/oxta-paradise": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Paradise"
         },
         "colorscheme/oxta-posterpole": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Posterpole"
         },
         "colorscheme/oxta-rose-pine": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Rose Pine"
         },
         "colorscheme/oxta-tokyonight": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Tokyonight"
         },
         "colorscheme/oxta-yoru": {
-          "bytes": 219036,
+          "bytes": 219364,
           "files": 19,
           "name": "Yoru"
         },
         "desktop": {
-          "bytes": 22356631,
-          "files": 538,
+          "bytes": 22383163,
+          "files": 539,
           "name": "0xta"
         },
         "dock/oxta-dock": {
-          "bytes": 1839339,
-          "files": 142,
+          "bytes": 1864506,
+          "files": 143,
           "name": "0xta Dock"
         },
         "launcher/oxta-launcher": {
-          "bytes": 2707200,
-          "files": 152,
+          "bytes": 2732367,
+          "files": 153,
           "name": "0xta Launcher"
         },
         "lockscreen/oxta-lockscreen": {
-          "bytes": 1850889,
-          "files": 144,
+          "bytes": 1876056,
+          "files": 145,
           "name": "0xta lock screen"
         },
         "notification/oxta-notification": {
-          "bytes": 1821380,
-          "files": 139,
+          "bytes": 1846547,
+          "files": 140,
           "name": "0xta notifications"
         },
         "osd/oxta-osd": {
-          "bytes": 1787207,
-          "files": 132,
+          "bytes": 1812374,
+          "files": 133,
           "name": "0xta OSD"
         },
         "overview/oxta-overview": {
-          "bytes": 1903584,
-          "files": 145,
+          "bytes": 1928751,
+          "files": 146,
           "name": "0xta Overview"
         },
         "powerMenu/oxta-powermenu": {
-          "bytes": 1804480,
-          "files": 135,
+          "bytes": 1829647,
+          "files": 136,
           "name": "0xta Power Menu"
         },
         "preset/oxta-caelestiax": {
-          "bytes": 237734,
+          "bytes": 238062,
           "files": 19,
           "name": "Caelestiax"
         },
         "preset/oxta-default": {
-          "bytes": 237759,
+          "bytes": 238087,
           "files": 19,
           "name": "0xta Default"
         },
         "preset/oxta-dotsquared": {
-          "bytes": 238108,
+          "bytes": 238436,
           "files": 19,
           "name": "Dotsquared"
         },
         "preset/oxta-frutiger-aero": {
-          "bytes": 240155,
+          "bytes": 240483,
           "files": 19,
           "name": "Frutiger Aero"
         },
         "preset/oxta-frutiger-aqua": {
-          "bytes": 241470,
+          "bytes": 241798,
           "files": 19,
           "name": "Frutiger Aqua"
         },
         "preset/oxta-gnome": {
-          "bytes": 237911,
+          "bytes": 238239,
           "files": 19,
           "name": "GNOME"
         },
         "preset/oxta-liquid-glass": {
-          "bytes": 239402,
+          "bytes": 239730,
           "files": 19,
           "name": "Liquid Glass"
         },
         "preset/oxta-manga": {
-          "bytes": 237915,
+          "bytes": 238243,
           "files": 19,
           "name": "Manga"
         },
         "preset/oxta-retro": {
-          "bytes": 237934,
+          "bytes": 238262,
           "files": 19,
           "name": "Retro"
         },
         "recording/oxta-recording": {
-          "bytes": 1803090,
-          "files": 133,
+          "bytes": 1828257,
+          "files": 134,
           "name": "0xta recording"
         },
         "settings/oxta-settings": {
-          "bytes": 237473,
+          "bytes": 237801,
           "files": 19,
           "name": "0xta"
         },
         "sidebar/oxta-widgets": {
-          "bytes": 1919799,
-          "files": 152,
+          "bytes": 1944966,
+          "files": 153,
           "name": "0xta widgets"
         },
         "wallpaperPicker/oxta-wallpapers": {
-          "bytes": 1876839,
-          "files": 136,
+          "bytes": 1903371,
+          "files": 137,
           "name": "0xta wallpapers"
         }
       },
@@ -8632,7 +8632,7 @@
       ],
       "upstream": "https://github.com/Axenide/Ambxst",
       "upstreamTracked": true,
-      "version": "0.3.1"
+      "version": "0.3.2"
     },
     {
       "accent": "#7aa2f7",
