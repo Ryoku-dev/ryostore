@@ -108,8 +108,11 @@ Item {
             "scaledScreenHeight": adapter._screenH
         });
         if (adapter.faceItem !== null && adapter.community !== null) {
-            adapter.faceItem.widgetExtensionId = adapter.community.extId;
-            adapter.faceItem.widgetConfig = Qt.binding(() => WidgetExtensionManager.widgetConfigs[adapter.community?.extId] ?? ({}));
+            // upstream's two inputs, for a widget that declares them
+            if ("widgetExtensionId" in adapter.faceItem)
+                adapter.faceItem.widgetExtensionId = adapter.community.extId;
+            if ("widgetConfig" in adapter.faceItem)
+                adapter.faceItem.widgetConfig = Qt.binding(() => WidgetExtensionManager.widgetConfigs[adapter.community?.extId] ?? ({}));
         }
         if (adapter.faceItem === null)
             console.warn("ii face", adapter.faceId, "could not be created:", comp.errorString());

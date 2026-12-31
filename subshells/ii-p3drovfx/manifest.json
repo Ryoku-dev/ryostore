@@ -14774,8 +14774,8 @@
       "destination": "qml/components/desktopWidgets/ii-p3drovfx-widgets/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d023b6b627139c184d6d30cc218c42b66cb278e6b46ca58496cfd63a9e808d27",
-      "size": 6904,
+      "sha256": "0442eb6ba85543548bf8f7a88f33aad9f86d24571750ac36f495c5b572498b58",
+      "size": 7091,
       "source": "qml/components/desktopWidgets/ii-p3drovfx-widgets/Widget.qml"
     },
     {
@@ -55105,7 +55105,7 @@
       ]
     },
     "desktop": {
-      "bytes": 98119565,
+      "bytes": 98119752,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/ii-p3drovfx-amber-crt.json",
@@ -57243,7 +57243,7 @@
       ]
     },
     "desktopWidgets/ii-p3drovfx-widgets": {
-      "bytes": 54755768,
+      "bytes": 54755955,
       "files": [
         "qml/components/desktopWidgets/ii-p3drovfx-widgets/Widget.qml",
         "qml/components/desktopWidgets/ii-p3drovfx-widgets/options/Options.qml",

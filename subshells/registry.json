@@ -3032,7 +3032,7 @@
       "id": "ii-p3drovfx",
       "license": "GPL-3.0-only AND Apache-2.0 AND MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "8be53ab10d0ef16b9f3d9f30693ab7bd33195a05448682e635061e78b25a3c89",
+      "manifestSha256": "c99797e354b5113985c126e7106be6aed33863ee9705673fd51ed8a54f322c80",
       "metadata": {
         "standaloneBar": true
       },
@@ -3391,12 +3391,12 @@
           "name": "Zen Garden"
         },
         "desktop": {
-          "bytes": 98119565,
+          "bytes": 98119752,
           "files": 6219,
           "name": "ii-p3drovfx"
         },
         "desktopWidgets/ii-p3drovfx-widgets": {
-          "bytes": 54755768,
+          "bytes": 54755955,
           "files": 4089,
           "name": "ii widgets"
         },
