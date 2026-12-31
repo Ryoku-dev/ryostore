@@ -265,7 +265,10 @@
     "scripts/iiLink/web/**": "A prebuilt minified web page the phone link serves; it cannot be screened or rebuilt here.",
     "assets/fonts/Ndot57-Regular.otf": "Nothing's font, for Nothing brand materials only: not passed on.",
     "assets/fonts/LED Dot-Matrix.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml).",
-    "assets/fonts/nagasaki.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml)."
+    "assets/fonts/nagasaki.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml).",
+    "assets/profile.png": "A drawing of an anime character, plainly someone else's; nothing loads it.",
+    "assets/icons/macos-trash.png": "Apple's artwork; nothing loads it.",
+    "assets/icons/macos-trash-dark.png": "Apple's artwork; nothing loads it."
   },
   "identityExclusions": {},
   "origin": "upstream",

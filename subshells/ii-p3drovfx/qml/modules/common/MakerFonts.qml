@@ -27,7 +27,7 @@ Singleton {
     })
     readonly property url freeFont: "file://" + Directories.assetsPath + "/fonts/Doto.ttf"
     readonly property string folder: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share")
-        + "/ryoku/subshells/ii-p3drovfx/community/packs/maker-fonts"
+        + "/ryoku/community-parts/ii-p3drovfx/packs/maker-fonts"
     property var have: ({})
     property string error: ""
     readonly property bool busy: job.running
