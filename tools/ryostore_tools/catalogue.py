@@ -20,7 +20,7 @@ from .measurements import MeasurementError
 from . import bundles, rices
 from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, PLATFORM_MODULES, RYOKU_WIDGET_PREFIXES
 from .security import SecurityError, payload_files, safe_relative, screen_item
-from . import parts, support
+from . import fontlicence, parts, support
 from .standards import ACCESS, REPO_PATTERN, RYOKU_PATTERN, access_text
 from .parts import GLOB_ROOTS, glob_files
 from .keybindings import item_keybinding_problems
@@ -811,6 +811,12 @@ class _Item:
         gate = (shell_block["modules"], qml_modules) if shell_block else None
         screen_item(self.directory, self.label, files, gate, self.draft)
         problems.extend(platform_name_problems(self.label, files))
+        # a repository's licence does not relicense a font somebody else drew: the font's own fields do,
+        # or the licence file the item has for it, named in [[fonts]] or beside the font
+        named = {relative for row in fonts for relative in row["files"]}
+        problems.extend(f"{self.label}/{path.relative_to(self.directory).as_posix()}: this font cannot be passed on as it is: {why}. "
+                        + fontlicence.advice(path) for path, why in fontlicence.unlicensed(
+                            path for _, path in files if path.relative_to(self.directory).as_posix() not in named))
         if shell_block is not None:
             gates = self.part_gates(shell_block, window_manager, files)
             sources = scanned_files(self.directory, files)
