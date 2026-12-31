@@ -1,5 +1,6 @@
 """Ryoku has no Python environment of the maker's: a feature runs on the system's Python or says what it needs."""
 
+import pathlib
 import json
 import os
 import re
@@ -71,6 +72,11 @@ class NoVenv(unittest.TestCase):
             line = next(line for line in (qml / name).read_text().splitlines() if marker in line)
             raw = re.findall(r"\$\{(?!q\(|processFilePath\(\)|StringUtils\.shellSingleQuoteEscape\(|String\(segmentLang)([^}]*)\}", line)
             self.assertEqual(raw, [], name)
+
+    def test_leaving_reloads_hyprland(self):
+        item = pathlib.Path(__file__).resolve().parents[1]
+        self.assertIn('deactivate = "bin/deactivate"', (item / "item.toml").read_text())
+        self.assertIn("hyprctl reload", (item / "bin/deactivate").read_text())
 
     def test_phone_commands_quote_their_paths(self):
         services = SCRIPTS.parents[1] / "qml/services"
