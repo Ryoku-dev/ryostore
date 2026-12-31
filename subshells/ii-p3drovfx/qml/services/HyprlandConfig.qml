@@ -133,6 +133,16 @@ Singleton {
             Quickshell.execDetached(["hyprctl", "eval", root._luaFor(path)]);
     }
     Component.onCompleted: root._apply()
+    // The shell pushes its own rounding and gaps after a write or reload
+    // (Appearance.applyHyprlandRules). What a mode wrote goes on top of that.
+    function overridesGoLast() {
+        lastWord.restart();
+    }
+    Timer {
+        id: lastWord
+        interval: 300 // the pushes are separate hyprctl processes
+        onTriggered: Quickshell.execDetached(["hyprctl", "eval", root._luaFor(root.shellOverridesPath)])
+    }
     Process {
         id: configWriterProcess
         property var activeOperation: null

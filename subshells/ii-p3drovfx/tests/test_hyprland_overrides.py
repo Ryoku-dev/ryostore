@@ -43,6 +43,12 @@ class Overrides(unittest.TestCase):
         self.assertIn("Directories.shellConfig}/hypr-overrides.lua", SERVICE)
         self.assertIn("hyprctl eval", SERVICE)
 
+    def test_a_mode_s_options_outlast_the_shell_s_own(self):
+        # tried in a hidden session: rounding went 0 and back to 21 half a second later
+        rules = (ITEM / "qml/modules/common/Appearance.qml").read_text().split("function applyHyprlandRules()")[1]
+        rules = rules.split("\n    function ")[0]
+        self.assertLess(rules.index("gaps_out"), rules.index("HyprlandConfig.overridesGoLast()"))
+
     def test_unlock_takes_over_the_daemon(self):
         # tried on a real keyring: a plain --unlock exits 0 and leaves it locked
         self.assertIn("gnome-keyring-daemon --replace --daemonize --unlock", (ITEM / "data/scripts/keyring/unlock.sh").read_text())
