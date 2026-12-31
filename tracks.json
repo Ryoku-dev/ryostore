@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "1f869e072f323dadfe7a07ca0b5774494fde733b",
+  "from": "c0a320ccdcb2bd2f0020986cd1e27315e5d328c2",
   "rices": [
     {
       "id": "bernina",
@@ -4472,7 +4472,7 @@
         }
       },
       "unstable": {
-        "commit": "f0c8b708f34c7b975e3e2c3943c175bcc52c9915",
+        "commit": "c0a320ccdcb2bd2f0020986cd1e27315e5d328c2",
         "row": {
           "accent": "#9db4fd",
           "author": "Rickky (0-ss)",
@@ -4480,7 +4480,7 @@
           "id": "gokko",
           "license": "MIT AND GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "d6cc5fffa5fe36e08cd5022a9c45a9eacf66c5e48f85f505b3b650e064a010b4",
+          "manifestSha256": "0d68a7fb68a6265e033e477de7622198058bf8dd4c8972d6fb27fc2176c542ca",
           "metadata": {
             "standaloneBar": true
           },
@@ -4489,182 +4489,182 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 5970254,
-              "files": 164,
+              "bytes": 5970791,
+              "files": 165,
               "name": "MacShell"
             },
             "clipboard/gokko-clipboard": {
-              "bytes": 5970900,
+              "bytes": 5971001,
               "files": 164,
               "name": "MacShell Clipboard"
             },
             "colorscheme/gokko-blue": {
-              "bytes": 1337518,
+              "bytes": 1337559,
               "files": 22,
               "name": "Blue"
             },
             "colorscheme/gokko-graphite": {
-              "bytes": 1337518,
+              "bytes": 1337559,
               "files": 22,
               "name": "Graphite"
             },
             "colorscheme/gokko-green": {
-              "bytes": 1337518,
+              "bytes": 1337559,
               "files": 22,
               "name": "Green"
             },
             "colorscheme/gokko-orange": {
-              "bytes": 1337518,
+              "bytes": 1337559,
               "files": 22,
               "name": "Orange"
             },
             "colorscheme/gokko-pink": {
-              "bytes": 1337518,
+              "bytes": 1337559,
               "files": 22,
               "name": "Pink"
             },
             "colorscheme/gokko-purple": {
-              "bytes": 1337518,
+              "bytes": 1337559,
               "files": 22,
               "name": "Purple"
             },
             "colorscheme/gokko-red": {
-              "bytes": 1337518,
+              "bytes": 1337559,
               "files": 22,
               "name": "Red"
             },
             "colorscheme/gokko-yellow": {
-              "bytes": 1337518,
+              "bytes": 1337559,
               "files": 22,
               "name": "Yellow"
             },
             "desktop": {
-              "bytes": 10888499,
-              "files": 300,
+              "bytes": 10889036,
+              "files": 301,
               "name": "MacShell"
             },
             "desktopWidgets/gokko-widgets": {
-              "bytes": 5972447,
+              "bytes": 5972548,
               "files": 165,
               "name": "MacShell Widgets"
             },
             "dock/gokko-dock": {
-              "bytes": 5970968,
+              "bytes": 5971069,
               "files": 164,
               "name": "MacShell Dock"
             },
             "launcher/gokko-spotlight": {
-              "bytes": 5971794,
+              "bytes": 5971895,
               "files": 165,
               "name": "MacShell Spotlight"
             },
             "lockscreen/gokko-lock": {
-              "bytes": 2118883,
+              "bytes": 2118924,
               "files": 37,
               "name": "MacShell Lock Screen"
             },
             "osd/gokko-osd": {
-              "bytes": 5971097,
+              "bytes": 5971198,
               "files": 164,
               "name": "MacShell Volume and Brightness"
             },
             "overview/gokko-switcher": {
-              "bytes": 5970945,
+              "bytes": 5971046,
               "files": 164,
               "name": "MacShell Window Switcher"
             },
             "preset/gokko-blue": {
-              "bytes": 1337489,
+              "bytes": 1337530,
               "files": 22,
               "name": "Blue"
             },
             "preset/gokko-blue-light": {
-              "bytes": 1337490,
+              "bytes": 1337531,
               "files": 22,
               "name": "Blue Light"
             },
             "preset/gokko-default": {
-              "bytes": 1337418,
+              "bytes": 1337459,
               "files": 22,
               "name": "MacShell"
             },
             "preset/gokko-graphite": {
-              "bytes": 1337493,
+              "bytes": 1337534,
               "files": 22,
               "name": "Graphite"
             },
             "preset/gokko-graphite-light": {
-              "bytes": 1337494,
+              "bytes": 1337535,
               "files": 22,
               "name": "Graphite Light"
             },
             "preset/gokko-green": {
-              "bytes": 1337490,
+              "bytes": 1337531,
               "files": 22,
               "name": "Green"
             },
             "preset/gokko-green-light": {
-              "bytes": 1337491,
+              "bytes": 1337532,
               "files": 22,
               "name": "Green Light"
             },
             "preset/gokko-orange": {
-              "bytes": 1337491,
+              "bytes": 1337532,
               "files": 22,
               "name": "Orange"
             },
             "preset/gokko-orange-light": {
-              "bytes": 1337492,
+              "bytes": 1337533,
               "files": 22,
               "name": "Orange Light"
             },
             "preset/gokko-pink": {
-              "bytes": 1337489,
+              "bytes": 1337530,
               "files": 22,
               "name": "Pink"
             },
             "preset/gokko-pink-light": {
-              "bytes": 1337490,
+              "bytes": 1337531,
               "files": 22,
               "name": "Pink Light"
             },
             "preset/gokko-purple": {
-              "bytes": 1337491,
+              "bytes": 1337532,
               "files": 22,
               "name": "Purple"
             },
             "preset/gokko-purple-light": {
-              "bytes": 1337492,
+              "bytes": 1337533,
               "files": 22,
               "name": "Purple Light"
             },
             "preset/gokko-red": {
-              "bytes": 1337488,
+              "bytes": 1337529,
               "files": 22,
               "name": "Red"
             },
             "preset/gokko-red-light": {
-              "bytes": 1337489,
+              "bytes": 1337530,
               "files": 22,
               "name": "Red Light"
             },
             "preset/gokko-yellow": {
-              "bytes": 1337491,
+              "bytes": 1337532,
               "files": 22,
               "name": "Yellow"
             },
             "preset/gokko-yellow-light": {
-              "bytes": 1337492,
+              "bytes": 1337533,
               "files": 22,
               "name": "Yellow Light"
             },
             "sidebar/gokko-control-center": {
-              "bytes": 5971261,
+              "bytes": 5971362,
               "files": 164,
               "name": "MacShell Control Center"
             },
             "wallpaperPicker/gokko-wallpapers": {
-              "bytes": 5970944,
+              "bytes": 5971045,
               "files": 164,
               "name": "MacShell Wallpapers"
             }
@@ -4748,7 +4748,7 @@
           ],
           "upstream": "https://github.com/0-ss/MacShell",
           "upstreamTracked": true,
-          "version": "0.7.3",
+          "version": "0.7.4",
           "widgets": {
             "gokko-widgets": [
               {
@@ -11703,7 +11703,7 @@
       "id": "internet-angel",
       "stable": null,
       "unstable": {
-        "commit": "342e361d57cd8ea017746ce99d0f15ec4481ede5",
+        "commit": "c0a320ccdcb2bd2f0020986cd1e27315e5d328c2",
         "row": {
           "accent": "#4D23CF",
           "author": "dodo986",
@@ -11711,7 +11711,7 @@
           "id": "internet-angel",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "6e9d4eb6727a09af621d3a975daad4bfb2c06f03641da119fbbda20e2335adea",
+          "manifestSha256": "c55c47b9f6352e65e9a133e40f77302f4b35e68fad283d3ca75a2038dacb359a",
           "metadata": {
             "standaloneBar": true
           },
@@ -11720,92 +11720,92 @@
           "origin": "ryoku-original",
           "parts": {
             "bar": {
-              "bytes": 6944504,
-              "files": 235,
+              "bytes": 6945004,
+              "files": 236,
               "name": "Internet Angel"
             },
             "cheatsheet/internet-angel-cheatsheet": {
-              "bytes": 6736689,
+              "bytes": 6736730,
               "files": 215,
               "name": "Internet Angel README Shortcuts"
             },
             "colorscheme/internet-angel-pastel": {
-              "bytes": 6627562,
+              "bytes": 6627603,
               "files": 190,
               "name": "Windose 20 Pastel"
             },
             "desktop": {
-              "bytes": 8090786,
-              "files": 284,
+              "bytes": 8091286,
+              "files": 285,
               "name": "Internet Angel"
             },
             "desktopWidgets/internet-angel-widgets": {
-              "bytes": 6791663,
+              "bytes": 6791704,
               "files": 228,
               "name": "Internet Angel Widgets"
             },
             "dock/internet-angel-dock": {
-              "bytes": 6740189,
+              "bytes": 6740230,
               "files": 216,
               "name": "Internet Angel Shortcut Palette"
             },
             "launcher/internet-angel-launcher": {
-              "bytes": 6752089,
+              "bytes": 6752130,
               "files": 218,
               "name": "Internet Angel Start Menu"
             },
             "lockscreen/internet-angel-lock": {
-              "bytes": 6748660,
+              "bytes": 6748701,
               "files": 217,
               "name": "Internet Angel Login Screen"
             },
             "notification/internet-angel-notification": {
-              "bytes": 6733742,
+              "bytes": 6733783,
               "files": 215,
               "name": "Internet Angel Notifications"
             },
             "osd/internet-angel-osd": {
-              "bytes": 6735513,
+              "bytes": 6735554,
               "files": 216,
               "name": "Internet Angel OSD"
             },
             "overview/internet-angel-overview": {
-              "bytes": 6752844,
+              "bytes": 6752885,
               "files": 215,
               "name": "Internet Angel Task View"
             },
             "polkit/internet-angel-polkit": {
-              "bytes": 6742998,
+              "bytes": 6743039,
               "files": 217,
               "name": "Internet Angel Security Dialog"
             },
             "powerMenu/internet-angel-power": {
-              "bytes": 6744038,
+              "bytes": 6744079,
               "files": 216,
               "name": "Internet Angel Shut Down Dialog"
             },
             "preset/internet-angel-default": {
-              "bytes": 6627299,
+              "bytes": 6627340,
               "files": 190,
               "name": "Internet Angel (Windose 20)"
             },
             "recording/internet-angel-recording": {
-              "bytes": 6721993,
+              "bytes": 6722034,
               "files": 214,
               "name": "Internet Angel LIVE Indicator"
             },
             "settings/internet-angel-settings": {
-              "bytes": 6630413,
+              "bytes": 6630454,
               "files": 190,
               "name": "Internet Angel"
             },
             "sidebar/internet-angel-control": {
-              "bytes": 6777347,
+              "bytes": 6777388,
               "files": 219,
               "name": "Internet Angel Control Panel"
             },
             "wallpaperPicker/internet-angel-wallpapers": {
-              "bytes": 6765088,
+              "bytes": 6765129,
               "files": 218,
               "name": "Internet Angel Display Properties"
             }
@@ -11885,7 +11885,7 @@
             "windose"
           ],
           "upstream": "https://github.com/dodo986/ryoku-subshell-internet-angel",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "widgets": {
             "internet-angel-widgets": [
               {
@@ -14155,7 +14155,7 @@
         }
       },
       "unstable": {
-        "commit": "81370e37023e399558f565238b420ef23c085a06",
+        "commit": "c0a320ccdcb2bd2f0020986cd1e27315e5d328c2",
         "row": {
           "accent": "#c74637",
           "author": "feelyourwarmth",
@@ -14163,16 +14163,8 @@
           "id": "karuma",
           "license": "MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "0ba1aa84126e10bcba52b6a29017a4552dff607aaacb5bc4b3fec9ce920a562c",
+          "manifestSha256": "82353617522a6d3acf35946b16dcc4d2df640b5a748b9a1c8e2b721ec53c2029",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": 0.1,
-              "gpuMB": 2.9,
-              "launchesPerMin": 61.0,
-              "pssMB": 21.2,
-              "wakeupsPerSec": 2.9
-            },
-            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "Karuma",
@@ -14180,28 +14172,28 @@
           "origin": "ryoku-original",
           "parts": {
             "bar": {
-              "bytes": 2006801,
-              "files": 33,
+              "bytes": 2007570,
+              "files": 35,
               "name": "Karuma"
             },
             "desktop": {
-              "bytes": 5227871,
-              "files": 60,
+              "bytes": 5228640,
+              "files": 62,
               "name": "Karuma"
             },
             "preset/karuma-default": {
-              "bytes": 11309,
+              "bytes": 11350,
               "files": 5,
               "name": "Karuma"
             },
             "settings/karuma-settings": {
-              "bytes": 22644,
+              "bytes": 22685,
               "files": 5,
               "name": "Karuma"
             },
             "sidebar/karuma-quick": {
-              "bytes": 1658208,
-              "files": 20,
+              "bytes": 1658485,
+              "files": 21,
               "name": "Karuma Quick Settings"
             }
           },
@@ -14235,7 +14227,7 @@
             "media"
           ],
           "upstream": "",
-          "version": "1.3.0"
+          "version": "1.3.1"
         }
       }
     },
@@ -19507,7 +19499,7 @@
         }
       },
       "unstable": {
-        "commit": "6ef685a082383a65cc538744aa20e8085a2dcc8c",
+        "commit": "c0a320ccdcb2bd2f0020986cd1e27315e5d328c2",
         "row": {
           "accent": "#c4746e",
           "author": "HANCORE-linux",
@@ -19515,16 +19507,8 @@
           "id": "qsbar",
           "license": "MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "46b680f727e6bf6de29fe086a376dd4ec830e41090e4ed7038570d61f6bf9767",
+          "manifestSha256": "479c931ea64e193907af607be7e4b335dd0d698d626a55b15ea085dd3d889970",
           "metadata": {
-            "resourceDelta": {
-              "cpuPct": 0.92,
-              "gpuMB": 25.8,
-              "launchesPerMin": 40.0,
-              "pssMB": 70.0,
-              "wakeupsPerSec": 66.0
-            },
-            "resourceTier": "heavy",
             "standaloneBar": true
           },
           "name": "QS Bar",
@@ -19532,22 +19516,22 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 1520989,
-              "files": 135,
+              "bytes": 1521824,
+              "files": 137,
               "name": "QS Bar"
             },
             "desktop": {
-              "bytes": 4971721,
-              "files": 169,
+              "bytes": 4972556,
+              "files": 171,
               "name": "QS Bar"
             },
             "preset/qsbar-default": {
-              "bytes": 16499,
+              "bytes": 16540,
               "files": 5,
               "name": "QS Bar"
             },
             "wallpaperPicker/qsbar-picker": {
-              "bytes": 134479,
+              "bytes": 134520,
               "files": 13,
               "name": "QS Bar Picker"
             }
@@ -19577,7 +19561,7 @@
             "panels"
           ],
           "upstream": "https://github.com/HANCORE-linux/quickshell-dots",
-          "version": "1.5.0"
+          "version": "1.5.1"
         }
       }
     },
@@ -21089,7 +21073,7 @@
         }
       },
       "unstable": {
-        "commit": "30cd56919f2a3c5e6664618144553d0407fec0cf",
+        "commit": "c0a320ccdcb2bd2f0020986cd1e27315e5d328c2",
         "row": {
           "accent": "#e84c8b",
           "author": "dodo986",
@@ -21097,7 +21081,7 @@
           "id": "valentines",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "3afd8f6f02d21eb5e38e623af81eb141eb2a1e05fadd4320adcacbe3b06ba4f4",
+          "manifestSha256": "2fda3598782f1980edc32fe22a02104e19be5a6f84df47b6076b5e1152d8ed99",
           "metadata": {
             "standaloneBar": true
           },
@@ -21106,92 +21090,92 @@
           "origin": "ryoku-original",
           "parts": {
             "bar": {
-              "bytes": 3176597,
-              "files": 179,
+              "bytes": 3177107,
+              "files": 180,
               "name": "Valentines"
             },
             "cheatsheet/valentines-cheatsheet": {
-              "bytes": 2547243,
+              "bytes": 2547284,
               "files": 130,
               "name": "Valentines Keys Page"
             },
             "colorscheme/valentines-pink": {
-              "bytes": 2365983,
+              "bytes": 2366024,
               "files": 96,
               "name": "Valentines Black & Pink"
             },
             "desktop": {
-              "bytes": 4293517,
-              "files": 248,
+              "bytes": 4294027,
+              "files": 249,
               "name": "Valentines"
             },
             "desktopWidgets/valentines-widgets": {
-              "bytes": 2574663,
+              "bytes": 2574704,
               "files": 140,
               "name": "Valentines Widgets"
             },
             "dock/valentines-dock": {
-              "bytes": 2624117,
+              "bytes": 2624158,
               "files": 140,
               "name": "Valentines Dock"
             },
             "launcher/valentines-launcher": {
-              "bytes": 2634867,
+              "bytes": 2634908,
               "files": 139,
               "name": "Valentines VALEN-01 3D Synthesizer"
             },
             "lockscreen/valentines-lock": {
-              "bytes": 2637924,
+              "bytes": 2637965,
               "files": 145,
               "name": "Valentines Lock Screen"
             },
             "notification/valentines-notification": {
-              "bytes": 2560674,
+              "bytes": 2560715,
               "files": 132,
               "name": "Valentines Notifications"
             },
             "osd/valentines-osd": {
-              "bytes": 2550251,
+              "bytes": 2550292,
               "files": 132,
               "name": "Valentines OSD"
             },
             "overview/valentines-overview": {
-              "bytes": 2614527,
+              "bytes": 2614568,
               "files": 140,
               "name": "Valentines Overview"
             },
             "polkit/valentines-polkit": {
-              "bytes": 2563983,
+              "bytes": 2564024,
               "files": 137,
               "name": "Valentines Polkit"
             },
             "powerMenu/valentines-power": {
-              "bytes": 2572216,
+              "bytes": 2572257,
               "files": 136,
               "name": "Valentines Power Menu"
             },
             "preset/valentines-default": {
-              "bytes": 2365668,
+              "bytes": 2365709,
               "files": 96,
               "name": "Valentines"
             },
             "recording/valentines-recording": {
-              "bytes": 2541052,
+              "bytes": 2541093,
               "files": 131,
               "name": "Valentines Recording Pill"
             },
             "settings/valentines-settings": {
-              "bytes": 2367501,
+              "bytes": 2367542,
               "files": 96,
               "name": "Valentines"
             },
             "sidebar/valentines-control": {
-              "bytes": 2687204,
+              "bytes": 2687245,
               "files": 145,
               "name": "Valentines Control Center"
             },
             "wallpaperPicker/valentines-wallpapers": {
-              "bytes": 2586325,
+              "bytes": 2586366,
               "files": 140,
               "name": "Valentines Wallpapers"
             }
@@ -21271,7 +21255,7 @@
             "valen"
           ],
           "upstream": "",
-          "version": "2.1.4",
+          "version": "2.1.5",
           "widgets": {
             "valentines-widgets": [
               {
