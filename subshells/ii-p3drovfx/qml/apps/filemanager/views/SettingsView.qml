@@ -640,7 +640,9 @@ Item {
             }
 
             // ── Section: System Integration (Phase 14 — all toggles opt-in & reversible) ─
+            // Ryoku: hidden. It writes default-app entries that switching away or removing the subshell cannot put back.
             ColumnLayout {
+                visible: false
                 Layout.fillWidth: true
                 spacing: 3
 

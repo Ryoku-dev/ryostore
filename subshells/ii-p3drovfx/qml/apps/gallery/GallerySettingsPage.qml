@@ -313,8 +313,9 @@ Flickable {
             }
         }
 
-        DefaultViewerCard { store: root.store; video: false }
-        DefaultViewerCard { store: root.store; video: true }
+        // Ryoku: hidden. It writes default-app entries that switching away or removing the subshell cannot put back.
+        DefaultViewerCard { store: root.store; video: false; visible: false }
+        DefaultViewerCard { store: root.store; video: true; visible: false }
 
         // Responsive 2-column layout (stacks on narrow windows)
         GridLayout {

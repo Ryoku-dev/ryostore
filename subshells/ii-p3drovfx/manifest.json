@@ -1174,7 +1174,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "01f270ad3094404cfcb902187a075d6bae6935bfc4b46d5a4a5fb2cf764f6d80",
+      "sha256": "3b19ed28f0b9a29507f23371c01dd5a2375ee2e906effb760e66c78a52f6110a",
       "size": 400689,
       "source": "data/keybindings.json"
     },
@@ -8358,8 +8358,8 @@
       "destination": "qml/apps/filemanager/views/SettingsView.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e3ffe058b71cdaa17cf16887248cd0e785834a87ad136880f1613fe3b7883456",
-      "size": 41468,
+      "sha256": "d79b69733ea180fc738a572e6289d93fa88139bb5ecb5ef5f9c82b596ef3ca43",
+      "size": 41621,
       "source": "qml/apps/filemanager/views/SettingsView.qml"
     },
     {
@@ -8382,8 +8382,8 @@
       "destination": "qml/apps/gallery.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2baf4c11a0e76b210776969d5d4fc9f29c4c50781416744cec51417b76c45500",
-      "size": 36241,
+      "sha256": "b0b00298b4ba894179f2566e09fe48b3392bdde2d669a7b7e0b7be6ee958816f",
+      "size": 36186,
       "source": "qml/apps/gallery.qml"
     },
     {
@@ -8462,8 +8462,8 @@
       "destination": "qml/apps/gallery/GallerySettingsPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4905347cf5827f0e18e85332496fb848d4ddc13ece4b0081dcc4b9b5f94148bf",
-      "size": 50393,
+      "sha256": "74b6c9deb944d26c8f375658d68e3ea71a2906138a9f38b61fa0d5270cbcdfcb",
+      "size": 50543,
       "source": "qml/apps/gallery/GallerySettingsPage.qml"
     },
     {
@@ -49571,6 +49571,14 @@
       "source": "tests/imports.test.mjs"
     },
     {
+      "destination": "tests/no-default-offer.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f3d617be13887880a10f1bff06e8f48a47998997623c946b4493d2233eb4ae22",
+      "size": 727,
+      "source": "tests/no-default-offer.test.mjs"
+    },
+    {
       "destination": "tests/paths.test.mjs",
       "install": true,
       "mode": "0644",
@@ -49590,7 +49598,7 @@
   "id": "ii-p3drovfx",
   "parts": {
     "bar": {
-      "bytes": 80452603,
+      "bytes": 80452851,
       "files": [
         "qml/SettingsWindow.qml",
         "qml/apps/calendar.qml",
@@ -54930,7 +54938,7 @@
       ]
     },
     "desktop": {
-      "bytes": 96891809,
+      "bytes": 96892784,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/ii-p3drovfx-amber-crt.json",
@@ -57050,6 +57058,7 @@
         "tests/arithmetic.test.mjs",
         "tests/click-only.test.mjs",
         "tests/imports.test.mjs",
+        "tests/no-default-offer.test.mjs",
         "tests/paths.test.mjs",
         "tests/site-titles.test.mjs"
       ]

@@ -429,10 +429,8 @@ ApplicationWindow {
             id: defaultViewerPopupLoader
             anchors.fill: parent
             z: 55
-            active: galleryStore.defaultViewerChecked
-                && !galleryStore.defaultPromptDismissed
-                && !galleryStore.isDefaultViewer
-                && !galleryStore.viewerOpen
+            // Ryoku: hidden. It writes default-app entries that switching away or removing the subshell cannot put back.
+            active: false
             visible: active
 
             sourceComponent: Item {
