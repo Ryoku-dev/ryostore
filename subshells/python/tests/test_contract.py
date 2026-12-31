@@ -25,6 +25,13 @@ class ComponentContracts(unittest.TestCase):
             provided = next(p for p in self.item["provides"][kind] if p["id"] == selected)
             self.assertTrue((ITEM / provided["entry"]).is_file())
 
+    def test_super_period_opens_the_items_own_window(self):
+        # without this Ryoku Settings opens instead (the owner found it on 31 December)
+        controller = (ITEM / self.item["shell"]["settingsWindow"]).read_text()
+        for part in ("property bool shown", "function show(mon)", "function hide()", "function toggle(mon)"):
+            self.assertIn(part, controller)
+        self.assertIn("Runtime.settingsHost.open", controller, "the window the item's own buttons open")
+
     def test_downloads_are_open(self):
         self.assertNotIn("downloadPaused", self.item)
 
