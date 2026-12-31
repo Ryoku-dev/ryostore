@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "c9d331bc338602b2aff92fa533d84c2a743139ba",
+  "from": "2883ef32fc2541fa71866fe51ebf0c2f9ff73dc1",
   "rices": [
     {
       "id": "bernina",
@@ -3535,7 +3535,7 @@
       "id": "eridu",
       "stable": null,
       "unstable": {
-        "commit": "a4aee7354afcd5a31f70893c0884cc0ddf1b653c",
+        "commit": "2883ef32fc2541fa71866fe51ebf0c2f9ff73dc1",
         "row": {
           "accent": "#F0E608",
           "author": "neur0map",
@@ -3543,7 +3543,7 @@
           "id": "eridu",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "88bc4b15c161ea925582f785692451d423bccad026b3bbf049774727b52800e0",
+          "manifestSha256": "77844f4caf9330e46a95aa0e94498dc2287a99f22ffe0079ad00f448e6f76b01",
           "metadata": {
             "standaloneBar": true
           },
@@ -3577,7 +3577,7 @@
               "name": "Eridu White"
             },
             "desktop": {
-              "bytes": 20879569,
+              "bytes": 20898451,
               "files": 239,
               "name": "Eridu"
             },
@@ -3734,7 +3734,7 @@
             "widgets"
           ],
           "upstream": "",
-          "version": "1.3.0",
+          "version": "1.3.1",
           "widgets": {
             "eridu-widgets": [
               {
