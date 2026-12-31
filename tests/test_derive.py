@@ -351,6 +351,23 @@ class DeriveTests(unittest.TestCase):
         self.assertIn("data/colorschemes/demo-ayu-dark.json", result["changed"])
         self.assertFalse((self.item / "data/colorschemes/demo-ayu-dark.json").exists())
 
+    def test_renamed_scheme_keeps_its_old_id(self):
+        # upstream renamed a theme: the saved ids stay, and its preset still finds the scheme
+        border = 'hl.config({ general = { col = { active_border = "rgb(ffffff)", inactive_border = "rgb(000000)" } } })\n'
+        write(self.upstream, "themes/afterglow/colors.toml", OMARCHY_THEME)
+        write(self.upstream, "themes/afterglow/hyprland.lua", border)
+        write(self.upstream, "looknfeel.lua", border)
+        write(self.upstream, "hyprland.lua.tpl",
+              "local a = {{ hypr_gradient x accent }}\nlocal b = {{ hypr_gradient y accent }}\n"
+              "hl.config({ general = { col = { active_border = a, inactive_border = b } } })\n")
+        rename = {"from": "themes/*/colors.toml", "rename": {"afterglow": "retro-82"}}
+        result = derive(self.item, {**INTEGRATION, "derive": [
+            {"extractor": "json-palettes", **rename},
+            {"extractor": "omarchy-themes", "looknfeel": "looknfeel.lua", "template": "hyprland.lua.tpl", **rename},
+        ]}, self.upstream, write=False)
+        self.assertEqual([row["id"] for row in result["colorschemes"]], ["demo-retro-82"])
+        self.assertEqual([row["id"] for row in result["presets"]], ["demo-retro-82"])
+
     def test_palette_strictness(self):
         bad = dict(SERPANTINUM_THEME, colors=dict(SERPANTINUM_THEME["colors"], lavender="#ffffff"))
         write(self.item, "qml/themes/Bad.json", json.dumps(bad))
