@@ -2034,7 +2034,8 @@
         }
       },
       "setting": {
-        "show_text": "Show text"
+        "show_text": "Show text",
+        "clicks": "Allow clicks"
       },
       "category": {
         "lockscreen": "Lock screen"

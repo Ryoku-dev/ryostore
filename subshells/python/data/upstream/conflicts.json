@@ -1,0 +1,18 @@
+{
+  "conflicts": [
+    {
+      "kind": "merge",
+      "path": "src/quickshell/plugins/ShellApi.qml",
+      "places": [
+        {
+          "line": 14,
+          "upstream": "    readonly property bool locked: ShellRouter.sessionLocked && !root._onLockScreen\n",
+          "was": "    readonly property bool locked: ShellRouter.sessionLocked\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/plugins/ShellApi.qml"
+    }
+  ],
+  "schema": 1
+}

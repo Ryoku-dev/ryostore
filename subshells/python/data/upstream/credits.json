@@ -179,6 +179,46 @@
       "author": "carlos",
       "sha": "fe1c7e781198d28471e8060016abc6c718d76bce",
       "subject": "Add the subshells"
+    },
+    {
+      "author": "carlos",
+      "sha": "2c7f46ceb0bc367926ee4a48b2f16e22e04ec0a7",
+      "subject": "[subshells] python 1.11.0: a plugin's wallpaper source can be picked as where the picker searches online"
+    },
+    {
+      "author": "carlos",
+      "sha": "935c925aac6be07fa53527b3fbfcedc18196e928",
+      "subject": "[subshells] python 1.10.0: a plugin's lyrics source is asked, before the online search or when it finds nothing"
+    },
+    {
+      "author": "carlos",
+      "sha": "d2a7e7977f0a9b0b5e28d395aef0250eaab97b33",
+      "subject": "[subshells] python 1.9.0: a plugin's dock button and dock menu entries show in Python's dock"
+    },
+    {
+      "author": "carlos",
+      "sha": "a0c80f8e325d85edb9f64a4d6e21a410f5cd5deb",
+      "subject": "[subshells] python 1.8.1: one monitor is every monitor, and the editor's colour squares follow"
+    },
+    {
+      "author": "carlos",
+      "sha": "4f180b6be2f691cb57feefe64edebfd8a1415699",
+      "subject": "[subshells] python 1.8.0: the maker's theme editor, and a preset's own colours"
+    },
+    {
+      "author": "carlos",
+      "sha": "3742440cfab4c1ecfe525e3f09cadb3efe77d0d3",
+      "subject": "[subshells] python 1.7.0: Serpantinum's plugins, from the maker's own list"
+    },
+    {
+      "author": "carlos",
+      "sha": "f472716589f8b7a17430db9268adb67dd521935d",
+      "subject": "[subshells] python 1.6.0: 36 of the maker's fonts, on a click"
+    },
+    {
+      "author": "carlos",
+      "sha": "6ac34986b47e572e78eeb55dc12fcf8973ddccb2",
+      "subject": "[subshells] python 1.5.6: a widget on its own no longer keeps EasyEffects running"
     }
   ],
   "schema": 1,
@@ -290,6 +330,60 @@
       "sha": "496ab4543fcb83d07ff4200b2b774bd08b4b3155",
       "subject": "fix(update): keep an inactive release from overwriting the saved version (fixes #758)",
       "url": "https://github.com/ilyamiro/serpantinum/commit/496ab4543fcb83d07ff4200b2b774bd08b4b3155"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6f3b72119637e2dd64f73532d0255a84ff6a3f8b",
+      "subject": "fix(inputs): draw Arabic, Hebrew, Indic, Thai, East Asian text and emoji correctly in text fields",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6f3b72119637e2dd64f73532d0255a84ff6a3f8b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "26eefc898f8cd1d26fc2fa0caa7a10e7c332eef0",
+      "subject": "feat(lock): allow plugin widgets on the lock screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/26eefc898f8cd1d26fc2fa0caa7a10e7c332eef0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c3a1838525a5766ce4ae61310a6e465693ddf82b",
+      "subject": "docs(plugins): describe widgets on the lock screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c3a1838525a5766ce4ae61310a6e465693ddf82b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5ce3dfc63ecbcb734cc8bf9a590f94fce93149e1",
+      "subject": "feat(presets-worker): keep lock screen widgets of listed plugins only",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5ce3dfc63ecbcb734cc8bf9a590f94fce93149e1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "845ee667538dbcdabc39c85f1993cc13338cc886",
+      "subject": "fix(widgets): wrap the settings of a widget in the editors when they do not fit on the screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/845ee667538dbcdabc39c85f1993cc13338cc886"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "38251d7d0f7f9870e219ad26770cb8fc56062e4c",
+      "subject": "fix(lock): keep plugin settings, clicks and keyboard focus from breaking the lock screen and its editor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/38251d7d0f7f9870e219ad26770cb8fc56062e4c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2f92e18cebd4912095c93610fb543eb3d115ad1b",
+      "subject": "fix(presets): wait for slow widgets before taking the preview picture",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2f92e18cebd4912095c93610fb543eb3d115ad1b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "351f5206bc08d3c255b297f2211342bda9b11a83",
+      "subject": "chore: pin serpantinum-core 0.13.6",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/351f5206bc08d3c255b297f2211342bda9b11a83"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b6e5d29c3e74c66660785e33fa9e444302f378af",
+      "subject": "chore(plugins): check marketplace plugins with core 0.13.6",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b6e5d29c3e74c66660785e33fa9e444302f378af"
     }
   ]
 }
