@@ -30,6 +30,7 @@ singleton DockPresets 1.0 DockPresets.qml
 singleton DockerService 1.0 DockerService.qml
 singleton EasyEffects 1.0 EasyEffects.qml
 singleton Emojis 1.0 Emojis.qml
+singleton ExtensionManager 1.0 ExtensionManager.qml
 singleton FileShelf 1.0 FileShelf.qml
 singleton Fingerprint 1.0 Fingerprint.qml
 singleton FootballService 1.0 FootballService.qml
@@ -92,6 +93,7 @@ singleton Privacy 1.0 Privacy.qml
 singleton ProgressService 1.0 ProgressService.qml
 singleton RemindersService 1.0 RemindersService.qml
 singleton ResourceUsage 1.0 ResourceUsage.qml
+singleton RyokuGameMode 1.0 RyokuGameMode.qml
 singleton ScreenShader 1.0 ScreenShader.qml
 singleton ScrollOverviewPlugin 1.0 ScrollOverviewPlugin.qml
 singleton SessionWarnings 1.0 SessionWarnings.qml
@@ -120,6 +122,7 @@ singleton WaterReminderService 1.0 WaterReminderService.qml
 singleton Weather 1.0 Weather.qml
 singleton WebSuggest 1.0 WebSuggest.qml
 singleton WidgetColorScheme 1.0 WidgetColorScheme.qml
+singleton WidgetExtensionManager 1.0 WidgetExtensionManager.qml
 singleton WidgetPhotoPicker 1.0 WidgetPhotoPicker.qml
 singleton WindowSwitcher 1.0 WindowSwitcher.qml
 singleton WorkspaceArranger 1.0 WorkspaceArranger.qml

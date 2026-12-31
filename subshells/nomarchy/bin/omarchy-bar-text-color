@@ -101,7 +101,7 @@ case $name in
           $m.grid[$i]] | if length==0 then $m.lstar else add/length end
       ' "$tone" 2>/dev/null || true)
       if [[ $sample =~ ^[0-9]+([.][0-9]+)?$ ]]; then
-        hex_luma() { local value=${1#\#}; printf '%d\n' "$(( (299*16#${value:0:2} + 587*16#${value:2:2} + 114*16#${value:4:2}) / 255000 ))"; }
+        hex_luma() { local value=${1#\#}; printf '%d\n' "$(( (299*16#${value:0:2} + 587*16#${value:2:2} + 114*16#${value:4:2}) / 2550 ))"; }
         a=$(hex_luma "$text"); b=$(hex_luma "$contrast")
         awk -v sample="$sample" -v a="$a" -v b="$b" 'BEGIN{da=a-sample;if(da<0)da=-da;db=b-sample;if(db<0)db=-db;exit !(db>da)}' && text=$contrast
       fi

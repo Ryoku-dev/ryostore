@@ -27,8 +27,6 @@ include = [
     "qml/watchers/kb_locks.sh",
     "qml/assets/logo.svg",
     "qml/assets/tutorial.json",
-    "qml/assets/pushy.gif",
-    "qml/assets/pushy2.gif",
     "qml/assets/sounds/guide",
     "qml/assets/sounds/notifications",
     "qml/assets/sounds/network",

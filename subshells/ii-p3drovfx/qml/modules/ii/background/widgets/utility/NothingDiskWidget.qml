@@ -35,7 +35,7 @@ AbstractBackgroundWidget {
     // Font Loader for Ndot 57
     FontLoader {
         id: ndotFont
-        source: "file://" + Directories.assetsPath + "/fonts/Ndot57-Regular.otf"
+        source: MakerFonts.freeFont // Ryoku: Ndot is for Nothing's own materials only
     }
 
     // Resource Data
@@ -85,8 +85,9 @@ AbstractBackgroundWidget {
                 Text {
                     text: Translation.tr("STORAGE")
                     font.family: ndotFont.name
+                    font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                     font.pixelSize: Math.round(13 * root.contentScale)
-                    color: WidgetColorScheme.subtextColorOnBg
+                    color: WidgetColorScheme.textColorOnBg // Ryoku: thin dots, readable
                     renderType: Text.QtRendering
                 }
 
@@ -95,6 +96,7 @@ AbstractBackgroundWidget {
                 Text {
                     text: Math.round(root.diskUsagePct * 100) + "%"
                     font.family: ndotFont.name
+                    font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                     font.pixelSize: Math.round(18 * root.contentScale)
                     color: root.useAccentColor ? WidgetColorScheme.accentColor : WidgetColorScheme.textColorOnBg
                     renderType: Text.QtRendering
@@ -150,8 +152,9 @@ AbstractBackgroundWidget {
             Text {
                 text: root.diskUsedGb + " / " + root.diskTotalGb + " GB"
                 font.family: ndotFont.name
+                font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                 font.pixelSize: Math.round(13 * root.contentScale)
-                color: WidgetColorScheme.subtextColorOnBg
+                color: WidgetColorScheme.textColorOnBg // Ryoku: thin dots, readable
                 renderType: Text.QtRendering
             }
         }

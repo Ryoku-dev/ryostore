@@ -119,11 +119,6 @@ Scope {
 
     // ── Apps: a keybind and an IPC target, the window built while open ──────
     PanelClaim {
-        name: "notes"
-        path: "modules/ii/notes/NotesApp.qml"
-        active: root.ii && (Config.options.notes.enable ?? true)
-    }
-    PanelClaim {
         // Its keybinds and IPC switch presets with the app off too.
         name: "easyEffectsApp"
         path: "modules/ii/easyEffects/EasyEffectsApp.qml"
@@ -445,6 +440,8 @@ Scope {
         }
         if (timetable?.birthdays?.enable)
             BirthdaysService.enabled;
+        ExtensionManager.load();
+        SpaceSessions.running; // calendar space sessions and their Pomodoro
         if (o?.googleDrive?.enabled)
             GoogleDriveService.configured;
         if (o?.appStats?.enable ?? false)

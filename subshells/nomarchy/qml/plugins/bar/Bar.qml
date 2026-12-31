@@ -890,6 +890,8 @@ Item {
     // opaque, glassy or none; a config from before background says
     // transparent instead.
     var look = config.background || (config.transparent === false ? "opaque" : "none")
+    // Ryoku: a theme that asks for a solid bar gets one in place of the clear default.
+    if (look === "none" && themeBarSolid) look = "opaque"
     setRequestedTransparency(look === "none")
     // A bar going clear waits for its text color before dropping its
     // background, so a glassy one stays glassy until then rather than
@@ -911,6 +913,8 @@ Item {
   readonly property var layoutWidgets: BarModel.layoutWidgets(layoutConfig, widgetMemo)
 
   onBarConfigChanged: applyBarConfig()
+  readonly property bool themeBarSolid: Commons.Color.barSolid
+  onThemeBarSolidChanged: applyBarConfig()
 
   function layoutEntries(region) {
     var serial = barConfigSerial

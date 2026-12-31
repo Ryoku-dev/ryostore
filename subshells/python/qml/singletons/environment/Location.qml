@@ -39,6 +39,11 @@ Singleton {
         return arr;
     }
 
+    // Members the plugin API reads; the daemon publishes the place name only.
+    readonly property string region: ""
+    readonly property string countryName: ""
+    readonly property string timezone: ""
+
     signal locationUpdated()
     onLocationDataChanged: root.locationUpdated()
 

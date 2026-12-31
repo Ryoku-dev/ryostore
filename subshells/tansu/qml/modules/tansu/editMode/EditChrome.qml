@@ -3,6 +3,7 @@ import Quickshell
 import "../../../services"
 import "../../common"
 import "../../common/widgets"
+import "../../common/functions/PluginForm.js" as PF
 
 // What a desktop widget wears while Edit Desktop is on. Drop one inside the
 // widget's card (the Item that is dragged around) and fill in the properties;
@@ -359,7 +360,7 @@ Item {
     Item {
         id: settingsKey
         readonly property var plugin: PluginService.isPluginId(root.widgetId) ? PluginService.pluginOf(root.widgetId) : null
-        readonly property bool want: root.selected && plugin !== null
+        readonly property bool want: root.selected && plugin !== null && PF.hasForm(plugin)
 
         width: keyPill.width
         height: keyPill.height

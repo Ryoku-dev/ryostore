@@ -23,6 +23,7 @@ Item {
     property bool playing: true
     property ShaderEffectSource currentCapture: capture1
     property real transitionProgress: 1
+    readonly property alias ready: live.ready
 
     onSourceChanged: {
         transitionAnim.stop();

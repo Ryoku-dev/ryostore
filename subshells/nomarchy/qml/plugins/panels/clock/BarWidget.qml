@@ -153,8 +153,8 @@ BarWidget {
     id: clockIpc
     target: "omarchy.clock"
 
-    function refresh(): void { root.broadcast("refresh") }
-    function resync(): void { root.broadcast("resync") }
+    function refresh(): void { ClockSync.resync(); root.broadcast("refresh") }
+    function resync(): void { ClockSync.resync(); root.broadcast("resync") }
     function cycleFormat(): void { root.cycleFormat() }
     function toggleWeekStart(): void { root.toggleWeekStart() }
     function open(): void { root.open() }

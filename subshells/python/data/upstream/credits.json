@@ -2,6 +2,16 @@
   "local": [
     {
       "author": "carlos",
+      "sha": "f7c29d9fe8b5d8c33f9c28bb2e77c02235002238",
+      "subject": "wip: take the plugin system back before merging"
+    },
+    {
+      "author": "carlos",
+      "sha": "55757584bfbb513690ca2a187e1ca12927590c68",
+      "subject": "[subshells] python 1.5.6: a widget on its own no longer keeps EasyEffects running"
+    },
+    {
+      "author": "carlos",
       "sha": "cc2f402261fee0d8179d7f5c204893457c8b16e4",
       "subject": "[subshells] Python 1.5.5: Super+. opens Python's own settings window"
     },
@@ -274,6 +284,12 @@
       "sha": "18100ca85260ba05542913b69337b18537668107",
       "subject": "fix: load WebP images by adding the Qt image formats package",
       "url": "https://github.com/ilyamiro/serpantinum/commit/18100ca85260ba05542913b69337b18537668107"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "496ab4543fcb83d07ff4200b2b774bd08b4b3155",
+      "subject": "fix(update): keep an inactive release from overwriting the saved version (fixes #758)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/496ab4543fcb83d07ff4200b2b774bd08b4b3155"
     }
   ]
 }

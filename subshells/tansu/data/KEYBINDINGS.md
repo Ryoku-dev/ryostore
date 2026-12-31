@@ -132,6 +132,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call tansu-statusicons refresh | ported | IPC target &#x27;tansu-statusicons&#x27; (get, refresh), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call tansu-wallpaper random | ported | IPC target &#x27;tansu-wallpaper&#x27; (random, set, get, setmonitor, getmonitor, randommonitor, monitors, getfolder, setlock, getlock, setlockmonitor, getlockmonitor), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call tansu-keyboard toggle | ported | Tansu&#x27;s on-screen keyboard exposes toggle, show and hide through its own IPC target without registering a global chord. Super+K remains Ryoku&#x27;s Kit shortcut. |
+| dynamic / unnamed | qs -c shell ipc call plugins list | ported | Tansu&#x27;s plugin target &#x27;plugins&#x27; (list, reload, toggle, show, hide), as in the maker&#x27;s shell. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
@@ -341,3 +342,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/services/KeyboardService.qml
 
 - L72 `IpcHandler {`; keys: dynamic (26b27c7399aa3e1a)
+
+### qml/services/PluginService.qml
+
+- L264 `IpcHandler {`; keys: dynamic (29261c4b3a88cc21)

@@ -484,6 +484,37 @@ FocusScope {
                 }
             }
             
+            // Ryoku: the maker's ten example wallpapers, fetched on a click.
+            StyledRect {
+                variant: makerArea.containsMouse ? "focus" : "pane"
+                Layout.preferredWidth: 110
+                Layout.preferredHeight: 48
+                radius: Styling.radius(4)
+
+                Text {
+                    anchors.fill: parent
+                    anchors.margins: 6
+                    readonly property var walls: GlobalStates.wallpaperManager
+                    text: !walls ? "" : walls.makerError || (walls.makerBusy ? "Downloading…"
+                        : walls.makerPaths.length > 0 ? "Remove Ambxst's" : "Get Ambxst's 10")
+                    color: Colors.overSurface
+                    font.family: Config.theme.font
+                    font.pixelSize: Config.theme.fontSize - 2
+                    wrapMode: Text.Wrap
+                    elide: Text.ElideRight
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
+
+                MouseArea {
+                    id: makerArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: GlobalStates.wallpaperManager.toggleMakerWallpapers()
+                }
+            }
+
             // OLED Mode
             Item {
                 id: oledCheckboxContainer

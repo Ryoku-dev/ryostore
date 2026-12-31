@@ -5936,7 +5936,7 @@
         }
       ],
       "path": "qml/inir/services/GlobalActions.qml",
-      "sha256": "e6106bf138762742fc752494ab0fab103b7ef0d2091eac8e565fd5e72cf71653"
+      "sha256": "928915facaecbbae970ca4e84db2722223ac4df34a9448dee3870c5a59d0b110"
     },
     {
       "inventory": [
@@ -5944,13 +5944,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "292ffa186e7258a3",
-          "line": 516,
+          "line": 585,
           "source": "qml/inir/services/Hub.qml",
           "target": "shimaHub"
         }
       ],
       "path": "qml/inir/services/Hub.qml",
-      "sha256": "961c4b064d5a1ef2e0cf11b448022cca41a07e999ed4b91eacc18b7b2e0243f8"
+      "sha256": "69ea7672475e9ae06c76c5af9e80373e470438caf5c4c8d0e8e53ce3d43a6f3a"
     },
     {
       "inventory": [

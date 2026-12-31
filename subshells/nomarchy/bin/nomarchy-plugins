@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""What the shell may load of the plugins a person added: `nomarchy-plugins start|list`.
+
+Added plugins live with community_parts.py, so one switch turns them all off and they
+go when the subshell is removed. Ones added before that stay usable: the first run copies
+them over from disk (no download) and keeps the old folder under plugins/.taken-over.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import community_parts as parts  # noqa: E402
+
+ITEM = "nomarchy"
+CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+LEGACY = CONFIG / "ryoku/subshells/nomarchy/plugins"
+ORIGIN = re.compile(r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([A-Za-z0-9-]+/[A-Za-z0-9._-]+?)(?:\.git)?/?")
+WARNING = "Made by others, not checked by Ryoku. It runs with your rights."
+
+
+def git(folder, *args):
+    run = subprocess.run(["git", "-c", "core.fsmonitor=false", "-C", str(folder), *args],
+                         capture_output=True, text=True, timeout=30)
+    return run.stdout.strip() if run.returncode == 0 else None
+
+
+def checkout(folder):
+    """(repo, commit) of an untouched GitHub checkout, else None: a folder made or changed by hand stays."""
+    if folder.is_symlink() or not (folder / ".git").is_dir() or any(f.is_symlink() for f in folder.rglob("*")):
+        return None
+    origin = ORIGIN.fullmatch(git(folder, "remote", "get-url", "origin") or "")
+    head = git(folder, "rev-parse", "HEAD")
+    if not origin or not head or git(folder, "status", "--porcelain") != "":
+        return None
+    return origin[1], head
+
+
+def take_over():
+    found = [(f, c) for f in sorted(LEGACY.glob("[!.]*")) if parts.NAME.fullmatch(f.name) and (c := checkout(f))]
+    if not found:
+        return []
+    home, moved = parts.home_of(ITEM), []
+    with parts.state(home) as index:
+        for folder, (repo, commit) in found:
+            target = home / "parts" / folder.name
+            kept = LEGACY / ".taken-over" / folder.name
+            if target.exists() or kept.exists():
+                continue
+            target.parent.mkdir(exist_ok=True)
+            shutil.copytree(folder, target, ignore=shutil.ignore_patterns(".git"))
+            index["parts"][folder.name] = {"repo": repo, "commit": commit, "previous": "", "installed": int(time.time())}
+            kept.parent.mkdir(exist_ok=True)
+            folder.rename(kept)
+            moved.append(folder.name)
+    return moved
+
+
+def notify(title, body):
+    if command := shutil.which("notify-send"):
+        subprocess.run([command, "-a", "Nomarchy", title, body], check=False, timeout=10)
+
+
+def main(mode):
+    moved = take_over()
+    if moved:
+        notify("Nomarchy now keeps your added plugins", f"{', '.join(moved)}. {WARNING}")
+    record = parts.run([ITEM, "start" if mode == "start" else "list"])
+    if mode == "start" and record["off"].startswith("Turned off: "):
+        notify("Added plugins are turned off", record["off"] + " Turn them on under Setup > Plugins.")
+    home = parts.home_of(ITEM)
+    dirs = [] if record["off"] else [str(LEGACY), str(home / "parts")]
+    print(json.dumps({"off": record["off"], "dirs": dirs}))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "list")

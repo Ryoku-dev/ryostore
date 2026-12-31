@@ -44,3 +44,13 @@ Iosevka Nerd Font Mono, Regular only (fontconfig synthesises bold)
   sha256  f803b8eac0897b94eef776c54dd0468cd1780ec065b6877ad839cf79fcc6f162
   licence data/fonts/OFL-Iosevka.txt (the archive's LICENSE.md)
   sha256  7484961b97b41985d54c21700e53f7142a7007d72401acbd32c0b9c6a5a0b558
+
+Ambxst's ten example wallpapers (assets/wallpapers_example, AGPL-3.0 with the
+rest of the repository) are not shipped: the wallpaper page fetches them from
+Axenide/Ambxst commit 730f0f7bce1cc11740ac98ff3141f14bbc968fb2 when the person
+asks, with qml/scripts/community_parts.py (a copy of the Store's
+tools/community_parts.py).
+
+League Gothic (qml/assets/fonts/LeagueGothic.ttf, OFL-1.1, licence beside it),
+the face of the lock screen's split clock: the unmodified file the Store's
+stoa item already ships.

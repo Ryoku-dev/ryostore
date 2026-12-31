@@ -22,17 +22,25 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "221f86f1faa5c23d2ed6ef8e93dcb0386cddc37d7112c91ef310e4c7eb7eaa98",
-      "size": 2299,
+      "sha256": "ed32c2ac363cc55ae9e6d74ceba6bd88d3d51a1422b6e6bd6d927d8c792db5c0",
+      "size": 2405,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "00ac108b5f0fd17c293cba112620c2d1db34be4d3589a3a06248cb4375c6c0a2",
-      "size": 8229,
+      "sha256": "385664e4adcee63e65285afde508a78994cc15bc26102dd7208923a38d47e82d",
+      "size": 8769,
       "source": "README.md"
+    },
+    {
+      "destination": "bin/smart-scheme",
+      "install": true,
+      "mode": "0755",
+      "sha256": "e2494ab8cd0894fd7167b4f79599c84667489828b7fe3d82d47e7928eeb10d36",
+      "size": 921,
+      "source": "bin/smart-scheme"
     },
     {
       "destination": "data/KEYBINDINGS.md",
@@ -1286,32 +1294,32 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "029cabc38d31a6d3bd0f1294a7a940bc430e5b451091b9f80f409ce525ccad38",
-      "size": 63657,
+      "sha256": "c1626fe21cdc0cfbf287781481c2774b7d65e85445184255ba90db2ab99e10cf",
+      "size": 78613,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a0e785f788216a066a37718f980477017478c3564399ae375418c2a62194bcbe",
-      "size": 16294,
+      "sha256": "a03db00060fde60dcfe668757559f6b5b2fd17a398bb97315b58373150d83aad",
+      "size": 14669,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "90d9f85c93c1b0cafc7e844f577d0523faa948a72ef3cd7a2097970a87dbed2c",
-      "size": 153890,
+      "sha256": "9cf7a81e35ede9d33dbe4cc6f8b7e6d6c844116150a22212bdb806b3335c63f9",
+      "size": 165454,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "51b3aaceacf34f5e767df97917c5b16de11d61ac5786651fb16bdd2c4c15dceb",
-      "size": 1488,
+      "sha256": "a336a49dc6da3d24add8ca1d78946ba666922a271ab873c03f23e2e593934718",
+      "size": 1533,
       "source": "item.toml"
     },
     {
@@ -1326,8 +1334,8 @@
       "destination": "qml/Scene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a2bec5455058aab995f214d7ef452cc7c18d8189444fe6787cdefc80b3011695",
-      "size": 4847,
+      "sha256": "a8c4f4c61adaa80ef1fe6a0f8760c738a5504c29b398525f28d01d1d5b60d5c0",
+      "size": 4971,
       "source": "qml/Scene.qml"
     },
     {
@@ -1950,8 +1958,8 @@
       "destination": "qml/components/widgets/WallpaperImpl.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "aa6f92bbe8a180d75c77f934f68819a9122b3f784831296341f60a2ea66543c1",
-      "size": 2853,
+      "sha256": "f1a9269712f398dd72002398bef703171288bda30b716822235c62e4580aa071",
+      "size": 2899,
       "source": "qml/components/widgets/WallpaperImpl.qml"
     },
     {
@@ -2134,8 +2142,8 @@
       "destination": "qml/config/LibConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "88c1eeee954534968444823332d61c3c20abdab8f9fe6128f14229d86ae820ee",
-      "size": 630,
+      "sha256": "bb743279caeeb6229437c2f8b0be0cc8c21640ffd8de9f9b4e1c68ebdcad89ac",
+      "size": 943,
       "source": "qml/config/LibConfig.qml"
     },
     {
@@ -3470,8 +3478,8 @@
       "destination": "qml/modules/nexus/pages/ServicesPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "dff69040d19ed1fc1ca737b946132c5972d233988ac9d21c76996990a420b077",
-      "size": 6805,
+      "sha256": "688c423e0b008897e7a6f62459271d97c689e0ba7a5077091f98d99f31f737c3",
+      "size": 7342,
       "source": "qml/modules/nexus/pages/ServicesPage.qml"
     },
     {
@@ -3486,8 +3494,8 @@
       "destination": "qml/modules/nexus/pages/WallpaperAndStyle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "df9f88e7160221657e2f1ec03ce86f06b28cdef70fc07ac3f0dc7c110a7f7dda",
-      "size": 5040,
+      "sha256": "762c0eda8404bd453566fb0285f728f49522d87914e3515f40bbadf99b608c75",
+      "size": 5612,
       "source": "qml/modules/nexus/pages/WallpaperAndStyle.qml"
     },
     {
@@ -4051,6 +4059,14 @@
       "source": "qml/port/RyokuDaemon.qml"
     },
     {
+      "destination": "qml/port/WallpaperTransitions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4377a518cba7672845cc59009d314187fc8fb652b53fab51d629241402d4f3a2",
+      "size": 3769,
+      "source": "qml/port/WallpaperTransitions.qml"
+    },
+    {
       "destination": "qml/port/components/AnimatedRepeater.qml",
       "install": true,
       "mode": "0644",
@@ -4454,8 +4470,8 @@
       "destination": "qml/port/scheme/Colours.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6f7a27ea75b2255d565221d4cfd2173731a9946b4d15003f48841d2f76274e69",
-      "size": 8173,
+      "sha256": "20681429fdd606a25c4c9e5e6658735f1cc0dd11d65bffdf0899f483ff8ff18b",
+      "size": 8688,
       "source": "qml/port/scheme/Colours.qml"
     },
     {
@@ -4475,6 +4491,14 @@
       "source": "qml/port/scheme/SchemeOpener.qml"
     },
     {
+      "destination": "qml/port/scheme/SmartScheme.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b51a5973833f86af41413f2ead89092f81eb23294e25f51ed718d7144804e17c",
+      "size": 2648,
+      "source": "qml/port/scheme/SmartScheme.qml"
+    },
+    {
       "destination": "qml/port/scheme/Wallpapers.qml",
       "install": true,
       "mode": "0644",
@@ -4486,9 +4510,17 @@
       "destination": "qml/port/scheme/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "974b68f962f493c222b50fe3c7b52eddfb394bbb8731b2a832cd17603ff994f9",
-      "size": 140,
+      "sha256": "207fffc7df8d7eafd82fbece67c16f2a0dfb7537ee4ab4e7393b360b437e3597",
+      "size": 172,
       "source": "qml/port/scheme/qmldir"
+    },
+    {
+      "destination": "qml/port/scheme/smart.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "84e0c53201c13be46f717884e94416a4fbf72e74332b143e26cfcbafcf4b1f3a",
+      "size": 690,
+      "source": "qml/port/scheme/smart.js"
     },
     {
       "destination": "qml/port/services/AudioCollector.qml",
@@ -4646,9 +4678,41 @@
       "destination": "qml/port/shaders/Shaders.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "babb24a068ec359533e6b8eb43357d6e5b24175f0169934d706b13ff6b6f4987",
-      "size": 502,
+      "sha256": "c1c9a16fff9b22b5cb14f9be7443f1c2e980279ba877f3c671cc0f570c8513c0",
+      "size": 5858,
       "source": "qml/port/shaders/Shaders.qml"
+    },
+    {
+      "destination": "qml/port/shaders/chromatic-bloom.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a18c79686c39737ee4e19112dc42c06b9e2d0ce9c6afe8ad05aec9507c880289",
+      "size": 1372,
+      "source": "qml/port/shaders/chromatic-bloom.frag"
+    },
+    {
+      "destination": "qml/port/shaders/chromatic-bloom.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "adf69d4a6ceedeeab21f2b8b5a3cd6478bb53282f089d0bc5d9547365ddec9e5",
+      "size": 3089,
+      "source": "qml/port/shaders/chromatic-bloom.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/colour-distance.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "77d62b8df8a3b04a93a3a8ebbf2c7f19d78d2355cb606d45bad6fd572753675e",
+      "size": 675,
+      "source": "qml/port/shaders/colour-distance.frag"
+    },
+    {
+      "destination": "qml/port/shaders/colour-distance.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1bb86e85b7dc97fb0dc79de903000874aae8f8e6efe0d636d1136da382f5ed33",
+      "size": 1921,
+      "source": "qml/port/shaders/colour-distance.frag.qsb"
     },
     {
       "destination": "qml/port/shaders/crossfade.frag",
@@ -4667,12 +4731,332 @@
       "source": "qml/port/shaders/crossfade.frag.qsb"
     },
     {
+      "destination": "qml/port/shaders/crosshatch.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a83b643aacaaf6ccb01517e7f12ac1fc8a240d51ced6243d5e89b619c6ba03e",
+      "size": 926,
+      "source": "qml/port/shaders/crosshatch.frag"
+    },
+    {
+      "destination": "qml/port/shaders/crosshatch.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0172674fb452dd4861d7d1f63dfce7125c28e163b64015abdbcadd3b281f5a04",
+      "size": 2448,
+      "source": "qml/port/shaders/crosshatch.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/crosswarp.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9397990d1da16377661d807c52ec761478224c92e99d0591950927eaf6d24672",
+      "size": 630,
+      "source": "qml/port/shaders/crosswarp.frag"
+    },
+    {
+      "destination": "qml/port/shaders/crosswarp.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78274317465d24d923720694afba82ca8f903469d9517d791959b10c78196936",
+      "size": 1899,
+      "source": "qml/port/shaders/crosswarp.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/directional-wipe.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1711ab85c9163ad43f6731d01771739bd2251710403c71705b8a218cddf41d4f",
+      "size": 968,
+      "source": "qml/port/shaders/directional-wipe.frag"
+    },
+    {
+      "destination": "qml/port/shaders/directional-wipe.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e2d0ad8692a915f4f1218e26f7c9ebdd1f4c7e77bd95fdd047583aedc66d3121",
+      "size": 2295,
+      "source": "qml/port/shaders/directional-wipe.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/directional.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e841ff330689e15208f05dc3bea80ca6572768fca117eb34ebf18885bfb41698",
+      "size": 697,
+      "source": "qml/port/shaders/directional.frag"
+    },
+    {
+      "destination": "qml/port/shaders/directional.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b1e6eb3fe0256a45e158d6ea637648f817ba435b98bc22e2fd29316529d0c40e",
+      "size": 2006,
+      "source": "qml/port/shaders/directional.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/fade-colour.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3d7b75405bb83acb3db1ac1b59762d32eaa5eb5b3caf627c6a73e8ef66584038",
+      "size": 805,
+      "source": "qml/port/shaders/fade-colour.frag"
+    },
+    {
+      "destination": "qml/port/shaders/fade-colour.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b3cf26bc39332111795f74555f05083eeecce28fb0eea21942d8a2118b8ca4c9",
+      "size": 1982,
+      "source": "qml/port/shaders/fade-colour.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/glitch-displace.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e20c64bffeea1f95b91dff87329dda0aa65f529ae40ff445228be6ae98bff05",
+      "size": 2579,
+      "source": "qml/port/shaders/glitch-displace.frag"
+    },
+    {
+      "destination": "qml/port/shaders/glitch-displace.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db191372db4dbd7836f83448b4dd2e98f5415e61236fedd866af5ab776d65187",
+      "size": 5845,
+      "source": "qml/port/shaders/glitch-displace.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/glitch.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79c5a57bcde2bfb9a103e81a4d1addbacd797410655821f2fddc75da8034eef3",
+      "size": 997,
+      "source": "qml/port/shaders/glitch.frag"
+    },
+    {
+      "destination": "qml/port/shaders/glitch.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "645c0931c5300868bd3736a92aececdace7b0f18b6e9e108d4c48ae93e4f2a5d",
+      "size": 2662,
+      "source": "qml/port/shaders/glitch.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/heat-melt.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e5b51df981b941aa06c939403079c9047927de5099752eaa99e22b5a53da065e",
+      "size": 2415,
+      "source": "qml/port/shaders/heat-melt.frag"
+    },
+    {
+      "destination": "qml/port/shaders/heat-melt.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a9217a3673c6d283f87e5efdce3f2ec8221948e9a9e630195afe01f202f765c7",
+      "size": 5936,
+      "source": "qml/port/shaders/heat-melt.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/ink-splash.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e02717a5bfa675d513ec9a247bc295851bac52217bdc17813c22f28409f589ee",
+      "size": 1854,
+      "source": "qml/port/shaders/ink-splash.frag"
+    },
+    {
+      "destination": "qml/port/shaders/ink-splash.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6780fd54f4ed97612a9e62b790220addf3e2d744df7b41299980d3920f10bdf1",
+      "size": 4539,
+      "source": "qml/port/shaders/ink-splash.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/inkwell-drop.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2dbc4a371e64072abb05dc19f0d5eea0d9ff5a0a4b2e0549e376ceb0963eafde",
+      "size": 1282,
+      "source": "qml/port/shaders/inkwell-drop.frag"
+    },
+    {
+      "destination": "qml/port/shaders/inkwell-drop.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "114d7f8609f426bce14b457c22faaccd7729cfe10b78a403bec3b06da474f0bd",
+      "size": 3437,
+      "source": "qml/port/shaders/inkwell-drop.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/iris.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6dba9d406e4fd675ee9be3ca6e401d94f6c52d9ba2c806c464f22bfa8752592",
+      "size": 904,
+      "source": "qml/port/shaders/iris.frag"
+    },
+    {
+      "destination": "qml/port/shaders/iris.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "47c96f6f93ea844d7e358d0124440aa8841539a29a8e2fb7396ee1f49ca99a90",
+      "size": 2444,
+      "source": "qml/port/shaders/iris.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/morph.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f54ef9b76253ff920bd65213848135a77bb78e7df6b0daa8bb81773f05a0bd89",
+      "size": 806,
+      "source": "qml/port/shaders/morph.frag"
+    },
+    {
+      "destination": "qml/port/shaders/morph.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5496545e0bbae64a371182cef703bf1ab980b8c513ae379f64c5df6584387aac",
+      "size": 2216,
+      "source": "qml/port/shaders/morph.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/parametric-glitch.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "88c1fc5b777abfd975232a7f1459cc2145f314251c1429330394c3b9a25fffbd",
+      "size": 1025,
+      "source": "qml/port/shaders/parametric-glitch.frag"
+    },
+    {
+      "destination": "qml/port/shaders/parametric-glitch.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82ea8cb9121475777a9f045479103d78a1095bb2ca1ab58da53387fc37bb2565",
+      "size": 2495,
+      "source": "qml/port/shaders/parametric-glitch.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/perlin.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cda0e829f538bdc68d81dc0a0857810c4d85f3cff334bd950c8afd0573c9bc61",
+      "size": 1798,
+      "source": "qml/port/shaders/perlin.frag"
+    },
+    {
+      "destination": "qml/port/shaders/perlin.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d87be0784328daf69020ad792a42b3a50c8251aad05d788382eda3c5b45e0139",
+      "size": 3403,
+      "source": "qml/port/shaders/perlin.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/pixelate.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e954e7ede6aeecb8899b76505ed082ecfd843f646074c29048d0af11b962e68f",
+      "size": 667,
+      "source": "qml/port/shaders/pixelate.frag"
+    },
+    {
+      "destination": "qml/port/shaders/pixelate.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "16c8136cacc17fda34bcc072689e63e2030c26420ffccf5f4d4b21c39dd72855",
+      "size": 2023,
+      "source": "qml/port/shaders/pixelate.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/pixelfade-wave.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fbe4cb047ba3e4674fb6b01f1469bc5dbbd634d4b9adea7ae2117803f9a6970",
+      "size": 798,
+      "source": "qml/port/shaders/pixelfade-wave.frag"
+    },
+    {
+      "destination": "qml/port/shaders/pixelfade-wave.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d7e2f9853b1c4c76153b2d76316e25940aea745c528a3f04092d7d66bdccb8c6",
+      "size": 2241,
+      "source": "qml/port/shaders/pixelfade-wave.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/plasma-flow.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0023fd0b4d04161c9ad6515c72518d9d93767d645ae166193eaf60c0e8d82b5c",
+      "size": 1122,
+      "source": "qml/port/shaders/plasma-flow.frag"
+    },
+    {
+      "destination": "qml/port/shaders/plasma-flow.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bf5b903a2322bfd3d205e4fc7566ee854e331c2fa80e432691570df4807a9459",
+      "size": 3006,
+      "source": "qml/port/shaders/plasma-flow.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/polka-dots-curtain.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "98c92e3f9ab0ab872955e145d48bd2886a68625ff1b8a6cf75abac8c6f25d818",
+      "size": 568,
+      "source": "qml/port/shaders/polka-dots-curtain.frag"
+    },
+    {
+      "destination": "qml/port/shaders/polka-dots-curtain.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b9f0750cec4f7f2226c4dc5f2972a962f55984d8a59fc9c0cf91769908c24968",
+      "size": 1823,
+      "source": "qml/port/shaders/polka-dots-curtain.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/puzzle-right.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "16e027ec197a65a21a0aa9f6bfd76b4c3019b8346a7b57e57baf1470be3153ca",
+      "size": 2278,
+      "source": "qml/port/shaders/puzzle-right.frag"
+    },
+    {
+      "destination": "qml/port/shaders/puzzle-right.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1394b69c7d3b7cecaa48c8d05e5b3a726f625ef01817c330adfdeab7b47e4cd2",
+      "size": 4431,
+      "source": "qml/port/shaders/puzzle-right.frag.qsb"
+    },
+    {
       "destination": "qml/port/shaders/qmldir",
       "install": true,
       "mode": "0644",
       "sha256": "782a533e092e303bb129549c9439bee0fff266bcff02ee77c9087386500550a3",
       "size": 34,
       "source": "qml/port/shaders/qmldir"
+    },
+    {
+      "destination": "qml/port/shaders/random-squares.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3438a355e4e1c299b39d6fe8915996d4f7437eb113b8285ec8d25d716fadcdcc",
+      "size": 789,
+      "source": "qml/port/shaders/random-squares.frag"
+    },
+    {
+      "destination": "qml/port/shaders/random-squares.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7735c36d1ab66d881fa1772d3358be2bed510d256f1ba3d2fa74c29579e47fcc",
+      "size": 2190,
+      "source": "qml/port/shaders/random-squares.frag.qsb"
     },
     {
       "destination": "qml/port/shaders/roundedmask.frag",
@@ -4689,6 +5073,70 @@
       "sha256": "12bd014a31d519e7b5b31706605a941a762200985a7dddf3c2e876323bce48c9",
       "size": 2428,
       "source": "qml/port/shaders/roundedmask.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/smoke.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e03d9caec92fc5a55d6288728bff25a739d6f57914f6cb0ec2ca83034a8dee75",
+      "size": 1777,
+      "source": "qml/port/shaders/smoke.frag"
+    },
+    {
+      "destination": "qml/port/shaders/smoke.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d38367ae213c701a1429348c7374bfb89069ab9d5bdcbe456f0bc996f90712be",
+      "size": 4511,
+      "source": "qml/port/shaders/smoke.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/soft-warp-fade.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dffc2338a04895bf95246e7c07cb35e1914ff34acc4f45e47ba009006aef9b3b",
+      "size": 1170,
+      "source": "qml/port/shaders/soft-warp-fade.frag"
+    },
+    {
+      "destination": "qml/port/shaders/soft-warp-fade.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2db8abfe3286f13462104357399c3d3e172315e82a5e8cc50a7c83d49f3091ca",
+      "size": 3085,
+      "source": "qml/port/shaders/soft-warp-fade.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/voronoi-shatter.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe17e10cbeed254c80bcb60ecef638655d24b246278c96cc751dd903ffcdfa39",
+      "size": 1321,
+      "source": "qml/port/shaders/voronoi-shatter.frag"
+    },
+    {
+      "destination": "qml/port/shaders/voronoi-shatter.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "33b909db16e608423712048a674748fbef6c8bae545c983713a0b33e11bda6ea",
+      "size": 3238,
+      "source": "qml/port/shaders/voronoi-shatter.frag.qsb"
+    },
+    {
+      "destination": "qml/port/shaders/zoom-blur-pull.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "94f8f66d6dd900cdf30a5fc136841a43332d87d85d02c09d5751378f770b543f",
+      "size": 2071,
+      "source": "qml/port/shaders/zoom-blur-pull.frag"
+    },
+    {
+      "destination": "qml/port/shaders/zoom-blur-pull.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ace335ff0a678383e00a6b7f5c3f4a9023d6cc7e675a7e365249468abbdeddd5",
+      "size": 4166,
+      "source": "qml/port/shaders/zoom-blur-pull.frag.qsb"
     },
     {
       "destination": "qml/port/shapes/LICENSE",
@@ -5094,224 +5542,225 @@
       "destination": "tests/test_native_api.py",
       "install": true,
       "mode": "0644",
-      "sha256": "8a5b2318c06971bde2aea77521c876ded27b8b8e2f251023706af85fe6de474c",
-      "size": 27049,
+      "sha256": "4a5d2f228fe61fcb1334bfb205214feefb8245f710efc8542bd4675b65de1244",
+      "size": 31595,
       "source": "tests/test_native_api.py"
     }
   ],
   "id": "caelestia",
   "parts": {
     "colorscheme/caelestia-catppuccin-frappe": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-catppuccin-frappe.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-latte": {
-      "bytes": 58622,
+      "bytes": 60234,
       "files": [
         "data/colorschemes/caelestia-catppuccin-latte.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-macchiato": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-catppuccin-macchiato.json"
       ]
     },
     "colorscheme/caelestia-catppuccin-mocha": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-catppuccin-mocha.json"
       ]
     },
     "colorscheme/caelestia-darkgreen": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-darkgreen.json"
       ]
     },
     "colorscheme/caelestia-darkgreen-hard": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-darkgreen-hard.json"
       ]
     },
     "colorscheme/caelestia-dracula": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-dracula.json"
       ]
     },
     "colorscheme/caelestia-everblush": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-everblush.json"
       ]
     },
     "colorscheme/caelestia-everforest": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-everforest.json"
       ]
     },
     "colorscheme/caelestia-everforest-hard": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-everforest-hard.json"
       ]
     },
     "colorscheme/caelestia-everforest-soft": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-everforest-soft.json"
       ]
     },
     "colorscheme/caelestia-gruvbox": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-gruvbox.json"
       ]
     },
     "colorscheme/caelestia-gruvbox-hard": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-gruvbox-hard.json"
       ]
     },
     "colorscheme/caelestia-gruvbox-soft": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-gruvbox-soft.json"
       ]
     },
     "colorscheme/caelestia-nord": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-nord.json"
       ]
     },
     "colorscheme/caelestia-oldworld": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-oldworld.json"
       ]
     },
     "colorscheme/caelestia-oldworld-oled": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-oldworld-oled.json"
       ]
     },
     "colorscheme/caelestia-onedark": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-onedark.json"
       ]
     },
     "colorscheme/caelestia-onedark-cool": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-onedark-cool.json"
       ]
     },
     "colorscheme/caelestia-onedark-darker": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-onedark-darker.json"
       ]
     },
     "colorscheme/caelestia-onedark-deep": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-onedark-deep.json"
       ]
     },
     "colorscheme/caelestia-onedark-warm": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-onedark-warm.json"
       ]
     },
     "colorscheme/caelestia-onedark-warmer": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-onedark-warmer.json"
       ]
     },
     "colorscheme/caelestia-rosepine": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-rosepine.json"
       ]
     },
     "colorscheme/caelestia-rosepine-dawn": {
-      "bytes": 58622,
+      "bytes": 60234,
       "files": [
         "data/colorschemes/caelestia-rosepine-dawn.json"
       ]
     },
     "colorscheme/caelestia-rosepine-moon": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-rosepine-moon.json"
       ]
     },
     "colorscheme/caelestia-shadotheme": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-shadotheme.json"
       ]
     },
     "colorscheme/caelestia-signature": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-signature.json"
       ]
     },
     "colorscheme/caelestia-solarized": {
-      "bytes": 59043,
+      "bytes": 60655,
       "files": [
         "data/colorschemes/caelestia-solarized.json"
       ]
     },
     "colorscheme/caelestia-tokyonight": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-tokyonight.json"
       ]
     },
     "colorscheme/caelestia-tokyonight-day": {
-      "bytes": 58622,
+      "bytes": 60234,
       "files": [
         "data/colorschemes/caelestia-tokyonight-day.json"
       ]
     },
     "colorscheme/caelestia-tokyonight-moon": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-tokyonight-moon.json"
       ]
     },
     "colorscheme/caelestia-tokyonight-storm": {
-      "bytes": 58621,
+      "bytes": 60233,
       "files": [
         "data/colorschemes/caelestia-tokyonight-storm.json"
       ]
     },
     "core": {
-      "bytes": 58197,
+      "bytes": 59809,
       "files": [
         "LICENSE",
         "NOTICE",
         "PROVENANCE.txt",
         "README.md",
+        "bin/smart-scheme",
         "item.toml",
         "qml/assets/dino.png"
       ]
     },
     "desktop": {
-      "bytes": 6959843,
+      "bytes": 7117123,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/caelestia-catppuccin-frappe.json",
@@ -5813,6 +6262,7 @@
         "qml/modules/windowinfo/WindowInfo.qml",
         "qml/modules/windowinfo/qmldir",
         "qml/port/RyokuDaemon.qml",
+        "qml/port/WallpaperTransitions.qml",
         "qml/port/components/AnimatedRepeater.qml",
         "qml/port/components/ButtonRow.qml",
         "qml/port/components/CircularIndicatorManager.qml",
@@ -5866,8 +6316,10 @@
         "qml/port/scheme/Colours.qml",
         "qml/port/scheme/ColoursImpl.qml",
         "qml/port/scheme/SchemeOpener.qml",
+        "qml/port/scheme/SmartScheme.qml",
         "qml/port/scheme/Wallpapers.qml",
         "qml/port/scheme/qmldir",
+        "qml/port/scheme/smart.js",
         "qml/port/services/AudioCollector.qml",
         "qml/port/services/BeatTracker.qml",
         "qml/port/services/CavaProvider.qml",
@@ -5888,11 +6340,63 @@
         "qml/port/services/Weather.qml",
         "qml/port/services/qmldir",
         "qml/port/shaders/Shaders.qml",
+        "qml/port/shaders/chromatic-bloom.frag",
+        "qml/port/shaders/chromatic-bloom.frag.qsb",
+        "qml/port/shaders/colour-distance.frag",
+        "qml/port/shaders/colour-distance.frag.qsb",
         "qml/port/shaders/crossfade.frag",
         "qml/port/shaders/crossfade.frag.qsb",
+        "qml/port/shaders/crosshatch.frag",
+        "qml/port/shaders/crosshatch.frag.qsb",
+        "qml/port/shaders/crosswarp.frag",
+        "qml/port/shaders/crosswarp.frag.qsb",
+        "qml/port/shaders/directional-wipe.frag",
+        "qml/port/shaders/directional-wipe.frag.qsb",
+        "qml/port/shaders/directional.frag",
+        "qml/port/shaders/directional.frag.qsb",
+        "qml/port/shaders/fade-colour.frag",
+        "qml/port/shaders/fade-colour.frag.qsb",
+        "qml/port/shaders/glitch-displace.frag",
+        "qml/port/shaders/glitch-displace.frag.qsb",
+        "qml/port/shaders/glitch.frag",
+        "qml/port/shaders/glitch.frag.qsb",
+        "qml/port/shaders/heat-melt.frag",
+        "qml/port/shaders/heat-melt.frag.qsb",
+        "qml/port/shaders/ink-splash.frag",
+        "qml/port/shaders/ink-splash.frag.qsb",
+        "qml/port/shaders/inkwell-drop.frag",
+        "qml/port/shaders/inkwell-drop.frag.qsb",
+        "qml/port/shaders/iris.frag",
+        "qml/port/shaders/iris.frag.qsb",
+        "qml/port/shaders/morph.frag",
+        "qml/port/shaders/morph.frag.qsb",
+        "qml/port/shaders/parametric-glitch.frag",
+        "qml/port/shaders/parametric-glitch.frag.qsb",
+        "qml/port/shaders/perlin.frag",
+        "qml/port/shaders/perlin.frag.qsb",
+        "qml/port/shaders/pixelate.frag",
+        "qml/port/shaders/pixelate.frag.qsb",
+        "qml/port/shaders/pixelfade-wave.frag",
+        "qml/port/shaders/pixelfade-wave.frag.qsb",
+        "qml/port/shaders/plasma-flow.frag",
+        "qml/port/shaders/plasma-flow.frag.qsb",
+        "qml/port/shaders/polka-dots-curtain.frag",
+        "qml/port/shaders/polka-dots-curtain.frag.qsb",
+        "qml/port/shaders/puzzle-right.frag",
+        "qml/port/shaders/puzzle-right.frag.qsb",
         "qml/port/shaders/qmldir",
+        "qml/port/shaders/random-squares.frag",
+        "qml/port/shaders/random-squares.frag.qsb",
         "qml/port/shaders/roundedmask.frag",
         "qml/port/shaders/roundedmask.frag.qsb",
+        "qml/port/shaders/smoke.frag",
+        "qml/port/shaders/smoke.frag.qsb",
+        "qml/port/shaders/soft-warp-fade.frag",
+        "qml/port/shaders/soft-warp-fade.frag.qsb",
+        "qml/port/shaders/voronoi-shatter.frag",
+        "qml/port/shaders/voronoi-shatter.frag.qsb",
+        "qml/port/shaders/zoom-blur-pull.frag",
+        "qml/port/shaders/zoom-blur-pull.frag.qsb",
         "qml/port/shapes/LICENSE",
         "qml/port/shapes/MaterialShape.qml",
         "qml/port/shapes/geometry/offset.js",
@@ -5947,7 +6451,7 @@
       ]
     },
     "desktopWidgets/caelestia-widgets": {
-      "bytes": 4456165,
+      "bytes": 4458637,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -6060,7 +6564,7 @@
       ]
     },
     "launcher/caelestia-launcher": {
-      "bytes": 4591903,
+      "bytes": 4594375,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -6212,7 +6716,7 @@
       ]
     },
     "lockscreen/caelestia-lock": {
-      "bytes": 4685765,
+      "bytes": 4688237,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -6394,289 +6898,289 @@
       ]
     },
     "preset/caelestia-catppuccin-frappe": {
-      "bytes": 58326,
+      "bytes": 59938,
       "files": [
         "data/presets/caelestia-catppuccin-frappe.json"
       ]
     },
     "preset/caelestia-catppuccin-latte": {
-      "bytes": 58326,
+      "bytes": 59938,
       "files": [
         "data/presets/caelestia-catppuccin-latte.json"
       ]
     },
     "preset/caelestia-catppuccin-macchiato": {
-      "bytes": 58329,
+      "bytes": 59941,
       "files": [
         "data/presets/caelestia-catppuccin-macchiato.json"
       ]
     },
     "preset/caelestia-catppuccin-mocha": {
-      "bytes": 58325,
+      "bytes": 59937,
       "files": [
         "data/presets/caelestia-catppuccin-mocha.json"
       ]
     },
     "preset/caelestia-darkgreen": {
-      "bytes": 58318,
+      "bytes": 59930,
       "files": [
         "data/presets/caelestia-darkgreen.json"
       ]
     },
     "preset/caelestia-darkgreen-hard": {
-      "bytes": 58323,
+      "bytes": 59935,
       "files": [
         "data/presets/caelestia-darkgreen-hard.json"
       ]
     },
     "preset/caelestia-default": {
-      "bytes": 58354,
+      "bytes": 59966,
       "files": [
         "data/presets/caelestia-default.json"
       ]
     },
     "preset/caelestia-dracula": {
-      "bytes": 58316,
+      "bytes": 59928,
       "files": [
         "data/presets/caelestia-dracula.json"
       ]
     },
     "preset/caelestia-dracula-light": {
-      "bytes": 58317,
+      "bytes": 59929,
       "files": [
         "data/presets/caelestia-dracula-light.json"
       ]
     },
     "preset/caelestia-everblush": {
-      "bytes": 58318,
+      "bytes": 59930,
       "files": [
         "data/presets/caelestia-everblush.json"
       ]
     },
     "preset/caelestia-everforest": {
-      "bytes": 58319,
+      "bytes": 59931,
       "files": [
         "data/presets/caelestia-everforest.json"
       ]
     },
     "preset/caelestia-everforest-hard": {
-      "bytes": 58324,
+      "bytes": 59936,
       "files": [
         "data/presets/caelestia-everforest-hard.json"
       ]
     },
     "preset/caelestia-everforest-light": {
-      "bytes": 58320,
+      "bytes": 59932,
       "files": [
         "data/presets/caelestia-everforest-light.json"
       ]
     },
     "preset/caelestia-everforest-soft": {
-      "bytes": 58324,
+      "bytes": 59936,
       "files": [
         "data/presets/caelestia-everforest-soft.json"
       ]
     },
     "preset/caelestia-gruvbox": {
-      "bytes": 58316,
+      "bytes": 59928,
       "files": [
         "data/presets/caelestia-gruvbox.json"
       ]
     },
     "preset/caelestia-gruvbox-hard": {
-      "bytes": 58321,
+      "bytes": 59933,
       "files": [
         "data/presets/caelestia-gruvbox-hard.json"
       ]
     },
     "preset/caelestia-gruvbox-hard-light": {
-      "bytes": 58322,
+      "bytes": 59934,
       "files": [
         "data/presets/caelestia-gruvbox-hard-light.json"
       ]
     },
     "preset/caelestia-gruvbox-light": {
-      "bytes": 58317,
+      "bytes": 59929,
       "files": [
         "data/presets/caelestia-gruvbox-light.json"
       ]
     },
     "preset/caelestia-gruvbox-soft": {
-      "bytes": 58321,
+      "bytes": 59933,
       "files": [
         "data/presets/caelestia-gruvbox-soft.json"
       ]
     },
     "preset/caelestia-gruvbox-soft-light": {
-      "bytes": 58322,
+      "bytes": 59934,
       "files": [
         "data/presets/caelestia-gruvbox-soft-light.json"
       ]
     },
     "preset/caelestia-nord": {
-      "bytes": 58313,
+      "bytes": 59925,
       "files": [
         "data/presets/caelestia-nord.json"
       ]
     },
     "preset/caelestia-oldworld": {
-      "bytes": 58317,
+      "bytes": 59929,
       "files": [
         "data/presets/caelestia-oldworld.json"
       ]
     },
     "preset/caelestia-oldworld-oled": {
-      "bytes": 58322,
+      "bytes": 59934,
       "files": [
         "data/presets/caelestia-oldworld-oled.json"
       ]
     },
     "preset/caelestia-onedark": {
-      "bytes": 58316,
+      "bytes": 59928,
       "files": [
         "data/presets/caelestia-onedark.json"
       ]
     },
     "preset/caelestia-onedark-cool": {
-      "bytes": 58321,
+      "bytes": 59933,
       "files": [
         "data/presets/caelestia-onedark-cool.json"
       ]
     },
     "preset/caelestia-onedark-cool-light": {
-      "bytes": 58322,
+      "bytes": 59934,
       "files": [
         "data/presets/caelestia-onedark-cool-light.json"
       ]
     },
     "preset/caelestia-onedark-darker": {
-      "bytes": 58323,
+      "bytes": 59935,
       "files": [
         "data/presets/caelestia-onedark-darker.json"
       ]
     },
     "preset/caelestia-onedark-darker-light": {
-      "bytes": 58324,
+      "bytes": 59936,
       "files": [
         "data/presets/caelestia-onedark-darker-light.json"
       ]
     },
     "preset/caelestia-onedark-deep": {
-      "bytes": 58321,
+      "bytes": 59933,
       "files": [
         "data/presets/caelestia-onedark-deep.json"
       ]
     },
     "preset/caelestia-onedark-deep-light": {
-      "bytes": 58322,
+      "bytes": 59934,
       "files": [
         "data/presets/caelestia-onedark-deep-light.json"
       ]
     },
     "preset/caelestia-onedark-light": {
-      "bytes": 58317,
+      "bytes": 59929,
       "files": [
         "data/presets/caelestia-onedark-light.json"
       ]
     },
     "preset/caelestia-onedark-warm": {
-      "bytes": 58321,
+      "bytes": 59933,
       "files": [
         "data/presets/caelestia-onedark-warm.json"
       ]
     },
     "preset/caelestia-onedark-warm-light": {
-      "bytes": 58322,
+      "bytes": 59934,
       "files": [
         "data/presets/caelestia-onedark-warm-light.json"
       ]
     },
     "preset/caelestia-onedark-warmer": {
-      "bytes": 58323,
+      "bytes": 59935,
       "files": [
         "data/presets/caelestia-onedark-warmer.json"
       ]
     },
     "preset/caelestia-onedark-warmer-light": {
-      "bytes": 58324,
+      "bytes": 59936,
       "files": [
         "data/presets/caelestia-onedark-warmer-light.json"
       ]
     },
     "preset/caelestia-rosepine": {
-      "bytes": 58317,
+      "bytes": 59929,
       "files": [
         "data/presets/caelestia-rosepine.json"
       ]
     },
     "preset/caelestia-rosepine-dawn": {
-      "bytes": 58323,
+      "bytes": 59935,
       "files": [
         "data/presets/caelestia-rosepine-dawn.json"
       ]
     },
     "preset/caelestia-rosepine-moon": {
-      "bytes": 58322,
+      "bytes": 59934,
       "files": [
         "data/presets/caelestia-rosepine-moon.json"
       ]
     },
     "preset/caelestia-shadotheme": {
-      "bytes": 58319,
+      "bytes": 59931,
       "files": [
         "data/presets/caelestia-shadotheme.json"
       ]
     },
     "preset/caelestia-signature": {
-      "bytes": 58318,
+      "bytes": 59930,
       "files": [
         "data/presets/caelestia-signature.json"
       ]
     },
     "preset/caelestia-signature-light": {
-      "bytes": 58319,
+      "bytes": 59931,
       "files": [
         "data/presets/caelestia-signature-light.json"
       ]
     },
     "preset/caelestia-solarized": {
-      "bytes": 58318,
+      "bytes": 59930,
       "files": [
         "data/presets/caelestia-solarized.json"
       ]
     },
     "preset/caelestia-solarized-light": {
-      "bytes": 58319,
+      "bytes": 59931,
       "files": [
         "data/presets/caelestia-solarized-light.json"
       ]
     },
     "preset/caelestia-tokyonight": {
-      "bytes": 58319,
+      "bytes": 59931,
       "files": [
         "data/presets/caelestia-tokyonight.json"
       ]
     },
     "preset/caelestia-tokyonight-day": {
-      "bytes": 58324,
+      "bytes": 59936,
       "files": [
         "data/presets/caelestia-tokyonight-day.json"
       ]
     },
     "preset/caelestia-tokyonight-moon": {
-      "bytes": 58324,
+      "bytes": 59936,
       "files": [
         "data/presets/caelestia-tokyonight-moon.json"
       ]
     },
     "preset/caelestia-tokyonight-storm": {
-      "bytes": 58325,
+      "bytes": 59937,
       "files": [
         "data/presets/caelestia-tokyonight-storm.json"
       ]
     },
     "recording/caelestia-recording": {
-      "bytes": 5586561,
+      "bytes": 5674875,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
@@ -7044,9 +7548,35 @@
         "qml/port/services/Weather.qml",
         "qml/port/services/qmldir",
         "qml/port/shaders/Shaders.qml",
+        "qml/port/shaders/chromatic-bloom.frag.qsb",
+        "qml/port/shaders/colour-distance.frag.qsb",
         "qml/port/shaders/crossfade.frag.qsb",
+        "qml/port/shaders/crosshatch.frag.qsb",
+        "qml/port/shaders/crosswarp.frag.qsb",
+        "qml/port/shaders/directional-wipe.frag.qsb",
+        "qml/port/shaders/directional.frag.qsb",
+        "qml/port/shaders/fade-colour.frag.qsb",
+        "qml/port/shaders/glitch-displace.frag.qsb",
+        "qml/port/shaders/glitch.frag.qsb",
+        "qml/port/shaders/heat-melt.frag.qsb",
+        "qml/port/shaders/ink-splash.frag.qsb",
+        "qml/port/shaders/inkwell-drop.frag.qsb",
+        "qml/port/shaders/iris.frag.qsb",
+        "qml/port/shaders/morph.frag.qsb",
+        "qml/port/shaders/parametric-glitch.frag.qsb",
+        "qml/port/shaders/perlin.frag.qsb",
+        "qml/port/shaders/pixelate.frag.qsb",
+        "qml/port/shaders/pixelfade-wave.frag.qsb",
+        "qml/port/shaders/plasma-flow.frag.qsb",
+        "qml/port/shaders/polka-dots-curtain.frag.qsb",
+        "qml/port/shaders/puzzle-right.frag.qsb",
         "qml/port/shaders/qmldir",
+        "qml/port/shaders/random-squares.frag.qsb",
         "qml/port/shaders/roundedmask.frag.qsb",
+        "qml/port/shaders/smoke.frag.qsb",
+        "qml/port/shaders/soft-warp-fade.frag.qsb",
+        "qml/port/shaders/voronoi-shatter.frag.qsb",
+        "qml/port/shaders/zoom-blur-pull.frag.qsb",
         "qml/port/shapes/MaterialShape.qml",
         "qml/port/shapes/geometry/offset.js",
         "qml/port/shapes/graphics/matrix.js",
@@ -7099,7 +7629,9 @@
     "entry": "qml/Scene.qml",
     "env": {},
     "frameHost": "primary",
-    "lifecycle": {},
+    "lifecycle": {
+      "deactivate": "bin/smart-scheme"
+    },
     "modules": [],
     "owns": [
       "notifications",
@@ -8805,5 +9337,5 @@
     },
     "settingsWindow": "qml/settings/Main.qml"
   },
-  "version": "2.6.0"
+  "version": "2.8.0"
 }

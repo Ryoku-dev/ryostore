@@ -58,6 +58,9 @@ PanelWindow {
                 : "Windose 20.0")
         showMinimize: false
         showMaximize: false
+        // a key way out; the password field takes its own Escape first
+        focus: true
+        Keys.onEscapePressed: panel.closeRequested()
         width: 404
         height: Math.min(560, panel.height - 6)
         x: Math.max(4, panel.width - width - 4)

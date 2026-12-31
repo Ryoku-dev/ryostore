@@ -34,6 +34,12 @@ if [[ -z ${WAYLAND_DISPLAY:-} ]]; then
   done
 fi
 
+# Outside a UTF-8 locale Qt prints a warning into the reply, which then is no longer JSON.
+if command -v locale >/dev/null && [[ $(locale charmap 2>/dev/null) != UTF-8 ]]; then
+  export LC_ALL=C.UTF-8
+  [[ $(locale charmap 2>/dev/null) == UTF-8 ]] || fail "Nomarchy needs a UTF-8 locale; neither yours nor C.UTF-8 is available here"
+fi
+
 if [[ $1 == shell ]]; then
   set -- nomarchy "${@:2}"
 fi

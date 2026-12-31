@@ -59,7 +59,7 @@ Sizes, spacing, padding, rounding, font sizes and animation timings are upstream
 
 ## Ryoku handoffs
 
-- Wallpaper controls call `ryogami wallpaper`. The utilities' wallpaper playing switch holds or releases Ryogami's playback pause, and Nexus's "Display wallpaper" row opens Ryogami's settings: Ryogami always draws the wallpaper.
+- Wallpaper controls call `ryogami wallpaper`. The utilities' wallpaper playing switch holds or releases Ryogami's playback pause, and Nexus's "Display wallpaper" row opens Ryogami's settings: Ryoku always draws the wallpaper; on a Ryoku that hands a wallpaper change to the subshell, a new picture plays upstream's transition (Nexus > Wallpaper & style steps through the 27), and on an older one it changes as Ryoku changes it. The transitions were measured with software drawing only, not on a graphics card.
 - Nexus's Colours page lists the Caelestia schemes and M3 variants (as the launcher's `>scheme` and `>variant` do) and opens Ryoku's Style page for the colour source. Its Updates page shows Ryoku's update state and opens Ryoku Settings > Updates; its Plugins page opens Ryoku's add-ons and subshell parts.
 - The launcher's `>light` and `>dark`, and Nexus's Dark theme switch, set Ryoku's own light or dark.
 - Weather comes from Ryoku's daemon; Nexus's weather location row opens Ryoku Settings > Time & language.
@@ -70,6 +70,7 @@ Sizes, spacing, padding, rounding, font sizes and animation timings are upstream
 - Lock and session controls use Ryoku's session services.
 - Keep Awake uses the shared `Flags.keepAwake` state.
 - Workspace and window actions use the neutral `Wm` facade.
+- Smart scheme mode (Nexus > Services) is Ryoku's matugen mode "smart". Smart scheme flavour (off by default) reads each new wallpaper and writes the matugen variant. Turning the flavour off, or switching caelestia away, gives your own matugen variant back.
 - Colours follow Ryoku's active `Theme` palette. The launcher's `>scheme` lists the item's `caelestia-<scheme>` presets and applies one with `ryoku-shell shells apply caelestia <preset>`.
 
 See `PROVENANCE.txt` for what is replaced and what works differently from upstream.

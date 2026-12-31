@@ -111,18 +111,24 @@
   "derive": [
     {
       "extractor": "json-palettes",
-      "rename": {"afterglow": "retro-82"},
+      "rename": {
+        "afterglow": "retro-82"
+      },
       "from": "themes/*/colors.toml"
     },
     {
       "components": {
         "launcher": "nomarchy",
+        "lockscreen": "nomarchy-lock",
         "notification": "nomarchy-notifications",
         "osd": "nomarchy-osd",
+        "polkit": "nomarchy-polkit",
         "powerMenu": "nomarchy-system"
       },
       "extractor": "omarchy-themes",
-      "rename": {"afterglow": "retro-82"},
+      "rename": {
+        "afterglow": "retro-82"
+      },
       "from": "themes/*/colors.toml",
       "looknfeel": "default/hypr/looknfeel.lua",
       "template": "default/themed/hyprland.lua.tpl"
@@ -149,7 +155,8 @@
         "menu": "The launcher contribution nomarchy, and at its System route the power menu nomarchy-system.",
         "panels": "The bar's widget panels (audio, network, power, clock and the rest), part of the bar.",
         "reminders": "A reminder overlay summoned from the menu; Ryoku has no reminder kind.",
-        "services": "Battery and media services the bar and OSD read."
+        "services": "Battery and media services the bar and OSD read.",
+        "theme-browser": "The overlay the menu and theme picker open, part of them."
       },
       "manifest": "manifest.json"
     }
@@ -204,10 +211,10 @@
     "bin/omarchy-default-browser": "bin/omarchy-default-browser",
     "bin/omarchy-default-editor": "bin/omarchy-default-editor",
     "bin/omarchy-default-terminal": "bin/omarchy-default-terminal",
-    "bin/omarchy-dock": "bin/omarchy-dock",
     "bin/omarchy-disk-speedtest": "bin/omarchy-disk-speedtest",
     "bin/omarchy-display-text-size": "bin/omarchy-display-text-size",
     "bin/omarchy-dns": "bin/omarchy-dns",
+    "bin/omarchy-dock": "bin/omarchy-dock",
     "bin/omarchy-file-select": "bin/omarchy-file-select",
     "bin/omarchy-font-current": "bin/omarchy-font-current",
     "bin/omarchy-font-list": "bin/omarchy-font-list",
@@ -279,13 +286,17 @@
     "bin/omarchy-system-stats": "bin/omarchy-system-stats",
     "bin/omarchy-system-wake": "bin/omarchy-system-wake",
     "bin/omarchy-tailscale-send": "bin/omarchy-tailscale-send",
+    "bin/omarchy-theme-catalog": "bin/omarchy-theme-catalog",
     "bin/omarchy-theme-color": "bin/omarchy-theme-color",
     "bin/omarchy-theme-current": "bin/omarchy-theme-current",
+    "bin/omarchy-theme-fetch": "bin/omarchy-theme-fetch",
+    "bin/omarchy-theme-install": "bin/omarchy-theme-install",
     "bin/omarchy-theme-list": "bin/omarchy-theme-list",
     "bin/omarchy-theme-remove": "bin/omarchy-theme-remove",
     "bin/omarchy-theme-set": "bin/omarchy-theme-set",
     "bin/omarchy-theme-set-templates": "bin/omarchy-theme-set-templates",
     "bin/omarchy-theme-switcher": "bin/omarchy-theme-switcher",
+    "bin/omarchy-theme-update": "bin/omarchy-theme-update",
     "bin/omarchy-toggle-bar": "bin/omarchy-toggle-bar",
     "bin/omarchy-toggle-idle": "bin/omarchy-toggle-idle",
     "bin/omarchy-toggle-nightlight": "bin/omarchy-toggle-nightlight",
@@ -325,7 +336,7 @@
     "shell/plugins/clipboard/sweep.sh": "Ryoku's daemon owns clipboard storage and cleanup.",
     "shell/plugins/clipboard/manifest.json": "Ryoku selects this presentation as a clipboard part.",
     "shell/plugins/lock/**": "Ryoku's lock screen owns locking.",
-    "shell/plugins/polkit/**": "Ryoku owns authentication; a separate presentation is not enabled without authentication proof.",
+    "shell/plugins/polkit/**": "Ryoku's daemon is the agent and runs PAM; the part nomarchy-polkit draws this card over it.",
     "shell/plugins/services/idle/**": "Ryoku owns idle and the screensaver.",
     "shell/plugins/services/nightlight/**": "Ryoku owns night light; the bar's indicator reads Ryoku's service.",
     "shell/services/BackgroundIntro.qml": "Ryogami owns the wallpaper and its transitions.",
@@ -339,20 +350,32 @@
     "shell/plugins/bar/indicators/Dictation.qml": "Shows and stops Omarchy's own dictation, which Ryoku does not ship.",
     "shell/plugins/panels/disklock/**": "Sets up Omarchy's disk unlocking; disk encryption is the Ryoku installer's.",
     "shell/plugins/panels/recoverykey/**": "Makes a disk recovery key with Omarchy's tool; disk encryption is the Ryoku installer's.",
-    "shell/plugins/theme-browser/**": "Downloads and installs community themes from the network; Ryoku adds looks through its Store.",
     "shell/plugins/services/remote-session/**": "Watches for Omarchy's remote desktop server, which Ryoku does not ship.",
     "shell/plugins/bar/indicators/RemoteSession.qml": "Shows Omarchy's remote desktop session, which Ryoku does not ship.",
     "shell/plugins/services/system-update/**": "Ryoku updates itself; Omarchy's updater does not run here.",
     "shell/plugins/desktop-widgets/**": "Ryoku's own desktop widgets already cover the desktop.",
     "shell/plugins/bar/widgets/MenuBar.qml": "The menu bar types shortcuts into the focused app through Omarchy's Hyprland Lua helpers (o.in_window); Ryoku runs niri, Hyprland and Umbriel without them, so its menus would do nothing.",
     "shell/plugins/bar/widgets/MenuBar.manifest.json": "The menu bar types shortcuts into the focused app through Omarchy's Hyprland Lua helpers (o.in_window); Ryoku runs niri, Hyprland and Umbriel without them, so its menus would do nothing.",
-    "shell/plugins/image-picker/more-themes.webp": "The picture of the image picker's 'More themes' tile, which opens Omarchy's online theme browser (left out with it).",
     "shell/plugins/desktop-icons/**": "Omarchy's desktop icons are switched on with omarchy-desktop-icons, which Ryoku does not ship.",
     "shell/plugins/dock/manifest.json": "Ryoku draws this dock as its own dock design; registering the plugin would start a second dock.",
     "shell/plugins/local-models/manifest.json": "Ryoku runs local models through Rāshin.",
     "shell/plugins/panels/camera/manifest.json": "The camera panel needs Omarchy's tuned-camera relay, which Ryoku does not install.",
     "shell/plugins/panels/fingerprint/manifest.json": "Fingerprint setup is not part of Nomarchy.",
-    "shell/plugins/panels/mv7plus/manifest.json": "The Shure MV7+ panel is not part of Nomarchy."
+    "shell/plugins/panels/mv7plus/manifest.json": "The Shure MV7+ panel is not part of Nomarchy.",
+    "themes/*/theme.toml": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/art/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/cursors/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/fonts/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/marks/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/screensaver/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/titlebar/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/ristretto/fonts/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "icons/cutout/**": "Omarchy's Cutout icon set. Not in Ryoku's port yet.",
+    "shell/plugins/visible-hotkeys/**": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet.",
+    "shell/Ui/KeyCap.qml": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet.",
+    "shell/Ui/KeyCaps.qml": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet.",
+    "default/hypr/visible-hotkeys.lua": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet.",
+    "default/hypr/toggles/visible-hotkeys.lua": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet."
   },
   "identityExclusions": {},
   "origin": "upstream",
@@ -400,7 +423,7 @@
     {
       "branch": "quattro",
       "repo": "basecamp/omarchy",
-      "revision": "93063398379c01d5b9fa3e21bb6b31f39112235f"
+      "revision": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486"
     }
   ]
 }

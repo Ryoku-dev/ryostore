@@ -71,6 +71,66 @@ Item {
         return idx;
     }
 
+    // Plugins' lyric sources: preferred ones go before the online search, the others when it finds nothing.
+    property var afterSources: null
+
+    PluginParts {
+        id: sources
+        place: "music.lyrics"
+        shown: root.subscribers > 0
+        onReadyChanged: {
+            if (ready.length === 0 || root.loading) return;
+            root.lastAttemptAt = 0;
+            root.triggerSearch();
+        }
+    }
+
+    function askSources(preferred, key, onNothing) {
+        let asked = sources.ready.filter(part => part.item.preferred === preferred);
+        let waiting = asked.length;
+        if (waiting === 0) {
+            onNothing();
+            return;
+        }
+        let finish = () => {
+            root.afterSources = null;
+            onNothing();
+        };
+        root.afterSources = finish;
+        searchTimeoutTimer.restart();
+        let track = {
+            "title": root.trackTitle,
+            "artist": root.trackArtist,
+            "album": String((root.player && (root.player.trackAlbum || (root.player.metadata && root.player.metadata["xesam:album"]))) || ""),
+            "length": Number(root.player && root.player.length) || 0
+        };
+        for (let part of asked) {
+            let answered = false;
+            let done = result => {
+                if (answered) return;
+                answered = true;
+                waiting--;
+                if (root.afterSources !== finish) return;
+                let lines = root.sourceLines(result);
+                if (lines.length > 0) root.applyLyrics(lines, key, true);
+                else if (waiting === 0) finish();
+            };
+            try {
+                part.item.find(track, done);
+            } catch (e) {
+                part.entry.context.log.error("lyrics source " + part.entry.id + " failed: " + e);
+                done(null);
+            }
+        }
+    }
+
+    function sourceLines(result) {
+        let lines = typeof result === "string" ? root.parseLrc(result) : Array.from(result || []);
+        return lines.filter(line => line && typeof line.time === "number" && isFinite(line.time))
+            .map(line => ({ "time": line.time, "text": String(line.text || ""), "words": Array.isArray(line.words) ? line.words.filter(word => word && typeof word.time === "number" && typeof word.text === "string") : [] }))
+            .sort((a, b) => a.time - b.time);
+    }
+
     function subscribe() {
         subscribers++;
         triggerSearch();
@@ -82,6 +142,7 @@ Item {
             searchTimeoutTimer.stop();
             cacheReadProcess.targetKey = "";
             fileReadProcess.targetKey = "";
+            afterSources = null;
             if (loading) {
                 loading = false;
                 lastFetchedKey = "";
@@ -264,7 +325,8 @@ Item {
         interval: 10000
         repeat: false
         onTriggered: {
-            if (root.loading && root.activeSession && !root.activeSession.done) {
+            if (root.afterSources) root.afterSources();
+            else if (root.loading && root.activeSession && !root.activeSession.done) {
                 root.loading = false;
             }
         }
@@ -323,6 +385,7 @@ Item {
             lastFetchedKey = "";
             activeFetchKey = "";
             activeSession = null;
+            afterSources = null;
             lyrics = [];
             hasLyrics = false;
             loading = false;
@@ -341,6 +404,7 @@ Item {
         activeFetchKey = currentTrackKey;
         if (activeSession) activeSession.done = true;
         activeSession = null;
+        afterSources = null;
         searchTimeoutTimer.stop();
         cacheReadProcess.targetKey = "";
         if (isNewKey) resetPositionGuards();
@@ -650,6 +714,7 @@ Item {
     function applyLyrics(parsedList, key, shouldSaveToDisk) {
         if (key !== root.activeFetchKey) return;
         searchTimeoutTimer.stop();
+        root.afterSources = null;
         root.lyrics = parsedList;
         root.hasLyrics = parsedList && parsedList.length > 0;
         root.loading = false;
@@ -670,9 +735,12 @@ Item {
             if (session.lineCandidate && session.lineCandidate.length > 0) {
                 applyLyrics(session.lineCandidate, session.key, true);
             } else {
-                root.loading = false;
-                root.hasLyrics = false;
-                root.lyrics = [];
+                askSources(false, session.key, () => {
+                    searchTimeoutTimer.stop();
+                    root.loading = false;
+                    root.hasLyrics = false;
+                    root.lyrics = [];
+                });
             }
         }
     }
@@ -712,6 +780,10 @@ Item {
         hasLyrics = false;
         lyrics = [];
 
+        askSources(true, requestKey, () => root.searchOnline(artist, title, requestKey));
+    }
+
+    function searchOnline(artist, title, requestKey) {
         let cleanT = cleanString(title);
         let cleanA = cleanString(artist);
         let album = "";

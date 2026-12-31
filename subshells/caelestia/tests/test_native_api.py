@@ -499,6 +499,77 @@ Item {
 }
 """ % block.replace("Ryoku.", "root.ryoku."))
 
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_the_smart_scheme_reads_a_wallpaper(self):
+        # A flat white wallpaper has no colour, a flat red one has plenty.
+        self.run_qml("""import QtQuick
+import "file://%s" as Smart
+Item {
+    function fill(r, g, b) { const d = []; for (let i = 0; i < 64; i++) d.push(r, g, b, 255); return d; }
+    Component.onCompleted: Qt.callLater(Qt.exit, Smart.variant(fill(255, 0, 0)) === "tonal-spot" && Smart.variant(fill(255, 255, 255)) === "neutral" ? 0 : 3)
+}
+""" % (QML / "port/scheme/smart.js"))
+
+    def smart_scheme(self, variant, *steps):
+        # Each step is the script's arguments, or a variant the person picks by hand in Settings.
+        with tempfile.TemporaryDirectory() as tmp:
+            hub = Path(tmp, "ryoku-hub")
+            hub.write_text('''#!/bin/sh
+if [ "$3" = get ]; then [ -s "$T" ] && printf '{"schemeType":"%s"}' "$(cat "$T")" || :
+else printf %s "$4" | sed 's/.*"schemeType":"//;s/".*//' >"$T"; fi
+''')
+            hub.chmod(0o755)
+            current = Path(tmp, "current")
+            current.write_text(variant)
+            env = dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", T=str(current), XDG_STATE_HOME=f"{tmp}/state")
+            for step, expected in steps:
+                if isinstance(step, str):
+                    current.write_text(step)
+                else:
+                    subprocess.run([str(ITEM / "bin/smart-scheme"), *step], env=env, check=True)
+                self.assertEqual(current.read_text(), expected, step)
+
+    def test_the_smart_flavour_gives_the_variant_back(self):
+        # Switching away restarts the shell, so the person's own variant has to outlive it on disk.
+        self.smart_scheme("scheme-fidelity", (["set", "scheme-neutral"], "scheme-neutral"),
+                          (["set", "scheme-content"], "scheme-content"), ([], "scheme-fidelity"), ([], "scheme-fidelity"))
+
+    def test_a_variant_picked_by_hand_stays(self):
+        self.smart_scheme("scheme-fidelity", (["set", "scheme-neutral"], "scheme-neutral"),
+                          ("scheme-rainbow", "scheme-rainbow"), ([], "scheme-rainbow"))
+        # A later wallpaper replaces it, and then it is the one given back.
+        self.smart_scheme("scheme-fidelity", (["set", "scheme-neutral"], "scheme-neutral"),
+                          ("scheme-rainbow", "scheme-rainbow"), (["set", "scheme-content"], "scheme-content"),
+                          ([], "scheme-rainbow"))
+
+    def test_the_smart_flavour_writes_nothing_it_cannot_give_back(self):
+        self.smart_scheme("", (["set", "scheme-neutral"], ""), (["set", "scheme-content"], ""), ([], ""))
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_the_smart_scheme_opens_any_file_name(self):
+        # "city #2.png" was cut at the '#' and never loaded.
+        line = next(l for l in (QML / "port/scheme/SmartScheme.qml").read_text().splitlines() if "property url source:" in l)
+        self.run_qml("""import QtQuick
+Item {
+    id: root
+    property string path: "/a/city #2?.png"
+    %s
+    Component.onCompleted: Qt.callLater(Qt.exit, source.toString().indexOf("#") < 0 && source.toString().indexOf("?") < 0 ? 0 : 3)
+}
+""" % line.strip().replace("root.path", "root.path"))
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_transition_opens_the_desktops_picture_address(self):
+        # "red.png?v=4" was opened as a file of that name, so no transition showed.
+        source = (QML / "port/WallpaperTransitions.qml").read_text()
+        start = source.index("    function path(url: url)")
+        self.run_qml("""import QtQuick
+Item {
+%s
+    Component.onCompleted: Qt.callLater(Qt.exit, path("file:///a/city%%20%%231.png?v=4") === "/a/city #1.png" ? 0 : 3)
+}
+""" % source[start:source.index("\n    }\n", start) + 7])
+
     def test_types_are_known(self):
         problems = []
         for path in self.carried:
@@ -602,6 +673,16 @@ Item {
         text = "\n".join(found)
         for fault in ("Caelestia.Newer", "Hologram", "Cpu.frequency", "no culling", "no onRowsShuffled", "list.explode", "Config.bar.nowhere"):
             self.assertIn(fault, text)
+
+    def test_every_wallpaper_transition_has_its_shader(self):
+        names = re.search(r'wallpaperTransition: root\._e\([^\[]*\[[^\]]*\], \[([^\]]*)\]',
+                          (QML / "config/GlobalConfig.qml").read_text())[1]
+        shaders = QML / "port/shaders"
+        files = dict(re.findall(r'property var (\w+): \(\{\s*url: Qt\.resolvedUrl\("([^"]+)"\)',
+                                (shaders / "Shaders.qml").read_text()))
+        for name in re.findall(r'"(\w+)"', names):
+            file = files.get(name[0].lower() + name[1:])
+            self.assertTrue(file and (shaders / file).is_file(), name)
 
 
 if __name__ == "__main__":

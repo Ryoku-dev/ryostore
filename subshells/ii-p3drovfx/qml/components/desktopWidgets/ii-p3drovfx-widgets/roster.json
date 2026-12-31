@@ -178,5 +178,10 @@
   {"id":"neural_bluetooth_wave","prefix":"iiNeuralBluetoothWave","label":"Neural Bluetooth (2x1)","icon":"bluetooth_connected","kind":"face","sizes":[],"style":"original","category":"Devices","configPage":"widgets/DesktopNeuralWidgetConfig.qml"},
   {"id":"neural_water_tide","prefix":"iiNeuralWaterTide","label":"Neural Tide (1x1)","icon":"water_drop","kind":"face","sizes":[],"style":"original","category":"Utility","configPage":"widgets/DesktopNeuralWidgetConfig.qml"},
   {"id":"neural_water_petals","prefix":"iiNeuralWaterPetals","label":"Neural Hydration (1x2)","icon":"local_florist","kind":"face","sizes":[],"style":"original","category":"Utility","configPage":"widgets/DesktopNeuralWidgetConfig.qml"},
-  {"id":"neural_search","prefix":"iiNeuralSearch","label":"Neural Search (2x1)","icon":"search","kind":"face","sizes":[],"style":"original","category":"Utility","configPage":"widgets/DesktopNeuralWidgetConfig.qml"}
+  {"id":"neural_search","prefix":"iiNeuralSearch","label":"Neural Search (2x1)","icon":"search","kind":"face","sizes":[],"style":"original","category":"Utility","configPage":"widgets/DesktopNeuralWidgetConfig.qml"},
+  {"id":"community_1","prefix":"iiCommunity1","label":"Community widget 1","icon":"extension","kind":"face","sizes":[],"style":"original","category":"Utility"},
+  {"id":"community_2","prefix":"iiCommunity2","label":"Community widget 2","icon":"extension","kind":"face","sizes":[],"style":"original","category":"Utility"},
+  {"id":"community_3","prefix":"iiCommunity3","label":"Community widget 3","icon":"extension","kind":"face","sizes":[],"style":"original","category":"Utility"},
+  {"id":"community_4","prefix":"iiCommunity4","label":"Community widget 4","icon":"extension","kind":"face","sizes":[],"style":"original","category":"Utility"},
+  {"id":"community_5","prefix":"iiCommunity5","label":"Community widget 5","icon":"extension","kind":"face","sizes":[],"style":"original","category":"Utility"}
 ]

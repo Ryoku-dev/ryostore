@@ -22,14 +22,29 @@ ThemeTabState {
     onVisibleChanged: {
         if (!visible) {
             if (fontDropdown.isOpen) fontDropdown.closePopup();
+            if (themeEditorLoader.item) themeEditorLoader.item.close();
         }
     }
 
-    // Ryoku: palettes are Ryoku's, so "Create" opens Ryoku's colour scheme setting
-    // (Ryogami's Colours, Settings › Style's "Change the colour scheme") instead of
-    // upstream's ThemeEditor.
     function openThemeEditorForNew() {
-        Quickshell.execDetached(["ryogami", "wallpaper", "settings", "colours"]);
+        themeEditorLoader.active = true;
+        themeEditorLoader.item.openForNew();
+    }
+
+    Loader {
+        id: themeEditorLoader
+        active: false
+        sourceComponent: ThemeEditor {
+            rootObj: themeTabRoot.rootObj
+            tileWidth: themeTabRoot.tileWidth
+            onSaveRequested: function(themeObj) {
+                themeTabRoot.saveCustomTheme(themeObj);
+                themeTabRoot.applyPreset(themeObj);
+            }
+            onClosed: Qt.callLater(function() {
+                if (!opened) themeEditorLoader.active = false;
+            })
+        }
     }
 
     GuideScrollView {

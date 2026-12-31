@@ -24,7 +24,11 @@ import subprocess
 import sys
 import tempfile
 
-from PIL import Image, ImageOps
+try:
+    from PIL import Image, ImageOps
+except ImportError:
+    print(json.dumps({"ok": False, "error": "Compressing photos needs python-pillow, which is not installed."}), flush=True)
+    sys.exit(1)
 
 Image.MAX_IMAGE_PIXELS = 200_000_000
 

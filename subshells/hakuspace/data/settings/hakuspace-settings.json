@@ -41,9 +41,15 @@
         {"id": "layout", "title": "Layout"},
         {"id": "modules", "title": "Top Bar"},
         {"id": "center", "title": "Center Module"},
-        {"id": "navigation", "title": "Navigation"}
+        {"id": "navigation", "title": "Navigation"},
+        {"id": "underbar", "title": "Underbar"}
       ],
       "rows": [
+        {"id": "underbarEnabled", "section": "underbar", "label": "Cava underbar", "control": "toggle", "key": "underbar.enabled", "default": false,
+         "detail": "Draw an audio wave along a screen edge, behind your windows."},
+        {"id": "underbarColor", "section": "underbar", "label": "Underbar colour", "control": "segmented", "key": "underbar.color", "default": "accent", "options": [{"value": "accent", "label": "Accent"}, {"value": "surface", "label": "Surface"}]},
+        {"id": "underbarPosition", "section": "underbar", "label": "Underbar edge", "control": "segmented", "key": "underbar.position", "default": "top", "options": [{"value": "top", "label": "Top"}, {"value": "bottom", "label": "Bottom"}, {"value": "left", "label": "Left"}, {"value": "right", "label": "Right"}]},
+        {"id": "underbarHeight", "section": "underbar", "label": "Underbar height", "control": "slider", "key": "underbar.height", "default": 72, "min": 32, "max": 300, "step": 4, "unit": "px"},
         {"id": "statusEdge", "section": "layout", "label": "Status bar edge", "control": "segmented", "key": "chrome.statusEdge", "default": "top",
          "detail": "Put the status bar along the top or the left edge.",
          "options": [{"value": "top", "label": "Top Bar"}, {"value": "left", "label": "Left Bar"}]},

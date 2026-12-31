@@ -240,7 +240,7 @@ Item {
                         text: root.engineExit === 25
                             ? Translation.tr("The download did not finish. Check your connection and try again.")
                             : root.engineExit !== 0
-                            ? Translation.tr("Could not install it. Run ryoku-host pkg install qt6-webengine in a terminal to see why.")
+                            ? Translation.tr("Could not install it. Run ryoku-pkg-add qt6-webengine in a terminal to see why.")
                             : Translation.tr("A one-time download of about 110 MB. The shell restarts when it is in.")
                         font.pixelSize: Appearance.font.pixelSize.smaller
                         color: root.colTextSecondary

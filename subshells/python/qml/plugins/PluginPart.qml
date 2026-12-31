@@ -1,10 +1,23 @@
 import QtQuick
 
-// Ryoku seam: only ever a delegate of an empty plugin list (see PluginManager).
 Loader {
+    id: root
+
     property var entry: null
     property bool shown: false
     property bool wanted: true
 
-    visible: false
+    function sync() {
+        if (!wanted || !entry || source.toString() !== "") return;
+        setSource(entry.url, {
+            "plugin": entry.context,
+            "additionId": entry.id,
+            "active": Qt.binding(() => root.shown)
+        });
+    }
+
+    visible: status === Loader.Ready
+
+    onWantedChanged: sync()
+    Component.onCompleted: sync()
 }

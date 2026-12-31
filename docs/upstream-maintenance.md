@@ -140,7 +140,7 @@ ship with the item, so run `python3 tools/build.py` before committing them.
 | `missing` | Several files cannot load for one missing module or folder. `files` lists them with their other findings (`also`). Resolve the cause by its `path`; a file with another fault keeps its own row. |
 | `licence` | The upstream licence or notice changed. Read it first. |
 | `shortcut` | New shortcut or IPC names, all in one entry. Record a command or a reason for each in `data/keybindings.json`. |
-| `adapter` | A file Ryoku owns lacks `items` that the merged files now use. |
+| `adapter` | A file Ryoku owns or keeps different lacks `items` that the merged files now use. |
 | `carry` | Upstream changed what a Ryoku adapter is made from. Read `diff`, carry over what matters, then resolve. |
 | `inir-options` | Upstream option paths with no row in `data/settings-map.json`. |
 | `inir-helper-verbs` | Upstream helper verbs with no row in `data/helper-contract.json`. |
@@ -211,12 +211,15 @@ For every upstream commit range the bot:
    lines the bot could all add, because the port has their files (a type that
    arrives later is listed wherever upstream lists it); and a new file under an
    adapter glob such as `qml/scripts/**` that nothing names, which is listed as
-   "not carried". A `broken` row is also left out when the file is held or
-   removed in the same run and upstream's new text no longer uses the type. It
-   also lists a conflict on
+   "not carried" and kept in `data/upstream/uncarried.json`, so it is asked
+   about when a later change starts naming it. A file that is held or removed in
+   the same run, and whose update no longer uses the type that is gone, gets no
+   `broken` row of its own: its row says that the old copy is broken until then.
+   It also lists a conflict on
    the adapter when merged files start using properties, functions or signals
-   that upstream has and the adapter lacks. Such a file parses and then fails
-   while the shell runs, so add the members to the adapter before resolving it;
+   that upstream has and the adapter lacks, and on any other file Ryoku keeps
+   different, when only one file has that name. Such a file parses and then
+   fails while the shell runs, so add the members before resolving it;
    a watch pass (see the integration file) compares upstream's lists with the
    ledgers the item keeps;
 9. updates the keybinding ledger. Decisions follow a shortcut by name, and only
@@ -267,8 +270,9 @@ tree is read as that file; a link to a folder is a decision. Symlinked output
 files or parents are refused before any file is written. Policy changes to `integration.json` must be
 reviewed on the base branch first; only the pins move on the rolling branch.
 
-Clean updates bump the port's patch version and pause downloads until the owner
-accepts them. A version that is already waiting for acceptance is reused. Shima's separately assembled optional runtime keeps its own
+Each update bumps the port's patch version once: a version the base does not have
+yet is reused. The bot never pauses a download. Open points keep an update out of
+the Store, because `build.py --check` fails until they are settled. Shima's separately assembled optional runtime keeps its own
 `data/runtime/upstream.json` pin, patches and integrity checks; this tool does
 not advance it.
 
@@ -303,7 +307,9 @@ python3 -B tools/upstream.py discover-pin iris --write
 base branch. Its matrix is `tools/upstream.py list --json`, every item with an
 integration that tracks an upstream, so a new port joins without a workflow
 edit. Items run one at a time. Each item has one rolling `upstream/<id>` draft
-PR; the bot never merges it.
+PR; the bot never merges it. When the content of a draft reaches the base by
+hand, the next run finds nothing left to add, closes the draft and deletes its
+branch.
 
 The workflow reads trusted tools from the base branch and works in a separate
 candidate checkout. A branch that only the bot has committed to restarts from the
@@ -326,7 +332,9 @@ GitHub accepted the dispatch; it does not claim tests passed. Unchanged runs
 preserve ready status and do not dispatch again. If dispatch succeeds but its
 marker cannot be saved, retry may dispatch that commit twice.
 
-The PR body starts with one line of counts, then lists in this order: what the
+The pull request is titled `Update <name>` and says in a few plain sentences what
+is left for a person. The full list is `data/upstream/UPDATE.md` on the branch: it
+starts with one line of counts, then lists in this order: what the
 update needs that Ryoku does not ship, blockers, what changes for people, the
 decisions, the files to merge by hand with their lines, and the checks that still
 fail. Settled overlaps, new files, shortcut changes and upstream authors are

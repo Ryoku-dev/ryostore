@@ -13,12 +13,12 @@ QuickToggleModel {
 
     name: Translation.tr("Notes")
     hasStatusText: false
-    toggled: GlobalStates.notesAppOpen
+    toggled: false
     icon: "note_stack"
 
     mainAction: () => {
         GlobalStates.sidebarRightOpen = false;
-        GlobalStates.notesAppOpen = !GlobalStates.notesAppOpen;
+        GlobalStates.toggleNotesApp();
     }
 
     tooltipText: Translation.tr("Notes")

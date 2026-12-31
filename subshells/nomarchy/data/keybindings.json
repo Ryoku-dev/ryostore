@@ -2772,13 +2772,13 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "794b25910b67a28a",
-          "line": 2041,
+          "line": 2042,
           "name": "modelData.name",
           "source": "shell/shell.qml"
         }
       ],
       "path": "shell/shell.qml",
-      "sha256": "e7aec5510ec09496454d2e3795a3fc60d7cfee83bf7d50ecc3fcf6caaf1cb6b9"
+      "sha256": "e95197c97edb2f13948517f7f902e636f0f36f0bd57f0e4242666c4c783898c1"
     },
     {
       "inventory": [
@@ -3072,12 +3072,12 @@
           "chord": "ALT+SPACE",
           "definition": "o.bind(\"ALT + SPACE\", \"Toggle dictation\", \"omarchy-dictation toggle\")",
           "id": "629bcca6ecf37fa1",
-          "line": 34,
+          "line": 36,
           "source": "default/hypr/bindings/dictation.lua"
         }
       ],
       "path": "default/hypr/bindings/dictation.lua",
-      "sha256": "2d104d9f1174b8806840fa7f6863eee4931f0417cf571c12a9ffd3139a68b131"
+      "sha256": "4aa54c8d56526302e45d8bee32f9dfac50a9da009cecf087f00fbf0c2a648905"
     },
     {
       "inventory": [
@@ -5153,145 +5153,159 @@
           "chord": "",
           "definition": "+ \"emit_manifest() { local kind=\\\"$1\\\"; local manifest=\\\"$2\\\"; local sub; local -a lines=(); \"",
           "id": "a495058567a25cfd",
-          "line": 848,
+          "line": 854,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"  if [[ ${manifest##*/} == \\\"manifest.json\\\" ]]; then sub=\\\"${manifest%/manifest.json}\\\"; else sub=\\\"${manifest%/*}\\\"; fi; \"",
           "id": "d2957e0d9cba39cb",
-          "line": 850,
+          "line": 856,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"  sub=\\\"${sub%/}\\\"; \"",
           "id": "372793c98ebae2b8",
-          "line": 851,
+          "line": 857,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"  printf '===%s::%d::%s===\\\\n' \\\"$kind\\\" \\\"${#lines[@]}\\\" \\\"$sub\\\"; \"",
           "id": "346039669bff666f",
-          "line": 854,
+          "line": 860,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"  if (( ${#lines[@]} > 0 )); then printf '%s\\\\n' \\\"${lines[@]}\\\"; fi; \"",
           "id": "566886d27232e4f4",
-          "line": 855,
+          "line": 861,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"emit_record() { local kind=\\\"$1\\\" sub=\\\"$2\\\" body=\\\"$3\\\"; local -a lines=(); \"",
           "id": "69d2e45edfd138c5",
-          "line": 858,
+          "line": 864,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"  printf '===%s::%d::%s===\\\\n' \\\"$kind\\\" \\\"${#lines[@]}\\\" \\\"$sub\\\"; \"",
           "id": "8a4d8b1ed09feb28",
-          "line": 861,
+          "line": 867,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"  if (( ${#lines[@]} > 0 )); then printf '%s\\\\n' \\\"${lines[@]}\\\"; fi; \"",
           "id": "0b0fc58859a8ae86",
-          "line": 862,
+          "line": 868,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"scan_firstparty() { local dir=\\\"$1\\\"; \"",
           "id": "1e0bd6c6a4f9078c",
-          "line": 865,
+          "line": 871,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"plugin_stamp() { { stat -c '%Y' -- \\\"$1\\\"; find \\\"$1\\\" -type f -printf '%P:%T@:%s\\\\n' | sort; } | sha256sum | cut -d' ' -f1; }; \"",
           "id": "ff1cdb5de368c767",
-          "line": 869,
+          "line": 875,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"compat_result() { local sub=\\\"$1\\\" cache=\\\"$2\\\" stamp=\\\"$3\\\" key cached_stamp result provider; \"",
           "id": "c3f3e36af6a02cea",
-          "line": 870,
+          "line": 876,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"  else printf '%s' '{\\\"ok\\\":false,\\\"reason\\\":\\\"compatibility check failed\\\"}'; fi; \"",
           "id": "788efbd69c58971e",
-          "line": 878,
+          "line": 884,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"stage_copy() { local sub=\\\"$1\\\" stamp=\\\"$2\\\" root=\\\"$3\\\" name dest tmp rel old; \"",
           "id": "cc7024487bfcc5a3",
-          "line": 887,
+          "line": 893,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"  name=\\\"${sub##*/}\\\"; dest=\\\"$root/$name-$(printf '%s\\\\n%s' \\\"$stamp\\\" nomarchy-kit | sha256sum | cut -c1-16)\\\"; \"",
           "id": "814ff7934ecabf99",
-          "line": 888,
+          "line": 894,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"        sed -E -e 's/^([[:space:]]*)import QtQuick[[:space:]]*;?[[:space:]]*$/\\\\1import QtQuick 6.11/' -e 's/^([[:space:]]*)import[[:space:]]+qs\\\\.(Commons|Ui)([[:space:];]|$)/\\\\1import nomarchy.\\\\2\\\\3/' \\\"$sub/$rel\\\" > \\\"$tmp/$rel\\\" || { rm -rf -- \\\"$tmp\\\"; return 0; }; \"",
           "id": "ce9f61980c84a333",
-          "line": 894,
+          "line": 900,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"      else ln -s -- \\\"$sub/${rel#./}\\\" \\\"$tmp/$rel\\\" || { rm -rf -- \\\"$tmp\\\"; return 0; }; fi; \"",
           "id": "b8263ee34bfd0d5b",
-          "line": 895,
+          "line": 901,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
-          "definition": "+ \"sweep_stages() { local dir=\\\"$1\\\" root=\\\"$2\\\" stage name; \"",
-          "id": "1f24f259b32524ae",
-          "line": 903,
+          "definition": "+ \"sweep_stages() { local root=\\\"$1\\\" stage name; shift; \"",
+          "id": "bd102a0244b8baec",
+          "line": 909,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"    name=\\\"${stage##*/}\\\"; name=\\\"${name%-*}\\\"; \"",
           "id": "1874542d6f2aa17c",
-          "line": 908,
+          "line": 914,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"scan_thirdparty() { local dir=\\\"$1\\\" cache=\\\"${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-compat\\\" stages=\\\"${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-plugins\\\" result stamp; \"",
           "id": "2be9b7f6f872495c",
-          "line": 912,
+          "line": 919,
           "source": "qml/services/PluginRegistry.qml"
         },
         {
           "chord": "",
           "definition": "+ \"    [[ -f ${sub}manifest.json ]] || continue; sub=\\\"${sub%/}\\\"; \"",
           "id": "09099f541fa5f131",
-          "line": 915,
+          "line": 922,
+          "source": "qml/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"for dir in \\\"${added[@]}\\\"; do scan_thirdparty \\\"$dir\\\"; done; \"",
+          "id": "4dfb0ca0c8a012b1",
+          "line": 932,
+          "source": "qml/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"sweep_stages \\\"${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-plugins\\\" \\\"${added[@]}\\\"\"",
+          "id": "8a5c4422dab030ca",
+          "line": 933,
           "source": "qml/services/PluginRegistry.qml"
         }
       ],
       "path": "qml/services/PluginRegistry.qml",
-      "sha256": "c7c6839ece83a0abf9c9b49352296de45429b299ebf4f116d36c6d854a2d03a5"
+      "sha256": "0ab1f59cd813987888224c9482ab1673996376551d8b7d90209e9cdf27c45690"
     },
     {
       "inventory": [

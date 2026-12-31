@@ -1,30 +1,13 @@
 import "../.."
 import "../../widgets"
 import "../../../../services"
-import Quickshell
-import Quickshell.Io
 
 QuickToggleButton {
     id: root
     buttonIcon: "gamepad"
-    toggled: toggled
+    toggled: RyokuGameMode.active
 
-    onClicked: {
-        root.toggled = !root.toggled
-        if (root.toggled) {
-            Quickshell.execDetached(["hyprctl", "eval", "hl.config({ animations = { enabled = false }, decoration = { shadow = { enabled = false }, blur = { enabled = false }, rounding = 0 }, general = { gaps_in = 0, gaps_out = 0, border_size = 1, allow_tearing = true } }) if ii_set_liquid_glass_enabled then ii_set_liquid_glass_enabled(false) end"])
-        } else {
-            Quickshell.execDetached(["hyprctl", "reload"])
-        }
-    }
-    Process {
-        id: fetchActiveState
-        running: true
-        command: ["bash", "-c", `test "$(hyprctl getoption animations:enabled -j | jq ".int")" -ne 0`]
-        onExited: (exitCode, exitStatus) => {
-            root.toggled = exitCode !== 0 // Inverted because enabled = nonzero exit
-        }
-    }
+    onClicked: RyokuGameMode.set(!RyokuGameMode.active)
     StyledToolTip {
         text: Translation.tr("Game mode")
     }

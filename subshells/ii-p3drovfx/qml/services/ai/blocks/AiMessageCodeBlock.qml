@@ -95,7 +95,7 @@ ColumnLayout {
                     onClicked: {
                         const downloadPath = FileUtils.trimFileProtocol(Directories.downloads)
                         Quickshell.execDetached(["bash", "-c", 
-                            `echo '${StringUtils.shellSingleQuoteEscape(segmentContent)}' > '${downloadPath}/code.${segmentLang || "txt"}'`
+                            `echo '${StringUtils.shellSingleQuoteEscape(segmentContent)}' > '${StringUtils.shellSingleQuoteEscape(downloadPath)}/code.${String(segmentLang || "").replace(/[^A-Za-z0-9+_-]/g, "") || "txt"}'`
                         ])
                         Quickshell.execDetached(["notify-send", 
                             Translation.tr("Code saved to file"), 

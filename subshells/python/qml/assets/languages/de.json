@@ -1730,6 +1730,112 @@
         "interval": "Alle 15 Minuten"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "Installieren",
+        "cancel": "Abbrechen",
+        "permissions": "Dieses Plugin fragt Zugriff an auf",
+        "no_permissions": "Dieses Plugin benötigt keine Berechtigungen",
+        "failed": "Das Plugin konnte nicht gelesen werden",
+        "installing": "Plugin wird installiert...",
+        "updating": "Plugin wird aktualisiert..."
+      },
+      "installed": {
+        "title": "Installierte Plugins",
+        "count": "{count} installiert",
+        "empty": "Noch keine Plugins installiert",
+        "empty_marketplace": "Plugins findest du im Marktplatz",
+        "browse": "Plugins durchsuchen",
+        "filter": "Installierte Plugins filtern",
+        "no_results": "Keine Plugins entsprechen deiner Suche"
+      },
+      "update": {
+        "check": "Nach Updates suchen",
+        "none": "Alle Plugins sind aktuell",
+        "available": "Verfügbare Updates: {count}",
+        "button": "Aktualisieren",
+        "all": "Alle aktualisieren",
+        "new_permissions": "Einige Updates verlangen neue Berechtigungen",
+        "others": "Die anderen aktualisieren"
+      },
+      "source": {
+        "bundled": "Mitgeliefert",
+        "nix": "Nix"
+      },
+      "problems_count": "Probleme: {count}",
+      "safe": {
+        "title": "Alle Plugins deaktivieren",
+        "desc": "Keine Plugins laden, nützlich wenn sich die Shell seltsam verhält",
+        "env_notice": "Abgesicherter Modus ist über SERPANTINUM_NO_PLUGINS=1 aktiv",
+        "paused_notice": "Alle Plugins sind pausiert",
+        "reenable": "Wieder aktivieren",
+        "crash_notice": "Die Shell ist zweimal hintereinander abgestürzt. Plugins bleiben aus, bis du sie einschaltest oder die Shell neu startest"
+      },
+      "problems": "Probleme",
+      "revoked_notice": "Nicht geladen, dieses Plugin wurde widerrufen",
+      "unchecked_notice": "Nicht von Serpantinum geprüft. Es kann nur im Terminal aktualisiert werden",
+      "permissions": "Berechtigungen",
+      "unknown_permission": "Unbekannte Berechtigung",
+      "reload": "Neu laden",
+      "open_folder": "Ordner öffnen",
+      "open_log": "Protokoll öffnen",
+      "remove": "Entfernen",
+      "remove_data": "Mit Daten entfernen",
+      "confirm_click": "Zum Bestätigen erneut klicken",
+      "settings": "Plugin-Einstellungen",
+      "settings_unavailable": "Aktiviere das Plugin, um seine Einstellungen zu sehen",
+      "contributions": "Stellt bereit",
+      "contrib": {
+        "barModules": "Leistenmodule",
+        "widgets": "Widgets",
+        "windows": "Fenster",
+        "popups": "Popups",
+        "launcher": "Launcher-Anbieter",
+        "quickActions": "Schnellaktionen",
+        "settingsTabs": "Einstellungs-Tabs",
+        "settingsCards": "Einstellungs-Karten",
+        "menuItems": "Menüeinträge",
+        "additions": "Ergänzungen in Fenstern",
+        "ipc": "IPC-Methoden"
+      },
+      "additions": {
+        "title": "In den Fenstern der Shell",
+        "desc": "Schalte aus, was du nicht sehen möchtest",
+        "desktop_menu": "Desktopmenü"
+      },
+      "managed_nix": "Von Nix verwaltet",
+      "live_reload": "Live-Reload",
+      "badge": {
+        "checked": "Geprüft",
+        "local": "Lokal",
+        "unchecked": "Ungeprüft",
+        "revoked": "Widerrufen",
+        "disabled": "Deaktiviert"
+      },
+      "popup": {
+        "title": "Dieses Plugin installieren?",
+        "update_title": "Dieses Plugin aktualisieren?",
+        "already": "Dieses Plugin ist bereits installiert",
+        "done": "Plugin installiert",
+        "checked": "Von Serpantinum geprüft",
+        "adds": "Was es hinzufügt",
+        "new": "Neu",
+        "no_sandbox": "Plugins laufen nicht in einer Sandbox. Sie haben deinen vollen Zugriff, und das Abschalten einer Berechtigung deaktiviert nur die entsprechende Hilfsfunktion der Shell.",
+        "open_settings": "Einstellungen öffnen",
+        "close": "Schließen",
+        "failed": "Das Plugin konnte nicht installiert werden",
+        "not_approved": "Hier können nur Plugins aus dem Marktplatz installiert werden",
+        "revoked": "Dieses Plugin wurde im Marktplatz widerrufen",
+        "updated": "Plugin aktualisiert",
+        "updated_many": "Plugins aktualisiert",
+        "reloading": "Shell wird neu geladen..."
+      },
+      "programs": {
+        "title": "Verwendete Programme",
+        "missing": "nicht installiert",
+        "optional": "optional"
+      }
+    },
     "ryoku": {
       "not_offered": "Von Ryoku nicht angeboten"
     }

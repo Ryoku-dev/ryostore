@@ -1731,6 +1731,112 @@
         "interval": "每 15 分鐘"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "安裝",
+        "cancel": "取消",
+        "permissions": "此外掛要求存取",
+        "no_permissions": "此外掛不需要任何權限",
+        "failed": "無法讀取該外掛",
+        "installing": "正在安裝外掛...",
+        "updating": "正在更新外掛..."
+      },
+      "installed": {
+        "title": "已安裝的外掛",
+        "count": "已安裝 {count} 個",
+        "empty": "尚未安裝任何外掛",
+        "empty_marketplace": "在市集中尋找外掛",
+        "browse": "瀏覽外掛",
+        "filter": "篩選已安裝的外掛",
+        "no_results": "沒有符合搜尋的外掛"
+      },
+      "update": {
+        "check": "檢查更新",
+        "none": "所有外掛皆為最新",
+        "available": "有 {count} 個可用更新",
+        "button": "更新",
+        "all": "全部更新",
+        "new_permissions": "部分更新需要新的權限",
+        "others": "更新其他外掛"
+      },
+      "source": {
+        "bundled": "內建",
+        "nix": "Nix"
+      },
+      "problems_count": "{count} 個問題",
+      "safe": {
+        "title": "停用所有外掛",
+        "desc": "不載入任何外掛，適用於 shell 運作異常時",
+        "env_notice": "已透過 SERPANTINUM_NO_PLUGINS=1 啟用安全模式",
+        "paused_notice": "所有外掛皆已暫停",
+        "reenable": "重新啟用",
+        "crash_notice": "Shell 連續當機兩次，因此外掛已關閉，直到您重新啟用外掛或重新啟動 Shell"
+      },
+      "problems": "問題",
+      "revoked_notice": "未載入，此外掛已被撤銷",
+      "unchecked_notice": "未經 Serpantinum 審核。只能在終端機中更新",
+      "permissions": "權限",
+      "unknown_permission": "未知權限",
+      "reload": "重新載入",
+      "open_folder": "開啟資料夾",
+      "open_log": "開啟記錄檔",
+      "remove": "移除",
+      "remove_data": "連同資料一起移除",
+      "confirm_click": "再次點擊以確認",
+      "settings": "外掛設定",
+      "settings_unavailable": "啟用外掛後才能檢視其設定",
+      "contributions": "提供",
+      "contrib": {
+        "barModules": "列模組",
+        "widgets": "小工具",
+        "windows": "視窗",
+        "popups": "彈出視窗",
+        "launcher": "啟動器提供者",
+        "quickActions": "快速動作",
+        "settingsTabs": "設定分頁",
+        "settingsCards": "設定卡片",
+        "menuItems": "選單項目",
+        "additions": "視窗附加內容",
+        "ipc": "IPC 方法"
+      },
+      "additions": {
+        "title": "在 Shell 的視窗中",
+        "desc": "關閉不想看到的項目",
+        "desktop_menu": "桌面選單"
+      },
+      "managed_nix": "由 Nix 管理",
+      "live_reload": "即時重載",
+      "badge": {
+        "checked": "已審核",
+        "local": "本機",
+        "unchecked": "未審核",
+        "revoked": "已撤銷",
+        "disabled": "已停用"
+      },
+      "popup": {
+        "title": "安裝此外掛？",
+        "update_title": "要更新此外掛嗎？",
+        "already": "此外掛已安裝",
+        "done": "外掛已安裝",
+        "checked": "已通過 Serpantinum 審核",
+        "adds": "它會新增的內容",
+        "new": "新增",
+        "no_sandbox": "外掛不會在沙箱中執行。它們以你的完整存取權限執行，關閉某項權限只會停用 Shell 中對應的輔助功能。",
+        "open_settings": "開啟設定",
+        "close": "關閉",
+        "failed": "無法安裝該外掛",
+        "not_approved": "這裡只能安裝市集中的外掛",
+        "revoked": "此外掛已從市集撤銷",
+        "updated": "外掛已更新",
+        "updated_many": "多個外掛已更新",
+        "reloading": "正在重新載入 Shell..."
+      },
+      "programs": {
+        "title": "使用的程式",
+        "missing": "未安裝",
+        "optional": "選用"
+      }
+    },
     "ryoku": {
       "not_offered": "Ryoku 未提供"
     }

@@ -18,7 +18,7 @@ AbstractBackgroundWidget {
 
     FontLoader {
         id: nagasakiFont
-        source: "file://" + Directories.assetsPath + "/fonts/nagasaki.ttf"
+        source: MakerFonts.nagasaki
     }
 
     readonly property string hour: DateTime.time.split(":")[0].padStart(2, "0")

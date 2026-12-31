@@ -182,16 +182,8 @@
     "modules/lock/Lock.qml": "Ryoku's lock process holds the session lock (WlSessionLock), the lock/unlock IPC and shortcuts on every compositor; the lock screen itself is the caelestia-lock part.",
     "plugin/src/Caelestia/Blobs/**": "Ryoku ships the same shapes as its own plugin, Ryoku.Blobs; the import is renamed.",
     "plugin/src/Caelestia/Settings/**": "The native settings store. qml/config/ConfigStore.qml reads and writes the same file, over a model generated from the Config headers.",
-    "plugin/src/Caelestia/Shaders/*-*.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/crosshatch.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/crosswarp.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/directional.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/glitch.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/iris.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/morph.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/perlin.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/pixelate.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried.",
-    "plugin/src/Caelestia/Shaders/smoke.frag": "Ryogami draws the wallpaper, so the transition between two wallpapers is its own; only the crossfade the shell's other pictures use is carried."
+    "plugin/src/Caelestia/Shaders/occluder.frag": "The region picker's own shader; the picker is not carried.",
+    "plugin/src/Caelestia/Shaders/superellipse.frag": "The region picker's own shader; the picker is not carried."
   },
   "generate": [
     "caelestia-config"
@@ -243,6 +235,10 @@
     {
       "from": "assets/google-sans-flex/**",
       "to": "qml/assets/google-sans-flex/**"
+    },
+    {
+      "from": "plugin/src/Caelestia/Shaders/*.frag",
+      "to": "qml/port/shaders/*.frag"
     }
   ],
   "schema": 2,

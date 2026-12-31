@@ -7,7 +7,6 @@ import QtQuick.Shapes
 import nomarchy.Commons
 import nomarchy.Commons as Commons
 import nomarchy.Ui
-import Ryoku.Ui.Singletons as RyokuUi
 import "ImagePickerModel.js" as ImagePickerModel
 
 Item {
@@ -20,6 +19,10 @@ Item {
   property string stateHome: Quickshell.env("XDG_STATE_HOME")
     || Quickshell.env("HOME") + "/.local/state"
   property string userThemesPath: Quickshell.env("HOME") + "/.config/omarchy/themes"
+  // Set by the host, which may import Ryoku's translations.
+  property string ryokuWallpaperLabel: "Wallpaper (Ryoku)"
+  property string communityThemesPath: (Quickshell.env("XDG_DATA_HOME")
+    || Quickshell.env("HOME") + "/.local/share") + "/ryoku/community-parts/nomarchy/themes"
   property string imageDirs: ""
   property string imageRows: ""
   property string loadedImageRows: ""
@@ -108,6 +111,11 @@ Item {
     return omarchyPath + "/shell/plugins/image-picker/" + name
   }
 
+  // The card that opens the theme browser comes after every theme.
+  function withMoreThemes(rows) {
+    return rows.trim() + "\nmore:\t" + scriptPath("more-themes.webp")
+  }
+
   function focusPicker() {
     if (root.opened && root.imagesLoaded && root.layoutSettled)
       carousel.forceActiveFocus()
@@ -157,8 +165,7 @@ Item {
   }
 
   function labelForPath(path) {
-    if (nameForPath(path) === "ryoku") return RyokuUi.I18n.tr("Wallpaper (Ryoku)")
-    if (nameForPath(path) === "ryoku") return RyokuUi.I18n.tr("Wallpaper (Ryoku)")
+    if (nameForPath(path) === "ryoku") return root.ryokuWallpaperLabel
     return ImagePickerModel.labelForPath(path)
   }
 
@@ -474,7 +481,7 @@ Item {
   }
 
   function openThemeRows() {
-    openSelector("", themeRows, currentThemePreview(), "", "", true, true)
+    openSelector("", withMoreThemes(themeRows), currentThemePreview(), "", "", true, true)
     themeMode = true
   }
 
@@ -691,7 +698,7 @@ Item {
   Process {
     id: extraThemesProc
     property bool queued: false
-    command: ["find", root.userThemesPath, "-mindepth", "1", "-maxdepth", "1", "-type", "d", "!", "-xtype", "l", "-printf", "%f\n"]
+    command: ["find", root.userThemesPath, root.communityThemesPath, "-mindepth", "1", "-maxdepth", "1", "-type", "d", "!", "-xtype", "l", "!", "-name", ".*", "-printf", "%f\n"]
     stdout: StdioCollector {
       onStreamFinished: root.extraThemeNames = ImagePickerModel.parseThemeNames(String(text || ""))
     }

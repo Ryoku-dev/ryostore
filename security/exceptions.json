@@ -144,7 +144,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/ii-p3drovfx/qml/services/PhoneMicService.qml",
-      "sha256": "2a1e5cda3c3325bafdb6db1d76b603fae15a02d938e5993e0622a75fbe5b16d9",
+      "sha256": "cf50491ee604784c893e7ad0f39111e701880382b9c83feddc67308664fda5cf",
       "reason": "The phone microphone guide displays audio utility installation instructions.",
       "expires": "2027-06-13"
     },
@@ -298,7 +298,7 @@
     {
       "rule": "manifest.privileged_destination",
       "path": "subshells/nomarchy/manifest.json",
-      "sha256": "039d67d8c65248a4965e87f99a2b1ee86a33e8af9ba2c1ccaa8ac33e23c68157",
+      "sha256": "942974ca36108d971e66d638bada9ca199ac965027b8be936d3382464f9b2bef",
       "reason": "All flagged shell.json paths are relative Omarchy defaults and translations under the Nomarchy item data directory. None targets the live desktop configuration.",
       "expires": "2027-06-13"
     },
@@ -312,7 +312,7 @@
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/bar/Bar.qml",
-      "sha256": "02a61439b44f4b7a1f3daa3010307581154a0b5ecb0704e9ee1a181dccd92eee",
+      "sha256": "956c84875f00d2dc938b013933c4ca6724867ea5c2dd90d5c15160c40772a5ef",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons, shell.modules.stage.frame in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
@@ -395,15 +395,8 @@
     },
     {
       "rule": "plugin.forbidden_import",
-      "path": "subshells/nomarchy/qml/plugins/image-picker/ImagePicker.qml",
-      "sha256": "d2de932539aa40abdb5be575ab1b2d881e7c4060e4cb4fe6497dfa6cfb8bbc3f",
-      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/menu/BarWidget.qml",
-      "sha256": "4f6e0daf34af8dfe23a0f4ce056e460dc242bada9597d429b02a4a0385555861",
+      "sha256": "305651d992b163f070765894b2424b0c7e9c5f6cdf4fc16a56a30f52b9877ea5",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
@@ -487,8 +480,8 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/iris/qml/inir/scripts/shima/store.py",
-      "sha256": "2fc83ac380cd17d4bda53a7902fad952c46053e4ff8d4bd2a9e2eb553d8304b3",
-      "reason": "Read-only package queries of whichever manager ryoku-host names; every install and removal goes through ryoku-host.",
+      "sha256": "a3718c09e7d2cc01bf0cb2c43860f36f77211a4c334d76288ec24c102a06e9d4",
+      "reason": "Read-only package queries of whichever manager ryoku-host names; every install and removal goes through ryoku-pkg-*.",
       "expires": "2027-06-13"
     },
     {
@@ -508,7 +501,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/iris/qml/inir/services/GlobalActions.qml",
-      "sha256": "e6106bf138762742fc752494ab0fab103b7ef0d2091eac8e565fd5e72cf71653",
+      "sha256": "928915facaecbbae970ca4e84db2722223ac4df34a9448dee3870c5a59d0b110",
       "reason": "Search keywords of the package actions; nothing is run.",
       "expires": "2027-06-13"
     },
@@ -536,7 +529,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/iris/tests/test_helper.py",
-      "sha256": "174b3e1809608af533a8d9f9bde85ff455a1db8338e01b1a0764eefb966a8446",
+      "sha256": "ab3ff6c5c9c4de9a41ca6994f4690039f167dbdc932c04de48974b04f0fafea7",
       "reason": "The test's fake package managers and the calls it expects from them.",
       "expires": "2027-06-13"
     },
@@ -545,6 +538,20 @@
       "path": "subshells/iris/tests/test_modular.py",
       "sha256": "6e882f417fd055e173616732e41517fcb1c7d0d91af373d585345dba7c2c8fa5",
       "reason": "A test string naming a package manager; nothing is run.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/data/scripts/programs/programs.py",
+      "sha256": "1d4ce726a24dc67686b3796edc79edb9d37558250628e0792c9d0d61d6084a75",
+      "reason": "The Programs app reads what is installed with these package tools, without root, and removes through ryoku-pkg-remove.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/ii-p3drovfx/qml/apps/programs/components/ProgramsStyle.qml",
+      "sha256": "a9f8590db522dac186b631cd8522d4a2a13eff6e92890b60d2226f2e5cec450e",
+      "reason": "The label shown for a program that came from a package tool; nothing is run.",
       "expires": "2027-06-13"
     }
   ]

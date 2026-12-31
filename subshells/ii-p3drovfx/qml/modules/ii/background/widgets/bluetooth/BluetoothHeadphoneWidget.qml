@@ -67,7 +67,15 @@ AbstractBackgroundWidget {
                     NumberAnimation { duration: 300 }
                 }
 
-                readonly property string headphoneImageSource: Qt.resolvedUrl("../../../../../assets/images/devices/pixel_headphone1.png")
+                readonly property string headphoneImageSource: MakerPictures.url("pixel_headphone1.png")
+
+                MaterialSymbol { // Ryoku: until the maker's picture is fetched
+                    anchors.centerIn: parent
+                    visible: parent.headphoneImageSource === ""
+                    text: "headphones"
+                    iconSize: Math.min(parent.width, parent.height) * 0.5
+                    color: Appearance.colors.colOnSurfaceVariant
+                }
 
                 // Raw Headphone Image Source
                 Item {

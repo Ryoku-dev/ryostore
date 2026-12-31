@@ -13,10 +13,10 @@ from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.upstream import cli
 from ryostore_tools.upstream.github import GitHub, GitHubError, PullRequestRefused, update_body
-from ryostore_tools.upstream.model import ANNOUNCEMENT, Integration, UpstreamError
-from ryostore_tools.upstream.repository import BOT_EMAIL, advance_branch, git
+from ryostore_tools.upstream.model import ANNOUNCEMENT, REPORT, Integration, UpstreamError
+from ryostore_tools.upstream.repository import BOT_EMAIL, advance_branch, draft_landed, git, released_version
 from ryostore_tools.upstream.source import GitSource
-from ryostore_tools.upstream.apply import apply_plan
+from ryostore_tools.upstream.apply import apply_plan, bumped
 from ryostore_tools.upstream.merge import UpdatePlan
 
 
@@ -193,6 +193,44 @@ class RepositoryTests(unittest.TestCase):
         self.assertEqual((item / "item.toml").read_bytes(), before)
         self.assertFalse((item / "data/upstream/integration.json").exists())
 
+    def test_a_version_is_bumped_once_and_no_download_is_paused(self):
+        released = 'version = "1.1.1"\n'
+        self.assertEqual(bumped(released, "1.1.1"), 'version = "1.1.2"\n')
+        self.assertEqual(bumped('version = "1.1.2"\n', "1.1.1"), 'version = "1.1.2"\n')
+        self.assertEqual(bumped(released, None), 'version = "1.1.2"\n')
+        item = self.root / "subshells/python"
+        item.mkdir(parents=True, exist_ok=True)
+        (item / "item.toml").write_text(released)
+        self.commit("Release")
+        self.assertEqual(released_version(self.root, "HEAD", "python"), "1.1.1")
+        self.assertIsNone(released_version(self.root, "HEAD", "missing"))
+
+    def test_a_draft_that_landed_by_hand_is_closed_and_its_branch_deleted(self):
+        base = git(self.root, "rev-parse", "HEAD").stdout.strip()
+        self.assertFalse(draft_landed(self.root, base, "python"))  # no draft anywhere
+        git(self.root, "update-ref", "refs/remotes/origin/upstream/python", base)
+        self.assertTrue(draft_landed(self.root, base, "python"))
+        client = OfflineGitHub()
+        client.request = mock.Mock(side_effect=[{"object": {"sha": base}}, [{"number": 7, "base": {"ref": "unstable-dev"}}], {}, {}, None])
+        client.close_landed(self.root, "upstream/python", "unstable-dev")
+        self.assertEqual([call.args[0] for call in client.request.call_args_list], ["GET", "GET", "POST", "PATCH", "DELETE"])
+        # somebody pushed since: nothing is closed
+        client.request = mock.Mock(side_effect=[{"object": {"sha": "f" * 40}}])
+        client.close_landed(self.root, "upstream/python", "unstable-dev")
+        self.assertEqual(client.request.call_count, 1)
+
+    def test_a_draft_somebody_worked_on_is_not_closed(self):
+        base = git(self.root, "branch", "--show-current").stdout.strip()
+        git(self.root, "switch", "-q", "-c", "upstream/python")
+        (self.root / "hand-merge.qml").write_text("finished by a person\n")
+        self.commit("Finish a hand merge")
+        git(self.root, "update-ref", "refs/remotes/origin/upstream/python", "HEAD")
+        git(self.root, "switch", "-q", base)
+        (self.root / "elsewhere.qml").write_text("the base moved on\n")
+        self.commit("Other work")
+        advance_branch(self.root, base, "python")  # merges the base into the draft
+        self.assertFalse(draft_landed(self.root, base, "python"))
+
     def test_manual_pr_notes_are_preserved(self):
         current = "Maintainer notes\n<!-- ryoku-upstream:start -->old<!-- ryoku-upstream:end -->\nMore notes"
         updated = update_body(current, "new analysis")
@@ -357,7 +395,7 @@ class RepositoryTests(unittest.TestCase):
         client.notice("7", "unstable-dev")
         body = issues[0]["body"]
         self.assertIn("| iris | 2 commits, 1 port file touched, 1 conflict, 1 problem to fix | `upstream/iris` |", body)
-        self.assertIn("?expand=1&title=%5Bupstream%5D%20Update%20iris", body)
+        self.assertIn("?expand=1&title=Update%20iris", body)
         self.assertNotIn("python", body)
         self.assertIn("Allow GitHub Actions to create and approve pull requests", body)
         reports["python"] = {"changes": [], "conflicts": [], "todo": [], "upstreamCommits": []}
@@ -386,9 +424,11 @@ class RepositoryTests(unittest.TestCase):
         args = mock.Mock(command="publish", item="python", root=str(self.root), base="main")
         (self.root / "subshells/python" / ANNOUNCEMENT).parent.mkdir(parents=True, exist_ok=True)
         (self.root / "subshells/python" / ANNOUNCEMENT).write_text("notes")
+        (self.root / "subshells/python" / REPORT).write_text(json.dumps({"upstreams": [{"repo": "example/shell"}], "conflicts": []}))
+        (self.root / "subshells/python/item.toml").write_text('name = "Python"\n')
         with mock.patch.dict("os.environ", {"GITHUB_REPOSITORY": "example/store", "GH_TOKEN": "t"}), \
              mock.patch.object(cli, "GitHub") as client_class, mock.patch("builtins.print"):
-            client = client_class.return_value = mock.Mock()
+            client = client_class.return_value = mock.Mock(repository="example/store")
             client.publish.side_effect = PullRequestRefused("POST", "/repos/example/store/pulls", 403, "not permitted")
             self.assertEqual(cli.update(args, self.root, self.root / "subshells/python", mock.Mock()), 0)
             client.publish.side_effect = GitHubError("POST", "/repos/example/store/anything", 403, "other")

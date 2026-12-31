@@ -1,14 +1,15 @@
 #!/usr/bin/env -S /bin/sh -c "source \$(eval echo \$ILLOGICAL_IMPULSE_VIRTUAL_ENV)/bin/activate&&exec python -E \"\$0\" \"\$@\""
-import argparse, re, os, tempfile
+import argparse, json, re, os, tempfile
 
 def format_value(value):
     if value in ('true', 'false'): return value
     try:
         float(value)
         return value
-    except ValueError: return f'"{value}"'
+    except ValueError: return json.dumps(value, ensure_ascii=False)  # the file is run as Lua
 
 def build_nested_structure(key_parts, value):
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+', key_parts[0]): raise ValueError(f'bad option key: {key_parts[0]!r}')
     if len(key_parts) == 1: return f'{key_parts[0]}={format_value(value)}'
     return f'{key_parts[0]}={{{build_nested_structure(key_parts[1:], value)}}}'
 
@@ -26,7 +27,8 @@ def edit_hyprland_config(file_path, set_args, reset_args, add_lines=None, remove
     for k in list(set_dict.keys()) + list(reset_set):
         parts = k.split(':')
         if len(parts) > 1:
-            patterns[k] = re.compile(rf'^\s*hl\.config\(\{{\s*{r"\s*\{".join([rf"\s*{re.escape(p)}\s*=" for p in parts])}')
+            nested = r"\s*\{".join([rf"\s*{re.escape(p)}\s*=" for p in parts])  # no backslash inside an f-string before 3.12
+            patterns[k] = re.compile(rf'^\s*hl\.config\(\{{\s*{nested}')
         else:
             patterns[k] = re.compile(rf'^\s*hl\.config\(\{{\s*{re.escape(parts[0])}\s*=')
 

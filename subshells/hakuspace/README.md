@@ -58,6 +58,10 @@ and font). Hub renders them on its Subshell settings page from
 `data/settings/hakuspace-settings.json`. Idle, light and dark, and notification
 popups and their timing are Ryoku's and are not offered here.
 
+The Cava underbar is off until you turn it on (Status Bar page, Underbar). It
+draws Ryoku's spectrum along the edge you pick, behind your windows, while
+HakuSpace's bar is up.
+
 Interface sounds are off until you turn them on (Sounds page). While they are on,
 one small Python process from the item plays them; it uses no network.
 
@@ -86,14 +90,16 @@ Ryoku already does these, so the item does not:
 
 These need something Ryoku does not ship or host yet:
 
-- the AI agent panel (it needs an outside agent program and account);
 - window modes and the title bar plugin (`hyprbar`, a Hyprland plugin);
 - wired screen sharing (needs `wl-mirror`);
-- the Cava underbar (a second Quickshell process with its own cava); the bar's
-  audio wave uses Ryoku's spectrum instead;
-- removable drives in the dock;
-- the image editor (screenshot notifications open the file in the default app);
+- the Cava underbar's Dynamic position (following the bar's edge);
 - video wallpaper playback and cache settings (Ryogami's own).
+
+## Known limit
+
+With no 3D acceleration (a virtual machine without it), opening the window
+overview can restart Ryoku's shell: the live window pictures ask the compositor
+for something it does not offer there. Ryoku's own window previews do the same.
 
 ## Following upstream
 

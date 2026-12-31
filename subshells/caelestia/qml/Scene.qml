@@ -7,6 +7,7 @@ import "daemons" as Daemons
 import "modules/drawers" as Drawers
 import "config" as CaelestiaConfig
 import "port" as Port
+import "port/scheme" as CaelestiaScheme
 import "port/state" as CaelestiaState
 import "services" as CaelestiaServices
 
@@ -141,6 +142,8 @@ Item {
             Daemons.BatteryMonitor {}
             Daemons.GameMode {}
             Port.RyokuDaemon {}
+            CaelestiaScheme.SmartScheme {}
+            Port.WallpaperTransitions {}
         }
     }
 }

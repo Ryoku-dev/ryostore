@@ -27,8 +27,8 @@ HostedPanel {
     readonly property real cardRadius: Math.min(ThemeBackend.borderRadius, root.s(14))
 
     readonly property color briColor: Qt.lighter(ThemeBackend.mauve, 1.1)
-    readonly property color volColor: Qt.lighter(ThemeBackend.sapphire, 1.5)
-    readonly property color profileColor: Qt.lighter(ThemeBackend.blue, 1.55)
+    readonly property color volColor: ThemeBackend.lift(ThemeBackend.sapphire, 1.5)
+    readonly property color profileColor: ThemeBackend.lift(ThemeBackend.blue, 1.55)
     readonly property int batCapacity: SysData.batteryCapacity
     readonly property bool isCharging: SysData.isCharging
     readonly property string batStatus: SysData.batteryStatus

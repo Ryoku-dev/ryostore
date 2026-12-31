@@ -45,13 +45,19 @@ Text {
     readonly property bool filled: root.fill >= 0.5
     readonly property var solarFiles: IconMap.candidates(root.name, root.filled, mt.iconStyle)
 
-    // Which of solarFiles is being tried; one past the last = none exists.
+    // Ryoku: an icon only a plugin names comes from the maker's pack (plugin-repos.py icons()).
+    readonly property string packs: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share")
+        + "/ryoku/community-parts/tansu/packs/"
+    readonly property var sources: root.solarFiles.map(f => Directories.asset(f))
+        .concat(root.solarFiles.map(f => root.packs + f.replace("icons/", "icons-")))
+
+    // Which of sources is being tried; one past the last = none exists.
     property int attempt: 0
     onSolarFilesChanged: root.attempt = 0
 
     width: drawSize
     height: drawSize
-    text: root.attempt >= root.solarFiles.length ? name : ""
+    text: root.attempt >= root.sources.length ? name : ""
     color: mt.classicFor(root) ? mt.pInk : mt.ink
     // SVG icons already fit their bounds. Clipping their image child can hide
     // them during the phone animation; retain clipping for the font fallback.
@@ -77,15 +83,15 @@ Text {
         y: Math.floor((root.height - face) / 2)
         width: face
         height: face
-        visible: root.attempt < root.solarFiles.length && root.name !== ""
+        visible: root.attempt < root.sources.length && root.name !== ""
         color: root.color
         fillMode: Image.PreserveAspectFit
         mipmap: true
         sourceSize: Qt.size(face * (Math.ceil(Screen.devicePixelRatio) + 1), face * (Math.ceil(Screen.devicePixelRatio) + 1))
-        source: root.name === "" || root.attempt >= root.solarFiles.length ? ""
-            : "file://" + Directories.asset(root.solarFiles[root.attempt])
+        source: root.name === "" || root.attempt >= root.sources.length ? ""
+            : "file://" + root.sources[root.attempt]
         onStatusChanged: {
-            if (status === Image.Error && root.attempt < root.solarFiles.length)
+            if (status === Image.Error && root.attempt < root.sources.length)
                 Qt.callLater(() => root.attempt++)
         }
     }

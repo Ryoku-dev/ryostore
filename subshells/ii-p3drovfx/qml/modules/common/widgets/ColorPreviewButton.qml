@@ -8,6 +8,7 @@ import "."
 import "../functions"
 import "../../../ryoku"
 import "../../../services/themePreview"
+import "../../../services/themePreview/ThemePreviewLogic.js" as PreviewLogic
 
 RippleButton {
     id: root
@@ -20,11 +21,11 @@ RippleButton {
 
     property bool builtInTheme: false
     readonly property string builtInThemeFilePath: builtInThemeDirectory + "/" + colorScheme + ".json"
-    readonly property string builtInThemeCommand: `jq -r '.primary, .primary_container, (.tertiary // .secondary)' ${builtInThemeFilePath}`
+    readonly property string builtInThemeCommand: `jq -r '.primary, .primary_container, (.tertiary // .secondary)' ${PreviewLogic.shellQuote(builtInThemeFilePath)}`
 
     property bool customTheme: false
     readonly property string customThemeFilePath: customThemeDirectory + "/" + colorScheme + ".json"
-    readonly property string customThemeCommand: `jq -r '.primary, .primary_container, (.tertiary // .secondary)' ${customThemeFilePath}`
+    readonly property string customThemeCommand: `jq -r '.primary, .primary_container, (.tertiary // .secondary)' ${PreviewLogic.shellQuote(customThemeFilePath)}`
 
     // The image the shell is actually showing - which is the shipped default
     // when the user has not chosen a wallpaper yet, not "no wallpaper". Without
@@ -37,7 +38,7 @@ RippleButton {
     // scheme-auto is passed through: the script resolves it from the image the
     // same way switchwall does, instead of always previewing tonal spot.
     readonly property string fullCommand: activeWallpaperPath !== ""
-        ? `${scriptPath} --path "${activeWallpaperPath}" --scheme ${colorScheme} --preview`
+        ? `${PreviewLogic.shellQuote(scriptPath)} --path ${PreviewLogic.shellQuote(activeWallpaperPath)} --scheme ${PreviewLogic.shellQuote(colorScheme)} --preview`
         : ""
 
     // Widget color previews receive their colors directly and do not need a

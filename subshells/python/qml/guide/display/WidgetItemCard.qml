@@ -77,6 +77,8 @@ Rectangle {
             size: rootObj.s(28)
             cornerRadius: Math.min(ThemeBackend.borderRadius, rootObj.s(8))
             buttonIcon: "󰏫"
+            // A plugin widget has no Customize sheet; its options are on its plugin's page.
+            visible: !!WidgetSync.face(widgetItemCard.modelData.wId || widgetItemCard.modelData.id)
             iconFontSize: rootObj.s(14)
             accentColor: ThemeBackend.surface1
             textColor: ThemeBackend.text

@@ -1731,6 +1731,112 @@
         "interval": "15 dakikada bir"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "Yükle",
+        "cancel": "İptal",
+        "permissions": "Bu eklenti şunlara erişim istiyor",
+        "no_permissions": "Bu eklenti izin istemiyor",
+        "failed": "Eklenti okunamadı",
+        "installing": "Eklenti kuruluyor...",
+        "updating": "Eklenti güncelleniyor..."
+      },
+      "installed": {
+        "title": "Yüklü eklentiler",
+        "count": "{count} yüklü",
+        "empty": "Henüz eklenti yüklenmedi",
+        "empty_marketplace": "Mağazada eklenti bulun",
+        "browse": "Eklentilere göz at",
+        "filter": "Kurulu eklentileri filtrele",
+        "no_results": "Aramanızla eşleşen eklenti yok"
+      },
+      "update": {
+        "check": "Güncellemeleri denetle",
+        "none": "Tüm eklentiler güncel",
+        "available": "{count} güncelleme var",
+        "button": "Güncelle",
+        "all": "Tümünü güncelle",
+        "new_permissions": "Bazı güncellemeler yeni izinler istiyor",
+        "others": "Diğerlerini güncelle"
+      },
+      "source": {
+        "bundled": "Dahili",
+        "nix": "Nix"
+      },
+      "problems_count": "{count} sorun",
+      "safe": {
+        "title": "Tüm eklentileri devre dışı bırak",
+        "desc": "Hiçbir eklentiyi yüklemez, kabuk düzgün çalışmadığında işe yarar",
+        "env_notice": "Güvenli mod SERPANTINUM_NO_PLUGINS=1 ile etkin",
+        "paused_notice": "Tüm eklentiler duraklatıldı",
+        "reenable": "Yeniden etkinleştir",
+        "crash_notice": "Kabuk art arda iki kez çöktü, bu yüzden eklentiler siz açana veya kabuğu yeniden başlatana kadar kapalı"
+      },
+      "problems": "Sorunlar",
+      "revoked_notice": "Yüklenmedi, bu eklenti geri çekildi",
+      "unchecked_notice": "Serpantinum tarafından denetlenmedi. Yalnızca terminalden güncellenebilir",
+      "permissions": "İzinler",
+      "unknown_permission": "Bilinmeyen izin",
+      "reload": "Yeniden yükle",
+      "open_folder": "Klasörü aç",
+      "open_log": "Günlüğü aç",
+      "remove": "Kaldır",
+      "remove_data": "Verilerle birlikte kaldır",
+      "confirm_click": "Onaylamak için tekrar tıklayın",
+      "settings": "Eklenti ayarları",
+      "settings_unavailable": "Ayarlarını görmek için eklentiyi etkinleştirin",
+      "contributions": "Sağladıkları",
+      "contrib": {
+        "barModules": "Çubuk modülleri",
+        "widgets": "Widget'lar",
+        "windows": "Pencereler",
+        "popups": "Açılır pencereler",
+        "launcher": "Başlatıcı sağlayıcıları",
+        "quickActions": "Hızlı eylemler",
+        "settingsTabs": "Ayar sekmeleri",
+        "settingsCards": "Ayar kartları",
+        "menuItems": "Menü öğeleri",
+        "additions": "Pencerelere eklenenler",
+        "ipc": "IPC yöntemleri"
+      },
+      "additions": {
+        "title": "Kabuğun pencerelerinde",
+        "desc": "Görmek istemediklerinizi kapatın",
+        "desktop_menu": "Masaüstü menüsü"
+      },
+      "managed_nix": "Nix tarafından yönetiliyor",
+      "live_reload": "Canlı yenileme",
+      "badge": {
+        "checked": "Denetlendi",
+        "local": "Yerel",
+        "unchecked": "Denetlenmedi",
+        "revoked": "Geri çekildi",
+        "disabled": "Devre dışı"
+      },
+      "popup": {
+        "title": "Bu eklenti yüklensin mi?",
+        "update_title": "Bu eklenti güncellensin mi?",
+        "already": "Bu eklenti zaten yüklü",
+        "done": "Eklenti yüklendi",
+        "checked": "Serpantinum tarafından denetlendi",
+        "adds": "Neler ekliyor",
+        "new": "Yeni",
+        "no_sandbox": "Eklentiler korumalı alanda çalışmaz. Sizin tüm erişiminizle çalışırlar; bir izni kapatmak yalnızca kabuğun buna karşılık gelen yardımcısını kapatır.",
+        "open_settings": "Ayarları aç",
+        "close": "Kapat",
+        "failed": "Eklenti yüklenemedi",
+        "not_approved": "Buradan yalnızca mağazadaki eklentiler yüklenebilir",
+        "revoked": "Bu eklenti mağazadan geri çekildi",
+        "updated": "Eklenti güncellendi",
+        "updated_many": "Eklentiler güncellendi",
+        "reloading": "Kabuk yeniden yükleniyor..."
+      },
+      "programs": {
+        "title": "Kullandığı programlar",
+        "missing": "yüklü değil",
+        "optional": "isteğe bağlı"
+      }
+    },
     "ryoku": {
       "not_offered": "Ryoku'da sunulmuyor"
     }

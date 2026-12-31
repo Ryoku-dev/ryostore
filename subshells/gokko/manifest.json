@@ -126,7 +126,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "6253ae2356b1ca0cbef8876341fce60c755a386e70239d8d1cb092c360e96fdd",
+      "sha256": "8e7bf0861a362c07ff2bcef7a9408f0dc98768d96b024480af9da82b251c7d7d",
       "size": 35575,
       "source": "data/keybindings.json"
     },
@@ -310,7 +310,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "668a8985691f9be8bb22abf4c9727e9a1f066e643856421e1c49b5e9f4f13b0d",
+      "sha256": "bd4822c74a0b0b317c8f67515d2b6020bb9db47cd0f70eb9897ebec1755ed4ad",
       "size": 4120,
       "source": "item.toml"
     },
@@ -1235,6 +1235,14 @@
       "source": "qml/maclock/fade.frag.qsb"
     },
     {
+      "destination": "qml/maclock/fonts/LICENSE-OpenRunde.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "size": 4380,
+      "source": "qml/maclock/fonts/LICENSE-OpenRunde.txt"
+    },
+    {
       "destination": "qml/maclock/fonts/OpenRunde-Regular.otf",
       "install": true,
       "mode": "0644",
@@ -1566,8 +1574,8 @@
       "destination": "qml/macshell/MacDock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c2ff48992a710ac96839dec7a33e4de6abc02909f991b3c555b18853c6f77c6d",
-      "size": 369005,
+      "sha256": "c94a39a272187e37a644107b03eba292f6f283703623ee5aecc2fa46e0a60f74",
+      "size": 368973,
       "source": "qml/macshell/MacDock.qml"
     },
     {
@@ -1811,6 +1819,14 @@
       "source": "qml/macshell/assets/credits/vsoultann.png"
     },
     {
+      "destination": "qml/macshell/assets/fonts/LICENSE-OpenRunde.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "size": 4380,
+      "source": "qml/macshell/assets/fonts/LICENSE-OpenRunde.txt"
+    },
+    {
       "destination": "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
       "install": true,
       "mode": "0644",
@@ -2030,16 +2046,16 @@
       "destination": "qml/macshell/lang/es.js",
       "install": true,
       "mode": "0644",
-      "sha256": "d6c16b712ffddd2657b6ac57a43a8cda1f1ef0716291282cdf5b0c8d2d2e809c",
-      "size": 38440,
+      "sha256": "84f8aff070ce05550254e18a9be8ac4911037363f33e01a47545b35c6031c069",
+      "size": 38376,
       "source": "qml/macshell/lang/es.js"
     },
     {
       "destination": "qml/macshell/lang/ru.js",
       "install": true,
       "mode": "0644",
-      "sha256": "f77e2deaab297cfcba0553655ab0bf546d8f8b0552b5b39a42ffe06b80173f46",
-      "size": 48930,
+      "sha256": "b4da1167e6b11cac3f1313c9bdafe5f5c286354ea19dd855d57b72ecaeff996f",
+      "size": 48870,
       "source": "qml/macshell/lang/ru.js"
     },
     {
@@ -2414,7 +2430,7 @@
   "id": "gokko",
   "parts": {
     "bar": {
-      "bytes": 5970791,
+      "bytes": 5970635,
       "files": [
         "qml/components/bar/gokko/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -2563,7 +2579,7 @@
       ]
     },
     "clipboard/gokko-clipboard": {
-      "bytes": 5971001,
+      "bytes": 5970845,
       "files": [
         "qml/components/clipboard/gokko-clipboard/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -2785,7 +2801,7 @@
       ]
     },
     "desktop": {
-      "bytes": 10889036,
+      "bytes": 10897640,
       "files": [
         "bin/gokko-icons.py",
         "data/KEYBINDINGS.md",
@@ -2933,6 +2949,7 @@
         "qml/maclock/contourglow.frag.qsb",
         "qml/maclock/fade.frag",
         "qml/maclock/fade.frag.qsb",
+        "qml/maclock/fonts/LICENSE-OpenRunde.txt",
         "qml/maclock/fonts/OpenRunde-Regular.otf",
         "qml/maclock/fonts/OpenRunde-Semibold.otf",
         "qml/maclock/glasstext.frag",
@@ -3005,6 +3022,7 @@
         "qml/macshell/assets/credits/0-ss.jpg",
         "qml/macshell/assets/credits/aethctl.png",
         "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/LICENSE-OpenRunde.txt",
         "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
         "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
         "qml/macshell/assets/idle-music-note.png",
@@ -3070,7 +3088,7 @@
       ]
     },
     "desktopWidgets/gokko-widgets": {
-      "bytes": 5972548,
+      "bytes": 5972392,
       "files": [
         "qml/components/desktopWidgets/gokko-widgets/Widget.qml",
         "qml/components/desktopWidgets/gokko-widgets/roster.json",
@@ -3219,7 +3237,7 @@
       ]
     },
     "dock/gokko-dock": {
-      "bytes": 5971069,
+      "bytes": 5970913,
       "files": [
         "qml/components/dock/gokko-dock/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3367,7 +3385,7 @@
       ]
     },
     "launcher/gokko-spotlight": {
-      "bytes": 5971895,
+      "bytes": 5971739,
       "files": [
         "qml/components/launcher/gokko-spotlight/Main.qml",
         "qml/components/launcher/gokko-spotlight/Preview.qml",
@@ -3537,7 +3555,7 @@
       ]
     },
     "osd/gokko-osd": {
-      "bytes": 5971198,
+      "bytes": 5971042,
       "files": [
         "qml/components/osd/gokko-osd/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3685,7 +3703,7 @@
       ]
     },
     "overview/gokko-switcher": {
-      "bytes": 5971046,
+      "bytes": 5970890,
       "files": [
         "qml/components/overview/gokko-switcher/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -3935,7 +3953,7 @@
       ]
     },
     "sidebar/gokko-control-center": {
-      "bytes": 5971362,
+      "bytes": 5971206,
       "files": [
         "qml/components/sidebar/gokko-control-center/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -4083,7 +4101,7 @@
       ]
     },
     "wallpaperPicker/gokko-wallpapers": {
-      "bytes": 5971045,
+      "bytes": 5970889,
       "files": [
         "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
         "qml/gokko/enhanced/AppFolderTile.qml",
@@ -5024,5 +5042,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "0.7.4"
+  "version": "0.7.5"
 }

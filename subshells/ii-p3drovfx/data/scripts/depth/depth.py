@@ -70,7 +70,7 @@ class Root:
         return self.models / entry["file"]
 
     def runtime_ready(self):
-        return (self.runtime / "onnxruntime" / "__init__.py").exists()
+        return (self.runtime / "onnxruntime" / "__init__.py").exists() or importlib.util.find_spec("onnxruntime") is not None
 
     def installed_models(self):
         return [m["id"] for m in CATALOG["models"] if self.model_file(m).exists()]

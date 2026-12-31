@@ -254,7 +254,7 @@ Item {
 
     // Ryoku: the font is Ryoku's one system font, and a colour theme the catalogue
     // knows applies as its store preset, the way the Theme tab applies it.
-    function applyRyokuLook(settings) {
+    function applyRyokuLook(settings, label) {
         let theme = (settings && settings.theme && typeof settings.theme === "object") ? settings.theme : {};
         let font = String(theme.fontFamily || "");
         if (font !== "" && font !== Config.globalFontFamily) Config.setGlobalFontFamily(font);
@@ -263,6 +263,14 @@ Item {
         if (match && match.preset && match.preset !== ThemeBackend.appliedPreset) {
             Quickshell.execDetached(["ryoku-shell", "shells", "apply", "python", match.preset]);
         }
+        if (Object.keys(theme).length === 0) return;
+        // A palette the catalogue does not know colours Python's own surfaces, as a
+        // theme made in the editor does. Ryoku's palette is not touched.
+        let source = theme.colors || (theme.customTheme || {}).colors || {};
+        let colors = {};
+        for (let key in (match || theme.matugen === true) ? {} : source)
+            if (/^[a-z0-9_]{1,24}$/.test(key) && /^#[0-9a-fA-F]{6}$/.test(String(source[key]))) colors[key] = String(source[key]);
+        Config.setSetting("theme.customTheme", Object.keys(colors).length > 0 ? { "name": String(label || "Preset"), "colors": colors } : null);
     }
 
     // Ryoku: what upstream's URL handler (scripts/preset_url.sh) received, pasted or
@@ -361,7 +369,7 @@ Item {
         let screen = Quickshell.screens.length > 0 ? Quickshell.screens[0] : null;
         if (screen) root.applyWidgets(screen.name.replace(/[^a-zA-Z0-9_-]/g, "_"), root.fitWidgets(widgets, preset, settings, screen));
         root.applyLockscreen(root.withLockImages(root.sanitizeLockscreen(preset.lockscreen), preset));
-        root.applyRyokuLook(settings);
+        root.applyRyokuLook(settings, preset.name);
         // Ryoku: the wallpaper (or the video) lives in the preset's folder, outside
         // Ryogami's library, so Wallpaper imports it there and sets it on every screen.
         let video = root.videoFile(preset);

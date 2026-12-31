@@ -4,6 +4,7 @@ import shell.services as Services
 import "../../.."
 import "../../../ryoku"
 import "../../../modules/common"
+import "../../../services"
 import "../../../modules/ii/background/widgets"
 
 // The ii-p3drovfx desktopWidgets entry: one instance per roster record. Ryoku's
@@ -52,7 +53,12 @@ Item {
     // inside this slot's creation fails for good and the clocks read nothing.
     // PanelHost.boot() builds them on an event-loop turn of its own first.
     readonly property bool ready: PanelHost.booted
-    readonly property url faceUrl: adapter.ready && adapter.faceId.length > 0 ? WidgetsRegistry.getQmlPath(adapter.faceId) : ""
+    // Slot n shows the n-th widget made by others that is installed and on (ii settings, Widgets).
+    readonly property int communitySlot: adapter.faceId.startsWith("community_") ? Number(adapter.faceId.slice(10)) : 0
+    readonly property var community: adapter.ready && adapter.communitySlot > 0
+        ? (WidgetExtensionManager.getRegistryEntries()[adapter.communitySlot - 1] ?? null) : null
+    readonly property url faceUrl: adapter.community?.qmlPath
+        ?? (adapter.ready && adapter.faceId.length > 0 ? WidgetsRegistry.getQmlPath(adapter.faceId) : "")
     // Compiled off the main thread: a face pulls in a deep tree of its own.
     readonly property Component faceComp: adapter.faceUrl.toString().length > 0
         ? Qt.createComponent(adapter.faceUrl, Component.Asynchronous) : null
@@ -101,6 +107,13 @@ Item {
             "scaledScreenWidth": adapter._screenW,
             "scaledScreenHeight": adapter._screenH
         });
+        if (adapter.faceItem !== null && adapter.community !== null) {
+            // upstream's two inputs, for a widget that declares them
+            if ("widgetExtensionId" in adapter.faceItem)
+                adapter.faceItem.widgetExtensionId = adapter.community.extId;
+            if ("widgetConfig" in adapter.faceItem)
+                adapter.faceItem.widgetConfig = Qt.binding(() => WidgetExtensionManager.widgetConfigs[adapter.community?.extId] ?? ({}));
+        }
         if (adapter.faceItem === null)
             console.warn("ii face", adapter.faceId, "could not be created:", comp.errorString());
         else
@@ -124,6 +137,9 @@ Item {
     Component.onCompleted: {
         if (!adapter.ready)
             Qt.callLater(() => PanelHost.boot());
+        // Without ii's desktop extras nothing else runs the start check that lets others' widgets load.
+        if (adapter.faceId.startsWith("community_") && !ExtensionManager.startAsked)
+            Qt.callLater(() => ExtensionManager.load());
         adapter.create();
     }
 

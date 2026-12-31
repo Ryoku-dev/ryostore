@@ -779,6 +779,8 @@ Singleton {
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { gaps_out = '" + Config.options.appearance.gapsOut + "' } })"]);
         }
 
+        HyprlandConfig.overridesGoLast();
+
         if (!(Config.options.appearance.appLaunchAnimation?.managed ?? true))
             return;
         let wsStyle = (Config.options.background?.parallax?.vertical ?? false) ? "slidevert" : "slide";

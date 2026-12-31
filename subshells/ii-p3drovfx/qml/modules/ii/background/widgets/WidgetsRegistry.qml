@@ -1634,6 +1634,46 @@ Singleton {
             "icon": "search",
             "description": Translation.tr("Launcher search with three shortcuts you can customize."),
             "configPage": "widgets/DesktopNeuralWidgetConfig.qml"
+        },
+        {
+            "widgetId": "community_1",
+            "name": Translation.tr("Community widget 1"),
+            "category": "Utility",
+            "qmlPath": Qt.resolvedUrl("community/CommunitySlotWidget.qml"),
+            "icon": "extension",
+            "description": Translation.tr("Slot 1 for a desktop widget made by others.")
+        },
+        {
+            "widgetId": "community_2",
+            "name": Translation.tr("Community widget 2"),
+            "category": "Utility",
+            "qmlPath": Qt.resolvedUrl("community/CommunitySlotWidget.qml"),
+            "icon": "extension",
+            "description": Translation.tr("Slot 2 for a desktop widget made by others.")
+        },
+        {
+            "widgetId": "community_3",
+            "name": Translation.tr("Community widget 3"),
+            "category": "Utility",
+            "qmlPath": Qt.resolvedUrl("community/CommunitySlotWidget.qml"),
+            "icon": "extension",
+            "description": Translation.tr("Slot 3 for a desktop widget made by others.")
+        },
+        {
+            "widgetId": "community_4",
+            "name": Translation.tr("Community widget 4"),
+            "category": "Utility",
+            "qmlPath": Qt.resolvedUrl("community/CommunitySlotWidget.qml"),
+            "icon": "extension",
+            "description": Translation.tr("Slot 4 for a desktop widget made by others.")
+        },
+        {
+            "widgetId": "community_5",
+            "name": Translation.tr("Community widget 5"),
+            "category": "Utility",
+            "qmlPath": Qt.resolvedUrl("community/CommunitySlotWidget.qml"),
+            "icon": "extension",
+            "description": Translation.tr("Slot 5 for a desktop widget made by others.")
         }
     ]
 

@@ -158,7 +158,6 @@ Item {
                     colOnChosen: notesCard.colOnStrong
                     onClicked: {
                         HyprlandGui.openTab("shortcuts");
-                        GlobalStates.openSettingsPage("hyprland");
                     }
                     StyledToolTip {
                         text: Translation.tr("Open Hyprland Shortcuts to enable or edit the Notes keybind.")

@@ -32,7 +32,16 @@ QtObject {
   property real cornerRoundingPower: 2
   // Theme fonts are installed by Omarchy's theme-set; without them a widget
   // keeps the desktop's font.
-  function themeFontUrl(folder, file) { return "" }
+  // Fonts a theme brings: `file` in [font], which `family` names, and `icon-file`
+  // in [bar]. They come with the theme's art (bin/omarchy-theme-extras), whose
+  // folder [fonts] names, and only a font file in it is loaded.
+  property FontLoader themeFont: FontLoader {}
+  property FontLoader themeIcons: FontLoader {}
+  function themeFontUrl(folder, file) {
+    if (!/^[a-z0-9-]+$/.test(String(folder)) || !/^[^\/]+\.(ttf|otf|ttc)$/i.test(String(file))) return ""
+    var data = Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share"
+    return "file://" + data + "/ryoku/community-parts/nomarchy/packs/art-" + folder + "/fonts/" + encodeURIComponent(file)
+  }
   property int gapsOut: Tokens.s2
 
   // ---------------------------------------------------------- state tokens
@@ -280,8 +289,7 @@ QtObject {
   //
   // `fontFamily` defaults to "monospace" so the bar and every nomarchy.Ui
   // component follows the fontconfig alias `omarchy-font-set` writes.
-  // Themes can override per-token via [font] in shell.toml, but the
-  // family stays system-wide.
+  // A theme can set its own lettering in [font] of shell.toml.
   property string fontFamily: "monospace"
 
   // The concrete family `monospace` resolves to right now, e.g.
@@ -372,7 +380,7 @@ QtObject {
       return (isFinite(v) && v > 0) ? Math.round(v) : 0
     }
     // Ryoku: themes bring no icon font of their own.
-    readonly property string iconFamily: ""
+    readonly property string iconFamily:  root.themeIcons.status === FontLoader.Ready ? root.themeIcons.name : ""
     readonly property int iconSlot:       root.barToken("icon-slot",       27)
     readonly property int iconCanvas:     root.barToken("icon-canvas",     16)
     readonly property int iconFont:       root.barToken("icon-font",       13)
@@ -410,6 +418,9 @@ QtObject {
     var nextSpacingScale = 1.0
     var nextSpacingScaleWithFont = true
     var nextBarScaleWithFont = true
+    var nextFamily = "monospace"
+    var nextFontFile = ""
+    var nextIconFile = ""
     var v = values || {}
     for (var fullKey in v) {
       var dot = fullKey.indexOf(".")
@@ -417,13 +428,19 @@ QtObject {
       var section = fullKey.substr(0, dot)
       var key = fullKey.substr(dot + 1)
       var raw = v[fullKey]
-      if (section === "font") {
+      if (section === "font" && key === "family") {
+        nextFamily = String(raw)
+      } else if (section === "font" && key === "file") {
+        nextFontFile = themeFontUrl(v["fonts.folder"], raw)
+      } else if (section === "font") {
         var ival = parseInt(raw, 10)
         if (!isFinite(ival)) continue
         if (key === "base-size") nextBase = ival
         else fontOut[key] = ival
       } else if (section === "bar") {
-        if (key === "scale-with-font") {
+        if (key === "icon-file") {
+          nextIconFile = themeFontUrl(v["fonts.folder"], raw)
+        } else if (key === "scale-with-font") {
           nextBarScaleWithFont = boolToken(raw, nextBarScaleWithFont)
         } else if (key === "size-horizontal" || key === "size-vertical" || key === "notch-height" || key === "notch-width"
           || key === "icon-slot" || key === "icon-canvas" || key === "icon-font"
@@ -457,6 +474,9 @@ QtObject {
     fontOverrides = fontOut
     barOverrides = barOut
     barScaleWithFont = nextBarScaleWithFont
+    themeFont.source = nextFontFile
+    themeIcons.source = nextIconFile
+    fontFamily = nextFamily
     spacingOverrides = spacingOut
     styleOverrides = styleOut
   }

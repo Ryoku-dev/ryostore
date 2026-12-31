@@ -67,7 +67,7 @@ Item {
         OSDIndicator {
             id: indicator
             kind: root.kind === "mic" || root.kind === "brightness" ? root.kind : "volume"
-            value: root.maxValue > 0 ? root.value * 100 / root.maxValue : root.value * 100
+            value: root.value * 100
             muted: root.muted
 
             opacity: root.reveal

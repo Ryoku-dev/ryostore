@@ -3,6 +3,7 @@ import argparse
 import concurrent.futures
 import http.client
 import json
+import queue
 import os
 import re
 import signal
@@ -28,6 +29,8 @@ STATE_LOCK = threading.Lock()
 THREAD_LOCAL = threading.local()
 SSL_CONTEXT = ssl.create_default_context()
 IDLE_TIMEOUT = 600
+PAGES = queue.Queue()
+PAGE_TIMEOUT = 30
 
 
 def handle_signal(_signum, _frame):
@@ -178,6 +181,11 @@ def start_stdin_reader(demand_state, default_batch):
                 if cmd == "pause":
                     PAUSED_EVENT.set()
                     WAKE_EVENT.set()
+                elif cmd == "page":
+                    try:
+                        PAGES.put(json.loads(line[len(cmd):]))
+                    except ValueError:
+                        PAGES.put(None)
                 elif cmd in ("run", "resume"):
                     PAUSED_EVENT.clear()
                     WAKE_EVENT.set()
@@ -252,6 +260,37 @@ def iter_wallhaven_results(query, run_dir, status_out, max_results=0):
         status_out["state"] = "done" if emitted > 0 else "empty"
 
 
+def wait_page(control_file):
+    asked_at = time.monotonic()
+    while not is_stopped(control_file) and time.monotonic() - asked_at < PAGE_TIMEOUT:
+        try:
+            return PAGES.get(timeout=0.25)
+        except queue.Empty:
+            continue
+    return None
+
+
+def iter_plugin_results(session, control_file, status_out):
+    # A plugin's source runs in the shell: ask it for a page, read the answer on stdin.
+    seen = set()
+    page = 0
+    while not is_stopped(control_file):
+        page += 1
+        emit_event({"type": "page", "page": page, "sessionId": session})
+        items = wait_page(control_file)
+        if items is None and not seen:
+            status_out["state"] = "error"
+        found = len(seen)
+        for item in items or []:
+            key = get_ddg_links.normalize_url(item["image"])
+            if key in seen:
+                continue
+            seen.add(key)
+            yield item
+        if len(seen) == found:
+            return
+
+
 def write_meta_atomic(meta_path, session_id, items):
     tmp_path = f"{meta_path}.tmp.{os.getpid()}"
     payload = {"sessionId": session_id, "items": items}
@@ -324,7 +363,9 @@ def run_search(args):
         start_stdin_reader(demand_state, args.batch_size)
 
     status_out = {}
-    if args.provider == "wallhaven":
+    if args.provider == "plugin":
+        source_iter = iter_plugin_results(args.session, control_file, status_out)
+    elif args.provider == "wallhaven":
         source_iter = iter_wallhaven_results(args.query, args.run_dir, status_out, max_results=0)
     else:
         source_iter = get_ddg_links.iter_ddg_results(
@@ -508,7 +549,7 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--query", required=True)
     parser.add_argument("--session", type=int, default=0)
-    parser.add_argument("--provider", choices=("ddg", "wallhaven"), default="ddg")
+    parser.add_argument("--provider", choices=("ddg", "wallhaven", "plugin"), default="ddg")
     parser.add_argument("--search-dir", required=True)
     parser.add_argument("--cache-dir", required=True)
     parser.add_argument("--run-dir", required=True)

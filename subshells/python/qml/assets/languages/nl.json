@@ -1729,6 +1729,112 @@
         "interval": "Elke 15 minuten"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "Installeren",
+        "cancel": "Annuleren",
+        "permissions": "Deze plug-in vraagt toegang tot",
+        "no_permissions": "Deze plug-in vraagt geen rechten",
+        "failed": "De plug-in kon niet worden gelezen",
+        "installing": "Plug-in installeren...",
+        "updating": "Plug-in bijwerken..."
+      },
+      "installed": {
+        "title": "Geïnstalleerde plug-ins",
+        "count": "{count} geïnstalleerd",
+        "empty": "Nog geen plug-ins geïnstalleerd",
+        "empty_marketplace": "Vind plug-ins in de marktplaats",
+        "browse": "Plug-ins bekijken",
+        "filter": "Geïnstalleerde plug-ins filteren",
+        "no_results": "Geen plug-ins komen overeen met je zoekopdracht"
+      },
+      "update": {
+        "check": "Controleren op updates",
+        "none": "Alle plug-ins zijn up-to-date",
+        "available": "Beschikbare updates: {count}",
+        "button": "Bijwerken",
+        "all": "Alles bijwerken",
+        "new_permissions": "Sommige updates vragen om nieuwe machtigingen",
+        "others": "De andere bijwerken"
+      },
+      "source": {
+        "bundled": "Meegeleverd",
+        "nix": "Nix"
+      },
+      "problems_count": "Problemen: {count}",
+      "safe": {
+        "title": "Alle plug-ins uitschakelen",
+        "desc": "Laad geen plug-ins, handig als de shell zich vreemd gedraagt",
+        "env_notice": "Veilige modus is actief via SERPANTINUM_NO_PLUGINS=1",
+        "paused_notice": "Alle plug-ins zijn gepauzeerd",
+        "reenable": "Opnieuw inschakelen",
+        "crash_notice": "De shell is twee keer achter elkaar gecrasht, dus plug-ins blijven uit totdat je ze aanzet of de shell herstart"
+      },
+      "problems": "Problemen",
+      "revoked_notice": "Niet geladen, deze plug-in is ingetrokken",
+      "unchecked_notice": "Niet gecontroleerd door Serpantinum. Bijwerken kan alleen in de terminal",
+      "permissions": "Rechten",
+      "unknown_permission": "Onbekend recht",
+      "reload": "Herladen",
+      "open_folder": "Map openen",
+      "open_log": "Logboek openen",
+      "remove": "Verwijderen",
+      "remove_data": "Verwijderen met gegevens",
+      "confirm_click": "Klik nogmaals om te bevestigen",
+      "settings": "Plug-in-instellingen",
+      "settings_unavailable": "Schakel de plug-in in om de instellingen te zien",
+      "contributions": "Levert",
+      "contrib": {
+        "barModules": "Balkmodules",
+        "widgets": "Widgets",
+        "windows": "Vensters",
+        "popups": "Pop-ups",
+        "launcher": "Launcher-providers",
+        "quickActions": "Snelle acties",
+        "settingsTabs": "Instellingentabbladen",
+        "settingsCards": "Instellingenkaarten",
+        "menuItems": "Menu-items",
+        "additions": "Toevoegingen aan vensters",
+        "ipc": "IPC-methoden"
+      },
+      "additions": {
+        "title": "In de vensters van de shell",
+        "desc": "Zet uit wat je niet wilt zien",
+        "desktop_menu": "Bureaubladmenu"
+      },
+      "managed_nix": "Beheerd door Nix",
+      "live_reload": "Live herladen",
+      "badge": {
+        "checked": "Gecontroleerd",
+        "local": "Lokaal",
+        "unchecked": "Niet gecontroleerd",
+        "revoked": "Ingetrokken",
+        "disabled": "Uitgeschakeld"
+      },
+      "popup": {
+        "title": "Deze plug-in installeren?",
+        "update_title": "Deze plug-in bijwerken?",
+        "already": "Deze plug-in is al geïnstalleerd",
+        "done": "Plug-in geïnstalleerd",
+        "checked": "Gecontroleerd door Serpantinum",
+        "adds": "Wat het toevoegt",
+        "new": "Nieuw",
+        "no_sandbox": "Plug-ins draaien niet in een sandbox. Ze hebben jouw volledige toegang, en een recht uitschakelen zet alleen de bijbehorende hulpfunctie van de shell uit.",
+        "open_settings": "Instellingen openen",
+        "close": "Sluiten",
+        "failed": "De plug-in kon niet worden geïnstalleerd",
+        "not_approved": "Hier kunnen alleen plug-ins uit de marktplaats worden geïnstalleerd",
+        "revoked": "Deze plug-in is uit de marktplaats ingetrokken",
+        "updated": "Plug-in bijgewerkt",
+        "updated_many": "Plug-ins bijgewerkt",
+        "reloading": "Shell herladen..."
+      },
+      "programs": {
+        "title": "Gebruikte programma's",
+        "missing": "niet geïnstalleerd",
+        "optional": "optioneel"
+      }
+    },
     "ryoku": {
       "not_offered": "Niet aangeboden door Ryoku"
     }
