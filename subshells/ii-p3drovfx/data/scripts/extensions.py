@@ -198,8 +198,14 @@ def update(ext_id):
     return {**entry_of(after, manifest), "changed": after["commit"] != part["commit"]}
 
 
+# Extensions that rewrite the files of the maker's apps with an installer of their own. It never runs
+# here: it is left out of the copy that loads, and their "cleanup" command (the same installer) is skipped.
+APP_PATCHERS = {"music-downloader": "scripts/install-music-downloader.py"}
+
+
 def cleanup(path):
-    command = read_manifest(path, os.path.basename(path)).get("cleanup")
+    manifest = read_manifest(path, os.path.basename(path))
+    command = None if manifest["id"] in APP_PATCHERS else manifest.get("cleanup")
     if not command:
         return {}
     try:
@@ -240,6 +246,9 @@ def adapt():
         return
     shutil.rmtree(home / "adapted", ignore_errors=True)
     shutil.copytree(home / "parts", home / "adapted", symlinks=True)
+    for script in APP_PATCHERS.values():
+        for found in (home / "adapted").glob(f"*/{script}"):
+            found.unlink()
     for path in (home / "adapted").rglob("*.qml"):
         if path.is_symlink():
             continue

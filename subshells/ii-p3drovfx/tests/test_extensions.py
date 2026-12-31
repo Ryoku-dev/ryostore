@@ -95,6 +95,26 @@ class OffMeansOff(unittest.TestCase):
         s = open(os.path.join(qml, "services/ExtensionManager.qml"), encoding="utf-8").read()
         self.assertRegex(s, r"function load\(\): void \{\n(\s*//.*\n)*\s*if \(root\.startAsked\)\n\s*return;")
 
+class NoAppPatching(unittest.TestCase):
+    """Music Downloader's installer writes into the shell's own files. It must never run."""
+
+    def test_installer_leaves_the_loaded_copy_and_cleanup_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / "home"
+            part = home / "parts" / "music-downloader"
+            (part / "scripts").mkdir(parents=True)
+            (part / "scripts" / "install-music-downloader.py").write_text("")
+            (part / "extension.json").write_text(json.dumps({
+                "api": 1, "id": "music-downloader", "name": "m", "service": "S.qml",
+                "cleanup": ["sh", "-c", "touch ran"]}))
+            (part / "S.qml").write_text("")
+            with mock.patch.object(extensions.parts, "home_of", lambda item: home), \
+                    mock.patch.dict(os.environ, {"QS_BASE": "file:///x"}):
+                extensions.adapt()
+            self.assertFalse((home / "adapted/music-downloader/scripts/install-music-downloader.py").exists())
+            extensions.cleanup(str(part))
+            self.assertFalse((part / "ran").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

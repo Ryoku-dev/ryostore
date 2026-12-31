@@ -32,6 +32,15 @@ HyprSubPage {
         onClicked: Qt.openUrlExternally("https://github.com/P3DROVFX/ii-p3drovfx/blob/dev/.github/EXTENSIONS.md")
     }
 
+    // Ryoku: what a person should know about one before adding it, by repository name.
+    readonly property var notes: ({
+        "ii-music-downloader": Translation.tr("Changes the maker's own Music app, so its download buttons do not show in Ryoku."),
+        "ii-hyprimate": Translation.tr("Builds a compositor plugin from source and loads that code into Hyprland. Hyprland only.")
+    })
+    function noteFor(repo: var): string {
+        return page.notes[String(repo ?? "").replace(/(\.git)?\/*$/, "").split("/").pop()] ?? "";
+    }
+
     // Ryoku: the catalogue entry waiting for a yes. Nothing is fetched before it.
     property var pending: null
 
@@ -49,6 +58,12 @@ HyprSubPage {
             wrapMode: Text.WordWrap
             font.pixelSize: Appearance.font.pixelSize.smaller
             color: Appearance.colors.colOnSurfaceVariant
+        }
+        NoticeBox {
+            Layout.fillWidth: true
+            visible: page.noteFor(page.pending?.repo) !== ""
+            materialIcon: "info"
+            text: page.noteFor(page.pending?.repo)
         }
 
         RowLayout {
@@ -162,7 +177,7 @@ HyprSubPage {
         Layout.fillWidth: true
         Layout.preferredWidth: 1
         Layout.columnSpan: offer.index === 0 && ExtensionManager.available.length % 2 === 1 ? discoverTiles.columns : 1
-        implicitHeight: 200
+        implicitHeight: page.noteFor(offer.modelData.repo) !== "" ? 244 : 200
 
         symbol: offer.modelData.icon
         shapeOff: offer.engaged ? MaterialShape.Shape.Cookie12Sided : MaterialShape.Shape.Cookie7Sided
@@ -185,6 +200,14 @@ HyprSubPage {
                 extraVisibleCondition: verifiedHover.hovered
                 text: Translation.tr("Verified")
             }
+        }
+        StyledText {
+            Layout.fillWidth: true
+            visible: text !== ""
+            text: page.noteFor(offer.modelData.repo)
+            wrapMode: Text.WordWrap
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: offer.colContent
         }
         StyledText {
             Layout.fillWidth: true
@@ -221,8 +244,11 @@ HyprSubPage {
         Layout.preferredWidth: 1
         // The first one takes the whole row when the rest would leave a hole at the end.
         Layout.columnSpan: tile.index === 0 && ExtensionManager.ids.length % 2 === 1 ? tiles.columns : 1
-        implicitHeight: 200
+        implicitHeight: page.noteFor(tile.entry.repoUrl) !== "" ? 244 : 200
         enabled: !ExtensionManager.busy
+        // Ryoku: it can only work inside Hyprland, so elsewhere there is no switch.
+        readonly property bool usable: tile.modelData !== "hyprimate" || HyprlandData.onHyprland
+        showSwitch: tile.usable
 
         symbol: tile.manifest.icon ?? "extension"
         shapeOn: page.tileShapes[tile.index % page.tileShapes.length]
@@ -231,13 +257,21 @@ HyprSubPage {
             : tile.problem !== "" ? Translation.tr("Could not start. Details are in the shell log.")
             : (tile.manifest.description ?? "")
         checked: tile.entry.enabled ?? false
-        configurable: tile.checked && !!tile.manifest.settings
+        configurable: tile.usable && tile.checked && !!tile.manifest.settings
         onToggled: value => ExtensionManager.setEnabled(tile.modelData, value)
         onConfigureRequested: {
             ExtensionManager.openId = tile.modelData;
             HyprNavigation.open(page, Qt.resolvedUrl("HyprExtensionSettingsPage.qml"));
         }
 
+        StyledText {
+            Layout.fillWidth: true
+            visible: text !== ""
+            text: page.noteFor(tile.entry.repoUrl)
+            wrapMode: Text.WordWrap
+            font.pixelSize: Appearance.font.pixelSize.smaller
+            color: tile.colContent
+        }
         StyledText {
             Layout.fillWidth: true
             text: [tile.manifest.author, tile.manifest.version, tile.entry.isLocal ? Translation.tr("Local folder") : (tile.entry.commit ?? "").slice(0, 7)]
