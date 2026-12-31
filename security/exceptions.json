@@ -45,13 +45,6 @@
     },
     {
       "rule": "edition.distro_tool",
-      "path": "subshells/ii-p3drovfx/data/scripts/filemanager/build_helper.sh",
-      "sha256": "aec31b611c797863eb7250541385334a8fd99a72dd6f0686929b10e888dc1e86",
-      "reason": "The compiler setup instructions print distribution-specific suggestions only.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
       "path": "subshells/ii-p3drovfx/data/scripts/notes/notes_export.py",
       "sha256": "560d558719ad3247d6d0efeb560d9ec4dd48aff45360d7f064838123f7e3bc24",
       "reason": "PDF export errors display instructions for installing an optional converter.",
@@ -62,20 +55,6 @@
       "path": "subshells/ii-p3drovfx/data/scripts/perfOverlay/perf_monitor.py",
       "sha256": "5712e7785e2f27a18958f6cfcfac4232266b3dfc4351465c4f52579ff7c0666e",
       "reason": "Missing optional tools are described by a distribution-specific install hint.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/ii-p3drovfx/qml/modules/common/DevToolsRegistry.qml",
-      "sha256": "32170b76ab997a75abd69bed326048b22a3dbee12823bd596f625cad7401b2e7",
-      "reason": "The journal tool name is a search keyword for the log viewer.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/ii-p3drovfx/qml/modules/common/SettingsPageRegistry.qml",
-      "sha256": "c0dc15549151ee622675a9a89ced8cd5113ee4d1ccf6e552c112649195f35e00",
-      "reason": "The journal tool name is a search keyword for the services page.",
       "expires": "2027-06-13"
     },
     {
@@ -129,13 +108,6 @@
     },
     {
       "rule": "edition.distro_tool",
-      "path": "subshells/ii-p3drovfx/qml/modules/settings/configs/network/HotspotTab.qml",
-      "sha256": "17779f100bf6a9ea11790dcc878ba10ea29b9c800f7ffd129353463949666c57",
-      "reason": "A missing dnsmasq dependency displays the installation hint appropriate to the host.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
       "path": "subshells/ii-p3drovfx/qml/modules/settings/configs/widgets/OpenRGBConfig.qml",
       "sha256": "4b0f187e1826b3c45fa3832fc8d1603875ae605a8b74d4d54b07bfd5bf6c4018",
       "reason": "The lighting setup page offers host-specific optional OpenRGB and Python dependency instructions.",
@@ -165,36 +137,8 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/ii-p3drovfx/qml/services/HealthService.qml",
-      "sha256": "c7529999b6202fda2106281cbe064a930a73600e30c6ff38cde2b3775ed559e2",
+      "sha256": "f8b886bf7ec47bae7e2a1037b3d195a18e2f7154d3f5b901f92bfa4455118e5b",
       "reason": "Health checks gate cache and orphan actions on the detected package manager. AUR helpers are restricted to the supported pair.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/ii-p3drovfx/qml/services/IiCameraService.qml",
-      "sha256": "68fc9c7d6456e2dd2bca7e28f23259338fd47f6c3dc7d11cef28ecd47e53fd6c",
-      "reason": "Per-distribution camera dependency instructions are displayed or copied from the setup guide.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/ii-p3drovfx/qml/services/IiMicService.qml",
-      "sha256": "c43ff823abc67a8159d346bd8b359fb6276541168759ddc74c1099b61542ccc5",
-      "reason": "The setup guide displays PipeWire package suggestions for the selected host.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/ii-p3drovfx/qml/services/KdeConnectService.qml",
-      "sha256": "dc7f9f119f682c6591b5ec4c04336c0380020e4a905284936afa62735f61882c",
-      "reason": "The device guide displays installation suggestions for screen mirroring, ADB and Python D-Bus.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
-      "path": "subshells/ii-p3drovfx/qml/services/PhoneCameraService.qml",
-      "sha256": "d71841e0e40786fa93c163c62d2b8299e837d770e9a5d8a8eb450ca3f5eeadb1",
-      "reason": "The phone camera guide presents user-selected package and loopback module instructions.",
       "expires": "2027-06-13"
     },
     {
@@ -321,13 +265,6 @@
       "path": "tests/test_submission_bootstrap.py",
       "sha256": "37e53a605e925ef5fdd11747fb84d018c4c5f73faf04d3917732e413dffa1f2d",
       "reason": "The test executes the repository workflow bootstrap with a controlled fixture to check the review boundary.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "exec.os_system",
-      "path": "subshells/ii-p3drovfx/data/scripts/clipboard/copy_file_to_clipboard.py",
-      "sha256": "e5093b85f2df8f7640ed7cf038c6dfeecb56b1480cbdc31acda8fc1a5147880a",
-      "reason": "The clipboard helper replaces itself with wl-copy and passes the encoded URI as a separate argument.",
       "expires": "2027-06-13"
     },
     {
