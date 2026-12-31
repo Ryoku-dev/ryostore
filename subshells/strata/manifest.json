@@ -1,0 +1,256 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/strata",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "NOTICE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c954ab9773ac87f29d92f26326c457fdd9f386d2f9ff8e2c12a3509d8711add9",
+      "size": 1087,
+      "source": "NOTICE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ceb67295180b98593d675c9d7a388eb4f872f21b512024e15efca58fea3f21ca",
+      "size": 1563,
+      "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "660364ca78097c1e02faf00fa761daaed617beb3df627360e5b0cd39f2ed68b0",
+      "size": 872,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9a9ba5b112d59bdf124a76c320baf04aebe2be2548bf257b02342bf6e1d4ab09",
+      "size": 1351,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/strata-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bded8781206b6592fc022bdf2c9108ec079e42a907bf983aa0d9818e927b15f3",
+      "size": 99,
+      "source": "data/presets/strata-default.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e31e20e9c3242a11fc1d8bccaa0607b2a286d8eeb0abaf24658c2bd3582a7cd0",
+      "size": 1660,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f8ae4df49b59255dd09931afda3faf03dffb6fb9f21df705623db92db8c8f936",
+      "size": 56674,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/bar/strata/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "593456880b65125baea89a2ee5138ad990a2c4eb32f5a0a2afdecbf7c445120a",
+      "size": 13180,
+      "source": "qml/components/bar/strata/Main.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataActivity.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ef2bba760b20d7bfb2151a4771dd03ad779ff311b3d8018607e9c4c5da6d69f7",
+      "size": 4613,
+      "source": "qml/components/bar/strata/StrataActivity.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataConfig.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "579e96443ebdecc2d229b44a716998ad35bddbae1fc088d664ac3f05c04aec7c",
+      "size": 6766,
+      "source": "qml/components/bar/strata/StrataConfig.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataDiscRing.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "21431d8441026bee905119050ae0f49c0128d272a84dd03e083f2c09915b692f",
+      "size": 10034,
+      "source": "qml/components/bar/strata/StrataDiscRing.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataHorizontalBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e86fb356e85cdfa429fd135dcf10144920e18b77bfb52cb816f1df4c7bd8232",
+      "size": 31369,
+      "source": "qml/components/bar/strata/StrataHorizontalBar.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataIcon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb2368e42a1447b00330eea943d5223b4fa5b3e990f8696f6136bd6a545397e6",
+      "size": 8349,
+      "source": "qml/components/bar/strata/StrataIcon.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataMedia.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f33f8d337d4a3d122f16b742110675102591de41d9084defa8ba009f05b09201",
+      "size": 40855,
+      "source": "qml/components/bar/strata/StrataMedia.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataMediaPeek.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d8ccdc64774a1c059da3fa7ed7f32088a0618f70cf24dbec5bc67546e63986ea",
+      "size": 5240,
+      "source": "qml/components/bar/strata/StrataMediaPeek.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataOverview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a178f63f0df03f209a8c402dbffdff223e14c26689ca01409d631ad277cce5b2",
+      "size": 20308,
+      "source": "qml/components/bar/strata/StrataOverview.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataPower.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7bab5c4ceed657263dd39899f43b614353cc78f0eacfc456062f0fa140a88008",
+      "size": 4712,
+      "source": "qml/components/bar/strata/StrataPower.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataSettingsApp.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "376b32828efdd11ae7360e952dcaa862b09221d0142df2b66f88bc61a0c22e65",
+      "size": 125196,
+      "source": "qml/components/bar/strata/StrataSettingsApp.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataSlider.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "039d6fd6ac70fe1fdaa02a976a9f925227ffd69e2569e1a4b7da8d0f672afb49",
+      "size": 3209,
+      "source": "qml/components/bar/strata/StrataSlider.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataStageClock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "99358802e3b342a87f708fff5c1e01a92cd19faa75c88ebbbb2ecd3b3f84b6ae",
+      "size": 4337,
+      "source": "qml/components/bar/strata/StrataStageClock.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataStyle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dfa130f619b5141b17530d7976f47da5c8ea4d5da4bf36f785c7ccef029c8c25",
+      "size": 7027,
+      "source": "qml/components/bar/strata/StrataStyle.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataTrayCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e07fbf04912ba19d34c09e6ffaae4ce39d81c9c39a5ab12f68794dfac772be3",
+      "size": 9709,
+      "source": "qml/components/bar/strata/StrataTrayCard.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataVerticalBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c168c46eb50fa206d78ffecd6ff10849f2d024fbdc945ffe1807bbcdf3bebee8",
+      "size": 31107,
+      "source": "qml/components/bar/strata/StrataVerticalBar.qml"
+    },
+    {
+      "destination": "qml/components/bar/strata/StrataWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a7cf535c555fd58e5138a74ed0c911085942e4437b40bce3595b2175aaafe5d",
+      "size": 2538,
+      "source": "qml/components/bar/strata/StrataWindow.qml"
+    },
+    {
+      "destination": "qml/components/launcher/strata-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6e65a4fddb4f817444aea0313fad866965f69aa0383e5cd08ef021dd0e781600",
+      "size": 4349,
+      "source": "qml/components/launcher/strata-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/strata-launcher/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cdefe2f0b0296ddfea3262a03cf982dfae784c515dd014240192dd143d2b6a04",
+      "size": 528,
+      "source": "qml/components/launcher/strata-launcher/Preview.qml"
+    },
+    {
+      "destination": "qml/components/launcher/strata-launcher/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c6389b51f7817c496a2ac6a0dd9f588a73e7e60f3e206a825de438c5edc3f60",
+      "size": 161,
+      "source": "qml/components/launcher/strata-launcher/component.toml"
+    },
+    {
+      "destination": "qml/shared/StrataLauncherBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ffcb3d0afdff143f7e8b99f2af3466583255f0b989b000f3754e8622060e1803",
+      "size": 40039,
+      "source": "qml/shared/StrataLauncherBody.qml"
+    },
+    {
+      "destination": "qml/shared/StrataLogo.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5b7ee9ad1662c419a87403f2b727727b3e83fb923fd2c411828694ccc730aa7",
+      "size": 9580,
+      "source": "qml/shared/StrataLogo.qml"
+    },
+    {
+      "destination": "tests/preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4bee568176d6831c15e3402532eef294e54b4274bcde2cb630666c79ac133420",
+      "size": 7138,
+      "source": "tests/preview.qml"
+    }
+  ],
+  "id": "strata",
+  "version": "3.2.0"
+}

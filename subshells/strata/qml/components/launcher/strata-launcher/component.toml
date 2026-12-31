@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Strata Shutter"
+preview = "qml/components/launcher/strata-launcher/Preview.qml"
+screenshots = []
