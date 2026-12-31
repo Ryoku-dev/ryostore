@@ -117,5 +117,6 @@ def unused_tests(new, others) -> set[str]:
             if "tests" in folder.split("/"):
                 tests = {t for t in tests if not t.startswith(folder + "/")}
         tests = {t for t in tests if posixpath.basename(t) == "qmldir"
+                 or posixpath.basename(t) not in text  # cheap first, for ports with thousands of files
                  or not re.search(rf"(?<![\w.-]){re.escape(posixpath.basename(t))}(?![\w-])", text)}
     return tests
