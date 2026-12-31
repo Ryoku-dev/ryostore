@@ -22,8 +22,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "9b7a8adde9103b872db8d4d0aea1d1cf9a3b654d32f8f5e594b64c1109fdab16",
-      "size": 3038,
+      "sha256": "9a4f819d6c9aa678d220e1ac0b16dba731e928b174181f40c26203f78092a8ae",
+      "size": 3218,
       "source": "PROVENANCE.txt"
     },
     {
@@ -1526,8 +1526,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "53e8a79d89880e31d9bd474e2a1a47ffeb323fad128331e8ef32e37415936dfe",
-      "size": 3080,
+      "sha256": "9df6540969aeabb02a5368e2f5d684a05b77ae5a80960a58093f8f1c5e37729c",
+      "size": 3158,
       "source": "item.toml"
     },
     {
@@ -1545,6 +1545,22 @@
       "sha256": "482fd00f3c24687e428dcda89c619bdf7dda25e51cdf7a064c75862671c4ba31",
       "size": 385566,
       "source": "qml/assets/emojis.json"
+    },
+    {
+      "destination": "qml/assets/fonts/LeagueGothic.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3b0e998c9a0034222394ffecdd383e6948259ad037b95555b139a217629ce1d0",
+      "size": 65972,
+      "source": "qml/assets/fonts/LeagueGothic.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/OFL-LeagueGothic.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44778c339892f79188c60b7471485dd5af92c59351c7f9629a00fc625c6cae5d",
+      "size": 4400,
+      "source": "qml/assets/fonts/OFL-LeagueGothic.txt"
     },
     {
       "destination": "qml/assets/fonts/phosphor/LICENSE",
@@ -2790,8 +2806,8 @@
       "destination": "qml/modules/lockscreen/LockScreen.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fb646c52e43ae54a07697421d75c90eaeaf3f5ee99f6f066bc7944a1f9a44c09",
-      "size": 22266,
+      "sha256": "1ba15bd0abc319cf383baf5340f90bf8d9027920a276f2e4df76912c9e0063d8",
+      "size": 22453,
       "source": "qml/modules/lockscreen/LockScreen.qml"
     },
     {
@@ -4318,7 +4334,7 @@
   "id": "oxta",
   "parts": {
     "bar": {
-      "bytes": 20078214,
+      "bytes": 20148844,
       "files": [
         "data/fonts/IosevkaNerdFontMono-Regular.ttf",
         "data/fonts/OFL-Iosevka.txt",
@@ -4573,7 +4589,7 @@
       ]
     },
     "clipboard/oxta-clipboard": {
-      "bytes": 2732841,
+      "bytes": 2803471,
       "files": [
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
@@ -4714,79 +4730,79 @@
       ]
     },
     "colorscheme/oxta-ayu": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-ayu.json"
       ]
     },
     "colorscheme/oxta-catppuccin": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-catppuccin.json"
       ]
     },
     "colorscheme/oxta-everforest": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-everforest.json"
       ]
     },
     "colorscheme/oxta-github": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-github.json"
       ]
     },
     "colorscheme/oxta-gruvbox": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-gruvbox.json"
       ]
     },
     "colorscheme/oxta-kanagawa": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-kanagawa.json"
       ]
     },
     "colorscheme/oxta-nord": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-nord.json"
       ]
     },
     "colorscheme/oxta-paradise": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-paradise.json"
       ]
     },
     "colorscheme/oxta-posterpole": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-posterpole.json"
       ]
     },
     "colorscheme/oxta-rose-pine": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-rose-pine.json"
       ]
     },
     "colorscheme/oxta-tokyonight": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-tokyonight.json"
       ]
     },
     "colorscheme/oxta-yoru": {
-      "bytes": 219364,
+      "bytes": 289994,
       "files": [
         "data/colorschemes/oxta-yoru.json"
       ]
     },
     "core": {
-      "bytes": 218518,
+      "bytes": 289148,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -4802,6 +4818,8 @@
         "data/source/presets/Manga/info.json",
         "data/source/presets/Retro/info.json",
         "item.toml",
+        "qml/assets/fonts/LeagueGothic.ttf",
+        "qml/assets/fonts/OFL-LeagueGothic.txt",
         "qml/translations/en.json",
         "qml/translations/es.json",
         "qml/translations/languages.json",
@@ -4809,7 +4827,7 @@
       ]
     },
     "desktop": {
-      "bytes": 22383163,
+      "bytes": 22453980,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/oxta-ayu.json",
@@ -5335,7 +5353,7 @@
       ]
     },
     "dock/oxta-dock": {
-      "bytes": 1864506,
+      "bytes": 1935136,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5465,7 +5483,7 @@
       ]
     },
     "launcher/oxta-launcher": {
-      "bytes": 2732367,
+      "bytes": 2802997,
       "files": [
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
@@ -5605,7 +5623,7 @@
       ]
     },
     "lockscreen/oxta-lockscreen": {
-      "bytes": 1876056,
+      "bytes": 1946873,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5737,7 +5755,7 @@
       ]
     },
     "notification/oxta-notification": {
-      "bytes": 1846547,
+      "bytes": 1917177,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5864,7 +5882,7 @@
       ]
     },
     "osd/oxta-osd": {
-      "bytes": 1812374,
+      "bytes": 1883004,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5984,7 +6002,7 @@
       ]
     },
     "overview/oxta-overview": {
-      "bytes": 1928751,
+      "bytes": 1999381,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6117,7 +6135,7 @@
       ]
     },
     "powerMenu/oxta-powermenu": {
-      "bytes": 1829647,
+      "bytes": 1900277,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6240,61 +6258,61 @@
       ]
     },
     "preset/oxta-caelestiax": {
-      "bytes": 238062,
+      "bytes": 308692,
       "files": [
         "data/presets/oxta-caelestiax.json"
       ]
     },
     "preset/oxta-default": {
-      "bytes": 238087,
+      "bytes": 308717,
       "files": [
         "data/presets/oxta-default.json"
       ]
     },
     "preset/oxta-dotsquared": {
-      "bytes": 238436,
+      "bytes": 309066,
       "files": [
         "data/presets/oxta-dotsquared.json"
       ]
     },
     "preset/oxta-frutiger-aero": {
-      "bytes": 240483,
+      "bytes": 311113,
       "files": [
         "data/presets/oxta-frutiger-aero.json"
       ]
     },
     "preset/oxta-frutiger-aqua": {
-      "bytes": 241798,
+      "bytes": 312428,
       "files": [
         "data/presets/oxta-frutiger-aqua.json"
       ]
     },
     "preset/oxta-gnome": {
-      "bytes": 238239,
+      "bytes": 308869,
       "files": [
         "data/presets/oxta-gnome.json"
       ]
     },
     "preset/oxta-liquid-glass": {
-      "bytes": 239730,
+      "bytes": 310360,
       "files": [
         "data/presets/oxta-liquid-glass.json"
       ]
     },
     "preset/oxta-manga": {
-      "bytes": 238243,
+      "bytes": 308873,
       "files": [
         "data/presets/oxta-manga.json"
       ]
     },
     "preset/oxta-retro": {
-      "bytes": 238262,
+      "bytes": 308892,
       "files": [
         "data/presets/oxta-retro.json"
       ]
     },
     "recording/oxta-recording": {
-      "bytes": 1828257,
+      "bytes": 1898887,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6415,13 +6433,13 @@
       ]
     },
     "settings/oxta-settings": {
-      "bytes": 237801,
+      "bytes": 308431,
       "files": [
         "data/settings/oxta-settings.json"
       ]
     },
     "sidebar/oxta-widgets": {
-      "bytes": 1944966,
+      "bytes": 2015596,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6561,7 +6579,7 @@
       ]
     },
     "wallpaperPicker/oxta-wallpapers": {
-      "bytes": 1903371,
+      "bytes": 1974001,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -13746,5 +13764,5 @@
     "settingsWindow": "qml/modules/widgets/config/Main.qml",
     "standaloneBar": true
   },
-  "version": "0.3.2"
+  "version": "0.3.3"
 }
