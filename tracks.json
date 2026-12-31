@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "2c7f46ceb0bc367926ee4a48b2f16e22e04ec0a7",
+  "from": "495b87969f3ce1054c43230c0314b33c720079f5",
   "rices": [
     {
       "id": "bernina",
@@ -7794,7 +7794,7 @@
         }
       },
       "unstable": {
-        "commit": "e4e05673ae13a7013bfa088a58530f66d0730c17",
+        "commit": "495b87969f3ce1054c43230c0314b33c720079f5",
         "row": {
           "accent": "#cbc4cb",
           "author": "P3DROVFX, Scrimas, vaguesyntax, end-4",
@@ -7802,7 +7802,7 @@
           "id": "ii-p3drovfx",
           "license": "GPL-3.0-only AND Apache-2.0 AND MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "1ce19d830de02fd3af07705aed027d9e5e6b7a0eb546f71afacbcd0119040a0b",
+          "manifestSha256": "e3dfd133d8d4b77f8445c62f2e51c3abcaf7db1181413b533eb22e9d48ada42b",
           "metadata": {
             "standaloneBar": true
           },
@@ -7811,897 +7811,897 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 84583404,
+              "bytes": 84583435,
               "files": 5628,
               "name": "ii-p3drovfx"
             },
             "cheatsheet/ii-p3drovfx-cheatsheet": {
-              "bytes": 53623766,
+              "bytes": 53623797,
               "files": 4243,
               "name": "ii cheatsheet"
             },
             "clipboard/ii-p3drovfx-clipboard": {
-              "bytes": 69574149,
+              "bytes": 69574180,
               "files": 4190,
               "name": "ii clipboard"
             },
             "colorscheme/ii-p3drovfx-amber-crt": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Amber Crt"
             },
             "colorscheme/ii-p3drovfx-angel": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Angel"
             },
             "colorscheme/ii-p3drovfx-angel-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Angel Light"
             },
             "colorscheme/ii-p3drovfx-ayu": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Ayu"
             },
             "colorscheme/ii-p3drovfx-bauhaus": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Bauhaus"
             },
             "colorscheme/ii-p3drovfx-bauhaus-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Bauhaus Light"
             },
             "colorscheme/ii-p3drovfx-blueprint": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Blueprint"
             },
             "colorscheme/ii-p3drovfx-braun": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Braun"
             },
             "colorscheme/ii-p3drovfx-braun-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Braun Light"
             },
             "colorscheme/ii-p3drovfx-cobalt2": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Cobalt2"
             },
             "colorscheme/ii-p3drovfx-cursor": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Cursor"
             },
             "colorscheme/ii-p3drovfx-dracula": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Dracula"
             },
             "colorscheme/ii-p3drovfx-everforest": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Everforest"
             },
             "colorscheme/ii-p3drovfx-everforest-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Everforest Light"
             },
             "colorscheme/ii-p3drovfx-flexoki": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Flexoki"
             },
             "colorscheme/ii-p3drovfx-frappe": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Frappe"
             },
             "colorscheme/ii-p3drovfx-game-boy": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Game Boy"
             },
             "colorscheme/ii-p3drovfx-github": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Github"
             },
             "colorscheme/ii-p3drovfx-gruber-darker": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Gruber Darker"
             },
             "colorscheme/ii-p3drovfx-gruvbox": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Gruvbox"
             },
             "colorscheme/ii-p3drovfx-gruvbox-hard": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Gruvbox Hard"
             },
             "colorscheme/ii-p3drovfx-gruvbox-hard-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Gruvbox Hard Light"
             },
             "colorscheme/ii-p3drovfx-gruvbox-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Gruvbox Light"
             },
             "colorscheme/ii-p3drovfx-gruvbox-materi-99ad": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Gruvbox Material Light"
             },
             "colorscheme/ii-p3drovfx-gruvbox-material": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Gruvbox Material"
             },
             "colorscheme/ii-p3drovfx-gruvbox-soft": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Gruvbox Soft"
             },
             "colorscheme/ii-p3drovfx-gruvbox-soft-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Gruvbox Soft Light"
             },
             "colorscheme/ii-p3drovfx-hazard": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Hazard"
             },
             "colorscheme/ii-p3drovfx-kanagawa": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Kanagawa"
             },
             "colorscheme/ii-p3drovfx-kodak": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Kodak"
             },
             "colorscheme/ii-p3drovfx-latte": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Latte"
             },
             "colorscheme/ii-p3drovfx-legal-pad": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Legal Pad"
             },
             "colorscheme/ii-p3drovfx-legal-pad-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Legal Pad Light"
             },
             "colorscheme/ii-p3drovfx-macchiato": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Macchiato"
             },
             "colorscheme/ii-p3drovfx-material-ocean": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Material Ocean"
             },
             "colorscheme/ii-p3drovfx-matrix": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Matrix"
             },
             "colorscheme/ii-p3drovfx-melange": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Melange"
             },
             "colorscheme/ii-p3drovfx-melange-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Melange Light"
             },
             "colorscheme/ii-p3drovfx-mercury": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Mercury"
             },
             "colorscheme/ii-p3drovfx-mocha": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Mocha"
             },
             "colorscheme/ii-p3drovfx-monokai-pro": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Monokai Pro"
             },
             "colorscheme/ii-p3drovfx-monokai-pro-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Monokai Pro Light"
             },
             "colorscheme/ii-p3drovfx-nord": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Nord"
             },
             "colorscheme/ii-p3drovfx-nothing-os": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Nothing Os"
             },
             "colorscheme/ii-p3drovfx-one-dark": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "One Dark"
             },
             "colorscheme/ii-p3drovfx-one-dark-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "One Dark Light"
             },
             "colorscheme/ii-p3drovfx-open-code": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Open Code"
             },
             "colorscheme/ii-p3drovfx-orng": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Orng"
             },
             "colorscheme/ii-p3drovfx-osaka-jade": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Osaka Jade"
             },
             "colorscheme/ii-p3drovfx-oxocarbon": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Oxocarbon"
             },
             "colorscheme/ii-p3drovfx-oxocarbon-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Oxocarbon Light"
             },
             "colorscheme/ii-p3drovfx-poimandres": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Poimandres"
             },
             "colorscheme/ii-p3drovfx-rose-pine": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Rose Pine"
             },
             "colorscheme/ii-p3drovfx-sakura": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Sakura"
             },
             "colorscheme/ii-p3drovfx-samurai": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Samurai"
             },
             "colorscheme/ii-p3drovfx-solarized": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Solarized"
             },
             "colorscheme/ii-p3drovfx-solarized-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Solarized Light"
             },
             "colorscheme/ii-p3drovfx-synthwave84": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Synthwave84"
             },
             "colorscheme/ii-p3drovfx-teenage-engine-d391": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Teenage Engineering Light"
             },
             "colorscheme/ii-p3drovfx-teenage-engineering": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Teenage Engineering"
             },
             "colorscheme/ii-p3drovfx-thinkpad": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Thinkpad"
             },
             "colorscheme/ii-p3drovfx-tokyo-night": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Tokyo Night"
             },
             "colorscheme/ii-p3drovfx-tokyo-night-light": {
-              "bytes": 52663515,
+              "bytes": 52663546,
               "files": 4167,
               "name": "Tokyo Night Light"
             },
             "colorscheme/ii-p3drovfx-vercel": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Vercel"
             },
             "colorscheme/ii-p3drovfx-vesper": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Vesper"
             },
             "colorscheme/ii-p3drovfx-zen-burn": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Zen Burn"
             },
             "colorscheme/ii-p3drovfx-zen-garden": {
-              "bytes": 52663514,
+              "bytes": 52663545,
               "files": 4167,
               "name": "Zen Garden"
             },
             "desktop": {
-              "bytes": 101772574,
+              "bytes": 101772628,
               "files": 7026,
               "name": "ii-p3drovfx"
             },
             "desktopWidgets/ii-p3drovfx-widgets": {
-              "bytes": 52715615,
+              "bytes": 52715646,
               "files": 4169,
               "name": "ii widgets"
             },
             "dock/ii-p3drovfx-dock": {
-              "bytes": 53395008,
+              "bytes": 53395039,
               "files": 4235,
               "name": "ii dock"
             },
             "dock/ii-p3drovfx-tdock": {
-              "bytes": 69581695,
+              "bytes": 69581726,
               "files": 4198,
               "name": "Tablet taskbar"
             },
             "launcher/ii-p3drovfx-search": {
-              "bytes": 69573894,
+              "bytes": 69573925,
               "files": 4190,
               "name": "ii search"
             },
             "launcher/ii-p3drovfx-tdrawer": {
-              "bytes": 69771514,
+              "bytes": 69771545,
               "files": 4209,
               "name": "Tablet app drawer"
             },
             "launcher/ii-p3drovfx-wstart": {
-              "bytes": 69576874,
+              "bytes": 69576905,
               "files": 4231,
               "name": "Waffle Start menu"
             },
             "lockscreen/ii-p3drovfx-lock": {
-              "bytes": 52688333,
+              "bytes": 52688364,
               "files": 4175,
               "name": "ii lock screen"
             },
             "lockscreen/ii-p3drovfx-wlock": {
-              "bytes": 69520658,
+              "bytes": 69520689,
               "files": 4201,
               "name": "Waffle lock screen"
             },
             "notification/ii-p3drovfx-notification": {
-              "bytes": 52665504,
+              "bytes": 52665535,
               "files": 4168,
               "name": "ii notification"
             },
             "notification/ii-p3drovfx-wnotification": {
-              "bytes": 69506563,
+              "bytes": 69506594,
               "files": 4194,
               "name": "Waffle notification"
             },
             "osd/ii-p3drovfx-osd": {
-              "bytes": 52665786,
+              "bytes": 52665817,
               "files": 4168,
               "name": "ii OSD"
             },
             "osd/ii-p3drovfx-wosd": {
-              "bytes": 69494105,
+              "bytes": 69494136,
               "files": 4191,
               "name": "Waffle OSD"
             },
             "overview/ii-p3drovfx-overview": {
-              "bytes": 69573876,
+              "bytes": 69573907,
               "files": 4190,
               "name": "ii overview"
             },
             "overview/ii-p3drovfx-trecents": {
-              "bytes": 69567618,
+              "bytes": 69567649,
               "files": 4194,
               "name": "Tablet recents"
             },
             "overview/ii-p3drovfx-wtaskview": {
-              "bytes": 69524778,
+              "bytes": 69524809,
               "files": 4203,
               "name": "Waffle Task View"
             },
             "polkit/ii-p3drovfx-polkit": {
-              "bytes": 52686613,
+              "bytes": 52686644,
               "files": 4175,
               "name": "ii authentication"
             },
             "polkit/ii-p3drovfx-wpolkit": {
-              "bytes": 69506247,
+              "bytes": 69506278,
               "files": 4200,
               "name": "Waffle authentication"
             },
             "powerMenu/ii-p3drovfx-session": {
-              "bytes": 52686900,
+              "bytes": 52686931,
               "files": 4172,
               "name": "ii session screen"
             },
             "powerMenu/ii-p3drovfx-wsession": {
-              "bytes": 69513049,
+              "bytes": 69513080,
               "files": 4201,
               "name": "Waffle session screen"
             },
             "preset/ii-p3drovfx-amber-crt": {
-              "bytes": 52663760,
+              "bytes": 52663791,
               "files": 4167,
               "name": "Amber Crt"
             },
             "preset/ii-p3drovfx-angel": {
-              "bytes": 52663756,
+              "bytes": 52663787,
               "files": 4167,
               "name": "Angel"
             },
             "preset/ii-p3drovfx-angel-light": {
-              "bytes": 52663763,
+              "bytes": 52663794,
               "files": 4167,
               "name": "Angel Light"
             },
             "preset/ii-p3drovfx-ayu": {
-              "bytes": 52663754,
+              "bytes": 52663785,
               "files": 4167,
               "name": "Ayu"
             },
             "preset/ii-p3drovfx-bauhaus": {
-              "bytes": 52663759,
+              "bytes": 52663790,
               "files": 4167,
               "name": "Bauhaus"
             },
             "preset/ii-p3drovfx-bauhaus-light": {
-              "bytes": 52663765,
+              "bytes": 52663796,
               "files": 4167,
               "name": "Bauhaus Light"
             },
             "preset/ii-p3drovfx-blueprint": {
-              "bytes": 52663760,
+              "bytes": 52663791,
               "files": 4167,
               "name": "Blueprint"
             },
             "preset/ii-p3drovfx-braun": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Braun"
             },
             "preset/ii-p3drovfx-braun-light": {
-              "bytes": 52663763,
+              "bytes": 52663794,
               "files": 4167,
               "name": "Braun Light"
             },
             "preset/ii-p3drovfx-cobalt2": {
-              "bytes": 52663758,
+              "bytes": 52663789,
               "files": 4167,
               "name": "Cobalt2"
             },
             "preset/ii-p3drovfx-cursor": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Cursor"
             },
             "preset/ii-p3drovfx-default": {
-              "bytes": 52663678,
+              "bytes": 52663709,
               "files": 4167,
               "name": "ii-p3drovfx"
             },
             "preset/ii-p3drovfx-dracula": {
-              "bytes": 52663758,
+              "bytes": 52663789,
               "files": 4167,
               "name": "Dracula"
             },
             "preset/ii-p3drovfx-everforest": {
-              "bytes": 52663761,
+              "bytes": 52663792,
               "files": 4167,
               "name": "Everforest"
             },
             "preset/ii-p3drovfx-everforest-light": {
-              "bytes": 52663768,
+              "bytes": 52663799,
               "files": 4167,
               "name": "Everforest Light"
             },
             "preset/ii-p3drovfx-flexoki": {
-              "bytes": 52663758,
+              "bytes": 52663789,
               "files": 4167,
               "name": "Flexoki"
             },
             "preset/ii-p3drovfx-frappe": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Frappe"
             },
             "preset/ii-p3drovfx-game-boy": {
-              "bytes": 52663759,
+              "bytes": 52663790,
               "files": 4167,
               "name": "Game Boy"
             },
             "preset/ii-p3drovfx-github": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Github"
             },
             "preset/ii-p3drovfx-gruber-darker": {
-              "bytes": 52663764,
+              "bytes": 52663795,
               "files": 4167,
               "name": "Gruber Darker"
             },
             "preset/ii-p3drovfx-gruvbox": {
-              "bytes": 52663758,
+              "bytes": 52663789,
               "files": 4167,
               "name": "Gruvbox"
             },
             "preset/ii-p3drovfx-gruvbox-hard": {
-              "bytes": 52663763,
+              "bytes": 52663794,
               "files": 4167,
               "name": "Gruvbox Hard"
             },
             "preset/ii-p3drovfx-gruvbox-hard-light": {
-              "bytes": 52663770,
+              "bytes": 52663801,
               "files": 4167,
               "name": "Gruvbox Hard Light"
             },
             "preset/ii-p3drovfx-gruvbox-light": {
-              "bytes": 52663765,
+              "bytes": 52663796,
               "files": 4167,
               "name": "Gruvbox Light"
             },
             "preset/ii-p3drovfx-gruvbox-materi-99ad": {
-              "bytes": 52663771,
+              "bytes": 52663802,
               "files": 4167,
               "name": "Gruvbox Material Light"
             },
             "preset/ii-p3drovfx-gruvbox-material": {
-              "bytes": 52663767,
+              "bytes": 52663798,
               "files": 4167,
               "name": "Gruvbox Material"
             },
             "preset/ii-p3drovfx-gruvbox-soft": {
-              "bytes": 52663763,
+              "bytes": 52663794,
               "files": 4167,
               "name": "Gruvbox Soft"
             },
             "preset/ii-p3drovfx-gruvbox-soft-light": {
-              "bytes": 52663770,
+              "bytes": 52663801,
               "files": 4167,
               "name": "Gruvbox Soft Light"
             },
             "preset/ii-p3drovfx-hazard": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Hazard"
             },
             "preset/ii-p3drovfx-kanagawa": {
-              "bytes": 52663759,
+              "bytes": 52663790,
               "files": 4167,
               "name": "Kanagawa"
             },
             "preset/ii-p3drovfx-kodak": {
-              "bytes": 52663756,
+              "bytes": 52663787,
               "files": 4167,
               "name": "Kodak"
             },
             "preset/ii-p3drovfx-latte": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Latte"
             },
             "preset/ii-p3drovfx-legal-pad": {
-              "bytes": 52663761,
+              "bytes": 52663792,
               "files": 4167,
               "name": "Legal Pad"
             },
             "preset/ii-p3drovfx-legal-pad-light": {
-              "bytes": 52663767,
+              "bytes": 52663798,
               "files": 4167,
               "name": "Legal Pad Light"
             },
             "preset/ii-p3drovfx-macchiato": {
-              "bytes": 52663760,
+              "bytes": 52663791,
               "files": 4167,
               "name": "Macchiato"
             },
             "preset/ii-p3drovfx-material-ocean": {
-              "bytes": 52663765,
+              "bytes": 52663796,
               "files": 4167,
               "name": "Material Ocean"
             },
             "preset/ii-p3drovfx-matrix": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Matrix"
             },
             "preset/ii-p3drovfx-melange": {
-              "bytes": 52663758,
+              "bytes": 52663789,
               "files": 4167,
               "name": "Melange"
             },
             "preset/ii-p3drovfx-melange-light": {
-              "bytes": 52663765,
+              "bytes": 52663796,
               "files": 4167,
               "name": "Melange Light"
             },
             "preset/ii-p3drovfx-mercury": {
-              "bytes": 52663758,
+              "bytes": 52663789,
               "files": 4167,
               "name": "Mercury"
             },
             "preset/ii-p3drovfx-mocha": {
-              "bytes": 52663756,
+              "bytes": 52663787,
               "files": 4167,
               "name": "Mocha"
             },
             "preset/ii-p3drovfx-monokai-pro": {
-              "bytes": 52663762,
+              "bytes": 52663793,
               "files": 4167,
               "name": "Monokai Pro"
             },
             "preset/ii-p3drovfx-monokai-pro-light": {
-              "bytes": 52663769,
+              "bytes": 52663800,
               "files": 4167,
               "name": "Monokai Pro Light"
             },
             "preset/ii-p3drovfx-nord": {
-              "bytes": 52663755,
+              "bytes": 52663786,
               "files": 4167,
               "name": "Nord"
             },
             "preset/ii-p3drovfx-nothing-os": {
-              "bytes": 52663761,
+              "bytes": 52663792,
               "files": 4167,
               "name": "Nothing Os"
             },
             "preset/ii-p3drovfx-one-dark": {
-              "bytes": 52663759,
+              "bytes": 52663790,
               "files": 4167,
               "name": "One Dark"
             },
             "preset/ii-p3drovfx-one-dark-light": {
-              "bytes": 52663766,
+              "bytes": 52663797,
               "files": 4167,
               "name": "One Dark Light"
             },
             "preset/ii-p3drovfx-open-code": {
-              "bytes": 52663760,
+              "bytes": 52663791,
               "files": 4167,
               "name": "Open Code"
             },
             "preset/ii-p3drovfx-orng": {
-              "bytes": 52663755,
+              "bytes": 52663786,
               "files": 4167,
               "name": "Orng"
             },
             "preset/ii-p3drovfx-osaka-jade": {
-              "bytes": 52663761,
+              "bytes": 52663792,
               "files": 4167,
               "name": "Osaka Jade"
             },
             "preset/ii-p3drovfx-oxocarbon": {
-              "bytes": 52663760,
+              "bytes": 52663791,
               "files": 4167,
               "name": "Oxocarbon"
             },
             "preset/ii-p3drovfx-oxocarbon-light": {
-              "bytes": 52663767,
+              "bytes": 52663798,
               "files": 4167,
               "name": "Oxocarbon Light"
             },
             "preset/ii-p3drovfx-poimandres": {
-              "bytes": 52663761,
+              "bytes": 52663792,
               "files": 4167,
               "name": "Poimandres"
             },
             "preset/ii-p3drovfx-rose-pine": {
-              "bytes": 52663760,
+              "bytes": 52663791,
               "files": 4167,
               "name": "Rose Pine"
             },
             "preset/ii-p3drovfx-sakura": {
-              "bytes": 52663758,
+              "bytes": 52663789,
               "files": 4167,
               "name": "Sakura"
             },
             "preset/ii-p3drovfx-samurai": {
-              "bytes": 52663758,
+              "bytes": 52663789,
               "files": 4167,
               "name": "Samurai"
             },
             "preset/ii-p3drovfx-solarized": {
-              "bytes": 52663760,
+              "bytes": 52663791,
               "files": 4167,
               "name": "Solarized"
             },
             "preset/ii-p3drovfx-solarized-light": {
-              "bytes": 52663767,
+              "bytes": 52663798,
               "files": 4167,
               "name": "Solarized Light"
             },
             "preset/ii-p3drovfx-synthwave84": {
-              "bytes": 52663762,
+              "bytes": 52663793,
               "files": 4167,
               "name": "Synthwave84"
             },
             "preset/ii-p3drovfx-teenage-engine-d391": {
-              "bytes": 52663771,
+              "bytes": 52663802,
               "files": 4167,
               "name": "Teenage Engineering Light"
             },
             "preset/ii-p3drovfx-teenage-engineering": {
-              "bytes": 52663771,
+              "bytes": 52663802,
               "files": 4167,
               "name": "Teenage Engineering"
             },
             "preset/ii-p3drovfx-thinkpad": {
-              "bytes": 52663759,
+              "bytes": 52663790,
               "files": 4167,
               "name": "Thinkpad"
             },
             "preset/ii-p3drovfx-tokyo-night": {
-              "bytes": 52663762,
+              "bytes": 52663793,
               "files": 4167,
               "name": "Tokyo Night"
             },
             "preset/ii-p3drovfx-tokyo-night-light": {
-              "bytes": 52663769,
+              "bytes": 52663800,
               "files": 4167,
               "name": "Tokyo Night Light"
             },
             "preset/ii-p3drovfx-vercel": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Vercel"
             },
             "preset/ii-p3drovfx-vesper": {
-              "bytes": 52663757,
+              "bytes": 52663788,
               "files": 4167,
               "name": "Vesper"
             },
             "preset/ii-p3drovfx-zen-burn": {
-              "bytes": 52663759,
+              "bytes": 52663790,
               "files": 4167,
               "name": "Zen Burn"
             },
             "preset/ii-p3drovfx-zen-garden": {
-              "bytes": 52663761,
+              "bytes": 52663792,
               "files": 4167,
               "name": "Zen Garden"
             },
             "recording/ii-p3drovfx-recording": {
-              "bytes": 52677582,
+              "bytes": 52677613,
               "files": 4172,
               "name": "ii recording card"
             },
             "settings/ii-p3drovfx-set-appearance": {
-              "bytes": 52690169,
+              "bytes": 52690200,
               "files": 4167,
               "name": "ii · Appearance"
             },
             "settings/ii-p3drovfx-set-bar-1": {
-              "bytes": 52706308,
+              "bytes": 52706339,
               "files": 4167,
               "name": "ii · Bar (1)"
             },
             "settings/ii-p3drovfx-set-bar-2": {
-              "bytes": 52705635,
+              "bytes": 52705666,
               "files": 4167,
               "name": "ii · Bar (2)"
             },
             "settings/ii-p3drovfx-set-bar-3": {
-              "bytes": 52673080,
+              "bytes": 52673111,
               "files": 4167,
               "name": "ii · Bar (3)"
             },
             "settings/ii-p3drovfx-set-cheatsheet": {
-              "bytes": 52669381,
+              "bytes": 52669412,
               "files": 4167,
               "name": "ii · Cheatsheet"
             },
             "settings/ii-p3drovfx-set-dock": {
-              "bytes": 52687704,
+              "bytes": 52687735,
               "files": 4167,
               "name": "ii · Dock"
             },
             "settings/ii-p3drovfx-set-island": {
-              "bytes": 52705707,
+              "bytes": 52705738,
               "files": 4167,
               "name": "ii · Dynamic island"
             },
             "settings/ii-p3drovfx-set-lock": {
-              "bytes": 52676307,
+              "bytes": 52676338,
               "files": 4167,
               "name": "ii · Lock screen"
             },
             "settings/ii-p3drovfx-set-notifications": {
-              "bytes": 52665069,
+              "bytes": 52665100,
               "files": 4167,
               "name": "ii · Notifications"
             },
             "settings/ii-p3drovfx-set-osd": {
-              "bytes": 52669232,
+              "bytes": 52669263,
               "files": 4167,
               "name": "ii · On-screen display"
             },
             "settings/ii-p3drovfx-set-search-1": {
-              "bytes": 52712703,
+              "bytes": 52712734,
               "files": 4167,
               "name": "ii · Search and overview (1)"
             },
             "settings/ii-p3drovfx-set-search-2": {
-              "bytes": 52695809,
+              "bytes": 52695840,
               "files": 4167,
               "name": "ii · Search and overview (2)"
             },
             "settings/ii-p3drovfx-set-sidebar": {
-              "bytes": 52686255,
+              "bytes": 52686286,
               "files": 4167,
               "name": "ii · Sidebars"
             },
             "settings/ii-p3drovfx-set-time": {
-              "bytes": 52680053,
+              "bytes": 52680084,
               "files": 4167,
               "name": "ii · Time and calendar"
             },
             "settings/ii-p3drovfx-set-wallpapers": {
-              "bytes": 52664471,
+              "bytes": 52664502,
               "files": 4167,
               "name": "ii · Wallpaper selector"
             },
             "sidebar/ii-p3drovfx-dashboard": {
-              "bytes": 53454289,
+              "bytes": 53454320,
               "files": 4260,
               "name": "ii dashboard"
             },
             "sidebar/ii-p3drovfx-tshade": {
-              "bytes": 70174741,
+              "bytes": 70174772,
               "files": 4270,
               "name": "Tablet shade"
             },
             "sidebar/ii-p3drovfx-waction": {
-              "bytes": 69580260,
+              "bytes": 69580291,
               "files": 4243,
               "name": "Waffle Action Center"
             },
             "sidebar/ii-p3drovfx-wnotifications": {
-              "bytes": 69543597,
+              "bytes": 69543628,
               "files": 4214,
               "name": "Waffle notification centre"
             },
             "wallpaperPicker/ii-p3drovfx-wallpapers": {
-              "bytes": 52671483,
+              "bytes": 52671514,
               "files": 4172,
               "name": "ii wallpaper selector"
             }
@@ -8943,7 +8943,7 @@
           ],
           "upstream": "https://github.com/P3DROVFX/ii-p3drovfx",
           "upstreamTracked": true,
-          "version": "1.3.15",
+          "version": "1.3.16",
           "widgets": {
             "ii-p3drovfx-widgets": [
               {
