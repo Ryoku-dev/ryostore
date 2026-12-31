@@ -118,8 +118,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "a19ea48ff902449b6fbb4bc289d223a48d9a69967422d4f9ad1938f424843ae1",
-      "size": 4183,
+      "sha256": "083df0e98b837b14caff488c70514e3703be9d517d87f32bfc101b96e6633dc9",
+      "size": 4225,
       "source": "item.toml"
     },
     {
@@ -137,6 +137,14 @@
       "sha256": "ce6cd9cad8a0a7a818f6c3da99c1305f0b9d19d21e84d3116ef0aae76420d86c",
       "size": 3416,
       "source": "qml/Scene.qml"
+    },
+    {
+      "destination": "qml/SettingsWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "df64c6d20ca82ecce25eb6f9b862cd971f64c11b6037040525cd764854b47510",
+      "size": 974,
+      "source": "qml/SettingsWindow.qml"
     },
     {
       "destination": "qml/VERSION",
@@ -17937,14 +17945,23 @@
       "sha256": "c4f8684fbc16b77fcfa4f76050ed6b96ba2dcc784965eded1259fcd2f757bc2c",
       "size": 6077,
       "source": "tests/test_settings_migration.py"
+    },
+    {
+      "destination": "tests/test_settings_window.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18f8ca6f5a1a8691f51f85413939ab72894b485b8dbae2c0bfa042ef3196591a",
+      "size": 753,
+      "source": "tests/test_settings_window.py"
     }
   ],
   "id": "tansu",
   "parts": {
     "bar": {
-      "bytes": 4378884,
+      "bytes": 4379933,
       "files": [
         "bin/migrate-settings",
+        "qml/SettingsWindow.qml",
         "qml/assets/icons/bold-duotone/4k.svg",
         "qml/assets/icons/bold-duotone/accessibility.svg",
         "qml/assets/icons/bold-duotone/add-circle.svg",
@@ -19729,6 +19746,7 @@
         "qml/modules/tansu/mediaControls/qmldir",
         "qml/modules/tansu/visualizer/VisualizerCover.qml",
         "qml/modules/tansu/visualizer/qmldir",
+        "qml/qmldir",
         "qml/services/AppFontService.qml",
         "qml/services/AppThemeService.qml",
         "qml/services/BarLayoutService.qml",
@@ -19800,7 +19818,7 @@
       ]
     },
     "cheatsheet/tansu-cheatsheet": {
-      "bytes": 3736167,
+      "bytes": 3736209,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -21581,13 +21599,13 @@
       ]
     },
     "colorscheme/tansu-monochrome": {
-      "bytes": 145564,
+      "bytes": 145606,
       "files": [
         "data/colorschemes/tansu-monochrome.json"
       ]
     },
     "core": {
-      "bytes": 144718,
+      "bytes": 144760,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -21628,7 +21646,7 @@
       ]
     },
     "desktop": {
-      "bytes": 47411863,
+      "bytes": 47413632,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
@@ -21643,6 +21661,7 @@
         "data/upstream/lock.json",
         "preview.webp",
         "qml/Scene.qml",
+        "qml/SettingsWindow.qml",
         "qml/VERSION",
         "qml/assets/fonts/GoogleSansFlex.ttf",
         "qml/assets/fonts/OFL-GoogleSansFlex.txt",
@@ -23835,11 +23854,12 @@
         "tests/runtime_check.py",
         "tests/test_air_scale.py",
         "tests/test_components.py",
-        "tests/test_settings_migration.py"
+        "tests/test_settings_migration.py",
+        "tests/test_settings_window.py"
       ]
     },
     "desktopWidgets/tansu-widgets": {
-      "bytes": 4678064,
+      "bytes": 4678106,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -25678,7 +25698,7 @@
       ]
     },
     "dock/tansu-dock": {
-      "bytes": 4027107,
+      "bytes": 4027149,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -27489,7 +27509,7 @@
       ]
     },
     "launcher/tansu-phone": {
-      "bytes": 4045417,
+      "bytes": 4045459,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -29296,7 +29316,7 @@
       ]
     },
     "lockscreen/tansu-lock": {
-      "bytes": 3762250,
+      "bytes": 3762292,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -31082,7 +31102,7 @@
       ]
     },
     "notification/tansu-notification": {
-      "bytes": 3661166,
+      "bytes": 3661208,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -32862,7 +32882,7 @@
       ]
     },
     "osd/tansu-osd": {
-      "bytes": 3654964,
+      "bytes": 3655006,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -34641,7 +34661,7 @@
       ]
     },
     "overview/tansu-overview": {
-      "bytes": 1043385,
+      "bytes": 1043427,
       "files": [
         "bin/migrate-settings",
         "qml/compat/wm/Hyprland.qml",
@@ -34751,7 +34771,7 @@
       ]
     },
     "polkit/tansu-polkit": {
-      "bytes": 3641990,
+      "bytes": 3642032,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -36527,7 +36547,7 @@
       ]
     },
     "powerMenu/tansu-power": {
-      "bytes": 3665175,
+      "bytes": 3665217,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -38303,19 +38323,19 @@
       ]
     },
     "preset/tansu-default": {
-      "bytes": 145149,
+      "bytes": 145191,
       "files": [
         "data/presets/tansu-default.json"
       ]
     },
     "preset/tansu-monochrome": {
-      "bytes": 145304,
+      "bytes": 145346,
       "files": [
         "data/presets/tansu-monochrome.json"
       ]
     },
     "recording/tansu-recording": {
-      "bytes": 3635407,
+      "bytes": 3635449,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -40090,13 +40110,13 @@
       ]
     },
     "settings/tansu-settings": {
-      "bytes": 153314,
+      "bytes": 153356,
       "files": [
         "data/settings/tansu-settings.json"
       ]
     },
     "wallpaperPicker/tansu-wallpapers": {
-      "bytes": 4278426,
+      "bytes": 4278468,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -42859,10 +42879,11 @@
       "ipc": "tansu",
       "requiresSubshell": true
     },
+    "settingsWindow": "qml/SettingsWindow.qml",
     "standaloneBar": true,
     "subshellOwns": [
       "notifications"
     ]
   },
-  "version": "3.1.6"
+  "version": "3.1.7"
 }
