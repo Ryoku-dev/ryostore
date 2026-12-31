@@ -59,3 +59,9 @@ arranger, the on-screen keyboard auto-show, DroidCam install, icon recolour,
 Imi's own preset store) were removed rather than left reading undefined
 paths. Light/dark, scheme and accent controls open Ryoku Settings ›
 Appearance › Style.
+
+The media titles use Doto by Oliver Lalan (OFL 1.1, qml/assets/fonts/Doto-OFL.txt,
+google/fonts commit 638909beadb2b3ed442b5c248750684d1ef91263). Upstream's LED
+Dot-Matrix has no licence to pass on: it is fetched from P3DROVFX/ii-p3drovfx
+commit b72962513c8abd42add38139e1837ddd20915fac only when the person asks, by
+qml/scripts/community_parts.py (a copy of the Store's tools/community_parts.py).
