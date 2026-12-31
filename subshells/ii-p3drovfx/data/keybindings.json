@@ -10956,14 +10956,14 @@
         {
           "id": "cd27b1cd7b6acf23",
           "source": "qml/extras/Main.qml",
-          "line": 383,
+          "line": 378,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "panelFamily"
         }
       ],
       "path": "qml/extras/Main.qml",
-      "sha256": "01af817eacd355d1ff7367050e95d939e06fdf4cf630d1dd83e8797d67db2579"
+      "sha256": "5e2d0cc7a910bde65b028ba7d978fce6253dfe4eb302f8228e5fcf1b73e0825e"
     },
     {
       "inventory": [

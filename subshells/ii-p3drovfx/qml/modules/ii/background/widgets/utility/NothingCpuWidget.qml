@@ -92,7 +92,7 @@ AbstractBackgroundWidget {
                     font.family: ndotFont.name
                     font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                     font.pixelSize: Math.round(13 * root.contentScale)
-                    color: WidgetColorScheme.subtextColorOnBg
+                    color: WidgetColorScheme.textColorOnBg // Ryoku: thin dots, readable
                     renderType: Text.QtRendering
                 }
 
@@ -159,7 +159,7 @@ AbstractBackgroundWidget {
                 font.family: ndotFont.name
                 font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                 font.pixelSize: Math.round(13 * root.contentScale)
-                color: WidgetColorScheme.subtextColorOnBg
+                color: WidgetColorScheme.textColorOnBg // Ryoku: thin dots, readable
                 renderType: Text.QtRendering
                 elide: Text.ElideRight
                 Layout.fillWidth: true
