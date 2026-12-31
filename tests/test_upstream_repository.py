@@ -219,6 +219,18 @@ class RepositoryTests(unittest.TestCase):
         client.close_landed(self.root, "upstream/python", "unstable-dev")
         self.assertEqual(client.request.call_count, 1)
 
+    def test_a_draft_somebody_worked_on_is_not_closed(self):
+        base = git(self.root, "branch", "--show-current").stdout.strip()
+        git(self.root, "switch", "-q", "-c", "upstream/python")
+        (self.root / "hand-merge.qml").write_text("finished by a person\n")
+        self.commit("Finish a hand merge")
+        git(self.root, "update-ref", "refs/remotes/origin/upstream/python", "HEAD")
+        git(self.root, "switch", "-q", base)
+        (self.root / "elsewhere.qml").write_text("the base moved on\n")
+        self.commit("Other work")
+        advance_branch(self.root, base, "python")  # merges the base into the draft
+        self.assertFalse(draft_landed(self.root, base, "python"))
+
     def test_manual_pr_notes_are_preserved(self):
         current = "Maintainer notes\n<!-- ryoku-upstream:start -->old<!-- ryoku-upstream:end -->\nMore notes"
         updated = update_body(current, "new analysis")
