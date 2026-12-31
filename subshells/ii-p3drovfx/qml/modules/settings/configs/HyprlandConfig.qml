@@ -43,7 +43,8 @@ Item {
         "defaultApps": Qt.resolvedUrl("hyprland/HyprDefaultAppsPage.qml"),
         "rules": Qt.resolvedUrl("hyprland/HyprRulesPage.qml"),
         "environment": Qt.resolvedUrl("hyprland/HyprCursorIconsPage.qml"),
-        "allOptions": Qt.resolvedUrl("hyprland/HyprAllOptionsPage.qml")
+        "allOptions": Qt.resolvedUrl("hyprland/HyprAllOptionsPage.qml"),
+        "extensions": Qt.resolvedUrl("hyprland/HyprExtensionsPage.qml")
     })
 
     /// An editor open on top of the page is closed: the link asked for the page, and landing
@@ -271,7 +272,7 @@ Item {
             HubCard {
                 page: "environment"
                 row: 3
-                span: 6
+                span: 3
                 symbol: "arrow_selector_tool"
                 title: Translation.tr("Cursor & icons")
                 line: `${HyprlandEnv.themeEntry(HyprlandEnv.cursorTheme)?.title ?? HyprlandEnv.cursorTheme} · ${HyprlandEnv.cursorSize} px`
@@ -283,6 +284,49 @@ Item {
                 }
             }
 
+
+            HubCard {
+                id: extensionsCard
+                page: "extensions"
+                column: 3
+                row: 3
+                symbol: "extension"
+                title: Translation.tr("Extensions")
+                line: {
+                    const all = Object.values(ExtensionManager.installed);
+                    if (all.length === 0)
+                        return Translation.tr("Add features made by other people");
+                    const on = all.filter(entry => entry.enabled).map(entry => entry.manifest.name);
+                    return on.length === 0 ? Translation.tr("All off") : on.join(", ");
+                }
+
+                Row {
+                    id: extensionIcons
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 10
+
+                    // With nothing installed, one shape invites the first.
+                    Repeater {
+                        model: ExtensionManager.ids.length === 0 ? [""]
+                            : ExtensionManager.ids.slice(0, Math.max(1, Math.min(4, Math.floor((extensionIcons.parent.width + 10) / 58))))
+
+                        delegate: MaterialShapeWrappedMaterialSymbol {
+                            required property string modelData
+                            readonly property var entry: ExtensionManager.installed[modelData] ?? null
+                            readonly property bool on: entry?.enabled ?? false
+
+                            text: entry ? (entry.manifest.icon ?? "extension") : "add"
+                            iconSize: 24
+                            padding: 12
+                            fill: on ? 1 : 0
+                            shape: on || (!entry && extensionsCard.hovered) ? MaterialShape.Shape.Cookie12Sided
+                                : entry ? MaterialShape.Shape.Circle : MaterialShape.Shape.Cookie7Sided
+                            color: on ? Appearance.colors.colPrimary : Appearance.colors.colSecondaryContainer
+                            colSymbol: on ? Appearance.colors.colOnPrimary : Appearance.colors.colOnSecondaryContainer
+                        }
+                    }
+                }
+            }
         }
 
         HyprFooter {}

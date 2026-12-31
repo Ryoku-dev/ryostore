@@ -440,6 +440,7 @@ Scope {
         }
         if (timetable?.birthdays?.enable)
             BirthdaysService.enabled;
+        ExtensionManager.load();
         if (o?.googleDrive?.enabled)
             GoogleDriveService.configured;
         if (o?.appStats?.enable ?? false)

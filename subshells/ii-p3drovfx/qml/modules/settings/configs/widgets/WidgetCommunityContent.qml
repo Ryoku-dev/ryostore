@@ -90,6 +90,8 @@ ColumnLayout {
                     let name = modelData.fullName || modelData.name || "";
                     return name.split("/").pop().replace(/[^a-zA-Z0-9_\-]/g, "-");
                 }
+                // Ryoku: the first click only shows the warning and the source.
+                property bool asking: false
                 readonly property bool alreadyInstalled: WidgetExtensionManager.installedWidgets[communityCard.extId] !== undefined
 
                 width: 240
@@ -166,6 +168,21 @@ ColumnLayout {
                         elide: Text.ElideRight
                     }
 
+                    StyledText {
+                        Layout.fillWidth: true
+                        visible: communityCard.asking
+                        text: Translation.tr("Made by others, not checked by Ryoku. It runs with your rights.") + "\ngithub.com/" + communityCard.modelData.fullName
+                        font.pixelSize: Appearance.font.pixelSize.small
+                        color: Appearance.colors.colError
+                        wrapMode: Text.WrapAnywhere
+
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: Qt.openUrlExternally(communityCard.modelData.repoUrl)
+                        }
+                    }
+
                     // Install / Installed button
                     RippleButton {
                         Layout.fillWidth: true
@@ -179,8 +196,11 @@ ColumnLayout {
                         colRipple: Appearance.colors.colPrimaryContainerActive
                         enabled: !communityCard.alreadyInstalled && !WidgetExtensionManager.loading
                         onClicked: {
-                            if (!communityCard.alreadyInstalled)
-                                WidgetExtensionManager.installWidget(communityCard.modelData.cloneUrl);
+                            if (communityCard.alreadyInstalled)
+                                return;
+                            if (communityCard.asking)
+                                WidgetExtensionManager.installWidget(communityCard.modelData.cloneUrl, true);
+                            communityCard.asking = !communityCard.asking;
                         }
 
                         Row {
@@ -195,7 +215,7 @@ ColumnLayout {
                             }
 
                             StyledText {
-                                text: communityCard.alreadyInstalled ? Translation.tr("Installed") : WidgetExtensionManager.loading ? Translation.tr("Installing…") : Translation.tr("Install")
+                                text: communityCard.alreadyInstalled ? Translation.tr("Installed") : WidgetExtensionManager.loading ? Translation.tr("Installing…") : communityCard.asking ? Translation.tr("Install anyway") : Translation.tr("Install")
                                 font.pixelSize: Appearance.font.pixelSize.small
                                 font.bold: true
                                 color: communityCard.alreadyInstalled ? Appearance.colors.colOnSurfaceVariant : Appearance.colors.colOnPrimaryContainer

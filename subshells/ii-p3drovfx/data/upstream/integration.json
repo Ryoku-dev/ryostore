@@ -79,6 +79,16 @@
     {
       "reason": "The click for the maker's fonts.",
       "target": "qml/modules/common/widgets/MakerFontButton.qml"
+    },
+    {
+      "reason": "Extensions come only from the maker's catalogue, at one commit, after the page's warning; upstream's helper clones any URL or folder.",
+      "replaces": "scripts/extensions.py",
+      "target": "data/scripts/extensions.py"
+    },
+    {
+      "reason": "Desktop widgets, the same way: the listed repositories only, after the warning; upstream's helper clones any URL over git.",
+      "replaces": "scripts/widget_extensions.py",
+      "target": "data/scripts/widget_extensions.py"
     }
   ],
   "bindingSources": [],
@@ -138,14 +148,6 @@
     "scripts/video/player-plugin.sh": "Downloads or builds the mpv engine and installs it with sudo; the player uses Qt Multimedia.",
     "scripts/video/default_player.py": "Makes itself the system's default video player; the item changes no default app.",
     "scripts/texteditor/system_integration.sh": "Installs a desktop file and default app into the system.",
-    "services/WorkspaceHomes.qml": "Home workspaces need upstream's Hyprland script, which is not part of the item: the setting would do nothing.",
-    "modules/settings/configs/workspaces/WorkspacesHomesPane.qml": "Home workspaces need upstream's Hyprland script, which is not part of the item: the setting would do nothing.",
-    "modules/settings/configs/widgets/WorkspaceHomeConfig.qml": "Home workspaces need upstream's Hyprland script, which is not part of the item: the setting would do nothing.",
-    "modules/common/extensions/**": "Upstream's extensions install and run other people's GitHub repositories; the Store ships nothing that does that.",
-    "modules/settings/configs/hyprland/HyprExtensionSettingsPage.qml": "Upstream's extensions install and run other people's GitHub repositories; the Store ships nothing that does that.",
-    "modules/settings/configs/hyprland/HyprExtensionsPage.qml": "Upstream's extensions install and run other people's GitHub repositories; the Store ships nothing that does that.",
-    "scripts/extensions.py": "Upstream's extensions install and run other people's GitHub repositories; the Store ships nothing that does that.",
-    "services/ExtensionManager.qml": "Upstream's extensions install and run other people's GitHub repositories; the Store ships nothing that does that.",
     "modules/shell.qml": "Empty file upstream; the compile check rejects it and nothing imports it.",
     "**/.env.example": "Template for upstream's API-key file; the item ships no secrets template.",
     "**/.gitignore": "Repository housekeeping.",
@@ -182,7 +184,6 @@
     "modules/common/panels/lock/pam/**": "PAM files for /etc/pam.d; Ryoku's lock keeps PAM and the system's fingerprint setup.",
     "modules/ii/background/Background.qml": "Draws the wallpaper and its own widget canvas; Ryogami owns the wallpaper and Ryoku's Desktop hosts the widget faces.",
     "modules/ii/background/wallpaper/**": "ii's image/video (mpv) wallpaper surfaces; Ryogami owns the wallpaper, including video wallpapers, and ii's wallpaper choices apply through it.",
-    "modules/settings/configs/widgets/WidgetExtensionsContent.qml": "The item ships no remote-code loader (git-installed third-party widgets).",
     "panelFamilies/**": "ii's panel families; Ryoku's component host loads each panel on its own.",
     "plugins/**": "mpv wallpaper plugin; Ryogami owns the wallpaper, and the wallpaper selector applies through it.",
     "scripts/**/tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
@@ -203,7 +204,6 @@
     "scripts/tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
     "scripts/thermal/**": "Fan-control daemon installed as a systemd unit through pkexec; not init-agnostic, and the store refuses privilege escalation in item scripts.",
     "scripts/videos/keypress_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
-    "services/WidgetExtensionManager.qml": "The item ships no remote-code loader (git-installed third-party widgets).",
     "services/jobview_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
     "shell.qml": "ii's entry point and startup services; Ryoku's entries (qml/components/bar/ii-p3drovfx, qml/extras, qml/components) load each panel instead.",
     "tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
