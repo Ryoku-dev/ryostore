@@ -39,6 +39,8 @@ Item {
             id: contentRow
             anchors.centerIn: parent
             anchors.verticalCenterOffset: root.implicitSize * 0.12
+            // Ryoku: the stand-in font is wider than Nagasaki; keep all four digits in the card.
+            scale: Math.min(1, (mainRect.width - 16) / Math.max(1, width))
             spacing: 4
 
             Text {
