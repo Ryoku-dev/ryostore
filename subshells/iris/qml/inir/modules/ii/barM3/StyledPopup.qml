@@ -116,11 +116,12 @@ LazyLoader {
                 ((root.hoverTarget?.width ?? 0) - popupBackground.implicitWidth) / 2,
                 0
             ).x ?? Appearance.sizes.elevationMargin
+            // The window carries the shadow's margin on both sides, so the card starts one margin in.
             const margin = Appearance.sizes.elevationMargin
-            const maxLeft = Math.max(margin,
+            const maxLeft = Math.max(0,
                 (popupWindow.screen?.width ?? popupBackground.implicitWidth)
-                - popupBackground.implicitWidth - margin)
-            return Math.max(margin, Math.min(base, maxLeft))
+                - popupBackground.implicitWidth - margin * 2)
+            return Math.max(0, Math.min(base - margin, maxLeft))
         }
 
         readonly property real centerOffsetY: {
@@ -130,10 +131,10 @@ LazyLoader {
                 ((root.hoverTarget?.height ?? 0) - popupBackground.implicitHeight) / 2
             ).y ?? Appearance.sizes.elevationMargin
             const margin = Appearance.sizes.elevationMargin
-            const maxTop = Math.max(margin,
+            const maxTop = Math.max(0,
                 (popupWindow.screen?.height ?? popupBackground.implicitHeight)
-                - popupBackground.implicitHeight - margin)
-            return Math.max(margin, Math.min(base, maxTop))
+                - popupBackground.implicitHeight - margin * 2)
+            return Math.max(0, Math.min(base - margin, maxTop))
         }
 
         readonly property bool nativeBlurActive: Appearance.useCompositorBlur("panels", Appearance.blurTopology.roundedRectangle)

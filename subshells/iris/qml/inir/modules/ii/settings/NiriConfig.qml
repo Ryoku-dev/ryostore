@@ -2294,6 +2294,20 @@ ContentPage {
                 }
             }
 
+            SettingsSwitch {
+                setting: root.factorySetting("input", "general.super_tap", value => root.setBooleanConfig("input", "super-tap", value))
+                Layout.fillWidth: true
+                visible: CompositorConfig.has("input", "super-tap")
+                buttonIcon: "search"
+                text: Translation.tr("Super opens the launcher")
+                description: Translation.tr("Pressed and let go on its own.")
+                checked: root.generalInputData?.super_tap ?? false
+                onToggledByUser: checked => {
+                    if (!root.inputReady) return
+                    root.setBooleanConfig("input", "super-tap", checked)
+                }
+            }
+
             SettingsDivider {}
 
             ContentSubsection {

@@ -174,6 +174,31 @@
       "author": "carlos",
       "sha": "d1bc0f3007a5d1fd88caf0af3ef6699687566ce1",
       "subject": "[subshells] Shima 4.0.4: iNiR up to 38c686f5"
+    },
+    {
+      "author": "carlos",
+      "sha": "b78d9a32a4c18df43465c86dc9bf263e8463a3dc",
+      "subject": "[subshells] Shima 4.1.0: the maker's community widgets in the Hub"
+    },
+    {
+      "author": "carlos",
+      "sha": "53f0c3432a952692fe26a365f48a7ef6e53ae5b3",
+      "subject": "Shima tests: let the credit for iNiR's own wallpapers through"
+    },
+    {
+      "author": "carlos",
+      "sha": "e0bce361568e10be1308d41cad5e38dae989a3b2",
+      "subject": "[subshells] Shima 4.0.10: package installs ask for the password, and Choose a VPN"
+    },
+    {
+      "author": "carlos",
+      "sha": "3da4642692b867c1a44ec6ee5969d24217b03340",
+      "subject": "[subshells] Shima 4.0.9: iNiR's wallpapers, fetched on a click"
+    },
+    {
+      "author": "carlos",
+      "sha": "a569779f8d9a87d9f0173cd68a06a9af2f9c77e8",
+      "subject": "[subshells] Shima 4.0.8: VPN list, app list launchers, update views"
     }
   ],
   "schema": 1,
@@ -441,6 +466,282 @@
       "sha": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
       "subject": "fix(inircalendar): 1.0.7 — auto-wire NixOS GIO TLS modules and fallback on GOA status 0 (#123)",
       "url": "https://github.com/snowarch/inir-hub/commit/5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4"
+    },
+    {
+      "author": "yeggis",
+      "sha": "311f8dde7b84f6c5d12b896f760a6b448ca33718",
+      "subject": "fix(brightness): detect monitors after the welcome",
+      "url": "https://github.com/snowarch/iNiR/commit/311f8dde7b84f6c5d12b896f760a6b448ca33718"
+    },
+    {
+      "author": "snowarch",
+      "sha": "04dce87fcdaf48a934c2eb9067118244efc9c555",
+      "subject": "feat(defaults): battery at hand on a fresh iris",
+      "url": "https://github.com/snowarch/iNiR/commit/04dce87fcdaf48a934c2eb9067118244efc9c555"
+    },
+    {
+      "author": "snowarch",
+      "sha": "5fc53aa08f4b4e3996386109e18fd1454fcc0698",
+      "subject": "fix(wallpapers): ask again for a dropped thumbnail",
+      "url": "https://github.com/snowarch/iNiR/commit/5fc53aa08f4b4e3996386109e18fd1454fcc0698"
+    },
+    {
+      "author": "snowarch",
+      "sha": "709a4434532d27d81d6318d1a16f9c3bf1bd2a6b",
+      "subject": "feat(network): sign in to wpa-enterprise wi-fi",
+      "url": "https://github.com/snowarch/iNiR/commit/709a4434532d27d81d6318d1a16f9c3bf1bd2a6b"
+    },
+    {
+      "author": "snowarch",
+      "sha": "6c26c84e9ad3f439d26b5aa2347db7d6bb0c22a4",
+      "subject": "chore(version): 3.3.5, the base the families need",
+      "url": "https://github.com/snowarch/iNiR/commit/6c26c84e9ad3f439d26b5aa2347db7d6bb0c22a4"
+    },
+    {
+      "author": "snowarch",
+      "sha": "2491fe40c8a1cef7cca3959d5bf689138259a05d",
+      "subject": "Merge branch 'prerelease' into w/wifi-login",
+      "url": "https://github.com/snowarch/iNiR/commit/2491fe40c8a1cef7cca3959d5bf689138259a05d"
+    },
+    {
+      "author": "snowarch",
+      "sha": "a51b10354022f0eb8108a06ac24fd4f7dc89a97d",
+      "subject": "feat(wallpapers): an online gallery each family draws",
+      "url": "https://github.com/snowarch/iNiR/commit/a51b10354022f0eb8108a06ac24fd4f7dc89a97d"
+    },
+    {
+      "author": "snowarch",
+      "sha": "061fa0bc2e0d044ad6f97fb1d6e1dcbd260ca210",
+      "subject": "Merge branch 'prerelease' into w/gallery",
+      "url": "https://github.com/snowarch/iNiR/commit/061fa0bc2e0d044ad6f97fb1d6e1dcbd260ca210"
+    },
+    {
+      "author": "snowarch",
+      "sha": "7b38dfb1a2a54358540a0a820f48108d107b5adf",
+      "subject": "fix(wallpapers): pickers take the keys from a panel",
+      "url": "https://github.com/snowarch/iNiR/commit/7b38dfb1a2a54358540a0a820f48108d107b5adf"
+    },
+    {
+      "author": "0x0A6K1A2G_I",
+      "sha": "9146985a0b2470c509067dfc47b91fdb74c662fe",
+      "subject": "fix(icons): no size snapping on smart app icons",
+      "url": "https://github.com/snowarch/iNiR/commit/9146985a0b2470c509067dfc47b91fdb74c662fe"
+    },
+    {
+      "author": "snowarch",
+      "sha": "69d2771c765bdc079905e3c425b8cdce789d8b95",
+      "subject": "Merge pull request #429 from snowarch/iNiR into w/niri2612",
+      "url": "https://github.com/snowarch/iNiR/commit/69d2771c765bdc079905e3c425b8cdce789d8b95"
+    },
+    {
+      "author": "snowarch",
+      "sha": "5bfeda0f188942c326ad9ea8de970899f64814f4",
+      "subject": "Merge pull request #431 from snowarch/iNiR into w/niri2612",
+      "url": "https://github.com/snowarch/iNiR/commit/5bfeda0f188942c326ad9ea8de970899f64814f4"
+    },
+    {
+      "author": "snowarch",
+      "sha": "fe5380a6258788baa2da6c330a7edc9182a47bad",
+      "subject": "fix(capture): offer only the windows on screen",
+      "url": "https://github.com/snowarch/iNiR/commit/fe5380a6258788baa2da6c330a7edc9182a47bad"
+    },
+    {
+      "author": "snowarch",
+      "sha": "adeaedfa28baff35cbce4c429199709402ff41e3",
+      "subject": "fix(niri): media keys while locked, and the stop key",
+      "url": "https://github.com/snowarch/iNiR/commit/adeaedfa28baff35cbce4c429199709402ff41e3"
+    },
+    {
+      "author": "snowarch",
+      "sha": "acdc5ff9b6524b3a36ea76d63763f77ad9d4268d",
+      "subject": "feat(niri): what 26.12 brings",
+      "url": "https://github.com/snowarch/iNiR/commit/acdc5ff9b6524b3a36ea76d63763f77ad9d4268d"
+    },
+    {
+      "author": "snowarch",
+      "sha": "99a371e9a304b93c87fb22902d533561b467f151",
+      "subject": "fix(niri): the launcher tap waits for its helper",
+      "url": "https://github.com/snowarch/iNiR/commit/99a371e9a304b93c87fb22902d533561b467f151"
+    },
+    {
+      "author": "snowarch",
+      "sha": "ac8f454c0933ed1d2653ec8931789f6235898932",
+      "subject": "fix(debian): build niri 26.12",
+      "url": "https://github.com/snowarch/iNiR/commit/ac8f454c0933ed1d2653ec8931789f6235898932"
+    },
+    {
+      "author": "snowarch",
+      "sha": "4f5c50e382747731c91416191b1472765570f48d",
+      "subject": "chore(pins): accel 0.1.16 and cli 0.2.37",
+      "url": "https://github.com/snowarch/iNiR/commit/4f5c50e382747731c91416191b1472765570f48d"
+    },
+    {
+      "author": "snowarch",
+      "sha": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "subject": "fix(niri): going back to an older niri always heals",
+      "url": "https://github.com/snowarch/iNiR/commit/d4e20ca783e8545d8e404f2c17dc149a19ef64d9"
+    },
+    {
+      "author": "snowarch",
+      "sha": "ac3887bad25b5dcaa7de18a36dbb5b972237f1e5",
+      "subject": "fix(families): reach the empty last workspace",
+      "url": "https://github.com/snowarch/inir-hub/commit/ac3887bad25b5dcaa7de18a36dbb5b972237f1e5"
+    },
+    {
+      "author": "snowarch",
+      "sha": "b08e978a9e90b03012b1af5cb909fb9a45b84ef3",
+      "subject": "feat(families): a battery menu always at hand",
+      "url": "https://github.com/snowarch/inir-hub/commit/b08e978a9e90b03012b1af5cb909fb9a45b84ef3"
+    },
+    {
+      "author": "snowarch",
+      "sha": "73921e744f509aeddae0d78587d1d5a5c86053e5",
+      "subject": "fix(families): recover a dropped online thumbnail",
+      "url": "https://github.com/snowarch/inir-hub/commit/73921e744f509aeddae0d78587d1d5a5c86053e5"
+    },
+    {
+      "author": "snowarch",
+      "sha": "a5cb8116ee56df15562879798ef8646cf55db838",
+      "subject": "feat(families): wpa-enterprise sign-in in every wi-fi list",
+      "url": "https://github.com/snowarch/inir-hub/commit/a5cb8116ee56df15562879798ef8646cf55db838"
+    },
+    {
+      "author": "snowarch",
+      "sha": "24edbdaeedbe90310e29f03ad2836f74efb86da2",
+      "subject": "chore(families): versions for the wi-fi sign-in",
+      "url": "https://github.com/snowarch/inir-hub/commit/24edbdaeedbe90310e29f03ad2836f74efb86da2"
+    },
+    {
+      "author": "snowarch",
+      "sha": "07182322b9d0ff3b0d3df5bbfad52c208448cd27",
+      "subject": "Merge branch 'prerelease' into w/wifi-login",
+      "url": "https://github.com/snowarch/inir-hub/commit/07182322b9d0ff3b0d3df5bbfad52c208448cd27"
+    },
+    {
+      "author": "snowarch",
+      "sha": "6f7891acf8126f9aa5d00c036d9323f4dfeecacf",
+      "subject": "feat(families): online wallpapers in each own design",
+      "url": "https://github.com/snowarch/inir-hub/commit/6f7891acf8126f9aa5d00c036d9323f4dfeecacf"
+    },
+    {
+      "author": "snowarch",
+      "sha": "71525af8831a6c2da17c3665ccacdb3fa86272d4",
+      "subject": "Merge branch 'prerelease' into w/gallery",
+      "url": "https://github.com/snowarch/inir-hub/commit/71525af8831a6c2da17c3665ccacdb3fa86272d4"
+    },
+    {
+      "author": "snowarch",
+      "sha": "4bf9117bb0096f37b992d08072c0b0d90b2cf391",
+      "subject": "chore(families): versions for the online gallery",
+      "url": "https://github.com/snowarch/inir-hub/commit/4bf9117bb0096f37b992d08072c0b0d90b2cf391"
+    },
+    {
+      "author": "snowarch",
+      "sha": "d2b9c4223164015db46edfafe653356fb7c6ff23",
+      "subject": "fix(nihil): shorten a version note",
+      "url": "https://github.com/snowarch/inir-hub/commit/d2b9c4223164015db46edfafe653356fb7c6ff23"
+    },
+    {
+      "author": "snowarch",
+      "sha": "d1f525091dc479a76bcf76c9f6f70ccb0b41823f",
+      "subject": "fix(families): panels yield the keys to a picker",
+      "url": "https://github.com/snowarch/inir-hub/commit/d1f525091dc479a76bcf76c9f6f70ccb0b41823f"
+    },
+    {
+      "author": "snowarch",
+      "sha": "8a907cf3c3d0cb806f78ff14c7a02c2f87867b49",
+      "subject": "chore(families): versions for the keyboard fix",
+      "url": "https://github.com/snowarch/inir-hub/commit/8a907cf3c3d0cb806f78ff14c7a02c2f87867b49"
+    },
+    {
+      "author": "Jeffer",
+      "sha": "d5d441c50ccfdbbb79313420344794d234a4a8bb",
+      "subject": "feat(inir-cast): 1.0.4 — universal TV plug-and-play (webOS/Tizen/DLNA/PIN), ANSi theme, and HDMI/stream fixes (#121)",
+      "url": "https://github.com/snowarch/inir-hub/commit/d5d441c50ccfdbbb79313420344794d234a4a8bb"
+    },
+    {
+      "author": "snowarch",
+      "sha": "faf21a4bc4652f112734a12e8adbe4b51b9516e6",
+      "subject": "fix(waffle): a preview's click brings its window",
+      "url": "https://github.com/snowarch/inir-hub/commit/faf21a4bc4652f112734a12e8adbe4b51b9516e6"
+    },
+    {
+      "author": "snowarch",
+      "sha": "b585788ddc513fb830c89283997c74382b61c263",
+      "subject": "fix(iris): dock slots always end at full size",
+      "url": "https://github.com/snowarch/inir-hub/commit/b585788ddc513fb830c89283997c74382b61c263"
+    },
+    {
+      "author": "snowarch",
+      "sha": "8e69c973681f9672e3432f5198dafe95aee25a6b",
+      "subject": "fix(wallpapers): the online gallery keeps its place",
+      "url": "https://github.com/snowarch/inir-hub/commit/8e69c973681f9672e3432f5198dafe95aee25a6b"
+    },
+    {
+      "author": "snowarch",
+      "sha": "17eee847bbe836822c353d29b8a61e5191fa8571",
+      "subject": "feat(families): what niri 26.12 brings",
+      "url": "https://github.com/snowarch/inir-hub/commit/17eee847bbe836822c353d29b8a61e5191fa8571"
+    },
+    {
+      "author": "snowarch",
+      "sha": "9861e39a9c7fab0783c31ddef1dfee88d37ff7d6",
+      "subject": "chore(settings): search finds the launcher tap",
+      "url": "https://github.com/snowarch/inir-hub/commit/9861e39a9c7fab0783c31ddef1dfee88d37ff7d6"
+    },
+    {
+      "author": "snowarch",
+      "sha": "80bdb184fc103ca163eaa48e724c498fe6185f68",
+      "subject": "Merge commit 'd5d441c50ccfdbbb79313420344794d234a4a8bb' into w/niri2612",
+      "url": "https://github.com/snowarch/inir-hub/commit/80bdb184fc103ca163eaa48e724c498fe6185f68"
+    },
+    {
+      "author": "snowarch",
+      "sha": "5adf9c4c64d10a7b2f0183005ff37268641f39ae",
+      "subject": "chore(hub): take what was merged on github",
+      "url": "https://github.com/snowarch/inir-hub/commit/5adf9c4c64d10a7b2f0183005ff37268641f39ae"
+    },
+    {
+      "author": "snowarch",
+      "sha": "7c1bdec7d9e9ee1a36729cd274afd05a57a631b7",
+      "subject": "chore(families): versions for niri 26.12",
+      "url": "https://github.com/snowarch/inir-hub/commit/7c1bdec7d9e9ee1a36729cd274afd05a57a631b7"
+    },
+    {
+      "author": "Jeffer",
+      "sha": "989b7d8708727f3a7df1dd5455689b1991c8ff6e",
+      "subject": "feat(inir-cast): 1.0.4 — universal TV plug-and-play (webOS/Tizen/DLNA/PIN), ANSi theme, and HDMI/stream fixes (#121)",
+      "url": "https://github.com/snowarch/inir-hub/commit/989b7d8708727f3a7df1dd5455689b1991c8ff6e"
+    },
+    {
+      "author": "snowarch",
+      "sha": "949aaf15c22a045601ab53932e748d342ef78a1b",
+      "subject": "chore(hub): take what was merged on github",
+      "url": "https://github.com/snowarch/inir-hub/commit/949aaf15c22a045601ab53932e748d342ef78a1b"
+    },
+    {
+      "author": "snowarch",
+      "sha": "93e72060b36dab6c13658c76a7a5c28a11be9dfc",
+      "subject": "chore(families): shorter version notes",
+      "url": "https://github.com/snowarch/inir-hub/commit/93e72060b36dab6c13658c76a7a5c28a11be9dfc"
+    },
+    {
+      "author": "snowarch",
+      "sha": "238a02dee60f5b62329ac0b8d966ab594f1fe0a3",
+      "subject": "fix(widgets): names that hid the base widget's own",
+      "url": "https://github.com/snowarch/inir-hub/commit/238a02dee60f5b62329ac0b8d966ab594f1fe0a3"
+    },
+    {
+      "author": "L T A R",
+      "sha": "01da3c53be309f01ac580a511f340e45a87a15b9",
+      "subject": "feat(inirvoice): add iNiRVoice v1.0.0 component",
+      "url": "https://github.com/snowarch/inir-hub/commit/01da3c53be309f01ac580a511f340e45a87a15b9"
+    },
+    {
+      "author": "SnowF",
+      "sha": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "subject": "Merge pull request #125 from LATAR-web/feat/inirvoice-1.0.0",
+      "url": "https://github.com/snowarch/inir-hub/commit/1bdf51fde0fbc71295e1aba85352486db411baf4"
     }
   ]
 }

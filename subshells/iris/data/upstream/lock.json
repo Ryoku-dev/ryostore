@@ -1,19 +1,19 @@
 {
   "files": {
     "qml/inir/GlobalStates.qml": {
-      "blob": "44354fc1ac40d57eed578196732ebdf1d0a07340",
+      "blob": "d33da82e8b5f074f47717a840bd4b782a54dbc74",
       "path": "GlobalStates.qml",
-      "sha256": "529b096e6ca008572659a01d1696c840ab51d15ed6f14edbf3fe48cd4cb8d222",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "db73ed4e6d8c13f2fe2b456a6e24ff9b57b68adea68abb7761c0b89dfa3d2276",
+      "sha256": "6df899fc3b836ac5a661f099c3a3fd3c2ea5e72dbce90e83d78eef40d95a6460",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "7fd788d0adde9d11b75eedf31e43af55f878c7ea51eba0e53ad684aacc55d263",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/ShimaShell.qml": {
-      "blob": "f445c79b632382788f6354aaca6d4318ff84d97d",
+      "blob": "e73d676a0d4c3a516f484360294ff916dd8ac062",
       "path": "shell.qml",
-      "sha256": "5f2051ca240ee974f26b7458cbca9477ef1756c70cf5fe678e08ae86077be3b9",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "f479f4f3cdb4d560a72b6ddcb1f773e5519eac59f7f0a6fb1588959d4bb5daba",
+      "sha256": "ec0262a0e170f15f5b597427efd30e6fecd50ef39ff1693790561b299580fb16",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "cac14b591bd2d92dd192b73abac14894898c893f40e9af710043957dd223c068",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/ShimaWelcome.qml": {
@@ -25,11 +25,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/VERSION": {
-      "blob": "a0891f563f38b0900eb12126983a36bafd2dcd03",
+      "blob": "fa7adc7ac72a28b18982dcdd7e284124f2a87b50",
       "path": "VERSION",
-      "sha256": "2b2677e32d2d343ba86d20a6e43d42ac10a5da8b9be8e13ea4bd6a6aa83d3882",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "2b2677e32d2d343ba86d20a6e43d42ac10a5da8b9be8e13ea4bd6a6aa83d3882",
+      "sha256": "649819783a78ba424b97fcf4d29fb809866b0b3659f901c0c0dac285ad9cca78",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "649819783a78ba424b97fcf4d29fb809866b0b3659f901c0c0dac285ad9cca78",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/assets/fonts/inter/Inter-Bold.ttf": {
@@ -3921,11 +3921,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/defaults/config.json": {
-      "blob": "f1dca9f68af3c09d79ac93179c80da5dc442d098",
+      "blob": "5a193b46229f11e1194d71e650d0cc013ea6880d",
       "path": "defaults/config.json",
-      "sha256": "a047e4fee03b905f7b9b4e579d0793ae85d4c4497ce3c1798938ce7f40170a4c",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "6bab02501c011635342d474e074ca6a4f99126b2e5f6908626ed17ada3955d60",
+      "sha256": "e9811bb611fa6a4e9064ed2142b3c18a81ee75fb7bdb650007588be6a281daae",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "3aa686c3168ea9a8165ac1bd595b9a8f0a35228f45b0fec1a7cf7217c29f4e00",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/defaults/emoji-data.txt": {
@@ -4337,11 +4337,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/bar/PartLoader.qml": {
-      "blob": "ed188b109b24c39c88e3dff414da2b0ad3556a42",
+      "blob": "ae6032e214e536c5d9dbb6c0e130cb2c16bc5b9b",
       "path": "families/ansi/bar/PartLoader.qml",
-      "sha256": "e4997a7b69c1935aa3be5b89262220c3b02750b72697b9c2cd5baa1eb4b4798e",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "dd28e6986a13d74a9ad618018c950fef5f8e32ca0e6d05046e2a98701061b94e",
+      "sha256": "af4fa45a9414b48f18add09ff560c4e0428e91df3cdb2a65def9d21cc8e40bb1",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "6b9eb3975362b87d0761fd9062e393af4b3f0a5ee8d198385a4d7451a57332d6",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/bar/TrayMenu.qml": {
@@ -4417,11 +4417,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/critical/AnsiVerbs.qml": {
-      "blob": "371c016ac1859bc50448032cd90ec97f4e455198",
+      "blob": "6fcea7bfd1d021aabc16465b77366e8f035e735a",
       "path": "families/ansi/critical/AnsiVerbs.qml",
-      "sha256": "cec55f654c15fbee8ffcc32c8f9b7d6441b92d441f7a0cb2476828c2be1eea2a",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "40d49d0ddbac8ae9a89a1dc2e00eaae97b5cbc08fab6c1166aac1544f038adb6",
+      "sha256": "967751af4af8efdaad9406728f7e0657ef39d540884f292e7dc071c8b98af1c1",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "61183729d76e3fb94d93a28d3d6b42694d8d7b6bb69105f8839502c627a5a6de",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/critical/ShellAnsiCriticalPanels.qml": {
@@ -4481,11 +4481,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/edit/AnsiEditDesk.qml": {
-      "blob": "5828928d271c8beb61aa053c12ff275a58a4316a",
+      "blob": "74b7d915d66efef7f368c8c80f3cefb0201478b5",
       "path": "families/ansi/edit/AnsiEditDesk.qml",
-      "sha256": "277f28479574286c3345c19e5526bc2e64d25ad0b4b27094dbaff94518f8d007",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "24d5f5310889cab50bfa0a2e8c8057d56ecf84b4edceee1baaa8a7cbaacf7491",
+      "sha256": "2f2685fdcbd3fb876221a695bfe51053713a50d6968af3921ff2fa5277b4aaaf",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "e991f083a9baff727c4ff8655cf8989b44ae9fc37b0c11be6ea02a3a0ff128d6",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/edit/AnsiEditStage.qml": {
@@ -4609,11 +4609,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/gallery/Web.qml": {
-      "blob": "2af3b2a19de07f69ad98d3af07543e1c38f5471f",
+      "blob": "79d50f4906f8380242488c021f618fad9268183b",
       "path": "families/ansi/gallery/Web.qml",
-      "sha256": "118658c799a9d1293f1897bcb879df9a24631fdeb3fa0fafe3dca4adb5beadf0",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "217d60dc7dc2f965da9bc9c724e651f2dd1a463c4ced91db59b690b041b84c14",
+      "sha256": "9d2fe573f8d16a14361dc903c566bd6300e44b2ccf08132a0001a031962700b2",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "1215609151f64eef42326ab11a1fb2dfe9859c4f94357ed8bc334ca42dcf0899",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/gallery/Where.qml": {
@@ -4673,11 +4673,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/launcher/Launcher.qml": {
-      "blob": "8592e16ab38c64b7dc6534a40802d5631d036a80",
+      "blob": "de8257956706c558c6658ca96e9df625b82f1114",
       "path": "families/ansi/launcher/Launcher.qml",
-      "sha256": "d5646a9b4f5a86e50a2c12a1f2ed7ec042a5ee0d71fdba3bea2f695386470b0d",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "502719789b7d72da80e06c61e4bf7d1a3a77925b1d6ba0fdbcb09374370e430c",
+      "sha256": "01f48ff7aeab2719d6a2cc99a55a4e2af589f6aa8a3a42a463c61a745ca395a8",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "1ffd4cd0365bba98220eb1e627043e779501ab916d3c35804b0514886f4ce7f2",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/launcher/Orders.qml": {
@@ -4937,11 +4937,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/modules/NetworkPane.qml": {
-      "blob": "45799d5d40d509d091524a26c79eac488989d812",
+      "blob": "abb349ea3b85390b6fac79e4f677d184fcd46183",
       "path": "families/ansi/modules/NetworkPane.qml",
-      "sha256": "412acf24f813d8b62a92453f38f9055c3bf2b761e4e78cc46093f37dac36324b",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "340a57c87e4f99edc12d4f005cb4ca1e4b9c53e6736865043c4805949d2e484c",
+      "sha256": "5f727559b599b6ba2d65a9c3fe3ae88f024e1182d5a3022a059b5a96424a0545",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "f934150e10b1fd5db4b8fa16d09006dd7a6a50a9246ecb5b9b4aa79af09f34a0",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/modules/NewsPane.qml": {
@@ -5006,6 +5006,14 @@
       "sha256": "df295e1127151b6d88bae36a3210ff2cafb64be88115cfbeb33d7e4d3a43db3e",
       "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
       "transformed": "538a5b39f365583017a836250cff58c92bad05b5f896df244b0c4390fd44c3af",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/ansi/modules/SignInForm.qml": {
+      "blob": "7e78fe30f275d94def5432a3111687c6a4c2a561",
+      "path": "families/ansi/modules/SignInForm.qml",
+      "sha256": "8c63854e0fdf4c7d6e60467c2032f12b909d0f804efb09b8f721a7932fcc53ef",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "9a75939150039083551bfddef1415498095ebddb000ab066048a8f7a73167a2f",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/modules/Skies.js": {
@@ -5121,11 +5129,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/modules/qmldir": {
-      "blob": "cbf9ad335d48cb64d234b15e964f7b489b408232",
+      "blob": "24bdc024904a91de0b5b7b70cfa1106b5d03c06c",
       "path": "families/ansi/modules/qmldir",
-      "sha256": "f055bc001b2b6da4968a572a4a917a258e8dc99ebd597072a41b859fa7638ab5",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "4ef5f49f82f78c973288b5df7153fdc8909ab6b378c36436b46a6da9185b220c",
+      "sha256": "ec6d408f43fd004169a2f5ea215c606bf8f81e5463f7100ad451bd00163b3d57",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "46e461d4da1e302d4c997b58ea9926bd0c1aa3e16260ef6c6c3a3de02840b3bc",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/notifications/AnsiNotices.qml": {
@@ -5169,11 +5177,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/plugin.json": {
-      "blob": "5e75516dc40574cd073e80bac0cf9c40f16a9a74",
+      "blob": "b137339b7321b4dc4b659ecc8837392cc6c6821c",
       "path": "families/ansi/plugin.json",
-      "sha256": "b4f4c6776d1f66a9ff44cee84cca565e56959fc29ab5df3ee786c3bc62cf508c",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "3dddd57c49592952ea36f273c49cc190fa16f82d4d02babbf9f7a670a4b0dc99",
+      "sha256": "510311dfcbd68415b76a2a0c39d9e8559d141c0a365fad20e8537f0d856c2738",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "fb0c84e82008f73f63a985c644b404606604699704abe3889670f5ad64ea4eef",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/polkit/AnsiPolkit.qml": {
@@ -5401,11 +5409,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/settings/LiveRows.qml": {
-      "blob": "0475e029e070d02e4bb5d821bdbc29fcc6e9d05a",
+      "blob": "d176c5732b19b407ea489579e8063f5dd4f31683",
       "path": "families/ansi/settings/LiveRows.qml",
-      "sha256": "29e8dd35ff9c495f1a1338f99d2ec388301160b6ab8d34d96deb775af295b37a",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "6085a4a5a2a56f278a5390dee7d366f0f23f78dcb3c5a321d378d01e63b2c36f",
+      "sha256": "d920a5815252fab2b5a112bd82ddbbb058e9eedc02b69a461cf8ebe1da87b1bc",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "ab8173dd9ef42f827f59d74e0d57443242870502de86b1df0a1e83b35d3fd0f4",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/settings/LooksView.qml": {
@@ -5865,11 +5873,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/style/TWindow.qml": {
-      "blob": "280e38983b9c638fca1bac6ec929f330a239603b",
+      "blob": "fcf2ae186da9f7cb9c361860091008bf59c12347",
       "path": "families/ansi/style/TWindow.qml",
-      "sha256": "8da4d7af6f128401ac0c2514c49e3207644098bc22603eae19963f49a44bc595",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "862124189906ca1c86599a4d440ed3f9e4217d1d16df441b882054773b5be01d",
+      "sha256": "a99ca13ae9f196542546f8c5426cf96197a67e0e6d90fe2ab3af7c84ea30fa9c",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "3a8016c41b50f5027f9500b704571e2986b8fe66ea4a2c32e78e32fb1ec201e6",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ansi/style/Tui.qml": {
@@ -6665,11 +6673,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/Persistent.qml": {
-      "blob": "e59bf44f181d25482f883a972c51b437a426bdbd",
+      "blob": "656a66bc0aa967f466fc8f526a3ddd9927864c9e",
       "path": "modules/common/Persistent.qml",
-      "sha256": "e92ec9402269b48cc80a71c6ba83841285e1e7e942efdfb3ee16d9d36339889e",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "e92ec9402269b48cc80a71c6ba83841285e1e7e942efdfb3ee16d9d36339889e",
+      "sha256": "a79870f98934535492ea7e0587fa99ec4c44dc6c5d1d8805763b8eaea5365059",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "a79870f98934535492ea7e0587fa99ec4c44dc6c5d1d8805763b8eaea5365059",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/TextEditMenu.qml": {
@@ -7665,11 +7673,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/CatalogImageSource.qml": {
-      "blob": "af2cb76bc1c42b22041b85109d6a03964c13d0c2",
+      "blob": "96f719dfc50a92233b01c8bdfc1a9926a31be1fd",
       "path": "modules/common/widgets/CatalogImageSource.qml",
-      "sha256": "0c85bb627049954427107ec7e3254848d6b1450e55f87c71ebcbb666e3be4384",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "91e37fed8651378f67be845ef1774ed88a3f192ee33450a75da437c1b9125b06",
+      "sha256": "29018ef9de8fac0181c061c45a7f01ffbf83de4c2ceee97edc04665c6a9f0463",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "6ba699d9a5cb7214ba765da6c5d3412b7b7285efa7d7465d4126929729a85c7e",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/CavaProcess.qml": {
@@ -7897,11 +7905,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/FilePickerDialog.qml": {
-      "blob": "5cef62d9541c3847c1f967061b6a3dda586c872a",
+      "blob": "8e54566654e10dc13e241220f2882b66972bf04f",
       "path": "modules/common/widgets/FilePickerDialog.qml",
-      "sha256": "1a468cea7cda8d8c19077852f98097c8b8f47ce6804727fdc5116d6fe210fa1d",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "f60a9c97bc4509bf6ad951a9ee59e2703cd39263501c21ff6ec658e6c1dfd115",
+      "sha256": "d9b56d2378d29dfb3411b894febd1528002f7f902d09931a188df7d8df13e69a",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "a33e515624da7f786269047d0ba51c5cb87391afcc2fdc741a301ee8f189ab6b",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/FilePickerSheet.qml": {
@@ -8625,11 +8633,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/SmartAppIcon.qml": {
-      "blob": "ba2ea93d0e23c9a9f3d7adf912a2c00424cf9d4d",
+      "blob": "e73c8983f4deb3e8ca0236b577b7c563f431ce50",
       "path": "modules/common/widgets/SmartAppIcon.qml",
-      "sha256": "818bba87a7f11115089d5ed628dd18451f9c29806c78732816177cdcb2608130",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "28ad5aa241b64cdafc20852915b17d6d12c84619590e9a5273df02d6b98c8453",
+      "sha256": "bd753e59cc2cccaf104e1a8df9aa8314c1bff91347344606eac9ab970d38059a",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "22781d725b30d90582c27a8b69e81804ba23b22282da171a53e27f6815fb2933",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/SoundPicker.qml": {
@@ -9049,11 +9057,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/WindowDialogTitle.qml": {
-      "blob": "dc94d86b0c3f707143a20c74168ad73259c29dd1",
+      "blob": "5f45c1840f26d448a9322124e979f9f918a5e29f",
       "path": "modules/common/widgets/WindowDialogTitle.qml",
-      "sha256": "c5a9abc9236499ef763e1e38634370f9eeff12da400324321781e58965d647fa",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "e0503cf1837aff664cd665d388372023ddc762e05a9a66b503f0d876d7285bd1",
+      "sha256": "459767f6c75c3751b18389a4a939ef5b24089c71c36e8c31e7ab0d2325183fff",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "e369c6ef9bca37dc200bf2227a5220e190f853a5bc73345f50c1bb19d561add0",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/WindowRuleSketch.qml": {
@@ -9649,11 +9657,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/ii/MaterialConfigSchema.qml": {
-      "blob": "36d945622868ace88c9cabf338121e831b819fe5",
+      "blob": "babf6fa03f25684955f70daa6f5edc79531d0203",
       "path": "families/ii/MaterialConfigSchema.qml",
-      "sha256": "30fbf11eff5cdac6699a7a7c7e040e6e0ac5fcd282f8c406d9f24d2d7ee28695",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "30fbf11eff5cdac6699a7a7c7e040e6e0ac5fcd282f8c406d9f24d2d7ee28695",
+      "sha256": "8b6f5ce8698ec30844e22f71ae49ea0e1b99633b3f6083540f109763fed5a868",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "8b6f5ce8698ec30844e22f71ae49ea0e1b99633b3f6083540f109763fed5a868",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/MaterialLayout.qml": {
@@ -9769,11 +9777,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/bar/BatteryPopup.qml": {
-      "blob": "5f7cfd36ec93f75c418e72de36acd16ef8e6572d",
+      "blob": "7f2d22b19a7143bcc8622d983e7216551dc66210",
       "path": "families/ii/bar/BatteryPopup.qml",
-      "sha256": "9f8aef3c0166c9521ea003076cd5dc586bf94e814fb478582bb4127fee48b7f3",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "e23d79a5de20658a67faa379456f4c45624cfebf5d8fc24b6b1915f29227444b",
+      "sha256": "01086cecd4f408f177803c821e3fa2766f00006d351b06561452ba02bc567367",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "eccbc8143b5a7d2a02acf37609162c6c6592b6321e1bdcde177ac47b787050db",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/bar/CircleUtilButton.qml": {
@@ -9878,11 +9886,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/bar/StyledPopup.qml": {
-      "blob": "17410a96867c6ce63f607127158eaf0bc37d22c6",
+      "blob": "a2a9ee7c90542d193e16a611c2185c7d84716aea",
       "path": "families/ii/bar/StyledPopup.qml",
-      "sha256": "b7d63ba8267d28b16f0f89d7f3493cb4230ebab5a57bce881f17e06c67976419",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "3b917295d09a08e4f462cecdb7b30e15dd554c167c1f8cc2a5659483c393be80",
+      "sha256": "3696eb478e11a089d9e71e8f4f95a2ebd74aa80a695b68ff571962ae02779dc2",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "8b99b4b14e45c703603f74c8bc2b13b2cfa01c8a4c617d89f48d7e3a1a152744",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/bar/SysTray.qml": {
@@ -10046,11 +10054,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/barM3/BatteryPopup.qml": {
-      "blob": "d6b6e808c6f887877450483f97b57d4020ac1e46",
+      "blob": "91e72580bf19d186d8f341c66bcdef7edc70ea9f",
       "path": "families/ii/barM3/BatteryPopup.qml",
-      "sha256": "4eacdab131009dbb0c1e4579344130a30e652cb63128ad5222dbcc5db0203889",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "28b1ec9770e84c9577581a8bc92de37875e217a98216e155623e0188631939c9",
+      "sha256": "fe2ffee5c5a34a384f7616c62489f3f0fb77e44a235090da5d2002be2b5febe6",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "42ba1e96daf7384ab01bc65914a7e25a0b5a757da397d0d77bc264c1e2681798",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/barM3/CircleUtilButton.qml": {
@@ -10214,11 +10222,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/barM3/StyledPopup.qml": {
-      "blob": "a15a58e530a884c0ea7228491bdcc738ef69886c",
+      "blob": "62ecf43443e7e71c2569f773746c7feca15e7b8a",
       "path": "families/ii/barM3/StyledPopup.qml",
-      "sha256": "2e5a2c536f2f9164629935c479a54f4601ffacb37cddc148e3928f92f0b0b56b",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "1693670015fa0da1a88c2b48955be8231ad86ce6d563b291ca0d99ceed7ebf26",
+      "sha256": "deec2c89492f541f83e1d6f4daabf8e865175dcace1da883d9e59ed5ac776607",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "544c17824f782a56d7793c74230b8e2b402b9fb44c621076705c2714c04c00d5",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/barM3/StyledPopupValueRow.qml": {
@@ -10342,11 +10350,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/controlPanel/ControlPanel.qml": {
-      "blob": "b3cf553d8a3eef0b2092a1b21f018e7a48e8e282",
+      "blob": "4b00c80fa0456c997430b742b025b7d7ef749150",
       "path": "families/ii/controlPanel/ControlPanel.qml",
-      "sha256": "67474d54ae8ba29a65754e63ddb9f67d41f41baceb2aebaaffa5a9162dfe7ff5",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "f4937598de95274590a6b965c3278c048662d75e514191c4cd97b4e75fe9ec50",
+      "sha256": "934167d040e52b7a184bbe1d240ee4ab17a50a313722664c765ff56091a2d8b1",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "19b9d8f4fcb6504b9fabbd4c46f73936a3f4efae64027486f72f1be5c83d58aa",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/controlPanel/ControlPanelContent.qml": {
@@ -10574,11 +10582,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/dashboard/Dashboard.qml": {
-      "blob": "78156f2a7db5dd6207268850fd03d79bee169c82",
+      "blob": "403260a68d17563a0ef66852ee89670b44a76885",
       "path": "families/ii/dashboard/Dashboard.qml",
-      "sha256": "a91e75fcfd5b94f8f085f9d3a77022a245084b25ef92868f7655aeb150ba3b29",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "e3fccb547aebb6157c2b54fe2a1485e0c9ed97998add07cf39deae2669a1e470",
+      "sha256": "6e56e256ce3f7975893219b9440cec5c37c239118caaa46e4b5243e79fa9b64b",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "f4b171ae35779a60f2c7bf4ae424d85438e9414ed28a83bc288b4326c92acbba",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/dashboard/DashboardContent.qml": {
@@ -10702,11 +10710,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/edit/MaterialEditDesk.qml": {
-      "blob": "94ad0ae5724c72f44a9d23662bc6f36d55280b1f",
+      "blob": "6f32f702e5586aec00e7f39dfa5cc1f424a10c3a",
       "path": "families/ii/edit/MaterialEditDesk.qml",
-      "sha256": "9c02074d71f013fe020a37665778731e2516f742d975395e8e1b89a3d43907b1",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "8a6b098473f5641787fc64b027a315c1c10c882fd45d30aaef32b72a2a1db728",
+      "sha256": "4e4377011f4ea8f0a68da7c330001a846c18808d8f92ada592115fbbdd13a6e0",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "242544f68415b8ae73a14effe97d1015c1439a62f39242a2378b564a27a2562f",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/edit/MaterialEditLook.qml": {
@@ -11101,6 +11109,14 @@
       "transformed": "b0416dfc98e03015c635ae14030d9f116badfff090283221f412b4b053877ed1",
       "upstream": "snowarch/inir-hub"
     },
+    "qml/inir/modules/ii/kit/PowerModes.qml": {
+      "blob": "69c513225086881da042532422c16d6d80260536",
+      "path": "families/ii/kit/PowerModes.qml",
+      "sha256": "136223b3c51eb9bcb36d207ebcc0b57ea9ddd5cffe270b40dc8490db641f6704",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "d46dd4eb8abbd975d4e03400394e1c1bdc9547f5beb0548a0e1963cc76396d6e",
+      "upstream": "snowarch/inir-hub"
+    },
     "qml/inir/modules/ii/kit/ResourceCard.qml": {
       "blob": "2e00f9330ba9376205a56487434fab83131dcbfe",
       "path": "families/ii/kit/ResourceCard.qml",
@@ -11294,11 +11310,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/kit/qmldir": {
-      "blob": "97c3463ad737d37440028e13ebb45563408b324b",
+      "blob": "e11cefdf1f1d59894685f124a9141b60e573ed6a",
       "path": "families/ii/kit/qmldir",
-      "sha256": "0144480fe3f4257dae15205947ce12595149449d5f9215c74cff0e961110fa6b",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "48a0810fc73003eb657dd2f32ab8b5a94c7d02040dfe841ed546202504833ff9",
+      "sha256": "6079d1df5d0bb57bdf0842f535ccd946ed408e0b988623bfed9cc13c691092f9",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "2609d5ec8e9dd21ccaf4f1257617515d85028e1bba22a4a1aa98770247aaab28",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/notificationPopup/NotificationPopup.qml": {
@@ -11422,11 +11438,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/GlyphIcon.qml": {
-      "blob": "e3101e711d7091491045dc37394a997146b15e22",
+      "blob": "00bf856fdaae1b91e6d23f9b72c6b7fff609e935",
       "path": "families/ii/pill/GlyphIcon.qml",
-      "sha256": "56cb13fa59b7ff736b9e6e02a1b44e463d68f255e01dd3a99cf84d5b276229ec",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "b1e421de75955e872e1b7c83b081ab4724de152ea80eb4dc1db55fa2e7789662",
+      "sha256": "0793778dc181b866b0f5f056967cd57397e2e77e885b965d9ae3ebb921b8859c",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "9b27f648e3d6c419615157556c276467e95c23fbeafbb8aa70b7d0f12073459f",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/LinkBt.qml": {
@@ -11446,11 +11462,19 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/LinkWifi.qml": {
-      "blob": "e9357f2db21a2e8eb700f95f664e03381d9d6024",
+      "blob": "842491ffb1bce8f3cac5250691b191777f61975c",
       "path": "families/ii/pill/LinkWifi.qml",
-      "sha256": "e3fe309747f86bd63ee5e2c4bcdb6736a2959a42c0297c682c58366f308ece35",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "fbba617520aa1d76fff3f230e1605644c601e71dc1350b9424d98c302414bb17",
+      "sha256": "6b9fc10150d1913092a262507a9bbbbb28573ac7a718449bb195c3185325c752",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "0bf93285b5f36a7ac9a973f0aaf0487601baa5c978a065fb9efe0fee4e5b5d83",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/ii/pill/LinkWifiSignIn.qml": {
+      "blob": "107cba670722daaa069a53070c2117f23ee4681a",
+      "path": "families/ii/pill/LinkWifiSignIn.qml",
+      "sha256": "95a5b7d99cbae1ac511a16c01d4486f626c3a2de269b6322a6c474d0fafb4a0d",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "f15668959c94a93e4882d68f2b25b0fe3e5ff282fa129bfb6661539d6808157a",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/Marquee.qml": {
@@ -11470,27 +11494,27 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/PillBar.qml": {
-      "blob": "ba9afe8d38b75059acdd5024e64e6bb0d1a4dbd0",
+      "blob": "1689d9e992c3f2b28b2ccf643ff07528ecb8d83f",
       "path": "families/ii/pill/PillBar.qml",
-      "sha256": "e07c18fb4cc9a362fe3b2733d0a0b9934e7a37b6d3c2a5c5ea64f12ebb9cf80d",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "ec84e62c324d640996da74f0c75a60267f884fbc2f0229d3e0fd2ffa138a0920",
+      "sha256": "285043cfcb056338855d946947434423a141c4eabef687a9f2b53a09af21c376",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "4083b16565400263f2f8fb4f62d0e361a1b433cad091d4f976ef1df0be3ab84c",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/PillBattery.qml": {
-      "blob": "af584ed2dd3199b2d67952fe877441c3b5d089d8",
+      "blob": "b9ed2892f7cb1b474971322b531ffaf3cd419a42",
       "path": "families/ii/pill/PillBattery.qml",
-      "sha256": "e6d915e0919dd3183279c38523050182b1bbe5769f7ea65225d88a43334a47a5",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "b422d7fbc83e1fe5bdbc383e762738c3ee625fd40fc76406e366e7cab84ac6ca",
+      "sha256": "0bd81e21f357deb1b4084c54986f00aba518b8c0ca9b875a8d999388e7688c98",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "04d07f751995642e61c4d1a40c1b9130c30e59d74be9619df929ae0085784bc0",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/PillBatterySurface.qml": {
-      "blob": "cc2bae82da1724ec419d7144fd0deb724d994aa8",
+      "blob": "da75a03b499cfcfdd9bc2735d409eaefe2d57fb5",
       "path": "families/ii/pill/PillBatterySurface.qml",
-      "sha256": "3553bc20bc5b7b8d28ae816087d2d6288892cc36b4fa0a0f19f54b4f1b81792c",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "99504b2437a0c6e8a732c2dd99b13d11a406ed637d16e3ef95a5d791dbd18d7f",
+      "sha256": "467ecf8abe240c80040be0e31cd7d06eb84993924b9cd2bb7382754b9358589a",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "8db0f0990d0fe5506a223d3252f6aff2ea3e630ae5e187749f2b16c4319329ae",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/PillCalendar.qml": {
@@ -11662,11 +11686,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/PillWorkspaces.qml": {
-      "blob": "1406ba0902ab1a6cb2bc5f140aa27cb7f4f004ad",
+      "blob": "b05b28162c9eac865bb21a74f61807b721c88a3a",
       "path": "families/ii/pill/PillWorkspaces.qml",
-      "sha256": "ee1a114d639ad0963a8e47e5effea7e5265a8ea4a39a97bb39d6a3aaccbb2b6a",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "091669ae8c0838e7e0db8249b4f21595710d48651fa86dc37134c0b6cd9cd263",
+      "sha256": "39d9a4e50d55850df10e228f277bc02b3bf3bc11b893326599e140dcb9b97b60",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "eb6d7b0817e23ddd54e94f96915d2829f4508fff606fefd4425ca5c0d0d19d45",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/SearchField.qml": {
@@ -11678,11 +11702,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/SettingsSeg.qml": {
-      "blob": "bd70bc0752b8c5a76f163b031dc90c7ccdccf535",
+      "blob": "61ef770628b9c674285be4b4fca1549ea5f7afde",
       "path": "families/ii/pill/SettingsSeg.qml",
-      "sha256": "335b8d6e0bc634ed1139d6383f007b8c870d698e08bf27b5b59c8153aaef250f",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "a7ff3fd3c336e25c2ba7d1f5c45dd6aeecd3b26e535da9303db9e35b7c07046e",
+      "sha256": "b894abefc32fcab1ed04836ab76a68545d78cb506b52103d62c8e68b0e03c463",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "e3093f96ce680d32e9ccffae5608501fcee84cb97c85d414d8a691d26f676715",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/Toast.qml": {
@@ -11750,19 +11774,19 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/pill/qmldir": {
-      "blob": "90d2496d5d7b1cf482588a47374e5d734aae8145",
+      "blob": "9ffb5f872ee3d08f7822686a94a09cf237789b42",
       "path": "families/ii/pill/qmldir",
-      "sha256": "392a4c181cc4bfc72a238ad4c58dc76fef93157fa8eab050a374624e744e5761",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "8b216453bd0772d203e28b9ff3da6e9abae7bc634985d263f5fbf5a6c08bf505",
+      "sha256": "e318cda258aada250ebe36744d9234ab8db67eacb338630585a5993960574bba",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "b3d2c64f9db7208e238543eafaca382aadda04245b28e0f6f6a9fb2a6ddc5615",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/plugin.json": {
-      "blob": "d9dbe56125ecde0c1c42ac28e8c52c80730bf88d",
+      "blob": "0602fb0a9c9a0da398a532af208b09179001e308",
       "path": "families/ii/plugin.json",
-      "sha256": "0ef655cdf73240d49c9b6e6a409aa1626cc4909937bd5b5e415fca12f17134cc",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "1b711f62d5e1fbb2ee6953319488e29a13e311aaf4f1346305e13cde9d02ceb8",
+      "sha256": "922c897c0e6a56e40a8b9ff4dcbe63e79cfa770010addae5564cfc10efb93a55",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "0e993a6137c57c02b911b9158c19e1c2672f95eb83b365dfbe066829549e26ce",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/preview.webp": {
@@ -11830,11 +11854,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/AppRulesCard.qml": {
-      "blob": "f8e709e454eb7d5d4de9c654e729f80965ae752b",
+      "blob": "e460534413a249e042075fc544101806713f8008",
       "path": "families/ii/settings/AppRulesCard.qml",
-      "sha256": "5339d3ce7e8ed8a32f11b2258868ca8ce2aaa58dd98ab14d74e03acb24ef6990",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "54d749e2b235482e9af3ae5335e59acac144ccf8526af00994b5e269f6180c98",
+      "sha256": "afabc22bfa975e41bce8086bb29f38035a2780d8149a7cd0bb13870f256de1c5",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "267bb5f138df5d53525376e62a0a8dbeaa0802d7e93d7f1e2f12a0b9c7d1cb9d",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/ArrangeConfig.qml": {
@@ -11870,11 +11894,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/BarConfig.qml": {
-      "blob": "0323a5cc2dfcea4456658b2b66207c01f3f43694",
+      "blob": "a99af29dd9f470308393e3980f70f466b9235733",
       "path": "families/ii/settings/BarConfig.qml",
-      "sha256": "2f7edc9931d1cff0fa7251ccf8db8d91997d6faa3b193d467fe576a73dad7c18",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "aed26fc6566eed924663de00dc427cdb89bf736da6903ff8b9ee3328963d2725",
+      "sha256": "d107603ef96079ea79b1d4943cec5696f3493c6ada3f865d75189256ddc44e3d",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "46d31315e925fa8815d4b7f7735535a917589ebad79b6ea6c4980b767cfe3358",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/BarModuleOrderEditor.qml": {
@@ -12110,11 +12134,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/NiriConfig.qml": {
-      "blob": "18af2676ae48da223b414bd52135b895987f10f0",
+      "blob": "c05863b091b48dbde7d65be5524b162f3c980a07",
       "path": "families/ii/settings/NiriConfig.qml",
-      "sha256": "5684fc216683fe03547990c95c8e402f40b96ef4f18f4fbe9d27be30dc4130db",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "2c7f162a3335ace94f555927464bb1c27d6a6d6f3bde71f7bd7ba0ffa32eba49",
+      "sha256": "8852efae07dc9bb320ef087debf374133d6f291b130fa95c45734bbb62b89aeb",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "eb3ff88178e2188294e3b66a96ac2e6096d27569b05a77ec0dc797a1e3fe0131",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/OrbitConfig.qml": {
@@ -12246,11 +12270,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/SettingsOverlay.qml": {
-      "blob": "0713e2b41adcd613f469dbfac2e7a6f6d14e088c",
+      "blob": "f0112693f3df617e99c6d9c3ed291959fabd660f",
       "path": "families/ii/settings/SettingsOverlay.qml",
-      "sha256": "5af601b1a6a01c57a31122fc4bdd5daa2c017dd4f436d1cb92e1b4d171d5040b",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "e720d8698cd2f8bb46d25a907ee9c928056c5032ec7f2c549aa2b095f101aeea",
+      "sha256": "882685a98079b8cde645b9f49cb752b3a0963d726b2921956a924f5ad979b5d3",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "dfc750bb04f8dbc011f70cfa48d1ea3c9c8c344b7ba998b2102d6c9343743293",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/SettingsPageHost.qml": {
@@ -12366,19 +12390,19 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/settings/settings-search-index.generated.json": {
-      "blob": "ffe1fb36f16873a4d4f5f02231506c256384d7d3",
+      "blob": "b4f0c1be1b324a61873626cbe5a2388547e6abc5",
       "path": "families/ii/settings/settings-search-index.generated.json",
-      "sha256": "597ae7922bc1803a09013c7b8fcce5a9262f54680ff66982656959631408540f",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "93f86c897bbdcaf11dfda29a2f287e022e4e68da91dfdb86daf86cb065fb2584",
+      "sha256": "775619115037f293ee69b160d8ce2eec4804e5962251026bc86c70892a2aa476",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "d989bc96db4ed80edf2a831b10dfcbf89a049e2fe562b5ed1f58b8a9bc926755",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebar/SidebarHost.qml": {
-      "blob": "1a01c9fbebb722d41d2b052a53554b626f6ae127",
+      "blob": "964116219ad856176165cd783115d1398bd8496d",
       "path": "families/ii/sidebar/SidebarHost.qml",
-      "sha256": "ac50fb008f332ff1b03875b6af84d6768362dd36ce1febdb7a2a87a02d409a3c",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "72b08f9779cce7847a70bf3fa24755b90faafe58339b169c8620784395c2d682",
+      "sha256": "9574e7f6e42f89d580fc63603611edc8f84e684752bc401bf33d841444399cd3",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "0c53e54a0cd492ec3f990da0fc6774038ce9cc52bd2080ca24844a8a235742f5",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebar/qmldir": {
@@ -12462,11 +12486,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebarLeft/ToolsView.qml": {
-      "blob": "67adc52810141337285f6080a96d93c40dbe2768",
+      "blob": "15f2fcd8a613684ba96f21758732f45f9821cde9",
       "path": "families/ii/sidebarLeft/ToolsView.qml",
-      "sha256": "b9669920826edbecfa5222bdb580b40a226dd873c3064ca70372381bf64f3761",
-      "since": "934a56fa572e5b8dd3864fa8a251a85bea2f5325",
-      "transformed": "07ffe1aa3326636b82a052c8ce342f89aa4fd569274f3af8fa458329ebfeb954",
+      "sha256": "e0d5b2d79700b004beda03aa5b58b93a32b50a25ad424e14d186e23331d5d152",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "b60cdcb6d3265e4c934caad11c089bba5156dca84afd235a94a5b6c5c1e18783",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebarLeft/Translator.qml": {
@@ -12486,11 +12510,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebarLeft/WallhavenView.qml": {
-      "blob": "d8b4ef1053a4852bf0edc114bb65b3044333d1cf",
+      "blob": "ba15518730b93b890c2a1486b5b309de321fb124",
       "path": "families/ii/sidebarLeft/WallhavenView.qml",
-      "sha256": "b7fed5a78a386a31f8dbc88abc16903f940154dd199c5cc377e16bd0317679da",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "9c0d4692f8992f56f385b5b66cf8e084025ed9766059b56b9ae2aed49c7cfcf0",
+      "sha256": "beb073e52d20461d2f41496e729e8b4fe6155218773cce872886be37ed2d5345",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "3d42c3c34b614e9e98464f1e1bcbac46ab7e3bfb769bc81159cdc382b436d16b",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebarLeft/WidgetsView.qml": {
@@ -13798,171 +13822,179 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebarRight/wifiNetworks/WifiDialog.qml": {
-      "blob": "78b4f5d6c7f27797d36af8c7f1a6276fd1bd6226",
+      "blob": "dbdbbdd55e85b34bea70d08ec143e2ba3068a74d",
       "path": "families/ii/sidebarRight/wifiNetworks/WifiDialog.qml",
-      "sha256": "976bfddc2bd7e6eab1c63ba56822ba131e0edde3a74683e3726ae01417373f55",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "5b9e998989f47088b91f4510194de64f55caf0c255adf15dcb1ff9e16828bf31",
+      "sha256": "b4009958596f8d0342a28e6b22abf33e442bfadd6b118d7b64efb4a02421fed8",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "d4a4a099ecb3eeb180b858ba572f9fadcae66cb733d06cb1189b54e79755ad6d",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml": {
-      "blob": "1af4261f62fd94a412ea7669ff04db18c419a1bf",
+      "blob": "adde3beba281ddeae9c75f584935cd707a21abbc",
       "path": "families/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml",
-      "sha256": "efb965381f885fd929ae035d1b88665f1bd0749dfcd0421066cd12d59e800eb5",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "310ade814d242359729c9a604aa90eaac4f1c4be727cd84197077190cc53689b",
+      "sha256": "7a4b8473986066026a22bd4eaefe1ec395ec2c9a867a2d11769299ffbc8b0b10",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "730df9cf8e0b6c1ee84096ff0af42b0eda641acedb025108d3d0d5bf93708256",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/ii/sidebarRight/wifiNetworks/WifiSignInForm.qml": {
+      "blob": "d75f23ac0258ff4af6328209a6978ecb73033f0d",
+      "path": "families/ii/sidebarRight/wifiNetworks/WifiSignInForm.qml",
+      "sha256": "f9ff24a8a97bfce5d19f35121670b609ed7631007f26e4401b14d45144247804",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "f9ab1e25c696da32b565d77a47bd6051ba568346a69a2e0cdc85cc4d1c4940f3",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/sidebarRight/wifiNetworks/qmldir": {
-      "blob": "8738ef41c82f14ff6543bc6199aec5e8fa27cf4e",
+      "blob": "98cc24bb160e20e6426369b3f657dc521ac6937f",
       "path": "families/ii/sidebarRight/wifiNetworks/qmldir",
-      "sha256": "9ca10ac9155d1ae7fb254003d0aeeda9e6ac0c7332fa3f704008cf355cc60bce",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "b864336e2a40e320efa5e56f9fbcadfea675c60663f35c68de2e77b4dc611b04",
+      "sha256": "c46302dc2e6de72cbe904ef3b3b4671c7640d49b62eaf5cf3ac8a3ccb20254b0",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "77586ff8b33abedf40fbf83f5cacf1bcdd8331d90ac06601dd43fef8203917fe",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/ar_SA.json": {
-      "blob": "10901daeaa0ffa4a6328c67ec0e6d4bb54251384",
+      "blob": "b6756bca0861d8ae225f859cb006594029c92035",
       "path": "families/ii/translations/ar_SA.json",
-      "sha256": "5873536c1d08db4d13dbade6ac75f760f0ad3aab7fdad307f75318450976bca1",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "ab7d570ed9f23f018e32e5a388d3bc62247fc5bfc1d2bcb1c81201ffdb3dfb4f",
+      "sha256": "4a0638467f95de630e30f375098e7880007b65c4936aba3da133201091ed8214",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "bb3960d2bf5a37e4fb101e0bfedbd2cca787a87307139e231f04b354859501b2",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/de_DE.json": {
-      "blob": "cf2f4b2fa05951fc35b3acafbcc6a3587c139c79",
+      "blob": "488664ef2afa2cb6e3ffef6e8e3e3f56da1b344d",
       "path": "families/ii/translations/de_DE.json",
-      "sha256": "d0834a1993d1dd0e70fe0b8ed78811d9061e408126fb091fc0b03e5a59487a74",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "cfc377163820376265191ecba24040d67b125baf5489eeb6d1d42e1d11ef1382",
+      "sha256": "b83355040d7f777b5db82c926582eba10011fb1b0c706653547eda21c263396e",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "3d7b2540c5367d1bf82e25d162f4fc1472555928b2484f10dbd2174a01f281bd",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/en_US.json": {
-      "blob": "4211ac9a4ec073992d7699a5726afdc80f1717fd",
+      "blob": "7fa18b9b7291e92d1a4ee184e3e3d0176e98a00a",
       "path": "families/ii/translations/en_US.json",
-      "sha256": "e00e4d556550ed6cadd08a86d0cdb4c7326400f3a8be18564491ae79223a8fb0",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "7f23e23a0b418f317eb83911ac3e6694c6c47f8836537bf83f16ea914159971f",
+      "sha256": "2d0d82529de0f6bbc37efa1a379addd243533dc06ca119928d3525a7a3e23ac1",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "c5cec3d3409bc201b61e2496df73b4c462a7a0b14c4fa552bb54f2640eec5eb7",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/es_419.json": {
-      "blob": "5e55a4513ab6f1532dbfe1079d7ae5291e10c813",
+      "blob": "3698597b009a3ba616999a880c90e24fe0716c42",
       "path": "families/ii/translations/es_419.json",
-      "sha256": "7bf43fb877e335bbfaa3d8d5fceb4ba9aad0c0c7776bf2af1098f0786a8e1115",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "f132ecb895e6c5838841bc84ef89f00018b46d59d836d80b73d5277a9559e403",
+      "sha256": "bb826bbe29217ee4552b016a84f54174437d71b2fedaf0ff7d7f3d7af57136b7",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "f980a02ab60d9ba5de0e0832977de1a2117cf4743f368642b740761d9564afa2",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/fr_FR.json": {
-      "blob": "65ddbb1fec0ea8f5fe07ae2a9aeec6a77c659207",
+      "blob": "2777fc8a764349864f7a9d6787df889d62cd3b4b",
       "path": "families/ii/translations/fr_FR.json",
-      "sha256": "7a96cb28b7f88ef9ac9ddcc9035581af157ac83dfc9a8b6a35252b8470a68bcb",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "6cf0a9662a4cda55f9aabac30f8f3905dbea604cd36d9c7fb596ab9128656b8a",
+      "sha256": "cdc7ef200d5206e8c72ae9f0a95cce414a247ec675f92a4e2c9fdf914df4dc73",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "a55cdc2dc3c88678013082b27c34def4187d2ea49eb5db241b5a143dc020ca3a",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/he_HE.json": {
-      "blob": "d5e316ed93591f168dd43a0dcf081c6805a52f49",
+      "blob": "c24cae83d79b6b7b68fc1330013e481f349a296f",
       "path": "families/ii/translations/he_HE.json",
-      "sha256": "493fc80dc9d84cc9ab7a672b76e87e1ae2eabd40905b815a25eb31bcf76d66e3",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "aaf09163b46a5823c0fc4672c5ab7d7d0156f4fb761cd76a8d28a8bd16c0e663",
+      "sha256": "c658ff207167b566f22bbfe9065cd8d3c5420ee2dcffe356ad24eb82cc55a069",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "13049cb674da6e83460024a023b910d4cb53a532a58fa7d1a4ae247f6680c3e8",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/hi_IN.json": {
-      "blob": "0864600108d87bb41e4984fb9539e002d599cad3",
+      "blob": "1197f03250fb1372a92cee095a63b704eae7627f",
       "path": "families/ii/translations/hi_IN.json",
-      "sha256": "37505bc4f6333cb64d2e2c466d7a97a7557ce05c9886e1d72dec7971d1397bdf",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "93b13f0766aa335f676ca0283eb4ae4d2019839b99bbacfbc4ce6750ae0ed611",
+      "sha256": "578c434516a4f812ebcf68efa87acab4e45452f0b92da4e9022c65215f1f7716",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "418ebc0269f6ece08e28273cf9bdff75c9c0d7bf6491b2667ce5a882dd36cf0e",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/id_ID.json": {
-      "blob": "50ea4af1829bdc974502f4a204ee0384c4e5292a",
+      "blob": "2f6e0bdef570cd98ef0d0ee6d54270d0a15ddd3d",
       "path": "families/ii/translations/id_ID.json",
-      "sha256": "33974be99e6c3f3f486a40081ea8ce3863a7c6224060bb669598dbc92fc7bf58",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "ec4851f0d843e273298adb3f37db69bb677e4e9fe252828c45da74ec913653f8",
+      "sha256": "bdb79f0d501fe669caf4bc3684d6971c3690b7cd9d890cca052ccafb3e355f00",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "d1db149f19391c77338c095e771542c205d02ffa699cff81a2df9163741667ce",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/it_IT.json": {
-      "blob": "1250edd69a3a2af68bfbbf924591112953671497",
+      "blob": "90ac2bb7e2fc242a72918ded387eea2fbf8d1bb4",
       "path": "families/ii/translations/it_IT.json",
-      "sha256": "0b7de12e3fdf1b5326d5fdfad9658a78b3a9b34cfc368170b0a0d5fb18211633",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "93ca1f2202182817a8c66cf064fd707d9579ba21c025b8d7966e457b2a838652",
+      "sha256": "82123a0c28f900c70a227e28222751f75724d74e9fed0c3c39035a9447e5e020",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "d7a7a07e660c597d638112de7a5afb2b49d2a5a8abdad38b2dfe26bca59216af",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/ja_JP.json": {
-      "blob": "89a460184a191200ac0aa70bc435e2a58bcd3f55",
+      "blob": "4f6c784bd121c91f67bc0f49b2cffcb66dec6540",
       "path": "families/ii/translations/ja_JP.json",
-      "sha256": "58761ca9f591b59d1726f7c0abb40199a424fd290a04b3530b780cf4372a8f6b",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "8ff83d7a005109b4c30792b82e3f7d29321a51e6d3c0c702769b047acb91ba4d",
+      "sha256": "9756543ce54a22107e0e7097aa1260f6e462a135b3bb322315ecbdda76946ad8",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "d8983ac3a8301c1519ee5439e42f94ec0c5fd2cd2a9fe9c123f6e9c3e5207d78",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/kl_GL.json": {
-      "blob": "a39b7924ab71bc209965a626af277e4eb0d9a539",
+      "blob": "6809d84d4dbf05e878d9c264624e934e6b43d7d2",
       "path": "families/ii/translations/kl_GL.json",
-      "sha256": "956167a076c8ee9bd8a72d9859926a3cd95fdf61b46a68e5edfc5be274610ad5",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "1eafc91af0bb6af9c9b14f46747aaf301526b223cee6c98edf1b530b76c2b583",
+      "sha256": "3a818ce3247acbc6e9f4717324e2b82b78a50662856ae464b8a1f937b70c738b",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "96a017632c07d75aed2bd69c67aa9606f57099faa0e3ff1179b751953dfd4f04",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/ko_KR.json": {
-      "blob": "706917895d958d8fb4231862a29881e694a12232",
+      "blob": "091ce0685d361de882546cc83519c85de914a534",
       "path": "families/ii/translations/ko_KR.json",
-      "sha256": "f4eba89a5390d9fdd954af93db7e190b0e40a2e73538d595252aed1578504519",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "274ed0939e6e71d6e37aa233d8ce43e9e652a394b9978e4d18fac33062063ded",
+      "sha256": "5a27f3fde7fad173c4f6f261e75da3f3f5df5d4876820c8531f632fa522c5bfc",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "6000ad62a195e8d494b21d429126d253e5cd4267c979d084185e0fcb7677066c",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/pt_BR.json": {
-      "blob": "6c87e3bcda5fbda8d06c159c01f8a1d8b6c3edb1",
+      "blob": "a30b3bc10a9f670464aecd5b9e9fe061496703b2",
       "path": "families/ii/translations/pt_BR.json",
-      "sha256": "137b48dbcbf905494651861c1e8630a01894550155c6a6055e4065e8603694e3",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "2dcf3c6ac324d7c484e5637e8497e430fdd22fec49862687930fc10efa1fca39",
+      "sha256": "83b89660099e176cdc63840fdcda17892582e5ba0daacd826d314096cb941d63",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "3ce6c8fc39a9fa7900252383684657a2609793cfa09b063545d5a3ce63190050",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/ru_RU.json": {
-      "blob": "5c3e99ccc2db15f2e7f197e5bad4982f30541e63",
+      "blob": "c4c693debc81f237d374e8d441960b48d4d43243",
       "path": "families/ii/translations/ru_RU.json",
-      "sha256": "88190887040a4bb5053c267fe823b76988a1cee718508bffe82716d77a9ede2a",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "e6543e99a5be7802338d05f8807ea44014d0174fec11c6742fda22dd8dbe29fe",
+      "sha256": "cddf0468bebd0e8c44b2dc4e9b5a90dd6cdf09f5a3c7b8228f6bf74df87006b9",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "5f582b27479f8a7b4ac4f6f037b4a5bd5d48ce4b43cb3655742c4b6bff581072",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/tr_TR.json": {
-      "blob": "4816a75f217cedf197347a599e73c68d6c3f9d78",
+      "blob": "3fa930644fcf2e4e44456706088106fcce7a3feb",
       "path": "families/ii/translations/tr_TR.json",
-      "sha256": "4476ab3a6f57b6bbc438e7d50f8f8f20fd5909bf64ad6d48c232f6fcc0ed90a2",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "fb33444630bcdbde8b3d7a5b04bed6be14bc6c53dae50189d4e950f45a2f2754",
+      "sha256": "fd159e2a6b72031132454d6d6353040c38a0b78d34bed283d015bb153a548945",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "30cdf1d2545e4c2af7d608d8c6be8d80eab36cc940702d02df134ab5b33c516b",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/uk_UA.json": {
-      "blob": "0f378c26666991c056b3187534f790cb82675d4d",
+      "blob": "442851901f69443822f3a5f72f63c9821e2d81a7",
       "path": "families/ii/translations/uk_UA.json",
-      "sha256": "985ed5eeb2620ec4eac01e2a1f22610b6f5cf0a18b6a8fa2fef5ec06a5383bbb",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "dc683268084c01b02f29eb11e0fbce56b9a43a9393ed1045a969b17b1754fcef",
+      "sha256": "3eebe2909b4de668be4568fb333a1533761c3a8d2a98b98c5ad330cd4ac98fb8",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "828747a1ebb9f27621309d1f63c932ed8c221d23dbf2ec2a2147a42e3febca5f",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/vi_VN.json": {
-      "blob": "76965d4b0d9785ce04d8749d103beccc84e08764",
+      "blob": "1ede34c9be4ab9b9ef217fbf13221ffde5967365",
       "path": "families/ii/translations/vi_VN.json",
-      "sha256": "06925306de235359e1ac8e41b95371cf1fa0c22b0bdd040f8f085e38e26664b4",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "cfdb8241caa4d373f1afee73c5ff6762361cbb2081c2716d89ed39049a7f579a",
+      "sha256": "539ac42f4041ddbe80340bf813e77e82c14b0a0dba491a2e66caff160183dfaa",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "b8cfc754d10c946e4662cbe3d79c91ae81fbb0214020f5853efa12156d118d27",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/translations/zh_CN.json": {
-      "blob": "afd1f64b280684cf6bad6dd92314e792139a0444",
+      "blob": "770e0310c97faf77cc34ff31f0bee37c660cb9e7",
       "path": "families/ii/translations/zh_CN.json",
-      "sha256": "a5a5ac818f2bcd6da3478f8fdb26a84023d4646c554b3e7ae6cb0e15f01a50b2",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "7921476420f7542a1a98b960bf802751014e8bcd450c37929c318da453541084",
+      "sha256": "db5e384a32acd63c25e645d06262f0f3a127cf1b88505cb54285221297116a0b",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "96b86235a48ba2d87db93bf58436b344123e068165295bf69937d7a863cde363",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/verticalBar/BatteryIndicator.qml": {
@@ -14046,11 +14078,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/welcome/MaterialWelcome.qml": {
-      "blob": "ed42964a5b582b0572cf5f7b6d111ea4bd19adc0",
+      "blob": "b5aa00d391a5a196999a69315b6eec784a439d46",
       "path": "families/ii/welcome/MaterialWelcome.qml",
-      "sha256": "e3b1c5ea87f16b63adac4c058e27c949d6e2bc6e91e6d7f71b771141e540daa2",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "267b8b1f9e8c9b0af0e7d2ac6e3bf594cf361329ecf22fccffb4e6dca95a75c3",
+      "sha256": "1a637b15d5174cfe7ae2c6ae7b362b46942f732dbd84397a2d445c21338aa22b",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "52318babcfaecf3342f61809e96fc4d045864f69bc73b1d73fc9ef63b6be4f35",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/ii/welcome/MaterialWelcomeShell.qml": {
@@ -14094,11 +14126,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/IrisConfigSchema.qml": {
-      "blob": "159f8b89b8994e950554575bd596d538e4847602",
+      "blob": "f4db65b0af77f15cdaf4c1b7f2afd5fb4208863c",
       "path": "families/iris/IrisConfigSchema.qml",
-      "sha256": "90a1a8795be5abc694fea40d73991113143b9aa82b5b1433c34074af874800ab",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "90a1a8795be5abc694fea40d73991113143b9aa82b5b1433c34074af874800ab",
+      "sha256": "3fe5d17217209ac4ceb9ac5d327c97d7066a2ec5723aa2a91e8baf4477a3cdb2",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "3fe5d17217209ac4ceb9ac5d327c97d7066a2ec5723aa2a91e8baf4477a3cdb2",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/IrisFamilyStyle.qml": {
@@ -14246,11 +14278,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/album/edit/AlbumDesk.qml": {
-      "blob": "f341f062e71fefb2aa658430954016c87a157c83",
+      "blob": "52781bcead96ba4539ff2541d1ea75eaf992491a",
       "path": "families/iris/album/edit/AlbumDesk.qml",
-      "sha256": "dbb952334dc13fa3da965addca94b0abbc8039421b224f6d7fa1f7b1a95541ba",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "ea1130a568bd7138a33c02bf7103356359c51631010626ece328583222679358",
+      "sha256": "dbcecf7e65ac88cd2d63428b9aa96e01ea7a9ab989dac91667845f6e7fa2d380",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "41f6da825b70b3c361a70a26d6000d3d8fec78b990cfe3bd8e9988a895921eb2",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/album/edit/AlbumDiscs.qml": {
@@ -14550,11 +14582,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/album/home/AlbumHome.qml": {
-      "blob": "41caa21d80a972ac99a551f7eae042f068ddddfe",
+      "blob": "e8686d897d907f2d75c1dd50545da8cf75522427",
       "path": "families/iris/album/home/AlbumHome.qml",
-      "sha256": "218d1aded8ea7b5df84d291e990f884cca2d2d1d0dd7a63392d628dc29d52fdc",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "e609a7f9544932e7b95d07e02bc68990bd575a3b02533df1cb15d4e090609b7b",
+      "sha256": "1a34d54e9c2f2aec552f04ab4bfbe85b3b6cdea819e196a654a61d4ca2290038",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "ab3e4b953c4012a54f46ad1c389e30cb5e421a9f52b5367cc0823a67ca54c20c",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/album/home/AlbumHomeData.qml": {
@@ -15542,11 +15574,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/bar/IrisBar.qml": {
-      "blob": "bc2b7fcae90cb6f8bb4fe7679fbffe1f7ef21d30",
+      "blob": "606ac4adc998f84fc2b4ff78dfbf56af13e9e763",
       "path": "families/iris/bar/IrisBar.qml",
-      "sha256": "1f4c5b6b0ebfab16e1a9e32d6aaf84b485ba95f6b5964cdf3437ea8deedc8cad",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "5e18616371d8ae956641d343a56a311be735b1308a0b7cdd3a1c972ea861addc",
+      "sha256": "a97e32e317fdb36119e6110a23bc37c0c24005201cbdda4a08874f453bf9a10e",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "54df0731144c333a4fb87adcd09c886752d64005c45b8bd0a223debd95a486fc",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/bar/IrisCustomModule.qml": {
@@ -15598,11 +15630,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/bar/island/DesktopFacts.qml": {
-      "blob": "11370c518a0941145c28a26fe066c1dd2d83e38d",
+      "blob": "eb0ea47002b4fa9b9241d546298fbff24ad1010d",
       "path": "families/iris/bar/island/DesktopFacts.qml",
-      "sha256": "98ccfc7c7cd06b88c957aa738bcabac562aaa19de0b4265dfb9726df9562679a",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "172ede624c677a28ce796a7b3cb679949e885ae2925d03f699f82effca96a864",
+      "sha256": "543fabee6c4fdc26cc4c651d5d4178c0dfcc2908ade24a804163b125abfb2fe0",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "c09a1ea7b2407b06a343de0165f05b3108e8b7ced930495ac5bc6bc5117253a8",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/bar/island/DropRadar.qml": {
@@ -15646,11 +15678,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/bar/island/IslandBarZones.qml": {
-      "blob": "03bf21ed15fe41cdaf5e5ac801e906fcb1dd2751",
+      "blob": "7ce97d42dfa773d41c607261cc51489c2dbd8c54",
       "path": "families/iris/bar/island/IslandBarZones.qml",
-      "sha256": "7a9a9dd27f2681532cbdf2b4eb31a85c3240e6b3ba3f6fdddb04e4dad3f505b4",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "47843dad61434ad098c26ec054bacc5bc69641e22ea5b5575e98746eb9d36415",
+      "sha256": "fcc455fafbf832d524a06b406c1cf85d1fd235c87f1b4eef22a9bea0a5ca38be",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "1a0c68a001e5c329824ac4d9248dcedea5d2c29458565d79fe0b18c75aa0eaf9",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/bar/island/IslandCompactColumn.qml": {
@@ -15774,11 +15806,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/bar/island/IslandWorkspaces.qml": {
-      "blob": "d4a91a6e38cabe10928f18ec4a3495fcbe645fd7",
+      "blob": "448f96fc55d84de08959f6a8864727438c22164d",
       "path": "families/iris/bar/island/IslandWorkspaces.qml",
-      "sha256": "73a1972ad866c7a10fbbd67df2c7ff5094fd685bcca15ed6ae684deed03df9ba",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "49d452b68fab7beef7de1f504a618c2b8a28431fc358b2f1e3049ba3246c5631",
+      "sha256": "37d0bac7306cd3f533064fcec5893665555593814bb511e5d34f1854d0eb96bb",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "64e0bdc57374005141d3e0b0c8ec73318bfa411fa7d1ce1cb0c1b7ce906d5f86",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/bar/island/LevelFace.qml": {
@@ -16622,11 +16654,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/components/IrisNetworkList.qml": {
-      "blob": "cc0ae08d4bdf05bfdb77842d72579e218d8043a6",
+      "blob": "92098912c115efabc653955e1b2b1f71c1f37028",
       "path": "families/iris/components/IrisNetworkList.qml",
-      "sha256": "2f73518cb6327fd63424c38c2e6c295bf6fb10b51c3b4f23d47a0a7108689f15",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "bcef18c6cb529958fe6076547421281c2519649cd853fcbc4ada12f2fc0dd8d4",
+      "sha256": "401c0596b5f8d5e16e5c73aa90152572f482fc6275ba769c883322104c4750b4",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "4e78fb85b6cdb7912acab69f504453c3921d5c47cf14ad9838866b7f92c0df76",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/components/IrisNotificationIcon.qml": {
@@ -16747,6 +16779,14 @@
       "sha256": "18eb9d92abce1df83be55001a42ac46b3ea87c1b9667a515a7b40495e2c40dee",
       "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
       "transformed": "dee1053fd45996952b30e84699c3f2a9157556b623bd3e6722c427869313b8c3",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/iris/components/IrisSignInForm.qml": {
+      "blob": "2234a381b06c10f5e36603ffccac39bd421ff1c4",
+      "path": "families/iris/components/IrisSignInForm.qml",
+      "sha256": "b547e42770dda6698661690898b80c4210222453c3d4de7933257e5fde321c8e",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "6c29645d54a74378bb172272aa6c57124f2196a37a225ee72fe2f6d46d125581",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/components/IrisSkin.qml": {
@@ -16886,11 +16926,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/components/qmldir": {
-      "blob": "a539b12dd50bbc6f5fc8e96d9d46bbb5b59063de",
+      "blob": "6281be2d513c6038eeb2ef65df64aa1aa8e8b494",
       "path": "families/iris/components/qmldir",
-      "sha256": "d6a4deb5ec3101776b3b63e14debdbd4d45991e8f9fe2aaf0835f882bcb6354e",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "7306e8cf15e3b88d1204663ae35e0437f901f84ec5ec924ef43a10fd7d56815d",
+      "sha256": "df2bd901287db68d1af0e58b0faa7c2737346e19ad3414399f0220608841d346",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "66d38f82fc8f5c381d365820690b9e27281811b25efd844cd470fe789803020e",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/control/IrisControlCenter.qml": {
@@ -16950,11 +16990,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/critical/IrisVerbs.qml": {
-      "blob": "9a5d5fa54aa1c69b1c600766ed35bb4e6b8e7afa",
+      "blob": "31608637580539ea52a4a14d2f851379fe71a1ba",
       "path": "families/iris/critical/IrisVerbs.qml",
-      "sha256": "b6d9bbd4a61ab4cd0f8323168aeb564ed4b7f32e6c1a20d496a299b2f19b632f",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "53c4fc7f256ef7dad8de633863de8df81d95f0b91b7ed74ab02bcb077e3907b7",
+      "sha256": "0ef288c84f67670e717e69dcec8d5c43fac04c4898c998b2098e473d4ff4ebc1",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "17951b72b8f07cc61cb4a36c3bcfbdd02b61a6bf4f219a4857b597ffa22a427f",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/critical/ShellIrisCriticalPanels.qml": {
@@ -17030,11 +17070,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/dock/IrisDock.qml": {
-      "blob": "43d6b90d5ef7b03c905c20fee24c87491ea15d50",
+      "blob": "bf759b38aaf06517bde39f422b7e1dc939e22f0e",
       "path": "families/iris/dock/IrisDock.qml",
-      "sha256": "12d77f659806f2a9cad8ff8a23fbabc1813e7d637f0a3e95023c050cb2084775",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "5e984ad9ce72b4424e96b86b0ff8941c784d5c07f0b6730055089f7939e7b774",
+      "sha256": "8707751ba6c1dbe8d8c0b0abfd7560b0048482a32f1253f4a4e284522bf6a00c",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "fc268c6d25bfcc213d74c6f7743bce0865ff8a28ff9ada6ac216a4e2e2f4cd18",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/dock/IrisDockOrder.qml": {
@@ -17062,11 +17102,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/edit/IrisEditDesk.qml": {
-      "blob": "06ebefc65c04b88325305d685e4cc2645f32fb3f",
+      "blob": "922869f0ce62a641678d42754c5d284555164815",
       "path": "families/iris/edit/IrisEditDesk.qml",
-      "sha256": "a12d79c642eda453361cc8ef5ad20458d13ed679426fe9c0c97c2eb131d2371d",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "a9a1beb9e332a2bbdf4eebead363e4bc0befe676d749b5429a78d3b0920af078",
+      "sha256": "da8716f92b3618fe2e498a7cac94ece2ebf55911fdbd18a7f7b670fcd2f1adc9",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "b0e7d00d5f218259b3d03b0bce406b4995184b8f69792c492168d77b114ee1e0",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/edit/IrisEditHistory.qml": {
@@ -17622,11 +17662,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/pieces/IrisPieces.qml": {
-      "blob": "91cc10108411cfb151d7a8f5e2cf9edf9e33463c",
+      "blob": "3ec8032115238dd777211447988374c3377b5d79",
       "path": "families/iris/pieces/IrisPieces.qml",
-      "sha256": "26b2ed7f8e1146dcd123b7d0f2471d7da902e0491ef5738b54638c983eec5e69",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "6f59327f5439751021e934135f9f9818c058dd78349b2c64629120e11df55887",
+      "sha256": "3835fe37696c6c7c764df977b2a0b9308bbff2a28f6cfa2f1c2c55775776478b",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "54e996d9111f96ee586b1a3bd46cceb9ea6790546ec5a16825e9fdf53429758c",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/pieces/qmldir": {
@@ -17638,11 +17678,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/plugin.json": {
-      "blob": "f714c3804b29d84ad32466741648e2a4328cecbe",
+      "blob": "0434536c520cd4a2290df2892df5a5fc6b6b03de",
       "path": "families/iris/plugin.json",
-      "sha256": "820cdbb7aae32919b6c75fad8854f7cc24a95a385f23e529c536cc9dd203c548",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "dbf6414902e3da71649bd85fa22863ab9ea5d9abde1c0e074a7523cb163ff149",
+      "sha256": "73c75b8ffda63bdc8ab722c012be5cbd2101b7c0e53cf6581e47ed0bcbdcbc28",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "c4d383f38e752ed0e10625de9f382da9a72d4bc9b3558103e90e6ad487081f4b",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/polkit/FullscreenPolkitWindow.qml": {
@@ -18278,11 +18318,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/prism/PrismWindow.qml": {
-      "blob": "1c1e14e39d6c6aa7823c90f0fcd74ee3eb59831b",
+      "blob": "d617a6efb2d4545917adba508aab1eb85ae154c4",
       "path": "families/iris/prism/PrismWindow.qml",
-      "sha256": "546e8bea3bd87fec4e778f4bee2a36f0f3d5952266439a17ba0e35994d91206f",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "3833ed2e42a32b567bcdae51746743f2756d0fb28df0b03209d6af2df735bac6",
+      "sha256": "33f2b06bb599e2f1074e5fa8abd8f84ef68d6b40aa21037c39b7f34590120d95",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "5f2efe2b2a8d43218a021e300f06837d679e01b074613507887355bdd5814000",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/prism/controls/PrismAvatar.qml": {
@@ -19174,11 +19214,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/settings/IrisOptions.qml": {
-      "blob": "6dbd4103bcd3f9db88c766ca0751328e992181e1",
+      "blob": "9aba26d7e2c9178712f3cad59512309ca8d6732c",
       "path": "families/iris/settings/IrisOptions.qml",
-      "sha256": "7847b31befa2acc7e77380a475d85d417afed28ac374ab4b4419b249e450dd00",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "9746e0da467f3d9a91e3dc784ce2186ab91ea2ab8b347f4f00d7e5391ce4348f",
+      "sha256": "8d8ed6a3aec54e0e136fe229a773aea75bb4a09449c97b707c34d196e37bd30f",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "a997d7900f11f71d8d32d44424974210880c178939514a7fa80f52a9b09d58a6",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/settings/IrisOrderedPieces.qml": {
@@ -19222,11 +19262,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/settings/IrisSettingsOverlay.qml": {
-      "blob": "93f6d11a07a50b80bb46b6a46910211c752a72f9",
+      "blob": "ba7131c7a13b2f04cae246a708b8e59ace1fa452",
       "path": "families/iris/settings/IrisSettingsOverlay.qml",
-      "sha256": "9e15eae5e43aeb8ee49c01c19ca6ce54175c2d038534ac9f6cf3cbd28ed69bcd",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "d5b5eeba18258e830fef90d4da4569cdff4e6a4d1183758ad77a95ee29aed551",
+      "sha256": "5f3e361188da612d8276bf034b11720a25aa741c37ac2ee75ebd4339653b818d",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "fc5c93614c7d3beaf5973101fab8a9c07ac5e550dfea290c5ac13ef5207ff9da",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/settings/IrisSettingsWindow.qml": {
@@ -19294,11 +19334,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/settings/IrisWindowRuleForm.qml": {
-      "blob": "746ee1331ebedb6e76375c2eca3b07bd618da109",
+      "blob": "9dcf1616f3243a3064b30d8e8cbfca31420cc662",
       "path": "families/iris/settings/IrisWindowRuleForm.qml",
-      "sha256": "38ec49eced31a35fea81211d3c0e4d3c0da644ebbf696e8d0f2751c2c5561803",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "d33d2d895d79422056be31e2da1a370adf7ec488d3a5c5fd69dd3387796388f9",
+      "sha256": "05bab8e385d3a6283ca05e5e42e7ea5699947d03d30c78c4f0571267052da20b",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "4639d589a2859d0df5d5cfa116303638ed31fb2df6b927c3c863e39058a89a0e",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/settings/IrisWindowRuleSketch.qml": {
@@ -19310,11 +19350,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/settings/IrisWindowRules.qml": {
-      "blob": "1d92d471ee88cfb8465db9000260742f78f197e0",
+      "blob": "7da2d9843ad294719255391fd9e6b62da112e66e",
       "path": "families/iris/settings/IrisWindowRules.qml",
-      "sha256": "22f30c825a74c2e9176c0e8cf7b0ff8fbc90b9db9a68c5daf9f3e67c429e7f5f",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "2c323de40e59d9efc8e44d0f283921687d775542f737d26b800a51edba74d59b",
+      "sha256": "9a5b1b762a7c7161fd463897a20489abbe34a4976b82bfa8ed2fbd4b3acdd7ee",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "d1efe0daee69f4983246fdc368817438e936892774f6ea01a87fc79f2d09712c",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/settings/keymap.py": {
@@ -19414,11 +19454,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/sidebar/IrisSidebar.qml": {
-      "blob": "d38b7c3f4289ddccc3d066b953e84a3c5fa550cb",
+      "blob": "97b9550819b57a9351a9e8fe2b858963a0a5e1e1",
       "path": "families/iris/sidebar/IrisSidebar.qml",
-      "sha256": "75e3a69f536a08ca3a937d4b8829d6ec1c2635dcc43eac69708decdb963d8066",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "b64b091abf3977fa481220d631a7d4e89e6505a337deb0186efb43576157b574",
+      "sha256": "e364a9d59857c6cbe6b742000bfbb02179fbe8edf4556efadcaee7a4ae2b663d",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "c94916026118934c97a69121f0b7bdea923a922abfb87adc17203b3e3ee273ff",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/sidebar/IrisSidebarEdge.qml": {
@@ -19485,17 +19525,28 @@
       "transformed": "c5836b107532a25258b970a7ee90b080c4ad6a91378d952d7d1fc22aaf182aa1",
       "upstream": "snowarch/inir-hub"
     },
+    "qml/inir/modules/iris/stage/IrisBatteryCard.qml": {
+      "blob": "802c17cb81d821b573909ca3419aa18971736f1e",
+      "path": "families/iris/stage/IrisBatteryCard.qml",
+      "sha256": "aa52a524adc94cdfcf804f1a9f01b83a11aaf5e1395e7d98f66bfa0b903378ae",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "ab345682bb16d1edc997f962880c8ba9747725868b5ebd2f6f56cac01e26d698",
+      "upstream": "snowarch/inir-hub"
+    },
     "qml/inir/modules/iris/stage/IrisCardContent.qml": {
+      "blob": "8401e15c7e6bbb3ec3653b372ff69d11d727b1fb",
       "path": "families/iris/stage/IrisCardContent.qml",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
+      "sha256": "334f236847c51790dc744695055ebb5d2e6fc1796b2bef2d04ddce934ba6762b",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "4913510d4deb757f834ab2c0fd4f2626ef78b9d1986f3c3b83520909c83a2e6e",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/stage/IrisStage.qml": {
-      "blob": "a11b97fdffefdc7e29cc7daf4783343ef3eac522",
+      "blob": "ed5737e31066388b38b1524ed6b46ebee6c47803",
       "path": "families/iris/stage/IrisStage.qml",
-      "sha256": "1ced24d8122ac89c2b524433753097a0fde4f80b41fcc840f2d45a2f49e9d0b5",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "3ada50dde05d474535fa7ef903ac80ee7d6a98b853d14df12b4586ccb0f21222",
+      "sha256": "c80f922c9a3bb34acfb48c3cedcc4458cb744111b5009b17b305d5afaa307c7f",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "2d3762d70bd36f78cf749692176df1a297d2d3b79aa2b9b8c9f5e71edefb0e73",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/stage/IrisWatchingCard.qml": {
@@ -19507,11 +19558,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/stage/qmldir": {
-      "blob": "7c41d3bc37981927fed3b5baaab7446d24905e6f",
+      "blob": "4fa3642057ea4e239c4f6b12f47829dab5508f6f",
       "path": "families/iris/stage/qmldir",
-      "sha256": "76ddeea29b0218b260488a8b655d8d5a018328e784f8b742e8fc27565b53825b",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "664b9de9ccd22a19fd2c0ab0888cb9050f2d84d057f7a6b767a8a7b0954c2402",
+      "sha256": "14c297e1466d5f1d0b81c76f4e68080c4e7aa9d68f8e6178cd1bb503f64bd8af",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "af74c64624e0a5ff9f945f6ea8c835d411d5f0ef0d31367b1c62446b50596450",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/state/AnimeWatch.qml": {
@@ -19778,6 +19829,14 @@
       "transformed": "8315c22c9b50e8b14de20dfdfe21b74039a7cbed21e7a8b8723757da00d5da99",
       "upstream": "snowarch/inir-hub"
     },
+    "qml/inir/modules/iris/wallpaper/IrisOnlineGallery.qml": {
+      "blob": "e300b3d8a13f7d98acecb4e727b3c4c4d6383256",
+      "path": "families/iris/wallpaper/IrisOnlineGallery.qml",
+      "sha256": "de05b580aef8cae55c8319fc756a1a1d746dad66cb664a95f367231154134b2d",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "655059adb16fb76cee925506bb08463fce8cd21ac4dfda37ba73d8fd91b6cced",
+      "upstream": "snowarch/inir-hub"
+    },
     "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml": {
       "blob": "e4bd42677dc16089c32d3a71ae4112296448a6ee",
       "path": "families/iris/wallpaper/IrisWallpaperPicker.qml",
@@ -19803,11 +19862,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/wallpaper/WallpaperCard.qml": {
-      "blob": "37f357ed4f26e643bce6ade6bb05911e4dcf3a16",
+      "blob": "18345c6bef1b25b1796113d56d1d35b3bb144dc4",
       "path": "families/iris/wallpaper/WallpaperCard.qml",
-      "sha256": "31809722f4ce2d14bf25672e12283327a2d28b3230ae6b83c8e254c23a4c4f3b",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "57f3bc4953ca00a561e4f1e0879258a0943fb8c134a24498cb43a7ed9d4f1714",
+      "sha256": "e2c206c091f5de1e583016b10ecf27ce54a8bdd96819d2badd378670f736986c",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "d9943f5d5f4fe713de02f233b7095e52ea40aab2e8b7c258822cb9a2d332190e",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/wallpaper/WallpaperContext.qml": {
@@ -19931,11 +19990,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/wallpaper/qmldir": {
-      "blob": "970fcc815555a343a105132a87008a1ce6cab3e2",
+      "blob": "9d2c9818990dc8b0a8cfa3d9b093eae87528b9f8",
       "path": "families/iris/wallpaper/qmldir",
-      "sha256": "ae168bbf0f4ca62d298f3022469bf54ea44a92b1520c274947e25fff7540ea9e",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "479c88863c66e6e417695dd949ce5e2ffa3e42bfb769852c86f15277249b3506",
+      "sha256": "42f3694bfc7c3dd75b1757d01827e8847dcf567d32c2a5cb1aba18d36dc5d40d",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "c265cdd60db92c52f5056947727acdeebdd080f21c76bf54c8b9f575cedab436",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/iris/welcome/IrisArrangementArt.qml": {
@@ -20971,24 +21030,35 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/control/ControlList.qml": {
+      "blob": "65e744dd937bdcd0b5646b397046dd05b27f6a85",
       "path": "families/nihil/control/ControlList.qml",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
+      "sha256": "94e3a7e3a2c0803bb0f09f1de8ac91923a8fb55c9c01bf6c0896607c3e5847d2",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "87f16d3392b99314dad9273014d3bf6539980ed075c7c0c6ed50e7992431b9bd",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/control/NihilControl.qml": {
-      "blob": "d213919782d82017b3af8d1dc653d6edf6c5fa5f",
+      "blob": "4532ab4eb4f82d3ec3f0b29e862e42b457f87d70",
       "path": "families/nihil/control/NihilControl.qml",
-      "sha256": "0f840723f0452ff7033d421e4f2343459f9b699d0c32def8671def56a6d1bf9b",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "81ff7ca6842005a5fb15b6ce273fb3f980b22b6dfe8f2cc24152da6e79162ffe",
+      "sha256": "45fa3964d3a915d1587ef9e20e0ec32d699a38e5b9938f3e4505195bfe441931",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "124ac4eec0c024997dd6a6c50873459fd07c35420e7a96a6df8ff85da3fb435e",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/nihil/control/SignInForm.qml": {
+      "blob": "abc2dcdd51774656078c019f6e3f2fc99c999e30",
+      "path": "families/nihil/control/SignInForm.qml",
+      "sha256": "15eb35f8ca7dd1a385d5893e7dca6e6710abb72cb6e514676bd573d12f953da7",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "bb7be0a50738c6e131f6ed1eb126f661a2da4596b4c108df18c5a4dcdb718819",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/control/qmldir": {
-      "blob": "4c4614c763f471318c204c160a66af9db72848bb",
+      "blob": "04beb2c181be8ad5dc4cee9f577566ba4e52aedd",
       "path": "families/nihil/control/qmldir",
-      "sha256": "29b5ea849a23099f095b8799a23ee288831dc20b3257bec64843abf14fd4b2d8",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "9e41d8f52d6094387e174e092910b69f93ef7a3f75b3d89f142b471eb0c70fe2",
+      "sha256": "67a6c1baf8dfd13c1b6a42fda93191fb3c69e3832ce5617f5314483d17a7aeab",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "a6bb741eea09aa42fe0848cca258df4ed12467b429073bd1193f7b31d34d279e",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/critical/NihilVerbs.qml": {
@@ -21088,11 +21158,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/edit/NihilEditDesk.qml": {
-      "blob": "d73f61bfd83dd77f082108559ced51b1e1222fb8",
+      "blob": "19e05ee5cae01187d7757c12f6e755a571046f98",
       "path": "families/nihil/edit/NihilEditDesk.qml",
-      "sha256": "b8bfc1b9bfcf693cb3146ccfaec5c562fae919e32cb5bcb06c63ed3af51baf11",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "92d06519938cf64a70d04c056c8827a125dd621c1c2321576e2b15ce539143ac",
+      "sha256": "f2182c4e3160a6f1879d5c8129f97dd65b1b9d30f8755d1fb2c8126f63a57e2c",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "3fad63862d9b7055e094a1cd6f184aae99dfd3c51e5f495b76d71c3084807256",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/edit/NihilEditLook.qml": {
@@ -21320,11 +21390,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/plugin.json": {
-      "blob": "1653ffc6084aa0a32a873b97e4958db1c316d2a6",
+      "blob": "3f4203381ae6083c581fe5f9a45eff88417c397a",
       "path": "families/nihil/plugin.json",
-      "sha256": "a6f553929462cd09dd88049d959e6eb710151dd3b8ece82a27e2e1e8d716f5c8",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "28a228c36a3e403bdcb6e6f143df829193c33a2a4346e0e4d388029757838a11",
+      "sha256": "9ed859504f72894a1422ed7c582a5e8e1d5ea125aeed784de0bab177fbc835ab",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "dd27587b546b73adda48503e6b3081f382194d6eef7e1f533fac3e3477bc8024",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/polkit/NihilPolkit.qml": {
@@ -21592,11 +21662,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/stage/StageScreen.qml": {
-      "blob": "0252ddbbd146fefae3eeccbf5ed94fa35a693be4",
+      "blob": "3331538df2fa568ebedf6168d9e1019055ef81c7",
       "path": "families/nihil/stage/StageScreen.qml",
-      "sha256": "6c99c446d2587079117584626e32ff093aba9d216720fe52565061c7856ec8f6",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "af60d4276bb4ccd8b797cef34e646df2f072235c99debe10719784f5efcff464",
+      "sha256": "ac835f8ac7c0d3fc4328575546f47d406dca0a33739ae198fa4804b16e9ea802",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "224771f9a870c37e6238b469dd3700abf357ef3361072aa03de97432fa7e9fd0",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/stage/qmldir": {
@@ -21808,11 +21878,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/style/NPopup.qml": {
-      "blob": "8ddfd183d1b1da6ebd861aa24d2d11e19842b898",
+      "blob": "2c1e2c66a361a986205ebedca693f7e8945a2093",
       "path": "families/nihil/style/NPopup.qml",
-      "sha256": "898fe1cf0094fc88988a72dfe05109f75fb5e44260a8cdac73d57a705b16852b",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "551cd27ed209e6341e7835bae2511c1908d56c246b0d8a47e628e1eeec372238",
+      "sha256": "e41ee2204ce1221d18d50bcab6ad79d578957d1f752e303cb047da73001a540a",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "def41d8838671e6c2cbb0e08a0abe2140c4a2757c2e008a2c2b3b7a705268b2d",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/style/NRing.qml": {
@@ -22223,6 +22293,14 @@
       "transformed": "e63fc65904df1c1aaeaaf399c101b2ceb32a63f4d839e0aee080d6a3c2b56a97",
       "upstream": "snowarch/inir-hub"
     },
+    "qml/inir/modules/nihil/wallpapers/NihilOnlineGallery.qml": {
+      "blob": "1e29ba0c492be3beea52bb54bf0aa94578c7632f",
+      "path": "families/nihil/wallpapers/NihilOnlineGallery.qml",
+      "sha256": "0fbfee9eedae289a6da50ad6188e260c200687563532df92d7a027ab121998c5",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "26635a37c72450229394197242325e8ecab32ffa6e49272431d37a6cc4c1a1c8",
+      "upstream": "snowarch/inir-hub"
+    },
     "qml/inir/modules/nihil/wallpapers/NihilWallpapers.qml": {
       "blob": "e6d8a0fc099ac55ee31b66778c99731e1c2f7eb9",
       "path": "families/nihil/wallpapers/NihilWallpapers.qml",
@@ -22248,19 +22326,19 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/wallpapers/WallpaperWeb.qml": {
-      "blob": "9fa7d9871e0add297c0f4ed7e5dcd721b0c83e44",
+      "blob": "b46c558d30022e6ea419e3e7da8d7d1dce6d3fe6",
       "path": "families/nihil/wallpapers/WallpaperWeb.qml",
-      "sha256": "f0465b450576aac53b3ab680704c6667c7b3b93179b2ade0d15e570b882cdc2d",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "6411d3891dd5e83c5414a6bf1283913ae65091cc7212b0047c3ddcb85632ebd5",
+      "sha256": "f83528a4f49ad6e7d98483f12aa6bc269339ce096062c13c97d9fe30d58be316",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "6c216e57eb8c046856ff175164813220d0db31c0e0eae948871e357e7ec10b58",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/wallpapers/qmldir": {
-      "blob": "6fcdd3daf31d7b9fa8a1e70fe187e4498fcd8f88",
+      "blob": "b483ce1d116cd24a7b48af74d0d4b20227bf8773",
       "path": "families/nihil/wallpapers/qmldir",
-      "sha256": "17dbd0443a9b2ee953b263dead089929163db502ab8ec9aa5c2f80ea146bd4ef",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "eff41ff98a1907d498572279c754360d88202709efacbe63d94be0e36233c058",
+      "sha256": "a7242f87ff04b6c09196e3c2748c0c8eafd2142244fb45bcb7d328715f0fe942",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "e9a5d3b4b9ae4fd5d195e1efcdc22be647b57c504643d64ce3bf6067e4849da6",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/nihil/welcome/NihilDesktop.qml": {
@@ -25064,11 +25142,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/overview/Overview.qml": {
-      "blob": "13b0376f8f292bb136c482aa039252722b4cef3d",
+      "blob": "6aba83336530cc485b7d7409b75b5b50c4270588",
       "path": "modules/shared/overview/Overview.qml",
-      "sha256": "4a70d6d3927bd243f18c06465de79c55f5ed9dfff62c5e9dd05c82e5eefef934",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "05c692d9b1e6b28426192489a23c5a248530f670fb841245bf9f821fd7c0555a",
+      "sha256": "1d34d00fc88d6b85b2213f7aca16ac31cf20fad04eceac806cf9803aa2c720ab",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "54cef36dfabe61bd48676375868aaadb58de02176d5826dace5ef7a5a5626c03",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/overview/OverviewAllAppsGrid.qml": {
@@ -25093,6 +25171,14 @@
       "sha256": "1f46f7fa51bf07b8a485f7bf2e500cd36e9627a23b22b7efa2e98f4b98404b0c",
       "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
       "transformed": "225e8fd724c712344dbda00b98195c99a9e2cf0c20483067134d5054393d323a",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/shared/overview/OverviewTyping.qml": {
+      "blob": "80a5f62df53d5f859eb7d8d2fa83b714ff0af0c1",
+      "path": "modules/shared/overview/OverviewTyping.qml",
+      "sha256": "aaa608170a61064dfecfe7c62701f001d179c8f6509510bd65b3a44f36ec7343",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "8cdb1c6e1cc2882bd9a2bb89f5b05ecac2681757ccbcfce3d3f5ee7c435e718b",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/overview/SearchBar.qml": {
@@ -25120,11 +25206,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/overview/qmldir": {
-      "blob": "3cf7420dcacb795aa4fb256c47379475ff6864fb",
+      "blob": "5054b0b40f4f3aae3667ec66c15f232521673b6b",
       "path": "modules/shared/overview/qmldir",
-      "sha256": "5367039c933cb392fab9fb62b9ce9c81dcaf4975c3f22f34d459511562053806",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "bd5f4050a800a476902ac46f59c380e13ae883a01aa2ff9c5fb920c692c5fe7a",
+      "sha256": "7fe5adbd21c59f6ca7b129db12309272cc6df65e3a386811346c76f0724e271d",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "4e248a0feec282a258297f994314a80f082e6dade6f2cd6734aafbe754d09e83",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/polkit/Polkit.qml": {
@@ -25208,11 +25294,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/regionSelector/RegionSelection.qml": {
-      "blob": "312d1e1e0cb69c90c1c7eacbf3c35917aeb827d2",
+      "blob": "d46a6ee77a69aa3b3d9f336ecc586e90b297a34b",
       "path": "modules/shared/regionSelector/RegionSelection.qml",
-      "sha256": "0dbfb79a470ec49ef386f33c910a5780d28f8719038d430fe1c64ce99036d99e",
-      "since": "38c686f530695a143e4345338fa119705c1bbfd0",
-      "transformed": "e3a9ceccaa3aca7069e2e3d2fd1457568fd50396dccbfda0cf617a85ee142ba3",
+      "sha256": "9c2cac3e79746610f7d0ad12338d57091b01a9b87ee81dd0b4322eef2f5cc646",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "24412e0de944eb234f04206dbc7057285b10ccfc9e33ac22620405fdd5a1fbef",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/regionSelector/RegionSelector.qml": {
@@ -25349,11 +25435,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperLauncher/WallpaperLauncher.qml": {
-      "blob": "048778802654297c3b3a911be0fe8afe153ee27a",
+      "blob": "055aa45eeec0660a17662fcdb48db9ec234a9f96",
       "path": "modules/shared/wallpaperLauncher/WallpaperLauncher.qml",
-      "sha256": "b605665d5c659ea83d075ae369db02603949553d8041d452da7a0bb8d57ed6f9",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "88109f18f82e973a75705eb79e8d4c15c5eb4fa1d81e68eee0f838024548b7f0",
+      "sha256": "959b801b2101cd93efc2ab27e438592eb3929babd123c10dec106fab8890d62e",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "a1f7b4c1e5d3cdbb3e2336dafeb0c554326ec2a8ba7c976a9b91abd0b55db59e",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperLauncher/WallpaperLauncherContent.qml": {
@@ -25396,20 +25482,44 @@
       "transformed": "9758428ee540f79beaa2400203bcaa5545f949217d52645075e73dfff5aa2244",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/shared/wallpaperSelector/CatalogMosaic.qml": {
+      "blob": "0046a2606e7ecf1c8237e4591701d3695246e150",
+      "path": "modules/shared/wallpaperSelector/CatalogMosaic.qml",
+      "sha256": "dad89ff53aa70f52462bb12ec4ac1d28b1df763b220d0b25f09fd7723c816c92",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "9d2b00827bd3b1db970691b452e358ef9a11175d0da931992744a37a5e25a826",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/shared/wallpaperSelector/CatalogPicture.qml": {
+      "blob": "10fcc849083757b2b9ce11f5a795001cdc145b12",
+      "path": "modules/shared/wallpaperSelector/CatalogPicture.qml",
+      "sha256": "cac20fcbac80d6757ba6f2e1fb21dee52e7884a062edd110ac7c86a1a723dff7",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "260fbb79f9f20221d5098d03334f612f5daa90ef1cd6a63d5a182e9708fb0f2c",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml": {
-      "blob": "ab3fcd89939ee13f330a2af12b77394056fd6e7c",
+      "blob": "a22d8c6b32b8572454299342d7ad021c34a58bfa",
       "path": "modules/shared/wallpaperSelector/OnlineWallpapers.qml",
-      "sha256": "4679b35795238d54a205e4d81926a5a348639cb50885f633713f266af0a4b9d4",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "0a159581d5b60569165d202f281cb171be93905413a3a2439d05b797f509c7bc",
+      "sha256": "c826a7c5831d2d146c93e2797f7254de21ca0c212b7be0b686c1a50840bc98fe",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "4bba0003d70a275d9fc75c17771e3ab20fa55c62a133b5df3d724cf410839685",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapersContent.qml": {
+      "blob": "03c26c7d63c6b00ce5d0e0de7378b8613e3624a9",
+      "path": "modules/shared/wallpaperSelector/OnlineWallpapersContent.qml",
+      "sha256": "b699cbe037c5367d78efdf993be9b4192f9845213266f62f1fd371702320ea52",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "1b3b989ccdbfb658b56ee3b9ebf5d4c1710ee9154a78260e987ec0a31a25b8fb",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperCoverflow.qml": {
-      "blob": "a9115635b35eca14e1ee99a3ad0bb2afc517e674",
+      "blob": "c2c68269cd918dbc624628b0f962662032111ada",
       "path": "modules/shared/wallpaperSelector/WallpaperCoverflow.qml",
-      "sha256": "5a779e30858aaa8477332dccb7ac0345bfd8134617dd8c122f158daaf128ed22",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "58e2074660e3e9c73250d3cf6aebce5e88655362a3bc2e16e784210bd9f2355c",
+      "sha256": "2703ce55d409633166cd92b60d95a33d56a9555cd0956bd4292d49bed965c762",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "82601b851cdfe6a167be752e284221e0925d730eb7cb38f34a6c4d1c0448b6e4",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperCoverflowGallery.qml": {
@@ -25429,11 +25539,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperOnlineGrid.qml": {
-      "blob": "db8b5ec71db23e25187f85bf0f2aa427fbabf57c",
+      "blob": "1e7b5203ffe6ba00a924c1e1f2992ba1c522ee10",
       "path": "modules/shared/wallpaperSelector/WallpaperOnlineGrid.qml",
-      "sha256": "db60bf89eb5316f233e42fe304ac3001c90ee08dfd53ca0cda31045dbcba1694",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "fcd90ccd8eb7af403f1b50ebbd979286752a1ecf88c6e727eb401047170fb32b",
+      "sha256": "fe4e735c5bf87338ea13cf9897788f9fa7b5c6c983ec17d2881465d38aea9dd8",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "30fcc62175047b8cc3ad3f5a24afc1b3cde8961d65d44364c30824bd246f866b",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperPickerBackdrop.qml": {
@@ -25461,19 +25571,19 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperSelector.qml": {
-      "blob": "8f6656ffac02833e126db1fcccc3438dfe0b0a96",
+      "blob": "d6904fec97ed3e08c13a9a8649b9bdc8d2a469ec",
       "path": "modules/shared/wallpaperSelector/WallpaperSelector.qml",
-      "sha256": "a6879a8fef64878835c4bd1fe0923b4ff093dceb616216de41db35d69a5f5253",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "76ba39ab6f139605315e66fa7dab1183fb4dc3b79601968b084e6ac492d35195",
+      "sha256": "fe0f16b34c0fa4387ef52e7db021c17db9e931e516571a338608cb6c16e06df3",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "5188dac81c082562a68bfe293f6d80865a728f102b1720a16cf528b0290b60c5",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorContent.qml": {
-      "blob": "c223e72fdd3e3402d9f344996b464552c632e28a",
+      "blob": "8e042ce00817a774e9c2263e75c66d17c973a128",
       "path": "modules/shared/wallpaperSelector/WallpaperSelectorContent.qml",
-      "sha256": "983f363cbf48c36f8e457f77a9504509fbc635ad80e45be6d46a641f72753691",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "f2bd2dc8af5cb7717bfa058a7b24286937727cf10d7dfb07f118c546a7242f88",
+      "sha256": "f0884fd329271307a2b004b57c792f4124b796a18344006a19ee9d9b9492964b",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "cc64c33b4645c899b2a19ca218d4a6a6e0dba912e42c41db3399fbd2e92fcae4",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorRouter.qml": {
@@ -25493,11 +25603,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/wallpaperSelector/qmldir": {
-      "blob": "73c988397d961ed48d3c453c6af5eba1cf634e26",
+      "blob": "c8a969ca53f15b97e45db7b3540be2bbb14e0186",
       "path": "modules/shared/wallpaperSelector/qmldir",
-      "sha256": "3623bed73c174c7e8f17a55f1216f7f99410f56de8a367fefbf396e6c82ef0e5",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "579422f6f3b5b1a5a09e1b412edd7f8a249627dbf8d047cef57d8a608ddfbc44",
+      "sha256": "b165a8437ef54c5d7a463d6dc6c3aaec2f52cbc9d95d569a5db738442ef2ec17",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "e0d128084abd9e8af7513e630c5bbea34527ce319b627b440c1415e151dd4089",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/shared/workspaceStrip/WorkspaceStrip.qml": {
@@ -25597,11 +25707,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/ActionCenterContent.qml": {
-      "blob": "ed79d058e8d1879a7eab4f167eb171cc76cda5a6",
+      "blob": "489fc41c02565cba36db2dac8d936f100db94f5e",
       "path": "families/waffle/actionCenter/ActionCenterContent.qml",
-      "sha256": "216555cb5255d9634099dcb40547fb80e81116f5ba562f3bdf21e4c93a033863",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "09027e1af0897b875f2a3daaae03b7011c2d383498607289dc8eac73d317b2cb",
+      "sha256": "c975aa161c4da9436cce911b4c8d6ab6aec12b453011de4e2667b378650ca649",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "a165f1676807954ade96d15d42593f70b248157c4e0a862d6babc1fd6b305819",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/ActionCenterContext.qml": {
@@ -25653,11 +25763,27 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/WaffleActionCenter.qml": {
-      "blob": "8a8e9ed9ac686aa92360d05485ef5a8a99909c42",
+      "blob": "e834b6a794aeb761473bf492dd14e9db000fad3a",
       "path": "families/waffle/actionCenter/WaffleActionCenter.qml",
-      "sha256": "3b4eb2f0ed36fe6787e524f4d2749c7819235af7772d597530d0995d398149dc",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "7e8bcd1857f90ebd03b9d03e976d8823a75d6c7857cb09c6455fbcc9a74ad963",
+      "sha256": "acca9285d0ebaf29ab39fe0f8b573057d4622b79c16faf37352f617e0902ada5",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "8814b0ae81e2ea1ecd057f9d07463ec9d894f30151de6b3e93c96db5a06de537",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/waffle/actionCenter/battery/BatteryControl.qml": {
+      "blob": "43c89da1cf6ea71a888abaf00165f9cb1e8bbd80",
+      "path": "families/waffle/actionCenter/battery/BatteryControl.qml",
+      "sha256": "0323f123264261a7f12505b68ee9322049f7ef1b9d190fafdb77f38649f21485",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "cc24a3e277f113f4b97de57ead361efe014e2bdf9c3d91ecd83f03e134d8b667",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/waffle/actionCenter/battery/qmldir": {
+      "blob": "9217067657895f41c2b3ce4a4e69267d04165244",
+      "path": "families/waffle/actionCenter/battery/qmldir",
+      "sha256": "92c9619a857055decc45e759ef7933e7ef4b460637ade04500398d14f0f01863",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "92c9619a857055decc45e759ef7933e7ef4b460637ade04500398d14f0f01863",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/bluetooth/BluetoothControl.qml": {
@@ -25725,11 +25851,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/mainPage/MainPageFooter.qml": {
-      "blob": "338ab8ed6a1795eec7eed8a3d79ab2938dd5ef17",
+      "blob": "5e9113bafeb4c649eb48c6866791cd727c0c1a5a",
       "path": "families/waffle/actionCenter/mainPage/MainPageFooter.qml",
-      "sha256": "8b902f9c8e50f53adead7f1ee5b474b4fe352eb0be6295aaf72638b9dded6699",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "527429d98cf89c8d578856e1e43ebbc7d15ae90e1f716be26706b091d0c3a888",
+      "sha256": "9ed608e73a47a0c9f8514eb568dcabd80f4a45e7a8b82b59a233d36dd76af741",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "9bb2be2a3aac2092b4ce5d9236c625ee4aa49538d955c2f620b1dd8888bb12dd",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/mainPage/qmldir": {
@@ -25853,27 +25979,35 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/wifi/WWifiNetworkItem.qml": {
-      "blob": "103ec7cc5433f518b413b45baec07534a15f194d",
+      "blob": "851d2a7af32a551e7abbd07b8d419ab7b15141a8",
       "path": "families/waffle/actionCenter/wifi/WWifiNetworkItem.qml",
-      "sha256": "387de5d678bb1ef5fc35358a158d39070e1b2692a05a936dbf4ec227fa0cb4b3",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "e99ac64696483de3887a2756fd7bc7c32e522cfc413e54b00876db12904cd0a7",
+      "sha256": "46868ed841ac2be95e8b0df408380ef1b0eeb072a439931d52ea3aa5be91135f",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "34f3c2978437d61ff51727cbc76e1f3d726e1efdc601b591849db94022754301",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/waffle/actionCenter/wifi/WWifiSignInForm.qml": {
+      "blob": "ca26f30b399318f8d397010ffe627b3e7c44485b",
+      "path": "families/waffle/actionCenter/wifi/WWifiSignInForm.qml",
+      "sha256": "04af3e8f8ec7163ee23717cd423e60d00ac2e8842a3a252e068706aa84d6a5ea",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "167d230b8998094b8d66cb0c798298414ad402a93b358ca42b09d0ab832bf45c",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/wifi/WifiControl.qml": {
-      "blob": "c8915e04b5be17ac467b0d9159792399e6d4e5c7",
+      "blob": "04a1b09e32df1887547eae6d504032b2aef3cb91",
       "path": "families/waffle/actionCenter/wifi/WifiControl.qml",
-      "sha256": "782da573e90732ae333fdf7616201153a5d3a4f97fbd7e9db2a38daad552a248",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "e6cc100a72dda56374aae5f32a3e3e460f96eaa3776efa55d8f23c59e1b5cb30",
+      "sha256": "9a5b09282e3bac7b47b469b3602fe5957718a6d13098edee6a2def6f9ed3417a",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "7fb08e2d13add57ff2ad4f588ff6c1e0fe28c96ff71634dbd97f11a8e1af57cc",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/actionCenter/wifi/qmldir": {
-      "blob": "b874231d620b10f804956c0e0efba2c60bf5a3c4",
+      "blob": "626469a752d8c2954d9030fcae2b36e14ff556be",
       "path": "families/waffle/actionCenter/wifi/qmldir",
-      "sha256": "385cc7d255ef0997ba1ccfb2b88ccec166bb9ab069389a8e3a12829d6157a524",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "385cc7d255ef0997ba1ccfb2b88ccec166bb9ab069389a8e3a12829d6157a524",
+      "sha256": "576c9c0e76ffcf1644e66539eb52b11ac5de7f1146097baa455ff1f070535f9a",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "576c9c0e76ffcf1644e66539eb52b11ac5de7f1146097baa455ff1f070535f9a",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/altSwitcher/WaffleAltSwitcher.qml": {
@@ -29941,11 +30075,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/background/WaffleBackground.qml": {
-      "blob": "f54ce3777697ee3d0d64f7a3420827e700517e39",
+      "blob": "e59d6c35605862a58e7420083f36fab566fe3805",
       "path": "families/waffle/background/WaffleBackground.qml",
-      "sha256": "bee405469b9d5eb50e3fc5eec83e9e87205af30e27e88402029a013258114df2",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "8e2b99ad58f8eaee9b93937443becf844b7728e423133c87d319c683866e9651",
+      "sha256": "5223b3132641192f348fbcd96aa1344e4b5bbf42447a27a44fc9de16b6901a14",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "1212060f5353a2d5ef16850f516b8064ecd7d6e05ca805f04c01ad1bc4db8c79",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/background/WaffleBackgroundClock.qml": {
@@ -30165,11 +30299,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/bar/tasks/TaskPreview.qml": {
-      "blob": "1c700a40b2b38333e70e63697599983670c3cc21",
+      "blob": "4897f73a4aa475b4f70d8df48e5f67d7e8eb73d6",
       "path": "families/waffle/bar/tasks/TaskPreview.qml",
-      "sha256": "ddfd395d1c6208bcd68bf00ffff31fd11096aa25f61055fb4d510fc42d7f4189",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "c9c013bbf419d5cbde8210b63e974b082fc9ea8e61563269bf45e828422b5220",
+      "sha256": "247d9c08a5214e9076de17da4e30838e84ec9770359a4c2956218b962a28a98e",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "16eb676dc6c24b417cf5dba97df6f63322a0889c39bb1753936e26a3adce24f5",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/bar/tasks/Tasks.qml": {
@@ -30181,11 +30315,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/bar/tasks/WindowPreview.qml": {
-      "blob": "a28d5425828208d82e0ab82990926bdac2e0adcf",
+      "blob": "7b0290070a0943b7ae32ef79e5995d9233dc6433",
       "path": "families/waffle/bar/tasks/WindowPreview.qml",
-      "sha256": "01c7fc1418f7b8df6838077a87dc2b2172d9fae3fefe85e03849528787a6ec04",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "529e02d16edb81dd974676f08258af734fcae5f1e495d6941abdbabd143d6bb0",
+      "sha256": "e03ba7ba264febdbb1601501d6a3180928f21b83d3ded8968fd61bd3e91b1696",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "a97fdb6a872b89deae1a436c0acebbcbd70820f2ee867d1d38a4adcf34555ac8",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/bar/tasks/qmldir": {
@@ -30309,11 +30443,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/critical/WaffleVerbs.qml": {
-      "blob": "e40c722415be8e57a6d6337cc71cafb78228e2bc",
+      "blob": "2ea7f67522f5f782bb984afedff5e5fa1c429165",
       "path": "families/waffle/critical/WaffleVerbs.qml",
-      "sha256": "c6c55416dc9460f7e9494a828781cd3715f1ee23b88ae08a0029da3454de935f",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "7ef632c761d41bea0f2b87c838d5fdf605cba5711ef2537bea81e22cc3d5700a",
+      "sha256": "959aadb0bd3c561797bab5b9002a266a9bad4862b931cfcd115e5d29b99bf41a",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "40f2261577dae764a95ce25bddd74201e7acd34790212a66e48fe9b80d9676af",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/critical/qmldir": {
@@ -30322,6 +30456,22 @@
       "sha256": "4a9d10446235365b54130003ace109b5c352fc010114398b6301116cfbb14298",
       "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
       "transformed": "d5deba77d96d3fdf78c325d122ce6243982217fefb56f0d54db6ed2f04ace561",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/waffle/gallery/WOnlineGallery.qml": {
+      "blob": "f452d66f2d39119fee7f4ffeb7b0b3d9b2bd92b7",
+      "path": "families/waffle/gallery/WOnlineGallery.qml",
+      "sha256": "3055cf204f1a7bf8702c97c01f713c96f24ccc391474c98c2335013907e1eb30",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "579da81e4eeb70a0adc6e320280dae1eaaf3aa7f32898e9f1183b0bd7187eedb",
+      "upstream": "snowarch/inir-hub"
+    },
+    "qml/inir/modules/waffle/gallery/qmldir": {
+      "blob": "15c2fbc5fc6c57b041425cfcbe98440644c305a2",
+      "path": "families/waffle/gallery/qmldir",
+      "sha256": "d71388884de0d602e4ace3f4c0c06664ebfb33d333ba8ff667aa6d0e0ea16573",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "bd6532013ba5faf867accfd6052194817a728ba3407201be5dcebefc3e7e0ac6",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/lock/WaffleLockSurface.qml": {
@@ -30573,11 +30723,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/looks/LFlyoutWindow.qml": {
-      "blob": "80689dcc7ef0eb90b739ea05da0b03328023d544",
+      "blob": "2736b7ec39265fb2c9442b76a831ae1c09c47197",
       "path": "families/waffle/looks/LFlyoutWindow.qml",
-      "sha256": "561922eb6d0a96593e576a60d2b8c9a7eff6d22d3d7dcacece100435f2f51bc5",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "d6a6afbd170fed4c2c3223e2563a9b917f002f5b1aa380f09a8d2c43e2f7c819",
+      "sha256": "d891e7a34e482cc96810bad323615ee60fa83e94e6194c23597729fd605ee2dd",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "66bb74aa97bf3ad8f883b5d99871c176629f5c6c908634d9fd83fb2db14bc3f6",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/looks/LFocusRing.qml": {
@@ -30677,11 +30827,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/looks/LSegmented.qml": {
-      "blob": "5d69be5bd543b5a4b140fdb016477746eb1256e8",
+      "blob": "6561fa97a957e2b394c753aae6c2373e105c2041",
       "path": "families/waffle/looks/LSegmented.qml",
-      "sha256": "c5bcdb5573b0e9a8746612efc0c29f9568b03cc5818efe67f5ffe3064f53b5d2",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "08840e8df9e11e83b1ac587a789e485b7be575296703035ec71e6a039f134cd8",
+      "sha256": "8d647eff9c5f9af03f8788f9d98c1ccf65b248e89685f5d1a0285da3c2ed2d36",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "34e8034220ddd77e0e530191cd93beef14cd15a8defc1b3d370a36c9f585fc9f",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/looks/LSlider.qml": {
@@ -31141,11 +31291,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/notificationCenter/WaffleNotificationCenter.qml": {
-      "blob": "2c816aef3aaffa25810af527f55937ce19a3538d",
+      "blob": "3f64696344e88ebc362eb95852161fba8ba0c034",
       "path": "families/waffle/notificationCenter/WaffleNotificationCenter.qml",
-      "sha256": "264f3fa8146712267c29b54e98334f27f71bf24cae68f9a6d8b8cae9a0b5a603",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "c52e2e17d99012494e3e14701a46d9852db7f9c2509c76e68f3b9c6c7fb54652",
+      "sha256": "bc9832a270745001fb1504b74757fd9934848a4365e9efc2f40e39b4ff920e28",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "798e0a21227f4cb627245a84d8fc5b30406164a0d17122ea13c6262579eb9a24",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/notificationCenter/qmldir": {
@@ -31261,11 +31411,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/plugin.json": {
-      "blob": "0597fc5c82bd8992ed7e9ea120212084e5be1dc5",
+      "blob": "898667e7d5f47cf5e6bc5cadd264130e2c795ec6",
       "path": "families/waffle/plugin.json",
-      "sha256": "a999dc9899c92384b990fd779999608e7ff00d83cf91941da599b30cdb7b810b",
-      "since": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4",
-      "transformed": "a999dc9899c92384b990fd779999608e7ff00d83cf91941da599b30cdb7b810b",
+      "sha256": "c257d4df9d8996c271d048859bf0df57ad864e36726a2b5e96c32488b8e495c4",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "c257d4df9d8996c271d048859bf0df57ad864e36726a2b5e96c32488b8e495c4",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/preview.webp": {
@@ -31349,11 +31499,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/settings/WAppRulesCard.qml": {
-      "blob": "fc727d6190fcbf2987ea13617c6af57284ed6f9b",
+      "blob": "cdea08a946d0d9a390e647eefb6c36b8cca76394",
       "path": "families/waffle/settings/WAppRulesCard.qml",
-      "sha256": "4ae5b4ed8a4053b50d6040ccc393a46efef149a322cc805c8e0ba1684777f728",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "09aa650c87adcf87fb7414f19460bea01a7cc7302c0298244014b4b8cce7f80a",
+      "sha256": "958977c6d2b272f03fbfc87c35d3c394813e94bec823c7426c176dfc7f475755",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "baa3f22c814464a37ba0ed77e187932c03d4db52f0acf50a98a1e4affa83a22a",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/settings/WCommandRow.qml": {
@@ -31925,11 +32075,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/settings/search-index.generated.json": {
-      "blob": "c35ec0e3b233b7d92dbd1ed37774de9fd0df41d2",
+      "blob": "46abedd8e7286ae489b08424883b87d758edaae2",
       "path": "families/waffle/settings/search-index.generated.json",
-      "sha256": "79fdc499c13a8285a3f71cebbe1164af32ae2568251ec46d2aea24207f428ed1",
-      "since": "934a56fa572e5b8dd3864fa8a251a85bea2f5325",
-      "transformed": "d2aaeb9c92d9a5c1323f3cb724713691631fa35e40c1633bd35adc2d9c9f436d",
+      "sha256": "9fbb5604720fa8e81edd81199834bd66b863df7c4e5b16f3d9a0bdf28e9b949f",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "65b74951407a84191af234d4f7d0120638f50f1055b1b32a2f606246c8896863",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/shellUpdate/WaffleShellUpdate.qml": {
@@ -32013,11 +32163,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/startMenu/StartMenuContent.qml": {
-      "blob": "5b25509d6dd526ff8f849fd053f9948f22cc7eea",
+      "blob": "44f97352fc5bea84ce91519ff6ca32f1a2012021",
       "path": "families/waffle/startMenu/StartMenuContent.qml",
-      "sha256": "7f9da119710413561b9f38d9f4286446f22492ccb40637a4bfbd5fc331aa151d",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "3d5a5dd71c07bbda386005b5ae78ddc1768a8f63111b364ba6eef55e221abc92",
+      "sha256": "36e8061d123d31e05487b6fe3c5f8f0164f11e118ce4a49bdb9622d31530bd2c",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "2a3655af121d7200125968f2b81f37a1e4a02acc228cb39f32da043fbfc13d8a",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/startMenu/StartMenuContext.qml": {
@@ -32045,11 +32195,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/startMenu/WaffleStartMenu.qml": {
-      "blob": "1f1643ad7dc1266d5d0e6b3a4be96df24662e718",
+      "blob": "735eba374fdde7d847b06b5518f4b6a20996737d",
       "path": "families/waffle/startMenu/WaffleStartMenu.qml",
-      "sha256": "48327492a74ac1ef7378c32f829126d1909c26ec85a05acbbdf1b86354f9d984",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "57e8a50607655dab52a5207163e5591ab0571ad48b9d3b5bfdda6b927cdfe042",
+      "sha256": "e5658b3583c907b60566ae4fe7fec73e7dd2934ba7e4f6822fdc2eb5e1d6f19f",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "43826e5cdd54f34983af784d2653702aaccfec07f896864b82d7569fc033df10",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/startMenu/qmldir": {
@@ -32301,11 +32451,11 @@
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/widgets/WaffleWidgets.qml": {
-      "blob": "584f6be297c2a14cca85a0cb949731052bd60937",
+      "blob": "7f6475b058e69569130762eb40a012e60f12ce93",
       "path": "families/waffle/widgets/WaffleWidgets.qml",
-      "sha256": "4bf946034be7de64d8a51b48ac1aff71c5554ab539776b93c092af6377fbff2c",
-      "since": "690f8f61c985421d5d8e11055dd2e9714979d704",
-      "transformed": "781ee40436a32a503a2693d112c479527ca2d6a77544d2e1db5c92fde8e6a10a",
+      "sha256": "3d8ff586c87e0daf140d6f7b9c1f4f22a336de69b530d10ee633079cccfe9119",
+      "since": "1bdf51fde0fbc71295e1aba85352486db411baf4",
+      "transformed": "1a181b161b0214f61925bc27027e032b2dd83cb24ea47ae1d6a8d2046f4f47bf",
       "upstream": "snowarch/inir-hub"
     },
     "qml/inir/modules/waffle/widgets/WidgetsContent.qml": {
@@ -32789,11 +32939,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/Brightness.qml": {
-      "blob": "36c57796f1026b7181f3d6f2031f7fc71da7d329",
+      "blob": "ee60e98834ec5f8e535d1162966e366885363477",
       "path": "services/Brightness.qml",
-      "sha256": "8d96e19e2d6764ece1f7511fa9300c615ea0f232622888002408f30a63300fa4",
-      "since": "38c686f530695a143e4345338fa119705c1bbfd0",
-      "transformed": "2cdeac2fce0e0d0ece810518f186f917a98e3adcfc184f071398202481441a4d",
+      "sha256": "7c1ecccece0dc54eedd7eef16172732d3c142f2b3d92749108e59f01373eaba2",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "2fd9254029e99be454a2206857d5195a2ee16f62cebd062bc870962cc29d4e2e",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/CalendarSync.qml": {
@@ -32837,27 +32987,27 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/CompositorRules.qml": {
-      "blob": "cf5366125a9953f3cda65f52fd6e4cc6112a4280",
+      "blob": "d910e57303a09e67fe66225111fae47ae6a8377d",
       "path": "services/CompositorRules.qml",
-      "sha256": "85c120ffb01614a8707520613a7a932b04b9df642f95134b1021e845285ead25",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "6be01f630ef2dfeed3c2f3be5078895787728f73bb7e08a8a036fd802e2c4372",
+      "sha256": "57b7d6fa7e8b2ff9c38cd6f8c88706a47ce12e033f354a6b3bdb849e81b442e0",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "026e6ed9124f40357de148614df11ee1268edaacb8e09f35bc2dad11ffe5cfa5",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/CompositorService.qml": {
-      "blob": "53b991f035588910cbce855a90eb2f8d01b348fe",
+      "blob": "19e04ae4c6fd144dc04a2258905b444a7833c7bc",
       "path": "services/CompositorService.qml",
-      "sha256": "53d3d7e3abaef354a3098dff4e523ff885e9af7d0c0731322e20211eca780785",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "53d3d7e3abaef354a3098dff4e523ff885e9af7d0c0731322e20211eca780785",
+      "sha256": "299a2ef0b1d4fa21e9ce105a65977da2dcf73cbde41cc48dce95086c85bd753c",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "299a2ef0b1d4fa21e9ce105a65977da2dcf73cbde41cc48dce95086c85bd753c",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/CompositorSettingRows.qml": {
-      "blob": "5045e6f15d89b69a10091356be96bf3db0a43762",
+      "blob": "a2858508404c57488e6dc2ddea84f5a8cecd7f6b",
       "path": "services/CompositorSettingRows.qml",
-      "sha256": "1ca8330dcfb202d3f0550c010aa65fc2d1d8231607cef4036df0c3b6404a2999",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "1ca8330dcfb202d3f0550c010aa65fc2d1d8231607cef4036df0c3b6404a2999",
+      "sha256": "2c032e65491efed3532dbe8d71eccbc90ba1d18cf260059f2f1226f2d0ff824a",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "2c032e65491efed3532dbe8d71eccbc90ba1d18cf260059f2f1226f2d0ff824a",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/ConflictKiller.qml": {
@@ -32981,11 +33131,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/FirstRunExperience.qml": {
-      "blob": "2c12e09e220cab7cc1f6a3e96a0a4d68e4a6267d",
+      "blob": "07a5b3a3b7bdb925b23b41ffa7b9090b33480d3d",
       "path": "services/FirstRunExperience.qml",
-      "sha256": "1d5b541b3d2a6be616b8a6aafbd41cf8563b9725a21112698baceb278c73e940",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "5d7ab4fe996b8318cc613d997b74e85ce8f9434ca7bbb29db63e95e25f474832",
+      "sha256": "cc78f307c32c3fe2aa27c0a88cbdf38858700da8479df5b005860afd7d7871ba",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "ad6a5c937de10107a3d232ddc131a44afb5be21e3f7337ef55d0601599dcbfea",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/FontSyncService.qml": {
@@ -33157,11 +33307,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/Network.qml": {
-      "blob": "33f6609dd06f413878637e381e05481cd2e0856c",
+      "blob": "726860f3584c131416c2d72e2cbd7aa25f5f219d",
       "path": "services/Network.qml",
-      "sha256": "059bd398445425477b66498f9a6d89cb20a373be24c69e844d31ab8a33f74548",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "4a63a4bc4e4a7688d93f0acf1375d942c71dbb2f6c61bc025d261ffad11e139c",
+      "sha256": "5f8a18c5560f6c7562accefc108458d135cc9d820682aabaf2ca82e8f4d56821",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "a59c538b999c36284a49c989fdd68ba1e6de97c1eab2409db8ffcf8d18e36e8d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/NetworkTraffic.qml": {
@@ -33181,11 +33331,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/NiriService.qml": {
-      "blob": "a86b6eb4ee6c718ffce4437e2b384fac148d0ae2",
+      "blob": "826d0196205129bbf21a762ff23829b7eae97770",
       "path": "services/NiriService.qml",
-      "sha256": "5913ba39e708e7d7d61cfac7631fb5cc5551951916685ebdff4331d52268a7be",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "0b8bd96d39d4f1b379fc73796160ab1a59465d0609e7104d61aa0a79c264a69c",
+      "sha256": "d17f3b9d0400c41f597bbdad98fa0af1ce82efcf9acaf9d0e10bbd1af9e575ee",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "ea90bf72e539f6b86d73c40faab3ac92a361f14d8da712d6650d1b57b780ba76",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/Notepad.qml": {
@@ -33402,11 +33552,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/Wallhaven.qml": {
-      "blob": "b0723d616d656420e1d0a8448e3fb3c49150d5a1",
+      "blob": "4a432a72b3d155aab87bcc28a50078016fb8cdd6",
       "path": "services/Wallhaven.qml",
-      "sha256": "aacb35f4953c80741854829c39749927a474fec250b4f5b5e6b43a5b6f7e0ffb",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "540c24ec8ff451e7a752688cdb5a2d936b28d65959901331371cee61721309ae",
+      "sha256": "4ff637f57ad1a797b25150d69af571e6fccf097d328b6b044ab754b918a51028",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "7b6422143224c619b943dccc1007135c1397c4f7328425b0e4b8d005a4111fb3",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/WallpaperListener.qml": {
@@ -33762,19 +33912,27 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/network/WifiAccessPoint.qml": {
-      "blob": "37aea4bb8befc8f458dde822aba89075e239ed45",
+      "blob": "04f1c61fd7e98b5c4996ac7af66ee8ae2a92f2b5",
       "path": "services/network/WifiAccessPoint.qml",
-      "sha256": "27425613ac25011b4d3be984807390917e7be6a380ae5dfc9f036e6b1e19d467",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "27425613ac25011b4d3be984807390917e7be6a380ae5dfc9f036e6b1e19d467",
+      "sha256": "136cea77e748d1e5e10a1824d415b7c5fa7f54da99e9990b8dc3c6aef0cf37f7",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "136cea77e748d1e5e10a1824d415b7c5fa7f54da99e9990b8dc3c6aef0cf37f7",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/network/WifiSignIn.qml": {
+      "blob": "abf8def35bb01cc702d2bb33f5fd845eda60930c",
+      "path": "services/network/WifiSignIn.qml",
+      "sha256": "2813c543b60d73493ae0813ddb87dd9bb23f84b575d1cf9e03d32124ad5e3bf4",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "d264b3e3ff5cfa6c9b5c4843ab7c67ddb9c26888b03363809fa917dedec5848d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/network/qmldir": {
-      "blob": "4392504b4f38a67736039e7e2d5b5af92e869d58",
+      "blob": "1df3b7094c343480290df638f3451f20663118f3",
       "path": "services/network/qmldir",
-      "sha256": "ec078d012df09fb0dc1281ce0ac79b1a9e92e696708c594e8a5d4121f5eee1c9",
-      "since": "fc2d972ae9ed75459c0fe4e7e17244835cd01c15",
-      "transformed": "083636a4fb2a7563c854cfa8d749dc8e8b20c1c390e7ba862c73a8c41be2ddde",
+      "sha256": "1551851a6ca23cd8bf9a80cd645fb74503bdf5ba3adf3df76d9bae1fc3b93abc",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "0798cb40f951165e03c15c5c626bb8b0c7221fc1190e21e370f35becc398824f",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/services/qmldir": {
@@ -33786,147 +33944,147 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/ar_SA.json": {
-      "blob": "120b7b6f1793d8d86cfb4ffa2f1856b4e02e4be5",
+      "blob": "d2ab62339cae6075e84f852038c16e4f0175ae79",
       "path": "translations/ar_SA.json",
-      "sha256": "a8ed9e583a69173a15602eb746250cce8a8a4b26d918f403a7f57d9f248f820d",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "c0092c71bac7eb284e9498def7152dea1e47a621d07ff84edf35bd15c9f309e1",
+      "sha256": "e2c3424c451a3d9d6c38d57f1e4a472a94a9aa39133d797f7e40bb6662a27cc3",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "b8e266e7ecaf7738f0d28fa452d4376b1a801e4ed48efdf4c016547a7c9ea309",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/de_DE.json": {
-      "blob": "da99a64d2daa2348efad83040f26522e299c1f37",
+      "blob": "5be300f2abf736e930b08491d6b77b571b6d555c",
       "path": "translations/de_DE.json",
-      "sha256": "9e2bb703f6a5b70597f9f06eb366e16ecb8ef90c9fc25e04a3dc8b8381d3c669",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "de4cc17acf18d11e53287c963f0c1686de67d7035ff596d63c324d08f4bd1b3d",
+      "sha256": "78046c27c6fa7959530c45f64c90f2f78f00bf10ddb50857dcdca96542f1b9f8",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "68b6b710af780cb3feb9222000911a494936c81f2ae79974fdfafe7fa8277cc1",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/en_US.json": {
-      "blob": "2c17c239e4f0c17049b11ebeda230aae252ced7c",
+      "blob": "e1b92d8cae070408faeefe896710d03130696bc4",
       "path": "translations/en_US.json",
-      "sha256": "172271da4bfc4e6dff04c5119246ad78d2c11e7786d8394f8d7a7eb5b6c1c6d0",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "c2ea0fd00ecfcf687a3572eea6f7977e4ed4a2ebb64d7b5c42cc6c535004853f",
+      "sha256": "fef6a7f2605b75cd323becacdd1bbe9d7e80e78b7b8733d8288a1c0bde5f09ea",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "b19ac8c76d3e29f0cc64e04ef34b562b76c46b639846b9450103adc68f1a415f",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/es_419.json": {
-      "blob": "4a6cd3189379d38990bba6f4a19b1d3a39981a61",
+      "blob": "64f5414ef37a6166b46a040ac8d009239b83b645",
       "path": "translations/es_419.json",
-      "sha256": "42ecd133abe1d4fa3d492ec1a542e28834ed0c9aacbf8230826e211b8c16ae3b",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "b3ce988446b11a1f55c42b149f19acd993d5c55e8d4834703071b168147b1576",
+      "sha256": "f477d1d2fd3d80fbd3558c1fe872ede2b0e50f3a100ca153e007591f6dac4b7e",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "dcb55871e9effea450ec531d82dd321eecf76bee31359a2ad38b6cabe6fa9a05",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/fr_FR.json": {
-      "blob": "cf200b3e2ea3568535cbaf5d329c703e4da99e12",
+      "blob": "1858f4943bff0eadc2f3c43ca65605305e1a1267",
       "path": "translations/fr_FR.json",
-      "sha256": "f4b9fc863d3efc56d27156752743d3b061b7ebc83241dcb7f080870fe472756c",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "de8a25b6f90bbe664622abdb2a8a733ea0dbd4afe31f5b0c961d5f5c129e1966",
+      "sha256": "ce786fac3bb481aeb02d646a05535279ecc9361863b7bb4d7fdb83b074ab5d9f",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "be2078b11e95d00f69cc3d594434e77e8cd13f32cb42376b4d03cfa559baad05",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/he_HE.json": {
-      "blob": "923917a345f9f440f079df08863b426797c6c614",
+      "blob": "66c089a5f7234a98ed9c5737230fb65317aa2071",
       "path": "translations/he_HE.json",
-      "sha256": "e12e02f296b9c5371be1fabb7e228a39e66f66bf5ae69190e077ed18747af39e",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "e3f80b316d53e0a6077cee031bb45564b032ba3d2c8d9477ceb21f9a10298bb4",
+      "sha256": "1e8b751c6528fde482076045663b694a3bfd5c758623d11e63f4a3a57349cb69",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "ff0a7c6b38945069f0dcbc66c0d5cda780528f1cc2ee3e9bd337c95b68f76234",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/hi_IN.json": {
-      "blob": "89c676a123b1e25933af2c3d711a64bd19b9a95a",
+      "blob": "e9378064a967da8f4044872541dd5dee4975a97d",
       "path": "translations/hi_IN.json",
-      "sha256": "5a993db19daf8969f0e394c9cd9da29fbdb57e3b6976bec01a472d8e555a0e75",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "71bd3ad78c0828920437302f9dd03898a2c78de340a5406b5838446586a037f4",
+      "sha256": "92f9be8de7c2f736807751bdc5073ee5b9560fb70d9fbb1a695eaacc3df31385",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "06c0e00fd161cf8102fbca2307d7cea823fa2bdf836c676ce287593cacd8db63",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/id_ID.json": {
-      "blob": "2adf09d80b398f0ed9054e1447a64ff4960e63ca",
+      "blob": "f952f6cfb7b7e0aed5c1f19cff11fbcd3dca6dc5",
       "path": "translations/id_ID.json",
-      "sha256": "fc3ade340ae331a9df94df8c822c6c4dd55d1c64959ef43aa2e4e130cd57894a",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "d19705fd8ae520c7c485076cf4f1dff20f69326e32049e368bf281f2d2f4c893",
+      "sha256": "014dd8f56526bd6e484f5d555259761109709ec7426df0d91e175fdcd795f752",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "7a48bd4eb28e963e39c0e3ba8ea41c12c8b8fd266bbc0d6e2f16c8771cd2271d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/it_IT.json": {
-      "blob": "ffb923a0022a9fc03f990e908c77913375b9b840",
+      "blob": "2e581d38b970b57545eb15f1ab719d528b23c59d",
       "path": "translations/it_IT.json",
-      "sha256": "a81bfd7f1fa7c63434ee85715d4487b89f466faaeb034fae3c232b7a89d785a3",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "cf9652aa935587f0a124c0fdc673c83c2df56f506251b7c1305e6bc7343283b7",
+      "sha256": "5e87da0878355a24e0964ca3fb72b6327dbcbfe81b6f6370e732597407d74478",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "e345274247b561e12d45894823e751cd697f8da828d6051dea8a6b90ffec4d4c",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/ja_JP.json": {
-      "blob": "64f7babb44c9d79f74acbcf58c52e40cde34cf54",
+      "blob": "0d5562bf412870c39c576930715f11322ead54b3",
       "path": "translations/ja_JP.json",
-      "sha256": "9229ad5df65a1ea2e94c97abc61cd23272ab6c055958bae2bf8a4728214976c1",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "e4d967a203a76cd115d619256f513109023d089f94efe548da4525055fbc93df",
+      "sha256": "948ff4ae1c7dbf817882c09a9f3887f0d7f74c5f8827c8388618523ea2df7228",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "cf7a56b679230d2afec2b85c7b287a5ddaf2211824ee6a89328d364d841c31b9",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/kl_GL.json": {
-      "blob": "245ce99eb0698d073b69dcbf7f9c797a68552548",
+      "blob": "cdd41f0be7b0a621509f61ed98c11210d4e9a337",
       "path": "translations/kl_GL.json",
-      "sha256": "f6d05fa7283eb8455c5f3dc04827a414eb88306ebc8d214a9e93df049b08d9bb",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "eab1b0b8b191c4b30a3936b4697cd290e532dac078b403d20dc216325686331e",
+      "sha256": "1a57db139d33ca83a0dc40237a18c09d0b282b9825d0df694a9da218a5d014cd",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "fd52f15f8bb02bb1f55e03e687371509c83de2001ffbd25ebc108dd536f3171d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/ko_KR.json": {
-      "blob": "55ca38dfeba7834d537db25f7a020ec662895417",
+      "blob": "99ad907e4820cacd9cd865d3e67445905ce4c34e",
       "path": "translations/ko_KR.json",
-      "sha256": "aa60756b85b414c99113f038c2bf688ea2f2f05be1e07cf689b2ca156b3ae476",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "f0a24ece9df574cdd07c7c60b0eabdecba656542ea998ddbc40b17323e622b72",
+      "sha256": "86fb19e36c96d00621ed528329c5721c728536e6ee2a55e5f8928b5fa63e67a6",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "df47823fa5c88510294f3c94e21159fc09ce624a7b57ba7f1e0481aff0a59593",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/pt_BR.json": {
-      "blob": "0e2ea5b1a5b720911ac4c8d475a0f23896c78624",
+      "blob": "4fc6ee04ce1c8be1063309f0ca7d2c010464f798",
       "path": "translations/pt_BR.json",
-      "sha256": "c7417af86fc7f72919cc32e197f82f23ce9ee75497c46fe2a8e723250007e99e",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "608e45cedf969a9be9b75b3a69ec7101c9c9e8df236859e217ca2bc458be45d2",
+      "sha256": "db9dc21dd5db33df2701cd890a39a526fcae29243958460b41cba3f88cce74b7",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "ac563f639b2a8d9471eb14f02f219d931aaae31db6818563c1ebc2a0f2b69e52",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/ru_RU.json": {
-      "blob": "e01f579ca2265c4075daca8ebb874de3fb095ec9",
+      "blob": "b9105b86a585fe111c110cff1801b774e5877b13",
       "path": "translations/ru_RU.json",
-      "sha256": "aea095447621d387b3658357b4db8ac518f6c6d7a520157a75cf9b83313c7931",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "fbdd5dee08c0372a015670e4ee743b4100b399b4432f25a6707f3cbe3be1342b",
+      "sha256": "f06b592bd1aad777a0df49364c282438e8f42516317b34d5e8ec0b77e0862e38",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "a1db17b781dd1d7fb975b37ebc8e5c44f02fdf998011659c8f9fc289d2b6004c",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/tr_TR.json": {
-      "blob": "07eeda3c68eb2fbd5c7bbc0e6a9c58e6806da4a1",
+      "blob": "0ea827321421fec7088526f71fe8faacd37d5f5d",
       "path": "translations/tr_TR.json",
-      "sha256": "3d6c67ceb064ff35c54019ee4101c6fb3237ae6eefa63daac6219497094e60b4",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "c3ffb0ae15c769c650cf4e47e9c22477bec059bd380589ccdfe0b660fd188e99",
+      "sha256": "29c732936eae77104508cfa7c4a517de380cdd28b8b18675ee3e94feeda5cb41",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "2da2cec5a1ad9d3495e721aaf27e4139230ccd5c32ceccd3e8c6611ed0c1f0e0",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/uk_UA.json": {
-      "blob": "b8591b5b80270e2800c8db307564e468af3f83b0",
+      "blob": "98125cc79b2f2577989352f993882fb4e96e54a8",
       "path": "translations/uk_UA.json",
-      "sha256": "f5092071d6980957cf4a2b0af44008e25933ad52ce77a71874d1d265e5f76b6d",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "65f9632495531c4f7cd2e1a16c995a2cc1190210cb4c11691b93a9652104c368",
+      "sha256": "300d4c2cc079c3a441f6421894e2e98c7fd9e3e6410aeafad31729346b3a0bc3",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "cf72b881f1cdf716a1f3ce5c9d2f0816b2387fbfeb36394b8a0a5624de24aeb4",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/vi_VN.json": {
-      "blob": "966a27227c2e185dcf3a4f412eff3c8d39d6ad55",
+      "blob": "d2b7b1137bab21a2c882fcbac541482e341c38d0",
       "path": "translations/vi_VN.json",
-      "sha256": "11f6ee2059ed547ecfae906f9b096381ba9a98a44b457d5c1a079d176559a5e7",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "70018843a4791c5f3dbe5e6c9212c266e21c040eed6bd9f1e43386be9ad4bc54",
+      "sha256": "d231a12ca34a18f301f1dfea428ce04da703dfb4494552fd07ab81a0b7197e96",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "597c94c055323890955ccba38747fd7f0128cf8d1be4aaaeb278e18f295c00ea",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/translations/zh_CN.json": {
-      "blob": "72dc1bcf0b553aaeae51af8a6f618809596d436b",
+      "blob": "e2a22f6424f07450251532d6771e87a46c7370a9",
       "path": "translations/zh_CN.json",
-      "sha256": "62b3ce93d8110001832b8fd6f878ae1081f4b1d02753d81f71684d66981cc329",
-      "since": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-      "transformed": "193b33ce72318bf04dd78d75ef70537bbff4b0994a69e2d5032f6133b6dce698",
+      "sha256": "50eacd5ed7ac7ccb21d3da12ce7d12b7030e7a8389ba5234757fca3a3fc85ef7",
+      "since": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+      "transformed": "a942e21667efad6697a38b93a17223ac784f9fde864036b737b193bddbfea7bc",
       "upstream": "snowarch/iNiR"
     }
   },

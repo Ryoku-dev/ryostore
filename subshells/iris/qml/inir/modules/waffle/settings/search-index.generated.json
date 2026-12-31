@@ -640,6 +640,7 @@
 {"pageIndex": 21,"section": "Keyboard","label": "Repeat speed","description": "","comp": "input","key": "keyboard.repeat-rate"},
 {"pageIndex": 21,"section": "Keyboard","label": "Num Lock on at login","description": "","comp": "input","key": "keyboard.numlock"},
 {"pageIndex": 21,"section": "Keyboard","label": "Shortcut key","description": "What Mod means in your shortcuts.","comp": "input","key": "mod-key"},
+{"pageIndex": 21,"section": "Keyboard","label": "Super opens the launcher","description": "Pressed and let go on its own.","comp": "input","key": "super-tap"},
 {"pageIndex": 21,"section": "Keyboard","label": "Show the shortcuts at login","description": "","comp": "input","key": "cheatsheet"},
 {"pageIndex": 21,"section": "","label": "Mouse","targetLabel": "","description": "Speed, scrolling and buttons"},
 {"pageIndex": 21,"section": "Mouse","label": "Speed","description": "","comp": "input","key": "mouse.accel-speed"},
