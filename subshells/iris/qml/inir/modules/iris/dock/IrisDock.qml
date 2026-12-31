@@ -627,6 +627,8 @@ Item {
                             easing.type: window.reflowing ? Easing.BezierSpline : IrisStyle.feedbackEasing
                             easing.bezierCurve: IrisStyle.moveCurve
                         }
+                        // A move cancels a slot's running `add` where it stands: it ends that one's work too.
+                        NumberAnimation { properties: "opacity,scale"; to: 1; duration: IrisStyle.emergeDuration; easing.type: Easing.OutCubic }
                     }
                     add: Transition {
                         enabled: window.reflowing

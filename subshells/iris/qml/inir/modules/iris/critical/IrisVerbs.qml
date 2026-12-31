@@ -112,6 +112,7 @@ QtObject {
             toggle: () => { GlobalStates.searchOpen = !GlobalStates.searchOpen },
             open: () => { GlobalStates.searchOpen = true },
             close: () => { GlobalStates.searchOpen = false },
+            search: text => { LauncherSearch.query = text; GlobalStates.searchOpen = true },
             clipboardToggle: () => root._spotlight(root._clipboardPrefix),
             actionOpen: () => root._spotlight(Config.options?.search?.prefix?.action ?? "/")
         },

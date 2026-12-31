@@ -140,7 +140,7 @@ JsonObject {
             property JsonObject layouts: JsonObject {
                 property list<string> leftLayout: ["leftSidebarButton", "media", "workspaces"]
                 property list<string> middleLayout: ["docktoPanel"]
-                property list<string> rightLayout: ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "rightSidebarButton"]
+                property list<string> rightLayout: ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "batteryIndicator", "rightSidebarButton"]
             }
             property JsonObject customLayouts: JsonObject {
                 property list<string> leftLayout: []

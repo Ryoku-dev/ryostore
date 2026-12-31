@@ -25,18 +25,22 @@ Rectangle {
      */
     property bool flushLeft: false
 
+    // The width it may take: the choices that do not fit go on to a second line. 0 leaves them in one.
+    property real maxWidth: 0
+
     readonly property real pad: 1
     readonly property real edgePad: seg.pad + 9 * seg.s
 
     x: seg.flushLeft ? -seg.edgePad : 0
-    width: pills.implicitWidth + 2 * pad
+    width: pills.width + 2 * pad
     height: pills.implicitHeight + 2 * pad
     radius: 9 * seg.s
     color: "transparent"
 
-    Row {
+    Flow {
         id: pills
         anchors.centerIn: parent
+        width: seg.maxWidth > 0 ? seg.maxWidth : undefined
         spacing: 2 * seg.s
 
         Repeater {

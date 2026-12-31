@@ -16,6 +16,9 @@ import inir.modules.waffle.state
 Item {
     id: root
 
+    // Room for everything an enterprise network can ask.
+    readonly property real wantedHeight: Network.wifiNetworks.some(ap => ap.askingPassword && ap.signIn?.more) ? Looks.dp(600) : 0
+
     Component.onCompleted: {
         Network.rescanWifi();
     }
@@ -48,7 +51,7 @@ Item {
                             id: toggleSwitch
                             Layout.rightMargin: 12
                             checked: Network.wifiStatus !== "disabled"
-                            onCheckedChanged: {
+                            onToggled: {
                                 Network.enableWifi(checked);
                                 Network.rescanWifi();
                             }

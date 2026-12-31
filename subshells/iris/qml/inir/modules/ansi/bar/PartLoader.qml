@@ -89,18 +89,19 @@ Loader {
     } }
     Component { id: workspaces; Part {
         id: spaces
-        readonly property var all: (NiriService.allWorkspaces ?? []).filter(space => space.output === root.output).slice().sort((a, b) => a.idx - b.idx)
+        readonly property var all: (NiriService.allWorkspaces ?? []).filter(space => space.output === root.output && !MinimizedWindows.isStashWorkspace(space.id)).slice().sort((a, b) => a.idx - b.idx)
+        // At most twelve, the ones round the current one.
         readonly property var shown: {
-            const kept = spaces.all.filter(space => space.is_active || space.name || (NiriService.windows ?? []).some(win => win.workspace_id === space.id))
-            return kept.slice(0, 12)
+            const from = Math.max(0, Math.min(spaces.all.length - 12, spaces.all.findIndex(space => space.is_active) - 6))
+            return spaces.all.slice(from, from + 12)
         }
         readonly property string kind: Tui.oneOf(root.bar?.workspaceStyle ?? "numbers", ["numbers", "names", "dots"])
         function wordOf(space: var): string { return spaces.kind === "names" && space.name ? String(space.name) : String(space.idx) }
         wanted: spaces.shown.length > 0
         own: spaces.shown.reduce((sum, space) => sum + (spaces.kind === "dots" ? (space.is_active ? 4 : 2) : spaces.wordOf(space).length + 2), 0)
         onTurned: by => {
-            const at = spaces.shown.findIndex(space => space.is_active)
-            const next = spaces.shown[Math.max(0, Math.min(spaces.shown.length - 1, at - by))]
+            const at = spaces.all.findIndex(space => space.is_active)
+            const next = spaces.all[Math.max(0, Math.min(spaces.all.length - 1, at - by))]
             if (next && !next.is_active) NiriService.switchToWorkspaceById(next.id)
         }
         Pieces {

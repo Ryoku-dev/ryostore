@@ -466,8 +466,15 @@
     {
       "rule": "exec.download_run",
       "path": "subshells/iris/qml/inir/modules/shared/regionSelector/RegionSelection.qml",
-      "sha256": "e3a9ceccaa3aca7069e2e3d2fd1457568fd50396dccbfda0cf617a85ee142ba3",
+      "sha256": "24412e0de944eb234f04206dbc7057285b10ccfc9e33ac22620405fdd5a1fbef",
       "reason": "Image search: curl uploads the picture the person chose and its answer is only an address handed to xdg-open; nothing downloaded is run.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/iris/qml/inir/scripts/lib/wifi-sign-in.sh",
+      "sha256": "5da6bc08c12d9fa8e99e972cef3fd54e5588850a91b33078d00f703ff2116fba",
+      "reason": "Reads only the Wi-Fi supplicant's log lines while a person joins a network, to stop at the first refused password; without journalctl it joins without that.",
       "expires": "2027-06-13"
     },
     {

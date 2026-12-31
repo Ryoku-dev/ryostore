@@ -5,6 +5,7 @@ import inir.modules.ii.kit
 import inir.services
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Services.UPower
 
 StyledPopup {
     id: root
@@ -15,6 +16,9 @@ StyledPopup {
         if (h > 0) return `${h}h, ${m}m`
         return `${m}m`
     }
+
+    // The pack that reports its wear; many never do.
+    readonly property var worn: UPower.devices.values.find(device => device?.isLaptopBattery && device.healthSupported) ?? null
 
     readonly property bool showTime: !(Battery.chargeState == 4
         || (Battery.isCharging ? Battery.timeToFull : Battery.timeToEmpty) <= 0
@@ -80,21 +84,22 @@ StyledPopup {
             spacing: 6
 
             ResourceCard {
+                visible: root.worn !== null
                 label: Translation.tr("Health")
                 iconText: "heart_check"
                 iconShape: MaterialShape.Shape.Clover4Leaf
-                value: Battery.health / 100
-                sublabel: Battery.chargeCycles > 0
-                    ? `${Battery.chargeCycles} ${Translation.tr("cycles")}`
-                    : Translation.tr("N/A")
+                value: (root.worn?.healthPercentage ?? 0) / 100
+                sublabel: `${(root.worn?.energyCapacity ?? 0).toFixed(1)} Wh`
                 sublabelColor: Appearance.colors.colOnSurfaceVariant
                 cardWidth: 160
+                Layout.fillWidth: true
+                Layout.preferredWidth: 160
             }
 
             ResourceCard {
                 label: Battery.isCharging
                     ? Translation.tr("Charging")
-                    : Translation.tr("Draw")
+                    : Translation.tr("Discharging")
                 iconText: "bolt"
                 iconShape: MaterialShape.Shape.Pentagon
                 value: Math.min(Battery.energyRate / 60, 1.0)
@@ -103,7 +108,11 @@ StyledPopup {
                     : `${Battery.energyRate.toFixed(2)}W`
                 sublabelColor: Appearance.colors.colOnSurfaceVariant
                 cardWidth: 160
+                Layout.fillWidth: true
+                Layout.preferredWidth: 160
             }
         }
+
+        PowerModes { Layout.fillWidth: true }
     }
 }

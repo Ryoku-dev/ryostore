@@ -12,10 +12,12 @@ Item {
     readonly property int windowId: root.toplevel?.niriWindowId || (NiriService.findNiriWindow(root.toplevel)?.niriWindow?.id ?? -1)
     readonly property string appId: root.toplevel?.appId ?? ""
     property string still: ""
+    signal brought()
 
-    function focus(): void {
+    function bring(): void {
         if (CompositorService.isNiri && root.windowId > 0) NiriService.focusWindow(root.windowId)
         else root.toplevel?.activate()
+        root.brought()
     }
     function shut(): void {
         if (CompositorService.isNiri && root.windowId > 0) NiriService.closeWindow(root.windowId)
@@ -31,7 +33,7 @@ Item {
     implicitHeight: head.height + Lattice.s(110) + Lattice.space2 * 3
     Accessible.role: Accessible.Button
     Accessible.name: root.toplevel?.title ?? ""
-    Accessible.onPressAction: root.focus()
+    Accessible.onPressAction: root.bring()
     Component.onCompleted: Qt.callLater(root.fetch)
 
     Connections {
@@ -54,7 +56,7 @@ Item {
     LPointer {
         id: pointer
         anchors.fill: parent
-        onClicked: root.focus()
+        onClicked: root.bring()
     }
 
     Item {
