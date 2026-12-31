@@ -205,6 +205,8 @@ MouseArea {
             id: passwordBox
             Layout.rightMargin: -Layout.leftMargin
             placeholderText: GlobalStates.screenUnlockFailed ? Translation.tr("Incorrect password") : Translation.tr("Enter password")
+            // Ryoku: the maker's subtext grey was close to unreadable on this field.
+            placeholderTextColor: GlobalStates.screenUnlockFailed ? Appearance.colors.colError : Appearance.colors.colOnLayer1
 
             // Style
             clip: true

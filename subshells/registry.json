@@ -1332,7 +1332,7 @@
       "id": "end-4-pc",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "9f3a867f3abf7bd2df43ef90c6e2a04a663ae346f49da2a88dad112fb682493c",
+      "manifestSha256": "ae45bc3f881a52ca444d80b6f8075de33ef8e42908f145306998e1d87587c944",
       "metadata": {
         "standaloneBar": true
       },
@@ -1431,7 +1431,7 @@
           "name": "Tokyo Night Light"
         },
         "desktop": {
-          "bytes": 12029300,
+          "bytes": 12030296,
           "files": 1067,
           "name": "end-4-PC"
         },
@@ -1451,7 +1451,7 @@
           "name": "end-4-PC search"
         },
         "lockscreen/end-4-pc-lock": {
-          "bytes": 5242289,
+          "bytes": 5243285,
           "files": 230,
           "name": "end-4-PC lock screen"
         },
@@ -1677,7 +1677,7 @@
       ],
       "upstream": "https://github.com/pctrade/end4-pC",
       "upstreamTracked": true,
-      "version": "0.3.3",
+      "version": "0.3.4",
       "widgets": {
         "end-4-pc": [
           {
