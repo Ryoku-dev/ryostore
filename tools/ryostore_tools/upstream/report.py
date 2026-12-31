@@ -95,6 +95,7 @@ DECISIONS = {
     "carry": "Upstream changed what a Ryoku adapter is made from: carry over what matters, then run resolve",
     "missing": "One missing module or folder stops several files: add it, or exclude the files",
     "removed": "Upstream removed a file Ryoku had edited: drop it, or keep it as Ryoku's own",
+    "moved": "Upstream moved what these files said elsewhere: carry the new values over, then run resolve",
     "broken": "A type these files use was removed or moved",
     "link": "Upstream links to a folder: add an import rule, or exclude it",
     "store": "Not allowed by the store's checks",
