@@ -43,6 +43,8 @@ QtObject {
     readonly property string logDir: runDir + "/logs"
 
     readonly property string assetsPath: payloadDir + "/assets"
+    // What python fetches on a click lives in one folder that goes with python.
+    readonly property string partsDir: xdgDataHome + "/ryoku/community-parts/python"
     readonly property string scriptsPath: payloadDir + "/scripts"
     readonly property string watchersPath: payloadDir + "/watchers"
 

@@ -50,7 +50,7 @@ GuideTab {
     readonly property string currentMode: Ryoku.Theme.dark ? "dark" : "light"
     readonly property string effectiveMode: currentMode
     // The font is Ryoku's one system font; the radius is Python's authored radius.
-    readonly property string currentFontFamily: Config.globalFontFamily || ThemeBackend.fontFamily
+    readonly property string currentFontFamily: ThemeBackend.makerFont || Config.globalFontFamily || ThemeBackend.fontFamily
     readonly property int currentBorderRadius: themeSettings.borderRadius !== undefined ? Number(themeSettings.borderRadius) : 8
 
     property var curatedFonts: ThemeBackend.bundledNames
@@ -200,8 +200,11 @@ GuideTab {
     }
 
     // Ryoku's system font (shell.json fontFamily), the one Settings › Fonts sets.
+    // A maker's font is Python's own choice; any other font is Ryoku's global one.
     function setFontFamily(family) {
-        Config.setGlobalFontFamily(family);
+        let makers = ThemeBackend.makerFamilies.indexOf(family) >= 0 || ThemeBackend.ownFamilies.indexOf(family) >= 0;
+        themeCfg.set("makerFont", makers ? family : "");
+        if (!makers) Config.setGlobalFontFamily(family);
     }
 
     // Ryoku has no font installer of its own: picking a font file opens Settings › Fonts.

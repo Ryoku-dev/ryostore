@@ -1,5 +1,6 @@
 pragma Singleton
 import QtQuick
+import Qt.labs.folderlistmodel
 import shell.services as Ryoku
 import "../../"
 
@@ -11,7 +12,38 @@ Item {
     // ryoku-desktop ships on every edition, rather than drawing other fonts' private-use glyphs.
     readonly property string shippedNerdFont: "JetBrainsMono Nerd Font"
     readonly property string globalFont: Config.globalFontFamily || ""
-    property string fontFamily: /Nerd Font|\bNF[MP]?\b/.test(root.globalFont) ? root.globalFont : root.shippedNerdFont
+    property string fontFamily: root.makerFont || (/Nerd Font|\bNF[MP]?\b/.test(root.globalFont) ? root.globalFont : root.shippedNerdFont)
+
+    // The maker's fonts, when the person fetched them (Theme › Appearance).
+    property var makerFamilies: []
+    readonly property int makerFileCount: makerFiles.count
+    // Four of the maker's fonts are not fetched, their licence forbids it. An installed copy
+    // of one is still Python's own to use.
+    readonly property var ownFamilies: ["SF Pro Display", "SF Mono", "TT Commons Pro", "FONTSPRING DEMO - TT Commons Pro"]
+    readonly property string makerFont: makerFamilies.indexOf(overrides.makerFont) >= 0
+        || (ownFamilies.indexOf(overrides.makerFont) >= 0 && Qt.fontFamilies().indexOf(overrides.makerFont) >= 0) ? overrides.makerFont : ""
+
+    // The folder is new after the first download, which the model does not notice by itself.
+    function rescanMakerFonts() {
+        makerFiles.folder = "file://" + Caching.partsDir;
+        makerFiles.folder = "file://" + Caching.partsDir + "/packs/fonts";
+    }
+
+    FolderListModel {
+        id: makerFiles
+        folder: "file://" + Caching.partsDir + "/packs/fonts"
+        nameFilters: ["*.ttf", "*.otf"]
+        showDirs: false
+    }
+
+    Instantiator {
+        model: makerFiles
+        delegate: FontLoader {
+            required property url fileUrl
+            source: fileUrl
+            onStatusChanged: if (status === FontLoader.Ready && root.makerFamilies.indexOf(name) < 0) root.makerFamilies = root.makerFamilies.concat([name])
+        }
+    }
     readonly property string iconFont: "JetBrainsMono Nerd Font Mono"
     readonly property bool iconFontReady: true
     // Upstream lists the fonts it bundles; Ryoku's Fonts page owns fonts, so

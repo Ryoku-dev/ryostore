@@ -1,0 +1,221 @@
+{
+ "from": "https://raw.githubusercontent.com/ilyamiro/serpantinum/496ab4543fcb83d07ff4200b2b774bd08b4b3155/src/assets/fonts/",
+ "fonts": [
+  {
+   "file": "0xProtoNerdFont-Regular.ttf",
+   "family": "0xProto Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "014921bcefcbc763151a86beca4a4a53b572494aad2c38787f20e58a8d5f350d"
+  },
+  {
+   "file": "3270NerdFont-Regular.ttf",
+   "family": "3270 Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "78540c3880221f7cc34eac347c6c42e4135ecaf12dc69f2f2170f31e5fee13f1"
+  },
+  {
+   "file": "AdwaitaMonoNerdFont-Regular.ttf",
+   "family": "AdwaitaMono Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "bcd970a74682acfba181d5494083abf2a33cbb98d69e399681bdc2f3c21c34ef"
+  },
+  {
+   "file": "AgaveNerdFont-Regular.ttf",
+   "family": "Agave Nerd Font",
+   "licence": "MIT License",
+   "sha256": "6111ca3d2797dd93b144baa17ae074731793620117ccc106c4ac2661eb6c59c9"
+  },
+  {
+   "file": "AnonymiceProNerdFont-Regular.ttf",
+   "family": "AnonymicePro Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "6a8c8842c02a69555f09678cb1f0a92be0acb2ebe5bc67b7381b8eca95702a5f"
+  },
+  {
+   "file": "ArimoNerdFont-Regular.ttf",
+   "family": "Arimo Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "c8391ed0dbcc16d15e938ea56dc4c1984ebc96e865ebb3836af84293a7c79f66"
+  },
+  {
+   "file": "AtkynsonMonoNerdFont-Regular.otf",
+   "family": "AtkynsonMono Nerd Font",
+   "licence": "Braille Institute's own licence",
+   "sha256": "d915620850ca931110d8c1766a161c963377b7df5096cb13919eb3b6846289e0"
+  },
+  {
+   "file": "AurulentSansMNerdFont-Regular.otf",
+   "family": "AurulentSansM Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "4d40b68181514a7013a0e3fa7e87feb4ee1c5108d2c9c72bf2a7ab5895a2b694"
+  },
+  {
+   "file": "AurulentSansMNerdFontMono-Regular.otf",
+   "family": "AurulentSansM Nerd Font Mono",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "da75261e2decf463a025e74bac647d65e05a33b269abb4e6978b1be769ecc6eb"
+  },
+  {
+   "file": "BitcountPropSingle-Regular.ttf",
+   "family": "Bitcount Prop Single",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "2be05ab22044f652c0c576b4890375cfae19e9825aeff64a470715598ba16498"
+  },
+  {
+   "file": "BitcountPropSingle_Roman-Bold.ttf",
+   "family": "Bitcount Prop Single Roman",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "d5fd31d5ad530065392dad870a69b7890b7a7af88dc454316123a74d27bb7f56"
+  },
+  {
+   "file": "BlexMonoNerdFont-Bold.ttf",
+   "family": "BlexMono Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "0d40cee43321be3915194991edf23810931f3532403b1c061913e61e9572b224"
+  },
+  {
+   "file": "BlexMonoNerdFont-Light.ttf",
+   "family": "BlexMono Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "a591c43b85ebbc580f2591f6a842b62ab7218fbead06862cfa34d12d3b65da00"
+  },
+  {
+   "file": "BlexMonoNerdFontMono-Regular.ttf",
+   "family": "BlexMono Nerd Font Mono",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "f9892505b7cd6e9d29f9ba0924da73df023714adf6dbe6d8f920d47b8930fcef"
+  },
+  {
+   "file": "ComicMono.ttf",
+   "family": "Comic Mono",
+   "licence": "MIT License (dtinth/comic-mono-font)",
+   "sha256": "3bc1425e922a16abf0ec767effe4d0268439b4c0dce98432e07d15f5dad57196"
+  },
+  {
+   "file": "ComicShannsMonoNerdFont-Regular.otf",
+   "family": "ComicShannsMono Nerd Font",
+   "licence": "MIT License",
+   "sha256": "8a49e1ecee6a2d2aa75d6e7ca6b8abce66d421f5e6726c884474a52154ef8343"
+  },
+  {
+   "file": "CousineNerdFont-Regular.ttf",
+   "family": "Cousine Nerd Font",
+   "licence": "Apache License 2.0",
+   "sha256": "c27984a30f1b2a745fdd8552797e5ffaca4ddf094f8204ac66acafd75538c01b"
+  },
+  {
+   "file": "DaddyTimeMonoNerdFont-Regular.ttf",
+   "family": "DaddyTimeMono Nerd Font",
+   "licence": "The file names no licence (copyright Jason Stewart)",
+   "sha256": "cf044df51c3f79939361715ed4eb03077c776892b10426b239b8bf4108050362"
+  },
+  {
+   "file": "DejaVuSansMNerdFont-Regular.ttf",
+   "family": "DejaVuSansM Nerd Font",
+   "licence": "Bitstream Vera licence",
+   "sha256": "02beb8054a77f57e6c743837a853aeee32862ec778e6a36164a72c5dc9df399c"
+  },
+  {
+   "file": "EduVICWANTHand-Regular.ttf",
+   "family": "Edu VIC WA NT Hand",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "2c05d38ab5078830867235c3449f70ab7c5d85924f8ebdb30ce3cfd60fcc9060"
+  },
+  {
+   "file": "FiraCode-Regular.ttf",
+   "family": "Fira Code",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "5dc1651a1143c53169d4394dfc55585860d13c158cc0bcc2e56c23a1da5dd777"
+  },
+  {
+   "file": "GohuFontuni14NerdFont-Regular.ttf",
+   "family": "GohuFont uni14 Nerd Font",
+   "licence": "WTFPL",
+   "sha256": "ebd98e42b542172cf1bdb1ba972f3af5488797310d74175e1b1ee617129c03c1"
+  },
+  {
+   "file": "GoogleSansFlex.ttf",
+   "family": "Google Sans Flex",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "a9ac770798857d5e8ac593ced42b22e40a7c08cec98319f92b0eccc2783a77ba"
+  },
+  {
+   "file": "HeavyDataNerdFont-Regular.ttf",
+   "family": "HeavyData Nerd Font",
+   "licence": "The file names no licence (Vic Fieger)",
+   "sha256": "1c65089ddd54fa114614f5dda8d9aa6624b4f84e086a5d892422b86198e7a847"
+  },
+  {
+   "file": "IBMPlexMono-Regular.ttf",
+   "family": "IBM Plex Mono",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "ab08018ccd276b79fb2c636bb95b9c543598f9d50505fe92506fcb4dae7810cd"
+  },
+  {
+   "file": "InconsolataGoNerdFont-Regular.ttf",
+   "family": "InconsolataGo Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "804b35cd8361cfe0492676909bd8ac0cf50ff6c74e940ffb01b5b694605d1d24"
+  },
+  {
+   "file": "IosevkaNerdFont-Bold.ttf",
+   "family": "Iosevka Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "d13814ca9b4d51909ab151a47b2087915ceb91c244901b7d3497e27826ba090c"
+  },
+  {
+   "file": "IosevkaNerdFont-Italic.ttf",
+   "family": "Iosevka Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "8d5607aa9eaacbd1ed9a86c52fb34025957de307b20a3e61bbfebb575584f86d"
+  },
+  {
+   "file": "IosevkaNerdFont-Regular.ttf",
+   "family": "Iosevka Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "48dad582909322164f40892e4e27eaa497346ab046b450b5c23c754ac35b53d2"
+  },
+  {
+   "file": "JetBrainsMono-Regular.ttf",
+   "family": "JetBrains Mono",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "a0bf60ef0f83c5ed4d7a75d45838548b1f6873372dfac88f71804491898d138f"
+  },
+  {
+   "file": "JetBrainsMono-SemiBold.ttf",
+   "family": "JetBrains Mono",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "1b3bfa1ed5665a4ce3f9feb68d2d4e40e70bf8b4b7d9a3edd418f321b4e166a0"
+  },
+  {
+   "file": "LektonNerdFont-Regular.ttf",
+   "family": "Lekton Nerd Font",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "36d5bfeaaea3017d06f8fb99ddce5850581af7ff4d89dfd441f3feab4d6f51eb"
+  },
+  {
+   "file": "OpenDyslexicNerdFont-Regular.otf",
+   "family": "OpenDyslexic Nerd Font",
+   "licence": "Bitstream and OpenDyslexic licence",
+   "sha256": "d66d8e37a291deaf5f18f45cad4d41d8698d9bdcc169bae70608e5cd020877fc"
+  },
+  {
+   "file": "ProggyCleanSZNerdFont-Regular.ttf",
+   "family": "ProggyCleanSZ Nerd Font",
+   "licence": "The file names no licence (Tristan Grimmer)",
+   "sha256": "04cf0be1a5284b4a6fd050d352aab963409019a54b477899e25185cf586ced7b"
+  },
+  {
+   "file": "Roboto-Regular.ttf",
+   "family": "Roboto",
+   "licence": "SIL Open Font License 1.1",
+   "sha256": "15256405ecb0d880678833a582760efad538ab2932318b52c8105b267d159459"
+  },
+  {
+   "file": "SymbolsNerdFontMono-Regular.ttf",
+   "family": "Symbols Nerd Font Mono",
+   "licence": "MIT License (Nerd Fonts)",
+   "sha256": "fe471e538392f51910faab985fa8e192a39dd3426125edd15b71b3680df0e749"
+  }
+ ]
+}

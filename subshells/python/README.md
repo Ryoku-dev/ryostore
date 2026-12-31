@@ -60,6 +60,12 @@ wallpaper. Matugen (wallpaper colours) and the empty Nightfox file give no
 scheme. Serpantinum's clipboard, wallpaper picker and lock screen are not
 ported; the upstream bot lists them as component candidates.
 
+The theme tab offers 36 of Serpantinum's fonts, fetched from the maker's
+repository on a click. SF Pro Display, SF Mono and the TT Commons Pro demo are
+left out because their licences do not allow passing them on; Apple offers SF
+Pro and SF Mono on its own site to whoever may use them, and an installed copy
+shows in the Font list.
+
 `Scene.qml` owns only full-subshell extras: the policy prompt and optional quick
 action rail. `components/bar/python/Main.qml` owns the bars, notifications, OSD and bar popouts.
 The dock and launcher start independently and acquire only their own runtime
