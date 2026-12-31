@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "1c926325c2ec1b3fadc2ec309530fc04dc772021",
+  "from": "1c70ff0f013ffe7defe006b1848d509cf2edbd42",
   "rices": [
     {
       "id": "bernina",
@@ -3238,7 +3238,7 @@
         }
       },
       "unstable": {
-        "commit": "457593010fe1a6ecdccd3c392c65bcb1df77d915",
+        "commit": "1c70ff0f013ffe7defe006b1848d509cf2edbd42",
         "row": {
           "accent": "#7aa2f7",
           "author": "pc trade and end4-pC contributors, end-4 and illogical-impulse contributors",
@@ -3246,7 +3246,7 @@
           "id": "end-4-pc",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "9f3a867f3abf7bd2df43ef90c6e2a04a663ae346f49da2a88dad112fb682493c",
+          "manifestSha256": "ae45bc3f881a52ca444d80b6f8075de33ef8e42908f145306998e1d87587c944",
           "metadata": {
             "standaloneBar": true
           },
@@ -3345,7 +3345,7 @@
               "name": "Tokyo Night Light"
             },
             "desktop": {
-              "bytes": 12029300,
+              "bytes": 12030296,
               "files": 1067,
               "name": "end-4-PC"
             },
@@ -3365,7 +3365,7 @@
               "name": "end-4-PC search"
             },
             "lockscreen/end-4-pc-lock": {
-              "bytes": 5242289,
+              "bytes": 5243285,
               "files": 230,
               "name": "end-4-PC lock screen"
             },
@@ -3591,7 +3591,7 @@
           ],
           "upstream": "https://github.com/pctrade/end4-pC",
           "upstreamTracked": true,
-          "version": "0.3.3",
+          "version": "0.3.4",
           "widgets": {
             "end-4-pc": [
               {
