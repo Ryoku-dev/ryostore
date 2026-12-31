@@ -43,6 +43,10 @@ class Overrides(unittest.TestCase):
         self.assertIn("Directories.shellConfig}/hypr-overrides.lua", SERVICE)
         self.assertIn("hyprctl eval", SERVICE)
 
+    def test_unlock_takes_over_the_daemon(self):
+        # tried on a real keyring: a plain --unlock exits 0 and leaves it locked
+        self.assertIn("gnome-keyring-daemon --replace --daemonize --unlock", (ITEM / "data/scripts/keyring/unlock.sh").read_text())
+
     def test_nothing_ends_a_process_by_name(self):
         for name in ("qml/services/LocalSend.qml", "data/scripts/keyring/unlock.sh"):
             code = [line for line in (ITEM / name).read_text().splitlines() if not line.lstrip().startswith(("//", "#"))]

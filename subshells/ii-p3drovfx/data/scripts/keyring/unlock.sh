@@ -15,7 +15,8 @@ if [[ -z "${UNLOCK_PASSWORD}" ]]; then
 fi
 
 # Unlock
-# Ryoku: ask the running daemon. Upstream ended every gnome-keyring-daemon of this user first.
-echo -n "${UNLOCK_PASSWORD}" | gnome-keyring-daemon --unlock >/dev/null
+# Ryoku: take over from the running daemon (a plain --unlock leaves the keyring locked).
+# Upstream ended every gnome-keyring-daemon of this user by name first.
+echo -n "${UNLOCK_PASSWORD}" | gnome-keyring-daemon --replace --daemonize --unlock >/dev/null
 unset UNLOCK_PASSWORD
 echo '' >&2
