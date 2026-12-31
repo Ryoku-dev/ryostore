@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "a4aee7354afcd5a31f70893c0884cc0ddf1b653c",
+  "from": "c9d331bc338602b2aff92fa533d84c2a743139ba",
   "rices": [
     {
       "id": "bernina",
@@ -19736,6 +19736,245 @@
           ],
           "upstream": "https://github.com/BRSDaniel2/ryoku-subshell-sparkfrost",
           "version": "0.72.0"
+        }
+      }
+    },
+    {
+      "id": "stoa",
+      "stable": null,
+      "unstable": {
+        "commit": "c9d331bc338602b2aff92fa533d84c2a743139ba",
+        "row": {
+          "accent": "#ECECE8",
+          "author": "neur0map",
+          "description": "A marble head hangs on the left with one giant worn word, a different poster for every workspace, and switching tears one off and prints the next. The rest of the screen is a printed board where everything is real: the barcode is the time, the globe turns with your network, three statues fill up with processor, memory and disk, Muybridge's horse runs as fast as your processor works, and the moon is tonight's. Circles, ticks and tallies are drawn by hand as you choose things. The pictures are real sculptures from museum collections, named in About.\n\nWhat it touches\nRuns other programs: Runs Ryoku's own commands for wallpapers, shortcuts and power, and opens links in your browser.\nYour files: Reads the wallpaper folder for the wallpaper picker.\nOther settings: Stores its preferences in ~/.config/ryoku/subshells/stoa/settings.json.\nClipboard: Shows what you copied and copies it again when you ask.",
+          "id": "stoa",
+          "license": "AGPL-3.0-only",
+          "manifest": "manifest.json",
+          "manifestSha256": "27a4f93be395bf17b05982255327c31b4136afa581ebd1a2a4dc0b1f4ad1f482",
+          "metadata": {
+            "standaloneBar": true
+          },
+          "name": "Stoa",
+          "official": true,
+          "origin": "ryoku-original",
+          "parts": {
+            "bar": {
+              "bytes": 7155278,
+              "files": 103,
+              "name": "Stoa"
+            },
+            "cheatsheet/stoa-cheatsheet": {
+              "bytes": 7113630,
+              "files": 84,
+              "name": "Stoa Broadsheet"
+            },
+            "clipboard/stoa-clipboard": {
+              "bytes": 7115113,
+              "files": 84,
+              "name": "Stoa Ledger"
+            },
+            "colorscheme/stoa-ink": {
+              "bytes": 7104381,
+              "files": 83,
+              "name": "Stoa Ink"
+            },
+            "colorscheme/stoa-paper": {
+              "bytes": 7104000,
+              "files": 83,
+              "name": "Stoa Paper"
+            },
+            "desktop": {
+              "bytes": 10136460,
+              "files": 181,
+              "name": "Stoa"
+            },
+            "desktopWidgets/stoa-widgets": {
+              "bytes": 7115896,
+              "files": 94,
+              "name": "Stoa Widgets"
+            },
+            "dock/stoa-dock": {
+              "bytes": 7120059,
+              "files": 87,
+              "name": "Stoa Dock"
+            },
+            "launcher/stoa-launcher": {
+              "bytes": 7119667,
+              "files": 85,
+              "name": "Stoa Index"
+            },
+            "lockscreen/stoa-lock": {
+              "bytes": 7113098,
+              "files": 83,
+              "name": "Stoa Silence"
+            },
+            "notification/stoa-notification": {
+              "bytes": 7112845,
+              "files": 83,
+              "name": "Stoa Tickets"
+            },
+            "osd/stoa-osd": {
+              "bytes": 7107173,
+              "files": 83,
+              "name": "Stoa Level"
+            },
+            "overview/stoa-overview": {
+              "bytes": 7118582,
+              "files": 85,
+              "name": "Stoa Contact Sheet"
+            },
+            "polkit/stoa-polkit": {
+              "bytes": 7111700,
+              "files": 84,
+              "name": "Stoa Seal"
+            },
+            "powerMenu/stoa-power": {
+              "bytes": 7111490,
+              "files": 84,
+              "name": "Stoa Eyes"
+            },
+            "preset/stoa-default": {
+              "bytes": 7104418,
+              "files": 83,
+              "name": "Stoa"
+            },
+            "recording/stoa-recording": {
+              "bytes": 7107754,
+              "files": 83,
+              "name": "Stoa Reel"
+            },
+            "settings/stoa-settings": {
+              "bytes": 7111208,
+              "files": 83,
+              "name": "Stoa"
+            },
+            "sidebar/stoa-control": {
+              "bytes": 7138607,
+              "files": 88,
+              "name": "Stoa Control"
+            },
+            "wallpaperPicker/stoa-wallpapers": {
+              "bytes": 7113219,
+              "files": 84,
+              "name": "Stoa Proofs"
+            }
+          },
+          "path": "subshells/stoa",
+          "preview": "preview.webp",
+          "provides": {
+            "cheatsheet": [
+              "stoa-cheatsheet"
+            ],
+            "clipboard": [
+              "stoa-clipboard"
+            ],
+            "colorscheme": [
+              "stoa-ink",
+              "stoa-paper"
+            ],
+            "desktopWidgets": [
+              "stoa-widgets"
+            ],
+            "dock": [
+              "stoa-dock"
+            ],
+            "launcher": [
+              "stoa-launcher"
+            ],
+            "lockscreen": [
+              "stoa-lock"
+            ],
+            "notification": [
+              "stoa-notification"
+            ],
+            "osd": [
+              "stoa-osd"
+            ],
+            "overview": [
+              "stoa-overview"
+            ],
+            "polkit": [
+              "stoa-polkit"
+            ],
+            "powerMenu": [
+              "stoa-power"
+            ],
+            "preset": [
+              "stoa-default"
+            ],
+            "recording": [
+              "stoa-recording"
+            ],
+            "settings": [
+              "stoa-settings"
+            ],
+            "sidebar": [
+              "stoa-control"
+            ],
+            "wallpaperPicker": [
+              "stoa-wallpapers"
+            ]
+          },
+          "screenshots": [
+            "screenshots/silence.webp",
+            "screenshots/launcher.webp",
+            "screenshots/control.webp",
+            "screenshots/lock.webp",
+            "screenshots/overview.webp",
+            "screenshots/power.webp",
+            "screenshots/shortcuts.webp",
+            "screenshots/paper.webp"
+          ],
+          "summary": "A desktop printed like a black poster: museum statues, giant worn type and hand-drawn marks",
+          "surface": "#0B0B0B",
+          "tags": [
+            "subshell",
+            "minimal",
+            "dark",
+            "poster",
+            "top",
+            "launcher",
+            "dock",
+            "lockscreen",
+            "widgets"
+          ],
+          "upstream": "",
+          "version": "1.0.0",
+          "widgets": {
+            "stoa-widgets": [
+              {
+                "icon": "schedule",
+                "id": "clock",
+                "label": "Stoa Clock"
+              },
+              {
+                "icon": "image",
+                "id": "poster",
+                "label": "Stoa Poster"
+              },
+              {
+                "icon": "monitoring",
+                "id": "heads",
+                "label": "Stoa Heads"
+              },
+              {
+                "icon": "music_note",
+                "id": "player",
+                "label": "Stoa Player"
+              },
+              {
+                "icon": "calendar_month",
+                "id": "month",
+                "label": "Stoa Month"
+              },
+              {
+                "icon": "dark_mode",
+                "id": "moon",
+                "label": "Stoa Moon"
+              }
+            ]
+          }
         }
       }
     },
