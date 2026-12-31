@@ -1,5 +1,6 @@
 """The settings this shell changes on Hyprland have to reach the compositor Ryoku runs."""
 
+import json
 import re
 import subprocess
 import sys
@@ -26,9 +27,19 @@ class Overrides(unittest.TestCase):
             self.assertNotIn("/a.glsl", file.read_text())
             self.assertIn("damage_tracking", file.read_text())
 
-    def test_service_runs_it_with_python_and_applies_it(self):
-        self.assertEqual(len(re.findall(r"\$\{root\.configuratorScriptPath\}", SERVICE)),
-                         len(re.findall(r"python3 \$\{root\.configuratorScriptPath\}", SERVICE)))
+    def test_a_value_is_never_code(self):
+        value = 'a"}}) os.execute("x") --$(touch pwned)`id`'
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "o.lua"
+            self.run_configurator(file, "--set", "decoration:screen_shader", value)
+            self.assertIn(json.dumps(value), file.read_text())
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.run_configurator(file, "--set", "a=os.execute('x')", "1")
+
+    def test_service_runs_it_with_python_quoted_and_applies_it(self):
+        self.assertIn("python3 ${root._shellQuote(root.configuratorScriptPath)}", SERVICE)
+        self.assertEqual(SERVICE.count("root.configuratorScriptPath"), 1)
+        self.assertIsNone(re.search(r'--(set|reset) "', SERVICE))
         self.assertIn("Directories.shellConfig}/hypr-overrides.lua", SERVICE)
         self.assertIn("hyprctl eval", SERVICE)
 

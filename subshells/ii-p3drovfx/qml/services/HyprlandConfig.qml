@@ -22,13 +22,13 @@ Singleton {
     readonly property bool busy: root.configWriteQueue.length > 0 || configWriterProcess.running
 
     function set(key: string, value: var) {
-        root._queueShellOverridesCommand(`python3 ${root.configuratorScriptPath} --file ${root.shellOverridesPath} --set "${key}" "${value}"`, false);
+        root._queueShellOverridesCommand(root._configurator(`--set ${root._shellQuote(key)} ${root._shellQuote(value)}`), false);
     }
     function setMany(entries: var, extras: var) {
         let args = ""
-        for (let key in entries) args += `--set "${key}" "${entries[key]}" `
+        for (let key in entries) args += `--set ${root._shellQuote(key)} ${root._shellQuote(entries[key])} `
         args += root._extraArgs(extras)
-        root._queueShellOverridesCommand(`python3 ${root.configuratorScriptPath} --file ${root.shellOverridesPath} ${args}`, false);
+        root._queueShellOverridesCommand(root._configurator(args), false);
     }
     // This is deliberately separate from set/setMany: the latter belongs to
     // transient shellOverrides, while Welcome owns only its marker-delimited
@@ -56,6 +56,10 @@ Singleton {
     function _applyKeyboardLayoutRuntime(layout: string, variant: string) {
         Quickshell.execDetached(["hyprctl", "eval", `hl.config({ input = { kb_layout = ${JSON.stringify(layout)}, kb_variant = ${JSON.stringify(variant)} } })`]);
     }
+    // Everything that reaches the shell goes through _shellQuote: values include file names.
+    function _configurator(args: string): string {
+        return `python3 ${root._shellQuote(root.configuratorScriptPath)} --file ${root._shellQuote(root.shellOverridesPath)} ${args}`;
+    }
     function _queueShellOverridesCommand(command: string, removes: bool) {
         // removing a line does not undo it in the compositor: reload, and configreloaded applies the rest
         const then = removes ? "hyprctl reload" : `hyprctl eval ${root._shellQuote(root._luaFor(root.shellOverridesPath))}`;
@@ -78,13 +82,13 @@ Singleton {
         configWriterProcess.running = true;
     }
     function reset(key: string) {
-        root._queueShellOverridesCommand(`python3 ${root.configuratorScriptPath} --file ${root.shellOverridesPath} --reset "${key}"`, true);
+        root._queueShellOverridesCommand(root._configurator(`--reset ${root._shellQuote(key)}`), true);
     }
     function resetMany(keys: list<string>, extras: var) {
         let args = ""
-        for (let i = 0; i < keys.length; i++) args += `--reset "${keys[i]}" `
+        for (let i = 0; i < keys.length; i++) args += `--reset ${root._shellQuote(keys[i])} `
         args += root._extraArgs(extras)
-        root._queueShellOverridesCommand(`python3 ${root.configuratorScriptPath} --file ${root.shellOverridesPath} ${args}`, true);
+        root._queueShellOverridesCommand(root._configurator(args), true);
     }
     function _extraArgs(extras: var): string {
         if (!extras) return ""
@@ -97,7 +101,7 @@ Singleton {
             args += `--remove-matching ${root._shellQuote(removeMatching[i])} `
         return args
     }
-    function _shellQuote(value: string): string {
+    function _shellQuote(value: var): string {
         return `'${String(value).replace(/'/g, `'\\''`)}'`
     }
     function _finishConfigWrite(success: bool, errorMessage: string) {
