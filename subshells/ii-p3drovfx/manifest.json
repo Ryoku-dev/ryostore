@@ -14,8 +14,8 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "ec6d15cf96c8eae22ab8d55af2534efeed751ef94a53abb3cbac76e6fe2ee920",
-      "size": 4816,
+      "sha256": "7063470512469c3b59b546c3024d421faa8641826a9e6cc1821d4feb017369a5",
+      "size": 5113,
       "source": "NOTICE"
     },
     {
@@ -2038,7 +2038,7 @@
       "destination": "data/scripts/ai/settings_source_index.json",
       "install": true,
       "mode": "0644",
-      "sha256": "6f7ab171ff4a613f5663ec5db5552dbc2d53036d8fef67a007a5c8977a1bcffa",
+      "sha256": "1a25b4df163ca23c25f492e915bb395f9d000b2b28f79cf7bc5a2247612d0483",
       "size": 764017,
       "source": "data/scripts/ai/settings_source_index.json"
     },
@@ -3662,8 +3662,8 @@
       "destination": "data/scripts/community_parts.py",
       "install": true,
       "mode": "0644",
-      "sha256": "913a2fc085e5a37ea9836184cef5f961bcefee05500277955e666050f78fcd5d",
-      "size": 22588,
+      "sha256": "05ee6e4393acb6ab3b1ccf114c63196bb40c6989e5f6f2d19f6bcde1ca03f13d",
+      "size": 23243,
       "source": "data/scripts/community_parts.py"
     },
     {
@@ -6134,8 +6134,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "2f7b1b80b05570480dca778db51e22d3a08b0c366fc2f42275801aa61329a3e8",
-      "size": 42042,
+      "sha256": "354bb13b2b992b6aac75aecd76ae942b3530dd1b5003b5f54efbe8f2a5a36316",
+      "size": 43082,
       "source": "data/upstream/integration.json"
     },
     {
@@ -6158,7 +6158,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "3e4e46f9d84c5e29dff1c2d8becd925b2ebc06c38eb84681184f065287881b20",
+      "sha256": "859a0b583e5395c740b87eef7161cd192705e521d45c8aa1260e0e2cd0de3e9d",
       "size": 17930,
       "source": "item.toml"
     },
@@ -9139,28 +9139,20 @@
       "source": "qml/assets/data/material_symbols.json"
     },
     {
-      "destination": "qml/assets/fonts/LED Dot-Matrix.ttf",
-      "install": true,
-      "mode": "0755",
-      "sha256": "7ff4532d7f855d80f7066c558e50a959ad8561c2cd4c711dd3b84bdd5facdb9e",
-      "size": 46436,
-      "source": "qml/assets/fonts/LED Dot-Matrix.ttf"
-    },
-    {
-      "destination": "qml/assets/fonts/Ndot57-Regular.otf",
+      "destination": "qml/assets/fonts/Doto-OFL.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "8f99a991d2cab1010eaf79520a7ba9bb17d287b4757ba99ae9ff99c4db44367c",
-      "size": 91100,
-      "source": "qml/assets/fonts/Ndot57-Regular.otf"
+      "sha256": "26a7b58bdba6cda8a78ca6e8b3791d8013b8abc6d5e6519f84193893aee02020",
+      "size": 4382,
+      "source": "qml/assets/fonts/Doto-OFL.txt"
     },
     {
-      "destination": "qml/assets/fonts/nagasaki.ttf",
+      "destination": "qml/assets/fonts/Doto.ttf",
       "install": true,
-      "mode": "0755",
-      "sha256": "1b588b05b4662b92163a8a0e6a6c8d11b0599f2df162083f249d1c874523e929",
-      "size": 15892,
-      "source": "qml/assets/fonts/nagasaki.ttf"
+      "mode": "0644",
+      "sha256": "6f4fe7d37853b91df3698daa84cde2dbe1c9695d88c986e6510134910337d426",
+      "size": 456924,
+      "source": "qml/assets/fonts/Doto.ttf"
     },
     {
       "destination": "qml/assets/icons/Battery.svg",
@@ -12251,22 +12243,6 @@
       "source": "qml/assets/icons/linux-symbolic.svg"
     },
     {
-      "destination": "qml/assets/icons/macos-trash-dark.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "b03f5ae7382744cf3cda6dc1d0176fcef3821550ddba8e7789d224abdfbff3e6",
-      "size": 79930,
-      "source": "qml/assets/icons/macos-trash-dark.png"
-    },
-    {
-      "destination": "qml/assets/icons/macos-trash.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "c18d50f56594ad44e603b2563e7adb02cc8f05185e89e09b590750cc6e70163e",
-      "size": 688530,
-      "source": "qml/assets/icons/macos-trash.png"
-    },
-    {
       "destination": "qml/assets/icons/manjaro-symbolic.svg",
       "install": true,
       "mode": "0644",
@@ -14331,14 +14307,6 @@
       "source": "qml/assets/images/liveDraw/lines-light.png"
     },
     {
-      "destination": "qml/assets/profile.png",
-      "install": true,
-      "mode": "0755",
-      "sha256": "e4d4b476f2a995a74b4bbfed0686ae4c0ff9a3a51e5312219f41d5a211aa3e9a",
-      "size": 151127,
-      "source": "qml/assets/profile.png"
-    },
-    {
       "destination": "qml/assets/shaders/anti-flashbang.glsl",
       "install": true,
       "mode": "0755",
@@ -15481,6 +15449,14 @@
       "sha256": "c60526b2ae69ce6e1d3aa9e93abb3b741cb3129050bae8ab889f87c02f33a6d5",
       "size": 3542,
       "source": "qml/modules/common/LockEdgeMotion.qml"
+    },
+    {
+      "destination": "qml/modules/common/MakerFonts.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "030fb38d3316c283b4abb79604e4eb1f09725ab91efac16f22dbe28be37cb642",
+      "size": 2808,
+      "source": "qml/modules/common/MakerFonts.qml"
     },
     {
       "destination": "qml/modules/common/PanelFamily.qml",
@@ -17102,8 +17078,8 @@
       "destination": "qml/modules/common/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "45bd44cf358ab9eb45657bf5f848e0900fae8207b65cf40f4b273b13e7c9d002",
-      "size": 1382,
+      "sha256": "c022d4f5faacdc73f44e224a6c52e2b5e1f878d428d32ecaadd457b01a5ec1e3",
+      "size": 1422,
       "source": "qml/modules/common/qmldir"
     },
     {
@@ -18334,8 +18310,8 @@
       "destination": "qml/modules/common/quickToggles/androidStyle/media/AndroidExpressiveMediaToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2a37b47797a8a31f7609054254f0d996f476a8f8659f65c1bb14faa3383d2279",
-      "size": 20634,
+      "sha256": "7d27d74369a3a01e06bfa9f44d780dd1d75d67cc597f6d472b1112d72459dd15",
+      "size": 20584,
       "source": "qml/modules/common/quickToggles/androidStyle/media/AndroidExpressiveMediaToggle.qml"
     },
     {
@@ -20115,6 +20091,14 @@
       "source": "qml/modules/common/widgets/M3EWavyProgressRing.qml"
     },
     {
+      "destination": "qml/modules/common/widgets/MakerFontButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "89ca482ffb386579bd72d328cbaf435d1af74436efd482a2e95474dbaf2ea4c5",
+      "size": 981,
+      "source": "qml/modules/common/widgets/MakerFontButton.qml"
+    },
+    {
       "destination": "qml/modules/common/widgets/MarqueeText.qml",
       "install": true,
       "mode": "0755",
@@ -21334,8 +21318,8 @@
       "destination": "qml/modules/common/widgets/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "229f921fa3e6f5b32fbfd9a2f029fd203409ac644559652e614dccc84e191774",
-      "size": 10780,
+      "sha256": "d3d957dfd3a473516a400442547e82dd96ee9dd3af1a7edc2fb21d5ba95dadd8",
+      "size": 10820,
       "source": "qml/modules/common/widgets/qmldir"
     },
     {
@@ -23246,8 +23230,8 @@
       "destination": "qml/modules/ii/background/widgets/clock/NagasakiClock.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "cf43363a58a50a2cf6e7d923d07efc089de34c69f3ac6b34087cdacfc6ae2f9f",
-      "size": 2735,
+      "sha256": "34bdc880f2a12a3a919edc7e55f786dfbe90bc44f9fd3964c838159fa40845da",
+      "size": 2696,
       "source": "qml/modules/ii/background/widgets/clock/NagasakiClock.qml"
     },
     {
@@ -23262,8 +23246,8 @@
       "destination": "qml/modules/ii/background/widgets/clock/NagasakiTextClock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d639e17ab70d950fcb95a9cd6ad12c955799691432a2a9075629f650558ab302",
-      "size": 1337,
+      "sha256": "cde45c1e42bbdcb40e42ab033977a2e27ec5580e00fc5b30bf7e63b0abdb7683",
+      "size": 1298,
       "source": "qml/modules/ii/background/widgets/clock/NagasakiTextClock.qml"
     },
     {
@@ -23310,8 +23294,8 @@
       "destination": "qml/modules/ii/background/widgets/clock/NothingDigitalClockWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f8035963ecbd69c7e747ad770c91f075f6d955d9456c34b75bc3d25cf2bf64da",
-      "size": 7030,
+      "sha256": "4ca74c5f1ac6a7898f8e031f9bc065ac00b7c346357471da9bfc7e5c739909c6",
+      "size": 7616,
       "source": "qml/modules/ii/background/widgets/clock/NothingDigitalClockWidget.qml"
     },
     {
@@ -23686,8 +23670,8 @@
       "destination": "qml/modules/ii/background/widgets/media/ExpressiveMediaWidget.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "56db3463f87a8efd41584e04cbbb4209e77bf88d82712916e2b1481a803c1c51",
-      "size": 22755,
+      "sha256": "b185fa087b239e143ceb3a2cc46cedbdb9986ccc4c8532feec30111dfad69408",
+      "size": 22705,
       "source": "qml/modules/ii/background/widgets/media/ExpressiveMediaWidget.qml"
     },
     {
@@ -24406,24 +24390,24 @@
       "destination": "qml/modules/ii/background/widgets/utility/NothingCpuWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "aa67157a63e52b96d902668609c690648acddd0c944ecd4046a416ea18bbde05",
-      "size": 6027,
+      "sha256": "639a4b5da6a5f3c51b7e8001bbbaee12d0346786fead237c0294a1f5da98b417",
+      "size": 6254,
       "source": "qml/modules/ii/background/widgets/utility/NothingCpuWidget.qml"
     },
     {
       "destination": "qml/modules/ii/background/widgets/utility/NothingDiskWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f563a4aea54b3ba06606db78b46a90bf20ade9ee31df0f3583750523f37c3a73",
-      "size": 5884,
+      "sha256": "4ad00a1a0e66050756e03b8d021c244ea2ceccf0024902d899e17c0856bf59a0",
+      "size": 6111,
       "source": "qml/modules/ii/background/widgets/utility/NothingDiskWidget.qml"
     },
     {
       "destination": "qml/modules/ii/background/widgets/utility/NothingRamWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "80fb3e3be99c4cdf72180caef1d047779e7a4a9bc639150f5005241943282652",
-      "size": 5289,
+      "sha256": "e40e518708546839fff5374b3dbac2efbd0db77abcb8e7023314966f7b0dbd64",
+      "size": 5516,
       "source": "qml/modules/ii/background/widgets/utility/NothingRamWidget.qml"
     },
     {
@@ -26318,8 +26302,8 @@
       "destination": "qml/modules/ii/bar/widgets/media/ExpressiveMediaCard.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "b6361b77465fb53e3a0cc74b85a0f415936a4d56ddc71b51e80f583e2826bde1",
-      "size": 18281,
+      "sha256": "b10f98de6ea59de0c1f0ad7c94a883be42f5ac506e91df2d1296c0d4ee4e6d9d",
+      "size": 18237,
       "source": "qml/modules/ii/bar/widgets/media/ExpressiveMediaCard.qml"
     },
     {
@@ -41478,8 +41462,8 @@
       "destination": "qml/modules/settings/configs/widgets/DesktopExpressiveMediaConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a2386014367cd375e18c3e8a221723418e024d873d81956af87167c89cb7aed9",
-      "size": 4499,
+      "sha256": "3de4dee4ec4c777397d03d044594ef36ad4bdcad9c63509179591bbc41904d2c",
+      "size": 4548,
       "source": "qml/modules/settings/configs/widgets/DesktopExpressiveMediaConfig.qml"
     },
     {
@@ -41598,16 +41582,16 @@
       "destination": "qml/modules/settings/configs/widgets/DesktopNagasakiClockConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7c6b2701e65301c644270c769a487e6227ef30422df8c1b96e8e454b813de979",
-      "size": 2691,
+      "sha256": "ca035f84751262270363e90858ef921ff15230696669f417d690830e986cf8d4",
+      "size": 2745,
       "source": "qml/modules/settings/configs/widgets/DesktopNagasakiClockConfig.qml"
     },
     {
       "destination": "qml/modules/settings/configs/widgets/DesktopNagasakiTextClockConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4382efc2506cc39ce084df1ba078e9b84773dec6b592985644e85c63406cf387",
-      "size": 2747,
+      "sha256": "df81cbc17c337d012d903019e015cfd88a1aaf59a974dcef83132dd26380076a",
+      "size": 2801,
       "source": "qml/modules/settings/configs/widgets/DesktopNagasakiTextClockConfig.qml"
     },
     {
@@ -49766,7 +49750,7 @@
   "id": "ii-p3drovfx",
   "parts": {
     "bar": {
-      "bytes": 80545203,
+      "bytes": 79939517,
       "files": [
         "qml/SettingsWindow.qml",
         "qml/apps/calendar.qml",
@@ -50509,7 +50493,7 @@
       ]
     },
     "cheatsheet/ii-p3drovfx-cheatsheet": {
-      "bytes": 56265093,
+      "bytes": 55659407,
       "files": [
         "qml/components/cheatsheet/ii-p3drovfx-cheatsheet/Main.qml",
         "qml/components/cheatsheet/ii-p3drovfx-cheatsheet/qmldir",
@@ -50591,7 +50575,7 @@
       ]
     },
     "clipboard/ii-p3drovfx-clipboard": {
-      "bytes": 72215476,
+      "bytes": 71609790,
       "files": [
         "qml/components/clipboard/ii-p3drovfx-clipboard/Main.qml",
         "qml/components/clipboard/ii-p3drovfx-clipboard/qmldir",
@@ -50620,409 +50604,409 @@
       ]
     },
     "colorscheme/ii-p3drovfx-amber-crt": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-amber-crt.json"
       ]
     },
     "colorscheme/ii-p3drovfx-angel": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-angel.json"
       ]
     },
     "colorscheme/ii-p3drovfx-angel-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-angel-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-ayu": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-ayu.json"
       ]
     },
     "colorscheme/ii-p3drovfx-bauhaus": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-bauhaus.json"
       ]
     },
     "colorscheme/ii-p3drovfx-bauhaus-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-bauhaus-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-blueprint": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-blueprint.json"
       ]
     },
     "colorscheme/ii-p3drovfx-braun": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-braun.json"
       ]
     },
     "colorscheme/ii-p3drovfx-braun-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-braun-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-cobalt2": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-cobalt2.json"
       ]
     },
     "colorscheme/ii-p3drovfx-cursor": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-cursor.json"
       ]
     },
     "colorscheme/ii-p3drovfx-dracula": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-dracula.json"
       ]
     },
     "colorscheme/ii-p3drovfx-everforest": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-everforest.json"
       ]
     },
     "colorscheme/ii-p3drovfx-everforest-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-everforest-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-flexoki": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-flexoki.json"
       ]
     },
     "colorscheme/ii-p3drovfx-frappe": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-frappe.json"
       ]
     },
     "colorscheme/ii-p3drovfx-game-boy": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-game-boy.json"
       ]
     },
     "colorscheme/ii-p3drovfx-github": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-github.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruber-darker": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruber-darker.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruvbox": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruvbox.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruvbox-hard": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruvbox-hard.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruvbox-hard-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruvbox-hard-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruvbox-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruvbox-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruvbox-materi-99ad": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruvbox-materi-99ad.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruvbox-material": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruvbox-material.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruvbox-soft": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruvbox-soft.json"
       ]
     },
     "colorscheme/ii-p3drovfx-gruvbox-soft-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-gruvbox-soft-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-hazard": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-hazard.json"
       ]
     },
     "colorscheme/ii-p3drovfx-kanagawa": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-kanagawa.json"
       ]
     },
     "colorscheme/ii-p3drovfx-kodak": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-kodak.json"
       ]
     },
     "colorscheme/ii-p3drovfx-latte": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-latte.json"
       ]
     },
     "colorscheme/ii-p3drovfx-legal-pad": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-legal-pad.json"
       ]
     },
     "colorscheme/ii-p3drovfx-legal-pad-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-legal-pad-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-macchiato": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-macchiato.json"
       ]
     },
     "colorscheme/ii-p3drovfx-material-ocean": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-material-ocean.json"
       ]
     },
     "colorscheme/ii-p3drovfx-matrix": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-matrix.json"
       ]
     },
     "colorscheme/ii-p3drovfx-melange": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-melange.json"
       ]
     },
     "colorscheme/ii-p3drovfx-melange-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-melange-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-mercury": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-mercury.json"
       ]
     },
     "colorscheme/ii-p3drovfx-mocha": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-mocha.json"
       ]
     },
     "colorscheme/ii-p3drovfx-monokai-pro": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-monokai-pro.json"
       ]
     },
     "colorscheme/ii-p3drovfx-monokai-pro-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-monokai-pro-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-nord": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-nord.json"
       ]
     },
     "colorscheme/ii-p3drovfx-nothing-os": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-nothing-os.json"
       ]
     },
     "colorscheme/ii-p3drovfx-one-dark": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-one-dark.json"
       ]
     },
     "colorscheme/ii-p3drovfx-one-dark-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-one-dark-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-open-code": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-open-code.json"
       ]
     },
     "colorscheme/ii-p3drovfx-orng": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-orng.json"
       ]
     },
     "colorscheme/ii-p3drovfx-osaka-jade": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-osaka-jade.json"
       ]
     },
     "colorscheme/ii-p3drovfx-oxocarbon": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-oxocarbon.json"
       ]
     },
     "colorscheme/ii-p3drovfx-oxocarbon-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-oxocarbon-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-poimandres": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-poimandres.json"
       ]
     },
     "colorscheme/ii-p3drovfx-rose-pine": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-rose-pine.json"
       ]
     },
     "colorscheme/ii-p3drovfx-sakura": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-sakura.json"
       ]
     },
     "colorscheme/ii-p3drovfx-samurai": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-samurai.json"
       ]
     },
     "colorscheme/ii-p3drovfx-solarized": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-solarized.json"
       ]
     },
     "colorscheme/ii-p3drovfx-solarized-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-solarized-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-synthwave84": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-synthwave84.json"
       ]
     },
     "colorscheme/ii-p3drovfx-teenage-engine-d391": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-teenage-engine-d391.json"
       ]
     },
     "colorscheme/ii-p3drovfx-teenage-engineering": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-teenage-engineering.json"
       ]
     },
     "colorscheme/ii-p3drovfx-thinkpad": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-thinkpad.json"
       ]
     },
     "colorscheme/ii-p3drovfx-tokyo-night": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-tokyo-night.json"
       ]
     },
     "colorscheme/ii-p3drovfx-tokyo-night-light": {
-      "bytes": 55304842,
+      "bytes": 54699156,
       "files": [
         "data/colorschemes/ii-p3drovfx-tokyo-night-light.json"
       ]
     },
     "colorscheme/ii-p3drovfx-vercel": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-vercel.json"
       ]
     },
     "colorscheme/ii-p3drovfx-vesper": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-vesper.json"
       ]
     },
     "colorscheme/ii-p3drovfx-zen-burn": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-zen-burn.json"
       ]
     },
     "colorscheme/ii-p3drovfx-zen-garden": {
-      "bytes": 55304841,
+      "bytes": 54699155,
       "files": [
         "data/colorschemes/ii-p3drovfx-zen-garden.json"
       ]
     },
     "core": {
-      "bytes": 55304417,
+      "bytes": 54698731,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -51687,9 +51671,8 @@
         "qml/assets/data/default_preview_colors_dark.json",
         "qml/assets/data/default_preview_colors_light.json",
         "qml/assets/data/material_symbols.json",
-        "qml/assets/fonts/LED Dot-Matrix.ttf",
-        "qml/assets/fonts/Ndot57-Regular.otf",
-        "qml/assets/fonts/nagasaki.ttf",
+        "qml/assets/fonts/Doto-OFL.txt",
+        "qml/assets/fonts/Doto.ttf",
         "qml/assets/icons/Battery.svg",
         "qml/assets/icons/BatteryPixel.svg",
         "qml/assets/icons/DeepSeek.png",
@@ -52076,8 +52059,6 @@
         "qml/assets/icons/ii-weather.svg",
         "qml/assets/icons/kali-symbolic.svg",
         "qml/assets/icons/linux-symbolic.svg",
-        "qml/assets/icons/macos-trash-dark.png",
-        "qml/assets/icons/macos-trash.png",
         "qml/assets/icons/manjaro-symbolic.svg",
         "qml/assets/icons/material-symbols_antigravity.svg",
         "qml/assets/icons/microsoft-symbolic.svg",
@@ -52336,7 +52317,6 @@
         "qml/assets/images/liveDraw/grid-light.png",
         "qml/assets/images/liveDraw/lines-dark.png",
         "qml/assets/images/liveDraw/lines-light.png",
-        "qml/assets/profile.png",
         "qml/assets/shaders/anti-flashbang.glsl",
         "qml/assets/typing/ATTRIBUTION.md",
         "qml/assets/typing/languages-manifest.json",
@@ -52402,6 +52382,7 @@
         "qml/modules/common/Images.qml",
         "qml/modules/common/LocalPreferences.qml",
         "qml/modules/common/LockEdgeMotion.qml",
+        "qml/modules/common/MakerFonts.qml",
         "qml/modules/common/PanelFamily.qml",
         "qml/modules/common/PanelSchedule.qml",
         "qml/modules/common/Persistent.qml",
@@ -52809,6 +52790,7 @@
         "qml/modules/common/widgets/LyricsStatic.qml",
         "qml/modules/common/widgets/LyricsTranslationPicker.qml",
         "qml/modules/common/widgets/M3EEmptyState.qml",
+        "qml/modules/common/widgets/MakerFontButton.qml",
         "qml/modules/common/widgets/MaterialBarWidget.qml",
         "qml/modules/common/widgets/MaterialCookie.qml",
         "qml/modules/common/widgets/MaterialLoadingIndicator.qml",
@@ -55114,7 +55096,7 @@
       ]
     },
     "desktop": {
-      "bytes": 98716272,
+      "bytes": 98111626,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/ii-p3drovfx-amber-crt.json",
@@ -57252,7 +57234,7 @@
       ]
     },
     "desktopWidgets/ii-p3drovfx-widgets": {
-      "bytes": 55354949,
+      "bytes": 54749263,
       "files": [
         "qml/components/desktopWidgets/ii-p3drovfx-widgets/Widget.qml",
         "qml/components/desktopWidgets/ii-p3drovfx-widgets/options/Options.qml",
@@ -57260,7 +57242,7 @@
       ]
     },
     "dock/ii-p3drovfx-dock": {
-      "bytes": 56036335,
+      "bytes": 55430649,
       "files": [
         "qml/components/dock/ii-p3drovfx-dock/Main.qml",
         "qml/components/dock/ii-p3drovfx-dock/qmldir",
@@ -57334,7 +57316,7 @@
       ]
     },
     "dock/ii-p3drovfx-tdock": {
-      "bytes": 72223022,
+      "bytes": 71617336,
       "files": [
         "qml/components/dock/ii-p3drovfx-tdock/Main.qml",
         "qml/components/dock/ii-p3drovfx-tdock/qmldir",
@@ -57371,7 +57353,7 @@
       ]
     },
     "launcher/ii-p3drovfx-search": {
-      "bytes": 72215221,
+      "bytes": 71609535,
       "files": [
         "qml/components/launcher/ii-p3drovfx-search/Main.qml",
         "qml/components/launcher/ii-p3drovfx-search/qmldir",
@@ -57400,7 +57382,7 @@
       ]
     },
     "launcher/ii-p3drovfx-tdrawer": {
-      "bytes": 72412841,
+      "bytes": 71807155,
       "files": [
         "qml/components/launcher/ii-p3drovfx-tdrawer/AppDrawerHost.qml",
         "qml/components/launcher/ii-p3drovfx-tdrawer/Main.qml",
@@ -57448,7 +57430,7 @@
       ]
     },
     "launcher/ii-p3drovfx-wstart": {
-      "bytes": 72218201,
+      "bytes": 71612515,
       "files": [
         "qml/components/launcher/ii-p3drovfx-wstart/Main.qml",
         "qml/components/launcher/ii-p3drovfx-wstart/qmldir",
@@ -57518,14 +57500,14 @@
       ]
     },
     "lockscreen/ii-p3drovfx-lock": {
-      "bytes": 55307547,
+      "bytes": 54701861,
       "files": [
         "qml/components/lockscreen/ii-p3drovfx-lock/Main.qml",
         "qml/components/lockscreen/ii-p3drovfx-lock/qmldir"
       ]
     },
     "lockscreen/ii-p3drovfx-wlock": {
-      "bytes": 72161084,
+      "bytes": 71555398,
       "files": [
         "qml/components/lockscreen/ii-p3drovfx-wlock/Main.qml",
         "qml/components/lockscreen/ii-p3drovfx-wlock/WaffleLockSurface.qml",
@@ -57564,14 +57546,14 @@
       ]
     },
     "notification/ii-p3drovfx-notification": {
-      "bytes": 55306831,
+      "bytes": 54701145,
       "files": [
         "qml/components/notification/ii-p3drovfx-notification/Main.qml",
         "qml/components/notification/ii-p3drovfx-notification/qmldir"
       ]
     },
     "notification/ii-p3drovfx-wnotification": {
-      "bytes": 72147890,
+      "bytes": 71542204,
       "files": [
         "qml/components/notification/ii-p3drovfx-wnotification/Main.qml",
         "qml/components/notification/ii-p3drovfx-wnotification/qmldir",
@@ -57604,14 +57586,14 @@
       ]
     },
     "osd/ii-p3drovfx-osd": {
-      "bytes": 55307113,
+      "bytes": 54701427,
       "files": [
         "qml/components/osd/ii-p3drovfx-osd/Main.qml",
         "qml/components/osd/ii-p3drovfx-osd/qmldir"
       ]
     },
     "osd/ii-p3drovfx-wosd": {
-      "bytes": 72135432,
+      "bytes": 71529746,
       "files": [
         "qml/components/osd/ii-p3drovfx-wosd/Main.qml",
         "qml/components/osd/ii-p3drovfx-wosd/qmldir",
@@ -57641,7 +57623,7 @@
       ]
     },
     "overview/ii-p3drovfx-overview": {
-      "bytes": 72215203,
+      "bytes": 71609517,
       "files": [
         "qml/components/overview/ii-p3drovfx-overview/Main.qml",
         "qml/components/overview/ii-p3drovfx-overview/qmldir",
@@ -57670,7 +57652,7 @@
       ]
     },
     "overview/ii-p3drovfx-trecents": {
-      "bytes": 72208945,
+      "bytes": 71603259,
       "files": [
         "qml/components/overview/ii-p3drovfx-trecents/Main.qml",
         "qml/components/overview/ii-p3drovfx-trecents/qmldir",
@@ -57703,7 +57685,7 @@
       ]
     },
     "overview/ii-p3drovfx-wtaskview": {
-      "bytes": 72166105,
+      "bytes": 71560419,
       "files": [
         "qml/components/overview/ii-p3drovfx-wtaskview/Main.qml",
         "qml/components/overview/ii-p3drovfx-wtaskview/qmldir",
@@ -57745,7 +57727,7 @@
       ]
     },
     "polkit/ii-p3drovfx-polkit": {
-      "bytes": 55327940,
+      "bytes": 54722254,
       "files": [
         "qml/components/polkit/ii-p3drovfx-polkit/Main.qml",
         "qml/components/polkit/ii-p3drovfx-polkit/qmldir",
@@ -57759,7 +57741,7 @@
       ]
     },
     "polkit/ii-p3drovfx-wpolkit": {
-      "bytes": 72147574,
+      "bytes": 71541888,
       "files": [
         "qml/components/polkit/ii-p3drovfx-wpolkit/Main.qml",
         "qml/components/polkit/ii-p3drovfx-wpolkit/qmldir",
@@ -57798,7 +57780,7 @@
       ]
     },
     "powerMenu/ii-p3drovfx-session": {
-      "bytes": 55328227,
+      "bytes": 54722541,
       "files": [
         "qml/components/powerMenu/ii-p3drovfx-session/Main.qml",
         "qml/components/powerMenu/ii-p3drovfx-session/qmldir",
@@ -57809,7 +57791,7 @@
       ]
     },
     "powerMenu/ii-p3drovfx-wsession": {
-      "bytes": 72154376,
+      "bytes": 71548690,
       "files": [
         "qml/components/powerMenu/ii-p3drovfx-wsession/Main.qml",
         "qml/components/powerMenu/ii-p3drovfx-wsession/qmldir",
@@ -57849,415 +57831,415 @@
       ]
     },
     "preset/ii-p3drovfx-amber-crt": {
-      "bytes": 55305087,
+      "bytes": 54699401,
       "files": [
         "data/presets/ii-p3drovfx-amber-crt.json"
       ]
     },
     "preset/ii-p3drovfx-angel": {
-      "bytes": 55305083,
+      "bytes": 54699397,
       "files": [
         "data/presets/ii-p3drovfx-angel.json"
       ]
     },
     "preset/ii-p3drovfx-angel-light": {
-      "bytes": 55305090,
+      "bytes": 54699404,
       "files": [
         "data/presets/ii-p3drovfx-angel-light.json"
       ]
     },
     "preset/ii-p3drovfx-ayu": {
-      "bytes": 55305081,
+      "bytes": 54699395,
       "files": [
         "data/presets/ii-p3drovfx-ayu.json"
       ]
     },
     "preset/ii-p3drovfx-bauhaus": {
-      "bytes": 55305086,
+      "bytes": 54699400,
       "files": [
         "data/presets/ii-p3drovfx-bauhaus.json"
       ]
     },
     "preset/ii-p3drovfx-bauhaus-light": {
-      "bytes": 55305092,
+      "bytes": 54699406,
       "files": [
         "data/presets/ii-p3drovfx-bauhaus-light.json"
       ]
     },
     "preset/ii-p3drovfx-blueprint": {
-      "bytes": 55305087,
+      "bytes": 54699401,
       "files": [
         "data/presets/ii-p3drovfx-blueprint.json"
       ]
     },
     "preset/ii-p3drovfx-braun": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-braun.json"
       ]
     },
     "preset/ii-p3drovfx-braun-light": {
-      "bytes": 55305090,
+      "bytes": 54699404,
       "files": [
         "data/presets/ii-p3drovfx-braun-light.json"
       ]
     },
     "preset/ii-p3drovfx-cobalt2": {
-      "bytes": 55305085,
+      "bytes": 54699399,
       "files": [
         "data/presets/ii-p3drovfx-cobalt2.json"
       ]
     },
     "preset/ii-p3drovfx-cursor": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-cursor.json"
       ]
     },
     "preset/ii-p3drovfx-default": {
-      "bytes": 55305005,
+      "bytes": 54699319,
       "files": [
         "data/presets/ii-p3drovfx-default.json"
       ]
     },
     "preset/ii-p3drovfx-dracula": {
-      "bytes": 55305085,
+      "bytes": 54699399,
       "files": [
         "data/presets/ii-p3drovfx-dracula.json"
       ]
     },
     "preset/ii-p3drovfx-everforest": {
-      "bytes": 55305088,
+      "bytes": 54699402,
       "files": [
         "data/presets/ii-p3drovfx-everforest.json"
       ]
     },
     "preset/ii-p3drovfx-everforest-light": {
-      "bytes": 55305095,
+      "bytes": 54699409,
       "files": [
         "data/presets/ii-p3drovfx-everforest-light.json"
       ]
     },
     "preset/ii-p3drovfx-flexoki": {
-      "bytes": 55305085,
+      "bytes": 54699399,
       "files": [
         "data/presets/ii-p3drovfx-flexoki.json"
       ]
     },
     "preset/ii-p3drovfx-frappe": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-frappe.json"
       ]
     },
     "preset/ii-p3drovfx-game-boy": {
-      "bytes": 55305086,
+      "bytes": 54699400,
       "files": [
         "data/presets/ii-p3drovfx-game-boy.json"
       ]
     },
     "preset/ii-p3drovfx-github": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-github.json"
       ]
     },
     "preset/ii-p3drovfx-gruber-darker": {
-      "bytes": 55305091,
+      "bytes": 54699405,
       "files": [
         "data/presets/ii-p3drovfx-gruber-darker.json"
       ]
     },
     "preset/ii-p3drovfx-gruvbox": {
-      "bytes": 55305085,
+      "bytes": 54699399,
       "files": [
         "data/presets/ii-p3drovfx-gruvbox.json"
       ]
     },
     "preset/ii-p3drovfx-gruvbox-hard": {
-      "bytes": 55305090,
+      "bytes": 54699404,
       "files": [
         "data/presets/ii-p3drovfx-gruvbox-hard.json"
       ]
     },
     "preset/ii-p3drovfx-gruvbox-hard-light": {
-      "bytes": 55305097,
+      "bytes": 54699411,
       "files": [
         "data/presets/ii-p3drovfx-gruvbox-hard-light.json"
       ]
     },
     "preset/ii-p3drovfx-gruvbox-light": {
-      "bytes": 55305092,
+      "bytes": 54699406,
       "files": [
         "data/presets/ii-p3drovfx-gruvbox-light.json"
       ]
     },
     "preset/ii-p3drovfx-gruvbox-materi-99ad": {
-      "bytes": 55305098,
+      "bytes": 54699412,
       "files": [
         "data/presets/ii-p3drovfx-gruvbox-materi-99ad.json"
       ]
     },
     "preset/ii-p3drovfx-gruvbox-material": {
-      "bytes": 55305094,
+      "bytes": 54699408,
       "files": [
         "data/presets/ii-p3drovfx-gruvbox-material.json"
       ]
     },
     "preset/ii-p3drovfx-gruvbox-soft": {
-      "bytes": 55305090,
+      "bytes": 54699404,
       "files": [
         "data/presets/ii-p3drovfx-gruvbox-soft.json"
       ]
     },
     "preset/ii-p3drovfx-gruvbox-soft-light": {
-      "bytes": 55305097,
+      "bytes": 54699411,
       "files": [
         "data/presets/ii-p3drovfx-gruvbox-soft-light.json"
       ]
     },
     "preset/ii-p3drovfx-hazard": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-hazard.json"
       ]
     },
     "preset/ii-p3drovfx-kanagawa": {
-      "bytes": 55305086,
+      "bytes": 54699400,
       "files": [
         "data/presets/ii-p3drovfx-kanagawa.json"
       ]
     },
     "preset/ii-p3drovfx-kodak": {
-      "bytes": 55305083,
+      "bytes": 54699397,
       "files": [
         "data/presets/ii-p3drovfx-kodak.json"
       ]
     },
     "preset/ii-p3drovfx-latte": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-latte.json"
       ]
     },
     "preset/ii-p3drovfx-legal-pad": {
-      "bytes": 55305088,
+      "bytes": 54699402,
       "files": [
         "data/presets/ii-p3drovfx-legal-pad.json"
       ]
     },
     "preset/ii-p3drovfx-legal-pad-light": {
-      "bytes": 55305094,
+      "bytes": 54699408,
       "files": [
         "data/presets/ii-p3drovfx-legal-pad-light.json"
       ]
     },
     "preset/ii-p3drovfx-macchiato": {
-      "bytes": 55305087,
+      "bytes": 54699401,
       "files": [
         "data/presets/ii-p3drovfx-macchiato.json"
       ]
     },
     "preset/ii-p3drovfx-material-ocean": {
-      "bytes": 55305092,
+      "bytes": 54699406,
       "files": [
         "data/presets/ii-p3drovfx-material-ocean.json"
       ]
     },
     "preset/ii-p3drovfx-matrix": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-matrix.json"
       ]
     },
     "preset/ii-p3drovfx-melange": {
-      "bytes": 55305085,
+      "bytes": 54699399,
       "files": [
         "data/presets/ii-p3drovfx-melange.json"
       ]
     },
     "preset/ii-p3drovfx-melange-light": {
-      "bytes": 55305092,
+      "bytes": 54699406,
       "files": [
         "data/presets/ii-p3drovfx-melange-light.json"
       ]
     },
     "preset/ii-p3drovfx-mercury": {
-      "bytes": 55305085,
+      "bytes": 54699399,
       "files": [
         "data/presets/ii-p3drovfx-mercury.json"
       ]
     },
     "preset/ii-p3drovfx-mocha": {
-      "bytes": 55305083,
+      "bytes": 54699397,
       "files": [
         "data/presets/ii-p3drovfx-mocha.json"
       ]
     },
     "preset/ii-p3drovfx-monokai-pro": {
-      "bytes": 55305089,
+      "bytes": 54699403,
       "files": [
         "data/presets/ii-p3drovfx-monokai-pro.json"
       ]
     },
     "preset/ii-p3drovfx-monokai-pro-light": {
-      "bytes": 55305096,
+      "bytes": 54699410,
       "files": [
         "data/presets/ii-p3drovfx-monokai-pro-light.json"
       ]
     },
     "preset/ii-p3drovfx-nord": {
-      "bytes": 55305082,
+      "bytes": 54699396,
       "files": [
         "data/presets/ii-p3drovfx-nord.json"
       ]
     },
     "preset/ii-p3drovfx-nothing-os": {
-      "bytes": 55305088,
+      "bytes": 54699402,
       "files": [
         "data/presets/ii-p3drovfx-nothing-os.json"
       ]
     },
     "preset/ii-p3drovfx-one-dark": {
-      "bytes": 55305086,
+      "bytes": 54699400,
       "files": [
         "data/presets/ii-p3drovfx-one-dark.json"
       ]
     },
     "preset/ii-p3drovfx-one-dark-light": {
-      "bytes": 55305093,
+      "bytes": 54699407,
       "files": [
         "data/presets/ii-p3drovfx-one-dark-light.json"
       ]
     },
     "preset/ii-p3drovfx-open-code": {
-      "bytes": 55305087,
+      "bytes": 54699401,
       "files": [
         "data/presets/ii-p3drovfx-open-code.json"
       ]
     },
     "preset/ii-p3drovfx-orng": {
-      "bytes": 55305082,
+      "bytes": 54699396,
       "files": [
         "data/presets/ii-p3drovfx-orng.json"
       ]
     },
     "preset/ii-p3drovfx-osaka-jade": {
-      "bytes": 55305088,
+      "bytes": 54699402,
       "files": [
         "data/presets/ii-p3drovfx-osaka-jade.json"
       ]
     },
     "preset/ii-p3drovfx-oxocarbon": {
-      "bytes": 55305087,
+      "bytes": 54699401,
       "files": [
         "data/presets/ii-p3drovfx-oxocarbon.json"
       ]
     },
     "preset/ii-p3drovfx-oxocarbon-light": {
-      "bytes": 55305094,
+      "bytes": 54699408,
       "files": [
         "data/presets/ii-p3drovfx-oxocarbon-light.json"
       ]
     },
     "preset/ii-p3drovfx-poimandres": {
-      "bytes": 55305088,
+      "bytes": 54699402,
       "files": [
         "data/presets/ii-p3drovfx-poimandres.json"
       ]
     },
     "preset/ii-p3drovfx-rose-pine": {
-      "bytes": 55305087,
+      "bytes": 54699401,
       "files": [
         "data/presets/ii-p3drovfx-rose-pine.json"
       ]
     },
     "preset/ii-p3drovfx-sakura": {
-      "bytes": 55305085,
+      "bytes": 54699399,
       "files": [
         "data/presets/ii-p3drovfx-sakura.json"
       ]
     },
     "preset/ii-p3drovfx-samurai": {
-      "bytes": 55305085,
+      "bytes": 54699399,
       "files": [
         "data/presets/ii-p3drovfx-samurai.json"
       ]
     },
     "preset/ii-p3drovfx-solarized": {
-      "bytes": 55305087,
+      "bytes": 54699401,
       "files": [
         "data/presets/ii-p3drovfx-solarized.json"
       ]
     },
     "preset/ii-p3drovfx-solarized-light": {
-      "bytes": 55305094,
+      "bytes": 54699408,
       "files": [
         "data/presets/ii-p3drovfx-solarized-light.json"
       ]
     },
     "preset/ii-p3drovfx-synthwave84": {
-      "bytes": 55305089,
+      "bytes": 54699403,
       "files": [
         "data/presets/ii-p3drovfx-synthwave84.json"
       ]
     },
     "preset/ii-p3drovfx-teenage-engine-d391": {
-      "bytes": 55305098,
+      "bytes": 54699412,
       "files": [
         "data/presets/ii-p3drovfx-teenage-engine-d391.json"
       ]
     },
     "preset/ii-p3drovfx-teenage-engineering": {
-      "bytes": 55305098,
+      "bytes": 54699412,
       "files": [
         "data/presets/ii-p3drovfx-teenage-engineering.json"
       ]
     },
     "preset/ii-p3drovfx-thinkpad": {
-      "bytes": 55305086,
+      "bytes": 54699400,
       "files": [
         "data/presets/ii-p3drovfx-thinkpad.json"
       ]
     },
     "preset/ii-p3drovfx-tokyo-night": {
-      "bytes": 55305089,
+      "bytes": 54699403,
       "files": [
         "data/presets/ii-p3drovfx-tokyo-night.json"
       ]
     },
     "preset/ii-p3drovfx-tokyo-night-light": {
-      "bytes": 55305096,
+      "bytes": 54699410,
       "files": [
         "data/presets/ii-p3drovfx-tokyo-night-light.json"
       ]
     },
     "preset/ii-p3drovfx-vercel": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-vercel.json"
       ]
     },
     "preset/ii-p3drovfx-vesper": {
-      "bytes": 55305084,
+      "bytes": 54699398,
       "files": [
         "data/presets/ii-p3drovfx-vesper.json"
       ]
     },
     "preset/ii-p3drovfx-zen-burn": {
-      "bytes": 55305086,
+      "bytes": 54699400,
       "files": [
         "data/presets/ii-p3drovfx-zen-burn.json"
       ]
     },
     "preset/ii-p3drovfx-zen-garden": {
-      "bytes": 55305088,
+      "bytes": 54699402,
       "files": [
         "data/presets/ii-p3drovfx-zen-garden.json"
       ]
     },
     "recording/ii-p3drovfx-recording": {
-      "bytes": 55318909,
+      "bytes": 54713223,
       "files": [
         "qml/components/recording/ii-p3drovfx-recording/Main.qml",
         "qml/components/recording/ii-p3drovfx-recording/qmldir",
@@ -58268,97 +58250,97 @@
       ]
     },
     "settings/ii-p3drovfx-set-appearance": {
-      "bytes": 55331496,
+      "bytes": 54725810,
       "files": [
         "data/settings/ii-p3drovfx-set-appearance.json"
       ]
     },
     "settings/ii-p3drovfx-set-bar-1": {
-      "bytes": 55347635,
+      "bytes": 54741949,
       "files": [
         "data/settings/ii-p3drovfx-set-bar-1.json"
       ]
     },
     "settings/ii-p3drovfx-set-bar-2": {
-      "bytes": 55346962,
+      "bytes": 54741276,
       "files": [
         "data/settings/ii-p3drovfx-set-bar-2.json"
       ]
     },
     "settings/ii-p3drovfx-set-bar-3": {
-      "bytes": 55314407,
+      "bytes": 54708721,
       "files": [
         "data/settings/ii-p3drovfx-set-bar-3.json"
       ]
     },
     "settings/ii-p3drovfx-set-cheatsheet": {
-      "bytes": 55310708,
+      "bytes": 54705022,
       "files": [
         "data/settings/ii-p3drovfx-set-cheatsheet.json"
       ]
     },
     "settings/ii-p3drovfx-set-dock": {
-      "bytes": 55329031,
+      "bytes": 54723345,
       "files": [
         "data/settings/ii-p3drovfx-set-dock.json"
       ]
     },
     "settings/ii-p3drovfx-set-island": {
-      "bytes": 55347034,
+      "bytes": 54741348,
       "files": [
         "data/settings/ii-p3drovfx-set-island.json"
       ]
     },
     "settings/ii-p3drovfx-set-lock": {
-      "bytes": 55317634,
+      "bytes": 54711948,
       "files": [
         "data/settings/ii-p3drovfx-set-lock.json"
       ]
     },
     "settings/ii-p3drovfx-set-notifications": {
-      "bytes": 55306396,
+      "bytes": 54700710,
       "files": [
         "data/settings/ii-p3drovfx-set-notifications.json"
       ]
     },
     "settings/ii-p3drovfx-set-osd": {
-      "bytes": 55310559,
+      "bytes": 54704873,
       "files": [
         "data/settings/ii-p3drovfx-set-osd.json"
       ]
     },
     "settings/ii-p3drovfx-set-search-1": {
-      "bytes": 55354030,
+      "bytes": 54748344,
       "files": [
         "data/settings/ii-p3drovfx-set-search-1.json"
       ]
     },
     "settings/ii-p3drovfx-set-search-2": {
-      "bytes": 55337136,
+      "bytes": 54731450,
       "files": [
         "data/settings/ii-p3drovfx-set-search-2.json"
       ]
     },
     "settings/ii-p3drovfx-set-sidebar": {
-      "bytes": 55327582,
+      "bytes": 54721896,
       "files": [
         "data/settings/ii-p3drovfx-set-sidebar.json"
       ]
     },
     "settings/ii-p3drovfx-set-time": {
-      "bytes": 55321380,
+      "bytes": 54715694,
       "files": [
         "data/settings/ii-p3drovfx-set-time.json"
       ]
     },
     "settings/ii-p3drovfx-set-wallpapers": {
-      "bytes": 55305798,
+      "bytes": 54700112,
       "files": [
         "data/settings/ii-p3drovfx-set-wallpapers.json"
       ]
     },
     "sidebar/ii-p3drovfx-dashboard": {
-      "bytes": 56096427,
+      "bytes": 55490741,
       "files": [
         "qml/components/sidebar/ii-p3drovfx-dashboard/Main.qml",
         "qml/components/sidebar/ii-p3drovfx-dashboard/qmldir",
@@ -58457,7 +58439,7 @@
       ]
     },
     "sidebar/ii-p3drovfx-tshade": {
-      "bytes": 72816879,
+      "bytes": 72211193,
       "files": [
         "qml/components/sidebar/ii-p3drovfx-tshade/Main.qml",
         "qml/components/sidebar/ii-p3drovfx-tshade/qmldir",
@@ -58566,7 +58548,7 @@
       ]
     },
     "sidebar/ii-p3drovfx-waction": {
-      "bytes": 72221587,
+      "bytes": 71615901,
       "files": [
         "qml/components/sidebar/ii-p3drovfx-waction/Main.qml",
         "qml/components/sidebar/ii-p3drovfx-waction/qmldir",
@@ -58648,7 +58630,7 @@
       ]
     },
     "sidebar/ii-p3drovfx-wnotifications": {
-      "bytes": 72184924,
+      "bytes": 71579238,
       "files": [
         "qml/components/sidebar/ii-p3drovfx-wnotifications/Main.qml",
         "qml/components/sidebar/ii-p3drovfx-wnotifications/qmldir",
@@ -58701,7 +58683,7 @@
       ]
     },
     "wallpaperPicker/ii-p3drovfx-wallpapers": {
-      "bytes": 55312810,
+      "bytes": 54707124,
       "files": [
         "qml/components/wallpaperPicker/ii-p3drovfx-wallpapers/Main.qml",
         "qml/components/wallpaperPicker/ii-p3drovfx-wallpapers/qmldir",
@@ -75693,5 +75675,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.2.5"
+  "version": "1.2.6"
 }

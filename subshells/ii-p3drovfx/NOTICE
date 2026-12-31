@@ -78,6 +78,8 @@ ii's entry point, panel families and startup services (updaters, health
 watcher, game-mode wiring, OpenRGB), the standalone apps (clock, calendar,
 email, gallery, file manager), the wallpaper renderer (Background.qml),
 the settings window process, the welcome, translations, the typing-test
-word lists, the Windows-style waffle family's Fluent icons, the widget
-extension loader and upstream's prebuilt helper binaries. Upstream's
+word lists, the Windows-style waffle family's Fluent icons and upstream's
+prebuilt helper binaries. Extensions and desktop widgets made by others come
+through data/scripts/community_parts.py, from the maker's lists only, after
+a warning. Upstream's
 Hyprland configuration and keybinds are never installed.
