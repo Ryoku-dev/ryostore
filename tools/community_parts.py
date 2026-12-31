@@ -77,6 +77,9 @@ REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}")
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,139}")
 COMMIT = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
+# Qt reads a picture by its content, whatever its name says, so the content has to be that kind
+MAGIC = {"png": (0, b"\x89PNG"), "jpg": (0, b"\xff\xd8"), "jpeg": (0, b"\xff\xd8"), "gif": (0, b"GIF8"),
+         "webp": (8, b"WEBP"), "avif": (4, b"ftyp"), "bmp": (0, b"BM")}
 
 
 class Refused(Exception):
@@ -187,10 +190,11 @@ def kind_of(name):
 
 
 def inert(name, body):
-    """False for what a picture may not be: markup under a picture's name, or an SVG that runs or reaches out."""
+    """False for what a picture may not be: something else under its name, or an SVG that runs or reaches out."""
     kind = kind_of(name)
-    if kind in ("png", "jpg", "jpeg", "webp", "gif", "avif", "bmp"):
-        return not body.lstrip(b" \t\r\n\xef\xbb\xbf").startswith(b"<")  # Qt reads by content too
+    if kind in MAGIC:
+        at, magic = MAGIC[kind]
+        return body[at:at + len(magic)] == magic
     if kind != "svg":
         return True
     try:
@@ -230,6 +234,8 @@ def unpack(repo, commit, into, scratch, folder="", kinds=None):
         mode, kind, oid, size = info.split()
         path = raw.decode("utf-8", "surrogateescape")
         if kind != b"blob" or mode not in (b"100644", b"100755"):
+            if kinds is not None:
+                continue  # many dotfile repositories hold links; a pack leaves them out
             raise Refused(f"Only plain files are accepted, not links or submodules: {path[:120]!r}")
         names = safe_path(path)
         if kinds is not None:
@@ -379,19 +385,22 @@ def fetch(item, name, filename, url, sha256):
     if hashlib.sha256(body).hexdigest() != sha256:
         raise Refused("The file does not match its checksum.")
     if not inert(names[-1], body):
-        raise Refused(f"This picture carries a script or points outside itself: {filename[:120]!r}")
+        raise Refused(f"This is not the picture its name says, or it runs or reaches outside itself: {filename[:120]!r}")
     home = home_of(item)
     with state(home) as index:
         folder = home / "packs" / name
-        have = sum(f.stat().st_size for f in folder.rglob("*") if f.is_file()) if folder.is_dir() else 0
-        if have + len(body) > MAX_PACK:
-            raise Refused(f"Too large: the limit is {MAX_PACK // 1048576} MB.")
+        record = index["packs"].get(name)
+        if record and not record.get("fetched"):
+            raise Refused(f"{name} is a pack from {record['source']}; fetched files need another name.")
+        have = [f.stat().st_size for f in folder.rglob("*") if f.is_file()]
+        if sum(have) + len(body) > MAX_PACK or len(have) >= MAX_FILES:
+            raise Refused(f"Too large: the limit is {MAX_PACK // 1048576} MB and {MAX_FILES} files.")
         target = folder.joinpath(*names)
         target.parent.mkdir(parents=True, exist_ok=True)
         part = home / ".fetch"
         part.write_bytes(body)
         part.replace(target)
-        index["packs"].setdefault(name, {"source": url, "installed": int(time.time())})
+        index["packs"].setdefault(name, {"source": url, "fetched": True, "installed": int(time.time())})
         return {"pack": describe_pack(home, name, index["packs"][name]), "path": str(target)}
 
 

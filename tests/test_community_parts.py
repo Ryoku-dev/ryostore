@@ -50,7 +50,7 @@ class CommunityParts(unittest.TestCase):
             self.git(repo, "config", "uploadpack.allowAnySHA1InWant", "true")
         for name, text in (files or {"Widget.qml": "Item {}\n"}).items():
             (path / name).parent.mkdir(parents=True, exist_ok=True)
-            (path / name).write_text(text)
+            (path / name).write_bytes(text if isinstance(text, bytes) else text.encode())
         self.git(repo, "add", "-A")
         self.git(repo, "commit", "-qm", "x", "--allow-empty")
         return self.git(repo, "rev-parse", "HEAD")
@@ -305,8 +305,12 @@ class CommunityParts(unittest.TestCase):
         self.assertEqual(list((self.home / "parts").iterdir()), [])
 
     def test_a_pack_takes_pictures_and_themes_and_never_code(self):
-        commit = self.repo("ann/look", {"walls/a.png": "a", "walls/deep/b.JPG": "b", "walls/run.sh": "x", "Widget.qml": "x",
-                                        "other/c.png": "c"})
+        commit = self.repo("ann/look", {"walls/a.png": b"\x89PNG", "walls/deep/b.JPG": b"\xff\xd8", "walls/run.sh": "x", "Widget.qml": "x",
+                                        "other/c.png": b"\x89PNG", "walls/u16.png": "<svg/>".encode("utf-16")})
+        os.symlink("/etc/passwd", self.remotes / "ann/look/walls/away.png")
+        self.git("ann/look", "add", "-A")
+        self.git("ann/look", "commit", "-qm", "link")
+        commit = self.git("ann/look", "rev-parse", "HEAD")
         answer = self.run_cli("pack", "look", "ann/look", "--commit", commit, "--dir", "walls")
         self.assertEqual(answer["pack"]["files"], ["a.png", "deep/b.JPG"], answer)
         self.assertEqual(self.run_cli("list")["parts"], [], "a pack is not a part to load")
@@ -323,12 +327,12 @@ class CommunityParts(unittest.TestCase):
 
     def test_a_fetched_file_must_match_its_checksum_and_kind(self):
         def served(*args, **kwargs):
-            answer = io.BytesIO(b"picture")
+            answer = io.BytesIO(b"\x89PNGpicture")
             answer.geturl = lambda: "https://example.org/w.png"
             return answer
         real, parts.urllib.request.urlopen = parts.urllib.request.urlopen, served
         self.addCleanup(setattr, parts.urllib.request, "urlopen", real)
-        url, good = "https://example.org/w.png", hashlib.sha256(b"picture").hexdigest()
+        url, good = "https://example.org/w.png", hashlib.sha256(b"\x89PNGpicture").hexdigest()
         for argv, says in ((("walls", "w.png", url, "0" * 64), "checksum"),
                            (("walls", "w.sh", url, good), "kind"),
                            (("walls", "../w.png", url, good), "not allowed"),
@@ -337,7 +341,10 @@ class CommunityParts(unittest.TestCase):
             self.assertIn(says, self.run_cli("fetch", *argv)["error"], argv)
         self.assertFalse((self.home / "packs").exists())
         path = Path(self.run_cli("fetch", "walls", "sea/w.png", url, good)["path"])
-        self.assertEqual(path.read_bytes(), b"picture")
+        self.assertEqual(path.read_bytes(), b"\x89PNGpicture")
+        parts.MAX_FILES, old = 1, parts.MAX_FILES
+        self.addCleanup(setattr, parts, "MAX_FILES", old)
+        self.assertIn("Too large", self.run_cli("fetch", "walls", "two.png", url, good)["error"])
         self.assertFalse(path.stat().st_mode & 0o111)
         self.run_cli("remove-pack", "walls")
         self.assertFalse(path.exists())
