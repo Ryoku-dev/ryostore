@@ -34,10 +34,11 @@ class HakuSpaceAdapters(unittest.TestCase):
               "/dev/sda2       100G   40G  40% /.snapshots\n"
               "tmpfs            16G     0   0% /tmp\n"
               "/dev/loop0      120M  120M 100% /var/lib/snapd/snap/x\n"
-              "/dev/sdb1        58G   12G  21% /run/media/me/My Stick\n")
+              "/dev/sdb1        58G   12G  21% /run/media/me/My Stick\n"
+              "/dev/loop1       700M  700M 100% /run/media/me/an-image\n")
         out = subprocess.run(["node", "-p", parser + f"JSON.stringify(parseDrives({df!r}).map(m => [m.target, m.percent]))"],
                              capture_output=True, text=True, check=True).stdout
-        self.assertEqual('[["/run/media/me/My Stick",21]]\n', out)
+        self.assertEqual('[["/run/media/me/My Stick",21],["/run/media/me/an-image",100]]\n', out)
 
     def test_the_agent_is_only_ever_the_pinned_commit(self):
         # "Update" failed on an unset variable, and would have installed the newest unread commit.

@@ -42,7 +42,9 @@ QtObject {
 
     // btrfs mounts /swap, /.snapshots and the like off root's own device: those are not drives.
     function parseDrives(df) {
-        const rows = df.split("\n").map(line => line.match(/^(\/dev\/(?!loop)\S+)\s+(\S+)\s+(\S+)\s+(\d+)%\s+(\/.*)$/)).filter(m => m)
+        // A loop device is a drive only where a person mounted it, such as an ISO; the rest are packaged apps.
+        const rows = df.split("\n").map(line => line.match(/^(\/dev\/\S+)\s+(\S+)\s+(\S+)\s+(\d+)%\s+(\/.*)$/))
+            .filter(m => m && (!m[1].startsWith("/dev/loop") || /^\/(run\/media|media|mnt)\//.test(m[5])))
         const root = (rows.find(m => m[5] === "/") || [])[1]
         return rows.filter(m => m[1] !== root)
             .map(m => ({target: m[5], source: m[1], fstype: "", used: m[3], size: m[2], percent: Number(m[4])}))
