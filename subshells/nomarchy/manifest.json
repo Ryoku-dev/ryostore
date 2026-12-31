@@ -1150,8 +1150,8 @@
       "destination": "bin/omarchy-theme-catalog",
       "install": true,
       "mode": "0755",
-      "sha256": "7a710f34cbe02b73fd9edaaad4cfccabbe89b78cabaf9bb4b77d2556def559d4",
-      "size": 1787,
+      "sha256": "123bacc4e6a85b3bfa3a02b96bfb1ed8c45fcaf53a001ee5bb233c7ec3d6255d",
+      "size": 1795,
       "source": "bin/omarchy-theme-catalog"
     },
     {
@@ -5998,7 +5998,7 @@
   "id": "nomarchy",
   "parts": {
     "bar": {
-      "bytes": 9318080,
+      "bytes": 9318088,
       "files": [
         "bin/community_parts.py",
         "bin/nomarchy-plugins",
@@ -6803,7 +6803,7 @@
       ]
     },
     "desktop": {
-      "bytes": 27355017,
+      "bytes": 27355025,
       "files": [
         "bin/community_parts.py",
         "bin/nomarchy-plugins",
@@ -7418,7 +7418,7 @@
       ]
     },
     "dock/nomarchy-dock": {
-      "bytes": 6518626,
+      "bytes": 6518634,
       "files": [
         "bin/community_parts.py",
         "bin/nomarchy-plugins",
@@ -7627,7 +7627,7 @@
       ]
     },
     "launcher/nomarchy": {
-      "bytes": 6554285,
+      "bytes": 6554293,
       "files": [
         "bin/community_parts.py",
         "bin/nomarchy-plugins",
@@ -8062,7 +8062,7 @@
       ]
     },
     "powerMenu/nomarchy-system": {
-      "bytes": 6553665,
+      "bytes": 6553673,
       "files": [
         "bin/community_parts.py",
         "bin/nomarchy-plugins",

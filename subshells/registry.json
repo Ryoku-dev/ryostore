@@ -7937,7 +7937,7 @@
       "id": "nomarchy",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "fc745969c2b3390912c2e9a58af0f843d077b7c8ffa7d42efecc4dfcf7f32684",
+      "manifestSha256": "7bd237b504c7ed087e65f4751a26124c3dc5c11f310950f56bb13621ba01d8bf",
       "metadata": {
         "standaloneBar": true
       },
@@ -7946,7 +7946,7 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 9318080,
+          "bytes": 9318088,
           "files": 610,
           "name": "Nomarchy"
         },
@@ -8071,17 +8071,17 @@
           "name": "White"
         },
         "desktop": {
-          "bytes": 27355017,
+          "bytes": 27355025,
           "files": 749,
           "name": "Nomarchy"
         },
         "dock/nomarchy-dock": {
-          "bytes": 6518626,
+          "bytes": 6518634,
           "files": 343,
           "name": "Nomarchy Dock"
         },
         "launcher/nomarchy": {
-          "bytes": 6554285,
+          "bytes": 6554293,
           "files": 342,
           "name": "Nomarchy"
         },
@@ -8106,7 +8106,7 @@
           "name": "Nomarchy password prompt"
         },
         "powerMenu/nomarchy-system": {
-          "bytes": 6553665,
+          "bytes": 6553673,
           "files": 341,
           "name": "Nomarchy"
         },
