@@ -73,13 +73,13 @@ class GitHub:
             raise UpstreamError("Rolling head already has a PR for another base; finish or close it before changing bases")
         return pr
 
-    def _upsert(self, item_id: str, branch: str, base: str, body: str, existing: dict | None) -> dict:
+    def _upsert(self, title: str, branch: str, base: str, body: str, existing: dict | None) -> dict:
         if existing:
             if body == (existing.get("body") or ""):
                 return existing
             return self.request("PATCH", f"/repos/{self.repository}/pulls/{existing['number']}", {"body": body})
         try:
-            return self._create(item_id, branch, base, body)
+            return self._create(title, branch, base, body)
         except GitHubError as error:
             if error.code != 403:
                 raise
@@ -88,14 +88,14 @@ class GitHub:
                                      "turn on Settings > Actions > General > Allow GitHub Actions to create and approve pull requests, "
                                      f"or open it by hand at https://github.com/{self.repository}/compare/{base}...{branch}") from error
 
-    def _create(self, item_id: str, branch: str, base: str, body: str) -> dict:
-        return self.request("POST", f"/repos/{self.repository}/pulls", {"title": f"[upstream] Update {item_id}", "head": branch, "base": base, "body": body, "draft": True, "maintainer_can_modify": True})
+    def _create(self, title: str, branch: str, base: str, body: str) -> dict:
+        return self.request("POST", f"/repos/{self.repository}/pulls", {"title": title, "head": branch, "base": base, "body": body, "draft": True, "maintainer_can_modify": True})
 
     def pull_request(self, item_id: str, branch: str, base: str, body: str) -> dict:
         existing = self.find_pull_request(branch, base)
-        return self._upsert(item_id, branch, base, update_body(existing.get("body") or "" if existing else "", body), existing)
+        return self._upsert(f"Update {item_id}", branch, base, update_body(existing.get("body") or "" if existing else "", body), existing)
 
-    def publish(self, root: Path, item_id: str, branch: str, base: str, body: str) -> dict:
+    def publish(self, root: Path, item_id: str, branch: str, base: str, body: str, title: str = "") -> dict:
         if not re.fullmatch(r"[a-z][a-z0-9-]{1,30}", item_id) or branch != f"upstream/{item_id}":
             raise UpstreamError("Unexpected upstream publication branch")
         publish_scope(root, f"origin/{base}", item_id)
@@ -119,11 +119,24 @@ class GitHub:
         rendered = CHECK_STAMP.sub("", update_body(previous_body, body)).rstrip() + "\n"
         if dispatched:
             rendered += stamp
-        pr = self._upsert(item_id, branch, base, rendered, existing)
+        title = title or f"Update {item_id}"
+        pr = self._upsert(title, branch, base, rendered, existing)
         if not dispatched:
             self.request("POST", f"/repos/{self.repository}/actions/workflows/check.yml/dispatches", {"ref": branch, "inputs": {"base": base}})
             pr = self.request("PATCH", f"/repos/{self.repository}/pulls/{pr['number']}", {"body": rendered + stamp})
         return pr
+
+    def close_landed(self, root: Path, branch: str, base: str) -> str:
+        """The draft's content reached the base by hand: close it and delete its branch, unless somebody pushed since."""
+        seen = git(root, "rev-parse", f"origin/{branch}").stdout.strip()
+        if self.request("GET", f"/repos/{self.repository}/git/ref/heads/{branch}")["object"]["sha"] != seen:
+            return f"{branch} moved while this ran; the next run looks again"
+        if pr := self.find_pull_request(branch, base):
+            self.request("POST", f"/repos/{self.repository}/issues/{pr['number']}/comments",
+                         {"body": f"This update is already on `{base}`, so the draft is closed."})
+            self.request("PATCH", f"/repos/{self.repository}/pulls/{pr['number']}", {"state": "closed"})
+        self.request("DELETE", f"/repos/{self.repository}/git/refs/heads/{branch}")
+        return f"{branch}: its content is on {base}; the draft is closed and the branch deleted"
 
     def failures(self, run: str) -> tuple[dict[str, dict[str, str]], int, list[str]]:
         """What stopped each item in a run, as reason -> item -> job page, how many jobs it had, and which items ran."""
@@ -186,7 +199,7 @@ class GitHub:
                  "Turn on Settings > Actions > General > Allow GitHub Actions to create and approve pull requests and the next run opens them itself.", "",
                  "| Subshell | What comes | Branch | Open it |", "| --- | --- | --- | --- |"]
         for row in rows:
-            link = f"{page}/compare/{urllib.parse.quote(base, safe='./')}...{row['branch']}?expand=1&title={urllib.parse.quote('[upstream] Update ' + row['item'])}"
+            link = f"{page}/compare/{urllib.parse.quote(base, safe='./')}...{row['branch']}?expand=1&title={urllib.parse.quote('Update ' + row['item'])}"
             what = (f"{_many(row['commits'], 'commit')}, {_many(row['files'], 'port file')} touched, {_many(row['conflicts'], 'conflict')}, "
                     f"{_many(row['todo'], 'problem')} to fix" if "commits" in row else "its report could not be read")
             lines.append(f"| {inline(row['item'])} | {what} | `{row['branch']}` | [open pull request]({link}) |")

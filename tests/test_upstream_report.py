@@ -9,7 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.upstream import hunks
 from ryostore_tools.upstream.needs import new_needs, shell_programs, uses
-from ryostore_tools.upstream.report import BODY_LIMIT, STORE_CHECK, markdown
+from ryostore_tools.upstream.report import BODY_LIMIT, STORE_CHECK, markdown, description
 
 
 def merged(base: str, ours: str, theirs: str):
@@ -139,6 +139,23 @@ class BodyTests(unittest.TestCase):
         self.assertLessEqual(len(body), BODY_LIMIT)
         self.assertEqual(body.count("<details>"), body.count("</details>"))
         self.assertIn("### Before accepting", body)
+
+
+class SummaryTests(unittest.TestCase):
+    def test_the_description_is_short_plain_and_says_what_is_left(self):
+        report = {"upstreams": [{"repo": "snowarch/iNiR"}], "conflicts": [{"kind": "merge"}, {"kind": "carry"}],
+                  "needs": [{"name": n} for n in ("hyprmon", "gcalcli", "zbar")], "todo": [], "blockers": []}
+        said = description(report, "https://example.invalid/UPDATE.md")
+        self.assertIn("merge some files by hand and make a few decisions", said)
+        self.assertIn("like gcalcli, hyprmon", said)
+        prose = said.split("https://")[0]
+        self.assertLessEqual(len(said.split()), 90)
+        self.assertNotRegex(prose, r"[;!`#*]|\u2014")
+        self.assertFalse(said.endswith("."))
+        clean = description(dict(report, conflicts=[], needs=[]), "https://example.invalid/UPDATE.md")
+        self.assertIn("nothing is left to merge by hand", clean)
+        held = {"kind": "missing", "files": [{"target": "qml/A.qml", "unmerged": True}]}
+        self.assertIn("merge some files by hand", description(dict(report, conflicts=[held]), "https://example.invalid/UPDATE.md"))
 
 
 if __name__ == "__main__":
