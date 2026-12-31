@@ -13488,7 +13488,8 @@
       "upstream": "modules/shared/wallpaperSelector/WallpaperSelector.qml"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorContent.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 1,
       "upstream": "modules/shared/wallpaperSelector/WallpaperSelectorContent.qml"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorRouter.qml": {
@@ -17125,6 +17126,9 @@
     "qml/inir/scripts/colors/sync-system-fonts.sh": {
       "class": "adapter"
     },
+    "qml/inir/scripts/community_parts.py": {
+      "class": "adapter"
+    },
     "qml/inir/scripts/daemon/keyboard_lock_state_daemon.py": {
       "class": "adapter"
     },
@@ -17438,7 +17442,7 @@
     },
     "qml/inir/services/GlobalActions.qml": {
       "class": "patched",
-      "lines": 40,
+      "lines": 39,
       "upstream": "services/GlobalActions.qml"
     },
     "qml/inir/services/Hub.qml": {
@@ -17928,10 +17932,10 @@
   },
   "schema": 1,
   "summary": {
-    "adapter": 153,
+    "adapter": 154,
     "identical": 1507,
-    "patched": 169,
+    "patched": 170,
     "ryoku-only": 141,
-    "transformed-only": 2540
+    "transformed-only": 2539
   }
 }

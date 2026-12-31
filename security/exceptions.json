@@ -480,8 +480,8 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/iris/qml/inir/scripts/shima/store.py",
-      "sha256": "2fc83ac380cd17d4bda53a7902fad952c46053e4ff8d4bd2a9e2eb553d8304b3",
-      "reason": "Read-only package queries of whichever manager ryoku-host names; every install and removal goes through ryoku-host.",
+      "sha256": "a3718c09e7d2cc01bf0cb2c43860f36f77211a4c334d76288ec24c102a06e9d4",
+      "reason": "Read-only package queries of whichever manager ryoku-host names; every install and removal goes through ryoku-pkg-*.",
       "expires": "2027-06-13"
     },
     {
@@ -501,7 +501,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/iris/qml/inir/services/GlobalActions.qml",
-      "sha256": "e6106bf138762742fc752494ab0fab103b7ef0d2091eac8e565fd5e72cf71653",
+      "sha256": "928915facaecbbae970ca4e84db2722223ac4df34a9448dee3870c5a59d0b110",
       "reason": "Search keywords of the package actions; nothing is run.",
       "expires": "2027-06-13"
     },
@@ -529,7 +529,7 @@
     {
       "rule": "edition.distro_tool",
       "path": "subshells/iris/tests/test_helper.py",
-      "sha256": "174b3e1809608af533a8d9f9bde85ff455a1db8338e01b1a0764eefb966a8446",
+      "sha256": "ab3ff6c5c9c4de9a41ca6994f4690039f167dbdc932c04de48974b04f0fafea7",
       "reason": "The test's fake package managers and the calls it expects from them.",
       "expires": "2027-06-13"
     },
