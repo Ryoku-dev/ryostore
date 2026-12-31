@@ -10,6 +10,7 @@ import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Widgets
+import "../../.."
 
 /**
  * Single remote (KDE Connect / Android) notification card.

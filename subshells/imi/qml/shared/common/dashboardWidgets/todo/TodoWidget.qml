@@ -7,6 +7,7 @@ import "../.."
 import "../../widgets"
 import "../../models"
 import "../../../services"
+import "../../../.."
 
 Item {
     id: root

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import "../.."
 import QtQuick
 import Quickshell
+import "../../../.."
 
 // Maps a classic toggle type onto its widget. Kept as a DelegateChooser so
 // every toggle stays a direct child of the grid - a Loader wrapper would hide

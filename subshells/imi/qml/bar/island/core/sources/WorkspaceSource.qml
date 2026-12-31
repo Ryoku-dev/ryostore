@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import "../../../../shared/common"
+import "../../../../shared/services"
 
 /**
  * The focused workspace changed.
