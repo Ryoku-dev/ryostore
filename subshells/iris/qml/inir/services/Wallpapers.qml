@@ -1458,6 +1458,10 @@ Singleton {
         const raw = FileUtils.trimFileProtocol(String(path ?? ""))
         if (!raw) return
         const nicePath = raw.replace(/\/+$/, "") || "/"
+        if (nicePath === root.makerDir && !root._makerReady) {
+            makerFetch.running = true
+            return
+        }
         root._cancelPick()
         root._cancelDirectoryRequest()
         root._beginFolderModelTransition()
@@ -1499,17 +1503,37 @@ Singleton {
             ? root.pinnedFolders.filter(entry => entry !== path)
             : root.pinnedFolders.concat([path]))
     }
+    // Ryoku: iNiR's two wallpapers (NASA, public domain; Khoroshkov, CC BY-SA 4.0), fetched from the maker
+    // the first time their folder is opened. Every picker opens folders through setDirectory.
+    readonly property string makerDir: `${Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share"}/ryoku/community-parts/iris/packs/maker-wallpapers`
+    property bool _makerReady: false
+    Process {
+        id: makerFetch
+        command: ["sh", "-c", 'd=$1; r=https://raw.githubusercontent.com/snowarch/iNiR/6960beea35803e8cdd7a9015da1f7b765dee15b5/assets/wallpapers; for f in "jovian-tempest.jpg 1de02126a9a537b64f19f2411e8da33b9b1ee85b04d4963ba266287b68be8aa5" "hoverla-dusk.jpg 6889bd68d841019fd294697ada3900df5302852a767212377951cf757378aa74"; do set -- $f; [ -f "$d/$1" ] || python3 -B "$0" iris fetch maker-wallpapers "$1" "$r/$1" "$2" || exit 1; done',
+            FileUtils.trimFileProtocol(Directories.scriptPath) + "/community_parts.py", root.makerDir]
+        onExited: code => {
+            if (code !== 0) {
+                // Without a word the click would seem to do nothing.
+                Quickshell.execDetached(["notify-send", "-a", "Shima", Translation.tr("Wallpapers"),
+                    Translation.tr("iNiR's wallpapers could not be fetched. Check the connection and try again.")])
+                return
+            }
+            root._makerReady = true
+            root.setDirectory(root.makerDir)
+        }
+    }
     readonly property var _placeCandidates: [
         { path: root.wallpapersHome, label: Translation.tr("Wallpapers"), glyph: "wallpaper", pinned: false },
         { path: Directories.picturesPath.replace(/\/+$/, ""), label: Translation.tr("Pictures"), glyph: "image", pinned: false },
         { path: Directories.videosPath.replace(/\/+$/, ""), label: Translation.tr("Videos"), glyph: "movie", pinned: false },
         { path: Directories.downloadsPath.replace(/\/+$/, ""), label: Translation.tr("Downloads"), glyph: "download", pinned: false },
-        { path: Directories.homePath.replace(/\/+$/, ""), label: Translation.tr("Home"), glyph: "home", pinned: false }
+        { path: Directories.homePath.replace(/\/+$/, ""), label: Translation.tr("Home"), glyph: "home", pinned: false },
+        { path: root.makerDir, label: "iNiR", glyph: "public", pinned: false }
     ].concat(root.pinnedFolders.map(path => ({ path: path, label: FileUtils.fileNameForPath(path) || path, glyph: "push_pin", pinned: true })))
     property var _existingPlaces: []
     property bool _placesAsked: false
     readonly property var places: root._placeCandidates.filter((place, i) => place.path.length > 0
-        && root._existingPlaces.includes(place.path)
+        && (place.path === root.makerDir || root._existingPlaces.includes(place.path))
         && root._placeCandidates.findIndex(other => other.path === place.path) === i)
     property int _placeGeneration: 0
     property bool _placePending: false
