@@ -1,6 +1,6 @@
 id = "nomarchy"
 name = "Nomarchy"
-version = "1.4.2"
+version = "1.4.3"
 summary = "Omarchy's plugin-driven bar and panels adapted to Ryoku"
 description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own."
 license = "MIT"
@@ -16,6 +16,7 @@ official = true
 
 [shell]
 entry = "qml/Scene.qml"
+settingsWindow = "qml/settings/Main.qml"
 barEntry = "qml/components/bar/nomarchy/Main.qml"
 barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/audio.png", "screenshots/bar/calendar.png"]
 standaloneBar = true

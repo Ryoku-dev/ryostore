@@ -26,7 +26,8 @@ Singleton {
     readonly property var appLibrary: library.item
     property string menuRequest: "root"
     property bool settingsOpen: false
-    function openSettings() { settingsOpen = true; if (settingsLoader.item) settingsLoader.item.open('{"menu":"style.bar"}') }
+    property string settingsMenu: "style.bar"
+    function openSettings(menu) { settingsMenu = menu || "style.bar"; settingsOpen = true; if (settingsLoader.item) settingsLoader.item.route() }
     property bool settingsReady: false
     // Ryoku reaches this module through its link in $XDG_STATE_HOME/ryoku/store/qml,
     // where "../" resolves beside the link rather than in this item, so the item's
@@ -38,7 +39,7 @@ Singleton {
     readonly property string qmlRoot: itemPath === "" ? "" : "file://" + itemPath + "/qml"
     readonly property string directory: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/ryoku/subshells/nomarchy"
 
-    onBarActiveChanged: if (!barActive) settingsOpen = false
+    onBarActiveChanged: if (!barActive && !fullActive) settingsOpen = false
     Connections {
         target: settingsLoader.item
         function onOpenedChanged() { if (settingsLoader.item && !settingsLoader.item.opened) runtime.settingsOpen = false }
@@ -71,7 +72,7 @@ Singleton {
     }
     Loader {
         id: settingsLoader
-        active: runtime.barActive && runtime.settingsReady && runtime.settingsOpen
+        active: (runtime.barActive || runtime.fullActive) && runtime.settingsReady && runtime.settingsOpen
         source: runtime.qmlRoot + "/components/bar/nomarchy/Settings.qml"
     }
     Loader {
