@@ -15,9 +15,7 @@ if [[ -z "${UNLOCK_PASSWORD}" ]]; then
 fi
 
 # Unlock
-killall -q -u "$(whoami)" gnome-keyring-daemon
-eval $(echo -n "${UNLOCK_PASSWORD}" \
-           | gnome-keyring-daemon --daemonize --login \
-           | sed -e 's/^/export /')
+# Ryoku: ask the running daemon. Upstream ended every gnome-keyring-daemon of this user first.
+echo -n "${UNLOCK_PASSWORD}" | gnome-keyring-daemon --unlock >/dev/null
 unset UNLOCK_PASSWORD
 echo '' >&2

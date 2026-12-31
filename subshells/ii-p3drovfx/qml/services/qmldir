@@ -93,6 +93,7 @@ singleton Privacy 1.0 Privacy.qml
 singleton ProgressService 1.0 ProgressService.qml
 singleton RemindersService 1.0 RemindersService.qml
 singleton ResourceUsage 1.0 ResourceUsage.qml
+singleton RyokuGameMode 1.0 RyokuGameMode.qml
 singleton ScreenShader 1.0 ScreenShader.qml
 singleton ScrollOverviewPlugin 1.0 ScrollOverviewPlugin.qml
 singleton SessionWarnings 1.0 SessionWarnings.qml

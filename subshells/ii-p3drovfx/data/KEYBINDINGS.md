@@ -1340,7 +1340,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/LocalSend.qml
 
-- L628 `IpcHandler {`; keys: dynamic (c709f3565dc1f8c7)
+- L626 `IpcHandler {`; keys: dynamic (c709f3565dc1f8c7)
 
 ### qml/services/Modes.qml
 

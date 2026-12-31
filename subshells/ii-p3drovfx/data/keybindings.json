@@ -10840,14 +10840,14 @@
         {
           "id": "c709f3565dc1f8c7",
           "source": "qml/services/LocalSend.qml",
-          "line": 628,
+          "line": 626,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "localsend"
         }
       ],
       "path": "qml/services/LocalSend.qml",
-      "sha256": "a9319df47672748e6d901cd15eca6245ad655b32c1f081a1d01bf8ca1844af0f"
+      "sha256": "586d6174f06d944f6d9462400b978eb2bfcbe1a3e8ceb27451441a3e43cb6750"
     },
     {
       "inventory": [

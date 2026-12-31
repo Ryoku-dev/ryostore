@@ -199,6 +199,8 @@
     "end-4/rounded-polygon-qmljs:README.md": "Upstream documentation, not part of the payload.",
     "end-4/rounded-polygon-qmljs:example*.qml": "Examples for the shape library, not used by the shell.",
     "gameMode.qml": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
+    "scripts/colors/test_runner.py": "Maker's own test script, nothing calls it, and it ends every mpvpaper on the computer by name.",
+    "scripts/videos/record.sh.bak": "Backup copy nothing calls.",
     "services/FullGameMode.qml": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
     "services/fullGameMode/**": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
     "scripts/gameMode/**": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
