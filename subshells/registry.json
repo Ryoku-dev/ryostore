@@ -5267,7 +5267,7 @@
       "id": "imi",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "4aaf14afbe1c0538b054a21a8a0c68ce5530674c9147628c1ae1f29b5f305c5c",
+      "manifestSha256": "560e86606051b7aac5884f868639ec9320ccd0ba004de878fea7f174a1bbf941",
       "metadata": {
         "standaloneBar": true
       },
@@ -5276,718 +5276,718 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 46267273,
-          "files": 2103,
+          "bytes": 42480704,
+          "files": 2093,
           "name": "Imi"
         },
         "colorscheme/imi-amber-crt": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Amber Crt"
         },
         "colorscheme/imi-angel": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Angel"
         },
         "colorscheme/imi-angel-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Angel Light"
         },
         "colorscheme/imi-ayu": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Ayu"
         },
         "colorscheme/imi-bauhaus": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Bauhaus"
         },
         "colorscheme/imi-bauhaus-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Bauhaus Light"
         },
         "colorscheme/imi-blueprint": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Blueprint"
         },
         "colorscheme/imi-braun": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Braun"
         },
         "colorscheme/imi-braun-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Braun Light"
         },
         "colorscheme/imi-cobalt2": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Cobalt2"
         },
         "colorscheme/imi-cursor": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Cursor"
         },
         "colorscheme/imi-dracula": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Dracula"
         },
         "colorscheme/imi-everforest": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Everforest"
         },
         "colorscheme/imi-everforest-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Everforest Light"
         },
         "colorscheme/imi-flexoki": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Flexoki"
         },
         "colorscheme/imi-frappe": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Frappe"
         },
         "colorscheme/imi-game-boy": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Game Boy"
         },
         "colorscheme/imi-github": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Github"
         },
         "colorscheme/imi-gruber-darker": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Gruber Darker"
         },
         "colorscheme/imi-gruvbox": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Gruvbox"
         },
         "colorscheme/imi-gruvbox-hard": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Gruvbox Hard"
         },
         "colorscheme/imi-gruvbox-hard-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Gruvbox Hard Light"
         },
         "colorscheme/imi-gruvbox-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Gruvbox Light"
         },
         "colorscheme/imi-gruvbox-materi-99ad": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Gruvbox Material Light"
         },
         "colorscheme/imi-gruvbox-material": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Gruvbox Material"
         },
         "colorscheme/imi-gruvbox-soft": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Gruvbox Soft"
         },
         "colorscheme/imi-gruvbox-soft-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Gruvbox Soft Light"
         },
         "colorscheme/imi-hazard": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Hazard"
         },
         "colorscheme/imi-kanagawa": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Kanagawa"
         },
         "colorscheme/imi-kodak": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Kodak"
         },
         "colorscheme/imi-latte": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Latte"
         },
         "colorscheme/imi-legal-pad": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Legal Pad"
         },
         "colorscheme/imi-legal-pad-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Legal Pad Light"
         },
         "colorscheme/imi-macchiato": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Macchiato"
         },
         "colorscheme/imi-material-ocean": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Material Ocean"
         },
         "colorscheme/imi-matrix": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Matrix"
         },
         "colorscheme/imi-melange": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Melange"
         },
         "colorscheme/imi-melange-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Melange Light"
         },
         "colorscheme/imi-mercury": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Mercury"
         },
         "colorscheme/imi-mocha": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Mocha"
         },
         "colorscheme/imi-monokai-pro": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Monokai Pro"
         },
         "colorscheme/imi-monokai-pro-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Monokai Pro Light"
         },
         "colorscheme/imi-nord": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Nord"
         },
         "colorscheme/imi-nothing-os": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Nothing Os"
         },
         "colorscheme/imi-one-dark": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "One Dark"
         },
         "colorscheme/imi-one-dark-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "One Dark Light"
         },
         "colorscheme/imi-open-code": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Open Code"
         },
         "colorscheme/imi-orng": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Orng"
         },
         "colorscheme/imi-osaka-jade": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Osaka Jade"
         },
         "colorscheme/imi-oxocarbon": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Oxocarbon"
         },
         "colorscheme/imi-oxocarbon-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Oxocarbon Light"
         },
         "colorscheme/imi-poimandres": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Poimandres"
         },
         "colorscheme/imi-rose-pine": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Rose Pine"
         },
         "colorscheme/imi-sakura": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Sakura"
         },
         "colorscheme/imi-samurai": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Samurai"
         },
         "colorscheme/imi-solarized": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Solarized"
         },
         "colorscheme/imi-solarized-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Solarized Light"
         },
         "colorscheme/imi-synthwave84": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Synthwave84"
         },
         "colorscheme/imi-teenage-engine-d391": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Teenage Engineering Light"
         },
         "colorscheme/imi-teenage-engineering": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Teenage Engineering"
         },
         "colorscheme/imi-thinkpad": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Thinkpad"
         },
         "colorscheme/imi-tokyo-night": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Tokyo Night"
         },
         "colorscheme/imi-tokyo-night-light": {
-          "bytes": 45579477,
-          "files": 2014,
+          "bytes": 41792908,
+          "files": 2004,
           "name": "Tokyo Night Light"
         },
         "colorscheme/imi-vercel": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Vercel"
         },
         "colorscheme/imi-vesper": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Vesper"
         },
         "colorscheme/imi-zen-burn": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Zen Burn"
         },
         "colorscheme/imi-zen-garden": {
-          "bytes": 45579476,
-          "files": 2014,
+          "bytes": 41792907,
+          "files": 2004,
           "name": "Zen Garden"
         },
         "desktop": {
-          "bytes": 55768067,
-          "files": 2607,
+          "bytes": 51981554,
+          "files": 2597,
           "name": "Imi"
         },
         "dock/ii": {
-          "bytes": 45579734,
-          "files": 2014,
+          "bytes": 41793165,
+          "files": 2004,
           "name": "Imi"
         },
         "notification/imi-notification": {
-          "bytes": 45581102,
-          "files": 2014,
+          "bytes": 41794533,
+          "files": 2004,
           "name": "Imi Card"
         },
         "osd/imi-osd": {
-          "bytes": 45582754,
-          "files": 2014,
+          "bytes": 41796185,
+          "files": 2004,
           "name": "Imi Pill"
         },
         "polkit/imi-polkit": {
-          "bytes": 45598693,
-          "files": 2017,
+          "bytes": 41812124,
+          "files": 2007,
           "name": "Imi Prompt"
         },
         "powerMenu/imi-session": {
-          "bytes": 45596219,
-          "files": 2015,
+          "bytes": 41809650,
+          "files": 2005,
           "name": "Imi Session"
         },
         "preset/imi-amber-crt": {
-          "bytes": 45579361,
-          "files": 2014,
+          "bytes": 41792792,
+          "files": 2004,
           "name": "Amber Crt"
         },
         "preset/imi-angel": {
-          "bytes": 45579357,
-          "files": 2014,
+          "bytes": 41792788,
+          "files": 2004,
           "name": "Angel"
         },
         "preset/imi-angel-light": {
-          "bytes": 45579364,
-          "files": 2014,
+          "bytes": 41792795,
+          "files": 2004,
           "name": "Angel Light"
         },
         "preset/imi-ayu": {
-          "bytes": 45579355,
-          "files": 2014,
+          "bytes": 41792786,
+          "files": 2004,
           "name": "Ayu"
         },
         "preset/imi-bauhaus": {
-          "bytes": 45579360,
-          "files": 2014,
+          "bytes": 41792791,
+          "files": 2004,
           "name": "Bauhaus"
         },
         "preset/imi-bauhaus-light": {
-          "bytes": 45579366,
-          "files": 2014,
+          "bytes": 41792797,
+          "files": 2004,
           "name": "Bauhaus Light"
         },
         "preset/imi-blueprint": {
-          "bytes": 45579361,
-          "files": 2014,
+          "bytes": 41792792,
+          "files": 2004,
           "name": "Blueprint"
         },
         "preset/imi-braun": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Braun"
         },
         "preset/imi-braun-light": {
-          "bytes": 45579364,
-          "files": 2014,
+          "bytes": 41792795,
+          "files": 2004,
           "name": "Braun Light"
         },
         "preset/imi-cobalt2": {
-          "bytes": 45579359,
-          "files": 2014,
+          "bytes": 41792790,
+          "files": 2004,
           "name": "Cobalt2"
         },
         "preset/imi-cursor": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Cursor"
         },
         "preset/imi-default": {
-          "bytes": 45579287,
-          "files": 2014,
+          "bytes": 41792718,
+          "files": 2004,
           "name": "Imi"
         },
         "preset/imi-dracula": {
-          "bytes": 45579359,
-          "files": 2014,
+          "bytes": 41792790,
+          "files": 2004,
           "name": "Dracula"
         },
         "preset/imi-everforest": {
-          "bytes": 45579362,
-          "files": 2014,
+          "bytes": 41792793,
+          "files": 2004,
           "name": "Everforest"
         },
         "preset/imi-everforest-light": {
-          "bytes": 45579369,
-          "files": 2014,
+          "bytes": 41792800,
+          "files": 2004,
           "name": "Everforest Light"
         },
         "preset/imi-flexoki": {
-          "bytes": 45579359,
-          "files": 2014,
+          "bytes": 41792790,
+          "files": 2004,
           "name": "Flexoki"
         },
         "preset/imi-frappe": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Frappe"
         },
         "preset/imi-game-boy": {
-          "bytes": 45579360,
-          "files": 2014,
+          "bytes": 41792791,
+          "files": 2004,
           "name": "Game Boy"
         },
         "preset/imi-github": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Github"
         },
         "preset/imi-gruber-darker": {
-          "bytes": 45579365,
-          "files": 2014,
+          "bytes": 41792796,
+          "files": 2004,
           "name": "Gruber Darker"
         },
         "preset/imi-gruvbox": {
-          "bytes": 45579359,
-          "files": 2014,
+          "bytes": 41792790,
+          "files": 2004,
           "name": "Gruvbox"
         },
         "preset/imi-gruvbox-hard": {
-          "bytes": 45579364,
-          "files": 2014,
+          "bytes": 41792795,
+          "files": 2004,
           "name": "Gruvbox Hard"
         },
         "preset/imi-gruvbox-hard-light": {
-          "bytes": 45579371,
-          "files": 2014,
+          "bytes": 41792802,
+          "files": 2004,
           "name": "Gruvbox Hard Light"
         },
         "preset/imi-gruvbox-light": {
-          "bytes": 45579366,
-          "files": 2014,
+          "bytes": 41792797,
+          "files": 2004,
           "name": "Gruvbox Light"
         },
         "preset/imi-gruvbox-materi-99ad": {
-          "bytes": 45579372,
-          "files": 2014,
+          "bytes": 41792803,
+          "files": 2004,
           "name": "Gruvbox Material Light"
         },
         "preset/imi-gruvbox-material": {
-          "bytes": 45579368,
-          "files": 2014,
+          "bytes": 41792799,
+          "files": 2004,
           "name": "Gruvbox Material"
         },
         "preset/imi-gruvbox-soft": {
-          "bytes": 45579364,
-          "files": 2014,
+          "bytes": 41792795,
+          "files": 2004,
           "name": "Gruvbox Soft"
         },
         "preset/imi-gruvbox-soft-light": {
-          "bytes": 45579371,
-          "files": 2014,
+          "bytes": 41792802,
+          "files": 2004,
           "name": "Gruvbox Soft Light"
         },
         "preset/imi-hazard": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Hazard"
         },
         "preset/imi-kanagawa": {
-          "bytes": 45579360,
-          "files": 2014,
+          "bytes": 41792791,
+          "files": 2004,
           "name": "Kanagawa"
         },
         "preset/imi-kodak": {
-          "bytes": 45579357,
-          "files": 2014,
+          "bytes": 41792788,
+          "files": 2004,
           "name": "Kodak"
         },
         "preset/imi-latte": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Latte"
         },
         "preset/imi-legal-pad": {
-          "bytes": 45579362,
-          "files": 2014,
+          "bytes": 41792793,
+          "files": 2004,
           "name": "Legal Pad"
         },
         "preset/imi-legal-pad-light": {
-          "bytes": 45579368,
-          "files": 2014,
+          "bytes": 41792799,
+          "files": 2004,
           "name": "Legal Pad Light"
         },
         "preset/imi-macchiato": {
-          "bytes": 45579361,
-          "files": 2014,
+          "bytes": 41792792,
+          "files": 2004,
           "name": "Macchiato"
         },
         "preset/imi-material-ocean": {
-          "bytes": 45579366,
-          "files": 2014,
+          "bytes": 41792797,
+          "files": 2004,
           "name": "Material Ocean"
         },
         "preset/imi-matrix": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Matrix"
         },
         "preset/imi-melange": {
-          "bytes": 45579359,
-          "files": 2014,
+          "bytes": 41792790,
+          "files": 2004,
           "name": "Melange"
         },
         "preset/imi-melange-light": {
-          "bytes": 45579366,
-          "files": 2014,
+          "bytes": 41792797,
+          "files": 2004,
           "name": "Melange Light"
         },
         "preset/imi-mercury": {
-          "bytes": 45579359,
-          "files": 2014,
+          "bytes": 41792790,
+          "files": 2004,
           "name": "Mercury"
         },
         "preset/imi-mocha": {
-          "bytes": 45579357,
-          "files": 2014,
+          "bytes": 41792788,
+          "files": 2004,
           "name": "Mocha"
         },
         "preset/imi-monokai-pro": {
-          "bytes": 45579363,
-          "files": 2014,
+          "bytes": 41792794,
+          "files": 2004,
           "name": "Monokai Pro"
         },
         "preset/imi-monokai-pro-light": {
-          "bytes": 45579370,
-          "files": 2014,
+          "bytes": 41792801,
+          "files": 2004,
           "name": "Monokai Pro Light"
         },
         "preset/imi-nord": {
-          "bytes": 45579356,
-          "files": 2014,
+          "bytes": 41792787,
+          "files": 2004,
           "name": "Nord"
         },
         "preset/imi-nothing-os": {
-          "bytes": 45579362,
-          "files": 2014,
+          "bytes": 41792793,
+          "files": 2004,
           "name": "Nothing Os"
         },
         "preset/imi-one-dark": {
-          "bytes": 45579360,
-          "files": 2014,
+          "bytes": 41792791,
+          "files": 2004,
           "name": "One Dark"
         },
         "preset/imi-one-dark-light": {
-          "bytes": 45579367,
-          "files": 2014,
+          "bytes": 41792798,
+          "files": 2004,
           "name": "One Dark Light"
         },
         "preset/imi-open-code": {
-          "bytes": 45579361,
-          "files": 2014,
+          "bytes": 41792792,
+          "files": 2004,
           "name": "Open Code"
         },
         "preset/imi-orng": {
-          "bytes": 45579356,
-          "files": 2014,
+          "bytes": 41792787,
+          "files": 2004,
           "name": "Orng"
         },
         "preset/imi-osaka-jade": {
-          "bytes": 45579362,
-          "files": 2014,
+          "bytes": 41792793,
+          "files": 2004,
           "name": "Osaka Jade"
         },
         "preset/imi-oxocarbon": {
-          "bytes": 45579361,
-          "files": 2014,
+          "bytes": 41792792,
+          "files": 2004,
           "name": "Oxocarbon"
         },
         "preset/imi-oxocarbon-light": {
-          "bytes": 45579368,
-          "files": 2014,
+          "bytes": 41792799,
+          "files": 2004,
           "name": "Oxocarbon Light"
         },
         "preset/imi-poimandres": {
-          "bytes": 45579362,
-          "files": 2014,
+          "bytes": 41792793,
+          "files": 2004,
           "name": "Poimandres"
         },
         "preset/imi-rose-pine": {
-          "bytes": 45579361,
-          "files": 2014,
+          "bytes": 41792792,
+          "files": 2004,
           "name": "Rose Pine"
         },
         "preset/imi-sakura": {
-          "bytes": 45579359,
-          "files": 2014,
+          "bytes": 41792790,
+          "files": 2004,
           "name": "Sakura"
         },
         "preset/imi-samurai": {
-          "bytes": 45579359,
-          "files": 2014,
+          "bytes": 41792790,
+          "files": 2004,
           "name": "Samurai"
         },
         "preset/imi-solarized": {
-          "bytes": 45579361,
-          "files": 2014,
+          "bytes": 41792792,
+          "files": 2004,
           "name": "Solarized"
         },
         "preset/imi-solarized-light": {
-          "bytes": 45579368,
-          "files": 2014,
+          "bytes": 41792799,
+          "files": 2004,
           "name": "Solarized Light"
         },
         "preset/imi-synthwave84": {
-          "bytes": 45579363,
-          "files": 2014,
+          "bytes": 41792794,
+          "files": 2004,
           "name": "Synthwave84"
         },
         "preset/imi-teenage-engine-d391": {
-          "bytes": 45579372,
-          "files": 2014,
+          "bytes": 41792803,
+          "files": 2004,
           "name": "Teenage Engineering Light"
         },
         "preset/imi-teenage-engineering": {
-          "bytes": 45579372,
-          "files": 2014,
+          "bytes": 41792803,
+          "files": 2004,
           "name": "Teenage Engineering"
         },
         "preset/imi-thinkpad": {
-          "bytes": 45579360,
-          "files": 2014,
+          "bytes": 41792791,
+          "files": 2004,
           "name": "Thinkpad"
         },
         "preset/imi-tokyo-night": {
-          "bytes": 45579363,
-          "files": 2014,
+          "bytes": 41792794,
+          "files": 2004,
           "name": "Tokyo Night"
         },
         "preset/imi-tokyo-night-light": {
-          "bytes": 45579370,
-          "files": 2014,
+          "bytes": 41792801,
+          "files": 2004,
           "name": "Tokyo Night Light"
         },
         "preset/imi-vercel": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Vercel"
         },
         "preset/imi-vesper": {
-          "bytes": 45579358,
-          "files": 2014,
+          "bytes": 41792789,
+          "files": 2004,
           "name": "Vesper"
         },
         "preset/imi-zen-burn": {
-          "bytes": 45579360,
-          "files": 2014,
+          "bytes": 41792791,
+          "files": 2004,
           "name": "Zen Burn"
         },
         "preset/imi-zen-garden": {
-          "bytes": 45579362,
-          "files": 2014,
+          "bytes": 41792793,
+          "files": 2004,
           "name": "Zen Garden"
         },
         "recording/imi-recording": {
-          "bytes": 45581878,
-          "files": 2014,
+          "bytes": 41795309,
+          "files": 2004,
           "name": "Imi Recording Card"
         }
       },
@@ -6173,7 +6173,7 @@
         "vertical"
       ],
       "upstream": "https://github.com/P3DROVFX/ii-p3drovfx",
-      "version": "2.4.3",
+      "version": "2.4.4",
       "windowManager": "hyprland",
       "windowManagerReason": "Imi drives Hyprland directly (hyprctl and Quickshell.Hyprland) for keyboard layouts, popups, workspaces and settings."
     },
