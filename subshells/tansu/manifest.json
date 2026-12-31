@@ -54,7 +54,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3a27f4ef23756d958c40fb9be78cafb8b92ad3b4d4f2171c132011e0954ff9e8",
+      "sha256": "2caa1f08060cc54b73ec03152b33d8c141758272eda343038e64b460eddd1802",
       "size": 78615,
       "source": "data/keybindings.json"
     },
@@ -94,15 +94,15 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "6a3053c1d6277628dd0cdcc900c52bd5a6146ba33fdd537cde2cb3f92a08b90e",
-      "size": 325057,
+      "sha256": "aaf2f122b900a9abaf2fe5bf8e2c4cc09839982a656f57db6c930f4bb4430d45",
+      "size": 325066,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b1c2a646e423b0f8fbbd3f7431bfca33401696bf174ad2dc5b21801a391e8394",
+      "sha256": "de18c8fe5f6e707c25748bf2471385a25c456d98ab1966a0ee67f085e968e7a0",
       "size": 165863,
       "source": "data/upstream/integration.json"
     },
@@ -118,7 +118,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "fc012248c41c019eb13473675918b8c3963bfc28ac838f4977a740d259aeb804",
+      "sha256": "a19ea48ff902449b6fbb4bc289d223a48d9a69967422d4f9ad1938f424843ae1",
       "size": 4183,
       "source": "item.toml"
     },
@@ -13766,8 +13766,8 @@
       "destination": "qml/components/osd/tansu-osd/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2e7b33a57c1f86633663f5bdcce18a4b0a078f4ff0fb578e0a9dc3a41b4f91cc",
-      "size": 2355,
+      "sha256": "3cf8e94db218c97c3f83ddcf29113c31368e339f02b6f86b9477c0876ad22667",
+      "size": 2300,
       "source": "qml/components/osd/tansu-osd/Main.qml"
     },
     {
@@ -15902,16 +15902,16 @@
       "destination": "qml/modules/tansu/quickPanel/QuickPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3e6ecc939d2f9827401a976f224032fb1da778f764913eaa8f557ba6616d23b7",
-      "size": 153437,
+      "sha256": "92f2eb7133e53070b2cd3dbe3cc7d7b05fa980f24b6b9113a5811dd1153b8b9d",
+      "size": 153508,
       "source": "qml/modules/tansu/quickPanel/QuickPanel.qml"
     },
     {
       "destination": "qml/modules/tansu/quickPanel/QuickPanelFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "08971141e3e949fddc0bb9e4f4d8324002456b48cb16114b16bdf228f046c282",
-      "size": 110373,
+      "sha256": "9e7089d6ba26c25f8e29b01e4113868cc95e1c8cd61fc314a685a0c15518e5e4",
+      "size": 110542,
       "source": "qml/modules/tansu/quickPanel/QuickPanelFace.qml"
     },
     {
@@ -15966,8 +15966,8 @@
       "destination": "qml/modules/tansu/quickPanel/VolumeSlider.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c16e5e3a9673d17a95ccaf9724649b1ca9212407814df92dbb71e29eac032e1a",
-      "size": 15279,
+      "sha256": "c2d89cecb745544ae7a36d3670ef1b6ce0dccbb4f73e7da40040e1325afe839d",
+      "size": 15390,
       "source": "qml/modules/tansu/quickPanel/VolumeSlider.qml"
     },
     {
@@ -17022,8 +17022,8 @@
       "destination": "qml/services/QuickSource.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6c06b3185d4f3b2a01c9850169966ce84cc94fe7316391137d0f62c58342a7e4",
-      "size": 29473,
+      "sha256": "cb781ac997f9765dd7b3190b79bfebbd869989b985114c0bfcc9041017fbf42a",
+      "size": 29765,
       "source": "qml/services/QuickSource.qml"
     },
     {
@@ -21628,7 +21628,7 @@
       ]
     },
     "desktop": {
-      "bytes": 47411266,
+      "bytes": 47411863,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
@@ -32862,7 +32862,7 @@
       ]
     },
     "osd/tansu-osd": {
-      "bytes": 3655019,
+      "bytes": 3654964,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -42864,5 +42864,5 @@
       "notifications"
     ]
   },
-  "version": "3.1.5"
+  "version": "3.1.6"
 }

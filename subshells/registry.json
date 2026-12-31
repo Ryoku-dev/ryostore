@@ -10741,7 +10741,7 @@
       "id": "tansu",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "9e0eab92445f6574a349df5ffeca26162cc9a7b363d17e5e0dfc549f8cc49bfc",
+      "manifestSha256": "fcab4b9bc2955985a9ae8b59c2467b0b6af9ccfa804bb774fdda42289640e5e2",
       "metadata": {
         "standaloneBar": true
       },
@@ -10765,7 +10765,7 @@
           "name": "Tansu Monochrome"
         },
         "desktop": {
-          "bytes": 47411266,
+          "bytes": 47411863,
           "files": 2242,
           "name": "Tansu"
         },
@@ -10795,7 +10795,7 @@
           "name": "Tansu Notifications"
         },
         "osd/tansu-osd": {
-          "bytes": 3655019,
+          "bytes": 3654964,
           "files": 1810,
           "name": "Tansu OSD"
         },
@@ -10916,7 +10916,7 @@
       ],
       "upstream": "https://github.com/Blapples/SekaiPop",
       "upstreamTracked": true,
-      "version": "3.1.5",
+      "version": "3.1.6",
       "widgets": {
         "tansu-widgets": [
           {
