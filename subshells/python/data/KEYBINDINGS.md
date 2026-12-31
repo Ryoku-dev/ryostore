@@ -1297,16 +1297,16 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/wallpaper/WallpaperPicker.qml
 
-- L1779 `Shortcut { sequence: &quot;Left&quot;; enabled: window.visible &amp;&amp; !searchInput.hasFocus &amp;&amp; !window.isScrollingBlocked &amp;&amp; !window.isApplying; onActivated: window.stepToNextValidIndex(-1) }`; keys: LEFT (2e0df5b9789391ee)
-- L1780 `Shortcut { sequence: &quot;Right&quot;; enabled: window.visible &amp;&amp; !searchInput.hasFocus &amp;&amp; !window.isScrollingBlocked &amp;&amp; !window.isApplying; onActivated: window.stepToNextValidIndex(1) }`; keys: RIGHT (292aed895dc86fdb)
-- L1781 `Shortcut { sequence: &quot;Up&quot;; enabled: window.visible &amp;&amp; window.pickerStyle === &quot;grid&quot; &amp;&amp; !searchInput.hasFocus &amp;&amp; !window.isScrollingBlocked &amp;&amp; !window.isApplying; onActivated: window.stepVertical(-1) }`; keys: UP (42faa5c1093568c1)
-- L1782 `Shortcut { sequence: &quot;Down&quot;; enabled: window.visible &amp;&amp; window.pickerStyle === &quot;grid&quot; &amp;&amp; !searchInput.hasFocus &amp;&amp; !window.isScrollingBlocked &amp;&amp; !window.isApplying; onActivated: window.stepVertical(1) }`; keys: DOWN (28ee18403a49e6b4)
-- L1783 `Shortcut {`; keys: dynamic (676e51f559ae1b51)
-- L1784 `sequence: &quot;Return&quot;`; keys: RETURN (81edc1e0579e3e71)
-- L1793 `Shortcut {`; keys: dynamic (908ee6586dbbc50d)
-- L1794 `sequence: &quot;F&quot;`; keys: F (f15e66abf3bfcc66)
-- L1803 `Shortcut { sequence: &quot;Tab&quot;; enabled: window.visible &amp;&amp; !window.isApplying; onActivated: window.cycleFilter(1) }`; keys: TAB (922a0adc4488052d)
-- L1804 `Shortcut { sequence: &quot;Backtab&quot;; enabled: window.visible &amp;&amp; !window.isApplying; onActivated: window.cycleFilter(-1) }`; keys: BACKTAB (048ed0e8e8692443)
+- L1821 `Shortcut { sequence: &quot;Left&quot;; enabled: window.visible &amp;&amp; !searchInput.hasFocus &amp;&amp; !window.isScrollingBlocked &amp;&amp; !window.isApplying; onActivated: window.stepToNextValidIndex(-1) }`; keys: LEFT (2e0df5b9789391ee)
+- L1822 `Shortcut { sequence: &quot;Right&quot;; enabled: window.visible &amp;&amp; !searchInput.hasFocus &amp;&amp; !window.isScrollingBlocked &amp;&amp; !window.isApplying; onActivated: window.stepToNextValidIndex(1) }`; keys: RIGHT (292aed895dc86fdb)
+- L1823 `Shortcut { sequence: &quot;Up&quot;; enabled: window.visible &amp;&amp; window.pickerStyle === &quot;grid&quot; &amp;&amp; !searchInput.hasFocus &amp;&amp; !window.isScrollingBlocked &amp;&amp; !window.isApplying; onActivated: window.stepVertical(-1) }`; keys: UP (42faa5c1093568c1)
+- L1824 `Shortcut { sequence: &quot;Down&quot;; enabled: window.visible &amp;&amp; window.pickerStyle === &quot;grid&quot; &amp;&amp; !searchInput.hasFocus &amp;&amp; !window.isScrollingBlocked &amp;&amp; !window.isApplying; onActivated: window.stepVertical(1) }`; keys: DOWN (28ee18403a49e6b4)
+- L1825 `Shortcut {`; keys: dynamic (676e51f559ae1b51)
+- L1826 `sequence: &quot;Return&quot;`; keys: RETURN (81edc1e0579e3e71)
+- L1835 `Shortcut {`; keys: dynamic (908ee6586dbbc50d)
+- L1836 `sequence: &quot;F&quot;`; keys: F (f15e66abf3bfcc66)
+- L1845 `Shortcut { sequence: &quot;Tab&quot;; enabled: window.visible &amp;&amp; !window.isApplying; onActivated: window.cycleFilter(1) }`; keys: TAB (922a0adc4488052d)
+- L1846 `Shortcut { sequence: &quot;Backtab&quot;; enabled: window.visible &amp;&amp; !window.isApplying; onActivated: window.cycleFilter(-1) }`; keys: BACKTAB (048ed0e8e8692443)
 
 ### qml/widgets/WidgetPicker.qml
 

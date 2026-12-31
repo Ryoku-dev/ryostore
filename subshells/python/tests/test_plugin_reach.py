@@ -1,10 +1,23 @@
 #!/usr/bin/env python3
 """Nothing a plugin adds may be dropped without a word: a widget once installed and did nothing."""
 import re
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
 QML = Path(__file__).resolve().parents[1] / "qml"
+
+
+# Two pages from a plugin, then an empty one: the worker yields each picture once and stops.
+PAGES = """
+import search_worker as w
+answers = [[{"image": "https://a/1.png"}], [{"image": "https://a/1.png"}, {"image": "https://a/2.png"}], []]
+w.emit_event = lambda event: w.PAGES.put(answers.pop(0))
+w.is_stopped = lambda control: False
+for item in w.iter_plugin_results(1, "", {}):
+    print(item["image"])
+"""
 
 
 def read(name):
@@ -41,6 +54,14 @@ class PluginReach(unittest.TestCase):
         self.assertIn("askSources(true, requestKey", lyrics)
         self.assertIn("askSources(false, session.key", lyrics)
         self.assertIn("if (root.afterSources) root.afterSources();", lyrics)
+
+    def test_a_plugin_wallpaper_source_answers_the_search_script(self):
+        picker = read("wallpaper/WallpaperPicker.qml")
+        self.assertIn('window.sendSearchCommand("page " + JSON.stringify(results));', picker)
+        self.assertIn("window.askSource(msg.page", picker)
+        out = subprocess.run([sys.executable, "-B", "-c", PAGES], capture_output=True, text=True, timeout=60,
+                             cwd=QML / "scripts/wallpaper")
+        self.assertEqual(out.stdout.split(), ["https://a/1.png", "https://a/2.png"], out.stderr)
 
 
 if __name__ == "__main__":

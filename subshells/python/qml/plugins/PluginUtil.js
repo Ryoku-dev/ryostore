@@ -2,7 +2,7 @@
 
 // Ryoku: places the maker's shell has and Python does not, because they are Ryoku's own
 // (the desktop's right-click, the wallpaper picker, the screenshot tool) or not ported.
-var unshownPlaces = ["desktop.menu", "screenshot.qr", "screenshot.tool", "wallpaper.filter", "wallpaper.item", "wallpaper.source"];
+var unshownPlaces = ["desktop.menu", "screenshot.qr", "screenshot.tool", "wallpaper.filter", "wallpaper.item"];
 
 function fileUrl(path) {
     return "file://" + encodeURI(String(path)).replace(/#/g, "%23").replace(/\?/g, "%3F");
