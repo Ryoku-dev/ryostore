@@ -1312,8 +1312,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/IiLinkService.qml
 
-- L6511 `IpcHandler {`; keys: dynamic (4e81a7f11a734849)
-- L6751 `IpcHandler {`; keys: dynamic (d1bcc080add43b69)
+- L6515 `IpcHandler {`; keys: dynamic (4e81a7f11a734849)
+- L6755 `IpcHandler {`; keys: dynamic (d1bcc080add43b69)
 
 ### qml/services/KdeConnectService.qml
 

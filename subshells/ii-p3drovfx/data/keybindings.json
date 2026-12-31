@@ -10727,7 +10727,7 @@
         {
           "id": "4e81a7f11a734849",
           "source": "qml/services/IiLinkService.qml",
-          "line": 6511,
+          "line": 6515,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "iiLink"
@@ -10735,14 +10735,14 @@
         {
           "id": "d1bcc080add43b69",
           "source": "qml/services/IiLinkService.qml",
-          "line": 6751,
+          "line": 6755,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "phoneShare"
         }
       ],
       "path": "qml/services/IiLinkService.qml",
-      "sha256": "8202fa00c67f777b3268f411837e48adeba8a0504330c2b1448c65502170dd34"
+      "sha256": "3e914a4dfce5ebbdcbc050646fff866175e93a2b3029e7fab41949682ce658cd"
     },
     {
       "inventory": [
