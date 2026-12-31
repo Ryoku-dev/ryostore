@@ -178,6 +178,7 @@ HyprSubPage {
         Layout.preferredWidth: 1
         Layout.columnSpan: offer.index === 0 && ExtensionManager.available.length % 2 === 1 ? discoverTiles.columns : 1
         implicitHeight: page.noteFor(offer.modelData.repo) !== "" ? 244 : 200
+        note: page.noteFor(offer.modelData.repo)
 
         symbol: offer.modelData.icon
         shapeOff: offer.engaged ? MaterialShape.Shape.Cookie12Sided : MaterialShape.Shape.Cookie7Sided
@@ -200,14 +201,6 @@ HyprSubPage {
                 extraVisibleCondition: verifiedHover.hovered
                 text: Translation.tr("Verified")
             }
-        }
-        StyledText {
-            Layout.fillWidth: true
-            visible: text !== ""
-            text: page.noteFor(offer.modelData.repo)
-            wrapMode: Text.WordWrap
-            font.pixelSize: Appearance.font.pixelSize.smaller
-            color: offer.colContent
         }
         StyledText {
             Layout.fillWidth: true
@@ -245,6 +238,7 @@ HyprSubPage {
         // The first one takes the whole row when the rest would leave a hole at the end.
         Layout.columnSpan: tile.index === 0 && ExtensionManager.ids.length % 2 === 1 ? tiles.columns : 1
         implicitHeight: page.noteFor(tile.entry.repoUrl) !== "" ? 244 : 200
+        note: page.noteFor(tile.entry.repoUrl)
         enabled: !ExtensionManager.busy
         // Ryoku: it can only work inside Hyprland, so elsewhere there is no switch.
         readonly property bool usable: tile.modelData !== "hyprimate" || HyprlandData.onHyprland
@@ -264,14 +258,6 @@ HyprSubPage {
             HyprNavigation.open(page, Qt.resolvedUrl("HyprExtensionSettingsPage.qml"));
         }
 
-        StyledText {
-            Layout.fillWidth: true
-            visible: text !== ""
-            text: page.noteFor(tile.entry.repoUrl)
-            wrapMode: Text.WordWrap
-            font.pixelSize: Appearance.font.pixelSize.smaller
-            color: tile.colContent
-        }
         StyledText {
             Layout.fillWidth: true
             text: [tile.manifest.author, tile.manifest.version, tile.entry.isLocal ? Translation.tr("Local folder") : (tile.entry.commit ?? "").slice(0, 7)]
