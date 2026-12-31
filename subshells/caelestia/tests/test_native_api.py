@@ -662,6 +662,16 @@ Item {
         for fault in ("Caelestia.Newer", "Hologram", "Cpu.frequency", "no culling", "no onRowsShuffled", "list.explode", "Config.bar.nowhere"):
             self.assertIn(fault, text)
 
+    def test_every_wallpaper_transition_has_its_shader(self):
+        names = re.search(r'wallpaperTransition: root\._e\([^\[]*\[[^\]]*\], \[([^\]]*)\]',
+                          (QML / "config/GlobalConfig.qml").read_text())[1]
+        shaders = QML / "port/shaders"
+        files = dict(re.findall(r'property var (\w+): \(\{\s*url: Qt\.resolvedUrl\("([^"]+)"\)',
+                                (shaders / "Shaders.qml").read_text()))
+        for name in re.findall(r'"(\w+)"', names):
+            file = files.get(name[0].lower() + name[1:])
+            self.assertTrue(file and (shaders / file).is_file(), name)
+
 
 if __name__ == "__main__":
     unittest.main()

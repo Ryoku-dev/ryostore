@@ -59,7 +59,7 @@ Sizes, spacing, padding, rounding, font sizes and animation timings are upstream
 
 ## Ryoku handoffs
 
-- Wallpaper controls call `ryogami wallpaper`. The utilities' wallpaper playing switch holds or releases Ryogami's playback pause, and Nexus's "Display wallpaper" row opens Ryogami's settings: Ryogami always draws the wallpaper.
+- Wallpaper controls call `ryogami wallpaper`. The utilities' wallpaper playing switch holds or releases Ryogami's playback pause, and Nexus's "Display wallpaper" row opens Ryogami's settings: Ryoku always draws the wallpaper; on a Ryoku that hands a wallpaper change to the subshell, a new picture plays upstream's transition (Nexus > Wallpaper & style steps through the 27), and on an older one it changes as Ryoku changes it.
 - Nexus's Colours page lists the Caelestia schemes and M3 variants (as the launcher's `>scheme` and `>variant` do) and opens Ryoku's Style page for the colour source. Its Updates page shows Ryoku's update state and opens Ryoku Settings > Updates; its Plugins page opens Ryoku's add-ons and subshell parts.
 - The launcher's `>light` and `>dark`, and Nexus's Dark theme switch, set Ryoku's own light or dark.
 - Weather comes from Ryoku's daemon; Nexus's weather location row opens Ryoku Settings > Time & language.

@@ -1,5 +1,8 @@
 {
   "files": {
+    "bin/smart-scheme": {
+      "class": "ryoku-only"
+    },
     "data/colorschemes/caelestia-catppuccin-frappe.json": {
       "class": "ryoku-only"
     },
@@ -45,7 +48,25 @@
     "data/colorschemes/caelestia-nord.json": {
       "class": "ryoku-only"
     },
+    "data/colorschemes/caelestia-oldworld-oled.json": {
+      "class": "ryoku-only"
+    },
     "data/colorschemes/caelestia-oldworld.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-onedark-cool.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-onedark-darker.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-onedark-deep.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-onedark-warm.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-onedark-warmer.json": {
       "class": "ryoku-only"
     },
     "data/colorschemes/caelestia-onedark.json": {
@@ -67,6 +88,15 @@
       "class": "ryoku-only"
     },
     "data/colorschemes/caelestia-solarized.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-tokyonight-day.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-tokyonight-moon.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-tokyonight-storm.json": {
       "class": "ryoku-only"
     },
     "data/colorschemes/caelestia-tokyonight.json": {
@@ -91,6 +121,9 @@
       "class": "ryoku-only"
     },
     "data/presets/caelestia-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-dracula-light.json": {
       "class": "ryoku-only"
     },
     "data/presets/caelestia-dracula.json": {
@@ -132,7 +165,43 @@
     "data/presets/caelestia-nord.json": {
       "class": "ryoku-only"
     },
+    "data/presets/caelestia-oldworld-oled.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/caelestia-oldworld.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-cool-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-cool.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-darker-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-darker.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-deep-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-deep.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-warm-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-warm.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-warmer-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark-warmer.json": {
       "class": "ryoku-only"
     },
     "data/presets/caelestia-onedark.json": {
@@ -156,7 +225,19 @@
     "data/presets/caelestia-signature.json": {
       "class": "ryoku-only"
     },
+    "data/presets/caelestia-solarized-light.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/caelestia-solarized.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-tokyonight-day.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-tokyonight-moon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-tokyonight-storm.json": {
       "class": "ryoku-only"
     },
     "data/presets/caelestia-tokyonight.json": {
@@ -269,6 +350,208 @@
     "data/source/plugin/Config/utilitiesconfig.hpp": {
       "class": "identical",
       "upstream": "plugin/src/Caelestia/Config/utilitiesconfig.hpp"
+    },
+    "data/source/schemes/caelestia/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/caelestia/default/dark.txt"
+    },
+    "data/source/schemes/caelestia/default/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/caelestia/default/light.txt"
+    },
+    "data/source/schemes/catppuccin/default.txt": {
+      "class": "dropped"
+    },
+    "data/source/schemes/catppuccin/frappe/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/catppuccin/frappe/dark.txt"
+    },
+    "data/source/schemes/catppuccin/latte/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/catppuccin/latte/light.txt"
+    },
+    "data/source/schemes/catppuccin/macchiato/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/catppuccin/macchiato/dark.txt"
+    },
+    "data/source/schemes/catppuccin/mocha/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/catppuccin/mocha/dark.txt"
+    },
+    "data/source/schemes/darkgreen/default.txt": {
+      "class": "dropped"
+    },
+    "data/source/schemes/darkgreen/hard/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/darkgreen/hard/dark.txt"
+    },
+    "data/source/schemes/darkgreen/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/darkgreen/medium/dark.txt"
+    },
+    "data/source/schemes/dracula/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/dracula/default/dark.txt"
+    },
+    "data/source/schemes/dracula/default/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/dracula/default/light.txt"
+    },
+    "data/source/schemes/everblush/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/everblush/default/dark.txt"
+    },
+    "data/source/schemes/everforest/default.txt": {
+      "class": "dropped"
+    },
+    "data/source/schemes/everforest/hard/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/everforest/hard/dark.txt"
+    },
+    "data/source/schemes/everforest/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/everforest/medium/dark.txt"
+    },
+    "data/source/schemes/everforest/medium/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/everforest/medium/light.txt"
+    },
+    "data/source/schemes/everforest/soft/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/everforest/soft/dark.txt"
+    },
+    "data/source/schemes/gruvbox/default.txt": {
+      "class": "dropped"
+    },
+    "data/source/schemes/gruvbox/hard/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/gruvbox/hard/dark.txt"
+    },
+    "data/source/schemes/gruvbox/hard/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/gruvbox/hard/light.txt"
+    },
+    "data/source/schemes/gruvbox/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/gruvbox/medium/dark.txt"
+    },
+    "data/source/schemes/gruvbox/medium/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/gruvbox/medium/light.txt"
+    },
+    "data/source/schemes/gruvbox/soft/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/gruvbox/soft/dark.txt"
+    },
+    "data/source/schemes/gruvbox/soft/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/gruvbox/soft/light.txt"
+    },
+    "data/source/schemes/nord/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/nord/default/dark.txt"
+    },
+    "data/source/schemes/oldworld/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/oldworld/default/dark.txt"
+    },
+    "data/source/schemes/oldworld/oled/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/oldworld/oled/dark.txt"
+    },
+    "data/source/schemes/onedark/cool/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/cool/dark.txt"
+    },
+    "data/source/schemes/onedark/cool/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/cool/light.txt"
+    },
+    "data/source/schemes/onedark/darker/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/darker/dark.txt"
+    },
+    "data/source/schemes/onedark/darker/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/darker/light.txt"
+    },
+    "data/source/schemes/onedark/deep/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/deep/dark.txt"
+    },
+    "data/source/schemes/onedark/deep/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/deep/light.txt"
+    },
+    "data/source/schemes/onedark/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/default/dark.txt"
+    },
+    "data/source/schemes/onedark/default/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/default/light.txt"
+    },
+    "data/source/schemes/onedark/warm/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/warm/dark.txt"
+    },
+    "data/source/schemes/onedark/warm/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/warm/light.txt"
+    },
+    "data/source/schemes/onedark/warmer/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/warmer/dark.txt"
+    },
+    "data/source/schemes/onedark/warmer/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/onedark/warmer/light.txt"
+    },
+    "data/source/schemes/rosepine/dawn/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/rosepine/dawn/light.txt"
+    },
+    "data/source/schemes/rosepine/default.txt": {
+      "class": "dropped"
+    },
+    "data/source/schemes/rosepine/main/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/rosepine/main/dark.txt"
+    },
+    "data/source/schemes/rosepine/moon/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/rosepine/moon/dark.txt"
+    },
+    "data/source/schemes/shadotheme/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/shadotheme/default/dark.txt"
+    },
+    "data/source/schemes/solarized/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/solarized/default/dark.txt"
+    },
+    "data/source/schemes/solarized/default/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/solarized/default/light.txt"
+    },
+    "data/source/schemes/tokyonight/day/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/tokyonight/day/light.txt"
+    },
+    "data/source/schemes/tokyonight/default.txt": {
+      "class": "dropped"
+    },
+    "data/source/schemes/tokyonight/moon/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/tokyonight/moon/dark.txt"
+    },
+    "data/source/schemes/tokyonight/night/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/tokyonight/night/dark.txt"
+    },
+    "data/source/schemes/tokyonight/storm/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/lib:src/scheme/data/tokyonight/storm/dark.txt"
     },
     "qml/Scene.qml": {
       "class": "adapter"
@@ -570,7 +853,7 @@
     },
     "qml/components/widgets/WallpaperImpl.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": 3,
       "upstream": "components/widgets/WallpaperImpl.qml"
     },
     "qml/components/widgets/WavyTopRect.qml": {
@@ -1281,7 +1564,7 @@
     },
     "qml/modules/nexus/pages/AboutPage.qml": {
       "class": "patched",
-      "lines": 21,
+      "lines": 22,
       "upstream": "modules/nexus/pages/AboutPage.qml"
     },
     "qml/modules/nexus/pages/AppsPage.qml": {
@@ -1314,7 +1597,7 @@
     },
     "qml/modules/nexus/pages/ServicesPage.qml": {
       "class": "patched",
-      "lines": 14,
+      "lines": 5,
       "upstream": "modules/nexus/pages/ServicesPage.qml"
     },
     "qml/modules/nexus/pages/UpdatesPage.qml": {
@@ -1322,7 +1605,7 @@
     },
     "qml/modules/nexus/pages/WallpaperAndStyle.qml": {
       "class": "patched",
-      "lines": 15,
+      "lines": 31,
       "upstream": "modules/nexus/pages/WallpaperAndStyle.qml"
     },
     "qml/modules/nexus/pages/apps/AllApps.qml": {
@@ -1593,6 +1876,9 @@
     "qml/port/RyokuDaemon.qml": {
       "class": "adapter"
     },
+    "qml/port/WallpaperTransitions.qml": {
+      "class": "adapter"
+    },
     "qml/port/components/AnimatedRepeater.qml": {
       "class": "adapter"
     },
@@ -1752,10 +2038,16 @@
     "qml/port/scheme/SchemeOpener.qml": {
       "class": "adapter"
     },
+    "qml/port/scheme/SmartScheme.qml": {
+      "class": "adapter"
+    },
     "qml/port/scheme/Wallpapers.qml": {
       "class": "adapter"
     },
     "qml/port/scheme/qmldir": {
+      "class": "adapter"
+    },
+    "qml/port/scheme/smart.js": {
       "class": "adapter"
     },
     "qml/port/services/AudioCollector.qml": {
@@ -1818,19 +2110,175 @@
     "qml/port/shaders/Shaders.qml": {
       "class": "adapter"
     },
+    "qml/port/shaders/chromatic-bloom.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/chromatic-bloom.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/colour-distance.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/colour-distance.frag.qsb": {
+      "class": "adapter"
+    },
     "qml/port/shaders/crossfade.frag": {
       "class": "adapter"
     },
     "qml/port/shaders/crossfade.frag.qsb": {
       "class": "adapter"
     },
+    "qml/port/shaders/crosshatch.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/crosshatch.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/crosswarp.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/crosswarp.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/directional-wipe.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/directional-wipe.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/directional.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/directional.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/fade-colour.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/fade-colour.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/glitch-displace.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/glitch-displace.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/glitch.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/glitch.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/heat-melt.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/heat-melt.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/ink-splash.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/ink-splash.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/inkwell-drop.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/inkwell-drop.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/iris.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/iris.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/morph.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/morph.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/parametric-glitch.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/parametric-glitch.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/perlin.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/perlin.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/pixelate.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/pixelate.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/pixelfade-wave.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/pixelfade-wave.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/plasma-flow.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/plasma-flow.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/polka-dots-curtain.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/polka-dots-curtain.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/puzzle-right.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/puzzle-right.frag.qsb": {
+      "class": "adapter"
+    },
     "qml/port/shaders/qmldir": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/random-squares.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/random-squares.frag.qsb": {
       "class": "adapter"
     },
     "qml/port/shaders/roundedmask.frag": {
       "class": "adapter"
     },
     "qml/port/shaders/roundedmask.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/smoke.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/smoke.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/soft-warp-fade.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/soft-warp-fade.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/voronoi-shatter.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/voronoi-shatter.frag.qsb": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/zoom-blur-pull.frag": {
+      "class": "adapter"
+    },
+    "qml/port/shaders/zoom-blur-pull.frag.qsb": {
       "class": "adapter"
     },
     "qml/port/shapes/LICENSE": {
@@ -2000,18 +2448,19 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 461,
+  "patchedLines": 470,
   "revisions": {
     "caelestia-dots/cli": "b81a8da3e274355e629bc597083f7ad1df1676e7",
+    "caelestia-dots/lib": "e9b9fa652141e23f661cf44e0a8f60c3a0ac615e",
     "caelestia-dots/shell": "d4880a2b7a95968ff5797bb2846e501e5335f730"
   },
   "schema": 1,
   "summary": {
-    "adapter": 180,
-    "dropped": 2,
-    "identical": 46,
+    "adapter": 235,
+    "dropped": 8,
+    "identical": 92,
     "patched": 48,
-    "ryoku-only": 68,
+    "ryoku-only": 95,
     "transformed-only": 206
   }
 }

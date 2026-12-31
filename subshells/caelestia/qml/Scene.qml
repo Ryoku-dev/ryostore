@@ -143,6 +143,7 @@ Item {
             Daemons.GameMode {}
             Port.RyokuDaemon {}
             CaelestiaScheme.SmartScheme {}
+            Port.WallpaperTransitions {}
         }
     }
 }
