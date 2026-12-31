@@ -611,7 +611,6 @@ Item {
                                 // Opens the big tool: live preview of the shell in these colours.
                                 Rectangle {
                                     id: expandBtn
-                                    visible: false // Ryoku: the big Palette tool is not part of Tansu's port
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: 28
                                     height: 28
@@ -729,6 +728,7 @@ Item {
                         }
 
                         Item {
+                            visible: ThemeService.canApply
                             width: parent.width
                             height: applyBtn.implicitHeight
 

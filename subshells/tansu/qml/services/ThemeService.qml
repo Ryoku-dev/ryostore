@@ -88,6 +88,8 @@ Singleton {
     function customIdFor(colors) { return "" }
     function isCustom(id) { return false }
     function customName(id) { return "" }
+    // So the Palette tool and card offer no "Apply to theme" and list no saved themes.
+    readonly property bool canApply: false
     function renameCustom(id, name) { return false }
     function deleteCustom(id) { return false }
     readonly property var matugenPalette: null

@@ -219,7 +219,7 @@
     "sekaipop/modules/sekai/quickPanel/QuickPanel.qml"
   ],
   "budget": {
-    "maxPatchedLines": 1370
+    "maxPatchedLines": 1400
   },
   "derive": [],
   "enabled": true,
@@ -267,7 +267,6 @@
     "sekaipop/modules/sekai/lock/LockRing.qml": "Desktop-side lock transition of the standalone session lock; Ryoku's lock process owns locking.",
     "sekaipop/modules/sekai/lock/Lockscreen.qml": "Session lock, logind watcher and IPC of a standalone shell; Ryoku's lock process owns the lock and hosts the lockscreen entry.",
     "sekaipop/modules/sekai/lock/pam/**": "PAM configuration; Ryoku's lock process owns PAM.",
-    "sekaipop/modules/sekai/palette/**": "Palette tool driving matugen; Ryoku's palette owns colours.",
     "sekaipop/modules/sekai/regionSelector/**": "Region screenshot picker; Ryoku's screenshot tool owns capture.",
     "sekaipop/modules/sekai/settings/DisplayLayout.qml": "Display arrangement of the compositor settings page; Ryoku Settings owns displays.",
     "sekaipop/modules/sekai/settings/KeyCaps.qml": "Keybind capture of the compositor settings page; Ryoku Settings owns keyboard shortcuts.",

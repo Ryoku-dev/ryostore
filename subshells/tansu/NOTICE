@@ -38,8 +38,8 @@ Left out, with the reason recorded per path in the integration
   file names keep upstream's spelling so the files stay upstream's.
 - Upstream's bundled default wallpaper (third-party artwork).
 - The compositor keymaps and Hyprland configuration, the installers and updater,
-  the plugin system (store items never download or run plugin code), the
-  first-run tour, the on-screen keyboard, the keymap editor, the palette tool,
+  the first-run tour, the on-screen keyboard, the keymap editor, the palette
+  tool's "Apply to theme" and saved themes (Ryoku's colours are chosen in Hub),
   the region screenshot tool, the wallpaper layer, the desktop menu, Edit Desktop
   (Ryoku's Stage Editor), the session lock, logind watcher and PAM files (Ryoku's
   lock process), and the system, app, cursor, font, idle and Discord theming.
