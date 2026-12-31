@@ -430,8 +430,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "3be7c6bd2f94133eb03845d02cc58d7ea5a44209b1617e62f254077d820db469",
-      "size": 79584,
+      "sha256": "c67b370e2afeb05a0fc656867f40c81d549cae1abe9dc55450860dadd3c20f6e",
+      "size": 80104,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -670,8 +670,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f9d1d9e05f53f98574ec116488e8e3c519c699d7a842d2cc5abc7ae1d430abd6",
-      "size": 163910,
+      "sha256": "3c2fd2ed6e366cdd37ee30471b1d45ad871e85ec0d3bdaa1e6cec3bf1a2b89e2",
+      "size": 164837,
       "source": "data/keybindings.json"
     },
     {
@@ -5414,7 +5414,7 @@
       ]
     },
     "desktop": {
-      "bytes": 5141324,
+      "bytes": 5142771,
       "files": [
         "adapters/qml/hakuspace/components/settings/AdvancedSettingsPage.qml",
         "adapters/qml/hakuspace/components/settings/CaptureSettingsPage.qml",
