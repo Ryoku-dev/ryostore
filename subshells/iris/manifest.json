@@ -36478,8 +36478,8 @@
       "destination": "tests/test_bridges.py",
       "install": true,
       "mode": "0644",
-      "sha256": "5e8cb7e92adf20bccf6513bbcdb85df31bf227e8873967a3407dd8d66b56c877",
-      "size": 8899,
+      "sha256": "483909521c46c45cff7a94c10f5c1220bdbe173c99f37cfdd3ff47ca8d882e1a",
+      "size": 9758,
       "source": "tests/test_bridges.py"
     },
     {
@@ -36526,8 +36526,8 @@
       "destination": "tests/test_payload.py",
       "install": true,
       "mode": "0644",
-      "sha256": "62d24cf22b4e53eb0ad28642e5a165ece43a032b2d7c839b3e5cbd3b5cefe7af",
-      "size": 8073,
+      "sha256": "34261bca538c49b3a5ac673b89de7f11504ec52f12eb7265230e689029f9865f",
+      "size": 8266,
       "source": "tests/test_payload.py"
     },
     {
@@ -38840,7 +38840,7 @@
       ]
     },
     "desktop": {
-      "bytes": 83898912,
+      "bytes": 83899964,
       "files": [
         "data/KEYBINDINGS.md",
         "data/SETTINGS.md",
