@@ -9,6 +9,7 @@ import nomarchy.Commons
 import nomarchy.Commons as Commons
 import nomarchy.Ui
 import shell.services as Ryoku
+import Ryoku.Ui.Singletons as RyokuUi
 
 import nomarchy
 import "plugins/bar"
@@ -1147,7 +1148,7 @@ Item {
     if (id === "omarchy.menu") return false
     if (id === "omarchy.osd") return shell.extrasEnabled && (Ryoku.Config.nomarchy?.osd ?? true)
     if (id === "omarchy.reminders") return false
-    if (["omarchy.emojis", "omarchy.image-picker"].includes(id)) return shell.extrasEnabled
+    if (["omarchy.emojis", "omarchy.image-picker", "omarchy.theme-browser"].includes(id)) return shell.extrasEnabled
     return shell.barEnabled || shell.extrasEnabled
   }
   onExtrasEnabledChanged: { _syncServices(); syncPanelEntries() }
@@ -1629,6 +1630,7 @@ Item {
           // state off `service`. Hand them the matching singleton if one was
           // loaded.
           if ("service" in item) item.service = shell.serviceFor(panelEntry.pluginId)
+          if ("ryokuWallpaperLabel" in item) item.ryokuWallpaperLabel = RyokuUi.I18n.tr("Wallpaper (Ryoku)")
           shell.registerPanelLoader(panelEntry.pluginId, this)
         }
         onStatusChanged: {

@@ -1,6 +1,6 @@
 id = "nomarchy"
 name = "Nomarchy"
-version = "1.4.4"
+version = "1.5.0"
 summary = "Omarchy's plugin-driven bar and panels adapted to Ryoku"
 description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own."
 license = "MIT"
@@ -62,6 +62,22 @@ name = "Nomarchy clipboard"
 description = "Omarchy's clipboard picker using Ryoku's clipboard history."
 entry = "qml/components/clipboard/nomarchy-clipboard/Main.qml"
 include = ["qml/plugins/clipboard", "qml/services/AppLibrary.qml", "qml/services/desktop-entries.sh", "bin/run-local"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]
+
+[[provides.lockscreen]]
+id = "nomarchy-lock"
+name = "Nomarchy lock screen"
+description = "Omarchy's lock screen look over your wallpaper, inside Ryoku's lock."
+entry = "qml/components/lockscreen/nomarchy-lock/Main.qml"
+include = ["qml/plugins/lock", "qml/services/AppLibrary.qml", "qml/services/desktop-entries.sh", "bin/run-local"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]
+
+[[provides.polkit]]
+id = "nomarchy-polkit"
+name = "Nomarchy password prompt"
+description = "Omarchy's password card, with the mark of the coding agent asking, on Ryoku's polkit agent."
+entry = "qml/components/polkit/nomarchy-polkit/Main.qml"
+include = ["qml/plugins/agents/assets", "qml/services/AppLibrary.qml", "qml/services/desktop-entries.sh", "bin/run-local"]
 exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]
 
 [[provides.preset]]

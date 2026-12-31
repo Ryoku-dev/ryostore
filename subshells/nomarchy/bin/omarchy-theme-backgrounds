@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Omarchy's theme pictures, got on a click from the maker's own repository and set through Ryogami.
+
+    omarchy-theme-backgrounds get [theme|all]   download, checked against data/backgrounds.json
+    omarchy-theme-backgrounds apply <theme>     show the theme's first picture, if it has any
+    omarchy-theme-backgrounds next              the current theme's next picture
+    omarchy-theme-backgrounds restore [--check] the person's own wallpaper back, if ours still shows
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import community_parts as parts  # noqa: E402
+
+
+def xdg(name, fallback):
+    value = os.environ.get(name) or ""
+    return Path(value) if os.path.isabs(value) else Path.home() / fallback
+
+
+CATALOG = json.loads((Path(__file__).resolve().parent.parent / "data/backgrounds.json").read_text())
+STATE = xdg("XDG_STATE_HOME", ".local/state") / "ryoku/subshells/nomarchy"
+CONFIG = xdg("XDG_CONFIG_HOME", ".config")
+
+
+def say(text):
+    print(text)
+    if command := shutil.which("notify-send"):
+        subprocess.run([command, "-a", "Nomarchy", "Theme pictures", text], check=False, timeout=10)
+
+
+def current_theme():
+    try:
+        return (STATE / "current/theme.name").read_text().strip()
+    except OSError:
+        return ""
+
+
+def pictures(theme):
+    if not theme or "/" in theme or theme.startswith("."):
+        return []
+    home = parts.home_of("nomarchy")
+    folders = [CONFIG / "omarchy/backgrounds" / theme, home / "packs" / f"bg-{theme}", home / "themes" / theme / "backgrounds"]
+    return [str(f) for folder in folders for f in sorted(folder.glob("*"))
+            if f.suffix.lower() in (".webp", ".jpg", ".jpeg", ".png") and f.is_file()]
+
+
+def get(wanted):
+    themes = sorted(CATALOG["themes"]) if wanted == "all" else [wanted or current_theme()]
+    home = parts.home_of("nomarchy")
+    todo = [(t, n, h) for t in themes for n, h in CATALOG["themes"].get(t, {}).items()
+            if not (f := home / "packs" / f"bg-{t}" / n).is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != h]
+    if not todo:
+        say("All of them are here already." if any(t in CATALOG["themes"] for t in themes)
+            else f"Omarchy has no pictures for {themes[0] or 'this theme'} that can be offered.")
+    else:
+        say(f"Getting {len(todo)} pictures from github.com/{CATALOG['repo']} ({CATALOG['license']}).")
+        for theme, name, digest in todo:
+            url = f"https://raw.githubusercontent.com/{CATALOG['repo']}/{CATALOG['commit']}/{theme}/{name}"
+            try:
+                parts.run(["nomarchy", "fetch", f"bg-{theme}", name, url, digest])
+            except (parts.Refused, OSError) as error:
+                say(f"Stopped at {theme}/{name}: {error}")
+                return 1
+        say(f"{len(todo)} pictures added.")
+    apply(current_theme())
+    return 0
+
+
+def shown():
+    """Each screen's wallpaper as Ryogami records it."""
+    cache = ""
+    try:
+        cache = json.loads((CONFIG / "ryoku/ryogami.json").read_text())["paths"]["cache"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    folder = Path(os.path.expanduser(cache)) if cache else xdg("XDG_CACHE_HOME", ".cache") / "ryogami"
+    try:
+        outputs = json.loads((folder / "outputs.json").read_text())
+        # Ryogami writes paths under HOME with "~".
+        return {s: os.path.expanduser(r["path"]) for s, r in outputs.items() if r.get("path")}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def read_record():
+    try:
+        return json.loads((STATE / "wallpaper.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def put(screen, path):
+    subprocess.run(["ryogami", "wallpaper", "set", "--screen", screen, path], check=True, timeout=60)
+
+
+def theirs(record, now):
+    """What each screen goes back to. "*" is every screen without its own entry, and setting
+    it drops those entries, so what was there before is carried along with each later pick."""
+    picks = {s: p for s, p in now.items() if p != record.get("set")}
+    return now if not now or "*" in picks else {**record.get("before", {}), **picks}
+
+
+def show(path):
+    if not shutil.which("ryogami"):
+        say("Setting a wallpaper needs Ryogami, which is not running here.")
+        return 1
+    record = read_record()
+    before = theirs(record, shown()) or record.get("before", {})
+    put("*", path)
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "wallpaper.json").write_text(json.dumps({"before": before, "set": path}) + "\n")
+    return 0
+
+
+def apply(theme):
+    found = pictures(theme)
+    return show(found[0]) if found else 0
+
+
+def following():
+    found = pictures(current_theme())
+    if not found:
+        say("This theme has no pictures yet. Get them under Appearance > Background.")
+        return 0
+    last = read_record().get("set")
+    return show(found[(found.index(last) + 1) % len(found)] if last in found else found[0])
+
+
+def restore(check=False):
+    record, now = read_record(), shown()
+    ours = [screen for screen, path in now.items() if record and path == record.get("set")]
+    if check:
+        return 1 if ours else 0
+    if ours:
+        back = theirs(record, now)
+        # "*" first, then the screens that had or picked their own; without it, only ours.
+        for screen in sorted(back if "*" in ours else ours, key=lambda s: s != "*"):
+            path = back.get(screen) or back.get("*")
+            if path and os.path.isfile(path):
+                put(screen, path)
+    (STATE / "wallpaper.json").unlink(missing_ok=True)
+    return 0
+
+
+def main(args):
+    command, rest = (args[0] if args else ""), args[1:]
+    if command == "get":
+        return get(rest[0] if rest else "")
+    if command == "apply" and rest:
+        return apply(rest[0])
+    if command == "next":
+        return following()
+    if command == "restore":
+        return restore("--check" in rest)
+    if command == "has":
+        return 0 if pictures(current_theme()) else 1
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

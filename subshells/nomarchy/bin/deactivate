@@ -27,6 +27,9 @@ for path in "$data_home" "$local_bin"; do
   }
 done
 
+# The person's own wallpaper back, if a theme picture of ours still shows.
+python3 "$RYOKU_ITEM_DIR/bin/omarchy-theme-backgrounds" restore $( (( check )) && echo --check ) || { (( ! check )) || exit 1; }
+
 for link in "$local_bin"/omarchy "$local_bin"/omarchy-*; do
   [[ -L $link ]] || continue
   target=$(readlink -- "$link")

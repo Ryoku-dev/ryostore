@@ -48,11 +48,11 @@ preferences without replacing canonical files. See README.md for the entry map.
 No Omarchy trademark, logo or endorsement is claimed. Omarchy is not responsible
 for this modified port.
 
-Omarchy's theme backgrounds (themes/<name>/backgrounds/) are not included, and
-the theme presets set no wallpaper. The images are third-party artwork that
-Omarchy publishes without a licence for each image (for example
-catppuccin/1-totoro.webp and lumon/01-united-in-severance.webp). Omarchy's MIT
-licence covers its own work, not that art.
+Omarchy's theme backgrounds are not included, and the theme presets set no
+wallpaper. On a click, the pictures listed in data/backgrounds.json are fetched
+from omacom/omarchy-themes-backgrounds (MIT). Pictures whose owner is plainly
+someone else (for example catppuccin/1-totoro.webp and
+lumon/01-united-in-severance.webp) are not offered.
 
 The Omarchy OSD's `osd` IPC target (plugins/osd/Osd.qml), which Ryoku answers
 itself, is `nomarchy-osd`; the omarchy-shell helpers and the app library's

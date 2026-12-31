@@ -21,7 +21,7 @@ valid_id() { [[ $1 =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && $1 != *..* ]]; }
 # Added plugins: fetched at a fixed commit, one switch for all, gone with the subshell.
 parts=${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/nomarchy/parts
 warning='Made by others, not checked by Ryoku. It runs with your rights.'
-# Until Ryoku deletes them with the subshell itself (desktop 8cb25934a), say how.
+# Until Ryoku deletes them with the subshell itself (desktop 18276e92e), say how.
 before_removing='Before removing Nomarchy, use Setup > Plugins > Remove All Added Plugins: removing it alone leaves them on disk.'
 helper() {
   local out
