@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "647d864eecd01d94b552b0ab3ce6b230cede75dc",
+  "from": "a04cf9dfe05a7b69230bb7ddf8049adb0c895e28",
   "rices": [
     {
       "id": "bernina",
@@ -15404,7 +15404,7 @@
         }
       },
       "unstable": {
-        "commit": "862c91e1f284f0f2ae60e234e08bcf93e84bfc92",
+        "commit": "a04cf9dfe05a7b69230bb7ddf8049adb0c895e28",
         "row": {
           "accent": "#c75a2b",
           "author": "37signals LLC and Omarchy contributors, Noctalia contributors",
@@ -15412,7 +15412,7 @@
           "id": "nomarchy",
           "license": "MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "edd22b1d1a17e3009db874dec9cffbf9d3aecb038f5ef5adfec9f01171182d93",
+          "manifestSha256": "352c81256b93e59f377e1d37c5c6d79bbc29fbc61d49041ffbf54db503ae9c14",
           "metadata": {
             "standaloneBar": true
           },
@@ -15546,7 +15546,7 @@
               "name": "White"
             },
             "desktop": {
-              "bytes": 26965489,
+              "bytes": 26966327,
               "files": 731,
               "name": "Nomarchy"
             },
