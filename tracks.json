@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "365850aeccbe9acf6080f0169021d2b89f96be34",
+  "from": "c4bd74ed7ffe4e41bbf7c54b293a4ead00a8ebd5",
   "rices": [
     {
       "id": "bernina",
@@ -15430,7 +15430,7 @@
         }
       },
       "unstable": {
-        "commit": "bba70c44db533def4e4fa7f25d6722c8c43641a2",
+        "commit": "c4bd74ed7ffe4e41bbf7c54b293a4ead00a8ebd5",
         "row": {
           "accent": "#c75a2b",
           "author": "37signals LLC and Omarchy contributors, Noctalia contributors",
@@ -15438,7 +15438,7 @@
           "id": "nomarchy",
           "license": "MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "fc745969c2b3390912c2e9a58af0f843d077b7c8ffa7d42efecc4dfcf7f32684",
+          "manifestSha256": "7bd237b504c7ed087e65f4751a26124c3dc5c11f310950f56bb13621ba01d8bf",
           "metadata": {
             "standaloneBar": true
           },
@@ -15447,7 +15447,7 @@
           "origin": "upstream",
           "parts": {
             "bar": {
-              "bytes": 9318080,
+              "bytes": 9318088,
               "files": 610,
               "name": "Nomarchy"
             },
@@ -15572,17 +15572,17 @@
               "name": "White"
             },
             "desktop": {
-              "bytes": 27355017,
+              "bytes": 27355025,
               "files": 749,
               "name": "Nomarchy"
             },
             "dock/nomarchy-dock": {
-              "bytes": 6518626,
+              "bytes": 6518634,
               "files": 343,
               "name": "Nomarchy Dock"
             },
             "launcher/nomarchy": {
-              "bytes": 6554285,
+              "bytes": 6554293,
               "files": 342,
               "name": "Nomarchy"
             },
@@ -15607,7 +15607,7 @@
               "name": "Nomarchy password prompt"
             },
             "powerMenu/nomarchy-system": {
-              "bytes": 6553665,
+              "bytes": 6553673,
               "files": 341,
               "name": "Nomarchy"
             },
