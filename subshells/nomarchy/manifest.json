@@ -1326,8 +1326,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "d17d689a9b77fd9a9ae25c861f959c8ef843461a77e6776f216190f04b4ce3e5",
-      "size": 109243,
+      "sha256": "a9c2544619f053e1690c792da968273c8f0203517a528aa73414636befebbeb7",
+      "size": 109541,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -2390,8 +2390,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "6c29523cdafa0d8d7858fd38052fc44eb92980c499443ba03df5f612cef4c3c8",
-      "size": 205321,
+      "sha256": "2adab0cdf0064543b7acffad3c82337f1e4e4db11d669d19b7189447f0b8d310",
+      "size": 205861,
       "source": "data/keybindings.json"
     },
     {
@@ -6647,7 +6647,7 @@
       ]
     },
     "desktop": {
-      "bytes": 26965489,
+      "bytes": 26966327,
       "files": [
         "bin/community_parts.py",
         "bin/nomarchy-plugins",
