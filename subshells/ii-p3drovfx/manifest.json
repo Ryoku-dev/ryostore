@@ -6766,7 +6766,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "b848f42540fd8a8491f8166c2b86ca6eb8b632f0b384c207727f44ad49c524e0",
+      "sha256": "86cc08b76fa5ebdb75226a8b1ad6a70c1ed00acbd4dcdede4437f5c1e053f1cd",
       "size": 18402,
       "source": "item.toml"
     },
@@ -21254,8 +21254,8 @@
       "destination": "qml/components/lockscreen/ii-p3drovfx-lock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e913d8b0d498d9f42ab40c5d00298bcee6ee2be07a4a665c79409acfcda24fdf",
-      "size": 3112,
+      "sha256": "d850ff47e039b894c323bb66190d11dba52cc1ca033f68cdef01fd422aaaf563",
+      "size": 3785,
       "source": "qml/components/lockscreen/ii-p3drovfx-lock/Main.qml"
     },
     {
@@ -56075,6 +56075,14 @@
       "source": "tests/imports.test.mjs"
     },
     {
+      "destination": "tests/lock-adapter.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "95e84a15c9fcc0b9db04c4b0cd71a8886c9bd1a7e2ec28e72c3d7ae46b68f601",
+      "size": 647,
+      "source": "tests/lock-adapter.test.mjs"
+    },
+    {
       "destination": "tests/music-build.test.mjs",
       "install": true,
       "mode": "0644",
@@ -62323,7 +62331,7 @@
       ]
     },
     "desktop": {
-      "bytes": 101763162,
+      "bytes": 101764482,
       "files": [
         "data/KEYBINDINGS.md",
         "data/apps.json",
@@ -65170,6 +65178,7 @@
         "tests/arithmetic.test.mjs",
         "tests/click-only.test.mjs",
         "tests/imports.test.mjs",
+        "tests/lock-adapter.test.mjs",
         "tests/music-build.test.mjs",
         "tests/no-default-offer.test.mjs",
         "tests/paths.test.mjs",
@@ -65451,7 +65460,7 @@
       ]
     },
     "lockscreen/ii-p3drovfx-lock": {
-      "bytes": 52665128,
+      "bytes": 52665801,
       "files": [
         "qml/components/lockscreen/ii-p3drovfx-lock/Main.qml",
         "qml/components/lockscreen/ii-p3drovfx-lock/qmldir"
@@ -83679,5 +83688,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.3.10"
+  "version": "1.3.11"
 }

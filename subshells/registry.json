@@ -3188,7 +3188,7 @@
       "id": "ii-p3drovfx",
       "license": "GPL-3.0-only AND Apache-2.0 AND MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "4a5eaad4bb0260cad0c261753d0c61a95f2d93803a15ad9f3a0b8bd6ef7c41f5",
+      "manifestSha256": "a23c835acec2fd51d928c9a2f26c73368e341c9dc38f752a697a80d1a64e2403",
       "metadata": {
         "standaloneBar": true
       },
@@ -3547,8 +3547,8 @@
           "name": "Zen Garden"
         },
         "desktop": {
-          "bytes": 101763162,
-          "files": 7021,
+          "bytes": 101764482,
+          "files": 7022,
           "name": "ii-p3drovfx"
         },
         "desktopWidgets/ii-p3drovfx-widgets": {
@@ -3582,7 +3582,7 @@
           "name": "Waffle Start menu"
         },
         "lockscreen/ii-p3drovfx-lock": {
-          "bytes": 52665128,
+          "bytes": 52665801,
           "files": 4166,
           "name": "ii lock screen"
         },
@@ -4329,7 +4329,7 @@
       ],
       "upstream": "https://github.com/P3DROVFX/ii-p3drovfx",
       "upstreamTracked": true,
-      "version": "1.3.10",
+      "version": "1.3.11",
       "widgets": {
         "ii-p3drovfx-widgets": [
           {

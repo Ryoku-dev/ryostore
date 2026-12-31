@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import "../../.."
 import "../../../modules/common"
 import "../../../modules/common/panels/lock"
 import "../../../modules/ii/lock"
@@ -76,10 +77,28 @@ Item {
         }
     }
 
-    Component.onCompleted: MaterialThemeLoader.reapplyTheme()
+    // Ryoku: upstream's LockScreen says the session is locked. Without that ii
+    // keeps everything it draws off the screen, and the lock is black.
+    Component.onCompleted: {
+        MaterialThemeLoader.reapplyTheme();
+        GlobalStates.screenLocked = true;
+    }
 
-    LockSurface {
+    Loader {
+        id: surface
         anchors.fill: parent
-        context: lockContext
+        focus: true
+        sourceComponent: LockSurface {
+            context: lockContext
+            screenName: root.screen?.name ?? ""
+        }
+    }
+
+    // Ryoku: never an empty lock. A surface still faded out here is dropped, its
+    // password field with it, and Ryoku's own lock screen takes over (1.5 s).
+    Timer {
+        running: true
+        interval: 1200
+        onTriggered: if (!(surface.item?.edgeProgress > 0)) surface.active = false
     }
 }
