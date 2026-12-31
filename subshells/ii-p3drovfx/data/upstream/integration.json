@@ -63,6 +63,22 @@
       "reason": "Ryoku seam: the preset in use is the theme Ryoku applied last (its shells index's lookApplied) and reverting is there while Ryoku keeps the user's own look, instead of presets.sh's marker file in ~/.config/illogical-impulse.",
       "replaces": "services/PresetStore.qml",
       "target": "qml/services/PresetStore.qml"
+    },
+    {
+      "reason": "Free dot font that stands in for the fonts the Store may not ship.",
+      "target": "qml/assets/fonts/Doto*"
+    },
+    {
+      "reason": "Ryoku's helper for parts made by others: fetch at a commit, unpack safely, switch off after a crash at load.",
+      "target": "data/scripts/community_parts.py"
+    },
+    {
+      "reason": "The maker's unlicensed fonts, fetched on a click.",
+      "target": "qml/modules/common/MakerFonts.qml"
+    },
+    {
+      "reason": "The click for the maker's fonts.",
+      "target": "qml/modules/common/widgets/MakerFontButton.qml"
     }
   ],
   "bindingSources": [],
@@ -232,7 +248,7 @@
     "modules/settings/configs/power/ChargeLimit*.qml": "The charge limit pages; Ryoku owns power settings.",
     "services/IdleTimeouts.qml": "Rewrites hypridle.conf; Ryoku's Settings owns the lock and suspend timers.",
     "modules/settings/configs/power/IdleTimeoutsConfig.qml": "The page for those timers; Ryoku's Settings owns them.",
-    "scripts/hyprland/idle_timeouts.py": "Rewrites hypridle.conf; Ryoku owns it.",
+    "scripts/hyprland/idle_timeouts.py": "Rewrites the compositor's idle settings; Ryoku owns idle.",
     "modules/common/video/MpvEngine.qml": "Needs the compiled MpvPlayer plugin, which Ryoku does not ship; the player uses QtMultimedia.",
     "modules/common/video/VideoSeekPreview.qml": "Seek pictures from the same plugin.",
     "modules/common/video/tests/**": "Upstream's developer tests; the item never runs them.",
@@ -246,8 +262,10 @@
     "scripts/health/install-missing-libs.sh": "Installs or builds as root; the store refuses privilege escalation in item scripts.",
     "scripts/videos/build-mpv-wallpaper-plugin.sh": "Downloads, builds and installs a plugin; Ryogami owns the wallpaper.",
     "scripts/wallpapers/build-sand-transition-plugin.sh": "Downloads, builds and installs a plugin; Ryogami owns the wallpaper.",
-    "scripts/hyprland/idle_timeouts.py": "Rewrites the compositor's idle settings; Ryoku owns idle.",
-    "scripts/iiLink/web/**": "A prebuilt minified web page the phone link serves; it cannot be screened or rebuilt here."
+    "scripts/iiLink/web/**": "A prebuilt minified web page the phone link serves; it cannot be screened or rebuilt here.",
+    "assets/fonts/Ndot57-Regular.otf": "Nothing's font, for Nothing brand materials only: not passed on.",
+    "assets/fonts/LED Dot-Matrix.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml).",
+    "assets/fonts/nagasaki.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml)."
   },
   "identityExclusions": {},
   "origin": "upstream",

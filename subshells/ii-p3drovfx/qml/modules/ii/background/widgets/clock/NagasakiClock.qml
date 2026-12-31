@@ -17,7 +17,7 @@ Item {
 
     FontLoader {
         id: nagasakiFont
-        source: "file://" + Directories.assetsPath + "/fonts/nagasaki.ttf"
+        source: MakerFonts.nagasaki
     }
 
     Rectangle {

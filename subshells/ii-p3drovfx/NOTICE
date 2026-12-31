@@ -23,9 +23,12 @@ Bundled third-party code and assets
   (distro logos, AI provider logos, phone and earbud renders) belong to their
   owners and are shown by ii only to name the matching distribution,
   provider or device.
-- Fonts under qml/assets/fonts (LED Dot-Matrix, Ndot57, nagasaki) are
-  upstream's; their licences are not stated upstream and should be verified
-  before downloads are enabled. Apple's SF Pro Display, which upstream also
+- qml/assets/fonts/Doto.ttf: the Doto Project Authors, SIL Open Font License 1.1
+  (Doto-OFL.txt beside it). It draws where upstream uses Ndot57 (Nothing's, for
+  Nothing's own materials only, not passed on) and until a person fetches the
+  maker's LED Dot-Matrix (Onur Cem Tan, Krafti Lab) or Nagasaki (Sasha Iacob),
+  which state no licence and are not shipped.
+  Apple's SF Pro Display, which upstream also
   bundles, is not redistributed (its licence allows use on Apple platforms
   only).
 

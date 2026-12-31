@@ -36,7 +36,7 @@ AbstractBackgroundWidget {
     // Font Loader for Ndot 57
     FontLoader {
         id: ndotFont
-        source: "file://" + Directories.assetsPath + "/fonts/Ndot57-Regular.otf"
+        source: MakerFonts.freeFont // Ryoku: Ndot is for Nothing's own materials only
     }
 
     // Time calculations
@@ -90,6 +90,7 @@ AbstractBackgroundWidget {
                     anchors.centerIn: parent
                     text: root.amPmString
                     font.family: ndotFont.name
+                    font.variableAxes: ({"ROND": 100}) // Doto, round dots
                     font.pixelSize: 12
                     color: root.textColorOnPillFill
                     renderType: Text.QtRendering
@@ -101,6 +102,7 @@ AbstractBackgroundWidget {
                 visible: root.showTopLabel && (root.use24h || !root.showAmPmChip)
                 text: "TIME"
                 font.family: ndotFont.name
+                font.variableAxes: ({"ROND": 100}) // Doto, round dots
                 font.pixelSize: 14
                 color: root.subtextColorOnBg
                 renderType: Text.QtRendering
@@ -113,6 +115,7 @@ AbstractBackgroundWidget {
             visible: false
             text: "0"
             font.family: ndotFont.name
+            font.variableAxes: ({"ROND": 100}) // Doto, round dots
             font.pixelSize: Math.round(root.height * 0.38)
             renderType: Text.QtRendering
         }
@@ -136,6 +139,7 @@ AbstractBackgroundWidget {
                     horizontalAlignment: Text.AlignHCenter
                     text: root.hourString.charAt(0)
                     font.family: ndotFont.name
+                    font.variableAxes: ({"ROND": 100}) // Doto, round dots
                     font.pixelSize: timeColumn.fontSize
                     color: root.useAccentColor ? root.accentColor : root.textColorOnBg
                     renderType: Text.QtRendering
@@ -146,6 +150,7 @@ AbstractBackgroundWidget {
                     horizontalAlignment: Text.AlignHCenter
                     text: root.hourString.charAt(1)
                     font.family: ndotFont.name
+                    font.variableAxes: ({"ROND": 100}) // Doto, round dots
                     font.pixelSize: timeColumn.fontSize
                     color: root.useAccentColor ? root.accentColor : root.textColorOnBg
                     renderType: Text.QtRendering
@@ -161,6 +166,7 @@ AbstractBackgroundWidget {
                     horizontalAlignment: Text.AlignHCenter
                     text: root.minuteString.charAt(0)
                     font.family: ndotFont.name
+                    font.variableAxes: ({"ROND": 100}) // Doto, round dots
                     font.pixelSize: timeColumn.fontSize
                     color: root.textColorOnBg
                     renderType: Text.QtRendering
@@ -171,6 +177,7 @@ AbstractBackgroundWidget {
                     horizontalAlignment: Text.AlignHCenter
                     text: root.minuteString.charAt(1)
                     font.family: ndotFont.name
+                    font.variableAxes: ({"ROND": 100}) // Doto, round dots
                     font.pixelSize: timeColumn.fontSize
                     color: root.textColorOnBg
                     renderType: Text.QtRendering
@@ -187,6 +194,7 @@ AbstractBackgroundWidget {
             anchors.bottomMargin: 16
             text: root.dateString
             font.family: ndotFont.name
+            font.variableAxes: ({"ROND": 100}) // Doto, round dots
             font.pixelSize: 14
             color: root.subtextColorOnBg
             renderType: Text.QtRendering

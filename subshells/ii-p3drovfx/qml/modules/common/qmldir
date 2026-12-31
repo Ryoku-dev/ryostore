@@ -7,6 +7,7 @@ singleton Directories 1.0 Directories.qml
 singleton Icons 1.0 Icons.qml
 singleton Images 1.0 Images.qml
 singleton LocalPreferences 1.0 LocalPreferences.qml
+singleton MakerFonts 1.0 MakerFonts.qml
 singleton PanelFamily 1.0 PanelFamily.qml
 singleton PanelSchedule 1.0 PanelSchedule.qml
 singleton Persistent 1.0 Persistent.qml

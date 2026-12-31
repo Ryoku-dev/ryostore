@@ -43,6 +43,10 @@ ContentPage {
         }
     }
 
+    MakerFontButton {
+        font: "led"
+    }
+
     ContentSection {
         title: Translation.tr("Expressive Media Settings")
         icon: "music_note"

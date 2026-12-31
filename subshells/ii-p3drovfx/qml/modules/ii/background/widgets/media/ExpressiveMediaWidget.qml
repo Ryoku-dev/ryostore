@@ -155,7 +155,7 @@ AbstractBackgroundWidget {
 
     FontLoader {
         id: ledFont
-        source: Qt.resolvedUrl("../../../../../assets/fonts/LED Dot-Matrix.ttf")
+        source: MakerFonts.led
     }
 
     Timer {
