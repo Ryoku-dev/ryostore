@@ -18,6 +18,15 @@ against the commit's hash.
     community_parts.py <item> start                     before loading: what to load
     community_parts.py <item> loaded                    after loading: it did not crash
     community_parts.py <item> purge
+    community_parts.py <item> pack <name> <owner/repo> --commit SHA [--dir FOLDER] [--only png,webp]
+    community_parts.py <item> fetch <name> <file> <https url> <sha256>
+    community_parts.py <item> packs
+    community_parts.py <item> remove-pack <name>
+
+Packs are pictures, fonts, sounds and theme files: `pack` takes a repository at one commit,
+`fetch` one file checked against its checksum. Only the kinds in PACK_KINDS are ever written,
+so nothing in a pack is code, and they need no `agree`, switch or crash mark. An SVG with a
+script or a reference outside itself is not taken, nor is markup posing as a picture.
 
 Every command prints one JSON object with "ok". Install is also how a part is updated or
 taken back: give the commit. Nothing is ever fetched by itself.
@@ -35,6 +44,7 @@ seconds after the parts are created.
 """
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 import re
@@ -46,6 +56,7 @@ import tempfile
 import threading
 import time
 import urllib.request
+import xml.etree.ElementTree as ElementTree
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -57,11 +68,15 @@ MAX_LISTING = 4 * 1024 * 1024
 MAX_DEPTH = 40
 TIMEOUT = 120
 MAX_CATALOG = 5 * 1024 * 1024
+MAX_PACK = 256 * 1024 * 1024  # one pack unpacked and its download
+PACK_KINDS = frozenset("png jpg jpeg webp gif avif bmp svg ttf otf ttc woff2 wav ogg oga opus mp3 flac "
+                       "mp4 webm json jsonc toml yaml yml ini conf css txt md".split())
 
 ITEM = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}")
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,139}")
 COMMIT = re.compile(r"[0-9a-f]{40}")
+SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 class Refused(Exception):
@@ -103,6 +118,7 @@ def state(home):
         index.setdefault("agreed", False)
         index.setdefault("off", "")
         index.setdefault("parts", {})
+        index.setdefault("packs", {})
         yield index
         new = home / "index.json.new"
         new.write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
@@ -119,9 +135,9 @@ def git_call(args):
     return command, env
 
 
-def git(*args, cwd=None, data=None, limit=False):
+def git(*args, cwd=None, data=None, limit=0):
     command, env = git_call(args)
-    cap = (lambda: resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_BYTES, MAX_BYTES))) if limit else None
+    cap = (lambda: resource.setrlimit(resource.RLIMIT_FSIZE, (limit, limit))) if limit else None
     try:
         done = subprocess.run(command, cwd=cwd, env=env, input=data, capture_output=True, timeout=TIMEOUT, preexec_fn=cap)
     except FileNotFoundError:
@@ -130,7 +146,7 @@ def git(*args, cwd=None, data=None, limit=False):
         raise Refused("The download took too long.")
     if done.returncode:
         said = done.stderr.decode("utf-8", "replace").strip().splitlines()
-        large = f" It may be larger than {MAX_BYTES // 1048576} MB." if limit else ""
+        large = f" It may be larger than {limit // 1048576} MB." if limit else ""
         raise Refused(f"git {args[0]} failed: {said[-1][:200] if said else 'it was stopped'}{large}")
     return done.stdout
 
@@ -166,10 +182,44 @@ def safe_path(path):
     return parts
 
 
-def unpack(repo, commit, into, scratch):
-    """The files of one commit, written into `into`. All of them are checked before the first one is."""
+def kind_of(name):
+    return name.rsplit(".", 1)[-1].lower() if "." in name else ""
+
+
+def inert(name, body):
+    """False for what a picture may not be: markup under a picture's name, or an SVG that runs or reaches out."""
+    kind = kind_of(name)
+    if kind in ("png", "jpg", "jpeg", "webp", "gif", "avif", "bmp"):
+        return not body.lstrip(b" \t\r\n\xef\xbb\xbf").startswith(b"<")  # Qt reads by content too
+    if kind != "svg":
+        return True
+    try:
+        text = body.decode("utf-8-sig")
+        if "<!ENTITY" in text or "<?xml-stylesheet" in text:
+            return False
+        for node in ElementTree.fromstring(text).iter():
+            if node.tag.rsplit("}", 1)[-1].lower() in ("script", "foreignobject", "handler", "listener"):
+                return False
+            for key, value in node.attrib.items():
+                key = key.rsplit("}", 1)[-1].lower()
+                if key.startswith("on") or (key == "href" and not value.strip().startswith(("#", "data:image/png", "data:image/jpeg"))):
+                    return False
+            for value in (node.text or "", *node.attrib.values()):
+                if "@import" in value or ("url(" in value.lower() and re.search(r"(?i)url\(\s*(?![\"']?(#|data:image/(png|jpeg)))", value)):
+                    return False
+            if node.tag.rsplit("}", 1)[-1] == "style" and "\\" in (node.text or ""):
+                return False  # CSS escapes would hide a url()
+    except (ValueError, RecursionError, ElementTree.ParseError):
+        return False
+    return True
+
+
+def unpack(repo, commit, into, scratch, folder="", kinds=None):
+    """The files of one commit, written into `into`. All of them are checked before the first one is.
+    A pack passes `kinds`: other files are left out instead of written."""
+    most = MAX_BYTES if kinds is None else MAX_PACK
     git("init", "--bare", "--quiet", str(scratch))
-    git("fetch", "--quiet", "--depth=1", "--no-tags", REMOTE.format(repo), commit, cwd=scratch, limit=True)
+    git("fetch", "--quiet", "--depth=1", "--no-tags", REMOTE.format(repo), commit, cwd=scratch, limit=most)
     if git("rev-parse", "--verify", "FETCH_HEAD^{commit}", cwd=scratch).decode().strip() != commit:
         raise Refused("The download is not the commit that was asked for.")
     files, total = [], 0
@@ -181,23 +231,34 @@ def unpack(repo, commit, into, scratch):
         path = raw.decode("utf-8", "surrogateescape")
         if kind != b"blob" or mode not in (b"100644", b"100755"):
             raise Refused(f"Only plain files are accepted, not links or submodules: {path[:120]!r}")
+        names = safe_path(path)
+        if kinds is not None:
+            if folder:
+                if not path.startswith(folder + "/"):
+                    continue
+                names = names[len(folder.split("/")):]
+            if kind_of(names[-1]) not in kinds:
+                continue
         total += int(size)
-        files.append((safe_path(path), oid, 0o755 if mode == b"100755" else 0o644))
-        if total > MAX_BYTES or len(files) > MAX_FILES:
-            raise Refused(f"Too large: the limit is {MAX_BYTES // 1048576} MB and {MAX_FILES} files.")
+        files.append((names, oid, 0o755 if mode == b"100755" and kinds is None else 0o644))
+        if total > most or len(files) > MAX_FILES:
+            raise Refused(f"Too large: the limit is {most // 1048576} MB and {MAX_FILES} files.")
     if not files:
-        raise Refused("The repository has no files.")
+        raise Refused("The repository has no files." if kinds is None else "There is nothing of the wanted kinds in it.")
     blobs = git("cat-file", "--batch", cwd=scratch, data=b"".join(oid + b"\n" for _, oid, _ in files))
     offset = 0
     for parts, oid, mode in files:
         end = blobs.index(b"\n", offset)
         size = int(blobs[offset:end].split()[2])
+        body = blobs[end + 1:end + 1 + size]
+        offset = end + size + 2
+        if kinds is not None and not inert(parts[-1], body):
+            continue
         target = into.joinpath(*parts)
         target.parent.mkdir(parents=True, exist_ok=True)
         with open(target, "xb") as out:
-            out.write(blobs[end + 1:end + 1 + size])
+            out.write(body)
         target.chmod(mode)
-        offset = end + size + 2
 
 
 def install(item, repo, commit="", name=""):
@@ -282,19 +343,101 @@ def start(item):
         return report(home, index, load=not index["off"])
 
 
-def catalog(url):
+def pack(item, name, repo, commit, folder="", only=""):
+    checked(NAME, name, "name")
+    checked(REPO, repo, "repository")
+    checked(COMMIT, commit, "commit")
+    folder = folder.strip("/")
+    if folder:
+        safe_path(folder)
+    kinds = PACK_KINDS & set(only.lower().split(",")) if only else PACK_KINDS
+    home = home_of(item)
+    with locked(home / "installing"):
+        with tempfile.TemporaryDirectory(prefix=".tmp-", dir=home) as tmp:
+            staging = Path(tmp, "files")
+            staging.mkdir()
+            unpack(repo, commit, staging, Path(tmp, "git"), folder, kinds)
+            with state(home) as index:
+                target = home / "packs" / name
+                target.parent.mkdir(exist_ok=True)
+                if target.exists():
+                    target.rename(Path(tmp, "old"))
+                staging.rename(target)
+                index["packs"][name] = {"source": f"https://github.com/{repo}/tree/{commit}/{folder}".rstrip("/"),
+                                        "installed": int(time.time())}
+                return {"pack": describe_pack(home, name, index["packs"][name])}
+
+
+def fetch(item, name, filename, url, sha256):
+    """One file of a pack from the maker's own address, kept only if its checksum is the expected one."""
+    checked(NAME, name, "name")
+    checked(SHA256, sha256, "checksum")
+    names = safe_path(filename)
+    if kind_of(names[-1]) not in PACK_KINDS:
+        raise Refused(f"This kind of file is not taken: {filename[:120]!r}")
+    body = download(url, MAX_PACK, "file")
+    if hashlib.sha256(body).hexdigest() != sha256:
+        raise Refused("The file does not match its checksum.")
+    if not inert(names[-1], body):
+        raise Refused(f"This picture carries a script or points outside itself: {filename[:120]!r}")
+    home = home_of(item)
+    with state(home) as index:
+        folder = home / "packs" / name
+        have = sum(f.stat().st_size for f in folder.rglob("*") if f.is_file()) if folder.is_dir() else 0
+        if have + len(body) > MAX_PACK:
+            raise Refused(f"Too large: the limit is {MAX_PACK // 1048576} MB.")
+        target = folder.joinpath(*names)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        part = home / ".fetch"
+        part.write_bytes(body)
+        part.replace(target)
+        index["packs"].setdefault(name, {"source": url, "installed": int(time.time())})
+        return {"pack": describe_pack(home, name, index["packs"][name]), "path": str(target)}
+
+
+def describe_pack(home, name, record):
+    folder = home / "packs" / name
+    return {"name": name, **record, "path": str(folder),
+            "files": sorted(str(f.relative_to(folder)) for f in folder.rglob("*") if f.is_file())}
+
+
+def packs(home, index):
+    return {"packs": [describe_pack(home, n, r) for n, r in sorted(index["packs"].items()) if (home / "packs" / n).is_dir()]}
+
+
+def remove_pack(item, name):
+    checked(NAME, name, "name")
+    home = home_of(item)
+    with state(home) as index:
+        if name not in index["packs"] and not (home / "packs" / name).is_dir():
+            raise Refused(f"{name} is not installed.")
+        shutil.rmtree(home / "packs" / name, ignore_errors=True)
+        if (home / "packs" / name).exists():
+            raise Refused(f"{name} could not be removed.")
+        index["packs"].pop(name, None)
+        return packs(home, index)
+
+
+def download(url, most, what):
     if not url.startswith("https://"):
-        raise Refused("The list must come over https.")
-    request = urllib.request.Request(url, headers={"User-Agent": "ryoku-subshell", "Accept": "application/json"})
+        raise Refused(f"The {what} must come over https.")
+    request = urllib.request.Request(url, headers={"User-Agent": "ryoku-subshell"})
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             if not response.geturl().startswith("https://"):
-                raise Refused("The list was redirected away from https.")
-            body = response.read(MAX_CATALOG + 1)
-        if len(body) > MAX_CATALOG:
-            raise Refused("The list is too large.")
-        return {"data": json.loads(body)}
-    except (OSError, ValueError, RecursionError) as error:
+                raise Refused(f"The {what} was redirected away from https.")
+            body = response.read(most + 1)
+    except (OSError, ValueError) as error:
+        raise Refused(f"The {what} could not be read: {error}")
+    if len(body) > most:
+        raise Refused(f"The {what} is too large.")
+    return body
+
+
+def catalog(url):
+    try:
+        return {"data": json.loads(download(url, MAX_CATALOG, "list"))}
+    except (ValueError, RecursionError) as error:
         raise Refused(f"The list could not be read: {error}")
 
 
@@ -306,7 +449,17 @@ def run(argv):
         commands.add_parser(command).add_argument(argument)
     commands.choices["install"].add_argument("--commit", default="")
     commands.choices["install"].add_argument("--name", default="")
-    for command in ("agree", "list", "off", "on", "start", "loaded", "purge"):
+    taken = commands.add_parser("pack")
+    for argument in ("name", "repo"):
+        taken.add_argument(argument)
+    taken.add_argument("--commit", required=True)
+    taken.add_argument("--dir", default="")
+    taken.add_argument("--only", default="")
+    one = commands.add_parser("fetch")
+    for argument in ("name", "file", "url", "sha256"):
+        one.add_argument(argument)
+    commands.add_parser("remove-pack").add_argument("name")
+    for command in ("agree", "list", "off", "on", "start", "loaded", "purge", "packs"):
         commands.add_parser(command)
     args = parser.parse_args(argv)
     home = home_of(args.item)
@@ -318,6 +471,17 @@ def run(argv):
         return install(args.item, args.repo, args.commit, args.name)
     if args.command == "remove":
         return remove(args.item, args.name)
+    if args.command == "pack":
+        return pack(args.item, args.name, args.repo, args.commit, args.dir, args.only)
+    if args.command == "fetch":
+        return fetch(args.item, args.name, args.file, args.url, args.sha256)
+    if args.command == "remove-pack":
+        return remove_pack(args.item, args.name)
+    if args.command == "packs":
+        if not (home / "index.json").exists():
+            return {"packs": []}
+        with state(home) as index:
+            return packs(home, index)
     if args.command in ("off", "on"):
         return switch(args.item, args.command == "off")
     if args.command == "start":

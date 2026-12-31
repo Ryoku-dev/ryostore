@@ -1,4 +1,5 @@
 """The helper that brings strangers' code onto a computer (tools/community_parts.py)."""
+import hashlib
 import importlib.util
 import io
 import json
@@ -302,6 +303,57 @@ class CommunityParts(unittest.TestCase):
         (self.home / "index.json").write_text("")
         self.assertTrue(self.run_cli("remove", "ann.clock")["ok"])
         self.assertEqual(list((self.home / "parts").iterdir()), [])
+
+    def test_a_pack_takes_pictures_and_themes_and_never_code(self):
+        commit = self.repo("ann/look", {"walls/a.png": "a", "walls/deep/b.JPG": "b", "walls/run.sh": "x", "Widget.qml": "x",
+                                        "other/c.png": "c"})
+        answer = self.run_cli("pack", "look", "ann/look", "--commit", commit, "--dir", "walls")
+        self.assertEqual(answer["pack"]["files"], ["a.png", "deep/b.JPG"], answer)
+        self.assertEqual(self.run_cli("list")["parts"], [], "a pack is not a part to load")
+        self.assertEqual(self.run_cli("packs")["packs"][0]["files"], ["a.png", "deep/b.JPG"])
+        only = self.run_cli("pack", "all", "ann/look", "--commit", commit, "--only", "png,sh,qml")["pack"]
+        self.assertEqual(only["files"], ["other/c.png", "walls/a.png"], "asking for code gets none")
+        self.run_cli("remove-pack", "look")
+        self.run_cli("remove-pack", "all")
+        self.assertEqual(list((self.home / "packs").iterdir()), [])
+        self.assertFalse(self.run_cli("pack", "x", "ann/look", "--commit", commit, "--dir", "../..")["ok"])
+        parts.MAX_PACK, old = 1, parts.MAX_PACK
+        self.addCleanup(setattr, parts, "MAX_PACK", old)
+        self.assertFalse(self.run_cli("pack", "big", "ann/look", "--commit", commit)["ok"])
+
+    def test_a_fetched_file_must_match_its_checksum_and_kind(self):
+        def served(*args, **kwargs):
+            answer = io.BytesIO(b"picture")
+            answer.geturl = lambda: "https://example.org/w.png"
+            return answer
+        real, parts.urllib.request.urlopen = parts.urllib.request.urlopen, served
+        self.addCleanup(setattr, parts.urllib.request, "urlopen", real)
+        url, good = "https://example.org/w.png", hashlib.sha256(b"picture").hexdigest()
+        for argv, says in ((("walls", "w.png", url, "0" * 64), "checksum"),
+                           (("walls", "w.sh", url, good), "kind"),
+                           (("walls", "../w.png", url, good), "not allowed"),
+                           (("..", "w.png", url, good), "name"),
+                           (("walls", "w.png", "http://example.org/w.png", good), "https")):
+            self.assertIn(says, self.run_cli("fetch", *argv)["error"], argv)
+        self.assertFalse((self.home / "packs").exists())
+        path = Path(self.run_cli("fetch", "walls", "sea/w.png", url, good)["path"])
+        self.assertEqual(path.read_bytes(), b"picture")
+        self.assertFalse(path.stat().st_mode & 0o111)
+        self.run_cli("remove-pack", "walls")
+        self.assertFalse(path.exists())
+
+    def test_a_picture_that_runs_or_reaches_out_is_not_taken(self):
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://www.w3.org/1999/xlink">{}</svg>'
+        bad = ['<script>a()</script>', '<rect onload="a()"/>', '<image x:href="https://example.org/a.png"/>',
+               '<image href="file:///etc/passwd"/>', '<image href="data:image/svg+xml;base64,AAAA"/>',
+               '<image href="other.png"/>', '<style>@import "a.css";</style>', '<style>rect{fill:url(http://x/a)}</style>',
+               '<rect fill="url(&#104;ttp://x/a)"/>', '<style>rect{fill:\\75rl(a)}</style>', '<foreignObject/>']
+        files = {f"bad{n}.svg": svg.format(body) for n, body in enumerate(bad)}
+        files.update({"entity.svg": '<!DOCTYPE svg [<!ENTITY a "b">]>' + svg.format("&a;"), "fake.png": svg.format(""),
+                      "broken.svg": "<svg", "good.svg": svg.format('<a href="#g"/><rect fill="url(#g)"/>'
+                                                                    '<image href="data:image/png;base64,AAAA"/>')})
+        commit = self.repo("ann/icons", files)
+        self.assertEqual(self.run_cli("pack", "icons", "ann/icons", "--commit", commit)["pack"]["files"], ["good.svg"])
 
     def test_every_copy_in_an_item_is_this_file(self):
         for copy in (ROOT / "subshells").glob("*/**/community_parts.py"):
