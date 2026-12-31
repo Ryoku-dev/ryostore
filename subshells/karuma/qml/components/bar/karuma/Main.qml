@@ -51,7 +51,7 @@ Item {
     readonly property bool recording: Shell.Recorder.active
     property bool keepAwake: false
     // Karuma's configuration hub (KarumaHub.qml), owned by the primary Scene.
-    property bool hubOpen: false
+    readonly property bool hubOpen: KarumaSheet.hubOpen
     // Wi-Fi radio (nmcli): true / false, or null when NetworkManager does not say.
     property var wifiRadio: null
     // The newest brightness the quick settings slider asked for, not yet sent (-1: none).
@@ -95,7 +95,7 @@ Item {
             Item {
                 IpcHandler {
                     target: "karuma"
-                    function openSettings(): void { root.hubOpen = true; }
+                    function openSettings(): void { KarumaSheet.hubOpen = true; }
                 }
             }
         }
@@ -222,7 +222,7 @@ Item {
         return w ? String(w.title || "") : "";
     }
 
-    function toggleHub() { root.hubOpen = !root.hubOpen; }
+    function toggleHub() { KarumaSheet.hubOpen = !root.hubOpen; }
 
     // Removes every waiting notification from the shell's own list, so the
     // stamps and the count empty out. Uses the service's own "clear all" when
@@ -834,7 +834,7 @@ Item {
                 pal: hp
                 media: root.mediaInfo
                 pluginHost: karumaPlugins
-                onCloseRequested: root.hubOpen = false
+                onCloseRequested: KarumaSheet.hubOpen = false
             }
         }
     }

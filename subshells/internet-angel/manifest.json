@@ -86,8 +86,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "2cbd6e0b775a6f15339388e29a09042bb976b1dbc2afedb2ed8fe3e75ec8bba1",
-      "size": 3959,
+      "sha256": "f9a24bb655511c2be9d50777a7eb439e4f704a45d3cf48734132429982742e11",
+      "size": 4000,
       "source": "item.toml"
     },
     {
@@ -2187,6 +2187,14 @@
       "source": "qml/services/qmldir"
     },
     {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50f229d63a1b9f0d795cd1941502b7fd2350fe58e94063cfa19505458cc3a838",
+      "size": 459,
+      "source": "qml/settings/Main.qml"
+    },
+    {
       "destination": "qml/theme/Dimens.qml",
       "install": true,
       "mode": "0644",
@@ -2278,7 +2286,7 @@
   "id": "internet-angel",
   "parts": {
     "bar": {
-      "bytes": 6944504,
+      "bytes": 6945004,
       "files": [
         "qml/components/bar/internet-angel/Main.qml",
         "qml/modules/bar/TrayMenuPopout.qml",
@@ -2321,6 +2329,7 @@
         "qml/services/WallpaperService.qml",
         "qml/services/WmBridge.qml",
         "qml/services/qmldir",
+        "qml/settings/Main.qml",
         "qml/theme/Dimens.qml",
         "qml/theme/Motion.qml",
         "qml/theme/Typography.qml",
@@ -2329,7 +2338,7 @@
       ]
     },
     "cheatsheet/internet-angel-cheatsheet": {
-      "bytes": 6736689,
+      "bytes": 6736730,
       "files": [
         "qml/components/cheatsheet/internet-angel-cheatsheet/Main.qml",
         "qml/modules/cheatsheet/CheatsheetOverlay.qml",
@@ -2360,13 +2369,13 @@
       ]
     },
     "colorscheme/internet-angel-pastel": {
-      "bytes": 6627562,
+      "bytes": 6627603,
       "files": [
         "data/colorschemes/internet-angel-pastel.json"
       ]
     },
     "core": {
-      "bytes": 6626716,
+      "bytes": 6626757,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -2560,7 +2569,7 @@
       ]
     },
     "desktop": {
-      "bytes": 8090786,
+      "bytes": 8091286,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",
@@ -2646,6 +2655,7 @@
         "qml/services/WallpaperService.qml",
         "qml/services/WmBridge.qml",
         "qml/services/qmldir",
+        "qml/settings/Main.qml",
         "qml/theme/Dimens.qml",
         "qml/theme/Motion.qml",
         "qml/theme/Typography.qml",
@@ -2660,7 +2670,7 @@
       ]
     },
     "desktopWidgets/internet-angel-widgets": {
-      "bytes": 6791663,
+      "bytes": 6791704,
       "files": [
         "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml",
         "qml/components/desktopWidgets/internet-angel-widgets/roster.json",
@@ -2704,7 +2714,7 @@
       ]
     },
     "dock/internet-angel-dock": {
-      "bytes": 6740189,
+      "bytes": 6740230,
       "files": [
         "qml/components/dock/internet-angel-dock/Main.qml",
         "qml/modules/dock/WindoseDock.qml",
@@ -2736,7 +2746,7 @@
       ]
     },
     "launcher/internet-angel-launcher": {
-      "bytes": 6752089,
+      "bytes": 6752130,
       "files": [
         "qml/components/launcher/internet-angel-launcher/Main.qml",
         "qml/components/launcher/internet-angel-launcher/Preview.qml",
@@ -2770,7 +2780,7 @@
       ]
     },
     "lockscreen/internet-angel-lock": {
-      "bytes": 6748660,
+      "bytes": 6748701,
       "files": [
         "qml/components/lockscreen/internet-angel-lock/Main.qml",
         "qml/modules/lockscreen/LockScreenContent.qml",
@@ -2803,7 +2813,7 @@
       ]
     },
     "notification/internet-angel-notification": {
-      "bytes": 6733742,
+      "bytes": 6733783,
       "files": [
         "qml/components/notification/internet-angel-notification/Main.qml",
         "qml/modules/notifications/NotificationCard.qml",
@@ -2834,7 +2844,7 @@
       ]
     },
     "osd/internet-angel-osd": {
-      "bytes": 6735513,
+      "bytes": 6735554,
       "files": [
         "qml/components/osd/internet-angel-osd/Main.qml",
         "qml/modules/osd/OsdPopup.qml",
@@ -2866,7 +2876,7 @@
       ]
     },
     "overview/internet-angel-overview": {
-      "bytes": 6752844,
+      "bytes": 6752885,
       "files": [
         "qml/components/overview/internet-angel-overview/Main.qml",
         "qml/modules/overview/WorkspaceOverview.qml",
@@ -2897,7 +2907,7 @@
       ]
     },
     "polkit/internet-angel-polkit": {
-      "bytes": 6742998,
+      "bytes": 6743039,
       "files": [
         "qml/components/polkit/internet-angel-polkit/Main.qml",
         "qml/modules/polkit/PolkitDialog.qml",
@@ -2930,7 +2940,7 @@
       ]
     },
     "powerMenu/internet-angel-power": {
-      "bytes": 6744038,
+      "bytes": 6744079,
       "files": [
         "qml/components/powerMenu/internet-angel-power/Main.qml",
         "qml/modules/powerMenu/PowerMenuOverlay.qml",
@@ -2962,13 +2972,13 @@
       ]
     },
     "preset/internet-angel-default": {
-      "bytes": 6627299,
+      "bytes": 6627340,
       "files": [
         "data/presets/internet-angel-default.json"
       ]
     },
     "recording/internet-angel-recording": {
-      "bytes": 6721993,
+      "bytes": 6722034,
       "files": [
         "qml/components/recording/internet-angel-recording/Main.qml",
         "qml/modules/recording/RecordingBadge.qml",
@@ -2998,13 +3008,13 @@
       ]
     },
     "settings/internet-angel-settings": {
-      "bytes": 6630413,
+      "bytes": 6630454,
       "files": [
         "data/settings/internet-angel-settings.json"
       ]
     },
     "sidebar/internet-angel-control": {
-      "bytes": 6777347,
+      "bytes": 6777388,
       "files": [
         "qml/components/sidebar/internet-angel-control/Main.qml",
         "qml/modules/controlCenter/ControlCenterPanel.qml",
@@ -3039,7 +3049,7 @@
       ]
     },
     "wallpaperPicker/internet-angel-wallpapers": {
-      "bytes": 6765088,
+      "bytes": 6765129,
       "files": [
         "qml/components/wallpaperPicker/internet-angel-wallpapers/Main.qml",
         "qml/modules/wallpaperPicker/WallpaperPickerOverlay.qml",
@@ -3548,7 +3558,8 @@
       "hubEditor": "",
       "ipc": "internet-angel"
     },
+    "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

@@ -1,6 +1,6 @@
 id = "gokko"
 name = "MacShell"
-version = "0.7.3"
+version = "0.7.4"
 summary = "macOS-inspired Liquid Glass subshell"
 description = """MacShell by Rickky (0-ss), with menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets. Optional Enhanced Customization adds a configurable Dock, folders, Launchpad, hot corner and music widgets."""
 license = "MIT AND GPL-3.0-only"
@@ -16,6 +16,7 @@ official = true
 screenshots = ["screenshots/subshell/desktop.webp", "screenshots/subshell/launchpad.webp", "screenshots/subshell/settings.webp", "screenshots/subshell/dock-presets.webp", "screenshots/subshell/control-center.webp"]
 
 [shell]
+settingsWindow = "qml/settings/Main.qml"
 entry = "qml/Scene.qml"
 barEntry = "qml/components/bar/gokko/Main.qml"
 barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/control-center.png", "screenshots/bar/calendar.png"]

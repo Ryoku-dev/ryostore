@@ -3,3 +3,4 @@ BarSlot BarSlot.qml
 V1BarSlot V1BarSlot.qml
 Theme Theme.qml
 VariantRoot VariantRoot.qml
+singleton QsbarSettings QsbarSettings.qml

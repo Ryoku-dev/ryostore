@@ -4229,6 +4229,8 @@ Scope {
     property string lastSig: ""
 
     // ───────────── LOGIC ─────────────
+    readonly property bool prefsShown: prefsWindow.visible
+
     function openPrefs(pane) {
         if (!settingsEnabled) return;
         if (bar) {
