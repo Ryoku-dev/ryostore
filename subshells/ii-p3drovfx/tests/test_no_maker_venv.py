@@ -62,6 +62,16 @@ class NoVenv(unittest.TestCase):
             names = re.findall(r"\$\{([^}]*)\}", line)
             self.assertTrue(names and all(n.startswith("PreviewLogic.shellQuote(") for n in names), line)
 
+    def test_download_and_save_commands_quote_what_they_are_given(self):
+        qml = SCRIPTS.parents[1] / "qml"
+        for name, marker in (("modules/common/utils/ImageDownloaderProcess.qml", "curl -sSL"),
+                             ("modules/ii/sidebarPolicies/anime/BooruImage.qml", "curl -sSL"),
+                             ("modules/ii/sidebarPolicies/wallpaperBrowser/WallpaperImage.qml", "&& curl "),
+                             ("services/ai/blocks/AiMessageCodeBlock.qml", "`echo ")):
+            line = next(line for line in (qml / name).read_text().splitlines() if marker in line)
+            raw = re.findall(r"\$\{(?!q\(|processFilePath\(\)|StringUtils\.shellSingleQuoteEscape\(|String\(segmentLang)([^}]*)\}", line)
+            self.assertEqual(raw, [], name)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -24,7 +24,7 @@ Button {
     property string nsfwPath
     property string fileName: {
         const url = imageData?.file_url ?? "";
-        return url ? decodeURIComponent(url.substring(url.lastIndexOf('/') + 1)) : "";
+        return url ? decodeURIComponent(url.substring(url.lastIndexOf('/') + 1)).split('/').pop() : "";
     }
     property string previewSourceUrl: root.imageData?.preview_url ?? root.imageData?.sample_url ?? root.imageData?.file_url ?? ""
     property string previewFileName: {
@@ -216,8 +216,9 @@ Button {
                             onClicked: {
                                 root.showActions = false;
                                 const targetPath = root.imageData.is_nsfw ? root.nsfwPath : root.downloadPath;
+                                const q = StringUtils.shellSingleQuoteEscape;
                                 Quickshell.execDetached(["bash", "-c",
-                                    `mkdir -p '${targetPath}' && curl -sSL -A '${Booru.apiClientUserAgent}' '${root.imageData.file_url}' -o '${targetPath}/${root.fileName}' && notify-send '${Translation.tr("Download complete")}' '${targetPath}/${root.fileName}' -a 'Shell'`
+                                    `mkdir -p '${q(targetPath)}' && curl -sSL -A '${q(Booru.apiClientUserAgent)}' '${q(root.imageData.file_url)}' -o '${q(targetPath)}/${q(root.fileName)}' && notify-send '${q(Translation.tr("Download complete"))}' '${q(targetPath)}/${q(root.fileName)}' -a 'Shell'`
                                 ])
                             }
                         }
