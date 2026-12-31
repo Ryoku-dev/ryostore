@@ -824,6 +824,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+W | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | weather IPC. This standalone app handles launch arguments and lifecycle events outside the desktop shell. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
@@ -2120,3 +2121,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/apps/weather.qml
 
 - L49 `IpcHandler {`; keys: dynamic (6356332c36caf837)
+
+### qml/ryoku/RyokuWallpaperStill.qml
+
+- L13 `+ &quot;/quickshell/shell/modules/wallpaper/Wallpaper.qml&quot;, { screen: feed.screen })`; keys: dynamic (ca01e32c2dd4889f)

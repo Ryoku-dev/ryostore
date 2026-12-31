@@ -78,9 +78,15 @@ Item {
 
     Component.onCompleted: MaterialThemeLoader.reapplyTheme()
 
+    RyokuWallpaperStill {
+        id: ryokuStill
+        screen: root.screen
+    }
+
     WaffleLockSurface {
         anchors.fill: parent
         focus: true
         context: lockContext
+        ryokuWallpaper: ryokuStill.url
     }
 }

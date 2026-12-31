@@ -7932,6 +7932,14 @@
       "reason": "weather IPC. This standalone app handles launch arguments and lifecycle events outside the desktop shell.",
       "sourceId": "6356332c36caf837",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ca01e32c2dd4889f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ca01e32c2dd4889f",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -15040,6 +15048,19 @@
           "chord": "",
           "definition": "IpcHandler {",
           "target": "weather"
+        }
+      ]
+    },
+    {
+      "path": "qml/ryoku/RyokuWallpaperStill.qml",
+      "sha256": "27ca0bcb3d8e5d1b18d780f0aeff9f6e13a03b909c3aeb2c61e003fdd56e537a",
+      "inventory": [
+        {
+          "id": "ca01e32c2dd4889f",
+          "source": "qml/ryoku/RyokuWallpaperStill.qml",
+          "line": 13,
+          "chord": "",
+          "definition": "+ \"/quickshell/shell/modules/wallpaper/Wallpaper.qml\", { screen: feed.screen })"
         }
       ]
     }
