@@ -7,6 +7,7 @@ shift
 # commit, and everything it keeps stays in the part's own folder.
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 item=$data/ryoku/community-parts/hakuspace
+repo=$item/parts/tensey-agent
 export XDG_CONFIG_HOME=$item/data/config XDG_STATE_HOME=$item/data/state XDG_CACHE_HOME=$item/data/cache
 helper=$(dirname "$(readlink -f "$0")")/../../community_parts.py
 pin=e50b34135b82a52bdb3545a592fbc934d13cab7c
@@ -19,7 +20,6 @@ fetch_runtime() {
 }
 export XDG_DATA_HOME=$item/data/share
 export GIT_TERMINAL_PROMPT=0
-url=https://github.com/hakuimaku/tensey-agent.git
 
 fail() { echo "$*" >&2; exit 1; }
 
@@ -610,9 +610,13 @@ case "$action" in
         fetch_runtime "$pin"
         ;;
     update | reclone)
-        new=$(part resolve hakuimaku/tensey-agent | python3 -I -B -c 'import json,sys; print(json.load(sys.stdin)["commit"])') || exit 20
+        # only ever the commit this HakuSpace was checked with, never the newest one
+        if [[ $action == update ]] && part list | grep -q "\"commit\": *\"$pin\""; then
+            echo "Tensey Agent is already the version HakuSpace was checked with."
+            exit 0
+        fi
         stop_tensey_service
-        fetch_runtime "$new"
+        fetch_runtime "$pin"
         ;;
     delete)
         repo=$1

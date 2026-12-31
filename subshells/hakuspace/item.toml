@@ -54,3 +54,6 @@ file = "data/presets/hakuspace-default.json"
 id = "hakuspace-settings"
 name = "HakuSpace"
 file = "data/settings/hakuspace-settings.json"
+
+[lifecycle]
+deactivate = "bin/stop-agent"
