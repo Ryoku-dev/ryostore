@@ -80,7 +80,7 @@ class NoVenv(unittest.TestCase):
 
     def test_phone_commands_quote_their_paths(self):
         services = SCRIPTS.parents[1] / "qml/services"
-        for name in ("KdeConnectService.qml", "PhoneCameraService.qml"):
+        for name in ("KdeConnectService.qml", "PhoneCameraService.qml", "PhoneMicService.qml"):
             code = (services / name).read_text()
             self.assertNotRegex(code, r'org\.kde\.kdeconnect " \+ (leafPath|path)\b', name)
             self.assertNotRegex(code, r'\n\s*"/modules/kdeconnect/devices/" \+ devId \+\s', name)
