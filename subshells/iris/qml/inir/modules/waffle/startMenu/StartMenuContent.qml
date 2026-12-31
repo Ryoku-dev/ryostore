@@ -28,7 +28,8 @@ WBarAttachedPanelContent {
         showAllApps = view === "all-apps" || (view === "start" && (Config.options?.waffles?.startMenu?.layout ?? "balanced") === "apps")
         if (view === "search" && LauncherSearch.query.length === 0)
             LauncherSearch.query = "a"
-        else if (view !== "search")
+        // With no destination asked, what it opens with stays: a prefix, or letters typed in the overview.
+        else if (view !== "search" && DevNavigation.requestedView)
             LauncherSearch.query = ""
     }
 

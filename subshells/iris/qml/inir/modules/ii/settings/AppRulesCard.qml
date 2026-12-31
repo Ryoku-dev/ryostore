@@ -43,6 +43,10 @@ SettingsCardSection {
     function screenName(name: string): string {
         return CompositorConfig.screenName(CompositorConfig.outputs.find(out => out.name === name) ?? { name: name })
     }
+    readonly property var calls: [
+        { displayName: Translation.tr("As usual"), value: "" }, { displayName: Translation.tr("Comes forward"), value: "focus" },
+        { displayName: Translation.tr("Only a mark"), value: "mark" }
+    ]
     // The rule in a line, under its drawing: what differs from a window of any other app.
     function sayOf(rule: var): string {
         if (!rule) return ""
@@ -55,6 +59,8 @@ SettingsCardSection {
         if (String(rule.screen ?? "").length > 0) parts.push(root.screenName(rule.screen))
         if (Number(rule.opacity ?? 1) < 1) parts.push(`${Math.round(Number(rule.opacity) * 100)} %`)
         if (rule.hidden) parts.push(Translation.tr("Left out of captures"))
+        if (rule.attention) parts.push(root.calls.find(entry => entry.value === rule.attention)?.displayName ?? "")
+        if (rule.grab) parts.push(Translation.tr("Keeps the pointer inside"))
         if (String(rule.title ?? "").length > 0) parts.push(Translation.tr("Titled “%1”").arg(rule.title))
         return parts.join(" · ") || Translation.tr("As usual")
     }
@@ -314,6 +320,27 @@ SettingsCardSection {
                 description: Translation.tr("Screenshots, recordings and screen sharing show a blank where its windows are.")
                 Binding { target: hidden; property: "checked"; value: root.current?.hidden === true }
                 onCheckedChanged: if (root.current && hidden.checked !== (root.current.hidden === true)) root.change({ hidden: hidden.checked })
+            }
+            ContentSubsection {
+                visible: root.rules?.has("attention") === true
+                title: Translation.tr("When it asks for attention")
+                tooltip: Translation.tr("A link opened, a new message. As usual lets Niri decide.")
+                ConfigSelectionArray {
+                    enableSettingsSearch: false
+                    options: root.calls
+                    currentValue: String(root.current?.attention ?? "")
+                    onSelected: newValue => root.change({ attention: newValue })
+                }
+            }
+            ConfigSwitch {
+                id: grabbed
+                enableSettingsSearch: false
+                visible: root.rules?.has("grab") === true
+                buttonIcon: "mouse"
+                text: Translation.tr("Keeps the pointer inside")
+                description: Translation.tr("While it has the focus, for games that let it slip to the other screen.")
+                Binding { target: grabbed; property: "checked"; value: root.current?.grab === true }
+                onCheckedChanged: if (root.current && grabbed.checked !== (root.current.grab === true)) root.change({ grab: grabbed.checked })
             }
             ContentSubsection {
                 title: Translation.tr("Only windows titled")

@@ -57,7 +57,7 @@ QtObject {
         { id: "tray", label: "Tray", description: "The apps running in the tray, as their icons or a count.", card: true },
         { id: "calendar", label: "Calendar", description: "Today's day and date; its card holds the month.", card: true },
         { id: "clock", label: "Clock", description: "An analog face; opens the Desktop page.", card: false },
-        { id: "battery", label: "Battery", description: "Charge as a ring; a bolt while charging.", card: false },
+        { id: "battery", label: "Battery", description: "Charge as a ring; a bolt while charging.", card: true },
         { id: "focus", label: "Do Not Disturb", description: "A moon that silences notifications with a tap.", card: false },
         { id: "awake", label: "Stay awake", description: "A cup that keeps the screen on while full.", card: false, keywords: ["caffeine", "coffee", "idle", "inhibit", "awake", "despierto", "cafe"] },
         { id: "nightLight", label: "Night light", description: "Warms the screen for the evening with a tap.", card: false, keywords: ["night", "light", "warm", "blue light", "sunset", "noche", "luz nocturna"] },

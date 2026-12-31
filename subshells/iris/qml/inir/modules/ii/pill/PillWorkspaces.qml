@@ -31,13 +31,10 @@ Item {
         if (!CompositorService.isNiri || !NiriService.modelReady)
             return []
         const output = workspaces.screenName || NiriService.currentOutput
-        const mine = (NiriService.allWorkspaces ?? []).filter(w => w.output === output)
+        return (NiriService.allWorkspaces ?? [])
+            .filter(w => w.output === output && !MinimizedWindows.isStashWorkspace(w.id))
             .sort((a, b) => a.idx - b.idx)
-        // Keep the dynamic empty tail out of the dot row, unless it is
-        // active or deliberately named. Hyprland has no implicit empty tail.
-        const visible = CompositorService.isHyprland ? mine : mine.filter((w, i) =>
-            !(i === mine.length - 1 && !w.is_active && !w.name && !w.active_window_id))
-        return visible.map(w => ({ key: w.id, active: w.is_active === true, canActivate: NiriService.actionReady }))
+            .map(w => ({ key: w.id, active: w.is_active === true, canActivate: NiriService.actionReady }))
     }
 
     readonly property int activeIndex: slots.findIndex(sl => sl.active)

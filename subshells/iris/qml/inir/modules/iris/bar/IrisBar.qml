@@ -1025,7 +1025,7 @@ Scope {
                 onOverlaidChanged: if (!barWindow.overlaid) IrisState.chassisEpoch++
                 WlrLayershell.layer: barWindow.overlaid ? WlrLayer.Overlay : WlrLayer.Top
                 // iris-overlay-place: none needed, this is the chassis a menu leases.
-                WlrLayershell.keyboardFocus: PolkitService.active || IrisState.menusUp > 0 ? WlrKeyboardFocus.None : barWindow.takesKeys ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+                WlrLayershell.keyboardFocus: PolkitService.active || GlobalStates.filePickerOpen || IrisState.menusUp > 0 ? WlrKeyboardFocus.None : barWindow.takesKeys ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
                 anchors { left: true; right: true; top: true; bottom: true }
                 readonly property bool suppressed: islandLoader.active
                     ? (islandLoader.item?.suppressed ?? false) : false

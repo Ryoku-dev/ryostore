@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Services.UPower
 import inir
 import inir.modules.common
 import inir.modules.common.widgets
@@ -57,30 +56,9 @@ Item {
                 expanded: true
                 enableSettingsSearch: false
 
-                Loader {
-                    active: PowerProfilePersistence.available
+                PowerModes {
                     Layout.fillWidth: true
                     Layout.margins: 4
-                    sourceComponent: RowLayout {
-                        spacing: 4
-
-                        PowerProfileButton {
-                            profile: PowerProfile.PowerSaver
-                            profileIcon: "energy_savings_leaf"
-                            label: Translation.tr("Saver")
-                        }
-                        PowerProfileButton {
-                            profile: PowerProfile.Balanced
-                            profileIcon: "balance"
-                            label: Translation.tr("Balanced")
-                        }
-                        PowerProfileButton {
-                            profile: PowerProfile.Performance
-                            profileIcon: "local_fire_department"
-                            label: Translation.tr("Performance")
-                            enabled: PowerProfiles.hasPerformanceProfile
-                        }
-                    }
                 }
             }
 
@@ -343,47 +321,6 @@ Item {
     // ═══════════════════════════════════════════
     // INLINE COMPONENTS
     // ═══════════════════════════════════════════
-
-    component PowerProfileButton: RippleButton {
-        required property int profile
-        required property string profileIcon
-        required property string label
-
-        Layout.fillWidth: true
-        implicitHeight: 56
-        buttonRadius: root.radius
-
-        readonly property bool isActive: PowerProfiles.profile === profile
-
-        colBackground: isActive ? Appearance.colors.colPrimary : root.colBg
-        colBackgroundHover: isActive ? Appearance.colors.colPrimaryHover : root.colBgHover
-
-        onClicked: PowerProfiles.profile = profile
-
-        contentItem: ColumnLayout {
-            anchors.centerIn: parent
-            spacing: 2
-
-            MaterialSymbol {
-                Layout.alignment: Qt.AlignHCenter
-                text: profileIcon
-                iconSize: 20
-                fill: isActive ? 1 : 0
-                animateFill: true
-                color: isActive ? Appearance.colors.colOnPrimary : root.colText
-            }
-            StyledText {
-                Layout.alignment: Qt.AlignHCenter
-                text: label
-                font.pixelSize: Appearance.font.pixelSize.smallest
-                color: isActive ? Appearance.colors.colOnPrimary : root.colTextSecondary
-            }
-        }
-
-        StyledToolTip {
-            text: label + (isActive ? " (" + Translation.tr("Active") + ")" : "")
-        }
-    }
 
     component ActionTile: RippleButton {
         property string tileIcon: ""

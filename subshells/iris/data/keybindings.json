@@ -921,33 +921,41 @@
     {
       "chord": "",
       "command": [],
-      "id": "upstream-d05ec56a7157998b",
+      "id": "upstream-9174f86f3eb66630",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "d05ec56a7157998b",
+      "sourceId": "9174f86f3eb66630",
       "status": "excluded"
     },
     {
       "chord": "",
       "command": [],
-      "id": "upstream-3f7a0420d4f773c8",
+      "id": "upstream-e094f6834672cd54",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "3f7a0420d4f773c8",
+      "sourceId": "e094f6834672cd54",
       "status": "excluded"
     },
     {
       "chord": "",
       "command": [],
-      "id": "upstream-efb86bc6351042c7",
+      "id": "upstream-4f7a5b1a6fb52029",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "efb86bc6351042c7",
+      "sourceId": "4f7a5b1a6fb52029",
       "status": "excluded"
     },
     {
       "chord": "",
       "command": [],
-      "id": "upstream-b3d88b3f8a8797ad",
+      "id": "upstream-ea9233ad57b32e6c",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "b3d88b3f8a8797ad",
+      "sourceId": "ea9233ad57b32e6c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ef2d07a3b3a77698",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "ef2d07a3b3a77698",
       "status": "excluded"
     },
     {
@@ -3788,17 +3796,25 @@
     {
       "chord": "CTRL+F",
       "command": [],
-      "id": "upstream-952c8e8cedb94d2c",
+      "id": "upstream-467fe2e4b30c96b9",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "952c8e8cedb94d2c",
+      "sourceId": "467fe2e4b30c96b9",
       "status": "excluded"
     },
     {
       "chord": "CTRL+TAB",
       "command": [],
-      "id": "upstream-6ae6467f6d4cec3d",
+      "id": "upstream-04bae7ffffd16c28",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "6ae6467f6d4cec3d",
+      "sourceId": "04bae7ffffd16c28",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "upstream-4db30bac8cee90f3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4db30bac8cee90f3",
       "status": "excluded"
     },
     {
@@ -4403,6 +4419,22 @@
       "id": "upstream-9d8103d910b3dcd7",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "9d8103d910b3dcd7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-da7c720147acf42b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "da7c720147acf42b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-755422bd8c481fc8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "755422bd8c481fc8",
       "status": "excluded"
     }
   ],
@@ -5147,98 +5179,105 @@
         },
         {
           "chord": "",
-          "definition": "XF86AudioPlay  { spawn \"inir\" \"mpris\" \"playPause\"; }",
-          "id": "d05ec56a7157998b",
+          "definition": "XF86AudioPlay  allow-when-locked=true { spawn \"inir\" \"mpris\" \"playPause\"; }",
+          "id": "9174f86f3eb66630",
           "line": 294,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "",
-          "definition": "XF86AudioPause { spawn \"inir\" \"mpris\" \"playPause\"; }",
-          "id": "3f7a0420d4f773c8",
+          "definition": "XF86AudioPause allow-when-locked=true { spawn \"inir\" \"mpris\" \"playPause\"; }",
+          "id": "e094f6834672cd54",
           "line": 295,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "",
-          "definition": "XF86AudioNext  { spawn \"inir\" \"mpris\" \"next\"; }",
-          "id": "efb86bc6351042c7",
+          "definition": "XF86AudioStop  allow-when-locked=true { spawn \"inir\" \"mpris\" \"pauseAll\"; }",
+          "id": "4f7a5b1a6fb52029",
           "line": 296,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "",
-          "definition": "XF86AudioPrev  { spawn \"inir\" \"mpris\" \"previous\"; }",
-          "id": "b3d88b3f8a8797ad",
+          "definition": "XF86AudioNext  allow-when-locked=true { spawn \"inir\" \"mpris\" \"next\"; }",
+          "id": "ea9233ad57b32e6c",
           "line": 297,
+          "source": "defaults/niri/config.d/70-binds.kdl"
+        },
+        {
+          "chord": "",
+          "definition": "XF86AudioPrev  allow-when-locked=true { spawn \"inir\" \"mpris\" \"previous\"; }",
+          "id": "ef2d07a3b3a77698",
+          "line": 298,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "SUPER+CTRL+SPACE",
           "definition": "Ctrl+Mod+Space { spawn \"inir\" \"mpris\" \"playPause\"; }",
           "id": "96fc853d79ecf7bc",
-          "line": 300,
+          "line": 301,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "SUPER+SHIFT+P",
           "definition": "Mod+Shift+P    { spawn \"inir\" \"mpris\" \"playPause\"; }",
           "id": "ef5e9e9376b6274a",
-          "line": 301,
+          "line": 302,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "SUPER+ALT+N",
           "definition": "Mod+Alt+N      { spawn \"inir\" \"mpris\" \"next\"; }",
           "id": "0f4382d70f39d283",
-          "line": 304,
+          "line": 305,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "SUPER+SHIFT+N",
           "definition": "Mod+Shift+N    { spawn \"inir\" \"mpris\" \"next\"; }",
           "id": "8908ad45879e8ab6",
-          "line": 305,
+          "line": 306,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "SUPER+ALT+P",
           "definition": "Mod+Alt+P      { spawn \"inir\" \"mpris\" \"previous\"; }",
           "id": "9a5a50564ad8b4bb",
-          "line": 308,
+          "line": 309,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "SUPER+SHIFT+B",
           "definition": "Mod+Shift+B    { spawn \"inir\" \"mpris\" \"previous\"; }",
           "id": "04e0f3e9ed4c5e18",
-          "line": 309,
+          "line": 310,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "SUPER+SHIFT+M",
           "definition": "Mod+Shift+M    { spawn \"inir\" \"audio\" \"mute\"; }",
           "id": "cb2c8a4db050122d",
-          "line": 312,
+          "line": 313,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "ALT+TAB",
           "definition": "Alt+Tab { next-window; }",
           "id": "bb7cc350b3f176d5",
-          "line": 323,
+          "line": 324,
           "source": "defaults/niri/config.d/70-binds.kdl"
         },
         {
           "chord": "ALT+SHIFT+TAB",
           "definition": "Alt+Shift+Tab { previous-window; }",
           "id": "0145ca339206eea4",
-          "line": 324,
+          "line": 325,
           "source": "defaults/niri/config.d/70-binds.kdl"
         }
       ],
       "path": "defaults/niri/config.d/70-binds.kdl",
-      "sha256": "af56ca668369f3a63f939e965053c756e86218a112b11a4f7a458430488b88aa"
+      "sha256": "d45a1be9271b711e490cc117f35d6aa6231325d678be5ddc74e38ab256e21cac"
     },
     {
       "inventory": [
@@ -5301,7 +5340,7 @@
         }
       ],
       "path": "qml/inir/modules/iris/bar/IrisBar.qml",
-      "sha256": "cf4a1258d6bf92b2fa60a24563dbe4599a619a791e3f8d6e76a700b6f7bf6158"
+      "sha256": "0d612ca1bddacbfdc274b13d185382c4d73156a4ebfaa2e3e1231614b049390b"
     },
     {
       "inventory": [
@@ -5353,13 +5392,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "cc768d4f936a7553",
-          "line": 698,
+          "line": 710,
           "source": "qml/inir/GlobalStates.qml",
           "target": "zoom"
         }
       ],
       "path": "qml/inir/GlobalStates.qml",
-      "sha256": "6f5e46705b02e1c571a96c31ed12ad9d78683b71dae301cb1958fec8bcf5bbf8"
+      "sha256": "ec118bb18c18bcf63660a69f2a9e205c66bba2c2e65d2481948e20dbf83f9121"
     },
     {
       "inventory": [
@@ -5727,7 +5766,7 @@
         }
       ],
       "path": "qml/inir/modules/iris/sidebar/IrisSidebar.qml",
-      "sha256": "b64b091abf3977fa481220d631a7d4e89e6505a337deb0186efb43576157b574"
+      "sha256": "c94916026118934c97a69121f0b7bdea923a922abfb87adc17203b3e3ee273ff"
     },
     {
       "inventory": [
@@ -5859,20 +5898,20 @@
           "chord": "",
           "definition": "+ ` && grim -t ppm -o '${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}' -`",
           "id": "f95f3ecb42425c3e",
-          "line": 749,
+          "line": 758,
           "source": "qml/inir/services/Brightness.qml"
         },
         {
           "chord": "",
           "definition": "IpcHandler {",
           "id": "2bfa4257f07eda2e",
-          "line": 766,
+          "line": 775,
           "source": "qml/inir/services/Brightness.qml",
           "target": "brightness"
         }
       ],
       "path": "qml/inir/services/Brightness.qml",
-      "sha256": "2cdeac2fce0e0d0ece810518f186f917a98e3adcfc184f071398202481441a4d"
+      "sha256": "2fd9254029e99be454a2206857d5195a2ee16f62cebd062bc870962cc29d4e2e"
     },
     {
       "inventory": [
@@ -5986,13 +6025,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "d4505ec08f9d0873",
-          "line": 570,
+          "line": 668,
           "source": "qml/inir/services/Network.qml",
           "target": "network"
         }
       ],
       "path": "qml/inir/services/Network.qml",
-      "sha256": "4a63a4bc4e4a7688d93f0acf1375d942c71dbb2f6c61bc025d261ffad11e139c"
+      "sha256": "a59c538b999c36284a49c989fdd68ba1e6de97c1eab2409db8ffcf8d18e36e8d"
     },
     {
       "inventory": [
@@ -6211,7 +6250,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3b0eb1980b40fca1",
-          "line": 852,
+          "line": 853,
           "source": "qml/inir/ShimaShell.qml",
           "target": "colorPicker"
         },
@@ -6219,7 +6258,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "39830731ddd7a8e6",
-          "line": 864,
+          "line": 865,
           "source": "qml/inir/ShimaShell.qml",
           "target": "osk"
         },
@@ -6227,7 +6266,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3dfa3f5224284f4b",
-          "line": 880,
+          "line": 881,
           "source": "qml/inir/ShimaShell.qml",
           "target": "overlay"
         },
@@ -6235,7 +6274,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "2c41643c6348c306",
-          "line": 915,
+          "line": 916,
           "source": "qml/inir/ShimaShell.qml",
           "target": "session"
         },
@@ -6243,7 +6282,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3adc2a677cefc08c",
-          "line": 930,
+          "line": 931,
           "source": "qml/inir/ShimaShell.qml",
           "target": "cheatsheet"
         },
@@ -6251,7 +6290,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "899dc912305dea69",
-          "line": 945,
+          "line": 946,
           "source": "qml/inir/ShimaShell.qml",
           "target": "clipboard"
         },
@@ -6259,7 +6298,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "3067ab3edb6ec27c",
-          "line": 972,
+          "line": 973,
           "source": "qml/inir/ShimaShell.qml",
           "target": "overview"
         },
@@ -6267,13 +6306,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "b71977c194391418",
-          "line": 1449,
+          "line": 1450,
           "source": "qml/inir/ShimaShell.qml",
           "target": "panelFamily"
         }
       ],
       "path": "qml/inir/ShimaShell.qml",
-      "sha256": "3e5b73b9aabedad28264b1b9ff6915b89a774ff376d02d557f7cbefea7753256"
+      "sha256": "6815701eda64b9e81e478360a2ee0ecc898324b47f1669c422384102284d703c"
     },
     {
       "inventory": [
@@ -6437,7 +6476,7 @@
         }
       ],
       "path": "qml/inir/modules/ansi/edit/AnsiEditDesk.qml",
-      "sha256": "24d5f5310889cab50bfa0a2e8c8057d56ecf84b4edceee1baaa8a7cbaacf7491"
+      "sha256": "e991f083a9baff727c4ff8655cf8989b44ae9fc37b0c11be6ea02a3a0ff128d6"
     },
     {
       "inventory": [
@@ -6857,7 +6896,7 @@
         }
       ],
       "path": "qml/inir/modules/ii/edit/MaterialEditDesk.qml",
-      "sha256": "8a6b098473f5641787fc64b027a315c1c10c882fd45d30aaef32b72a2a1db728"
+      "sha256": "242544f68415b8ae73a14effe97d1015c1439a62f39242a2378b564a27a2562f"
     },
     {
       "inventory": [
@@ -6893,7 +6932,7 @@
         }
       ],
       "path": "qml/inir/modules/ii/pill/PillBar.qml",
-      "sha256": "7a22df8428bafb5dadd9bafcc29a1863093b34ab6c3b628f1b904f673299d218"
+      "sha256": "82294d16d8c5d1deb6642b0cb19081d26844b3896858e70e3bc24198c0344bc0"
     },
     {
       "inventory": [
@@ -7622,7 +7661,7 @@
         }
       ],
       "path": "qml/inir/modules/nihil/edit/NihilEditDesk.qml",
-      "sha256": "92d06519938cf64a70d04c056c8827a125dd621c1c2321576e2b15ce539143ac"
+      "sha256": "3fad63862d9b7055e094a1cd6f184aae99dfd3c51e5f495b76d71c3084807256"
     },
     {
       "inventory": [
@@ -7862,12 +7901,12 @@
           "chord": "",
           "definition": "+ (root.shotWindow ? \"\" : `-crop ${rw}x${rh}+${rx}+${ry}`)",
           "id": "ae6df26b22e0014c",
-          "line": 367,
+          "line": 369,
           "source": "qml/inir/modules/shared/regionSelector/RegionSelection.qml"
         }
       ],
       "path": "qml/inir/modules/shared/regionSelector/RegionSelection.qml",
-      "sha256": "e3a9ceccaa3aca7069e2e3d2fd1457568fd50396dccbfda0cf617a85ee142ba3"
+      "sha256": "24412e0de944eb234f04206dbc7057285b10ccfc9e33ac22620405fdd5a1fbef"
     },
     {
       "inventory": [
@@ -7903,13 +7942,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "d7cb165bd42e81cf",
-          "line": 73,
+          "line": 81,
           "source": "qml/inir/modules/shared/wallpaperLauncher/WallpaperLauncher.qml",
           "target": "wallpaperLauncher"
         }
       ],
       "path": "qml/inir/modules/shared/wallpaperLauncher/WallpaperLauncher.qml",
-      "sha256": "88109f18f82e973a75705eb79e8d4c15c5eb4fa1d81e68eee0f838024548b7f0"
+      "sha256": "a1f7b4c1e5d3cdbb3e2336dafeb0c554326ec2a8ba7c976a9b91abd0b55db59e"
     },
     {
       "inventory": [
@@ -7917,26 +7956,33 @@
           "chord": "ESCAPE",
           "definition": "Shortcut { sequence: \"Escape\"; onActivated: win.enlarged ? win.togglePreview() : win.dismiss() }",
           "id": "92bf0cdf934beffb",
-          "line": 167,
+          "line": 205,
           "source": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml"
         },
         {
           "chord": "CTRL+F",
-          "definition": "Shortcut { sequence: \"Ctrl+F\"; onActivated: { input.forceActiveFocus(); input.selectAll() } }",
-          "id": "952c8e8cedb94d2c",
-          "line": 168,
+          "definition": "Shortcut { sequence: \"Ctrl+F\"; onActivated: { win.enlarged = false; face.item?.focusField() } }",
+          "id": "467fe2e4b30c96b9",
+          "line": 206,
           "source": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml"
         },
         {
           "chord": "CTRL+TAB",
-          "definition": "Shortcut { sequence: \"Ctrl+Tab\"; onActivated: win.chooseSource(win.providers[(win.providers.indexOf(win.provider)+1)%win.providers.length]) }",
-          "id": "6ae6467f6d4cec3d",
-          "line": 169,
+          "definition": "Shortcut { sequence: \"Ctrl+Tab\"; onActivated: win.nextSource(1) }",
+          "id": "04bae7ffffd16c28",
+          "line": 207,
+          "source": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "Shortcut { sequence: \"Ctrl+Shift+Tab\"; onActivated: win.nextSource(-1) }",
+          "id": "4db30bac8cee90f3",
+          "line": 208,
           "source": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml"
         }
       ],
       "path": "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml",
-      "sha256": "0a159581d5b60569165d202f281cb171be93905413a3a2439d05b797f509c7bc"
+      "sha256": "4bba0003d70a275d9fc75c17771e3ab20fa55c62a133b5df3d724cf410839685"
     },
     {
       "inventory": [
@@ -8098,7 +8144,7 @@
         }
       ],
       "path": "qml/inir/modules/waffle/background/WaffleBackground.qml",
-      "sha256": "14a6aded568e4e0fbd3314cd23c0543a98dfd09e418428d78f353b79666625fa"
+      "sha256": "7a0b8620a5c54eb9647cb9782393d52b2978b67cfbdb8168af4d0ead32c5312e"
     },
     {
       "inventory": [
@@ -8429,7 +8475,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "79848dc524f0dd27",
-          "line": 2003,
+          "line": 2035,
           "source": "qml/inir/services/NiriService.qml",
           "target": "scratchpad"
         },
@@ -8437,13 +8483,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "7d23c7eedb0f124e",
-          "line": 2039,
+          "line": 2071,
           "source": "qml/inir/services/NiriService.qml",
           "target": "keyboard"
         }
       ],
       "path": "qml/inir/services/NiriService.qml",
-      "sha256": "0b8bd96d39d4f1b379fc73796160ab1a59465d0609e7104d61aa0a79c264a69c"
+      "sha256": "ea90bf72e539f6b86d73c40faab3ac92a361f14d8da712d6650d1b57b780ba76"
     },
     {
       "inventory": [
@@ -8570,6 +8616,26 @@
       ],
       "path": "qml/components/overview/iris-orbit/Main.qml",
       "sha256": "3945bc96077f23c123e83b8110093b8917382e7ed31358b8bf9fb2ca56384d4f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Print { id: one }",
+          "id": "da7c720147acf42b",
+          "line": 109,
+          "source": "qml/inir/modules/shared/wallpaperSelector/CatalogPicture.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Print { id: two }",
+          "id": "755422bd8c481fc8",
+          "line": 110,
+          "source": "qml/inir/modules/shared/wallpaperSelector/CatalogPicture.qml"
+        }
+      ],
+      "path": "qml/inir/modules/shared/wallpaperSelector/CatalogPicture.qml",
+      "sha256": "260fbb79f9f20221d5098d03334f612f5daa90ef1cd6a63d5a182e9708fb0f2c"
     }
   ]
 }

@@ -1,5 +1,6 @@
 module inir.modules.iris.wallpaper
 IrisWallpaperPicker 1.0 IrisWallpaperPicker.qml
+IrisOnlineGallery 1.0 IrisOnlineGallery.qml
 WallpaperEngine 1.0 WallpaperEngine.qml
 WallpaperCard 1.0 WallpaperCard.qml
 WallpaperSlots 1.0 WallpaperSlots.qml
