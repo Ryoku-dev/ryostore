@@ -53,6 +53,8 @@ Item {
 
     signal toggleWidget(string widgetId)
     signal openWidget(string widgetId)
+    // Whether the settings window is up, for Super+. to close what it or the bar opened.
+    property bool settingsShown: false
 
     function switchBarStyle(style) {
         if (style === selectedBarStyle)

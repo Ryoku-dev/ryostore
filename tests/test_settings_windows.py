@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class SettingsWindows(unittest.TestCase):
     def test_every_settings_window_answers_the_desktop(self):
         # Items whose controller is this plain Scope; others build theirs on a type of their own.
-        for name in ("imi", "end-4-pc"):
+        for name in ("imi", "end-4-pc", "minflair"):
             item = ROOT / "subshells" / name / "item.toml"
             entry = tomllib.loads(item.read_text(encoding="utf-8"))["shell"]["settingsWindow"]
             with self.subTest(item=item.parent.name):

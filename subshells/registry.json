@@ -7675,7 +7675,7 @@
       "id": "minflair",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "7c44fa42a0695c4dd3ca14638d35c9e3795d65155b322d0c2824880e92b5ad34",
+      "manifestSha256": "e99a9ef7fd5c84a82ec2f127b5ea3a640beeab21b1f159c2c1c08b6d5d5009fd",
       "metadata": {
         "standaloneBar": true
       },
@@ -7684,92 +7684,92 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1051001,
-          "files": 396,
+          "bytes": 1052320,
+          "files": 397,
           "name": "Minflair"
         },
         "cheatsheet/minflair-keybindscheatsheet": {
-          "bytes": 346771,
+          "bytes": 346953,
           "files": 188,
           "name": "Minflair Keybinds"
         },
         "clipboard/minflair-clipboard": {
-          "bytes": 374131,
+          "bytes": 374313,
           "files": 195,
           "name": "Minflair Clipboard"
         },
         "colorscheme/minflair-default": {
-          "bytes": 127828,
+          "bytes": 127881,
           "files": 133,
           "name": "Default"
         },
         "colorscheme/minflair-default-light": {
-          "bytes": 127829,
+          "bytes": 127882,
           "files": 133,
           "name": "Default Light"
         },
         "desktop": {
-          "bytes": 2477417,
-          "files": 466,
+          "bytes": 2478736,
+          "files": 467,
           "name": "Minflair"
         },
         "launcher/minflair-launcher": {
-          "bytes": 383142,
+          "bytes": 383324,
           "files": 195,
           "name": "Minflair Launcher"
         },
         "lockscreen/minflair-lockscreen": {
-          "bytes": 334735,
+          "bytes": 334917,
           "files": 181,
           "name": "Minflair Lock"
         },
         "notification/minflair-notifications": {
-          "bytes": 321074,
+          "bytes": 321256,
           "files": 179,
           "name": "Minflair Notification"
         },
         "osd/minflair-osd": {
-          "bytes": 301188,
+          "bytes": 301370,
           "files": 167,
           "name": "Minflair OSD"
         },
         "powerMenu/minflair-powermenu": {
-          "bytes": 355320,
+          "bytes": 355502,
           "files": 192,
           "name": "Minflair Power"
         },
         "preset/minflair-dark": {
-          "bytes": 128343,
+          "bytes": 128396,
           "files": 133,
           "name": "Default"
         },
         "preset/minflair-default": {
-          "bytes": 128175,
+          "bytes": 128228,
           "files": 133,
           "name": "Minflair"
         },
         "preset/minflair-light": {
-          "bytes": 128350,
+          "bytes": 128403,
           "files": 133,
           "name": "Default Light"
         },
         "recording/minflair-recording": {
-          "bytes": 301907,
+          "bytes": 302089,
           "files": 168,
           "name": "Minflair Recording"
         },
         "settings/minflair-settings": {
-          "bytes": 132818,
+          "bytes": 132871,
           "files": 133,
           "name": "Minflair"
         },
         "sidebar/minflair-controlcenter": {
-          "bytes": 399811,
+          "bytes": 399993,
           "files": 198,
           "name": "Minflair Control Center"
         },
         "wallpaperPicker/minflair-wallpaperselector": {
-          "bytes": 374168,
+          "bytes": 374350,
           "files": 194,
           "name": "Minflair Wallpapers"
         }
@@ -7842,7 +7842,7 @@
       ],
       "upstream": "https://github.com/t4lentles5/minflair",
       "upstreamTracked": true,
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     {
       "accent": "#7aa2f7",

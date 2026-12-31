@@ -211,6 +211,8 @@ Scope {
         widgetId: "minflair_settings"
         exclusive: false
         enabled: root.isPrimary
+        on_IsActiveChanged: AppState.settingsShown = _isActive
+        Component.onDestruction: if (enabled) AppState.settingsShown = false
 
         sourceComponent: Component {
             Settings {
