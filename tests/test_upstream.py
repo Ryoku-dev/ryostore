@@ -460,6 +460,18 @@ class UpstreamTests(unittest.TestCase):
         self.assertTrue(result.conflicts)
         self.assertNotIn("qml/Clock.qml", result.writes)
 
+    def test_removed_file_whose_values_moved_is_left_open(self):
+        # Omarchy moved Ristretto's colours into theme.toml; the bot deleted colors.toml and the theme lost them.
+        self.config["rules"] = [{"from": "themes/*/colors.toml", "to": "data/themes/*/colors.toml"}]
+        colors = b'accent = "#f38d70"\nmuted = "#72696a"\nbackground = "#2c2525"\nforeground = "#e6d9db"\n'
+        ours = self.item / "data/themes/r/colors.toml"
+        ours.parent.mkdir(parents=True)
+        ours.write_bytes(colors)
+        for said, kept in ((b"[colors]\n" + colors.replace(b"f38d70", b"de772d"), True), (b"name = 'another thing'\n", False)):
+            result = self.plan(Source({"themes/r/colors.toml": colors}, {"themes/r/theme.toml": said}), None)
+            self.assertEqual("data/themes/r/colors.toml" not in result.writes, kept)
+            self.assertEqual([row["kind"] for row in result.conflicts], ["moved"] if kept else [])
+
     def test_file_moved_to_a_second_upstream_is_kept(self):
         self.config["upstreams"].append({"repo": "example/hub", "branch": "main", "revision": PIN})
         self.config["rules"].append({"from": "example/hub:iris/**", "to": "qml/**"})

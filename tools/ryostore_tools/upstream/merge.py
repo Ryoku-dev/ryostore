@@ -103,6 +103,12 @@ def notice_path(path: str) -> bool:
     return path.rsplit("/", 1)[-1].upper().split(".")[0] in ("LICENSE", "COPYING", "NOTICE")
 
 
+def _said(data: bytes) -> set[bytes]:
+    """The lines that say something: no braces, comments or imports, spacing aside."""
+    return {b" ".join(line.split()) for line in data.splitlines()
+            if len(line.strip()) >= 8 and not line.lstrip().startswith((b"#", b"//", b"--", b"import "))}
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -265,6 +271,7 @@ class _Planner:
         reads.setdefault((upstream.repo, source.head), set()).update(upstream.repo_path(path) for path, _ in missing)
         for (repo, revision), paths in reads.items():
             self.sources[repo].prefetch(revision, paths)
+        self.step = changes
         for status, old, new in changes:
             self.change(upstream, source, status, old, new)
         for path, target in missing:
@@ -432,6 +439,11 @@ class _Planner:
             self.conflict(key_new, target, "item must not register Ryoku platform chords " + ", ".join(chords), "store")
             self.keep(target_old, ref, base)
             return
+        if theirs is None and merged is None and ours is not None and (home := self.new_home(upstream, source, old, base)):
+            row["disposition"] = "conflict"
+            self.conflict(key_new, target, f"upstream removed this file and its values are now in {home}", "moved")
+            self.keep(target_old, ref, base)
+            return
         result.settled += [{"file": target, **settled} for settled in merge.settled]
         self.incoming[target] = ([k for k in dict.fromkeys((target_old, key_old, key_new)) if k], theirs)
         if target_old and target != target_old and ours is not None:
@@ -454,6 +466,15 @@ class _Planner:
             row["disposition"] = "merged; local changes preserved"
         self.resolved.update({target, target_old or target})
         self.record(target_old, target, upstream, source, new, theirs, transforms)
+
+    def new_home(self, upstream, source, old: str, base: bytes | None) -> str | None:
+        """The file beside a removed one that upstream added or changed and that holds half of what it said."""
+        said = _said(base or b"")
+        for status, _, new in self.step:
+            if status != "D" and len(said) >= 4 and new.rpartition("/")[0] == old.rpartition("/")[0]:
+                if len(said & _said(source.read(source.head, upstream.repo_path(new)) or b"")) * 2 >= len(said):
+                    return new
+        return None
 
     def listed_before(self, target: str) -> bool:
         """An earlier carry row may hold changes older than this run's base, so only a person closes it."""
