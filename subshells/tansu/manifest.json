@@ -38,8 +38,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "4ab23df9844a3eebfdbd428dcee4325ec4109eeb3fae48519a4058aff10e71d0",
-      "size": 38510,
+      "sha256": "2a5ffea57c35ed1de84f2bbdb4ab5109dac2be6972985c60c60dec80eb3dfb56",
+      "size": 38860,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "2caa1f08060cc54b73ec03152b33d8c141758272eda343038e64b460eddd1802",
-      "size": 78615,
+      "sha256": "cfb86c95ecf5f196fa671abb1da042a999e47d2208262877e9163c4658624b2c",
+      "size": 79467,
       "source": "data/keybindings.json"
     },
     {
@@ -102,8 +102,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "de18c8fe5f6e707c25748bf2471385a25c456d98ab1966a0ee67f085e968e7a0",
-      "size": 165863,
+      "sha256": "68c93983beeb395901412ede2388e5850b4202c0d7804413e0c0aa405063124d",
+      "size": 188160,
       "source": "data/upstream/integration.json"
     },
     {
@@ -118,8 +118,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "083df0e98b837b14caff488c70514e3703be9d517d87f32bfc101b96e6633dc9",
-      "size": 4225,
+      "sha256": "031fdde4ba69e609671491131024c4307f1cc4c4814945e3e8754f518ec991fc",
+      "size": 4369,
       "source": "item.toml"
     },
     {
@@ -13646,8 +13646,8 @@
       "destination": "qml/components/desktopWidgets/tansu-widgets/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b782613a1332a088740ee97f9629edf719290cb4c1d262859d0491149ac5494c",
-      "size": 12790,
+      "sha256": "21e742ed9c969750248452f8696a79fb252230c722c220104e9a314a7656d213",
+      "size": 12866,
       "source": "qml/components/desktopWidgets/tansu-widgets/Widget.qml"
     },
     {
@@ -13662,8 +13662,8 @@
       "destination": "qml/components/desktopWidgets/tansu-widgets/roster.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c52f9d2d42b8295b167f1c5278c5a884b1f1d06b7973e53e8f46a09096b6c965",
-      "size": 1490,
+      "sha256": "140eb7955290504dcfdec78c24a7f6f914b9ad1f45ddb6c09915f95a46cb722f",
+      "size": 1635,
       "source": "qml/components/desktopWidgets/tansu-widgets/roster.json"
     },
     {
@@ -14163,6 +14163,30 @@
       "source": "qml/modules/common/functions/PhoneMath.js"
     },
     {
+      "destination": "qml/modules/common/functions/PluginForm.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e7dec6a9ca05526bda8a0533daedf47423f6f5df272ac5be104ed3eb6ec315a",
+      "size": 8875,
+      "source": "qml/modules/common/functions/PluginForm.js"
+    },
+    {
+      "destination": "qml/modules/common/functions/PluginManifest.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9093e8a56f7220112930a671da9ddd91daa36c859b70e212195e90d2dfa84cda",
+      "size": 15518,
+      "source": "qml/modules/common/functions/PluginManifest.js"
+    },
+    {
+      "destination": "qml/modules/common/functions/PluginRepos.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3ef3daf41b73770693026892f908d116133c5c4ea3ac4d6056d6c2c80b93c629",
+      "size": 21857,
+      "source": "qml/modules/common/functions/PluginRepos.js"
+    },
+    {
       "destination": "qml/modules/common/functions/PresetParts.js",
       "install": true,
       "mode": "0644",
@@ -14294,8 +14318,8 @@
       "destination": "qml/modules/common/widgets/MaterialIcon.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d9e9b07ced52a3f14d5a6169c3071ecfaa541e02e41486cf59fd4e1e847116e0",
-      "size": 3829,
+      "sha256": "ee7bdfa4dcf22b57b804b9ec9bf6cf52eb86a24ee46984e4d5d317aec3a9278f",
+      "size": 4220,
       "source": "qml/modules/common/widgets/MaterialIcon.qml"
     },
     {
@@ -14462,8 +14486,8 @@
       "destination": "qml/modules/tansu/bar/Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c9fa62046d0473c2d55dafa993815a36c9c186b8e99f51bb80edc9c2cb8b71f0",
-      "size": 52650,
+      "sha256": "b923ff961e71fab245a06521e79da448f38f15189e2d7811dd736e71eb4420c5",
+      "size": 53564,
       "source": "qml/modules/tansu/bar/Bar.qml"
     },
     {
@@ -14619,6 +14643,22 @@
       "source": "qml/modules/tansu/bar/PillWave.qml"
     },
     {
+      "destination": "qml/modules/tansu/bar/PluginBarItem.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ce4d3b0607a3e6c411e8e37bdf240cb3117c00f2475871755a1ebb5501e3e85",
+      "size": 8001,
+      "source": "qml/modules/tansu/bar/PluginBarItem.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/bar/PluginPopup.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3204b418d8dcacafcd452e9d8daeb05cf5c7c08cdeef5187d39962d03071a3b",
+      "size": 5506,
+      "source": "qml/modules/tansu/bar/PluginPopup.qml"
+    },
+    {
       "destination": "qml/modules/tansu/bar/PrivacyIndicator.qml",
       "install": true,
       "mode": "0644",
@@ -14678,8 +14718,8 @@
       "destination": "qml/modules/tansu/bar/Status_Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ac6431042b88b93bd146f9d3ddd2c2129c2da244af672a95c5f55d9327f1b97d",
-      "size": 57698,
+      "sha256": "78077f4272f9a5c69079f80e3754204aa3ede8906d61d4f7d9c0b8c0a86d8fc4",
+      "size": 59356,
       "source": "qml/modules/tansu/bar/Status_Bar.qml"
     },
     {
@@ -14782,8 +14822,8 @@
       "destination": "qml/modules/tansu/bar/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "610203044e4d687cc49015f50bb3d39c6a49f202e386fdcc73b6b1d8ea449bc4",
-      "size": 1313,
+      "sha256": "799e6bf7ab8cadbff21be8a7c2cbd3e8929afd55a55e77fe796b65decc115e79",
+      "size": 1381,
       "source": "qml/modules/tansu/bar/qmldir"
     },
     {
@@ -14947,6 +14987,22 @@
       "source": "qml/modules/tansu/desktopWidgets/PaletteWidget.qml"
     },
     {
+      "destination": "qml/modules/tansu/desktopWidgets/PluginWidgetHost.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82eefec82b71959fb92b51c2820694de1ac497678d3a452f8f308fcf1154f7dd",
+      "size": 20550,
+      "source": "qml/modules/tansu/desktopWidgets/PluginWidgetHost.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/desktopWidgets/PluginWidgets.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d7c9ea25f6190dedb770a8090e119be365f5edf7f375c85b239c2db6b36b629c",
+      "size": 1220,
+      "source": "qml/modules/tansu/desktopWidgets/PluginWidgets.qml"
+    },
+    {
       "destination": "qml/modules/tansu/desktopWidgets/StickyNote.qml",
       "install": true,
       "mode": "0644",
@@ -14990,8 +15046,8 @@
       "destination": "qml/modules/tansu/desktopWidgets/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "97d2b44c36e1e575526ebfae2c41e50f774e00b92705c6ea1751c17162618ba1",
-      "size": 782,
+      "sha256": "8b268cb16cda8e416fc9b194b8e50a42e080b522bb4012f2b23e3dc7d96a157e",
+      "size": 860,
       "source": "qml/modules/tansu/desktopWidgets/qmldir"
     },
     {
@@ -15206,8 +15262,8 @@
       "destination": "qml/modules/tansu/editMode/EditChrome.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "578caabe6477bf2969ee5bafad0f153b8393af34d3ea5f787b6d7875e02f3a2c",
-      "size": 15802,
+      "sha256": "ab076fe9dab4bcf240ff36a09a974674bd555fe44e8f85fd538d9894f7acf942",
+      "size": 15876,
       "source": "qml/modules/tansu/editMode/EditChrome.qml"
     },
     {
@@ -15910,8 +15966,8 @@
       "destination": "qml/modules/tansu/quickPanel/QuickPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "92f2eb7133e53070b2cd3dbe3cc7d7b05fa980f24b6b9113a5811dd1153b8b9d",
-      "size": 153508,
+      "sha256": "dcd30e26a3d44fdfe6a2d47f3cd2aac8328578a63fd4b328b8ffa772ef4a61f2",
+      "size": 153672,
       "source": "qml/modules/tansu/quickPanel/QuickPanel.qml"
     },
     {
@@ -15995,6 +16051,142 @@
       "source": "qml/modules/tansu/settings/KeyRoundButton.qml"
     },
     {
+      "destination": "qml/modules/tansu/settings/PluginBadge.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c9bac83dbab37322eeeef4e618bc4b96dbcf8234afc1bf00374789660480ede7",
+      "size": 3987,
+      "source": "qml/modules/tansu/settings/PluginBadge.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginDiamond.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a90e0c99c6e7594efe3572a8702bdac4dfcebddfc3bc1a2e0ff023f5e5da47a6",
+      "size": 1250,
+      "source": "qml/modules/tansu/settings/PluginDiamond.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginEditor.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6db00c6c49c313b84cac2aa6f85212d735473c19407c7e61e512ad984d8ad69a",
+      "size": 10996,
+      "source": "qml/modules/tansu/settings/PluginEditor.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginField.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18835785ecebc8a2bfc9298283f8a185015d1956a5f3399f9285aa5e319952b4",
+      "size": 2551,
+      "source": "qml/modules/tansu/settings/PluginField.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginInstalledRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d694563957a2586ed1d6c03bbc25053fb5549f34ad524b444abaf1bbf8432697",
+      "size": 5333,
+      "source": "qml/modules/tansu/settings/PluginInstalledRow.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginListEntry.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "99345606bc94722e5c403a41ffe51181804af4337a9cdb5776ac0c89201fb895",
+      "size": 14548,
+      "source": "qml/modules/tansu/settings/PluginListEntry.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginMeter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "22763c45f9fc6bc44793aff2cd5085d81b4a539fbe0cfbebed23819a21549a69",
+      "size": 1319,
+      "source": "qml/modules/tansu/settings/PluginMeter.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginNote.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fbf6d9b5c94bb51033a6a853a3882790f57c91ee2f89eef128a88704b686c7b5",
+      "size": 2434,
+      "source": "qml/modules/tansu/settings/PluginNote.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginRemoveAsk.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa166400385ccd97f47c3f3fa40ab8e5f8ba35f4db995adbeffe226cd7061f6d",
+      "size": 5152,
+      "source": "qml/modules/tansu/settings/PluginRemoveAsk.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginRepoHead.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "28e2c5be4129bb5a7567ebbd00973eb644f3c0f4f713b1e730d67ecf6ca438ac",
+      "size": 1806,
+      "source": "qml/modules/tansu/settings/PluginRepoHead.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9aa15e8fe4a4a8529e23fa5356d5a08edcb82709cf6c492d71d2d52761d22f5",
+      "size": 11041,
+      "source": "qml/modules/tansu/settings/PluginRow.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginSecretRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9ec19fdfc5a1a764827453f1b8765fdf00aa4ad849270e9604c84a3d602d11e0",
+      "size": 4661,
+      "source": "qml/modules/tansu/settings/PluginSecretRow.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginSectionHead.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa698292ed286d14d2d952b7f2838d1b39da64626ce6f69510921e3e3314152d",
+      "size": 1761,
+      "source": "qml/modules/tansu/settings/PluginSectionHead.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginSettingRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d43386e3030aa4013e422f9443d4dfd66f7a82ade7c6a795fa449ad4e5f615ed",
+      "size": 7803,
+      "source": "qml/modules/tansu/settings/PluginSettingRow.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginSourcePanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a9f4c6767fa31278c28626d74ffb89b6dc8dd7ac36077a00d122410e78ab9029",
+      "size": 7247,
+      "source": "qml/modules/tansu/settings/PluginSourcePanel.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginSourceRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31fd346c4f2c6edea2d78951588239de995294cffac5bb6459f809dedf820b13",
+      "size": 1523,
+      "source": "qml/modules/tansu/settings/PluginSourceRow.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/PluginUpdateBox.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "959ae4d8332159d9c607ff24b3d156ee7ebd624d5f6a934482e5b1c5c9e14baa",
+      "size": 8738,
+      "source": "qml/modules/tansu/settings/PluginUpdateBox.qml"
+    },
+    {
       "destination": "qml/modules/tansu/settings/SectionCard.qml",
       "install": true,
       "mode": "0644",
@@ -16067,6 +16259,14 @@
       "source": "qml/modules/tansu/settings/SettingsFace.qml"
     },
     {
+      "destination": "qml/modules/tansu/settings/SettingsGetPlugins.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "68d2a8a036127df06734b04622800490a84a2e009e2077dc90b4c439d83da6d4",
+      "size": 6013,
+      "source": "qml/modules/tansu/settings/SettingsGetPlugins.qml"
+    },
+    {
       "destination": "qml/modules/tansu/settings/SettingsPage.qml",
       "install": true,
       "mode": "0644",
@@ -16078,24 +16278,24 @@
       "destination": "qml/modules/tansu/settings/SettingsPageAbout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "87906325625bb5546d0369b120cd8b32305a21d39c462510a6074881f0076498",
-      "size": 6370,
+      "sha256": "74e842ffd19c1a66d5735c585471e9e9cc1836b6a1f7274b9d18f91d6d43460a",
+      "size": 7126,
       "source": "qml/modules/tansu/settings/SettingsPageAbout.qml"
     },
     {
       "destination": "qml/modules/tansu/settings/SettingsPageBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d550fe661b437133d657918c6f4317b3ff6c9d13b3aaf2a168dc40487dd7d04c",
-      "size": 9740,
+      "sha256": "6c886aefbad1b26ec084b9407bdf04fb1c38e3a24bd31a3d85807f44107318ce",
+      "size": 11620,
       "source": "qml/modules/tansu/settings/SettingsPageBar.qml"
     },
     {
       "destination": "qml/modules/tansu/settings/SettingsPageDesktop.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "69999cc40e8e1d0b864749ad9e738a6f40ea8105ce824e491b336bb05eab2e8d",
-      "size": 36014,
+      "sha256": "e42ad610768706a79fbff991907322488034ff649d286f33f24050f3e6146dff",
+      "size": 36188,
       "source": "qml/modules/tansu/settings/SettingsPageDesktop.qml"
     },
     {
@@ -16115,6 +16315,22 @@
       "source": "qml/modules/tansu/settings/SettingsPageQuick.qml"
     },
     {
+      "destination": "qml/modules/tansu/settings/SettingsPluginsCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f4c7d5643bea4ac5ee94cfef5e24d3845bf9f059de6ecf0b761ca1319c391d61",
+      "size": 9101,
+      "source": "qml/modules/tansu/settings/SettingsPluginsCard.qml"
+    },
+    {
+      "destination": "qml/modules/tansu/settings/SettingsPluginsUpdate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5be437ca16b1a38f70fb4a65f44098f22af60490e4784d1a5b719826e5ee042f",
+      "size": 20790,
+      "source": "qml/modules/tansu/settings/SettingsPluginsUpdate.qml"
+    },
+    {
       "destination": "qml/modules/tansu/settings/SettingsStage.qml",
       "install": true,
       "mode": "0644",
@@ -16126,8 +16342,8 @@
       "destination": "qml/modules/tansu/settings/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "dafb745b4c1b6556ec99a9d2b867e204f7374e4e3f526b46a9ebfcde172fcc7d",
-      "size": 680,
+      "sha256": "715ee11c89854d418d54fbda4fccb0f864677582bed6d4ff83e7431d82e0c077",
+      "size": 1464,
       "source": "qml/modules/tansu/settings/qmldir"
     },
     {
@@ -16355,6 +16571,14 @@
       "source": "qml/qmldir"
     },
     {
+      "destination": "qml/scripts/community_parts.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05ee6e4393acb6ab3b1ccf114c63196bb40c6989e5f6f2d19f6bcde1ca03f13d",
+      "size": 23243,
+      "source": "qml/scripts/community_parts.py"
+    },
+    {
       "destination": "qml/scripts/discordVoice/discord_voice_bridge.py",
       "install": true,
       "mode": "0644",
@@ -16529,6 +16753,30 @@
       "sha256": "39cfd6948bfe97e7dd1949eda3bab4383975505c6513654c8e3b6bd91c643f8f",
       "size": 3062,
       "source": "qml/scripts/state/pinned-apps-state.sh"
+    },
+    {
+      "destination": "qml/scripts/state/plugin-repos.py",
+      "install": true,
+      "mode": "0755",
+      "sha256": "2462a03fda04e8f53bd4b7ced23811127e86abad278ce7ffc419a29b016d2170",
+      "size": 8366,
+      "source": "qml/scripts/state/plugin-repos.py"
+    },
+    {
+      "destination": "qml/scripts/state/plugin-state.py",
+      "install": true,
+      "mode": "0755",
+      "sha256": "915194974a1a9b21c9008e0805e033e91f7386c6a928d9bf7f48d87c1091eda0",
+      "size": 2152,
+      "source": "qml/scripts/state/plugin-state.py"
+    },
+    {
+      "destination": "qml/scripts/state/plugin_paths.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ffecc2c0306ec602a8e199280f565ba55e1e27c678f31db66b2f25630606e870",
+      "size": 1740,
+      "source": "qml/scripts/state/plugin_paths.py"
     },
     {
       "destination": "qml/scripts/state/preset-state.sh",
@@ -16979,12 +17227,28 @@
       "source": "qml/services/PinnedAppsService.qml"
     },
     {
+      "destination": "qml/services/PluginRepoService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3daf6dabd0950707e5614f8e32f196757dd315daab231aff1d5b0f21ab39790e",
+      "size": 19258,
+      "source": "qml/services/PluginRepoService.qml"
+    },
+    {
       "destination": "qml/services/PluginService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "156efde6fa182a8c92aca5c806268524d56eb2d9937b12f00b9fb3f65c75e8c6",
-      "size": 1295,
+      "sha256": "5832596eeb5f5a9b0fb7edc976ea2cf6d7525e2910b54a951f648ade20691948",
+      "size": 16008,
       "source": "qml/services/PluginService.qml"
+    },
+    {
+      "destination": "qml/services/PluginState.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b6218aeebd6940f6f71fd522b9d01ec7913e9bb02090f96dfee9eb630c2d7790",
+      "size": 12033,
+      "source": "qml/services/PluginState.qml"
     },
     {
       "destination": "qml/services/PolkitService.qml",
@@ -17206,8 +17470,8 @@
       "destination": "qml/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "6370b05966ed505578207f9ee957ab87ef81a51fef628fe85e1f0d819085bbb8",
-      "size": 3458,
+      "sha256": "a944d41a6c53015f41dbd6c3bcbb95fdcb3ac12faefbe5d16d344f1ee4efe82a",
+      "size": 3544,
       "source": "qml/services/qmldir"
     },
     {
@@ -17939,6 +18203,14 @@
       "source": "tests/test_components.py"
     },
     {
+      "destination": "tests/test_plugins.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e2779762bb873aa15612f0042e645d033665ed9e1cff21d9213db5b399cf3da0",
+      "size": 4062,
+      "source": "tests/test_plugins.py"
+    },
+    {
       "destination": "tests/test_settings_migration.py",
       "install": true,
       "mode": "0644",
@@ -17958,7 +18230,7 @@
   "id": "tansu",
   "parts": {
     "bar": {
-      "bytes": 4379933,
+      "bytes": 4515581,
       "files": [
         "bin/migrate-settings",
         "qml/SettingsWindow.qml",
@@ -19659,6 +19931,8 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/OpenMeteo.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -19701,6 +19975,8 @@
         "qml/modules/tansu/bar/NotificationBadge.qml",
         "qml/modules/tansu/bar/PillBars.qml",
         "qml/modules/tansu/bar/PillWave.qml",
+        "qml/modules/tansu/bar/PluginBarItem.qml",
+        "qml/modules/tansu/bar/PluginPopup.qml",
         "qml/modules/tansu/bar/PrivacyIndicator.qml",
         "qml/modules/tansu/bar/ResourceIndicator.qml",
         "qml/modules/tansu/bar/ResourcePopup.qml",
@@ -19788,7 +20064,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -19818,7 +20096,7 @@
       ]
     },
     "cheatsheet/tansu-cheatsheet": {
-      "bytes": 3736209,
+      "bytes": 3855710,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -21513,6 +21791,8 @@
         "qml/modules/common/functions/LyricsMath.js",
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -21572,7 +21852,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -21599,18 +21881,19 @@
       ]
     },
     "colorscheme/tansu-monochrome": {
-      "bytes": 145606,
+      "bytes": 181251,
       "files": [
         "data/colorschemes/tansu-monochrome.json"
       ]
     },
     "core": {
-      "bytes": 144760,
+      "bytes": 180405,
       "files": [
         "LICENSE",
         "NOTICE",
         "README.md",
         "item.toml",
+        "qml/scripts/community_parts.py",
         "qml/scripts/discordVoice/discord_voice_bridge.py",
         "qml/scripts/images/pick-custom-image.sh",
         "qml/scripts/images/pick-image.sh",
@@ -21633,6 +21916,9 @@
         "qml/scripts/state/notes-state.sh",
         "qml/scripts/state/palette-state.sh",
         "qml/scripts/state/pinned-apps-state.sh",
+        "qml/scripts/state/plugin-repos.py",
+        "qml/scripts/state/plugin-state.py",
+        "qml/scripts/state/plugin_paths.py",
         "qml/scripts/state/preset-state.sh",
         "qml/scripts/state/qp-tiles-state.sh",
         "qml/scripts/state/scale-state.sh",
@@ -21646,7 +21932,7 @@
       ]
     },
     "desktop": {
-      "bytes": 47413632,
+      "bytes": 47739671,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
@@ -23414,6 +23700,9 @@
         "qml/modules/common/functions/OpenMeteo.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PhoneMath.js",
+        "qml/modules/common/functions/PluginForm.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/QuickTiles.js",
         "qml/modules/common/functions/ScreenThemes.js",
@@ -23471,6 +23760,8 @@
         "qml/modules/tansu/bar/NotificationBadge.qml",
         "qml/modules/tansu/bar/PillBars.qml",
         "qml/modules/tansu/bar/PillWave.qml",
+        "qml/modules/tansu/bar/PluginBarItem.qml",
+        "qml/modules/tansu/bar/PluginPopup.qml",
         "qml/modules/tansu/bar/PrivacyIndicator.qml",
         "qml/modules/tansu/bar/ResourceIndicator.qml",
         "qml/modules/tansu/bar/ResourcePopup.qml",
@@ -23512,6 +23803,8 @@
         "qml/modules/tansu/desktopWidgets/LyricsWidget.qml",
         "qml/modules/tansu/desktopWidgets/LyricsWord.qml",
         "qml/modules/tansu/desktopWidgets/PaletteWidget.qml",
+        "qml/modules/tansu/desktopWidgets/PluginWidgetHost.qml",
+        "qml/modules/tansu/desktopWidgets/PluginWidgets.qml",
         "qml/modules/tansu/desktopWidgets/StickyNote.qml",
         "qml/modules/tansu/desktopWidgets/StickyNotesWidget.qml",
         "qml/modules/tansu/desktopWidgets/TodoWidget.qml",
@@ -23643,6 +23936,23 @@
         "qml/modules/tansu/quickPanel/VolumeSlider.qml",
         "qml/modules/tansu/quickPanel/qmldir",
         "qml/modules/tansu/settings/KeyRoundButton.qml",
+        "qml/modules/tansu/settings/PluginBadge.qml",
+        "qml/modules/tansu/settings/PluginDiamond.qml",
+        "qml/modules/tansu/settings/PluginEditor.qml",
+        "qml/modules/tansu/settings/PluginField.qml",
+        "qml/modules/tansu/settings/PluginInstalledRow.qml",
+        "qml/modules/tansu/settings/PluginListEntry.qml",
+        "qml/modules/tansu/settings/PluginMeter.qml",
+        "qml/modules/tansu/settings/PluginNote.qml",
+        "qml/modules/tansu/settings/PluginRemoveAsk.qml",
+        "qml/modules/tansu/settings/PluginRepoHead.qml",
+        "qml/modules/tansu/settings/PluginRow.qml",
+        "qml/modules/tansu/settings/PluginSecretRow.qml",
+        "qml/modules/tansu/settings/PluginSectionHead.qml",
+        "qml/modules/tansu/settings/PluginSettingRow.qml",
+        "qml/modules/tansu/settings/PluginSourcePanel.qml",
+        "qml/modules/tansu/settings/PluginSourceRow.qml",
+        "qml/modules/tansu/settings/PluginUpdateBox.qml",
         "qml/modules/tansu/settings/SectionCard.qml",
         "qml/modules/tansu/settings/SettingAction.qml",
         "qml/modules/tansu/settings/SettingChip.qml",
@@ -23652,12 +23962,15 @@
         "qml/modules/tansu/settings/SettingText.qml",
         "qml/modules/tansu/settings/SettingToggle.qml",
         "qml/modules/tansu/settings/SettingsFace.qml",
+        "qml/modules/tansu/settings/SettingsGetPlugins.qml",
         "qml/modules/tansu/settings/SettingsPage.qml",
         "qml/modules/tansu/settings/SettingsPageAbout.qml",
         "qml/modules/tansu/settings/SettingsPageBar.qml",
         "qml/modules/tansu/settings/SettingsPageDesktop.qml",
         "qml/modules/tansu/settings/SettingsPageGeneral.qml",
         "qml/modules/tansu/settings/SettingsPageQuick.qml",
+        "qml/modules/tansu/settings/SettingsPluginsCard.qml",
+        "qml/modules/tansu/settings/SettingsPluginsUpdate.qml",
         "qml/modules/tansu/settings/SettingsStage.qml",
         "qml/modules/tansu/settings/qmldir",
         "qml/modules/tansu/visualizer/ChartMath.js",
@@ -23734,7 +24047,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -23854,12 +24169,13 @@
         "tests/runtime_check.py",
         "tests/test_air_scale.py",
         "tests/test_components.py",
+        "tests/test_plugins.py",
         "tests/test_settings_migration.py",
         "tests/test_settings_window.py"
       ]
     },
     "desktopWidgets/tansu-widgets": {
-      "bytes": 4678106,
+      "bytes": 4828625,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -25558,6 +25874,9 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/OpenMeteo.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginForm.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -25595,6 +25914,8 @@
         "qml/modules/tansu/desktopWidgets/LyricsWidget.qml",
         "qml/modules/tansu/desktopWidgets/LyricsWord.qml",
         "qml/modules/tansu/desktopWidgets/PaletteWidget.qml",
+        "qml/modules/tansu/desktopWidgets/PluginWidgetHost.qml",
+        "qml/modules/tansu/desktopWidgets/PluginWidgets.qml",
         "qml/modules/tansu/desktopWidgets/StickyNote.qml",
         "qml/modules/tansu/desktopWidgets/StickyNotesWidget.qml",
         "qml/modules/tansu/desktopWidgets/TodoWidget.qml",
@@ -25662,7 +25983,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -25698,7 +26021,7 @@
       ]
     },
     "dock/tansu-dock": {
-      "bytes": 4027149,
+      "bytes": 4146650,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -27395,6 +27718,8 @@
         "qml/modules/common/functions/LyricsMath.js",
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShelfMath.js",
         "qml/modules/common/functions/ShellFont.js",
@@ -27481,7 +27806,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -27509,7 +27836,7 @@
       ]
     },
     "launcher/tansu-phone": {
-      "bytes": 4045459,
+      "bytes": 4164960,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -29212,6 +29539,8 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PhoneMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -29289,7 +29618,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -29316,7 +29647,7 @@
       ]
     },
     "lockscreen/tansu-lock": {
-      "bytes": 3762292,
+      "bytes": 3881793,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -31012,6 +31343,8 @@
         "qml/modules/common/functions/LyricsMath.js",
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -31075,7 +31408,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -31102,7 +31437,7 @@
       ]
     },
     "notification/tansu-notification": {
-      "bytes": 3661208,
+      "bytes": 3780709,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -32798,6 +33133,8 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/NotifyKinds.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -32855,7 +33192,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -32882,7 +33221,7 @@
       ]
     },
     "osd/tansu-osd": {
-      "bytes": 3655006,
+      "bytes": 3774507,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -34577,6 +34916,8 @@
         "qml/modules/common/functions/LyricsMath.js",
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -34634,7 +34975,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -34661,7 +35004,7 @@
       ]
     },
     "overview/tansu-overview": {
-      "bytes": 1043427,
+      "bytes": 1162928,
       "files": [
         "bin/migrate-settings",
         "qml/compat/wm/Hyprland.qml",
@@ -34686,6 +35029,8 @@
         "qml/modules/common/functions/LyricsMath.js",
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -34744,7 +35089,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -34771,7 +35118,7 @@
       ]
     },
     "polkit/tansu-polkit": {
-      "bytes": 3642032,
+      "bytes": 3761533,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -36466,6 +36813,8 @@
         "qml/modules/common/functions/LyricsMath.js",
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -36520,7 +36869,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -36547,7 +36898,7 @@
       ]
     },
     "powerMenu/tansu-power": {
-      "bytes": 3665217,
+      "bytes": 3784718,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -38242,6 +38593,8 @@
         "qml/modules/common/functions/LyricsMath.js",
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -38296,7 +38649,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -38323,19 +38678,19 @@
       ]
     },
     "preset/tansu-default": {
-      "bytes": 145191,
+      "bytes": 180836,
       "files": [
         "data/presets/tansu-default.json"
       ]
     },
     "preset/tansu-monochrome": {
-      "bytes": 145346,
+      "bytes": 180991,
       "files": [
         "data/presets/tansu-monochrome.json"
       ]
     },
     "recording/tansu-recording": {
-      "bytes": 3635449,
+      "bytes": 3754950,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -40030,6 +40385,8 @@
         "qml/modules/common/functions/LyricsMath.js",
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -40083,7 +40440,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -40110,13 +40469,13 @@
       ]
     },
     "settings/tansu-settings": {
-      "bytes": 153356,
+      "bytes": 189001,
       "files": [
         "data/settings/tansu-settings.json"
       ]
     },
     "wallpaperPicker/tansu-wallpapers": {
-      "bytes": 4278468,
+      "bytes": 4397969,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -41819,6 +42178,8 @@
         "qml/modules/common/functions/NotesMath.js",
         "qml/modules/common/functions/PaletteMath.js",
         "qml/modules/common/functions/PhoneMath.js",
+        "qml/modules/common/functions/PluginManifest.js",
+        "qml/modules/common/functions/PluginRepos.js",
         "qml/modules/common/functions/PresetParts.js",
         "qml/modules/common/functions/ShellFont.js",
         "qml/modules/common/functions/WallhavenMath.js",
@@ -41921,7 +42282,9 @@
         "qml/services/PcCavaService.qml",
         "qml/services/PhoneLink.qml",
         "qml/services/PinnedAppsService.qml",
+        "qml/services/PluginRepoService.qml",
         "qml/services/PluginService.qml",
+        "qml/services/PluginState.qml",
         "qml/services/PolkitService.qml",
         "qml/services/PopupHandoff.qml",
         "qml/services/PowerBusyService.qml",
@@ -42148,6 +42511,17 @@
                 "ribbons",
                 "scope",
                 "pulse"
+              ]
+            },
+            {
+              "gloss": "拡張",
+              "icon": "extension",
+              "id": "plugins",
+              "kind": "face",
+              "label": "Tansu Plugin Widgets",
+              "prefix": "tansuPlugins",
+              "sizes": [
+                "default"
               ]
             }
           ],
@@ -42885,5 +43259,5 @@
       "notifications"
     ]
   },
-  "version": "3.1.7"
+  "version": "3.2.0"
 }

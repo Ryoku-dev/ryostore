@@ -1330,13 +1330,22 @@ Scope {
         }
 
         function page(name: string): void {
-            const f = sstage.face
-            for (let i = 0; i < f.pages.length; i++) {
-                if (f.pages[i].id === name)
-                    f.go(i)
-            }
-            root.openSettings(root.focusedScreen())
+            root.showPage(name)
         }
+    }
+
+    function showPage(name) {
+        const f = sstage.face
+        for (let i = 0; i < f.pages.length; i++) {
+            if (f.pages[i].id === name)
+                f.go(i)
+        }
+        root.openSettings(root.focusedScreen())
+    }
+
+    Connections {
+        target: PluginRepoService
+        function onAboutWanted() { root.showPage("about") }
     }
 
     // A plugin widget's Settings key in Edit Desktop (EditChrome.qml): Edit Desktop gets out

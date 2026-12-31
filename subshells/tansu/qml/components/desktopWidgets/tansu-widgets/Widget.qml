@@ -48,7 +48,8 @@ Item {
         user: "../../../modules/tansu/desktopWidgets/UserCardWidget.qml",
         palette: "../../../modules/tansu/desktopWidgets/PaletteWidget.qml",
         lyrics: "../../../modules/tansu/desktopWidgets/LyricsWidget.qml",
-        visualizer: "../../../modules/tansu/visualizer/VisualizerWidget.qml"
+        visualizer: "../../../modules/tansu/visualizer/VisualizerWidget.qml",
+        plugins: "../../../modules/tansu/desktopWidgets/PluginWidgets.qml"
     })
 
     // The service whose saved state the face draws (its `loaded` gates the setup below).
