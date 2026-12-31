@@ -277,6 +277,13 @@ ShellOverlayWindow {
                     text: I18n.t("guide.plugins.programs.title", "Programs it uses") + ": " + Util.programText(popup.programs, I18n.t("guide.plugins.programs.optional", "optional"), I18n.t("guide.plugins.programs.missing", "not installed"))
                     color: popup.programs.some(p => !p.optional && !p.installed) ? ThemeBackend.peach : ThemeBackend.subtext0
                 }
+
+                // ponytail: one known plugin; a manifest has no field that says it needs a build.
+                BodyText {
+                    visible: PluginInstaller.popupId === "exieeez.rize"
+                    text: I18n.t("guide.plugins.popup.build", "Needs building by hand after it installs.")
+                    color: ThemeBackend.peach
+                }
             }
 
             Rectangle {

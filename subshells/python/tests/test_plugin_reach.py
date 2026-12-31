@@ -36,6 +36,12 @@ class PluginReach(unittest.TestCase):
         self.assertIn("Plugins.PluginDesktopLayer {}", read("singletons/system/Runtime.qml"))
         self.assertIn("PluginDesktop.drop(id)", read("plugins/PluginManager.qml"))
 
+    def test_lyric_sources_are_asked_before_and_after_the_online_search(self):
+        lyrics = read("singletons/audio/Lyrics.qml")
+        self.assertIn("askSources(true, requestKey", lyrics)
+        self.assertIn("askSources(false, session.key", lyrics)
+        self.assertIn("if (root.afterSources) root.afterSources();", lyrics)
+
 
 if __name__ == "__main__":
     unittest.main()
