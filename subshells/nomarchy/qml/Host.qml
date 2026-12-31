@@ -259,6 +259,7 @@ Item {
       "defaultsPath=" + shell.defaultsPath,
       "userConfigPath=" + shell.userConfigPath)
     pluginRegistry.firstPartyDir = shell.firstPartyPluginsDir
+    pluginRegistry.binDir = shell.omarchyPath + "/bin"
     // Ryoku: once the runtime has said whether this host carries the bar.
     Qt.callLater(shell.startStartupCover)
     pluginRegistry.shellConfigProvider = function() { return shell.shellConfig }
@@ -323,6 +324,19 @@ Item {
 
   function isActiveBarOption(pluginId) {
     return String(pluginId || "") === shell.activeBarId
+  }
+
+  // Ryoku: the built-in bar's widgetActive reads slot.registered, which its slots no
+  // longer have, so it is always false and adding a widget looked failed. The
+  // slot's widget host has it. Bar.qml stays as is: its reviewed hash is pinned.
+  function widgetShown(id) {
+    var bar = shell.bar
+    if (!bar) return false
+    if (!bar.moduleSlots) return typeof bar.widgetActive === "function" && bar.widgetActive(id)
+    return bar.moduleSlots.some(function(slot) {
+      return !!(slot && slot.host && slot.host.registered && slot.activeItem)
+        && bar.canonicalWidgetId(slot.moduleName) === bar.canonicalWidgetId(id)
+    })
   }
 
   function configureBar(target, manifest) {
@@ -1622,9 +1636,10 @@ Item {
             // Loader.errorString() reflects the source-load failure even when
             // sourceComponent is null. Surface both so the user sees something
             // actionable instead of a panel that silently refuses to open.
-            var detail = errorString && errorString() ? errorString() : ""
-            if (!detail && sourceComponent) detail = sourceComponent.errorString()
-            console.warn("panel plugin " + panelEntry.pluginId + " failed to load:", detail)
+            // Ryoku: Loader has no errorString(), and a plugin that cannot open says so.
+            console.warn("panel plugin " + panelEntry.pluginId + " failed to load:", sourceComponent ? sourceComponent.errorString() : "")
+            if (panelEntry.manifest && !panelEntry.manifest.__isFirstParty)
+              Quickshell.execDetached(["notify-send", "-a", "Nomarchy", (panelEntry.manifest.name || panelEntry.pluginId) + " could not be opened", "The plugin does not load. Remove it under Setup > Plugins."])
             shell.hide(panelEntry.pluginId)
           }
         }
@@ -2071,8 +2086,7 @@ Item {
         var isBarOption = Array.isArray(kinds) && kinds.indexOf("bar") !== -1
         var isBarWidget = Array.isArray(kinds) && kinds.indexOf("bar-widget") !== -1
         var active = isBarOption ? shell.isActiveBarOption(id)
-          : (isBarWidget && shell.bar && typeof shell.bar.widgetActive === "function"
-            ? shell.bar.widgetActive(id) : false)
+          : (isBarWidget && shell.widgetShown(id))
         var metadata = plugins[id].omarchy
         var clonedFrom = Util.isPlainObject(metadata) ? String(metadata.clonedFrom || "") : ""
         var blocked = !plugins[id].__isFirstParty && plugins[id].__compatOk !== true

@@ -54,7 +54,7 @@ Each contribution runs `activate --prepare` once before reading its private file
 
 Full activation also exposes owned `omarchy` command links in `$XDG_BIN_HOME`; deactivation removes only links pointing into this item's compatibility root. No unowned executable is replaced. The legacy `palette` hook can export the wallpaper palette for command compatibility; QML reads the canonical live palette directly and does not require a generated theme to load.
 
-Third-party plugins keep their original files. `PluginRegistry` stages `qs.Commons` / `qs.Ui` imports as `nomarchy.*` in the item cache, and the existing platform compatibility check gates those plugins. Application and notification icons use Ryoku's file-backed resolver.
+Third-party plugins keep their original files. `PluginRegistry` stages `qs.Commons` / `qs.Ui` imports as `nomarchy.*` in the item cache, and the existing platform compatibility check gates those plugins. Add Plugin and Browse Plugins take only what Omarchy's plugin marketplace (plugins.omarchy.org) lists and fetch it at the commit listed there (`bin/community_parts.py`) into `~/.local/share/ryoku/community-parts/nomarchy`, which a Store update leaves alone, after saying it is made by others; one switch turns all added plugins off, and an unfinished load leaves them off. Setup > Plugins > Remove All Added Plugins deletes them: use it before removing Nomarchy, which alone still leaves them on disk. Application and notification icons use Ryoku's file-backed resolver.
 
 ## Verification and media
 

@@ -133,8 +133,12 @@
   "setup.plugin": {"icon":"󰐱","label":"Plugins","aliases":["plugin","plugins"]},
   "setup.plugin.enable": {"icon":"󰄬","label":"Enable Plugin","action":"omarchy-menu-plugin enable"},
   "setup.plugin.disable": {"icon":"󰅖","label":"Disable Plugin","action":"omarchy-menu-plugin disable"},
+  "setup.plugin.browse": {"icon":"󰖟","label":"Browse Plugins","searchTerms":["marketplace","store","community"],"action":"omarchy-launch-floating-terminal-with-presentation 'omarchy-plugin browse'"},
   "setup.plugin.add": {"icon":"󰖟","label":"Add Plugin","action":"omarchy-launch-floating-terminal-with-presentation 'omarchy-plugin-add'"},
-  "setup.plugin.remove": {"icon":"󰭌","label":"Remove Plugin","when":"compgen -G \"${XDG_CONFIG_HOME:-$HOME/.config}/ryoku/subshells/nomarchy/plugins/*/manifest.json\"","action":"omarchy-menu-plugin remove"},
+  "setup.plugin.remove": {"icon":"󰭌","label":"Remove Plugin","when":"compgen -G \"${XDG_CONFIG_HOME:-$HOME/.config}/ryoku/subshells/nomarchy/plugins/*/manifest.json\" || compgen -G \"${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/nomarchy/parts/*/manifest.json\"","action":"omarchy-launch-floating-terminal-with-presentation 'omarchy-plugin-remove'"},
+  "setup.plugin.purge": {"icon":"󰭌","label":"Remove All Added Plugins","when":"compgen -G \"${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/nomarchy/parts/*\"","action":"omarchy-launch-floating-terminal-with-presentation 'omarchy-plugin purge'"},
+  "setup.plugin.off": {"icon":"󰅖","label":"Turn Added Plugins Off","when":"compgen -G \"${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/nomarchy/parts/*/manifest.json\" && [[ -z $(omarchy-plugin switched) ]]","action":"omarchy-plugin off"},
+  "setup.plugin.on": {"icon":"󰄬","label":"Turn Added Plugins On","when":"[[ -n $(omarchy-plugin switched) ]]","action":"omarchy-plugin on"},
 
   "update.ryoku": {"icon":"","label":"Update Ryoku","action":"ryoku-shell hub open updates"},
   "update.shell": {"icon":"󰑓","label":"Reload shell","action":"omarchy-restart-shell"}

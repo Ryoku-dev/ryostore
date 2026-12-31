@@ -18,14 +18,47 @@ confirm() {
   if command -v gum >/dev/null 2>&1; then gum confirm "$prompt"; else read -r -p "$prompt [y/N] " answer; [[ $answer == [yY]* ]]; fi
 }
 valid_id() { [[ $1 =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && $1 != *..* ]]; }
+# Added plugins: fetched at a fixed commit, one switch for all, gone with the subshell.
+parts=${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/nomarchy/parts
+warning='Made by others, not checked by Ryoku. It runs with your rights.'
+# Until Ryoku deletes them with the subshell itself (desktop 8cb25934a), say how.
+before_removing='Before removing Nomarchy, use Setup > Plugins > Remove All Added Plugins: removing it alone leaves them on disk.'
+helper() {
+  local out
+  out=$(python3 "$OMARCHY_PATH/bin/community_parts.py" nomarchy "$@") || fail "$(jq -r '.error // "the plugin store helper failed"' <<<"$out")"
+  printf '%s\n' "$out"
+}
+turned_off() { helper list | jq -r .off; }
+# Omarchy's own plugin marketplace: only what it lists, at the commit it lists.
+market_file=${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-plugin-market.json
+can='(.installAvailable == true and (.manifestPath // "manifest.json") == "manifest.json" and ((.repo // "") | test("^https://github\\.com/[A-Za-z0-9-]+/[A-Za-z0-9._-]+$")) and ((.listingValidatedCommit // "") | test("^[0-9a-f]{40}$")))'
+installable=".plugins[] | select($can)"
+# Every listed plugin with its maker, source and commit; those that need setup of their own say why.
+rows=".plugins[] | select(.installAvailable != null) | $can as \$ok |
+  [(if \$ok then 0 else 1 end), -(.stars // 0),
+   \"\(.name) | by \(.author // \"not named\") | \((.repo // \"no source\") | ltrimstr(\"https://\")) @ \((.listingValidatedCommit // \"no commit\")[0:8]) | \(.kind // \"plugin\") | \" +
+   (if \$ok then (if .verificationStatus == \"verified\" then \"checked by them\" else \"not checked by them\" end) else \"CANNOT BE ADDED: \" + (.installNote // \"no install information\") end),
+   .id] | map(tostring | gsub(\"[\\\\x00-\\\\x1f]\"; \"\")) | @tsv"
+market() {
+  mkdir -p "${market_file%/*}"
+  curl -fsSL --proto '=https' --max-time 90 --max-filesize 40000000 -o "$market_file.new" https://plugins.omarchy.org/catalog.json || fail 'the Omarchy plugin marketplace could not be reached'
+  mv -f "$market_file.new" "$market_file"
+}
+listed() {
+  jq -c --arg q "$1" "[$installable | select(.id == \$q or (.repo | ascii_downcase) == (\"https://github.com/\" + \$q | ascii_downcase))][0] // empty" "$market_file"
+}
 
 catalog() {
   local paths=() manifest
   if [[ -d $OMARCHY_PATH/shell/plugins ]]; then
     while IFS= read -r manifest; do paths+=("$manifest"); done < <(find -H "$OMARCHY_PATH/shell/plugins" -mindepth 2 -maxdepth 5 -type f \( -name manifest.json -o -name '*.manifest.json' \) | sort)
   fi
-  if [[ -d $plugins ]]; then
-    while IFS= read -r manifest; do paths+=("$manifest"); done < <(find "$plugins" -mindepth 2 -maxdepth 2 -type f -name manifest.json ! -path "$plugins/.*/*" 2>/dev/null | sort)
+  local dir
+  if [[ -z $(turned_off) ]]; then
+    for dir in "$plugins" "$parts"; do
+      [[ -d $dir ]] || continue
+      while IFS= read -r manifest; do paths+=("$manifest"); done < <(find "$dir" -mindepth 2 -maxdepth 2 -type f -name manifest.json ! -path "$dir/.*/*" 2>/dev/null | sort)
+    done
   fi
   ((${#paths[@]})) || { printf '[]\n'; return; }
   jq -n '[inputs | . as $m | input_filename as $path
@@ -63,7 +96,10 @@ validate() {
 
 compat() {
   local dir=$1 result reason
-  result=$(ryoku wm compat "$dir") || fail "compatibility scan failed"
+  if ! result=$(ryoku wm compat "$dir" 2>&1); then
+    [[ $result != *'source exceeds'* ]] || fail "it ships a compiled program or a file over 1 MB, which Ryoku's plugin check does not take"
+    fail "compatibility scan failed: $result"
+  fi
   if ! jq -e '.ok == true' <<<"$result" >/dev/null; then
     reason=$(jq -r '.reason // "plugin is not compatible with the running window manager"' <<<"$result")
     fail "$reason"
@@ -131,32 +167,54 @@ case $command in
     validate "${1:-}"
     ;;
   add)
-    assume_yes=0; enable=; url=
-    while (($#)); do case $1 in --enable) enable=1;; --yes|-y) assume_yes=1;; -h|--help) echo 'Usage: omarchy plugin add [git-url] [--enable] [--yes]'; exit 0;; -*) fail "unknown add option: $1";; *) [[ -z $url ]] || fail "unexpected argument: $1"; url=$1;; esac; shift; done
-    if [[ -z $url ]]; then interactive || fail 'a git URL is required'; read -r -p 'Git URL of the plugin repo: ' url; fi
-    [[ -n $url && $url != -* && $url != *::* ]] || fail "invalid git URL"
-    if [[ $url =~ ^([A-Za-z0-9][A-Za-z0-9+.-]*):// ]]; then case ${BASH_REMATCH[1]} in ssh|git|git+ssh|ssh+git|http|https|ftp|ftps|file) :;; *) fail "unsupported git transport: ${BASH_REMATCH[1]}";; esac; fi
-    if (( !assume_yes )); then
-      printf '\nPlugins run as arbitrary, unsandboxed code inside the shell. Review code before enabling it.\n\n  URL: %s\n\n' "$url" >&2
-      confirm 'Clone and add this plugin?' || fail aborted
-    fi
-    begin_plugin_mutation
-    mkdir -p "$plugins"
-    stage=$plugins/.add.tmp.$$
-    GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh -oBatchMode=yes}" git clone -- "$url" "$stage" || fail "failed to clone $url"
-    validate "$stage"
-    compat "$stage"
-    id=$(jq -r .id "$stage/manifest.json")
+    assume_yes=0; enable=; wanted=
+    while (($#)); do case $1 in --enable) enable=1;; --yes|-y) assume_yes=1;; -h|--help) echo 'Usage: omarchy plugin add [plugin-id|github-repository] [--enable] [--yes]'; exit 0;; -*) fail "unknown add option: $1";; *) [[ -z $wanted ]] || fail "unexpected argument: $1"; wanted=$1;; esac; shift; done
+    off=$(turned_off); [[ -z $off ]] || fail "$off Turn added plugins on first: omarchy plugin on"
+    if [[ -z $wanted ]]; then interactive || fail 'a plugin id is required'; read -r -p 'Plugin id or GitHub repository: ' wanted; fi
+    wanted=${wanted%/}; wanted=${wanted%.git}; wanted=${wanted#https://github.com/}
+    [[ $wanted =~ ^[A-Za-z0-9][A-Za-z0-9._/-]*$ ]] || fail "not a plugin id or GitHub repository: $wanted"
+    market
+    entry=$(listed "$wanted")
+    [[ -n $entry ]] || fail "$(jq -r --arg q "$wanted" '[.plugins[] | select(.id == $q or ((.repo // "") | ascii_downcase) == ("https://github.com/" + $q | ascii_downcase))][0] | if . == null then "\($q) is not listed in the Omarchy plugin marketplace (plugins.omarchy.org)" else "\(.id) cannot be added: \(.installNote // "no install information") Source: \(.repo)" end' "$market_file" | tr -d '[:cntrl:]')"
+    id=$(jq -r .id <<<"$entry"); repo=$(jq -r '.repo | ltrimstr("https://github.com/")' <<<"$entry"); commit=$(jq -r .listingValidatedCommit <<<"$entry")
+    valid_id "$id" && [[ $id != omarchy.* ]] || fail "invalid plugin id '$id'"
     existing=$(catalog | jq -r --arg id "$id" 'map(select(.id==$id))[0].manifestPath // empty')
     [[ -z $existing ]] || fail "plugin id '$id' is already used by $existing"
-    target=$plugins/$id
-    [[ ! -e $target && ! -L $target ]] || fail "plugin '$id' is already installed"
-    mv "$stage" "$target"; stage=
-    echo "Added $id into $target"
+    printf '\n%s\n%s\n\n' "$warning" "$before_removing" >&2
+    jq -r '"  Name:    \(.name)\n  Author:  \(.author // "not named")\n  Licence: \(.license // "not named")\n  About:   \(.description // "")" | gsub("[\\x00-\\x09\\x0b-\\x1f]"; "")' <<<"$entry" >&2
+    printf '  Source:  https://github.com/%s/tree/%s\n\n' "$repo" "$commit" >&2
+    confirm 'Add this plugin?' || fail aborted
+    helper agree >/dev/null
+    begin_plugin_mutation
+    dir=$(helper install "$repo" --commit "$commit" --name "$id" | jq -er .part.path)
+    if ! (validate "$dir") || ! (compat "$dir") || [[ $(jq -r .id "$dir/manifest.json") != "$id" ]]; then helper remove "$id" >/dev/null; fail "$id was not added"; fi
+    echo "Added $id"
     end_plugin_mutation
     if [[ -z $enable ]] && (( !assume_yes )) && interactive && confirm "Enable '$id' now?"; then enable=1; fi
     if [[ -n $enable ]]; then wait_until_known "$id"; "$OMARCHY_PATH/bin/omarchy-plugin-enable" "$id"; else echo "Enable it later with: omarchy plugin enable $id"; fi
     ;;
+  browse)
+    interactive || fail 'browse needs a terminal'
+    command -v gum >/dev/null 2>&1 || fail 'browsing the marketplace needs the gum program'
+    market
+    row=$(jq -r "$rows" "$market_file" | sort -t$'\t' -k1,1n -k2,2n | cut -f3- |
+      gum filter --header 'Omarchy plugin marketplace' --height 20) || exit 0
+    exec "$OMARCHY_PATH/bin/omarchy-plugin-add" "${row##*$'\t'}"
+    ;;
+  purge)
+    assume_yes=0; [[ ${1:-} != --yes && ${1:-} != -y ]] || assume_yes=1
+    confirm 'Remove all added plugins and everything they downloaded?'
+    begin_plugin_mutation
+    helper purge >/dev/null
+    rm -rf -- "$plugins/.taken-over"
+    echo 'Removed all added plugins.'
+    ;;
+  off|on)
+    helper "$command" >/dev/null
+    omarchy-shell -q nomarchy rescanPlugins || true
+    echo "Added plugins turned $command."
+    ;;
+  switched) turned_off ;;
   enable)
     [[ ${1:-} != -h && ${1:-} != --help ]] || { echo 'Usage: omarchy plugin enable <id> [placement]'; exit 0; }
     id=${1:-}; [[ -n $id ]] || fail 'plugin id is required'; shift
@@ -198,10 +256,31 @@ case $command in
   update)
     assume_yes=0; id=
     while (($#)); do case $1 in --yes|-y) assume_yes=1;; -h|--help) echo 'Usage: omarchy plugin update [id] [--yes]'; exit 0;; -*) fail "unknown update option: $1";; *) [[ -z $id ]] || fail "unexpected argument: $1"; id=$1;; esac; shift; done
-    [[ -d $plugins ]] || fail 'no plugins installed'
+    rc=0; found=0
+    [[ $(helper list | jq '.parts | length') == 0 ]] || market
+    while IFS=$'\t' read -r pid repo old; do
+      [[ -n $pid && ( -z $id || $id == "$pid" ) ]] || continue
+      found=1
+      new=$(listed "$pid" | jq -r .listingValidatedCommit)
+      [[ -n $new ]] || { echo "$pid is no longer listed; it stays as it is."; continue; }
+      [[ $new != "$old" ]] || { echo "$pid is up to date."; continue; }
+      printf 'Changes for %s: https://github.com/%s/compare/%s...%s\n' "$pid" "$repo" "$old" "$new"
+      (( assume_yes )) || confirm "Update $pid?" </dev/tty || { echo "Skipped $pid."; continue; }
+      begin_plugin_mutation
+      dir=$(helper install "$repo" --commit "$new" --name "$pid" | jq -er .part.path)
+      if ! (validate "$dir") || ! (compat "$dir"); then
+        helper install "$repo" --commit "$old" --name "$pid" >/dev/null
+        printf "omarchy-plugin-update: update of '%s' failed validation or compatibility; rolled back\n" "$pid" >&2
+        rc=1
+      else
+        echo "Updated $pid."
+      fi
+      end_plugin_mutation
+    done < <(helper list | jq -r '.parts[] | [.name, .repo, .commit] | @tsv')
+    [[ -z $id || $found == 0 ]] || exit "$rc"
+    [[ -d $plugins ]] || { ((found)) && exit "$rc"; fail 'no plugins installed'; }
     targets=(); if [[ -n $id ]]; then valid_id "$id" || fail "invalid plugin id '$id'"; targets=("$id"); else for dir in "$plugins"/*/; do [[ -d $dir/.git ]] && targets+=("${dir%/}" ); done; fi
-    ((${#targets[@]})) || { echo 'No git-managed plugins installed.'; exit 0; }
-    rc=0
+    ((${#targets[@]})) || { ((found)) || echo 'No git-managed plugins installed.'; exit "$rc"; }
     begin_plugin_mutation
     for item in "${targets[@]}"; do
       dir=$item
@@ -248,12 +327,21 @@ case $command in
     while (($#)); do case $1 in --yes|-y) assume_yes=1;; -h|--help) echo 'Usage: omarchy plugin remove <id> [--yes]'; exit 0;; -*) fail "unknown remove option: $1";; *) [[ -z $id ]] || fail "unexpected argument: $1"; id=$1;; esac; shift; done
     if [[ -z $id ]]; then
       interactive || fail 'a plugin id is required'
-      mapfile -t installed < <(find "$plugins" -mindepth 1 -maxdepth 1 \( -type d -o -type l \) ! -name '.*' -printf '%f\n' 2>/dev/null | sort)
+      mapfile -t installed < <(find "$plugins" "$parts" -mindepth 1 -maxdepth 1 \( -type d -o -type l \) ! -name '.*' -printf '%f\n' 2>/dev/null | sort)
       ((${#installed[@]})) || fail 'no plugins installed'
       if command -v gum >/dev/null 2>&1; then id=$(printf '%s\n' "${installed[@]}" | gum choose --header='Remove which plugin?'); else id=${installed[0]}; fi
       [[ -n $id ]] || fail cancelled
     fi
-    valid_id "$id" || fail "invalid plugin id '$id'"; target=$plugins/$id; [[ -e $target || -L $target ]] || fail "plugin '$id' is not installed"; confirm "Remove '$id'?" || fail aborted
+    valid_id "$id" || fail "invalid plugin id '$id'"
+    if [[ -d $parts/$id ]]; then
+      confirm "Remove '$id'?" || fail aborted
+      omarchy-shell -q nomarchy setPluginEnabled "$id" false || true
+      begin_plugin_mutation
+      helper remove "$id" >/dev/null; echo "Removed $id."
+      end_plugin_mutation
+      exit 0
+    fi
+    target=$plugins/$id; [[ -e $target || -L $target ]] || fail "plugin '$id' is not installed"; confirm "Remove '$id'?" || fail aborted
     omarchy-shell -q nomarchy setPluginEnabled "$id" false
     begin_plugin_mutation
     if [[ -L $target || -d $target/.git ]]; then rm -rf -- "$target"; echo "Removed $id."; else backup=$plugins/.${id}.bak.$(date -u +%Y%m%d%H%M%S); mv "$target" "$backup"; echo "Removed $id. Backup at: $backup"; fi

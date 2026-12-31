@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "e814106af97dd62fe162dd4d58b8876494f7f741f13c54721c96635faa59b844",
-      "size": 10007,
+      "sha256": "9de9a82f608c37f296540ac61cf4213312b83872b3e597f0111007a15e86ed0e",
+      "size": 10509,
       "source": "README.md"
     },
     {
@@ -35,11 +35,19 @@
       "source": "bin/activate"
     },
     {
+      "destination": "bin/community_parts.py",
+      "install": true,
+      "mode": "0755",
+      "sha256": "05ee6e4393acb6ab3b1ccf114c63196bb40c6989e5f6f2d19f6bcde1ca03f13d",
+      "size": 23243,
+      "source": "bin/community_parts.py"
+    },
+    {
       "destination": "bin/deactivate",
       "install": true,
       "mode": "0755",
-      "sha256": "abbb3ec1b8b8039cbe1700030485bca59cc72080dc0b0d658afcf603eb33a59a",
-      "size": 982,
+      "sha256": "cce9136a5f1a491bdf33e7d3786246cd4725d703444337ab573ebb2fbe7bdfe2",
+      "size": 1304,
       "source": "bin/deactivate"
     },
     {
@@ -49,6 +57,14 @@
       "sha256": "166c2d228f0a1dddaf2b08a999b0de8f786e0c807a546032761708f970216704",
       "size": 1977,
       "source": "bin/migrate-settings"
+    },
+    {
+      "destination": "bin/nomarchy-plugins",
+      "install": true,
+      "mode": "0755",
+      "sha256": "029ec6b895abda0d4302c43a1b0e0a05ad46a8010b589d9a17c447e03ae208a5",
+      "size": 3369,
+      "source": "bin/nomarchy-plugins"
     },
     {
       "destination": "bin/omarchy",
@@ -878,80 +894,80 @@
       "destination": "bin/omarchy-plugin",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin"
     },
     {
       "destination": "bin/omarchy-plugin-add",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-add"
     },
     {
       "destination": "bin/omarchy-plugin-catalog",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-catalog"
     },
     {
       "destination": "bin/omarchy-plugin-disable",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-disable"
     },
     {
       "destination": "bin/omarchy-plugin-enable",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-enable"
     },
     {
       "destination": "bin/omarchy-plugin-list",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-list"
     },
     {
       "destination": "bin/omarchy-plugin-remove",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-remove"
     },
     {
       "destination": "bin/omarchy-plugin-rescan",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-rescan"
     },
     {
       "destination": "bin/omarchy-plugin-update",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-update"
     },
     {
       "destination": "bin/omarchy-plugin-validate",
       "install": true,
       "mode": "0755",
-      "sha256": "063c6d215bd429897280ab7e378495279aeee02093f1d18240664e435de6fe1c",
-      "size": 14147,
+      "sha256": "c99aacad9c61a3659ac92c6493b7b64b6ff8333f0cefdbcd8b387c02dbb93aa8",
+      "size": 19764,
       "source": "bin/omarchy-plugin-validate"
     },
     {
@@ -1038,8 +1054,8 @@
       "destination": "bin/omarchy-shell",
       "install": true,
       "mode": "0755",
-      "sha256": "90b800b582b9f1810019dfbffccef246f0483b9db5b7646426f42fa225f4fa6a",
-      "size": 2570,
+      "sha256": "8f5059f183960475574d838f1ef91ad1f9817d85752e918ed982757fc8f929b6",
+      "size": 2907,
       "source": "bin/omarchy-shell"
     },
     {
@@ -2342,8 +2358,8 @@
       "destination": "data/default/omarchy/omarchy-menu.jsonc",
       "install": true,
       "mode": "0644",
-      "sha256": "581a5722d0af084b689663aa255a8e6d90e5e60c7d9a1c00c369f8f4070cf57d",
-      "size": 17799,
+      "sha256": "2cfa0ef3e01687662b6ba5e00365d0039c3b5f3ef027b393f9b71bdd47f6aac2",
+      "size": 18818,
       "source": "data/default/omarchy/omarchy-menu.jsonc"
     },
     {
@@ -3054,7 +3070,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "982f210526624ad43f614573fd114ea23cb0c8a1744c8c4c1f546277628e1890",
+      "sha256": "8b7a9583d47ac55b0bb08f216a4aa7e9118fe5eebcaeee6c6f143f784ae46b7e",
       "size": 4083,
       "source": "item.toml"
     },
@@ -3070,8 +3086,8 @@
       "destination": "qml/Host.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8008fc18f60ed324859ad68bfcbd885d5b28d0c04ec3562d00650488eb35051f",
-      "size": 86231,
+      "sha256": "ab62c7bd67cdb61d75e3b9bff9663da58f7827d60b081a1cb075c44c3ad60355",
+      "size": 87108,
       "source": "qml/Host.qml"
     },
     {
@@ -5598,8 +5614,8 @@
       "destination": "qml/services/PluginRegistry.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c7c6839ece83a0abf9c9b49352296de45429b299ebf4f116d36c6d854a2d03a5",
-      "size": 42786,
+      "sha256": "0ab1f59cd813987888224c9482ab1673996376551d8b7d90209e9cdf27c45690",
+      "size": 43872,
       "source": "qml/services/PluginRegistry.qml"
     },
     {
@@ -5803,6 +5819,14 @@
       "source": "tests/private_desktop.py"
     },
     {
+      "destination": "tests/test_added_plugins.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52a279ae79b5f9ec616f035b39e61639fae06003d91bb403c17c8430edebb8ea",
+      "size": 7171,
+      "source": "tests/test_added_plugins.py"
+    },
+    {
       "destination": "tests/test_modular.py",
       "install": true,
       "mode": "0644",
@@ -5830,8 +5854,10 @@
   "id": "nomarchy",
   "parts": {
     "bar": {
-      "bytes": 9112707,
+      "bytes": 9199632,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -6292,7 +6318,7 @@
       ]
     },
     "clipboard/nomarchy-clipboard": {
-      "bytes": 4674021,
+      "bytes": 4674845,
       "files": [
         "bin/omarchy-launch-versions",
         "bin/omarchy-remove-launcher-entry",
@@ -6339,145 +6365,145 @@
       ]
     },
     "colorscheme/nomarchy-catppuccin": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-catppuccin.json"
       ]
     },
     "colorscheme/nomarchy-catppuccin-latte": {
-      "bytes": 4436369,
+      "bytes": 4437193,
       "files": [
         "data/colorschemes/nomarchy-catppuccin-latte.json"
       ]
     },
     "colorscheme/nomarchy-ethereal": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-ethereal.json"
       ]
     },
     "colorscheme/nomarchy-everforest": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-everforest.json"
       ]
     },
     "colorscheme/nomarchy-flexoki-light": {
-      "bytes": 4436369,
+      "bytes": 4437193,
       "files": [
         "data/colorschemes/nomarchy-flexoki-light.json"
       ]
     },
     "colorscheme/nomarchy-gruvbox": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-gruvbox.json"
       ]
     },
     "colorscheme/nomarchy-hackerman": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-hackerman.json"
       ]
     },
     "colorscheme/nomarchy-jade-horse": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-jade-horse.json"
       ]
     },
     "colorscheme/nomarchy-kanagawa": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-kanagawa.json"
       ]
     },
     "colorscheme/nomarchy-last-horizon": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-last-horizon.json"
       ]
     },
     "colorscheme/nomarchy-lumon": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-lumon.json"
       ]
     },
     "colorscheme/nomarchy-lupine": {
-      "bytes": 4436369,
+      "bytes": 4437193,
       "files": [
         "data/colorschemes/nomarchy-lupine.json"
       ]
     },
     "colorscheme/nomarchy-matte-black": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-matte-black.json"
       ]
     },
     "colorscheme/nomarchy-miasma": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-miasma.json"
       ]
     },
     "colorscheme/nomarchy-nord": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-nord.json"
       ]
     },
     "colorscheme/nomarchy-retro-82": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-retro-82.json"
       ]
     },
     "colorscheme/nomarchy-ristretto": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-ristretto.json"
       ]
     },
     "colorscheme/nomarchy-rose-pine": {
-      "bytes": 4436369,
+      "bytes": 4437193,
       "files": [
         "data/colorschemes/nomarchy-rose-pine.json"
       ]
     },
     "colorscheme/nomarchy-solitude": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-solitude.json"
       ]
     },
     "colorscheme/nomarchy-starship": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-starship.json"
       ]
     },
     "colorscheme/nomarchy-tokyo-night": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-tokyo-night.json"
       ]
     },
     "colorscheme/nomarchy-vantablack": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/colorschemes/nomarchy-vantablack.json"
       ]
     },
     "colorscheme/nomarchy-white": {
-      "bytes": 4436369,
+      "bytes": 4437193,
       "files": [
         "data/colorschemes/nomarchy-white.json"
       ]
     },
     "core": {
-      "bytes": 4435944,
+      "bytes": 4436768,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -6621,8 +6647,10 @@
       ]
     },
     "desktop": {
-      "bytes": 26871393,
+      "bytes": 26965489,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -7209,14 +7237,17 @@
         "tests/native.qml",
         "tests/native_check.py",
         "tests/private_desktop.py",
+        "tests/test_added_plugins.py",
         "tests/test_modular.py",
         "tests/test_private_settings.py",
         "tests/test_settings_window.py"
       ]
     },
     "dock/nomarchy-dock": {
-      "bytes": 6418456,
+      "bytes": 6502399,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -7417,8 +7448,10 @@
       ]
     },
     "launcher/nomarchy": {
-      "bytes": 6452012,
+      "bytes": 6536974,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -7618,7 +7651,7 @@
       ]
     },
     "notification/nomarchy-notifications": {
-      "bytes": 4704530,
+      "bytes": 4705691,
       "files": [
         "bin/omarchy-launch-versions",
         "bin/omarchy-notification-send",
@@ -7666,7 +7699,7 @@
       ]
     },
     "osd/nomarchy-osd": {
-      "bytes": 4647231,
+      "bytes": 4648392,
       "files": [
         "bin/omarchy-launch-versions",
         "bin/omarchy-notification-send",
@@ -7710,8 +7743,10 @@
       ]
     },
     "powerMenu/nomarchy-system": {
-      "bytes": 6451392,
+      "bytes": 6536354,
       "files": [
+        "bin/community_parts.py",
+        "bin/nomarchy-plugins",
         "bin/omarchy",
         "bin/omarchy-agent",
         "bin/omarchy-agent-account-add",
@@ -7910,145 +7945,145 @@
       ]
     },
     "preset/nomarchy-catppuccin": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/presets/nomarchy-catppuccin.json"
       ]
     },
     "preset/nomarchy-catppuccin-latte": {
-      "bytes": 4436375,
+      "bytes": 4437199,
       "files": [
         "data/presets/nomarchy-catppuccin-latte.json"
       ]
     },
     "preset/nomarchy-default": {
-      "bytes": 4436192,
+      "bytes": 4437016,
       "files": [
         "data/presets/nomarchy-default.json"
       ]
     },
     "preset/nomarchy-ethereal": {
-      "bytes": 4436366,
+      "bytes": 4437190,
       "files": [
         "data/presets/nomarchy-ethereal.json"
       ]
     },
     "preset/nomarchy-everforest": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/presets/nomarchy-everforest.json"
       ]
     },
     "preset/nomarchy-flexoki-light": {
-      "bytes": 4436372,
+      "bytes": 4437196,
       "files": [
         "data/presets/nomarchy-flexoki-light.json"
       ]
     },
     "preset/nomarchy-gruvbox": {
-      "bytes": 4436365,
+      "bytes": 4437189,
       "files": [
         "data/presets/nomarchy-gruvbox.json"
       ]
     },
     "preset/nomarchy-hackerman": {
-      "bytes": 4436367,
+      "bytes": 4437191,
       "files": [
         "data/presets/nomarchy-hackerman.json"
       ]
     },
     "preset/nomarchy-jade-horse": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/presets/nomarchy-jade-horse.json"
       ]
     },
     "preset/nomarchy-kanagawa": {
-      "bytes": 4436366,
+      "bytes": 4437190,
       "files": [
         "data/presets/nomarchy-kanagawa.json"
       ]
     },
     "preset/nomarchy-last-horizon": {
-      "bytes": 4436370,
+      "bytes": 4437194,
       "files": [
         "data/presets/nomarchy-last-horizon.json"
       ]
     },
     "preset/nomarchy-lumon": {
-      "bytes": 4436434,
+      "bytes": 4437258,
       "files": [
         "data/presets/nomarchy-lumon.json"
       ]
     },
     "preset/nomarchy-lupine": {
-      "bytes": 4436365,
+      "bytes": 4437189,
       "files": [
         "data/presets/nomarchy-lupine.json"
       ]
     },
     "preset/nomarchy-matte-black": {
-      "bytes": 4436369,
+      "bytes": 4437193,
       "files": [
         "data/presets/nomarchy-matte-black.json"
       ]
     },
     "preset/nomarchy-miasma": {
-      "bytes": 4436364,
+      "bytes": 4437188,
       "files": [
         "data/presets/nomarchy-miasma.json"
       ]
     },
     "preset/nomarchy-nord": {
-      "bytes": 4436362,
+      "bytes": 4437186,
       "files": [
         "data/presets/nomarchy-nord.json"
       ]
     },
     "preset/nomarchy-retro-82": {
-      "bytes": 4436366,
+      "bytes": 4437190,
       "files": [
         "data/presets/nomarchy-retro-82.json"
       ]
     },
     "preset/nomarchy-ristretto": {
-      "bytes": 4436367,
+      "bytes": 4437191,
       "files": [
         "data/presets/nomarchy-ristretto.json"
       ]
     },
     "preset/nomarchy-rose-pine": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/presets/nomarchy-rose-pine.json"
       ]
     },
     "preset/nomarchy-solitude": {
-      "bytes": 4436366,
+      "bytes": 4437190,
       "files": [
         "data/presets/nomarchy-solitude.json"
       ]
     },
     "preset/nomarchy-starship": {
-      "bytes": 4436366,
+      "bytes": 4437190,
       "files": [
         "data/presets/nomarchy-starship.json"
       ]
     },
     "preset/nomarchy-tokyo-night": {
-      "bytes": 4436369,
+      "bytes": 4437193,
       "files": [
         "data/presets/nomarchy-tokyo-night.json"
       ]
     },
     "preset/nomarchy-vantablack": {
-      "bytes": 4436368,
+      "bytes": 4437192,
       "files": [
         "data/presets/nomarchy-vantablack.json"
       ]
     },
     "preset/nomarchy-white": {
-      "bytes": 4436364,
+      "bytes": 4437188,
       "files": [
         "data/presets/nomarchy-white.json"
       ]
@@ -9329,5 +9364,5 @@
       "osd"
     ]
   },
-  "version": "1.4.3"
+  "version": "1.4.4"
 }
