@@ -802,8 +802,10 @@ def _resolve_steam_cmd(appid: str) -> list[str]:
             return [bin_path, uri]
     if shutil.which("flatpak") and (Path.home() / ".var" / "app" / "com.valvesoftware.Steam").is_dir():
         return ["flatpak", "run", "com.valvesoftware.Steam", uri]
-    xdg = shutil.which("xdg-open")
-    if xdg:
+    # Ryoku: xdg-open only where something takes steam:// links, or a missing Steam is silent.
+    xdg, mime = shutil.which("xdg-open"), shutil.which("xdg-mime")
+    if xdg and mime and subprocess.run([mime, "query", "default", "x-scheme-handler/steam"],
+                                       capture_output=True, text=True).stdout.strip():
         return [xdg, uri]
     return []
 

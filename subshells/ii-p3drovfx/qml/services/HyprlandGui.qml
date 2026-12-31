@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import ".."
+import "../ryoku"
 import "../modules/common"
 import "../modules/common/functions"
 
@@ -193,6 +194,9 @@ Singleton {
      * talk to yet - the tab is left here and picked up whenever the page finally loads.
      */
     function openTab(tab: string) {
+        // Ryoku: keybinds are Ryoku's, and its Hyprland never reads what ii's editor writes.
+        if (tab === "shortcuts")
+            return RyokuHost.route(["hub", "open", "shortcuts"]);
         root.pendingTab = String(tab ?? "");
         GlobalStates.openSettingsPage("hyprland", "", "");
     }
