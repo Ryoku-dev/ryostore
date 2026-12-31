@@ -163,14 +163,27 @@ class Bridges(unittest.TestCase):
         record = json.loads((ITEM / "data/upstream/integration.json").read_text())
         renamed = [rule[4:].split("->")[0] for rule in record["transform"] if rule.startswith("ipc:")]
         literal = re.compile(r"([\"'`])(?:(?!\1).)*iNiR(?:(?!\1).)*\1")
+        # The picker's iNiR folder really is iNiR's: the maker's address, the folder's name and the failure
+        # message credit them. Only these words are let through, never the rest of the file.
+        credits = {"Wallpapers.qml": ("raw.githubusercontent.com/snowarch/iNiR/",
+                                      'path: root.makerDir, label: "iNiR"',
+                                      "iNiR's wallpapers could not be fetched.")}
+
+        def shown(name, line):
+            for words in credits.get(name, ()):
+                line = line.replace(words, "")
+            # A translated sentence keeps upstream's key and renames what comes out; user agents name the code's author.
+            return bool(literal.search(line)) and not ('replace(/iNiR/g, "Shima")' in line or "root._does(" in line
+                                                       or "UserAgent" in line)
+
+        self.assertTrue(shown("Wallpapers.qml", 'title: "iNiR wallpapers"'))
+        self.assertTrue(shown("Wallpapers.qml", 'label: "iNiR", url: "raw.githubusercontent.com/snowarch/iNiR/x"'))
+        self.assertTrue(shown("Audio.qml", 'path: root.makerDir, label: "iNiR"'))
         faults = []
         for path in sorted(SERVICES.rglob("*.qml")):
             for number, line in enumerate(mask(path.read_text(), strings=False).splitlines(), 1):
                 where = f"{path.relative_to(SERVICES)}:{number}: {line.strip()[:90]}"
-                # A translated sentence keeps upstream's key and renames what comes out; user agents name the code's author.
-                shown = literal.search(line) and not ('replace(/iNiR/g, "Shima")' in line or "root._does(" in line
-                                                      or "UserAgent" in line)
-                if shown or any(re.search(rf'ipc\(\s*"{name}"', line) for name in renamed):
+                if shown(path.name, line) or any(re.search(rf'ipc\(\s*"{name}"', line) for name in renamed):
                     faults.append(where)
         self.assertEqual(faults, [], "\n" + "\n".join(faults))
 

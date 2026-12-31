@@ -1465,7 +1465,7 @@ Singleton {
         ipFetcher.command = ["bash", "-c",
             "QDBUS=$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus); " +
             "$QDBUS org.kde.kdeconnect " +
-            "/modules/kdeconnect/devices/" + devId +
+            KdeConnectService._shellQuote("/modules/kdeconnect/devices/" + devId) +
             " org.kde.kdeconnect.device.reachableAddresses 2>/dev/null"]
         ipFetcher.running = true
     }

@@ -361,7 +361,21 @@
     "shell/plugins/local-models/manifest.json": "Ryoku runs local models through Rāshin.",
     "shell/plugins/panels/camera/manifest.json": "The camera panel needs Omarchy's tuned-camera relay, which Ryoku does not install.",
     "shell/plugins/panels/fingerprint/manifest.json": "Fingerprint setup is not part of Nomarchy.",
-    "shell/plugins/panels/mv7plus/manifest.json": "The Shure MV7+ panel is not part of Nomarchy."
+    "shell/plugins/panels/mv7plus/manifest.json": "The Shure MV7+ panel is not part of Nomarchy.",
+    "themes/*/theme.toml": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/art/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/cursors/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/fonts/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/marks/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/screensaver/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/bound/titlebar/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "themes/ristretto/fonts/**": "Part of the window layout Bound and Ristretto bring (title bars, bottom bar, desktop widgets, their own fonts and cursors). It is not in Ryoku's port yet; only a theme's colours, window borders and pictures come over.",
+    "icons/cutout/**": "Omarchy's Cutout icon set. Not in Ryoku's port yet.",
+    "shell/plugins/visible-hotkeys/**": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet.",
+    "shell/Ui/KeyCap.qml": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet.",
+    "shell/Ui/KeyCaps.qml": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet.",
+    "default/hypr/visible-hotkeys.lua": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet.",
+    "default/hypr/toggles/visible-hotkeys.lua": "Shows the keys you press on screen (Omarchy's Visible Hotkeys). Not in Ryoku's port yet."
   },
   "identityExclusions": {},
   "origin": "upstream",
@@ -409,7 +423,7 @@
     {
       "branch": "quattro",
       "repo": "basecamp/omarchy",
-      "revision": "93063398379c01d5b9fa3e21bb6b31f39112235f"
+      "revision": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486"
     }
   ]
 }

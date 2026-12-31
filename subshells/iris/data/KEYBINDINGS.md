@@ -120,7 +120,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | dynamic / unnamed | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | dynamic / unnamed | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
-| dynamic / unnamed | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+CTRL+SPACE | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+SHIFT+P | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+ALT+N | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
@@ -423,7 +422,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+F | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| CTRL+SHIFT+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | ryoku-shell ipc call wallpaperSelector toggle | ported | The shell&#x27;s &#x27;wallpaperSelector&#x27; calls over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | ryoku-shell ipc call coverflowSelector toggle | ported | The shell&#x27;s &#x27;coverflowSelector&#x27; calls over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | ryoku-shell ipc call workspaceStrip toggle | ported | The shell&#x27;s &#x27;workspaceStrip&#x27; calls over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
@@ -486,8 +484,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | cliphistService IPC. An internal refresh call of the clipboard list. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
-| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
@@ -598,20 +594,19 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L287 `XF86AudioMicMute     allow-when-locked=true { spawn &quot;inir&quot; &quot;audio&quot; &quot;micMute&quot;; }`; keys: dynamic (ff1b95a331b5bac3)
 - L290 `XF86MonBrightnessUp   allow-when-locked=true { spawn &quot;inir&quot; &quot;brightness&quot; &quot;increment&quot;; }`; keys: dynamic (dcb3d46676c9fa3e)
 - L291 `XF86MonBrightnessDown allow-when-locked=true { spawn &quot;inir&quot; &quot;brightness&quot; &quot;decrement&quot;; }`; keys: dynamic (7791ec7e45b3db5f)
-- L294 `XF86AudioPlay  allow-when-locked=true { spawn &quot;inir&quot; &quot;mpris&quot; &quot;playPause&quot;; }`; keys: dynamic (9174f86f3eb66630)
-- L295 `XF86AudioPause allow-when-locked=true { spawn &quot;inir&quot; &quot;mpris&quot; &quot;playPause&quot;; }`; keys: dynamic (e094f6834672cd54)
-- L296 `XF86AudioStop  allow-when-locked=true { spawn &quot;inir&quot; &quot;mpris&quot; &quot;pauseAll&quot;; }`; keys: dynamic (4f7a5b1a6fb52029)
-- L297 `XF86AudioNext  allow-when-locked=true { spawn &quot;inir&quot; &quot;mpris&quot; &quot;next&quot;; }`; keys: dynamic (ea9233ad57b32e6c)
-- L298 `XF86AudioPrev  allow-when-locked=true { spawn &quot;inir&quot; &quot;mpris&quot; &quot;previous&quot;; }`; keys: dynamic (ef2d07a3b3a77698)
-- L301 `Ctrl+Mod+Space { spawn &quot;inir&quot; &quot;mpris&quot; &quot;playPause&quot;; }`; keys: SUPER+CTRL+SPACE (96fc853d79ecf7bc)
-- L302 `Mod+Shift+P    { spawn &quot;inir&quot; &quot;mpris&quot; &quot;playPause&quot;; }`; keys: SUPER+SHIFT+P (ef5e9e9376b6274a)
-- L305 `Mod+Alt+N      { spawn &quot;inir&quot; &quot;mpris&quot; &quot;next&quot;; }`; keys: SUPER+ALT+N (0f4382d70f39d283)
-- L306 `Mod+Shift+N    { spawn &quot;inir&quot; &quot;mpris&quot; &quot;next&quot;; }`; keys: SUPER+SHIFT+N (8908ad45879e8ab6)
-- L309 `Mod+Alt+P      { spawn &quot;inir&quot; &quot;mpris&quot; &quot;previous&quot;; }`; keys: SUPER+ALT+P (9a5a50564ad8b4bb)
-- L310 `Mod+Shift+B    { spawn &quot;inir&quot; &quot;mpris&quot; &quot;previous&quot;; }`; keys: SUPER+SHIFT+B (04e0f3e9ed4c5e18)
-- L313 `Mod+Shift+M    { spawn &quot;inir&quot; &quot;audio&quot; &quot;mute&quot;; }`; keys: SUPER+SHIFT+M (cb2c8a4db050122d)
-- L324 `Alt+Tab { next-window; }`; keys: ALT+TAB (bb7cc350b3f176d5)
-- L325 `Alt+Shift+Tab { previous-window; }`; keys: ALT+SHIFT+TAB (0145ca339206eea4)
+- L294 `XF86AudioPlay  { spawn &quot;inir&quot; &quot;mpris&quot; &quot;playPause&quot;; }`; keys: dynamic (d05ec56a7157998b)
+- L295 `XF86AudioPause { spawn &quot;inir&quot; &quot;mpris&quot; &quot;playPause&quot;; }`; keys: dynamic (3f7a0420d4f773c8)
+- L296 `XF86AudioNext  { spawn &quot;inir&quot; &quot;mpris&quot; &quot;next&quot;; }`; keys: dynamic (efb86bc6351042c7)
+- L297 `XF86AudioPrev  { spawn &quot;inir&quot; &quot;mpris&quot; &quot;previous&quot;; }`; keys: dynamic (b3d88b3f8a8797ad)
+- L300 `Ctrl+Mod+Space { spawn &quot;inir&quot; &quot;mpris&quot; &quot;playPause&quot;; }`; keys: SUPER+CTRL+SPACE (96fc853d79ecf7bc)
+- L301 `Mod+Shift+P    { spawn &quot;inir&quot; &quot;mpris&quot; &quot;playPause&quot;; }`; keys: SUPER+SHIFT+P (ef5e9e9376b6274a)
+- L304 `Mod+Alt+N      { spawn &quot;inir&quot; &quot;mpris&quot; &quot;next&quot;; }`; keys: SUPER+ALT+N (0f4382d70f39d283)
+- L305 `Mod+Shift+N    { spawn &quot;inir&quot; &quot;mpris&quot; &quot;next&quot;; }`; keys: SUPER+SHIFT+N (8908ad45879e8ab6)
+- L308 `Mod+Alt+P      { spawn &quot;inir&quot; &quot;mpris&quot; &quot;previous&quot;; }`; keys: SUPER+ALT+P (9a5a50564ad8b4bb)
+- L309 `Mod+Shift+B    { spawn &quot;inir&quot; &quot;mpris&quot; &quot;previous&quot;; }`; keys: SUPER+SHIFT+B (04e0f3e9ed4c5e18)
+- L312 `Mod+Shift+M    { spawn &quot;inir&quot; &quot;audio&quot; &quot;mute&quot;; }`; keys: SUPER+SHIFT+M (cb2c8a4db050122d)
+- L323 `Alt+Tab { next-window; }`; keys: ALT+TAB (bb7cc350b3f176d5)
+- L324 `Alt+Shift+Tab { previous-window; }`; keys: ALT+SHIFT+TAB (0145ca339206eea4)
 
 ### qml/inir/services/MprisController.qml
 
@@ -638,7 +633,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/GlobalStates.qml
 
-- L710 `IpcHandler {`; keys: dynamic (cc768d4f936a7553)
+- L698 `IpcHandler {`; keys: dynamic (cc768d4f936a7553)
 
 ### qml/inir/modules/iris/bar/island/FaceMark.qml
 
@@ -742,8 +737,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/Brightness.qml
 
-- L758 `+ &#x27; &amp;&amp; grim -t ppm -o &#x27;${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}&#x27; -&#x27;`; keys: dynamic (f95f3ecb42425c3e)
-- L775 `IpcHandler {`; keys: dynamic (2bfa4257f07eda2e)
+- L749 `+ &#x27; &amp;&amp; grim -t ppm -o &#x27;${StringUtils.shellSingleQuoteEscape(screenScope.screenName)}&#x27; -&#x27;`; keys: dynamic (f95f3ecb42425c3e)
+- L766 `IpcHandler {`; keys: dynamic (2bfa4257f07eda2e)
 
 ### qml/inir/services/DesktopWidgetStacks.qml
 
@@ -764,7 +759,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/Hub.qml
 
-- L516 `IpcHandler {`; keys: dynamic (292ffa186e7258a3)
+- L585 `IpcHandler {`; keys: dynamic (292ffa186e7258a3)
 
 ### qml/inir/services/LivePins.qml
 
@@ -776,7 +771,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/Network.qml
 
-- L668 `IpcHandler {`; keys: dynamic (d4505ec08f9d0873)
+- L570 `IpcHandler {`; keys: dynamic (d4505ec08f9d0873)
 
 ### qml/inir/services/Privacy.qml
 
@@ -820,14 +815,14 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L696 `IpcHandler {`; keys: dynamic (22d55827ca107c94)
 - L742 `IpcHandler {`; keys: dynamic (6ade7a520d78a8c8)
 - L782 `IpcHandler {`; keys: dynamic (0ce95a12cc50f8aa)
-- L853 `IpcHandler {`; keys: dynamic (3b0eb1980b40fca1)
-- L865 `IpcHandler {`; keys: dynamic (39830731ddd7a8e6)
-- L881 `IpcHandler {`; keys: dynamic (3dfa3f5224284f4b)
-- L916 `IpcHandler {`; keys: dynamic (2c41643c6348c306)
-- L931 `IpcHandler {`; keys: dynamic (3adc2a677cefc08c)
-- L946 `IpcHandler {`; keys: dynamic (899dc912305dea69)
-- L973 `IpcHandler {`; keys: dynamic (3067ab3edb6ec27c)
-- L1450 `IpcHandler {`; keys: dynamic (b71977c194391418)
+- L852 `IpcHandler {`; keys: dynamic (3b0eb1980b40fca1)
+- L864 `IpcHandler {`; keys: dynamic (39830731ddd7a8e6)
+- L880 `IpcHandler {`; keys: dynamic (3dfa3f5224284f4b)
+- L915 `IpcHandler {`; keys: dynamic (2c41643c6348c306)
+- L930 `IpcHandler {`; keys: dynamic (3adc2a677cefc08c)
+- L945 `IpcHandler {`; keys: dynamic (899dc912305dea69)
+- L972 `IpcHandler {`; keys: dynamic (3067ab3edb6ec27c)
+- L1449 `IpcHandler {`; keys: dynamic (b71977c194391418)
 
 ### qml/inir/modules/ansi/critical/ShellAnsiCriticalPanels.qml
 
@@ -1144,7 +1139,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/shared/regionSelector/RegionSelection.qml
 
-- L369 `+ (root.shotWindow ? &quot;&quot; : &#x27;-crop ${rw}x${rh}+${rx}+${ry}&#x27;)`; keys: dynamic (ae6df26b22e0014c)
+- L367 `+ (root.shotWindow ? &quot;&quot; : &#x27;-crop ${rw}x${rh}+${rx}+${ry}&#x27;)`; keys: dynamic (ae6df26b22e0014c)
 
 ### qml/inir/modules/shared/regionSelector/RegionSelectorRouter.qml
 
@@ -1156,14 +1151,13 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/modules/shared/wallpaperLauncher/WallpaperLauncher.qml
 
-- L81 `IpcHandler {`; keys: dynamic (d7cb165bd42e81cf)
+- L73 `IpcHandler {`; keys: dynamic (d7cb165bd42e81cf)
 
 ### qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml
 
-- L205 `Shortcut { sequence: &quot;Escape&quot;; onActivated: win.enlarged ? win.togglePreview() : win.dismiss() }`; keys: ESCAPE (92bf0cdf934beffb)
-- L206 `Shortcut { sequence: &quot;Ctrl+F&quot;; onActivated: { win.enlarged = false; face.item?.focusField() } }`; keys: CTRL+F (467fe2e4b30c96b9)
-- L207 `Shortcut { sequence: &quot;Ctrl+Tab&quot;; onActivated: win.nextSource(1) }`; keys: CTRL+TAB (04bae7ffffd16c28)
-- L208 `Shortcut { sequence: &quot;Ctrl+Shift+Tab&quot;; onActivated: win.nextSource(-1) }`; keys: CTRL+SHIFT+TAB (4db30bac8cee90f3)
+- L167 `Shortcut { sequence: &quot;Escape&quot;; onActivated: win.enlarged ? win.togglePreview() : win.dismiss() }`; keys: ESCAPE (92bf0cdf934beffb)
+- L168 `Shortcut { sequence: &quot;Ctrl+F&quot;; onActivated: { input.forceActiveFocus(); input.selectAll() } }`; keys: CTRL+F (952c8e8cedb94d2c)
+- L169 `Shortcut { sequence: &quot;Ctrl+Tab&quot;; onActivated: win.chooseSource(win.providers[(win.providers.indexOf(win.provider)+1)%win.providers.length]) }`; keys: CTRL+TAB (6ae6467f6d4cec3d)
 
 ### qml/inir/modules/shared/wallpaperSelector/WallpaperSelectorRouter.qml
 
@@ -1274,8 +1268,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/NiriService.qml
 
-- L2035 `IpcHandler {`; keys: dynamic (79848dc524f0dd27)
-- L2071 `IpcHandler {`; keys: dynamic (7d23c7eedb0f124e)
+- L2003 `IpcHandler {`; keys: dynamic (79848dc524f0dd27)
+- L2039 `IpcHandler {`; keys: dynamic (7d23c7eedb0f124e)
 
 ### qml/inir/services/Notifications.qml
 
@@ -1310,8 +1304,3 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 - L124 `Shortcut {`; keys: dynamic (e2e96284c82b209d)
 - L125 `sequence: &quot;Escape&quot;`; keys: ESCAPE (9d8103d910b3dcd7)
-
-### qml/inir/modules/shared/wallpaperSelector/CatalogPicture.qml
-
-- L109 `Print { id: one }`; keys: dynamic (da7c720147acf42b)
-- L110 `Print { id: two }`; keys: dynamic (755422bd8c481fc8)

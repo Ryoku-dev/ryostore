@@ -18,7 +18,7 @@ Scope {
         if (GlobalStates.appHost === root)
             GlobalStates.appHost = null;
         // Nothing of an app stays behind when the shell goes or changes.
-        for (const app of ["calculator", "calendar", "camera", "clock", "email", "filemanager", "gallery", "monitor", "music", "notes", "texteditor", "video", "weather"])
+        for (const app of ["calculator", "calendar", "camera", "clock", "email", "filemanager", "gallery", "monitor", "music", "notes", "programs", "texteditor", "video", "weather"])
             root.call(app, "quit");
     }
 
@@ -154,6 +154,22 @@ Scope {
 
     function toggleMonitorApp(): void {
         root.toggle("monitor", Config.options?.monitorApp);
+    }
+
+    function openProgramsApp(desktopId = ""): void {
+        if (!(Config.options?.programsApp?.enable ?? true))
+            return;
+        const cleanId = String(desktopId ?? "").trim();
+        root.start("programs", Config.options?.programsApp, ["1240", "780"],
+            [`II_PROGRAMS_UNINSTALL=${encodeURIComponent(cleanId)}`], cleanId ? ["uninstall", cleanId] : ["open"]);
+    }
+
+    function closeProgramsApp(): void {
+        root.call("programs", "quit");
+    }
+
+    function toggleProgramsApp(): void {
+        root.toggle("programs", Config.options?.programsApp);
     }
 
     // Video and the text editor come with the maker's own start scripts.
@@ -462,6 +478,42 @@ Scope {
         name: "musicOpen"
         description: "Opens the standalone Music app"
         onPressed: root.openMusicApp()
+    }
+
+    IpcHandler {
+        target: "programsApp"
+
+        function open(): void {
+            root.openProgramsApp("");
+        }
+
+        function uninstall(desktopId: string): void {
+            root.openProgramsApp(desktopId);
+        }
+
+        function close(): void {
+            root.closeProgramsApp();
+        }
+
+        function quit(): void {
+            root.closeProgramsApp();
+        }
+
+        function toggle(): void {
+            root.toggleProgramsApp();
+        }
+    }
+
+    GlobalShortcut {
+        name: "programsAppOpen"
+        description: "Opens the standalone Programs app"
+        onPressed: root.openProgramsApp("")
+    }
+
+    GlobalShortcut {
+        name: "programsAppToggle"
+        description: "Toggles the standalone Programs app"
+        onPressed: root.toggleProgramsApp()
     }
 
     IpcHandler {

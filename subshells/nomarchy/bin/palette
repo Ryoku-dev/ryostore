@@ -104,7 +104,11 @@ for path in "$config_home/ryoku/subshells/nomarchy/current-theme" "$state_home/r
     [[ -z $choice ]] || break
   fi
 done
-[[ -z $choice || $choice == ryoku ]] || exit 0
+if [[ -n $choice && $choice != ryoku ]]; then
+  # Ryoku has just set the person's own pointer again; a retro theme's goes back on.
+  setsid -f python3 "$item_dir/bin/omarchy-theme-extras" again >/dev/null 2>&1
+  exit 0
+fi
 
 # theme-set pushes the result to the running host through omarchy-shell on PATH.
 PATH=$item_dir/bin:$PATH OMARCHY_PATH=$root XDG_RUNTIME_DIR=$runtime_home "$item_dir/bin/omarchy-theme-set" ryoku

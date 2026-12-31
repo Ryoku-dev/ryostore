@@ -3189,6 +3189,112 @@
         "interval": "Co 15 minut"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "Zainstaluj",
+        "cancel": "Anuluj",
+        "permissions": "Ta wtyczka prosi o dostęp do",
+        "no_permissions": "Ta wtyczka nie prosi o żadne uprawnienia",
+        "failed": "Nie udało się odczytać wtyczki",
+        "installing": "Instalowanie wtyczki...",
+        "updating": "Aktualizowanie wtyczki..."
+      },
+      "installed": {
+        "title": "Zainstalowane wtyczki",
+        "count": "Zainstalowano: {count}",
+        "empty": "Nie zainstalowano jeszcze żadnych wtyczek",
+        "empty_marketplace": "Znajdź wtyczki w sklepie",
+        "browse": "Przeglądaj wtyczki",
+        "filter": "Filtruj zainstalowane wtyczki",
+        "no_results": "Żadna wtyczka nie pasuje do wyszukiwania"
+      },
+      "update": {
+        "check": "Sprawdź aktualizacje",
+        "none": "Wszystkie wtyczki są aktualne",
+        "available": "Dostępne aktualizacje: {count}",
+        "button": "Aktualizuj",
+        "all": "Zaktualizuj wszystkie",
+        "new_permissions": "Niektóre aktualizacje proszą o nowe uprawnienia",
+        "others": "Zaktualizuj pozostałe"
+      },
+      "source": {
+        "bundled": "Wbudowana",
+        "nix": "Nix"
+      },
+      "problems_count": "Problemy: {count}",
+      "safe": {
+        "title": "Wyłącz wszystkie wtyczki",
+        "desc": "Nie ładuj żadnych wtyczek, przydatne gdy powłoka działa nieprawidłowo",
+        "env_notice": "Tryb awaryjny jest aktywny przez SERPANTINUM_NO_PLUGINS=1",
+        "paused_notice": "Wszystkie wtyczki są wstrzymane",
+        "reenable": "Włącz ponownie",
+        "crash_notice": "Powłoka uległa awarii dwa razy z rzędu, więc wtyczki są wyłączone, dopóki ich nie włączysz lub nie uruchomisz powłoki ponownie"
+      },
+      "problems": "Problemy",
+      "revoked_notice": "Nie wczytano, ta wtyczka została wycofana",
+      "unchecked_notice": "Niesprawdzona przez Serpantinum. Można ją zaktualizować tylko z terminala",
+      "permissions": "Uprawnienia",
+      "unknown_permission": "Nieznane uprawnienie",
+      "reload": "Załaduj ponownie",
+      "open_folder": "Otwórz folder",
+      "open_log": "Otwórz dziennik",
+      "remove": "Usuń",
+      "remove_data": "Usuń razem z danymi",
+      "confirm_click": "Kliknij ponownie, aby potwierdzić",
+      "settings": "Ustawienia wtyczki",
+      "settings_unavailable": "Włącz wtyczkę, aby zobaczyć jej ustawienia",
+      "contributions": "Dodaje",
+      "contrib": {
+        "barModules": "Moduły paska",
+        "widgets": "Widżety",
+        "windows": "Okna",
+        "popups": "Wyskakujące okna",
+        "launcher": "Dostawcy launchera",
+        "quickActions": "Szybkie akcje",
+        "settingsTabs": "Karty ustawień",
+        "settingsCards": "Sekcje ustawień",
+        "menuItems": "Pozycje menu",
+        "additions": "Dodatki do okien",
+        "ipc": "Metody IPC"
+      },
+      "additions": {
+        "title": "W oknach powłoki",
+        "desc": "Wyłącz te, których nie chcesz widzieć",
+        "desktop_menu": "Menu pulpitu"
+      },
+      "managed_nix": "Zarządzane przez Nix",
+      "live_reload": "Przeładowanie na żywo",
+      "badge": {
+        "checked": "Sprawdzona",
+        "local": "Lokalna",
+        "unchecked": "Niesprawdzona",
+        "revoked": "Wycofana",
+        "disabled": "Wyłączona"
+      },
+      "popup": {
+        "title": "Zainstalować tę wtyczkę?",
+        "update_title": "Zaktualizować tę wtyczkę?",
+        "already": "Ta wtyczka jest już zainstalowana",
+        "done": "Wtyczka zainstalowana",
+        "checked": "Sprawdzona przez Serpantinum",
+        "adds": "Co dodaje",
+        "new": "Nowe",
+        "no_sandbox": "Wtyczki nie działają w piaskownicy. Mają Twój pełny dostęp, a wyłączenie uprawnienia wyłącza tylko odpowiednią funkcję pomocniczą powłoki.",
+        "open_settings": "Otwórz ustawienia",
+        "close": "Zamknij",
+        "failed": "Nie udało się zainstalować wtyczki",
+        "not_approved": "Tutaj można instalować tylko wtyczki ze sklepu",
+        "revoked": "Ta wtyczka została wycofana ze sklepu",
+        "updated": "Wtyczka zaktualizowana",
+        "updated_many": "Wtyczki zaktualizowane",
+        "reloading": "Przeładowywanie powłoki..."
+      },
+      "programs": {
+        "title": "Używane programy",
+        "missing": "nie zainstalowano",
+        "optional": "opcjonalne"
+      }
+    },
     "ryoku": {
       "not_offered": "Niedostępne w Ryoku"
     }
@@ -3410,7 +3516,7 @@
       },
       "theme-control": {
         "label": "Sterowanie motywem",
-        "desc": "Przełączanie presetów motywu i kolorów Matugen"
+        "desc": "Przełączanie presetów motywu, kolorów Matugen i ikon powłoki"
       },
       "power": {
         "label": "Akcje zasilania",

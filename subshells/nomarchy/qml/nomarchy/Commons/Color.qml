@@ -167,7 +167,15 @@ QtObject {
   }
 
   // Compatibility IPC accepts old theme payloads; the global palette remains authoritative.
-  function loadColors(raw) {}
+  // A theme with a bar-background file saying opaque asks for a solid bar.
+  property bool barSolid: false
+  property FileView barFile: FileView {
+    path: root.currentThemePath + "/bar-background"
+    printErrors: false
+    onLoaded: root.barSolid = text().trim() === "opaque"
+    onLoadFailed: root.barSolid = false
+  }
+  function loadColors(raw) { barFile.reload() }
 
   // Last theme-supplied and user-supplied shell.toml dicts, kept separate so
   // either can be reloaded without re-reading the other. `shellValues` is

@@ -25,7 +25,7 @@ Different from upstream:
 - Face sign-in belongs to Ryoku's lock process; upstream's face options do nothing.
 - Ryoku has no hibernate: the hibernate buttons suspend, and a critical battery does not hibernate the machine.
 - Pinning a window is unavailable, and the window panel shows no process id.
-- Wallpapers change with Ryogami's transition; upstream's wallpaper transitions are not carried. Picking a wallpaper does not preview its colours first.
+- Ryogami draws the wallpaper. A new picture plays upstream's transition (`background.wallpaperTransition`, 27 of them) in a layer above it (port/WallpaperTransitions.qml); videos change with Ryogami's. Picking a wallpaper does not preview its colours first.
 - Where a window manager cannot capture one window (niri), the window popup shows no picture.
 
 Shape and wavy-line QML originated in the earlier Ryoku port and the imi bar style in this store (dodo986, GPL-3.0). They remain GPL-3.0-compatible.

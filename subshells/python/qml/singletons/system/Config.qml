@@ -251,6 +251,12 @@ Item {
         patchQueue("python", next);
     }
 
+    // Writes go to Ryoku's daemon at once, so nothing is ever held back.
+    readonly property bool isWriting: false
+    function flushWrite() {
+        if (ctl.connected) ctl.flushQueued();
+    }
+
     readonly property string sockPath: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/ryoku-shell.sock"
 
     function callQueue(method, payload) {

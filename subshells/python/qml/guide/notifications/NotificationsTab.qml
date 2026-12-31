@@ -97,8 +97,7 @@ GuideTab {
     readonly property string selectedSound: String(notifSettings.soundFile !== undefined ? notifSettings.soundFile : "")
     readonly property bool showEmptyGraphic: Boolean(notifSettings.showEmptyGraphic !== undefined ? notifSettings.showEmptyGraphic : true)
     readonly property string emptyGraphicPath: String(notifSettings.emptyGraphicPath || "").replace(/^file:\/\//, "")
-    readonly property string defaultEmptyGif: Festive.decorations ? "pushy-christmas.gif" : "pushy.gif"
-    readonly property string emptyGraphicSource: emptyGraphicPath !== "" ? ("file://" + emptyGraphicPath) : ("file://" + Caching.assetsPath + "/" + defaultEmptyGif)
+    readonly property string emptyGraphicSource: emptyGraphicPath !== "" ? ("file://" + emptyGraphicPath) : ""
     readonly property bool rightClickClose: Boolean(notifSettings.rightClickClose !== undefined ? notifSettings.rightClickClose : true)
     readonly property int timeoutLow: Number(notifSettings.timeoutLow !== undefined ? notifSettings.timeoutLow : 5)
     readonly property int timeoutNormal: Number(notifSettings.timeoutNormal !== undefined ? notifSettings.timeoutNormal : 5)

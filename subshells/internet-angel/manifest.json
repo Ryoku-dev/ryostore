@@ -86,7 +86,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "f9a24bb655511c2be9d50777a7eb439e4f704a45d3cf48734132429982742e11",
+      "sha256": "f6c1c5b3849d29528f739d94a3e33fabe8d46b0922927e235f4ccf2947fe9a73",
       "size": 4000,
       "source": "item.toml"
     },
@@ -1822,8 +1822,8 @@
       "destination": "qml/modules/controlCenter/ControlCenterPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "14c79e539d95e448a35ce7409f129a9aaa97ff281d5b776eaeb238a92faa68a6",
-      "size": 33994,
+      "sha256": "297ef0d11af3a917871673120444016f28bbc914ff92d72d40696fc80d196de0",
+      "size": 34139,
       "source": "qml/modules/controlCenter/ControlCenterPanel.qml"
     },
     {
@@ -2294,7 +2294,7 @@
   "id": "internet-angel",
   "parts": {
     "bar": {
-      "bytes": 6945379,
+      "bytes": 6945524,
       "files": [
         "qml/components/bar/internet-angel/Main.qml",
         "qml/modules/bar/TrayMenuPopout.qml",
@@ -2578,7 +2578,7 @@
       ]
     },
     "desktop": {
-      "bytes": 8091661,
+      "bytes": 8091806,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",
@@ -3023,7 +3023,7 @@
       ]
     },
     "sidebar/internet-angel-control": {
-      "bytes": 6777763,
+      "bytes": 6777908,
       "files": [
         "qml/components/sidebar/internet-angel-control/Main.qml",
         "qml/modules/controlCenter/ControlCenterPanel.qml",
@@ -3570,5 +3570,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

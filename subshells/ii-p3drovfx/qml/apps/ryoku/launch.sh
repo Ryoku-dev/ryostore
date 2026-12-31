@@ -48,7 +48,7 @@ cache=${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/subshells/$item_id/apps-runtime
 mode=${1:-}
 app=${2:-}
 case $app in
-calculator | calendar | camera | clock | email | filemanager | files | gallery | monitor | music | notes | texteditor | video | weather) ;;
+calculator | calendar | camera | clock | email | filemanager | files | gallery | monitor | music | notes | programs | texteditor | video | weather) ;;
 *)
     echo "launch.sh: unknown app '$app'" >&2
     exit 2
@@ -176,7 +176,9 @@ try:
         h = int(want_h) if want_h.isdigit() else int(window.get("height") or 0)
         if not (ow and oh and w and h):
             break
-        w, h = min(w, ow - 48), min(h, oh - 48)
+        # window.place does not know the bar's reserved area: a window this much smaller than the output,
+        # centred, leaves 64px on every side, so it clears a bar on any edge.
+        w, h = min(w, ow - 128), min(h, oh - 128)
         subprocess.run(["ryoku", "wm", "act", "window.place", str(window["id"]),
                         str((ow - w) // 2), str((oh - h) // 2), str(w), str(h), name],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

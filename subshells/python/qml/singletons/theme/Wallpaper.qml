@@ -211,9 +211,10 @@ Item {
         });
     }
 
-    // Ryoku: "all" is every output, which Ryogami names "*".
+    // Ryoku: "all" is every output, which Ryogami names "*", and so is the only monitor:
+    // setting it by name leaves "*" on the old picture, which Ryoku's blur and colours read.
     function ryogamiScreen(screenName) {
-        return (!screenName || screenName === "all") ? "*" : String(screenName);
+        return (!screenName || screenName === "all" || Quickshell.screens.length < 2) ? "*" : String(screenName);
     }
 
     function setWallpaper(screenName: string, path: string, transition: string): void {
@@ -236,6 +237,8 @@ Item {
             args.push(root.ryogamiScreen(screens[i]));
             root.wallpaperChanged(screens[i], path, transition ? transition : "fade");
         }
+        // Ryoku: one picture for every output goes to "*", as below.
+        if (screens.length >= Quickshell.screens.length) args.splice(args.length - screens.length, screens.length, "*");
         Quickshell.execDetached(args);
     }
 

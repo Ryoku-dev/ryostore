@@ -65,3 +65,9 @@ google/fonts commit 638909beadb2b3ed442b5c248750684d1ef91263). Upstream's LED
 Dot-Matrix has no licence to pass on: it is fetched from P3DROVFX/ii-p3drovfx
 commit b72962513c8abd42add38139e1837ddd20915fac only when the person asks, by
 qml/scripts/community_parts.py (a copy of the Store's tools/community_parts.py).
+
+The product renders under the restored assets/images/devices (earbuds,
+headphones, phones and a gamepad) show other companies' products. Since 2.4.4
+no copy ships with the item: they are fetched, checksum checked, from the same
+P3DROVFX/ii-p3drovfx commit only when the person asks in Settings > Bluetooth.
+The Material symbol SVGs beside them stay.

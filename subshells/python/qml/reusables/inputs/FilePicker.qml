@@ -130,7 +130,7 @@ Popup {
     }
 
     Shortcut {
-        sequences: ["Backtab", "Shift+Tab"]
+        sequence: "Backtab"
         enabled: pickerRoot.opened && pickerRoot.allPlaces && pickerRoot.allPlaces.length > 0
         onActivated: {
             let len = pickerRoot.allPlaces.length;
@@ -321,7 +321,8 @@ Popup {
                         HyperionShape.StyleRect {
                             id: activeHighlight
                             width: parent.width
-                            height: Scaler.s(34)
+                            y: Math.max(0, placeMorph.start)
+                            height: Math.max(0, placeMorph.start + placeMorph.stretch + Scaler.s(34) - y)
                             radius: pickerRoot.crSmall
                             color: ThemeBackend.mauve
                             z: 0
@@ -334,10 +335,10 @@ Popup {
 
                             property int curIdx: pickerRoot.currentPlaceIndex
                             property real targetY: curIdx >= 0 ? curIdx * Scaler.s(34) : 0
-                            y: targetY
 
-                            Behavior on y {
-                                NumberAnimation { duration: 400; easing.type: Easing.OutQuint }
+                            StretchSpring {
+                                id: placeMorph
+                                target: activeHighlight.targetY
                             }
                         }
 

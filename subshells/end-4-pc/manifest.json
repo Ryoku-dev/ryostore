@@ -1486,7 +1486,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "37c4bcdef6b5d659e6c8698934e7a4bce7b5f376d39398e859519daf0e681d95",
+      "sha256": "dbf9112c9a9c94ed6b566ecd2f16c1cffdaf7564e1ba3952525140e5b7ac4e7e",
       "size": 5867,
       "source": "item.toml"
     },
@@ -1582,8 +1582,8 @@
       "destination": "qml/components/lockscreen/end-4-pc-lock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b6acae9e370a01ba4a772ab9442211676f67ce760e7e35b3c8ced9f917f21a5c",
-      "size": 1155,
+      "sha256": "5f2302f3c3529a261dfeb0a4974d7bf8cc8311e062075dc5aea3e76380986bf1",
+      "size": 1938,
       "source": "qml/components/lockscreen/end-4-pc-lock/Main.qml"
     },
     {
@@ -5574,8 +5574,8 @@
       "destination": "qml/end4pc/modules/ii/lock/LockSurface.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fa830ea40a210286acd18606e3d6b8f5c475d9fa11e2ea4fbc859cc7d69d927e",
-      "size": 21068,
+      "sha256": "4dbcd57457c01e514028d2f7983faa4425326341a83c88ea6855693ba75c818d",
+      "size": 21281,
       "source": "qml/end4pc/modules/ii/lock/LockSurface.qml"
     },
     {
@@ -9278,7 +9278,7 @@
       ]
     },
     "desktop": {
-      "bytes": 12029300,
+      "bytes": 12030296,
       "files": [
         "adapters/qml/end4pc/compat/hyprland/qmldir",
         "adapters/qml/end4pc/modules/common/Directories.qml",
@@ -10953,7 +10953,7 @@
       ]
     },
     "lockscreen/end-4-pc-lock": {
-      "bytes": 5242289,
+      "bytes": 5243285,
       "files": [
         "qml/components/lockscreen/end-4-pc-lock/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -15646,5 +15646,5 @@
     "settingsWindow": "qml/extras/SettingsController.qml",
     "standaloneBar": true
   },
-  "version": "0.3.3"
+  "version": "0.3.4"
 }

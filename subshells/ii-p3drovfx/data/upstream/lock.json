@@ -2782,11 +2782,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/filemanager/games_helper.py": {
-      "blob": "435ff4c16ef821201d27021884aa3a86e570413f",
+      "blob": "11dcd1abadb7174fee58b4ffe9dc90a60d5e7f39",
       "path": "scripts/filemanager/games_helper.py",
-      "sha256": "71220683bc7bac019166f01835b4b3c6655e88ce3a1406d67d4c1f9f1f0e99b8",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "71220683bc7bac019166f01835b4b3c6655e88ce3a1406d67d4c1f9f1f0e99b8",
+      "sha256": "6f1c7ffe55c79954b9d0604a814feeaaea7bc0ba32e02c16a8e6ffe7d835e426",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "6f1c7ffe55c79954b9d0604a814feeaaea7bc0ba32e02c16a8e6ffe7d835e426",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/filemanager/git_helper.py": {
@@ -4216,6 +4216,14 @@
       "sha256": "8f9cdbc48d9725e88b1ed0e60f445e4ab78cda6ac94213d47b589afc480833dc",
       "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
       "transformed": "8f9cdbc48d9725e88b1ed0e60f445e4ab78cda6ac94213d47b589afc480833dc",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "data/scripts/programs/programs.py": {
+      "blob": "f1e495a2fe582d815e60c790852607163b5f6a54",
+      "path": "scripts/programs/programs.py",
+      "sha256": "454a87e72572ca259c2b192ba0349e6e3964bde538aeaa0aa922d52ef02426fe",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "454a87e72572ca259c2b192ba0349e6e3964bde538aeaa0aa922d52ef02426fe",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "data/scripts/rust-helpers.sh": {
@@ -7313,11 +7321,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/filemanager/FileManagerStore.qml": {
-      "blob": "7936e5d158dc443ec44e82477fb7fd579ce6784f",
+      "blob": "94c24f22254920ae4833fc1437efbf22a9e9bd1b",
       "path": "apps/filemanager/FileManagerStore.qml",
-      "sha256": "4b8d91c057428dfa04656bee891c0ebc5d803252ae0dcd57af993336ac96ec65",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "d8e5df6a82a5b0ef166ea7c27de4a1ad56154b22d507c9dfe24943f933c523c9",
+      "sha256": "22f5718bba8a55ae5ca762eb84e9854983e3b6287a0d79f5929e2d320e5d2115",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "3b4e0b192765e3055b9d3f674672726d9eeb39729f532f37b96edc5cadccaf8e",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/filemanager/FileManagerStyle.qml": {
@@ -7470,11 +7478,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/filemanager/details/HubDetails.qml": {
-      "blob": "6e68a0aa0b512cc251f8cd7434dab1435b7a761e",
+      "blob": "60c5a9035e196074ba474ac54b802fd3a657d1da",
       "path": "apps/filemanager/details/HubDetails.qml",
-      "sha256": "1ca0fb4c6090e2e405589c0b94e0cb854d4e1c491bb50d1d4150589c3ae7d8ad",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "c66dbc7e6a7afedbe762048321d5538a555f8b979d12f67f5558db7f00e39884",
+      "sha256": "cfad3bb5207e45b63d5745d0de68e7ed704162624a2769206365d0793cf4786f",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "263452924cd66f4dc21c6e0f7e8795948dbb48c885b11d7ee26ed3cb84537e78",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/filemanager/details/ItemDetails.qml": {
@@ -7590,11 +7598,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/filemanager/hubs/GamesView.qml": {
-      "blob": "39dc700023d279cbeb57ab4310d16686118875f9",
+      "blob": "f93bee39f9a5a945cc2ca2305f121f3cd5ca9a5b",
       "path": "apps/filemanager/hubs/GamesView.qml",
-      "sha256": "b72b96fd2643f552da99c700870935d295ae8950e81a343c4fdb7516e4df2e18",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "2f55bc6a1be8e1598329e42d3e93d306e45589c9215eb4175025617b76cf7822",
+      "sha256": "330d31e7837986a71226c5fc77a82d6696e25f1ff674651d5e6ba15543d43d1c",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "733002cfa8626780ff4cfb64b5cb3431d844eda3c6ca9f1e73f450dd9d375ada",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/filemanager/hubs/RulesView.qml": {
@@ -11744,6 +11752,62 @@
       "transformed": "be8be64a2d3c87af0b4c0241da0e6995acfa41c31dc67923e033c666d69c8a38",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
+    "qml/apps/programs.qml": {
+      "blob": "5d16dfc7fd5e6d428109cac807d60bb8239fdd1f",
+      "path": "apps/programs.qml",
+      "sha256": "71a694868e5e4822f5b14444ac9828a870eb2be882b052d14a7fa971e2fd79f5",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "a66c18a652be8084d9b3a529ec51147b19d3f872cb26662e49ea968c85f48cdb",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/ProgramsAppContent.qml": {
+      "blob": "cc5efde7b0497ba45cddea9cfb0565c592220e90",
+      "path": "apps/programs/ProgramsAppContent.qml",
+      "sha256": "a580ec40b1b5d0c77c3a1703e4c932daf2b53295c70cb103aa6a731cd5aa4acb",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "6bb91ecc006b700022acec968d3c3e7037ed223fd70ee3d73112d717b0dd59fc",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramIcon.qml": {
+      "blob": "b7c20ae7042b21562875bd969fce73a6e31e23b1",
+      "path": "apps/programs/components/ProgramIcon.qml",
+      "sha256": "eca6196ecc8fd47ef47bee5e79feb7ec1d251b059101c76159be4b665a88f966",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "b859a83f5ea70bfccf1f27968e5a972ae0b541a29cb329c6df5d4581e7e9f36c",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramRow.qml": {
+      "blob": "a92fc572d0f4d545519569ec6ac4980469654166",
+      "path": "apps/programs/components/ProgramRow.qml",
+      "sha256": "0777b62fab1464ffa193d66e2c7b5bcb0c5ba6763875eea0c11fe3df62a7ca22",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "fb8da5468a175ab0fc2d0571134492686ed2ae67136222622b8b61c53b882fdc",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramSheet.qml": {
+      "blob": "da942fe39f758b5ddbedd2966ff70b228d482ce9",
+      "path": "apps/programs/components/ProgramSheet.qml",
+      "sha256": "0614078129f867ba9be2d1532ed665445906978947886dbc5d000d0d08fc2728",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "bb638f298c2dd9d861518ef16f753d221061f2734f5e92978de5a4da145d3b07",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramsRail.qml": {
+      "blob": "9f62080533e923854ba446422327588d953c434c",
+      "path": "apps/programs/components/ProgramsRail.qml",
+      "sha256": "f031ff47e94fce92b9e4e6953b7105359dbe0ab476290fbc03cccc4538383bd9",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "f6b9ca74d6f941c50ae3d90b9ad9ab9525c6bbadb7d8cb58c78583ac71c0d491",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/programs/components/ProgramsStyle.qml": {
+      "blob": "ed50b63ae11be78a0e6ec66c467b202595649a8e",
+      "path": "apps/programs/components/ProgramsStyle.qml",
+      "sha256": "63491d78aa179ad3dd55a392ddf59345688b233d6fbce589abf49327e7786514",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "a9f8590db522dac186b631cd8522d4a2a13eff6e92890b60d2226f2e5cec450e",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
     "qml/apps/services/Ai.qml": {
       "path": "apps/services/Ai.qml",
       "since": "b72962513c8abd42add38139e1837ddd20915fac",
@@ -11965,6 +12029,14 @@
       "sha256": "78980ec092285a586708ba30a6fdaa898bb405ed9fa96697f21618dd15aa7a65",
       "since": "b72962513c8abd42add38139e1837ddd20915fac",
       "transformed": "d4afc70603e70ee4350e030722bd11b09aa24515b8d3c446b589eec076d527a1",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "qml/apps/services/ProgramsService.qml": {
+      "blob": "cc6435a3ffcfbb075c73b8ab3d4d696bdada8d98",
+      "path": "apps/services/ProgramsService.qml",
+      "sha256": "256f6fa0513d34068ecc918659ec9e4b61442c50c35c2a563a76eee8f2332401",
+      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "transformed": "915742cd90a3353b8065e71f2cb3905c44837f009421d3f52815a357e51658f5",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/apps/services/RemindersService.qml": {
@@ -24490,6 +24562,14 @@
       "transformed": "b818476547978d04a7bd5fa97b8fc2be569995f3964763c6d632bb00e03ac9e6",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
+    "qml/modules/common/widgets/shapes/.gitignore": {
+      "blob": "7f4826b46ff5b2b5be9e98b0a867f4441fc1aabc",
+      "path": ".gitignore",
+      "sha256": "d460e722bb2b9d894385ef1fc5d730bc9952fb801a12ccd257c3ddfbb7713db7",
+      "since": "e31ec4cb4ebf6a46b267f5c42eabf6874916fa16",
+      "transformed": "d460e722bb2b9d894385ef1fc5d730bc9952fb801a12ccd257c3ddfbb7713db7",
+      "upstream": "end-4/rounded-polygon-qmljs"
+    },
     "qml/modules/common/widgets/shapes/LICENSE": {
       "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
       "path": "LICENSE",
@@ -24675,11 +24755,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/BackgroundWidgetsWindow.qml": {
-      "blob": "98a9a9f203b5051816df47b426d22d0531925833",
+      "blob": "47093aa711a1473ccaea28b6af01253c3d73bd17",
       "path": "modules/ii/background/BackgroundWidgetsWindow.qml",
-      "sha256": "c8b47ede4e93d9b9d7909aefa7575c647a3ca93face5967cad311c4163e12706",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "b4a54f1f0892d8950668c43b8711d94f603ddf6538fd221a2771f7151337d437",
+      "sha256": "2bd64a7a6356af647866bbe656c2cafef63a4e41e241591e60e9dd2d8980c1c9",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "5411643eb26f5c710512bc0b3a551663ad40743a92da4c9b054fbc6e22dbeae9",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/DesktopWallpaper.qml": {
@@ -24928,11 +25008,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/depth/DepthCutoutLayer.qml": {
-      "blob": "800cc0fb652736ddf4e00e9c65e7cd2161ee0316",
+      "blob": "103eb7b296b667891fb4d346e570bb343b6d0b6a",
       "path": "modules/ii/background/depth/DepthCutoutLayer.qml",
-      "sha256": "4748dae307a08a55be323c9cbea42d3a25e2e18476cff7db2526f570cec24161",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "2775ed77464a6d4633178072197ff2a4f4de4f9b561742e835e90de84a97a793",
+      "sha256": "39192e5a04b96e36bb6aac5270823e836f71ff4314b29757d1e3b8a50bc02c3b",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "7e29cc1e096f67233516185e5caaf1aaa39723ee833d3554e32b954dcf2e8b9f",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/depth/DepthPlaneChain.qml": {
@@ -25016,11 +25096,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/lockscreen/FrameClock.qml": {
-      "blob": "2a20ce6cd17fc8f5b9ea618a7bb71216ff7f8478",
+      "blob": "5cd7bb7516cdd6f069a76020c278bd54ae2e5632",
       "path": "modules/ii/background/lockscreen/FrameClock.qml",
-      "sha256": "63aecb4356fd184e270ded45d8d5b22bfeef0dcedd8fb2d632c4c9e4262c777f",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "63aecb4356fd184e270ded45d8d5b22bfeef0dcedd8fb2d632c4c9e4262c777f",
+      "sha256": "0a1cbd18a7c0d63100c801270af4a3048198960ade19d079d5c17e9a0cac82f2",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "0a1cbd18a7c0d63100c801270af4a3048198960ade19d079d5c17e9a0cac82f2",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/lockscreen/LockAnimController.qml": {
@@ -25853,11 +25933,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/widgets/WidgetDelegate.qml": {
-      "blob": "2ff254dde1bfe2829a3e95ab7a34d62873f10a0c",
+      "blob": "a454747033fef54a24b9c0e34512d0392fa62ba5",
       "path": "modules/ii/background/widgets/WidgetDelegate.qml",
-      "sha256": "0312d2783eae1051fd1438c7eade9cfa840a2f6cadbb8a72a8821488bc2bb0af",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "f1625cfbbe41a11c4c6ceb42c866cfe492ca664fe5e1f2bdbcdb7d3b3c727970",
+      "sha256": "0f4961c043054d5c9eca4e92d7f3c1d82b963290a4f70c4fcf96be1c522c98f1",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "5534af7b4b9b2ed00d5728cd859c7fa2d65a53d1a2b9f00c345e30780f8b7353",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/ii/background/widgets/WidgetDragMath.js": {
@@ -40471,11 +40551,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/settings/configs/hyprland/HyprBindEditorPage.qml": {
-      "blob": "2abf172e291bc66ce9020e8906e952b5d0b9c7f8",
+      "blob": "1c804ba34a6f71e2b574fc3d7b2c12162a0e08d3",
       "path": "modules/settings/configs/hyprland/HyprBindEditorPage.qml",
-      "sha256": "913acdfc0538f8939c65c45893c543b35e597e2563689f664fcb2c174ef54c2d",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "445edcff887ca2bf700f86ebfc1bf32f05a7dbf8cb051b3b5e2c452768835301",
+      "sha256": "f34f18f495e7271fad6e8a5ca108ce3060206e23b13be11907b1e1bd682f79b3",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "b6583f3f250874928fbd676954b70c16830464c48b0ea0621e285441bf44bb67",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/modules/settings/configs/hyprland/HyprCursorAdvancedPage.qml": {
@@ -46993,11 +47073,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/HyprlandBinds.qml": {
-      "blob": "071fc2ecc939c50bf59d9732a55c2c75ae612ab6",
+      "blob": "13cd8910a0b0804356038a117d4bd68f5526aad5",
       "path": "services/HyprlandBinds.qml",
-      "sha256": "6e3f80102191555e2e797a6ea7d177e8ed79b64fa7dcbbba4fae56f74921ccd2",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "d2d617d39067fa5bddda92aba725d92248f91d924df7f03dd626a118f69149b4",
+      "sha256": "fe9a274e5676b1abb86ffe681ac4261f0c80d01aa00d0524124eaa2a08ce6355",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "0c0f10243bc7d49befba5caa2af02a1cfa8316c046b54a4875784fbc4f5bdece",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/HyprlandCatalog.qml": {
@@ -47041,11 +47121,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/HyprlandGui.qml": {
-      "blob": "4e3ffc78794c73d21807d34fbd3d5709d902e071",
+      "blob": "81966b3ec711e25a6816d5345d32c46d9720520c",
       "path": "services/HyprlandGui.qml",
-      "sha256": "47917155903fd8ad11248b8cda11219af77087febc6adfd6c24abac80fcd1f4b",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
-      "transformed": "ab42dd768bbe10b4ef82900ae63d218e5500174f47bf3d13b2d8bd8acb68eb68",
+      "sha256": "26d5904c56103af6cae7f2e33ef8f49bacdce5b4505d841c00f827b6ad88790d",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "5828d0eaf40ba914c285333cc57aa59d9f82c6158e50ddc7dfbd2bc403f20b6b",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/HyprlandKeybinds.qml": {
@@ -47126,8 +47206,11 @@
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/IiLinkService.qml": {
+      "blob": "a27bf912061186124f04a87c8b11b0cdc7758889",
       "path": "services/IiLinkService.qml",
-      "since": "b72962513c8abd42add38139e1837ddd20915fac",
+      "sha256": "7dec3ae84d5f047476025c58c38dd947ccad37285ee4b27a1df54938e8039477",
+      "since": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "transformed": "d4e1b1e7944c1a8017d7bba8fb8dbcfc81b497771795cb716fb5e5a569fad5e6",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
     "qml/services/IiLinkUsbService.qml": {

@@ -308,6 +308,11 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L124 `Shortcut {`; keys: dynamic (d97dc1f29d7262ee)
 - L125 `sequences: [&quot;Ctrl+Right&quot;, &quot;Alt+Right&quot;]`; keys: CTRL+RIGHT / ALT+RIGHT (3b6e7c1568a14944)
 
+### qml/hakuspace/components/settings/WallpaperCachePanel.qml
+
+- L108 `+ ((cacheRow.modelData.render \|\| {}).width ? &quot; · &quot; + cacheRow.modelData.render.width + (&quot; &quot; + UiCatalog.icons.close + &quot; &quot;) + cacheRow.modelData.render.height : &quot;&quot;)`; keys: dynamic (bdaa70b94cbb2b85)
+- L109 `+ ((cacheRow.modelData.render \|\| {}).fps &gt; 0 ? &quot; · &quot; + Number(Number(cacheRow.modelData.render.fps).toFixed(2)) + &quot; FPS&quot; : &quot;&quot;)`; keys: dynamic (cc9c0a949595fb08)
+
 ### qml/hakuspace/components/wallpaper/WallpaperBrowser.qml
 
 - L232 `Shortcut {`; keys: dynamic (3a5f1ab4e2904e3c)

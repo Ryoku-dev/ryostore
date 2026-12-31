@@ -33,10 +33,10 @@ PanelWindow {
     function s(val) { return Scaler.s(val); }
 
     readonly property color briColor: Qt.lighter(ThemeBackend.mauve, 1.1)
-    readonly property color volColor: Qt.lighter(ThemeBackend.sapphire, 1.5)
-    readonly property color micColor: Qt.lighter(ThemeBackend.mauve, 1.3)
+    readonly property color volColor: ThemeBackend.lift(ThemeBackend.sapphire, 1.5)
+    readonly property color micColor: ThemeBackend.lift(ThemeBackend.mauve, 1.3)
     readonly property color capsColor: Qt.lighter(ThemeBackend.peach, 1.2)
-    readonly property color numColor: Qt.lighter(ThemeBackend.sapphire, 1.4)
+    readonly property color numColor: ThemeBackend.lift(ThemeBackend.sapphire, 1.4)
     readonly property color airColor: Qt.lighter(ThemeBackend.red, 1.2)
     readonly property color layoutColor: Qt.lighter(ThemeBackend.teal, 1.2)
 

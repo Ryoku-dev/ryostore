@@ -32,6 +32,8 @@ Singleton {
     readonly property string currentIcon: root.current ? root.glyph(root.current.code, root.current.isDay) : ""
     readonly property color currentHex: root.current ? root.tint(root.current.code, root.current.isDay) : ThemeBackend.yellow
     readonly property var forecast: root.data.forecast
+    readonly property int currentCode: root.current ? root.current.code : -1
+    readonly property int currentIsDay: root.current && !root.current.isDay ? 0 : 1
 
     // Upstream's WMO buckets: sunny/clear, cloudy, mist, rain, snow, storm.
     function bucket(code, isDay) {

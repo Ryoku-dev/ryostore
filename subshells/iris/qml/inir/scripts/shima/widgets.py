@@ -252,7 +252,10 @@ def _finish(id: str, token: str, restore: bool) -> None:
 
 
 def cli(args):
-    """cli widgets <scan|create|example|remove|restore|discard|--probe> …"""
+    """cli widgets <scan|create|example|remove|restore|discard|--probe> …, cli maker-hub …"""
+    if args[:1] == ["maker-hub"]:
+        from . import makerhub  # it imports this module
+        return makerhub.cli(args[1:])
     if not args or args[0] != "widgets":
         return core.fail("shima cli: only widgets; Ryoku updates the shell and its runtime", USAGE)
     rest = args[1:]

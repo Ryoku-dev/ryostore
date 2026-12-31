@@ -146,6 +146,11 @@ that compositor directly. Its requirements also declare KDE syntax highlighting.
 Tests use the actual native compositor and Quickshell with an isolated HOME and
 bus; hardware devices and live account/network integrations are not certified.
 
+Bluetooth, battery and phone widgets draw plain icons. The maker's product
+pictures are of other companies' devices, so they are not in the item: **Get the
+maker's device pictures** in Imi's Bluetooth settings fetches them from the
+maker's repository, and nothing is fetched before that.
+
 The old private AI backend is absent from current Ryoku. Its sidebar entry opens
 Ryoku's command bar. Imi's old search-tool intents are not a launcher contract;
 which tools appear is determined by the selected launcher. Some legacy optional

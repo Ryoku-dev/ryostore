@@ -29,6 +29,8 @@ done
 
 # The person's own wallpaper back, if a theme picture of ours still shows.
 python3 "$RYOKU_ITEM_DIR/bin/omarchy-theme-backgrounds" restore $( (( check )) && echo --check ) || { (( ! check )) || exit 1; }
+# And the cursor and icons a retro theme put in place of yours.
+python3 "$RYOKU_ITEM_DIR/bin/omarchy-theme-extras" restore $( (( check )) && echo --check ) || { (( ! check )) || exit 1; }
 
 for link in "$local_bin"/omarchy "$local_bin"/omarchy-*; do
   [[ -L $link ]] || continue

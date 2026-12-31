@@ -109,6 +109,7 @@ if grep -q '{{' "$NEXT_THEME/shell.toml"; then
   echo "Theme '$THEME_NAME' left unresolved shell colour tokens" >&2
   exit 1
 fi
+python3 "$SCRIPT_DIR/omarchy-theme-extras" stage "$THEME_NAME" "$NEXT_THEME/shell.toml"
 
 OLD_THEME=$CURRENT_ROOT/theme.previous.$$
 rm -rf "$OLD_THEME"
@@ -135,7 +136,6 @@ write_choice() {
 }
 write_choice "$THEME_NAME_PATH"
 write_choice "$PERSISTED_THEME_PATH"
-
 if command -v omarchy-shell >/dev/null 2>&1; then
   colors_payload=$(base64 -w 0 "$CURRENT_THEME/colors.toml")
   shell_payload=$(base64 -w 0 "$CURRENT_THEME/shell.toml")
@@ -150,8 +150,16 @@ if [[ $THEME_NAME != ryoku && -d $OFFICIAL_THEMES/$THEME_NAME ]] && command -v r
   # upstream renamed retro-82 afterglow; the store keeps the id people saved
   preset=$THEME_NAME
   [[ $preset != afterglow ]] || preset=retro-82
+  "$SCRIPT_DIR/omarchy-theme-backgrounds" remember || true
   ryoku-shell shells apply nomarchy "nomarchy-$preset" || true
 fi
+
+# A retro theme's cursors and icons; your own come back with any other theme. Drawing the cursors
+# takes a few seconds the first time, so the theme change does not wait for it, and the helper gets
+# no hold on this script's lock (9). It comes after the preset, which sets your own pointer again;
+# `again` covers what Ryoku does late.
+setsid -f bash -c 'python3 "$0" apply "$1" && exec python3 "$0" again' \
+  "$SCRIPT_DIR/omarchy-theme-extras" "$THEME_NAME" >/dev/null 2>&1 9>&-
 
 # Ryoku: the theme's own picture, once the person has got them (Appearance > Background).
 "$SCRIPT_DIR/omarchy-theme-backgrounds" apply "$THEME_NAME" || true

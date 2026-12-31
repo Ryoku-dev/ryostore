@@ -1,0 +1,8 @@
+#!/bin/sh
+# ii sets the keyboard layout, gaps and rules in the running Hyprland, so leaving
+# it reloads Hyprland. A few seconds late: the old shell must be gone, or it
+# applies its own again. bin/activate calls this off when ii is back by then.
+[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ] && [ -n "$XDG_RUNTIME_DIR" ] || exit 0
+leaving="$XDG_RUNTIME_DIR/ryoku-ii-p3drovfx-leaving"
+echo $$ >"$leaving"
+(sleep 4; [ "$(cat "$leaving")" = $$ ] && exec hyprctl reload) >/dev/null 2>&1 &

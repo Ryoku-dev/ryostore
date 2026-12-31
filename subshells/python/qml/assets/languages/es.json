@@ -1730,6 +1730,112 @@
         "interval": "Cada 15 minutos"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "Instalar",
+        "cancel": "Cancelar",
+        "permissions": "Este plugin solicita acceso a",
+        "no_permissions": "Este plugin no solicita permisos",
+        "failed": "No se pudo leer el plugin",
+        "installing": "Instalando plugin...",
+        "updating": "Actualizando el plugin..."
+      },
+      "installed": {
+        "title": "Plugins instalados",
+        "count": "{count} instalados",
+        "empty": "Aún no hay plugins instalados",
+        "empty_marketplace": "Encuentra plugins en el mercado",
+        "browse": "Explorar plugins",
+        "filter": "Filtrar plugins instalados",
+        "no_results": "Ningún plugin coincide con tu búsqueda"
+      },
+      "update": {
+        "check": "Buscar actualizaciones",
+        "none": "Todos los plugins están actualizados",
+        "available": "Actualizaciones disponibles: {count}",
+        "button": "Actualizar",
+        "all": "Actualizar todo",
+        "new_permissions": "Algunas actualizaciones piden permisos nuevos",
+        "others": "Actualizar los demás"
+      },
+      "source": {
+        "bundled": "Incluido",
+        "nix": "Nix"
+      },
+      "problems_count": "Problemas: {count}",
+      "safe": {
+        "title": "Desactivar todos los plugins",
+        "desc": "No cargar ningún plugin, útil cuando el shell falla",
+        "env_notice": "El modo seguro está activo mediante SERPANTINUM_NO_PLUGINS=1",
+        "paused_notice": "Todos los plugins están pausados",
+        "reenable": "Reactivar",
+        "crash_notice": "El shell falló dos veces seguidas, así que los plugins están desactivados hasta que los actives o reinicies el shell"
+      },
+      "problems": "Problemas",
+      "revoked_notice": "No se ha cargado, este plugin fue revocado",
+      "unchecked_notice": "Serpantinum no lo ha revisado. Solo se puede actualizar desde la terminal",
+      "permissions": "Permisos",
+      "unknown_permission": "Permiso desconocido",
+      "reload": "Recargar",
+      "open_folder": "Abrir carpeta",
+      "open_log": "Abrir registro",
+      "remove": "Quitar",
+      "remove_data": "Quitar con datos",
+      "confirm_click": "Haz clic de nuevo para confirmar",
+      "settings": "Ajustes del plugin",
+      "settings_unavailable": "Activa el plugin para ver sus ajustes",
+      "contributions": "Aporta",
+      "contrib": {
+        "barModules": "Módulos de la barra",
+        "widgets": "Widgets",
+        "windows": "Ventanas",
+        "popups": "Ventanas emergentes",
+        "launcher": "Proveedores del lanzador",
+        "quickActions": "Acciones rápidas",
+        "settingsTabs": "Pestañas de ajustes",
+        "settingsCards": "Tarjetas de ajustes",
+        "menuItems": "Elementos de menú",
+        "additions": "Añadidos a las ventanas",
+        "ipc": "Métodos IPC"
+      },
+      "additions": {
+        "title": "En las ventanas del shell",
+        "desc": "Desactiva los que no quieras ver",
+        "desktop_menu": "Menú del escritorio"
+      },
+      "managed_nix": "Gestionado por Nix",
+      "live_reload": "Recarga en vivo",
+      "badge": {
+        "checked": "Revisado",
+        "local": "Local",
+        "unchecked": "Sin revisar",
+        "revoked": "Revocado",
+        "disabled": "Desactivado"
+      },
+      "popup": {
+        "title": "¿Instalar este plugin?",
+        "update_title": "¿Actualizar este plugin?",
+        "already": "Este plugin ya está instalado",
+        "done": "Plugin instalado",
+        "checked": "Revisado por Serpantinum",
+        "adds": "Lo que añade",
+        "new": "Nuevo",
+        "no_sandbox": "Los plugins no se ejecutan en un entorno aislado. Tienen todos tus permisos de acceso, y desactivar un permiso solo desactiva la función auxiliar del shell correspondiente.",
+        "open_settings": "Abrir ajustes",
+        "close": "Cerrar",
+        "failed": "No se pudo instalar el plugin",
+        "not_approved": "Aquí solo se pueden instalar plugins del mercado",
+        "revoked": "Este plugin fue revocado del mercado",
+        "updated": "Plugin actualizado",
+        "updated_many": "Plugins actualizados",
+        "reloading": "Recargando el shell..."
+      },
+      "programs": {
+        "title": "Programas que usa",
+        "missing": "no instalado",
+        "optional": "opcional"
+      }
+    },
     "ryoku": {
       "not_offered": "No disponible en Ryoku"
     }
@@ -3411,7 +3517,7 @@
       },
       "theme-control": {
         "label": "Control del tema",
-        "desc": "Cambiar los ajustes preestablecidos del tema y los colores de Matugen"
+        "desc": "Cambiar los ajustes preestablecidos del tema, los colores de Matugen y los iconos del shell"
       },
       "power": {
         "label": "Acciones de energía",

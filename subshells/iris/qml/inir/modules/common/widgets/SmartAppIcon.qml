@@ -83,8 +83,6 @@ Item {
             
             implicitWidth: root.iconSize
             implicitHeight: root.iconSize
-            // Kirigami rounds non-bucket sizes down to 48px; keep painted size equal to iconSize.
-            roundToIconSize: false
             
             // Masking behavior
             isMask: root.monochrome
@@ -99,7 +97,6 @@ Item {
             source: root.fallback
             implicitWidth: root.iconSize
             implicitHeight: root.iconSize
-            roundToIconSize: false
             isMask: root.monochrome
             color: root.monochrome ? root.color : "transparent"
         }

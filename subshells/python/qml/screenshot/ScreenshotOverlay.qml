@@ -609,7 +609,7 @@ ShellOverlayWindow {
         }
     }
     Shortcut {
-        sequences: ["Backtab", "Shift+Tab"]
+        sequence: "Backtab"
         onActivated: {
             if (root.isColorPickerMode) {
                 colorPickerOverlay.cycleFormat(-1);

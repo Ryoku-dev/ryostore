@@ -133,5 +133,27 @@ ContentPage {
                 text: Translation.tr("Card: the name as the large cropped type (off = the charge). Badge: the name and status beside the cookie.")
             }
         }
+
+        ContentSubsection {
+            // Ryoku: the maker's own product pictures, fetched on this click.
+            title: Translation.tr("Device pictures")
+            icon: "image"
+
+            RippleButtonWithIcon {
+                enabled: !MakerPictures.busy && !MakerPictures.have
+                materialIcon: MakerPictures.have ? "check" : "download"
+                mainText: MakerPictures.have ? Translation.tr("Using the maker's device pictures") : Translation.tr("Get the maker's device pictures")
+                onClicked: MakerPictures.fetch()
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                visible: !MakerPictures.have
+                wrapMode: Text.WordWrap
+                color: Appearance.colors.colSubtext
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                text: MakerPictures.error || Translation.tr("From the maker's repository. They show other companies' products.")
+            }
+        }
     }
 }

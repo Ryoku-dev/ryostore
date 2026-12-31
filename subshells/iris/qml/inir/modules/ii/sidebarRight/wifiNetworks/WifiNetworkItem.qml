@@ -16,13 +16,6 @@ DialogListItem {
     onClicked: {
         Network.connectToWifiNetwork(wifiNetwork);
     }
-    // The keys of what it asks stay in sight.
-    onHeightChanged: {
-        const view = root.ListView.view
-        // Not under the hand of who is already further down the form.
-        if (view && root.wifiNetwork?.askingPassword && !(root.wifiNetwork.signIn?.more && view.contentY > root.y))
-            view.contentY = Math.max(view.originY - view.topMargin, Math.min(root.y - view.topMargin, Math.max(view.contentY, root.y + root.height + view.bottomMargin - view.height)))
-    }
 
     contentItem: ColumnLayout {
         anchors {
@@ -81,8 +74,7 @@ DialogListItem {
         ColumnLayout { // Password
             id: passwordPrompt
             Layout.topMargin: 8
-            visible: (root.wifiNetwork?.askingPassword && !root.wifiNetwork?.enterprise) ?? false
-            onVisibleChanged: if (visible) { passwordField.forceActiveFocus(); passwordField.selectAll() }
+            visible: root.wifiNetwork?.askingPassword ?? false
 
             MaterialTextField {
                 id: passwordField
@@ -96,7 +88,6 @@ DialogListItem {
                 onAccepted: {
                     Network.changePassword(root.wifiNetwork, passwordField.text);
                 }
-                Keys.onEscapePressed: Network.cancelWifi(root.wifiNetwork)
             }
 
             RowLayout {
@@ -119,18 +110,6 @@ DialogListItem {
                         Network.changePassword(root.wifiNetwork, passwordField.text);
                     }
                 }
-            }
-        }
-
-        Loader { // Username and password, on an enterprise network
-            Layout.fillWidth: true
-            Layout.topMargin: 14
-            active: (root.wifiNetwork?.askingPassword && root.wifiNetwork?.enterprise) ?? false
-            visible: active
-            sourceComponent: WifiSignInForm {
-                wifiNetwork: root.wifiNetwork
-                ink: root.ink
-                list: root.ListView.view
             }
         }
 

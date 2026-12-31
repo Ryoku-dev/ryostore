@@ -8,6 +8,7 @@ import Quickshell
 // store instead of Serpantinum's per-monitor layout.json, and the running
 // desktop follows the write with no IPC.
 import shell.modules.desktop.Singletons as WidgetStore
+import "../.."
 import "../../widgets"
 import "../../components/desktopWidgets/python/PythonRoster.js" as PythonRoster
 
@@ -140,6 +141,13 @@ QtObject {
                 wImagePath: typeof opts.imagePath === "string" ? opts.imagePath : ""
             }));
         }
+        const placed = PluginDesktop.on(mon);
+        for (let i = 0; i < placed.length; i++) {
+            const e = placed[i];
+            out.push({ id: e.id, wId: e.id, type: e.type, wType: e.type, wVariant: e.variant, anchor: "",
+                wX: e.x, wY: e.y, wWidth: e.w, wHeight: e.h, stretchWidth: false, wOpacity: 1.0, wRotation: 0,
+                imagePath: "", wImagePath: "" });
+        }
         return out;
     }
 
@@ -264,8 +272,18 @@ QtObject {
     function addWidget(monitor: string, widgetId: string, type: string, x: real, y: real, w: real, h: real, opacity: real, imagePath: string, rotation: real, variant: string): void {
         const mon = root.monitorName(monitor);
         const rec = root.face(type);
-        if (!rec)
+        if (!rec) {
+            // A plugin's widget: Python places and draws it itself (PluginDesktop).
+            if (!WidgetRegistry.isPluginType(type))
+                return;
+            const area = root.screenFor(mon);
+            const size = WidgetRegistry.defaultSize(type, variant, area);
+            const pw = isFinite(w) && w > 0 ? w : size.w;
+            const ph = isFinite(h) && h > 0 ? h : size.h;
+            PluginDesktop.add(mon, type, variant || "", isFinite(x) ? x : (area.width - pw) / 2,
+                isFinite(y) ? y : (area.height - ph) / 2, pw, ph);
             return;
+        }
         const scr = root.screenFor(mon);
         const def = WidgetRegistry.defaultSize(rec.id);
         const ww = isFinite(w) && w > 0 ? w : def.w;
@@ -288,6 +306,8 @@ QtObject {
     }
 
     function removeWidget(monitor: string, widgetId: string): void {
+        if (PluginDesktop.entry(widgetId))
+            PluginDesktop.remove(widgetId);
         const rec = root.face(widgetId);
         if (rec)
             root._write(root.monitorName(monitor), { [rec.prefix + "Enabled"]: false }, {});
@@ -300,6 +320,7 @@ QtObject {
         for (let i = 0; i < list.length; i++)
             local[list[i].prefix + "Enabled"] = false;
         root._write(root.monitorName(monitor), local, {});
+        PluginDesktop.clear(root.monitorName(monitor));
         root.widgetsCleared(monitor);
     }
 
@@ -314,8 +335,16 @@ QtObject {
             for (let i = 0; i < list.length; i++)
                 local[list[i].prefix + "Enabled"] = false;
         }
-        for (let i = 0; i < len; i++)
-            root._entryWrites(mon, widgetsList[i], local, shared);
+        if (clearFirst)
+            PluginDesktop.clear(mon);
+        for (let i = 0; i < len; i++) {
+            const w = widgetsList[i];
+            const type = String(w.type || w.wType || "");
+            if (WidgetRegistry.isPluginType(type) && WidgetRegistry.types[type])
+                root.addWidget(mon, "", type, w.wX, w.wY, w.wWidth, w.wHeight, 1.0, "", 0, w.wVariant || "");
+            else
+                root._entryWrites(mon, w, local, shared);
+        }
         root._write(mon, local, shared);
         root.presetApplied(monitor, root.widgetsFor(mon));
     }

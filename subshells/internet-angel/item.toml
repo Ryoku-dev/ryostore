@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "internet-angel"
 name = "Internet Angel"
-version = "1.0.1"
+version = "1.0.2"
 summary = "NEEDY STREAMER OVERDOSE Windose 20 desktop shell and Ryoku subshell by dodo986"
 description = """Internet Angel brings NEEDY STREAMER OVERDOSE's Windose 20 desktop to Wayland as a dual-mode Ryoku v2 subshell and standalone Quickshell shell: authentic 2x pixel-grid cyan and pastel-pink window chrome, bottom Windose taskbar with raised START button and DAY clock, Start Menu launcher with calculator, interactive Ame-chan and KAngel webcam companion, JINE chat and notifications with NSO stickers, Task Manager rolling graphs, Control Panel, Display Properties wallpaper picker, Windose Login lock screen, and 6 Stage desktop widgets."""
 license = "GPL-3.0-only"

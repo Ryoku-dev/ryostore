@@ -73,9 +73,13 @@ singleton DockAppMenuController 1.0 singletons/widgetcontrols/DockAppMenuControl
 singleton ScreenshotController 1.0 singletons/widgetcontrols/ScreenshotController.qml
 singleton ShellRouter 1.0 singletons/widgetcontrols/ShellRouter.qml
 singleton WidgetSync 1.0 singletons/widgetcontrols/WidgetSync.qml
+singleton PluginDesktop 1.0 singletons/widgetcontrols/PluginDesktop.qml
 
 singleton Runtime 1.0 singletons/system/Runtime.qml
 PrivacyPopout 1.0 popouts/PrivacyPopout.qml
 singleton Privacy 1.0 singletons/system/Privacy.qml
 singleton ScreenTime 1.0 singletons/info/ScreenTime.qml
 singleton PrivacyMenuController 1.0 singletons/widgetcontrols/PrivacyMenuController.qml
+PluginInstallPopup 1.0 guide/plugins/PluginInstallPopup.qml
+singleton PluginInstaller 1.0 plugins/PluginInstaller.qml
+singleton IconTheme 1.0 singletons/system/IconTheme.qml

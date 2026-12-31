@@ -377,6 +377,10 @@ def scan(
     """Yield progress and a final transactional manifest for one candidate."""
 
     yield message("started", requestId=request_id)
+    if mutagen is None:
+        yield message("failed", requestId=request_id,
+                      message="Reading local music needs python-mutagen, which is not installed.")
+        return
     accepted: list[dict[str, object]] = []
     skipped = 0
     playlist_requested = not folder and any(path.suffix.lower() in PLAYLIST_SUFFIXES for path in paths)

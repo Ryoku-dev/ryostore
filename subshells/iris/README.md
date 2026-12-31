@@ -36,6 +36,10 @@ Wallpaper (Ryogami), the lock process, the session, updates, packages and the sy
 The wallpaper picker's iNiR folder fetches the maker's two wallpapers on a click: Jovian Tempest,
 NASA/JPL-Caltech/SwRI/MSSS (public domain), and Mount Hoverla after sunset, by Khoroshkov, CC BY-SA 4.0.
 
+The Hub also lists the sixteen widgets of the maker's iNiR Hub (MIT). Others made them and Ryoku has not checked
+them, so the first install asks twice. They are downloaded only when you install one, at one fixed commit, and go
+into Shima's own widgets folder; removing the last one removes the download too.
+
 Some features use programs Ryoku does not ship, such as mpv, yt-dlp, whisper-cli, pw-record, tailscale, trans, qalc or ydotool. Without one, the feature that needs it does not work.
 
 ## Credits and license

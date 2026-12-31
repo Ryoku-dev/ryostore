@@ -638,11 +638,11 @@ class Packages(Harness):
         self.assertEqual(self.calls(), ["pacman -Ss -- mpv"])
 
     def test_changes_go_to_ryoku(self):
-        self.fake("ryoku-host")
-        self.fake("ryoku")
-        for args, want in ((("install", "auto", "mpv"), "ryoku-host pkg install mpv"),
-                           (("install", "auto-aur", "x"), "ryoku-host pkg install --aur x"),
-                           (("remove", "auto", "mpv"), "ryoku-host pkg remove mpv"),
+        for tool in ("ryoku-pkg-add", "ryoku-pkg-aur-add", "ryoku-pkg-remove", "ryoku"):
+            self.fake(tool)
+        for args, want in ((("install", "auto", "mpv"), "ryoku-pkg-add mpv"),
+                           (("install", "auto-aur", "x"), "ryoku-pkg-aur-add x"),
+                           (("remove", "auto", "mpv"), "ryoku-pkg-remove mpv"),
                            (("update", "auto", ""), "ryoku update")):
             code, out, _ = self.inir("__package-terminal", *args, stdin=b"\n")
             self.assertEqual((code, self.calls()[-1]), (0, want))

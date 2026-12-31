@@ -14,19 +14,21 @@ Singleton {
     signal welcomeKeyboardLayoutPersisted(bool success, string message)
     readonly property string configuratorScriptPath: Directories.shellPath("scripts/hyprland/hyprconfigurator.py")
     readonly property string welcomeKeyboardPersistenceScriptPath: Directories.shellPath("scripts/hyprland/persist_welcome_keyboard_layout.py")
-    readonly property string shellOverridesPath: FileUtils.trimFileProtocol(`${Directories.config}/hypr/hyprland/shellOverrides/main.lua`)
-    readonly property string customInputPath: FileUtils.trimFileProtocol(`${Directories.config}/hypr/custom/input.lua`)
+    // Ryoku: its Hyprland never reads ~/.config/hypr/hyprland or hypr/custom, so both files live
+    // in this subshell's folder and are applied to the running compositor from here.
+    readonly property string shellOverridesPath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/hypr-overrides.lua`)
+    readonly property string customInputPath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/hypr-input.lua`)
     property var configWriteQueue: []
     readonly property bool busy: root.configWriteQueue.length > 0 || configWriterProcess.running
 
     function set(key: string, value: var) {
-        root._queueShellOverridesCommand(`${root.configuratorScriptPath} --file ${root.shellOverridesPath} --set "${key}" "${value}"`);
+        root._queueShellOverridesCommand(root._configurator(`--set ${root._shellQuote(key)} ${root._shellQuote(value)}`), false);
     }
     function setMany(entries: var, extras: var) {
         let args = ""
-        for (let key in entries) args += `--set "${key}" "${entries[key]}" `
+        for (let key in entries) args += `--set ${root._shellQuote(key)} ${root._shellQuote(entries[key])} `
         args += root._extraArgs(extras)
-        root._queueShellOverridesCommand(`${root.configuratorScriptPath} --file ${root.shellOverridesPath} ${args}`);
+        root._queueShellOverridesCommand(root._configurator(args), false);
     }
     // This is deliberately separate from set/setMany: the latter belongs to
     // transient shellOverrides, while Welcome owns only its marker-delimited
@@ -54,10 +56,16 @@ Singleton {
     function _applyKeyboardLayoutRuntime(layout: string, variant: string) {
         Quickshell.execDetached(["hyprctl", "eval", `hl.config({ input = { kb_layout = ${JSON.stringify(layout)}, kb_variant = ${JSON.stringify(variant)} } })`]);
     }
-    function _queueShellOverridesCommand(command: string) {
+    // Everything that reaches the shell goes through _shellQuote: values include file names.
+    function _configurator(args: string): string {
+        return `python3 ${root._shellQuote(root.configuratorScriptPath)} --file ${root._shellQuote(root.shellOverridesPath)} ${args}`;
+    }
+    function _queueShellOverridesCommand(command: string, removes: bool) {
+        // removing a line does not undo it in the compositor: reload, and configreloaded applies the rest
+        const then = removes ? "hyprctl reload" : `hyprctl eval ${root._shellQuote(root._luaFor(root.shellOverridesPath))}`;
         root._queueConfigWrite({
             kind: "shellOverrides",
-            command: ["bash", "-c", command]
+            command: ["bash", "-c", `${command} && ${then}`]
         });
     }
     function _queueConfigWrite(operation: var) {
@@ -74,13 +82,13 @@ Singleton {
         configWriterProcess.running = true;
     }
     function reset(key: string) {
-        root._queueShellOverridesCommand(`${root.configuratorScriptPath} --file ${root.shellOverridesPath} --reset "${key}"`);
+        root._queueShellOverridesCommand(root._configurator(`--reset ${root._shellQuote(key)}`), true);
     }
     function resetMany(keys: list<string>, extras: var) {
         let args = ""
-        for (let i = 0; i < keys.length; i++) args += `--reset "${keys[i]}" `
+        for (let i = 0; i < keys.length; i++) args += `--reset ${root._shellQuote(keys[i])} `
         args += root._extraArgs(extras)
-        root._queueShellOverridesCommand(`${root.configuratorScriptPath} --file ${root.shellOverridesPath} ${args}`);
+        root._queueShellOverridesCommand(root._configurator(args), true);
     }
     function _extraArgs(extras: var): string {
         if (!extras) return ""
@@ -93,7 +101,7 @@ Singleton {
             args += `--remove-matching ${root._shellQuote(removeMatching[i])} `
         return args
     }
-    function _shellQuote(value: string): string {
+    function _shellQuote(value: var): string {
         return `'${String(value).replace(/'/g, `'\\''`)}'`
     }
     function _finishConfigWrite(success: bool, errorMessage: string) {
@@ -109,8 +117,31 @@ Singleton {
             } else {
                 root.welcomeKeyboardLayoutPersisted(false, errorMessage || "Could not save keyboard layout.");
             }
+        } else if (success) {
+            root.reloaded(); // option readers look again
+        } else {
+            console.warn(`[HyprlandConfig] write failed: ${errorMessage}`);
         }
         Qt.callLater(root._startNextConfigWrite);
+    }
+    function _luaFor(path: string): string {
+        const file = JSON.stringify(path);
+        return `local f = io.open(${file}) if f then f:close() dofile(${file}) end`;
+    }
+    function _apply() {
+        for (const path of [root.customInputPath, root.shellOverridesPath])
+            Quickshell.execDetached(["hyprctl", "eval", root._luaFor(path)]);
+    }
+    Component.onCompleted: root._apply()
+    // The shell pushes its own rounding and gaps after a write or reload
+    // (Appearance.applyHyprlandRules). What a mode wrote goes on top of that.
+    function overridesGoLast() {
+        lastWord.restart();
+    }
+    Timer {
+        id: lastWord
+        interval: 300 // the pushes are separate hyprctl processes
+        onTriggered: Quickshell.execDetached(["hyprctl", "eval", root._luaFor(root.shellOverridesPath)])
     }
     Process {
         id: configWriterProcess
@@ -128,6 +159,11 @@ Singleton {
     }
     Connections {
         target: Hyprland
-        function onRawEvent(event) { if (event.name == "configreloaded") root.reloaded() }
+        function onRawEvent(event) {
+            if (event.name != "configreloaded")
+                return;
+            root._apply();
+            root.reloaded();
+        }
     }
 }

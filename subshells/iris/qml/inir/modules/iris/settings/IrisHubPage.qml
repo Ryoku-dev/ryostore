@@ -94,7 +94,7 @@ Flickable {
         case "installing": return { text: Translation.tr("Installing…"), busy: true }
         case "updating": return { text: Translation.tr("Updating…"), busy: true }
         case "removing": return { text: Translation.tr("Removing…"), busy: true }
-        case "failed": return { text: Translation.tr("Try again"), danger: true, run: () => item.installed ? Hub.update(item.id) : Hub.install(item.id) }
+        case "failed": return { text: Hub.failures[item.id] === Hub.makerWarning ? Translation.tr("Accept and get") : Translation.tr("Try again"), danger: true, run: () => item.installed ? Hub.update(item.id) : Hub.install(item.id) }
         case "pulled": return { text: Translation.tr("Remove"), danger: true, run: () => Hub.remove(item.id) }
         case "blocked": return { text: Translation.tr("Pulled") }
         case "update": return { text: Translation.tr("Update"), strong: true, run: () => Hub.update(item.id) }
@@ -1020,6 +1020,7 @@ Flickable {
                         onClicked: Hub.remove(page.item.id)
                     }
                 }
+                IrisText { Layout.fillWidth: true; visible: text.length > 0; text: String(Hub.failures[page.item?.id ?? ""] ?? ""); color: IrisStyle.textSecondary; font.pixelSize: IrisStyle.typeLabel; wrapMode: Text.WordWrap }
                 // A lead choice (`lead: true`) is the plugin on or off as a whole: a switch with its note.
                 Repeater {
                     model: Hub.choicesTitle(page.item).length > 0 ? (Hub.choices[page.item?.id ?? ""] ?? []).filter(c => c.lead) : []

@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
-import Quickshell.Services.UPower
 import inir.services
 import inir.services.deferred
 import inir.modules.common
@@ -26,6 +25,7 @@ Item {
     readonly property var audioDevice: root.page === "input" ? Audio.source : Audio.sink
     readonly property bool muted: root.audioDevice?.audio?.muted ?? false
 
+    PowerProfilesToggle { id: powerProfile }
 
     readonly property bool wifi: root.page === "wifi"
     readonly property bool bluetooth: root.page === "bluetooth"
@@ -70,15 +70,12 @@ Item {
     readonly property real headRoom: root.plain ? 0 : head.height + NihilStyle.s(12)
     readonly property bool leveled: root.direct && root.sound
 
-    // What a network asks under its row: a password, or the login of an enterprise one.
-    property real askHeight: NihilStyle.s(44)
-
     // As tall as what it lists, up to seven rows; the rest scrolls.
     readonly property real idealHeight: Math.ceil(root.headRoom + (root.ethernet ? cable.implicitHeight : root.battery ? power.implicitHeight
         : (root.leveled ? volume.height + NihilStyle.s(10) : 0)
             + (root.rows.length === 0 ? (root.sound ? 0 : NihilStyle.s(112))
                 : Math.min(7, root.rows.length) * (root.rowHeight + root.rowGap) - root.rowGap
-                    + (root.wifi && root.rows.some(ap => ap.askingPassword) ? root.askHeight : 0))
+                    + (root.wifi && root.rows.some(ap => ap.askingPassword) ? NihilStyle.s(44) : 0))
             + root.mixerHeight + root.footHeight))
 
     // The keys go down the rows one by one; the list follows them. Above the first row is the head.
@@ -276,8 +273,7 @@ Item {
                 spacing: NihilStyle.s(2)
                 NText {
                     width: parent.width
-                    text: Battery.isFull ? Translation.tr("Fully charged") : Battery.isCharging ? Translation.tr("Charging")
-                        : Battery.onBattery ? Translation.tr("On battery") : Translation.tr("Plugged in")
+                    text: Battery.isFull ? Translation.tr("Fully charged") : Battery.isCharging ? Translation.tr("Charging") : Translation.tr("On battery")
                     font.pixelSize: NihilStyle.textLarge
                     font.weight: Font.Medium
                 }
@@ -299,14 +295,13 @@ Item {
                 }
             }
         }
-        NSegmented {
+        NButton {
             width: parent.width
-            visible: PowerProfilePersistence.available
-            accessibleName: Translation.tr("Power mode")
-            options: [{ value: PowerProfile.PowerSaver, label: Translation.tr("Saver") }, { value: PowerProfile.Balanced, label: Translation.tr("Balanced") }]
-                .concat(PowerProfilePersistence.available && PowerProfiles.hasPerformanceProfile ? [{ value: PowerProfile.Performance, label: Translation.tr("Performance") }] : [])
-            current: PowerProfilePersistence.available ? PowerProfiles.profile : PowerProfile.Balanced
-            onPicked: value => PowerProfiles.profile = value
+            visible: powerProfile.available
+            icon: powerProfile.icon
+            label: powerProfile.statusText === "Power Saver" ? Translation.tr("Saver") : powerProfile.statusText === "Performance" ? Translation.tr("Performance") : Translation.tr("Balanced")
+            Accessible.description: Translation.tr("Power mode")
+            onClicked: powerProfile.mainAction()
         }
     }
 
@@ -324,8 +319,7 @@ Item {
         clip: true
         spacing: root.rowGap
         boundsBehavior: Flickable.StopAtBounds
-        // Kept row by row: a scan that ends would build them all again, under whoever is typing a password.
-        model: ScriptModel { values: root.rows }
+        model: root.rows
 
         delegate: Loader {
             id: slot
@@ -508,7 +502,6 @@ Item {
                 glyph: "wifi"
                 name: net.entry?.ssid ?? ""
                 note: net.entry?.active ? Translation.tr("Connected")
-                    : net.entry && Network.wifiConnectTarget === net.entry ? Translation.tr("Connecting…")
                     : net.entry?.isSecure ? Translation.tr("Locked") : Translation.tr("Open")
                 onTapped: {
                     if (!net.entry)
@@ -521,25 +514,15 @@ Item {
             }
             NField {
                 id: pass
-                visible: (net.entry?.askingPassword && !net.entry?.enterprise) ?? false
+                visible: net.entry?.askingPassword ?? false
                 width: net.width
                 height: NihilStyle.s(40)
                 glyph: "password"
                 placeholder: Translation.tr("Password for %1").arg(net.entry?.ssid ?? "")
                 echoMode: TextInput.Password
-                onVisibleChanged: if (pass.visible) { root.askHeight = NihilStyle.s(44); pass.take() }
+                onVisibleChanged: if (pass.visible) pass.take()
                 onStepped: by => root.walk(net, by)
                 onEntered: if (pass.text.length > 0) Network.changePassword(net.entry, pass.text)
-            }
-            Loader {
-                active: (net.entry?.askingPassword && net.entry?.enterprise) ?? false
-                visible: active
-                width: net.width
-                onHeightChanged: if (active && height > 0) {
-                    root.askHeight = height + net.spacing
-                    Qt.callLater(() => list.positionViewAtIndex(list.indexAt(root.room, net.mapToItem(list.contentItem, 0, root.rowHeight / 2).y), ListView.Beginning))
-                }
-                sourceComponent: SignInForm { network: net.entry; list: list }
             }
         }
     }

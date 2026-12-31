@@ -16,6 +16,8 @@ Rectangle {
     property string label: ""
     property string description: ""
     property bool checked: false
+    // A tick box instead of the switch: for picking what else goes, where a switch's "off" glyph reads as delete.
+    property bool tickBox: false
 
     signal toggled(bool checked)
 
@@ -77,7 +79,16 @@ Rectangle {
             }
         }
 
+        MaterialSymbol {
+            visible: root.tickBox
+            text: root.checked ? "check_box" : "check_box_outline_blank"
+            iconSize: 24
+            fill: root.checked ? 1 : 0
+            color: root.checked ? ClockStyle.colOnSecondaryContainer : ClockStyle.colOnSurfaceVariant
+        }
+
         StyledSwitch {
+            visible: !root.tickBox
             checked: root.checked
             checkable: false
             activeColor: ClockStyle.colOnSecondaryContainer

@@ -50,3 +50,7 @@ rest of the repository) are not shipped: the wallpaper page fetches them from
 Axenide/Ambxst commit 730f0f7bce1cc11740ac98ff3141f14bbc968fb2 when the person
 asks, with qml/scripts/community_parts.py (a copy of the Store's
 tools/community_parts.py).
+
+League Gothic (qml/assets/fonts/LeagueGothic.ttf, OFL-1.1, licence beside it),
+the face of the lock screen's split clock: the unmodified file the Store's
+stoa item already ships.

@@ -578,6 +578,7 @@ MouseArea {
                             provider: root.source
                             query: filterField.text
                             columns: root.columns
+                            cellAspectRatio: root.previewCellAspectRatio
                             bottomInset: extraOptions.implicitHeight
                             shown: GlobalStates.wallpaperSelectorOpen
                             onLanded: path => root.selectWallpaperPath(path)

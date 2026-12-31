@@ -188,7 +188,8 @@ ShellOverlayWindow {
 
         let comp = componentCache[name];
         if (!comp) {
-            comp = typeof t.comp === "string" ? Qt.createComponent(Qt.resolvedUrl("../" + t.comp)) : t.comp;
+            // A plugin's popup names its whole file URL; the port's own surfaces are paths in qml/.
+            comp = typeof t.comp === "string" ? Qt.createComponent(t.comp.indexOf("file:") === 0 ? t.comp : Qt.resolvedUrl("../" + t.comp)) : t.comp;
             if (comp) componentCache[name] = comp;
         }
         if (!comp) return { item: null, error: true };
@@ -199,7 +200,18 @@ ShellOverlayWindow {
             return { item: null, error: true };
         }
 
-        let item = comp.createObject(preloaderContainer);
+        // A plugin popup needs its plugin's context from the first frame.
+        let pluginProps = null;
+        if (name.indexOf("p:") === 0) {
+            pluginProps = PluginManager.faceProps(name);
+            if (!pluginProps) return { item: null, error: true };
+            pluginProps.popupId = name.substring(name.indexOf("/") + 1);
+        }
+
+        let item = pluginProps ? comp.createObject(preloaderContainer, pluginProps) : comp.createObject(preloaderContainer);
+        if (item && pluginProps && item.shown !== undefined) {
+            item.shown = Qt.binding(() => masterWindow.currentActive === name && masterWindow.isVisible);
+        }
         if (item) {
             item.visible = false;
             if (item.dismissRequested && typeof item.dismissRequested.connect === "function") {
@@ -215,12 +227,36 @@ ShellOverlayWindow {
         return { item: null, error: true };
     }
 
+    property var pluginAnchor: null
+    property string pluginAnchorName: ""
+
+    function dropPluginPopups(pluginId) {
+        let prefix = "p:" + pluginId + "/";
+        let doomed = [];
+        for (let name of Object.keys(widgetCache)) {
+            if (name.indexOf(prefix) !== 0) continue;
+            doomed.push(widgetCache[name]);
+            delete widgetCache[name];
+        }
+        if (doomed.indexOf(widgetStack.currentItem) >= 0) widgetStack.clear(StackView.Immediate);
+        if (targetActive.indexOf(prefix) === 0 || currentActive.indexOf(prefix) === 0) switchWidget("hidden", "");
+        for (let item of doomed) {
+            item.visible = false;
+            item.destroy();
+        }
+        for (let name of Object.keys(componentCache)) {
+            if (name.indexOf(prefix) === 0) delete componentCache[name];
+        }
+    }
+
     Component.onCompleted: {
+        PluginManager.popupHost = masterWindow;
         ShellRouter.registerMaster(masterWindow);
         applyConfigSettings();
     }
 
     Component.onDestruction: {
+        if (PluginManager.popupHost === masterWindow) PluginManager.popupHost = null;
         ShellRouter.unregisterMaster(masterWindow);
     }
 
@@ -291,6 +327,7 @@ ShellOverlayWindow {
         if (!result) return null;
 
         let scale = masterWindow.globalUiScale || 1.0;
+        let anchor = name === masterWindow.pluginAnchorName ? masterWindow.pluginAnchor : null;
 
         if (effHidden && result.barRelative) {
             let offsetAdjustment = Math.round(46 * scale);
@@ -306,10 +343,22 @@ ShellOverlayWindow {
                 adjusted.rx = Math.min(masterWindow.width - result.w - Math.round(6 * scale), result.rx + offsetAdjustment);
             }
 
-            return adjusted;
+            return anchor ? anchorLayout(adjusted, anchor, scrW, scrH) : adjusted;
         }
 
-        return result;
+        return anchor && result.barRelative ? anchorLayout(result, anchor, scrW, scrH) : result;
+    }
+
+    // A plugin popup opens under the bar item that opened it.
+    function anchorLayout(layout, anchor, scrW, scrH) {
+        let gap = Math.round(4 * (masterWindow.globalUiScale || 1.0));
+        let out = Object.assign({}, layout);
+        if (masterWindow.barPosition === "left" || masterWindow.barPosition === "right") {
+            out.ry = Math.round(Math.max(gap, Math.min(anchor.y - layout.h / 2, scrH - layout.h - gap)));
+        } else {
+            out.rx = Math.round(Math.max(gap, Math.min(anchor.x - layout.w / 2, scrW - layout.w - gap)));
+        }
+        return out;
     }
 
     readonly property var targetLayout: {
@@ -490,6 +539,12 @@ ShellOverlayWindow {
         masterWindow.switchGeneration++;
         let gen = masterWindow.switchGeneration;
         masterWindow.targetActive = newWidget;
+
+        if (newWidget.indexOf("p:") === 0) {
+            masterWindow.pluginAnchorName = newWidget;
+            masterWindow.pluginAnchor = PluginManager.popupAnchor;
+            PluginManager.popupAnchor = null;
+        }
 
         let nextMeta = Registry.getSurface(newWidget);
         if (!nextMeta || !nextMeta.preservePosition) {

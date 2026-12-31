@@ -199,6 +199,8 @@
     "end-4/rounded-polygon-qmljs:README.md": "Upstream documentation, not part of the payload.",
     "end-4/rounded-polygon-qmljs:example*.qml": "Examples for the shape library, not used by the shell.",
     "gameMode.qml": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
+    "scripts/colors/test_runner.py": "Maker's own test script, nothing calls it, and it ends every mpvpaper on the computer by name.",
+    "scripts/videos/record.sh.bak": "Backup copy nothing calls.",
     "services/FullGameMode.qml": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
     "services/fullGameMode/**": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
     "scripts/gameMode/**": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
@@ -235,10 +237,6 @@
     "apps/vitals/**": "Ryoku: the shell's vitals window draws the same pages; no second copy.",
     "apps/vitals.qml": "Ryoku: the shell's vitals window draws the same pages; no second copy.",
     "scripts/texteditor/build-highlighter-plugin.sh": "Builds a QML plugin into ~/.local/lib, outside the item, and nothing on screen runs it.",
-    "apps/programs/**": "Upstream's uninstaller. Removing programs needs root and changes the system, and it cannot start them, so nothing is left without that.",
-    "apps/programs.qml": "Upstream's uninstaller. Removing programs needs root and changes the system, and it cannot start them, so nothing is left without that.",
-    "apps/services/ProgramsService.qml": "Upstream's uninstaller. Removing programs needs root and changes the system, and it cannot start them, so nothing is left without that.",
-    "scripts/programs/**": "Upstream's uninstaller. Removing programs needs root and changes the system, and it cannot start them, so nothing is left without that.",
     "apps/settingsApp/**": "Runs ii's settings as a second shell process; the item shows its settings window inside Ryoku's shell.",
     "scripts/askpass/**": "A sudo wrapper with its own password window; Ryoku's polkit agent asks for passwords and the store refuses privilege escalation.",
     "services/ChargeLimit.qml": "The charge limit: it needs the root helper in scripts/battery; Ryoku owns power settings.",
@@ -1010,7 +1008,7 @@
     {
       "branch": "dev",
       "repo": "P3DROVFX/ii-p3drovfx",
-      "revision": "b72962513c8abd42add38139e1837ddd20915fac",
+      "revision": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
       "subdir": "dots/.config/quickshell/ii"
     },
     {

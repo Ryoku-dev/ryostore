@@ -1,9 +1,32 @@
 import QtQuick
+import QtQuick.Layouts
+import "../../"
 
-// Ryoku seam: no plugins, so no settings cards (see PluginManager).
-Item {
+ColumnLayout {
+    id: root
+
     required property string page
     required property var tab
 
-    visible: false
+    Layout.fillWidth: true
+    spacing: tab.rootObj.s(6)
+    visible: cards.count > 0
+
+    Repeater {
+        id: cards
+        model: PluginManager.settingsCards.filter(card => card.page === root.page && card.url !== "")
+
+        Loader {
+            required property var modelData
+
+            Layout.fillWidth: true
+            visible: status === Loader.Ready
+            Component.onCompleted: setSource(modelData.url, {
+                "plugin": modelData.context,
+                "cardId": modelData.id,
+                "rootObj": root.tab.rootObj,
+                "active": Qt.binding(() => root.tab.visible)
+            })
+        }
+    }
 }

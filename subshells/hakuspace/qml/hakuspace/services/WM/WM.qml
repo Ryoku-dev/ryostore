@@ -17,6 +17,9 @@ Item {
     // Behaviour never branches on the compositor; this names the facade.
     readonly property string backendName: supported ? "ryoku" : "none"
     readonly property bool labwcSession: false
+    // The compositor's own name, for rows that only one of them has.
+    readonly property string compositor: String(RyokuUi.Wm.provider || "").toLowerCase()
+    readonly property bool supportsIdle: false
     // Compositor animations and outputs are Ryoku Settings' own.
     readonly property bool supportsAnimationControl: false
     readonly property bool supportsDynamicDisplay: false

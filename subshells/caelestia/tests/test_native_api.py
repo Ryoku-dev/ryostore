@@ -558,6 +558,18 @@ Item {
 }
 """ % line.strip().replace("root.path", "root.path"))
 
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_transition_opens_the_desktops_picture_address(self):
+        # "red.png?v=4" was opened as a file of that name, so no transition showed.
+        source = (QML / "port/WallpaperTransitions.qml").read_text()
+        start = source.index("    function path(url: url)")
+        self.run_qml("""import QtQuick
+Item {
+%s
+    Component.onCompleted: Qt.callLater(Qt.exit, path("file:///a/city%%20%%231.png?v=4") === "/a/city #1.png" ? 0 : 3)
+}
+""" % source[start:source.index("\n    }\n", start) + 7])
+
     def test_types_are_known(self):
         problems = []
         for path in self.carried:
@@ -661,6 +673,16 @@ Item {
         text = "\n".join(found)
         for fault in ("Caelestia.Newer", "Hologram", "Cpu.frequency", "no culling", "no onRowsShuffled", "list.explode", "Config.bar.nowhere"):
             self.assertIn(fault, text)
+
+    def test_every_wallpaper_transition_has_its_shader(self):
+        names = re.search(r'wallpaperTransition: root\._e\([^\[]*\[[^\]]*\], \[([^\]]*)\]',
+                          (QML / "config/GlobalConfig.qml").read_text())[1]
+        shaders = QML / "port/shaders"
+        files = dict(re.findall(r'property var (\w+): \(\{\s*url: Qt\.resolvedUrl\("([^"]+)"\)',
+                                (shaders / "Shaders.qml").read_text()))
+        for name in re.findall(r'"(\w+)"', names):
+            file = files.get(name[0].lower() + name[1:])
+            self.assertTrue(file and (shaders / file).is_file(), name)
 
 
 if __name__ == "__main__":

@@ -106,7 +106,9 @@ class PayloadTest(unittest.TestCase):
             if name.startswith(SERVICES):
                 continue
             allowed = FILES.get(name, (set(), ""))[0]
-            found += [f"{name}:{line}: {text}" for line, _, _, text in literals(path.read_text(errors="replace"))
+            # One entry of the picker is named for whose wallpapers it opens; only that entry is let through.
+            source = path.read_text(errors="replace").replace('name: "iNiR", path: Wallpapers.makerDir', "")
+            found += [f"{name}:{line}: {text}" for line, _, _, text in literals(source)
                       if BRAND.search(text) and text not in CREDIT and text not in allowed]
         self.assertEqual(found, [])
 

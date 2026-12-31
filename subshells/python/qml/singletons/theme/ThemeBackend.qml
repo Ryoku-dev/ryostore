@@ -1,5 +1,6 @@
 pragma Singleton
 import QtQuick
+import Qt.labs.folderlistmodel
 import shell.services as Ryoku
 import "../../"
 
@@ -11,7 +12,38 @@ Item {
     // ryoku-desktop ships on every edition, rather than drawing other fonts' private-use glyphs.
     readonly property string shippedNerdFont: "JetBrainsMono Nerd Font"
     readonly property string globalFont: Config.globalFontFamily || ""
-    property string fontFamily: /Nerd Font|\bNF[MP]?\b/.test(root.globalFont) ? root.globalFont : root.shippedNerdFont
+    property string fontFamily: root.makerFont || (/Nerd Font|\bNF[MP]?\b/.test(root.globalFont) ? root.globalFont : root.shippedNerdFont)
+
+    // The maker's fonts, when the person fetched them (Theme › Appearance).
+    property var makerFamilies: []
+    readonly property int makerFileCount: makerFiles.count
+    // Four of the maker's fonts are not fetched, their licence forbids it. An installed copy
+    // of one is still Python's own to use.
+    readonly property var ownFamilies: ["SF Pro Display", "SF Mono", "TT Commons Pro", "FONTSPRING DEMO - TT Commons Pro"]
+    readonly property string makerFont: makerFamilies.indexOf(overrides.makerFont) >= 0
+        || (ownFamilies.indexOf(overrides.makerFont) >= 0 && Qt.fontFamilies().indexOf(overrides.makerFont) >= 0) ? overrides.makerFont : ""
+
+    // The folder is new after the first download, which the model does not notice by itself.
+    function rescanMakerFonts() {
+        makerFiles.folder = "file://" + Caching.partsDir;
+        makerFiles.folder = "file://" + Caching.partsDir + "/packs/fonts";
+    }
+
+    FolderListModel {
+        id: makerFiles
+        folder: "file://" + Caching.partsDir + "/packs/fonts"
+        nameFilters: ["*.ttf", "*.otf"]
+        showDirs: false
+    }
+
+    Instantiator {
+        model: makerFiles
+        delegate: FontLoader {
+            required property url fileUrl
+            source: fileUrl
+            onStatusChanged: if (status === FontLoader.Ready && root.makerFamilies.indexOf(name) < 0) root.makerFamilies = root.makerFamilies.concat([name])
+        }
+    }
     readonly property string iconFont: "JetBrainsMono Nerd Font Mono"
     readonly property bool iconFontReady: true
     // Upstream lists the fonts it bundles; Ryoku's Fonts page owns fonts, so
@@ -19,6 +51,8 @@ Item {
     readonly property var bundledNames: []
 
     property var overrides: Config.getSetting("theme", {})
+    // A theme made in the theme editor: colours for Python's own surfaces; the rest of the desktop keeps Ryoku's.
+    readonly property var custom: (overrides.customTheme && overrides.customTheme.colors) || ({})
     // The python-<theme> preset Ryoku applied last (the shells index's lookApplied), or "".
     readonly property string appliedPreset: {
         const applied = Ryoku.Shells.index ? Ryoku.Shells.index.lookApplied : null;
@@ -43,14 +77,14 @@ Item {
     readonly property real elementOpacity: liquidGlass ? liquidGlassOpacity : configuredOpacity
     readonly property bool glassActive: blurBackground && elementOpacity < 0.999
 
-    readonly property color dockLauncherBase: Ryoku.Theme.surfaceContainerLowest
-    readonly property color dockLauncherText: Ryoku.Theme.onSurface
-    readonly property color dockLauncherSubtext0: Ryoku.Theme.onSurfaceVariant
-    readonly property color dockLauncherSurface0: Ryoku.Theme.surfaceContainer
-    readonly property color dockLauncherSurface1: Ryoku.Theme.surfaceContainerHigh
-    readonly property color dockLauncherSurface2: Ryoku.Theme.surfaceContainerHighest
-    readonly property color dockLauncherAccent: Ryoku.Theme.primary
-    readonly property color dockLauncherOnAccent: Ryoku.Theme.onPrimary
+    readonly property color dockLauncherBase: custom.base || Ryoku.Theme.surfaceContainerLowest
+    readonly property color dockLauncherText: custom.text || Ryoku.Theme.onSurface
+    readonly property color dockLauncherSubtext0: custom.subtext0 || Ryoku.Theme.onSurfaceVariant
+    readonly property color dockLauncherSurface0: custom.surface0 || Ryoku.Theme.surfaceContainer
+    readonly property color dockLauncherSurface1: custom.surface1 || Ryoku.Theme.surfaceContainerHigh
+    readonly property color dockLauncherSurface2: custom.surface2 || Ryoku.Theme.surfaceContainerHighest
+    readonly property color dockLauncherAccent: custom.mauve || Ryoku.Theme.primary
+    readonly property color dockLauncherOnAccent: custom.crust || Ryoku.Theme.onPrimary
 
     function isAccentValue(value) {
         let v = String(value || "");
@@ -69,38 +103,45 @@ Item {
                        a.a + (b.a - a.a) * t);
     }
 
-    readonly property color base: Ryoku.Theme.surfaceContainerLowest
-    readonly property color mantle: Ryoku.Theme.surfaceContainerLow
-    readonly property color crust: Ryoku.Theme.surface
-    readonly property color text: Ryoku.Theme.onSurface
-    readonly property color subtext0: Ryoku.Theme.onSurfaceVariant
-    readonly property color subtext1: Ryoku.Theme.onSurfaceVariant
-    readonly property color surface0: Ryoku.Theme.surfaceContainer
-    readonly property color surface1: Ryoku.Theme.surfaceContainerHigh
-    readonly property color surface2: Ryoku.Theme.surfaceContainerHighest
-    readonly property color overlay0: Ryoku.Theme.onSurfaceVariant
-    readonly property color overlay1: Ryoku.Theme.onSurfaceVariant
-    readonly property color overlay2: Ryoku.Theme.onSurfaceVariant
-    readonly property color blue: Ryoku.Theme.primary
-    readonly property color sapphire: Ryoku.Theme.secondary
-    readonly property color peach: Ryoku.Theme.tertiary
-    readonly property color green: Ryoku.Theme.secondary
-    readonly property color red: Ryoku.Theme.error
-    readonly property color mauve: Ryoku.Theme.primary
-    readonly property color pink: Ryoku.Theme.tertiary
-    readonly property color yellow: Ryoku.Theme.tertiary
-    readonly property color maroon: Ryoku.Theme.error
-    readonly property color teal: Ryoku.Theme.secondary
+    readonly property color base: custom.base || Ryoku.Theme.surfaceContainerLowest
+    readonly property color mantle: custom.mantle || Ryoku.Theme.surfaceContainerLow
+    readonly property color crust: custom.crust || Ryoku.Theme.surface
+    readonly property color text: custom.text || Ryoku.Theme.onSurface
+    readonly property color subtext0: custom.subtext0 || Ryoku.Theme.onSurfaceVariant
+    readonly property color subtext1: custom.subtext1 || Ryoku.Theme.onSurfaceVariant
+    readonly property color surface0: custom.surface0 || Ryoku.Theme.surfaceContainer
+    readonly property color surface1: custom.surface1 || Ryoku.Theme.surfaceContainerHigh
+    readonly property color surface2: custom.surface2 || Ryoku.Theme.surfaceContainerHighest
+    readonly property color overlay0: custom.overlay0 || Ryoku.Theme.onSurfaceVariant
+    readonly property color overlay1: custom.overlay1 || Ryoku.Theme.onSurfaceVariant
+    readonly property color overlay2: custom.overlay2 || Ryoku.Theme.onSurfaceVariant
+    readonly property color blue: custom.blue || Ryoku.Theme.primary
+    readonly property color sapphire: custom.sapphire || Ryoku.Theme.secondary
+    readonly property color peach: custom.peach || Ryoku.Theme.tertiary
+    readonly property color green: custom.green || Ryoku.Theme.secondary
+    readonly property color red: custom.red || Ryoku.Theme.error
+    readonly property color mauve: custom.mauve || Ryoku.Theme.primary
+    readonly property color pink: custom.pink || Ryoku.Theme.tertiary
+    readonly property color yellow: custom.yellow || Ryoku.Theme.tertiary
+    readonly property color maroon: custom.maroon || Ryoku.Theme.error
+    readonly property color teal: custom.teal || Ryoku.Theme.secondary
 
-    readonly property color primary: Ryoku.Theme.primary
+    readonly property color primary: custom.mauve || Ryoku.Theme.primary
     readonly property color surfaceVariant: root.surface0
-    readonly property color primaryContainer: Ryoku.Theme.primaryContainer
-    readonly property color secondaryContainer: Ryoku.Theme.secondaryContainer
+    readonly property color primaryContainer: custom.surface1 || Ryoku.Theme.primaryContainer
+    readonly property color secondaryContainer: custom.surface2 || Ryoku.Theme.secondaryContainer
     readonly property color onSurface: root.text
-    readonly property color onSecondaryContainer: Ryoku.Theme.onSecondaryContainer
-    readonly property color lavender: mix(root.blue, root.mauve, 0.45)
-    readonly property color flamingo: mix(root.peach, root.pink, 0.5)
+    readonly property color onSecondaryContainer: custom.text || Ryoku.Theme.onSecondaryContainer
+    readonly property color lavender: custom.lavender || mix(root.blue, root.mauve, 0.45)
+    readonly property color flamingo: custom.flamingo || mix(root.peach, root.pink, 0.5)
+    readonly property color rosewater: custom.rosewater || mix(root.pink, root.text, 0.4)
+    readonly property color sky: custom.sky || mix(root.blue, root.teal, 0.5)
 
+    // Upstream lightens its mid accents for bars and pills. Ryoku's accent is often light
+    // already, and lightening that washes it out to white.
+    function lift(colour, factor) {
+        return colour.hslLightness > 0.7 ? colour : Qt.lighter(colour, factor);
+    }
     readonly property var accentNames: ["mauve", "blue", "sapphire", "teal", "green", "yellow", "peach", "red", "maroon", "pink"]
 
     readonly property var matugenColors: ({
