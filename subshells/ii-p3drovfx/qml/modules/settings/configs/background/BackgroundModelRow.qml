@@ -112,12 +112,13 @@ Rectangle {
                 value: DepthEffect.downloadProgress
             }
             StyledText {
-                visible: root.downloading || root.failed
+                visible: root.downloading || root.failed || DepthEffect.missingPackages !== ""
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
                 color: root.failed ? Appearance.colors.colError : Appearance.colors.colSubtext
                 font.pixelSize: Appearance.font.pixelSize.smaller
-                text: root.failed ? DepthEffect.errorMessage
+                text: DepthEffect.missingPackages !== "" ? Translation.tr("Needs %1, which Ryoku does not install.").arg(DepthEffect.missingPackages)
+                    : root.failed ? DepthEffect.errorMessage
                     : DepthEffect.cancelling ? Translation.tr("Cancelling…")
                     : (DepthEffect.downloadPhase === "runtime" ? Translation.tr("Installing the ONNX runtime… %1%")
                         : Translation.tr("Downloading… %1%")).arg(Math.round(DepthEffect.downloadProgress * 100))

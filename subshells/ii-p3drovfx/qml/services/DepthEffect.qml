@@ -35,6 +35,7 @@ Singleton {
     property var installed: []
     property bool runtimeReady: false
     property bool statusKnown: false
+    property string missingPackages: "" // Python packages Ryoku does not install
     readonly property bool anyInstalled: root.installed.length > 0
     // On and runnable. Read by every surface that draws or offers the effect.
     readonly property bool active: Config.ready && (root.options?.enable ?? false) && root.anyInstalled
@@ -386,7 +387,11 @@ Singleton {
             return;
         }
         switch (event.event) {
+        case "missing":
+            root.missingPackages = event.packages;
+            break;
         case "status":
+            root.missingPackages = "";
             root.runtimeReady = event.runtime;
             root.installed = event.models ?? [];
             root.statusKnown = true;

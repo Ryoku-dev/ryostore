@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
+import "../../../services"
 import "../../common"
 import "../../common/functions"
 import "../../common/widgets"
@@ -38,6 +39,7 @@ ColumnLayout {
     readonly property var schemeOrder: Object.keys(root.schemeNames)
 
     property var schemes: null
+    property bool generatorFailed: false
     property string selected: root.schemeOrder.indexOf(Config.options.appearance.palette.type) !== -1
         ? Config.options.appearance.palette.type : "scheme-tonal-spot"
     property bool dark: Appearance.m3colors.darkmode
@@ -66,8 +68,10 @@ ColumnLayout {
                 }
             }
         }
+        onExited: exitCode => root.generatorFailed = exitCode !== 0
     }
     onSeedHexChanged: {
+        root.generatorFailed = false;
         root.schemes = null;
         root.applied = false;
         root.savedName = "";
@@ -205,9 +209,18 @@ ColumnLayout {
 
         MaterialLoadingIndicator {
             anchors.centerIn: parent
-            visible: root.schemes === null
+            visible: root.schemes === null && !root.generatorFailed
             loading: visible
             implicitSize: 40
+        }
+
+        StyledText {
+            anchors.centerIn: parent
+            width: parent.width - 28
+            visible: root.generatorFailed
+            wrapMode: Text.WordWrap
+            horizontalAlignment: Text.AlignHCenter
+            text: Translation.tr("Needs the Python package materialyoucolor, which Ryoku does not install.")
         }
 
         ColumnLayout {
