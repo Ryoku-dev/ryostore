@@ -25,6 +25,7 @@ They cannot tell whether the pictures are honest, the idea is good, or the autho
 - **Does it leave people's settings alone?** A change to anything outside its own settings is off until someone turns it on, and can be undone.
 - **AI is allowed, slop is not.** Judge what you see, not how it was made.
 - **Credits.** Upstream authors are named and their licences kept.
+- **Fonts.** A font must name an open licence in the file itself, or have its licence text beside it, named after it (`LICENSE-<font>.txt`) or in its `[[fonts]]` row. `check` fails otherwise. A licence file there is a claim: read it and see that it is that font's.
 
 A pull request changes one addition. Items that were here before additions had their own repo have no `repo` in `item.toml`; their pull requests name the tested commit under `Tested` instead.
 

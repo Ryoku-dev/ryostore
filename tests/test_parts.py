@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 from test_build import TreeTest, write
+from test_fontlicence import sfnt
 from ryostore_tools.catalogue import CatalogueError, generate_category
 from ryostore_tools.parts import Closure, glob_files, path_matches
 
@@ -50,7 +51,7 @@ class PartsTest(TreeTest):
             "qml/components/desktopWidgets/kit-widgets/faces/Clock.qml": "import QtQuick\nItem {}\n",
             "qml/components/desktopWidgets/kit-widgets/options/KitClockOptions.qml": "import QtQuick\nItem {}\n",
             "data/widgets/roster.json": json.dumps(ROSTER, indent=2) + "\n",
-            "data/fonts/kit.ttf": "font\n",
+            "data/fonts/kit.ttf": sfnt({13: "OFL"}).decode(),
             "NOTICE": "Notice\n",
         }
         for relative, text in files.items():
