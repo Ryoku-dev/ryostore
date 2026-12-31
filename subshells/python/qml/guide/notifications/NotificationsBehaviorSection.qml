@@ -128,10 +128,19 @@ SettingsBlob {
                             cornerRadius: 0
                             imageRadius: 0
                             source: section.tab.emptyGraphicSource
-                            isGif: section.tab.emptyGraphicPath === ""
                             playing: true
                             fillMode: Image.PreserveAspectFit
                             interactive: false
+                            visible: section.tab.emptyGraphicPath !== ""
+                        }
+
+                        Text {
+                            anchors.centerIn: parent
+                            visible: section.tab.emptyGraphicPath === ""
+                            text: "󰂚"
+                            font.family: ThemeBackend.iconFont
+                            font.pixelSize: rootObj.s(28)
+                            color: ThemeBackend.surface2
                         }
                     }
                 }

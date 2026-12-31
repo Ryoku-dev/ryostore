@@ -1731,6 +1731,112 @@
         "interval": "Svakih 15 minuta"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "Instaliraj",
+        "cancel": "Odustani",
+        "permissions": "Ovaj dodatak traži pristup za",
+        "no_permissions": "Ovaj dodatak ne traži dopuštenja",
+        "failed": "Dodatak nije moguće pročitati",
+        "installing": "Instaliranje dodatka...",
+        "updating": "Ažuriranje dodatka..."
+      },
+      "installed": {
+        "title": "Instalirani dodaci",
+        "count": "Instalirano: {count}",
+        "empty": "Još nema instaliranih dodataka",
+        "empty_marketplace": "Pronađite dodatke na tržnici",
+        "browse": "Pregledaj dodatke",
+        "filter": "Filtriraj instalirane dodatke",
+        "no_results": "Nijedan dodatak ne odgovara pretrazi"
+      },
+      "update": {
+        "check": "Provjeri ažuriranja",
+        "none": "Svi su dodaci ažurni",
+        "available": "Dostupna ažuriranja: {count}",
+        "button": "Ažuriraj",
+        "all": "Ažuriraj sve",
+        "new_permissions": "Neka ažuriranja traže nova dopuštenja",
+        "others": "Ažuriraj ostale"
+      },
+      "source": {
+        "bundled": "Ugrađen",
+        "nix": "Nix"
+      },
+      "problems_count": "Problema: {count}",
+      "safe": {
+        "title": "Isključi sve dodatke",
+        "desc": "Ne učitava dodatke, korisno kada ljuska ne radi ispravno",
+        "env_notice": "Sigurni način je aktivan putem SERPANTINUM_NO_PLUGINS=1",
+        "paused_notice": "Svi dodaci su pauzirani",
+        "reenable": "Ponovno omogući",
+        "crash_notice": "Ljuska se srušila dvaput zaredom, pa su dodaci isključeni dok ih ne uključite ili ponovno ne pokrenete ljusku"
+      },
+      "problems": "Problemi",
+      "revoked_notice": "Nije učitan, ovaj je dodatak opozvan",
+      "unchecked_notice": "Serpantinum ga nije provjerio. Može se ažurirati samo iz terminala",
+      "permissions": "Dopuštenja",
+      "unknown_permission": "Nepoznato dopuštenje",
+      "reload": "Ponovno učitaj",
+      "open_folder": "Otvori mapu",
+      "open_log": "Otvori dnevnik",
+      "remove": "Ukloni",
+      "remove_data": "Ukloni s podacima",
+      "confirm_click": "Kliknite ponovno za potvrdu",
+      "settings": "Postavke dodatka",
+      "settings_unavailable": "Uključite dodatak da biste vidjeli njegove postavke",
+      "contributions": "Pruža",
+      "contrib": {
+        "barModules": "Moduli trake",
+        "widgets": "Widgeti",
+        "windows": "Prozori",
+        "popups": "Skočni prozori",
+        "launcher": "Pružatelji pokretača",
+        "quickActions": "Brze radnje",
+        "settingsTabs": "Kartice postavki",
+        "settingsCards": "Okviri u postavkama",
+        "menuItems": "Stavke izbornika",
+        "additions": "Dodaci prozorima",
+        "ipc": "IPC metode"
+      },
+      "additions": {
+        "title": "U prozorima ljuske",
+        "desc": "Isključite one koje ne želite vidjeti",
+        "desktop_menu": "Izbornik radne površine"
+      },
+      "managed_nix": "Upravlja Nix",
+      "live_reload": "Ponovno učitavanje uživo",
+      "badge": {
+        "checked": "Provjeren",
+        "local": "Lokalni",
+        "unchecked": "Neprovjeren",
+        "revoked": "Opozvan",
+        "disabled": "Onemogućen"
+      },
+      "popup": {
+        "title": "Instalirati ovaj dodatak?",
+        "update_title": "Ažurirati ovaj dodatak?",
+        "already": "Ovaj je dodatak već instaliran",
+        "done": "Dodatak je instaliran",
+        "checked": "Provjerio Serpantinum",
+        "adds": "Što dodaje",
+        "new": "Novo",
+        "no_sandbox": "Dodaci nisu izolirani u sandboxu. Rade s vašim punim pristupom, a isključivanje dopuštenja gasi samo odgovarajuću pomoćnu funkciju ljuske.",
+        "open_settings": "Otvori postavke",
+        "close": "Zatvori",
+        "failed": "Dodatak nije moguće instalirati",
+        "not_approved": "Ovdje se mogu instalirati samo dodaci s tržnice",
+        "revoked": "Ovaj je dodatak opozvan s tržnice",
+        "updated": "Dodatak je ažuriran",
+        "updated_many": "Dodaci su ažurirani",
+        "reloading": "Ponovno učitavanje ljuske..."
+      },
+      "programs": {
+        "title": "Programi koje koristi",
+        "missing": "nije instalirano",
+        "optional": "neobavezno"
+      }
+    },
     "ryoku": {
       "not_offered": "Ryoku ovo ne nudi"
     }
@@ -3412,7 +3518,7 @@
       },
       "theme-control": {
         "label": "Upravljanje temom",
-        "desc": "Prebacivanje unaprijed postavljenih tema i Matugen boja"
+        "desc": "Prebacivanje unaprijed postavljenih tema, Matugen boja i ikona ljuske"
       },
       "power": {
         "label": "Radnje napajanja",

@@ -133,6 +133,11 @@ Item {
     readonly property color lavender: mix(root.blue, root.mauve, 0.45)
     readonly property color flamingo: mix(root.peach, root.pink, 0.5)
 
+    // Upstream lightens its mid accents for bars and pills. Ryoku's accent is often light
+    // already, and lightening that washes it out to white.
+    function lift(colour, factor) {
+        return colour.hslLightness > 0.7 ? colour : Qt.lighter(colour, factor);
+    }
     readonly property var accentNames: ["mauve", "blue", "sapphire", "teal", "green", "yellow", "peach", "red", "maroon", "pink"]
 
     readonly property var matugenColors: ({

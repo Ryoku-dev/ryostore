@@ -227,32 +227,32 @@ Item {
 
                         Item {
                             Layout.alignment: Qt.AlignHCenter
-                            Layout.preferredWidth: root.showEmptyGraphic ? root.emptyGraphicSize : root.s(48)
-                            Layout.preferredHeight: root.showEmptyGraphic ? root.emptyGraphicSize : root.s(48)
+                            // Ryoku: the maker's default pictures are somebody else's character, so a bell
+                            // stands there until the person picks a picture of their own.
+                            readonly property bool ownGraphic: root.showEmptyGraphic && root.emptyGraphicPath !== ""
+                            Layout.preferredWidth: ownGraphic ? root.emptyGraphicSize : root.s(48)
+                            Layout.preferredHeight: ownGraphic ? root.emptyGraphicSize : root.s(48)
                             visible: true
 
                             ImageBox {
-                                id: pushyImg
                                 anchors.fill: parent
                                 size: root.emptyGraphicSize
                                 cornerRadius: root.s(0)
                                 imageRadius: root.s(0)
-                                readonly property string defaultGif: Festive.decorations ? "pushy-christmas.gif" : "pushy.gif"
-                                source: root.emptyGraphicPath !== "" ? ("file://" + root.emptyGraphicPath) : ("file://" + Caching.assetsPath + "/" + defaultGif)
-                                isGif: root.emptyGraphicPath === ""
-                                playing: root.showEmptyGraphic && root.visible
+                                source: parent.ownGraphic ? "file://" + root.emptyGraphicPath : ""
+                                playing: parent.ownGraphic && root.visible
                                 fillMode: Image.PreserveAspectFit
                                 interactive: false
-                                visible: root.showEmptyGraphic
+                                visible: parent.ownGraphic
                             }
 
                             Text {
                                 anchors.centerIn: parent
-                                visible: !root.showEmptyGraphic
+                                visible: !parent.ownGraphic
                                 text: "󰂚"
                                 font.family: ThemeBackend.iconFont
                                 font.pixelSize: root.s(40)
-                                color: ThemeBackend.surface2
+                                color: ThemeBackend.overlay0
                             }
                         }
 

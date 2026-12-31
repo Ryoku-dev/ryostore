@@ -493,6 +493,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | qs -c shell ipc call timer timerToggle | ported | IPC target &#x27;timer&#x27; (status and the timer, stopwatch and focus actions), live while a Python part that shows the timer is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | not ported | excluded | IPC target &#x27;updater&#x27;: upstream&#x27;s own updater, which Ryoku leaves out. Ryoku Settings &gt; Updates does it. |
+| dynamic / unnamed | not ported | excluded | IPC that installed plugins answer to; it runs only what a plugin declares and is no keyboard action. |
 
 ## Upstream definitions
 
@@ -532,8 +533,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/singletons/system/Runtime.qml
 
-- L156 `IpcHandler {`; keys: dynamic (8ec11ff7d255f401)
-- L168 `IpcHandler {`; keys: dynamic (61f35b3aed001e30)
+- L177 `IpcHandler {`; keys: dynamic (8ec11ff7d255f401)
+- L189 `IpcHandler {`; keys: dynamic (61f35b3aed001e30)
 
 ### qml/singletons/widgetcontrols/OsdController.qml
 
@@ -1001,7 +1002,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L122 `Shortcut {`; keys: dynamic (8622aa92c4494eeb)
 - L123 `sequence: &quot;Tab&quot;`; keys: TAB (d3047f141f6b1f82)
 - L131 `Shortcut {`; keys: dynamic (197e4e1ec9a31a54)
-- L132 `sequences: [&quot;Backtab&quot;, &quot;Shift+Tab&quot;]`; keys: BACKTAB / SHIFT+TAB (d3770cd1c332d0a5)
+- L132 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (4d756d60cee7b6ff)
 - L141 `Shortcut {`; keys: dynamic (e073b2583452da20)
 - L142 `sequences: [&quot;Return&quot;, &quot;Enter&quot;]`; keys: RETURN / ENTER (bb7e1b89b9296346)
 
@@ -1105,14 +1106,14 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/guide/GuidePopup.qml
 
-- L1214 `Shortcut {`; keys: dynamic (76109ec84f002de9)
-- L1215 `sequences: [StandardKey.Find, &quot;Ctrl+K&quot;]`; keys: CTRL+K (956846303e9b03d8)
-- L1219 `Shortcut {`; keys: dynamic (3682b7f07da1904a)
-- L1220 `sequences: [&quot;Ctrl+PgDown&quot;, &quot;Ctrl+Tab&quot;]`; keys: CTRL+PGDOWN / CTRL+TAB (8c081eb89a18000a)
-- L1224 `Shortcut {`; keys: dynamic (1fce5859e4de1451)
-- L1225 `sequences: [&quot;Ctrl+PgUp&quot;, &quot;Ctrl+Shift+Tab&quot;]`; keys: CTRL+PGUP / CTRL+SHIFT+TAB (440b5b7161cf47ea)
-- L1229 `Shortcut {`; keys: dynamic (ef89625f52d1cea9)
-- L1230 `sequences: [StandardKey.Close, &quot;Ctrl+Q&quot;]`; keys: CTRL+Q (a5b19b6426dce186)
+- L1223 `Shortcut {`; keys: dynamic (76109ec84f002de9)
+- L1224 `sequences: [StandardKey.Find, &quot;Ctrl+K&quot;]`; keys: CTRL+K (956846303e9b03d8)
+- L1228 `Shortcut {`; keys: dynamic (3682b7f07da1904a)
+- L1229 `sequences: [&quot;Ctrl+PgDown&quot;, &quot;Ctrl+Tab&quot;]`; keys: CTRL+PGDOWN / CTRL+TAB (8c081eb89a18000a)
+- L1233 `Shortcut {`; keys: dynamic (1fce5859e4de1451)
+- L1234 `sequences: [&quot;Ctrl+PgUp&quot;, &quot;Ctrl+Shift+Tab&quot;]`; keys: CTRL+PGUP / CTRL+SHIFT+TAB (440b5b7161cf47ea)
+- L1238 `Shortcut {`; keys: dynamic (ef89625f52d1cea9)
+- L1239 `sequences: [StandardKey.Close, &quot;Ctrl+Q&quot;]`; keys: CTRL+Q (a5b19b6426dce186)
 
 ### qml/guide/wellbeing/WellbeingState.qml
 
@@ -1173,13 +1174,13 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L123 `Shortcut {`; keys: dynamic (1210d188a15b6679)
 - L124 `sequence: &quot;Tab&quot;`; keys: TAB (bc5070960c0ac135)
 - L132 `Shortcut {`; keys: dynamic (f94af6287c1fb6f0)
-- L133 `sequences: [&quot;Backtab&quot;, &quot;Shift+Tab&quot;]`; keys: BACKTAB / SHIFT+TAB (cefe498dcb681580)
+- L133 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (f0343b6850e4823e)
 - L142 `Shortcut {`; keys: dynamic (ec4d5e56c139880b)
 - L143 `sequences: [&quot;Return&quot;, &quot;Enter&quot;]`; keys: RETURN / ENTER (5145fc9c53edff70)
 
 ### qml/singletons/system/Config.qml
 
-- L264 `+ JSON.stringify({ path: path, value: value }) + &quot;\n&quot;;`; keys: dynamic (5949abe9e4f0693c)
+- L270 `+ JSON.stringify({ path: path, value: value }) + &quot;\n&quot;;`; keys: dynamic (5949abe9e4f0693c)
 
 ### qml/singletons/widgetcontrols/FloatingController.qml
 
@@ -1226,7 +1227,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L601 `Shortcut {`; keys: dynamic (251d966c2f952a29)
 - L602 `sequence: &quot;Tab&quot;`; keys: TAB (405dd279d7ea85e8)
 - L611 `Shortcut {`; keys: dynamic (3b5820524d66ef3e)
-- L612 `sequences: [&quot;Backtab&quot;, &quot;Shift+Tab&quot;]`; keys: BACKTAB / SHIFT+TAB (3857d28bb5153587)
+- L612 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (90f57113452a6311)
 - L621 `Shortcut {`; keys: dynamic (7be1ac4775a8a81e)
 - L622 `sequence: &quot;Left&quot;`; keys: LEFT (ea0c16ad0cf6dd9e)
 - L631 `Shortcut {`; keys: dynamic (9bb2c85e67868c85)
@@ -1319,3 +1320,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/singletons/system/FocusTimer.qml
 
 - L406 `IpcHandler {`; keys: dynamic (350d6b7b91d5c06a)
+
+### qml/plugins/PluginIpc.qml
+
+- L5 `IpcHandler {`; keys: dynamic (d3a69d4e2beb108c)

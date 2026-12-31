@@ -1731,6 +1731,112 @@
         "interval": "每 15 分钟"
       }
     },
+    "plugins": {
+      "install": {
+        "button": "安装",
+        "cancel": "取消",
+        "permissions": "此插件请求访问",
+        "no_permissions": "此插件不需要任何权限",
+        "failed": "无法读取该插件",
+        "installing": "正在安装插件...",
+        "updating": "正在更新插件..."
+      },
+      "installed": {
+        "title": "已安装的插件",
+        "count": "已安装 {count} 个",
+        "empty": "尚未安装任何插件",
+        "empty_marketplace": "在市场中查找插件",
+        "browse": "浏览插件",
+        "filter": "筛选已安装的插件",
+        "no_results": "没有与搜索匹配的插件"
+      },
+      "update": {
+        "check": "检查更新",
+        "none": "所有插件均为最新",
+        "available": "有 {count} 个可用更新",
+        "button": "更新",
+        "all": "全部更新",
+        "new_permissions": "部分更新需要新的权限",
+        "others": "更新其他插件"
+      },
+      "source": {
+        "bundled": "内置",
+        "nix": "Nix"
+      },
+      "problems_count": "{count} 个问题",
+      "safe": {
+        "title": "禁用所有插件",
+        "desc": "不加载任何插件，适用于 shell 出现异常时",
+        "env_notice": "已通过 SERPANTINUM_NO_PLUGINS=1 启用安全模式",
+        "paused_notice": "所有插件均已暂停",
+        "reenable": "重新启用",
+        "crash_notice": "Shell 连续崩溃了两次，因此插件已关闭，直到您重新启用插件或重启 Shell"
+      },
+      "problems": "问题",
+      "revoked_notice": "未加载，此插件已被撤销",
+      "unchecked_notice": "未经 Serpantinum 审核。只能在终端中更新",
+      "permissions": "权限",
+      "unknown_permission": "未知权限",
+      "reload": "重新加载",
+      "open_folder": "打开文件夹",
+      "open_log": "打开日志",
+      "remove": "移除",
+      "remove_data": "连同数据一起移除",
+      "confirm_click": "再次点击以确认",
+      "settings": "插件设置",
+      "settings_unavailable": "启用插件后才能查看其设置",
+      "contributions": "提供",
+      "contrib": {
+        "barModules": "栏模块",
+        "widgets": "小部件",
+        "windows": "窗口",
+        "popups": "弹出窗口",
+        "launcher": "启动器提供者",
+        "quickActions": "快捷操作",
+        "settingsTabs": "设置标签页",
+        "settingsCards": "设置卡片",
+        "menuItems": "菜单项",
+        "additions": "窗口附加内容",
+        "ipc": "IPC 方法"
+      },
+      "additions": {
+        "title": "在 Shell 的窗口中",
+        "desc": "关闭不想看到的项目",
+        "desktop_menu": "桌面菜单"
+      },
+      "managed_nix": "由 Nix 管理",
+      "live_reload": "热重载",
+      "badge": {
+        "checked": "已审核",
+        "local": "本地",
+        "unchecked": "未审核",
+        "revoked": "已撤销",
+        "disabled": "已禁用"
+      },
+      "popup": {
+        "title": "安装此插件？",
+        "update_title": "更新此插件？",
+        "already": "此插件已安装",
+        "done": "插件已安装",
+        "checked": "已通过 Serpantinum 审核",
+        "adds": "它会添加的内容",
+        "new": "新增",
+        "no_sandbox": "插件不在沙箱中运行。它们以你的完整访问权限运行，关闭某项权限只会关闭 Shell 中对应的辅助功能。",
+        "open_settings": "打开设置",
+        "close": "关闭",
+        "failed": "无法安装该插件",
+        "not_approved": "此处只能安装市场中的插件",
+        "revoked": "此插件已从市场撤销",
+        "updated": "插件已更新",
+        "updated_many": "多个插件已更新",
+        "reloading": "正在重新加载 Shell..."
+      },
+      "programs": {
+        "title": "使用的程序",
+        "missing": "未安装",
+        "optional": "可选"
+      }
+    },
     "ryoku": {
       "not_offered": "Ryoku 不提供"
     }
@@ -3412,7 +3518,7 @@
       },
       "theme-control": {
         "label": "主题控制",
-        "desc": "切换主题预设和 Matugen 颜色"
+        "desc": "切换主题预设、Matugen 颜色和 Shell 图标"
       },
       "power": {
         "label": "电源操作",

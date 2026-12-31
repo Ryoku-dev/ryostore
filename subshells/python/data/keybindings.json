@@ -2438,9 +2438,9 @@
     {
       "chord": "BACKTAB",
       "command": [],
-      "id": "upstream-d3770cd1c332d0a5",
+      "id": "upstream-4d756d60cee7b6ff",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "d3770cd1c332d0a5",
+      "sourceId": "4d756d60cee7b6ff",
       "status": "excluded"
     },
     {
@@ -2775,26 +2775,26 @@
     {
       "chord": "LEFT",
       "command": [],
-      "status": "excluded",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "id": "upstream-9f16b45a0a22b79a",
-      "sourceId": "9f16b45a0a22b79a"
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9f16b45a0a22b79a",
+      "status": "excluded"
     },
     {
       "chord": "RIGHT",
       "command": [],
-      "status": "excluded",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "id": "upstream-0020f14ca84d460f",
-      "sourceId": "0020f14ca84d460f"
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0020f14ca84d460f",
+      "status": "excluded"
     },
     {
       "chord": "HOME",
       "command": [],
-      "status": "excluded",
-      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "id": "upstream-3bc6bd1a81fb82ba",
-      "sourceId": "3bc6bd1a81fb82ba"
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3bc6bd1a81fb82ba",
+      "status": "excluded"
     },
     {
       "chord": "",
@@ -3071,9 +3071,9 @@
     {
       "chord": "BACKTAB",
       "command": [],
-      "id": "upstream-cefe498dcb681580",
+      "id": "upstream-f0343b6850e4823e",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "cefe498dcb681580",
+      "sourceId": "f0343b6850e4823e",
       "status": "excluded"
     },
     {
@@ -3479,9 +3479,9 @@
     {
       "chord": "BACKTAB",
       "command": [],
-      "id": "local-3857d28bb5153587",
+      "id": "local-90f57113452a6311",
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
-      "sourceId": "3857d28bb5153587",
+      "sourceId": "90f57113452a6311",
       "status": "excluded"
     },
     {
@@ -4003,43 +4003,51 @@
       "reason": "IPC target `updater`: upstream's own updater, which Ryoku leaves out. Ryoku Settings > Updates does it.",
       "sourceId": "30688dc34e5e8879",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-d3a69d4e2beb108c",
+      "reason": "IPC that installed plugins answer to; it runs only what a plugin declares and is no keyboard action.",
+      "sourceId": "d3a69d4e2beb108c",
+      "status": "excluded"
     }
   ],
   "schema": 1,
   "sources": [
     {
-      "path": "qml/calendar/CalendarPopup.qml",
-      "sha256": "601337ce208dc21313f405a2bcd305e7450dfe69c61d1d0aa9e066442d8b5df4",
       "inventory": [
         {
+          "chord": "",
+          "definition": "Shortcut {",
           "id": "779f387d381a1e22",
-          "source": "qml/calendar/CalendarPopup.qml",
           "line": 35,
-          "chord": "",
-          "definition": "Shortcut {"
+          "source": "qml/calendar/CalendarPopup.qml"
         },
         {
-          "id": "d7fc32f80dbe6bde",
-          "source": "qml/calendar/CalendarPopup.qml",
-          "line": 36,
           "chord": "LEFT",
-          "definition": "sequence: \"Left\""
+          "definition": "sequence: \"Left\"",
+          "id": "d7fc32f80dbe6bde",
+          "line": 36,
+          "source": "qml/calendar/CalendarPopup.qml"
         },
         {
-          "id": "23655131fac68ff4",
-          "source": "qml/calendar/CalendarPopup.qml",
-          "line": 47,
           "chord": "",
-          "definition": "Shortcut {"
+          "definition": "Shortcut {",
+          "id": "23655131fac68ff4",
+          "line": 47,
+          "source": "qml/calendar/CalendarPopup.qml"
         },
         {
-          "id": "35a31f4b6421368c",
-          "source": "qml/calendar/CalendarPopup.qml",
-          "line": 48,
           "chord": "RIGHT",
-          "definition": "sequence: \"Right\""
+          "definition": "sequence: \"Right\"",
+          "id": "35a31f4b6421368c",
+          "line": 48,
+          "source": "qml/calendar/CalendarPopup.qml"
         }
-      ]
+      ],
+      "path": "qml/calendar/CalendarPopup.qml",
+      "sha256": "601337ce208dc21313f405a2bcd305e7450dfe69c61d1d0aa9e066442d8b5df4"
     },
     {
       "inventory": [
@@ -4062,24 +4070,24 @@
       "sha256": "ca8e31650eceb40980189c0b0b0d99d168164c7d0928f96247ec88ee3b9f06ef"
     },
     {
-      "path": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml",
-      "sha256": "7c31b1c4fb13e1551258c8f18cdb0a3c9a5bc6a1376ee7c14ca802caa7ca1456",
       "inventory": [
         {
-          "id": "86642e515458d125",
-          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml",
-          "line": 31,
           "chord": "RETURN",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }"
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "86642e515458d125",
+          "line": 31,
+          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
         },
         {
-          "id": "36625e7d61cb8de3",
-          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml",
-          "line": 32,
           "chord": "ENTER",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }"
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "36625e7d61cb8de3",
+          "line": 32,
+          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
         }
-      ]
+      ],
+      "path": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml",
+      "sha256": "7c31b1c4fb13e1551258c8f18cdb0a3c9a5bc6a1376ee7c14ca802caa7ca1456"
     },
     {
       "inventory": [
@@ -4158,38 +4166,38 @@
     {
       "inventory": [
         {
+          "id": "8ec11ff7d255f401",
+          "source": "qml/singletons/system/Runtime.qml",
+          "line": 177,
           "chord": "",
           "definition": "IpcHandler {",
-          "id": "8ec11ff7d255f401",
-          "line": 156,
-          "source": "qml/singletons/system/Runtime.qml",
           "target": "lock-redactor"
         },
         {
+          "id": "61f35b3aed001e30",
+          "source": "qml/singletons/system/Runtime.qml",
+          "line": 189,
           "chord": "",
           "definition": "IpcHandler {",
-          "id": "61f35b3aed001e30",
-          "line": 168,
-          "source": "qml/singletons/system/Runtime.qml",
           "target": "python"
         }
       ],
       "path": "qml/singletons/system/Runtime.qml",
-      "sha256": "826daec20a557629ce13fa1f87fe029666bd0a272afa27d8f2239096bd151bdc"
+      "sha256": "728a07ec15ffcfb75938ed471b21fa704134f090ace9291bca75338c8baa686d"
     },
     {
-      "path": "qml/singletons/widgetcontrols/OsdController.qml",
-      "sha256": "b35ed1040a7e3535b95f01c9a42f06f449cad29ae419f430e2f2dc23c4f0b5fd",
       "inventory": [
         {
-          "id": "fd028dded0ec8918",
-          "source": "qml/singletons/widgetcontrols/OsdController.qml",
-          "line": 290,
           "chord": "",
           "definition": "IpcHandler {",
+          "id": "fd028dded0ec8918",
+          "line": 290,
+          "source": "qml/singletons/widgetcontrols/OsdController.qml",
           "target": "python-osd"
         }
-      ]
+      ],
+      "path": "qml/singletons/widgetcontrols/OsdController.qml",
+      "sha256": "b35ed1040a7e3535b95f01c9a42f06f449cad29ae419f430e2f2dc23c4f0b5fd"
     },
     {
       "inventory": [
@@ -6628,12 +6636,8 @@
         },
         {
           "chord": "BACKTAB",
-          "chords": [
-            "BACKTAB",
-            "SHIFT+TAB"
-          ],
-          "definition": "sequences: [\"Backtab\", \"Shift+Tab\"]",
-          "id": "d3770cd1c332d0a5",
+          "definition": "sequence: \"Backtab\"",
+          "id": "4d756d60cee7b6ff",
           "line": 132,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         },
@@ -6657,7 +6661,7 @@
         }
       ],
       "path": "src/quickshell/reusables/inputs/FilePicker.qml",
-      "sha256": "36aa0fb9a127a17e05aac043a76b84fcb0f53df41cda08037cee558f41d94870"
+      "sha256": "bf161534f355c0bee60bc03eed9fa4a4e0ad22de59fababeaa9e075337be4ba1"
     },
     {
       "inventory": [],
@@ -6853,24 +6857,24 @@
       "sha256": "68aab6e0d6f92548c141b7fc73ddb79ae4e24833b95e01f211012fe95e9fcd9c"
     },
     {
-      "path": "qml/volume/VolumePopup.qml",
-      "sha256": "4b676efe531b2488aa54a23d731f3941ea58afefe2085d80a5c54ebe107f3198",
       "inventory": [
         {
-          "id": "8b69c5a6aeed5db7",
-          "source": "qml/volume/VolumePopup.qml",
-          "line": 71,
           "chord": "",
-          "definition": "Shortcut {"
+          "definition": "Shortcut {",
+          "id": "8b69c5a6aeed5db7",
+          "line": 71,
+          "source": "qml/volume/VolumePopup.qml"
         },
         {
-          "id": "f995b0c851c8aa6c",
-          "source": "qml/volume/VolumePopup.qml",
-          "line": 72,
           "chord": "TAB",
-          "definition": "sequence: \"Tab\""
+          "definition": "sequence: \"Tab\"",
+          "id": "f995b0c851c8aa6c",
+          "line": 72,
+          "source": "qml/volume/VolumePopup.qml"
         }
-      ]
+      ],
+      "path": "qml/volume/VolumePopup.qml",
+      "sha256": "4b676efe531b2488aa54a23d731f3941ea58afefe2085d80a5c54ebe107f3198"
     },
     {
       "inventory": [
@@ -6893,48 +6897,46 @@
       "sha256": "86684c4637fb05db332e6d13477bbc4370e29968ee6fbe9e2b687a7a5d0cf9c7"
     },
     {
-      "path": "qml/bar/Bar.qml",
-      "sha256": "3ede3c06246861f4dd864cddaae1e64dfccdc9e4502fd558937c61f737a90917",
       "inventory": [
         {
-          "id": "b45d26386aa23b2f",
-          "source": "qml/bar/Bar.qml",
-          "line": 47,
           "chord": "",
           "definition": "IpcHandler {",
+          "id": "b45d26386aa23b2f",
+          "line": 47,
+          "source": "qml/bar/Bar.qml",
           "target": "topbar"
         }
-      ]
+      ],
+      "path": "qml/bar/Bar.qml",
+      "sha256": "3ede3c06246861f4dd864cddaae1e64dfccdc9e4502fd558937c61f737a90917"
     },
     {
-      "path": "qml/guide/GuidePopup.qml",
-      "sha256": "2bdaf64138eb4e55a49245b85f7ecd72035d761152ce4aee4b1077795fc30e8e",
       "inventory": [
         {
           "id": "76109ec84f002de9",
           "source": "qml/guide/GuidePopup.qml",
-          "line": 1214,
+          "line": 1223,
           "chord": "",
           "definition": "Shortcut {"
         },
         {
           "id": "956846303e9b03d8",
           "source": "qml/guide/GuidePopup.qml",
-          "line": 1215,
+          "line": 1224,
           "chord": "CTRL+K",
           "definition": "sequences: [StandardKey.Find, \"Ctrl+K\"]"
         },
         {
           "id": "3682b7f07da1904a",
           "source": "qml/guide/GuidePopup.qml",
-          "line": 1219,
+          "line": 1228,
           "chord": "",
           "definition": "Shortcut {"
         },
         {
           "id": "8c081eb89a18000a",
           "source": "qml/guide/GuidePopup.qml",
-          "line": 1220,
+          "line": 1229,
           "chord": "CTRL+PGDOWN",
           "definition": "sequences: [\"Ctrl+PgDown\", \"Ctrl+Tab\"]",
           "chords": [
@@ -6945,14 +6947,14 @@
         {
           "id": "1fce5859e4de1451",
           "source": "qml/guide/GuidePopup.qml",
-          "line": 1224,
+          "line": 1233,
           "chord": "",
           "definition": "Shortcut {"
         },
         {
           "id": "440b5b7161cf47ea",
           "source": "qml/guide/GuidePopup.qml",
-          "line": 1225,
+          "line": 1234,
           "chord": "CTRL+PGUP",
           "definition": "sequences: [\"Ctrl+PgUp\", \"Ctrl+Shift+Tab\"]",
           "chords": [
@@ -6963,45 +6965,47 @@
         {
           "id": "ef89625f52d1cea9",
           "source": "qml/guide/GuidePopup.qml",
-          "line": 1229,
+          "line": 1238,
           "chord": "",
           "definition": "Shortcut {"
         },
         {
           "id": "a5b19b6426dce186",
           "source": "qml/guide/GuidePopup.qml",
-          "line": 1230,
+          "line": 1239,
           "chord": "CTRL+Q",
           "definition": "sequences: [StandardKey.Close, \"Ctrl+Q\"]"
         }
-      ]
+      ],
+      "path": "qml/guide/GuidePopup.qml",
+      "sha256": "d8415c62858daec14b3a19c8a3a9ad9d32c0f61583b592d12ef18143b7a681e8"
     },
     {
-      "path": "qml/guide/wellbeing/WellbeingState.qml",
-      "sha256": "814e20d794504476a7758c76e4a75610e20605cfe110d912ce001c08f1cd0b99",
       "inventory": [
         {
-          "id": "9f16b45a0a22b79a",
-          "source": "qml/guide/wellbeing/WellbeingState.qml",
-          "line": 672,
           "chord": "LEFT",
-          "definition": "Shortcut { sequence: \"Left\"; enabled: tabRoot.shortcutsActive; onActivated: tabRoot.changeDay(tabRoot.isWeekView && tabRoot.selectedAppClass === \"\" ? -7 : -1) }"
+          "definition": "Shortcut { sequence: \"Left\"; enabled: tabRoot.shortcutsActive; onActivated: tabRoot.changeDay(tabRoot.isWeekView && tabRoot.selectedAppClass === \"\" ? -7 : -1) }",
+          "id": "9f16b45a0a22b79a",
+          "line": 672,
+          "source": "qml/guide/wellbeing/WellbeingState.qml"
         },
         {
-          "id": "0020f14ca84d460f",
-          "source": "qml/guide/wellbeing/WellbeingState.qml",
-          "line": 673,
           "chord": "RIGHT",
-          "definition": "Shortcut { sequence: \"Right\"; enabled: tabRoot.shortcutsActive && tabRoot.canStepForward; onActivated: tabRoot.changeDay(tabRoot.isWeekView && tabRoot.selectedAppClass === \"\" ? 7 : 1) }"
+          "definition": "Shortcut { sequence: \"Right\"; enabled: tabRoot.shortcutsActive && tabRoot.canStepForward; onActivated: tabRoot.changeDay(tabRoot.isWeekView && tabRoot.selectedAppClass === \"\" ? 7 : 1) }",
+          "id": "0020f14ca84d460f",
+          "line": 673,
+          "source": "qml/guide/wellbeing/WellbeingState.qml"
         },
         {
-          "id": "3bc6bd1a81fb82ba",
-          "source": "qml/guide/wellbeing/WellbeingState.qml",
-          "line": 674,
           "chord": "HOME",
-          "definition": "Shortcut { sequence: \"Home\"; enabled: tabRoot.shortcutsActive && !tabRoot.isTodaySelected; onActivated: tabRoot.goToToday() }"
+          "definition": "Shortcut { sequence: \"Home\"; enabled: tabRoot.shortcutsActive && !tabRoot.isTodaySelected; onActivated: tabRoot.goToToday() }",
+          "id": "3bc6bd1a81fb82ba",
+          "line": 674,
+          "source": "qml/guide/wellbeing/WellbeingState.qml"
         }
-      ]
+      ],
+      "path": "qml/guide/wellbeing/WellbeingState.qml",
+      "sha256": "814e20d794504476a7758c76e4a75610e20605cfe110d912ce001c08f1cd0b99"
     },
     {
       "inventory": [
@@ -7038,28 +7042,26 @@
       "sha256": "8155667fc604bb7c31222b5a0b79bae034d0cc8ec13345428a6c43c564dcc594"
     },
     {
-      "path": "qml/network/NetworkPopup.qml",
-      "sha256": "b12aaee9afe2845c8ae8738553ced4f08cc86c76d8642ea189538ac20d411ff2",
       "inventory": [
         {
-          "id": "02c4863caa0444c0",
-          "source": "qml/network/NetworkPopup.qml",
-          "line": 463,
           "chord": "",
-          "definition": "Shortcut {"
+          "definition": "Shortcut {",
+          "id": "02c4863caa0444c0",
+          "line": 463,
+          "source": "qml/network/NetworkPopup.qml"
         },
         {
-          "id": "d9c9f2eb890e3f58",
-          "source": "qml/network/NetworkPopup.qml",
-          "line": 464,
           "chord": "TAB",
-          "definition": "sequence: \"Tab\""
+          "definition": "sequence: \"Tab\"",
+          "id": "d9c9f2eb890e3f58",
+          "line": 464,
+          "source": "qml/network/NetworkPopup.qml"
         }
-      ]
+      ],
+      "path": "qml/network/NetworkPopup.qml",
+      "sha256": "b12aaee9afe2845c8ae8738553ced4f08cc86c76d8642ea189538ac20d411ff2"
     },
     {
-      "path": "qml/panels/Host.qml",
-      "sha256": "d90a76815c1cb2b462936f4f1d50ca79544c4a3a5c21d4a47b8d9657b18a5598",
       "inventory": [
         {
           "id": "34a079e468208b31",
@@ -7069,7 +7071,9 @@
           "definition": "IpcHandler {",
           "target": "python-panels"
         }
-      ]
+      ],
+      "path": "qml/panels/Host.qml",
+      "sha256": "4ab182a2d5dc475639dfe1678f3f7268e7c053f6c5558164585f433eaca292c9"
     },
     {
       "inventory": [
@@ -7217,24 +7221,24 @@
       "sha256": "d52154d2076533fd7d3925a6a8775d2b72d87c37f29d075a319499ea4261c8c5"
     },
     {
-      "path": "qml/quickactions/actions/DrawAction.qml",
-      "sha256": "6ace830fef297333592aae888a9f1ca6021f580ad04da1ce430069d7e499ec65",
       "inventory": [
         {
-          "id": "3a5897a1d0d42639",
-          "source": "qml/quickactions/actions/DrawAction.qml",
-          "line": 244,
           "chord": "CTRL+Z",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Ctrl+Z\"; onActivated: root.undo() }"
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Ctrl+Z\"; onActivated: root.undo() }",
+          "id": "3a5897a1d0d42639",
+          "line": 244,
+          "source": "qml/quickactions/actions/DrawAction.qml"
         },
         {
-          "id": "70de4f9a45f7abd2",
-          "source": "qml/quickactions/actions/DrawAction.qml",
-          "line": 245,
           "chord": "CTRL+SHIFT+Z",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Ctrl+Shift+Z\"; onActivated: root.redo() }"
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Ctrl+Shift+Z\"; onActivated: root.redo() }",
+          "id": "70de4f9a45f7abd2",
+          "line": 245,
+          "source": "qml/quickactions/actions/DrawAction.qml"
         }
-      ]
+      ],
+      "path": "qml/quickactions/actions/DrawAction.qml",
+      "sha256": "6ace830fef297333592aae888a9f1ca6021f580ad04da1ce430069d7e499ec65"
     },
     {
       "inventory": [
@@ -7275,12 +7279,8 @@
         },
         {
           "chord": "BACKTAB",
-          "chords": [
-            "BACKTAB",
-            "SHIFT+TAB"
-          ],
-          "definition": "sequences: [\"Backtab\", \"Shift+Tab\"]",
-          "id": "cefe498dcb681580",
+          "definition": "sequence: \"Backtab\"",
+          "id": "f0343b6850e4823e",
           "line": 133,
           "source": "qml/reusables/inputs/FilePicker.qml"
         },
@@ -7304,20 +7304,20 @@
         }
       ],
       "path": "qml/reusables/inputs/FilePicker.qml",
-      "sha256": "8f14bdf362578c02b2be445e80abe7f244e9fae297a9201f4cdc6ad9028bad25"
+      "sha256": "dac354d5adf8dd5c353a5d277a146ef0f6531a1ce9b2da859661f8b45e2dd109"
     },
     {
       "inventory": [
         {
-          "chord": "",
-          "definition": "+ JSON.stringify({ path: path, value: value }) + \"\\n\";",
           "id": "5949abe9e4f0693c",
-          "line": 264,
-          "source": "qml/singletons/system/Config.qml"
+          "source": "qml/singletons/system/Config.qml",
+          "line": 270,
+          "chord": "",
+          "definition": "+ JSON.stringify({ path: path, value: value }) + \"\\n\";"
         }
       ],
       "path": "qml/singletons/system/Config.qml",
-      "sha256": "8e87b089ab08366bfd0b88cfb491c60d7f0ead1d087fcdf07e0a82c9fec974ba"
+      "sha256": "b2012ef984ed134c8649abf39320877ceb377395bdf3166cc667a872a84387ae"
     },
     {
       "inventory": [
@@ -7504,124 +7504,120 @@
     {
       "inventory": [
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "8ae582a2bb1aa4c4",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 583,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "",
+          "definition": "Shortcut {"
         },
         {
-          "chord": "RETURN",
-          "definition": "sequence: \"Return\"",
           "id": "a019cd7c0a9b6073",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 584,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "RETURN",
+          "definition": "sequence: \"Return\""
         },
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "7a43c31879832aaf",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 593,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "",
+          "definition": "Shortcut {"
         },
         {
-          "chord": "SPACE",
-          "definition": "sequence: \"Space\"",
           "id": "1b9a61785fa2f66a",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 594,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "SPACE",
+          "definition": "sequence: \"Space\""
         },
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "251d966c2f952a29",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 601,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "",
+          "definition": "Shortcut {"
         },
         {
-          "chord": "TAB",
-          "definition": "sequence: \"Tab\"",
           "id": "405dd279d7ea85e8",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 602,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "TAB",
+          "definition": "sequence: \"Tab\""
         },
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "3b5820524d66ef3e",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 611,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "",
+          "definition": "Shortcut {"
         },
         {
-          "chord": "BACKTAB",
-          "chords": [
-            "BACKTAB",
-            "SHIFT+TAB"
-          ],
-          "definition": "sequences: [\"Backtab\", \"Shift+Tab\"]",
-          "id": "3857d28bb5153587",
+          "id": "90f57113452a6311",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 612,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "BACKTAB",
+          "definition": "sequence: \"Backtab\""
         },
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "7be1ac4775a8a81e",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 621,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "",
+          "definition": "Shortcut {"
         },
         {
-          "chord": "LEFT",
-          "definition": "sequence: \"Left\"",
           "id": "ea0c16ad0cf6dd9e",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 622,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "LEFT",
+          "definition": "sequence: \"Left\""
         },
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "9bb2c85e67868c85",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 631,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "",
+          "definition": "Shortcut {"
         },
         {
-          "chord": "RIGHT",
-          "definition": "sequence: \"Right\"",
           "id": "c75d3e4b248216a8",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 632,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "RIGHT",
+          "definition": "sequence: \"Right\""
         },
         {
-          "chord": "",
-          "definition": "Shortcut {",
           "id": "0d5fe546190ae3f7",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 641,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
-        },
-        {
-          "chord": "F11",
-          "definition": "sequence: \"F11\"",
-          "id": "9be911d88d75d59e",
-          "line": 642,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
-        },
-        {
           "chord": "",
-          "definition": "Shortcut {",
-          "id": "c2c77fa46a4f6337",
-          "line": 647,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "definition": "Shortcut {"
         },
         {
-          "chord": "C",
-          "definition": "sequence: \"C\"",
+          "id": "9be911d88d75d59e",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
+          "line": 642,
+          "chord": "F11",
+          "definition": "sequence: \"F11\""
+        },
+        {
+          "id": "c2c77fa46a4f6337",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
+          "line": 647,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
           "id": "a6dea795bea285bb",
+          "source": "qml/screenshot/ScreenshotOverlay.qml",
           "line": 648,
-          "source": "qml/screenshot/ScreenshotOverlay.qml"
+          "chord": "C",
+          "definition": "sequence: \"C\""
         }
       ],
       "path": "qml/screenshot/ScreenshotOverlay.qml",
-      "sha256": "ca60791e583f979cedf1261cc1798e6faa28c1f1ad00e9c6ac56e4410d164dd3"
+      "sha256": "1493ff704662c85330e7a7896e69e5e7e79308d7f5d08f43323a445c9ccaaeb8"
     },
     {
       "inventory": [
@@ -8074,6 +8070,20 @@
       ],
       "path": "qml/singletons/system/FocusTimer.qml",
       "sha256": "d16da1404b14df1958151fd9be469bf1c75e494b2db003a14709372dcdf31f48"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d3a69d4e2beb108c",
+          "line": 5,
+          "source": "qml/plugins/PluginIpc.qml",
+          "target": "plugins"
+        }
+      ],
+      "path": "qml/plugins/PluginIpc.qml",
+      "sha256": "6617859fd57bc227deca3e925cfabd49fe139037b62dcb6810c8b0d5b5588cba"
     }
   ]
 }

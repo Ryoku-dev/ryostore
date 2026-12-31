@@ -20,15 +20,25 @@ Item {
         anchors.centerIn: parent
         spacing: root.spacing
 
+        // Ryoku: a bell, unless a picture is given.
         ImageBox {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: root.imageSize
             Layout.preferredHeight: root.imageSize
-            readonly property string defaultGif: Festive.decorations ? "pushy2-christmas.gif" : "pushy2.gif"
-            source: root.imageSource !== "" ? root.imageSource : ("file://" + Caching.assetsPath + "/" + defaultGif)
+            visible: root.imageSource !== ""
+            source: root.imageSource
             isGif: true
-            playing: root.visible
+            playing: root.visible && visible
             fillMode: Image.PreserveAspectFit
+        }
+
+        Text {
+            Layout.alignment: Qt.AlignHCenter
+            visible: root.imageSource === ""
+            text: "󰂚"
+            font.family: ThemeBackend.iconFont
+            font.pixelSize: root.imageSize / 3
+            color: ThemeBackend.surface2
         }
 
         Text {
