@@ -1,0 +1,8 @@
+[
+  { "id": "clock",  "prefix": "stoaClock",  "label": "Stoa Clock",  "kind": "face", "sizes": ["default"], "icon": "schedule",       "style": "original" },
+  { "id": "poster", "prefix": "stoaPoster", "label": "Stoa Poster", "kind": "face", "sizes": ["default"], "icon": "image",          "style": "original" },
+  { "id": "heads",  "prefix": "stoaHeads",  "label": "Stoa Heads",  "kind": "face", "sizes": ["default"], "icon": "monitoring",     "style": "original" },
+  { "id": "player", "prefix": "stoaPlayer", "label": "Stoa Player", "kind": "face", "sizes": ["default"], "icon": "music_note",     "style": "original" },
+  { "id": "month",  "prefix": "stoaMonth",  "label": "Stoa Month",  "kind": "face", "sizes": ["default"], "icon": "calendar_month", "style": "original" },
+  { "id": "moon",   "prefix": "stoaMoon",   "label": "Stoa Moon",   "kind": "face", "sizes": ["default"], "icon": "dark_mode",      "style": "original" }
+]

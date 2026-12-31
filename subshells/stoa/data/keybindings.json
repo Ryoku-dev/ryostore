@@ -1,0 +1,89 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "stoa",
+        "board"
+      ],
+      "id": "local-c0237aaaf81f6e15",
+      "reason": "IPC target `stoa` (board, poster), live while Stoa is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "c0237aaaf81f6e15",
+      "status": "ported"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c0237aaaf81f6e15",
+          "line": 13,
+          "source": "qml/Scene.qml",
+          "target": "stoa"
+        }
+      ],
+      "path": "qml/Scene.qml",
+      "sha256": "8a0452d3e1a171493c0968d94b8544f3639ea061d6cb8e0909f0eb582b1713cd"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Stoa Tickets"
+description = "Each message is a torn ticket with a printed picture and a barcode stub; urgent ones are red."

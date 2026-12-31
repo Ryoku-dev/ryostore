@@ -1,0 +1,2481 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/stoa",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "size": 34523,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "NOTICE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "27d84c9c6a8939605cc9ef4a07171bb82d3df0ceb9fa452a033f1bb542ca128d",
+      "size": 1944,
+      "source": "NOTICE"
+    },
+    {
+      "destination": "PROVENANCE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca08615c2f3027160df86c4016aa6bf99155ff008d01f64cfcb95d0f6d5bbb56",
+      "size": 7363,
+      "source": "PROVENANCE.txt"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "538c370f4351023052c5da2cbf2363c9c688534609ef2b14a8db89c5a33be753",
+      "size": 1379,
+      "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c86a96fdfab4f13faf0f307074580ba00673ca7e2c517cdd3af9c8ef1c25280",
+      "size": 1262,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/art/abdiel.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "59165485ff78470ac39416b47701f16a45a6077439046c9c89a3c8449989cc94",
+      "size": 236546,
+      "source": "data/art/abdiel.webp"
+    },
+    {
+      "destination": "data/art/antinous.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "77065727dad3b9942575437b648faa2f019419803680860349c8fdbf64a28f08",
+      "size": 286052,
+      "source": "data/art/antinous.webp"
+    },
+    {
+      "destination": "data/art/clytie.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c82949a16ec7ec4e8c580116880c4f1f6762ae84a1b1009d087253745cad6034",
+      "size": 140524,
+      "source": "data/art/clytie.webp"
+    },
+    {
+      "destination": "data/art/deathmask.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b004452b9c2703d6bd38cfbfe3e518a6ae338dbadc820c08e9c4c26e3741207b",
+      "size": 69856,
+      "source": "data/art/deathmask.webp"
+    },
+    {
+      "destination": "data/art/dust.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9545e62262936ee792c8fcc14520ba774bda310113f3462c6c63035a6759a4ea",
+      "size": 41374,
+      "source": "data/art/dust.webp"
+    },
+    {
+      "destination": "data/art/eyes-antinous.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4d01be741c13324c5b0fbeed8253f15ffab4dcfc1e1ffb753f205c8dd5d98a32",
+      "size": 50548,
+      "source": "data/art/eyes-antinous.webp"
+    },
+    {
+      "destination": "data/art/eyes-faustina.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5a9807db1d56766f7c41c443631c8a62b7b0b91763388f9f29a88e456278288",
+      "size": 118446,
+      "source": "data/art/eyes-faustina.webp"
+    },
+    {
+      "destination": "data/art/eyes-gallus.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "060545043fcef25dcbc1d725db2cc0d0fbda1360665c55260aa4dbcb2ba04cb2",
+      "size": 90242,
+      "source": "data/art/eyes-gallus.webp"
+    },
+    {
+      "destination": "data/art/eyes-hadrian.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "361da7ca4fca9fdf63f7c9caddd22764fc295c1bd82886fe1a7432d600e26ed0",
+      "size": 62960,
+      "source": "data/art/eyes-hadrian.webp"
+    },
+    {
+      "destination": "data/art/eyes-hood.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "85b1df9002c1ee7f652ca472659a239ba6ddb082476a3be11293a8afcada2cd1",
+      "size": 28524,
+      "source": "data/art/eyes-hood.webp"
+    },
+    {
+      "destination": "data/art/eyes-mignon.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc9e47bed9a6724399994205ce4b66a7ba402eefb2d4cb45715421ada0651422",
+      "size": 65598,
+      "source": "data/art/eyes-mignon.webp"
+    },
+    {
+      "destination": "data/art/eyes-noble.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7c0b5e9572a42306cc39709dbbaf7dfcb875d05247436f0abf5825cadcecb910",
+      "size": 128556,
+      "source": "data/art/eyes-noble.webp"
+    },
+    {
+      "destination": "data/art/eyes-stern.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42c961b41dead3131f713730c4c2ace4d21e4f9375a8cc9b3b31f60a27254b3e",
+      "size": 151474,
+      "source": "data/art/eyes-stern.webp"
+    },
+    {
+      "destination": "data/art/gallus.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "242b9a9efb971f8ade6005c2f5c91371a156b8cfcc19b2104c1da04a5f65ea38",
+      "size": 269472,
+      "source": "data/art/gallus.webp"
+    },
+    {
+      "destination": "data/art/hand.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "290748cc22e73c91a07d1bbecbc3d62d7ac3335603542fb90f0738f9b8576c0b",
+      "size": 672246,
+      "source": "data/art/hand.webp"
+    },
+    {
+      "destination": "data/art/hood.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3b8f52a091551848e41d9d83741d90f27dbc1c4551dcdfda660870bd079e7566",
+      "size": 347398,
+      "source": "data/art/hood.webp"
+    },
+    {
+      "destination": "data/art/horse.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f25c996f015c5a67854517a3f90803338cb2352571459b003e00ff08b2dd4182",
+      "size": 193490,
+      "source": "data/art/horse.webp"
+    },
+    {
+      "destination": "data/art/medusa.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c958278c9bbc395c5a66ee464d05ccbe57640454aac56b19deaddaa97c2979b3",
+      "size": 73902,
+      "source": "data/art/medusa.webp"
+    },
+    {
+      "destination": "data/art/mignon.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ab65bc1173b96a86bd754094139c014591ffbe73194cd1a3edb1bda3c161fc4",
+      "size": 86546,
+      "source": "data/art/mignon.webp"
+    },
+    {
+      "destination": "data/art/moon.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "73960ef8394917ab4ae711aa711139120464ea456f998d1b81d0b6916b10edd6",
+      "size": 62200,
+      "source": "data/art/moon.webp"
+    },
+    {
+      "destination": "data/art/noble.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3c2dd9419d145644128ae3af64fa84bc9cc3ff4da52e5d0b7fc84b1dc9360009",
+      "size": 390634,
+      "source": "data/art/noble.webp"
+    },
+    {
+      "destination": "data/art/philosopher.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bef758e62efed08fd64c88287ac8fa0fdf88b3bb3ee6c9deadf868fe2b9f6ef3",
+      "size": 87878,
+      "source": "data/art/philosopher.webp"
+    },
+    {
+      "destination": "data/art/silence.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc700dab7e80f64f1fd42ea16e3926925a5f1de7836f3af82455f10534207333",
+      "size": 473452,
+      "source": "data/art/silence.webp"
+    },
+    {
+      "destination": "data/art/trajan.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6fc5a5b6674f5ec148e0ab19b92d56b8a69b275d22e4457fcd940100c485010d",
+      "size": 72770,
+      "source": "data/art/trajan.webp"
+    },
+    {
+      "destination": "data/art/venus.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e507af9ea7a3014675a5ee69834dabe28bfdad303009861778283cc030d2d52b",
+      "size": 273496,
+      "source": "data/art/venus.webp"
+    },
+    {
+      "destination": "data/art/vespasian.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e54e857d824335609a3c1dfd1c59c0c428ebdc307d795a901f499474e9d32e81",
+      "size": 58366,
+      "source": "data/art/vespasian.webp"
+    },
+    {
+      "destination": "data/art/wear.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb7b3e6ec579aaff752119d6eedd5d120d6eea3c154906edb4e9e87555a409bb",
+      "size": 1446006,
+      "source": "data/art/wear.webp"
+    },
+    {
+      "destination": "data/art/youth.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f801a3a4c91a0ecdc901eb22d62842811a534a9f73e8564be182c371131f9e4e",
+      "size": 87326,
+      "source": "data/art/youth.webp"
+    },
+    {
+      "destination": "data/colorschemes/stoa-ink.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "54e45ad989b4924d9ecc90b147f529b00e2b88dfb79a7b7701337cc90c77bdc2",
+      "size": 766,
+      "source": "data/colorschemes/stoa-ink.json"
+    },
+    {
+      "destination": "data/colorschemes/stoa-paper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3ccfe90d8dcc833c96242d6fac2a83e1b1d8d4a634632c5506102eab1acd598e",
+      "size": 385,
+      "source": "data/colorschemes/stoa-paper.json"
+    },
+    {
+      "destination": "data/credits.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b84ab0386e2d99490d25bf6fab8ee751216c6f3e894eca49cbd139729c92a444",
+      "size": 4864,
+      "source": "data/credits.json"
+    },
+    {
+      "destination": "data/fonts/Archivo.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "size": 658596,
+      "source": "data/fonts/Archivo.ttf"
+    },
+    {
+      "destination": "data/fonts/Imbue-Display.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f2e52e99ad89cfd3ef5df86265295a5970ddab4060a80ae0fd3f237cb6cb993",
+      "size": 146232,
+      "source": "data/fonts/Imbue-Display.ttf"
+    },
+    {
+      "destination": "data/fonts/LeagueGothic.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3b0e998c9a0034222394ffecdd383e6948259ad037b95555b139a217629ce1d0",
+      "size": 65972,
+      "source": "data/fonts/LeagueGothic.ttf"
+    },
+    {
+      "destination": "data/fonts/OFL-Archivo.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "size": 4388,
+      "source": "data/fonts/OFL-Archivo.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-Imbue.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6bedaf6a91cc0f23c61b1be288107e7aab97913447575c6f59f395e4e04b4588",
+      "size": 4389,
+      "source": "data/fonts/OFL-Imbue.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-LeagueGothic.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44778c339892f79188c60b7471485dd5af92c59351c7f9629a00fc625c6cae5d",
+      "size": 4400,
+      "source": "data/fonts/OFL-LeagueGothic.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-ZenKaku.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0fac78a235c98d640cb06332eb5362c211d86fa03c011df438c35005d22ad2c7",
+      "size": 4401,
+      "source": "data/fonts/OFL-ZenKaku.txt"
+    },
+    {
+      "destination": "data/fonts/ZenKakuGothicNew-Black-Stoa.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c5709531b006ae06df345f4c1d87e7e2d6c9289faba15e1ae7a279243327bd1",
+      "size": 25328,
+      "source": "data/fonts/ZenKakuGothicNew-Black-Stoa.ttf"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "77822c95de39c5032ef6cda2bebf519484d3c9003108c1f6bb064602af0255a8",
+      "size": 2134,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/stoa-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1bf43b28c5dc41d3cbed361584220d048b4f75bf525fa7cd075e0f03bcf02fcc",
+      "size": 803,
+      "source": "data/presets/stoa-default.json"
+    },
+    {
+      "destination": "data/settings/stoa-settings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "40ae12429ffddc24a262693478c739ae9ae6ec4215a30c113ba9541301373705",
+      "size": 7593,
+      "source": "data/settings/stoa-settings.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "414d767ac84e4eee00783cbe9c5b3fd324291b21750c2829aa350c90546015f9",
+      "size": 3036,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fecc20f451354667c717aa621b9ba837428959fc4af18718f0f3c792717ab14",
+      "size": 430402,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/Scene.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a0452d3e1a171493c0968d94b8544f3639ea061d6cb8e0909f0eb582b1713cd",
+      "size": 814,
+      "source": "qml/Scene.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/Bell.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "534de5fdc893d1a76171c7b18df68a06988d4885e6348e853cc61fe7134d1992",
+      "size": 749,
+      "source": "qml/components/bar/stoa/Bell.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/CalendarSlip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "103f4272a0532b24c43554931ad20d0f70d67378c22faf6578d47829877a14f1",
+      "size": 6756,
+      "source": "qml/components/bar/stoa/CalendarSlip.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/Clock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bcc234804f4374f8bb03c8ba612cbca26c60d95a6a0d0df0eedafe6ec3d38c6d",
+      "size": 1024,
+      "source": "qml/components/bar/stoa/Clock.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/Front.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7df3bd4b34ebf3a6d0f377dffc88968561446427c7b8661143ad929b169e431",
+      "size": 1756,
+      "source": "qml/components/bar/stoa/Front.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/Level.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5c9960008db0356eea24d8f9ee22496eb2b50b452dff85e73adf1dad55ae7f49",
+      "size": 1480,
+      "source": "qml/components/bar/stoa/Level.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8c03aa88a8d356565420096160a8cb3628799483682737be510899078b0a2aa8",
+      "size": 4867,
+      "source": "qml/components/bar/stoa/Main.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/MediaSlip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "67d913ec04d55f9201c10f8e84f11ddd6ae70df1422e4681d5bbb086acf08c14",
+      "size": 5141,
+      "source": "qml/components/bar/stoa/MediaSlip.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/Popout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "03654652cf4a40ee4a7b72f6eb42cb4cbd152271603b8c36e4d3f00706cfe0be",
+      "size": 2878,
+      "source": "qml/components/bar/stoa/Popout.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/Spaces.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e0c3b4b190c55b3bdf6e92970738b140f572350a315250387f4ef129405c1e9",
+      "size": 1728,
+      "source": "qml/components/bar/stoa/Spaces.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/Tray.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f50f07ebed802a6a2765a8184be6f594bef50c7a16f917028d724772cc03703",
+      "size": 1419,
+      "source": "qml/components/bar/stoa/Tray.qml"
+    },
+    {
+      "destination": "qml/components/bar/stoa/TraySlip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e73fefb0bd30c5efbe9ec151388e32eca1c6cfda04bf6a9d13ce66d7ae48e12b",
+      "size": 5428,
+      "source": "qml/components/bar/stoa/TraySlip.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/stoa-cheatsheet/Broadsheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e2266943fa35b3c0443435d33c28ea15e1261a162a9d1a3540d87842565318f",
+      "size": 9935,
+      "source": "qml/components/cheatsheet/stoa-cheatsheet/Broadsheet.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/stoa-cheatsheet/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6a8afcab6119948e9318f24a14739c28add53b4edc292e8d29b21cf8efa8901a",
+      "size": 80,
+      "source": "qml/components/cheatsheet/stoa-cheatsheet/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/stoa-cheatsheet/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c92ab25ca0bb2d00a5b6a329779b84f675f50a6198918c56ba1efb72ddd16ff",
+      "size": 156,
+      "source": "qml/components/cheatsheet/stoa-cheatsheet/component.toml"
+    },
+    {
+      "destination": "qml/components/clipboard/stoa-clipboard/Ledger.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f1e5e4f648b0f5c4f7d88a3c11af11b69e86d94c25182dce45810c080a05b31",
+      "size": 11422,
+      "source": "qml/components/clipboard/stoa-clipboard/Ledger.qml"
+    },
+    {
+      "destination": "qml/components/clipboard/stoa-clipboard/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e8aea7b8f66490cf14056b9887b7c41d3050f32d496717bbb7a367a2aef1388",
+      "size": 76,
+      "source": "qml/components/clipboard/stoa-clipboard/Main.qml"
+    },
+    {
+      "destination": "qml/components/clipboard/stoa-clipboard/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7c6c0b478d1676a42a36ba261eb9e0aa6ec75560f6b5025309570e1df472700b",
+      "size": 160,
+      "source": "qml/components/clipboard/stoa-clipboard/component.toml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/Card.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30b6852eb9e8d119b97f08c40ebf2ff16a649cb6c89c28f5380635da83b42d89",
+      "size": 383,
+      "source": "qml/components/desktopWidgets/stoa-widgets/Card.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/Clock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "144d8a5c302a39913ef9e90c7c56175c41629ac78c2c9091cac1590c20331762",
+      "size": 1069,
+      "source": "qml/components/desktopWidgets/stoa-widgets/Clock.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/Heads.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f1705898c1b03e9cfdd648280e88574611836cefdb55d921008c54a71b9da24",
+      "size": 1037,
+      "source": "qml/components/desktopWidgets/stoa-widgets/Heads.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/Month.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af0892cde3b110a19b6320eebf028aae1b60b4a44c8dead2ac10eec92f88ab74",
+      "size": 1786,
+      "source": "qml/components/desktopWidgets/stoa-widgets/Month.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/Player.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1ff88281881914517a28b1a36630a16f105b71f61c3aa413aaf8b5aa19a4a560",
+      "size": 1795,
+      "source": "qml/components/desktopWidgets/stoa-widgets/Player.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/Sky.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fad3272fb33d73f50c3f637b8a638cfb18b036fc07e9c0608fb86da7d6a753d3",
+      "size": 859,
+      "source": "qml/components/desktopWidgets/stoa-widgets/Sky.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/Small.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a86810f602ddfbb5caf42c3bcb311164df8a8140625bba9e7ba2376c5dc310c4",
+      "size": 585,
+      "source": "qml/components/desktopWidgets/stoa-widgets/Small.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8959436001a19f53b54e6b65b7b3801cd26c2d7405fa201640008a5620fa8913",
+      "size": 1232,
+      "source": "qml/components/desktopWidgets/stoa-widgets/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/options/StoaClockOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "317659daf93e71652c568a5c5caa82c04bccd544e7854740de0142f5657b448e",
+      "size": 395,
+      "source": "qml/components/desktopWidgets/stoa-widgets/options/StoaClockOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/options/StoaPosterOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "01a091765eb4bf8d510c5730d220e4c9ee2d675ccf2b0984f9c78f729bf10a68",
+      "size": 292,
+      "source": "qml/components/desktopWidgets/stoa-widgets/options/StoaPosterOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/options/Toggle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "363da98b0c02d41c3f5727bda81171e85b8966af6d6377137c59455cf03b343a",
+      "size": 1915,
+      "source": "qml/components/desktopWidgets/stoa-widgets/options/Toggle.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/stoa-widgets/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ae9c75214ced5ff6f41febbf2282227ec1e8435d600fe2eff823a237797d7a3",
+      "size": 933,
+      "source": "qml/components/desktopWidgets/stoa-widgets/roster.json"
+    },
+    {
+      "destination": "qml/components/dock/stoa-dock/AppKey.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ca9e311015324ee82f9df4ffbd4c799d497131ac23c091ec1e935257028a739e",
+      "size": 3982,
+      "source": "qml/components/dock/stoa-dock/AppKey.qml"
+    },
+    {
+      "destination": "qml/components/dock/stoa-dock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74111d980aa97a4b760c764b4e8d573929f27f093bd1a60c69d50c716c5b5eb4",
+      "size": 539,
+      "source": "qml/components/dock/stoa-dock/Main.qml"
+    },
+    {
+      "destination": "qml/components/dock/stoa-dock/Menu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b2434e24761450fafe33cd2bfbe7d21cfb9f4bfd346d0d2f6fb39ba4dac9b5f",
+      "size": 3164,
+      "source": "qml/components/dock/stoa-dock/Menu.qml"
+    },
+    {
+      "destination": "qml/components/dock/stoa-dock/Strip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "405ce830b6031e3ad3005200ee86c4c2151b8c6292f3247f16cf0c70e361b4ca",
+      "size": 8085,
+      "source": "qml/components/dock/stoa-dock/Strip.qml"
+    },
+    {
+      "destination": "qml/components/dock/stoa-dock/Tag.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b173f523b40584a84aa11c31562367ae9a7d579f6c7913599002c1e60053eda",
+      "size": 674,
+      "source": "qml/components/dock/stoa-dock/Tag.qml"
+    },
+    {
+      "destination": "qml/components/dock/stoa-dock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dd6083711cf941692d03af1d10a2510a22dde05c4709e2ea66c5e70cfb4da852",
+      "size": 209,
+      "source": "qml/components/dock/stoa-dock/component.toml"
+    },
+    {
+      "destination": "qml/components/launcher/stoa-launcher/Apps.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f04bec46121ec6f81dd0611a5168bf9db8bcd654bf89cfd3b43ce3c042b30ef5",
+      "size": 4140,
+      "source": "qml/components/launcher/stoa-launcher/Apps.qml"
+    },
+    {
+      "destination": "qml/components/launcher/stoa-launcher/Index.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9aa9cd24dd6d5932682dd6c68597403d0592bd6efe790e9fca94ede2688af88c",
+      "size": 11679,
+      "source": "qml/components/launcher/stoa-launcher/Index.qml"
+    },
+    {
+      "destination": "qml/components/launcher/stoa-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42797ffcd1c2913edd4551fdc05703585beafc9388633939ca7d0c80e894f2c2",
+      "size": 233,
+      "source": "qml/components/launcher/stoa-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/stoa-launcher/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "06f0524156771bf325ee0ed1d50f97e0626303f0d9cbf61e6fb595c7015dca66",
+      "size": 213,
+      "source": "qml/components/launcher/stoa-launcher/component.toml"
+    },
+    {
+      "destination": "qml/components/lockscreen/stoa-lock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5db0e9a711343b714578f3a17bf243903e3a4d8663da29da399a510bc8b0851d",
+      "size": 9483,
+      "source": "qml/components/lockscreen/stoa-lock/Main.qml"
+    },
+    {
+      "destination": "qml/components/lockscreen/stoa-lock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72f5d70588f04a689de860a6935fa0418a1d5088de4c38970c3559a565c2c9c0",
+      "size": 186,
+      "source": "qml/components/lockscreen/stoa-lock/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/stoa-notification/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a515c5c7a73168260b48e1278651ccdbf4956642814520a6adc4c592fcf8633c",
+      "size": 9230,
+      "source": "qml/components/notification/stoa-notification/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/stoa-notification/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e573b18a8c4e958bf7f4c21f490cfd0e949c818cff0b350fe2230d05e4e0ac9e",
+      "size": 188,
+      "source": "qml/components/notification/stoa-notification/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/stoa-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1380091373e5b4890a72c8d61f5f1fe3d59d525cd929dab92813fef2edc7a8b6",
+      "size": 3558,
+      "source": "qml/components/osd/stoa-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/stoa-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "741ed563c2c5818699859bc1e79c33cd94bb1d2f3486176b5ff76807605652c0",
+      "size": 168,
+      "source": "qml/components/osd/stoa-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/overview/stoa-overview/Frame.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ee077c13db397c8ee3d6cd31924ca7a532e233b4e08731c4fcba79b060e93178",
+      "size": 7577,
+      "source": "qml/components/overview/stoa-overview/Frame.qml"
+    },
+    {
+      "destination": "qml/components/overview/stoa-overview/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "08babc4843a328aa212212ac9014d68b9b4d92cbda17d91affcffbcb74d12733",
+      "size": 75,
+      "source": "qml/components/overview/stoa-overview/Main.qml"
+    },
+    {
+      "destination": "qml/components/overview/stoa-overview/Sheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8f89d81c9ecd5aeb33dc9136d0810c5613cefee25f6cd378e85aa4095d5d3b9",
+      "size": 7315,
+      "source": "qml/components/overview/stoa-overview/Sheet.qml"
+    },
+    {
+      "destination": "qml/components/overview/stoa-overview/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b53849c430b826dfb19d053bad6bb6956655148f25b70eacfbdd9f06207d3867",
+      "size": 191,
+      "source": "qml/components/overview/stoa-overview/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/stoa-polkit/Ask.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "98714f7374d5e93797a01b51637038781739ea528ec8a39c16b2ae440731190f",
+      "size": 7667,
+      "source": "qml/components/polkit/stoa-polkit/Ask.qml"
+    },
+    {
+      "destination": "qml/components/polkit/stoa-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2baaf4ea2a00ea10f10802de005edf763c0beca02c5c09ae54bf10b148af8ff1",
+      "size": 418,
+      "source": "qml/components/polkit/stoa-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/stoa-polkit/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3aa9b89caa5d431a9e964903dbb5ffcec23bec76df065800069a107c6fac38e4",
+      "size": 159,
+      "source": "qml/components/polkit/stoa-polkit/component.toml"
+    },
+    {
+      "destination": "qml/components/powerMenu/stoa-power/Eyes.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "acf4540b2a19c57dbb1c8e06f45b9b6b695469ecf862cfc23b0e0fdd4bf20ff6",
+      "size": 7801,
+      "source": "qml/components/powerMenu/stoa-power/Eyes.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/stoa-power/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45aa51083a367f44974c0e21f0e197473c07db915b9019f2731898d460608d36",
+      "size": 74,
+      "source": "qml/components/powerMenu/stoa-power/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/stoa-power/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4db8b785c715601a49e9c7134aeebcb551dfaae92798eada263577531679e05f",
+      "size": 172,
+      "source": "qml/components/powerMenu/stoa-power/component.toml"
+    },
+    {
+      "destination": "qml/components/recording/stoa-recording/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6834cc43348c4756e2b18f58b58cfa3a8464b374806ed57b7da2e31768f3d2c8",
+      "size": 4139,
+      "source": "qml/components/recording/stoa-recording/Main.qml"
+    },
+    {
+      "destination": "qml/components/recording/stoa-recording/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "49447e76aac6254df1c32357c3faa953534520c8a71ae53eddde17191258cd6f",
+      "size": 161,
+      "source": "qml/components/recording/stoa-recording/component.toml"
+    },
+    {
+      "destination": "qml/components/sidebar/stoa-control/Inbox.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "501dff90ec4c285e0a8ff4b80eecabf1d67d087aa6a3f26f5700f8b50b734778",
+      "size": 6659,
+      "source": "qml/components/sidebar/stoa-control/Inbox.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/stoa-control/Line.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fc67764bc26e925f1cea5cc2d0254fb1ccb5e9c7c14396abf368d98893b6023d",
+      "size": 1698,
+      "source": "qml/components/sidebar/stoa-control/Line.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/stoa-control/Links.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c869413a0a815d2e19e329241d314c022b7c06460f625360eaa64ae75e958d7c",
+      "size": 8185,
+      "source": "qml/components/sidebar/stoa-control/Links.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/stoa-control/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d432218ef8f3698deeb88a2ef82982b80ae3491ec5968aeb095259808afb2f7a",
+      "size": 1077,
+      "source": "qml/components/sidebar/stoa-control/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/stoa-control/Sheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6a4e3a9c2346cfcdb313abe308745a9d619ef4b4fc069c5ce5eb9c05fba00eca",
+      "size": 4707,
+      "source": "qml/components/sidebar/stoa-control/Sheet.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/stoa-control/Switches.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9ab4fafd982b46ee23f9db3ffbc1af9ab905060e1e98c859cd04c4eca21274cd",
+      "size": 12666,
+      "source": "qml/components/sidebar/stoa-control/Switches.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/stoa-control/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52e8bfc1c73ac4081193867f07916fe1bfd1d92b0b99d3e284d526e5063f2467",
+      "size": 162,
+      "source": "qml/components/sidebar/stoa-control/component.toml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/stoa-wallpapers/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5e8a0ddac21425d73ab390105d3fe27dda3ebc5ec8022c6068cf20347efec96d",
+      "size": 76,
+      "source": "qml/components/wallpaperPicker/stoa-wallpapers/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/stoa-wallpapers/Proofs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36ba1c2ca6ec7c69057ee692a3259e884c50ff5466a3bed8b174e0825a89acde",
+      "size": 9528,
+      "source": "qml/components/wallpaperPicker/stoa-wallpapers/Proofs.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/stoa-wallpapers/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0dd826a90f4083f6cf0561795ee7d66b55ca2bf13dd9ce06d97628813a64bb5a",
+      "size": 172,
+      "source": "qml/components/wallpaperPicker/stoa-wallpapers/component.toml"
+    },
+    {
+      "destination": "qml/kit/Barcode.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4059d5718c22815c5adb600f577b3f3d68c711027fdace53113a273c4f6c177a",
+      "size": 2698,
+      "source": "qml/kit/Barcode.qml"
+    },
+    {
+      "destination": "qml/kit/Bust.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6345225bf9f87559ef0a408c9d34c5ade08758db06f515a686b68f22823e071",
+      "size": 1567,
+      "source": "qml/kit/Bust.qml"
+    },
+    {
+      "destination": "qml/kit/Controller.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "94e962ddeb5a5c9b042736c6b7838a3038d693575393ff3dd428f20d25210454",
+      "size": 1158,
+      "source": "qml/kit/Controller.qml"
+    },
+    {
+      "destination": "qml/kit/Dust.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "77eb5c2572e4c1b4c6d499954e3ca39bf74850c931c119a10955a93e2fc1d1f5",
+      "size": 262,
+      "source": "qml/kit/Dust.qml"
+    },
+    {
+      "destination": "qml/kit/Etching.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3ccf96b64572d873f4c49db2dad3de9c77a436ed5b20b063668026fab51b8d0",
+      "size": 2308,
+      "source": "qml/kit/Etching.qml"
+    },
+    {
+      "destination": "qml/kit/Field.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2cda0974c142e1c5ca5efcdbb67d8152cf56e5318e2c84bad34ed5ff9db658f1",
+      "size": 1402,
+      "source": "qml/kit/Field.qml"
+    },
+    {
+      "destination": "qml/kit/Flip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f1e93a787a4dd7b32d221cf203b59e96f37160eb159ea76d3cc46c2718c8cd4a",
+      "size": 911,
+      "source": "qml/kit/Flip.qml"
+    },
+    {
+      "destination": "qml/kit/Globe.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79417ea9182c2e6f4b6c9bc34f50a7f7ce682af556c36b24147e260cb1e83fd2",
+      "size": 1914,
+      "source": "qml/kit/Globe.qml"
+    },
+    {
+      "destination": "qml/kit/Hatch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "71357b1a0af2204284acb912ade0d44eb8c9b7c0c44be1b8f5c58a3512823407",
+      "size": 665,
+      "source": "qml/kit/Hatch.qml"
+    },
+    {
+      "destination": "qml/kit/Horse.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "43d7e0eeec8cf47efb6238b92e4ed7a346a63753640f99738ad37af2901211c8",
+      "size": 1097,
+      "source": "qml/kit/Horse.qml"
+    },
+    {
+      "destination": "qml/kit/Icon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "983f372e15990c72273e9d2866ea8f35c4daabcc3d359b25ca5e47a836c6871e",
+      "size": 463,
+      "source": "qml/kit/Icon.qml"
+    },
+    {
+      "destination": "qml/kit/Key.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e89bb8c7027c80270e1c006ca647177417183409a35cf654e842b1491c8a663b",
+      "size": 2346,
+      "source": "qml/kit/Key.qml"
+    },
+    {
+      "destination": "qml/kit/Leaf.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "509f9aa877d91722ba748d6c549e550bf749c1cdef09f22a7d6276f692ce0712",
+      "size": 2269,
+      "source": "qml/kit/Leaf.qml"
+    },
+    {
+      "destination": "qml/kit/Look.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3dbba8102a10ecbc023e3a8ff005a7680ea1a32f25423817775d5538bdbb5757",
+      "size": 3140,
+      "source": "qml/kit/Look.qml"
+    },
+    {
+      "destination": "qml/kit/Marks.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "37e497535847f8d1f1081f24870c864dd33b848dd855b1d111980e9cb138bfa7",
+      "size": 900,
+      "source": "qml/kit/Marks.qml"
+    },
+    {
+      "destination": "qml/kit/Mini.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e02ddfe70cff9bb95af6ed4aa8f059e858d314c543f6fdaeb9b4cbab92b0bad9",
+      "size": 711,
+      "source": "qml/kit/Mini.qml"
+    },
+    {
+      "destination": "qml/kit/Moon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5218a8ec5bae5d560097f4f55670c6bbd946e9fa178b7f1b63d2acaf85d067c8",
+      "size": 1317,
+      "source": "qml/kit/Moon.qml"
+    },
+    {
+      "destination": "qml/kit/Plate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c7f7f09ac3c6dfbc7a9fe8f6c1a907a62d1f9b63f7f2e50bd63117d8239bdb0a",
+      "size": 988,
+      "source": "qml/kit/Plate.qml"
+    },
+    {
+      "destination": "qml/kit/Posters.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "434681a289814bc591134eae512802c6cc73c17225a8ffd769a99702af49922a",
+      "size": 4455,
+      "source": "qml/kit/Posters.qml"
+    },
+    {
+      "destination": "qml/kit/Prefs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "351840a975b9398684f45d6f76cb032d632e92879fca56916b5c117fcda8f0f5",
+      "size": 2912,
+      "source": "qml/kit/Prefs.qml"
+    },
+    {
+      "destination": "qml/kit/Press.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ed158affa146d63bf3f80e33d13d2bb4827667490668a2f0812a7b4d8a158ff",
+      "size": 721,
+      "source": "qml/kit/Press.qml"
+    },
+    {
+      "destination": "qml/kit/Rake.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "47fe672846916601a546ebb6ed7617dd1c03a747d415bb8dfee118108304912e",
+      "size": 2525,
+      "source": "qml/kit/Rake.qml"
+    },
+    {
+      "destination": "qml/kit/Reserve.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f774de7010c703d9aba9bfe455cf5cc643f01a32674bc37696bbac9fbf28892",
+      "size": 602,
+      "source": "qml/kit/Reserve.qml"
+    },
+    {
+      "destination": "qml/kit/Roll.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1e4281e30ca41a36a25d5cbbc1f77197aab26ce1a5c68448b63b975fc7aa70ff",
+      "size": 621,
+      "source": "qml/kit/Roll.qml"
+    },
+    {
+      "destination": "qml/kit/Say.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1b893a6b57343d57bae9b81692c53ffb79bd13583ecea4c4596d16aedb8e9be2",
+      "size": 1122,
+      "source": "qml/kit/Say.qml"
+    },
+    {
+      "destination": "qml/kit/Scrawl.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6550b64a0ac95a263325c310317a8a6693739a6f06ac9c20e0c9126f733fcc71",
+      "size": 4601,
+      "source": "qml/kit/Scrawl.qml"
+    },
+    {
+      "destination": "qml/kit/Slip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f97d7c2320dd5fac89094d27a4c46dd958188cbb5fb1a1d6eb53346623feae86",
+      "size": 566,
+      "source": "qml/kit/Slip.qml"
+    },
+    {
+      "destination": "qml/kit/Spark.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "773ec8c590a36d5b086d60bc50668bd8e29c7b33b9bb9bbad2bebbc45189d1dc",
+      "size": 1291,
+      "source": "qml/kit/Spark.qml"
+    },
+    {
+      "destination": "qml/kit/Stagehand.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c2263eb2befab5711d629ef8f657d405d7571c4fc13ab67519e52dc8b7a6391b",
+      "size": 1759,
+      "source": "qml/kit/Stagehand.qml"
+    },
+    {
+      "destination": "qml/kit/Tabs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "be1876c08966fdbdaa6e57a81f8c85d12de6fdefb2eb4cf91183b42688c79861",
+      "size": 1392,
+      "source": "qml/kit/Tabs.qml"
+    },
+    {
+      "destination": "qml/kit/Tally.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2cfdc3e10ffb24c4e3efae648a32568d86be9c365e3949ef0956f99ac4323717",
+      "size": 1144,
+      "source": "qml/kit/Tally.qml"
+    },
+    {
+      "destination": "qml/kit/Target.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4730b9a921444e226093abe1d18ce367e12f8a4cea76c42edb9523b47214c4c9",
+      "size": 1268,
+      "source": "qml/kit/Target.qml"
+    },
+    {
+      "destination": "qml/kit/Ticker.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f6db3ac91a7b3719305aedf45956ae0e67fa468d442cdd9c2b8468b6dfab925",
+      "size": 1089,
+      "source": "qml/kit/Ticker.qml"
+    },
+    {
+      "destination": "qml/kit/Wave.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ad6feb8405a7ca41a46b9b2425f836bddd0d6c688cdf053287ab1f80226ea885",
+      "size": 1169,
+      "source": "qml/kit/Wave.qml"
+    },
+    {
+      "destination": "qml/kit/Worn.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "13c18f5a077b076aeb0e8f5a16440f7a3797eb88e02cc6513e6688c003dacb65",
+      "size": 2387,
+      "source": "qml/kit/Worn.qml"
+    },
+    {
+      "destination": "qml/kit/print.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d13c158b82f2854e74a4229d091e5e51e129ad9005c4732e4d727ac10178b1f",
+      "size": 2870,
+      "source": "qml/kit/print.frag"
+    },
+    {
+      "destination": "qml/kit/print.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5fed14178d9d6cb121cc2a5b8bd0ad445f6b8fb968423fb0c32fb4fbd691998",
+      "size": 7021,
+      "source": "qml/kit/print.frag.qsb"
+    },
+    {
+      "destination": "qml/kit/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31e906085c4f78dc6a030c854b5862106f43028f35aa5374840ab4c86fe60be3",
+      "size": 744,
+      "source": "qml/kit/qmldir"
+    },
+    {
+      "destination": "qml/kit/worn.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "735c80c76845e97d323f3c64e4903ce615387943dbc77c887154b32d28c27d8c",
+      "size": 1161,
+      "source": "qml/kit/worn.frag"
+    },
+    {
+      "destination": "qml/kit/worn.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ad67fc1898c6b6e1d289666787d9fb0df30d470e02cbbd89ae2cc2b5b0aebf6c",
+      "size": 3382,
+      "source": "qml/kit/worn.frag.qsb"
+    },
+    {
+      "destination": "qml/settings/AboutPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b28c5405f8f672c957cedc9241fbae0ae30a2eb85642c1fab3e101c9755c0bda",
+      "size": 6447,
+      "source": "qml/settings/AboutPage.qml"
+    },
+    {
+      "destination": "qml/settings/BarPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05265e01b1024acbc7d34dd59b0db8ed5ed24d1dbf20b6d25d481da4684739e6",
+      "size": 960,
+      "source": "qml/settings/BarPage.qml"
+    },
+    {
+      "destination": "qml/settings/BoardPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "112aa79f869134f584e70536186931671d4e9820104a918938effeeaab093821",
+      "size": 1241,
+      "source": "qml/settings/BoardPage.qml"
+    },
+    {
+      "destination": "qml/settings/Choice.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e8327414b98609335600fd137d934b29f1d283a0ff3fe8fa06c9dbe7accd468e",
+      "size": 338,
+      "source": "qml/settings/Choice.qml"
+    },
+    {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "02369e4cda43928485d5ce49106889d8475ae723af1fec20c959a8ebd854c2b0",
+      "size": 4536,
+      "source": "qml/settings/Main.qml"
+    },
+    {
+      "destination": "qml/settings/MotionPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fd80a8c987a66107b5869eb98b5579c344bbccba8afdd3f835b8cee85e23f93",
+      "size": 1062,
+      "source": "qml/settings/MotionPage.qml"
+    },
+    {
+      "destination": "qml/settings/PosterPage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f9936c59f0906229e09d1207c0c44e2654b9bf1e906de3e015750e3ffe9e11e7",
+      "size": 2307,
+      "source": "qml/settings/PosterPage.qml"
+    },
+    {
+      "destination": "qml/settings/Range.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec504c3a89b72240fdf11de69ee5e97f97ff4d74fe00b3ab88ada0bc7e9c82f7",
+      "size": 480,
+      "source": "qml/settings/Range.qml"
+    },
+    {
+      "destination": "qml/settings/Row_.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db9e49372ec652eab025ab9b22e678220d5832ca36f9ee335a26c49f836cefc8",
+      "size": 892,
+      "source": "qml/settings/Row_.qml"
+    },
+    {
+      "destination": "qml/settings/Tick.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c198233359f3b841e419db90ddaa8d59d6922434a44291c04e96c580ffac641b",
+      "size": 174,
+      "source": "qml/settings/Tick.qml"
+    },
+    {
+      "destination": "qml/stage/Board.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f1dbaa49ce18bd96f2eb02d7005c568753e5e4208ff3125df7dd94a8155f68f7",
+      "size": 16816,
+      "source": "qml/stage/Board.qml"
+    },
+    {
+      "destination": "qml/stage/Cell.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "537135e6057f6950810fda96d0fdc8be5c5db784b191078f5eff92f72b779200",
+      "size": 1292,
+      "source": "qml/stage/Cell.qml"
+    },
+    {
+      "destination": "qml/stage/Orbit.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "69ab88e678cee61c2cb44e15feb308b33b77147cde2ace064dd5412f6cdbf52f",
+      "size": 2272,
+      "source": "qml/stage/Orbit.qml"
+    },
+    {
+      "destination": "qml/stage/Poster.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "27fbaa588ebe6a6089116aea79085c85cdb700432ffb2914621246d5973aa0f1",
+      "size": 13230,
+      "source": "qml/stage/Poster.qml"
+    },
+    {
+      "destination": "qml/stage/Stage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "37b16be91ab64d25fb81c0ecc5a9ed3360db4456149ca2a63142bd50e45ac825",
+      "size": 3709,
+      "source": "qml/stage/Stage.qml"
+    },
+    {
+      "destination": "qml/stage/Tunnel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50035aaeac6c19cfa7b57c01720896fab73d88e0e82efc91605414af3dbdef14",
+      "size": 1298,
+      "source": "qml/stage/Tunnel.qml"
+    },
+    {
+      "destination": "screenshots/control.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ce506a922370982cabdc275367458539ae63693d99d726b409d545cb23629dd",
+      "size": 427464,
+      "source": "screenshots/control.webp"
+    },
+    {
+      "destination": "screenshots/launcher.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "547ba78f8fc494518b10b5ae1213914ce30d37c68a83bc8562a66d5ccf8ceebb",
+      "size": 203106,
+      "source": "screenshots/launcher.webp"
+    },
+    {
+      "destination": "screenshots/lock.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8297cbed21c8043bb0d798ef505b28a82ebff53fe81f44677bc2fad23dce3cf4",
+      "size": 527136,
+      "source": "screenshots/lock.webp"
+    },
+    {
+      "destination": "screenshots/overview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4063e840f0641aa889d8abb9a5167d9131afc13d780cf382c61706c7a8b72dfe",
+      "size": 162750,
+      "source": "screenshots/overview.webp"
+    },
+    {
+      "destination": "screenshots/paper.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "918fc637094ab6a0cb22b660d2c3b3a8b2239eb98eeeec375552da52ac685298",
+      "size": 296358,
+      "source": "screenshots/paper.webp"
+    },
+    {
+      "destination": "screenshots/power.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9120b3b6c03192ef3e49e2882e5f7c3d6b92c9fa24acac1f9d60071d019c1c9",
+      "size": 253560,
+      "source": "screenshots/power.webp"
+    },
+    {
+      "destination": "screenshots/shortcuts.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4501312cb7dc077e78a1a0e242da40242f77a1dfff66171fd2c1475a1f1105a1",
+      "size": 137664,
+      "source": "screenshots/shortcuts.webp"
+    },
+    {
+      "destination": "screenshots/silence.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "88835c800c74b8245d0eac42611c7785f212190a28a67abe183bec06e64301eb",
+      "size": 319848,
+      "source": "screenshots/silence.webp"
+    }
+  ],
+  "id": "stoa",
+  "parts": {
+    "bar": {
+      "bytes": 7155278,
+      "files": [
+        "qml/components/bar/stoa/Bell.qml",
+        "qml/components/bar/stoa/CalendarSlip.qml",
+        "qml/components/bar/stoa/Clock.qml",
+        "qml/components/bar/stoa/Front.qml",
+        "qml/components/bar/stoa/Level.qml",
+        "qml/components/bar/stoa/Main.qml",
+        "qml/components/bar/stoa/MediaSlip.qml",
+        "qml/components/bar/stoa/Popout.qml",
+        "qml/components/bar/stoa/Spaces.qml",
+        "qml/components/bar/stoa/Tray.qml",
+        "qml/components/bar/stoa/TraySlip.qml",
+        "qml/settings/AboutPage.qml",
+        "qml/settings/BarPage.qml",
+        "qml/settings/BoardPage.qml",
+        "qml/settings/Choice.qml",
+        "qml/settings/Main.qml",
+        "qml/settings/MotionPage.qml",
+        "qml/settings/PosterPage.qml",
+        "qml/settings/Range.qml",
+        "qml/settings/Row_.qml",
+        "qml/settings/Tick.qml"
+      ]
+    },
+    "cheatsheet/stoa-cheatsheet": {
+      "bytes": 7113630,
+      "files": [
+        "qml/components/cheatsheet/stoa-cheatsheet/Broadsheet.qml",
+        "qml/components/cheatsheet/stoa-cheatsheet/Main.qml"
+      ]
+    },
+    "clipboard/stoa-clipboard": {
+      "bytes": 7115113,
+      "files": [
+        "qml/components/clipboard/stoa-clipboard/Ledger.qml",
+        "qml/components/clipboard/stoa-clipboard/Main.qml"
+      ]
+    },
+    "colorscheme/stoa-ink": {
+      "bytes": 7104381,
+      "files": [
+        "data/colorschemes/stoa-ink.json"
+      ]
+    },
+    "colorscheme/stoa-paper": {
+      "bytes": 7104000,
+      "files": [
+        "data/colorschemes/stoa-paper.json"
+      ]
+    },
+    "core": {
+      "bytes": 7103615,
+      "files": [
+        "LICENSE",
+        "NOTICE",
+        "PROVENANCE.txt",
+        "README.md",
+        "data/art/abdiel.webp",
+        "data/art/antinous.webp",
+        "data/art/clytie.webp",
+        "data/art/deathmask.webp",
+        "data/art/dust.webp",
+        "data/art/eyes-antinous.webp",
+        "data/art/eyes-faustina.webp",
+        "data/art/eyes-gallus.webp",
+        "data/art/eyes-hadrian.webp",
+        "data/art/eyes-hood.webp",
+        "data/art/eyes-mignon.webp",
+        "data/art/eyes-noble.webp",
+        "data/art/eyes-stern.webp",
+        "data/art/gallus.webp",
+        "data/art/hand.webp",
+        "data/art/hood.webp",
+        "data/art/horse.webp",
+        "data/art/medusa.webp",
+        "data/art/mignon.webp",
+        "data/art/moon.webp",
+        "data/art/noble.webp",
+        "data/art/philosopher.webp",
+        "data/art/silence.webp",
+        "data/art/trajan.webp",
+        "data/art/venus.webp",
+        "data/art/vespasian.webp",
+        "data/art/wear.webp",
+        "data/art/youth.webp",
+        "data/credits.json",
+        "data/fonts/Archivo.ttf",
+        "data/fonts/Imbue-Display.ttf",
+        "data/fonts/LeagueGothic.ttf",
+        "data/fonts/OFL-Archivo.txt",
+        "data/fonts/OFL-Imbue.txt",
+        "data/fonts/OFL-LeagueGothic.txt",
+        "data/fonts/OFL-ZenKaku.txt",
+        "data/fonts/ZenKakuGothicNew-Black-Stoa.ttf",
+        "item.toml",
+        "qml/kit/Barcode.qml",
+        "qml/kit/Bust.qml",
+        "qml/kit/Controller.qml",
+        "qml/kit/Dust.qml",
+        "qml/kit/Etching.qml",
+        "qml/kit/Field.qml",
+        "qml/kit/Flip.qml",
+        "qml/kit/Globe.qml",
+        "qml/kit/Hatch.qml",
+        "qml/kit/Horse.qml",
+        "qml/kit/Icon.qml",
+        "qml/kit/Key.qml",
+        "qml/kit/Leaf.qml",
+        "qml/kit/Look.qml",
+        "qml/kit/Marks.qml",
+        "qml/kit/Mini.qml",
+        "qml/kit/Moon.qml",
+        "qml/kit/Plate.qml",
+        "qml/kit/Posters.qml",
+        "qml/kit/Prefs.qml",
+        "qml/kit/Press.qml",
+        "qml/kit/Rake.qml",
+        "qml/kit/Reserve.qml",
+        "qml/kit/Roll.qml",
+        "qml/kit/Say.qml",
+        "qml/kit/Scrawl.qml",
+        "qml/kit/Slip.qml",
+        "qml/kit/Spark.qml",
+        "qml/kit/Stagehand.qml",
+        "qml/kit/Tabs.qml",
+        "qml/kit/Tally.qml",
+        "qml/kit/Target.qml",
+        "qml/kit/Ticker.qml",
+        "qml/kit/Wave.qml",
+        "qml/kit/Worn.qml",
+        "qml/kit/print.frag",
+        "qml/kit/print.frag.qsb",
+        "qml/kit/qmldir",
+        "qml/kit/worn.frag",
+        "qml/kit/worn.frag.qsb"
+      ]
+    },
+    "desktop": {
+      "bytes": 10136460,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/colorschemes/stoa-ink.json",
+        "data/colorschemes/stoa-paper.json",
+        "data/keybindings.json",
+        "data/presets/stoa-default.json",
+        "data/settings/stoa-settings.json",
+        "preview.webp",
+        "qml/Scene.qml",
+        "qml/components/bar/stoa/Bell.qml",
+        "qml/components/bar/stoa/CalendarSlip.qml",
+        "qml/components/bar/stoa/Clock.qml",
+        "qml/components/bar/stoa/Front.qml",
+        "qml/components/bar/stoa/Level.qml",
+        "qml/components/bar/stoa/Main.qml",
+        "qml/components/bar/stoa/MediaSlip.qml",
+        "qml/components/bar/stoa/Popout.qml",
+        "qml/components/bar/stoa/Spaces.qml",
+        "qml/components/bar/stoa/Tray.qml",
+        "qml/components/bar/stoa/TraySlip.qml",
+        "qml/components/cheatsheet/stoa-cheatsheet/Broadsheet.qml",
+        "qml/components/cheatsheet/stoa-cheatsheet/Main.qml",
+        "qml/components/cheatsheet/stoa-cheatsheet/component.toml",
+        "qml/components/clipboard/stoa-clipboard/Ledger.qml",
+        "qml/components/clipboard/stoa-clipboard/Main.qml",
+        "qml/components/clipboard/stoa-clipboard/component.toml",
+        "qml/components/desktopWidgets/stoa-widgets/Card.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Clock.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Heads.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Month.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Player.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Sky.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Small.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Widget.qml",
+        "qml/components/desktopWidgets/stoa-widgets/options/StoaClockOptions.qml",
+        "qml/components/desktopWidgets/stoa-widgets/options/StoaPosterOptions.qml",
+        "qml/components/desktopWidgets/stoa-widgets/options/Toggle.qml",
+        "qml/components/desktopWidgets/stoa-widgets/roster.json",
+        "qml/components/dock/stoa-dock/AppKey.qml",
+        "qml/components/dock/stoa-dock/Main.qml",
+        "qml/components/dock/stoa-dock/Menu.qml",
+        "qml/components/dock/stoa-dock/Strip.qml",
+        "qml/components/dock/stoa-dock/Tag.qml",
+        "qml/components/dock/stoa-dock/component.toml",
+        "qml/components/launcher/stoa-launcher/Apps.qml",
+        "qml/components/launcher/stoa-launcher/Index.qml",
+        "qml/components/launcher/stoa-launcher/Main.qml",
+        "qml/components/launcher/stoa-launcher/component.toml",
+        "qml/components/lockscreen/stoa-lock/Main.qml",
+        "qml/components/lockscreen/stoa-lock/component.toml",
+        "qml/components/notification/stoa-notification/Main.qml",
+        "qml/components/notification/stoa-notification/component.toml",
+        "qml/components/osd/stoa-osd/Main.qml",
+        "qml/components/osd/stoa-osd/component.toml",
+        "qml/components/overview/stoa-overview/Frame.qml",
+        "qml/components/overview/stoa-overview/Main.qml",
+        "qml/components/overview/stoa-overview/Sheet.qml",
+        "qml/components/overview/stoa-overview/component.toml",
+        "qml/components/polkit/stoa-polkit/Ask.qml",
+        "qml/components/polkit/stoa-polkit/Main.qml",
+        "qml/components/polkit/stoa-polkit/component.toml",
+        "qml/components/powerMenu/stoa-power/Eyes.qml",
+        "qml/components/powerMenu/stoa-power/Main.qml",
+        "qml/components/powerMenu/stoa-power/component.toml",
+        "qml/components/recording/stoa-recording/Main.qml",
+        "qml/components/recording/stoa-recording/component.toml",
+        "qml/components/sidebar/stoa-control/Inbox.qml",
+        "qml/components/sidebar/stoa-control/Line.qml",
+        "qml/components/sidebar/stoa-control/Links.qml",
+        "qml/components/sidebar/stoa-control/Main.qml",
+        "qml/components/sidebar/stoa-control/Sheet.qml",
+        "qml/components/sidebar/stoa-control/Switches.qml",
+        "qml/components/sidebar/stoa-control/component.toml",
+        "qml/components/wallpaperPicker/stoa-wallpapers/Main.qml",
+        "qml/components/wallpaperPicker/stoa-wallpapers/Proofs.qml",
+        "qml/components/wallpaperPicker/stoa-wallpapers/component.toml",
+        "qml/settings/AboutPage.qml",
+        "qml/settings/BarPage.qml",
+        "qml/settings/BoardPage.qml",
+        "qml/settings/Choice.qml",
+        "qml/settings/Main.qml",
+        "qml/settings/MotionPage.qml",
+        "qml/settings/PosterPage.qml",
+        "qml/settings/Range.qml",
+        "qml/settings/Row_.qml",
+        "qml/settings/Tick.qml",
+        "qml/stage/Board.qml",
+        "qml/stage/Cell.qml",
+        "qml/stage/Orbit.qml",
+        "qml/stage/Poster.qml",
+        "qml/stage/Stage.qml",
+        "qml/stage/Tunnel.qml",
+        "screenshots/control.webp",
+        "screenshots/launcher.webp",
+        "screenshots/lock.webp",
+        "screenshots/overview.webp",
+        "screenshots/paper.webp",
+        "screenshots/power.webp",
+        "screenshots/shortcuts.webp",
+        "screenshots/silence.webp"
+      ]
+    },
+    "desktopWidgets/stoa-widgets": {
+      "bytes": 7115896,
+      "files": [
+        "qml/components/desktopWidgets/stoa-widgets/Card.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Clock.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Heads.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Month.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Player.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Sky.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Small.qml",
+        "qml/components/desktopWidgets/stoa-widgets/Widget.qml",
+        "qml/components/desktopWidgets/stoa-widgets/options/StoaClockOptions.qml",
+        "qml/components/desktopWidgets/stoa-widgets/options/StoaPosterOptions.qml",
+        "qml/components/desktopWidgets/stoa-widgets/options/Toggle.qml",
+        "qml/components/desktopWidgets/stoa-widgets/roster.json"
+      ]
+    },
+    "dock/stoa-dock": {
+      "bytes": 7120059,
+      "files": [
+        "qml/components/dock/stoa-dock/AppKey.qml",
+        "qml/components/dock/stoa-dock/Main.qml",
+        "qml/components/dock/stoa-dock/Menu.qml",
+        "qml/components/dock/stoa-dock/Strip.qml",
+        "qml/components/dock/stoa-dock/Tag.qml"
+      ]
+    },
+    "launcher/stoa-launcher": {
+      "bytes": 7119667,
+      "files": [
+        "qml/components/launcher/stoa-launcher/Apps.qml",
+        "qml/components/launcher/stoa-launcher/Index.qml",
+        "qml/components/launcher/stoa-launcher/Main.qml"
+      ]
+    },
+    "lockscreen/stoa-lock": {
+      "bytes": 7113098,
+      "files": [
+        "qml/components/lockscreen/stoa-lock/Main.qml"
+      ]
+    },
+    "notification/stoa-notification": {
+      "bytes": 7112845,
+      "files": [
+        "qml/components/notification/stoa-notification/Main.qml"
+      ]
+    },
+    "osd/stoa-osd": {
+      "bytes": 7107173,
+      "files": [
+        "qml/components/osd/stoa-osd/Main.qml"
+      ]
+    },
+    "overview/stoa-overview": {
+      "bytes": 7118582,
+      "files": [
+        "qml/components/overview/stoa-overview/Frame.qml",
+        "qml/components/overview/stoa-overview/Main.qml",
+        "qml/components/overview/stoa-overview/Sheet.qml"
+      ]
+    },
+    "polkit/stoa-polkit": {
+      "bytes": 7111700,
+      "files": [
+        "qml/components/polkit/stoa-polkit/Ask.qml",
+        "qml/components/polkit/stoa-polkit/Main.qml"
+      ]
+    },
+    "powerMenu/stoa-power": {
+      "bytes": 7111490,
+      "files": [
+        "qml/components/powerMenu/stoa-power/Eyes.qml",
+        "qml/components/powerMenu/stoa-power/Main.qml"
+      ]
+    },
+    "preset/stoa-default": {
+      "bytes": 7104418,
+      "files": [
+        "data/presets/stoa-default.json"
+      ]
+    },
+    "recording/stoa-recording": {
+      "bytes": 7107754,
+      "files": [
+        "qml/components/recording/stoa-recording/Main.qml"
+      ]
+    },
+    "settings/stoa-settings": {
+      "bytes": 7111208,
+      "files": [
+        "data/settings/stoa-settings.json"
+      ]
+    },
+    "sidebar/stoa-control": {
+      "bytes": 7138607,
+      "files": [
+        "qml/components/sidebar/stoa-control/Inbox.qml",
+        "qml/components/sidebar/stoa-control/Line.qml",
+        "qml/components/sidebar/stoa-control/Links.qml",
+        "qml/components/sidebar/stoa-control/Main.qml",
+        "qml/components/sidebar/stoa-control/Sheet.qml",
+        "qml/components/sidebar/stoa-control/Switches.qml"
+      ]
+    },
+    "wallpaperPicker/stoa-wallpapers": {
+      "bytes": 7113219,
+      "files": [
+        "qml/components/wallpaperPicker/stoa-wallpapers/Main.qml",
+        "qml/components/wallpaperPicker/stoa-wallpapers/Proofs.qml"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barEntry": "qml/components/bar/stoa/Main.qml",
+    "entry": "qml/Scene.qml",
+    "env": {},
+    "fonts": [
+      {
+        "family": "Archivo",
+        "files": [
+          "data/fonts/Archivo.ttf"
+        ],
+        "license": "OFL-1.1",
+        "licenseFile": "data/fonts/OFL-Archivo.txt"
+      }
+    ],
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "cheatsheet": [
+        {
+          "description": "The shortcuts set as a typographic poster with giant keys.",
+          "entry": "qml/components/cheatsheet/stoa-cheatsheet/Main.qml",
+          "id": "stoa-cheatsheet",
+          "name": "Stoa Broadsheet"
+        }
+      ],
+      "clipboard": [
+        {
+          "description": "What you copied as a numbered ledger with a large proof beside it.",
+          "entry": "qml/components/clipboard/stoa-clipboard/Main.qml",
+          "id": "stoa-clipboard",
+          "name": "Stoa Ledger"
+        }
+      ],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#C8102E",
+              "mOnError": "#FFFFFF",
+              "mOnPrimary": "#0A0A0A",
+              "mOnSecondary": "#0A0A0A",
+              "mOnSurface": "#ECECE8",
+              "mOnSurfaceVariant": "#A8A8A3",
+              "mOnTertiary": "#0A0A0A",
+              "mOutline": "#4A4A48",
+              "mPrimary": "#ECECE8",
+              "mSecondary": "#B9B9B4",
+              "mShadow": "#000000",
+              "mSurface": "#0B0B0B",
+              "mSurfaceVariant": "#1B1B1A",
+              "mTertiary": "#8C8C88"
+            },
+            "light": {
+              "mError": "#C8102E",
+              "mOnError": "#FFFFFF",
+              "mOnPrimary": "#F4F4F2",
+              "mOnSecondary": "#F4F4F2",
+              "mOnSurface": "#111111",
+              "mOnSurfaceVariant": "#4A4A47",
+              "mOnTertiary": "#F4F4F2",
+              "mOutline": "#9A9A96",
+              "mPrimary": "#111111",
+              "mSecondary": "#3C3C3A",
+              "mShadow": "#000000",
+              "mSurface": "#EDEDEB",
+              "mSurfaceVariant": "#DBDBD8",
+              "mTertiary": "#62625F"
+            }
+          },
+          "description": "Black ground, warm white ink.",
+          "file": "data/colorschemes/stoa-ink.json",
+          "id": "stoa-ink",
+          "name": "Stoa Ink"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#C8102E",
+              "mOnError": "#FFFFFF",
+              "mOnPrimary": "#F4F4F2",
+              "mOnSecondary": "#F4F4F2",
+              "mOnSurface": "#111111",
+              "mOnSurfaceVariant": "#4A4A47",
+              "mOnTertiary": "#F4F4F2",
+              "mOutline": "#9A9A96",
+              "mPrimary": "#111111",
+              "mSecondary": "#3C3C3A",
+              "mShadow": "#000000",
+              "mSurface": "#EDEDEB",
+              "mSurfaceVariant": "#DBDBD8",
+              "mTertiary": "#62625F"
+            }
+          },
+          "description": "White paper, black ink.",
+          "file": "data/colorschemes/stoa-paper.json",
+          "id": "stoa-paper",
+          "name": "Stoa Paper"
+        }
+      ],
+      "desktopWidgets": [
+        {
+          "description": "A worn clock, a small poster, three marble heads for the load, a player, the month and tonight's moon.",
+          "id": "stoa-widgets",
+          "name": "Stoa Widgets",
+          "options": "qml/components/desktopWidgets/stoa-widgets/options",
+          "roster": "qml/components/desktopWidgets/stoa-widgets/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "schedule",
+              "id": "clock",
+              "kind": "face",
+              "label": "Stoa Clock",
+              "prefix": "stoaClock",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "image",
+              "id": "poster",
+              "kind": "face",
+              "label": "Stoa Poster",
+              "prefix": "stoaPoster",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "monitoring",
+              "id": "heads",
+              "kind": "face",
+              "label": "Stoa Heads",
+              "prefix": "stoaHeads",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "music_note",
+              "id": "player",
+              "kind": "face",
+              "label": "Stoa Player",
+              "prefix": "stoaPlayer",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "calendar_month",
+              "id": "month",
+              "kind": "face",
+              "label": "Stoa Month",
+              "prefix": "stoaMonth",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "dark_mode",
+              "id": "moon",
+              "kind": "face",
+              "label": "Stoa Moon",
+              "prefix": "stoaMoon",
+              "sizes": [
+                "default"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/stoa-widgets/Widget.qml"
+        }
+      ],
+      "dock": [
+        {
+          "description": "Apps printed in black and white on a thin strip, windows counted in hand-drawn tally marks, the app in front circled.",
+          "entry": "qml/components/dock/stoa-dock/Main.qml",
+          "id": "stoa-dock",
+          "name": "Stoa Dock"
+        }
+      ],
+      "launcher": [
+        {
+          "description": "What you type becomes the headline; the apps are an index in giant condensed type, the chosen one printed large in dots.",
+          "entry": "qml/components/launcher/stoa-launcher/Main.qml",
+          "id": "stoa-launcher",
+          "name": "Stoa Index"
+        }
+      ],
+      "lockscreen": [
+        {
+          "description": "A hooded marble head asks for silence beside a giant clock; each character is a pen stroke.",
+          "entry": "qml/components/lockscreen/stoa-lock/Main.qml",
+          "id": "stoa-lock",
+          "name": "Stoa Silence"
+        }
+      ],
+      "notification": [
+        {
+          "description": "Each message is a torn ticket with a printed picture and a barcode stub; urgent ones are red.",
+          "entry": "qml/components/notification/stoa-notification/Main.qml",
+          "id": "stoa-notification",
+          "name": "Stoa Tickets"
+        }
+      ],
+      "osd": [
+        {
+          "description": "A giant condensed number and a row of hairlines that stand up to the level.",
+          "entry": "qml/components/osd/stoa-osd/Main.qml",
+          "id": "stoa-osd",
+          "name": "Stoa Level"
+        }
+      ],
+      "overview": [
+        {
+          "description": "Every workspace as a frame on a contact sheet, the chosen one ringed in red grease pencil.",
+          "entry": "qml/components/overview/stoa-overview/Main.qml",
+          "id": "stoa-overview",
+          "name": "Stoa Contact Sheet"
+        }
+      ],
+      "polkit": [
+        {
+          "description": "The password request as a printed warrant with a statue looking on.",
+          "entry": "qml/components/polkit/stoa-polkit/Main.qml",
+          "id": "stoa-polkit",
+          "name": "Stoa Seal"
+        }
+      ],
+      "powerMenu": [
+        {
+          "description": "Five pairs of marble eyes, one for each way to leave; the chosen one opens wide.",
+          "entry": "qml/components/powerMenu/stoa-power/Main.qml",
+          "id": "stoa-power",
+          "name": "Stoa Eyes"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "stoa",
+              "cheatsheet": "stoa-cheatsheet",
+              "clipboard": "stoa-clipboard",
+              "dock": "stoa-dock",
+              "launcher": "stoa-launcher",
+              "lockscreen": "stoa-lock",
+              "notification": "stoa-notification",
+              "osd": "stoa-osd",
+              "overview": "stoa-overview",
+              "polkit": "stoa-polkit",
+              "powerMenu": "stoa-power",
+              "recording": "stoa-recording",
+              "sidebar": "stoa-control",
+              "wallpaperPicker": "stoa-wallpapers"
+            },
+            "settings": {
+              "dock.enabled": true
+            },
+            "system": {
+              "colorscheme": "stoa-ink",
+              "fonts": {
+                "ui": "Archivo"
+              },
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "borderSize": 1,
+                "gapsIn": 5,
+                "gapsOut": 10,
+                "inactiveBorder": "#3A3A39",
+                "rounding": 0
+              }
+            }
+          },
+          "description": "The complete Stoa desktop: posters, board, bar, launcher, dock, notifications, menus, lock screen, widgets and the ink colours.",
+          "file": "data/presets/stoa-default.json",
+          "id": "stoa-default",
+          "name": "Stoa"
+        }
+      ],
+      "recording": [
+        {
+          "description": "A small REC slip under the bar with the running time, pause and stop.",
+          "entry": "qml/components/recording/stoa-recording/Main.qml",
+          "id": "stoa-recording",
+          "name": "Stoa Reel"
+        }
+      ],
+      "settings": [
+        {
+          "data": {
+            "pages": [
+              {
+                "icon": "image",
+                "id": "poster",
+                "rows": [
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "poster",
+                    "key": "poster",
+                    "label": "Poster on the left",
+                    "section": "poster"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "normal",
+                    "id": "width",
+                    "key": "width",
+                    "label": "Its width",
+                    "options": [
+                      {
+                        "label": "Slim",
+                        "value": "slim"
+                      },
+                      {
+                        "label": "Normal",
+                        "value": "normal"
+                      },
+                      {
+                        "label": "Wide",
+                        "value": "wide"
+                      }
+                    ],
+                    "section": "poster"
+                  },
+                  {
+                    "control": "picker",
+                    "default": "each",
+                    "id": "series",
+                    "key": "series",
+                    "label": "Which one hangs there",
+                    "options": [
+                      {
+                        "label": "One for each workspace",
+                        "value": "each"
+                      },
+                      {
+                        "label": "Stoicism",
+                        "value": "stoicism"
+                      },
+                      {
+                        "label": "Freedom",
+                        "value": "freedom"
+                      },
+                      {
+                        "label": "Discipline",
+                        "value": "discipline"
+                      },
+                      {
+                        "label": "Silence",
+                        "value": "silence"
+                      },
+                      {
+                        "label": "Fearless",
+                        "value": "fearless"
+                      },
+                      {
+                        "label": "Echoes",
+                        "value": "echoes"
+                      },
+                      {
+                        "label": "Memento",
+                        "value": "memento"
+                      },
+                      {
+                        "label": "Revolt",
+                        "value": "revolt"
+                      },
+                      {
+                        "label": "Virtue",
+                        "value": "virtue"
+                      }
+                    ],
+                    "section": "poster"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "board",
+                    "key": "board",
+                    "label": "Printed board behind the windows",
+                    "section": "print"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "quotes",
+                    "key": "quotes",
+                    "label": "Words of the dead",
+                    "section": "print"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 0.8,
+                    "id": "wear",
+                    "key": "wear",
+                    "label": "Worn ink",
+                    "max": 1,
+                    "min": 0,
+                    "section": "print",
+                    "step": 0.05
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "dots",
+                    "id": "prints",
+                    "key": "prints",
+                    "label": "App icons and covers",
+                    "options": [
+                      {
+                        "label": "Dots",
+                        "value": "dots"
+                      },
+                      {
+                        "label": "Grain",
+                        "value": "grain"
+                      },
+                      {
+                        "label": "Colour",
+                        "value": "colour"
+                      }
+                    ],
+                    "section": "print"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "poster",
+                    "title": "Poster"
+                  },
+                  {
+                    "id": "print",
+                    "title": "Print"
+                  }
+                ],
+                "title": "Poster"
+              },
+              {
+                "icon": "widgets",
+                "id": "parts",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "always",
+                    "id": "bar",
+                    "key": "bar",
+                    "label": "Bar",
+                    "options": [
+                      {
+                        "label": "Stays",
+                        "value": "always"
+                      },
+                      {
+                        "label": "Hides",
+                        "value": "auto"
+                      }
+                    ],
+                    "section": "bar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "auto",
+                    "id": "clock",
+                    "key": "clock",
+                    "label": "Hours",
+                    "options": [
+                      {
+                        "label": "As in Ryoku",
+                        "value": "auto"
+                      },
+                      {
+                        "label": "24",
+                        "value": "24"
+                      },
+                      {
+                        "label": "12",
+                        "value": "12"
+                      }
+                    ],
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "seconds",
+                    "key": "seconds",
+                    "label": "Seconds in the clock",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barMedia",
+                    "key": "barMedia",
+                    "label": "What plays",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "barTray",
+                    "key": "barTray",
+                    "label": "Tray icons",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "auto",
+                    "id": "dock",
+                    "key": "dock",
+                    "label": "Dock",
+                    "options": [
+                      {
+                        "label": "Hides",
+                        "value": "auto"
+                      },
+                      {
+                        "label": "Stays",
+                        "value": "always"
+                      },
+                      {
+                        "label": "Off",
+                        "value": "off"
+                      }
+                    ],
+                    "section": "dock"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 1,
+                    "id": "dockSize",
+                    "key": "dockSize",
+                    "label": "Size of the dock",
+                    "max": 1.4,
+                    "min": 0.75,
+                    "section": "dock",
+                    "step": 0.05
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "duckduckgo",
+                    "id": "web",
+                    "key": "web",
+                    "label": "Searches the web with",
+                    "options": [
+                      {
+                        "label": "DuckDuckGo",
+                        "value": "duckduckgo"
+                      },
+                      {
+                        "label": "Google",
+                        "value": "google"
+                      },
+                      {
+                        "label": "Brave",
+                        "value": "brave"
+                      }
+                    ],
+                    "section": "launcher"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "bar",
+                    "title": "Bar"
+                  },
+                  {
+                    "id": "dock",
+                    "title": "Dock"
+                  },
+                  {
+                    "id": "launcher",
+                    "title": "Launcher"
+                  }
+                ],
+                "title": "Bar and dock"
+              },
+              {
+                "icon": "animation",
+                "id": "motion",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "full",
+                    "id": "motion",
+                    "key": "motion",
+                    "label": "How much moves",
+                    "options": [
+                      {
+                        "label": "Full",
+                        "value": "full"
+                      },
+                      {
+                        "label": "Calm",
+                        "value": "calm"
+                      },
+                      {
+                        "label": "Still",
+                        "value": "still"
+                      }
+                    ],
+                    "section": "motion"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 1,
+                    "id": "size",
+                    "key": "size",
+                    "label": "Size of everything",
+                    "max": 1.3,
+                    "min": 0.8,
+                    "section": "motion",
+                    "step": 0.05
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "motion",
+                    "title": "Motion"
+                  }
+                ],
+                "title": "Motion"
+              }
+            ],
+            "schema": 1,
+            "store": "item"
+          },
+          "file": "data/settings/stoa-settings.json",
+          "id": "stoa-settings",
+          "name": "Stoa"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "Switches, levels, networks and the inbox on one tall printed sheet.",
+          "entry": "qml/components/sidebar/stoa-control/Main.qml",
+          "id": "stoa-control",
+          "name": "Stoa Control"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "Wallpapers as black and white proofs that turn to colour when you choose them.",
+          "entry": "qml/components/wallpaperPicker/stoa-wallpapers/Main.qml",
+          "id": "stoa-wallpapers",
+          "name": "Stoa Proofs"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    },
+    "settingsWindow": "qml/settings/Main.qml",
+    "standaloneBar": true
+  },
+  "version": "1.0.0"
+}

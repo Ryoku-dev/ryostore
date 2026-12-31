@@ -1,0 +1,75 @@
+Stoa was drawn and written new for Ryoku by neur0map. No upstream project is copied.
+
+PICTURES (data/art, all CC0 or public domain)
+Each one was cut out of the museum's own photograph, turned to black and white and graded for print. eyes-*.webp are
+strips cut from the same photographs.
+noble.webp             Portrait Head of a Noble or Official. Roman, 175–200 CE. Cleveland Museum of Art. https://www.clevelandart.org/art/1952.260
+medusa.webp            Head of Medusa. Antonio Canova, c. 1801. Art Institute of Chicago. https://www.artic.edu/artworks/160236
+antinous.webp          Portrait Head of Antinous. Roman, c. 130-138. Art Institute of Chicago. https://www.artic.edu/artworks/13852
+silence.webp           Silence. Auguste Préault, 1842–43. Art Institute of Chicago. https://www.artic.edu/artworks/154240
+gallus.webp            Portrait Head of C. Cornelius Gallus (?). Roman, c. 30 BCE. Cleveland Museum of Art. https://www.clevelandart.org/art/1966.20
+venus.webp             Head of a Woman. Greek, 300–200 BCE. Cleveland Museum of Art. https://www.clevelandart.org/art/1916.831
+hood.webp              Bust from the Adams Memorial. Augustus Saint-Gaudens, Modeled 1892–93, cast 1912. Art Institute of Chicago. https://www.artic.edu/artworks/191184
+youth.webp             Bust of a Youth (Saint John the Baptist). Francesco Mochi, 1630-40. Art Institute of Chicago. https://www.artic.edu/artworks/73413
+abdiel.webp            Abdiel. Horatio Greenough, 1838–43. Art Institute of Chicago. https://www.artic.edu/artworks/819
+trajan.webp            Head of Trajan. Roman, 100–200 CE. Cleveland Museum of Art. https://www.clevelandart.org/art/1925.468
+vespasian.webp         Portrait Head of Emperor Vespasian, Recut from Head of Nero. Roman, 64–79 CE. Cleveland Museum of Art. https://www.clevelandart.org/art/1929.998
+philosopher.webp       Portrait Head of a Philosopher. Roman, Second half of the 2nd century. Art Institute of Chicago. https://www.artic.edu/artworks/7749
+deathmask.webp         Death Mask of Napoleon. Dr. C. Francesco Antommarchi, Modeled 1821, cast 1833. Art Institute of Chicago. https://www.artic.edu/artworks/69699
+hand.webp              Upraised Right Hand, with Palm Facing Outward: Study for Saint Peter. Raphael, 1518/20. Art Institute of Chicago. https://www.artic.edu/artworks/114932
+eyes-hadrian.webp      Portrait Head of Emperor Hadrian. Roman, 130-138. Art Institute of Chicago. https://www.artic.edu/artworks/58135
+eyes-faustina.webp     Portrait Head of a Woman, Probably the Empress Faustina Minor. Roman, c. 165 CE. Cleveland Museum of Art. https://www.clevelandart.org/art/1925.161
+eyes-stern.webp        Portrait Head of a Man. Roman, c. 100 CE. Cleveland Museum of Art. https://www.clevelandart.org/art/1925.944
+mignon.webp            Mignon: Bust of Rose Beuret. Auguste Rodin, c. 1867–1868 (original model). Cleveland Museum of Art. https://www.clevelandart.org/art/1946.351
+clytie.webp            Clytie. George Frederick Watts, 1868. Art Institute of Chicago. https://www.artic.edu/artworks/186048
+horse.webp             Annie G. galloping, from Animal Locomotion. Eadweard Muybridge, 1887. Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Muybridge_race_horse_animated.gif
+moon.webp              The near side of the Moon. NASA, GSFC, Arizona State University, 2010. Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Moon_nearside_LRO.jpg
+wear.webp, dust.webp   ink wear and dust, computed for Stoa from noise. No source picture.
+
+Art Institute of Chicago: CC0 images, https://www.artic.edu/open-access/open-access-images
+Cleveland Museum of Art: CC0 Open Access, https://www.clevelandart.org/open-access
+
+WORDS (public domain)
+Marcus Aurelius, Thoughts, translated by George Long, https://www.gutenberg.org/ebooks/15877
+Epictetus, The Enchiridion, translated by Thomas Wentworth Higginson, https://www.gutenberg.org/ebooks/45109
+Seneca, Of Providence, translated by Aubrey Stewart, https://www.gutenberg.org/ebooks/64576
+
+FONTS (all SIL Open Font License 1.1, from https://github.com/google/fonts)
+League Gothic          data/fonts/OFL-LeagueGothic.txt   The League of Moveable Type
+Archivo                data/fonts/OFL-Archivo.txt        Omnibus-Type
+Imbue                  data/fonts/OFL-Imbue.txt          Tyler Finck. One size of the variable font, for display.
+Zen Kaku Gothic New    data/fonts/OFL-ZenKaku.txt        Yoshimichi Ohira. Cut down to the characters on the posters and renamed.
+
+SHA-256
+59165485ff78470ac39416b47701f16a45a6077439046c9c89a3c8449989cc94  data/art/abdiel.webp
+77065727dad3b9942575437b648faa2f019419803680860349c8fdbf64a28f08  data/art/antinous.webp
+c82949a16ec7ec4e8c580116880c4f1f6762ae84a1b1009d087253745cad6034  data/art/clytie.webp
+b004452b9c2703d6bd38cfbfe3e518a6ae338dbadc820c08e9c4c26e3741207b  data/art/deathmask.webp
+9545e62262936ee792c8fcc14520ba774bda310113f3462c6c63035a6759a4ea  data/art/dust.webp
+4d01be741c13324c5b0fbeed8253f15ffab4dcfc1e1ffb753f205c8dd5d98a32  data/art/eyes-antinous.webp
+a5a9807db1d56766f7c41c443631c8a62b7b0b91763388f9f29a88e456278288  data/art/eyes-faustina.webp
+060545043fcef25dcbc1d725db2cc0d0fbda1360665c55260aa4dbcb2ba04cb2  data/art/eyes-gallus.webp
+361da7ca4fca9fdf63f7c9caddd22764fc295c1bd82886fe1a7432d600e26ed0  data/art/eyes-hadrian.webp
+85b1df9002c1ee7f652ca472659a239ba6ddb082476a3be11293a8afcada2cd1  data/art/eyes-hood.webp
+dc9e47bed9a6724399994205ce4b66a7ba402eefb2d4cb45715421ada0651422  data/art/eyes-mignon.webp
+7c0b5e9572a42306cc39709dbbaf7dfcb875d05247436f0abf5825cadcecb910  data/art/eyes-noble.webp
+42c961b41dead3131f713730c4c2ace4d21e4f9375a8cc9b3b31f60a27254b3e  data/art/eyes-stern.webp
+242b9a9efb971f8ade6005c2f5c91371a156b8cfcc19b2104c1da04a5f65ea38  data/art/gallus.webp
+290748cc22e73c91a07d1bbecbc3d62d7ac3335603542fb90f0738f9b8576c0b  data/art/hand.webp
+3b8f52a091551848e41d9d83741d90f27dbc1c4551dcdfda660870bd079e7566  data/art/hood.webp
+f25c996f015c5a67854517a3f90803338cb2352571459b003e00ff08b2dd4182  data/art/horse.webp
+c958278c9bbc395c5a66ee464d05ccbe57640454aac56b19deaddaa97c2979b3  data/art/medusa.webp
+8ab65bc1173b96a86bd754094139c014591ffbe73194cd1a3edb1bda3c161fc4  data/art/mignon.webp
+73960ef8394917ab4ae711aa711139120464ea456f998d1b81d0b6916b10edd6  data/art/moon.webp
+3c2dd9419d145644128ae3af64fa84bc9cc3ff4da52e5d0b7fc84b1dc9360009  data/art/noble.webp
+bef758e62efed08fd64c88287ac8fa0fdf88b3bb3ee6c9deadf868fe2b9f6ef3  data/art/philosopher.webp
+cc700dab7e80f64f1fd42ea16e3926925a5f1de7836f3af82455f10534207333  data/art/silence.webp
+6fc5a5b6674f5ec148e0ab19b92d56b8a69b275d22e4457fcd940100c485010d  data/art/trajan.webp
+e507af9ea7a3014675a5ee69834dabe28bfdad303009861778283cc030d2d52b  data/art/venus.webp
+e54e857d824335609a3c1dfd1c59c0c428ebdc307d795a901f499474e9d32e81  data/art/vespasian.webp
+bb7b3e6ec579aaff752119d6eedd5d120d6eea3c154906edb4e9e87555a409bb  data/art/wear.webp
+f801a3a4c91a0ecdc901eb22d62842811a534a9f73e8564be182c371131f9e4e  data/art/youth.webp
+0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053  data/fonts/Archivo.ttf
+4f2e52e99ad89cfd3ef5df86265295a5970ddab4060a80ae0fd3f237cb6cb993  data/fonts/Imbue-Display.ttf
+3b0e998c9a0034222394ffecdd383e6948259ad037b95555b139a217629ce1d0  data/fonts/LeagueGothic.ttf
+4c5709531b006ae06df345f4c1d87e7e2d6c9289faba15e1ae7a279243327bd1  data/fonts/ZenKakuGothicNew-Black-Stoa.ttf

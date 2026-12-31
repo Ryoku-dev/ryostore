@@ -1,0 +1,37 @@
+Stoa
+Copyright (C) 2026 neur0map
+https://github.com/neur0map
+
+A subshell for Ryoku, created by neur0map and released under the GNU Affero General Public License
+version 3 (see LICENSE), with the additional terms below.
+
+The licence covers what neur0map made for Stoa: the code, the interface, its shapes, shaders and layout.
+Not covered, because they belong to everyone or to others:
+
+- The pictures: photographs of artworks given to the public domain (CC0) by the Art Institute of Chicago and the
+  Cleveland Museum of Art, one sequence by Eadweard Muybridge and one mosaic of the Moon by NASA.
+- The quotations, from translations in the public domain.
+- The fonts, under the SIL Open Font License 1.1.
+
+PROVENANCE.txt lists all of them with their sources. The museums did not make, check or endorse Stoa.
+
+
+Additional terms (GNU AGPL version 3, section 7)
+
+These terms cover what neur0map made here. Work by other people in it keeps its own authors and licence.
+You may still run, study, change and share what the licence covers, under the same licence.
+
+1. Keep the credit (section 7(b)).
+   Every copy and every modified version keeps this NOTICE and the copyright lines, and keeps naming neur0map as
+   the creator in its about or credits screen. A modified version, or a work that copies parts of this one, also
+   shows this line at the top of its README and in any about or credits screen it has:
+
+     Based on Stoa by neur0map, made for Ryoku (https://github.com/neur0map)
+
+2. Say that you changed it (section 7(c)).
+   A modified version is clearly marked as modified and says what changed. Nobody presents this work, or a changed
+   copy of it, as their own original.
+
+3. The names are not part of the licence (sections 7(d) and 7(e)).
+   A modified version takes another name than Stoa. The names Stoa and neur0map are used only to give the credit
+   above, not to advertise a copy or to suggest that neur0map made or approves it.

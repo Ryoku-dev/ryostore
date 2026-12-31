@@ -1,0 +1,72 @@
+#:schema ../../schema/item.schema.json
+
+id = "stoa"
+name = "Stoa"
+version = "1.0.0"
+summary = "A desktop printed like a black poster: museum statues, giant worn type and hand-drawn marks"
+description = "A marble head hangs on the left with one giant worn word, a different poster for every workspace, and switching tears one off and prints the next. The rest of the screen is a printed board where everything is real: the barcode is the time, the globe turns with your network, three statues fill up with processor, memory and disk, Muybridge's horse runs as fast as your processor works, and the moon is tonight's. Circles, ticks and tallies are drawn by hand as you choose things. The pictures are real sculptures from museum collections, named in About."
+license = "AGPL-3.0-only"
+authors = ["neur0map"]
+tags = ["subshell", "minimal", "dark", "poster", "top", "launcher", "dock", "lockscreen", "widgets"]
+origin = "ryoku-original"
+official = true
+ryoku = "2.0"
+accent = "#ECECE8"
+surface = "#0B0B0B"
+preview = "preview.webp"
+screenshots = ["screenshots/silence.webp", "screenshots/launcher.webp", "screenshots/control.webp", "screenshots/lock.webp", "screenshots/overview.webp", "screenshots/power.webp", "screenshots/shortcuts.webp", "screenshots/paper.webp"]
+listed = true
+
+[access]
+clipboard = "Shows what you copied and copies it again when you ask."
+files = "Reads the wallpaper folder for the wallpaper picker."
+commands = "Runs Ryoku's own commands for wallpapers, shortcuts and power, and opens links in your browser."
+settings = "Stores its preferences in ~/.config/ryoku/subshells/stoa/settings.json."
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/stoa/Main.qml"
+settingsWindow = "qml/settings/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+shared = ["qml/kit", "data/fonts", "data/art", "data/credits.json"]
+barInclude = ["qml/kit"]
+
+[[provides.preset]]
+id = "stoa-default"
+name = "Stoa"
+description = "The complete Stoa desktop: posters, board, bar, launcher, dock, notifications, menus, lock screen, widgets and the ink colours."
+file = "data/presets/stoa-default.json"
+
+[[provides.colorscheme]]
+id = "stoa-ink"
+name = "Stoa Ink"
+description = "Black ground, warm white ink."
+file = "data/colorschemes/stoa-ink.json"
+
+[[provides.colorscheme]]
+id = "stoa-paper"
+name = "Stoa Paper"
+description = "White paper, black ink."
+file = "data/colorschemes/stoa-paper.json"
+
+[[provides.desktopWidgets]]
+id = "stoa-widgets"
+name = "Stoa Widgets"
+description = "A worn clock, a small poster, three marble heads for the load, a player, the month and tonight's moon."
+roster = "qml/components/desktopWidgets/stoa-widgets/roster.json"
+widget = "qml/components/desktopWidgets/stoa-widgets/Widget.qml"
+options = "qml/components/desktopWidgets/stoa-widgets/options"
+
+[[provides.settings]]
+id = "stoa-settings"
+name = "Stoa"
+file = "data/settings/stoa-settings.json"
+
+[[fonts]]
+family = "Archivo"
+files = ["data/fonts/Archivo.ttf"]
+license = "OFL-1.1"
+licenseFile = "data/fonts/OFL-Archivo.txt"

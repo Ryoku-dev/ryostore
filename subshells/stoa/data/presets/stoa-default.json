@@ -1,0 +1,36 @@
+{
+  "components": {
+    "bar": "stoa",
+    "dock": "stoa-dock",
+    "launcher": "stoa-launcher",
+    "notification": "stoa-notification",
+    "osd": "stoa-osd",
+    "recording": "stoa-recording",
+    "polkit": "stoa-polkit",
+    "powerMenu": "stoa-power",
+    "overview": "stoa-overview",
+    "clipboard": "stoa-clipboard",
+    "cheatsheet": "stoa-cheatsheet",
+    "wallpaperPicker": "stoa-wallpapers",
+    "sidebar": "stoa-control",
+    "lockscreen": "stoa-lock"
+  },
+  "settings": {
+    "dock.enabled": true
+  },
+  "system": {
+    "mode": "dark",
+    "colorscheme": "stoa-ink",
+    "fonts": {
+      "ui": "Archivo"
+    },
+    "windows": {
+      "gapsIn": 5,
+      "gapsOut": 10,
+      "rounding": 0,
+      "borderSize": 1,
+      "activeBorder": "primary",
+      "inactiveBorder": "#3A3A39"
+    }
+  }
+}
