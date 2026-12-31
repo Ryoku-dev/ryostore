@@ -1332,7 +1332,7 @@
       "id": "end-4-pc",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "9174d6c5da32813421d7b5332d4592bf99daf11dc3f0fbcf4cb6ae668258e1f5",
+      "manifestSha256": "8a73fd8715a0e2468006e53bd8f941e9b8229f8488c32df285ec12f5b4218b3b",
       "metadata": {
         "standaloneBar": true
       },
@@ -1431,8 +1431,8 @@
           "name": "Tokyo Night Light"
         },
         "desktop": {
-          "bytes": 11886742,
-          "files": 1066,
+          "bytes": 12027718,
+          "files": 1067,
           "name": "end-4-PC"
         },
         "desktopWidgets/end-4-pc": {
@@ -1576,7 +1576,7 @@
           "name": "end-4-PC sidebar"
         },
         "wallpaperPicker/end-4-pc-wallpaperselector": {
-          "bytes": 5337316,
+          "bytes": 5337494,
           "files": 244,
           "name": "end-4-PC wallpapers"
         }
@@ -1677,7 +1677,7 @@
       ],
       "upstream": "https://github.com/pctrade/end4-pC",
       "upstreamTracked": true,
-      "version": "0.3.2",
+      "version": "0.3.3",
       "widgets": {
         "end-4-pc": [
           {

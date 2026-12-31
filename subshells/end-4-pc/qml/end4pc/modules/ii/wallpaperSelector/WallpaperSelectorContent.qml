@@ -28,6 +28,7 @@ MouseArea {
         { icon: "wallpaper",  name: "Wallpapers   ", path: `${Directories.pictures}/Wallpapers`, alwaysVisible: true },
         { icon: "imagesmode", name: "Homework   ",   path: `${Directories.pictures}/homework`,   alwaysVisible: Config.options.policies.weeb },
         { icon: "casino",     name: "Random   ",     path: `${Directories.pictures}/Random`,     alwaysVisible: true },
+        { icon: "palette",    name: "end-4 pC   ",   path: decodeURIComponent(Qt.resolvedUrl("../../../assets/images").toString().replace("file://", "")), alwaysVisible: true },
         { 
             icon: "image",     
             name: Config.options.wallpaperSelector.userPath?.trim().length > 0 

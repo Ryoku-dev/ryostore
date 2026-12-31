@@ -1470,23 +1470,23 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "363792b159c1afac20d8bb6e0d57c064aeff07e8b17425c17c428d461353aeb2",
-      "size": 24806,
+      "sha256": "5bf299800ae5366698c8c352e67f0f88106ad8704bc62037411ce0a2bb2f588a",
+      "size": 24644,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f1ae732a39522accf634834a2fc768fccf9c180c1608cbeba8d879bddfc8c66f",
-      "size": 318795,
+      "sha256": "bd8ae501e8f9ea7a077a8564f617412e7efa87f3b918750c415332e556deac11",
+      "size": 319237,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "8361082b17787d3977ae51358d401682e8ab8822e78e8521476d839d00251648",
+      "sha256": "37c4bcdef6b5d659e6c8698934e7a4bce7b5f376d39398e859519daf0e681d95",
       "size": 5867,
       "source": "item.toml"
     },
@@ -2025,6 +2025,14 @@
       "sha256": "3fe80468b6a3e531a5b5b5fb7fae6fabdb8daeb9f3aa4413a54736f5df665f2f",
       "size": 3192,
       "source": "qml/end4pc/assets/icons/ubuntu-symbolic.svg"
+    },
+    {
+      "destination": "qml/end4pc/assets/images/default_wallpaper.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ca63d4f4f1fcc5a5ad842ceb826b461707c7dbcc8bc189cafd52e7589ec2ab2",
+      "size": 140518,
+      "source": "qml/end4pc/assets/images/default_wallpaper.png"
     },
     {
       "destination": "qml/end4pc/assets/material_symbols_rounded.json",
@@ -7398,8 +7406,8 @@
       "destination": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelectorContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9c711f2002abb2d7c22fdf93ab5c12752902252483b4c39e35b785be826af6a3",
-      "size": 47647,
+      "sha256": "6b38ad4aae47df27446ff296610012eac3ebdcf43e96afe4106be79b92adcc2d",
+      "size": 47825,
       "source": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelectorContent.qml"
     },
     {
@@ -9270,7 +9278,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11886742,
+      "bytes": 12027718,
       "files": [
         "adapters/qml/end4pc/compat/hyprland/qmldir",
         "adapters/qml/end4pc/modules/common/Directories.qml",
@@ -9509,6 +9517,7 @@
         "qml/end4pc/assets/icons/openrouter-symbolic.svg",
         "qml/end4pc/assets/icons/spark-symbolic.svg",
         "qml/end4pc/assets/icons/ubuntu-symbolic.svg",
+        "qml/end4pc/assets/images/default_wallpaper.png",
         "qml/end4pc/assets/material_symbols_rounded.json",
         "qml/end4pc/assets/sounds/football-corner.ogg",
         "qml/end4pc/assets/sounds/football-goal.ogg",
@@ -12486,7 +12495,7 @@
       ]
     },
     "wallpaperPicker/end-4-pc-wallpaperselector": {
-      "bytes": 5337316,
+      "bytes": 5337494,
       "files": [
         "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -15637,5 +15646,5 @@
     "settingsWindow": "qml/extras/SettingsController.qml",
     "standaloneBar": true
   },
-  "version": "0.3.2"
+  "version": "0.3.3"
 }

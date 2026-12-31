@@ -384,6 +384,14 @@
       "transformed": "3fe80468b6a3e531a5b5b5fb7fae6fabdb8daeb9f3aa4413a54736f5df665f2f",
       "upstream": "pctrade/end4-pC"
     },
+    "qml/end4pc/assets/images/default_wallpaper.png": {
+      "blob": "919832f599af34a08d69f9704017edd8909cb7f7",
+      "path": "assets/images/default_wallpaper.png",
+      "sha256": "7ca63d4f4f1fcc5a5ad842ceb826b461707c7dbcc8bc189cafd52e7589ec2ab2",
+      "since": "fdbcc083bc524ee8ec14251916740892ec7676c5",
+      "transformed": "7ca63d4f4f1fcc5a5ad842ceb826b461707c7dbcc8bc189cafd52e7589ec2ab2",
+      "upstream": "pctrade/end4-pC"
+    },
     "qml/end4pc/assets/material_symbols_rounded.json": {
       "blob": "151a28f9e4beed3ff3d2fa2b0c9b96dd477e6f6b",
       "path": "assets/material_symbols_rounded.json",

@@ -357,7 +357,6 @@
     "assets/fonts/MaterialSymbolsRounded.ttf": "Not loaded by any upstream file; Ryoku installs Material Symbols Rounded.",
     "assets/icons/ai-openai-symbolic.svg": "A symlink; items cannot ship symlinks. openai-symbolic.svg ships and CustomIcon resolves this name to it.",
     "assets/icons/google-gemini-symbolic.svg": "A symlink; items cannot ship symlinks. spark-symbolic.svg ships and CustomIcon resolves this name to it.",
-    "assets/images/**": "Upstream's default wallpaper, set on its first run; under Ryoku the user's wallpaper (Ryogami's) is kept when the subshell is applied.",
     "killDialog.qml": "Contract rule 3: stops other programs (bars, notification daemons) outside the item; Ryoku decides which of its parts run.",
     "modules/common/panels/lock/pam/**": "PAM configuration belongs to Ryoku's lock process.",
     "modules/common/widgets/shapes/example.qml": "Standalone shape-morph demo window that quits the process on close; nothing loads it and it has no Ryoku use.",
