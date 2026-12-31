@@ -187,6 +187,10 @@ Singleton {
     // Widget extensions
     property string userWidgetsPath: `${Directories.shellConfig}/user_widgets`
     // Ryoku: extensions are community parts, fetched by data/scripts/community_parts.py.
+    // Ryoku: parts run from the adapted copy, whose imports name this ii's folders.
+    function adaptedPart(path: string): string {
+        return String(path).replace("/community-parts/ii-p3drovfx/parts/", "/community-parts/ii-p3drovfx/adapted/");
+    }
     property string extensionsRegistryPath: `${Directories.shellConfig}/extensions.json`
     property string extensionsDiscoverCache: FileUtils.trimFileProtocol(`${Directories.cache}/extensions/discover.json`)
     property string widgetExtensionsDiscoverCache: FileUtils.trimFileProtocol(`${Directories.cache}/extensions/widgets.json`)

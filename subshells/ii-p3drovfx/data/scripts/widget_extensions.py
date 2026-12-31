@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 import community_parts as parts  # noqa: E402  (the script's own folder)
-from extensions import ITEM, ExtensionError, fetch_json, inside, installed, listed, plain  # noqa: E402
+from extensions import ITEM, ExtensionError, adapt, fetch_json, inside, installed, listed, plain  # noqa: E402
 
 SEARCH_URL = "https://api.github.com/search/repositories?q=topic:ii-desktop-widget+archived:false&sort=stars&per_page=30"
 
@@ -106,6 +106,8 @@ def main(argv):
     else:
         try:
             out = {"status": "ok", **command[0](*argv[1:])}
+            if argv[0] != "discover":
+                adapt()
         except (ExtensionError, parts.Refused, OSError) as e:
             out = {"status": "error", "error": str(e)}
     print(json.dumps(out))

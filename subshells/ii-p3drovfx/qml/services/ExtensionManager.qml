@@ -48,6 +48,9 @@ Singleton {
     readonly property string helper: `${Directories.scriptPath}/extensions.py`
     // Ryoku: nothing loads before `start` answers. It refuses after a load that took the shell down.
     property bool startAsked: false
+    // Ryoku: where this ii runs from, so the helper can point the maker's `qs.` imports at it.
+    readonly property var helperEnv: ({ "QS_BASE": Qt.resolvedUrl("..").toString() })
+
     property bool startDone: false
     property string offReason: ""
 
@@ -214,6 +217,7 @@ Singleton {
 
     Process {
         id: starter
+        environment: root.helperEnv
         command: ["python3", root.helper, "start"]
         stdout: StdioCollector {
             onStreamFinished: {
@@ -279,6 +283,7 @@ Singleton {
 
     Process {
         id: job
+        environment: root.helperEnv
         property string extensionId: ""
         property var done: null
         stdout: StdioCollector {

@@ -116,6 +116,9 @@ Singleton {
 
     // ── Public API ───────────────────────────────────────────────────────────
 
+    // Ryoku: where this ii runs from, so the helper can point the maker's `qs.` imports at it.
+    readonly property var helperEnv: ({ "QS_BASE": Qt.resolvedUrl("..").toString() })
+
     readonly property string helper: `${Directories.scriptPath}/widget_extensions.py`
     // Ryoku: no widget from others loads before the helper's start check, or after it said no.
     readonly property bool allowed: ExtensionManager.startDone && ExtensionManager.offReason === ""
@@ -236,7 +239,7 @@ Singleton {
                 continue;
             let wj = entry.widgetJson || {};
             let qmlFile = root._getComponent(wj);
-            let qmlPath = entry.installedPath + "/" + qmlFile;
+            let qmlPath = Directories.adaptedPart(entry.installedPath) + "/" + qmlFile;
             result.push({
                 "widgetId": "ext:" + extId,
                 "name": entry.name || extId,
@@ -274,7 +277,7 @@ Singleton {
             return null;
         let wj = entry.widgetJson || {};
         let qmlFile = root._getComponent(wj);
-        let fullPath = entry.installedPath + "/" + qmlFile;
+        let fullPath = Directories.adaptedPart(entry.installedPath) + "/" + qmlFile;
         // Plain file:// URL — no query string (Qt rejects them for local files)
         let url = "file://" + fullPath;
         let comp = Qt.createComponent(url);
@@ -366,6 +369,7 @@ Singleton {
     // Install process — runs widget_extensions.py install
     Process {
         id: installProc
+        environment: root.helperEnv
         property string urlOrPath: ""
 
         property string answer: "no"
@@ -402,6 +406,7 @@ Singleton {
     // Uninstall process — rm -rf the cloned directory
     Process {
         id: uninstallProc
+        environment: root.helperEnv
         property string targetPath: ""
         property string extId: ""
 
@@ -419,6 +424,7 @@ Singleton {
     // Update process
     Process {
         id: updateProc
+        environment: root.helperEnv
         property string extId: ""
         property string targetPath: ""
 

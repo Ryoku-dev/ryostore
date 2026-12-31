@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 from unittest import mock
 
@@ -61,6 +62,22 @@ class Adapters(unittest.TestCase):
             with self.assertRaises(extensions.ExtensionError):
                 remove()
         self.assertTrue(keep.is_dir())
+
+
+class QsImports(unittest.TestCase):
+    """The maker's parts import qs.*: nothing answers to that name here, so none of them ever loaded."""
+
+    def test_the_copy_that_runs_names_the_running_folders(self):
+        with tempfile.TemporaryDirectory() as data, unittest.mock.patch.dict(os.environ, {"XDG_DATA_HOME": data, "QS_BASE": "file:///ii/qml/"}):
+            part = parts.home_of(extensions.ITEM) / "parts" / "one"
+            part.mkdir(parents=True)
+            (part / "Main.qml").write_text('import QtQuick\nimport qs\nimport qs.modules.common\n  import qs.services as S\n'
+                                           'Item { property string s: "import qs.services" }\n')
+            extensions.adapt()
+            ran = (parts.home_of(extensions.ITEM) / "adapted" / "one" / "Main.qml").read_text()
+            self.assertIn('import "file:///ii/qml"\nimport "file:///ii/qml/modules/common"\n  import "file:///ii/qml/services" as S\n', ran)
+            self.assertIn('property string s: "import qs.services"', ran)
+            self.assertIn("import qs.modules.common", (part / "Main.qml").read_text())
 
 
 class OffMeansOff(unittest.TestCase):

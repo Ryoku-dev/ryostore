@@ -12412,14 +12412,14 @@
         {
           "id": "1b6b4d9a7662b495",
           "source": "qml/services/WidgetExtensionManager.qml",
-          "line": 517,
+          "line": 523,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "widgetExtensionManager"
         }
       ],
       "path": "qml/services/WidgetExtensionManager.qml",
-      "sha256": "b08650205d12d5fdcb348cf56b3a66ac60d5bf5a9dcae6d8ebff29f1b69e8839"
+      "sha256": "0befdaa32935f25d9423314634e12c98aaff9324f8234a114e0aae42caac9bc4"
     }
   ]
 }

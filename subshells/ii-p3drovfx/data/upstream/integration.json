@@ -81,6 +81,10 @@
       "target": "qml/modules/common/widgets/MakerFontButton.qml"
     },
     {
+      "reason": "What a community widget slot shows while it is empty.",
+      "target": "qml/modules/ii/background/widgets/community/CommunitySlotWidget.qml"
+    },
+    {
       "reason": "Extensions come only from the maker's catalogue, at one commit, after the page's warning; upstream's helper clones any URL or folder.",
       "replaces": "scripts/extensions.py",
       "target": "data/scripts/extensions.py"

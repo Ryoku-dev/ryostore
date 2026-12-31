@@ -17,7 +17,7 @@ Scope {
     /// Services run in the shell only. Settings is another process and opens just the pages.
     required property bool runsService
 
-    readonly property string path: entry.path
+    readonly property string path: Directories.adaptedPart(entry.path)
     readonly property var manifest: entry.manifest
     /// The JsonAdapter the extension declares, bound to its own file. Null without one.
     property var config: null

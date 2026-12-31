@@ -1765,4 +1765,4 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/WidgetExtensionManager.qml
 
-- L517 `IpcHandler {`; keys: dynamic (1b6b4d9a7662b495)
+- L523 `IpcHandler {`; keys: dynamic (1b6b4d9a7662b495)

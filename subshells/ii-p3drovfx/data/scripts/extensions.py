@@ -14,6 +14,7 @@ Prints one JSON object: {"status": "ok", ...} or {"status": "error", "error": ".
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -226,6 +227,28 @@ def remove(path, run_cleanup):
     return {"warning": warning}
 
 
+# `import qs.x.y` (with or without `as Name`), upstream's name for a folder of its root
+QS_IMPORT = re.compile(r"^([ \t]*;?[ \t]*import[ \t]+)qs((?:\.\w+)*)(?=[ \t]*(?:;|//|$)|[ \t]+as[ \t])", re.M)
+
+
+def adapt():
+    """The maker's parts import qs.*; in Ryoku's shell ii's folders have no such names. adapted/ holds
+    copies that name the folders of the ii that is running (QS_BASE), made again after every change."""
+    base = os.environ.get("QS_BASE", "").rstrip("/")
+    home = parts.home_of(ITEM)
+    if not base or not (home / "parts").is_dir():
+        return
+    shutil.rmtree(home / "adapted", ignore_errors=True)
+    shutil.copytree(home / "parts", home / "adapted", symlinks=True)
+    for path in (home / "adapted").rglob("*.qml"):
+        if path.is_symlink():
+            continue
+        text = path.read_text(encoding="utf-8", errors="surrogateescape")
+        new = QS_IMPORT.sub(lambda m: f'{m[1]}"{base}{m[2].replace(".", "/")}"', text)
+        if new != text:
+            path.write_text(new, encoding="utf-8", errors="surrogateescape")
+
+
 def main(argv):
     commands = {
         "discover": (discover, 1),
@@ -241,6 +264,8 @@ def main(argv):
     else:
         try:
             out = {"status": "ok", **command[0](*argv[1:])}
+            if argv[0] in ("install", "update", "remove", "start", "on"):
+                adapt()
         except (ExtensionError, parts.Refused, OSError) as e:
             out = {"status": "error", "error": str(e)}
     print(json.dumps(out))

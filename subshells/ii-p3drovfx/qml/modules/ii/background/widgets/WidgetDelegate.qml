@@ -170,7 +170,7 @@ Item {
         let wj = entry.widgetJson || {
         };
         let qmlFile = wj.component || (wj.widget && wj.widget.component ? wj.widget.component : "main.qml");
-        return "file://" + entry.installedPath + "/" + qmlFile;
+        return "file://" + Directories.adaptedPart(entry.installedPath) + "/" + qmlFile;
     }
 
     FadeLoader {
