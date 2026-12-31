@@ -47,6 +47,18 @@ class Overrides(unittest.TestCase):
         # tried on a real keyring: a plain --unlock exits 0 and leaves it locked
         self.assertIn("gnome-keyring-daemon --replace --daemonize --unlock", (ITEM / "data/scripts/keyring/unlock.sh").read_text())
 
+    def test_unlock_leaves_another_secrets_service_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ran = Path(tmp) / "ran"
+            (Path(tmp) / "busctl").write_text('#!/bin/sh\n[ "$2" = status ] && echo "Comm=$OWNER"\nexit 0\n')
+            (Path(tmp) / "gnome-keyring-daemon").write_text(f'#!/bin/sh\ntouch {ran}\n')
+            for fake in Path(tmp).iterdir():
+                fake.chmod(0o755)
+            for owner, runs in (("keepassxc", False), ("kwalletd6", False), ("", False), ("gnome-keyring-d", True)):
+                env = {"PATH": f"{tmp}:/usr/bin:/bin", "OWNER": owner, "UNLOCK_PASSWORD": "made-up"}
+                subprocess.run(["bash", str(ITEM / "data/scripts/keyring/unlock.sh")], env=env, check=True, capture_output=True)
+                self.assertEqual(ran.exists(), runs, owner)
+
     def test_nothing_ends_a_process_by_name(self):
         for name in ("qml/services/LocalSend.qml", "data/scripts/keyring/unlock.sh"):
             code = [line for line in (ITEM / name).read_text().splitlines() if not line.lstrip().startswith(("//", "#"))]

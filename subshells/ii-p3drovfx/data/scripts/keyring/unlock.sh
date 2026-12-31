@@ -8,6 +8,11 @@ if "${SCRIPT_DIR}/is_unlocked.sh"; then
     exit 1
 fi
 
+# Ryoku: only gnome-keyring is ever touched. Where KWallet, KeePassXC or anything else holds the
+# secrets service (or nothing does), leave it alone.
+owner=$(busctl --user status org.freedesktop.secrets 2>/dev/null | sed -n 's/^Comm=//p')
+[[ ${owner} == gnome-keyring-d* ]] || exit 0
+
 # Prompt for password if not provided
 if [[ -z "${UNLOCK_PASSWORD}" ]]; then
     echo -n 'Login password: ' >&2
