@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "bba70c44db533def4e4fa7f25d6722c8c43641a2",
+  "from": "8481a5e5e67be6604cd15c4a056c2cbec35900cf",
   "rices": [
     {
       "id": "bernina",
@@ -7794,7 +7794,7 @@
         }
       },
       "unstable": {
-        "commit": "a976f55a4347207a65078d577ff9fd4c911ba4b0",
+        "commit": "8481a5e5e67be6604cd15c4a056c2cbec35900cf",
         "row": {
           "accent": "#cbc4cb",
           "author": "P3DROVFX, Scrimas, vaguesyntax, end-4",
@@ -7802,7 +7802,7 @@
           "id": "ii-p3drovfx",
           "license": "GPL-3.0-only AND Apache-2.0 AND MIT",
           "manifest": "manifest.json",
-          "manifestSha256": "0d24bc033d4c5d90b7d843338b5864bdbea9fab3b918a4b81fcdd059a6f837f0",
+          "manifestSha256": "00a2ced06ef6778c1a1e74e5ba21efcd8e9bd12dfd2b49d76d18a09bdf914e93",
           "metadata": {
             "standaloneBar": true
           },
@@ -8161,7 +8161,7 @@
               "name": "Zen Garden"
             },
             "desktop": {
-              "bytes": 102953057,
+              "bytes": 102959690,
               "files": 7008,
               "name": "ii-p3drovfx"
             },
