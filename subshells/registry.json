@@ -1176,16 +1176,8 @@
       "id": "end-4-pc",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "28b5c4b3183a491d97031a2d0330a616963b60d36430e94a36cc262f550179ef",
+      "manifestSha256": "6046205bb947660bc77297223909c0251920f604d58c216f0ea4d5fd0072ac6e",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.03,
-          "gpuMB": 3.4,
-          "launchesPerMin": 0.0,
-          "pssMB": 4.5,
-          "wakeupsPerSec": -2.1
-        },
-        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "end-4-PC",
@@ -1193,242 +1185,242 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 5807025,
-          "files": 343,
+          "bytes": 6536562,
+          "files": 422,
           "name": "end-4-PC"
         },
         "clipboard/end-4-pc-clipboard": {
-          "bytes": 7093673,
+          "bytes": 7093782,
           "files": 248,
           "name": "end-4-PC clipboard"
         },
         "colorscheme/end-4-pc-catppuccin": {
-          "bytes": 4249590,
+          "bytes": 4249643,
           "files": 47,
           "name": "Catppuccin"
         },
         "colorscheme/end-4-pc-catppuccin-light": {
-          "bytes": 4249591,
+          "bytes": 4249644,
           "files": 47,
           "name": "Catppuccin Light"
         },
         "colorscheme/end-4-pc-dracula": {
-          "bytes": 4249590,
+          "bytes": 4249643,
           "files": 47,
           "name": "Dracula"
         },
         "colorscheme/end-4-pc-dracula-light": {
-          "bytes": 4249591,
+          "bytes": 4249644,
           "files": 47,
           "name": "Dracula Light"
         },
         "colorscheme/end-4-pc-everforest": {
-          "bytes": 4249590,
+          "bytes": 4249643,
           "files": 47,
           "name": "Everforest"
         },
         "colorscheme/end-4-pc-everforest-light": {
-          "bytes": 4249591,
+          "bytes": 4249644,
           "files": 47,
           "name": "Everforest Light"
         },
         "colorscheme/end-4-pc-gruvbox": {
-          "bytes": 4249590,
+          "bytes": 4249643,
           "files": 47,
           "name": "Gruvbox"
         },
         "colorscheme/end-4-pc-gruvbox-light": {
-          "bytes": 4249591,
+          "bytes": 4249644,
           "files": 47,
           "name": "Gruvbox Light"
         },
         "colorscheme/end-4-pc-nord": {
-          "bytes": 4249590,
+          "bytes": 4249643,
           "files": 47,
           "name": "Nord"
         },
         "colorscheme/end-4-pc-nord-light": {
-          "bytes": 4249591,
+          "bytes": 4249644,
           "files": 47,
           "name": "Nord Light"
         },
         "colorscheme/end-4-pc-onedark": {
-          "bytes": 4249590,
+          "bytes": 4249643,
           "files": 47,
           "name": "One Dark"
         },
         "colorscheme/end-4-pc-onedark-light": {
-          "bytes": 4249591,
+          "bytes": 4249644,
           "files": 47,
           "name": "One Dark Light"
         },
         "colorscheme/end-4-pc-rosepine": {
-          "bytes": 4249590,
+          "bytes": 4249643,
           "files": 47,
           "name": "Rosé Pine"
         },
         "colorscheme/end-4-pc-rosepine-light": {
-          "bytes": 4249591,
+          "bytes": 4249644,
           "files": 47,
           "name": "Rosé Pine Light"
         },
         "colorscheme/end-4-pc-tokyonight": {
-          "bytes": 4249590,
+          "bytes": 4249643,
           "files": 47,
           "name": "Tokyo Night"
         },
         "colorscheme/end-4-pc-tokyonight-light": {
-          "bytes": 4249591,
+          "bytes": 4249644,
           "files": 47,
           "name": "Tokyo Night Light"
         },
         "desktop": {
-          "bytes": 11874473,
-          "files": 1064,
+          "bytes": 11875385,
+          "files": 1065,
           "name": "end-4-PC"
         },
         "desktopWidgets/end-4-pc": {
-          "bytes": 5550930,
+          "bytes": 5550985,
           "files": 296,
           "name": "end-4-PC widgets"
         },
         "dock/end-4-pc-dock": {
-          "bytes": 5259169,
+          "bytes": 5259278,
           "files": 229,
           "name": "end-4-PC dock"
         },
         "launcher/end-4-pc-overview": {
-          "bytes": 7093628,
+          "bytes": 7093737,
           "files": 248,
           "name": "end-4-PC search"
         },
         "lockscreen/end-4-pc-lock": {
-          "bytes": 5230879,
+          "bytes": 5230932,
           "files": 229,
           "name": "end-4-PC lock screen"
         },
         "notification/end-4-pc-notificationpopup": {
-          "bytes": 5180492,
+          "bytes": 5180545,
           "files": 216,
           "name": "end-4-PC notifications"
         },
         "osd/end-4-pc-onscreendisplay": {
-          "bytes": 5141226,
+          "bytes": 5141279,
           "files": 206,
           "name": "end-4-PC OSD"
         },
         "overview/end-4-pc-overview": {
-          "bytes": 7093628,
+          "bytes": 7093737,
           "files": 248,
           "name": "end-4-PC overview"
         },
         "polkit/end-4-pc-polkit": {
-          "bytes": 5154525,
+          "bytes": 5154634,
           "files": 214,
           "name": "end-4-PC authentication"
         },
         "powerMenu/end-4-pc-sessionscreen": {
-          "bytes": 5157067,
+          "bytes": 5157176,
           "files": 208,
           "name": "end-4-PC session"
         },
         "preset/end-4-pc-catppuccin": {
-          "bytes": 4249747,
+          "bytes": 4249800,
           "files": 47,
           "name": "Catppuccin"
         },
         "preset/end-4-pc-catppuccin-light": {
-          "bytes": 4249754,
+          "bytes": 4249807,
           "files": 47,
           "name": "Catppuccin Light"
         },
         "preset/end-4-pc-default": {
-          "bytes": 4249667,
+          "bytes": 4249720,
           "files": 47,
           "name": "end-4-PC"
         },
         "preset/end-4-pc-dracula": {
-          "bytes": 4249744,
+          "bytes": 4249797,
           "files": 47,
           "name": "Dracula"
         },
         "preset/end-4-pc-dracula-light": {
-          "bytes": 4249751,
+          "bytes": 4249804,
           "files": 47,
           "name": "Dracula Light"
         },
         "preset/end-4-pc-everforest": {
-          "bytes": 4249747,
+          "bytes": 4249800,
           "files": 47,
           "name": "Everforest"
         },
         "preset/end-4-pc-everforest-light": {
-          "bytes": 4249754,
+          "bytes": 4249807,
           "files": 47,
           "name": "Everforest Light"
         },
         "preset/end-4-pc-gruvbox": {
-          "bytes": 4249744,
+          "bytes": 4249797,
           "files": 47,
           "name": "Gruvbox"
         },
         "preset/end-4-pc-gruvbox-light": {
-          "bytes": 4249751,
+          "bytes": 4249804,
           "files": 47,
           "name": "Gruvbox Light"
         },
         "preset/end-4-pc-nord": {
-          "bytes": 4249741,
+          "bytes": 4249794,
           "files": 47,
           "name": "Nord"
         },
         "preset/end-4-pc-nord-light": {
-          "bytes": 4249748,
+          "bytes": 4249801,
           "files": 47,
           "name": "Nord Light"
         },
         "preset/end-4-pc-onedark": {
-          "bytes": 4249744,
+          "bytes": 4249797,
           "files": 47,
           "name": "One Dark"
         },
         "preset/end-4-pc-onedark-light": {
-          "bytes": 4249751,
+          "bytes": 4249804,
           "files": 47,
           "name": "One Dark Light"
         },
         "preset/end-4-pc-rosepine": {
-          "bytes": 4249745,
+          "bytes": 4249798,
           "files": 47,
           "name": "Rosé Pine"
         },
         "preset/end-4-pc-rosepine-light": {
-          "bytes": 4249752,
+          "bytes": 4249805,
           "files": 47,
           "name": "Rosé Pine Light"
         },
         "preset/end-4-pc-tokyonight": {
-          "bytes": 4249747,
+          "bytes": 4249800,
           "files": 47,
           "name": "Tokyo Night"
         },
         "preset/end-4-pc-tokyonight-light": {
-          "bytes": 4249754,
+          "bytes": 4249807,
           "files": 47,
           "name": "Tokyo Night Light"
         },
         "settings/end-4-pc-settings": {
-          "bytes": 4290878,
+          "bytes": 4290931,
           "files": 47,
           "name": "end-4-PC"
         },
         "sidebar/end-4-pc-sidebarright": {
-          "bytes": 5824892,
+          "bytes": 5825001,
           "files": 400,
           "name": "end-4-PC sidebar"
         },
         "wallpaperPicker/end-4-pc-wallpaperselector": {
-          "bytes": 5325850,
+          "bytes": 5325959,
           "files": 243,
           "name": "end-4-PC wallpapers"
         }
@@ -1529,7 +1521,7 @@
       ],
       "upstream": "https://github.com/pctrade/end4-pC",
       "upstreamTracked": true,
-      "version": "0.3.1",
+      "version": "0.3.2",
       "widgets": {
         "end-4-pc": [
           {

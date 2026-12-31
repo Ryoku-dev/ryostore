@@ -100,7 +100,7 @@ Singleton {
     Panel { name: "extras"; slot: "onScreenKeyboard" }
     Panel { name: "extras"; slot: "overlay" }
     Panel { name: "extras"; slot: "screenCorners" }
-    Panel { name: "extras"; slot: "settings" }
+    Panel { name: root.loaded("extras") ? "extras" : "settingsRoute"; slot: "settings" }
     Panel { name: "extras"; slot: "desktopMenu" }
     Panel { name: "extras"; slot: "dropShelf"; extraCondition: GlobalStates.dropShelfOpen }
     Panel { name: "extras"; slot: "frame" }
@@ -118,7 +118,7 @@ Singleton {
         "wallpaperSelectorOpen": ["wallpaperSelector", "wallpaper-picker"],
         "sidebarRightOpen": ["sidebar", "sidebar-left"],
         "sidebarLeftOpen": ["extras", "ask"],
-        "settingsOpen": ["extras", "hub:subshell-settings"],
+        "settingsOpen": ["extras|settingsRoute", "hub:subshell-settings"],
         "regionSelectorOpen": ["", "screenshot"],
         "screenTranslatorOpen": ["", "screenshot"],
         "mediaControlsOpen": ["extras", ""],
