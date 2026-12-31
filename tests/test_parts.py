@@ -7,7 +7,7 @@ import unittest
 from test_build import TreeTest, write
 from test_fontlicence import sfnt
 from ryostore_tools.catalogue import CatalogueError, generate_category
-from ryostore_tools.parts import Closure, glob_files, path_matches
+from ryostore_tools.parts import Closure, glob_files, path_matches, singleton_problems
 
 
 ROSTER = [
@@ -272,6 +272,43 @@ class ClosureTest(unittest.TestCase):
                 (4, True, ("qml/faces/One.qml",)),
                 (5, False, ("qml/assets/x.png",)),
             })
+
+    def test_imports_under_a_hash_pragma_still_count(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            closure = self.closure(Path(temp), {
+                "qml/a/Main.qml": '#pragma ComponentBehavior: Bound\nimport "../lib"\nimport QtQuick\nPill {}\n',
+                "qml/lib/Pill.qml": "import QtQuick\nItem {}\n",
+            })
+            self.assertEqual(closure.reach(["qml/a/Main.qml"])[0], {"qml/a/Main.qml", "qml/lib/Pill.qml"})
+
+    def test_an_import_after_a_leading_semicolon_still_counts(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            closure = self.closure(Path(temp), {
+                "qml/a/Main.qml": 'import QtQuick\n;import "../lib"\nPill {}\n',
+                "qml/lib/Pill.qml": "import QtQuick\nItem {}\n",
+            })
+            self.assertEqual(closure.reach(["qml/a/Main.qml"])[0], {"qml/a/Main.qml", "qml/lib/Pill.qml"})
+
+    def test_a_singleton_used_without_its_folder_is_reported(self) -> None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            files = {
+                "qml/services/qmldir": "singleton State 1.0 State.qml\n",
+                "qml/services/State.qml": "pragma Singleton\nimport QtQuick\nQtObject {}\n",
+                "qml/a/Broken.qml": 'import QtQuick\nItem {\n    property int x: State.level\n}\n',
+                "qml/a/Imports.qml": 'import QtQuick\nimport "../services"\nItem { property int x: State.level }\n',
+                "qml/a/Guarded.qml": 'import QtQuick\nItem { property int x: typeof State !== "undefined" ? State.level : 0 }\n',
+                "qml/a/Text.qml": 'import QtQuick\nItem { property string x: "State.level" } // State.level\n',
+                "adapters/qml/a/Broken.qml": 'import QtQuick\nItem { property int x: State.level }\n',
+                "qml/a/Ryoku.qml": 'import QtQuick\nimport Ryoku.Ui.Singletons\nItem { property int x: State.level }\n',
+            }
+            root = Path(temp)
+            self.closure(root, files)
+            (problem,) = singleton_problems(root, "kit", sorted(files), [])
+            self.assertIn("kit/qml/a/Broken.qml:3: State is a singleton", problem)
+            self.assertIn("import '../services'", problem)
 
     def test_singletons_and_qualified_imports(self) -> None:
         import tempfile
