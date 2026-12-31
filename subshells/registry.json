@@ -3188,7 +3188,7 @@
       "id": "ii-p3drovfx",
       "license": "GPL-3.0-only AND Apache-2.0 AND MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "0d24bc033d4c5d90b7d843338b5864bdbea9fab3b918a4b81fcdd059a6f837f0",
+      "manifestSha256": "00a2ced06ef6778c1a1e74e5ba21efcd8e9bd12dfd2b49d76d18a09bdf914e93",
       "metadata": {
         "standaloneBar": true
       },
@@ -3547,7 +3547,7 @@
           "name": "Zen Garden"
         },
         "desktop": {
-          "bytes": 102953057,
+          "bytes": 102959690,
           "files": 7008,
           "name": "ii-p3drovfx"
         },

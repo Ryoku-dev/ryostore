@@ -30,8 +30,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "8b5ac3e74b649035be99030069b7b64b1ddc6d45a0dbd1d1db697679e3736e12",
-      "size": 172712,
+      "sha256": "68092386f4a83319dd7ba935fbbb22e331d119efbeede74fe0fa6f71c36fbc17",
+      "size": 174052,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -1182,8 +1182,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "4699f941d343d7001a984377d6ca0fb5ecf59a5cb9fe86b82dcd51554beea4fa",
-      "size": 401427,
+      "sha256": "bcd2b4b4ec0391acb0492cb0f77e658e694f62a97a9f2e3db60b2e533f0d79fd",
+      "size": 406720,
       "source": "data/keybindings.json"
     },
     {
@@ -62210,7 +62210,7 @@
       ]
     },
     "desktop": {
-      "bytes": 102953057,
+      "bytes": 102959690,
       "files": [
         "data/KEYBINDINGS.md",
         "data/apps.json",
