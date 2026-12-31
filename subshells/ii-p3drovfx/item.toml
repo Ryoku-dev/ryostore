@@ -16,8 +16,6 @@ preview = "preview.webp"
 official = true
 screenshots = []
 
-downloadPaused = true
-downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [requires]
 # Optional: exact location for the weather. Every file but WeatherGps.qml works without it.
