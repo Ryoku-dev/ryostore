@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "2beb54ac52db70d883824b8bf9c062fe13c419bc",
+  "from": "7a2bcfa56b2de98caeaa3ec09a890103d8dd65e3",
   "rices": [
     {
       "id": "bernina",
@@ -10807,7 +10807,7 @@
         }
       },
       "unstable": {
-        "commit": "301ee2fcf0dcd7fe5a0c283ff23ededd22bcfa5b",
+        "commit": "7a2bcfa56b2de98caeaa3ec09a890103d8dd65e3",
         "row": {
           "accent": "#9ecaff",
           "author": "P3DROVFX, Scrimas, vaguesyntax, end-4",
@@ -10815,7 +10815,7 @@
           "id": "imi",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "560e86606051b7aac5884f868639ec9320ccd0ba004de878fea7f174a1bbf941",
+          "manifestSha256": "32bcb0ae8a8d9906dc946eec3efee13edf913f3b85a6290855a0d485d3c22d1c",
           "metadata": {
             "standaloneBar": true
           },
@@ -11164,7 +11164,7 @@
               "name": "Zen Garden"
             },
             "desktop": {
-              "bytes": 51981554,
+              "bytes": 51981722,
               "files": 2597,
               "name": "Imi"
             },
@@ -11184,7 +11184,7 @@
               "name": "Imi Pill"
             },
             "polkit/imi-polkit": {
-              "bytes": 41812124,
+              "bytes": 41812292,
               "files": 2007,
               "name": "Imi Prompt"
             },
@@ -11721,7 +11721,7 @@
             "vertical"
           ],
           "upstream": "https://github.com/P3DROVFX/ii-p3drovfx",
-          "version": "2.4.4",
+          "version": "2.4.5",
           "windowManager": "hyprland",
           "windowManagerReason": "Imi drives Hyprland directly (hyprctl and Quickshell.Hyprland) for keyboard layouts, popups, workspaces and settings."
         }
