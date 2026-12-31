@@ -1,6 +1,6 @@
 {
   "budget": {
-    "maxPatchedLines": 1360,
+    "maxPatchedLines": 1370,
     "over": false
   },
   "files": {
@@ -7875,12 +7875,12 @@
     },
     "qml/modules/tansu/quickPanel/QuickPanel.qml": {
       "class": "patched",
-      "lines": 58,
+      "lines": 59,
       "upstream": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml"
     },
     "qml/modules/tansu/quickPanel/QuickPanelFace.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": 9,
       "upstream": "sekaipop/modules/sekai/quickPanel/QuickPanelFace.qml"
     },
     "qml/modules/tansu/quickPanel/QuickToggle.qml": {
@@ -7908,7 +7908,8 @@
       "upstream": "sekaipop/modules/sekai/quickPanel/VolumeMixerDialog.qml"
     },
     "qml/modules/tansu/quickPanel/VolumeSlider.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 9,
       "upstream": "sekaipop/modules/sekai/quickPanel/VolumeSlider.qml"
     },
     "qml/modules/tansu/quickPanel/qmldir": {
@@ -8710,7 +8711,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1354,
+  "patchedLines": 1366,
   "revisions": {
     "Blapples/SekaiPop": "eb0b04b73c57ebe7717b941855e791ef2413421c"
   },
@@ -8719,8 +8720,8 @@
     "adapter": 110,
     "dropped": 2,
     "identical": 1804,
-    "patched": 51,
+    "patched": 52,
     "ryoku-only": 39,
-    "transformed-only": 195
+    "transformed-only": 194
   }
 }

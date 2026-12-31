@@ -2816,6 +2816,7 @@ Scope {
                         speakerOn: root.source.speakerOn
                         microphoneVolume: root.source.microphoneVolume
                         speakerVolume: root.source.speakerVolume
+                        speakerVolumeMax: root.source.speakerVolumeMax
                         brightness: root.source.brightness
                         gamma: root.source.gamma
                         keepAwakeOn: root.source.keepAwakeOn

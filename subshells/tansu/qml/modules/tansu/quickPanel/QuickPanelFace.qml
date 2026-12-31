@@ -100,6 +100,7 @@ Item {
     // 0-100, fed from QuickSource.qml (see VolumeSlider.qml below).
     property real microphoneVolume: 0
     property real speakerVolume: 0
+    property real speakerVolumeMax: 100   // 150 while Ryoku's audio boost is on
     // 0-100, screen brightness for whichever monitor the panel itself is
     // open on — QuickSource.qml resolves that to either brightnessctl
     // (laptop panel) or ddcutil (external monitor) under the hood.
@@ -1472,6 +1473,7 @@ Item {
                 icon: face.tileIcon(tile.modelData)
                 muted: !face.tileOn(tile.modelData)
                 value: tile.modelData === "microphone" ? face.microphoneVolume : face.speakerVolume
+                maxValue: tile.modelData === "microphone" ? 100 : face.speakerVolumeMax
                 onIconClicked: face.tileClicked(tile.modelData)
                 onMoved: value => {
                     if (tile.modelData === "microphone")
