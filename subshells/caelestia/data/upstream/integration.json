@@ -77,19 +77,21 @@
   "derive": [
     {
       "extractor": "caelestia-schemes",
-      "from": "caelestia-dots/cli:src/caelestia/data/schemes/*/*/*.txt",
+      "from": "caelestia-dots/lib:src/scheme/data/*/*/*.txt",
       "local": "data/source/schemes/*/*/*.txt",
       "rename": {
-        "caelestia": "signature"
+        "caelestia": "signature",
+        "tokyonight-night": "tokyonight"
       }
     },
     {
       "extractor": "scheme-presets",
-      "from": "caelestia-dots/cli:src/caelestia/data/schemes/*/*/*.txt",
+      "from": "caelestia-dots/lib:src/scheme/data/*/*/*.txt",
       "local": "data/source/schemes/*/*/*.txt",
       "rename": {
         "Caelestia": "signature",
-        "Caelestia Light": "signature-light"
+        "Caelestia Light": "signature-light",
+        "tokyonight-night": "tokyonight"
       },
       "schemes": "caelestia-schemes"
     },
@@ -199,7 +201,7 @@
   "reason": "",
   "rules": [
     {
-      "from": "caelestia-dots/cli:src/caelestia/data/schemes/**",
+      "from": "caelestia-dots/lib:src/scheme/data/**",
       "to": "data/source/schemes/**"
     },
     {
@@ -271,6 +273,11 @@
       "branch": "main",
       "repo": "caelestia-dots/cli",
       "revision": "b81a8da3e274355e629bc597083f7ad1df1676e7"
+    },
+    {
+      "repo": "caelestia-dots/lib",
+      "branch": "main",
+      "revision": "e9b9fa652141e23f661cf44e0a8f60c3a0ac615e"
     }
   ]
 }

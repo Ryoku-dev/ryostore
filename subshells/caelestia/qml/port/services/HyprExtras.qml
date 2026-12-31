@@ -42,8 +42,8 @@ QtObject {
     // Ryoku announces the key that was pressed; before the first press the boards hold the state.
     function refreshDevices(): void {
         const boards = Object.values(Ryoku.LockKeys.boardState);
-        keyboard.capsLock = Ryoku.LockKeys.lockState.caps ?? boards.some(b => b.caps);
-        keyboard.numLock = Ryoku.LockKeys.lockState.num ?? boards.some(b => b.num);
+        keyboard.capsLock = Ryoku.LockKeys.lockState?.caps ?? boards.some(b => b.caps);
+        keyboard.numLock = Ryoku.LockKeys.lockState?.num ?? boards.some(b => b.num);
     }
 
     Component.onCompleted: refreshDevices()

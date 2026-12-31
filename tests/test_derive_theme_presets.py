@@ -104,6 +104,13 @@ class CaelestiaSchemesTest(Base):
         self.assertEqual(set(first.colors), set(caelestia_schemes.ROLE_MAP))
         self.assertEqual(first.colors["mPrimary"], "#7aa2f7")
 
+    def test_the_roles_material_retired_have_stand_ins(self):
+        # The maker's library ships neither surfaceVariant nor shadow.
+        roles = {k: v for k, v in ROLES.items() if k not in ("surfaceVariant", "shadow")}
+        self.scheme("nord", "default", "dark", {**roles, "surfaceContainerHighest": "4C566A"})
+        colors = self.extract().palettes[0].colors
+        self.assertEqual((colors["mSurfaceVariant"], colors["mShadow"]), ("#4c566a", "#000000"))
+
     def test_malformed_and_missing(self):
         self.scheme("bad", "default", "dark", ROLES)
         (self.root / "schemes/bad/default/dark.txt").write_text("primary #7AA2F7\n")

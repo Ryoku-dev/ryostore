@@ -483,6 +483,22 @@ Item {
 }
 """ % (QML / "port/components"))
 
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_the_lock_keys_are_read_without_a_lock_state(self):
+        # The desktop has no LockKeys.lockState: reading it threw, and caps and num lock never showed.
+        source = (QML / "port/services/HyprExtras.qml").read_text()
+        block = source[source.index("    function refreshDevices("):source.index("    Component.onCompleted: refreshDevices()")]
+        self.run_qml("""import QtQuick
+Item {
+    id: root
+    property var ryoku: ({ LockKeys: { boardState: { board: { caps: true, num: true } } } })
+    property var keyboard: ({ capsLock: false, numLock: false })
+%s
+    Component.onCompleted: refreshDevices()
+    Timer { running: true; interval: 100; onTriggered: Qt.exit(root.keyboard.capsLock && root.keyboard.numLock ? 0 : 3) }
+}
+""" % block.replace("Ryoku.", "root.ryoku."))
+
     def test_types_are_known(self):
         problems = []
         for path in self.carried:

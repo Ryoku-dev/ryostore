@@ -87,9 +87,39 @@
       "file": "data/colorschemes/caelestia-oldworld.json"
     },
     {
+      "id": "caelestia-oldworld-oled",
+      "name": "Oldworld Oled",
+      "file": "data/colorschemes/caelestia-oldworld-oled.json"
+    },
+    {
+      "id": "caelestia-onedark-cool",
+      "name": "Onedark Cool",
+      "file": "data/colorschemes/caelestia-onedark-cool.json"
+    },
+    {
+      "id": "caelestia-onedark-darker",
+      "name": "Onedark Darker",
+      "file": "data/colorschemes/caelestia-onedark-darker.json"
+    },
+    {
+      "id": "caelestia-onedark-deep",
+      "name": "Onedark Deep",
+      "file": "data/colorschemes/caelestia-onedark-deep.json"
+    },
+    {
       "id": "caelestia-onedark",
       "name": "Onedark",
       "file": "data/colorschemes/caelestia-onedark.json"
+    },
+    {
+      "id": "caelestia-onedark-warm",
+      "name": "Onedark Warm",
+      "file": "data/colorschemes/caelestia-onedark-warm.json"
+    },
+    {
+      "id": "caelestia-onedark-warmer",
+      "name": "Onedark Warmer",
+      "file": "data/colorschemes/caelestia-onedark-warmer.json"
     },
     {
       "id": "caelestia-rosepine-dawn",
@@ -117,9 +147,24 @@
       "file": "data/colorschemes/caelestia-solarized.json"
     },
     {
+      "id": "caelestia-tokyonight-day",
+      "name": "Tokyonight Day",
+      "file": "data/colorschemes/caelestia-tokyonight-day.json"
+    },
+    {
+      "id": "caelestia-tokyonight-moon",
+      "name": "Tokyonight Moon",
+      "file": "data/colorschemes/caelestia-tokyonight-moon.json"
+    },
+    {
       "id": "caelestia-tokyonight",
-      "name": "Tokyonight",
+      "name": "Tokyonight Night",
       "file": "data/colorschemes/caelestia-tokyonight.json"
+    },
+    {
+      "id": "caelestia-tokyonight-storm",
+      "name": "Tokyonight Storm",
+      "file": "data/colorschemes/caelestia-tokyonight-storm.json"
     }
   ],
   "preset": [
@@ -176,6 +221,12 @@
       "name": "Dracula",
       "file": "data/presets/caelestia-dracula.json",
       "description": "The Dracula theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-dracula-light",
+      "name": "Dracula Light",
+      "file": "data/presets/caelestia-dracula-light.json",
+      "description": "The Dracula theme in light mode: its colours across the desktop."
     },
     {
       "id": "caelestia-everblush",
@@ -256,10 +307,82 @@
       "description": "The Oldworld theme in dark mode: its colours across the desktop."
     },
     {
+      "id": "caelestia-oldworld-oled",
+      "name": "Oldworld Oled",
+      "file": "data/presets/caelestia-oldworld-oled.json",
+      "description": "The Oldworld Oled theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-cool",
+      "name": "Onedark Cool",
+      "file": "data/presets/caelestia-onedark-cool.json",
+      "description": "The Onedark Cool theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-cool-light",
+      "name": "Onedark Cool Light",
+      "file": "data/presets/caelestia-onedark-cool-light.json",
+      "description": "The Onedark Cool theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-darker",
+      "name": "Onedark Darker",
+      "file": "data/presets/caelestia-onedark-darker.json",
+      "description": "The Onedark Darker theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-darker-light",
+      "name": "Onedark Darker Light",
+      "file": "data/presets/caelestia-onedark-darker-light.json",
+      "description": "The Onedark Darker theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-deep",
+      "name": "Onedark Deep",
+      "file": "data/presets/caelestia-onedark-deep.json",
+      "description": "The Onedark Deep theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-deep-light",
+      "name": "Onedark Deep Light",
+      "file": "data/presets/caelestia-onedark-deep-light.json",
+      "description": "The Onedark Deep theme in light mode: its colours across the desktop."
+    },
+    {
       "id": "caelestia-onedark",
       "name": "Onedark",
       "file": "data/presets/caelestia-onedark.json",
       "description": "The Onedark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-light",
+      "name": "Onedark Light",
+      "file": "data/presets/caelestia-onedark-light.json",
+      "description": "The Onedark theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-warm",
+      "name": "Onedark Warm",
+      "file": "data/presets/caelestia-onedark-warm.json",
+      "description": "The Onedark Warm theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-warm-light",
+      "name": "Onedark Warm Light",
+      "file": "data/presets/caelestia-onedark-warm-light.json",
+      "description": "The Onedark Warm theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-warmer",
+      "name": "Onedark Warmer",
+      "file": "data/presets/caelestia-onedark-warmer.json",
+      "description": "The Onedark Warmer theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-onedark-warmer-light",
+      "name": "Onedark Warmer Light",
+      "file": "data/presets/caelestia-onedark-warmer-light.json",
+      "description": "The Onedark Warmer theme in light mode: its colours across the desktop."
     },
     {
       "id": "caelestia-rosepine-dawn",
@@ -292,10 +415,34 @@
       "description": "The Solarized theme in dark mode: its colours across the desktop."
     },
     {
+      "id": "caelestia-solarized-light",
+      "name": "Solarized Light",
+      "file": "data/presets/caelestia-solarized-light.json",
+      "description": "The Solarized theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-tokyonight-day",
+      "name": "Tokyonight Day",
+      "file": "data/presets/caelestia-tokyonight-day.json",
+      "description": "The Tokyonight Day theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-tokyonight-moon",
+      "name": "Tokyonight Moon",
+      "file": "data/presets/caelestia-tokyonight-moon.json",
+      "description": "The Tokyonight Moon theme in dark mode: its colours across the desktop."
+    },
+    {
       "id": "caelestia-tokyonight",
-      "name": "Tokyonight",
+      "name": "Tokyonight Night",
       "file": "data/presets/caelestia-tokyonight.json",
-      "description": "The Tokyonight theme in dark mode: its colours across the desktop."
+      "description": "The Tokyonight Night theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "caelestia-tokyonight-storm",
+      "name": "Tokyonight Storm",
+      "file": "data/presets/caelestia-tokyonight-storm.json",
+      "description": "The Tokyonight Storm theme in dark mode: its colours across the desktop."
     }
   ],
   "settings": [],

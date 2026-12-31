@@ -1,18 +1,18 @@
 {
   "light": {
-    "mPrimary": "#3e7b9f",
-    "mOnPrimary": "#ffffff",
-    "mSecondary": "#4c6170",
-    "mOnSecondary": "#ffffff",
-    "mTertiary": "#8f659a",
-    "mOnTertiary": "#ffffff",
-    "mError": "#ba1a1a",
-    "mOnError": "#ffffff",
-    "mSurface": "#f8f9fc",
-    "mOnSurface": "#191c1e",
-    "mSurfaceVariant": "#dce3eb",
-    "mOnSurfaceVariant": "#41484e",
-    "mOutline": "#6e757c",
+    "mPrimary": "#8839ef",
+    "mOnPrimary": "#eff1f5",
+    "mSecondary": "#1e66f5",
+    "mOnSecondary": "#eff1f5",
+    "mTertiary": "#ea76cb",
+    "mOnTertiary": "#393537",
+    "mError": "#d20f39",
+    "mOnError": "#eff1f5",
+    "mSurface": "#eff1f5",
+    "mOnSurface": "#4c4f69",
+    "mSurfaceVariant": "#dce0e8",
+    "mOnSurfaceVariant": "#5c5f77",
+    "mOutline": "#8c8fa1",
     "mShadow": "#000000"
   }
 }

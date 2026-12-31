@@ -12,8 +12,8 @@ PROVENANCE.txt lists what is carried, what is replaced and what works
 differently.
 
 The colour schemes under data/source/schemes come unchanged from the Caelestia
-CLI by the caelestia-dots contributors (https://github.com/caelestia-dots/cli,
-src/caelestia/data/schemes, GPL-3.0), branch main at the revision
+library by the caelestia-dots contributors (https://github.com/caelestia-dots/lib,
+src/scheme/data, GPL-3.0), branch main at the revision
 data/upstream/integration.json pins. The item's colour schemes and theme presets
 are derived from them.
 
