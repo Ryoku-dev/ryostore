@@ -42,6 +42,7 @@ command -v python3 >/dev/null 2>&1 \
   || fail "trusted scanner snapshot missing at $scanner; re-run tools/install-hooks.sh. Push blocked (fail closed)."
 
 status=0
+ledger=0
 while read -r local_ref local_sha _remote_ref _remote_sha; do
   # Skip blank lines and ref deletions (nothing is being pushed).
   [ -z "${local_sha:-}" ] && continue
@@ -65,7 +66,43 @@ while read -r local_ref local_sha _remote_ref _remote_sha; do
     echo "pre-push: blocking security findings at pushed tip ${local_sha}. Push blocked." >&2
     status=1
   fi
+
+  # A shortcut ledger left stale by a rebase is refused here instead of first by
+  # CI (tests/test_keybindings.py). Only the pushed commit's files are read.
+  python3 -I - "$repo_root" "$local_sha" <<'PY' || ledger=1
+import hashlib, json, re, subprocess, sys
+
+root, revision = sys.argv[1:]
+
+
+def git(*args, data=None):
+    return subprocess.run(["git", "-C", root, *args], input=data, stdout=subprocess.PIPE, check=True).stdout
+
+
+def blobs(paths):
+    out = git("cat-file", "--batch", data="".join(f"{revision}:{path}\n" for path in paths).encode())
+    at = 0
+    for path in paths:
+        end = out.index(b"\n", at)
+        head, at = out[at:end].split(), end + 1
+        if head[-1] == b"missing":
+            continue
+        yield path, out[at:at + int(head[2])]
+        at += int(head[2]) + 1
+
+
+names = git("ls-tree", "-r", "-z", "--name-only", revision, "--", "subshells").decode().split("\0")
+wanted = {}
+for ledger, data in blobs([n for n in names if re.fullmatch(r"subshells/[^/]+/data/keybindings\.json", n)]):
+    item = ledger.removesuffix("data/keybindings.json")
+    wanted.update({item + s["path"]: s["sha256"] for s in json.loads(data)["sources"] if s["path"].endswith(".qml")})
+stale = [path for path, data in blobs(list(wanted)) if hashlib.sha256(data).hexdigest() != wanted[path]]
+for path in stale:
+    print(f"pre-push: stale shortcut ledger entry: {path}", file=sys.stderr)
+if stale:
+    sys.exit("pre-push: update the item's data/keybindings.json, announce and rebuild. Push blocked.")
+PY
 done
 
 [ "$status" -eq 0 ] || echo "pre-push: fix findings above, or (owners only) record a narrow exception in security/exceptions.json and re-run tools/install-hooks.sh." >&2
-exit "$status"
+exit $((status | ledger))
