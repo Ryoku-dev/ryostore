@@ -263,6 +263,8 @@ Item {
     pluginRegistry.binDir = shell.omarchyPath + "/bin"
     // A retro theme's cursor lasts one session and its sound plays at its start.
     Quickshell.execDetached([shell.omarchyPath + "/bin/omarchy-theme-extras", "login"])
+    // And a theme picture's colours, which Ryogami drops when it puts the picture back.
+    Quickshell.execDetached([shell.omarchyPath + "/bin/omarchy-theme-backgrounds", "login"])
     // Ryoku: once the runtime has said whether this host carries the bar.
     Qt.callLater(shell.startStartupCover)
     pluginRegistry.shellConfigProvider = function() { return shell.shellConfig }
@@ -302,6 +304,14 @@ Item {
   }
   readonly property string activeBarSourceUrl: activeBarId === defaultBarId ? "" : shell.pluginRegistry.entryPointUrl(activeBarManifest, "bar")
   property var bar: null
+  // A new wallpaper writes its tone here. The bar works its text color out again; it only
+  // watched the theme.
+  FileView {
+    path: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache") + "/ryoku/wallpaper-tone.json"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: if (shell.bar && typeof shell.bar.scheduleTransparentForegroundRefresh === "function") shell.bar.scheduleTransparentForegroundRefresh()
+  }
 
   onSelectedBarIdChanged: if (failedBarId !== "") failedBarId = ""
 

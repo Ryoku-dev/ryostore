@@ -55,6 +55,10 @@ fetches those themes' icons, fonts and sound from the same repository: ChicagoFL
 (public domain), Omadore (SIL OFL 1.1) and MicroKnight (GPL with font exception).
 The themes' own icon fonts carry no licence of their own and fall under Omarchy's MIT.
 
+Intro and loop videos are not included either; on a click, those listed in
+data/videos.json are fetched from omacom/omarchy-themes-intros and
+omacom/omarchy-themes-loops (MIT). The Vantablack intro is signed @samdape.
+
 Omarchy's theme backgrounds are not included, and the theme presets set no
 wallpaper. On a click, the pictures listed in data/backgrounds.json are fetched
 from omacom/omarchy-themes-backgrounds (MIT). Pictures whose owner is plainly

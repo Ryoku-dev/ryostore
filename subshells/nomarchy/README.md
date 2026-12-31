@@ -40,6 +40,12 @@ Omarchy's five retro themes (Omac OS 9, Omac OS X, Omadore 64, Omarchy 95 and Om
 
 Theme pictures are not shipped. Appearance > Background gets the current theme's pictures, or all 89 (133 MB), from Omarchy's own `omacom/omarchy-themes-backgrounds` (MIT) at a fixed commit, each checked against `data/backgrounds.json`; pictures whose owner is someone else are not offered. Switching Nomarchy away puts your own wallpaper back, unless you picked another since.
 
+A theme picture keeps the theme's colours: Ryogami gives Ryoku the picture's colours after every picture, so Nomarchy puts the theme's back while its own picture shows. A wallpaper you choose yourself brings its own colours and a scheme you pick by name stays; switching Nomarchy away gives back both. One limit: picking the scheme "Wallpaper" by hand within 20 seconds of switching away can be undone.
+
+Appearance > Background > Get This Theme's Videos (or all, 129 MB) shows the size, asks, and downloads Omarchy's 14 intro and 8 loop videos that can be offered, from `omacom/omarchy-themes-intros` and `-loops` (MIT) at fixed commits, checked against `data/videos.json`. An intro plays once, in `mpv` over one screen, when its picture is newly chosen; any key or click ends it, so does switching Nomarchy away, Intro Videos Off turns them off, and none plays at login or on the lock screen. They have no sound. A loop takes its picture's place as a Ryogami video wallpaper and follows your Ryogami pause settings (pausing behind a full screen window is off by default there). Videos of others' art are left out, as with the pictures. The Vantablack intro is signed @samdape.
+
+Dictation in the menu is Ryoku's voice typing.
+
 Appearance > Theme > More browses Omarchy's community themes. Only a theme's colour lines and pictures are kept, at the catalogue's commit; configuration files, scripts and links in it are thrown away. They live in `~/.local/share/ryoku/community-parts/nomarchy`.
 
 ## Private files and helper compatibility

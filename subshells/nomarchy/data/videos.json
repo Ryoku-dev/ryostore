@@ -1,0 +1,146 @@
+{
+ "intros": {
+  "repo": "omacom/omarchy-themes-intros",
+  "commit": "b4e4d97cf80c4c8cba9c7db279a5b6efacd1bb8b",
+  "license": "MIT",
+  "themes": {
+   "afterglow": {
+    "0-the-forgotten-boat.mp4": [
+     "cbf5c333973a15cdd3096ecd9ad4ede855794bf9bd852876d7fc1fce6c28aeac",
+     10734734
+    ]
+   },
+   "catppuccin": {
+    "2-waves.mp4": [
+     "91e9d7318d17782912c20adcf2eae6f3b3202cdef5d1e2ce6742650530f00c69",
+     2508932
+    ],
+    "3-blue-eye.mp4": [
+     "81289e020b5b8516d5577f6f266ad33316645cb1e4fd29e830f0ed5a3b4bc7ef",
+     769505
+    ]
+   },
+   "catppuccin-latte": {
+    "1-color-fade.mp4": [
+     "b3d2ffcb9c331d2f10f06dbc60c7cc16c86921eac92b5f4c6908dae953318322",
+     547316
+    ]
+   },
+   "ethereal": {
+    "1-cosmic.mp4": [
+     "1761d32308cf360155ff649439ed9c77e97851015c4ef72695010a258cb9927e",
+     5692146
+    ]
+   },
+   "gruvbox": {
+    "1-the-backwater.mp4": [
+     "951ed7358cda0933710f3b1fc73c40563a82b0b1c71e1389315a1923f34aec02",
+     21345593
+    ]
+   },
+   "hackerman": {
+    "1-synth-scape.mp4": [
+     "30c8d93bdbca4fd656269aa0995106c434e1128507d2a0213f6729d8dced95fa",
+     5082258
+    ]
+   },
+   "jade-horse": {
+    "01-carved-jade-horse.mp4": [
+     "3a2071a4e1d414908182694cf8063f8d5d62c229dbf76c60c35c26a560a363df",
+     6117105
+    ]
+   },
+   "last-horizon": {
+    "1-eyes-wide.mp4": [
+     "b4e84584c56a01540ba2c59262807f45714eee24f535c974a4b13eeedfa5487e",
+     2676831
+    ]
+   },
+   "lupine": {
+    "01-cherry-blossom-bokeh.mp4": [
+     "f98832ba6257675d1d1ddd85d1b19495ef8943672e794a1e26207f408630cada",
+     15120073
+    ]
+   },
+   "matte-black": {
+    "0-ship-at-sea.mp4": [
+     "5c8c77acf5bc502efe417ec0bbe9a9b5637082417759d27682538304ba64665c",
+     11542783
+    ]
+   },
+   "nord": {
+    "0-city-view.mp4": [
+     "722bba0211171e14b330e5e7637ba1dd7b858f1875e2eab137aef1103b7fea3a",
+     4900898
+    ]
+   },
+   "vantablack": {
+    "0-dot-hands.mp4": [
+     "1fade3fb5940bc3a970126d0a2136e3737a59007c5305cadb81f61edd0331b7f",
+     756558
+    ]
+   },
+   "white": {
+    "1-white.mp4": [
+     "578337ad344ea7ecb7f7fda62c7da43cb712676fabe7bb4bb75224409dd9012e",
+     1512562
+    ]
+   }
+  }
+ },
+ "loops": {
+  "repo": "omacom/omarchy-themes-loops",
+  "commit": "377396f4fbba798362c2d683bdc4a5fcfc0152f0",
+  "license": "MIT",
+  "themes": {
+   "afterglow": {
+    "0-the-forgotten-boat.mp4": [
+     "810c66aceea33b6e579071aef5d3d3cd72b47ec96746239c198304bc87de781d",
+     8469005
+    ]
+   },
+   "ethereal": {
+    "1-cosmic.mp4": [
+     "c0acdc9c323b2a89a3dcb3de0096f38a7cf5e13e5f94303a7b838ab1ececd645",
+     728295
+    ]
+   },
+   "hackerman": {
+    "1-synth-scape.mp4": [
+     "6c6735f10a41e321ce93addd4b5fd477e257608d4b237c5c7093ebe4f180d052",
+     4116268
+    ]
+   },
+   "last-horizon": {
+    "1-eyes-wide.mp4": [
+     "bde3e85bab840de803d4b7959e5fef25fa7fd785bfab42aec141f746fa0307c4",
+     4720976
+    ]
+   },
+   "lupine": {
+    "01-cherry-blossom-bokeh.mp4": [
+     "725467eb15fb509db100de5f4c6e8cf280b68c2b2221dfbcbf57a0066dbdc6bb",
+     6027472
+    ]
+   },
+   "nord": {
+    "0-city-view.mp4": [
+     "803f68e340fd585c2f9efdd3d17a66dd2efa1db660e05f851660c9a449d96c0b",
+     6569417
+    ]
+   },
+   "vantablack": {
+    "0-dot-hands.mp4": [
+     "a5bb0afa9c0ea07686737b7f7d5a0377c75ca7ea502938eecab8c0b3d2099159",
+     2902908
+    ]
+   },
+   "white": {
+    "1-white.mp4": [
+     "a1f8773522d318f9dcf84fc4c25de6ce03a915c19b2d13e05d801448ae6a7ebe",
+     6277254
+    ]
+   }
+  }
+ }
+}
