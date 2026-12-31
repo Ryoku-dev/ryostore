@@ -26,6 +26,19 @@ class HakuSpaceAdapters(unittest.TestCase):
         adapter = ITEM / "adapters/qml/hakuspace/services/qmldir"
         self.assertEqual(adapter.read_text(), (ITEM / "qml/hakuspace/services/qmldir").read_text())
 
+    def test_the_dock_lists_drives_and_not_root_its_subvolumes_or_images(self):
+        adapter = (ITEM / "qml/hakuspace/services/SysStats.qml").read_text()
+        parser = re.search(r"    function parseDrives\(.*?\n    }\n", adapter, re.S)[0]
+        df = ("Filesystem      Size  Used Use% Mounted on\n"
+              "/dev/sda2       100G   40G  40% /\n"
+              "/dev/sda2       100G   40G  40% /.snapshots\n"
+              "tmpfs            16G     0   0% /tmp\n"
+              "/dev/loop0      120M  120M 100% /var/lib/snapd/snap/x\n"
+              "/dev/sdb1        58G   12G  21% /run/media/me/My Stick\n")
+        out = subprocess.run(["node", "-p", parser + f"JSON.stringify(parseDrives({df!r}).map(m => [m.target, m.percent]))"],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertEqual('[["/run/media/me/My Stick",21]]\n', out)
+
     def test_the_agent_is_only_ever_the_pinned_commit(self):
         # "Update" failed on an unset variable, and would have installed the newest unread commit.
         script = ITEM / "qml/hakuspace/services/agent-repo.sh"
