@@ -298,7 +298,7 @@
     {
       "rule": "manifest.privileged_destination",
       "path": "subshells/nomarchy/manifest.json",
-      "sha256": "9b2eeba155e660b5316b1c75d0bc14f85552beae1338ddfb2e8fddd99e0809e1",
+      "sha256": "66d1cc3146120565a8a1805dab87b2f7083a01fd49e48ce9f1f9bba7d1a4aa21",
       "reason": "All flagged shell.json paths are relative Omarchy defaults and translations under the Nomarchy item data directory. None targets the live desktop configuration.",
       "expires": "2027-06-13"
     },
