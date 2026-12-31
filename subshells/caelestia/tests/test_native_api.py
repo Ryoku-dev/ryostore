@@ -510,23 +510,40 @@ Item {
 }
 """ % (QML / "port/scheme/smart.js"))
 
-    def test_the_smart_flavour_gives_the_variant_back(self):
-        # Switching away restarts the shell, so the person's own variant has to outlive it on disk.
+    def smart_scheme(self, variant, *steps):
+        # Each step is the script's arguments, or a variant the person picks by hand in Settings.
         with tempfile.TemporaryDirectory() as tmp:
             hub = Path(tmp, "ryoku-hub")
             hub.write_text('''#!/bin/sh
-if [ "$3" = get ]; then printf '{"schemeType":"%s"}' "$(cat "$T")"
+if [ "$3" = get ]; then [ -s "$T" ] && printf '{"schemeType":"%s"}' "$(cat "$T")" || :
 else printf %s "$4" | sed 's/.*"schemeType":"//;s/".*//' >"$T"; fi
 ''')
             hub.chmod(0o755)
             current = Path(tmp, "current")
-            current.write_text("scheme-fidelity")
+            current.write_text(variant)
             env = dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", T=str(current), XDG_STATE_HOME=f"{tmp}/state")
-            script = str(ITEM / "bin/smart-scheme")
-            for args, expected in ((["set", "scheme-neutral"], "scheme-neutral"), (["set", "scheme-content"], "scheme-content"),
-                                   ([], "scheme-fidelity"), ([], "scheme-fidelity")):
-                subprocess.run([script, *args], env=env, check=True)
-                self.assertEqual(current.read_text(), expected, args)
+            for step, expected in steps:
+                if isinstance(step, str):
+                    current.write_text(step)
+                else:
+                    subprocess.run([str(ITEM / "bin/smart-scheme"), *step], env=env, check=True)
+                self.assertEqual(current.read_text(), expected, step)
+
+    def test_the_smart_flavour_gives_the_variant_back(self):
+        # Switching away restarts the shell, so the person's own variant has to outlive it on disk.
+        self.smart_scheme("scheme-fidelity", (["set", "scheme-neutral"], "scheme-neutral"),
+                          (["set", "scheme-content"], "scheme-content"), ([], "scheme-fidelity"), ([], "scheme-fidelity"))
+
+    def test_a_variant_picked_by_hand_stays(self):
+        self.smart_scheme("scheme-fidelity", (["set", "scheme-neutral"], "scheme-neutral"),
+                          ("scheme-rainbow", "scheme-rainbow"), ([], "scheme-rainbow"))
+        # A later wallpaper replaces it, and then it is the one given back.
+        self.smart_scheme("scheme-fidelity", (["set", "scheme-neutral"], "scheme-neutral"),
+                          ("scheme-rainbow", "scheme-rainbow"), (["set", "scheme-content"], "scheme-content"),
+                          ([], "scheme-rainbow"))
+
+    def test_the_smart_flavour_writes_nothing_it_cannot_give_back(self):
+        self.smart_scheme("", (["set", "scheme-neutral"], ""), (["set", "scheme-content"], ""), ([], ""))
 
     @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
     def test_the_smart_scheme_opens_any_file_name(self):

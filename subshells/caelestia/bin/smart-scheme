@@ -1,16 +1,21 @@
 #!/bin/sh
-# smart-scheme [set scheme-<variant>]: the smart flavour's write. The first write keeps the person's
-# own matugen variant; with no argument (turned off, or caelestia switched away) it is given back.
+# smart-scheme [set scheme-<variant>]: the smart flavour's write. It keeps the person's own matugen
+# variant and, with no argument (turned off, or caelestia switched away), gives it back. A variant
+# picked by hand in the meantime stays theirs.
 set -eu
-kept=${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/caelestia/scheme-before
+dir=${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/caelestia
+kept=$dir/scheme-before
+wrote=$dir/scheme-written
+now=$(ryoku-hub desktop matugen get | sed -n 's/.*"schemeType": *"\(scheme-[a-z-]*\)".*/\1/p')
+[ -n "$now" ] || exit 0 # nothing to give back later: change nothing
+mine=$(cat "$wrote" 2>/dev/null || :)
 write() { ryoku-hub desktop matugen set "{\"schemeType\":\"$1\"}" >/dev/null; }
 if [ "${1-}" = set ]; then
-    if [ ! -s "$kept" ]; then
-        mkdir -p "${kept%/*}"
-        ryoku-hub desktop matugen get | sed -n 's/.*"schemeType": *"\(scheme-[a-z-]*\)".*/\1/p' >"$kept"
-    fi
+    mkdir -p "$dir"
+    [ "$now" = "$mine" ] || printf '%s\n' "$now" >"$kept"
     write "$2"
-elif [ -s "$kept" ]; then
-    write "$(cat "$kept")"
-    rm "$kept"
+    printf '%s\n' "$2" >"$wrote"
+else
+    if [ "$now" = "$mine" ] && [ -s "$kept" ]; then write "$(cat "$kept")"; fi
+    rm -f "$kept" "$wrote"
 fi
