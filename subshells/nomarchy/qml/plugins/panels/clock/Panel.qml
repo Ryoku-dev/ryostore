@@ -524,7 +524,7 @@ Panel {
                 radius: Style.cornerRadius > 0 ? height / 2 : 0
                 color: Qt.rgba(root.contentForeground.r, root.contentForeground.g, root.contentForeground.b, 0.12)
 
-                Rectangle {
+                PlatformShape.StyleRect {
                   width: Math.round(parent.width * root.lifeDone)
                   height: parent.height
                   radius: parent.radius
@@ -584,7 +584,7 @@ Panel {
                 // It is the one control in the panel whose meaning is not
                 // self-evident, so it carries a tooltip naming the day the
                 // click will switch to.
-                PlatformShape.StyleRect {
+                CornerRectangle {
                   width: root.weekColumnWidth
                   height: Style.space(16)
                   radius: Style.cornerRadius
@@ -672,7 +672,8 @@ Panel {
                   Repeater {
                     model: modelData.days
 
-                    PlatformShape.StyleRect {
+                    CornerRectangle {
+                      platformShape: true
                       required property var modelData
 
                       width: root.cellWidth

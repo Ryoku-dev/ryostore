@@ -15,8 +15,11 @@ PopupWindow {
   property int contentHeight: Style.space(200)
   property color borderColor: Commons.Color.popups.border
   property var borderSpec: Border.localOrSurfaceSpec("popups", "border", borderColor, Commons.Color.popups.border, Math.max(1, Style.space(2)))
+  readonly property var shadowSpec: Shadow.surfaceSpec("popups")
   property bool open: false
   property bool centerOnBar: false
+  // Hangs from where its anchor starts, as a menu does, rather than its middle.
+  property bool alignStart: false
   // Hover popups stay passive; click popups close through their owner or Escape.
   property string triggerMode: "click"
 
@@ -32,10 +35,10 @@ PopupWindow {
   readonly property real barThickness: !bar ? 0
     : (typeof bar.barSizeFor === "function" && popupScreen ? bar.barSizeFor(popupScreen.name) : bar.barSize)
   readonly property real availableCardWidth: screenW > 0
-    ? Math.max(120, screenW - ((bar && (bar.position === "left" || bar.position === "right")) ? barThickness : 0) - root.margin * 2)
+    ? Math.max(120, screenW - ((bar && (bar.position === "left" || bar.position === "right")) ? barThickness : 0) - root.margin * 2 - shadowSpec.left - shadowSpec.right)
     : 0
   readonly property real availableCardHeight: screenH > 0
-    ? Math.max(120, screenH - ((bar && (bar.position === "top" || bar.position === "bottom")) ? barThickness : 0) - root.margin * 2)
+    ? Math.max(120, screenH - ((bar && (bar.position === "top" || bar.position === "bottom")) ? barThickness : 0) - root.margin * 2 - shadowSpec.top - shadowSpec.bottom)
     : 0
   readonly property real verticalContentInset: padding * 2 + Border.top(borderSpec) + Border.bottom(borderSpec)
 
@@ -66,20 +69,19 @@ PopupWindow {
 
   default property alias contentItem: contentHolder.children
 
-  visible: open || card.opacity > 0
+  visible: (!anchorWindow || anchorWindow.visible) && (open || card.opacity > 0)
   color: "transparent"
   // A closing card stays mapped until its fade ends; it must not take clicks
   // meant for the bar underneath while it does.
   mask: Region { item: root.open ? card : null }
-  implicitWidth: contentWidth
-  implicitHeight: contentHeight
+  implicitWidth: contentWidth + shadowSpec.left + shadowSpec.right
+  implicitHeight: contentHeight + shadowSpec.top + shadowSpec.bottom
 
   onOpenChanged: {
     if (!bar) return
     if (open) bar.requestPopout(coordinatorKey)
     else if (bar.activePopout === coordinatorKey) bar.releasePopout(coordinatorKey)
   }
-
 
   anchor {
     window: anchorItem ? anchorItem.QsWindow.window : null
@@ -98,9 +100,12 @@ PopupWindow {
       if (!root.anchorItem || !root.bar) return
 
       var target = root.anchorItem
-      var popupWidth = root.implicitWidth
-      var popupHeight = root.implicitHeight
-      var localX = target.width / 2 - popupWidth / 2
+      // Position the visible card, then subtract the transparent shadow pad.
+      // Near a monitor edge, PopupAdjustment.Slide may move the padded window
+      // inward to keep it on screen, shifting the card with it.
+      var popupWidth = root.contentWidth
+      var popupHeight = root.contentHeight
+      var localX = root.alignStart ? 0 : target.width / 2 - popupWidth / 2
       var localY = target.height + root.margin
 
       if (root.bar.position === "bottom") {
@@ -134,8 +139,8 @@ PopupWindow {
         }
 
         // qmllint disable unresolved-type
-        root.anchor.rect.x = Math.round(cx)
-        root.anchor.rect.y = Math.round(cy)
+        root.anchor.rect.x = Math.round(cx - root.shadowSpec.left)
+        root.anchor.rect.y = Math.round(cy - root.shadowSpec.top)
         // qmllint enable unresolved-type
         return
       }
@@ -149,17 +154,23 @@ PopupWindow {
       }
 
       // qmllint disable unresolved-type
-      root.anchor.rect.x = Math.round(point.x)
-      root.anchor.rect.y = Math.round(point.y)
+      root.anchor.rect.x = Math.round(point.x - root.shadowSpec.left)
+      root.anchor.rect.y = Math.round(point.y - root.shadowSpec.top)
       // qmllint enable unresolved-type
     }
   }
 
   BorderSurface {
     id: card
-    anchors.fill: parent
+    x: root.shadowSpec.left
+    y: root.shadowSpec.top
+    width: root.contentWidth
+    height: root.contentHeight
+    shadowSection: "popups"
     color: Commons.Color.popups.background
+    fillGradient: Commons.Color.popups.backgroundGradient
     borderSpec: root.borderSpec
+    texture: Border.texture("popups")
     padding: root.padding
     radius: Style.cornerRadius
 

@@ -2,6 +2,11 @@
   "schema": 1,
   "colorscheme": [
     {
+      "id": "nomarchy-retro-82",
+      "name": "Afterglow",
+      "file": "data/colorschemes/nomarchy-retro-82.json"
+    },
+    {
       "id": "nomarchy-catppuccin",
       "name": "Catppuccin",
       "file": "data/colorschemes/nomarchy-catppuccin.json"
@@ -77,11 +82,6 @@
       "file": "data/colorschemes/nomarchy-nord.json"
     },
     {
-      "id": "nomarchy-retro-82",
-      "name": "Retro 82",
-      "file": "data/colorschemes/nomarchy-retro-82.json"
-    },
-    {
       "id": "nomarchy-ristretto",
       "name": "Ristretto",
       "file": "data/colorschemes/nomarchy-ristretto.json"
@@ -118,6 +118,12 @@
     }
   ],
   "preset": [
+    {
+      "id": "nomarchy-retro-82",
+      "name": "Afterglow",
+      "file": "data/presets/nomarchy-retro-82.json",
+      "description": "Omarchy's Afterglow theme: its colours in dark mode and its window borders."
+    },
     {
       "id": "nomarchy-catppuccin",
       "name": "Catppuccin",
@@ -207,12 +213,6 @@
       "name": "Nord",
       "file": "data/presets/nomarchy-nord.json",
       "description": "Omarchy's Nord theme: its colours in dark mode and its window borders."
-    },
-    {
-      "id": "nomarchy-retro-82",
-      "name": "Retro 82",
-      "file": "data/presets/nomarchy-retro-82.json",
-      "description": "Omarchy's Retro 82 theme: its colours in dark mode and its window borders."
     },
     {
       "id": "nomarchy-ristretto",

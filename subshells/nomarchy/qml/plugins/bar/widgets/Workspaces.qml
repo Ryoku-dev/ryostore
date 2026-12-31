@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Ryoku.Ui.Singletons
 import nomarchy.Commons
+import nomarchy.Commons as Commons
 import nomarchy.Ui
 
 BarWidget {
@@ -93,9 +94,24 @@ BarWidget {
         readonly property bool occupied: modelData.occupied === true
         readonly property bool shown: modelData.active === true
 
+        // A theme's own picture for each workspace takes the number's place.
+        readonly property string picture: String((shown ? root.setting("imageActive", "") : occupied ? "" : root.setting("imageEmpty", "")) || root.setting("image", ""))
+        labelVisible: picture === ""
+
+        Image {
+          anchors.centerIn: parent
+          visible: parent.picture !== ""
+          source: visible ? "file://" + Commons.Color.currentThemePath + "/" + parent.picture : ""
+          height: Style.space(root.setting("imageSize", 14))
+          width: Style.space(20)
+          fillMode: Image.PreserveAspectFit
+          mipmap: true
+          scale: parent.pressScale
+        }
+
         bar: root.bar
         text: shown ? root.modeGlyph(modelData.layout) : String(modelData.name || modelData.id)
-        opacity: occupied || shown ? 1 : 0.5
+        opacity: occupied || shown || root.setting("imageEmpty", "") !== "" ? 1 : 0.5
         horizontalMargin: 6
         verticalPadding: 6
         fixedWidth: root.vertical ? root.barSize : Style.space(20)

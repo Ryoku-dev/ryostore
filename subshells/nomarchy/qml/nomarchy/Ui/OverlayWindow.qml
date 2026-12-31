@@ -58,9 +58,14 @@ PanelWindow {
   // confirmed, focus changes on other monitors (e.g. cursor movement over a
   // click-through OSD) do not blank the showing overlay. Fractional scale uses
   // units of 1/120; compare in those units to tolerate floating point rounding.
-  readonly property bool scaleReady: !!targetMonitor
-    && (focusConfirmed || targetMonitor.name === Wm.focusedOutput)
+  readonly property bool scaleMatches: !!targetMonitor
     && Math.round(devicePixelRatio * 120) === Math.round(Wm.outputScale(targetMonitor.name) * 120)
+  // Latch focus confirmation from an unconfirmed predicate so scaleReady never
+  // triggers a synchronous write to its own dependency (focusConfirmed).
+  readonly property bool strictFocusMatch: geometryReady && scaleMatches
+    && targetMonitor.name === Wm.focusedOutput
+  readonly property bool scaleReady: scaleMatches
+    && (focusConfirmed || targetMonitor.name === Wm.focusedOutput)
   readonly property bool strictReady: geometryReady && scaleReady
   property bool revealFallbackReady: false
   readonly property bool contentReady: strictReady || (surfaceReady && revealFallbackReady)
@@ -89,10 +94,10 @@ PanelWindow {
     if (!geometryReady) revealFallbackReady = false
     syncRevealFallback()
   }
-  onStrictReadyChanged: {
-    if (strictReady) focusConfirmed = true
-    syncRevealFallback()
+  onStrictFocusMatchChanged: {
+    if (strictFocusMatch) focusConfirmed = true
   }
+  onStrictReadyChanged: syncRevealFallback()
 
   onContentReadyChanged: {
     contentRevealed = false

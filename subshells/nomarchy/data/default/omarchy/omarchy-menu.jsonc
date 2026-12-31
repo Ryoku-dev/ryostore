@@ -86,9 +86,10 @@
   "appearance.dock.visibility.first-app": {"icon":"󰈈","label":"Until a window opens","checked":"[[ $(omarchy-dock visibility) == first-app ]]","action":"omarchy-dock visibility first-app"},
   "appearance.dock.visibility.hidden": {"icon":"󰈉","label":"At screen edge","checked":"[[ $(omarchy-dock visibility) == hidden ]]","action":"omarchy-dock visibility hidden"},
   "appearance.dock.visibility.off": {"icon":"󰈉","label":"Off","checked":"[[ $(omarchy-dock visibility) == off ]]","action":"omarchy-dock visibility off"},
-  "appearance.dock.backdrop": {"icon":"󰂵","label":"Backdrop"},
-  "appearance.dock.backdrop.on": {"icon":"󰄬","label":"On","checked":"[[ $(omarchy-dock backdrop) == on ]]","action":"omarchy-dock backdrop on"},
-  "appearance.dock.backdrop.off": {"icon":"󰅖","label":"Off","checked":"[[ $(omarchy-dock backdrop) == off ]]","action":"omarchy-dock backdrop off"},
+  "appearance.dock.background": {"icon":"󰂵","label":"Background","title":"Dock Background"},
+  "appearance.dock.background.auto": {"icon":"󰁨","label":"Auto","checked":"[[ $(omarchy-dock background) == \"auto\" ]]","action":"omarchy-dock background auto"},
+  "appearance.dock.background.glassy": {"icon":"󰂵","label":"Glassy","checked":"[[ $(omarchy-dock background) == \"glassy\" ]]","action":"omarchy-dock background glassy"},
+  "appearance.dock.background.clear": {"icon":"󰝣","label":"Clear","searchTerms":["transparent"],"checked":"[[ $(omarchy-dock background) == \"none\" ]]","action":"omarchy-dock background none"},
 
 
   "trigger.toggle": {"icon":"󰔎","label":"Toggle","aliases":["toggle","toggles"]},

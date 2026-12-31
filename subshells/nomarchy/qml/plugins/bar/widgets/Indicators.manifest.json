@@ -42,6 +42,11 @@
             "description": "GPU screen recorder status"
           },
           {
+            "value": "Dictation",
+            "label": "Dictation",
+            "description": "Shows while dictation is listening"
+          },
+          {
             "value": "NightLight",
             "label": "Night light",
             "description": "Blue-light filter"

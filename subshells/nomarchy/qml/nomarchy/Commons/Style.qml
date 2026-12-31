@@ -28,6 +28,11 @@ QtObject {
   id: root
 
   property int cornerRadius: Ryoku.Theme.designRadius(Tokens.px(6), Ryoku.Theme.cuts.mid)
+  // Upstream reads Hyprland's rounding_power; Ryoku's corners are plain arcs.
+  property real cornerRoundingPower: 2
+  // Theme fonts are installed by Omarchy's theme-set; without them a widget
+  // keeps the desktop's font.
+  function themeFontUrl(folder, file) { return "" }
   property int gapsOut: Tokens.s2
 
   // ---------------------------------------------------------- state tokens
@@ -333,6 +338,8 @@ QtObject {
     readonly property string family: root.fontFamily
     readonly property string resolvedFamily: root.resolvedFontFamily
     readonly property string menuFamily: root.menuFontFamily
+    // Notifications read as prose, in a theme with no lettering of its own.
+    readonly property string proseFamily: root.fontFamily === "monospace" ? "Liberation Sans" : root.fontFamily
     readonly property int baseSize: root.fontBaseSize
 
     readonly property int caption:      root.fontToken("caption",       root.fontPx(0.833))   // 10
@@ -359,6 +366,13 @@ QtObject {
       var v = Number(root.barOverrides["notch-height"])
       return (isFinite(v) && v > 0) ? Math.round(v) : 0
     }
+    // Calibrated notch cutout width, like notchHeight; 0 takes the screen's own.
+    readonly property int notchWidth: {
+      var v = Number(root.barOverrides["notch-width"])
+      return (isFinite(v) && v > 0) ? Math.round(v) : 0
+    }
+    // Ryoku: themes bring no icon font of their own.
+    readonly property string iconFamily: ""
     readonly property int iconSlot:       root.barToken("icon-slot",       27)
     readonly property int iconCanvas:     root.barToken("icon-canvas",     16)
     readonly property int iconFont:       root.barToken("icon-font",       13)
@@ -411,7 +425,7 @@ QtObject {
       } else if (section === "bar") {
         if (key === "scale-with-font") {
           nextBarScaleWithFont = boolToken(raw, nextBarScaleWithFont)
-        } else if (key === "size-horizontal" || key === "size-vertical" || key === "notch-height"
+        } else if (key === "size-horizontal" || key === "size-vertical" || key === "notch-height" || key === "notch-width"
           || key === "icon-slot" || key === "icon-canvas" || key === "icon-font"
           || key === "icon-size" || key === "status-slot") {
           var b = parseInt(raw, 10)

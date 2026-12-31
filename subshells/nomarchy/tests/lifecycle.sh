@@ -43,8 +43,32 @@ printf 'named-theme\n' >"$XDG_CONFIG_HOME/ryoku/subshells/nomarchy/current-theme
 "$item_dir/bin/palette" "$tmp/palette.json"
 grep -qx 'accent = "#112233"' "$XDG_CACHE_HOME/ryoku/nomarchy-colors.toml"
 
+# a theme upstream renamed still applies under the name a person saved
+mkdir -p "$tmp/stub"
+printf '#!/bin/sh\n' >"$tmp/stub/omarchy-shell"
+printf '#!/bin/sh\necho "$*" >>"%s"\n' "$tmp/applied" >"$tmp/stub/ryoku-shell"
+chmod +x "$tmp/stub/"*
+PATH=$tmp/stub:$PATH "$XDG_BIN_HOME/omarchy-theme-set" retro-82 >/dev/null 2>&1 || true
+grep -qx afterglow "$XDG_STATE_HOME/ryoku/subshells/nomarchy/current/theme.name"
+grep -qx 'shells apply nomarchy nomarchy-retro-82' "$tmp/applied"
+[[ -f $item_dir/data/presets/nomarchy-retro-82.json && -f $item_dir/data/colorschemes/nomarchy-retro-82.json ]]
+
 "$item_dir/bin/deactivate"
 "$item_dir/bin/deactivate" --check
 [[ ! -e $XDG_BIN_HOME/omarchy-theme-set ]]
+
+# every bar widget the default layout names is registered by a manifest
+python3 - "$item_dir" <<'PY'
+import json, pathlib, re, sys
+root = pathlib.Path(sys.argv[1])
+ids = {json.loads(p.read_text())["id"] for p in (root / "qml").rglob("*manifest.json")}
+named = set(re.findall(r'"id":\s*"(omarchy\.[\w.-]+)"', (root / "data/config/omarchy/shell.json").read_text()))
+# camera and mv7plus were already named without a manifest before 1.4.2; they draw nothing
+missing = named - ids - {"omarchy.camera", "omarchy.mv7plus"}
+assert not missing, f"no manifest for {sorted(missing)}"
+PY
+
+# a window list click must not minimize: Ryoku has nothing that brings the window back
+! grep -q window-minimize "$item_dir/qml/plugins/bar/widgets/WindowList.qml" || exit 1
 
 printf 'nomarchy-lifecycle: all checks passed\n'

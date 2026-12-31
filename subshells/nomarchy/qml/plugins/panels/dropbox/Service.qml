@@ -145,6 +145,7 @@ Item {
 
   function openFile(file) {
     if (!file || !file.path) return
+    // Files opens a file's folder with the file selected.
     // Ryoku: no Folio; Nautilus opens the file's folder with the file selected.
     Spawn.runApp(["nautilus", "--select", fileUri(String(file.path))], { label: "nautilus" })
   }

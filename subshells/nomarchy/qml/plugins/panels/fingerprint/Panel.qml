@@ -76,13 +76,12 @@ Item {
       if (failureKind === "terminal") {
         // A reader its platform keeps off: the terminal setup explains what
         // turning it on means, asks, and carries on from there.
-        // Ryoku: also a sign-in module only an AUR build provides.
-        Quickshell.execDetached(["omarchy-launch-floating-terminal-with-presentation",
+        Util.execArgv(["omarchy-launch-floating-terminal-with-presentation",
           "omarchy-setup-security-fingerprint --terminal"])
       } else {
         // What the commands said, at the end, where the error is.
         // Ryoku: in the user's terminal through Ryoku's launcher.
-        Quickshell.execDetached(["omarchy-launch-terminal", "less", "+G", logPath])
+        Util.execArgv(["omarchy-launch-terminal", "less", "+G", logPath])
       }
       // Dismissing resets the failure this handler is answering, so let the
       // change settle first.

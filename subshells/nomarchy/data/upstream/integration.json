@@ -111,6 +111,7 @@
   "derive": [
     {
       "extractor": "json-palettes",
+      "rename": {"afterglow": "retro-82"},
       "from": "themes/*/colors.toml"
     },
     {
@@ -121,6 +122,7 @@
         "powerMenu": "nomarchy-system"
       },
       "extractor": "omarchy-themes",
+      "rename": {"afterglow": "retro-82"},
       "from": "themes/*/colors.toml",
       "looknfeel": "default/hypr/looknfeel.lua",
       "template": "default/themed/hyprland.lua.tpl"
@@ -330,7 +332,27 @@
     "shell/services/BackgroundSwitch.qml": "Ryogami owns the wallpaper and its transitions.",
     "themes/*/backgrounds/**": "Third-party artwork without a licence per image; theme presets set no wallpaper (see NOTICE).",
     "themes/anduril-bluechip/**": "Omarchy offers this theme only on Anduril BlueChip hardware (its hardware file); Ryoku presets have no hardware gate.",
-    "default/camera/tunings/*/ipa/**": "Configures Omarchy's tuned-camera relay, which Ryoku does not install; the camera panel stays hidden without it."
+    "default/camera/tunings/*/ipa/**": "Configures Omarchy's tuned-camera relay, which Ryoku does not install; the camera panel stays hidden without it.",
+    "shell/plugins/panels/vm/**": "A virtual machine panel for Omarchy's omamox tool, which Ryoku does not ship.",
+    "shell/plugins/voice/**": "Omarchy's voice assistant; needs omarchy-voice, which Ryoku does not ship.",
+    "shell/plugins/dictation/**": "Draws on the window Omarchy's own dictation writes into, which Ryoku does not ship.",
+    "shell/plugins/bar/indicators/Dictation.qml": "Shows and stops Omarchy's own dictation, which Ryoku does not ship.",
+    "shell/plugins/panels/disklock/**": "Sets up Omarchy's disk unlocking; disk encryption is the Ryoku installer's.",
+    "shell/plugins/panels/recoverykey/**": "Makes a disk recovery key with Omarchy's tool; disk encryption is the Ryoku installer's.",
+    "shell/plugins/theme-browser/**": "Downloads and installs community themes from the network; Ryoku adds looks through its Store.",
+    "shell/plugins/services/remote-session/**": "Watches for Omarchy's remote desktop server, which Ryoku does not ship.",
+    "shell/plugins/bar/indicators/RemoteSession.qml": "Shows Omarchy's remote desktop session, which Ryoku does not ship.",
+    "shell/plugins/services/system-update/**": "Ryoku updates itself; Omarchy's updater does not run here.",
+    "shell/plugins/desktop-widgets/**": "Ryoku's own desktop widgets already cover the desktop.",
+    "shell/plugins/bar/widgets/MenuBar.qml": "The menu bar types shortcuts into the focused app through Omarchy's Hyprland Lua helpers (o.in_window); Ryoku runs niri, Hyprland and Umbriel without them, so its menus would do nothing.",
+    "shell/plugins/bar/widgets/MenuBar.manifest.json": "The menu bar types shortcuts into the focused app through Omarchy's Hyprland Lua helpers (o.in_window); Ryoku runs niri, Hyprland and Umbriel without them, so its menus would do nothing.",
+    "shell/plugins/image-picker/more-themes.webp": "The picture of the image picker's 'More themes' tile, which opens Omarchy's online theme browser (left out with it).",
+    "shell/plugins/desktop-icons/**": "Omarchy's desktop icons are switched on with omarchy-desktop-icons, which Ryoku does not ship.",
+    "shell/plugins/dock/manifest.json": "Ryoku draws this dock as its own dock design; registering the plugin would start a second dock.",
+    "shell/plugins/local-models/manifest.json": "Ryoku runs local models through Rāshin.",
+    "shell/plugins/panels/camera/manifest.json": "The camera panel needs Omarchy's tuned-camera relay, which Ryoku does not install.",
+    "shell/plugins/panels/fingerprint/manifest.json": "Fingerprint setup is not part of Nomarchy.",
+    "shell/plugins/panels/mv7plus/manifest.json": "The Shure MV7+ panel is not part of Nomarchy."
   },
   "identityExclusions": {},
   "origin": "upstream",
@@ -378,7 +400,7 @@
     {
       "branch": "quattro",
       "repo": "basecamp/omarchy",
-      "revision": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b"
+      "revision": "93063398379c01d5b9fa3e21bb6b31f39112235f"
     }
   ]
 }

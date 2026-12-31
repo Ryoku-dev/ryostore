@@ -90,6 +90,14 @@ QtObject {
 
   // Compose a color from a base-color key and its `-alpha` companion. If the
   // base token is a gradient, color-only consumers use the first stop.
+  // A button's or a text field's own fill, when the theme gives its state one.
+  // Ryoku: a gradient is drawn as its first color.
+  function controlFill(state) {
+    var key = "controls." + state + "-background"
+    if (pick(key, "") === "") return null
+    return { colors: [flatColor(pick(key, ""), root.background)], angle: 0 }
+  }
+
   function composed(colorKey, alphaKey, colorFallback, alphaFallback) {
     return Util.alpha(flatColor(pick(colorKey, colorFallback), colorFallback), pickAlpha(alphaKey, alphaFallback))
   }
@@ -100,6 +108,8 @@ QtObject {
     property color active: root.pick("bar.active", root.urgent)
   }
   readonly property QtObject popups: QtObject {
+    // Ryoku: the global palette has no gradients, so a surface is always one color.
+    property var backgroundGradient: null
     property color background: root.composed("popups.background", "popups.background-alpha", root.background, 1.0)
     property color text: root.pick("popups.text", root.foreground)
     property color border: root.composed("popups.border", "popups.border-alpha", root.accent, 1.0)
@@ -116,6 +126,8 @@ QtObject {
     property color countdown: root.pick("notifications.countdown", root.accent)
   }
   readonly property QtObject menu: QtObject {
+    property var backgroundGradient: null
+    property var selectedBackgroundGradient: null
     property color background: root.composed("menu.background", "menu.background-alpha", root.background, 1.0)
     property color text: root.pick("menu.text", root.foreground)
     property color border: root.composed("menu.border", "menu.border-alpha", root.foreground, 1.0)

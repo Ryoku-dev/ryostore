@@ -361,21 +361,21 @@
     {
       "rule": "manifest.privileged_destination",
       "path": "subshells/nomarchy/manifest.json",
-      "sha256": "74d11fd239f8248e97f1e62e7ff711b16bebb95686b7dc525bc008c5c8837af2",
+      "sha256": "8910e38301f3786d2567f4bdf15b796832285629c29a4682f4989833b4acb26b",
       "reason": "All flagged shell.json paths are relative Omarchy defaults and translations under the Nomarchy item data directory. None targets the live desktop configuration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/agents/Panel.qml",
-      "sha256": "a3c82def77ca7f3d2a26b316fa9224e5231eb5a5b9e7960aa212e2c9a5b65d95",
+      "sha256": "6e2cd149fe3244d9d0fd634f7dad5dda31de401ef91e74ca021a0afca9d70f07",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons, shell.barkit in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/bar/Bar.qml",
-      "sha256": "f6859cd2ed45aea3a4bada62bf9685d4d054784e4c4affc93572546952db3f66",
+      "sha256": "02a61439b44f4b7a1f3daa3010307581154a0b5ecb0704e9ee1a181dccd92eee",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons, shell.modules.stage.frame in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
@@ -403,7 +403,7 @@
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/bar/widgets/ActiveWindow.qml",
-      "sha256": "9ab6f784769f09612d6cb8f10f51ec949bd68e7c53d16b87f79393d3d180e3b1",
+      "sha256": "580f4bb3f1ac0aeb3ef7cfdd55c0f8177c2dd406252675b9c4ff4d119cf16e21",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
@@ -423,6 +423,13 @@
     },
     {
       "rule": "plugin.forbidden_import",
+      "path": "subshells/nomarchy/qml/plugins/bar/widgets/OpenWindows.qml",
+      "sha256": "c3de1d7e7a948236221ce816a9be9adecdf42eb8f2911bfca99dae071a56f08a",
+      "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/bar/widgets/SystemUpdate.qml",
       "sha256": "3b7924f76d1460bd53193e75e334482487e91d2fb197a9d79b3ca0803510a5cd",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
@@ -431,56 +438,56 @@
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/bar/widgets/Tray.qml",
-      "sha256": "d3c49566cdd952855e8be0427c8bebe772eab64f2e15f7ebf8ee432c6a140032",
+      "sha256": "e17ac34bc6156539bde880de16327dbd267aad2574b0040e496b920f18c7a6ca",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.barkit in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/bar/widgets/Workspaces.qml",
-      "sha256": "e1f85b672e2c5306fb84588aa0903705b529356c5944f6302e3b0dcc2cb20673",
+      "sha256": "ca9ebf742a0ea9e4fe91d5168460e9484d6e1380737c8688e8a67a339660b91c",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/emojis/Emojis.qml",
-      "sha256": "834e99d9a853aec674cc5e125bca191c4b967f525a379d1ce25d15ba41e875ff",
+      "sha256": "3df5b8d5e214b4b9b61c979bbeefb0620b97c302f8aff75f706899991dc278ab",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.barkit in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/image-picker/ImagePicker.qml",
-      "sha256": "1df230cbec3a81c0d6be6fdbf362b1df983c011e4a1b10da326a3f0b9096a62c",
+      "sha256": "d2de932539aa40abdb5be575ab1b2d881e7c4060e4cb4fe6497dfa6cfb8bbc3f",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/menu/BarWidget.qml",
-      "sha256": "cf6e06dd25fb4775baf0596ecd3e98575ca06b3acf176e133638d835f0bb9b14",
+      "sha256": "4f6e0daf34af8dfe23a0f4ce056e460dc242bada9597d429b02a4a0385555861",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/menu/Menu.qml",
-      "sha256": "5d7138cb7e7393a2eba02334db80cf4856d1cbb6883c83fa7f5396efb02cf187",
+      "sha256": "862a5f627d90c7cffa854965b10c548b3d85bda3137baa99f7b7dc31af0ce4f5",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules shell.barkit, shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.forbidden_import",
       "path": "subshells/nomarchy/qml/plugins/notifications/Service.qml",
-      "sha256": "e2e55871d75ef81f787cbee97c9c1fad82db3b5146fd284db64cbb83d542859d",
+      "sha256": "4382302c70136f060fa8202c73621a75bbbb518eea85d29a9b3e219bd858890d",
       "reason": "The Nomarchy subshell uses the Ryoku v2 desktop modules Ryoku.Ui.Singletons, shell.services in its own bundled QML. The v1 plugin import list predates this integration.",
       "expires": "2027-06-13"
     },
     {
       "rule": "plugin.import_escape",
       "path": "subshells/nomarchy/qml/plugins/agents/Panel.qml",
-      "sha256": "a3c82def77ca7f3d2a26b316fa9224e5231eb5a5b9e7960aa212e2c9a5b65d95",
+      "sha256": "6e2cd149fe3244d9d0fd634f7dad5dda31de401ef91e74ca021a0afca9d70f07",
       "reason": "The two sibling imports resolve to panels/elsewhen and panels/tailscale inside the same Nomarchy subshell.",
       "expires": "2027-06-13"
     },

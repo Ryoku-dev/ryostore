@@ -385,7 +385,7 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
     if "colorscheme" in pending:
         scheme_ids = {row.get("name"): row.get("id") for row in previous.get("colorscheme", []) if isinstance(row, dict)}
     else:
-        scheme_ids = {name: f"{item}-{s.stem}" for s in schemes.values() for name in (s.name, s.stem)}
+        scheme_ids = {name: f"{item}-{s.stem}" for s in schemes.values() for name in (s.name, slug(s.name), s.stem)}
     for preset in presets:
         if "colorscheme" in preset.system:
             name = preset.system["colorscheme"]

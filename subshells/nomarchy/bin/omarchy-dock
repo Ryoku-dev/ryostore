@@ -212,6 +212,20 @@ cmd_backdrop() {
   echo "Dock backdrop turned $backdrop"
 }
 
+# Ryoku: the shelf behind the icons, which took the backdrop's place.
+cmd_background() {
+  if (( $# == 0 )); then
+    jq -r '.dock.background // (if .dock.backdrop == true then "glassy" elif .dock.backdrop == false then "none" else "auto" end)' "$(source_file)"
+    return
+  fi
+
+  local background="$1"
+  (( $# == 1 )) || fail "background takes a single value"
+  [[ $background =~ ^(auto|glassy|none)$ ]] || fail "background must be auto, glassy or none"
+  commit "$NORMALIZE | .dock.background = \$background" --arg background "$background"
+  echo "Dock background set to $background"
+}
+
 cmd_defaults() {
   (( $# == 0 )) || fail "defaults does not take arguments"
   commit "$NORMALIZE | .dock = (\$defaults[0].dock // {})" --slurpfile defaults "$DEFAULTS_FILE"
@@ -225,6 +239,7 @@ case "$command" in
   position) cmd_position "$@" ;;
   visibility) cmd_visibility "$@" ;;
   backdrop) cmd_backdrop "$@" ;;
+  background) cmd_background "$@" ;;
   pinned) cmd_pinned "$@" ;;
   pin) cmd_pin "$@" ;;
   unpin) cmd_unpin "$@" ;;

@@ -1,4 +1,5 @@
 import QtQuick 6.11
+import Quickshell.Io
 import nomarchy.Commons
 import nomarchy.Ui
 import "Model.js" as Model
@@ -146,7 +147,10 @@ BarWidget {
     }
   }
 
+  // Ryoku: no timezone guess from the network (omarchy-network-suggest-timezone).
+
   ShellIpc {
+    id: clockIpc
     target: "omarchy.clock"
 
     function refresh(): void { root.broadcast("refresh") }

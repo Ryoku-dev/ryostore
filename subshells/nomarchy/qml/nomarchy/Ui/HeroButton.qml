@@ -1,13 +1,12 @@
 import QtQuick 6.11
 import nomarchy.Commons
 import nomarchy.Commons as Commons
-import shell.barkit as PlatformShape
 
 // The square in a panel hero's corner, such as the agents panel's +: grey
 // until hovered or reached by the keyboard, then outlined in the accent.
-// Ryoku: a platform StyleRect, so it takes the selected design's shape.
-PlatformShape.StyleRect {
+CornerRectangle {
   id: heroButton
+  platformShape: true
   signal clicked()
   signal hovered()
   property string glyph: ""
