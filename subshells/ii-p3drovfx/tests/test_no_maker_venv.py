@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -52,6 +53,14 @@ class NoVenv(unittest.TestCase):
             self.assertEqual(json.loads(target.read_text())["scheme-intense"], dict.fromkeys(roles, "#eeeeee"))
             schemes = colours("color_overrides.py", "schemes", "--color", "#4285f4")
             self.assertEqual(schemes["scheme-content"]["dark"]["primary"], "#111111")
+
+    def test_colour_preview_commands_quote_their_paths(self):
+        button = (SCRIPTS.parents[1] / "qml/modules/common/widgets/ColorPreviewButton.qml").read_text()
+        commands = [line for line in button.splitlines() if "jq -r '" in line or "--preview`" in line]
+        self.assertEqual(len(commands), 3)
+        for line in commands:
+            names = re.findall(r"\$\{([^}]*)\}", line)
+            self.assertTrue(names and all(n.startswith("PreviewLogic.shellQuote(") for n in names), line)
 
 
 if __name__ == "__main__":
