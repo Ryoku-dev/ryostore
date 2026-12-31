@@ -6,6 +6,7 @@ import Quickshell
 import "../../.."
 import "../../../shared/common"
 import "../../../shared" as Lifecycle
+import "../../../shared/services"
 
 /**
  * The single answer to "is the island on, and what does it own?".

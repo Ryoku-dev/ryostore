@@ -846,8 +846,8 @@
       "destination": "adapters/qml/end4pc/services/HyprlandConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7e9d07ee48d9a575131cdaf2f1d5565ef816ea0283d4c83f02d2fd6432ec7622",
-      "size": 31182,
+      "sha256": "9b2ca868a8fe076cff2c3226f2f3733f78aee34c115fb70edbce42708b2c41f8",
+      "size": 31408,
       "source": "adapters/qml/end4pc/services/HyprlandConfig.qml"
     },
     {
@@ -910,8 +910,8 @@
       "destination": "adapters/qml/end4pc/services/MaterialThemeLoader.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7d3ea8eefd330dbc6b61384e11bf99902db1ab089d6aa9f2c3bc977240f80911",
-      "size": 610,
+      "sha256": "1e4eb2a7cd032b51cf11fed16da05d1cdb86df094f85d65bfc40082bcb996d6e",
+      "size": 1424,
       "source": "adapters/qml/end4pc/services/MaterialThemeLoader.qml"
     },
     {
@@ -934,8 +934,8 @@
       "destination": "adapters/qml/end4pc/services/NiriConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e33e9401be47f7d23f95ace8af7093cc164b50912ea4186c90f1d564133dcdb8",
-      "size": 11403,
+      "sha256": "6d3dca57cb6727da8cd5bb67326cde603887caf4bf1587303ad5b6013865b0ae",
+      "size": 11535,
       "source": "adapters/qml/end4pc/services/NiriConfig.qml"
     },
     {
@@ -1014,8 +1014,8 @@
       "destination": "adapters/qml/end4pc/services/SystemTheming.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "59c55a77ac14bc6afd413a5ec587721976a9489b734966b1dd3a6b3afd8b7ec0",
-      "size": 1569,
+      "sha256": "95981bdc5f943e30fb19ce3d4b7b8f0a4e9b6467ac8a59d4a381e8d224651075",
+      "size": 1979,
       "source": "adapters/qml/end4pc/services/SystemTheming.qml"
     },
     {
@@ -1470,24 +1470,24 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "363792b159c1afac20d8bb6e0d57c064aeff07e8b17425c17c428d461353aeb2",
-      "size": 24806,
+      "sha256": "5bf299800ae5366698c8c352e67f0f88106ad8704bc62037411ce0a2bb2f588a",
+      "size": 24644,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f1ae732a39522accf634834a2fc768fccf9c180c1608cbeba8d879bddfc8c66f",
-      "size": 318795,
+      "sha256": "bd8ae501e8f9ea7a077a8564f617412e7efa87f3b918750c415332e556deac11",
+      "size": 319237,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "2e4990cd0cc7204ac621560921f9e6665d6d9bbbf9a42e6199627c0cd82a820e",
-      "size": 5814,
+      "sha256": "dbf9112c9a9c94ed6b566ecd2f16c1cffdaf7564e1ba3952525140e5b7ac4e7e",
+      "size": 5867,
       "source": "item.toml"
     },
     {
@@ -1582,8 +1582,8 @@
       "destination": "qml/components/lockscreen/end-4-pc-lock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b6acae9e370a01ba4a772ab9442211676f67ce760e7e35b3c8ced9f917f21a5c",
-      "size": 1155,
+      "sha256": "5f2302f3c3529a261dfeb0a4974d7bf8cc8311e062075dc5aea3e76380986bf1",
+      "size": 1938,
       "source": "qml/components/lockscreen/end-4-pc-lock/Main.qml"
     },
     {
@@ -1713,6 +1713,14 @@
       "sha256": "d9835d9e79cc3bc22aa389f0a71a165864686c1f483e3a73a6cf7e9a07a8cc86",
       "size": 6406,
       "source": "qml/end4pc/GlobalStates.qml"
+    },
+    {
+      "destination": "qml/end4pc/assets/fonts/LICENSE-MaterialSymbols.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "size": 11357,
+      "source": "qml/end4pc/assets/fonts/LICENSE-MaterialSymbols.txt"
     },
     {
       "destination": "qml/end4pc/assets/fonts/MaterialSymbolsLite.ttf",
@@ -2017,6 +2025,14 @@
       "sha256": "3fe80468b6a3e531a5b5b5fb7fae6fabdb8daeb9f3aa4413a54736f5df665f2f",
       "size": 3192,
       "source": "qml/end4pc/assets/icons/ubuntu-symbolic.svg"
+    },
+    {
+      "destination": "qml/end4pc/assets/images/default_wallpaper.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ca63d4f4f1fcc5a5ad842ceb826b461707c7dbcc8bc189cafd52e7589ec2ab2",
+      "size": 140518,
+      "source": "qml/end4pc/assets/images/default_wallpaper.png"
     },
     {
       "destination": "qml/end4pc/assets/material_symbols_rounded.json",
@@ -4542,8 +4558,8 @@
       "destination": "qml/end4pc/modules/ii/background/widgets/calendar/CalendarWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "59fb9e518cc3e218ffc20552d96571c1a77c878e5f674f33721c670313041cdb",
-      "size": 19890,
+      "sha256": "21241639a2b4d532fe3d1d3394fa01a4365546958a49f0e7d9b41df5cd6875e7",
+      "size": 19892,
       "source": "qml/end4pc/modules/ii/background/widgets/calendar/CalendarWidget.qml"
     },
     {
@@ -5558,8 +5574,8 @@
       "destination": "qml/end4pc/modules/ii/lock/LockSurface.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fa830ea40a210286acd18606e3d6b8f5c475d9fa11e2ea4fbc859cc7d69d927e",
-      "size": 21068,
+      "sha256": "4dbcd57457c01e514028d2f7983faa4425326341a83c88ea6855693ba75c818d",
+      "size": 21281,
       "source": "qml/end4pc/modules/ii/lock/LockSurface.qml"
     },
     {
@@ -7390,8 +7406,8 @@
       "destination": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelectorContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9c711f2002abb2d7c22fdf93ab5c12752902252483b4c39e35b785be826af6a3",
-      "size": 47647,
+      "sha256": "6b38ad4aae47df27446ff296610012eac3ebdcf43e96afe4106be79b92adcc2d",
+      "size": 47825,
       "source": "qml/end4pc/modules/ii/wallpaperSelector/WallpaperSelectorContent.qml"
     },
     {
@@ -8499,11 +8515,19 @@
       "source": "qml/extras/Main.qml"
     },
     {
+      "destination": "qml/extras/SettingsController.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44558ea4eb1678efb865c14634ccf45bb4d4a8ae8170f5af3df598440e25242e",
+      "size": 801,
+      "source": "qml/extras/SettingsController.qml"
+    },
+    {
       "destination": "qml/ryoku/Panels.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c017eabfd376b9284199ec9f902df47ae40f0591f32f5309ff84c510c594b387",
-      "size": 8503,
+      "sha256": "e4ac8b3f12fbe94e65026695e09d25dca7c179cdfe0567491a71384c423a6bc5",
+      "size": 8559,
       "source": "qml/ryoku/Panels.qml"
     },
     {
@@ -8518,7 +8542,7 @@
   "id": "end-4-pc",
   "parts": {
     "bar": {
-      "bytes": 5807025,
+      "bytes": 6547919,
       "files": [
         "qml/components/bar/end-4-pc/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -8584,6 +8608,7 @@
         "qml/end4pc/modules/common/functions/fuzzysort.js",
         "qml/end4pc/modules/common/functions/levendist.js",
         "qml/end4pc/modules/common/functions/qmldir",
+        "qml/end4pc/modules/common/models/AdaptedMaterialScheme.qml",
         "qml/end4pc/modules/common/models/AnimatedTabIndexPair.qml",
         "qml/end4pc/modules/common/models/FolderListModelWithHistory.qml",
         "qml/end4pc/modules/common/models/LauncherSearchResult.qml",
@@ -8607,30 +8632,55 @@
         "qml/end4pc/modules/common/widgets/ClippedProgressBar.qml",
         "qml/end4pc/modules/common/widgets/ColorSelectionArray.qml",
         "qml/end4pc/modules/common/widgets/Colorizer.qml",
+        "qml/end4pc/modules/common/widgets/ComboChevronBadge.qml",
+        "qml/end4pc/modules/common/widgets/ConfigSelectionArray.qml",
         "qml/end4pc/modules/common/widgets/ConfigSlider.qml",
+        "qml/end4pc/modules/common/widgets/ConfigSwitch.qml",
+        "qml/end4pc/modules/common/widgets/ConfigTextArea.qml",
+        "qml/end4pc/modules/common/widgets/ContentPage.qml",
+        "qml/end4pc/modules/common/widgets/ContentSection.qml",
+        "qml/end4pc/modules/common/widgets/ContentSubsection.qml",
         "qml/end4pc/modules/common/widgets/ContentSubsectionLabel.qml",
         "qml/end4pc/modules/common/widgets/CustomIcon.qml",
+        "qml/end4pc/modules/common/widgets/DashboardCard.qml",
         "qml/end4pc/modules/common/widgets/DialogButton.qml",
         "qml/end4pc/modules/common/widgets/DropShelf.qml",
         "qml/end4pc/modules/common/widgets/FadeLoader.qml",
+        "qml/end4pc/modules/common/widgets/FastBlurred.qml",
+        "qml/end4pc/modules/common/widgets/FlipCard.qml",
+        "qml/end4pc/modules/common/widgets/FloatingActionButton.qml",
         "qml/end4pc/modules/common/widgets/FrostedGlass.qml",
+        "qml/end4pc/modules/common/widgets/GroupButton.qml",
         "qml/end4pc/modules/common/widgets/GroupedList.qml",
+        "qml/end4pc/modules/common/widgets/IconPickerGrid.qml",
+        "qml/end4pc/modules/common/widgets/Lyrics.qml",
         "qml/end4pc/modules/common/widgets/MaskMultiEffect.qml",
+        "qml/end4pc/modules/common/widgets/MaterialLoadingIndicator.qml",
         "qml/end4pc/modules/common/widgets/MaterialShape.qml",
         "qml/end4pc/modules/common/widgets/MaterialShapeWrappedMaterialSymbol.qml",
         "qml/end4pc/modules/common/widgets/MaterialSymbol.qml",
+        "qml/end4pc/modules/common/widgets/NavigationRail.qml",
+        "qml/end4pc/modules/common/widgets/NavigationRailButton.qml",
+        "qml/end4pc/modules/common/widgets/NavigationRailTabArray.qml",
         "qml/end4pc/modules/common/widgets/OptionalMaterialSymbol.qml",
         "qml/end4pc/modules/common/widgets/Pill.qml",
         "qml/end4pc/modules/common/widgets/PointingHandInteraction.qml",
         "qml/end4pc/modules/common/widgets/PopupToolTip.qml",
+        "qml/end4pc/modules/common/widgets/PresetPopup.qml",
+        "qml/end4pc/modules/common/widgets/PresetsCard.qml",
         "qml/end4pc/modules/common/widgets/ResourceCard.qml",
         "qml/end4pc/modules/common/widgets/Revealer.qml",
         "qml/end4pc/modules/common/widgets/RippleButton.qml",
         "qml/end4pc/modules/common/widgets/RoundCorner.qml",
+        "qml/end4pc/modules/common/widgets/SelectionGroupButton.qml",
         "qml/end4pc/modules/common/widgets/StateLayer.qml",
         "qml/end4pc/modules/common/widgets/StateOverlay.qml",
+        "qml/end4pc/modules/common/widgets/StyledComboBoxSearch.qml",
+        "qml/end4pc/modules/common/widgets/StyledFlickable.qml",
         "qml/end4pc/modules/common/widgets/StyledGridView.qml",
         "qml/end4pc/modules/common/widgets/StyledImage.qml",
+        "qml/end4pc/modules/common/widgets/StyledListView.qml",
+        "qml/end4pc/modules/common/widgets/StyledOuterShadow.qml",
         "qml/end4pc/modules/common/widgets/StyledPopup.qml",
         "qml/end4pc/modules/common/widgets/StyledProgressBar.qml",
         "qml/end4pc/modules/common/widgets/StyledRadioButton.qml",
@@ -8638,15 +8688,23 @@
         "qml/end4pc/modules/common/widgets/StyledRectangularShadow.qml",
         "qml/end4pc/modules/common/widgets/StyledScrollBar.qml",
         "qml/end4pc/modules/common/widgets/StyledSlider.qml",
+        "qml/end4pc/modules/common/widgets/StyledSwitch.qml",
         "qml/end4pc/modules/common/widgets/StyledText.qml",
+        "qml/end4pc/modules/common/widgets/StyledTextEditMenu.qml",
         "qml/end4pc/modules/common/widgets/StyledToolTip.qml",
         "qml/end4pc/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/end4pc/modules/common/widgets/ThumbnailImage.qml",
+        "qml/end4pc/modules/common/widgets/TitleScanLine.qml",
+        "qml/end4pc/modules/common/widgets/Toolbar.qml",
         "qml/end4pc/modules/common/widgets/TouchpadScrollArea.qml",
         "qml/end4pc/modules/common/widgets/UserAvatar.qml",
         "qml/end4pc/modules/common/widgets/Visualizer.qml",
         "qml/end4pc/modules/common/widgets/WaveVisualizer.qml",
         "qml/end4pc/modules/common/widgets/WavyLine.qml",
         "qml/end4pc/modules/common/widgets/WindowGlass.qml",
+        "qml/end4pc/modules/common/widgets/WorldCities.js",
+        "qml/end4pc/modules/common/widgets/WorldMap.qml",
+        "qml/end4pc/modules/common/widgets/WorldMapDots.js",
         "qml/end4pc/modules/common/widgets/qmldir",
         "qml/end4pc/modules/common/widgets/shaders/liquidLens.frag.qsb",
         "qml/end4pc/modules/common/widgets/shapes/ShapeCanvas.qml",
@@ -8719,6 +8777,50 @@
         "qml/end4pc/modules/ii/bar/Workspaces.qml",
         "qml/end4pc/modules/ii/bar/WorkspacesAlt.qml",
         "qml/end4pc/modules/ii/bar/qmldir",
+        "qml/end4pc/modules/ii/settings/Dashboard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardBarLayoutCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardBarPositionCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardBarWidgets.qml",
+        "qml/end4pc/modules/ii/settings/DashboardBatteryCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardCollageLayoutsCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardComboCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardContent.qml",
+        "qml/end4pc/modules/ii/settings/DashboardDurationCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardGroupRail.qml",
+        "qml/end4pc/modules/ii/settings/DashboardHomePage.qml",
+        "qml/end4pc/modules/ii/settings/DashboardIconCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardMediaPage.qml",
+        "qml/end4pc/modules/ii/settings/DashboardMediaState.qml",
+        "qml/end4pc/modules/ii/settings/DashboardPaletteCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardPresetDetail.qml",
+        "qml/end4pc/modules/ii/settings/DashboardPresetUploadGuide.qml",
+        "qml/end4pc/modules/ii/settings/DashboardPresetsPage.qml",
+        "qml/end4pc/modules/ii/settings/DashboardResetCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardSchemeCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardSelectCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardSettingsCatalog.qml",
+        "qml/end4pc/modules/ii/settings/DashboardSettingsPage.qml",
+        "qml/end4pc/modules/ii/settings/DashboardShapeCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardSliderCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardSpinCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardStyleCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardSwatchCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardSwatchDot.qml",
+        "qml/end4pc/modules/ii/settings/DashboardTextCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardTimeCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardToggleCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardWallpaperPreviewCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardWallpaperToolsCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardWallpapersPage.qml",
+        "qml/end4pc/modules/ii/settings/DashboardWeatherMapCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardWebappsCard.qml",
+        "qml/end4pc/modules/ii/settings/DashboardWidgetsCard.qml",
+        "qml/end4pc/modules/ii/settings/PresetAuthorChip.qml",
+        "qml/end4pc/modules/ii/settings/Settings.qml",
+        "qml/end4pc/modules/ii/settings/SettingsContent.qml",
+        "qml/end4pc/modules/ii/settings/pages/Profile.qml",
+        "qml/end4pc/modules/ii/settings/pages/qmldir",
+        "qml/end4pc/modules/ii/settings/qmldir",
         "qml/end4pc/modules/ii/verticalBar/VerticalBar.qml",
         "qml/end4pc/modules/ii/verticalBar/VerticalBarContent.qml",
         "qml/end4pc/modules/ii/verticalBar/qmldir",
@@ -8815,12 +8917,13 @@
         "qml/end4pc/services/network/WifiAccessPoint.qml",
         "qml/end4pc/services/network/qmldir",
         "qml/end4pc/services/qmldir",
+        "qml/extras/SettingsController.qml",
         "qml/ryoku/Panels.qml",
         "qml/ryoku/qmldir"
       ]
     },
     "clipboard/end-4-pc-clipboard": {
-      "bytes": 7093673,
+      "bytes": 7105139,
       "files": [
         "qml/components/clipboard/end-4-pc-clipboard/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -9027,109 +9130,110 @@
       ]
     },
     "colorscheme/end-4-pc-catppuccin": {
-      "bytes": 4249590,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-catppuccin.json"
       ]
     },
     "colorscheme/end-4-pc-catppuccin-light": {
-      "bytes": 4249591,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-catppuccin-light.json"
       ]
     },
     "colorscheme/end-4-pc-dracula": {
-      "bytes": 4249590,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-dracula.json"
       ]
     },
     "colorscheme/end-4-pc-dracula-light": {
-      "bytes": 4249591,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-dracula-light.json"
       ]
     },
     "colorscheme/end-4-pc-everforest": {
-      "bytes": 4249590,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-everforest.json"
       ]
     },
     "colorscheme/end-4-pc-everforest-light": {
-      "bytes": 4249591,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-everforest-light.json"
       ]
     },
     "colorscheme/end-4-pc-gruvbox": {
-      "bytes": 4249590,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-gruvbox.json"
       ]
     },
     "colorscheme/end-4-pc-gruvbox-light": {
-      "bytes": 4249591,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-gruvbox-light.json"
       ]
     },
     "colorscheme/end-4-pc-nord": {
-      "bytes": 4249590,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-nord.json"
       ]
     },
     "colorscheme/end-4-pc-nord-light": {
-      "bytes": 4249591,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-nord-light.json"
       ]
     },
     "colorscheme/end-4-pc-onedark": {
-      "bytes": 4249590,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-onedark.json"
       ]
     },
     "colorscheme/end-4-pc-onedark-light": {
-      "bytes": 4249591,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-onedark-light.json"
       ]
     },
     "colorscheme/end-4-pc-rosepine": {
-      "bytes": 4249590,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-rosepine.json"
       ]
     },
     "colorscheme/end-4-pc-rosepine-light": {
-      "bytes": 4249591,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-rosepine-light.json"
       ]
     },
     "colorscheme/end-4-pc-tokyonight": {
-      "bytes": 4249590,
+      "bytes": 4261000,
       "files": [
         "data/colorschemes/end-4-pc-tokyonight.json"
       ]
     },
     "colorscheme/end-4-pc-tokyonight-light": {
-      "bytes": 4249591,
+      "bytes": 4261001,
       "files": [
         "data/colorschemes/end-4-pc-tokyonight-light.json"
       ]
     },
     "core": {
-      "bytes": 4249166,
+      "bytes": 4260576,
       "files": [
         "LICENSE",
         "NOTICE",
         "README.md",
         "data/end4pc/schemes/_template.json",
         "item.toml",
+        "qml/end4pc/assets/fonts/LICENSE-MaterialSymbols.txt",
         "qml/end4pc/assets/fonts/MaterialSymbolsLite.ttf",
         "qml/end4pc/assets/fonts/handwriting/Caveat.ttf",
         "qml/end4pc/assets/fonts/handwriting/DancingScript.ttf",
@@ -9174,7 +9278,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11874473,
+      "bytes": 12030296,
       "files": [
         "adapters/qml/end4pc/compat/hyprland/qmldir",
         "adapters/qml/end4pc/modules/common/Directories.qml",
@@ -9413,6 +9517,7 @@
         "qml/end4pc/assets/icons/openrouter-symbolic.svg",
         "qml/end4pc/assets/icons/spark-symbolic.svg",
         "qml/end4pc/assets/icons/ubuntu-symbolic.svg",
+        "qml/end4pc/assets/images/default_wallpaper.png",
         "qml/end4pc/assets/material_symbols_rounded.json",
         "qml/end4pc/assets/sounds/football-corner.ogg",
         "qml/end4pc/assets/sounds/football-goal.ogg",
@@ -10192,12 +10297,13 @@
         "qml/end4pc/services/qmldir",
         "qml/end4pc/welcome.qml",
         "qml/extras/Main.qml",
+        "qml/extras/SettingsController.qml",
         "qml/ryoku/Panels.qml",
         "qml/ryoku/qmldir"
       ]
     },
     "desktopWidgets/end-4-pc": {
-      "bytes": 5550930,
+      "bytes": 5562342,
       "files": [
         "qml/components/desktopWidgets/end-4-pc/Widget.qml",
         "qml/components/desktopWidgets/end-4-pc/roster.json",
@@ -10452,7 +10558,7 @@
       ]
     },
     "dock/end-4-pc-dock": {
-      "bytes": 5259169,
+      "bytes": 5270635,
       "files": [
         "qml/components/dock/end-4-pc-dock/Main.qml",
         "qml/components/dock/end-4-pc-dock/Options.qml",
@@ -10640,7 +10746,7 @@
       ]
     },
     "launcher/end-4-pc-overview": {
-      "bytes": 7093628,
+      "bytes": 7105094,
       "files": [
         "qml/components/launcher/end-4-pc-overview/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10847,7 +10953,7 @@
       ]
     },
     "lockscreen/end-4-pc-lock": {
-      "bytes": 5230879,
+      "bytes": 5243285,
       "files": [
         "qml/components/lockscreen/end-4-pc-lock/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11035,7 +11141,7 @@
       ]
     },
     "notification/end-4-pc-notificationpopup": {
-      "bytes": 5180492,
+      "bytes": 5191902,
       "files": [
         "qml/components/notification/end-4-pc-notificationpopup/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11210,7 +11316,7 @@
       ]
     },
     "osd/end-4-pc-onscreendisplay": {
-      "bytes": 5141226,
+      "bytes": 5152636,
       "files": [
         "qml/components/osd/end-4-pc-onscreendisplay/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11375,7 +11481,7 @@
       ]
     },
     "overview/end-4-pc-overview": {
-      "bytes": 7093628,
+      "bytes": 7105094,
       "files": [
         "qml/components/overview/end-4-pc-overview/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11582,7 +11688,7 @@
       ]
     },
     "polkit/end-4-pc-polkit": {
-      "bytes": 5154525,
+      "bytes": 5165991,
       "files": [
         "qml/components/polkit/end-4-pc-polkit/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11755,7 +11861,7 @@
       ]
     },
     "powerMenu/end-4-pc-sessionscreen": {
-      "bytes": 5157067,
+      "bytes": 5168533,
       "files": [
         "qml/components/powerMenu/end-4-pc-sessionscreen/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11922,115 +12028,115 @@
       ]
     },
     "preset/end-4-pc-catppuccin": {
-      "bytes": 4249747,
+      "bytes": 4261157,
       "files": [
         "data/presets/end-4-pc-catppuccin.json"
       ]
     },
     "preset/end-4-pc-catppuccin-light": {
-      "bytes": 4249754,
+      "bytes": 4261164,
       "files": [
         "data/presets/end-4-pc-catppuccin-light.json"
       ]
     },
     "preset/end-4-pc-default": {
-      "bytes": 4249667,
+      "bytes": 4261077,
       "files": [
         "data/presets/end-4-pc-default.json"
       ]
     },
     "preset/end-4-pc-dracula": {
-      "bytes": 4249744,
+      "bytes": 4261154,
       "files": [
         "data/presets/end-4-pc-dracula.json"
       ]
     },
     "preset/end-4-pc-dracula-light": {
-      "bytes": 4249751,
+      "bytes": 4261161,
       "files": [
         "data/presets/end-4-pc-dracula-light.json"
       ]
     },
     "preset/end-4-pc-everforest": {
-      "bytes": 4249747,
+      "bytes": 4261157,
       "files": [
         "data/presets/end-4-pc-everforest.json"
       ]
     },
     "preset/end-4-pc-everforest-light": {
-      "bytes": 4249754,
+      "bytes": 4261164,
       "files": [
         "data/presets/end-4-pc-everforest-light.json"
       ]
     },
     "preset/end-4-pc-gruvbox": {
-      "bytes": 4249744,
+      "bytes": 4261154,
       "files": [
         "data/presets/end-4-pc-gruvbox.json"
       ]
     },
     "preset/end-4-pc-gruvbox-light": {
-      "bytes": 4249751,
+      "bytes": 4261161,
       "files": [
         "data/presets/end-4-pc-gruvbox-light.json"
       ]
     },
     "preset/end-4-pc-nord": {
-      "bytes": 4249741,
+      "bytes": 4261151,
       "files": [
         "data/presets/end-4-pc-nord.json"
       ]
     },
     "preset/end-4-pc-nord-light": {
-      "bytes": 4249748,
+      "bytes": 4261158,
       "files": [
         "data/presets/end-4-pc-nord-light.json"
       ]
     },
     "preset/end-4-pc-onedark": {
-      "bytes": 4249744,
+      "bytes": 4261154,
       "files": [
         "data/presets/end-4-pc-onedark.json"
       ]
     },
     "preset/end-4-pc-onedark-light": {
-      "bytes": 4249751,
+      "bytes": 4261161,
       "files": [
         "data/presets/end-4-pc-onedark-light.json"
       ]
     },
     "preset/end-4-pc-rosepine": {
-      "bytes": 4249745,
+      "bytes": 4261155,
       "files": [
         "data/presets/end-4-pc-rosepine.json"
       ]
     },
     "preset/end-4-pc-rosepine-light": {
-      "bytes": 4249752,
+      "bytes": 4261162,
       "files": [
         "data/presets/end-4-pc-rosepine-light.json"
       ]
     },
     "preset/end-4-pc-tokyonight": {
-      "bytes": 4249747,
+      "bytes": 4261157,
       "files": [
         "data/presets/end-4-pc-tokyonight.json"
       ]
     },
     "preset/end-4-pc-tokyonight-light": {
-      "bytes": 4249754,
+      "bytes": 4261164,
       "files": [
         "data/presets/end-4-pc-tokyonight-light.json"
       ]
     },
     "settings/end-4-pc-settings": {
-      "bytes": 4290878,
+      "bytes": 4302288,
       "files": [
         "data/settings/end-4-pc-settings.json"
       ]
     },
     "sidebar/end-4-pc-sidebarright": {
-      "bytes": 5824892,
+      "bytes": 5836358,
       "files": [
         "qml/components/sidebar/end-4-pc-sidebarright/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -12389,7 +12495,7 @@
       ]
     },
     "wallpaperPicker/end-4-pc-wallpaperselector": {
-      "bytes": 5325850,
+      "bytes": 5337494,
       "files": [
         "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -15537,7 +15643,8 @@
       "ipc": "settings",
       "requiresSubshell": true
     },
+    "settingsWindow": "qml/extras/SettingsController.qml",
     "standaloneBar": true
   },
-  "version": "0.3.1"
+  "version": "0.3.4"
 }

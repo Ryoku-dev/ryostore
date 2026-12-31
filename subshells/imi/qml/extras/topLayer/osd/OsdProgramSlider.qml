@@ -8,6 +8,7 @@ import Quickshell.Services.Pipewire
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
+import "../../.."
 
 /**
  * Vertical slider for a Pipewire program playback node.

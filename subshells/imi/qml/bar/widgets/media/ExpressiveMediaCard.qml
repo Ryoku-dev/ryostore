@@ -10,6 +10,7 @@ import "../../../shared/services"
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Mpris
+import "../../.."
 
 Item {
     id: root
@@ -60,11 +61,6 @@ Item {
     implicitWidth: cardPadding * 2 + albumContainerSize + cardSpacing + 350
     implicitHeight: 240
 
-    FontLoader {
-        id: ledFont
-        source: Qt.resolvedUrl("../../../assets/fonts/LED Dot-Matrix.ttf")
-    }
-
     Timer {
         running: root.player?.playbackState == MprisPlaybackState.Playing
         interval: Config.options.resources.updateInterval
@@ -91,7 +87,8 @@ Item {
                 Layout.fillWidth: true
                 text: root.trackTitle.toUpperCase()
                 color: root.colText
-                font.family: ledFont.name
+                font.family: DotFont.family
+                font.variableAxes: DotFont.axes
                 font.pixelSize: 28
                 font.weight: Font.Light
                 elide: Text.ElideRight

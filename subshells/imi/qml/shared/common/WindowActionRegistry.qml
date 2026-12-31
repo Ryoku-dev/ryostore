@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import "../services"
 
 // Window actions stay declarative so the Search panel can filter, annotate and
 // execute the same command without carrying a parallel switch statement.

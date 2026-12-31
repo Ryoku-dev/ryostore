@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
+import "../../.."
 
 GridLayout {
     id: root

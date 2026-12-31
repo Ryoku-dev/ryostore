@@ -4,6 +4,7 @@ import "../../../shared/services"
 import QtQuick
 import shell.barkit as HyperionShape
 import QtQuick.Layouts
+import "../../../shared/common/functions"
 
 SectionCard {
     id: rootCard

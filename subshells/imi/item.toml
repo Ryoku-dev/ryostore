@@ -1,6 +1,6 @@
 id = "imi"
 name = "Imi"
-version = "2.4.1"
+version = "2.4.5"
 summary = "Imi's complete desktop, with an independent bar, dock, pop-ups and session screen"
 description = """A full-desktop Material 3 shell: island bar with edit mode, dynamic island, sidebars, on-screen display, notification banners, session screen and vertical bar. Its dock, notification card, volume and brightness pill, password prompt, session screen and recording card are each selectable on their own. Colors from the shell matugen palette, compositor state through the host facade."""
 license = "GPL-3.0-only"
@@ -22,6 +22,7 @@ qmlModules = ["org.kde.syntaxhighlighting"]
 
 [shell]
 entry = "qml/Scene.qml"
+settingsWindow = "qml/settings/Controller.qml"
 barEntry = "qml/components/bar/imi/Main.qml"
 standaloneBar = true
 barScreenshots = ["screenshots/bar/vertical.webp", "screenshots/bar/horizontal.webp", "screenshots/bar/notification.webp"]

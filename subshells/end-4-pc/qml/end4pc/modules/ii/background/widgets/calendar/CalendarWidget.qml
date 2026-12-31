@@ -4,9 +4,9 @@ import "../../../../.."
 import "../../../../../services"
 import "../../../../common"
 import "../../../../common/widgets"
-;import qs.modules.common.functions
 import "../../../../common/widgets/widgetCanvas"
 import ".."
+import "../../../../common/functions"
 
 AbstractBackgroundWidget {
     id: root

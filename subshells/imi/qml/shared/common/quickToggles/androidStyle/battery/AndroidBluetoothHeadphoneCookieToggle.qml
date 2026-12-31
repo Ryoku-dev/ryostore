@@ -91,7 +91,17 @@ AndroidWidgetTileBase {
                     height: parent.height
                     opacity: root.isConnected ? 1.0 : 0.35
 
-                    readonly property string completeImageSource: Qt.resolvedUrl("../../../../../assets/images/devices/pixel_headphone_2_complete.png")
+                    readonly property string completeImageSource: MakerPictures.url("pixel_headphone_2_complete.png")
+
+                    MaterialSymbol { // Ryoku: until the maker's picture is fetched
+                        anchors.centerIn: parent
+                        // Below the percentage, which a picture passes in front of.
+                        anchors.verticalCenterOffset: root.isConnected ? Math.round(parent.height * 0.14) : 0
+                        visible: parent.completeImageSource === ""
+                        text: "headphones"
+                        iconSize: Math.min(parent.width, parent.height) * 0.38
+                        color: Appearance.colors.colOnSurfaceVariant
+                    }
 
                     // Base Complete Image
                     Image {
@@ -163,7 +173,7 @@ AndroidWidgetTileBase {
                     height: parent.height
                     opacity: root.isConnected ? 1.0 : 0.35
 
-                    readonly property string frontImageSource: Qt.resolvedUrl("../../../../../assets/images/devices/pixel_headphone_2_front.png")
+                    readonly property string frontImageSource: MakerPictures.url("pixel_headphone_2_front.png")
 
                     Image {
                         anchors.fill: parent

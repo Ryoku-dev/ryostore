@@ -8,6 +8,7 @@ import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
+import "../../.."
 
 Item {
     id: bannerSelectorRoot

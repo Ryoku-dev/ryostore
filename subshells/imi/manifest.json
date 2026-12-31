@@ -14,16 +14,16 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "876a1b4e54c73ce68612b6dbadf4d98438ef1e114ed52605a00312fd363e7acf",
-      "size": 3615,
+      "sha256": "a2a214c32114b46da7943af23f0bbc6555337092ae7ee396392d13bc852e5bb5",
+      "size": 4365,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "7e34617fb8acb2f1bfa3b6f940f0edd8647859eab43a7402d9948302e5cc361b",
-      "size": 9848,
+      "sha256": "6ce668806eee9a06cfe5f9b95131c245d046fa1631a53610410118fa716f1a86",
+      "size": 10137,
       "source": "README.md"
     },
     {
@@ -1150,8 +1150,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "8847c899d5a65d22e1bc10c5cab25ded31929a7428971231622139caca4ed636",
-      "size": 3933,
+      "sha256": "8ea542fbf690e37768f54f5238cb4b26ce170cd48f5b5e4914651a8585568a7b",
+      "size": 3980,
       "source": "item.toml"
     },
     {
@@ -1201,6 +1201,22 @@
       "sha256": "d7f5615f3da153d9529073af78768fe2d0c09cbac10d352d116fdaa22b6052b4",
       "size": 1789283,
       "source": "qml/assets/data/material_symbols.json"
+    },
+    {
+      "destination": "qml/assets/fonts/Doto-OFL.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "26a7b58bdba6cda8a78ca6e8b3791d8013b8abc6d5e6519f84193893aee02020",
+      "size": 4382,
+      "source": "qml/assets/fonts/Doto-OFL.txt"
+    },
+    {
+      "destination": "qml/assets/fonts/Doto.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6f4fe7d37853b91df3698daa84cde2dbe1c9695d88c986e6510134910337d426",
+      "size": 456924,
+      "source": "qml/assets/fonts/Doto.ttf"
     },
     {
       "destination": "qml/assets/fonts/GoogleSansFlex.ttf",
@@ -5067,14 +5083,6 @@
       "source": "qml/assets/images/default_wallpaper.png"
     },
     {
-      "destination": "qml/assets/images/devices/anker_q30_.png",
-      "install": true,
-      "mode": "0755",
-      "sha256": "f050d9db9d58075770875447968e6209f8a546d5de65a339cdd2a2f849b64d23",
-      "size": 1047637,
-      "source": "qml/assets/images/devices/anker_q30_.png"
-    },
-    {
       "destination": "qml/assets/images/devices/earbuds.svg",
       "install": true,
       "mode": "0755",
@@ -5097,22 +5105,6 @@
       "sha256": "38d4133b92356a7c84ea04c35ff4a1f40f509c8bd960fa5573b24f7c0efade41",
       "size": 781,
       "source": "qml/assets/images/devices/earbuds_stem.svg"
-    },
-    {
-      "destination": "qml/assets/images/devices/galaxy_buds_3.png",
-      "install": true,
-      "mode": "0755",
-      "sha256": "5bab6b49f523773999c0207d8384588138830ed27653d7976ce68591b2895046",
-      "size": 254772,
-      "source": "qml/assets/images/devices/galaxy_buds_3.png"
-    },
-    {
-      "destination": "qml/assets/images/devices/galaxy_buds_3_pro.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "c4f019bca9b6bdd41b330b8c3bf547926c1464bacfe14e21be6cda4d935a2372",
-      "size": 155880,
-      "source": "qml/assets/images/devices/galaxy_buds_3_pro.png"
     },
     {
       "destination": "qml/assets/images/devices/google_pxl.svg",
@@ -5171,76 +5163,12 @@
       "source": "qml/assets/images/devices/pixel/frame_details.svg"
     },
     {
-      "destination": "qml/assets/images/devices/pixel_3d.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "95b35b450aa44d584eebe92da71200959596ca0ac69c8317f9402affae95720c",
-      "size": 24400,
-      "source": "qml/assets/images/devices/pixel_3d.png"
-    },
-    {
-      "destination": "qml/assets/images/devices/pixel_buds.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "62717267de21b675ece78113cf661584ac9cd85e5494f3f8010d2b01ecee1746",
-      "size": 9976,
-      "source": "qml/assets/images/devices/pixel_buds.png"
-    },
-    {
       "destination": "qml/assets/images/devices/pixel_camera.svg",
       "install": true,
       "mode": "0755",
       "sha256": "14bfd59d1fe430d74fd794470208857ec214f4d34eb8b5f9d179b3867e3fa50d",
       "size": 619,
       "source": "qml/assets/images/devices/pixel_camera.svg"
-    },
-    {
-      "destination": "qml/assets/images/devices/pixel_headphone1.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "1b167b730153c0c15c279f20380da520f7b1f3778724059db87d02e7ab9feb45",
-      "size": 410405,
-      "source": "qml/assets/images/devices/pixel_headphone1.png"
-    },
-    {
-      "destination": "qml/assets/images/devices/pixel_headphone_2_complete.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "847d684e96f4d4bc7c2dc585a531b778f637b00cf7f7a12d3ff2646b4c5f9bfa",
-      "size": 543577,
-      "source": "qml/assets/images/devices/pixel_headphone_2_complete.png"
-    },
-    {
-      "destination": "qml/assets/images/devices/pixel_headphone_2_front.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "03ca9f9ec2627d6b1621f374722b1845247696462a93c1aad41ffe25e2edd80e",
-      "size": 433848,
-      "source": "qml/assets/images/devices/pixel_headphone_2_front.png"
-    },
-    {
-      "destination": "qml/assets/images/devices/samsung_s23.png",
-      "install": true,
-      "mode": "0755",
-      "sha256": "2504df7e56a37ae9b949548bcadc79bef00fde7c1dbcc7bd55fd71b303d276ad",
-      "size": 243810,
-      "source": "qml/assets/images/devices/samsung_s23.png"
-    },
-    {
-      "destination": "qml/assets/images/devices/samsung_s24_ultra.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "d696395c93fb0c0037b1b570005335aa1fa67e0e437a9b897b7f1ceea17b8c59",
-      "size": 509268,
-      "source": "qml/assets/images/devices/samsung_s24_ultra.png"
-    },
-    {
-      "destination": "qml/assets/images/devices/xbox_elite_series_2.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "53df4d90ef159c0312ae4563f404548051e9481233cb2f02386f455009afef3e",
-      "size": 159482,
-      "source": "qml/assets/images/devices/xbox_elite_series_2.png"
     },
     {
       "destination": "qml/assets/images/liveDraw/dots-dark.png",
@@ -5982,8 +5910,8 @@
       "destination": "qml/bar/feedback/osd/components/OsdTopButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "108c4869650b346c6d3b3dc20f7c6d8eea730aa37047de1376a60ba1b2f2002f",
-      "size": 3778,
+      "sha256": "d9941ed594bea5a9618ddeb016062f5c4cc753b0501de8d51c2ad8e97370cdcc",
+      "size": 3799,
       "source": "qml/bar/feedback/osd/components/OsdTopButton.qml"
     },
     {
@@ -6270,8 +6198,8 @@
       "destination": "qml/bar/island/core/IslandPolicy.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5524de7cdf26c8f8176065f15386f30d2310fdf2391cb258eda62916c3966a2d",
-      "size": 19781,
+      "sha256": "60831c51273b23d222b228fe1c800a3e2d32db272322b1c5ddf7592952ff792b",
+      "size": 19815,
       "source": "qml/bar/island/core/IslandPolicy.qml"
     },
     {
@@ -6702,8 +6630,8 @@
       "destination": "qml/bar/island/core/sources/WorkspaceSource.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3e4103abc136f6c96729f62723f77a058e72bd82895a2b4b681b7b8f6718af00",
-      "size": 1520,
+      "sha256": "16abda899664bea7be76c7ffa304c3103bf40596a41356444e423e8886647f75",
+      "size": 1557,
       "source": "qml/bar/island/core/sources/WorkspaceSource.qml"
     },
     {
@@ -7078,8 +7006,8 @@
       "destination": "qml/bar/popups/bluetooth/BluetoothDevicesPopup.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "88eba9f307c4254e23aea028a1534adeaac93afc448f52aacb57e6ac5d9d7f3e",
-      "size": 21470,
+      "sha256": "ecd79b4953923babfbd2cf07fb5dfa4cedc3fbcb67791d08d95344a2a26c673d",
+      "size": 21526,
       "source": "qml/bar/popups/bluetooth/BluetoothDevicesPopup.qml"
     },
     {
@@ -7294,8 +7222,8 @@
       "destination": "qml/bar/shared/cards/LocalSendSendCard.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "15cb1887b6b3e92f64a540e05ae8b88aa1aa1feb70b6fdeb2b216bd366ff9c64",
-      "size": 13168,
+      "sha256": "b95d138c081a2e587c060b42c1e9e81c6166d1748c5ef10a1ba6c6302f70e24e",
+      "size": 13210,
       "source": "qml/bar/shared/cards/LocalSendSendCard.qml"
     },
     {
@@ -8182,8 +8110,8 @@
       "destination": "qml/bar/widgets/media/ExpressiveMediaCard.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "744025a7db0bdd70ea5e36750fb87e9b62cede84e94f433e41e2e2edcf10af78",
-      "size": 18014,
+      "sha256": "8db2f387c899cf4c9ae4014b9c1c3cb57b753c614d681e1b3dae89fb3a1042b8",
+      "size": 17963,
       "source": "qml/bar/widgets/media/ExpressiveMediaCard.qml"
     },
     {
@@ -8390,8 +8318,8 @@
       "destination": "qml/bar/widgets/resources/DockerSection.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "59de31b5392e29944ca1736e5e1e886c874464d3b5b7e83c50ae2e1a14607fb4",
-      "size": 34827,
+      "sha256": "fc02a55636c2686ff268541f7de875a08915f8a1b0c36fa9ce8432a38b31052b",
+      "size": 34869,
       "source": "qml/bar/widgets/resources/DockerSection.qml"
     },
     {
@@ -10814,8 +10742,8 @@
       "destination": "qml/extras/bluetoothConnectionPopup/BluetoothConnectionPopupContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c879376cdb697578865333ccfa23ab79dc011a24ed85d95c8fcd7115e4debbbc",
-      "size": 17951,
+      "sha256": "17af9e04ff282e76a95f9c56f4b6a5234aef3a131b56224a4d32567dd02729c5",
+      "size": 18007,
       "source": "qml/extras/bluetoothConnectionPopup/BluetoothConnectionPopupContent.qml"
     },
     {
@@ -11566,8 +11494,8 @@
       "destination": "qml/extras/polkit/PolkitContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "663b3eca0cb719bcbd5718f0bdf32ecced99b3a2c7b4efa224aea9172507b130",
-      "size": 17418,
+      "sha256": "48caeea31c9450f3ca940bd08463e6be6494af5d6515e65c7d35bef4733ba765",
+      "size": 17510,
       "source": "qml/extras/polkit/PolkitContent.qml"
     },
     {
@@ -12166,8 +12094,8 @@
       "destination": "qml/extras/topLayer/osd/OsdProgramSlider.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9580307feacecda97426ec12b1b74985a30c2db7e57325e72a0dd39ff3e313a9",
-      "size": 3443,
+      "sha256": "7d589e4b54636d2f0ca0a387d843a01705ce785ca7f467b393216c007f38aa46",
+      "size": 3461,
       "source": "qml/extras/topLayer/osd/OsdProgramSlider.qml"
     },
     {
@@ -12411,6 +12339,14 @@
       "source": "qml/scripts/clock/timezones.py"
     },
     {
+      "destination": "qml/scripts/community_parts.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05ee6e4393acb6ab3b1ccf114c63196bb40c6989e5f6f2d19f6bcde1ca03f13d",
+      "size": 23243,
+      "source": "qml/scripts/community_parts.py"
+    },
+    {
       "destination": "qml/scripts/desktop_shortcuts.py",
       "install": true,
       "mode": "0755",
@@ -12569,6 +12505,14 @@
       "sha256": "ebf1279699434d98069a0e3a198d73e5b2ce4e582feae1439996a1eb6b6dedeb",
       "size": 5298,
       "source": "qml/settings/ConfigHealthBanner.qml"
+    },
+    {
+      "destination": "qml/settings/Controller.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3ad3d3a1db78ee4247e922f47dc5081ec5e315e3550100e7c9f187e97e2f3f0",
+      "size": 751,
+      "source": "qml/settings/Controller.qml"
     },
     {
       "destination": "qml/settings/SearchBar.qml",
@@ -13014,8 +12958,8 @@
       "destination": "qml/settings/configs/widgets/BluetoothConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bb3b13959fb07b067739727e53619de029d78857f646d898f61d1338e689e9bc",
-      "size": 6020,
+      "sha256": "053ae2e5f6ad76c71bf28ca1a9e77298bfe50fa44f5117a037a61822704f23d0",
+      "size": 7018,
       "source": "qml/settings/configs/widgets/BluetoothConfig.qml"
     },
     {
@@ -13030,8 +12974,8 @@
       "destination": "qml/settings/configs/widgets/ConfigBannerSelector.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2aaf7c4efdea8bc6705e2f7b74ebd612331466dd3d2fdb634e0a9cec37ac4c96",
-      "size": 5324,
+      "sha256": "0868eadf86b53063c2893340ac7a570dad3d3a8595cc6222e1828fe3cb0f0ad0",
+      "size": 5342,
       "source": "qml/settings/configs/widgets/ConfigBannerSelector.qml"
     },
     {
@@ -13102,8 +13046,8 @@
       "destination": "qml/settings/configs/widgets/MediaPlayerConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cf045a29db565fa97a09e74fe5ffe7d4b57e33e9f3b6f8b83f1b4a00a936074d",
-      "size": 10523,
+      "sha256": "a5282c1a32a42d6bcb9c32870f5a799744d2fd439f40b0e07f5fcbe4e09dc125",
+      "size": 11444,
       "source": "qml/settings/configs/widgets/MediaPlayerConfig.qml"
     },
     {
@@ -13126,8 +13070,8 @@
       "destination": "qml/settings/configs/widgets/OnScreenKeyboardConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8f06ff27289f596cdf22695711ef7c4c3d9129ca0440daaaee6e0164f71888df",
-      "size": 3080,
+      "sha256": "cf23447fee1b8110a257c2f4c1f678e2d441415f8184a01e0a1eb8bc12d9d885",
+      "size": 3098,
       "source": "qml/settings/configs/widgets/OnScreenKeyboardConfig.qml"
     },
     {
@@ -13142,8 +13086,8 @@
       "destination": "qml/settings/configs/widgets/OsdPositionPicker.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b0688d059b018fb598c74f85a84634b54477f10c9cec9b06df4c6565fd046778",
-      "size": 5317,
+      "sha256": "6da94ce775cafaa45bbdc85dd7e3c9f47187453697cc95e336e373fb5a37b1f4",
+      "size": 5335,
       "source": "qml/settings/configs/widgets/OsdPositionPicker.qml"
     },
     {
@@ -13862,8 +13806,8 @@
       "destination": "qml/shared/common/WindowActionRegistry.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "24f9613e33dd5d9412176c32e03599e7b58cacc6e6b51d5d42b8293fa1363499",
-      "size": 4288,
+      "sha256": "4a9d4289be04112649817304740c089c112ce809a72b70f2c8c3e09c769be9c8",
+      "size": 4309,
       "source": "qml/shared/common/WindowActionRegistry.qml"
     },
     {
@@ -14022,8 +13966,8 @@
       "destination": "qml/shared/common/dashboardWidgets/todo/TodoWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "03a43eca3d8d62b49800a17f00a989ba90b17b4c31d4c89b98e129aea6221fe6",
-      "size": 39575,
+      "sha256": "501cbcb496922aad3a27712e9f8119947dd80eab699b4e032bd5600e67f8badd",
+      "size": 39596,
       "source": "qml/shared/common/dashboardWidgets/todo/TodoWidget.qml"
     },
     {
@@ -14246,8 +14190,8 @@
       "destination": "qml/shared/common/functions/WidgetPlacement.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4c01f746e22053a18f5981a1b3a17eb9720d2198cdeaa50361366734c6541de7",
-      "size": 8727,
+      "sha256": "8881647bd299ae106872562e6b2e130a339ea8311a84a56973baad5a3f264195",
+      "size": 8739,
       "source": "qml/shared/common/functions/WidgetPlacement.qml"
     },
     {
@@ -15182,8 +15126,8 @@
       "destination": "qml/shared/common/quickToggles/androidStyle/AndroidBluetoothToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b7c4817a9aa99b61617b05d114d52a73afc66921d7335dc666e60e74c838d831",
-      "size": 8214,
+      "sha256": "f267ab1f096280c4509c75b2e1f3082a1b0e431f93920ec786a495b82150ec70",
+      "size": 8270,
       "source": "qml/shared/common/quickToggles/androidStyle/AndroidBluetoothToggle.qml"
     },
     {
@@ -15630,8 +15574,8 @@
       "destination": "qml/shared/common/quickToggles/androidStyle/BluetoothEndpointPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "eaadb01b002672108dcdef3284fdf1a82d23e1ca5fc1edee3c020859545872e0",
-      "size": 19507,
+      "sha256": "0647fc30bd075e1fe2a2870d1351e868c0a23b97b47737cc776ac7e26c8842a1",
+      "size": 19563,
       "source": "qml/shared/common/quickToggles/androidStyle/BluetoothEndpointPanel.qml"
     },
     {
@@ -15766,8 +15710,8 @@
       "destination": "qml/shared/common/quickToggles/androidStyle/battery/AndroidBluetoothBatteryToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d7d2de64da74186725c4a22ad383e290c9fc9073e4eb6e3b3cb522fbd76abc9d",
-      "size": 10397,
+      "sha256": "c7318c856fba743b90eab3caf5812b2ba5ecb752f4c7596b28aed04c1f6ddcfd",
+      "size": 10741,
       "source": "qml/shared/common/quickToggles/androidStyle/battery/AndroidBluetoothBatteryToggle.qml"
     },
     {
@@ -15782,8 +15726,8 @@
       "destination": "qml/shared/common/quickToggles/androidStyle/battery/AndroidBluetoothHeadphoneCookieToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e6af365671e3f4a9426079fe4adfbbe29b4e4e51a6c5088453f9df96a4ddaa53",
-      "size": 7174,
+      "sha256": "c9d87539b3d9bea1163cfc11fa3a5cafd5c325134eca89673a273bdf2caf2b77",
+      "size": 7715,
       "source": "qml/shared/common/quickToggles/androidStyle/battery/AndroidBluetoothHeadphoneCookieToggle.qml"
     },
     {
@@ -15806,8 +15750,8 @@
       "destination": "qml/shared/common/quickToggles/androidStyle/battery/AndroidMobileBatteryToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "032ab394e2e597da6cf8c5fd7577d767ad85131b68e1cb45376d6b6afd7b6eb1",
-      "size": 4315,
+      "sha256": "e773daa281e24a8727b60959a3edf118149668bc0a54229af5a5065e0920dfa4",
+      "size": 4663,
       "source": "qml/shared/common/quickToggles/androidStyle/battery/AndroidMobileBatteryToggle.qml"
     },
     {
@@ -15894,8 +15838,8 @@
       "destination": "qml/shared/common/quickToggles/androidStyle/media/AndroidExpressiveMediaToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "73e085ed5400860ad92be87b0a7d2479336b11547c420c1ae128d8c459f04f4f",
-      "size": 20752,
+      "sha256": "6bcf8961a19779428d690bc57ac861a570a4609e917cae8416c39c7e71d1a4de",
+      "size": 20677,
       "source": "qml/shared/common/quickToggles/androidStyle/media/AndroidExpressiveMediaToggle.qml"
     },
     {
@@ -16054,8 +15998,8 @@
       "destination": "qml/shared/common/quickToggles/classicStyle/ClassicToggleDelegateChooser.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0f0e67049113a1ad6efce3dccfd047d5b085f4d07aa487e5918a9603990b2714",
-      "size": 7055,
+      "sha256": "86c6a0937cd1e93fde4dc708098d1536091442912c98f0c359185c1542174d36",
+      "size": 7076,
       "source": "qml/shared/common/quickToggles/classicStyle/ClassicToggleDelegateChooser.qml"
     },
     {
@@ -16830,8 +16774,8 @@
       "destination": "qml/shared/common/widgets/FullscreenPolkitWindow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7e55d95e50333be67147a5e6ae0f8453d1d77b0b7ea1ab25430096bbfae2d2ce",
-      "size": 1285,
+      "sha256": "d7b58d5c9b24e24f5ab4ab5008b28d77c6148b2da3a66c62c04bd07aa0f8e283",
+      "size": 1361,
       "source": "qml/shared/common/widgets/FullscreenPolkitWindow.qml"
     },
     {
@@ -17070,8 +17014,8 @@
       "destination": "qml/shared/common/widgets/MaterialMusicControls.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c8681fdd049594063e17337a7cde7c347727a27df617ad10c26b86c1a447f3c7",
-      "size": 1947,
+      "sha256": "bfe3946bc6b4c9b35f8d3212e6e630a8d4423c8034c5707e61faa2283b7b5b3f",
+      "size": 1971,
       "source": "qml/shared/common/widgets/MaterialMusicControls.qml"
     },
     {
@@ -17374,8 +17318,8 @@
       "destination": "qml/shared/common/widgets/RemoteNotificationItem.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6d183c520588b03f539fc7683b6cc6693850e9b8da5958cd04921b801f986656",
-      "size": 36294,
+      "sha256": "d588d2e703a5883011446cc4f03db220498ce7ddfdb4d387769a94ecc92566f8",
+      "size": 36312,
       "source": "qml/shared/common/widgets/RemoteNotificationItem.qml"
     },
     {
@@ -18734,8 +18678,8 @@
       "destination": "qml/shared/services/BluetoothDeviceImages.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "93644d6d3ad11f714b9f6f1d6ce3cd77660d58e6e3532dbfcb0817e1398e41eb",
-      "size": 9378,
+      "sha256": "220610c4016603caa3bd085e12e2f5014744a6f81626ae3e89ffd5abe672cd7b",
+      "size": 9434,
       "source": "qml/shared/services/BluetoothDeviceImages.qml"
     },
     {
@@ -18806,8 +18750,8 @@
       "destination": "qml/shared/services/CalendarNotifier.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "25a04209b0827e235a9a302211ea724c868137bacaf8d6d44103882777f987d6",
-      "size": 12940,
+      "sha256": "b64e34cb998750ada2d45b14cf8105da920eb139fa9cae6f4a584a7b9c4f715b",
+      "size": 12955,
       "source": "qml/shared/services/CalendarNotifier.qml"
     },
     {
@@ -18993,6 +18937,14 @@
       "sha256": "ca04b786c4eb24524987a9900b5964335889eac55f55fba8db026b491fd027d7",
       "size": 640,
       "source": "qml/shared/services/DockerService.qml"
+    },
+    {
+      "destination": "qml/shared/services/DotFont.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d6140e02e135b178372030314965d0dab621dfafc8884677d585011c95ac5148",
+      "size": 2070,
+      "source": "qml/shared/services/DotFont.qml"
     },
     {
       "destination": "qml/shared/services/EarbudsControlService.qml",
@@ -19393,6 +19345,14 @@
       "sha256": "d4dd417c78114f23f34433e8d02408f1625f851ac6452a107bea05ea83fff43a",
       "size": 15903,
       "source": "qml/shared/services/LyricsService.qml"
+    },
+    {
+      "destination": "qml/shared/services/MakerPictures.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b09602d444643fe08cbe6b1327c9bb7f10f0a3b072bf71ee8a1005f1a15df395",
+      "size": 3345,
+      "source": "qml/shared/services/MakerPictures.qml"
     },
     {
       "destination": "qml/shared/services/MaterialThemeLoader.qml",
@@ -20502,8 +20462,8 @@
       "destination": "qml/shared/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "0168aeb43b4165e97c59d8d4eba080a6b22be3198ebfd077c318a66ca1ca3068",
-      "size": 8952,
+      "sha256": "5ed2f1b9ce20be4397ec201720da22fdc8f1e47586b0e995595d913a2f5d19de",
+      "size": 9032,
       "source": "qml/shared/services/qmldir"
     },
     {
@@ -20710,8 +20670,8 @@
       "destination": "tests/README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "7243940127d5b397ea03945e919ffa2fd6c0f4fd10ab23a8e55a34f14b91ca19",
-      "size": 4626,
+      "sha256": "a1ea656e04a609e462f494644826f64111ecb3bdaba1366a68e4f0a324b20020",
+      "size": 4648,
       "source": "tests/README.md"
     },
     {
@@ -20822,7 +20782,7 @@
   "id": "imi",
   "parts": {
     "bar": {
-      "bytes": 45778260,
+      "bytes": 42480704,
       "files": [
         "qml/bar/Bar.qml",
         "qml/bar/BarContent.qml",
@@ -20912,413 +20872,414 @@
         "qml/components/bar/imi/Main.qml",
         "qml/extras/topLayer/osd/OsdProgramSlider.qml",
         "qml/extras/wrappedFrame/WrappedFrameVisuals.qml",
+        "qml/settings/Controller.qml",
         "qml/shared/common/widgets/StyledDropShadow.qml"
       ]
     },
     "colorscheme/imi-amber-crt": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-amber-crt.json"
       ]
     },
     "colorscheme/imi-angel": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-angel.json"
       ]
     },
     "colorscheme/imi-angel-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-angel-light.json"
       ]
     },
     "colorscheme/imi-ayu": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-ayu.json"
       ]
     },
     "colorscheme/imi-bauhaus": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-bauhaus.json"
       ]
     },
     "colorscheme/imi-bauhaus-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-bauhaus-light.json"
       ]
     },
     "colorscheme/imi-blueprint": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-blueprint.json"
       ]
     },
     "colorscheme/imi-braun": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-braun.json"
       ]
     },
     "colorscheme/imi-braun-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-braun-light.json"
       ]
     },
     "colorscheme/imi-cobalt2": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-cobalt2.json"
       ]
     },
     "colorscheme/imi-cursor": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-cursor.json"
       ]
     },
     "colorscheme/imi-dracula": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-dracula.json"
       ]
     },
     "colorscheme/imi-everforest": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-everforest.json"
       ]
     },
     "colorscheme/imi-everforest-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-everforest-light.json"
       ]
     },
     "colorscheme/imi-flexoki": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-flexoki.json"
       ]
     },
     "colorscheme/imi-frappe": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-frappe.json"
       ]
     },
     "colorscheme/imi-game-boy": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-game-boy.json"
       ]
     },
     "colorscheme/imi-github": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-github.json"
       ]
     },
     "colorscheme/imi-gruber-darker": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-gruber-darker.json"
       ]
     },
     "colorscheme/imi-gruvbox": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-gruvbox.json"
       ]
     },
     "colorscheme/imi-gruvbox-hard": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-gruvbox-hard.json"
       ]
     },
     "colorscheme/imi-gruvbox-hard-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-gruvbox-hard-light.json"
       ]
     },
     "colorscheme/imi-gruvbox-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-gruvbox-light.json"
       ]
     },
     "colorscheme/imi-gruvbox-materi-99ad": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-gruvbox-materi-99ad.json"
       ]
     },
     "colorscheme/imi-gruvbox-material": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-gruvbox-material.json"
       ]
     },
     "colorscheme/imi-gruvbox-soft": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-gruvbox-soft.json"
       ]
     },
     "colorscheme/imi-gruvbox-soft-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-gruvbox-soft-light.json"
       ]
     },
     "colorscheme/imi-hazard": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-hazard.json"
       ]
     },
     "colorscheme/imi-kanagawa": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-kanagawa.json"
       ]
     },
     "colorscheme/imi-kodak": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-kodak.json"
       ]
     },
     "colorscheme/imi-latte": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-latte.json"
       ]
     },
     "colorscheme/imi-legal-pad": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-legal-pad.json"
       ]
     },
     "colorscheme/imi-legal-pad-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-legal-pad-light.json"
       ]
     },
     "colorscheme/imi-macchiato": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-macchiato.json"
       ]
     },
     "colorscheme/imi-material-ocean": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-material-ocean.json"
       ]
     },
     "colorscheme/imi-matrix": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-matrix.json"
       ]
     },
     "colorscheme/imi-melange": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-melange.json"
       ]
     },
     "colorscheme/imi-melange-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-melange-light.json"
       ]
     },
     "colorscheme/imi-mercury": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-mercury.json"
       ]
     },
     "colorscheme/imi-mocha": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-mocha.json"
       ]
     },
     "colorscheme/imi-monokai-pro": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-monokai-pro.json"
       ]
     },
     "colorscheme/imi-monokai-pro-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-monokai-pro-light.json"
       ]
     },
     "colorscheme/imi-nord": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-nord.json"
       ]
     },
     "colorscheme/imi-nothing-os": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-nothing-os.json"
       ]
     },
     "colorscheme/imi-one-dark": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-one-dark.json"
       ]
     },
     "colorscheme/imi-one-dark-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-one-dark-light.json"
       ]
     },
     "colorscheme/imi-open-code": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-open-code.json"
       ]
     },
     "colorscheme/imi-orng": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-orng.json"
       ]
     },
     "colorscheme/imi-osaka-jade": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-osaka-jade.json"
       ]
     },
     "colorscheme/imi-oxocarbon": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-oxocarbon.json"
       ]
     },
     "colorscheme/imi-oxocarbon-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-oxocarbon-light.json"
       ]
     },
     "colorscheme/imi-poimandres": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-poimandres.json"
       ]
     },
     "colorscheme/imi-rose-pine": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-rose-pine.json"
       ]
     },
     "colorscheme/imi-sakura": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-sakura.json"
       ]
     },
     "colorscheme/imi-samurai": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-samurai.json"
       ]
     },
     "colorscheme/imi-solarized": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-solarized.json"
       ]
     },
     "colorscheme/imi-solarized-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-solarized-light.json"
       ]
     },
     "colorscheme/imi-synthwave84": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-synthwave84.json"
       ]
     },
     "colorscheme/imi-teenage-engine-d391": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-teenage-engine-d391.json"
       ]
     },
     "colorscheme/imi-teenage-engineering": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-teenage-engineering.json"
       ]
     },
     "colorscheme/imi-thinkpad": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-thinkpad.json"
       ]
     },
     "colorscheme/imi-tokyo-night": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-tokyo-night.json"
       ]
     },
     "colorscheme/imi-tokyo-night-light": {
-      "bytes": 45091291,
+      "bytes": 41792908,
       "files": [
         "data/colorschemes/imi-tokyo-night-light.json"
       ]
     },
     "colorscheme/imi-vercel": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-vercel.json"
       ]
     },
     "colorscheme/imi-vesper": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-vesper.json"
       ]
     },
     "colorscheme/imi-zen-burn": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-zen-burn.json"
       ]
     },
     "colorscheme/imi-zen-garden": {
-      "bytes": 45091290,
+      "bytes": 41792907,
       "files": [
         "data/colorschemes/imi-zen-garden.json"
       ]
     },
     "core": {
-      "bytes": 45090866,
+      "bytes": 41792483,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -21328,6 +21289,8 @@
         "qml/CONTRIBUTORS.json",
         "qml/GlobalStates.qml",
         "qml/assets/data/material_symbols.json",
+        "qml/assets/fonts/Doto-OFL.txt",
+        "qml/assets/fonts/Doto.ttf",
         "qml/assets/fonts/GoogleSansFlex.ttf",
         "qml/assets/fonts/JetBrainsMonoNerdFont-Regular.ttf",
         "qml/assets/fonts/LICENSE-JetBrainsMonoNerdFont.txt",
@@ -21811,12 +21774,9 @@
         "qml/assets/icons/weather/sun-clouds.png",
         "qml/assets/icons/weather/sun.png",
         "qml/assets/images/default_wallpaper.png",
-        "qml/assets/images/devices/anker_q30_.png",
         "qml/assets/images/devices/earbuds.svg",
         "qml/assets/images/devices/earbuds_cushion.svg",
         "qml/assets/images/devices/earbuds_stem.svg",
-        "qml/assets/images/devices/galaxy_buds_3.png",
-        "qml/assets/images/devices/galaxy_buds_3_pro.png",
         "qml/assets/images/devices/google_pxl.svg",
         "qml/assets/images/devices/pixel/camera_base.svg",
         "qml/assets/images/devices/pixel/camera_details.svg",
@@ -21824,15 +21784,7 @@
         "qml/assets/images/devices/pixel/frame.svg",
         "qml/assets/images/devices/pixel/frame_body.svg",
         "qml/assets/images/devices/pixel/frame_details.svg",
-        "qml/assets/images/devices/pixel_3d.png",
-        "qml/assets/images/devices/pixel_buds.png",
         "qml/assets/images/devices/pixel_camera.svg",
-        "qml/assets/images/devices/pixel_headphone1.png",
-        "qml/assets/images/devices/pixel_headphone_2_complete.png",
-        "qml/assets/images/devices/pixel_headphone_2_front.png",
-        "qml/assets/images/devices/samsung_s23.png",
-        "qml/assets/images/devices/samsung_s24_ultra.png",
-        "qml/assets/images/devices/xbox_elite_series_2.png",
         "qml/assets/images/liveDraw/dots-dark.png",
         "qml/assets/images/liveDraw/dots-light.png",
         "qml/assets/images/liveDraw/grid-dark.png",
@@ -22480,6 +22432,7 @@
         "qml/scripts/calendar/vdirsyncer_reauth.py",
         "qml/scripts/calendar/vdirsyncer_sync.py",
         "qml/scripts/clock/timezones.py",
+        "qml/scripts/community_parts.py",
         "qml/scripts/desktop_shortcuts.py",
         "qml/scripts/gdrive/check_rclone.sh",
         "qml/scripts/gdrive/drive_info.py",
@@ -23140,6 +23093,7 @@
         "qml/shared/services/DockLivePreviewService.qml",
         "qml/shared/services/DockPresets.qml",
         "qml/shared/services/DockerService.qml",
+        "qml/shared/services/DotFont.qml",
         "qml/shared/services/EarbudsControlService.qml",
         "qml/shared/services/EasyEffects.qml",
         "qml/shared/services/EmailService.qml",
@@ -23190,6 +23144,7 @@
         "qml/shared/services/LocalMediaService.qml",
         "qml/shared/services/LocalSend.qml",
         "qml/shared/services/LyricsService.qml",
+        "qml/shared/services/MakerPictures.qml",
         "qml/shared/services/MaterialThemeLoader.qml",
         "qml/shared/services/MediaDownloaderService.qml",
         "qml/shared/services/Modes.qml",
@@ -23332,7 +23287,7 @@
       ]
     },
     "desktop": {
-      "bytes": 55279020,
+      "bytes": 51981722,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/imi-amber-crt.json",
@@ -23725,6 +23680,7 @@
         "qml/extras/usage/limits/UsageLimits.qml",
         "qml/extras/wrappedFrame/WrappedFrame.qml",
         "qml/extras/wrappedFrame/WrappedFrameVisuals.qml",
+        "qml/settings/Controller.qml",
         "qml/shared/clock/AssistantPromptBar.qml",
         "qml/shared/clock/ClockProgressRing.qml",
         "qml/shared/common/HyprlandBlur.js",
@@ -23930,25 +23886,25 @@
       ]
     },
     "dock/ii": {
-      "bytes": 45091548,
+      "bytes": 41793165,
       "files": [
         "qml/components/dock/ii/Main.qml"
       ]
     },
     "notification/imi-notification": {
-      "bytes": 45092916,
+      "bytes": 41794533,
       "files": [
         "qml/components/notification/imi-notification/Main.qml"
       ]
     },
     "osd/imi-osd": {
-      "bytes": 45094568,
+      "bytes": 41796185,
       "files": [
         "qml/components/osd/imi-osd/Main.qml"
       ]
     },
     "polkit/imi-polkit": {
-      "bytes": 45110507,
+      "bytes": 41812292,
       "files": [
         "qml/components/polkit/imi-polkit/Main.qml",
         "qml/extras/polkit/Polkit.qml",
@@ -23957,422 +23913,422 @@
       ]
     },
     "powerMenu/imi-session": {
-      "bytes": 45108033,
+      "bytes": 41809650,
       "files": [
         "qml/components/powerMenu/imi-session/Main.qml",
         "qml/extras/sessionScreen/SessionScreen.qml"
       ]
     },
     "preset/imi-amber-crt": {
-      "bytes": 45091175,
+      "bytes": 41792792,
       "files": [
         "data/presets/imi-amber-crt.json"
       ]
     },
     "preset/imi-angel": {
-      "bytes": 45091171,
+      "bytes": 41792788,
       "files": [
         "data/presets/imi-angel.json"
       ]
     },
     "preset/imi-angel-light": {
-      "bytes": 45091178,
+      "bytes": 41792795,
       "files": [
         "data/presets/imi-angel-light.json"
       ]
     },
     "preset/imi-ayu": {
-      "bytes": 45091169,
+      "bytes": 41792786,
       "files": [
         "data/presets/imi-ayu.json"
       ]
     },
     "preset/imi-bauhaus": {
-      "bytes": 45091174,
+      "bytes": 41792791,
       "files": [
         "data/presets/imi-bauhaus.json"
       ]
     },
     "preset/imi-bauhaus-light": {
-      "bytes": 45091180,
+      "bytes": 41792797,
       "files": [
         "data/presets/imi-bauhaus-light.json"
       ]
     },
     "preset/imi-blueprint": {
-      "bytes": 45091175,
+      "bytes": 41792792,
       "files": [
         "data/presets/imi-blueprint.json"
       ]
     },
     "preset/imi-braun": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-braun.json"
       ]
     },
     "preset/imi-braun-light": {
-      "bytes": 45091178,
+      "bytes": 41792795,
       "files": [
         "data/presets/imi-braun-light.json"
       ]
     },
     "preset/imi-cobalt2": {
-      "bytes": 45091173,
+      "bytes": 41792790,
       "files": [
         "data/presets/imi-cobalt2.json"
       ]
     },
     "preset/imi-cursor": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-cursor.json"
       ]
     },
     "preset/imi-default": {
-      "bytes": 45091101,
+      "bytes": 41792718,
       "files": [
         "data/presets/imi-default.json"
       ]
     },
     "preset/imi-dracula": {
-      "bytes": 45091173,
+      "bytes": 41792790,
       "files": [
         "data/presets/imi-dracula.json"
       ]
     },
     "preset/imi-everforest": {
-      "bytes": 45091176,
+      "bytes": 41792793,
       "files": [
         "data/presets/imi-everforest.json"
       ]
     },
     "preset/imi-everforest-light": {
-      "bytes": 45091183,
+      "bytes": 41792800,
       "files": [
         "data/presets/imi-everforest-light.json"
       ]
     },
     "preset/imi-flexoki": {
-      "bytes": 45091173,
+      "bytes": 41792790,
       "files": [
         "data/presets/imi-flexoki.json"
       ]
     },
     "preset/imi-frappe": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-frappe.json"
       ]
     },
     "preset/imi-game-boy": {
-      "bytes": 45091174,
+      "bytes": 41792791,
       "files": [
         "data/presets/imi-game-boy.json"
       ]
     },
     "preset/imi-github": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-github.json"
       ]
     },
     "preset/imi-gruber-darker": {
-      "bytes": 45091179,
+      "bytes": 41792796,
       "files": [
         "data/presets/imi-gruber-darker.json"
       ]
     },
     "preset/imi-gruvbox": {
-      "bytes": 45091173,
+      "bytes": 41792790,
       "files": [
         "data/presets/imi-gruvbox.json"
       ]
     },
     "preset/imi-gruvbox-hard": {
-      "bytes": 45091178,
+      "bytes": 41792795,
       "files": [
         "data/presets/imi-gruvbox-hard.json"
       ]
     },
     "preset/imi-gruvbox-hard-light": {
-      "bytes": 45091185,
+      "bytes": 41792802,
       "files": [
         "data/presets/imi-gruvbox-hard-light.json"
       ]
     },
     "preset/imi-gruvbox-light": {
-      "bytes": 45091180,
+      "bytes": 41792797,
       "files": [
         "data/presets/imi-gruvbox-light.json"
       ]
     },
     "preset/imi-gruvbox-materi-99ad": {
-      "bytes": 45091186,
+      "bytes": 41792803,
       "files": [
         "data/presets/imi-gruvbox-materi-99ad.json"
       ]
     },
     "preset/imi-gruvbox-material": {
-      "bytes": 45091182,
+      "bytes": 41792799,
       "files": [
         "data/presets/imi-gruvbox-material.json"
       ]
     },
     "preset/imi-gruvbox-soft": {
-      "bytes": 45091178,
+      "bytes": 41792795,
       "files": [
         "data/presets/imi-gruvbox-soft.json"
       ]
     },
     "preset/imi-gruvbox-soft-light": {
-      "bytes": 45091185,
+      "bytes": 41792802,
       "files": [
         "data/presets/imi-gruvbox-soft-light.json"
       ]
     },
     "preset/imi-hazard": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-hazard.json"
       ]
     },
     "preset/imi-kanagawa": {
-      "bytes": 45091174,
+      "bytes": 41792791,
       "files": [
         "data/presets/imi-kanagawa.json"
       ]
     },
     "preset/imi-kodak": {
-      "bytes": 45091171,
+      "bytes": 41792788,
       "files": [
         "data/presets/imi-kodak.json"
       ]
     },
     "preset/imi-latte": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-latte.json"
       ]
     },
     "preset/imi-legal-pad": {
-      "bytes": 45091176,
+      "bytes": 41792793,
       "files": [
         "data/presets/imi-legal-pad.json"
       ]
     },
     "preset/imi-legal-pad-light": {
-      "bytes": 45091182,
+      "bytes": 41792799,
       "files": [
         "data/presets/imi-legal-pad-light.json"
       ]
     },
     "preset/imi-macchiato": {
-      "bytes": 45091175,
+      "bytes": 41792792,
       "files": [
         "data/presets/imi-macchiato.json"
       ]
     },
     "preset/imi-material-ocean": {
-      "bytes": 45091180,
+      "bytes": 41792797,
       "files": [
         "data/presets/imi-material-ocean.json"
       ]
     },
     "preset/imi-matrix": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-matrix.json"
       ]
     },
     "preset/imi-melange": {
-      "bytes": 45091173,
+      "bytes": 41792790,
       "files": [
         "data/presets/imi-melange.json"
       ]
     },
     "preset/imi-melange-light": {
-      "bytes": 45091180,
+      "bytes": 41792797,
       "files": [
         "data/presets/imi-melange-light.json"
       ]
     },
     "preset/imi-mercury": {
-      "bytes": 45091173,
+      "bytes": 41792790,
       "files": [
         "data/presets/imi-mercury.json"
       ]
     },
     "preset/imi-mocha": {
-      "bytes": 45091171,
+      "bytes": 41792788,
       "files": [
         "data/presets/imi-mocha.json"
       ]
     },
     "preset/imi-monokai-pro": {
-      "bytes": 45091177,
+      "bytes": 41792794,
       "files": [
         "data/presets/imi-monokai-pro.json"
       ]
     },
     "preset/imi-monokai-pro-light": {
-      "bytes": 45091184,
+      "bytes": 41792801,
       "files": [
         "data/presets/imi-monokai-pro-light.json"
       ]
     },
     "preset/imi-nord": {
-      "bytes": 45091170,
+      "bytes": 41792787,
       "files": [
         "data/presets/imi-nord.json"
       ]
     },
     "preset/imi-nothing-os": {
-      "bytes": 45091176,
+      "bytes": 41792793,
       "files": [
         "data/presets/imi-nothing-os.json"
       ]
     },
     "preset/imi-one-dark": {
-      "bytes": 45091174,
+      "bytes": 41792791,
       "files": [
         "data/presets/imi-one-dark.json"
       ]
     },
     "preset/imi-one-dark-light": {
-      "bytes": 45091181,
+      "bytes": 41792798,
       "files": [
         "data/presets/imi-one-dark-light.json"
       ]
     },
     "preset/imi-open-code": {
-      "bytes": 45091175,
+      "bytes": 41792792,
       "files": [
         "data/presets/imi-open-code.json"
       ]
     },
     "preset/imi-orng": {
-      "bytes": 45091170,
+      "bytes": 41792787,
       "files": [
         "data/presets/imi-orng.json"
       ]
     },
     "preset/imi-osaka-jade": {
-      "bytes": 45091176,
+      "bytes": 41792793,
       "files": [
         "data/presets/imi-osaka-jade.json"
       ]
     },
     "preset/imi-oxocarbon": {
-      "bytes": 45091175,
+      "bytes": 41792792,
       "files": [
         "data/presets/imi-oxocarbon.json"
       ]
     },
     "preset/imi-oxocarbon-light": {
-      "bytes": 45091182,
+      "bytes": 41792799,
       "files": [
         "data/presets/imi-oxocarbon-light.json"
       ]
     },
     "preset/imi-poimandres": {
-      "bytes": 45091176,
+      "bytes": 41792793,
       "files": [
         "data/presets/imi-poimandres.json"
       ]
     },
     "preset/imi-rose-pine": {
-      "bytes": 45091175,
+      "bytes": 41792792,
       "files": [
         "data/presets/imi-rose-pine.json"
       ]
     },
     "preset/imi-sakura": {
-      "bytes": 45091173,
+      "bytes": 41792790,
       "files": [
         "data/presets/imi-sakura.json"
       ]
     },
     "preset/imi-samurai": {
-      "bytes": 45091173,
+      "bytes": 41792790,
       "files": [
         "data/presets/imi-samurai.json"
       ]
     },
     "preset/imi-solarized": {
-      "bytes": 45091175,
+      "bytes": 41792792,
       "files": [
         "data/presets/imi-solarized.json"
       ]
     },
     "preset/imi-solarized-light": {
-      "bytes": 45091182,
+      "bytes": 41792799,
       "files": [
         "data/presets/imi-solarized-light.json"
       ]
     },
     "preset/imi-synthwave84": {
-      "bytes": 45091177,
+      "bytes": 41792794,
       "files": [
         "data/presets/imi-synthwave84.json"
       ]
     },
     "preset/imi-teenage-engine-d391": {
-      "bytes": 45091186,
+      "bytes": 41792803,
       "files": [
         "data/presets/imi-teenage-engine-d391.json"
       ]
     },
     "preset/imi-teenage-engineering": {
-      "bytes": 45091186,
+      "bytes": 41792803,
       "files": [
         "data/presets/imi-teenage-engineering.json"
       ]
     },
     "preset/imi-thinkpad": {
-      "bytes": 45091174,
+      "bytes": 41792791,
       "files": [
         "data/presets/imi-thinkpad.json"
       ]
     },
     "preset/imi-tokyo-night": {
-      "bytes": 45091177,
+      "bytes": 41792794,
       "files": [
         "data/presets/imi-tokyo-night.json"
       ]
     },
     "preset/imi-tokyo-night-light": {
-      "bytes": 45091184,
+      "bytes": 41792801,
       "files": [
         "data/presets/imi-tokyo-night-light.json"
       ]
     },
     "preset/imi-vercel": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-vercel.json"
       ]
     },
     "preset/imi-vesper": {
-      "bytes": 45091172,
+      "bytes": 41792789,
       "files": [
         "data/presets/imi-vesper.json"
       ]
     },
     "preset/imi-zen-burn": {
-      "bytes": 45091174,
+      "bytes": 41792791,
       "files": [
         "data/presets/imi-zen-burn.json"
       ]
     },
     "preset/imi-zen-garden": {
-      "bytes": 45091176,
+      "bytes": 41792793,
       "files": [
         "data/presets/imi-zen-garden.json"
       ]
     },
     "recording/imi-recording": {
-      "bytes": 45093692,
+      "bytes": 41795309,
       "files": [
         "qml/components/recording/imi-recording/Main.qml"
       ]
@@ -27502,7 +27458,8 @@
       "hubEditor": "",
       "ipc": "imi"
     },
+    "settingsWindow": "qml/settings/Controller.qml",
     "standaloneBar": true
   },
-  "version": "2.4.1"
+  "version": "2.4.5"
 }

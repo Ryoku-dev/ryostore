@@ -1,5 +1,6 @@
 pragma Singleton
 import Quickshell
+import ".."
 
 /**
  * Per-monitor placement of desktop widgets.

@@ -6,6 +6,7 @@ import Quickshell
 import "../common"
 import "../common/functions"
 import "."
+import "../.."
 
 // Calendar alarms deliberately live outside AlarmService: calendar events have
 // per-occurrence timing and can arrive from read-only synced calendars.
