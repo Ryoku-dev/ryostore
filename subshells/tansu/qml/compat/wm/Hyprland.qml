@@ -139,10 +139,11 @@ Singleton {
             Wm.focusWorkspace(String(value));
             return;
         }
-        const list = root._outputWorkspaces(output);
-        const ws = list[n - 1] || list[list.length - 1];
-        if (ws)
-            Wm.focusWorkspace(ws.id);
+        // Use the same slot-to-ID resolution as window moves.  In the fixed
+        // model this also allocates a free ID for an empty card, so clicking
+        // that card creates the workspace and focuses it instead of falling
+        // back to the last existing workspace.
+        Wm.focusWorkspace(root._workspaceFor(n));
     }
 
     function _workspaceFor(value) {
@@ -150,8 +151,23 @@ Singleton {
         if (!Number.isFinite(n))
             return String(value);
         const list = root._outputWorkspaces(Wm.focusedOutput);
-        const ws = list[n - 1] || list[list.length - 1];
-        return ws ? ws.id : String(value);
+        const ws = list[n - 1];
+        if (ws)
+            return ws.id;
+
+        // The overview shows a fixed row of per-output slots.  When the row
+        // extends past the workspaces Hyprland has reported on this output,
+        // the old fallback reused the last workspace, making a drop on an
+        // empty card a silent no-op.  Keep the slot number as the preferred
+        // new id, then skip IDs already used by another output.
+        if (Wm.workspaceModel === "fixed" && n > 0) {
+            let candidate = n;
+            const used = Wm.workspaces.map(w => String(w.id));
+            while (used.indexOf(String(candidate)) >= 0)
+                ++candidate;
+            return String(candidate);
+        }
+        return String(value);
     }
 
     // The classic dispatcher strings the upstream files send, each mapped onto a
