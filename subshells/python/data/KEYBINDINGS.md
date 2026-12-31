@@ -1289,7 +1289,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/singletons/theme/Wallpaper.qml
 
-- L365 `IpcHandler {`; keys: dynamic (d5cba19ea1788df6)
+- L368 `IpcHandler {`; keys: dynamic (d5cba19ea1788df6)
 
 ### qml/singletons/widgetcontrols/ScreenshotController.qml
 

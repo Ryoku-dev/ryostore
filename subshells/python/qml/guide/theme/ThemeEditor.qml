@@ -387,7 +387,8 @@ GuideModal {
                                 fontPixelSize: themeEditorPopup.s(11)
 
                                 onTextEdited: newText => {
-                                    let c = themeEditorPopup.currentColors;
+                                    // Ryoku: a copy, or the square beside the field never redraws.
+                                    let c = Object.assign({}, themeEditorPopup.currentColors);
                                     c[modelData] = newText;
                                     themeEditorPopup.currentColors = c;
                                 }

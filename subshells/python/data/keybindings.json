@@ -7900,16 +7900,16 @@
     {
       "inventory": [
         {
+          "id": "d5cba19ea1788df6",
+          "source": "qml/singletons/theme/Wallpaper.qml",
+          "line": 368,
           "chord": "",
           "definition": "IpcHandler {",
-          "id": "d5cba19ea1788df6",
-          "line": 365,
-          "source": "qml/singletons/theme/Wallpaper.qml",
           "target": "python-wallpaper"
         }
       ],
       "path": "qml/singletons/theme/Wallpaper.qml",
-      "sha256": "227a8e849afaa30c37ffcd25ec0c8355870ac12c1cf3e65b7ccb73fb498a3218"
+      "sha256": "ff45e75d2200934e1faa09d2b07b912fed944b0ce55effd5125dff64b951432a"
     },
     {
       "inventory": [
