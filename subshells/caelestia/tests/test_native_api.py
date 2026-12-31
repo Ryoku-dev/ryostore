@@ -499,6 +499,48 @@ Item {
 }
 """ % block.replace("Ryoku.", "root.ryoku."))
 
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_the_smart_scheme_reads_a_wallpaper(self):
+        # A flat white wallpaper has no colour, a flat red one has plenty.
+        self.run_qml("""import QtQuick
+import "file://%s" as Smart
+Item {
+    function fill(r, g, b) { const d = []; for (let i = 0; i < 64; i++) d.push(r, g, b, 255); return d; }
+    Component.onCompleted: Qt.callLater(Qt.exit, Smart.variant(fill(255, 0, 0)) === "tonal-spot" && Smart.variant(fill(255, 255, 255)) === "neutral" ? 0 : 3)
+}
+""" % (QML / "port/scheme/smart.js"))
+
+    def test_the_smart_flavour_gives_the_variant_back(self):
+        # Switching away restarts the shell, so the person's own variant has to outlive it on disk.
+        with tempfile.TemporaryDirectory() as tmp:
+            hub = Path(tmp, "ryoku-hub")
+            hub.write_text('''#!/bin/sh
+if [ "$3" = get ]; then printf '{"schemeType":"%s"}' "$(cat "$T")"
+else printf %s "$4" | sed 's/.*"schemeType":"//;s/".*//' >"$T"; fi
+''')
+            hub.chmod(0o755)
+            current = Path(tmp, "current")
+            current.write_text("scheme-fidelity")
+            env = dict(os.environ, PATH=f"{tmp}:{os.environ['PATH']}", T=str(current), XDG_STATE_HOME=f"{tmp}/state")
+            script = str(ITEM / "bin/smart-scheme")
+            for args, expected in ((["set", "scheme-neutral"], "scheme-neutral"), (["set", "scheme-content"], "scheme-content"),
+                                   ([], "scheme-fidelity"), ([], "scheme-fidelity")):
+                subprocess.run([script, *args], env=env, check=True)
+                self.assertEqual(current.read_text(), expected, args)
+
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_the_smart_scheme_opens_any_file_name(self):
+        # "city #2.png" was cut at the '#' and never loaded.
+        line = next(l for l in (QML / "port/scheme/SmartScheme.qml").read_text().splitlines() if "property url source:" in l)
+        self.run_qml("""import QtQuick
+Item {
+    id: root
+    property string path: "/a/city #2?.png"
+    %s
+    Component.onCompleted: Qt.callLater(Qt.exit, source.toString().indexOf("#") < 0 && source.toString().indexOf("?") < 0 ? 0 : 3)
+}
+""" % line.strip().replace("root.path", "root.path"))
+
     def test_types_are_known(self):
         problems = []
         for path in self.carried:

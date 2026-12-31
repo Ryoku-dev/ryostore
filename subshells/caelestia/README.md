@@ -70,6 +70,7 @@ Sizes, spacing, padding, rounding, font sizes and animation timings are upstream
 - Lock and session controls use Ryoku's session services.
 - Keep Awake uses the shared `Flags.keepAwake` state.
 - Workspace and window actions use the neutral `Wm` facade.
+- Smart scheme mode (Nexus > Services) is Ryoku's matugen mode "smart". Smart scheme flavour (off by default) reads each new wallpaper and writes the matugen variant. Turning the flavour off, or switching caelestia away, gives your own matugen variant back.
 - Colours follow Ryoku's active `Theme` palette. The launcher's `>scheme` lists the item's `caelestia-<scheme>` presets and applies one with `ryoku-shell shells apply caelestia <preset>`.
 
 See `PROVENANCE.txt` for what is replaced and what works differently from upstream.

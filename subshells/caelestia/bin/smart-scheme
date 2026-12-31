@@ -1,0 +1,16 @@
+#!/bin/sh
+# smart-scheme [set scheme-<variant>]: the smart flavour's write. The first write keeps the person's
+# own matugen variant; with no argument (turned off, or caelestia switched away) it is given back.
+set -eu
+kept=${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/caelestia/scheme-before
+write() { ryoku-hub desktop matugen set "{\"schemeType\":\"$1\"}" >/dev/null; }
+if [ "${1-}" = set ]; then
+    if [ ! -s "$kept" ]; then
+        mkdir -p "${kept%/*}"
+        ryoku-hub desktop matugen get | sed -n 's/.*"schemeType": *"\(scheme-[a-z-]*\)".*/\1/p' >"$kept"
+    fi
+    write "$2"
+elif [ -s "$kept" ]; then
+    write "$(cat "$kept")"
+    rm "$kept"
+fi
