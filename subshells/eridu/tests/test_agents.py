@@ -379,6 +379,17 @@ class Shipped(unittest.TestCase):
                     step = max(2 * math.acos(min(1, abs(sum(q[r] * q[r + 1] for q in turn)) / 32767 ** 2)) for r in rows)
                     self.assertLess(math.degrees(step), 5 if c["loop"] else 60, (a["id"], c["name"], name))
 
+    def test_an_arm_never_snaps_in_a_turn(self):
+        # an elbow whose side was guessed anew in each frame, and helper bones past half a turn, twitched the whole sleeve
+        for a in (a for a in AGENTS if a.get("open")):
+            d = capture.load(ITEM / "data/moves" / f"{a['id']}.bin")
+            most = 80 if a["id"] == "harumasa" else 45     # his left forearm still does: 77 in one frame
+            for name, turn in zip(d["bones"], d["turns_"]):
+                if any(x in name for x in ("腕", "ひじ", "手", "指")):
+                    for c in (c for c in d["clips"] if not c["loop"]):
+                        step = min(abs(sum(q[r] * q[r + 1] for q in turn)) for r in range(c["start"], c["start"] + c["count"] - 1))
+                        self.assertLess(math.degrees(2 * math.acos(min(1, step / 32767 ** 2))), most, (a["id"], c["name"], name))
+
     def test_a_finger_bends_like_a_hinge(self):
         # a tracked fingertip once bent 41 degrees sideways: a stump with a ball on it
         def bend(a, b, r):

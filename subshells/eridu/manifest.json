@@ -158,8 +158,8 @@
       "destination": "data/flesh/astra.bin",
       "install": true,
       "mode": "0644",
-      "sha256": "03d3c958f63b695aa7c0b12810bef49ff2faeb0b0432df6005c4742224f330fa",
-      "size": 196446,
+      "sha256": "0ebd1864b1e426a7915a433139cafbab826002307128509d3d8e9a3eb44f4e82",
+      "size": 195113,
       "source": "data/flesh/astra.bin"
     },
     {
@@ -286,8 +286,8 @@
       "destination": "data/moves/astra.bin",
       "install": true,
       "mode": "0644",
-      "sha256": "9f0ed996b956e578dce3848b29769239e1d217dba721ea41062df87f103924f8",
-      "size": 2242190,
+      "sha256": "d5bc6b84a824d125268edbe7b24d5c86a97a71356e786e589c291358b0108b53",
+      "size": 2261533,
       "source": "data/moves/astra.bin"
     },
     {
@@ -366,7 +366,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "2f5980cc1ae2351d0893fcc375b9ab51d7926cf68da4619dea9c2ad5fc82bbc3",
+      "sha256": "284800d372cacefdd1bbfc8625b12fbf020b151efcb369fd4bfb68bd62d93d9a",
       "size": 3879,
       "source": "item.toml"
     },
@@ -1910,8 +1910,8 @@
       "destination": "tests/test_agents.py",
       "install": true,
       "mode": "0644",
-      "sha256": "387cccb8197e82d8ba511cd5eff5cf24524d465b6f59a226f22ee155b76b3d35",
-      "size": 38530,
+      "sha256": "e02a1a62901807cac8831c58296a189a14a211ed80bf70d5ca81c74c7ab5becb",
+      "size": 39402,
       "source": "tests/test_agents.py"
     }
   ],
@@ -2082,7 +2082,7 @@
       ]
     },
     "desktop": {
-      "bytes": 20879569,
+      "bytes": 20898451,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/eridu-volt.json",
@@ -3080,5 +3080,5 @@
     "settingsWindow": "qml/settings/Main.qml",
     "standaloneBar": true
   },
-  "version": "1.3.0"
+  "version": "1.3.1"
 }
