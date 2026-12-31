@@ -57,10 +57,13 @@ Singleton {
         starter.running = true;
     }
 
-    /// Turning anything on clears the helper's switch, which a crash at load sets.
+    /// Turning anything on clears the helper's switch and marks the load again, so an extension
+    /// that takes the shell down is off at the next start.
     function turnOn(): void {
         root.offReason = "";
-        Quickshell.execDetached(["python3", root.helper, "on"]);
+        root.startDone = false;
+        starter.command = ["sh", "-c", 'python3 "$1" on >/dev/null; exec python3 "$1" start', "sh", root.helper];
+        starter.running = true;
     }
 
     function disableAll(): void {
@@ -108,6 +111,7 @@ Singleton {
         const entry = root.installed[id];
         if (!entry || root.busy || entry.enabled === enabled)
             return;
+        // before _put: nothing loads until the helper has marked this load
         if (enabled)
             root.turnOn();
         root._put(id, Object.assign({}, entry, { enabled: enabled }));
@@ -222,7 +226,7 @@ Singleton {
                     root.disableAll();
                 else
                     root._sync();
-                loaded.start();
+                loaded.restart();
             }
         }
     }

@@ -89,6 +89,10 @@
       "reason": "Desktop widgets, the same way: the listed repositories only, after the warning; upstream's helper clones any URL over git.",
       "replaces": "scripts/widget_extensions.py",
       "target": "data/scripts/widget_extensions.py"
+    },
+    {
+      "reason": "The maker's theme, icon and font files from outside the shell folder, shipped with their licences; not applied by themselves.",
+      "target": "data/maker-assets/**"
     }
   ],
   "bindingSources": [],
