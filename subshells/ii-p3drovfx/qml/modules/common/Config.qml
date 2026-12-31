@@ -7902,7 +7902,7 @@ Singleton {
              * it returns all memory to the OS.
              */
             property JsonObject videoApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
@@ -7912,7 +7912,7 @@ Singleton {
              * Preferences live in `${Directories.appsState}/camera.json`.
              */
             property JsonObject cameraApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
@@ -7970,7 +7970,7 @@ Singleton {
              * it returns all memory to the OS. Preferences live in `${Directories.appsState}/texteditor.json`.
              */
             property JsonObject textEditorApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
@@ -8072,14 +8072,14 @@ Singleton {
             // Standalone ii System Monitor (apps/monitor.qml). `history` keeps one line of readings a
             // minute while the app is closed, for its 1 h and 24 h charts and its heavy load warning.
             property JsonObject monitorApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
                 property bool history: true
             }
 
             // Standalone ii Calculator (apps/calculator.qml).
             property JsonObject calculatorApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 
@@ -8087,7 +8087,7 @@ Singleton {
              * Standalone ii Weather app (apps/weather.qml).
              */
             property JsonObject weatherApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
             }
 

@@ -6,7 +6,7 @@ import Quickshell.Io
 import "../services"
 
 /**
- * Slim IPC bridge to the shell's PhoneGalleryService (`qs -c ii ipc call phoneGallery ...`).
+ * Slim IPC bridge to the shell's PhoneGalleryService (`ryoku-shell ipc call phoneGallery ...`).
  * Keeps zero IiLink / KdeConnect / Notification singletons inside the standalone Gallery process.
  * Polls only while the Phone tab is open or a download/mount is active.
  */
