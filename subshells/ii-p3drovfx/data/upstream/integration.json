@@ -69,6 +69,18 @@
       "target": "qml/assets/fonts/Doto*"
     },
     {
+      "reason": "Free tall narrow digits that stand in for Nagasaki.",
+      "target": "qml/assets/fonts/LeagueGothic.ttf"
+    },
+    {
+      "reason": "Licence of League Gothic.",
+      "target": "qml/assets/fonts/OFL-LeagueGothic.txt"
+    },
+    {
+      "reason": "The maker's product pictures, fetched on a click.",
+      "target": "qml/modules/common/MakerPictures.qml"
+    },
+    {
       "reason": "Ryoku's helper for parts made by others: fetch at a commit, unpack safely, switch off after a crash at load.",
       "target": "data/scripts/community_parts.py"
     },
@@ -248,6 +260,17 @@
     "assets/fonts/Ndot57-Regular.otf": "Nothing's font, for Nothing brand materials only: not passed on.",
     "assets/fonts/LED Dot-Matrix.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml).",
     "assets/fonts/nagasaki.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml).",
+    "assets/images/devices/anker_q30_.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/galaxy_buds_3.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/galaxy_buds_3_pro.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_3d.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_buds.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_headphone1.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_headphone_2_complete.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_headphone_2_front.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/samsung_s23.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/samsung_s24_ultra.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/xbox_elite_series_2.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
     "assets/profile.png": "A drawing of an anime character, plainly someone else's; nothing loads it.",
     "assets/icons/macos-trash.png": "Apple's artwork; nothing loads it.",
     "assets/icons/macos-trash-dark.png": "Apple's artwork; nothing loads it.",

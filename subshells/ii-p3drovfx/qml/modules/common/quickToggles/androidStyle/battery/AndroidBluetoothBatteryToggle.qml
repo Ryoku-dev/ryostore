@@ -172,7 +172,15 @@ AndroidWidgetTileBase {
                     NumberAnimation { duration: 300 }
                 }
 
-                readonly property string budsImageSource: Qt.resolvedUrl("../../../../../assets/images/devices/pixel_buds.png")
+                readonly property string budsImageSource: MakerPictures.url("pixel_buds.png")
+
+                MaterialSymbol { // Ryoku: until the maker's picture is fetched
+                    anchors.centerIn: parent
+                    visible: parent.budsImageSource === ""
+                    text: "earbuds"
+                    iconSize: Math.min(parent.width, parent.height) * 0.5
+                    color: Appearance.colors.colOnSurfaceVariant
+                }
                 readonly property real budSize: Math.max(36, Math.min(parent.width * 0.48, parent.height * 0.48, 115))
 
                 Item {

@@ -19,15 +19,21 @@ Bundled third-party code and assets
   (https://github.com/farzher/fuzzysort), MIT. Upstream's licence texts for
   bundled code ship in data/licenses/ (MIT.txt, LGPL-3.0.txt).
 - Some icons under qml/assets/icons carry their own MIT notices in the file.
-  Distribution, company and device marks among the icons and device images
-  (distro logos, AI provider logos, phone and earbud renders) belong to their
-  owners and are shown by ii only to name the matching distribution,
-  provider or device.
+  Distribution, company and device marks among the icons
+  (distro logos, AI provider logos) belong to their owners and are shown by ii
+  only to name the matching distribution, provider or device. Upstream's product
+  renders of earbuds, headphones, phones and a gamepad are not shipped; a person
+  can fetch them from the maker's repository.
+- qml/assets/calculator-click.wav is a copy of Monkeytype's click sound
+  (qml/assets/typing/sounds/click1/1.wav), not upstream's file.
 - qml/assets/fonts/Doto.ttf: the Doto Project Authors, SIL Open Font License 1.1
   (Doto-OFL.txt beside it). It draws where upstream uses Ndot57 (Nothing's, for
   Nothing's own materials only, not passed on) and until a person fetches the
   maker's LED Dot-Matrix (Onur Cem Tan, Krafti Lab) or Nagasaki (Sasha Iacob),
   which state no licence and are not shipped.
+- qml/assets/fonts/LeagueGothic.ttf: The League Gothic Project Authors, SIL Open
+  Font License 1.1 (OFL-LeagueGothic.txt beside it). It draws until a person
+  fetches Nagasaki.
   Apple's SF Pro Display, which upstream also
   bundles, is not redistributed (its licence allows use on Apple platforms
   only).

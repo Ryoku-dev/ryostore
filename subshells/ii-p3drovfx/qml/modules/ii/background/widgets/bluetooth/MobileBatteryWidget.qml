@@ -95,7 +95,15 @@ AbstractBackgroundWidget {
                     NumberAnimation { duration: 300 }
                 }
 
-                readonly property string phoneImageSource: Qt.resolvedUrl("../../../../../assets/images/devices/pixel_3d.png")
+                readonly property string phoneImageSource: MakerPictures.url("pixel_3d.png")
+
+                MaterialSymbol { // Ryoku: until the maker's picture is fetched
+                    anchors.centerIn: parent
+                    visible: parent.phoneImageSource === ""
+                    text: "smartphone"
+                    iconSize: Math.min(parent.width, parent.height) * 0.5
+                    color: Appearance.colors.colOnSurfaceVariant
+                }
 
                 // Drop Shadow for the 3D Phone Image
                 DropShadow {

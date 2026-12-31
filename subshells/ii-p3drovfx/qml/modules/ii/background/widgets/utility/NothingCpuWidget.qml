@@ -90,7 +90,7 @@ AbstractBackgroundWidget {
                 Text {
                     text: Translation.tr("CPU")
                     font.family: ndotFont.name
-                    font.variableAxes: ({"ROND": 100}) // Doto, round dots
+                    font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                     font.pixelSize: Math.round(13 * root.contentScale)
                     color: WidgetColorScheme.subtextColorOnBg
                     renderType: Text.QtRendering
@@ -101,7 +101,7 @@ AbstractBackgroundWidget {
                 Text {
                     text: Math.round(root.cpuUsagePct * 100) + "%"
                     font.family: ndotFont.name
-                    font.variableAxes: ({"ROND": 100}) // Doto, round dots
+                    font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                     font.pixelSize: Math.round(18 * root.contentScale)
                     color: root.useAccentColor ? WidgetColorScheme.accentColor : WidgetColorScheme.textColorOnBg
                     renderType: Text.QtRendering
@@ -157,7 +157,7 @@ AbstractBackgroundWidget {
             Text {
                 text: root.detailText
                 font.family: ndotFont.name
-                font.variableAxes: ({"ROND": 100}) // Doto, round dots
+                font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                 font.pixelSize: Math.round(13 * root.contentScale)
                 color: WidgetColorScheme.subtextColorOnBg
                 renderType: Text.QtRendering

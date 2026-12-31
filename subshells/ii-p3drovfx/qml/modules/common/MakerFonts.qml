@@ -8,7 +8,8 @@ import "."
 
 /**
  * Ryoku: the maker ships two fonts whose designers state no licence, so no copy comes with the item.
- * Each is fetched from the maker's pinned commit when the person asks; until then Doto (OFL) draws.
+ * Each is fetched from the maker's pinned commit when the person asks; until then a free font (OFL)
+ * draws: Doto for the dots, League Gothic for Nagasaki's tall narrow digits.
  */
 Singleton {
     id: root
@@ -26,6 +27,7 @@ Singleton {
         }
     })
     readonly property url freeFont: "file://" + Directories.assetsPath + "/fonts/Doto.ttf"
+    readonly property url tallFont: "file://" + Directories.assetsPath + "/fonts/LeagueGothic.ttf"
     readonly property string folder: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share")
         + "/ryoku/community-parts/ii-p3drovfx/packs/maker-fonts"
     property var have: ({})
@@ -33,7 +35,7 @@ Singleton {
     readonly property bool busy: job.running
 
     readonly property url led: root.have.led ? "file://" + root.folder + "/LED%20Dot-Matrix.ttf" : root.freeFont
-    readonly property url nagasaki: root.have.nagasaki ? "file://" + root.folder + "/nagasaki.ttf" : root.freeFont
+    readonly property url nagasaki: root.have.nagasaki ? "file://" + root.folder + "/nagasaki.ttf" : root.tallFont
 
     function fetch(key: string): void {
         if (job.running)

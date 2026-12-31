@@ -90,7 +90,7 @@ AbstractBackgroundWidget {
                     anchors.centerIn: parent
                     text: root.amPmString
                     font.family: ndotFont.name
-                    font.variableAxes: ({"ROND": 100}) // Doto, round dots
+                    font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                     font.pixelSize: 12
                     color: root.textColorOnPillFill
                     renderType: Text.QtRendering
@@ -102,7 +102,7 @@ AbstractBackgroundWidget {
                 visible: root.showTopLabel && (root.use24h || !root.showAmPmChip)
                 text: "TIME"
                 font.family: ndotFont.name
-                font.variableAxes: ({"ROND": 100}) // Doto, round dots
+                font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
                 font.pixelSize: 14
                 color: root.subtextColorOnBg
                 renderType: Text.QtRendering
@@ -125,7 +125,7 @@ AbstractBackgroundWidget {
             id: timeColumn
             anchors.centerIn: parent
             anchors.verticalCenterOffset: Math.round(-root.height * 0.05)
-            spacing: Math.round(-root.height * 0.20)
+            spacing: Math.round(-root.height * 0.14) // Ryoku: Doto rows touched at -0.20
 
             readonly property real fontSize: Math.round(root.height * 0.38)
             readonly property real digitWidth: Math.ceil(sampleDigit.implicitWidth)
@@ -194,7 +194,7 @@ AbstractBackgroundWidget {
             anchors.bottomMargin: 16
             text: root.dateString
             font.family: ndotFont.name
-            font.variableAxes: ({"ROND": 100}) // Doto, round dots
+            font.variableAxes: ({"ROND": 100, "wght": 900}) // Doto, round and heavy
             font.pixelSize: 14
             color: root.subtextColorOnBg
             renderType: Text.QtRendering
