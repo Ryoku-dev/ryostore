@@ -7330,7 +7330,7 @@ Singleton {
                 property string launchAnimation: "bounce"
                 property string notificationAnimation: "bounce"
                 property string position: "auto"
-                property list<string> pinnedApps: ["org.kde.dolphin", "kitty"]
+                property list<string> pinnedApps: ["org.gnome.Nautilus", "kitty"] // Ryoku: apps it ships
                 property list<string> ignoredAppRegexes: []
                 property list<string> pinnedFiles: []
                 // Each entry is { id: string, apps: list<string> } and is
@@ -7341,7 +7341,7 @@ Singleton {
                 // is left, so turning the feature on no longer makes the dock
                 // undo every reorder.
                 property list<string> manualOrder: []
-                property list<string> order: ["pin", "app:org.kde.dolphin", "app:kitty", "runningApps", "media", "weather", "sports", "livePreview", "phone", "trash", "overview"]
+                property list<string> order: ["pin", "app:org.gnome.Nautilus", "app:kitty", "runningApps", "media", "weather", "sports", "livePreview", "phone", "trash", "overview"]
             }
 
             property JsonObject dockToPanel: JsonObject {
@@ -7543,7 +7543,7 @@ Singleton {
             }
 
             property JsonObject launcher: JsonObject {
-                property list<string> pinnedApps: ["org.kde.dolphin", "kitty", "cmake-gui"]
+                property list<string> pinnedApps: ["org.gnome.Nautilus", "kitty"] // Ryoku: apps it ships
 
                 /**
                  * KRunner-style typing: with nothing on screen to type into, the first
