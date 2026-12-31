@@ -7,6 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.keybinding_review import contribution_problems
+from ryostore_tools.upstream.shortcuts import label
 from ryostore_tools.keybindings import (KEYMAP_REASON, PLATFORM, RESERVED, classify, ledger_problems, binding_inventory, needs_decision,
                                         normalize_chord, reviewed_source)
 
@@ -172,6 +173,12 @@ class KeybindingTests(unittest.TestCase):
         rows = binding_inventory("Shortcuts.qml", content)
         self.assertEqual([(r["line"], r.get("name") or r.get("target")) for r in rows], [(2, "workspaceNumber"), (6, "overview"), (7, "panels"), (8, None)])
         self.assertEqual([needs_decision("Shortcuts.qml", r["definition"]) for r in rows], [True, True, True, False])
+
+    def test_caelestias_internal_ipc_wrapper_is_an_ipc_target(self):
+        """caelestia d4880a2b wraps IpcHandler in an inline component, which hid its targets from review."""
+        rows = binding_inventory("Audio.qml", b'InternalIpc.Handler {\n function mute(): void {}\n target: "audio"\n}\n')
+        self.assertEqual([(r["target"], needs_decision("Audio.qml", r["definition"])) for r in rows], [("audio", True)])
+        self.assertEqual(label(rows[0]), ("IpcHandler", "audio"))
 
     def test_keymaps_do_not_gain_declaration_fields(self):
         rows = binding_inventory("binds.kdl", b'Mod+T { spawn "term"; }\n')
