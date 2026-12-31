@@ -11082,7 +11082,7 @@
       "id": "tansu",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "2cdfc158092814a9ee69c8559049c1996efeb935345283d2802aa9302e06a8b5",
+      "manifestSha256": "3c853b7c52014554f4f7ead0fb22c11af6150863e3904d7b85175f0b3a39ce34",
       "metadata": {
         "standaloneBar": true
       },
@@ -11091,12 +11091,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 4596098,
+          "bytes": 4596922,
           "files": 1909,
           "name": "Tansu"
         },
         "cheatsheet/tansu-cheatsheet": {
-          "bytes": 3939768,
+          "bytes": 3940592,
           "files": 1831,
           "name": "Tansu Cheatsheet"
         },
@@ -11106,52 +11106,52 @@
           "name": "Tansu Monochrome"
         },
         "desktop": {
-          "bytes": 47835239,
+          "bytes": 47836063,
           "files": 2285,
           "name": "Tansu"
         },
         "desktopWidgets/tansu-widgets": {
-          "bytes": 4909091,
+          "bytes": 4909915,
           "files": 1889,
           "name": "Tansu Widgets"
         },
         "dock/tansu-dock": {
-          "bytes": 4232452,
+          "bytes": 4233276,
           "files": 1861,
           "name": "Tansu Dock"
         },
         "launcher/tansu-phone": {
-          "bytes": 4253580,
+          "bytes": 4254404,
           "files": 1858,
           "name": "Tansu Phone"
         },
         "lockscreen/tansu-lock": {
-          "bytes": 3967595,
+          "bytes": 3968419,
           "files": 1836,
           "name": "Tansu Lock Screen"
         },
         "notification/tansu-notification": {
-          "bytes": 3869329,
+          "bytes": 3870153,
           "files": 1831,
           "name": "Tansu Notifications"
         },
         "osd/tansu-osd": {
-          "bytes": 3863127,
+          "bytes": 3863951,
           "files": 1830,
           "name": "Tansu OSD"
         },
         "overview/tansu-overview": {
-          "bytes": 1246986,
+          "bytes": 1247810,
           "files": 160,
           "name": "Tansu Overview"
         },
         "polkit/tansu-polkit": {
-          "bytes": 3850153,
+          "bytes": 3850977,
           "files": 1827,
           "name": "Tansu Password Prompt"
         },
         "powerMenu/tansu-power": {
-          "bytes": 3873338,
+          "bytes": 3874162,
           "files": 1827,
           "name": "Tansu Power Rail"
         },
@@ -11166,7 +11166,7 @@
           "name": "Tansu Monochrome"
         },
         "recording/tansu-recording": {
-          "bytes": 3843570,
+          "bytes": 3844394,
           "files": 1826,
           "name": "Tansu Recording Pill"
         },
@@ -11176,7 +11176,7 @@
           "name": "Tansu"
         },
         "wallpaperPicker/tansu-wallpapers": {
-          "bytes": 4486589,
+          "bytes": 4487413,
           "files": 1883,
           "name": "Tansu Wallpapers"
         }
