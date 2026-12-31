@@ -11,7 +11,8 @@ import Quickshell
 
 WindowDialog {
     id: root
-    backgroundHeight: 450
+    // Room for everything an enterprise network can ask.
+    backgroundHeight: Network.wifiNetworks.some(ap => ap.askingPassword && ap.signIn?.more) ? Math.max(450, Math.min(640, root.height - 40)) : 450
 
     WindowDialogTitle {
         text: Translation.tr("Connect to Wi-Fi")

@@ -78,14 +78,14 @@ Item {
         { label: Translation.tr("Retro"), category: "111", tags: ["retro"] },
         { label: Translation.tr("Pixel art"), category: "111", tags: ["pixel art"] },
         { label: Translation.tr("Cars / JDM"), category: "100", tags: ["cars"] },
-        { label: Translation.tr("Space"), category: "100", tags: ["space"] },
+        { label: Translation.tr("Outer space"), category: "100", tags: ["space"] },
         { label: Translation.tr("Abstract"), category: "111", tags: ["abstract"] },
         { label: Translation.tr("Anime"), category: "010", tags: [] }
     ]
     readonly property var commonsDiscoveryOptions: [
         { label: Translation.tr("Featured"), query: "" },
         { label: Translation.tr("Nature"), query: "nature landscape" },
-        { label: Translation.tr("Space"), query: "space astronomy" },
+        { label: Translation.tr("Outer space"), query: "space astronomy" },
         { label: Translation.tr("Architecture"), query: "architecture" },
         { label: Translation.tr("Cities"), query: "city skyline" },
         { label: Translation.tr("Animals"), query: "animal wildlife" },

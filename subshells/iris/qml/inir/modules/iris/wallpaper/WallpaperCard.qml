@@ -57,7 +57,7 @@ ClippingRectangle {
         anchors.fill: parent
         visible: !root.local && source.toString().length > 0
         retainWhileLoading: false
-        CatalogImageSource { id: catalogThumb; remote: root.local ? "" : String(root.entry?.preview ?? "") }
+        CatalogImageSource { id: catalogThumb; remote: root.local ? "" : String(root.entry?.preview ?? ""); status: preview.status }
         source: catalogThumb.resolved
         decodeWidth: Math.min(root.width, 320)
         decodeHeight: Math.min(root.height, 200)
@@ -70,6 +70,7 @@ ClippingRectangle {
         retainWhileLoading: false
         CatalogImageSource {
             id: catalogSample
+            status: keen.status
             remote: !root.sharp || !root.entry ? ""
                 : root.local ? Wallpapers.stillUrlFor(root.entry.path) : String(root.entry.sample ?? "")
         }
@@ -79,9 +80,10 @@ ClippingRectangle {
     }
     // The original of a web still lands over its sample, so the upgrade never blinks back to the preview.
     IrisImage {
+        id: original
         anchors.fill: parent
         retainWhileLoading: false
-        CatalogImageSource { id: catalogOriginal; remote: root.sharp && root.full && !root.local && !root.video && root.entry ? String(root.entry.file ?? "") : "" }
+        CatalogImageSource { id: catalogOriginal; remote: root.sharp && root.full && !root.local && !root.video && root.entry ? String(root.entry.file ?? "") : ""; status: original.status }
         source: catalogOriginal.resolved
         opacity: status === Image.Ready ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: IrisStyle.duration(240); easing.type: IrisStyle.feedbackEasing } }

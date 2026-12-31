@@ -63,6 +63,10 @@ ColumnLayout {
         { label: Translation.tr("As usual"), value: 0 }, { label: Translation.tr("A third"), value: 0.33333 },
         { label: Translation.tr("Half"), value: 0.5 }, { label: Translation.tr("Two thirds"), value: 0.66667 }
     ]
+    readonly property var calls: [
+        { label: Translation.tr("As usual"), value: "" }, { label: Translation.tr("Comes forward"), value: "focus" },
+        { label: Translation.tr("Only a mark"), value: "mark" }
+    ]
     // The rule in a line: what differs from a window of any other app.
     function sayOf(rule: var): string {
         if (!rule) return ""
@@ -75,6 +79,8 @@ ColumnLayout {
         if (String(rule.screen ?? "").length > 0) parts.push(root.screenName(rule.screen))
         if (Number(rule.opacity ?? 1) < 1) parts.push(`${Math.round(Number(rule.opacity) * 100)} %`)
         if (rule.hidden) parts.push(Translation.tr("Left out of captures"))
+        if (rule.attention) parts.push(root.calls.find(entry => entry.value === rule.attention)?.label ?? "")
+        if (rule.grab) parts.push(Translation.tr("Keeps the pointer inside"))
         if (String(rule.title ?? "").length > 0) parts.push(Translation.tr("Titled “%1”").arg(rule.title))
         return parts.join(" · ") || Translation.tr("As usual")
     }

@@ -959,12 +959,10 @@ Item {
                         id: ws.id, active: ws.is_active, urgent: ws.is_urgent ?? false, canActivate: ws.canActivate,
                         used: (CompositorService.jayWorkspaceWindows(zones.screenName, ws.id)?.length ?? 0) > 0
                     }))
-                const all = (NiriService.allWorkspaces ?? []).filter(ws => ws.output === zones.screenName)
+                const all = (NiriService.allWorkspaces ?? []).filter(ws => ws.output === zones.screenName && !MinimizedWindows.isStashWorkspace(ws.id))
                     .sort((a, b) => a.idx - b.idx)
                 const windows = NiriService.windows ?? []
-                const used = all.map(ws => windows.some(w => w.workspace_id === ws.id))
-                return all.filter((ws, i) => ws.is_active || used[i] || i < all.length - 1)
-                    .map(ws => ({ id: ws.id, active: ws.is_active, urgent: ws.is_urgent ?? false,
+                return all.map(ws => ({ id: ws.id, active: ws.is_active, urgent: ws.is_urgent ?? false,
                         used: windows.some(w => w.workspace_id === ws.id) }))
             }
             readonly property real slot: Math.round((zones.named ? 24 : 14) * zones.d)

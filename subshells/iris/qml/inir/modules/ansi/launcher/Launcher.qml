@@ -71,6 +71,11 @@ FocusScope {
     readonly property var deeds: Array.from(root.here?.entry?.actions ?? [])
 
     onOpenChanged: if (root.open) root.begin()
+    // Letters typed in the compositor's overview while this opened.
+    Connections {
+        target: AnsiState
+        function onQueryChanged(): void { if (root.open && AnsiState.query.length > 0) root.write(AnsiState.query) }
+    }
     Component.onCompleted: {
         AppSearch.adoptUses("ansi.launcher.usage")
         if (root.open) root.begin()

@@ -8,6 +8,7 @@ import inir.modules.common
 import inir.modules.common.functions
 import inir.modules.waffle.looks
 import inir.modules.waffle.actionCenter
+import inir.modules.waffle.actionCenter.battery
 import inir.modules.waffle.actionCenter.screenTime
 import inir.modules.waffle.state
 
@@ -29,6 +30,14 @@ FooterRectangle {
         WBorderlessButton {
             visible: Battery.available
             Layout.alignment: Qt.AlignVCenter
+            Accessible.name: Translation.tr("Battery")
+
+            Component {
+                id: batteryPageComp
+                BatteryControl {}
+            }
+            onClicked: ActionCenterContext.push(batteryPageComp)
+
             contentItem: Row {
                 spacing: Looks.dp(4)
                 FluentIcon {
