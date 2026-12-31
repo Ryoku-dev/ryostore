@@ -176,6 +176,20 @@ Singleton {
         root.extensionsChanged();
     }
 
+    // Ryoku: the extensions page's one switch turns desktop widgets off too.
+    function disableAll() {
+        if (!root.ready)
+            return;
+        let clone = {};
+        for (let id in root.installedWidgets)
+            clone[id] = Object.assign({}, root.installedWidgets[id], {
+                "enabled": false
+            });
+        root.installedWidgets = clone;
+        _save();
+        root.extensionsChanged();
+    }
+
     function updateWidget(extId) {
         let entry = root.installedWidgets[extId];
         if (!entry || entry.isLocal)

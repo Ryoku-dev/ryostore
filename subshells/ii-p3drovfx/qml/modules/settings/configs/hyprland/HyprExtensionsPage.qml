@@ -99,6 +99,7 @@ HyprSubPage {
 
     HyprPill {
         visible: ExtensionManager.ids.some(id => ExtensionManager.installed[id].enabled)
+            || Object.values(WidgetExtensionManager.installedWidgets).some(w => w.enabled)
         materialIcon: "power_settings_new"
         mainText: Translation.tr("Turn all off")
         onClicked: ExtensionManager.disableAll()

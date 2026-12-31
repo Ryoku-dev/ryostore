@@ -67,6 +67,7 @@ Singleton {
     }
 
     function disableAll(): void {
+        WidgetExtensionManager.disableAll();
         const next = {};
         for (const id in root.installed)
             next[id] = Object.assign({}, root.installed[id], { enabled: false });

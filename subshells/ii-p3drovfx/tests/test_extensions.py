@@ -63,5 +63,16 @@ class Adapters(unittest.TestCase):
         self.assertTrue(keep.is_dir())
 
 
+class OffMeansOff(unittest.TestCase):
+    """Desktop widgets once kept running after "Turn all off" and after a crash-off."""
+
+    def test_widgets_follow_the_one_switch(self):
+        qml = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "qml")
+        read = lambda f: open(os.path.join(qml, f), encoding="utf-8").read()
+        self.assertIn("!entry.enabled || !WidgetExtensionManager.allowed",
+                      read("modules/ii/background/widgets/WidgetDelegate.qml"))
+        self.assertIn("WidgetExtensionManager.disableAll();", read("services/ExtensionManager.qml"))
+
+
 if __name__ == "__main__":
     unittest.main()
