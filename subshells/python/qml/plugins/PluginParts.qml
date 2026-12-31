@@ -30,6 +30,8 @@ Item {
 
             entry: modelData
             shown: root.shown
+            // A dock or panel built in the background loads its parts after they are added.
+            onStatusChanged: root.sync()
         }
     }
 }

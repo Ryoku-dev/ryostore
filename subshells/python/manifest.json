@@ -1622,7 +1622,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "5d24531ce198c5b8a55d7efb0b93cc936a30b2d1f6ae7df61a900370b3bcf90b",
+      "sha256": "305cbe82c2531e49fce9438e6e80e041a94699fd5dc11585f3a41e89e8e4cff9",
       "size": 7970,
       "source": "item.toml"
     },
@@ -5062,8 +5062,8 @@
       "destination": "qml/dock/AppMenu.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "80ac7b4feee110a269b6cb3e520ea93e0bc000eb026960f51ef118e19c8bb452",
-      "size": 15749,
+      "sha256": "dce817c569cedae6516615622cf60c81207767b8e4c134edb58f3be60b4cee60",
+      "size": 20049,
       "source": "qml/dock/AppMenu.qml"
     },
     {
@@ -5075,11 +5075,19 @@
       "source": "qml/dock/DockAppPicker.qml"
     },
     {
+      "destination": "qml/dock/DockPartButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ebfca33f77c77d2c0555a6b306dcc1f28f157cd4f220757149fc4439b88898d6",
+      "size": 4945,
+      "source": "qml/dock/DockPartButton.qml"
+    },
+    {
       "destination": "qml/dock/PythonDock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "04e61039e02cac9adeddacd008ba231df39eabd04f7ec55677f928c3ea3d0bee",
-      "size": 155367,
+      "sha256": "0fa8b3b345afbcf3ebd82a905797c57911db77858c148f7389cdf9c5ff97dafe",
+      "size": 158186,
       "source": "qml/dock/PythonDock.qml"
     },
     {
@@ -7294,8 +7302,8 @@
       "destination": "qml/plugins/PluginParts.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b409af703831a6d356ba28e49505be52c76f7ab8249eb1bc16ef52a914149018",
-      "size": 770,
+      "sha256": "38f0296cdc9f9e9f395a1f30fc372b755c29dac5e169e3c64b6cb0ebee98883a",
+      "size": 904,
       "source": "qml/plugins/PluginParts.qml"
     },
     {
@@ -7318,8 +7326,8 @@
       "destination": "qml/plugins/PluginUtil.js",
       "install": true,
       "mode": "0644",
-      "sha256": "2f16fa52170295253db50483e8ad968260de034c9a2bd2a5c889ef31f3623bdb",
-      "size": 2239,
+      "sha256": "f71c2215276a539816cc76c9230827d506ccafe4e9862a523938a1a0d736ba04",
+      "size": 2213,
       "source": "qml/plugins/PluginUtil.js"
     },
     {
@@ -10779,6 +10787,14 @@
       "source": "tests/test_contract.py"
     },
     {
+      "destination": "tests/test_dock_places.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd2382a4d56f9927cd6ef4d555726768a87a9f16eb4619572d4287bd0b6592b9",
+      "size": 2800,
+      "source": "tests/test_dock_places.py"
+    },
+    {
       "destination": "tests/test_equalizer_release.py",
       "install": true,
       "mode": "0644",
@@ -10838,7 +10854,7 @@
   "id": "python",
   "parts": {
     "bar": {
-      "bytes": 74293835,
+      "bytes": 74306007,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -10950,6 +10966,7 @@
         "qml/components/dock/python/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -11528,7 +11545,7 @@
       ]
     },
     "clipboard/python-clipboard": {
-      "bytes": 74326359,
+      "bytes": 74338531,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -11643,6 +11660,7 @@
         "qml/components/dock/python/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -12920,7 +12938,7 @@
       ]
     },
     "desktop": {
-      "bytes": 89568686,
+      "bytes": 89583658,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",
@@ -13447,6 +13465,7 @@
         "qml/components/wallpaperPicker/python-wallpapers/component.toml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -14144,6 +14163,7 @@
         "tests/settings_check.py",
         "tests/test_actions.py",
         "tests/test_contract.py",
+        "tests/test_dock_places.py",
         "tests/test_equalizer_release.py",
         "tests/test_fonts.py",
         "tests/test_plugin_core.py",
@@ -14154,7 +14174,7 @@
       ]
     },
     "desktopWidgets/python": {
-      "bytes": 74282596,
+      "bytes": 74294768,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -14293,6 +14313,7 @@
         "qml/components/dock/python/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -14869,7 +14890,7 @@
       ]
     },
     "dock/python": {
-      "bytes": 74225600,
+      "bytes": 74237772,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -14976,6 +14997,7 @@
         "qml/components/dock/python/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -15552,7 +15574,7 @@
       ]
     },
     "launcher/python": {
-      "bytes": 74700433,
+      "bytes": 74712605,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -15661,6 +15683,7 @@
         "qml/components/launcher/python/Preview.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -16249,7 +16272,7 @@
       ]
     },
     "notification/python-notifications": {
-      "bytes": 74228677,
+      "bytes": 74240849,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -16357,6 +16380,7 @@
         "qml/components/notification/python-notifications/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -16933,7 +16957,7 @@
       ]
     },
     "osd/python-osd": {
-      "bytes": 74227521,
+      "bytes": 74239693,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -17041,6 +17065,7 @@
         "qml/components/osd/python-osd/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -17617,7 +17642,7 @@
       ]
     },
     "polkit/python-polkit": {
-      "bytes": 74233687,
+      "bytes": 74245859,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -17725,6 +17750,7 @@
         "qml/components/polkit/python-polkit/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -18879,7 +18905,7 @@
       ]
     },
     "sidebar/python-syspanel": {
-      "bytes": 74227636,
+      "bytes": 74239808,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -18987,6 +19013,7 @@
         "qml/components/sidebar/python-syspanel/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -19563,7 +19590,7 @@
       ]
     },
     "wallpaperPicker/python-wallpapers": {
-      "bytes": 74463624,
+      "bytes": 74475796,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -19672,6 +19699,7 @@
         "qml/components/wallpaperPicker/python-wallpapers/Main.qml",
         "qml/dock/AppMenu.qml",
         "qml/dock/DockAppPicker.qml",
+        "qml/dock/DockPartButton.qml",
         "qml/dock/PythonDock.qml",
         "qml/guide/AboutTab.qml",
         "qml/guide/DockTab.qml",
@@ -24842,5 +24870,5 @@
       "polkit"
     ]
   },
-  "version": "1.8.1"
+  "version": "1.9.0"
 }

@@ -82,6 +82,33 @@ PopoutMenuWindow {
     readonly property real itemRadius: Math.max(s(8), boxRadius - s(4))
     readonly property real windowItemRadius: Math.max(s(7), boxRadius - s(4))
 
+    // Ryoku: upstream DockAppMenu's "dock.menu" plugin entries, for the app and for each window.
+    readonly property var windowAdditions: PluginManager.additionsFor("dock.menu", "window").filter(entry => entry.targets !== "").slice(0, 3)
+
+    function windowItem(win) {
+        return {
+            "kind": "window",
+            "id": String(win.id || ""),
+            "title": String(win.title || ""),
+            "appId": String(win.appId || ""),
+            "desktopId": String(win.desktopId || ""),
+            "workspace": String(win.workspaceLabel || ""),
+            "monitor": String(win.output || ""),
+            "focused": Boolean(win.focused)
+        };
+    }
+
+    function appItem() {
+        return {
+            "kind": "app",
+            "desktopId": DockAppMenuController.desktopId,
+            "name": DockAppMenuController.appName,
+            "icon": DockAppMenuController.appIcon,
+            "pinned": DockAppMenuController.isPinned,
+            "windows": (DockAppMenuController.windows || []).map(windowItem)
+        };
+    }
+
     readonly property real menuOffset: s(16) + (dockSettings.floating ? s(8) : 0)
     readonly property real dockButtonSize: DockAppMenuController.buttonSize > 0 ? DockAppMenuController.buttonSize : (dockSettings.elementSize ? s(dockSettings.elementSize) : s(44))
 
@@ -251,6 +278,7 @@ PopoutMenuWindow {
 
                     delegate: RowLayout {
                         id: windowRow
+                        readonly property var windowData: modelData
                         Layout.fillWidth: true
                         Layout.preferredHeight: dockAppMenuWindow.s(30)
                         spacing: 0
@@ -279,6 +307,41 @@ PopoutMenuWindow {
                                     Wm.focusWindow(modelData.id);
                                 }
                                 DockAppMenuController.hide();
+                            }
+                        }
+
+                        Repeater {
+                            model: dockAppMenuWindow.windowAdditions
+
+                            Item {
+                                id: windowAddition
+                                required property var modelData
+
+                                Layout.preferredWidth: rowHover.hovered ? dockAppMenuWindow.s(30) + dockAppMenuWindow.s(2) : 0
+                                Layout.fillHeight: true
+                                clip: true
+                                Behavior on Layout.preferredWidth {
+                                    NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
+                                }
+
+                                IconButton {
+                                    x: parent.width - width
+                                    width: dockAppMenuWindow.s(30)
+                                    height: dockAppMenuWindow.s(30)
+                                    size: dockAppMenuWindow.s(30)
+                                    cornerRadius: dockAppMenuWindow.windowItemRadius
+                                    accentColor: ThemeBackend.surface0
+                                    bgOpacity: ThemeBackend.elementOpacity
+                                    textColor: ThemeBackend.text
+                                    buttonIcon: windowAddition.modelData.icon
+                                    iconFontSize: dockAppMenuWindow.s(13)
+                                    opacity: rowHover.hovered ? 1.0 : 0.0
+                                    onClicked: {
+                                        let item = dockAppMenuWindow.windowItem(windowRow.windowData);
+                                        DockAppMenuController.hide();
+                                        PluginManager.runAddition(windowAddition.modelData, item);
+                                    }
+                                }
                             }
                         }
 
@@ -376,6 +439,32 @@ PopoutMenuWindow {
                     onClicked: {
                         Ryoku.Dock.togglePin(DockAppMenuController.desktopId);
                         DockAppMenuController.hide();
+                    }
+                }
+
+                Repeater {
+                    model: PluginManager.additionsFor("dock.menu", "app").slice(0, 6)
+
+                    ClickButton {
+                        required property var modelData
+
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: dockAppMenuWindow.s(29)
+                        cornerRadius: dockAppMenuWindow.itemRadius
+                        contentAlignment: Qt.AlignLeft
+                        horizontalPadding: dockAppMenuWindow.s(8)
+                        buttonIcon: modelData.icon
+                        iconFontSize: dockAppMenuWindow.s(14)
+                        textFontSize: dockAppMenuWindow.s(11)
+                        buttonText: modelData.name
+                        accentColor: ThemeBackend.surface0
+                        bgOpacity: ThemeBackend.elementOpacity
+                        textColor: ThemeBackend.text
+                        onClicked: {
+                            let item = dockAppMenuWindow.appItem();
+                            DockAppMenuController.hide();
+                            PluginManager.runAddition(modelData, item);
+                        }
                     }
                 }
             }
