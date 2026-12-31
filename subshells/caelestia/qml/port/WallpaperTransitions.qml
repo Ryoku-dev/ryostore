@@ -13,16 +13,19 @@ Scope {
     id: root
 
     function path(url: url): string {
-        return decodeURIComponent(String(url).replace(/^file:\/\//, ""));
+        // the desktop's address carries a version query ("red.png?v=4"), which is no part of the file
+        return decodeURIComponent(String(url).replace(/^file:\/\//, "").replace(/[?#].*$/, ""));
     }
 
     LazyLoader {
-        active: Ryoku.Shells.wallpaperOverlay !== undefined && GlobalConfig.background.wallpaperEnabled
+        active: Ryoku.Shells.wallpaperOverlay !== undefined
 
+        // `when`, not the loader: a destroyed Binding leaves its value behind
         Binding {
             target: Ryoku.Shells
             property: "wallpaperOverlay"
             value: change
+            when: GlobalConfig.background.wallpaperEnabled
         }
     }
 

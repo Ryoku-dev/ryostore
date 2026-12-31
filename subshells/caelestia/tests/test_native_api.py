@@ -558,6 +558,18 @@ Item {
 }
 """ % line.strip().replace("root.path", "root.path"))
 
+    @unittest.skipUnless(Path("/usr/lib/qt6/bin/qml").exists(), "needs Qt's qml runner")
+    def test_a_transition_opens_the_desktops_picture_address(self):
+        # "red.png?v=4" was opened as a file of that name, so no transition showed.
+        source = (QML / "port/WallpaperTransitions.qml").read_text()
+        start = source.index("    function path(url: url)")
+        self.run_qml("""import QtQuick
+Item {
+%s
+    Component.onCompleted: Qt.callLater(Qt.exit, path("file:///a/city%%20%%231.png?v=4") === "/a/city #1.png" ? 0 : 3)
+}
+""" % source[start:source.index("\n    }\n", start) + 7])
+
     def test_types_are_known(self):
         problems = []
         for path in self.carried:
