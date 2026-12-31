@@ -60,6 +60,9 @@ class Source:
     def commits(self, old, new):
         return [{"sha": "d" * 40, "author": "Upstream Contributor", "subject": "Improve clock", "url": f"https://github.com/{REPO}/commit/" + "d" * 40}]
 
+    def touched(self, old, new):
+        return {"d" * 40: list(self.trees.get(new, {}))}
+
 
 def git(root, *args):
     return subprocess.run(("git", "-C", str(root)) + args, capture_output=True, text=True, check=True)

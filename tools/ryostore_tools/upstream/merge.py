@@ -51,6 +51,7 @@ class UpdatePlan:
     needs: list[dict] = field(default_factory=list)
     uncarried: list[str] = field(default_factory=list)
     media: dict = field(default_factory=dict)
+    touched: dict[str, list[str]] = field(default_factory=dict)  # commit -> item paths it changed
 
     @property
     def advanced(self) -> bool:
@@ -238,6 +239,8 @@ class _Planner:
         if upstream.revision == source.head:
             return
         result.commits += source.commits(upstream.revision, source.head)
+        for sha, files in source.touched(upstream.revision, source.head).items():
+            result.touched[sha] = [integration.key(upstream.repo, path) if (path := upstream.item_path(name)) else name for name in files]
         changes = []
         for change in source.changes(upstream.revision, source.head):
             status, old, new = change["status"], upstream.item_path(change["old"]), upstream.item_path(change["new"])

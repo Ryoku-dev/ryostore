@@ -147,6 +147,11 @@ class GitSource:
                             "url": f"https://github.com/{self.repo}/commit/{sha}"})
         return commits
 
+    def touched(self, old: str, new: str) -> dict[str, list[str]]:
+        """The files each commit changed; a merge commit lists none."""
+        output = self.run("-c", "core.quotePath=false", "log", "--name-only", "--no-renames", "--format=%x01%H", f"{old}..{new}").stdout.decode(errors="replace")
+        return {block.split("\n", 1)[0]: block.split("\n")[2:-1] for block in output.split("\x01")[1:]}
+
     def history(self, paths: list[str]) -> list[tuple[str, dict[str, str | None]]]:
         """Oldest-first commits touching `paths`, each with the new blob id per touched path (None = deleted)."""
         if not paths:
