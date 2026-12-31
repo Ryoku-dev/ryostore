@@ -11,8 +11,7 @@ QtObject {
     readonly property var workspaces: CompositorService.isJay
         ? CompositorService.jayWorkspacesOnOutput(page.island.targetScreen?.name ?? "")
         : CompositorService.isNiri
-        ? (NiriService.allWorkspaces ?? []).filter(ws => ws.output === page.island.targetScreen?.name
-            && !MinimizedWindows.isStashWorkspace(ws.id)) : []
+        ? (NiriService.allWorkspaces ?? []).filter(ws => ws.output === page.island.targetScreen?.name) : []
     readonly property var activeWorkspace: page.workspaces.find(ws => ws.is_active) ?? null
     readonly property var focusedWindow: {
         if (CompositorService.isJay) return CompositorService.activeWindowOnOutput(page.island.targetScreen?.name ?? "")

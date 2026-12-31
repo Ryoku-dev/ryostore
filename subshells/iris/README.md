@@ -33,6 +33,9 @@ Every shortcut and name is listed in [KEYBINDINGS](data/KEYBINDINGS.md).
 
 Wallpaper (Ryogami), the lock process, the session, updates, packages and the system shortcuts.
 
+The wallpaper picker's iNiR folder fetches the maker's two wallpapers on a click: Jovian Tempest,
+NASA/JPL-Caltech/SwRI/MSSS (public domain), and Mount Hoverla after sunset, by Khoroshkov, CC BY-SA 4.0.
+
 Some features use programs Ryoku does not ship, such as mpv, yt-dlp, whisper-cli, pw-record, tailscale, trans, qalc or ydotool. Without one, the feature that needs it does not work.
 
 ## Credits and license

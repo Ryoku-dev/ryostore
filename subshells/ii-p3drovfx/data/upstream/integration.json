@@ -198,7 +198,10 @@
     "docs/**": "Upstream design notes and audits, not part of the payload.",
     "end-4/rounded-polygon-qmljs:README.md": "Upstream documentation, not part of the payload.",
     "end-4/rounded-polygon-qmljs:example*.qml": "Examples for the shape library, not used by the shell.",
-    "gameMode.qml": "Separate game-mode process that rewrites Hyprland and the wallpaper.",
+    "gameMode.qml": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
+    "services/FullGameMode.qml": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
+    "services/fullGameMode/**": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
+    "scripts/gameMode/**": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
     "killDialog.qml": "Asks to kill other notification daemons and trays; Ryoku owns both.",
     "memoryShell.qml": "Memory-test shell for upstream development.",
     "modules/common/panels/lock/pam/**": "PAM files for /etc/pam.d; Ryoku's lock keeps PAM and the system's fingerprint setup.",
@@ -329,10 +332,6 @@
     {
       "from": "scripts/email/**",
       "to": "data/scripts/email/**"
-    },
-    {
-      "from": "scripts/gameMode/**",
-      "to": "data/scripts/gameMode/**"
     },
     {
       "from": "scripts/images/**",

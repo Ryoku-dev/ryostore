@@ -396,6 +396,7 @@ MouseArea {
                             { icon: "movie", name: "Videos", path: Directories.videos }, 
                             { icon: "", name: "---", path: "INTENTIONALLY_INVALID_DIR" }, 
                             { icon: "wallpaper", name: "Wallpapers", path: `${Directories.pictures}/Wallpapers` }, 
+                            { icon: "public", name: "iNiR", path: Wallpapers.makerDir },
                             ...((Config.options?.policies?.weeb ?? 0) === 1 ? [{ icon: "favorite", name: "Homework", path: `${Directories.pictures}/homework` }] : []),
                             ...root.onlineSources
                         ]
@@ -577,6 +578,7 @@ MouseArea {
                             provider: root.source
                             query: filterField.text
                             columns: root.columns
+                            cellAspectRatio: root.previewCellAspectRatio
                             bottomInset: extraOptions.implicitHeight
                             shown: GlobalStates.wallpaperSelectorOpen
                             onLanded: path => root.selectWallpaperPath(path)

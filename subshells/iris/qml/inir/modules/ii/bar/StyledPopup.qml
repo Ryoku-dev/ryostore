@@ -13,30 +13,11 @@ LazyLoader {
     property Item hoverTarget
     property bool hoverActivates: true
     property bool popupHovered: false
-    // A popup with controls in it stays while the pointer is on it, and for the moment it takes to get there.
-    property bool interactive: false
-    property bool _held: false
-    readonly property bool targetHovered: hoverTarget ? (hoverTarget.containsMouse ?? hoverTarget.buttonHovered ?? false) : false
-    function _hold(): void {
-        if (!root.interactive) return
-        if (root.targetHovered || root.popupHovered) {
-            root.leaving.stop()
-            root._held = true
-        } else {
-            root.leaving.restart()
-        }
-    }
-    onTargetHoveredChanged: root._hold()
-    onPopupHoveredChanged: root._hold()
-    property Timer leaving: Timer {
-        interval: 220
-        onTriggered: root._held = false
-    }
     // What the popup shows, built with its window: a popup not open costs nothing.
     default property Component content
     property real popupBackgroundMargin: 0
 
-    active: root.hoverActivates && (root.targetHovered || root._held)
+    active: root.hoverActivates && hoverTarget && (hoverTarget.containsMouse ?? hoverTarget.buttonHovered ?? false)
     onActiveChanged: {
         if (!root.active)
             root.popupHovered = false;
@@ -75,11 +56,10 @@ LazyLoader {
                 ((root.hoverTarget?.width ?? 0) - popupBackground.implicitWidth) / 2,
                 0
             ).x ?? margin
-            // The window carries the shadow's margin on both sides, so the card starts one margin in.
-            const maxLeft = Math.max(0,
+            const maxLeft = Math.max(margin,
                 (popupWindow.screen?.width ?? popupBackground.implicitWidth)
-                - popupBackground.implicitWidth - margin * 2)
-            return Math.max(0, Math.min(base - margin, maxLeft))
+                - popupBackground.implicitWidth - margin)
+            return Math.max(margin, Math.min(base, maxLeft))
         }
 
         readonly property real centeredTop: {
@@ -89,10 +69,10 @@ LazyLoader {
                 0,
                 ((root.hoverTarget?.height ?? 0) - popupBackground.implicitHeight) / 2
             ).y ?? margin
-            const maxTop = Math.max(0,
+            const maxTop = Math.max(margin,
                 (popupWindow.screen?.height ?? popupBackground.implicitHeight)
-                - popupBackground.implicitHeight - margin * 2)
-            return Math.max(0, Math.min(base - margin, maxTop))
+                - popupBackground.implicitHeight - margin)
+            return Math.max(margin, Math.min(base, maxTop))
         }
 
         mask: Region {

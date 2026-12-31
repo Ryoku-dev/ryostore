@@ -49,8 +49,7 @@ WBarAttachedPanelContent {
             contentItem: WStackView {
                 id: stackView
                 implicitWidth: initItem.implicitWidth
-                implicitHeight: Math.max(initItem.implicitHeight, Math.min(stackView.currentItem?.wantedHeight ?? 0,
-                    root._screenH - Looks.dp(72) - (mediaPane.visible ? mediaPane.height + Looks.dp(12) : 0)))
+                implicitHeight: initItem.implicitHeight
 
                 initialItem: WPanelPageColumn {
                     id: initItem

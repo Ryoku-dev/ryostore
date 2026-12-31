@@ -9,7 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.upstream import hunks
 from ryostore_tools.upstream.needs import new_needs, shell_programs, uses
-from ryostore_tools.upstream.report import BODY_LIMIT, STORE_CHECK, markdown, description
+from ryostore_tools.upstream.report import BODY_LIMIT, STORE_CHECK, gain, markdown, description
 
 
 def merged(base: str, ours: str, theirs: str):
@@ -90,6 +90,17 @@ class NeedsTests(unittest.TestCase):
         from ryostore_tools.platform import SHIPPED_PROGRAMS
         return set() if name in SHIPPED_PROGRAMS else {("program", name)}
 
+    def rows(self, text: str) -> dict[str, bool]:
+        from ryostore_tools.upstream.needs import new_needs
+        with tempfile.TemporaryDirectory() as folder:
+            return {row["name"]: bool(row.get("run")) for row in new_needs(Path(folder), {"qml/A.qml": [text]}, []) if row["kind"] == "program"}
+
+    def test_only_a_program_the_code_starts_is_certain(self):
+        # iris, 31 December: the description named `uuid`, an argument to nmcli, and `attention`, a UI message.
+        self.assertEqual(self.rows('import QtQuick\nItem {\n  function off() { proc.exec(["nmcli", "down", ...(id ? ["uuid", id] : [])]) }\n}\n').keys() - {"nmcli"}, set())
+        self.assertEqual(self.rows('import QtQuick\nItem {\n  Process { command: ["sshfs", "x"] }\n  property string key: "attention"\n  property string said: "Connection needs attention"\n}\n'),
+                         {"sshfs": True, "attention": False})
+
     def test_a_program_kept_as_a_word_is_reported(self):
         self.assertEqual(self.needs({"qml/Agenda.qml": 'import QtQuick\nItem { property string tool: "gcalcli" }\n', "qml/Hint.js": 'const hint = "Signed out: run gcalcli init"\n'}),
                          {("program", "gcalcli")})
@@ -143,11 +154,14 @@ class BodyTests(unittest.TestCase):
 
 class SummaryTests(unittest.TestCase):
     def test_the_description_is_short_plain_and_says_what_is_left(self):
-        report = {"upstreams": [{"repo": "snowarch/iNiR"}], "conflicts": [{"kind": "merge"}, {"kind": "carry"}],
-                  "needs": [{"name": n} for n in ("hyprmon", "gcalcli", "zbar")], "todo": [], "blockers": []}
+        report = {"upstreams": [{"repo": "snowarch/iNiR"}], "conflicts": [{"kind": "merge", "target": "a"}, {"kind": "carry", "target": "b"}],
+                  "needs": [{"kind": "program", "name": n, "run": True} for n in ("hyprmon", "gcalcli", "zbar")] + [{"kind": "program", "name": "attention"}],
+                  "gain": "sign in to wpa-enterprise wi-fi", "todo": [], "blockers": []}
         said = description(report, "https://example.invalid/UPDATE.md")
-        self.assertIn("merge some files by hand and make a few decisions", said)
-        self.assertIn("like gcalcli, hyprmon", said)
+        self.assertIn("merge 1 file by hand and make 1 decision before this can be merged.", said)
+        self.assertIn('You get, in their words: "sign in to wpa-enterprise wi-fi".', said)
+        self.assertIn("like gcalcli and hyprmon.", said)
+        self.assertNotIn("attention", said)
         prose = said.split("https://")[0]
         self.assertLessEqual(len(said.split()), 90)
         self.assertNotRegex(prose, r"[;!`#*]|\u2014")
@@ -155,7 +169,17 @@ class SummaryTests(unittest.TestCase):
         clean = description(dict(report, conflicts=[], needs=[]), "https://example.invalid/UPDATE.md")
         self.assertIn("nothing is left to merge by hand", clean)
         held = {"kind": "missing", "files": [{"target": "qml/A.qml", "unmerged": True}]}
-        self.assertIn("merge some files by hand", description(dict(report, conflicts=[held]), "https://example.invalid/UPDATE.md"))
+        self.assertIn("merge 1 file by hand", description(dict(report, conflicts=[held]), "https://example.invalid/UPDATE.md"))
+
+    def test_a_title_is_quoted_only_when_all_it_changed_came_over(self):
+        commits = [{"sha": name, "subject": subject} for name, subject in (
+            ("a", "feat(network): sign in to wpa-enterprise wi-fi (#12)"), ("b", "feat(themes): add a theme with a layout"), ("c", "fix(x): a fix"), ("d", "feat: cast to a TV \u2014 and more"))]
+        touched = {"a": ["qml/Wifi.qml", "docs/wifi.md", "tests/wifi.sh"], "b": ["themes/preview.png", "themes/theme.toml"], "c": ["qml/Wifi.qml"], "d": ["qml/Wifi.qml"]}
+        changes = [{"old": "qml/Wifi.qml", "new": "qml/Wifi.qml", "disposition": "merged; local changes preserved"},
+                   {"old": "themes/preview.png", "new": "themes/preview.png", "disposition": "adopted"},
+                   {"old": "themes/theme.toml", "new": "themes/theme.toml", "disposition": "outside port"}]
+        self.assertEqual(gain(commits, touched, changes), "sign in to wpa-enterprise wi-fi")
+        self.assertEqual(gain(commits, touched, []), "")
 
 
 if __name__ == "__main__":

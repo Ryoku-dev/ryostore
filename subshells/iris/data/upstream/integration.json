@@ -221,7 +221,7 @@
     "scripts/systemd/**": "iNiR systemd unit installers; Ryoku ships its own units, not upstream's.",
     "scripts/sddm/**": "iNiR SDDM theme installer; Ryoku uses its own login manager, so it is never invoked.",
     "assets/systemd/**": "systemd unit templates for iNiR's own services; not shipped by a Store subshell.",
-    "assets/wallpapers/**": "iNiR's bundled wallpaper images are not licensed for redistribution in a Store item.",
+    "assets/wallpapers/**": "Large: the wallpaper picker fetches them from the maker on a click (NASA public domain; Khoroshkov, CC BY-SA 4.0).",
     "assets/applications/**": "iNiR's own .desktop launcher entries; Ryoku registers the subshell, so these launchers must not ship.",
     "assets/images/**": "iNiR image assets (the Kira mascot pictures) are not licensed for redistribution (NOTICE section 7).",
     "settings.qml": "Shima loads the settings window of the family in use inside the running shell (FullPanels.qml), not as a second process.",
@@ -386,12 +386,12 @@
     {
       "branch": "main",
       "repo": "snowarch/iNiR",
-      "revision": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9"
+      "revision": "6960beea35803e8cdd7a9015da1f7b765dee15b5"
     },
     {
       "branch": "main",
       "repo": "snowarch/inir-hub",
-      "revision": "238a02dee60f5b62329ac0b8d966ab594f1fe0a3"
+      "revision": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4"
     }
   ],
   "watch": [
