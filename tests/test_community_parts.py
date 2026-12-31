@@ -35,7 +35,8 @@ class CommunityParts(unittest.TestCase):
             parts.REMOTE, parts.PROTOCOLS, parts.MAX_BYTES, parts.MAX_FILES, parts.TIMEOUT, home = old
             os.environ.pop("XDG_DATA_HOME") if home is None else os.environ.__setitem__("XDG_DATA_HOME", home)
         self.addCleanup(restore)
-        self.home = self.data / "ryoku/subshells/demo/community"
+        # outside ryoku/subshells/<item>: the Store swaps that folder whole on every update
+        self.home = self.data / "ryoku/community-parts/demo"
 
     def git(self, repo, *args, data=None):
         done = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-C", str(self.remotes / repo), *args],
