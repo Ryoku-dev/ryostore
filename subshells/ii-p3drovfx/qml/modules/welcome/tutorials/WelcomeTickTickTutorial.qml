@@ -169,7 +169,7 @@ WelcomeIntegrationTutorial {
                 onClicked: {
                     root.authRunning = true;
                     root.authErrorMsg = "";
-                    authTokenProc.command = ["python3", Quickshell.shellPath("scripts/ticktick/get_token.py"), root.tempClientId, root.tempClientSecret];
+                    authTokenProc.command = ["python3", Directories.shellPath("scripts/ticktick/get_token.py"), root.tempClientId, root.tempClientSecret];
                     authTokenProc.running = false;
                     authTokenProc.running = true;
                 }

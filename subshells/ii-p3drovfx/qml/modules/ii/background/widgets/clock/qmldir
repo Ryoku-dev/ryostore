@@ -51,3 +51,8 @@ WearOSClockWidget 1.0 WearOSClockWidget.qml
 WeightClockWidget 1.0 WeightClockWidget.qml
 WidthClockWidget 1.0 WidthClockWidget.qml
 WordClockWidget 1.0 WordClockWidget.qml
+NeuralClockTile 1.0 NeuralClockTile.qml
+NeuralClockWidget 1.0 NeuralClockWidget.qml
+NeuralHorizonClockWidget 1.0 NeuralHorizonClockWidget.qml
+NeuralOrbitClockWidget 1.0 NeuralOrbitClockWidget.qml
+NeuralTallClockWidget 1.0 NeuralTallClockWidget.qml

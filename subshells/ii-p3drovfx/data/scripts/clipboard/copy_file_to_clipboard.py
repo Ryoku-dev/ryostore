@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Put a file on the Wayland clipboard the way a file manager's Copy does.
+"""Put a file or folder on the Wayland clipboard the way a file manager's Copy does.
 
 `wl-copy --type text/uri-list` offers a single MIME type, and every target
 picks a different one when deciding that a paste is a *file* and not text:
@@ -18,6 +18,7 @@ Usage: copy_file_to_clipboard.py /absolute/path/to/file
 """
 
 import os
+import subprocess
 import sys
 from urllib.parse import quote
 
@@ -27,7 +28,7 @@ def uri_for(path):
 
 
 def copy_with_wl_clipboard(uri):
-    os.execvp("wl-copy", ["wl-copy", "--type", "text/uri-list", uri])
+    sys.exit(subprocess.call(["wl-copy", "--type", "text/uri-list", uri]))
 
 
 def copy_with_gtk(path, uri):
@@ -70,8 +71,8 @@ def main():
         return 2
 
     path = os.path.abspath(sys.argv[1])
-    if not os.path.isfile(path):
-        print(f"not a file: {path}", file=sys.stderr)
+    if not (os.path.isfile(path) or os.path.isdir(path)):
+        print(f"not a file or folder: {path}", file=sys.stderr)
         return 1
 
     uri = uri_for(path)

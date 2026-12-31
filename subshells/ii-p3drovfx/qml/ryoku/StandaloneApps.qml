@@ -13,142 +13,111 @@ Scope {
     Component.onDestruction: {
         if (GlobalStates.appHost === root)
             GlobalStates.appHost = null;
+        // Nothing of an app stays behind when the shell goes or changes.
+        for (const app of ["calendar", "clock", "email", "filemanager", "gallery"])
+            root.call(app, "quit");
     }
 
-    /// Standalone Clock app (apps/clock.qml). Runs in its own qs -p process so closing it
-    /// returns 100% of its memory to the OS while alarms/timers keep running in the shell.
+    // Every app starts through launch.sh: `qs -p apps/<app>.qml` would make apps/ the
+    // root, and Quickshell then drops the imports that leave it.
+    readonly property string launcher: Directories.shellPath("apps/ryoku/launch.sh")
+
+    // Asks the running app, or starts one with `env` set. "-" keeps the app's own size.
+    function start(app, settings, size, env, ipc): void {
+        const floating = (settings?.openFloating ?? true) ? "1" : "0";
+        Quickshell.execDetached(["env", ...env, "sh", root.launcher, "open", app, floating, ...size, ...ipc]);
+    }
+
+    function call(app, ...ipc): void {
+        Quickshell.execDetached(["sh", root.launcher, "call", app, ...ipc]);
+    }
+
+    /// The apps run in their own processes, so closing one gives all its memory back
+    /// while alarms and timers keep running in the shell.
     function openClockApp(tab = ""): void {
         if (!(Config.options?.clockApp?.enable ?? true))
             return;
-        const entry = Directories.shellPath("apps/clock.qml");
         const cleanTab = String(tab ?? "").trim();
-        const floating = Config.options?.clockApp?.openFloating ?? true;
-        const launchScript = floating
-            ? "hyprctl dispatch \"hl.dsp.exec_cmd(\\\"[float; center] env II_CLOCK_INITIAL_TAB=$TAB qs -p $ENTRY\\\")\" 2>/dev/null | grep -qi '^ok' || hyprctl dispatch exec \"[float; center] env II_CLOCK_INITIAL_TAB=$TAB qs -p $ENTRY\" 2>/dev/null | grep -qi '^ok' || II_CLOCK_INITIAL_TAB=\"$TAB\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null"
-            : "II_CLOCK_INITIAL_TAB=\"$TAB\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null";
-        Quickshell.execDetached([
-            "bash", "-c",
-            "ENTRY=\"$1\"; TAB=\"$2\"; qs -p \"$ENTRY\" ipc call clock open \"$TAB\" >/dev/null 2>&1 || { " + launchScript + "; }",
-            "--", entry, cleanTab
-        ]);
+        root.start("clock", Config.options?.clockApp, ["-", "-"], [`II_CLOCK_INITIAL_TAB=${cleanTab}`], ["open", cleanTab]);
     }
 
     function closeClockApp(): void {
-        Quickshell.execDetached(["qs", "-p", Directories.shellPath("apps/clock.qml"), "ipc", "call", "clock", "quit"]);
+        root.call("clock", "quit");
     }
 
     function toggleClockApp(): void {
-        const entry = Directories.shellPath("apps/clock.qml");
-        Quickshell.execDetached([
-            "bash", "-c",
-            "ENTRY=\"$1\"; qs -p \"$ENTRY\" ipc call clock quit >/dev/null 2>&1 || qs -c ii ipc call clock open >/dev/null 2>&1",
-            "--", entry
-        ]);
+        const floating = (Config.options?.clockApp?.openFloating ?? true) ? "1" : "0";
+        Quickshell.execDetached(["sh", root.launcher, "toggle", "clock", floating]);
     }
 
-    /// Standalone Email app (apps/email.qml). Runs in its own qs -p process so closing it
-    /// returns 100% of its memory to the OS; reuses the running instance via IPC when open.
     function openEmailApp(tab = "", composeTo = "", composeSubject = ""): void {
         if (!(Config.options?.emailApp?.enable ?? true))
             return;
-        const entry = Directories.shellPath("apps/email.qml");
         const cleanTab = String(tab ?? "").trim();
         const cleanTo = String(composeTo ?? "").trim();
         const cleanSubject = String(composeSubject ?? "").trim();
-        const floating = Config.options?.emailApp?.openFloating ?? true;
-        const launchScript = floating
-            ? "hyprctl dispatch \"hl.dsp.exec_cmd(\\\"[float; center] env II_EMAIL_INITIAL_TAB=$TAB qs -p $ENTRY\\\")\" 2>/dev/null | grep -qi '^ok' || hyprctl dispatch exec \"[float; center] env II_EMAIL_INITIAL_TAB=$TAB qs -p $ENTRY\" 2>/dev/null | grep -qi '^ok' || II_EMAIL_INITIAL_TAB=\"$TAB\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null"
-            : "II_EMAIL_INITIAL_TAB=\"$TAB\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null";
-        if (cleanTo.length > 0 || cleanSubject.length > 0) {
-            Quickshell.execDetached([
-                "bash", "-c",
-                "ENTRY=\"$1\"; TAB=compose; qs -p \"$ENTRY\" ipc call email compose \"$2\" \"$3\" >/dev/null 2>&1 || { " + launchScript + "; }",
-                "--", entry, cleanTo, cleanSubject
-            ]);
+        if (cleanTo.length > 0 || cleanSubject.length > 0)
+            root.start("email", Config.options?.emailApp, ["-", "-"], ["II_EMAIL_INITIAL_TAB=compose"], ["compose", cleanTo, cleanSubject]);
+        else
+            root.start("email", Config.options?.emailApp, ["-", "-"], [`II_EMAIL_INITIAL_TAB=${cleanTab}`], ["open", cleanTab]);
+    }
+
+    // One message, asked for by the calendar dashboard's email links.
+    function openEmailMessage(account = "", messageId = ""): void {
+        if (!(Config.options?.emailApp?.enable ?? true))
             return;
-        }
+        // Reuse a running window; otherwise launch it, then deliver the
+        // message once its IPC answers (up to ~6 s).
+        root.openEmailApp("");
         Quickshell.execDetached([
-            "bash", "-c",
-            "ENTRY=\"$1\"; TAB=\"$2\"; qs -p \"$ENTRY\" ipc call email open \"$TAB\" >/dev/null 2>&1 || { " + launchScript + "; }",
-            "--", entry, cleanTab
+            "sh", "-c",
+            "i=0; while [ $i -lt 24 ]; do sh \"$1\" call email openMessage \"$2\" \"$3\" && exit 0; i=$((i+1)); sleep 0.25; done",
+            "--", root.launcher, String(account ?? ""), String(messageId ?? "")
         ]);
     }
 
-    /// Standalone Calendar app (apps/calendar.qml). Runs in its own qs -p process so closing it
-    /// returns 100% of its memory to the OS; reuses the running instance via IPC when open.
+    // The calendar app's Dashboard: openDashboard, openSpace, openTask, openHabit or openDates.
+    function openCalendarDashboard(fn = "openDashboard", arg = ""): void {
+        if (!(Config.options?.calendarApp?.enable ?? true))
+            return;
+        const functions = { openDashboard: "", openSpace: "space:", openTask: "task:", openHabit: "habit:", openDates: "dates:" };
+        const cleanFn = Object.prototype.hasOwnProperty.call(functions, fn) ? fn : "openDashboard";
+        const cleanArg = String(arg ?? "").trim();
+        const target = cleanFn === "openDashboard" ? (cleanArg || "overview") : functions[cleanFn] + cleanArg;
+        root.start("calendar", Config.options?.calendarApp, ["-", "-"],
+            ["II_CALENDAR_INITIAL_MODE=dashboard", `II_CALENDAR_DASHBOARD=${target}`], [cleanFn, cleanArg]);
+    }
+
     function openCalendarApp(dateStr = "", mode = ""): void {
         if (!(Config.options?.calendarApp?.enable ?? true))
             return;
-        const entry = Directories.shellPath("apps/calendar.qml");
         const cleanDate = String(dateStr ?? "").trim();
         const cleanMode = String(mode ?? "").trim();
-        const floating = Config.options?.calendarApp?.openFloating ?? true;
-        const launchScript = floating
-            ? "hyprctl dispatch \"hl.dsp.exec_cmd(\\\"[float; center] env II_CALENDAR_INITIAL_DATE=$DATE II_CALENDAR_INITIAL_MODE=$MODE qs -p $ENTRY\\\")\" 2>/dev/null | grep -qi '^ok' || hyprctl dispatch exec \"[float; center] env II_CALENDAR_INITIAL_DATE=$DATE II_CALENDAR_INITIAL_MODE=$MODE qs -p $ENTRY\" 2>/dev/null | grep -qi '^ok' || II_CALENDAR_INITIAL_DATE=\"$DATE\" II_CALENDAR_INITIAL_MODE=\"$MODE\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null"
-            : "II_CALENDAR_INITIAL_DATE=\"$DATE\" II_CALENDAR_INITIAL_MODE=\"$MODE\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null";
-        if (cleanDate.length > 0) {
-            Quickshell.execDetached([
-                "bash", "-c",
-                "ENTRY=\"$1\"; DATE=\"$2\"; MODE=\"$3\"; qs -p \"$ENTRY\" ipc call calendar openDate \"$DATE\" >/dev/null 2>&1 || { " + launchScript + "; }",
-                "--", entry, cleanDate, cleanMode
-            ]);
-            return;
-        }
-        Quickshell.execDetached([
-            "bash", "-c",
-            "ENTRY=\"$1\"; DATE=\"\"; MODE=\"$2\"; qs -p \"$ENTRY\" ipc call calendar open \"$MODE\" >/dev/null 2>&1 || { " + launchScript + "; }",
-            "--", entry, cleanMode
-        ]);
+        root.start("calendar", Config.options?.calendarApp, ["-", "-"],
+            [`II_CALENDAR_INITIAL_DATE=${cleanDate}`, `II_CALENDAR_INITIAL_MODE=${cleanMode}`],
+            cleanDate.length > 0 ? ["openDate", cleanDate] : ["open", cleanMode]);
     }
 
-    /// Standalone Gallery app (apps/gallery.qml). Runs in its own qs -p process so closing it
-    /// returns 100% of its memory to the OS; reuses the running instance via IPC when open.
     function openGalleryApp(tab = "", path = ""): void {
         if (!(Config.options?.galleryApp?.enable ?? true))
             return;
-        const entry = Directories.shellPath("apps/gallery.qml");
         const cleanTab = String(tab ?? "").trim();
         const cleanPath = String(path ?? "").trim();
-        const floating = Config.options?.galleryApp?.openFloating ?? true;
-        const launchScript = floating
-            ? "hyprctl dispatch \"hl.dsp.exec_cmd(\\\"[float; center; size 1240 780] env II_GALLERY_INITIAL_TAB=$TAB qs -p $ENTRY\\\")\" 2>/dev/null | grep -qi '^ok' || hyprctl dispatch exec \"[float; center; size 1240 780] env II_GALLERY_INITIAL_TAB=$TAB qs -p $ENTRY\" 2>/dev/null | grep -qi '^ok' || II_GALLERY_INITIAL_TAB=\"$TAB\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null"
-            : "II_GALLERY_INITIAL_TAB=\"$TAB\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null";
-        if (cleanPath.length > 0) {
-            Quickshell.execDetached([
-                "bash", "-c",
-                "ENTRY=\"$1\"; TAB=\"$2\"; FILE=\"$3\"; qs -p \"$ENTRY\" ipc call gallery openPath \"$FILE\" >/dev/null 2>&1 || { " + launchScript + "; }",
-                "--", entry, cleanTab, cleanPath
-            ]);
-            return;
-        }
-        Quickshell.execDetached([
-            "bash", "-c",
-            "ENTRY=\"$1\"; TAB=\"$2\"; qs -p \"$ENTRY\" ipc call gallery open \"$TAB\" >/dev/null 2>&1 || { " + launchScript + "; }",
-            "--", entry, cleanTab
-        ]);
+        root.start("gallery", Config.options?.galleryApp, ["1240", "780"],
+            [`II_GALLERY_INITIAL_TAB=${cleanTab}`],
+            cleanPath.length > 0 ? ["openPath", cleanPath] : ["open", cleanTab]);
     }
 
-    /// Standalone File Manager app (apps/filemanager.qml). Runs in its own qs -p process so closing
-    /// it returns 100% of its memory to the OS; reuses the running instance via IPC when open.
     function openFileManagerApp(path = "", newTab = false): void {
         if (!(Config.options?.fileManagerApp?.enable ?? true))
             return;
-        const entry = Directories.shellPath("apps/filemanager.qml");
         const cleanPath = String(path ?? "").trim();
-        const floating = Config.options?.fileManagerApp?.openFloating ?? true;
-        const launchScript = floating
-            ? "hyprctl dispatch \"hl.dsp.exec_cmd(\\\"[float; center; size 1800 860] env II_FILEMANAGER_INITIAL_PATH=$TARGET qs -p $ENTRY\\\")\" 2>/dev/null | grep -qi '^ok' || hyprctl dispatch exec \"[float; center; size 1800 860] env II_FILEMANAGER_INITIAL_PATH=$TARGET qs -p $ENTRY\" 2>/dev/null | grep -qi '^ok' || II_FILEMANAGER_INITIAL_PATH=\"$TARGET\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null"
-            : "II_FILEMANAGER_INITIAL_PATH=\"$TARGET\" setsid -f qs -p \"$ENTRY\" >/dev/null 2>&1 </dev/null";
-        const ipcMethod = newTab ? "openTab" : "open";
-        Quickshell.execDetached([
-            "bash", "-c",
-            "ENTRY=\"$1\"; TARGET=\"$2\"; qs -p \"$ENTRY\" ipc call filemanager " + ipcMethod + " \"$TARGET\" >/dev/null 2>&1 || { " + launchScript + "; }",
-            "--", entry, cleanPath
-        ]);
+        root.start("filemanager", Config.options?.fileManagerApp, ["1800", "860"],
+            [`II_FILEMANAGER_INITIAL_PATH=${cleanPath}`], [newTab ? "openTab" : "open", cleanPath]);
     }
 
     function quitCalendar(): void {
-        Quickshell.execDetached(["qs", "-p", Directories.shellPath("apps/calendar.qml"), "ipc", "call", "calendar", "quit"]);
+        root.call("calendar", "quit");
     }
 
     IpcHandler {
@@ -167,7 +136,7 @@ Scope {
         }
 
         function quit(): void {
-            Quickshell.execDetached(["qs", "-p", Directories.shellPath("apps/email.qml"), "ipc", "call", "email", "quit"]);
+            root.call("email", "quit");
         }
     }
 
@@ -241,7 +210,7 @@ Scope {
         }
 
         function quit(): void {
-            Quickshell.execDetached(["qs", "-p", Directories.shellPath("apps/gallery.qml"), "ipc", "call", "gallery", "quit"]);
+            root.call("gallery", "quit");
         }
 
         function setAvatar(path: string): void {
@@ -285,7 +254,7 @@ Scope {
         }
 
         function quit(): void {
-            Quickshell.execDetached(["qs", "-p", Directories.shellPath("apps/filemanager.qml"), "ipc", "call", "filemanager", "quit"]);
+            root.call("filemanager", "quit");
         }
     }
 

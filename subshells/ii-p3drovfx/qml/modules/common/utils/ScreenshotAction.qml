@@ -25,7 +25,8 @@ Singleton {
     }
 
     property string imageSearchEngineBaseUrl: Config.options.search.imageSearch.imageSearchEngineBaseUrl
-    property string fileUploadApiEndpoint: "https://uguu.se/upload"
+    property string fileUploadApiEndpoint: "https://litterbox.catbox.moe/resources/internals/api.php"
+    readonly property string lensSearchScriptPath: FileUtils.trimFileProtocol(`${Directories.scriptPath}/images/lens-search.sh`)
 
     function playShutterSound(action) {
         if (action === ScreenshotAction.Action.Record || action === ScreenshotAction.Action.RecordWithSound)
@@ -59,7 +60,7 @@ Singleton {
         const recordHeight = Math.round(recordGeometry ? recordGeometry.height : height);
         const slurpRegion = `${recordX},${recordY} ${recordWidth}x${recordHeight}`;
         const uploadAndGetUrl = filePath => {
-            return `curl -sF files[]=@'${StringUtils.shellSingleQuoteEscape(filePath)}' ${root.fileUploadApiEndpoint} | jq -r '.files[0].url'`;
+            return `curl -sS -F reqtype=fileupload -F time=1h -F 'fileToUpload=@${StringUtils.shellSingleQuoteEscape(filePath)};filename=image.png;type=image/png' '${root.fileUploadApiEndpoint}'`;
         };
         // Ryoku: the clipboard is Ryoku's, so a copy lands in its history
         // (`ryoku-shell clip-copy` takes a file); reading text and Google Lens are
@@ -85,6 +86,16 @@ Singleton {
             }
             break;
         case ScreenshotAction.Action.Edit:
+            if (root.imageSearchEngineBaseUrl.includes("lens.google.com")) {
+                // uguu.se, the upload host for uploadbyurl, is gone (NXDOMAIN, 2026-12), so
+                // Lens opened with no image. lens-search.sh has the browser post the crop to
+                // Lens itself (a curl upload opens without the picture); no third-party host
+                // sees the image. The crop is passed by path and deleted right after.
+                const lensScript = StringUtils.shellSingleQuoteEscape(root.lensSearchScriptPath);
+                return ["bash", "-c", `${cropInPlace} && bash '${lensScript}' '${StringUtils.shellSingleQuoteEscape(screenshotPath)}' `
+                    + `|| notify-send -a 'Google Lens' 'Image search failed' 'Could not prepare the screenshot for Google Lens'; `
+                    + `${cleanup}`];
+            }
             return ["bash", "-c", `${cropToStdout} | ${annotationCommand} && ${cleanup}`];
             break;
         case ScreenshotAction.Action.Search:

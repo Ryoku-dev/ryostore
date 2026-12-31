@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "ii-p3drovfx"
 name = "ii-p3drovfx"
-version = "1.2.4"
+version = "1.2.5"
 summary = "P3DROVFX's illogical-impulse desktop, part by part"
 description = """P3DROVFX's fork of end-4's illogical-impulse (ii), on Ryoku: the Material 3 bar and vertical bar, dynamic island, dock, Overview and search, both sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt, lock screen and the ii desktop widget library. Each part can be chosen on its own; the default preset brings the whole desktop. Colours follow Ryoku's palette."""
 license = "GPL-3.0-only AND Apache-2.0 AND MIT"
@@ -15,6 +15,9 @@ surface = "#141313"
 preview = "preview.webp"
 official = true
 screenshots = []
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [requires]
 # Optional: exact location for the weather. Every file but WeatherGps.qml works without it.
@@ -41,8 +44,8 @@ barPaths = ["qml/modules/ii/bar/**", "qml/modules/ii/verticalBar/**", "qml/modul
 desktopOnly = ["qml/modules/ii/dynamicIsland/widgets", "qml/modules/ii/dynamicIsland/activities"]
 # Shared weather services use the bundled icons; Google Cloud's helper runs
 # its key script by computed path from a service every part loads.
-shared = ["qml/services/gCloud", "qml/assets/icons/google-weather"]
-barInclude = ["qml/ryoku/PhoneAiBridge.qml", "qml/ryoku/StandaloneApps.qml", "qml/apps/clock.qml", "qml/apps/email.qml", "qml/apps/calendar.qml", "qml/apps/gallery.qml", "qml/apps/filemanager.qml", "qml/modules/ii/bar/Bar.qml", "qml/modules/ii/bar/widgets", "qml/modules/ii/verticalBar", "qml/modules/ii/topLayer/osd/indicators", "qml/modules/ii/overview/*Panel.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets", "qml/modules/ii/modes/forms", "qml/modules/settings/configs", "qml/CONTRIBUTORS.json", "qml/modules/ii/overlay/discordVoice/assets", "qml/modules/waffle/bar", "qml/components/bar/ii-p3drovfx/TabletBar.qml", "qml/modules/ii/notes", "qml/modules/ii/easyEffects", "qml/modules/ii/usage", "qml/modules/ii/modes", "qml/modules/ii/health", "qml/modules/ii/vitals", "qml/modules/ii/recordingToolbar", "qml/modules/ii/regionSelector", "qml/modules/ii/screenshotOverlay", "qml/modules/ii/screenTranslator", "qml/modules/ii/background/desktopMenu", "qml/modules/common/panels/shellSwitcher", "qml/modules/ii/colorPickerPopup", "qml/modules/ii/displayModesPopup", "qml/modules/ii/localSendPopup", "qml/modules/ii/phoneFilePopup", "qml/modules/ii/videoEditor", "qml/translations/*.json"]
+shared = ["qml/services/gCloud", "qml/assets/icons/google-weather", "data/scripts", "data/defaults", "qml/modules/settings/configs", "qml/modules/ii/overview/resultRows", "qml/apps/calendar/dashboard/components/SectionCaption.qml", "qml/assets", "qml/modules/ii/bar/widgets", "qml/modules/ii/verticalBar", "qml/modules/ii/sidebarPolicies/phone", "qml/modules/ii/onScreenDisplay/indicators", "qml/modules/ii/topLayer/osd/indicators", "qml/modules/ii/modes/forms", "qml/modules/ii/overlay/discordVoice/assets", "qml/CONTRIBUTORS.json", "qml/services/*.py"]
+barInclude = ["qml/apps/ryoku", "qml/ryoku/PhoneAiBridge.qml", "qml/ryoku/StandaloneApps.qml", "qml/apps/clock.qml", "qml/apps/email.qml", "qml/apps/calendar.qml", "qml/apps/gallery.qml", "qml/apps/filemanager.qml", "qml/modules/ii/bar/Bar.qml", "qml/modules/ii/bar/widgets", "qml/modules/ii/verticalBar", "qml/modules/ii/topLayer/osd/indicators", "qml/modules/ii/overview/*Panel.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets", "qml/modules/ii/modes/forms", "qml/modules/settings/configs", "qml/CONTRIBUTORS.json", "qml/modules/ii/overlay/discordVoice/assets", "qml/modules/waffle/bar", "qml/components/bar/ii-p3drovfx/TabletBar.qml", "qml/modules/ii/notes", "qml/modules/ii/easyEffects", "qml/modules/ii/usage", "qml/modules/ii/modes", "qml/modules/ii/health", "qml/modules/ii/vitals", "qml/modules/ii/recordingToolbar", "qml/modules/ii/regionSelector", "qml/modules/ii/screenshotOverlay", "qml/modules/ii/screenTranslator", "qml/modules/ii/background/desktopMenu", "qml/modules/common/panels/shellSwitcher", "qml/modules/ii/colorPickerPopup", "qml/modules/ii/displayModesPopup", "qml/modules/ii/localSendPopup", "qml/modules/ii/phoneFilePopup", "qml/modules/ii/videoEditor", "qml/translations/*.json"]
 
 [[provides.dock]]
 id = "ii-p3drovfx-dock"

@@ -189,6 +189,13 @@ Singleton {
     property string widgetExtensionsPath: `${Directories.shellConfig}/widget_extensions.json`
     property string widgetBackupsPath: `${Directories.shellConfig}/user_widgets/.backups`
     property string userProfileImagePath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/profile.png`)
+    // Upstream's, at the same places under this item's folders.
+    property string rustHelpersScriptPath: FileUtils.trimFileProtocol(`${Directories.scriptPath}/rust-helpers.sh`)
+    property string cursorPictures: FileUtils.trimFileProtocol(`${Directories.cache}/media/cursors`)
+    property string studyPath: FileUtils.trimFileProtocol(`${Directories.state}/user/study.json`)
+    property string specialDatesPath: FileUtils.trimFileProtocol(`${Directories.state}/user/special-dates.json`)
+    property string todoRemoteCachePath: FileUtils.trimFileProtocol(`${Directories.state}/user/generated/todo_remote.json`)
+    property string notificationsImportanceLogPath: FileUtils.trimFileProtocol(`${Directories.state}/user/notifications/importance.jsonl`)
 
     // Cleanup on init
     Component.onCompleted: {

@@ -393,7 +393,6 @@ Singleton {
         if (scheme === "tri_blend") return Appearance.colors.colTertiary;
         return Appearance.colors.colSecondaryContainer;
     }
-
     // The ink for getPillFillColor, as _schemeTable() pairs them: a pill is not
     // always filled with the accent, and the accent's ink vanished on the others.
     function getTextColorOnPillFill(scheme) {

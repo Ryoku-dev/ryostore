@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import "../../modules/common"
 import ".." // Translation
+import ".."
 
 /**
  * Personas: a way of answering, saved whole.

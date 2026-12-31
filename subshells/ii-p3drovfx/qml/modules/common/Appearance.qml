@@ -25,9 +25,11 @@ Singleton {
         return Math.round(18 * rv / 24.0);
     }
 
+    readonly property bool _isSettingsApp: Quickshell.env("II_SETTINGS_APP") === "1"
+
     onWindowRoundingChanged: {
         if (!HyprlandData.onHyprland) return;
-        if (Config.ready) {
+        if (Config.ready && !root._isSettingsApp) {
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ decoration = { rounding = " + windowRounding + " } })"]);
         }
     }
@@ -273,22 +275,60 @@ Singleton {
         return colors.colPrimary;
     }
 
+    function _hexRgb(colorValue): string {
+        let colorStr = colorValue ? colorValue.toString() : "";
+        if (!colorStr.startsWith("#"))
+            return "";
+        let hex = colorStr.substring(1);
+        return hex.length === 8 ? hex.substring(2) : hex;
+    }
+
     function pushBorderColor(): void {
         if (!HyprlandData.onHyprland) return;
-        let colorStr = root.activeBorderColor.toString();
-        let rgb = "";
-        if (colorStr.startsWith("#")) {
-            let hex = colorStr.substring(1);
-            rgb = hex.length === 8 ? hex.substring(2) : hex;
+        let activeRgb = root._hexRgb(root.activeBorderColor);
+        let inactiveRgb = root._hexRgb(colors.colOutlineVariant);
+        let bgRgb = root._hexRgb(m3colors.m3surface);
+        let pinnedRgb = root._hexRgb(colors.colPrimary);
+
+        let generalParts = [];
+        let configParts = [];
+        if (activeRgb !== "") {
+            let hyprActive = "rgba(" + activeRgb + "AA)";
+            if (root.bordersManaged)
+                generalParts.push("['col.active_border'] = '" + hyprActive + "'");
+            configParts.push("group = { " + (root.bordersManaged ? "['col.border_active'] = '" + hyprActive + "', " : "")
+                + "groupbar = { ['col.active'] = '" + hyprActive + "' } }");
         }
-        if (rgb === "")
+        if (inactiveRgb !== "" && root.bordersManaged) {
+            generalParts.push("['col.inactive_border'] = 'rgba(" + inactiveRgb + "55)'");
+        }
+        if (generalParts.length > 0) {
+            configParts.unshift("general = { " + generalParts.join(", ") + " }");
+        }
+        if (bgRgb !== "") {
+            configParts.push("misc = { background_color = 'rgba(" + bgRgb + "FF)' }");
+        }
+
+        let script = "";
+        if (configParts.length > 0) {
+            script += "hl.config({ " + configParts.join(", ") + " }) ";
+        }
+        if (pinnedRgb !== "" && root.bordersManaged) {
+            script += "hl.window_rule({ name = 'ii:colors:pinned-border', match = { pin = true }, border_color = 'rgba(" + pinnedRgb + "AA) rgba(" + pinnedRgb + "77)' })";
+        }
+        if (script === "" || root._isSettingsApp)
             return;
-        let hyprColor = "rgba(" + rgb + "AA)";
-        Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { ['col.active_border'] = '" + hyprColor + "' }, group = { ['col.border_active'] = '" + hyprColor + "', groupbar = { ['col.active'] = '" + hyprColor + "' } } })"]);
+        Quickshell.execDetached(["hyprctl", "eval", script]);
     }
 
     function pushBorderSize(): void {
         if (!HyprlandData.onHyprland) return;
+        if (!root.bordersManaged) {
+            borderSizeProbe.running = true;
+            return;
+        }
+        if (root._isSettingsApp)
+            return;
         Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { border_size = " + (root.borderless ? "0" : root.borderWidth) + " } })"]);
     }
 
@@ -303,9 +343,38 @@ Singleton {
         }
     }
 
-    onActiveBorderColorChanged: {
+    readonly property string hyprlandColorsKey: `${root.activeBorderColor}|${colors.colOutlineVariant}|${m3colors.m3surface}|${colors.colPrimary}`
+    onHyprlandColorsKeyChanged: {
         if (Config.ready) {
             hyprctlBorderTimer.restart();
+        }
+    }
+
+    /// Off: border width and colours belong to the user's own Lua and are never sent.
+    readonly property bool bordersManaged: Config.options?.appearance?.bordersManaged ?? true
+    onBordersManagedChanged: {
+        // Not the config's first load.
+        if (!Config.ready)
+            return;
+        if (root.bordersManaged)
+            root.applyHyprlandBorder();
+        else if (!root._isSettingsApp) // What was already sent stays until the files are read again.
+            Quickshell.execDetached(["hyprctl", "reload"]);
+        else
+            borderSizeProbe.running = true;
+    }
+    /// The width windows really have, for whoever measures around them.
+    property int _userBorderSize: 0
+    readonly property int hyprlandBorderSize: !root.bordersManaged ? root._userBorderSize : root.borderless ? 0 : root.borderWidth
+    Process {
+        id: borderSizeProbe
+        command: ["hyprctl", "-j", "getoption", "general:border_size"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    root._userBorderSize = Number(JSON.parse(text).int) || 0;
+                } catch (e) {}
+            }
         }
     }
 
@@ -323,8 +392,31 @@ Singleton {
         }
     }
     property int blurSize: Config.options.appearance.blurSize ?? 8
-    readonly property string blurConfigScript: HyprlandBlur.buildScript(root.blurSize, Config.options.appearance.blur)
+    readonly property string _liquidGlassClassesKey: (Config.options.appearance.liquidGlass?.windowClasses ?? []).join(",")
+    readonly property string blurConfigScript: {
+        void root._liquidGlassClassesKey;
+        return HyprlandBlur.buildScript(root.blurSize, Config.options.appearance.blur, Config.options.appearance.liquidGlass,
+            FileUtils.trimFileProtocol(Directories.shellPath("integrations/hyprglass/panels.lua")),
+            // The faintest layer a panel paints decides where its glass may start: the body,
+            // or the cards alone on panels without one (transparent bar).
+            { panels: 1 - Math.max(root.backgroundTransparency, root.contentTransparency), widgets: root.widgetBackgroundAlpha });
+    }
     onBlurConfigScriptChanged: root.scheduleBlurUpdate()
+    // The dock's widgets and icons follow Liquid Glass. The compositor draws the lens behind
+    // the whole dock; these are the see-through surfaces that let it show, and their rim.
+    readonly property bool dockGlassOn: (Config.options.appearance.liquidGlass?.enable ?? false)
+        && (Config.options.appearance.transparency?.enable ?? false)
+    readonly property bool dockGlassWidgets: root.dockGlassOn && (Config.options.dock.glass?.widgets ?? false)
+    readonly property bool dockGlassIcons: root.dockGlassOn && (Config.options.dock.glass?.icons ?? false)
+    readonly property real dockGlassTint: Math.max(0, Math.min(1, Config.options.dock.glass?.tint ?? 0.3))
+    // The panels' own light settings.
+    readonly property real dockGlassEdgeLight: Math.max(0, Math.min(1, Config.options.appearance.liquidGlass?.edgeLight ?? 0.5))
+    readonly property real dockGlassSplay: Math.max(0, Math.min(1, Config.options.appearance.liquidGlass?.splay ?? 0.5))
+    // Lifted off the dock's body towards its ink, so a tile reads as a second sheet of glass.
+    readonly property color dockGlassBase: ColorUtils.mix(root.colors.colLayer0Base, root.colors.colOnLayer0, 0.84)
+    readonly property color dockGlassFill: ColorUtils.applyAlpha(root.dockGlassBase, root.dockGlassTint)
+    readonly property color dockGlassInk: root.colors.colOnLayer0
+
     // Compositor blur for windows and shell surfaces (Settings > Windows): "live", "xray"
     // (only the cached wallpaper is blurred) or "off". "off" travels in blurConfigScript, so
     // every config reload (Game Mode, routines) re-applies it; the other modes leave
@@ -334,9 +426,15 @@ Singleton {
     readonly property bool compositorBlurOff: root.compositorBlurMode === "off"
     onCompositorBlurOffChanged: {
         if (!HyprlandData.onHyprland) return;
-        if (Config.ready && !root.compositorBlurOff)
-            Quickshell.execDetached(["sh", "-c", "hyprctl getoption animations:enabled -j | grep -qE '\"(int|bool)\": *(0|false)' "
-                + "|| hyprctl eval 'hl.config({ decoration = { blur = { enabled = true } } })'"]);
+        if (Config.ready && !root.compositorBlurOff && !root._isSettingsApp)
+            compositorBlurRestoreProcess.running = true;
+    }
+    Process {
+        id: compositorBlurRestoreProcess
+        command: ["sh", "-c", "hyprctl getoption animations:enabled -j | grep -qE '\"(int|bool)\": *(0|false)' "
+            + "|| hyprctl eval 'hl.config({ decoration = { blur = { enabled = true } } })'"]
+        // Liquid Glass follows blur.enabled, and the update for the mode change may have run first.
+        onExited: root.scheduleBlurUpdate()
     }
     onCompositorBlurModeChanged: root.pushHyprlandLayerRules()
     readonly property bool opaqueWindows: Config.options.appearance.blur?.opaqueWindows ?? false
@@ -348,7 +446,7 @@ Singleton {
     property bool _blurLayerRulesPending: false
 
     function scheduleBlurUpdate() {
-        if (!Config.ready)
+        if (!Config.ready || root._isSettingsApp)
             return;
         root._blurUpdatePending = true;
         if (!hyprlandBlurTimer.running && !hyprlandBlurProcess.running)
@@ -365,6 +463,14 @@ Singleton {
             if (!HyprlandData.onHyprland) return;
             if (!Config.ready || (!root._blurUpdatePending && !root._blurLayerRulesPending) || hyprlandBlurProcess.running)
                 return;
+            // Wait until an external config batch (preset apply) finishes so
+            // Hyprland never receives a transient `blur = false` while
+            // `appearance.transparency` and `background.widgets.tintOpacity`
+            // are half-applied.
+            if (Config.applyingExternal) {
+                hyprlandBlurTimer.restart();
+                return;
+            }
             const script = (root._blurUpdatePending ? root.blurConfigScript : "")
                 + (root._blurLayerRulesPending ? " " + root.getLayerRulesScript() : "");
             root._blurUpdatePending = false;
@@ -422,6 +528,10 @@ Singleton {
     // stays wide. A higher configured threshold still wins.
     readonly property real bodyAlpha: Math.max(0, 1 - root.backgroundTransparency)
     readonly property real islandIgnoreAlpha: Math.min(root.shellTransparent ? Math.max(root.ignoreAlpha, 0.65 * root.bodyAlpha) : 1, Math.max(0, root.bodyAlpha - 0.01))
+    // Fullscreen panels (topLayer, vertical bar): keep the wrapped frame and its antialiased
+    // corners above the same blur threshold. A property, so toggling the frame re-pushes the rules.
+    readonly property real panelIgnoreAlpha: root.shellTransparent && (Config.options?.appearance?.fakeScreenRounding ?? 1) === 3
+        ? Math.min(root.layerIgnoreAlpha, Math.max(0, root.bodyAlpha - 0.01)) : root.layerIgnoreAlpha
 
     // The dock's tray is colLayer0 (background transparency): hold the threshold just
     // under it, as for the bar, or every antialiased edge of its widgets blurs too and
@@ -490,7 +600,10 @@ Singleton {
         for (const screen of Object.keys(root.widgetSelfBlurScreens)) {
             const blur = (root.backgroundWidgetsTranslucent || root.desktopGlassScreens[screen] === true) && root.widgetSelfBlurScreens[screen] !== true;
             out += "hl.layer_rule({ name = 'ii:appearance:background-widgets:" + screen + "', match = { namespace = '^quickshell:backgroundWidgets:" + screen + "$' }, blur = "
-                + (blur ? "true" : "false") + ", ignore_alpha = " + root.backgroundWidgetsIgnoreAlpha + " }) ";
+                + (blur ? "true" : "false") + ", ignore_alpha = " + root.backgroundWidgetsIgnoreAlpha + " }) "
+                // Liquid Glass steps aside with the blur (integrations/hyprglass/panels.lua).
+                + "if ii_set_liquid_glass_layer_hidden then ii_set_liquid_glass_layer_hidden('quickshell:backgroundWidgets:" + screen + "', "
+                + (root.widgetSelfBlurScreens[screen] === true ? "true" : "false") + ") end ";
         }
         return out;
     }
@@ -510,7 +623,7 @@ Singleton {
         // the screen. Surfaces that blur on purpose (session, task view, workspace overlay,
         // media mode, desktop widgets) keep their own rules.
         const panelBlur = root.shellTransparent ? "true" : "false";
-        script += "hl.layer_rule({ name = 'ii:appearance:panels', match = { namespace = '^quickshell:(topLayer|verticalBar)$' }, blur = " + panelBlur + " }) ";
+        script += "hl.layer_rule({ name = 'ii:appearance:panels', match = { namespace = '^quickshell:(topLayer|verticalBar)$' }, blur = " + panelBlur + ", ignore_alpha = " + root.panelIgnoreAlpha + " }) ";
         if (root.popupBlurEnabled) {
             var popupA = root.popupIgnoreAlpha;
             script += "hl.layer_rule({ name = 'ii:appearance:popup-family', match = { namespace = 'quickshell:.*[pP]opup' }, blur = true, blur_popups = true, ignore_alpha = " + popupA + " }) ";
@@ -520,7 +633,10 @@ Singleton {
             script += "hl.layer_rule({ name = 'ii:appearance:popup', match = { namespace = 'quickshell:popup' }, blur = false, blur_popups = false, ignore_alpha = 0.5 }) ";
         }
         script += "hl.layer_rule({ name = 'ii:appearance:bar', match = { namespace = 'quickshell:bar' }, blur = " + panelBlur + ", xray = " + xray + ", ignore_alpha = " + barA + " }) ";
-        script += "hl.layer_rule({ name = 'ii:appearance:dock', match = { namespace = 'quickshell:dock' }, blur = " + panelBlur + ", xray = " + xray + ", ignore_alpha = " + root.dockIgnoreAlpha + " }) ";
+        // order 1: under the other overlay surfaces. The dock and the island share a layer
+        // and the default order, so whichever was mapped last covered the other - and a tall
+        // island dashboard lost its last rows behind the dock.
+        script += "hl.layer_rule({ name = 'ii:appearance:dock', match = { namespace = 'quickshell:dock' }, blur = " + panelBlur + ", xray = " + xray + ", ignore_alpha = " + root.dockIgnoreAlpha + ", order = 1 }) ";
         script += "hl.layer_rule({ name = 'ii:appearance:island', match = { namespace = 'quickshell:floatingNotch' }, blur = " + panelBlur + ", xray = " + xray + ", ignore_alpha = " + root.islandIgnoreAlpha + " }) ";
         // The sidebars' body is colLayer0 too: the island's threshold keeps their
         // antialiased edges from blurring into a 1px ring.
@@ -538,7 +654,7 @@ Singleton {
         // compositor blur would hit only the pixels above ignore_alpha and carve
         // sharp holes into it. So blur follows the design that is selected.
         script += "hl.layer_rule({ name = 'ii:appearance:media-mode', match = { namespace = 'quickshell:mediaMode' }, blur = " + (root.mediaModeImmersive ? "false" : "true") + " }) ";
-        script += "hl.layer_rule({ name = 'ii:appearance:corners', match = { namespace = 'quickshell:screenCorners' }, order = 10 }) ";
+        script += "hl.layer_rule({ name = 'ii:appearance:corners', match = { namespace = 'quickshell:screenCorners' }, order = 10, animation = 'fade' }) ";
         script += "hl.layer_rule({ name = 'ii:appearance:session', match = { namespace = 'quickshell:session' }, blur = true, ignore_alpha = 0.0 }) ";
         script += "hl.layer_rule({ name = 'ii:appearance:task-view', match = { namespace = 'quickshell:wTaskView' }, blur = true, ignore_alpha = 0.0 }) ";
         script += "hl.layer_rule({ name = 'ii:appearance:overview-transition', match = { namespace = 'quickshell:overviewWindowTransition' }, blur = false }) ";
@@ -566,7 +682,7 @@ Singleton {
     }
 
     function pushHyprlandLayerRules() {
-        if (Config.ready) {
+        if (Config.ready && !root._isSettingsApp) {
             root._blurLayerRulesPending = true;
             if (!hyprlandBlurTimer.running && !hyprlandBlurProcess.running)
                 hyprlandBlurTimer.start();
@@ -574,6 +690,7 @@ Singleton {
     }
 
     onIgnoreAlphaChanged: root.pushHyprlandLayerRules()
+    onPanelIgnoreAlphaChanged: root.pushHyprlandLayerRules()
     onBarIgnoreAlphaChanged: root.pushHyprlandLayerRules()
     onDockIgnoreAlphaChanged: root.pushHyprlandLayerRules()
     onBackgroundWidgetsRulesChanged: root.pushHyprlandLayerRules()
@@ -644,7 +761,7 @@ Singleton {
 
     function applyHyprlandRules() {
         if (!HyprlandData.onHyprland) return;
-        if (!Config.ready || root._isApplyingRules)
+        if (!Config.ready || root._isApplyingRules || root._isSettingsApp)
             return;
         root._isApplyingRules = true;
         hyprlandRuleCooldownTimer.restart();
@@ -662,6 +779,8 @@ Singleton {
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { gaps_out = '" + Config.options.appearance.gapsOut + "' } })"]);
         }
 
+        if (!(Config.options.appearance.appLaunchAnimation?.managed ?? true))
+            return;
         let wsStyle = (Config.options.background?.parallax?.vertical ?? false) ? "slidevert" : "slide";
         Quickshell.execDetached(["hyprctl", "eval", "hl.animation({ leaf = 'workspaces', enabled = true, speed = 7, bezier = 'menu_decel', style = '" + wsStyle + "' })"]);
     }
@@ -670,6 +789,8 @@ Singleton {
         target: HyprlandConfig
         function onReloaded() {
             root.applyHyprlandBorder();
+            // Not left to the cooldown: a reload brings the glass back, also over a game.
+            root.scheduleBlurUpdate();
             if (root._isApplyingRules) {
                 root._rulesReapplyPending = true;
                 return;
@@ -681,7 +802,7 @@ Singleton {
     Timer {
         id: startupRoundingTimer
         interval: 1500
-        running: Config.ready
+        running: Config.ready && !root._isSettingsApp
         repeat: false
         onTriggered: {
             root.applyHyprlandRules();
@@ -698,7 +819,7 @@ Singleton {
         : root.gapsIn
     onEffectiveGapsInChanged: {
         if (!HyprlandData.onHyprland) return;
-        if (Config.ready) {
+        if (Config.ready && !root._isSettingsApp) {
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { gaps_in = '" + root.effectiveGapsIn + "' } })"]);
         }
     }
@@ -706,7 +827,7 @@ Singleton {
     property int gapsOut: Config.options.appearance.gapsOut ?? 5
     onGapsOutChanged: {
         if (!HyprlandData.onHyprland) return;
-        if (Config.ready) {
+        if (Config.ready && !root._isSettingsApp) {
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { gaps_out = '" + gapsOut + "' } })"]);
         }
     }
@@ -1196,6 +1317,11 @@ Singleton {
         property real wallpaperSelectorSortDialogWidth: 280
         property real wallpaperSelectorItemMargins: 8
         property real wallpaperSelectorItemPadding: 6
+        // Where the widget corner slider ends: a full circle for a square widget.
+        readonly property int dockMaxWidgetRadius: Math.max(30, Math.ceil(dockButtonSize / 2))
+        // The tightest icon spacing that still leaves 2 px between neighbours (DockContent).
+        readonly property int dockMinIconSpacing: 2 - 2 * Math.max(1, Math.round((Config.options?.dock.height ?? 60) * 0.2) - 2)
+        readonly property real dockIconSpacing: Math.max(dockMinIconSpacing, Config.options?.dock.iconSpacing ?? 0)
         property int dockButtonSize: Math.round((Config.options?.dock.height ?? 60) * 0.85)
     }
 

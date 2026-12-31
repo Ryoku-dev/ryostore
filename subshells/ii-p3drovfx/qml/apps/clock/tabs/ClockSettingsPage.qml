@@ -8,6 +8,8 @@ import "../../../modules/common/functions"
 import "../../../modules/common/widgets"
 import "../components"
 import "../reminders"
+import "../../../services" as Shell
+import "../../../services"
 
 /**
  * Every clock option in one place: the app, alarms, the bar popup, world clocks, timers
@@ -279,9 +281,9 @@ Rectangle {
                         onClicked: {
                             const custom = root.sounds.custom?.alarm ?? "";
                             if (custom.length > 0)
-                                SoundService.previewFile(custom);
+                                Shell.SoundService.previewFile(custom);
                             else
-                                SoundService.preview(root.sounds.theme, "alarm-clock-elapsed");
+                                Shell.SoundService.preview(root.sounds.theme, "alarm-clock-elapsed");
                         }
                     }
                     Toggle {

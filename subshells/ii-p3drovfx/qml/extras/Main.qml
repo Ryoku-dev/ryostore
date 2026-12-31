@@ -17,7 +17,7 @@ import "../services/outlookIcsImport"
 import "../services/remindersSync"
 import "../services/tabletButtons"
 import "../services/videoColorSampler"
-import "../services/calendarSubscriptions"
+import "../services/calendarImports"
 import "../services/healthService"
 import "../services/touchGestureService"
 import "../services/bedtimeService"
@@ -477,6 +477,14 @@ Scope {
             PhoneContactsService.available;
             PhoneScrcpyService.available;
         }
+        // Countdowns the widget kept in the settings move to their own file.
+        if ((o?.background?.widgets?.people_countdowns?.events?.length ?? 0) > 0)
+            SpecialDates.ready;
+        // Answers the calendar app's wellbeing page and keeps the break widget's session.
+        if ((o?.calendarApp?.enable ?? true) || (o?.background?.widgets?.wellbeing_break?.enable ?? false))
+            WellbeingService.sessionStart;
+        if (o?.calendar?.dashboard?.automations ?? true)
+            StudyAutomations.enabled;
         if (o?.localMedia?.enabled) {
             LocalMediaService.hasSession;
             LocalMediaSelection.lastSelectionDescription;

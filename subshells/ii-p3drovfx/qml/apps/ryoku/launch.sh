@@ -64,12 +64,44 @@ forward() {
     sed -n "s#^\(\(singleton \)\{0,1\}[A-Za-z_][A-Za-z0-9_]* [0-9.]* \)\([^ /]*\.qml\)\$#\1$2/\3#p" "$1"
 }
 
+# Link every folder of $1 into $2, except the names that follow.
+links() {
+    from=$1 to=$2
+    shift 2
+    for dir in "$from"/*/; do
+        dir=${dir%/}
+        case " $* " in *" ${dir##*/} "*) continue ;; esac
+        [ -d "$to/${dir##*/}" ] && [ ! -L "$to/${dir##*/}" ] && continue
+        ln -sfn "$dir" "$to/${dir##*/}"
+    done
+}
+
+# services/<name>/qmldir names one service one folder up. Where the apps have a
+# slim stand-in for it, the folder's qmldir names that one instead.
+slim_folders() {
+    for dir in "$qml"/services/*/; do
+        dir=${dir%/}
+        line=$(sed -n 's#^singleton \([A-Za-z0-9_]*\) \([0-9.]*\) \.\./\([A-Za-z0-9_]*\.qml\)$#\1 \2 \3#p' "$dir/qmldir" 2>/dev/null)
+        [ -n "$line" ] || continue
+        set -- $line
+        [ -f "$apps/services/$3" ] || continue
+        out=$cache/qml/services/${dir##*/}
+        [ -L "$out" ] && rm -f "$out"
+        mkdir -p "$out"
+        put "$out/qmldir" "singleton $1 $2 ../../apps/services/$3"
+    done
+}
+
 build() {
     mkdir -p "$cache/qml/modules/common" "$cache/qml/services" "$cache/qml/ryoku" "$cache/run" || exit 1
     ln -sfn "$apps" "$cache/qml/apps"
-    for dir in widgets functions models animations; do
-        ln -sfn "$qml/modules/common/$dir" "$cache/qml/modules/common/$dir"
-    done
+    # Everything of the item stays reachable by the path it has in the item; only
+    # the folders whose qmldir the apps replace are real folders here.
+    links "$qml" "$cache/qml" apps modules services ryoku
+    links "$qml/modules" "$cache/qml/modules" common
+    links "$qml/modules/common" "$cache/qml/modules/common"
+    links "$qml/services" "$cache/qml/services"
+    slim_folders
     put "$cache/qml/modules/common/qmldir" "$(forward "$apps/modules/common/qmldir" ../../apps/modules/common)"
     put "$cache/qml/services/qmldir" "$(forward "$apps/services/qmldir" ../apps/services)"
     put "$cache/qml/qmldir" "singleton GlobalStates 1.0 apps/GlobalStates.qml"

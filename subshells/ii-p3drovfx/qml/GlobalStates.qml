@@ -4,6 +4,7 @@ import "modules/common"
 import "modules/common/functions"
 import "services"
 import "ryoku"
+import "services/notes"
 import QtQuick
 import Quickshell
 import Quickshell.Hyprland
@@ -49,6 +50,13 @@ Singleton {
     // Immersive Media Mode's player options sheet; a global flag so IPC can open it for testing.
     property bool mediaModeImmersiveOptionsOpen: false
     property int widgetReStackTrigger: 0
+
+    /// Every lock says where it came from, with the QML call stack: an unexpected lock is
+    /// then traceable in the log (`qs log -c ii --log-times | grep -A12 "\[Lock\]"`).
+    function noteLock(source: string): void {
+        console.info(`[Lock] locking: ${source}`);
+        console.trace();
+    }
 
     function requestMediaMode(action = "toggle") {
         if (action !== "toggle" && action !== "open" && action !== "close")
@@ -108,9 +116,17 @@ Singleton {
     /// is closed is not lost.
     property string notesAppPendingNote: ""
 
-    function openNotes(noteId = "") {
+    function openNotes(noteId = ""): void {
         root.notesAppPendingNote = String(noteId ?? "");
         root.notesAppOpen = true;
+    }
+
+    function closeNotesApp(): void {
+        root.notesAppOpen = false;
+    }
+
+    function toggleNotesApp(): void {
+        root.notesAppOpen = !root.notesAppOpen;
     }
 
     /// The clock app window. Built on demand and destroyed on close, like the notes app.
@@ -179,12 +195,18 @@ Singleton {
 
     /// The System Health window (Ctrl+Super+H), built on demand like the clock app.
     property bool healthAppOpen: false
+    onHealthAppOpenChanged: {
+        if (healthAppOpen && !(Config.options?.health?.enable ?? true))
+            healthAppOpen = false;
+    }
     /// A tab the health app should land on when it opens, consumed on arrival.
     property string healthAppPendingTab: ""
     /// A finding the health app should open in its sheet on arrival ("unit:user:x.service").
     property string healthAppPendingFinding: ""
 
     function openHealthApp(tab = "", findingId = ""): void {
+        if (!(Config.options?.health?.enable ?? true))
+            return;
         root.healthAppPendingTab = String(tab ?? "");
         root.healthAppPendingFinding = String(findingId ?? "");
         root.healthAppOpen = true;
@@ -192,6 +214,12 @@ Singleton {
 
     function openEmailApp(tab = "", composeTo = "", composeSubject = ""): void {
         root.callAppHost("openEmailApp", [tab, composeTo, composeSubject]);
+    }
+    function openEmailMessage(account = "", messageId = ""): void {
+        root.callAppHost("openEmailMessage", [account, messageId]);
+    }
+    function openCalendarDashboard(fn = "openDashboard", arg = ""): void {
+        root.callAppHost("openCalendarDashboard", [fn, arg]);
     }
     function openCalendarApp(dateStr = "", mode = ""): void {
         root.callAppHost("openCalendarApp", [dateStr, mode]);
@@ -203,15 +231,41 @@ Singleton {
         root.callAppHost("openFileManagerApp", [path, newTab]);
     }
 
-    /// The ii Vitals window (Super+H), built on demand like the clock app.
     property bool vitalsAppOpen: false
-    /// A page the vitals app should land on when it opens, consumed on arrival.
     property string vitalsAppPendingPage: ""
 
     function openVitalsApp(page = ""): void {
         root.vitalsAppPendingPage = String(page ?? "");
         root.vitalsAppOpen = true;
     }
+
+    function closeVitalsApp(): void {
+        root.vitalsAppOpen = false;
+    }
+
+    function toggleVitalsApp(): void {
+        root.vitalsAppOpen = !root.vitalsAppOpen;
+    }
+
+    // The item ships none of ii's calculator, programs, monitor, weather, camera,
+    // music, text editor or video apps.
+    // Their switches are off and these do nothing; the names stay for the callers.
+    function openCameraApp() {}
+    function openMusicApp() {}
+    function openTextEditorApp(path = "") {}
+    function openVideoApp(path = "") {}
+    function openCalculatorApp(page = "", expression = ""): void {}
+    function closeCalculatorApp(): void {}
+    function toggleCalculatorApp(): void {}
+    function openProgramsApp(desktopId = ""): void {}
+    function closeProgramsApp(): void {}
+    function toggleProgramsApp(): void {}
+    function openMonitorApp(page = ""): void {}
+    function closeMonitorApp(): void {}
+    function toggleMonitorApp(): void {}
+    function openWeatherApp(page = ""): void {}
+    function closeWeatherApp(): void {}
+    function toggleWeatherApp(): void {}
 
     property bool mediaControlsOpen: false
     property bool mediaControlsPinned: false
@@ -231,7 +285,7 @@ Singleton {
         root.oledSaverMonitors = [];
     }
     // The AOD draws one of its own clocks (AodClockFace) instead of the lock's widgets.
-    readonly property bool aodUsesClockFace: ["flip", "dial", "expressive", "dots", "analog", "info"].includes(Config.options?.oledSaver?.clockStyle ?? "widgets")
+    readonly property bool aodUsesClockFace: ["flip", "dial", "expressive", "dots", "analog", "info", "almanac", "petal"].includes(Config.options?.oledSaver?.clockStyle ?? "widgets")
     // Anti burn-in pixel shift for Always On Display (OLED saver).
     // Shifts widgets every minute to a nearby position to prevent OLED burn-in.
     property real aodBurnInShiftX: 0
@@ -276,6 +330,9 @@ Singleton {
     property var islandWindow: null
     property bool osdBrightnessOpen: false
     property bool osdVolumeOpen: false
+    // True while the interactive Android-style OSD window is active, so bar/corner
+    // scroll areas do not dismiss it when the pointer moves toward the OSD.
+    property bool osdInteractiveActive: false
     property bool oskOpen: false
     property bool overlayOpen: false
     property bool overviewOpen: false
@@ -400,15 +457,38 @@ Singleton {
     property bool regionSelectorOpen: false
     property bool searchOpen: false
     property bool screenLocked: false
-    // Shared transition clock for the bar and wrapped-frame visuals. Their
-    // PanelWindows stay mapped while this runs; each layer chooses fade or
-    // slide based on whether the wrapped frame is active.
-    // Also driven by Edit Mode's Lockscreen tab, so the bar leaves the way
-    // it does on a real lock instead of being torn down per tab switch.
-    property real lockBarTransitionProgress: lockLookActive ? 1.0 : 0.0
+    // Lock surfaces receive all input. Share only the visual hover position
+    // with the widget canvas on the same output, never clicks or key events.
+    property string lockHoverScreen: ""
+    property point lockHoverPosition: Qt.point(-1, -1)
+    // The real lock runs on every monitor. Keep the editor's preview clock
+    // separate so switching tabs never forces a dock or a notch open.
+    property var lockEdges: []
+    readonly property int lockEdgeDuration: Math.round(510 * Appearance.animMultiplier)
+    property real lockEdgeProgress: screenLocked ? 1 : 0
+    Behavior on lockEdgeProgress {
+        enabled: !Appearance.reducedMotion
+        NumberAnimation {
+            duration: root.lockEdgeDuration
+            easing.type: Easing.BezierSpline
+            easing.bezierCurve: [0.30, 0, 0.43, 1, 1, 1]
+        }
+    }
+    // Media mode normally unmaps entire panels. Restore them behind the lock
+    // and give them time to slide away before their loaders are released.
+    readonly property bool revealMediaEdges: mediaModeActive && !screenLocked
+        && (workspaceRestoreInProgress || lockEdgeProgress > 0)
+    property real mediaEdgeReveal: revealMediaEdges ? 1 : 0
+    Behavior on mediaEdgeReveal {
+        enabled: !root.revealMediaEdges && !root.screenLocked && !Appearance.reducedMotion
+        animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(root)
+    }
+    function mediaEdgeHideFor(screenName) {
+        return root.isMediaModeActiveForScreen(screenName) ? 1 - root.mediaEdgeReveal : 0;
+    }
+
+    property real lockBarTransitionProgress: editLockLayout ? 1 : 0
     Behavior on lockBarTransitionProgress {
-        // Use the non-overshooting effects curve for opacity. Spatial curves
-        // overshoot and make a fade look like an abrupt blink.
         animation: Appearance.animation.elementMoveSlow.numberAnimation.createObject(root)
     }
     // ── Bar widget lifecycle ─────────────────────────────────────────────
@@ -536,9 +616,8 @@ Singleton {
     property var activeLockContext: null
     signal remoteUnlockFinished(bool ok, string code)
     property bool screenTranslatorOpen: false
-    // Ripple signal: emitted by LockSurface on click, received by Background.qml
-    // (WlSessionLock and WlrLayershell panels can't directly share children)
-    signal lockScreenRipple(x: real, y: real)
+    // Normalized on the lock surface, consumed by the wallpaper on that output.
+    signal unlockRippleRequested(screenName: string, origin: point)
     // Asked for by the AI composer's screenshot button, answered by the region
     // selector. The composer has no way of reaching it otherwise: it is a
     // Scope in the shell tree, not a singleton.
@@ -934,6 +1013,8 @@ Singleton {
             root._lockBarPreviewScreen = "";
     }
     function lockBarProgressFor(screenName) {
+        if (root.screenLocked || root.lockEdgeProgress > 0)
+            return root.lockEdgeProgress;
         if (root._lockBarPreviewScreen !== "" && screenName !== root._lockBarPreviewScreen)
             return 0;
         return root.lockBarTransitionProgress;
@@ -993,16 +1074,26 @@ Singleton {
     // compositor's zones reads it to stay clear of the dock the way zone-respecting
     // ones do. `shown` is the thickness a full-width tray covers right now, pinned
     // or not: the top layer paints that tray as part of the wrapped frame.
+    // `length` is the dock's extent along its edge (0: unknown).
     // `concave` is the radius of the full-width rounded style's inward corners, which the
     // top layer draws at the ends of that tray.
-    function setDockInset(screenName, side, thickness, reserved, shown, concave) {
+    function setDockInset(screenName, side, thickness, reserved, shown, concave, revealed, blurExtent, length) {
         if (!screenName)
             return;
         const next = Object.assign({}, root.dockInsets);
         if (!side || !(thickness > 0))
             delete next[screenName];
         else
-            next[screenName] = { "side": side, "thickness": thickness, "reserved": reserved > 0 ? reserved : 0, "shown": shown > 0 ? shown : 0, "concave": concave > 0 ? concave : 0 };
+            next[screenName] = {
+                "side": side,
+                "thickness": thickness,
+                "reserved": reserved > 0 ? reserved : 0,
+                "shown": shown > 0 ? shown : 0,
+                "concave": concave > 0 ? concave : 0,
+                "revealed": !!revealed,
+                "blurExtent": blurExtent > 0 ? blurExtent : thickness,
+                "length": length > 0 ? length : 0
+            };
         root.dockInsets = next;
     }
 
@@ -1257,16 +1348,23 @@ Singleton {
         root.editModeMonitor = root._editRequestedMonitor !== "" ? root._editRequestedMonitor
             : (Hyprland.focusedMonitor?.name ?? Quickshell.primaryScreen?.name ?? "");
         root._editRequestedMonitor = "";
+        root._editKnownWindows = new Set(Array.from(HyprlandData.windowList ?? []).map(w => w.address));
         // Panels covering the desktop being edited close, and stay closed: the
         // sidebar open handlers refuse them for the length of the mode.
         root.policiesPanelOpen = false;
         root.dashboardPanelOpen = false;
         root.mediaControlsOpen = false;
-        if (!root._editKeepWorkspace)
+        root._editWorkspaceGuardArmed = false;
+        editWorkspaceGuardTimer.stop();
+        if (!root._editKeepWorkspace) {
             root._editClearWorkspace();
+            editWorkspaceGuardTimer.restart();
+        }
     }
 
     function _leaveEditMode() {
+        root._editWorkspaceGuardArmed = false;
+        editWorkspaceGuardTimer.stop();
         root._editKeepWorkspace = false;
         root.closeEditWidgetMenu();
         root.closeEditBarMenu();
@@ -1300,10 +1398,26 @@ Singleton {
     property var lockTempWorkspaces: ({})
     property int _editSavedWorkspace: 0
     property int _editTempWorkspace: 0
+    property int _editActiveWorkspace: 0
+    property bool _editWorkspaceGuardArmed: false
 
-    function _editClearWorkspace() {
-        root._editSavedWorkspace = 0;
-        root._editTempWorkspace = 0;
+    Timer {
+        id: editWorkspaceGuardTimer
+        // Wait for _editClearWorkspace()'s hyprctl batch to land before
+        // treating workspace changes on editModeMonitor as a user switch.
+        interval: 550
+        repeat: false
+        onTriggered: {
+            if (!root.editMode || root._editKeepWorkspace)
+                return;
+            root._editWorkspaceGuardArmed = true;
+            root._checkEditWorkspaceSwitched();
+        }
+    }
+
+    function _checkEditWorkspaceSwitched() {
+        if (!root.editMode || root._editKeepWorkspace)
+            return;
         const mon = root.editModeMonitor;
         if (mon === "")
             return;
@@ -1311,6 +1425,86 @@ Singleton {
         const ws = mData?.activeWorkspace?.id;
         if (ws === undefined || ws === null)
             return;
+        if (!root._editWorkspaceGuardArmed) {
+            if (root._editTempWorkspace !== 0 && ws === root._editTempWorkspace) {
+                editWorkspaceGuardTimer.stop();
+                root._editWorkspaceGuardArmed = true;
+            }
+            return;
+        }
+        const hasSpecial = (mData.specialWorkspace?.name ?? "") !== "";
+        const switchedAway = root._editActiveWorkspace !== 0 && ws !== root._editActiveWorkspace;
+        if (!hasSpecial && !switchedAway)
+            return;
+        const hasWindows = (HyprlandData.windowList ?? []).some(w => w.workspace?.id === ws && !w.pinned);
+        if (hasSpecial || hasWindows) {
+            // The user switched to another workspace that has windows (or
+            // opened a special workspace over the canvas): exit edit mode
+            // without yanking them back to the pre-edit workspace.
+            root._editSavedWorkspace = 0;
+            root._editTempWorkspace = 0;
+            root._editActiveWorkspace = 0;
+            root.editMode = false;
+        }
+    }
+
+    Connections {
+        target: HyprlandData
+        enabled: root.editMode && !root._editKeepWorkspace
+
+        function onMonitorsChanged() {
+            root._checkEditWorkspaceSwitched();
+        }
+    }
+
+    // The tablet's taskbar and app drawer stay in reach while editing, so an app can open
+    // under the mode's chrome. It ends the mode, and comes back with the user when the
+    // mode had parked the desktop on a workspace of its own. Dialogs the mode itself
+    // opens (a picture for a widget) are not apps, and neither is what was already open.
+    property var _editKnownWindows: null
+    readonly property var _editDialogClasses: /^(xdg-desktop-portal.*|zenity|kdialog|org\.kde\.kdialog)$/i
+
+    function _checkEditWindowOpened() {
+        if (!root.editMode || root._editKeepWorkspace || !PanelFamily.isTablet)
+            return;
+        const windows = Array.from(HyprlandData.windowList ?? []);
+        const known = root._editKnownWindows;
+        root._editKnownWindows = new Set(windows.map(w => w.address));
+        if (known === null)
+            return;
+        const ws = HyprlandData.monitors.find(m => m.name === root.editModeMonitor)?.activeWorkspace?.id;
+        const opened = windows.find(w => !known.has(w.address) && !w.pinned && w.workspace?.id === ws
+            && !root._editDialogClasses.test(w.class ?? "")
+            && !(w.class === "org.quickshell" && (w.title ?? "").startsWith("File Chooser")));
+        if (!opened)
+            return;
+        if (root._editSavedWorkspace !== 0 && ws === root._editTempWorkspace)
+            Quickshell.execDetached(["hyprctl", "dispatch",
+                `hl.dsp.window.move({ workspace = ${root._editSavedWorkspace}, follow = false, window = "address:${opened.address}" })`]);
+        root.editMode = false;
+    }
+
+    Connections {
+        target: HyprlandData
+        enabled: root.editMode && PanelFamily.isTablet
+        function onWindowListChanged() {
+            root._checkEditWindowOpened();
+        }
+    }
+
+    function _editClearWorkspace() {
+        root._editSavedWorkspace = 0;
+        root._editTempWorkspace = 0;
+        root._editActiveWorkspace = 0;
+        root._editActiveWorkspace = 0;
+        const mon = root.editModeMonitor;
+        if (mon === "")
+            return;
+        const mData = HyprlandData.monitors.find(m => m.name === mon);
+        const ws = mData?.activeWorkspace?.id;
+        if (ws === undefined || ws === null)
+            return;
+        root._editActiveWorkspace = ws;
         let batch = "";
         // A special workspace is summoned over the desktop; close it first,
         // as the lock does.
@@ -1334,7 +1528,7 @@ Singleton {
                     }],
                     windowList: HyprlandData.windowList || [],
                     allMonitors: HyprlandData.monitors || [],
-                    useWorkspaceMap: Config.options?.bar?.workspaces?.useWorkspaceMap ?? false,
+                    useWorkspaceMap: HyprlandData.workspaceMapActive,
                     workspaceMap: Config.options?.bar?.workspaces?.workspaceMap ?? [],
                     workspacesShown: Config.options?.bar?.workspaces?.shown || 10
                 });
@@ -1342,6 +1536,7 @@ Singleton {
                 batch += ` ; dispatch hl.dsp.focus {monitor="${mon}"} ; dispatch hl.dsp.focus {workspace=${temp}}`;
                 root._editSavedWorkspace = ws;
                 root._editTempWorkspace = temp;
+                root._editActiveWorkspace = temp;
             }
         }
         if (batch !== "")
@@ -1354,6 +1549,7 @@ Singleton {
         const temp = root._editTempWorkspace;
         root._editSavedWorkspace = 0;
         root._editTempWorkspace = 0;
+        root._editActiveWorkspace = 0;
         if (saved === 0 || mon === "")
             return;
         // Only put back a monitor still parked where the entry left it: a
@@ -1385,6 +1581,7 @@ Singleton {
         // the session menu cover it, media mode promotes the wallpaper over
         // everything, and Connect mode rebuilds the bar the mode will edit.
         function onScreenLockedChanged() {
+            root.lockHoverScreen = "";
             // The lock grabs the keyboard, so the Super release from Super+L
             // never reaches the workspaceNumber shortcut and superDown latches.
             root.superDown = false;
@@ -1418,8 +1615,19 @@ Singleton {
         }
 
         function onConnectModeActiveChanged() {
-            if (root.connectModeActive)
+            if (root.connectModeActive) {
+                if (PresetTransition.active || Config.applyingExternal) {
+                    // Switching to a Connect-mode preset while in Edit Mode:
+                    // keep Edit Mode open so the session is not dropped mid-swap
+                    // (which also avoids tearing down EditModeChromeSurface and
+                    // running workspace restore right next to TopLayer creation).
+                    root.editBarMenuOpen = false;
+                    root.editBarDragActive = false;
+                    root.clearEditBarHover(null);
+                    return;
+                }
                 root.editMode = false;
+            }
         }
     }
 
@@ -1851,7 +2059,18 @@ Singleton {
 
     /// The mirror session the dock widget drives: scrcpy running either as a
     /// normal window or launched through KDE Connect's lifecycle.
-    readonly property bool phoneMirrorRunning: PhoneScrcpyService.mirrorRunning || KdeConnectService.scrcpyRunning
+    // Read only once the shell exists. Qt gives up on creating a component 10 levels
+    // deep ("Component creation is recursing") and leaves that singleton without its
+    // functions; read here at creation, the phone services sat at the end of
+    // Config > Appearance > BarInteraction > GlobalStates and used the rest of it up.
+    readonly property bool phoneMirrorRunning: root._phoneServicesWanted
+        && (PhoneScrcpyService.mirrorRunning || KdeConnectService.scrcpyRunning)
+    property bool _phoneServicesWanted: false
+    Timer {
+        interval: 0
+        running: true
+        onTriggered: root._phoneServicesWanted = true
+    }
 
     IpcHandler {
         target: "pickColor"
@@ -2076,14 +2295,13 @@ Singleton {
         root.settingsOpen = true;
     }
 
+    function closeSettings() {
+        root.settingsOpen = false;
+    }
+
     /**
-     * Opens the settings window at a page, and optionally at a sub-page and a
-     * section within it.
-     *
-     * `sectionId` is the section's title, which is what the window already
-     * highlights by when a link inside settings points at one. It used to be
-     * accepted here and dropped on the floor, so every caller outside the
-     * settings window could only reach the top of a page.
+     * Opens the standalone settings app at a page, and optionally at a sub-page
+     * and a section within it.
      */
     function openSettingsPage(pageId, subPageId, sectionId) {
         const targetSubPage = subPageId || "";
@@ -2148,7 +2366,7 @@ Singleton {
             }],
             windowList: HyprlandData.windowList || [],
             allMonitors: HyprlandData.monitors || [],
-            useWorkspaceMap: Config.options?.bar?.workspaces?.useWorkspaceMap ?? false,
+            useWorkspaceMap: HyprlandData.workspaceMapActive,
             workspaceMap: Config.options?.bar?.workspaces?.workspaceMap ?? [],
             workspacesShown: Config.options?.bar?.workspaces?.shown || 10
         });
@@ -2266,6 +2484,60 @@ Singleton {
 
         function openSubPage(pageId: string, subPage: string): void {
             root.openSettingsPage(pageId, subPage || "");
+        }
+
+        function close(): void {
+            root.closeSettings();
+        }
+
+        // Lifecycle notifications & shell-side bridges from standalone apps/settingsApp/settings.qml
+        function notifyOpen(): void {
+            root.settingsOpen = true;
+        }
+
+        function notifyClosed(): void {
+            root.settingsOpen = false;
+        }
+
+        function setEditTab(tab: string): void {
+            if (root.editMode)
+                root.editTab = tab;
+        }
+
+        function setHubModePreview(enabled: string): void {
+            root.hubModePreview = (enabled === "true" || enabled === "1");
+        }
+
+        function toggleOledSaver(monitor: string): void {
+            root.toggleOledSaver(monitor || "");
+        }
+
+        function setOskOpen(enabled: string): void {
+            root.oskOpen = (enabled === "true" || enabled === "1");
+        }
+
+        function toggleSearchOnly(): void {
+            root.toggleSearchOnly();
+        }
+
+        function openEasyEffects(tab: string): void {
+            root.openEasyEffectsApp(tab || "");
+        }
+
+        function openUsage(tab: string): void {
+            root.openUsageApp(tab || "");
+        }
+
+        function openModes(tab: string): void {
+            root.openModesApp(tab || "");
+        }
+
+        function openHealth(tab: string): void {
+            root.openHealthApp(tab || "");
+        }
+
+        function openVitals(page: string): void {
+            root.openVitalsApp(page || "");
         }
 
     }
@@ -2504,15 +2776,8 @@ Singleton {
     readonly property bool zscrollLayoutActive: Persistent.states.hyprland.layout === "lua:zscroll"
 
     Connections {
-        target: Config.ready ? Config.options.bar : null
-        function onBarBackgroundStyleChanged() {
-            root.enforceSidebarStyle();
-        }
-    }
-
-    Connections {
-        target: Config.ready ? Config.options.sidebar : null
-        function onSidebarStyleChanged() {
+        target: ShellModePolicy
+        function onShouldForceDefaultChanged() {
             root.enforceSidebarStyle();
         }
     }
@@ -2638,6 +2903,15 @@ Singleton {
         default:
             return dashboardWidth;
         }
+    }
+
+    function sidebarKeepsBarVisibleFor(screenName: string, barEdge: string): bool {
+        if (!screenName)
+            return false;
+        // The target widths follow open state and physical side, including
+        // in inverted layouts. Floating panels have no sidebar target width.
+        return (barEdge !== "right" && root.effectiveLeftMonitor === screenName && root.leftSidebarTargetWidth > 0)
+            || (barEdge !== "left" && root.effectiveRightMonitor === screenName && root.rightSidebarTargetWidth > 0);
     }
 
     property real animatedLeftSidebarWidth: 0
@@ -2859,10 +3133,6 @@ Singleton {
 
     property bool dashboardPanelOpen: false // formerly sidebarRightOpen
     property bool policiesPanelOpen: false  // formerly sidebarLeftOpen
-    property bool dashboardOpenedByKeybind: false
-    property bool policiesOpenedByKeybind: false
-    readonly property bool sidebarKeepsBarVisible: (policiesPanelOpen && !policiesOpenedByKeybind)
-        || (dashboardPanelOpen && !dashboardOpenedByKeybind)
     property int dashboardWifiDialogOpenCount: 0
     property int dashboardBluetoothDialogOpenCount: 0
     readonly property bool dashboardWifiDialogOpen: dashboardWifiDialogOpenCount > 0
@@ -3085,7 +3355,7 @@ Singleton {
         return true;
     }
 
-    function toggleLeftSidebar(monitorName, fromKeybind) {
+    function toggleLeftSidebar(monitorName) {
         if (PanelFamily.nativeAppWindows) {
             if (root.leftSidebarHandler)
                 root.leftSidebarHandler(monitorName);
@@ -3095,26 +3365,23 @@ Singleton {
             root.policiesPanelOpen = false;
         } else {
             root.activeLeftSidebarMonitor = monitorName || Hyprland.focusedMonitor?.name || "";
-            root.policiesOpenedByKeybind = Boolean(fromKeybind);
             root.policiesPanelOpen = true;
         }
     }
 
-    function toggleRightSidebar(monitorName, fromKeybind) {
+    function toggleRightSidebar(monitorName) {
         if (root.dashboardPanelOpen) {
             root.dashboardPanelOpen = false;
         } else {
             root.activeRightSidebarMonitor = monitorName || Hyprland.focusedMonitor?.name || "";
-            root.dashboardOpenedByKeybind = Boolean(fromKeybind);
             root.dashboardPanelOpen = true;
         }
     }
 
-    function openLeftSidebar(monitorName, fromKeybind) {
+    function openLeftSidebar(monitorName) {
         if (PanelFamily.nativeAppWindows)
             return;
         root.activeLeftSidebarMonitor = monitorName || Hyprland.focusedMonitor?.name || "";
-        root.policiesOpenedByKeybind = Boolean(fromKeybind);
         root.policiesPanelOpen = true;
     }
 
@@ -3348,9 +3615,8 @@ Singleton {
         root.openRecents(name);
     }
 
-    function openRightSidebar(monitorName, fromKeybind) {
+    function openRightSidebar(monitorName) {
         root.activeRightSidebarMonitor = monitorName || Hyprland.focusedMonitor?.name || "";
-        root.dashboardOpenedByKeybind = Boolean(fromKeybind);
         root.dashboardPanelOpen = true;
     }
 
@@ -3619,8 +3885,6 @@ Singleton {
             if (Config.options.sidebar.position == "right" || Config.options.sidebar.position == "left") {
                 root.dashboardPanelOpen = false;
             }
-        } else {
-            root.policiesOpenedByKeybind = false;
         }
     }
 
@@ -3644,8 +3908,6 @@ Singleton {
             if (Config.options.sidebar.position == "right" || Config.options.sidebar.position == "left") {
                 root.policiesPanelOpen = false;
             }
-        } else {
-            root.dashboardOpenedByKeybind = false;
         }
     }
 
@@ -3748,14 +4010,14 @@ Singleton {
         name: "sidebarRightToggle"
         description: "Toggles right sidebar on press"
         onPressed: {
-            root.toggleRightSidebar("", true);
+            root.toggleRightSidebar();
         }
     }
     GlobalShortcut {
         name: "sidebarRightOpen"
         description: "Opens right sidebar on press"
         onPressed: {
-            root.openRightSidebar("", true);
+            root.openRightSidebar();
         }
     }
     GlobalShortcut {
@@ -3771,14 +4033,14 @@ Singleton {
         name: "sidebarLeftToggle"
         description: "Toggles left sidebar on press"
         onPressed: {
-            root.toggleLeftSidebar("", true);
+            root.toggleLeftSidebar();
         }
     }
     GlobalShortcut {
         name: "sidebarLeftOpen"
         description: "Opens left sidebar on press"
         onPressed: {
-            root.openLeftSidebar("", true);
+            root.openLeftSidebar();
         }
     }
     GlobalShortcut {

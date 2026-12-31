@@ -32,3 +32,7 @@ ShelfWidget1x1 1.0 ShelfWidget1x1.qml
 ShelfWidget1x2 1.0 ShelfWidget1x2.qml
 ShelfWidget2x1 1.0 ShelfWidget2x1.qml
 WaterReminderWidget 1.0 WaterReminderWidget.qml
+NeuralHydrationWidget 1.0 NeuralHydrationWidget.qml
+NeuralSearchWidget 1.0 NeuralSearchWidget.qml
+NeuralTideWidget 1.0 NeuralTideWidget.qml
+NeuralWaterCard 1.0 NeuralWaterCard.qml

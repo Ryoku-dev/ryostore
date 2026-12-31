@@ -5,24 +5,36 @@ import QtQuick
 import Quickshell
 import "../../services"
 import "."
-import "functions/devtools.js" as DevToolsEngine
 import "../../services/qrCode"
 
 Singleton {
     id: root
 
+    // Load the 20k-line devtools.js engine (and QrCode) only when a tool is
+    // actually executed or rendered — never during LauncherSearch.inlineMatches().
+    property var _engineComponent: null
+    property var _engineHost: null
+
+    function _ensureEngineHost(): var {
+        if (root._engineHost)
+            return root._engineHost;
+        if (!root._engineComponent)
+            root._engineComponent = Qt.createComponent(Qt.resolvedUrl("DevToolsEngineHost.qml"));
+        if (root._engineComponent.status === Component.Ready)
+            root._engineHost = root._engineComponent.createObject(root);
+        else
+            console.warn("[DevToolsRegistry] Failed to load DevToolsEngineHost:", root._engineComponent.errorString());
+        return root._engineHost;
+    }
+
     function qrColors(style: string, colors = ({})): var {
-        if (colors && Object.keys(colors).length > 0)
-            return DevToolsEngine.qrSvgResolveColors(style || QrCode.style, colors);
-        return QrCode.colors(style);
+        const host = root._ensureEngineHost();
+        return host ? host.qrColors(style, colors) : ({});
     }
 
     function qrSvg(visual: var, colors = ({}), options = ({})): string {
-        if (colors && Object.keys(colors).length > 0) {
-            const opts = Object.assign({}, options, { shapes: QrCode._shapesCache });
-            return DevToolsEngine.qrSvg(visual, colors, opts);
-        }
-        return QrCode.svg(visual, options?.style ?? "", options);
+        const host = root._ensureEngineHost();
+        return host ? host.qrSvg(visual, colors, options) : "";
     }
 
     readonly property var categories: [
@@ -1294,7 +1306,7 @@ Singleton {
             type: "analyzer",
             icon: "troubleshoot",
             description: Translation.tr("Strip ANSI codes and timestamps, collapse repeats, filter levels and summarize stack traces"),
-            keywords: ["log", "logs", "stack", "trace", "stacktrace", "traceback", "panic", "ansi", "journalctl", "quickshell"],
+            keywords: ["log", "logs", "stack", "trace", "stacktrace", "traceback", "panic", "ansi", "quickshell"],
             searchTerms: ["log reader", "log formatter", "stack trace reader", "python traceback", "qml warning", "strip ansi", "parse logs"],
             sampleInput: "\x1b[36m15:04:50.120\x1b[0m INFO  [server] Listening on :8080\n\x1b[33m15:04:51.005 WARN  [cache] Pool full, retrying\x1b[0m\n\x1b[33m15:04:51.410 WARN  [cache] Pool full, retrying\x1b[0m\n\x1b[33m15:04:51.820 WARN  [cache] Pool full, retrying\x1b[0m\n\x1b[31m15:04:52.300 ERROR [worker] Job #42 failed\x1b[0m\nTraceback (most recent call last):\n  File \"/usr/lib/python3/site-packages/celery.py\", line 47, in run\n    return fn(*args)\n  File \"/app/sync.py\", line 83, in run_sync\n    raise ValueError(\"bad url\")\nValueError: bad url\n15:04:53.150 WARN  file:///ui/Bar.qml:42:9: TypeError: null",
             defaultOptions: { level: "all", stripTimestamps: true, collapse: true, framesOnly: false },
@@ -1427,14 +1439,19 @@ Singleton {
     function defaultOptionsFor(tool): var {
         const base = Object.assign({}, tool?.defaultOptions ?? {});
         if (tool?.id === "qr_code") {
-            base.style = QrCode.style;
-            base.decoration = QrCode.decoration;
+            const host = root._ensureEngineHost();
+            if (host) {
+                const defaults = host.qrDefaults();
+                base.style = defaults.style;
+                base.decoration = defaults.decoration;
+            }
         }
         return base;
     }
 
     function run(toolId: string, input = "", options = {}): var {
-        return DevToolsEngine.runTool(toolId, input, options);
+        const host = root._ensureEngineHost();
+        return host ? host.runTool(toolId, input, options) : ({ output: "", error: "DevTools engine unavailable" });
     }
 
     function _normalizeText(text: string): string {
