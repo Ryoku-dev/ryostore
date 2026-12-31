@@ -1526,7 +1526,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "5eb2f0ab37218fad4a6dc1e2cd486943ea045c0a2086a38f026918f6974da9bb",
+      "sha256": "4e4ef355dac4a5de80bc5e7f1fa7d9ac2e156e4c7e625d907d9eca1321e89c4b",
       "size": 3080,
       "source": "item.toml"
     },
@@ -2030,8 +2030,8 @@
       "destination": "qml/modules/bar/Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0f66c5755a82b5092a21895c63d7d3b41413108bae20b603da2dedc06cb586b8",
-      "size": 1593,
+      "sha256": "7c9f7b460965a08c1e99e6c76931dfbaa63b42b840e06dbc75aba7788aafc3a8",
+      "size": 1614,
       "source": "qml/modules/bar/Bar.qml"
     },
     {
@@ -4086,8 +4086,8 @@
       "destination": "qml/modules/widgets/overview/OverviewWindow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "30ef182b911c3ca789d035c39d0e6539b530afd19f6eff93012b210bacdacd9d",
-      "size": 16326,
+      "sha256": "c1b00e493c75cc29a7758f8fdcf5e1dcd0525c3af9794c226c3acb601e7bcd66",
+      "size": 16356,
       "source": "qml/modules/widgets/overview/OverviewWindow.qml"
     },
     {
@@ -4102,8 +4102,8 @@
       "destination": "qml/modules/widgets/overview/ScrollingWorkspace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ec1368c089ef2cb237d7d0dbd4cbfdb9d656f456dd7932959ec7527e68406185",
-      "size": 40023,
+      "sha256": "e86c48b3c8020bad6748f53a0da5dc265b899294da6e5e5c52956f3152564074",
+      "size": 40053,
       "source": "qml/modules/widgets/overview/ScrollingWorkspace.qml"
     },
     {
@@ -4310,7 +4310,7 @@
   "id": "oxta",
   "parts": {
     "bar": {
-      "bytes": 20051661,
+      "bytes": 20051682,
       "files": [
         "data/fonts/IosevkaNerdFontMono-Regular.ttf",
         "data/fonts/OFL-Iosevka.txt",
@@ -4799,7 +4799,7 @@
       ]
     },
     "desktop": {
-      "bytes": 22356550,
+      "bytes": 22356631,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/oxta-ayu.json",
@@ -5968,7 +5968,7 @@
       ]
     },
     "overview/oxta-overview": {
-      "bytes": 1903524,
+      "bytes": 1903584,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -13725,5 +13725,5 @@
     "settingsWindow": "qml/modules/widgets/config/Main.qml",
     "standaloneBar": true
   },
-  "version": "0.3.0"
+  "version": "0.3.1"
 }

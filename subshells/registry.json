@@ -8099,16 +8099,8 @@
       "id": "oxta",
       "license": "AGPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "c83452508acba01daf919771b810ee0f751760bbc26fed46e69fe751c517fb0c",
+      "manifestSha256": "4f6fe4b5b5f1139ebfc22c21100e9354f493e13d0bf2cff53f6b7ab958585dfe",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.68,
-          "gpuMB": 136.8,
-          "launchesPerMin": 0.0,
-          "pssMB": 102.7,
-          "wakeupsPerSec": 98.4
-        },
-        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "0xta",
@@ -8116,7 +8108,7 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 20051661,
+          "bytes": 20051682,
           "files": 267,
           "name": "0xta"
         },
@@ -8186,7 +8178,7 @@
           "name": "Yoru"
         },
         "desktop": {
-          "bytes": 22356550,
+          "bytes": 22356631,
           "files": 538,
           "name": "0xta"
         },
@@ -8216,7 +8208,7 @@
           "name": "0xta OSD"
         },
         "overview/oxta-overview": {
-          "bytes": 1903524,
+          "bytes": 1903584,
           "files": 145,
           "name": "0xta Overview"
         },
@@ -8382,7 +8374,7 @@
       ],
       "upstream": "https://github.com/Axenide/Ambxst",
       "upstreamTracked": true,
-      "version": "0.3.0"
+      "version": "0.3.1"
     },
     {
       "accent": "#7aa2f7",

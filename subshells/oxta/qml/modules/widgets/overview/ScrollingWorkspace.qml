@@ -12,6 +12,7 @@ import "../../theme"
 import "../../services"
 import "../../components"
 import "../../../config"
+import "../../bar/workspaces"
 
 Item {
     id: root

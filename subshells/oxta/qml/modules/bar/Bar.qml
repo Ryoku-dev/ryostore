@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import "../globals"
 import "../../config"
+import "../services"
 
 PanelWindow {
     id: panel
