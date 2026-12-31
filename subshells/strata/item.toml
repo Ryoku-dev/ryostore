@@ -12,7 +12,13 @@ authors = ["Aryan Nitin Hinwar"]
 tags = ["subshell", "bar", "launcher"]
 origin = "ryoku-original"
 preview = "preview.webp"
-screenshots = []
+screenshots = [
+  "screenshots/01-settings.png",
+  "screenshots/02-launcher.png",
+  "screenshots/03-overview.png",
+  "screenshots/04-media.png",
+  "screenshots/05-power.png",
+]
 listed = false
 
 [access]
