@@ -693,6 +693,12 @@
       "class": "identical",
       "upstream": "assets/emojis.json"
     },
+    "qml/assets/fonts/LeagueGothic.ttf": {
+      "class": "adapter"
+    },
+    "qml/assets/fonts/OFL-LeagueGothic.txt": {
+      "class": "adapter"
+    },
     "qml/assets/fonts/phosphor/LICENSE": {
       "class": "adapter"
     },
@@ -892,7 +898,8 @@
       "class": "adapter"
     },
     "qml/modules/bar/Bar.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 1,
       "upstream": "modules/bar/Bar.qml"
     },
     "qml/modules/bar/BarBg.qml": {
@@ -1015,7 +1022,8 @@
       "upstream": "modules/components/BgShadow.qml"
     },
     "qml/modules/components/CarouselProgress.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 1,
       "upstream": "modules/components/CarouselProgress.qml"
     },
     "qml/modules/components/CircularControl.qml": {
@@ -1100,7 +1108,8 @@
       "upstream": "modules/components/UnifiedPanelEffect.qml"
     },
     "qml/modules/components/WavyLine.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 9,
       "upstream": "modules/components/WavyLine.qml"
     },
     "qml/modules/components/circular_wavy.frag": {
@@ -1523,7 +1532,8 @@
       "class": "adapter"
     },
     "qml/modules/sidebar/CodeBlock.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 2,
       "upstream": "modules/sidebar/CodeBlock.qml"
     },
     "qml/modules/sidebar/ModelSelectorPopup.qml": {
@@ -1760,7 +1770,8 @@
       "upstream": "modules/widgets/dashboard/wallpapers/SchemeSelector.qml"
     },
     "qml/modules/widgets/dashboard/wallpapers/WallpapersTab.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 31,
       "upstream": "modules/widgets/dashboard/wallpapers/WallpapersTab.qml"
     },
     "qml/modules/widgets/dashboard/wallpapers/palette.frag": {
@@ -1875,7 +1886,8 @@
       "upstream": "modules/widgets/overview/OverviewView.qml"
     },
     "qml/modules/widgets/overview/OverviewWindow.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 1,
       "upstream": "modules/widgets/overview/OverviewWindow.qml"
     },
     "qml/modules/widgets/overview/ScrollingOverview.qml": {
@@ -1883,7 +1895,8 @@
       "upstream": "modules/widgets/overview/ScrollingOverview.qml"
     },
     "qml/modules/widgets/overview/ScrollingWorkspace.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 1,
       "upstream": "modules/widgets/overview/ScrollingWorkspace.qml"
     },
     "qml/modules/widgets/overview/qmldir": {
@@ -1914,7 +1927,8 @@
       "upstream": "modules/widgets/presets/PresetsPopup.qml"
     },
     "qml/modules/widgets/presets/PresetsTab.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 2,
       "upstream": "modules/widgets/presets/PresetsTab.qml"
     },
     "qml/modules/widgets/presets/qmldir": {
@@ -1931,6 +1945,9 @@
     },
     "qml/modules/widgets/tools/qmldir": {
       "class": "adapter"
+    },
+    "qml/scripts/community_parts.py": {
+      "class": "ryoku-only"
     },
     "qml/translations/en.json": {
       "class": "patched",
@@ -1957,16 +1974,16 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1225,
+  "patchedLines": 1273,
   "revisions": {
     "Axenide/Ambxst": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2"
   },
   "schema": 1,
   "summary": {
-    "adapter": 116,
+    "adapter": 118,
     "identical": 216,
-    "patched": 30,
-    "ryoku-only": 31,
-    "transformed-only": 124
+    "patched": 38,
+    "ryoku-only": 32,
+    "transformed-only": 116
   }
 }
