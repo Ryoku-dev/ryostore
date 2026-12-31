@@ -78,8 +78,8 @@ NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,139}")
 COMMIT = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 # Qt reads a picture by its content, whatever its name says, so the content has to be that kind
-MAGIC = {"png": (0, b"\x89PNG"), "jpg": (0, b"\xff\xd8"), "jpeg": (0, b"\xff\xd8"), "gif": (0, b"GIF8"),
-         "webp": (8, b"WEBP"), "avif": (4, b"ftyp"), "bmp": (0, b"BM")}
+MAGIC = {"png": rb"\x89PNG", "jpg": rb"\xff\xd8", "jpeg": rb"\xff\xd8", "gif": rb"GIF8",
+         "webp": rb"RIFF.{4}WEBP", "avif": rb"\x00\x00\x00.ftypavi[fs]", "bmp": rb"BM"}
 
 
 class Refused(Exception):
@@ -193,8 +193,7 @@ def inert(name, body):
     """False for what a picture may not be: something else under its name, or an SVG that runs or reaches out."""
     kind = kind_of(name)
     if kind in MAGIC:
-        at, magic = MAGIC[kind]
-        return body[at:at + len(magic)] == magic
+        return re.match(MAGIC[kind], body, re.DOTALL) is not None
     if kind != "svg":
         return True
     try:

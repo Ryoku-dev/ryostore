@@ -357,10 +357,12 @@ class CommunityParts(unittest.TestCase):
                '<rect fill="url(&#104;ttp://x/a)"/>', '<style>rect{fill:\\75rl(a)}</style>', '<foreignObject/>']
         files = {f"bad{n}.svg": svg.format(body) for n, body in enumerate(bad)}
         files.update({"entity.svg": '<!DOCTYPE svg [<!ENTITY a "b">]>' + svg.format("&a;"), "fake.png": svg.format(""),
-                      "broken.svg": "<svg", "good.svg": svg.format('<a href="#g"/><rect fill="url(#g)"/>'
+                      "broken.svg": "<svg", "x.webp": "<!--aaaaWEBP-->" + svg.format(""),
+                      "x.avif": "<!--ftyp-->" + svg.format(""), "good.webp": b"RIFF\x00\x00\x00\x00WEBP",
+                      "good.avif": b"\x00\x00\x00 ftypavif", "good.svg": svg.format('<a href="#g"/><rect fill="url(#g)"/>'
                                                                     '<image href="data:image/png;base64,AAAA"/>')})
         commit = self.repo("ann/icons", files)
-        self.assertEqual(self.run_cli("pack", "icons", "ann/icons", "--commit", commit)["pack"]["files"], ["good.svg"])
+        self.assertEqual(self.run_cli("pack", "icons", "ann/icons", "--commit", commit)["pack"]["files"], ["good.avif", "good.svg", "good.webp"])
 
     def test_every_copy_in_an_item_is_this_file(self):
         for copy in (ROOT / "subshells").glob("*/**/community_parts.py"):
