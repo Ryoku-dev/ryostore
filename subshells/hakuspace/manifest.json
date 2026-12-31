@@ -1214,8 +1214,8 @@
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "f0e7881e256f28d9009543c60f31743453b57886170c9f371cab93401fdeb11d",
-      "size": 143278,
+      "sha256": "59989f0ba8a0aa178e12a8accd28692008e84f2e390141b15b2e754b91c21d37",
+      "size": 189714,
       "source": "preview.webp"
     },
     {
@@ -4822,16 +4822,16 @@
       "destination": "screenshots/hikai-1.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "4e08b186e2325a382b82c3005c06aff4d15fbf2848ba8eded28d27d280aaca2a",
-      "size": 91908,
+      "sha256": "59989f0ba8a0aa178e12a8accd28692008e84f2e390141b15b2e754b91c21d37",
+      "size": 189714,
       "source": "screenshots/hikai-1.webp"
     },
     {
       "destination": "screenshots/hikai-2.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "ac803b16ac97659047d262768cde7324ec8503d6b03045b916565e206db39d14",
-      "size": 95106,
+      "sha256": "f95b3615bfaf9dd26e70927d3ad8caac13ed7fef6f6e96faf3b94c1cd108f019",
+      "size": 84460,
       "source": "screenshots/hikai-2.webp"
     }
   ],
@@ -5423,7 +5423,7 @@
       ]
     },
     "desktop": {
-      "bytes": 5143782,
+      "bytes": 5277378,
       "files": [
         "adapters/qml/hakuspace/components/settings/AdvancedSettingsPage.qml",
         "adapters/qml/hakuspace/components/settings/CaptureSettingsPage.qml",
