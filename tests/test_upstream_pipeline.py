@@ -147,6 +147,30 @@ class PipelineTest(unittest.TestCase):
             self.assertTrue(any("qml/Own.qml:2" in line and "points at nothing" in line for line in report["todo"]), report["todo"])
             self.assertIn("// newest", (item / "qml/components/bar/new-shell/Main.qml").read_text())
 
+    def test_new_pictures_sounds_and_themes_are_taken_or_named(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root, upstream, item, args = make_port(Path(folder))
+            config = json.loads((item / CONFIG).read_text())
+            config["mappings"]["src/wall.png"] = "qml/assets/wall.png"
+            config["excluded"] = {"src/sf.ttf": "Its licence allows Apple devices only."}
+            (item / CONFIG).write_text(json.dumps(config))
+            (item / "screenshots").mkdir(exist_ok=True)
+            (item / "screenshots/copy.webp").write_bytes(b"the same picture")
+            git(root, "add", "."); git(root, "commit", "-m", "Follow a wallpaper")
+            git(root, "update-ref", "refs/remotes/origin/main", "HEAD")
+            (upstream / "themes").mkdir()
+            for name, data in {"src/wall.png": b"wall", "src/sf.ttf": b"font", "src/chime.ogg": b"chime",
+                               "themes/dusk.toml": b"a = 1", "src/renamed.webp": b"the same picture"}.items():
+                (upstream / name).write_bytes(data)
+            git(upstream, "add", "."); git(upstream, "commit", "-m", "Media")
+            with mock.patch.object(cli, "GitSource", side_effect=lambda cache, repo, branch, pins, fetch=True: GitSource(cache, repo, branch, pins, remote=str(upstream))):
+                self.assertEqual(cli.run(args), 0)
+            media = json.loads((item / "data/upstream/report.json").read_text())["media"]
+            self.assertEqual((media["theirs"], media["here"]), (5, 2))
+            self.assertEqual(media["left"], ["src/chime.ogg: no place in the port yet", "src/sf.ttf: Its licence allows Apple devices only.",
+                                             "themes/dusk.toml: no place in the port yet"])
+            self.assertIn("src/chime.ogg", (item / "data/upstream/UPDATE.md").read_text())
+
     def test_two_real_updates_keep_local_commit_credit_and_third_run_is_noop(self):
         spec = importlib.util.spec_from_file_location("pipeline_scaffold", REPO / "tools/new.py")
         scaffold = importlib.util.module_from_spec(spec)

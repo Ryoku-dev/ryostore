@@ -41,7 +41,7 @@ def record(plan: UpdatePlan, integration: Integration, contributors: list[dict])
             "candidate": plan.candidate, "acceptedRevision": plan.revision,
             "upstreams": [{"repo": u.repo, "previous": u.revision, "candidate": plan.heads.get(u.repo, u.revision),
                            "accepted": plan.revisions.get(u.repo, u.revision)} for u in integration.upstreams],
-            "disabled": plan.disabled, "needs": plan.needs, "settled": plan.settled, "uncarried": plan.uncarried, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
+            "disabled": plan.disabled, "needs": plan.needs, "settled": plan.settled, "uncarried": plan.uncarried, "media": plan.media, "blockers": plan.blockers, "conflicts": plan.conflicts, "todo": plan.todo,
             "warnings": plan.warnings, "adopted": plan.adopted, "new": plan.new, "changes": [_slim(row) for row in plan.changes],
             "upstreamCommits": plan.commits, "localCommits": contributors,
             "keybindingChanges": [_binding_change(row) for row in plan.binding_changes], "automaticMerge": False,
@@ -211,6 +211,9 @@ def description(report: dict, link: str) -> str:
         said += ", and nothing is left to merge by hand. Try it on a screen before you merge it"
     if needs := sorted({row["name"] for row in report.get("needs", [])}):
         said += ". It also wants things Ryoku does not ship, like " + ", ".join(map(inline, needs[:2]))
+    if new := report.get("media", {}).get("left"):
+        names = ", ".join(inline(row.split(": ")[0].rsplit("/", 1)[-1]) for row in new[:2])
+        said += f". {_many(len(new), 'new picture, sound, font or theme', 'new pictures, sounds, fonts or themes')} of theirs did not come over, like {names}."
     return f"{said}\n\nThe full list for you: {link}"
 
 
@@ -277,6 +280,11 @@ def _body(item_id: str, report: dict, room: int) -> str:
     if uncarried := report.get("uncarried", []):
         lines += _folded(_many(len(uncarried), "new upstream file") + " not carried",
                          ["They are new in a folder Ryoku owns, and nothing Ryoku has or gets names them.", "", *_listed(uncarried, 60)])
+    if (media := report.get("media", {})).get("theirs"):
+        lines += ["### Pictures, sounds, fonts and themes", "", f"The maker has {media['theirs']} of them and {media['here']} are here."]
+        if media["left"]:
+            lines += ["", "New since the last update and not here. Take each one along if its licence allows it:", "", *_listed(media["left"], 60)]
+        lines += [""]
     if shortcuts := [row for row in report["keybindingChanges"] if row["added"] or row["removed"]]:
         lines += _folded("Files with changed shortcut definitions", _listed(shortcuts, 60, lambda row: f"- {inline(row['new'])}: {len({r['definition'] for r in row['added']})} added or changed, {len({r['definition'] for r in row['removed']})} removed or changed"))
     lines += ["### Before accepting", "",

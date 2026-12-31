@@ -18,6 +18,7 @@ from .model import (ADAPTERS, CONFLICTS, LOCK, UNCARRIED, WATCH_READERS, Integra
                     local_path, lock_value)
 from .needs import new_needs
 from .shortcuts import OUTSIDE, describe, label, refresh, undecided
+from .source import blob_id
 from .transform import apply as transform
 
 
@@ -49,6 +50,7 @@ class UpdatePlan:
     settled: list[dict] = field(default_factory=list)
     needs: list[dict] = field(default_factory=list)
     uncarried: list[str] = field(default_factory=list)
+    media: dict = field(default_factory=dict)
 
     @property
     def advanced(self) -> bool:
@@ -102,6 +104,11 @@ def notice_path(path: str) -> bool:
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+# what a person sees or hears in a shell, apart from its code: pictures, films, sounds, fonts, colour themes and presets
+_MEDIA = re.compile(r"\.(png|jpe?g|webp|gif|svg|avif|bmp|ico|mp4|webm|ogg|oga|opus|wav|mp3|flac|ttf|otf|woff2?)$"
+                    r"|(^|/)(themes?|colou?r_?schemes?|schemes|presets)/.*\.(json|toml|ya?ml|conf|theme|colors|txt)$", re.I)
 
 
 class _Planner:
@@ -566,6 +573,31 @@ class _Planner:
         source = self.sources[repo]
         return getattr(source, "links", {}).get(source.head, {}).get(self.integration.upstream(repo).repo_path(path))
 
+    def media(self) -> None:
+        """How many pictures, sounds, fonts and themes the maker has, how many the item has, and each new one it
+        does not have, with why. None is left out without a line."""
+        have = {blob_id(data) for data in self.result.writes.values() if data is not None}
+        have |= {blob_id(path.read_bytes()) for path in self.item.rglob("*") if path.is_file() and not path.is_symlink()}
+        theirs = here = 0
+        left = []
+        for upstream in self.integration.upstreams:
+            source = self.sources[upstream.repo]
+            old = {oid for _, oid in source.files(upstream.revision).values()}
+            for path, (_, oid) in sorted(source.files(source.head).items()):
+                if not _MEDIA.search(path):
+                    continue
+                theirs += 1
+                inside = upstream.item_path(path)
+                key = self.integration.key(upstream.repo, path if inside is None else inside)
+                target = inside and self.locate(upstream.repo, inside)
+                # by content, so a copy under another name counts; by place, so Ryoku's edited copy does
+                if oid in have or target and (self.result.writes[target] is not None if target in self.result.writes
+                                              else local_path(self.item, target).exists()):
+                    here += 1
+                elif oid not in old:
+                    left.append(f"{key}: {self.integration.excluded(key) or 'no place in the port yet'}")
+        self.result.media = {"theirs": theirs, "here": here, "left": left}
+
     def owned_listings(self) -> dict[str, bytes]:
         """Upstream's text, as the port would read it, of each `qmldir` Ryoku keeps."""
         owned = {target: owner for target, owner in self.after.items() if target.endswith("qmldir") and self.integration.adapter(target)}
@@ -797,6 +829,7 @@ def plan_update(item: Path, integration: Integration, sources: dict, held: dict[
     planner.shortcuts()
     planner.needs()
     planner.adapter_gaps()
+    planner.media()
     planner.watches()
     planner.finish()
     result.revision = result.revisions[integration.repository]
