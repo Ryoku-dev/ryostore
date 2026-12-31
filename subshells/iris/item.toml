@@ -1,6 +1,6 @@
 id = "iris"
 name = "Shima"
-version = "4.0.8"
+version = "4.0.9"
 summary = "The iNiR shell by snowarch, all five families, running on Ryoku"
 description = "iNiR, its iRiS family and the Material, Waffle, NiHiL and ANSi families are made by snowarch and the iNiR contributors. Shima is their shell, changed only so it runs on top of Ryoku. Choose one family as your whole desktop, or take single iRiS parts: the Island bar, the dock, Spotlight, the Orbit overview, the wallpaper picker, the Control Center, desktop widgets, the volume and brightness display, the session screen, the shortcuts sheet or the password prompt."
 license = "GPL-3.0-only"
@@ -15,6 +15,9 @@ preview = "preview.webp"
 official = true
 screenshots = ["screenshots/families/iris.png", "screenshots/families/material.png", "screenshots/families/waffle.png", "screenshots/families/nihil.png", "screenshots/families/ansi.png", "screenshots/subshell/welcome.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/subshell/widgets.png", "screenshots/extras/notification.png", "screenshots/extras/clipboard.png", "screenshots/extras/cheatsheet.png"]
 
+
+downloadPaused = true
+downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."
 
 [access]
 network = "Panels you open fetch from the net: wallpaper sites, news, anime, lyrics, music and video search, and the AI chat with your own keys."

@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import inir
 import inir.services
 import inir.modules.common
@@ -40,7 +41,8 @@ ColumnLayout {
     }
 
     Repeater {
-        model: Network.wifiEnabled ? root.networks : []
+        // Kept row by row: a scan that ends would build them all again, under whoever is typing a password.
+        model: ScriptModel { values: Network.wifiEnabled ? root.networks : [] }
         ColumnLayout {
             id: networkEntry
             required property var modelData
@@ -102,8 +104,17 @@ ColumnLayout {
                 }
             }
 
+            Loader {
+                active: networkEntry.asking && networkEntry.modelData.enterprise
+                visible: active
+                Layout.fillWidth: true
+                Layout.leftMargin: 10 * root.d
+                Layout.rightMargin: 4 * root.d
+                Layout.bottomMargin: 4 * root.d
+                sourceComponent: IrisSignInForm { network: networkEntry.modelData }
+            }
             RowLayout {
-                visible: networkEntry.asking
+                visible: networkEntry.asking && !networkEntry.modelData.enterprise
                 Layout.fillWidth: true
                 Layout.leftMargin: 10 * root.d
                 Layout.rightMargin: 4 * root.d
@@ -172,7 +183,7 @@ ColumnLayout {
                 interval: 0
                 onTriggered: password.forceActiveFocus()
             }
-            onAskingChanged: if (networkEntry.asking) focusLater.restart()
+            onAskingChanged: if (networkEntry.asking && !networkEntry.modelData.enterprise) focusLater.restart()
         }
     }
 

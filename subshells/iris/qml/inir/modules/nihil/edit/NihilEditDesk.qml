@@ -38,7 +38,7 @@ Scope {
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.namespace: "quickshell:nihil-edit"
             // The focused edit output owns the shortcuts until the editor closes, not just during its entrance.
-            WlrLayershell.keyboardFocus: !PolkitService.active && desk.holdsKeyboard
+            WlrLayershell.keyboardFocus: !PolkitService.active && !GlobalStates.filePickerOpen && desk.holdsKeyboard
                 ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             anchors { top: true; bottom: true; left: true; right: true }
 

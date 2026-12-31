@@ -40,6 +40,8 @@ QtObject {
         if (rule.width > 0) words.push(Math.round(rule.width * 100) + "%")
         if (rule.opacity < 1) words.push(Translation.tr("See-through"))
         if (rule.hidden) words.push(Translation.tr("Hidden from captures"))
+        if (rule.attention) words.push(rule.attention === "mark" ? Translation.tr("Only a mark") : Translation.tr("Comes forward"))
+        if (rule.grab) words.push(Translation.tr("Keeps the pointer inside"))
         return words.length > 0 ? words.join(", ") : Translation.tr("As usual")
     }
     function addApp(app: string): void {
@@ -70,6 +72,8 @@ QtObject {
             field("width", "level", Translation.tr("Width"), { from: 0.1, to: 1, step: 0.05, unit: "percent", fit: 0, fitLabel: "Automatic" })
             field("opacity", "level", Translation.tr("How solid"), { from: 0.3, to: 1, step: 0.05, unit: "percent" })
             field("hidden", "switch", Translation.tr("Hidden from captures"), { note: "Screenshots, recordings and screen sharing show a blank where its windows are" })
+            if (from.has("attention")) field("attention", "choice", Translation.tr("When it asks for attention"), { options: [["", Translation.tr("As usual")], ["focus", Translation.tr("Comes forward")], ["mark", Translation.tr("Only a mark")]], note: "A link opened, a new message. As usual lets Niri decide." })
+            if (from.has("grab")) field("grab", "switch", Translation.tr("Keeps the pointer inside"), { note: "While it has the focus, for games that let it slip to the other screen." })
             field("title", "text", Translation.tr("Only windows titled"), { placeholder: Translation.tr("Every window"), note: "Words its title holds, for one kind of window of the app" })
             out.push(root.row("rule." + app + ".gone", "action", "", { deep: true, danger: true, button: "Forget this app", run: () => { root.open = ""; from.put(app, null) } }))
         }

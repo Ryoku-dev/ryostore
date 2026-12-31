@@ -263,7 +263,8 @@ ContentPage {
         const right = JSON.stringify(Config.options?.material?.bar?.m3?.layouts?.rightLayout ?? [])
         if (left === JSON.stringify(["leftSidebarButton", "media", "workspaces"])
                 && middle === JSON.stringify(["docktoPanel"])
-                && right === JSON.stringify(["utilButtons", "weatherBar", "clockWidget", "systemIcons", "rightSidebarButton"]))
+                // A bar from before the battery joined it is still this one.
+                && right.replace('"batteryIndicator",', "") === JSON.stringify(["utilButtons", "weatherBar", "clockWidget", "systemIcons", "rightSidebarButton"]))
             return "compact"
         if (left === JSON.stringify(["media", "workspaces"])
                 && middle === JSON.stringify(["visualizer", "docktoPanel", "visualizer"])
@@ -342,7 +343,7 @@ ContentPage {
         if (value === "compact") {
             updates["material.bar.m3.layouts.leftLayout"] = ["leftSidebarButton", "media", "workspaces"]
             updates["material.bar.m3.layouts.middleLayout"] = ["docktoPanel"]
-            updates["material.bar.m3.layouts.rightLayout"] = ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "rightSidebarButton"]
+            updates["material.bar.m3.layouts.rightLayout"] = ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "batteryIndicator", "rightSidebarButton"]
         } else if (value === "showcase") {
             updates["material.bar.m3.layouts.leftLayout"] = ["media", "workspaces"]
             updates["material.bar.m3.layouts.middleLayout"] = ["visualizer", "docktoPanel", "visualizer"]
