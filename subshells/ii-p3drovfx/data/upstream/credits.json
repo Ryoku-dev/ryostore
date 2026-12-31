@@ -79,6 +79,26 @@
       "author": "carlos",
       "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
       "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "e86ec0f3d9505b25cc6e0634acbc543dbc1fc625",
+      "subject": "[catalogue] ii-p3drovfx: downloads open again"
+    },
+    {
+      "author": "carlos",
+      "sha": "6c4866a35b101c73498d7c69639645a84cf71fff",
+      "subject": "[subshells] ii-p3drovfx: no default-app offers that cannot be undone"
+    },
+    {
+      "author": "carlos",
+      "sha": "b4d2e9f32b8b15c1d4f553fff70790c53d52d7c2",
+      "subject": "[catalogue] ii-p3drovfx: shortcut ledger for the click-only helpers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6393787aec492cc5abe519285506fffb117795e0",
+      "subject": "[subshells] ii-p3drovfx 1.2.5: follow P3DROVFX to b729625, apps open again"
     }
   ],
   "schema": 1,
@@ -3766,6 +3786,42 @@
       "sha": "b72962513c8abd42add38139e1837ddd20915fac",
       "subject": "fix(wallpaper): fix wallpaper transition animation with animated wallpapers",
       "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b72962513c8abd42add38139e1837ddd20915fac"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "d91336672224b3b9edec67e57dbdcca032e96f78",
+      "subject": "fix(lock): land the unlock blur on zero so the depth effect comes back",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d91336672224b3b9edec67e57dbdcca032e96f78"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "0e66c412732c5ff60518fe9730d3a91bdc4dd1e8",
+      "subject": "fix(lock): keep lock-only widgets off the neural expressive lock screen",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/0e66c412732c5ff60518fe9730d3a91bdc4dd1e8"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "e2fce6965b0f14832d9815b8063da7ed27f059fe",
+      "subject": "fix(filemanager): resolve Steam launcher fallbacks and surface launch errors",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e2fce6965b0f14832d9815b8063da7ed27f059fe"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "2098725d20688f9a994c7eadefff744039b0f07f",
+      "subject": "fix(hyprland): persist shortcut edits to custom/keybinds.lua and release moved stock keys",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2098725d20688f9a994c7eadefff744039b0f07f"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "4e8d2d0cf3fc2cb94458966b341980cf72cb6303",
+      "subject": "fix(background): keep liquid glass and depth cutout active during parallax",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/4e8d2d0cf3fc2cb94458966b341980cf72cb6303"
+    },
+    {
+      "author": "P3DROVFX",
+      "sha": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
+      "subject": "fix(iiLink): clear stale quiet state on reconnect",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3eba68abad3c02b56f55e3919fb1854369ad6d0c"
     }
   ]
 }

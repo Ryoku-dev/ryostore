@@ -232,7 +232,7 @@
     "modules/settings/configs/power/ChargeLimit*.qml": "The charge limit pages; Ryoku owns power settings.",
     "services/IdleTimeouts.qml": "Rewrites hypridle.conf; Ryoku's Settings owns the lock and suspend timers.",
     "modules/settings/configs/power/IdleTimeoutsConfig.qml": "The page for those timers; Ryoku's Settings owns them.",
-    "scripts/hyprland/idle_timeouts.py": "Rewrites hypridle.conf; Ryoku owns it.",
+    "scripts/hyprland/idle_timeouts.py": "Rewrites the compositor's idle settings; Ryoku owns idle.",
     "modules/common/video/MpvEngine.qml": "Needs the compiled MpvPlayer plugin, which Ryoku does not ship; the player uses QtMultimedia.",
     "modules/common/video/VideoSeekPreview.qml": "Seek pictures from the same plugin.",
     "modules/common/video/tests/**": "Upstream's developer tests; the item never runs them.",
@@ -246,7 +246,6 @@
     "scripts/health/install-missing-libs.sh": "Installs or builds as root; the store refuses privilege escalation in item scripts.",
     "scripts/videos/build-mpv-wallpaper-plugin.sh": "Downloads, builds and installs a plugin; Ryogami owns the wallpaper.",
     "scripts/wallpapers/build-sand-transition-plugin.sh": "Downloads, builds and installs a plugin; Ryogami owns the wallpaper.",
-    "scripts/hyprland/idle_timeouts.py": "Rewrites the compositor's idle settings; Ryoku owns idle.",
     "scripts/iiLink/web/**": "A prebuilt minified web page the phone link serves; it cannot be screened or rebuilt here."
   },
   "identityExclusions": {},
@@ -966,7 +965,7 @@
     {
       "branch": "dev",
       "repo": "P3DROVFX/ii-p3drovfx",
-      "revision": "b72962513c8abd42add38139e1837ddd20915fac",
+      "revision": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
       "subdir": "dots/.config/quickshell/ii"
     },
     {

@@ -302,6 +302,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | iconPack IPC. This service publishes state and contextual controls. A status query has no visible keyboard action. |
 | dynamic / unnamed | not ported | excluded | iiLink IPC. This service publishes state and contextual controls. A status query has no visible keyboard action. |
+| dynamic / unnamed | not ported | excluded | phoneShare IPC. It reports the route or sends files the caller names; no visible keyboard action. |
 | dynamic / unnamed | not ported | excluded | ii-p3drovfx-kdeconnect IPC. This service publishes state and contextual controls. A status query has no visible keyboard action. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
@@ -666,7 +667,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call wellbeing takeBreak | ported | The loaded component exposes wellbeing.takeBreak() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | not ported | excluded | Rebuilds ii&#x27;s own Quickshell package; Ryoku ships and updates Quickshell, so the service is left out. |
 | dynamic / unnamed | not ported | excluded | todo IPC. Every method takes a payload supplied by the caller. |
-| dynamic / unnamed | not ported | excluded | phoneShare IPC. It reports the route or sends files the caller names; no visible keyboard action. |
 
 ## Upstream definitions
 
@@ -1155,8 +1155,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/IiLinkService.qml
 
-- L6511 `IpcHandler {`; keys: dynamic (4e81a7f11a734849)
-- L6751 `IpcHandler {`; keys: dynamic (d1bcc080add43b69)
+- L6515 `IpcHandler {`; keys: dynamic (4e81a7f11a734849)
+- L6755 `IpcHandler {`; keys: dynamic (d1bcc080add43b69)
 
 ### qml/services/KdeConnectService.qml
 

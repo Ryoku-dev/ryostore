@@ -83,6 +83,7 @@ HyprSubPage {
 
     function save() {
         if (!HyprlandBinds.commitDraft()) return;
+        HyprlandGui.saveTarget("keybinds");
         subPageRoot.goBack();
     }
 
@@ -269,6 +270,7 @@ HyprSubPage {
             onClicked: {
                 if (subPageRoot.isManaged) HyprlandBinds.removeBind(HyprlandBinds.editId);
                 else HyprlandBinds.releaseOnly(HyprlandBinds.editId, subPageRoot.combo);
+                HyprlandGui.saveTarget("keybinds");
                 subPageRoot.goBack();
             }
         }
