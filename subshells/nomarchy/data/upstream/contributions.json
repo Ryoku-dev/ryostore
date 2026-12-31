@@ -7,6 +7,11 @@
       "file": "data/colorschemes/nomarchy-retro-82.json"
     },
     {
+      "id": "nomarchy-bound",
+      "name": "Bound",
+      "file": "data/colorschemes/nomarchy-bound.json"
+    },
+    {
       "id": "nomarchy-catppuccin",
       "name": "Catppuccin",
       "file": "data/colorschemes/nomarchy-catppuccin.json"
@@ -30,6 +35,11 @@
       "id": "nomarchy-flexoki-light",
       "name": "Flexoki Light",
       "file": "data/colorschemes/nomarchy-flexoki-light.json"
+    },
+    {
+      "id": "nomarchy-giants",
+      "name": "Giants",
+      "file": "data/colorschemes/nomarchy-giants.json"
     },
     {
       "id": "nomarchy-gruvbox",
@@ -150,6 +160,12 @@
       "description": "Omarchy's Afterglow theme: its colours in dark mode and its window borders."
     },
     {
+      "id": "nomarchy-bound",
+      "name": "Bound",
+      "file": "data/presets/nomarchy-bound.json",
+      "description": "Omarchy's Bound theme: its colours in dark mode, a solid top bar and its window borders. Its window layout and bottom bar are not in yet."
+    },
+    {
       "id": "nomarchy-catppuccin",
       "name": "Catppuccin",
       "file": "data/presets/nomarchy-catppuccin.json",
@@ -178,6 +194,12 @@
       "name": "Flexoki Light",
       "file": "data/presets/nomarchy-flexoki-light.json",
       "description": "Omarchy's Flexoki Light theme: its colours in light mode and its window borders."
+    },
+    {
+      "id": "nomarchy-giants",
+      "name": "Giants",
+      "file": "data/presets/nomarchy-giants.json",
+      "description": "Omarchy's Giants theme: its colours in dark mode and its window borders."
     },
     {
       "id": "nomarchy-gruvbox",

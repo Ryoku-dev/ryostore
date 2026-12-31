@@ -54,7 +54,7 @@
   "appearance.background": {"icon":"","label":"Background","aliases":["background","wallpaper"]},
   "appearance.background.next": {"icon":"","label":"Next Theme Picture","when":"omarchy-theme-backgrounds has","action":"omarchy-theme-backgrounds next"},
   "appearance.background.get": {"icon":"","label":"Get This Theme's Pictures","action":"omarchy-theme-backgrounds get"},
-  "appearance.background.all": {"icon":"","label":"Get All Theme Pictures (133 MB)","action":"omarchy-theme-backgrounds get all"},
+  "appearance.background.all": {"icon":"","label":"Get All Theme Pictures (147 MB)","action":"omarchy-theme-backgrounds get all"},
   "appearance.background.videos": {"icon":"","label":"Get This Theme's Videos","when":"omarchy-theme-backgrounds videos-has","action":"omarchy-launch-floating-terminal-with-presentation 'omarchy-theme-backgrounds videos'"},
   "appearance.background.videos-all": {"icon":"","label":"Get All Theme Videos (129 MB)","action":"omarchy-launch-floating-terminal-with-presentation 'omarchy-theme-backgrounds videos all'"},
   "appearance.background.intros-on": {"icon":"󰐊","label":"Intro Videos On","when":"[[ -e ${XDG_STATE_HOME:-$HOME/.local/state}/ryoku/subshells/nomarchy/intros-off ]]","action":"omarchy-theme-backgrounds intros on"},

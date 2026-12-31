@@ -165,6 +165,10 @@ def get(wanted):
                 say(f"Stopped at {theme}/{name}: {error}")
                 return 1
         say(f"{len(todo)} pictures added.")
+    for theme in themes:  # CC BY pictures name their authors where a person gets them
+        if credits := CATALOG.get("credits", {}).get(theme):
+            say(f"{theme.title()} portraits: {'; '.join(credits)}. Links: "
+                f"https://github.com/{CATALOG['repo']}/blob/{CATALOG['commit']}/CREDITS.md")
     apply(current_theme())
     return 0
 

@@ -23,7 +23,10 @@ if sys.argv[1] == "get":
     print(repr(data[sys.argv[3]]))
 else:
     data[sys.argv[3]] = sys.argv[4]
-    json.dump(data, open(path, "w"))
+    tmp = f"{path}.{os.getpid()}"  # two can write at once, and a half-written mix is no JSON
+    with open(tmp, "w") as out:
+        json.dump(data, out)
+    os.replace(tmp, path)
 """
 
 

@@ -10,6 +10,15 @@
    "3-the-canyon.webp": "fab4d014af4e60e51ffd78ada6f09c5d1a7ce382a91cc52f9f4449d57bd89aa9",
    "4-the-observatory.webp": "29d3ac8b0148c31fe428982a18e3923d2f5eea74253f62576938cc7d2ba6d339"
   },
+  "bound": {
+   "1-bound.webp": "32a36b350c6999f7ee25108ddbfa9af5a8840fbd0a84f4fb2cf2f92f01fccde5",
+   "2-fox.webp": "6c9dc48dded477d46a5549c67cda50ee7d04f7dba90735709e066222c6c31774",
+   "3-trout.webp": "7805f3597a48ee02a7b673a322bb2fe1ad106725289408b29690baab8355d8db",
+   "4-heron.webp": "95d64cf682ad85ba993c793e1505060d200687fc8b91e851ef0820998ec17f46",
+   "5-night.webp": "b23726dfc60c43ebea7b4a4f369ec74ec33eb8d07f04c37e0c3d47ec7aa53218",
+   "6-hills.webp": "298bbaf3442e2768be00d8bd897f478827567c135f559c39608f6e2f245887ec",
+   "7-owl.webp": "db59312beb64e0cdb774939971b0a4d2fbc095b84e4df2d745175865f48a81b2"
+  },
   "catppuccin": {
    "2-waves.webp": "5fe347ef9814dbf1d5bc73a96381b8fe4908ed0f7e4293d2c3c8d860b46041ce",
    "3-blue-eye.webp": "70743c244575253b72f17978060f87239e0125575195f64e288479666129954a"
@@ -36,6 +45,19 @@
    "1-ink-orbit.webp": "aeb87b743377d5b7d4c6cf43aea53b94dfe26f29f406c01a523446c7c8017303",
    "2-arch-horizon.webp": "495e7448750628668ad4a426fc83fa7fd4f26888133da606f829be104e7d989c",
    "3-prism-eclipse.webp": "773677539e87d4576f8c64ed5fd7100b9d73cd38ea364aaac51b1c4eedd86807"
+  },
+  "giants": {
+   "01-alan-turing.webp": "4600a3927b6ce7a8fc222e1911fa95f252322d890f30363fcb595a4fd2bace81",
+   "02-claude-shannon.webp": "a52a045dc0f8148547910597244e3c4f2edd60c7971a12c04833a3e94177c8bc",
+   "03-john-von-neumann.webp": "629a13ff49dc31b6bf05db71865d3f09a4b7e9b097358ce2d7cd8646154150da",
+   "04-grace-hopper.webp": "fe8c449586a4ceb96014d92c24aead68a3475ce74f7c667d5be1bb25eebe7e47",
+   "05-frances-allen.webp": "849f765c068df7a448700c9104a7814d5e86f9dc844f8fd9320f2e29ea13b025",
+   "06-john-mccarthy.webp": "bc02da3d5f4e7dd27a66bda7927d29743d1e3f0ada5556a0ee674368808c3505",
+   "07-edsger-dijkstra.webp": "f7bc715238519148f7c15ba42f3f72607d3e77c638adb571da78f71e919159e5",
+   "08-tony-hoare.webp": "ef01ad874631909c10f67cc45458317ef4b09f39020f9c6f1467fc4f84debcf0",
+   "09-donald-knuth.webp": "11c660bc241b2d01b1005dc50df427db1e15675c6ee79b37f2e3ce304c33c2b4",
+   "11-ken-thompson.webp": "2730e8eec4142d41e466b07feb9a731ddc3de8a069ceca50ea6a583a219601a8",
+   "12-dennis-ritchie.webp": "c5f8351e2cbc66989d204e42cfe6349539cc63fd431ff816fbcff1a2cfe271db"
   },
   "gruvbox": {
    "1-the-backwater.jpg": "13cfc6ae370af984c08a820ff81b56a0febb0fbfe9712a6db128b94d14ecaac6",
@@ -142,5 +164,17 @@
    "2-white.webp": "ea8d54a92bb3cccd824219f88175b62a676ad4cd6a610563f63a847e3a61d79a",
    "3-white.webp": "913a5eed700b0635aad5e8d0dd9b0113447778392475d7c1bfb6202e7af71fbd"
   }
+ },
+ "credits": {
+  "giants": [
+   "Frances E. Allen by Rama, CC BY-SA 2.0 fr",
+   "John McCarthy by null0, CC BY-SA 2.0",
+   "Edsger Dijkstra by Andreas F. Borchert, CC BY-SA 4.0",
+   "Tony Hoare by Rama, CC BY-SA 2.0 fr",
+   "Donald Knuth by orcmid, CC BY 2.0",
+   "Dennis Ritchie by Denise Panyik-Dale, CC BY 2.0",
+   "Ken Thompson is an AI-made illustration after a photo by A.C.Diller, CC BY-SA 4.0",
+   "Alan Turing is an AI-made illustration"
+  ]
  }
 }

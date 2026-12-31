@@ -152,6 +152,8 @@ Item {
   property bool localPluginNeedsReload: false
   // Ryoku: the session lock is Ryoku's, so its state comes from Presence.
   property bool sessionLocked: Ryoku.Presence.locked
+  // A clock that ran down across a suspend reads old until its next tick.
+  onSessionLockedChanged: if (!sessionLocked) ClockSync.resync()
   property string _sessionLockPublisherId: ""
 
   Timer {

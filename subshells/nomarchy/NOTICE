@@ -65,6 +65,34 @@ from omacom/omarchy-themes-backgrounds (MIT). Pictures whose owner is plainly
 someone else (for example catppuccin/1-totoro.webp and
 lumon/01-united-in-severance.webp) are not offered.
 
+
+Giants theme portraits. The pictures of the Giants theme are fetched on a click like the rest, but the
+portraits inside them keep their own licences, not MIT. Wallpapers made from a CC BY-SA portrait are shared
+under that same licence. Edgar F. Codd's picture is not offered (a non-free portrait).
+
+- Alan Turing: AI-made illustration, reference photo by Elliott & Fry (public domain),
+  https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg
+- Claude Shannon: Bell Telephone Laboratories / Tekniska museet, public domain,
+  https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069.jpg
+- John von Neumann: Los Alamos National Laboratory, public domain,
+  https://commons.wikimedia.org/wiki/File:HD.3F.191_(11239892036).jpg
+- Grace Hopper: U.S. Navy / James S. Davis, public domain,
+  https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg
+- Frances E. Allen: Rama, CC BY-SA 2.0 fr (https://creativecommons.org/licenses/by-sa/2.0/fr/),
+  https://commons.wikimedia.org/wiki/File:Allen_mg_2541-c.jpg
+- John McCarthy: null0, CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/),
+  https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg
+- Edsger Dijkstra: Andreas F. Borchert, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/),
+  https://commons.wikimedia.org/wiki/File:Edsger_Dijkstra_1994.jpg
+- Tony Hoare: Rama, CC BY-SA 2.0 fr (https://creativecommons.org/licenses/by-sa/2.0/fr/),
+  https://commons.wikimedia.org/wiki/File:Sir_Tony_Hoare_IMG_5102.jpg
+- Donald Knuth: orcmid, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/),
+  https://commons.wikimedia.org/wiki/File:2012-06-16_Don_Knuth_on_An_Algorithmic_View_of_the_Universe.jpg
+- Ken Thompson: AI-made illustration, reference photo by A.C.Diller, CC BY-SA 4.0
+  (https://creativecommons.org/licenses/by-sa/4.0/), https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg
+- Dennis Ritchie: Denise Panyik-Dale, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/),
+  https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_(right)_Receiving_Japan_Prize.jpeg
+
 The Omarchy OSD's `osd` IPC target (plugins/osd/Osd.qml), which Ryoku answers
 itself, is `nomarchy-osd`; the omarchy-shell helpers and the app library's
 launch feedback call it there.

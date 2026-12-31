@@ -38,8 +38,9 @@ BarWidget {
     width: root.label !== "" ? implicitWidth : parent.width
     height: parent.height
     bar: root.bar
-    text: "\ue900"
-    fontFamily: root.themeMark ? Style.bar.iconFamily : "omarchy"
+    // Ryoku: Omarchy's mark needs its own font, which Ryoku does not ship: a plain menu sign.
+    text: root.themeMark ? "\ue900" : "\uf0c9"
+    fontFamily: root.themeMark ? Style.bar.iconFamily : (root.bar ? root.bar.fontFamily : Style.font.family)
     visualIconSize: root.themeMark ? Number(root.setting("markSize", Style.bar.iconSize)) : Style.bar.iconSize
     slotSize: Style.bar.iconSlot + visualIconSize - Style.bar.iconSize
     onPressed: function(button) { root.press(button) }
