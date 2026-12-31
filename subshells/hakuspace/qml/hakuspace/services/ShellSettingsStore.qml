@@ -347,4 +347,5 @@ QtObject {
             "hakuspace-settings-move", Env.legacySettingsFile, Env.configDir]
         onExited: root.settingsFile.reload()
     }
+    readonly property bool migrationPending: false
 }

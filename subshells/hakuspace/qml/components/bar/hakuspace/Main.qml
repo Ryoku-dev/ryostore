@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 import "../../../hakuspace/services"
 import "../../../hakuspace/components" as Components
+import "../../../hakuspace/components/agent" as Agent
+import "../../../hakuspace/components/imageeditor" as ImageEditing
 import "../../../hakuspace/components/base" as Base
 import "../../shared" as Shared
 
@@ -11,6 +13,7 @@ import "../../shared" as Shared
 Item {
     id: root
     required property var modelData
+    readonly property bool editing: UiState.activePanel === "imageEditor" && UiState.imageEditorScreenName === modelData.name
 
     Component.onCompleted: BarTransitionState.hostActive = true
     Component.onDestruction: BarTransitionState.hostActive = false
@@ -32,6 +35,30 @@ Item {
     Base.LifecycleLoader {
         requested: UiState.activePanel === "navigation" && UiState.navigationScreenName === root.modelData.name
         Components.NavigationPanel { modelData: root.modelData }
+    }
+    // HakuSpace's settings window (Super+. and the bar's own buttons).
+    Base.LifecycleLoader {
+        requested: UiState.settingsOpen && UiState.settingsScreenName === root.modelData.name
+        Components.SettingsPanel { modelData: root.modelData }
+    }
+    // Tensey Agent: the bottom-edge trigger and its panel. Nothing runs until the person starts it there.
+    Agent.AgentTrigger { modelData: root.modelData }
+    Base.LifecycleLoader {
+        requested: UiState.agentOpen && UiState.agentScreenName === root.modelData.name
+        Components.AgentPanel { modelData: root.modelData }
+    }
+    // The image editor, for a wallpaper, the avatar or any other picture.
+    Base.LifecycleLoader {
+        requested: root.editing && ImageEditor.mode !== "avatar" && ImageEditor.mode !== "wallpaper"
+        ImageEditing.ImageEditorOverlay { modelData: root.modelData }
+    }
+    Base.LifecycleLoader {
+        requested: root.editing && ImageEditor.mode === "avatar"
+        ImageEditing.AvatarEditorOverlay { modelData: root.modelData }
+    }
+    Base.LifecycleLoader {
+        requested: root.editing && ImageEditor.mode === "wallpaper"
+        ImageEditing.WallpaperEditorOverlay { modelData: root.modelData }
     }
     Shared.Utilities {}
     LazyLoader {

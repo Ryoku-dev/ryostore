@@ -6,6 +6,7 @@ import QtQuick
 // HakuMenu's window rows are not offered.
 QtObject {
     readonly property bool supported: false
+    readonly property bool installed: false
     readonly property bool barsEnabled: false
     readonly property bool canToggleBars: false
     readonly property bool canTiling: false

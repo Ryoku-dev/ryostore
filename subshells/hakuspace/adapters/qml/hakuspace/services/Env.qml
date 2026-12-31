@@ -23,6 +23,6 @@ QtObject {
     readonly property string themeDir: root.stateDir + "/theme"
     readonly property string stateDesktopIconsEnabled: root.stateDir + "/desktop.icons.enabled"
     readonly property string stateDesktopWidgetsLayout: root.stateDir + "/desktop.widgets.layout.json"
-    // Upstream's script folder. The item ships no scripts; nothing under it is run.
-    readonly property string binDir: ""
+    // Upstream's script folder: only the scripts carried as adapters are in it.
+    readonly property string binDir: Qt.resolvedUrl("../scripts").toString().replace("file://", "")
 }

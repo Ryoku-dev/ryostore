@@ -271,6 +271,9 @@
     "data/settings/hakuspace-settings.json": {
       "class": "ryoku-only"
     },
+    "qml/community_parts.py": {
+      "class": "ryoku-only"
+    },
     "qml/components/bar/hakuspace/Main.qml": {
       "class": "adapter"
     },
@@ -326,6 +329,9 @@
       "class": "adapter"
     },
     "qml/components/powerMenu/hakuspace-power/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/settingsWindow/Main.qml": {
       "class": "adapter"
     },
     "qml/components/shared/Utilities.qml": {
@@ -479,6 +485,10 @@
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/ActionMenuPanel.qml"
     },
+    "qml/hakuspace/components/AgentPanel.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/AgentPanel.qml"
+    },
     "qml/hakuspace/components/AppBarMenuPanel.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/AppBarMenuPanel.qml"
@@ -530,6 +540,10 @@
     "qml/hakuspace/components/RoundedScreen.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/RoundedScreen.qml"
+    },
+    "qml/hakuspace/components/SettingsPanel.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/SettingsPanel.qml"
     },
     "qml/hakuspace/components/TaskManagerHost.qml": {
       "class": "identical",
@@ -632,6 +646,90 @@
     "qml/hakuspace/components/actionmenu/qmldir": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/actionmenu/qmldir"
+    },
+    "qml/hakuspace/components/agent/AgentBackground.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/AgentBackground.qml"
+    },
+    "qml/hakuspace/components/agent/AgentSurface.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/AgentSurface.qml"
+    },
+    "qml/hakuspace/components/agent/AgentTrigger.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/AgentTrigger.qml"
+    },
+    "qml/hakuspace/components/agent/CharacterPose.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/CharacterPose.qml"
+    },
+    "qml/hakuspace/components/agent/ChatText.js": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/ChatText.js"
+    },
+    "qml/hakuspace/components/agent/WelcomeCharacter.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/WelcomeCharacter.qml"
+    },
+    "qml/hakuspace/components/agent/assets/background/cloud.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/cloud.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/confused.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/confused.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/head-static.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/head-static.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/head.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/head.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/listening.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/listening.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/responding.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/responding.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/resting.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/resting.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/poses/thinking.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/poses/thinking.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/ahoge.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/ahoge.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/bangs.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/bangs.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/body.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/body.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-back.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-back.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-left.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-left.svg"
+    },
+    "qml/hakuspace/components/agent/assets/background/welcome/hair-right.svg": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/agent/assets/background/welcome/hair-right.svg"
     },
     "qml/hakuspace/components/appbar/AppBarContent.qml": {
       "class": "patched",
@@ -996,6 +1094,50 @@
       "lines": 20,
       "upstream": "src/home/.config/quickshell/hakuspace/components/hakumenu/ThemeList.qml"
     },
+    "qml/hakuspace/components/imageeditor/AvatarEditorOverlay.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/AvatarEditorOverlay.qml"
+    },
+    "qml/hakuspace/components/imageeditor/AvatarFileChooser.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/AvatarFileChooser.qml"
+    },
+    "qml/hakuspace/components/imageeditor/ImageEditorAnnotationCanvas.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/ImageEditorAnnotationCanvas.qml"
+    },
+    "qml/hakuspace/components/imageeditor/ImageEditorCropOverlay.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/ImageEditorCropOverlay.qml"
+    },
+    "qml/hakuspace/components/imageeditor/ImageEditorGeometry.js": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/ImageEditorGeometry.js"
+    },
+    "qml/hakuspace/components/imageeditor/ImageEditorInspector.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/ImageEditorInspector.qml"
+    },
+    "qml/hakuspace/components/imageeditor/ImageEditorOps.js": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/ImageEditorOps.js"
+    },
+    "qml/hakuspace/components/imageeditor/ImageEditorOverlay.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/ImageEditorOverlay.qml"
+    },
+    "qml/hakuspace/components/imageeditor/ImageEditorToolbar.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/ImageEditorToolbar.qml"
+    },
+    "qml/hakuspace/components/imageeditor/ImageEditorWorkspace.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/ImageEditorWorkspace.qml"
+    },
+    "qml/hakuspace/components/imageeditor/WallpaperEditorOverlay.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/imageeditor/WallpaperEditorOverlay.qml"
+    },
     "qml/hakuspace/components/lock/InkDropletField.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/lock/InkDropletField.qml"
@@ -1062,17 +1204,237 @@
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/osd/LevelOsdContent.qml"
     },
+    "qml/hakuspace/components/settings/ActionLayerAnimationPreview.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/ActionLayerAnimationPreview.qml"
+    },
+    "qml/hakuspace/components/settings/AdvancedSettingsPage.qml": {
+      "class": "adapter"
+    },
+    "qml/hakuspace/components/settings/AgentContextCard.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/AgentContextCard.qml"
+    },
+    "qml/hakuspace/components/settings/AgentSettingsPage.qml": {
+      "class": "patched",
+      "lines": 5,
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/AgentSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/BluetoothSettingsPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/BluetoothSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/CaptureSettingsPage.qml": {
+      "class": "adapter"
+    },
+    "qml/hakuspace/components/settings/DisplaySettingsPage.qml": {
+      "class": "adapter"
+    },
+    "qml/hakuspace/components/settings/GeneralSettingsForm.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/GeneralSettingsForm.qml"
+    },
+    "qml/hakuspace/components/settings/GeneralSettingsPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/GeneralSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/HakuMenuAnimationPreview.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/HakuMenuAnimationPreview.qml"
+    },
+    "qml/hakuspace/components/settings/IdleTimeline.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/IdleTimeline.qml"
+    },
+    "qml/hakuspace/components/settings/InfoPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/InfoPage.qml"
+    },
+    "qml/hakuspace/components/settings/LookSettingsPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/LookSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/MakerPictures.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/hakuspace/components/settings/PowerSessionSettingsPage.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/PowerSessionSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/RyokuIdleCards.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/hakuspace/components/settings/SessionSettingsPage.qml": {
+      "class": "patched",
+      "lines": 2,
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SessionSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsAccentControl.qml": {
+      "class": "patched",
+      "lines": 6,
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsAccentControl.qml"
+    },
     "qml/hakuspace/components/settings/SettingsActionButton.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsActionButton.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsArguments.js": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsArguments.js"
+    },
+    "qml/hakuspace/components/settings/SettingsArgumentsForm.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsArgumentsForm.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsCategoryPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsCategoryPage.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsChipList.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsChipList.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsChoiceOptionContent.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsChoiceOptionContent.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsChoiceRow.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsChoiceRow.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsDurationField.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsDurationField.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsFooter.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsFooter.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsNavigation.js": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsNavigation.js"
+    },
+    "qml/hakuspace/components/settings/SettingsNumberRow.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsNumberRow.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsPathField.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsPathField.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsReveal.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsReveal.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsScroll.js": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsScroll.js"
+    },
+    "qml/hakuspace/components/settings/SettingsSearchField.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSearchField.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsSectionCard.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSectionCard.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsSegmentedControl.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSegmentedControl.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsSegmentedToggle.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSegmentedToggle.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsShortcutGuide.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsShortcutGuide.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsSidebar.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSidebar.qml"
     },
     "qml/hakuspace/components/settings/SettingsSlider.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSlider.qml"
     },
+    "qml/hakuspace/components/settings/SettingsSliderRow.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSliderRow.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsSwitch.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSwitch.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsToggleRow.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsToggleRow.qml"
+    },
     "qml/hakuspace/components/settings/SettingsTooltip.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsTooltip.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsTopBar.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsTopBar.qml"
+    },
+    "qml/hakuspace/components/settings/SettingsValueLogic.js": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsValueLogic.js"
+    },
+    "qml/hakuspace/components/settings/SettingsValueSlider.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SettingsValueSlider.qml"
+    },
+    "qml/hakuspace/components/settings/ShellBarPreview.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/ShellBarPreview.qml"
+    },
+    "qml/hakuspace/components/settings/ShellLayoutControl.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/ShellLayoutControl.qml"
+    },
+    "qml/hakuspace/components/settings/ShellSettingsPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/ShellSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/ShortcutsSettingsPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/ShortcutsSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/SoundSettingsPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/SoundSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/StatusEdgeControl.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/StatusEdgeControl.qml"
+    },
+    "qml/hakuspace/components/settings/WallpaperCachePanel.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/WallpaperCachePanel.qml"
+    },
+    "qml/hakuspace/components/settings/WallpaperSettingsPage.qml": {
+      "class": "patched",
+      "lines": 7,
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/WallpaperSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/WifiSettingsPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/WifiSettingsPage.qml"
+    },
+    "qml/hakuspace/components/settings/WindowManagementCard.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/WindowManagementCard.qml"
+    },
+    "qml/hakuspace/components/settings/WmSettingsPage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/settings/WmSettingsPage.qml"
+    },
+    "qml/hakuspace/components/shortcut/ShortcutPickerView.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/shortcut/ShortcutPickerView.qml"
     },
     "qml/hakuspace/components/sidebar/NavigationGeometry.js": {
       "class": "identical",
@@ -1392,6 +1754,11 @@
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/config/README.md"
     },
+    "qml/hakuspace/config/SettingsCatalog.js": {
+      "class": "patched",
+      "lines": 6,
+      "upstream": "src/home/.config/quickshell/hakuspace/config/SettingsCatalog.js"
+    },
     "qml/hakuspace/config/UiCatalog.js": {
       "class": "patched",
       "lines": 25,
@@ -1401,12 +1768,28 @@
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/config/qmldir"
     },
+    "qml/hakuspace/config/wallpapers.json": {
+      "class": "ryoku-only"
+    },
+    "qml/hakuspace/scripts/image_edit_ctl.py": {
+      "class": "adapter"
+    },
     "qml/hakuspace/services/ActionProcess.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/services/ActionProcess.qml"
     },
     "qml/hakuspace/services/AgendaStore.qml": {
       "class": "adapter"
+    },
+    "qml/hakuspace/services/AgentService.qml": {
+      "class": "patched",
+      "lines": 11,
+      "upstream": "src/home/.config/quickshell/hakuspace/services/AgentService.qml"
+    },
+    "qml/hakuspace/services/AgentSettingsStore.qml": {
+      "class": "patched",
+      "lines": 10,
+      "upstream": "src/home/.config/quickshell/hakuspace/services/AgentSettingsStore.qml"
     },
     "qml/hakuspace/services/AppBarPreviewService.qml": {
       "class": "identical",
@@ -1453,6 +1836,9 @@
     "qml/hakuspace/services/Clock.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/services/Clock.qml"
+    },
+    "qml/hakuspace/services/ConfigEditorStore.qml": {
+      "class": "adapter"
     },
     "qml/hakuspace/services/DashboardTooltip.qml": {
       "class": "identical",
@@ -1508,6 +1894,16 @@
     "qml/hakuspace/services/IconResolver.qml": {
       "class": "adapter"
     },
+    "qml/hakuspace/services/IdleService.qml": {
+      "class": "adapter"
+    },
+    "qml/hakuspace/services/ImageEditor.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/services/ImageEditor.qml"
+    },
+    "qml/hakuspace/services/InfoStore.qml": {
+      "class": "adapter"
+    },
     "qml/hakuspace/services/Interaction.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/services/Interaction.qml"
@@ -1548,6 +1944,9 @@
     "qml/hakuspace/services/SettingsCoordinator.qml": {
       "class": "adapter"
     },
+    "qml/hakuspace/services/SettingsStore.qml": {
+      "class": "adapter"
+    },
     "qml/hakuspace/services/ShellActions.qml": {
       "class": "adapter"
     },
@@ -1566,6 +1965,9 @@
       "upstream": "src/home/.config/quickshell/hakuspace/services/SoundEffects.qml"
     },
     "qml/hakuspace/services/SysStats.qml": {
+      "class": "adapter"
+    },
+    "qml/hakuspace/services/SystemAppearanceStore.qml": {
       "class": "adapter"
     },
     "qml/hakuspace/services/TaskManagerOverlayState.qml": {
@@ -1594,7 +1996,7 @@
     },
     "qml/hakuspace/services/UiState.qml": {
       "class": "patched",
-      "lines": 48,
+      "lines": 5,
       "upstream": "src/home/.config/quickshell/hakuspace/services/UiState.qml"
     },
     "qml/hakuspace/services/UserIdentity.qml": {
@@ -1626,6 +2028,9 @@
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/services/WindowNavigatorModel.js"
     },
+    "qml/hakuspace/services/agent-repo.sh": {
+      "class": "adapter"
+    },
     "qml/hakuspace/services/qmldir": {
       "class": "adapter"
     },
@@ -1635,16 +2040,16 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 520,
+  "patchedLines": 528,
   "revisions": {
     "hakuimaku/hakuspace": "f9d83e85b22967e3a1ac9a893d67e1c8852e778e"
   },
   "schema": 1,
   "summary": {
-    "adapter": 67,
+    "adapter": 78,
     "dropped": 6,
-    "identical": 257,
-    "patched": 23,
-    "ryoku-only": 89
+    "identical": 337,
+    "patched": 31,
+    "ryoku-only": 93
   }
 }

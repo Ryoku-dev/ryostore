@@ -309,4 +309,12 @@ QtObject {
     readonly property int actionLayerPowerSpacing: Design.actionLayerPowerSpacing
     readonly property int actionLayerPowerTileSpacing: Design.actionLayerPowerTileSpacing
     readonly property real actionLayerPowerIconFactor: Design.actionLayerPowerIconFactor
+
+    // the agent's bottom-edge trigger and panel
+    readonly property real agentTriggerWidthRatio: Design.agentTriggerWidthRatio
+    readonly property int agentTriggerHeight: Design.agentTriggerHeight
+    readonly property real agentPanelWidthRatio: Design.agentPanelWidthRatio
+    readonly property real agentPanelHeightRatio: Design.agentPanelHeightRatio
+    readonly property real agentPanelMinWidth: Design.agentPanelMinWidth
+    readonly property real agentPanelMinHeight: Design.agentPanelMinHeight
 }

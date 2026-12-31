@@ -61,3 +61,11 @@ singleton RyokuSession 1.0 RyokuSession.qml
 singleton RyokuBridge 1.0 RyokuBridge.qml
 singleton ClipboardHistory 1.0 ClipboardHistory.qml
 singleton HakuThemes 1.0 HakuThemes.qml
+singleton SettingsStore 1.0 SettingsStore.qml
+singleton SystemAppearanceStore 1.0 SystemAppearanceStore.qml
+singleton ConfigEditorStore 1.0 ConfigEditorStore.qml
+singleton AgentSettingsStore 1.0 AgentSettingsStore.qml
+singleton AgentService 1.0 AgentService.qml
+singleton IdleService 1.0 IdleService.qml
+singleton InfoStore 1.0 InfoStore.qml
+singleton ImageEditor 1.0 ImageEditor.qml

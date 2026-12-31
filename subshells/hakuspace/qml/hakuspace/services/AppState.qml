@@ -27,4 +27,6 @@ QtObject {
     readonly property bool taskbarManualState: BarTransitionState.hostActive && ShellSettingsStore.taskbar
     property int dockbarHosts: 0
     readonly property bool dockbarManualState: root.dockbarHosts > 0
+    readonly property bool idleInhibited: RyokuBridge.quickActionStates.idleInhibit.enabled
+    readonly property int cavaHeight: 0
 }

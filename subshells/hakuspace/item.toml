@@ -2,7 +2,7 @@
 
 id = "hakuspace"
 name = "HakuSpace"
-version = "0.3.0"
+version = "0.4.0"
 summary = "HakuSpace's Hikai shell: flared top bar, HakuMenu, dock and dashboard"
 description = """The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes."""
 license = "MIT"
@@ -20,8 +20,13 @@ screenshots = ["screenshots/hikai-1.webp", "screenshots/hikai-2.webp"]
 # The action layer loads its theme pages by path (ActionMenuSurface, UiCatalog).
 shared = ["qml/hakuspace/components/actionmenu/pages/ThemePage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml", "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml",
           # SoundEffects runs its player and reads its sounds by path.
-          "qml/hakuspace/services/sound", "qml/hakuspace/assets/sounds"]
+          "qml/hakuspace/services/sound", "qml/hakuspace/assets/sounds",
+          # CharacterPose loads the agent's drawings by path.
+          "qml/hakuspace/components/agent/assets",
+          # The image editor runs its backend by path.
+          "qml/hakuspace/scripts"]
 entry = "qml/components/bar/hakuspace/Main.qml"
+settingsWindow = "qml/components/settingsWindow/Main.qml"
 standaloneBar = true
 frameHost = "each"
 owns = ["recording"]

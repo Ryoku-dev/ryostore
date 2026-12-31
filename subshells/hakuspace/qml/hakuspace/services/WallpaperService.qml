@@ -71,4 +71,6 @@ QtObject {
         onLoaded: root.readOutputs(text())
         onLoadFailed: root.current = ({})
     }
+    // the video cache is Ryogami's own
+    function refreshCache() {}
 }
