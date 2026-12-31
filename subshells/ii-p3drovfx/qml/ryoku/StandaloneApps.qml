@@ -18,7 +18,7 @@ Scope {
         if (GlobalStates.appHost === root)
             GlobalStates.appHost = null;
         // Nothing of an app stays behind when the shell goes or changes.
-        for (const app of ["calculator", "calendar", "camera", "clock", "email", "filemanager", "gallery", "monitor", "notes", "texteditor", "video", "weather"])
+        for (const app of ["calculator", "calendar", "camera", "clock", "email", "filemanager", "gallery", "monitor", "music", "notes", "texteditor", "video", "weather"])
             root.call(app, "quit");
     }
 
@@ -162,6 +162,10 @@ Scope {
             return;
         Quickshell.execDetached(["bash", `${Directories.scriptPath}/${folder}/launch.sh`,
             (settings?.openFloating ?? true) ? "--floating" : "--tiling", ...args]);
+    }
+
+    function openMusicApp(): void {
+        root.script("ytmusic", Config.options?.musicApp, []);
     }
 
     function openVideoApp(path = ""): void {
@@ -428,6 +432,36 @@ Scope {
         name: "monitorAppToggle"
         description: "Toggles the standalone System Monitor app"
         onPressed: root.toggleMonitorApp()
+    }
+
+    IpcHandler {
+        target: "music"
+
+        function open(): void {
+            root.openMusicApp();
+        }
+
+        function quit(): void {
+            root.call("music", "quit");
+        }
+
+        function toggle(): void {
+            root.call("music", "toggle");
+        }
+
+        function next(): void {
+            root.call("music", "next");
+        }
+
+        function previous(): void {
+            root.call("music", "previous");
+        }
+    }
+
+    GlobalShortcut {
+        name: "musicOpen"
+        description: "Opens the standalone Music app"
+        onPressed: root.openMusicApp()
     }
 
     IpcHandler {

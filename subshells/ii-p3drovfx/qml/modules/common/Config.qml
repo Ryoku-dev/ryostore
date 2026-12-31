@@ -7917,7 +7917,7 @@ Singleton {
             }
 
             property JsonObject musicApp: JsonObject {
-                property bool enable: false
+                property bool enable: true
                 property bool openFloating: true
                 property JsonObject downloads: JsonObject {
                     property bool configured: false

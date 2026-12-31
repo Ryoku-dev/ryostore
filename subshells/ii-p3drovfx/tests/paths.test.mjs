@@ -30,8 +30,6 @@ const absent = {
     "Liquid Glass and sand transition plugins left out; no page or tile opens them": [
         "qml/integrations/hyprglass/panels.lua", "data/scripts/hyprglass/build-hyprglass-plugin.sh",
         "data/scripts/wallpapers/build-sand-transition-plugin.sh"],
-    "music app left out; the section shows only with that switch on": [
-        "data/scripts/ytmusic/disk_space.py", "data/scripts/ytmusic/download_options.json"],
     "web app page not shipped; web devices are not offered": ["data/scripts/iiLink/web"],
 };
 const known = new Set(Object.values(absent).flat()), seen = new Set();

@@ -251,12 +251,11 @@ Singleton {
     function closeWeatherApp(): void { root.callAppHost("closeWeatherApp", []); }
     function toggleWeatherApp(): void { root.callAppHost("toggleWeatherApp", []); }
 
-    // The item ships neither ii's programs app nor its music app.
-    // Their switches are off and these do nothing; the names stay for the callers.
     function openCameraApp() { root.callAppHost("openCameraApp", []); }
-    function openMusicApp() {}
+    function openMusicApp() { root.callAppHost("openMusicApp", []); }
     function openTextEditorApp(path = "") { root.callAppHost("openTextEditorApp", [path]); }
     function openVideoApp(path = "") { root.callAppHost("openVideoApp", [path]); }
+    // The item does not ship ii's programs app: its switch is off and these do nothing.
     function openProgramsApp(desktopId = ""): void {}
     function closeProgramsApp(): void {}
     function toggleProgramsApp(): void {}

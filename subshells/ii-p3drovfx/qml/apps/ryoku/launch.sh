@@ -48,7 +48,7 @@ cache=${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/subshells/$item_id/apps-runtime
 mode=${1:-}
 app=${2:-}
 case $app in
-calculator | calendar | camera | clock | email | filemanager | files | gallery | monitor | notes | texteditor | video | weather) ;;
+calculator | calendar | camera | clock | email | filemanager | files | gallery | monitor | music | notes | texteditor | video | weather) ;;
 *)
     echo "launch.sh: unknown app '$app'" >&2
     exit 2

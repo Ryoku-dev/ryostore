@@ -1,9 +1,9 @@
 #:schema ../../schema/item.schema.json
 id = "ii-p3drovfx"
 name = "ii-p3drovfx"
-version = "1.3.0"
+version = "1.3.1"
 summary = "P3DROVFX's illogical-impulse desktop, part by part"
-description = """P3DROVFX's fork of end-4's illogical-impulse (ii), on Ryoku: the Material 3 bar and vertical bar, dynamic island, dock, Overview and search, both sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt, lock screen and the ii desktop widget library. Each part can be chosen on its own; the default preset brings the whole desktop. Colours follow Ryoku's palette."""
+description = """P3DROVFX's fork of end-4's illogical-impulse (ii), on Ryoku: the Material 3 bar and vertical bar, dynamic island, dock, Overview and search, both sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt, lock screen and the ii desktop widget library. Each part can be chosen on its own; the default preset brings the whole desktop. Colours follow Ryoku's palette. The music player is built on your computer when you first ask for it; signing in to it and playing through real speakers have not been tried."""
 license = "GPL-3.0-only AND Apache-2.0 AND MIT"
 authors = ["P3DROVFX", "Scrimas", "vaguesyntax", "end-4"]
 porters = ["Ryoku Team"]
@@ -19,8 +19,9 @@ screenshots = []
 
 [requires]
 # Optional, each read by one file that is opened only when it is there: exact location for the weather
-# (WeatherGps.qml), syntax colours in the text editor and the mpv video engine (both built on this PC).
-qmlModules = ["QtPositioning", "TextEditorHighlighter", "MpvPlayer"]
+# (WeatherGps.qml), syntax colours in the text editor and the mpv video engine (both built on this PC), and
+# sign-in to YouTube Music (WebLogin.qml).
+qmlModules = ["QtPositioning", "TextEditorHighlighter", "MpvPlayer", "QtWebEngine"]
 
 [shell]
 entry = "qml/extras/Main.qml"

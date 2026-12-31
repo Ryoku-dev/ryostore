@@ -646,6 +646,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call monitorApp open | ported | The loaded component exposes monitorApp.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | hyprctl dispatch global quickshell:monitorAppOpen | ported | Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | hyprctl dispatch global quickshell:monitorAppToggle | ported | Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call music open | ported | The loaded component exposes music.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
+| dynamic / unnamed | hyprctl dispatch global quickshell:musicOpen | ported | Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call video open | ported | The loaded component exposes video.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
 | dynamic / unnamed | hyprctl dispatch global quickshell:videoOpen | ported | Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call texteditor open | ported | The loaded component exposes texteditor.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed. |
@@ -774,42 +776,85 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | CTRL+W | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | weather IPC. This standalone app handles launch arguments and lifecycle events outside the desktop shell. |
+| dynamic / unnamed | not ported | excluded | music IPC. This standalone app handles launch arguments and lifecycle events outside the desktop shell. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+F | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| F5 | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ALT+LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ALT+RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| SPACE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+UP | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+DOWN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+P | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| M | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+A | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| F11 | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+B | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+M | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| L | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| S | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| R | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| Q | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
 ### qml/GlobalStates.qml
 
-- L2072 `IpcHandler {`; keys: dynamic (7923a3dc7e26c33d)
-- L2104 `IpcHandler {`; keys: dynamic (1db27704cadaf2be)
-- L2124 `IpcHandler {`; keys: dynamic (e794a142b458681a)
-- L2168 `IpcHandler {`; keys: dynamic (ecca019ba13942b9)
-- L2195 `GlobalShortcut {`; keys: dynamic (0456140836f5e310)
-- L2244 `IpcHandler {`; keys: dynamic (717acbf4d39586c4)
-- L2281 `GlobalShortcut {`; keys: dynamic (3436c3e49ffb0eae)
-- L2463 `IpcHandler {`; keys: dynamic (31bc45941f3bcd5f)
-- L2541 `IpcHandler {`; keys: dynamic (4f8683ae2aad0449)
-- L2557 `IpcHandler {`; keys: dynamic (afa67f9976c3ccfd)
-- L2578 `IpcHandler {`; keys: dynamic (93d23af65ff0b9fb)
-- L2613 `GlobalShortcut {`; keys: dynamic (f2fa7007b0127654)
-- L3198 `IpcHandler {`; keys: dynamic (e522320e1d2f9fe1)
-- L3770 `IpcHandler {`; keys: dynamic (e9a566fd75e0bcdf)
-- L3912 `IpcHandler {`; keys: dynamic (94c253dd536b518a)
-- L3931 `GlobalShortcut {`; keys: dynamic (721f759ea85b171d)
-- L3937 `GlobalShortcut {`; keys: dynamic (49a8f57a223f1e2e)
-- L3944 `IpcHandler {`; keys: dynamic (62ba6a06e6421471)
-- L3962 `IpcHandler {`; keys: dynamic (1eef4be4c33f2853)
-- L3975 `IpcHandler {`; keys: dynamic (a4fea2a0b504662e)
-- L3992 `IpcHandler {`; keys: dynamic (240bfec6e7d3dbf0)
-- L4006 `GlobalShortcut {`; keys: dynamic (b3c20b7e9a1746cf)
-- L4013 `GlobalShortcut {`; keys: dynamic (882331028618ff96)
-- L4020 `GlobalShortcut {`; keys: dynamic (1435f7a9ed413b75)
-- L4029 `GlobalShortcut {`; keys: dynamic (9281a59032246182)
-- L4036 `GlobalShortcut {`; keys: dynamic (7d90b7d20a9e1d0a)
-- L4043 `GlobalShortcut {`; keys: dynamic (4171a591f1eb25ad)
-- L4051 `GlobalShortcut {`; keys: dynamic (74014a9180fb7e9f)
-- L4070 `IpcHandler {`; keys: dynamic (bde675e1099dae7e)
-- L4086 `GlobalShortcut {`; keys: dynamic (c7741e770d642e93)
-- L4093 `IpcHandler {`; keys: dynamic (0ec8e03fa9c1d32f)
+- L2071 `IpcHandler {`; keys: dynamic (7923a3dc7e26c33d)
+- L2103 `IpcHandler {`; keys: dynamic (1db27704cadaf2be)
+- L2123 `IpcHandler {`; keys: dynamic (e794a142b458681a)
+- L2167 `IpcHandler {`; keys: dynamic (ecca019ba13942b9)
+- L2194 `GlobalShortcut {`; keys: dynamic (0456140836f5e310)
+- L2243 `IpcHandler {`; keys: dynamic (717acbf4d39586c4)
+- L2280 `GlobalShortcut {`; keys: dynamic (3436c3e49ffb0eae)
+- L2462 `IpcHandler {`; keys: dynamic (31bc45941f3bcd5f)
+- L2540 `IpcHandler {`; keys: dynamic (4f8683ae2aad0449)
+- L2556 `IpcHandler {`; keys: dynamic (afa67f9976c3ccfd)
+- L2577 `IpcHandler {`; keys: dynamic (93d23af65ff0b9fb)
+- L2612 `GlobalShortcut {`; keys: dynamic (f2fa7007b0127654)
+- L3197 `IpcHandler {`; keys: dynamic (e522320e1d2f9fe1)
+- L3769 `IpcHandler {`; keys: dynamic (e9a566fd75e0bcdf)
+- L3911 `IpcHandler {`; keys: dynamic (94c253dd536b518a)
+- L3930 `GlobalShortcut {`; keys: dynamic (721f759ea85b171d)
+- L3936 `GlobalShortcut {`; keys: dynamic (49a8f57a223f1e2e)
+- L3943 `IpcHandler {`; keys: dynamic (62ba6a06e6421471)
+- L3961 `IpcHandler {`; keys: dynamic (1eef4be4c33f2853)
+- L3974 `IpcHandler {`; keys: dynamic (a4fea2a0b504662e)
+- L3991 `IpcHandler {`; keys: dynamic (240bfec6e7d3dbf0)
+- L4005 `GlobalShortcut {`; keys: dynamic (b3c20b7e9a1746cf)
+- L4012 `GlobalShortcut {`; keys: dynamic (882331028618ff96)
+- L4019 `GlobalShortcut {`; keys: dynamic (1435f7a9ed413b75)
+- L4028 `GlobalShortcut {`; keys: dynamic (9281a59032246182)
+- L4035 `GlobalShortcut {`; keys: dynamic (7d90b7d20a9e1d0a)
+- L4042 `GlobalShortcut {`; keys: dynamic (4171a591f1eb25ad)
+- L4050 `GlobalShortcut {`; keys: dynamic (74014a9180fb7e9f)
+- L4069 `IpcHandler {`; keys: dynamic (bde675e1099dae7e)
+- L4085 `GlobalShortcut {`; keys: dynamic (c7741e770d642e93)
+- L4092 `IpcHandler {`; keys: dynamic (0ec8e03fa9c1d32f)
 
 ### qml/modules/common/Appearance.qml
 
@@ -1796,38 +1841,40 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/ryoku/StandaloneApps.qml
 
-- L220 `IpcHandler {`; keys: dynamic (878f4fa6416f61e8)
-- L240 `GlobalShortcut {`; keys: dynamic (b17c2b982b00d695)
-- L246 `GlobalShortcut {`; keys: dynamic (8eec32b7415a27c3)
-- L252 `IpcHandler {`; keys: dynamic (082dcb03e202fbaa)
-- L272 `GlobalShortcut {`; keys: dynamic (068b7321ef200b42)
-- L278 `GlobalShortcut {`; keys: dynamic (e06555477631fe29)
-- L285 `IpcHandler {`; keys: dynamic (ea1acf75965c7be3)
-- L345 `IpcHandler {`; keys: dynamic (c356caba8e6ac3a7)
-- L361 `GlobalShortcut {`; keys: dynamic (7e2e230de11fc9de)
-- L367 `GlobalShortcut {`; keys: dynamic (462a550cfe3f9745)
-- L373 `GlobalShortcut {`; keys: dynamic (85696eeabcab3db1)
-- L379 `IpcHandler {`; keys: dynamic (934b1823dc3519cc)
-- L391 `GlobalShortcut {`; keys: dynamic (d95a85845d0cbde7)
-- L397 `IpcHandler {`; keys: dynamic (805542f31151a042)
-- L421 `GlobalShortcut {`; keys: dynamic (d53204694ba9c21a)
-- L427 `GlobalShortcut {`; keys: dynamic (f30e3199502047c4)
-- L433 `IpcHandler {`; keys: dynamic (63b07e5ebe2309dd)
-- L449 `GlobalShortcut {`; keys: dynamic (833e45cac10096f6)
-- L455 `IpcHandler {`; keys: dynamic (3734a25485e35d9d)
-- L467 `GlobalShortcut {`; keys: dynamic (fef10d34fc1c91cc)
-- L473 `IpcHandler {`; keys: dynamic (d631dfe78d91e5b1)
-- L485 `IpcHandler {`; keys: dynamic (b6efef5e4af716e0)
-- L505 `GlobalShortcut {`; keys: dynamic (49ea2972e756ec3d)
-- L511 `GlobalShortcut {`; keys: dynamic (0a7bdf3035d236fa)
-- L517 `IpcHandler {`; keys: dynamic (3725968e9b134bbd)
-- L541 `GlobalShortcut {`; keys: dynamic (f7ae8bfb69091e1d)
-- L547 `GlobalShortcut {`; keys: dynamic (56a1e8027535afd9)
-- L553 `GlobalShortcut {`; keys: dynamic (9d1a2502a8f67250)
-- L559 `IpcHandler {`; keys: dynamic (8feac325b63d8205)
-- L597 `GlobalShortcut {`; keys: dynamic (92448d57101b6a73)
-- L603 `IpcHandler {`; keys: dynamic (4869689a49d1f1c5)
-- L623 `GlobalShortcut {`; keys: dynamic (3995debbb5b4dd98)
+- L224 `IpcHandler {`; keys: dynamic (878f4fa6416f61e8)
+- L244 `GlobalShortcut {`; keys: dynamic (b17c2b982b00d695)
+- L250 `GlobalShortcut {`; keys: dynamic (8eec32b7415a27c3)
+- L256 `IpcHandler {`; keys: dynamic (082dcb03e202fbaa)
+- L276 `GlobalShortcut {`; keys: dynamic (068b7321ef200b42)
+- L282 `GlobalShortcut {`; keys: dynamic (e06555477631fe29)
+- L289 `IpcHandler {`; keys: dynamic (ea1acf75965c7be3)
+- L349 `IpcHandler {`; keys: dynamic (c356caba8e6ac3a7)
+- L365 `GlobalShortcut {`; keys: dynamic (7e2e230de11fc9de)
+- L371 `GlobalShortcut {`; keys: dynamic (462a550cfe3f9745)
+- L377 `GlobalShortcut {`; keys: dynamic (85696eeabcab3db1)
+- L383 `IpcHandler {`; keys: dynamic (934b1823dc3519cc)
+- L395 `GlobalShortcut {`; keys: dynamic (d95a85845d0cbde7)
+- L401 `IpcHandler {`; keys: dynamic (805542f31151a042)
+- L425 `GlobalShortcut {`; keys: dynamic (d53204694ba9c21a)
+- L431 `GlobalShortcut {`; keys: dynamic (f30e3199502047c4)
+- L437 `IpcHandler {`; keys: dynamic (63b07e5ebe2309dd)
+- L461 `GlobalShortcut {`; keys: dynamic (833e45cac10096f6)
+- L467 `IpcHandler {`; keys: dynamic (3734a25485e35d9d)
+- L483 `GlobalShortcut {`; keys: dynamic (fef10d34fc1c91cc)
+- L489 `IpcHandler {`; keys: dynamic (d631dfe78d91e5b1)
+- L501 `GlobalShortcut {`; keys: dynamic (49ea2972e756ec3d)
+- L507 `IpcHandler {`; keys: dynamic (b6efef5e4af716e0)
+- L519 `IpcHandler {`; keys: dynamic (3725968e9b134bbd)
+- L539 `GlobalShortcut {`; keys: dynamic (0a7bdf3035d236fa)
+- L545 `GlobalShortcut {`; keys: dynamic (f7ae8bfb69091e1d)
+- L551 `IpcHandler {`; keys: dynamic (8feac325b63d8205)
+- L575 `GlobalShortcut {`; keys: dynamic (56a1e8027535afd9)
+- L581 `GlobalShortcut {`; keys: dynamic (9d1a2502a8f67250)
+- L587 `GlobalShortcut {`; keys: dynamic (92448d57101b6a73)
+- L593 `IpcHandler {`; keys: dynamic (4869689a49d1f1c5)
+- L631 `GlobalShortcut {`; keys: dynamic (3995debbb5b4dd98)
+- L637 `IpcHandler {`; keys: dynamic (7edc69bc9cd9d82d)
+- L657 `GlobalShortcut {`; keys: dynamic (521bfbc2fd9bc4f4)
 
 ### qml/apps/calendar/dashboard/spaces/SpaceSheet.qml
 
@@ -2008,3 +2055,52 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/apps/weather.qml
 
 - L49 `IpcHandler {`; keys: dynamic (6356332c36caf837)
+
+### qml/apps/music.qml
+
+- L209 `IpcHandler {`; keys: dynamic (0462e9db2d355580)
+
+### qml/apps/music/chrome/MusicShell.qml
+
+- L175 `Shortcut {`; keys: dynamic (2cc0cdcd9b4a22f6)
+- L176 `sequence: &quot;Ctrl+F&quot;`; keys: CTRL+F (a57fcab4f75e14aa)
+- L180 `Shortcut {`; keys: dynamic (cbee56b0eae236c6)
+- L181 `sequences: [&quot;F5&quot;, &quot;Ctrl+R&quot;]`; keys: F5 / CTRL+R (694532e1c5c5965f)
+- L186 `Shortcut {`; keys: dynamic (1181f8572e2271df)
+- L187 `sequence: &quot;Alt+Left&quot;`; keys: ALT+LEFT (524bf64ab2011a62)
+- L191 `Shortcut {`; keys: dynamic (86c09c3cb42d38f1)
+- L192 `sequence: &quot;Alt+Right&quot;`; keys: ALT+RIGHT (a72d5d84a5c933a1)
+- L196 `Shortcut {`; keys: dynamic (c0ba4a9c665af2b3)
+- L197 `sequence: &quot;Space&quot;`; keys: SPACE (a58cd13c29a77dba)
+- L201 `Shortcut {`; keys: dynamic (c1d0433a69a18a66)
+- L202 `sequence: &quot;Ctrl+Right&quot;`; keys: CTRL+RIGHT (0db1e3ceee296f55)
+- L205 `Shortcut {`; keys: dynamic (f52bab4eccfe1d8d)
+- L206 `sequence: &quot;Ctrl+Left&quot;`; keys: CTRL+LEFT (9d5d631d34ec9659)
+- L209 `Shortcut {`; keys: dynamic (95f7b88387aeedda)
+- L210 `sequence: &quot;Ctrl+Up&quot;`; keys: CTRL+UP (aaa011c49878f372)
+- L213 `Shortcut {`; keys: dynamic (054004b42f06e720)
+- L214 `sequence: &quot;Ctrl+Down&quot;`; keys: CTRL+DOWN (44515d9a77f3d385)
+- L217 `Shortcut {`; keys: dynamic (c5a6470ceb70b2e7)
+- L218 `sequence: &quot;Ctrl+P&quot;`; keys: CTRL+P (63375e7bc4b83e2e)
+- L222 `Shortcut {`; keys: dynamic (e1b1266fe7ce71ea)
+- L223 `sequence: &quot;M&quot;`; keys: M (23a2b6896295fd5c)
+- L228 `Shortcut {`; keys: dynamic (0281f774a033af7e)
+- L229 `sequence: &quot;Ctrl+A&quot;`; keys: CTRL+A (123ea880e2ca257f)
+- L236 `Shortcut {`; keys: dynamic (b6761d6b488912a2)
+- L237 `sequence: &quot;Escape&quot;`; keys: ESCAPE (d449ac18159d70b4)
+- L241 `Shortcut {`; keys: dynamic (47434b026736856c)
+- L242 `sequences: [&quot;F11&quot;, &quot;F&quot;]`; keys: F11 / F (f32e58af6e0c6299)
+- L246 `Shortcut {`; keys: dynamic (fb57989022ad4e21)
+- L247 `sequence: &quot;Escape&quot;`; keys: ESCAPE (e183462b29076604)
+- L251 `Shortcut {`; keys: dynamic (71086e1f5907b753)
+- L252 `sequence: &quot;Ctrl+B&quot;`; keys: CTRL+B (f755848c7ab32cf5)
+- L255 `Shortcut {`; keys: dynamic (4087bcff74341651)
+- L256 `sequence: &quot;Ctrl+M&quot;`; keys: CTRL+M (dad9b9316fa63c56)
+- L259 `Shortcut {`; keys: dynamic (c9c2974e1178070f)
+- L260 `sequence: &quot;L&quot;`; keys: L (36cfc9e66ae54290)
+- L264 `Shortcut {`; keys: dynamic (1e3e306781191861)
+- L265 `sequence: &quot;S&quot;`; keys: S (b550e3db39ad7ead)
+- L269 `Shortcut {`; keys: dynamic (2f885606c3c6830f)
+- L270 `sequence: &quot;R&quot;`; keys: R (6263a137cbde6fd8)
+- L274 `Shortcut {`; keys: dynamic (36607b7fea77b791)
+- L275 `sequence: &quot;Q&quot;`; keys: Q (d891ebe6380672e5)

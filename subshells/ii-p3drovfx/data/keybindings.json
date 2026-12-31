@@ -6346,11 +6346,11 @@
         "shell",
         "ipc",
         "call",
-        "video",
+        "music",
         "open"
       ],
       "id": "local-63b07e5ebe2309dd",
-      "reason": "The loaded component exposes video.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "reason": "The loaded component exposes music.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
       "sourceId": "63b07e5ebe2309dd",
       "status": "ported"
     },
@@ -6360,7 +6360,7 @@
         "hyprctl",
         "dispatch",
         "global",
-        "quickshell:videoOpen"
+        "quickshell:musicOpen"
       ],
       "id": "local-833e45cac10096f6",
       "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
@@ -6375,12 +6375,41 @@
         "shell",
         "ipc",
         "call",
-        "texteditor",
+        "video",
         "open"
       ],
       "id": "local-3734a25485e35d9d",
-      "reason": "The loaded component exposes texteditor.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "reason": "The loaded component exposes video.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
       "sourceId": "3734a25485e35d9d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "hyprctl",
+        "dispatch",
+        "global",
+        "quickshell:videoOpen"
+      ],
+      "id": "local-fef10d34fc1c91cc",
+      "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "fef10d34fc1c91cc",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "texteditor",
+        "open"
+      ],
+      "id": "local-d631dfe78d91e5b1",
+      "reason": "The loaded component exposes texteditor.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "d631dfe78d91e5b1",
       "status": "ported"
     },
     {
@@ -6391,17 +6420,17 @@
         "global",
         "quickshell:textEditorOpen"
       ],
-      "id": "local-fef10d34fc1c91cc",
+      "id": "local-49ea2972e756ec3d",
       "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "fef10d34fc1c91cc",
+      "sourceId": "49ea2972e756ec3d",
       "status": "ported"
     },
     {
       "chord": "",
       "command": [],
-      "id": "local-d631dfe78d91e5b1",
+      "id": "local-b6efef5e4af716e0",
       "reason": "soundPreview IPC. The item's own apps call it with a payload; no keyboard action.",
-      "sourceId": "d631dfe78d91e5b1",
+      "sourceId": "b6efef5e4af716e0",
       "status": "excluded"
     },
     {
@@ -6415,9 +6444,9 @@
         "email",
         "open"
       ],
-      "id": "local-b6efef5e4af716e0",
+      "id": "local-3725968e9b134bbd",
       "reason": "The loaded component exposes email.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
-      "sourceId": "b6efef5e4af716e0",
+      "sourceId": "3725968e9b134bbd",
       "status": "ported"
     },
     {
@@ -6428,9 +6457,9 @@
         "global",
         "quickshell:emailOpen"
       ],
-      "id": "local-49ea2972e756ec3d",
+      "id": "local-0a7bdf3035d236fa",
       "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "49ea2972e756ec3d",
+      "sourceId": "0a7bdf3035d236fa",
       "status": "ported"
     },
     {
@@ -6441,9 +6470,9 @@
         "global",
         "quickshell:calendarOpen"
       ],
-      "id": "local-0a7bdf3035d236fa",
+      "id": "local-f7ae8bfb69091e1d",
       "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "0a7bdf3035d236fa",
+      "sourceId": "f7ae8bfb69091e1d",
       "status": "ported"
     },
     {
@@ -6457,9 +6486,9 @@
         "clock",
         "toggle"
       ],
-      "id": "local-3725968e9b134bbd",
+      "id": "local-8feac325b63d8205",
       "reason": "The loaded component exposes clock.toggle() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
-      "sourceId": "3725968e9b134bbd",
+      "sourceId": "8feac325b63d8205",
       "status": "ported"
     },
     {
@@ -6469,19 +6498,6 @@
         "dispatch",
         "global",
         "quickshell:clockOpen"
-      ],
-      "id": "local-f7ae8bfb69091e1d",
-      "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "f7ae8bfb69091e1d",
-      "status": "ported"
-    },
-    {
-      "chord": "",
-      "command": [
-        "hyprctl",
-        "dispatch",
-        "global",
-        "quickshell:clockToggle"
       ],
       "id": "local-56a1e8027535afd9",
       "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
@@ -6494,7 +6510,7 @@
         "hyprctl",
         "dispatch",
         "global",
-        "quickshell:clockClose"
+        "quickshell:clockToggle"
       ],
       "id": "local-9d1a2502a8f67250",
       "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
@@ -6504,26 +6520,10 @@
     {
       "chord": "",
       "command": [
-        "qs",
-        "-c",
-        "shell",
-        "ipc",
-        "call",
-        "gallery",
-        "open"
-      ],
-      "id": "local-8feac325b63d8205",
-      "reason": "The loaded component exposes gallery.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
-      "sourceId": "8feac325b63d8205",
-      "status": "ported"
-    },
-    {
-      "chord": "",
-      "command": [
         "hyprctl",
         "dispatch",
         "global",
-        "quickshell:galleryOpen"
+        "quickshell:clockClose"
       ],
       "id": "local-92448d57101b6a73",
       "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
@@ -6538,12 +6538,41 @@
         "shell",
         "ipc",
         "call",
-        "filemanager",
+        "gallery",
         "open"
       ],
       "id": "local-4869689a49d1f1c5",
-      "reason": "The loaded component exposes filemanager.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "reason": "The loaded component exposes gallery.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
       "sourceId": "4869689a49d1f1c5",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "hyprctl",
+        "dispatch",
+        "global",
+        "quickshell:galleryOpen"
+      ],
+      "id": "local-3995debbb5b4dd98",
+      "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "3995debbb5b4dd98",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "filemanager",
+        "open"
+      ],
+      "id": "local-7edc69bc9cd9d82d",
+      "reason": "The loaded component exposes filemanager.open() over Quickshell IPC. Bind the command in Ryoku Settings if needed.",
+      "sourceId": "7edc69bc9cd9d82d",
       "status": "ported"
     },
     {
@@ -6554,9 +6583,9 @@
         "global",
         "quickshell:fileManagerOpen"
       ],
-      "id": "local-3995debbb5b4dd98",
+      "id": "local-521bfbc2fd9bc4f4",
       "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
-      "sourceId": "3995debbb5b4dd98",
+      "sourceId": "521bfbc2fd9bc4f4",
       "status": "ported"
     },
     {
@@ -7493,6 +7522,350 @@
       "reason": "weather IPC. This standalone app handles launch arguments and lifecycle events outside the desktop shell.",
       "sourceId": "6356332c36caf837",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-0462e9db2d355580",
+      "reason": "music IPC. This standalone app handles launch arguments and lifecycle events outside the desktop shell.",
+      "sourceId": "0462e9db2d355580",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-2cc0cdcd9b4a22f6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "2cc0cdcd9b4a22f6",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+F",
+      "command": [],
+      "id": "upstream-a57fcab4f75e14aa",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a57fcab4f75e14aa",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-cbee56b0eae236c6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cbee56b0eae236c6",
+      "status": "excluded"
+    },
+    {
+      "chord": "F5",
+      "command": [],
+      "id": "upstream-694532e1c5c5965f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "694532e1c5c5965f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-1181f8572e2271df",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1181f8572e2271df",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+LEFT",
+      "command": [],
+      "id": "upstream-524bf64ab2011a62",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "524bf64ab2011a62",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-86c09c3cb42d38f1",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "86c09c3cb42d38f1",
+      "status": "excluded"
+    },
+    {
+      "chord": "ALT+RIGHT",
+      "command": [],
+      "id": "upstream-a72d5d84a5c933a1",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a72d5d84a5c933a1",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-c0ba4a9c665af2b3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c0ba4a9c665af2b3",
+      "status": "excluded"
+    },
+    {
+      "chord": "SPACE",
+      "command": [],
+      "id": "upstream-a58cd13c29a77dba",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a58cd13c29a77dba",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-c1d0433a69a18a66",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c1d0433a69a18a66",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+RIGHT",
+      "command": [],
+      "id": "upstream-0db1e3ceee296f55",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0db1e3ceee296f55",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-f52bab4eccfe1d8d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f52bab4eccfe1d8d",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+LEFT",
+      "command": [],
+      "id": "upstream-9d5d631d34ec9659",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9d5d631d34ec9659",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-95f7b88387aeedda",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "95f7b88387aeedda",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+UP",
+      "command": [],
+      "id": "upstream-aaa011c49878f372",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "aaa011c49878f372",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-054004b42f06e720",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "054004b42f06e720",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+DOWN",
+      "command": [],
+      "id": "upstream-44515d9a77f3d385",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "44515d9a77f3d385",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-c5a6470ceb70b2e7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c5a6470ceb70b2e7",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+P",
+      "command": [],
+      "id": "upstream-63375e7bc4b83e2e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "63375e7bc4b83e2e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-e1b1266fe7ce71ea",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e1b1266fe7ce71ea",
+      "status": "excluded"
+    },
+    {
+      "chord": "M",
+      "command": [],
+      "id": "upstream-23a2b6896295fd5c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "23a2b6896295fd5c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-0281f774a033af7e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0281f774a033af7e",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+A",
+      "command": [],
+      "id": "upstream-123ea880e2ca257f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "123ea880e2ca257f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-b6761d6b488912a2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b6761d6b488912a2",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-d449ac18159d70b4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d449ac18159d70b4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-47434b026736856c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "47434b026736856c",
+      "status": "excluded"
+    },
+    {
+      "chord": "F11",
+      "command": [],
+      "id": "upstream-f32e58af6e0c6299",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f32e58af6e0c6299",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-fb57989022ad4e21",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "fb57989022ad4e21",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "upstream-e183462b29076604",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e183462b29076604",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-71086e1f5907b753",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "71086e1f5907b753",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+B",
+      "command": [],
+      "id": "upstream-f755848c7ab32cf5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f755848c7ab32cf5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-4087bcff74341651",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4087bcff74341651",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+M",
+      "command": [],
+      "id": "upstream-dad9b9316fa63c56",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "dad9b9316fa63c56",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-c9c2974e1178070f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c9c2974e1178070f",
+      "status": "excluded"
+    },
+    {
+      "chord": "L",
+      "command": [],
+      "id": "upstream-36cfc9e66ae54290",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "36cfc9e66ae54290",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-1e3e306781191861",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1e3e306781191861",
+      "status": "excluded"
+    },
+    {
+      "chord": "S",
+      "command": [],
+      "id": "upstream-b550e3db39ad7ead",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b550e3db39ad7ead",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-2f885606c3c6830f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "2f885606c3c6830f",
+      "status": "excluded"
+    },
+    {
+      "chord": "R",
+      "command": [],
+      "id": "upstream-6263a137cbde6fd8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6263a137cbde6fd8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-36607b7fea77b791",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "36607b7fea77b791",
+      "status": "excluded"
+    },
+    {
+      "chord": "Q",
+      "command": [],
+      "id": "upstream-d891ebe6380672e5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d891ebe6380672e5",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -7502,7 +7875,7 @@
         {
           "id": "7923a3dc7e26c33d",
           "source": "qml/GlobalStates.qml",
-          "line": 2072,
+          "line": 2071,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "pickColor"
@@ -7510,7 +7883,7 @@
         {
           "id": "1db27704cadaf2be",
           "source": "qml/GlobalStates.qml",
-          "line": 2104,
+          "line": 2103,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "launchVideoEditor"
@@ -7518,7 +7891,7 @@
         {
           "id": "e794a142b458681a",
           "source": "qml/GlobalStates.qml",
-          "line": 2124,
+          "line": 2123,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "videoEditorRender"
@@ -7526,7 +7899,7 @@
         {
           "id": "ecca019ba13942b9",
           "source": "qml/GlobalStates.qml",
-          "line": 2168,
+          "line": 2167,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "videoEditor"
@@ -7534,7 +7907,7 @@
         {
           "id": "0456140836f5e310",
           "source": "qml/GlobalStates.qml",
-          "line": 2195,
+          "line": 2194,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "videoEditorToggle"
@@ -7542,7 +7915,7 @@
         {
           "id": "717acbf4d39586c4",
           "source": "qml/GlobalStates.qml",
-          "line": 2244,
+          "line": 2243,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "recordingToolbar"
@@ -7550,7 +7923,7 @@
         {
           "id": "3436c3e49ffb0eae",
           "source": "qml/GlobalStates.qml",
-          "line": 2281,
+          "line": 2280,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "recordingToolbarToggle"
@@ -7558,7 +7931,7 @@
         {
           "id": "31bc45941f3bcd5f",
           "source": "qml/GlobalStates.qml",
-          "line": 2463,
+          "line": 2462,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "settings"
@@ -7566,7 +7939,7 @@
         {
           "id": "4f8683ae2aad0449",
           "source": "qml/GlobalStates.qml",
-          "line": 2541,
+          "line": 2540,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "welcome"
@@ -7574,7 +7947,7 @@
         {
           "id": "afa67f9976c3ccfd",
           "source": "qml/GlobalStates.qml",
-          "line": 2557,
+          "line": 2556,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "cheatsheet"
@@ -7582,7 +7955,7 @@
         {
           "id": "93d23af65ff0b9fb",
           "source": "qml/GlobalStates.qml",
-          "line": 2578,
+          "line": 2577,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "ii-p3drovfx-osd"
@@ -7590,7 +7963,7 @@
         {
           "id": "f2fa7007b0127654",
           "source": "qml/GlobalStates.qml",
-          "line": 2613,
+          "line": 2612,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "settingsToggle"
@@ -7598,7 +7971,7 @@
         {
           "id": "e522320e1d2f9fe1",
           "source": "qml/GlobalStates.qml",
-          "line": 3198,
+          "line": 3197,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "ii-p3drovfx-phone"
@@ -7606,7 +7979,7 @@
         {
           "id": "e9a566fd75e0bcdf",
           "source": "qml/GlobalStates.qml",
-          "line": 3770,
+          "line": 3769,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "searchPanel"
@@ -7614,7 +7987,7 @@
         {
           "id": "94c253dd536b518a",
           "source": "qml/GlobalStates.qml",
-          "line": 3912,
+          "line": 3911,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "sidebarRight"
@@ -7622,7 +7995,7 @@
         {
           "id": "721f759ea85b171d",
           "source": "qml/GlobalStates.qml",
-          "line": 3931,
+          "line": 3930,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "appDrawerToggle"
@@ -7630,7 +8003,7 @@
         {
           "id": "49a8f57a223f1e2e",
           "source": "qml/GlobalStates.qml",
-          "line": 3937,
+          "line": 3936,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "recentsToggle"
@@ -7638,7 +8011,7 @@
         {
           "id": "62ba6a06e6421471",
           "source": "qml/GlobalStates.qml",
-          "line": 3944,
+          "line": 3943,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "appDrawer"
@@ -7646,7 +8019,7 @@
         {
           "id": "1eef4be4c33f2853",
           "source": "qml/GlobalStates.qml",
-          "line": 3962,
+          "line": 3961,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "tabletApp"
@@ -7654,7 +8027,7 @@
         {
           "id": "a4fea2a0b504662e",
           "source": "qml/GlobalStates.qml",
-          "line": 3975,
+          "line": 3974,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "recents"
@@ -7662,7 +8035,7 @@
         {
           "id": "240bfec6e7d3dbf0",
           "source": "qml/GlobalStates.qml",
-          "line": 3992,
+          "line": 3991,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "sidebarLeft"
@@ -7670,7 +8043,7 @@
         {
           "id": "b3c20b7e9a1746cf",
           "source": "qml/GlobalStates.qml",
-          "line": 4006,
+          "line": 4005,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarRightToggle"
@@ -7678,7 +8051,7 @@
         {
           "id": "882331028618ff96",
           "source": "qml/GlobalStates.qml",
-          "line": 4013,
+          "line": 4012,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarRightOpen"
@@ -7686,7 +8059,7 @@
         {
           "id": "1435f7a9ed413b75",
           "source": "qml/GlobalStates.qml",
-          "line": 4020,
+          "line": 4019,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarRightClose"
@@ -7694,7 +8067,7 @@
         {
           "id": "9281a59032246182",
           "source": "qml/GlobalStates.qml",
-          "line": 4029,
+          "line": 4028,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarLeftToggle"
@@ -7702,7 +8075,7 @@
         {
           "id": "7d90b7d20a9e1d0a",
           "source": "qml/GlobalStates.qml",
-          "line": 4036,
+          "line": 4035,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarLeftOpen"
@@ -7710,7 +8083,7 @@
         {
           "id": "4171a591f1eb25ad",
           "source": "qml/GlobalStates.qml",
-          "line": 4043,
+          "line": 4042,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "sidebarLeftClose"
@@ -7718,7 +8091,7 @@
         {
           "id": "74014a9180fb7e9f",
           "source": "qml/GlobalStates.qml",
-          "line": 4051,
+          "line": 4050,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "workspaceNumber"
@@ -7726,7 +8099,7 @@
         {
           "id": "bde675e1099dae7e",
           "source": "qml/GlobalStates.qml",
-          "line": 4070,
+          "line": 4069,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "editMode"
@@ -7734,7 +8107,7 @@
         {
           "id": "c7741e770d642e93",
           "source": "qml/GlobalStates.qml",
-          "line": 4086,
+          "line": 4085,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "editModeToggle"
@@ -7742,14 +8115,14 @@
         {
           "id": "0ec8e03fa9c1d32f",
           "source": "qml/GlobalStates.qml",
-          "line": 4093,
+          "line": 4092,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "mediaMode"
         }
       ],
       "path": "qml/GlobalStates.qml",
-      "sha256": "82d6d8bc2ff5d84a985b42e672195de5ccd2f8963e1e3270b079468fb758785b"
+      "sha256": "88652e5cb7e7182c459cdc41d0db4be3321440d0b41ab6b320ee3c700d4befc8"
     },
     {
       "inventory": [
@@ -13025,7 +13398,7 @@
         {
           "id": "878f4fa6416f61e8",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 220,
+          "line": 224,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "calculatorApp"
@@ -13033,7 +13406,7 @@
         {
           "id": "b17c2b982b00d695",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 240,
+          "line": 244,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "calculatorAppOpen"
@@ -13041,7 +13414,7 @@
         {
           "id": "8eec32b7415a27c3",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 246,
+          "line": 250,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "calculatorAppToggle"
@@ -13049,7 +13422,7 @@
         {
           "id": "082dcb03e202fbaa",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 252,
+          "line": 256,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "weatherApp"
@@ -13057,7 +13430,7 @@
         {
           "id": "068b7321ef200b42",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 272,
+          "line": 276,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "weatherAppOpen"
@@ -13065,7 +13438,7 @@
         {
           "id": "e06555477631fe29",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 278,
+          "line": 282,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "weatherAppToggle"
@@ -13073,7 +13446,7 @@
         {
           "id": "ea1acf75965c7be3",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 285,
+          "line": 289,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "notes"
@@ -13081,7 +13454,7 @@
         {
           "id": "c356caba8e6ac3a7",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 345,
+          "line": 349,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "aiTask"
@@ -13089,7 +13462,7 @@
         {
           "id": "7e2e230de11fc9de",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 361,
+          "line": 365,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "notesOpen"
@@ -13097,7 +13470,7 @@
         {
           "id": "462a550cfe3f9745",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 367,
+          "line": 371,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "notesToggle"
@@ -13105,7 +13478,7 @@
         {
           "id": "85696eeabcab3db1",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 373,
+          "line": 377,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "notesClose"
@@ -13113,7 +13486,7 @@
         {
           "id": "934b1823dc3519cc",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 379,
+          "line": 383,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "cameraApp"
@@ -13121,7 +13494,7 @@
         {
           "id": "d95a85845d0cbde7",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 391,
+          "line": 395,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "cameraOpen"
@@ -13129,7 +13502,7 @@
         {
           "id": "805542f31151a042",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 397,
+          "line": 401,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "monitorApp"
@@ -13137,7 +13510,7 @@
         {
           "id": "d53204694ba9c21a",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 421,
+          "line": 425,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "monitorAppOpen"
@@ -13145,7 +13518,7 @@
         {
           "id": "f30e3199502047c4",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 427,
+          "line": 431,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "monitorAppToggle"
@@ -13153,134 +13526,150 @@
         {
           "id": "63b07e5ebe2309dd",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 433,
+          "line": 437,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "music"
+        },
+        {
+          "id": "833e45cac10096f6",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 461,
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "name": "musicOpen"
+        },
+        {
+          "id": "3734a25485e35d9d",
+          "source": "qml/ryoku/StandaloneApps.qml",
+          "line": 467,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "video"
         },
         {
-          "id": "833e45cac10096f6",
+          "id": "fef10d34fc1c91cc",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 449,
+          "line": 483,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "videoOpen"
         },
         {
-          "id": "3734a25485e35d9d",
+          "id": "d631dfe78d91e5b1",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 455,
+          "line": 489,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "texteditor"
         },
         {
-          "id": "fef10d34fc1c91cc",
+          "id": "49ea2972e756ec3d",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 467,
+          "line": 501,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "textEditorOpen"
         },
         {
-          "id": "d631dfe78d91e5b1",
+          "id": "b6efef5e4af716e0",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 473,
+          "line": 507,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "soundPreview"
         },
         {
-          "id": "b6efef5e4af716e0",
+          "id": "3725968e9b134bbd",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 485,
+          "line": 519,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "email"
         },
         {
-          "id": "49ea2972e756ec3d",
+          "id": "0a7bdf3035d236fa",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 505,
+          "line": 539,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "emailOpen"
         },
         {
-          "id": "0a7bdf3035d236fa",
+          "id": "f7ae8bfb69091e1d",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 511,
+          "line": 545,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "calendarOpen"
         },
         {
-          "id": "3725968e9b134bbd",
+          "id": "8feac325b63d8205",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 517,
+          "line": 551,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "clock"
         },
         {
-          "id": "f7ae8bfb69091e1d",
+          "id": "56a1e8027535afd9",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 541,
+          "line": 575,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockOpen"
         },
         {
-          "id": "56a1e8027535afd9",
+          "id": "9d1a2502a8f67250",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 547,
+          "line": 581,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockToggle"
         },
         {
-          "id": "9d1a2502a8f67250",
+          "id": "92448d57101b6a73",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 553,
+          "line": 587,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "clockClose"
         },
         {
-          "id": "8feac325b63d8205",
+          "id": "4869689a49d1f1c5",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 559,
+          "line": 593,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "gallery"
         },
         {
-          "id": "92448d57101b6a73",
+          "id": "3995debbb5b4dd98",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 597,
+          "line": 631,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "galleryOpen"
         },
         {
-          "id": "4869689a49d1f1c5",
+          "id": "7edc69bc9cd9d82d",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 603,
+          "line": 637,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "filemanager"
         },
         {
-          "id": "3995debbb5b4dd98",
+          "id": "521bfbc2fd9bc4f4",
           "source": "qml/ryoku/StandaloneApps.qml",
-          "line": 623,
+          "line": 657,
           "chord": "",
           "definition": "GlobalShortcut {",
           "name": "fileManagerOpen"
         }
       ],
       "path": "qml/ryoku/StandaloneApps.qml",
-      "sha256": "cc5621068b9b5240f2fc16842283502676455e1db9acae73e6c428313a025f75"
+      "sha256": "257941e8497771fbfcf65204af1669b2fee5663c306cd7c94f059b441be753f2"
     },
     {
       "inventory": [
@@ -14211,6 +14600,328 @@
           "chord": "",
           "definition": "IpcHandler {",
           "target": "weather"
+        }
+      ]
+    },
+    {
+      "path": "qml/apps/music.qml",
+      "sha256": "77cf82d73d29638a58b176786f83427f8c68a3769ddee46fd23f41dc82e0b82f",
+      "inventory": [
+        {
+          "id": "0462e9db2d355580",
+          "source": "qml/apps/music.qml",
+          "line": 209,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "music"
+        }
+      ]
+    },
+    {
+      "path": "qml/apps/music/chrome/MusicShell.qml",
+      "sha256": "f7717f476587eb7aa01c5e546a2c6e9f94d4982fed1b4a7ff645d2ceedc0cfd0",
+      "inventory": [
+        {
+          "id": "2cc0cdcd9b4a22f6",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 175,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "a57fcab4f75e14aa",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 176,
+          "chord": "CTRL+F",
+          "definition": "sequence: \"Ctrl+F\""
+        },
+        {
+          "id": "cbee56b0eae236c6",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 180,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "694532e1c5c5965f",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 181,
+          "chord": "F5",
+          "definition": "sequences: [\"F5\", \"Ctrl+R\"]",
+          "chords": [
+            "F5",
+            "CTRL+R"
+          ]
+        },
+        {
+          "id": "1181f8572e2271df",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 186,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "524bf64ab2011a62",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 187,
+          "chord": "ALT+LEFT",
+          "definition": "sequence: \"Alt+Left\""
+        },
+        {
+          "id": "86c09c3cb42d38f1",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 191,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "a72d5d84a5c933a1",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 192,
+          "chord": "ALT+RIGHT",
+          "definition": "sequence: \"Alt+Right\""
+        },
+        {
+          "id": "c0ba4a9c665af2b3",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 196,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "a58cd13c29a77dba",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 197,
+          "chord": "SPACE",
+          "definition": "sequence: \"Space\""
+        },
+        {
+          "id": "c1d0433a69a18a66",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 201,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "0db1e3ceee296f55",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 202,
+          "chord": "CTRL+RIGHT",
+          "definition": "sequence: \"Ctrl+Right\""
+        },
+        {
+          "id": "f52bab4eccfe1d8d",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 205,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "9d5d631d34ec9659",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 206,
+          "chord": "CTRL+LEFT",
+          "definition": "sequence: \"Ctrl+Left\""
+        },
+        {
+          "id": "95f7b88387aeedda",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 209,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "aaa011c49878f372",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 210,
+          "chord": "CTRL+UP",
+          "definition": "sequence: \"Ctrl+Up\""
+        },
+        {
+          "id": "054004b42f06e720",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 213,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "44515d9a77f3d385",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 214,
+          "chord": "CTRL+DOWN",
+          "definition": "sequence: \"Ctrl+Down\""
+        },
+        {
+          "id": "c5a6470ceb70b2e7",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 217,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "63375e7bc4b83e2e",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 218,
+          "chord": "CTRL+P",
+          "definition": "sequence: \"Ctrl+P\""
+        },
+        {
+          "id": "e1b1266fe7ce71ea",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 222,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "23a2b6896295fd5c",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 223,
+          "chord": "M",
+          "definition": "sequence: \"M\""
+        },
+        {
+          "id": "0281f774a033af7e",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 228,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "123ea880e2ca257f",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 229,
+          "chord": "CTRL+A",
+          "definition": "sequence: \"Ctrl+A\""
+        },
+        {
+          "id": "b6761d6b488912a2",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 236,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "d449ac18159d70b4",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 237,
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\""
+        },
+        {
+          "id": "47434b026736856c",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 241,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "f32e58af6e0c6299",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 242,
+          "chord": "F11",
+          "definition": "sequences: [\"F11\", \"F\"]",
+          "chords": [
+            "F11",
+            "F"
+          ]
+        },
+        {
+          "id": "fb57989022ad4e21",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 246,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "e183462b29076604",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 247,
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\""
+        },
+        {
+          "id": "71086e1f5907b753",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 251,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "f755848c7ab32cf5",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 252,
+          "chord": "CTRL+B",
+          "definition": "sequence: \"Ctrl+B\""
+        },
+        {
+          "id": "4087bcff74341651",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 255,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "dad9b9316fa63c56",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 256,
+          "chord": "CTRL+M",
+          "definition": "sequence: \"Ctrl+M\""
+        },
+        {
+          "id": "c9c2974e1178070f",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 259,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "36cfc9e66ae54290",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 260,
+          "chord": "L",
+          "definition": "sequence: \"L\""
+        },
+        {
+          "id": "1e3e306781191861",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 264,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "b550e3db39ad7ead",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 265,
+          "chord": "S",
+          "definition": "sequence: \"S\""
+        },
+        {
+          "id": "2f885606c3c6830f",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 269,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "6263a137cbde6fd8",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 270,
+          "chord": "R",
+          "definition": "sequence: \"R\""
+        },
+        {
+          "id": "36607b7fea77b791",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 274,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "d891ebe6380672e5",
+          "source": "qml/apps/music/chrome/MusicShell.qml",
+          "line": 275,
+          "chord": "Q",
+          "definition": "sequence: \"Q\""
         }
       ]
     }
