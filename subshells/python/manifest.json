@@ -1614,7 +1614,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "f012fcfad854217d0649a89cc2e50a314380b6bdc1222ced30a32ce7a2e6b007",
+      "sha256": "290d31d0c2bcb63c16586072cd29b6e229c52dc350fd3c9e886f878f68897684",
       "size": 7793,
       "source": "item.toml"
     },
@@ -6710,8 +6710,8 @@
       "destination": "qml/media/equalizer.sh",
       "install": true,
       "mode": "0755",
-      "sha256": "4106834ac74221d90eec91aebc83ecb6a39c2bdfe2eaa46e3cb6b0065582ecf7",
-      "size": 16543,
+      "sha256": "3fd07d586528a33a356311c6f5297b896d0de696b0dc78c45ec45928739106ae",
+      "size": 17013,
       "source": "qml/media/equalizer.sh"
     },
     {
@@ -10126,8 +10126,8 @@
       "destination": "tests/test_equalizer_release.py",
       "install": true,
       "mode": "0644",
-      "sha256": "dddf39d68163468a4dffe6cd64639cfa93568ffa240b1a9761b3197ea7087c5d",
-      "size": 6345,
+      "sha256": "2abd9c371eb7b77e6a63be634684bf6c04af26a29f1d94574f53dd65894bf39d",
+      "size": 7116,
       "source": "tests/test_equalizer_release.py"
     },
     {
@@ -10142,7 +10142,7 @@
   "id": "python",
   "parts": {
     "bar": {
-      "bytes": 71954929,
+      "bytes": 71955399,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -10786,7 +10786,7 @@
       ]
     },
     "clipboard/python-clipboard": {
-      "bytes": 71987453,
+      "bytes": 71987923,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -12120,7 +12120,7 @@
       ]
     },
     "desktop": {
-      "bytes": 89267067,
+      "bytes": 89268308,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",
@@ -13279,7 +13279,7 @@
       ]
     },
     "desktopWidgets/python": {
-      "bytes": 71943690,
+      "bytes": 71944160,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -13948,7 +13948,7 @@
       ]
     },
     "dock/python": {
-      "bytes": 71886694,
+      "bytes": 71887164,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -14585,7 +14585,7 @@
       ]
     },
     "launcher/python": {
-      "bytes": 72361527,
+      "bytes": 72361997,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -15236,7 +15236,7 @@
       ]
     },
     "notification/python-notifications": {
-      "bytes": 71889771,
+      "bytes": 71890241,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -15874,7 +15874,7 @@
       ]
     },
     "osd/python-osd": {
-      "bytes": 71888615,
+      "bytes": 71889085,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -16512,7 +16512,7 @@
       ]
     },
     "polkit/python-polkit": {
-      "bytes": 71894781,
+      "bytes": 71895251,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -17728,7 +17728,7 @@
       ]
     },
     "sidebar/python-syspanel": {
-      "bytes": 71888730,
+      "bytes": 71889200,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -18366,7 +18366,7 @@
       ]
     },
     "wallpaperPicker/python-wallpapers": {
-      "bytes": 74232137,
+      "bytes": 74232607,
       "files": [
         "qml/HostedPanel.qml",
         "qml/ShellOverlayWindow.qml",
@@ -23607,5 +23607,5 @@
       "polkit"
     ]
   },
-  "version": "1.5.5"
+  "version": "1.5.6"
 }
