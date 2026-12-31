@@ -355,7 +355,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### shell/shell.qml
 
-- L2041 `GlobalShortcut {`; keys: dynamic (794b25910b67a28a)
+- L2042 `GlobalShortcut {`; keys: dynamic (794b25910b67a28a)
 
 ### bin/omarchy-bar
 
@@ -415,7 +415,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### default/hypr/bindings/dictation.lua
 
-- L34 `o.bind(&quot;ALT + SPACE&quot;, &quot;Toggle dictation&quot;, &quot;omarchy-dictation toggle&quot;)`; keys: ALT+SPACE (629bcca6ecf37fa1)
+- L36 `o.bind(&quot;ALT + SPACE&quot;, &quot;Toggle dictation&quot;, &quot;omarchy-dictation toggle&quot;)`; keys: ALT+SPACE (629bcca6ecf37fa1)
 
 ### default/hypr/bindings/input-method.lua
 

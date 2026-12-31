@@ -111,7 +111,9 @@
   "derive": [
     {
       "extractor": "json-palettes",
-      "rename": {"afterglow": "retro-82"},
+      "rename": {
+        "afterglow": "retro-82"
+      },
       "from": "themes/*/colors.toml"
     },
     {
@@ -122,7 +124,9 @@
         "powerMenu": "nomarchy-system"
       },
       "extractor": "omarchy-themes",
-      "rename": {"afterglow": "retro-82"},
+      "rename": {
+        "afterglow": "retro-82"
+      },
       "from": "themes/*/colors.toml",
       "looknfeel": "default/hypr/looknfeel.lua",
       "template": "default/themed/hyprland.lua.tpl"
@@ -400,7 +404,7 @@
     {
       "branch": "quattro",
       "repo": "basecamp/omarchy",
-      "revision": "93063398379c01d5b9fa3e21bb6b31f39112235f"
+      "revision": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486"
     }
   ]
 }

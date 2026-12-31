@@ -16,3 +16,4 @@ Translations 1.0 Translations.qml
 WatchedFile 1.0 WatchedFile.qml
 singleton Shadow 1.0 Shadow.qml
 WallClock 1.0 WallClock.qml
+singleton ClockSync 1.0 ClockSync.qml

@@ -1,0 +1,487 @@
+{
+  "local": [
+    {
+      "author": "carlos",
+      "sha": "f3ad12e5b4c6af4b8f52269db40f952b85d58cac",
+      "subject": "[subshells] Nomarchy 1.4.3: Super+. opens its Setup menu"
+    },
+    {
+      "author": "carlos",
+      "sha": "13416061446487647047de6638d8c48955314e13",
+      "subject": "[subshells] Nomarchy 1.4.2: Omarchy's shell up to 3592a454"
+    },
+    {
+      "author": "carlos",
+      "sha": "daa8d0a4473f4d98222888fdf2c8394f797d800a",
+      "subject": "[subshells] Nomarchy 1.4.1: give the bar its theme templates (#277)"
+    },
+    {
+      "author": "carlos",
+      "sha": "6fccceee55c5a9379ec7ae92e292bc393b7cea2c",
+      "subject": "[subshells] Find bash and python through env so scripts run on NixOS"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "73d8c239484a079332050e2e4836a8e3fb23421d",
+      "subject": "Record the shortcut sources the upstream updates changed"
+    },
+    {
+      "author": "carlos",
+      "sha": "848fa0121a7fd2f879d3abe4ae375b44438800b3",
+      "subject": "Nomarchy: update to Omarchy 9bc01e7c"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "1b9c2544e1fc858981176ca440f221dec410fa7f",
+      "subject": "Open Imi and ii-p3drovfx to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "bebf0883e472042d25d4dc74371236f54bc821fb",
+      "subject": "Let items offer every part on its own and follow upstream per file"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c6dfe7f009e2fbcd82448eb735574915023b7c3",
+      "subject": "[tooling] Add protected upstream subshell maintenance"
+    },
+    {
+      "author": "carlos",
+      "sha": "eb7cd8e894c8ba7bc3840ba2f153ea87f141b063",
+      "subject": "[ryoku] Modularize Hyperion subshells and desktop designs"
+    }
+  ],
+  "schema": 1,
+  "upstream": [
+    {
+      "author": "Omarchybot",
+      "sha": "cce27cc970072d4ce3c7fadcbd8b51e1b1cc5964",
+      "subject": "Update translations (#25908)",
+      "url": "https://github.com/basecamp/omarchy/commit/cce27cc970072d4ce3c7fadcbd8b51e1b1cc5964"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "1d2e5248b2bf5d21181cdead98e6f73efde58594",
+      "subject": "Let dictation get the names in the focused window right (#25827)",
+      "url": "https://github.com/basecamp/omarchy/commit/1d2e5248b2bf5d21181cdead98e6f73efde58594"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "82ab691fd7cf7d4f282251b414093d6382c3b208",
+      "subject": "Update translations (#25944)",
+      "url": "https://github.com/basecamp/omarchy/commit/82ab691fd7cf7d4f282251b414093d6382c3b208"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "4164b6d5882efba7a34fc094cac3f72ec048e1b4",
+      "subject": "Install Superwhisper the first time it's used (#25938)",
+      "url": "https://github.com/basecamp/omarchy/commit/4164b6d5882efba7a34fc094cac3f72ec048e1b4"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "977900972f9012f07defde2331da6a39b492aa9d",
+      "subject": "Update translations (#25945)",
+      "url": "https://github.com/basecamp/omarchy/commit/977900972f9012f07defde2331da6a39b492aa9d"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "7179d79cde0703f586bbb883932c4b5f267f9a37",
+      "subject": "Add Bound as a default theme (#25940)",
+      "url": "https://github.com/basecamp/omarchy/commit/7179d79cde0703f586bbb883932c4b5f267f9a37"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "6b2641d917b68ac0c6de3092c03851b94d27dfa4",
+      "subject": "Update translations (#25947)",
+      "url": "https://github.com/basecamp/omarchy/commit/6b2641d917b68ac0c6de3092c03851b94d27dfa4"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "2de947f82f97b83ac4ff55edd090ccfdfb886034",
+      "subject": "Put Bound's bar at the bottom (#25946)",
+      "url": "https://github.com/basecamp/omarchy/commit/2de947f82f97b83ac4ff55edd090ccfdfb886034"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "d054cb8f9dec488eddff71b655afc709a7bac4b8",
+      "subject": "Stop boot switch and revert on invalid cmdline backup (#25917)",
+      "url": "https://github.com/basecamp/omarchy/commit/d054cb8f9dec488eddff71b655afc709a7bac4b8"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "3cc0f043e1fd0ef59e880fae7b4487ea3df1fddb",
+      "subject": "Run cryptsetup status under LC_ALL=C in luks_workqueue.py (#25941)",
+      "url": "https://github.com/basecamp/omarchy/commit/3cc0f043e1fd0ef59e880fae7b4487ea3df1fddb"
+    },
+    {
+      "author": "ThePrimeagen",
+      "sha": "7317beb18413a3a3a668f1743685c1e871a4d7d2",
+      "subject": "Ignore empty or blank Voice confirmation payloads (#25942)",
+      "url": "https://github.com/basecamp/omarchy/commit/7317beb18413a3a3a668f1743685c1e871a4d7d2"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "f9b39636956e20291ab9c6a4cead118c9056b782",
+      "subject": "Keep unverified LUKS keyslots during TPM2 enroll and rotate (#25918)",
+      "url": "https://github.com/basecamp/omarchy/commit/f9b39636956e20291ab9c6a4cead118c9056b782"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "3725310305a5663fbbbcfc47bfd5eae9cc68de23",
+      "subject": "Add the Giants theme (#25934)",
+      "url": "https://github.com/basecamp/omarchy/commit/3725310305a5663fbbbcfc47bfd5eae9cc68de23"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a4d0bf90266bec41162d5336ed03434a68a6e33d",
+      "subject": "Update translations (#25950)",
+      "url": "https://github.com/basecamp/omarchy/commit/a4d0bf90266bec41162d5336ed03434a68a6e33d"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "f24a5ffeaec1083e9cb10aaa689ce425b33c6a9f",
+      "subject": "Keep Secure Boot previous kernel modules bootable across upgrades (#25921)",
+      "url": "https://github.com/basecamp/omarchy/commit/f24a5ffeaec1083e9cb10aaa689ce425b33c6a9f"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "2da635d4b025cf71a5752dd7231eb527595beb52",
+      "subject": "Let a theme put the dock in the bar, and do so in Bound (#25949)",
+      "url": "https://github.com/basecamp/omarchy/commit/2da635d4b025cf71a5752dd7231eb527595beb52"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "a3d7bb05cda1f837904f19340841e32f82e8050b",
+      "subject": "Fix Go boot sync, switch, TPM2, and hook edge cases (#25939)",
+      "url": "https://github.com/basecamp/omarchy/commit/a3d7bb05cda1f837904f19340841e32f82e8050b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "50148d638f7c0296b5dd5787bdaa2b7b6592c420",
+      "subject": "Call Omi's looks Appearance > Omi (#25821)",
+      "url": "https://github.com/basecamp/omarchy/commit/50148d638f7c0296b5dd5787bdaa2b7b6592c420"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b98646fedd5307f4cdc42326f7bc269df3f97363",
+      "subject": "Update translations (#25951)",
+      "url": "https://github.com/basecamp/omarchy/commit/b98646fedd5307f4cdc42326f7bc269df3f97363"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "1a3a72474d9f375ccd178eacf877703e526ec68e",
+      "subject": "Show off the wallpaper in the Giants preview (#25953)",
+      "url": "https://github.com/basecamp/omarchy/commit/1a3a72474d9f375ccd178eacf877703e526ec68e"
+    },
+    {
+      "author": "Zane Ramsey",
+      "sha": "46d52fabb064939c38bf833352c371c31f946d42",
+      "subject": "Stop ARM package selection when the x86-only list cannot be read (#25412)",
+      "url": "https://github.com/basecamp/omarchy/commit/46d52fabb064939c38bf833352c371c31f946d42"
+    },
+    {
+      "author": "Zane Ramsey",
+      "sha": "d5c99510250fee65f552ae574d21fa70b26b14b2",
+      "subject": "Preserve uki.conf when a Qualcomm device tree block is unfinished (#25422)",
+      "url": "https://github.com/basecamp/omarchy/commit/d5c99510250fee65f552ae574d21fa70b26b14b2"
+    },
+    {
+      "author": "Zane Ramsey",
+      "sha": "e5b9a55bafc537648a66a2ad9cb4ea132db1b2fd",
+      "subject": "Preserve browser flags when Snapdragon video setup cannot read them (#25449)",
+      "url": "https://github.com/basecamp/omarchy/commit/e5b9a55bafc537648a66a2ad9cb4ea132db1b2fd"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "eac31c1b84b2c0813c745f67ee9e9821c2fe80b9",
+      "subject": "Verify systemd-boot images during omarchy update before offering reboot (#25943)",
+      "url": "https://github.com/basecamp/omarchy/commit/eac31c1b84b2c0813c745f67ee9e9821c2fe80b9"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "deba4518e324725549f5be53cb806601edc17d2d",
+      "subject": "Load zram after restoring stashed previous-kernel modules (#25962)",
+      "url": "https://github.com/basecamp/omarchy/commit/deba4518e324725549f5be53cb806601edc17d2d"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e0d982ee8b61cc8bfafe9e1d2fa59569540fd779",
+      "subject": "Have every Omi voice say Omarchy as oh-mah-chee (#25964)",
+      "url": "https://github.com/basecamp/omarchy/commit/e0d982ee8b61cc8bfafe9e1d2fa59569540fd779"
+    },
+    {
+      "author": "Phuc Nhu Nguyen",
+      "sha": "ae740ff854c4fc774b41644ca884433ca79ca0e9",
+      "subject": "Keep Wi-Fi rows and the passphrase prompt in place while scans come in (#24571)",
+      "url": "https://github.com/basecamp/omarchy/commit/ae740ff854c4fc774b41644ca884433ca79ca0e9"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "045aa1b5eb28bf2b31ced8caa776730c8ae97c2c",
+      "subject": "Add a welcome tour of the desktop with Omi (#25965)",
+      "url": "https://github.com/basecamp/omarchy/commit/045aa1b5eb28bf2b31ced8caa776730c8ae97c2c"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ca52f2b4643337196279b219faa3cc170864103c",
+      "subject": "List omarchy tour in the help (#25972)",
+      "url": "https://github.com/basecamp/omarchy/commit/ca52f2b4643337196279b219faa3cc170864103c"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "33bad82dcbd5bd748a56c61ddb014e4baa0e5abd",
+      "subject": "Update translations (#25973)",
+      "url": "https://github.com/basecamp/omarchy/commit/33bad82dcbd5bd748a56c61ddb014e4baa0e5abd"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "340db6b23ea46c6676f6b8dc34717b6eab6edc71",
+      "subject": "Make Bound's icons a set any theme can use (#25977)",
+      "url": "https://github.com/basecamp/omarchy/commit/340db6b23ea46c6676f6b8dc34717b6eab6edc71"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "191c2b5269575bca7fd6d33b5dcdd760d0ea85b2",
+      "subject": "Include qcom-va-driver in Snapdragon default packages (#25980)",
+      "url": "https://github.com/basecamp/omarchy/commit/191c2b5269575bca7fd6d33b5dcdd760d0ea85b2"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "66c87aec388377f797bdb1128fa18f7674d9632f",
+      "subject": "Add visible hotkeys for screencasts (#25976)",
+      "url": "https://github.com/basecamp/omarchy/commit/66c87aec388377f797bdb1128fa18f7674d9632f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "763a33507388b591ae28fbaaf1df9558c8cff9ae",
+      "subject": "Update translations (#25986)",
+      "url": "https://github.com/basecamp/omarchy/commit/763a33507388b591ae28fbaaf1df9558c8cff9ae"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "d1d1735864c5306879298cfc4461e8ecde041c24",
+      "subject": "Update translations (#25987)",
+      "url": "https://github.com/basecamp/omarchy/commit/d1d1735864c5306879298cfc4461e8ecde041c24"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "bc5dba38bc0b80b5c6b941e175f01d691d21968d",
+      "subject": "Install packaged browsers directly from Omarchy repos (#23261)",
+      "url": "https://github.com/basecamp/omarchy/commit/bc5dba38bc0b80b5c6b941e175f01d691d21968d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "546b07df7bef77727d4bc9304d655d520f94e0fb",
+      "subject": "Update translations (#25991)",
+      "url": "https://github.com/basecamp/omarchy/commit/546b07df7bef77727d4bc9304d655d520f94e0fb"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e95a03c9bd6ce960de55a81896b6c4135bd0aac7",
+      "subject": "Update translations (#26005)",
+      "url": "https://github.com/basecamp/omarchy/commit/e95a03c9bd6ce960de55a81896b6c4135bd0aac7"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b86d2df9df3971f312563c5c9c6552edde939dd4",
+      "subject": "Acer Swift Spin 14 AI (SFSP14-Q51T): boot, webcam, audio, and sleep setup (#25966)",
+      "url": "https://github.com/basecamp/omarchy/commit/b86d2df9df3971f312563c5c9c6552edde939dd4"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "91d1f93b45956d9c722c04488adf615d6a09c77c",
+      "subject": "Keep the voice test's notifications off the desktop (#25985)",
+      "url": "https://github.com/basecamp/omarchy/commit/91d1f93b45956d9c722c04488adf615d6a09c77c"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "0f93b159b4624c835269777e4c3726464ae4ba25",
+      "subject": "Let people add their own spoken commands to Omi (#25983)",
+      "url": "https://github.com/basecamp/omarchy/commit/0f93b159b4624c835269777e4c3726464ae4ba25"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ccd22d368c31472ad45b08ae35388946a2177de4",
+      "subject": "Let the Claude Code service reconnect after a crash or power loss (#25957)",
+      "url": "https://github.com/basecamp/omarchy/commit/ccd22d368c31472ad45b08ae35388946a2177de4"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "02d2ac686cc3cf9e4839b9d568d94086baaa7cad",
+      "subject": "Enable Turbo permissions for the Antigravity remote-control service (#25793)",
+      "url": "https://github.com/basecamp/omarchy/commit/02d2ac686cc3cf9e4839b9d568d94086baaa7cad"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "741639e8edb17fea822c11ca565c3f821722d7a3",
+      "subject": "Ramp up Neon Swarm and redraw the arena, ship and enemies (#24443)",
+      "url": "https://github.com/basecamp/omarchy/commit/741639e8edb17fea822c11ca565c3f821722d7a3"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e902707eaf16e3a6ef689d43d923bebb3721cd6b",
+      "subject": "Ignore wall-clock jumps in battery usage history (#24142)",
+      "url": "https://github.com/basecamp/omarchy/commit/e902707eaf16e3a6ef689d43d923bebb3721cd6b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "9c30a0400c18e7dbcf2ff89afa816647917c50f3",
+      "subject": "Start XWayland lazily on first X11 client (#23553)",
+      "url": "https://github.com/basecamp/omarchy/commit/9c30a0400c18e7dbcf2ff89afa816647917c50f3"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "1bffebb3ecc64b4ba6b5c4cf18a55ebf80bff12b",
+      "subject": "Turn on WebRTC noise suppression for Omarchy Voice's mic (#22886)",
+      "url": "https://github.com/basecamp/omarchy/commit/1bffebb3ecc64b4ba6b5c4cf18a55ebf80bff12b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "2767fadd160a48c10aa74418690f4d26a3f5db3d",
+      "subject": "Wake straight up from idle when passwordless login is on (#23511)",
+      "url": "https://github.com/basecamp/omarchy/commit/2767fadd160a48c10aa74418690f4d26a3f5db3d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a863f07893af4d1fb37889ed4bbe08eabd0c4bd7",
+      "subject": "Update translations (#26018)",
+      "url": "https://github.com/basecamp/omarchy/commit/a863f07893af4d1fb37889ed4bbe08eabd0c4bd7"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "11f7e1daa2f48a66b61a839030b4cbdeb04804f7",
+      "subject": "Keep Omi's conversation in one saved Claude session (#26014)",
+      "url": "https://github.com/basecamp/omarchy/commit/11f7e1daa2f48a66b61a839030b4cbdeb04804f7"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "d94589b59dd269ce02166cb666a85fe3302c3da7",
+      "subject": "Dell XPS 13 9345: front camera relay and 4-speaker crossover tuning (#26015)",
+      "url": "https://github.com/basecamp/omarchy/commit/d94589b59dd269ce02166cb666a85fe3302c3da7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b94c08f243dc9364513d78be4e86b571c10d386c",
+      "subject": "Update translations (#26020)",
+      "url": "https://github.com/basecamp/omarchy/commit/b94c08f243dc9364513d78be4e86b571c10d386c"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "dcd60db044bf9b67a01f044a3751afe0e3b5bedd",
+      "subject": "Keep Codex and Gemini open between Omi's questions (#26019)",
+      "url": "https://github.com/basecamp/omarchy/commit/dcd60db044bf9b67a01f044a3751afe0e3b5bedd"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "3c2b491feca02bbb7112609b44f9326c01309abf",
+      "subject": "Update supported Snapdragon models in manual (#26022)",
+      "url": "https://github.com/basecamp/omarchy/commit/3c2b491feca02bbb7112609b44f9326c01309abf"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "300873161e13791ae202c251f9228ad1a212b5dd",
+      "subject": "Update translations (#26023)",
+      "url": "https://github.com/basecamp/omarchy/commit/300873161e13791ae202c251f9228ad1a212b5dd"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "abc07cd206c873d04577cfed7f16fba32e8be1af",
+      "subject": "Update translations (#26025)",
+      "url": "https://github.com/basecamp/omarchy/commit/abc07cd206c873d04577cfed7f16fba32e8be1af"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ed9dd1f7ed58b499132ee4df4b642fe8e3da3445",
+      "subject": "Keep what users lay over a stock theme.toml (#26021)",
+      "url": "https://github.com/basecamp/omarchy/commit/ed9dd1f7ed58b499132ee4df4b642fe8e3da3445"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "30888e05f70eed66c561207bf613fbc6005c50f4",
+      "subject": "Update translations (#26027)",
+      "url": "https://github.com/basecamp/omarchy/commit/30888e05f70eed66c561207bf613fbc6005c50f4"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "27e56f9f58af099fab542b051e166cf5d7f143c3",
+      "subject": "Resync every WallClock on wake, timezone change, and unlock (#26026)",
+      "url": "https://github.com/basecamp/omarchy/commit/27e56f9f58af099fab542b051e166cf5d7f143c3"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "42b69bd17e6975c73c4c7c67c9dcb09ef0ba8e90",
+      "subject": "Drop Voxtype, and leave it working for those who set it up their own way (#26032)",
+      "url": "https://github.com/basecamp/omarchy/commit/42b69bd17e6975c73c4c7c67c9dcb09ef0ba8e90"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a5ff70448c7a0481b89f8b3e0070ba987bcbdc1e",
+      "subject": "Update translations (#26035)",
+      "url": "https://github.com/basecamp/omarchy/commit/a5ff70448c7a0481b89f8b3e0070ba987bcbdc1e"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "3348f6fd768d1930dce529fe48a5ec2a462ea6b3",
+      "subject": "Add Lenovo IdeaPad Slim 5 15Q8Y11 hardware support (#26036)",
+      "url": "https://github.com/basecamp/omarchy/commit/3348f6fd768d1930dce529fe48a5ec2a462ea6b3"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "867b61a7ec6e7a011cf00cb73d5b0ffe18b71ccd",
+      "subject": "Update translations (#26071)",
+      "url": "https://github.com/basecamp/omarchy/commit/867b61a7ec6e7a011cf00cb73d5b0ffe18b71ccd"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "79f3a4a32cc65881325a022ef0558289ddd72fb1",
+      "subject": "Add Snapdragon laptop compatibility and bring-up guide (#26070)",
+      "url": "https://github.com/basecamp/omarchy/commit/79f3a4a32cc65881325a022ef0558289ddd72fb1"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
+      "subject": "Automatically resolve Go via mise when building dev Go cores (#26076)",
+      "url": "https://github.com/basecamp/omarchy/commit/3ea055a040c9dc3ebec37f5dd8cba709b38cd486"
+    }
+  ]
+}

@@ -32,8 +32,7 @@ Item {
   // off reads as off) instead of omarchy-brightness-display's report.
   property var usage: ({})
   property var usageHeld: null
-  property real usageSavedAt: 0
-  property real usageSavedLevel: -1
+  property var usageSaved: null
   readonly property bool screenOn: !Ryoku.Presence.dark
   onScreenOnChanged: recordUsage(true)
 
@@ -45,18 +44,26 @@ Item {
     printErrors: false
   }
 
+  FileView {
+    id: uptimeFile
+    path: "/proc/uptime"
+    printErrors: false
+    preload: false
+    blockAllReads: true
+  }
+
   function recordUsage(save) {
     if (BatteryModel.batteryPercentage(UPower.displayDevice) < 0) return
     var level = Math.round(UPower.displayDevice.percentage * 1000) / 10
     if (!usageHeld) usage = BatteryModel.parseUsage(usageFile.text())
 
-    var now = { at: Math.floor(Date.now() / 1000), plugged: !UPower.onBattery, screenOn: screenOn, level: level }
-    var persist = BatteryModel.shouldSaveUsage(usageSavedAt, usageSavedLevel, now, save)
-    usage = BatteryModel.recordUsage(usage, usageHeld, now, 90)
+    uptimeFile.reload()
+    var now = { at: Math.floor(Date.now() / 1000), boot: BatteryModel.parseUptime(uptimeFile.text()), plugged: !UPower.onBattery, screenOn: screenOn, level: level }
+    var record = BatteryModel.recordUsage(usage, usageHeld, now, 90, usageSaved, save)
+    usage = record.history
     usageHeld = now
-    if (persist) {
-      usageSavedAt = now.at
-      usageSavedLevel = now.level
+    if (record.persist) {
+      usageSaved = now
       usageFile.setText(JSON.stringify(usage) + "\n")
     }
   }

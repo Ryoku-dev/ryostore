@@ -32,6 +32,11 @@
       "file": "data/colorschemes/nomarchy-flexoki-light.json"
     },
     {
+      "id": "nomarchy-giants",
+      "name": "Giants",
+      "file": "data/colorschemes/nomarchy-giants.json"
+    },
+    {
       "id": "nomarchy-gruvbox",
       "name": "Gruvbox",
       "file": "data/colorschemes/nomarchy-gruvbox.json"
@@ -80,11 +85,6 @@
       "id": "nomarchy-nord",
       "name": "Nord",
       "file": "data/colorschemes/nomarchy-nord.json"
-    },
-    {
-      "id": "nomarchy-ristretto",
-      "name": "Ristretto",
-      "file": "data/colorschemes/nomarchy-ristretto.json"
     },
     {
       "id": "nomarchy-rose-pine",
@@ -155,6 +155,12 @@
       "description": "Omarchy's Flexoki Light theme: its colours in light mode and its window borders."
     },
     {
+      "id": "nomarchy-giants",
+      "name": "Giants",
+      "file": "data/presets/nomarchy-giants.json",
+      "description": "Omarchy's Giants theme: its colours in dark mode and its window borders."
+    },
+    {
       "id": "nomarchy-gruvbox",
       "name": "Gruvbox",
       "file": "data/presets/nomarchy-gruvbox.json",
@@ -213,12 +219,6 @@
       "name": "Nord",
       "file": "data/presets/nomarchy-nord.json",
       "description": "Omarchy's Nord theme: its colours in dark mode and its window borders."
-    },
-    {
-      "id": "nomarchy-ristretto",
-      "name": "Ristretto",
-      "file": "data/presets/nomarchy-ristretto.json",
-      "description": "Omarchy's Ristretto theme: its colours in dark mode and its window borders."
     },
     {
       "id": "nomarchy-rose-pine",

@@ -2772,13 +2772,13 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "794b25910b67a28a",
-          "line": 2041,
+          "line": 2042,
           "name": "modelData.name",
           "source": "shell/shell.qml"
         }
       ],
       "path": "shell/shell.qml",
-      "sha256": "e7aec5510ec09496454d2e3795a3fc60d7cfee83bf7d50ecc3fcf6caaf1cb6b9"
+      "sha256": "e95197c97edb2f13948517f7f902e636f0f36f0bd57f0e4242666c4c783898c1"
     },
     {
       "inventory": [
@@ -3072,12 +3072,12 @@
           "chord": "ALT+SPACE",
           "definition": "o.bind(\"ALT + SPACE\", \"Toggle dictation\", \"omarchy-dictation toggle\")",
           "id": "629bcca6ecf37fa1",
-          "line": 34,
+          "line": 36,
           "source": "default/hypr/bindings/dictation.lua"
         }
       ],
       "path": "default/hypr/bindings/dictation.lua",
-      "sha256": "2d104d9f1174b8806840fa7f6863eee4931f0417cf571c12a9ffd3139a68b131"
+      "sha256": "4aa54c8d56526302e45d8bee32f9dfac50a9da009cecf087f00fbf0c2a648905"
     },
     {
       "inventory": [
@@ -5145,7 +5145,7 @@
         }
       ],
       "path": "qml/plugins/panels/monitor/Panel.qml",
-      "sha256": "d4917686dd10c90175cc38d310faac1fc9b36c12c7959709f581a6d4df898dbb"
+      "sha256": "c300efa6d7ae401bdea942c4bd518cf299c5e0c0049ac5aec09e60c4bfe6dcdb"
     },
     {
       "inventory": [
