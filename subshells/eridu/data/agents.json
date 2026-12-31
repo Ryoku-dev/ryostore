@@ -420,6 +420,7 @@
     },
     {
       "id": "astra",
+      "gloss": 0.1,
       "name": "Astra",
       "full": "Astra Yao",
       "faction": "Stars of Lyra",
@@ -427,6 +428,7 @@
       "role": "Support",
       "accent": "#E0202E",
       "line": "Off stage for five minutes. Do not tell anyone.",
+      "open": true, "reach": 2.05,
       "url": "https://activity.hdslb.com/blackboard/maxfiles/3da594a10fb016f3b1b2919570aee921/1737477261288.zip",
       "bytes": 14509266,
       "sha256": "9946f2f29c08d0aebb6e523b17229080c4a06f816e4fdb1f13cf798fbd908ac0",

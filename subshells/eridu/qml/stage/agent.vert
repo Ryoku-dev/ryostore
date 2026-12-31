@@ -44,6 +44,26 @@ vec4 facing(float row, int from)
     return vec4(cell(from, row, 1).w, cell(from + 1, row, 1).w, cell(from + 2, row, 1).w, cell(from + 3, row, 1).w);
 }
 
+// soft flesh: how far this point goes, and how its normal tips, for each of a few shapes (bin/eridu/flesh.py)
+void yield_(float place, inout vec3 p, inout vec3 n)
+{
+    int slot = int(place + 0.5) - 2;
+    int many = int(soft.x + 0.5);
+    if (slot < 0 || many == 0)
+        return;
+    int across = int(soft.y + 0.5), first = int(soft.z + 0.5);
+    ivec2 at = ivec2(slot % across * many * 2, slot / across);
+    for (int i = 0; i < many; ++i) {
+        float c = cell(first + i, rowA, 1).w;
+        if (mixB > 0.001)
+            c = mix(c, cell(first + i, rowB, 1).w, mixB);
+        c += sway[i / 4][i % 4];
+        p += c * texelFetch(flesh, at + ivec2(i * 2, 0), 0).xyz;
+        n += c * texelFetch(flesh, at + ivec2(i * 2 + 1, 0), 0).xyz;
+    }
+    n = normalize(n);
+}
+
 void MAIN()
 {
     vec3 p = VERTEX;
@@ -61,6 +81,7 @@ void MAIN()
        + fa.z * (MORPH_POSITION(2) - VERTEX) + fa.w * (MORPH_POSITION(3) - VERTEX)
        + fb.x * (MORPH_POSITION(4) - VERTEX) + fb.y * (MORPH_POSITION(5) - VERTEX)
        + fb.z * (MORPH_POSITION(6) - VERTEX) + fb.w * (MORPH_POSITION(7) - VERTEX);
+    yield_(COLOR.b, p, n);
     headShare = COLOR.r;
     // the eyes slide in their sockets, the head turns about its own joint
     p.xy += ey * COLOR.g;

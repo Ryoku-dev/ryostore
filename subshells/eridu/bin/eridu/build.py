@@ -7,7 +7,7 @@ import struct
 import zlib
 from pathlib import Path
 
-from . import capture, motion, moves, pmx, smooth
+from . import capture, flesh, motion, moves, pmx, smooth
 
 SCALE = 10.0
 
@@ -95,14 +95,22 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
 
     used = sorted({j for js, ws in zip(m["joints"], m["weights"]) for j, w in zip(js, ws) if w > 0})
     slot = {b: i for i, b in enumerate(used)}
+    soft = Path(__file__).resolve().parents[2] / "data/flesh" / f"{agent['id']}.bin"
+    soft = flesh.load(soft) if soft.is_file() else None
+    give = [0] * len(m["pos"])
+    if soft:
+        carry = {find[b] for b in soft["bones"] if b in find}
+        say("softening")
+        give, bend, wide, high = flesh.lay(soft, [[c * s for c in p] for p in m["pos"]], m["nor"], flesh.shares(soft, m, s, carry, {find[b] for b in ("首", "頭", "左手首", "右手首", "左足首", "右足首") if b in find}))
+        (out / "flesh.bin").write_bytes(bend)
     n = len(m["pos"])
     vb = bytearray()
     pack = struct.Struct("<3f3f2f4i4f4f").pack
-    for p, q, t, j, w, e in zip(m["pos"], m["nor"], m["uv"], m["joints"], m["weights"], m["edges"]):
+    for p, q, t, j, w, e, k in zip(m["pos"], m["nor"], m["uv"], m["joints"], m["weights"], m["edges"], give):
         hw = sum(x if b in head else 0.4 * x if b == neck else 0.0 for b, x in zip(j, w) if x > 0)
         hw *= along(chin - p[1] * s)
         ew = sum(x for b, x in zip(j, w) if x > 0 and b in eyes)
-        vb += pack(p[0] * s, p[1] * s, p[2] * s, *q, *t, *(slot.get(b, 0) for b in j), *w, hw, ew, 1.0, e)
+        vb += pack(p[0] * s, p[1] * s, p[2] * s, *q, *t, *(slot.get(b, 0) for b in j), *w, hw, ew, 1.0 + k, e)
     F, I = pmx.FLOAT32, pmx.INT32
     attrs = [("attr_pos", F, 3, 0), ("attr_norm", F, 3, 12), ("attr_uv0", F, 2, 24),
              ("attr_joints", I, 4, 32), ("attr_weights", F, 4, 48), ("attr_color", F, 4, 64)]
@@ -180,12 +188,14 @@ def build(model: Path, out: Path, agent: dict, say=print) -> dict:
     say("rehearsing")
     rig = motion.Rig(m, s)
     taken = capture.load(own) if own.is_file() else None
-    table, clips, rows = capture.table(rig, taken, used) if taken else motion.bake(rig, moves.clips(agent), used=used)
+    table, clips, rows = capture.table(rig, taken, used, soft["amounts"] if soft else []) if taken else motion.bake(rig, moves.clips(agent), used=used)
     (out / "moves.bin").write_bytes(table.tobytes())
     hp = rig.rest[find["頭"]]
     info = {"mesh": body, "height": round(rig.height, 2), "head": [round(c, 3) for c in hp], "bones": len(used), "skull": slot.get(find["頭"], -1), "rows": rows, "clips": clips, "faces": faces,
             "gloss": agent.get("gloss", 0.5), "materials": mats, "vertices": n, "triangles": len(index) // 3, "about": m["comment"] or m["commentEn"]}
     if taken:
         info.update(eye=taken["eye"], turns=taken["turns"], shots=[x["frame"] for x in taken["shots"]])
+    if soft:
+        info["flesh"] = {"shapes": soft["shapes"], "wide": wide, "high": high, "first": flesh.FIRST, "pace": soft["hz"], "yaw": soft["yaw"]}
     (out / "agent.json").write_text(json.dumps(info, ensure_ascii=False))
     return info

@@ -18,7 +18,7 @@ from . import motion
 from .motion import QI, V0, add, qconj, qnorm, qrot, sub, unit
 
 TAU = math.tau
-# the face rides in the spare fourth number of the first bones' places
+# the face rides in the spare fourth number of the first bones' places, the soft body (flesh.py) in the ones after
 FACE = ("blink", "smile", "wink", "happy", "open", "half", "frown", "lift", "eyeX", "eyeY")
 
 
@@ -82,7 +82,7 @@ def face(d, clip, t, turns, rig):
     return [v[c] for c in FACE[:8]] + [x, y]
 
 
-def table(rig, d, used):
+def table(rig, d, used, flesh=()):
     """-> what motion.bake gives: the float table, the clips, the rows. The poses: idle0, idle1...; go1 leads from pose 0 to pose 1."""
     ids = {rig.find(b): k for k, b in enumerate(d["bones"])}
     ids.pop(-1, None)
@@ -106,7 +106,7 @@ def table(rig, d, used):
             if thing >= 0 and d["at"][row * 4 + 3] < 0.5:     # put away: far below the stage
                 for i in things:
                     place[i] = (0.0, -5000.0, 0.0)
-            shows = face(d, clip, r / clip["fps"], world, rig)
+            shows = face(d, clip, r / clip["fps"], world, rig) + [a[row] for a in flesh]
             for k, i in enumerate(used):
                 q = world[i]
                 if q[3] < 0:

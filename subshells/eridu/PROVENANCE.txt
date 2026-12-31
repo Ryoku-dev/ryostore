@@ -73,13 +73,19 @@ SAM 3D Body by Meta, as above. Hair, tail, jacket and pass card were played out 
 Neither the video, the tools nor their weights are in this item. The file holds joint angles and places only. The held poses, face,
 the living tail and the breeze are Eridu's own. Her claw cuffs are part of the archive above and go onto her hands on the person's computer.
 
-MOVES data/moves/anby.bin, rina.bin, burnice.bin, harumasa.bin, miyabi.bin
+MOVES data/moves/anby.bin, rina.bin, burnice.bin, harumasa.bin, miyabi.bin, astra.bin
 The poses of each, three or four, and the turns between them follow their menu animations in the game, traced from two public videos: the one by
 Elehayym named above, and a zoomed-out view by Unsorted Gaming Archive (https://youtu.be/BVV2u8mdUME), filmed with the mod
 https://gamebanana.com/mods/597945. The original animations: (C) miHoYo. The bodies were tracked with SAM 3D Body by Meta, as above, and
 laid over both views. Hair and clothes were played out in Unity 6 with the modeller's own bodies and joints. Neither the videos, the mod,
 the tools nor their weights are in this item. The files hold joint angles and places only. The living held poses, faces and the breeze are
-Eridu's own. Anby's sword, Miyabi's katana and the two Bangboo beside Rina are part of the archives above and are put in place on the person's computer.
+Eridu's own. Anby's sword, Miyabi's katana, Astra's
+microphone and the two Bangboo beside Rina are part of the archives above and are put in place on the person's computer.
+
+SOFT BODY data/flesh/astra.bin
+How the soft parts of the body give and swing. Made for Eridu by neur0map: the body was cut into small soft blocks and simulated once, with
+weight, the pull of the turn, contact and damping, by a finite element solver written for it; the result was boiled down to 16 shapes. The
+file holds those shapes on a coarse grid and how much of each is on, frame by frame. No part of the model is in it.
 
 DRAWN FOR ERIDU BY neur0map (GPL-3.0-only, see NOTICE)
 The wallpaper, patterns, shapes, element marks, the other agents' poses and motion, and every line of code. No file of the

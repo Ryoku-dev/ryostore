@@ -64,6 +64,7 @@ Item {
     function step(dt) {
         if (!root.info) return;
         root.tick(dt);
+        root.yieldTo(dt);
         root.clock += dt;
         const idle = root.clip(root.poses ? "idle" + Math.max(0, root.pose) : "idle");
         root.idleRow = idle.start + ((root.clock % idle.length + idle.length) % idle.length) / idle.length * (idle.count - 1);
@@ -147,6 +148,36 @@ Item {
     property vector4d faceB: Qt.vector4d(0, 0, 0, 0)
     property real blink: 0
     property real blinkIn: 2
+
+    // ---- soft flesh. Its own moves are worked out beforehand; what your hand does to them on the stage is not,
+    // so each shape also is a small weight on a spring, pushed when they are turned.
+    property matrix4x4 sway: Qt.matrix4x4(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+    property var swing: null
+    property real turnedTo: 0
+    property real turnedBy: 0        // rad/s
+    function yieldTo(dt) {
+        const f = root.info.flesh;
+        if (!f || dt <= 0) return;
+        const by = (root.turn - root.turnedTo) * Math.PI / 180 / dt;
+        const pull = Math.max(-120, Math.min(120, (by - root.turnedBy) / dt));
+        root.turnedTo = root.turn;
+        root.turnedBy = by;
+        if (!root.swing) root.swing = { at: Array(f.shapes).fill(0), by: Array(f.shapes).fill(0) };
+        const s = root.swing, yaw = f.yaw[Math.max(0, root.pose)], n = 6, h = dt / n;
+        let still = Math.abs(pull) < 0.01;
+        for (let i = 0; i < f.shapes; i++) {
+            const w = 2 * Math.PI * Math.min(12, f.pace[i]);
+            for (let k = 0; k < n; k++) { s.by[i] = (s.by[i] + h * (yaw[i] * pull - w * w * s.at[i])) / (1 + 2 * 0.16 * w * h); s.at[i] += h * s.by[i] }
+            if (Math.abs(s.at[i]) + Math.abs(s.by[i]) / w > 1e-3) still = false;
+        }
+        if (still && root.resting) return;
+        root.resting = still;
+        const v = i => still ? 0 : 0.8 * Math.tanh((s.at[i] ?? 0) / 0.8);
+        // columns, as the shader counts them
+        root.sway = Qt.matrix4x4(v(0), v(4), v(8), v(12), v(1), v(5), v(9), v(13), v(2), v(6), v(10), v(14), v(3), v(7), v(11), v(15));
+    }
+    property bool resting: true
+    property Texture flesh_: null
     property var mood: ({ smile: 0, happy: 0, open: 0, wink: 0 })
     property var wish: ({})          // the face to settle into
 
@@ -160,6 +191,8 @@ Item {
         root.heed = 0;
         root.table = null;
         if (root.moves_) { root.moves_.destroy(); root.moves_ = null }
+        if (root.flesh_) { root.flesh_.destroy(); root.flesh_ = null }
+        root.swing = null;
         if (!root.dir.toString()) return;
         const from = root.dir;
         const a = new XMLHttpRequest();
@@ -174,7 +207,17 @@ Item {
                 if (b.readyState !== XMLHttpRequest.DONE || !b.response || from !== root.dir) return;
                 root.moves_ = motion.createObject(root, { across: info.bones * 2, down: info.rows, bytes: b.response });
                 root.table = new Float32Array(b.response);
-                root.info = info;
+                if (!info.flesh) { root.info = info; return }
+                const c = new XMLHttpRequest();
+                c.open("GET", root.dir + "/flesh.bin");
+                c.responseType = "arraybuffer";
+                c.onreadystatechange = () => {
+                    if (c.readyState !== XMLHttpRequest.DONE || from !== root.dir) return;
+                    if (c.response?.byteLength === info.flesh.wide * info.flesh.high * 8) root.flesh_ = motion.createObject(root, { across: info.flesh.wide, down: info.flesh.high, bytes: c.response, fine: false });
+                    else delete info.flesh;
+                    root.info = info;
+                };
+                c.send();
             };
             b.send();
         };
@@ -192,12 +235,13 @@ Item {
             property int across
             property int down
             property var bytes
+            property bool fine: true
             minFilter: Texture.Nearest
             magFilter: Texture.Nearest
             mipFilter: Texture.None
             tilingModeHorizontal: Texture.ClampToEdge
             tilingModeVertical: Texture.ClampToEdge
-            textureData: ProceduralTextureData { format: ProceduralTextureData.RGBA32F; hasTransparency: false; width: tex.across; height: tex.down; textureData: tex.bytes }
+            textureData: ProceduralTextureData { format: tex.fine ? ProceduralTextureData.RGBA32F : ProceduralTextureData.RGBA16F; hasTransparency: false; width: tex.across; height: tex.down; textureData: tex.bytes }
         }
     }
 
@@ -222,6 +266,9 @@ Item {
         property color tint: Qt.rgba(mat.color[0], mat.color[1], mat.color[2], mat.color[3])
         property color flash: Qt.rgba(root.flashColor.r, root.flashColor.g, root.flashColor.b, root.flash)
         property TextureInput moves: TextureInput { texture: moves_ }
+        property TextureInput flesh: TextureInput { enabled: !!root.flesh_; texture: root.flesh_ ?? root.moves_ }
+        property vector3d soft: root.info?.flesh ? Qt.vector3d(root.info.flesh.shapes, root.info.flesh.wide / root.info.flesh.shapes / 2, root.info.flesh.first) : Qt.vector3d(0, 1, 0)
+        property matrix4x4 sway: root.sway
         property TextureInput skin: TextureInput { texture: Tex { source: mat.tex ? root.dir + "/" + mat.tex : "" } }
         property real cut: mat.cut
         shadingMode: CustomMaterial.Unshaded

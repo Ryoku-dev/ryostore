@@ -23,7 +23,7 @@ import zlib
 ITEM = Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ITEM / "bin"))
-from eridu import build, capture, motion, moves, pmx, smooth  # noqa: E402
+from eridu import build, capture, flesh, motion, moves, pmx, smooth  # noqa: E402
 
 loader = importlib.machinery.SourceFileLoader("eridu_agent", str(ITEM / "bin/eridu-agent"))
 tool = importlib.util.module_from_spec(importlib.util.spec_from_loader("eridu_agent", loader))
@@ -251,6 +251,71 @@ class Captured(unittest.TestCase):
         table, _, _ = capture.table(self.rig, capture.load(self.file), [2])
         self.assertGreater(table[5], -2000)
         self.assertLess(table[8 + 5], -4000)
+
+
+class Flesh(unittest.TestCase):
+    """The soft body: shapes on a lattice, read at the points of a body."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.file = Path(self.dir.name) / "who.bin"
+        # one shape on a lattice of 3 x 3 x 3: the further along x, the further it goes up
+        places, rows = list(range(27)), 3
+        values = [v for k in places for v in (0, 127 * (k // 9) // 2, 0)]
+        amounts = [0, 16384, -32767]
+        raw = array.array("i", [b - a for a, b in zip([0] + places, places)]).tobytes() + array.array("b", values).tobytes() + array.array("h", [((b - a + 32768) & 65535) - 32768 for a, b in zip([0] + amounts, amounts)]).tobytes()
+        self.head = dict(shapes=1, rows=rows, nodes=27, origin=[-10, -10, -10], step=10, dims=[3, 3, 3], peak=[2.0], bones=["b"], hz=[3.0], yaw=[[0.1]])
+        self.write(raw)
+
+    def write(self, raw):
+        self.raw = raw
+        self.file.write_bytes(json.dumps(self.head).encode() + b"\n" + zlib.compress(raw))
+
+    def test_the_amounts_come_back(self):
+        got = flesh.load(self.file)["amounts"][0]
+        self.assertEqual([round(v, 3) for v in got], [0, 0.5, -1])
+
+    def test_a_point_goes_with_the_lattice_round_it_as_far_as_it_belongs_to_the_body(self):
+        d = flesh.load(self.file)
+        slots, tex, wide, high = flesh.lay(d, [(0, 0, 0), (5, 3, -2), (0, 0, 0), (900, 0, 0)], [(0, 1, 0)] * 4, [1, 0.5, 0, 1])
+        self.assertEqual(slots, [1, 2, 0, 0])
+        self.assertEqual(len(tex), wide * high * 8)
+        t = struct.unpack("<16e", tex[:32])
+        self.assertAlmostEqual(t[1], 2 * 63 / 127, places=2)          # the middle one
+        self.assertLess(t[4], 0)                                       # it slopes up along x, so its normal tips back
+        self.assertAlmostEqual(t[9], 0.5 * 2 * 94.5 / 127, places=2)   # halfway to the edge, half of it body
+
+    def test_what_lies_loose_on_the_body_goes_along(self):
+        # Astra's pendant stayed put while the skin under it moved, and sank into her
+        bones = [dict(parent=p, pos=at) for p, at in ((-1, (0, 0, 0)), (0, (.5, .3, -.2)), (1, (1.5, 0, 0)), (0, (0, 9, 0)), (3, (0, 0, 0)))]      # chest, pendant, its tip further off; head, a lock of hair
+        m = dict(bones=bones, bodies=[dict(bone=b, mode=1) for b in (1, 2, 4)] + [dict(bone=0, mode=0)], joints=[(b, 0) for b in range(5)], weights=[(1, 0)] * 5)
+        self.assertEqual([round(x, 3) for x in flesh.shares(flesh.load(self.file), m, 10, {0}, {3})], [1, 1, 0.5, 0, 0])
+
+    def test_the_shader_reads_a_points_own_numbers_only_in_main(self):
+        # Qt Quick 3D knows COLOR and the like in MAIN alone; elsewhere the shader does not build and nobody is on the stage
+        for f in ("agent.vert", "agent.frag"):
+            text = re.sub(r"//.*", "", (ITEM / "qml/stage" / f).read_text())
+            before = text[:text.index("void MAIN()")]
+            self.assertEqual(re.findall(r"\b(?:COLOR|VERTEX|NORMAL|UV0|JOINTS|WEIGHTS|MORPH_\w+)\b", before), [], f)
+
+    def test_a_cut_off_file_is_refused(self):
+        self.write(self.raw[:-2])
+        with self.assertRaises(ValueError):
+            flesh.load(self.file)
+
+    def test_what_ships_fits_the_moves_and_is_quiet_where_a_loop_closes(self):
+        for f in (ITEM / "data/flesh").glob("*.bin"):
+            d, m = flesh.load(f), capture.load(ITEM / "data/moves" / f.name)
+            self.assertEqual(d["rows"], m["rows"], f.name)
+            self.assertLessEqual(set(d["bones"]) & {"\u982d", "\u5de6\u624b\u9996", "\u53f3\u624b\u9996"}, set(), f.name)     # not the head, not the hands
+            self.assertEqual({len(y) for y in d["yaw"]}, {d["shapes"]})
+            for c in m["clips"]:
+                a, b = c["start"], c["start"] + c["count"] - 1
+                for v, far in zip(d["amounts"], d["peak"]):
+                    if c["loop"]:
+                        self.assertLess(abs(v[a] - v[b]), 0.02, f"{f.name} {c['name']}")
+                    self.assertLess(max(abs(v[r + 1] - v[r]) for r in range(a, b)) * far * c["fps"], 60, f"{f.name} {c['name']}: a jerk")      # cm a second
 
 
 class Shipped(unittest.TestCase):
