@@ -759,7 +759,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/inir/services/Hub.qml
 
-- L516 `IpcHandler {`; keys: dynamic (292ffa186e7258a3)
+- L585 `IpcHandler {`; keys: dynamic (292ffa186e7258a3)
 
 ### qml/inir/services/LivePins.qml
 

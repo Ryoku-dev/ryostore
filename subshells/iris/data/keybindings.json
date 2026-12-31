@@ -5944,13 +5944,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "292ffa186e7258a3",
-          "line": 516,
+          "line": 585,
           "source": "qml/inir/services/Hub.qml",
           "target": "shimaHub"
         }
       ],
       "path": "qml/inir/services/Hub.qml",
-      "sha256": "961c4b064d5a1ef2e0cf11b448022cca41a07e999ed4b91eacc18b7b2e0243f8"
+      "sha256": "69ea7672475e9ae06c76c5af9e80373e470438caf5c4c8d0e8e53ce3d43a6f3a"
     },
     {
       "inventory": [

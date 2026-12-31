@@ -23,6 +23,12 @@ Singleton {
     id: root
 
     property var items: []
+    // RyoStore's rows and the maker's own community widgets (scripts/shima/makerhub.py), shown together.
+    property var _store: []
+    property var _maker: []
+    property bool _makerAgreed: false
+    property var _makerWarned: ({})
+    readonly property string makerWarning: Translation.tr("Made by others, not checked by Ryoku. It runs with your rights. Press again to accept.")
     property var sources: []
     property bool loaded: false
     readonly property bool loading: catalogProcess.running
@@ -132,9 +138,12 @@ Singleton {
     }
     function reachTitle(item: var): string {
         if (item?.orphan) return Translation.tr("Not in the catalogue")
+        if (root._isMaker(item)) return Translation.tr("Made by others")
         return Array.from(item?.permissions ?? []).length > 0 ? Translation.tr("What it can do") : Translation.tr("Reviewed for RyoStore")
     }
     function reachText(item: var): string {
+        if (root._isMaker(item))
+            return Translation.tr("Not checked by Ryoku: it runs with your rights. It comes from the maker's widget hub, at one fixed commit, only when you install it.")
         return item?.official ? Translation.tr("Ryoku reviewed it before it reached RyoStore, and RyoStore installs it in its own folder.")
             : Translation.tr("It comes from %1. RyoStore installs it in its own folder; add only sources you trust.").arg(String(item?.sourceName ?? item?.source ?? ""))
     }
@@ -190,12 +199,14 @@ Singleton {
         return root.fits(item, family) ? root.whereText(item, family) : Translation.tr("For %1").arg(root.familyNames(item))
     }
     function familyNames(item: var): string {
+        if (root._isMaker(item)) return "Shima"
         const families = Array.from(item?.families ?? [])
         return families.length > 0 ? families.join(" · ") : Translation.tr("Every Ryoku shell")
     }
     // Where it shows once installed: the place Ryoku wears that category.
     function whereText(item: var, family: string): string {
         switch (String(item?.category ?? "")) {
+        case "maker-widgets": return Translation.tr("Turn it on and it sits on your desktop")
         case "colorschemes": return Translation.tr("Colours Ryoku and your apps")
         case "plugins": return Translation.tr("Turn it on in Ryoku Settings › Add-ons")
         case "docks": return Translation.tr("Pick it in Edit desktop › Dock")
@@ -327,12 +338,36 @@ Singleton {
         }
     }
 
+    function _isMaker(item: var): bool {
+        return item?.source === "inir-hub"
+    }
+    function _makerName(id: string): string {
+        return id.substring("inir-hub-".length)
+    }
+    function _makerItem(row: var, repo: string, commit: string): var {
+        const installed = String(row.installed ?? "")
+        return {
+            id: "inir-hub-" + row.id, category: "maker-widgets", kind: "widget", name: String(row.name),
+            summary: String(row.summary), description: String(row.description), tags: Array.from(row.tags ?? []),
+            authors: Array.from(row.authors ?? []), license: String(row.license), version: String(row.version),
+            installed: installed, update: installed.length > 0 && installed !== row.version, compatible: true,
+            unavailableReason: "", blocked: false, active: false, enabled: false, official: false, featured: false,
+            previewUrl: row.preview ? `https://raw.githubusercontent.com/${repo}/${commit}/widgets/${row.id}/${row.preview}` : "",
+            page: `https://github.com/${repo}/tree/${commit}/widgets/${row.id}`, source: "inir-hub",
+            sourceName: "The maker's hub", families: []
+        }
+    }
+    function _merge(): void {
+        root.items = root._store.concat(root._maker)
+    }
+
     // Read the catalogue: RyoStore's snapshot, or every source again now.
     function refresh(fetchNow: bool): void {
         if (catalogProcess.running)
             return
         catalogProcess.command = fetchNow && root.online ? ["ryostore", "catalog", "--refresh"] : ["ryostore", "catalog"]
         catalogProcess.running = true
+        if (!makerProcess.running) makerProcess.running = true
         if (!sourcesProcess.running) sourcesProcess.running = true
     }
     function refreshCached(): void {
@@ -347,7 +382,15 @@ Singleton {
             root.refresh(false)
     }
 
-    function install(id: string): void { root._enqueue("install", id) }
+    function install(id: string): void {
+        // The maker's widgets are strangers' code: the first install says so and waits for a second press.
+        if (root._isMaker(root.find(id)) && !root._makerAgreed && !root._makerWarned[id]) {
+            root._makerWarned = Object.assign({}, root._makerWarned, { [id]: true })
+            root.failures = Object.assign({}, root.failures, { [id]: root.makerWarning })
+            return
+        }
+        root._enqueue("install", id)
+    }
     function update(id: string): void { root._enqueue("update", id) }
     function remove(id: string): void { root._enqueue("remove", id) }
     function updateAll(): void {
@@ -376,6 +419,10 @@ Singleton {
     // Using a plugin is turning it on where Ryoku keeps add-ons; a plugin that is on is in use.
     function useWidget(id: string, family: string): void {
         const item = root.find(id)
+        if (root._isMaker(item)) {
+            Config.setNestedValue(`background.widgets.custom.${root._makerName(id)}.enable`, true)
+            return
+        }
         if (item)
             Quickshell.execDetached(["ryostore", "settings", item.category, item.id])
     }
@@ -385,7 +432,10 @@ Singleton {
             Quickshell.execDetached(["ryoku-shell", "theme", item.name])
     }
     function widgetInUse(id: string, family: string): bool {
-        return Boolean(root.find(id)?.enabled)
+        const item = root.find(id)
+        if (root._isMaker(item))
+            return Config.getNestedValue(`background.widgets.custom.${root._makerName(id)}.enable`, false) === true
+        return Boolean(item?.enabled)
     }
 
     function _enqueue(verb: string, id: string): void {
@@ -407,8 +457,10 @@ Singleton {
         root._queue = root._queue.slice(1)
         const item = root.find(root._current.id)
         // An update is RyoStore installing the newer version over the old one.
-        actionProcess.command = ["ryostore", root._current.verb === "remove" ? "remove" : "install",
-            String(item?.category ?? ""), root._current.id]
+        const verb = root._current.verb === "remove" ? "remove" : "install"
+        actionProcess.command = root._isMaker(item)
+            ? [Directories.inir, "cli", "maker-hub", verb, root._makerName(item.id)].concat(verb === "install" && root._makerWarned[item.id] ? ["--agreed"] : [])
+            : ["ryostore", verb, String(item?.category ?? ""), root._current.id]
         actionProcess.running = true
     }
     function _finish(job: var, ok: bool, message: string): void {
@@ -421,6 +473,8 @@ Singleton {
             root.failures = failures
         } else {
             const item = root.find(job.id)
+            if (root._isMaker(item))
+                CustomWidgets.refresh()
             root.changed(String(item?.kind ?? ""), String(job.id))
         }
         root.refreshCached()
@@ -456,7 +510,8 @@ Singleton {
                     return
                 }
                 root.cliMissing = false
-                root.items = reply.items.map(row => root._item(row))
+                root._store = reply.items.map(row => root._item(row))
+                root._merge()
                 root.error = reply.offline === true ? Translation.tr("RyoStore is offline") : ""
             }
         }
@@ -464,6 +519,20 @@ Singleton {
             if (code === 127 || code === -1) {
                 root.cliMissing = true
                 root.loaded = true
+            }
+        }
+    }
+    Process {
+        id: makerProcess
+        command: [Directories.inir, "cli", "maker-hub", "list"]
+        stdout: StdioCollector {
+            id: makerOut
+            onStreamFinished: {
+                let reply = null
+                try { reply = JSON.parse(makerOut.text) } catch (e) { return }
+                root._makerAgreed = reply.agreed === true
+                root._maker = Array.from(reply.widgets ?? []).map(row => root._makerItem(row, reply.repo, reply.commit))
+                root._merge()
             }
         }
     }

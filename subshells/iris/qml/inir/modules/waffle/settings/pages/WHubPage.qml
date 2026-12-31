@@ -64,7 +64,7 @@ WSettingsPage {
         case "installing": return { text: Translation.tr("Installing…"), busy: true }
         case "updating": return { text: Translation.tr("Updating…"), busy: true }
         case "removing": return { text: Translation.tr("Removing…"), busy: true }
-        case "failed": return { text: Translation.tr("Try again"), run: () => item.installed ? Hub.update(item.id) : Hub.install(item.id) }
+        case "failed": return { text: Hub.failures[item.id] === Hub.makerWarning ? Translation.tr("Accept and get") : Translation.tr("Try again"), run: () => item.installed ? Hub.update(item.id) : Hub.install(item.id) }
         case "pulled": return { text: Translation.tr("Remove"), run: () => Hub.remove(item.id) }
         case "blocked": return { text: Translation.tr("Pulled") }
         case "update": return { text: Translation.tr("Update"), accent: true, run: () => Hub.update(item.id) }
@@ -903,6 +903,7 @@ WSettingsPage {
                             }
                         }
                     }
+                    WText { Layout.fillWidth: true; visible: text.length > 0; text: String(Hub.failures[page.item?.id ?? ""] ?? ""); font.pixelSize: Looks.font.pixelSize.normal; wrapMode: Text.WordWrap }
                     // What people think of it, and the person's own say: a vote, the reactions it has (a tap gives or takes
                     // back), and one small button that opens a picker of any emoji, on hover or a tap.
                     Flow {

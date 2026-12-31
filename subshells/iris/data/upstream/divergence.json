@@ -10265,7 +10265,7 @@
     },
     "qml/inir/modules/iris/settings/IrisHubPage.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 7,
       "upstream": "snowarch/inir-hub:families/iris/settings/IrisHubPage.qml"
     },
     "qml/inir/modules/iris/settings/IrisKeyboardMap.qml": {
@@ -16649,7 +16649,7 @@
     },
     "qml/inir/modules/waffle/settings/pages/WHubPage.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 7,
       "upstream": "snowarch/inir-hub:families/waffle/settings/pages/WHubPage.qml"
     },
     "qml/inir/modules/waffle/settings/pages/WInterfacePage.qml": {
@@ -17220,6 +17220,12 @@
       "class": "adapter"
     },
     "qml/inir/scripts/shima/launch.py": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/shima/maker_hub.json": {
+      "class": "adapter"
+    },
+    "qml/inir/scripts/shima/makerhub.py": {
       "class": "adapter"
     },
     "qml/inir/scripts/shima/media.py": {
@@ -17925,14 +17931,14 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1243,
+  "patchedLines": 1249,
   "revisions": {
     "snowarch/iNiR": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
     "snowarch/inir-hub": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4"
   },
   "schema": 1,
   "summary": {
-    "adapter": 154,
+    "adapter": 156,
     "identical": 1507,
     "patched": 170,
     "ryoku-only": 141,
