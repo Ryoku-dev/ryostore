@@ -5,6 +5,7 @@ qmldir, is lost at that merge.
 """
 from pathlib import Path
 import os
+import json
 import re
 import shutil
 import subprocess
@@ -32,6 +33,7 @@ class HakuSpaceAdapters(unittest.TestCase):
         df = ("Filesystem      Size  Used Use% Mounted on\n"
               "/dev/sda2       100G   40G  40% /\n"
               "/dev/sda2       100G   40G  40% /.snapshots\n"
+              "/dev/sda1       300M  364K   1% /efi\n"
               "tmpfs            16G     0   0% /tmp\n"
               "/dev/loop0      120M  120M 100% /var/lib/snapd/snap/x\n"
               "/dev/sdb1        58G   12G  21% /run/media/me/My Stick\n"
@@ -39,6 +41,24 @@ class HakuSpaceAdapters(unittest.TestCase):
         out = subprocess.run(["node", "-p", parser + f"JSON.stringify(parseDrives({df!r}).map(m => [m.target, m.percent]))"],
                              capture_output=True, text=True, check=True).stdout
         self.assertEqual('[["/run/media/me/My Stick",21],["/run/media/me/an-image",100]]\n', out)
+
+    def test_a_settings_file_is_made_so_the_shell_has_one_to_watch(self):
+        # With no file at shell start, what the settings window wrote later showed only after a restart.
+        store = (ITEM / "qml/hakuspace/services/ShellSettingsStore.qml").read_text()
+        block = re.search(r'command: \["sh", "-c",\n(.*?)\n\s*"hakuspace-settings-move"', store, re.S)[1]
+        script = "".join(json.loads(part) for part in re.findall(r'"(?:[^"\\]|\\.)*"', block))
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = Path(tmp, "old.json"), Path(tmp, "item/settings.json")
+            run = lambda: subprocess.run(["sh", "-c", script, "x", str(old), str(new.parent)], check=True)
+            run()
+            self.assertEqual("{}\n", new.read_text())
+            old.write_text('{"a": 1}')
+            run()
+            self.assertEqual("{}\n", new.read_text())
+            new.unlink()
+            run()
+            self.assertEqual('{"a": 1}', new.read_text())
+            self.assertEqual(["settings.json"], [f.name for f in new.parent.iterdir()])
 
     def test_the_agent_is_only_ever_the_pinned_commit(self):
         # "Update" failed on an unset variable, and would have installed the newest unread commit.

@@ -60,6 +60,11 @@ Item {
         requested: root.editing && ImageEditor.mode === "wallpaper"
         ImageEditing.WallpaperEditorOverlay { modelData: root.modelData }
     }
+    // The audio wave along a screen edge, upstream's Cava underbar.
+    Base.LifecycleLoader {
+        requested: CavaService.enabled
+        Components.CavaUnderbarWindow { modelData: root.modelData }
+    }
     Shared.Utilities {}
     LazyLoader {
         active: BarTransitionState.active || BarTransitionState.overlayVisible

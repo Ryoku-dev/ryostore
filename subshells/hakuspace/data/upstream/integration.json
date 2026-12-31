@@ -47,7 +47,6 @@
     "src/home/.config/mpv/**": "Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
     "src/home/.config/niri/**": "Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
     "src/home/.config/quickshell/hakuspace/cava.qml": "The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
-    "src/home/.config/quickshell/hakuspace/components/CavaUnderbarWindow.qml": "The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
     "src/home/.config/quickshell/hakuspace/components/EphemeralSurfaces.qml": "Ryoku hosts each part from its own entry (qml/components/bar/hakuspace and qml/components/<kind>/<id>, with the floating utilities in qml/components/shared/Utilities.qml), so the upstream ShellRoot and its per-screen surface list are not loaded.",
     "src/home/.config/quickshell/hakuspace/components/LockSession.qml": "The Wayland session lock and its post-unlock reveal. Ryoku's lock process owns the session lock and PAM; the hakuspace-lock contribution draws inside it.",
     "src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml": "Hikai's own memory supervisor recycles its Quickshell process; the item runs inside Ryoku's shell and follows its resource rule.",
@@ -61,7 +60,7 @@
     "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ShellPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
     "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ShortcutPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
     "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeWaybarPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
-    "src/home/.config/quickshell/hakuspace/components/cava/**": "The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
+    "src/home/.config/quickshell/hakuspace/components/cava/qmldir": "Names the renderer Ryoku does not ship; QML finds the three faces by their file names without it.",
     "src/home/.config/quickshell/hakuspace/components/cava/CavaRenderer.qml": "The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
     "src/home/.config/quickshell/hakuspace/components/lock/LockReleaseOverlay.qml": "The Wayland session lock and its post-unlock reveal. Ryoku's lock process owns the session lock and PAM; the hakuspace-lock contribution draws inside it.",
     "src/home/.config/quickshell/hakuspace/components/settings/ConfigEditorPage.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
@@ -86,7 +85,6 @@
     "src/home/.config/quickshell/hakuspace/services/SettingsStore.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
     "src/home/.config/quickshell/hakuspace/services/WM/*Backend.qml": "Compositor backends that talk to Hyprland, niri, Mango and ext-workspace directly. Ryoku's Wm facade feeds the WM adapter on every compositor.",
     "src/home/.config/quickshell/hakuspace/services/WallpaperRendererHost.qml": "Wallpaper renderers and their worker process. Ryogami renders every wallpaper; the picker applies through Ryogami.",
-    "src/home/.config/quickshell/hakuspace/services/cava/**": "The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
     "src/home/.config/quickshell/hakuspace/services/cava/CavaFrameParser.js": "The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
     "src/home/.config/quickshell/hakuspace/services/idle/**": "Hikai's idle, lock and suspend policy. Ryoku owns idle, lock and suspend on every init system.",
     "src/home/.config/quickshell/hakuspace/shell.qml": "Ryoku hosts each part from its own entry (qml/components/bar/hakuspace and qml/components/<kind>/<id>, with the floating utilities in qml/components/shared/Utilities.qml), so the upstream ShellRoot and its per-screen surface list are not loaded.",
@@ -148,6 +146,11 @@
       "target": "qml/hakuspace/services/Cava.qml",
       "reason": "Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).",
       "replaces": "src/home/.config/quickshell/hakuspace/services/Cava.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/cava/CavaService.qml",
+      "reason": "Ryoku seam: the underbar reads Ryoku's shared audio feed instead of a second quickshell running cava; the edge geometry is upstream's.",
+      "replaces": "src/home/.config/quickshell/hakuspace/services/cava/CavaService.qml"
     },
     {
       "target": "qml/hakuspace/services/DeviceHubService.qml",

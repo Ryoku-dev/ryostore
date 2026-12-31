@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "c5b2732a3fe8dd0dc3b8019c9f4cda74d49ce797f688088eeaa6b6ba8e4a0804",
-      "size": 6774,
+      "sha256": "02709184e3a7a74a9258b0f848f54b3e573d289fea09475d8f7c9b722dd61080",
+      "size": 6965,
       "source": "README.md"
     },
     {
@@ -70,8 +70,8 @@
       "destination": "adapters/qml/hakuspace/services/AppState.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1ec458274ac2dd84d54e0035aa7c754dec7dd8ef018baa05fead5af442dc94a5",
-      "size": 1515,
+      "sha256": "de3319d1e18f16956461b911c945fa7ef573282f4bc33cbf9cf10209f2de0183",
+      "size": 1659,
       "source": "adapters/qml/hakuspace/services/AppState.qml"
     },
     {
@@ -302,16 +302,16 @@
       "destination": "adapters/qml/hakuspace/services/ShellSettingsStore.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2ce4c7266c9c25e77368056c9a80931eade57d7c22a2bd52c7a4e3af08b6a44b",
-      "size": 21541,
+      "sha256": "fb52707baf07c43a166b75d5b0c9de853d7ce16b3eacbc6dfa5fa141f5c67b21",
+      "size": 22215,
       "source": "adapters/qml/hakuspace/services/ShellSettingsStore.qml"
     },
     {
       "destination": "adapters/qml/hakuspace/services/SysStats.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7bab45bbe8a7a541e14e0297226c164990acb3452e2d9533160964c8407918cc",
-      "size": 4406,
+      "sha256": "a527b55e68847d4dfccee592ab15423e10d98c1f088a55ed53920e6df45a9c03",
+      "size": 4425,
       "source": "adapters/qml/hakuspace/services/SysStats.qml"
     },
     {
@@ -419,11 +419,19 @@
       "source": "adapters/qml/hakuspace/services/agent-repo.sh"
     },
     {
+      "destination": "adapters/qml/hakuspace/services/cava/CavaService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d4660ce88e622d8092b64aa9043d85b8992f8bffd5837210aa1bd71f2fa42d6",
+      "size": 5058,
+      "source": "adapters/qml/hakuspace/services/cava/CavaService.qml"
+    },
+    {
       "destination": "adapters/qml/hakuspace/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "85ed6b8d6cc08d19ef74e658fcf928082a43813da189aabc231e691b910a781d",
-      "size": 3168,
+      "sha256": "7d28bc54406a33d5519a1e4440284f607deb990ec09cbb68cd2b924e99d3fe77",
+      "size": 3215,
       "source": "adapters/qml/hakuspace/services/qmldir"
     },
     {
@@ -1158,8 +1166,8 @@
       "destination": "data/settings/hakuspace-settings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "cd20a4a007f149bf01ea07b64c101e1a868af64e7501b2e534afb32e75f338ef",
-      "size": 13719,
+      "sha256": "195f0e5ce08319b223e20b7ee69a3a54d4387142c8851676b20052827e08364f",
+      "size": 14761,
       "source": "data/settings/hakuspace-settings.json"
     },
     {
@@ -1182,31 +1190,31 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "8793b0f696f9eb5c7a226eaa27cbf1c0af8541487c5af7dc3b8bb03138c0df64",
-      "size": 87177,
+      "sha256": "84dcea49ddb636a3c9bffefd646842685bdd1fc676d892e7751e0f529ef026f5",
+      "size": 88213,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "6649b457e440091370b78edda447185d8091a921c97e2162755ab58f68098a97",
-      "size": 35548,
+      "sha256": "9824d01cfc24f9c64192fe57480216a575caa97963d4f294b0197b920b75f336",
+      "size": 35083,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "beb59756876b0d25993e220d61a3b115de3de89d43850a9d37c985073c11b37e",
-      "size": 193233,
+      "sha256": "af608c4569677193c040bd315ee23c5cebc398b347d68e8f9599dfcd4f1f9a31",
+      "size": 195620,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "1cf1cc246f3ad2aef22fbcf02d0c53a16c8bc7c7986c3fb78c521be7e0313b51",
+      "sha256": "f2c1a6560931e98e70e242882ee36613a1ca0dc67b641cebe9ee843a7d363c3e",
       "size": 2650,
       "source": "item.toml"
     },
@@ -1230,8 +1238,8 @@
       "destination": "qml/components/bar/hakuspace/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "251ce1208b9815f8a92eb612e9e00e774d12bccde4001a7741384c8306ac67c4",
-      "size": 3094,
+      "sha256": "7304c69d6841964ceaf8c450efd12e938adbca36f72009263e9a682cf5fd0b44",
+      "size": 3303,
       "source": "qml/components/bar/hakuspace/Main.qml"
     },
     {
@@ -1729,6 +1737,14 @@
       "sha256": "628202e898012106feb9e8cd0f0d8c613f7e0fda033320f58644bba4b5be3325",
       "size": 4850,
       "source": "qml/hakuspace/components/BarTransitionOverlay.qml"
+    },
+    {
+      "destination": "qml/hakuspace/components/CavaUnderbarWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "38a815a4a770f4b3c4a683efa29e05c8cc7e9838429a1d38b1bc24939f17aa2d",
+      "size": 9070,
+      "source": "qml/hakuspace/components/CavaUnderbarWindow.qml"
     },
     {
       "destination": "qml/hakuspace/components/CenterPromptOverlay.qml",
@@ -2369,6 +2385,30 @@
       "sha256": "dffa63517bb8a8b333c8057f9a3ae25dafb040351bbd343b434662e950794844",
       "size": 5495,
       "source": "qml/hakuspace/components/base/TooltipLayer.qml"
+    },
+    {
+      "destination": "qml/hakuspace/components/cava/CavaCapsule.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4484da0dd5b5d0647db2dc7ddb6961df6b2d5ac3e381a43e05132cab43c3e180",
+      "size": 3361,
+      "source": "qml/hakuspace/components/cava/CavaCapsule.qml"
+    },
+    {
+      "destination": "qml/hakuspace/components/cava/CavaLiquid.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7698df933a6828653d7535084bd6ded11c5898dfaa87720dc62865b57cdc658b",
+      "size": 7541,
+      "source": "qml/hakuspace/components/cava/CavaLiquid.qml"
+    },
+    {
+      "destination": "qml/hakuspace/components/cava/CavaUnderbar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "556683d2ad84b92510489d50047ad46405331a95ab38347866ba639678aea14d",
+      "size": 1137,
+      "source": "qml/hakuspace/components/cava/CavaUnderbar.qml"
     },
     {
       "destination": "qml/hakuspace/components/dashboard/DashboardAgendaCard.qml",
@@ -4254,8 +4294,8 @@
       "destination": "qml/hakuspace/services/AppState.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1ec458274ac2dd84d54e0035aa7c754dec7dd8ef018baa05fead5af442dc94a5",
-      "size": 1515,
+      "sha256": "de3319d1e18f16956461b911c945fa7ef573282f4bc33cbf9cf10209f2de0183",
+      "size": 1659,
       "source": "qml/hakuspace/services/AppState.qml"
     },
     {
@@ -4622,8 +4662,8 @@
       "destination": "qml/hakuspace/services/ShellSettingsStore.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2ce4c7266c9c25e77368056c9a80931eade57d7c22a2bd52c7a4e3af08b6a44b",
-      "size": 21541,
+      "sha256": "fb52707baf07c43a166b75d5b0c9de853d7ce16b3eacbc6dfa5fa141f5c67b21",
+      "size": 22215,
       "source": "qml/hakuspace/services/ShellSettingsStore.qml"
     },
     {
@@ -4646,8 +4686,8 @@
       "destination": "qml/hakuspace/services/SysStats.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7bab45bbe8a7a541e14e0297226c164990acb3452e2d9533160964c8407918cc",
-      "size": 4406,
+      "sha256": "a527b55e68847d4dfccee592ab15423e10d98c1f088a55ed53920e6df45a9c03",
+      "size": 4425,
       "source": "qml/hakuspace/services/SysStats.qml"
     },
     {
@@ -4803,11 +4843,27 @@
       "source": "qml/hakuspace/services/agent-repo.sh"
     },
     {
+      "destination": "qml/hakuspace/services/cava/CavaMath.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c22a64a776ba04cfdc7de751b85bf7bc00ae8d2bef79cdb5019b488d985d91c6",
+      "size": 4586,
+      "source": "qml/hakuspace/services/cava/CavaMath.js"
+    },
+    {
+      "destination": "qml/hakuspace/services/cava/CavaService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d4660ce88e622d8092b64aa9043d85b8992f8bffd5837210aa1bd71f2fa42d6",
+      "size": 5058,
+      "source": "qml/hakuspace/services/cava/CavaService.qml"
+    },
+    {
       "destination": "qml/hakuspace/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "85ed6b8d6cc08d19ef74e658fcf928082a43813da189aabc231e691b910a781d",
-      "size": 3168,
+      "sha256": "7d28bc54406a33d5519a1e4440284f607deb990ec09cbb68cd2b924e99d3fe77",
+      "size": 3215,
       "source": "qml/hakuspace/services/qmldir"
     },
     {
@@ -4838,7 +4894,7 @@
   "id": "hakuspace",
   "parts": {
     "bar": {
-      "bytes": 3105694,
+      "bytes": 3137731,
       "files": [
         "qml/community_parts.py",
         "qml/components/bar/hakuspace/Main.qml",
@@ -4849,6 +4905,7 @@
         "qml/hakuspace/components/AppBarMenuPanel.qml",
         "qml/hakuspace/components/AppBarPreviewPanel.qml",
         "qml/hakuspace/components/BarTransitionOverlay.qml",
+        "qml/hakuspace/components/CavaUnderbarWindow.qml",
         "qml/hakuspace/components/CenterPromptOverlay.qml",
         "qml/hakuspace/components/LeftBar.qml",
         "qml/hakuspace/components/NavigationPanel.qml",
@@ -4898,6 +4955,9 @@
         "qml/hakuspace/components/base/SafeZoneGeometry.js",
         "qml/hakuspace/components/base/SurfaceScaleResync.qml",
         "qml/hakuspace/components/base/TooltipLayer.qml",
+        "qml/hakuspace/components/cava/CavaCapsule.qml",
+        "qml/hakuspace/components/cava/CavaLiquid.qml",
+        "qml/hakuspace/components/cava/CavaUnderbar.qml",
         "qml/hakuspace/components/dashboard/DashboardAgendaCard.qml",
         "qml/hakuspace/components/dashboard/DashboardAvatar.qml",
         "qml/hakuspace/components/dashboard/DashboardBioWidget.qml",
@@ -5031,7 +5091,7 @@
       ]
     },
     "clipboard/hakuspace-clipboard": {
-      "bytes": 1985047,
+      "bytes": 1995766,
       "files": [
         "qml/components/clipboard/hakuspace-clipboard/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -5093,181 +5153,181 @@
       ]
     },
     "colorscheme/hakuspace-amber": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-amber.json"
       ]
     },
     "colorscheme/hakuspace-berry-rose": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-berry-rose.json"
       ]
     },
     "colorscheme/hakuspace-cobalt": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-cobalt.json"
       ]
     },
     "colorscheme/hakuspace-coral-red": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-coral-red.json"
       ]
     },
     "colorscheme/hakuspace-crimson": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-crimson.json"
       ]
     },
     "colorscheme/hakuspace-deep-teal": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-deep-teal.json"
       ]
     },
     "colorscheme/hakuspace-forest": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-forest.json"
       ]
     },
     "colorscheme/hakuspace-graphite": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-graphite.json"
       ]
     },
     "colorscheme/hakuspace-green": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-green.json"
       ]
     },
     "colorscheme/hakuspace-grey": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-grey.json"
       ]
     },
     "colorscheme/hakuspace-indigo": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-indigo.json"
       ]
     },
     "colorscheme/hakuspace-ink-black": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-ink-black.json"
       ]
     },
     "colorscheme/hakuspace-lavender": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-lavender.json"
       ]
     },
     "colorscheme/hakuspace-mint": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-mint.json"
       ]
     },
     "colorscheme/hakuspace-ochre": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-ochre.json"
       ]
     },
     "colorscheme/hakuspace-olive": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-olive.json"
       ]
     },
     "colorscheme/hakuspace-peach": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-peach.json"
       ]
     },
     "colorscheme/hakuspace-pink": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-pink.json"
       ]
     },
     "colorscheme/hakuspace-plum": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-plum.json"
       ]
     },
     "colorscheme/hakuspace-rose": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-rose.json"
       ]
     },
     "colorscheme/hakuspace-royal-indigo": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-royal-indigo.json"
       ]
     },
     "colorscheme/hakuspace-sage": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-sage.json"
       ]
     },
     "colorscheme/hakuspace-silver": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-silver.json"
       ]
     },
     "colorscheme/hakuspace-slate-blue": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-slate-blue.json"
       ]
     },
     "colorscheme/hakuspace-teal": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-teal.json"
       ]
     },
     "colorscheme/hakuspace-terracotta": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-terracotta.json"
       ]
     },
     "colorscheme/hakuspace-white": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-white.json"
       ]
     },
     "colorscheme/hakuspace-white-ink": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-white-ink.json"
       ]
     },
     "colorscheme/hakuspace-yellow": {
-      "bytes": 1526546,
+      "bytes": 1537265,
       "files": [
         "data/colorschemes/hakuspace-yellow.json"
       ]
     },
     "core": {
-      "bytes": 1525700,
+      "bytes": 1536419,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -5418,12 +5478,14 @@
         "qml/hakuspace/services/WindowNavigator.qml",
         "qml/hakuspace/services/WindowNavigatorModel.js",
         "qml/hakuspace/services/agent-repo.sh",
+        "qml/hakuspace/services/cava/CavaMath.js",
+        "qml/hakuspace/services/cava/CavaService.qml",
         "qml/hakuspace/services/qmldir",
         "qml/hakuspace/services/sound/hikai_sound_daemon.py"
       ]
     },
     "desktop": {
-      "bytes": 5279864,
+      "bytes": 5321843,
       "files": [
         "adapters/qml/hakuspace/components/settings/AdvancedSettingsPage.qml",
         "adapters/qml/hakuspace/components/settings/CaptureSettingsPage.qml",
@@ -5474,6 +5536,7 @@
         "adapters/qml/hakuspace/services/WindowModeSettings.qml",
         "adapters/qml/hakuspace/services/WindowNavigator.qml",
         "adapters/qml/hakuspace/services/agent-repo.sh",
+        "adapters/qml/hakuspace/services/cava/CavaService.qml",
         "adapters/qml/hakuspace/services/qmldir",
         "data/KEYBINDINGS.md",
         "data/colorschemes/hakuspace-amber.json",
@@ -5604,6 +5667,7 @@
         "qml/hakuspace/components/AppBarMenuPanel.qml",
         "qml/hakuspace/components/AppBarPreviewPanel.qml",
         "qml/hakuspace/components/BarTransitionOverlay.qml",
+        "qml/hakuspace/components/CavaUnderbarWindow.qml",
         "qml/hakuspace/components/CenterPromptOverlay.qml",
         "qml/hakuspace/components/DockBar.qml",
         "qml/hakuspace/components/HakuMenuPanel.qml",
@@ -5661,6 +5725,9 @@
         "qml/hakuspace/components/base/SafeZoneGeometry.js",
         "qml/hakuspace/components/base/SurfaceScaleResync.qml",
         "qml/hakuspace/components/base/TooltipLayer.qml",
+        "qml/hakuspace/components/cava/CavaCapsule.qml",
+        "qml/hakuspace/components/cava/CavaLiquid.qml",
+        "qml/hakuspace/components/cava/CavaUnderbar.qml",
         "qml/hakuspace/components/dashboard/DashboardAgendaCard.qml",
         "qml/hakuspace/components/dashboard/DashboardAvatar.qml",
         "qml/hakuspace/components/dashboard/DashboardBioWidget.qml",
@@ -5881,7 +5948,7 @@
       ]
     },
     "desktopWidgets/hakuspace-widgets": {
-      "bytes": 1640021,
+      "bytes": 1650740,
       "files": [
         "qml/components/desktopWidgets/hakuspace/Widget.qml",
         "qml/components/desktopWidgets/hakuspace/roster.json",
@@ -5909,7 +5976,7 @@
       ]
     },
     "dock/hakuspace-dock": {
-      "bytes": 1596417,
+      "bytes": 1607136,
       "files": [
         "qml/components/dock/hakuspace-dock/Main.qml",
         "qml/hakuspace/components/DockBar.qml",
@@ -5928,7 +5995,7 @@
       ]
     },
     "launcher/hakuspace-hakumenu": {
-      "bytes": 2265090,
+      "bytes": 2275809,
       "files": [
         "qml/components/launcher/hakuspace-hakumenu/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -6012,7 +6079,7 @@
       ]
     },
     "lockscreen/hakuspace-lock": {
-      "bytes": 1588806,
+      "bytes": 1599525,
       "files": [
         "qml/components/lockscreen/hakuspace-lock/Main.qml",
         "qml/hakuspace/components/lock/InkDropletField.qml",
@@ -6026,7 +6093,7 @@
       ]
     },
     "notification/hakuspace-notification": {
-      "bytes": 1543811,
+      "bytes": 1554530,
       "files": [
         "qml/components/notification/hakuspace-notification/Main.qml",
         "qml/hakuspace/components/base/FloatingTooltip.qml",
@@ -6035,13 +6102,13 @@
       ]
     },
     "osd/hakuspace-osd": {
-      "bytes": 1530501,
+      "bytes": 1541220,
       "files": [
         "qml/components/osd/hakuspace-osd/Main.qml"
       ]
     },
     "overview/hakuspace-windows": {
-      "bytes": 1557702,
+      "bytes": 1568421,
       "files": [
         "qml/components/overview/hakuspace-windows/Main.qml",
         "qml/hakuspace/components/WindowNavigatorOverlay.qml",
@@ -6056,7 +6123,7 @@
       ]
     },
     "powerMenu/hakuspace-power": {
-      "bytes": 1985035,
+      "bytes": 1995754,
       "files": [
         "qml/components/powerMenu/hakuspace-power/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -6118,367 +6185,367 @@
       ]
     },
     "preset/hakuspace-amber": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-amber.json"
       ]
     },
     "preset/hakuspace-amber-light": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-amber-light.json"
       ]
     },
     "preset/hakuspace-berry-rose": {
-      "bytes": 1526277,
+      "bytes": 1536996,
       "files": [
         "data/presets/hakuspace-berry-rose.json"
       ]
     },
     "preset/hakuspace-berry-rose-light": {
-      "bytes": 1526278,
+      "bytes": 1536997,
       "files": [
         "data/presets/hakuspace-berry-rose-light.json"
       ]
     },
     "preset/hakuspace-cobalt": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-cobalt.json"
       ]
     },
     "preset/hakuspace-cobalt-light": {
-      "bytes": 1526274,
+      "bytes": 1536993,
       "files": [
         "data/presets/hakuspace-cobalt-light.json"
       ]
     },
     "preset/hakuspace-coral-red": {
-      "bytes": 1526276,
+      "bytes": 1536995,
       "files": [
         "data/presets/hakuspace-coral-red.json"
       ]
     },
     "preset/hakuspace-coral-red-light": {
-      "bytes": 1526277,
+      "bytes": 1536996,
       "files": [
         "data/presets/hakuspace-coral-red-light.json"
       ]
     },
     "preset/hakuspace-crimson": {
-      "bytes": 1526274,
+      "bytes": 1536993,
       "files": [
         "data/presets/hakuspace-crimson.json"
       ]
     },
     "preset/hakuspace-crimson-light": {
-      "bytes": 1526275,
+      "bytes": 1536994,
       "files": [
         "data/presets/hakuspace-crimson-light.json"
       ]
     },
     "preset/hakuspace-deep-teal": {
-      "bytes": 1526276,
+      "bytes": 1536995,
       "files": [
         "data/presets/hakuspace-deep-teal.json"
       ]
     },
     "preset/hakuspace-deep-teal-light": {
-      "bytes": 1526277,
+      "bytes": 1536996,
       "files": [
         "data/presets/hakuspace-deep-teal-light.json"
       ]
     },
     "preset/hakuspace-default": {
-      "bytes": 1526140,
+      "bytes": 1536859,
       "files": [
         "data/presets/hakuspace-default.json"
       ]
     },
     "preset/hakuspace-forest": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-forest.json"
       ]
     },
     "preset/hakuspace-forest-light": {
-      "bytes": 1526274,
+      "bytes": 1536993,
       "files": [
         "data/presets/hakuspace-forest-light.json"
       ]
     },
     "preset/hakuspace-graphite": {
-      "bytes": 1526275,
+      "bytes": 1536994,
       "files": [
         "data/presets/hakuspace-graphite.json"
       ]
     },
     "preset/hakuspace-graphite-light": {
-      "bytes": 1526276,
+      "bytes": 1536995,
       "files": [
         "data/presets/hakuspace-graphite-light.json"
       ]
     },
     "preset/hakuspace-green": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-green.json"
       ]
     },
     "preset/hakuspace-green-light": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-green-light.json"
       ]
     },
     "preset/hakuspace-grey": {
-      "bytes": 1526271,
+      "bytes": 1536990,
       "files": [
         "data/presets/hakuspace-grey.json"
       ]
     },
     "preset/hakuspace-grey-light": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-grey-light.json"
       ]
     },
     "preset/hakuspace-indigo": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-indigo.json"
       ]
     },
     "preset/hakuspace-indigo-light": {
-      "bytes": 1526274,
+      "bytes": 1536993,
       "files": [
         "data/presets/hakuspace-indigo-light.json"
       ]
     },
     "preset/hakuspace-ink-black": {
-      "bytes": 1526276,
+      "bytes": 1536995,
       "files": [
         "data/presets/hakuspace-ink-black.json"
       ]
     },
     "preset/hakuspace-ink-black-light": {
-      "bytes": 1526277,
+      "bytes": 1536996,
       "files": [
         "data/presets/hakuspace-ink-black-light.json"
       ]
     },
     "preset/hakuspace-lavender": {
-      "bytes": 1526275,
+      "bytes": 1536994,
       "files": [
         "data/presets/hakuspace-lavender.json"
       ]
     },
     "preset/hakuspace-lavender-light": {
-      "bytes": 1526276,
+      "bytes": 1536995,
       "files": [
         "data/presets/hakuspace-lavender-light.json"
       ]
     },
     "preset/hakuspace-mint": {
-      "bytes": 1526271,
+      "bytes": 1536990,
       "files": [
         "data/presets/hakuspace-mint.json"
       ]
     },
     "preset/hakuspace-mint-light": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-mint-light.json"
       ]
     },
     "preset/hakuspace-ochre": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-ochre.json"
       ]
     },
     "preset/hakuspace-ochre-light": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-ochre-light.json"
       ]
     },
     "preset/hakuspace-olive": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-olive.json"
       ]
     },
     "preset/hakuspace-olive-light": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-olive-light.json"
       ]
     },
     "preset/hakuspace-peach": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-peach.json"
       ]
     },
     "preset/hakuspace-peach-light": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-peach-light.json"
       ]
     },
     "preset/hakuspace-pink": {
-      "bytes": 1526271,
+      "bytes": 1536990,
       "files": [
         "data/presets/hakuspace-pink.json"
       ]
     },
     "preset/hakuspace-pink-light": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-pink-light.json"
       ]
     },
     "preset/hakuspace-plum": {
-      "bytes": 1526271,
+      "bytes": 1536990,
       "files": [
         "data/presets/hakuspace-plum.json"
       ]
     },
     "preset/hakuspace-plum-light": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-plum-light.json"
       ]
     },
     "preset/hakuspace-rose": {
-      "bytes": 1526271,
+      "bytes": 1536990,
       "files": [
         "data/presets/hakuspace-rose.json"
       ]
     },
     "preset/hakuspace-rose-light": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-rose-light.json"
       ]
     },
     "preset/hakuspace-royal-indigo": {
-      "bytes": 1526279,
+      "bytes": 1536998,
       "files": [
         "data/presets/hakuspace-royal-indigo.json"
       ]
     },
     "preset/hakuspace-royal-indigo-light": {
-      "bytes": 1526280,
+      "bytes": 1536999,
       "files": [
         "data/presets/hakuspace-royal-indigo-light.json"
       ]
     },
     "preset/hakuspace-sage": {
-      "bytes": 1526271,
+      "bytes": 1536990,
       "files": [
         "data/presets/hakuspace-sage.json"
       ]
     },
     "preset/hakuspace-sage-light": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-sage-light.json"
       ]
     },
     "preset/hakuspace-silver": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-silver.json"
       ]
     },
     "preset/hakuspace-silver-light": {
-      "bytes": 1526274,
+      "bytes": 1536993,
       "files": [
         "data/presets/hakuspace-silver-light.json"
       ]
     },
     "preset/hakuspace-slate-blue": {
-      "bytes": 1526277,
+      "bytes": 1536996,
       "files": [
         "data/presets/hakuspace-slate-blue.json"
       ]
     },
     "preset/hakuspace-slate-blue-light": {
-      "bytes": 1526278,
+      "bytes": 1536997,
       "files": [
         "data/presets/hakuspace-slate-blue-light.json"
       ]
     },
     "preset/hakuspace-teal": {
-      "bytes": 1526271,
+      "bytes": 1536990,
       "files": [
         "data/presets/hakuspace-teal.json"
       ]
     },
     "preset/hakuspace-teal-light": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-teal-light.json"
       ]
     },
     "preset/hakuspace-terracotta": {
-      "bytes": 1526277,
+      "bytes": 1536996,
       "files": [
         "data/presets/hakuspace-terracotta.json"
       ]
     },
     "preset/hakuspace-terracotta-light": {
-      "bytes": 1526278,
+      "bytes": 1536997,
       "files": [
         "data/presets/hakuspace-terracotta-light.json"
       ]
     },
     "preset/hakuspace-white": {
-      "bytes": 1526272,
+      "bytes": 1536991,
       "files": [
         "data/presets/hakuspace-white.json"
       ]
     },
     "preset/hakuspace-white-ink": {
-      "bytes": 1526276,
+      "bytes": 1536995,
       "files": [
         "data/presets/hakuspace-white-ink.json"
       ]
     },
     "preset/hakuspace-white-ink-light": {
-      "bytes": 1526277,
+      "bytes": 1536996,
       "files": [
         "data/presets/hakuspace-white-ink-light.json"
       ]
     },
     "preset/hakuspace-white-light": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-white-light.json"
       ]
     },
     "preset/hakuspace-yellow": {
-      "bytes": 1526273,
+      "bytes": 1536992,
       "files": [
         "data/presets/hakuspace-yellow.json"
       ]
     },
     "preset/hakuspace-yellow-light": {
-      "bytes": 1526274,
+      "bytes": 1536993,
       "files": [
         "data/presets/hakuspace-yellow-light.json"
       ]
     },
     "settings/hakuspace-settings": {
-      "bytes": 1539419,
+      "bytes": 1551180,
       "files": [
         "data/settings/hakuspace-settings.json"
       ]
     },
     "sidebar/hakuspace-sidebar": {
-      "bytes": 1608169,
+      "bytes": 1618888,
       "files": [
         "qml/components/sidebar/hakuspace-sidebar/Main.qml",
         "qml/hakuspace/components/base/FloatingTooltip.qml",
@@ -6492,7 +6559,7 @@
       ]
     },
     "wallpaperPicker/hakuspace-wallpaper": {
-      "bytes": 1731499,
+      "bytes": 1742218,
       "files": [
         "qml/components/wallpaperPicker/hakuspace-wallpaper/Main.qml",
         "qml/hakuspace/components/WallpaperQuickOverlay.qml",
@@ -9824,6 +9891,71 @@
                 "id": "bar",
                 "rows": [
                   {
+                    "control": "toggle",
+                    "default": false,
+                    "detail": "Draw an audio wave along a screen edge, behind your windows.",
+                    "id": "underbarEnabled",
+                    "key": "underbar.enabled",
+                    "label": "Cava underbar",
+                    "section": "underbar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "accent",
+                    "id": "underbarColor",
+                    "key": "underbar.color",
+                    "label": "Underbar colour",
+                    "options": [
+                      {
+                        "label": "Accent",
+                        "value": "accent"
+                      },
+                      {
+                        "label": "Surface",
+                        "value": "surface"
+                      }
+                    ],
+                    "section": "underbar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "top",
+                    "id": "underbarPosition",
+                    "key": "underbar.position",
+                    "label": "Underbar edge",
+                    "options": [
+                      {
+                        "label": "Top",
+                        "value": "top"
+                      },
+                      {
+                        "label": "Bottom",
+                        "value": "bottom"
+                      },
+                      {
+                        "label": "Left",
+                        "value": "left"
+                      },
+                      {
+                        "label": "Right",
+                        "value": "right"
+                      }
+                    ],
+                    "section": "underbar"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 72,
+                    "id": "underbarHeight",
+                    "key": "underbar.height",
+                    "label": "Underbar height",
+                    "max": 300,
+                    "min": 32,
+                    "section": "underbar",
+                    "step": 4,
+                    "unit": "px"
+                  },
+                  {
                     "control": "segmented",
                     "default": "top",
                     "detail": "Put the status bar along the top or the left edge.",
@@ -10076,6 +10208,10 @@
                   {
                     "id": "navigation",
                     "title": "Navigation"
+                  },
+                  {
+                    "id": "underbar",
+                    "title": "Underbar"
                   }
                 ],
                 "title": "Status Bar"
@@ -10417,5 +10553,5 @@
     "settingsWindow": "qml/components/settingsWindow/Main.qml",
     "standaloneBar": true
   },
-  "version": "0.4.0"
+  "version": "0.4.1"
 }

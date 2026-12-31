@@ -110,12 +110,18 @@ QtObject {
     readonly property string fontFamily: typeof extras.font.family === "string" && extras.font.family.trim() ? extras.font.family : "monospace"
     readonly property int fontSize: Number.isInteger(extras.font.size) && extras.font.size >= 8 && extras.font.size <= 32 ? extras.font.size : 14
 
+    readonly property bool underbar: extras.underbar.enabled === true
+    readonly property string underbarColor: extras.underbar.color === "surface" ? "surface" : "accent"
+    readonly property string underbarPosition: ["top", "bottom", "left", "right"].indexOf(extras.underbar.position) >= 0 ? extras.underbar.position : "top"
+    readonly property int underbarHeight: Math.round(Math.max(32, Math.min(300, extras.underbar.height)))
+
     // Produce independent snapshots so Discard never shares mutable nested objects.
     function defaults() {
         return Defaults.shellDefaults()
     }
     function extraDefaults() {
-        return {desktop: {taskbar: false, menuPinIndex: 0}, font: {family: "monospace", size: 14}}
+        return {desktop: {taskbar: false, menuPinIndex: 0}, font: {family: "monospace", size: 14},
+                underbar: {enabled: false, color: "accent", position: "top", height: 72}}
     }
     // Mirror the backend contract before applying or accepting a response.
     function validate(draft) {
@@ -333,6 +339,7 @@ QtObject {
         command: ["mkdir", "-p", "--", Env.configDir]
         onExited: root.commitPending()
     }
+    // With no file there is nothing to watch, so one is made: the old shell's copy, else empty.
     property bool legacyChecked: false
     function moveLegacySettings() {
         if (legacyChecked || LockState.locked || settingsFile.loaded) return
@@ -341,9 +348,9 @@ QtObject {
     }
     property Process legacyMove: Process {
         command: ["sh", "-c",
-            "[ -f \"$1\" ] && [ ! -e \"$2/settings.json\" ] || exit 0; "
+            "[ -e \"$2/settings.json\" ] && exit 0; none='{}'; "
             + "mkdir -p -- \"$2\" && tmp=$(mktemp \"$2/.settings.json.XXXXXX\") || exit 1; "
-            + "cp -- \"$1\" \"$tmp\" && mv -n -- \"$tmp\" \"$2/settings.json\"; rm -f -- \"$tmp\"",
+            + "if [ -f \"$1\" ]; then cp -- \"$1\" \"$tmp\"; else echo \"$none\" > \"$tmp\"; fi && mv -n -- \"$tmp\" \"$2/settings.json\"; rm -f -- \"$tmp\"",
             "hakuspace-settings-move", Env.legacySettingsFile, Env.configDir]
         onExited: root.settingsFile.reload()
     }

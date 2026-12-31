@@ -19,6 +19,7 @@ singleton ShellActions 1.0 ShellActions.qml
 singleton Media 1.0 Media.qml
 singleton CenterState 1.0 CenterState.qml
 singleton Cava 1.0 Cava.qml
+singleton CavaService 1.0 cava/CavaService.qml
 singleton Avatar 1.0 Avatar.qml
 singleton Clock 1.0 Clock.qml
 singleton UserIdentity 1.0 UserIdentity.qml

@@ -2419,7 +2419,7 @@
       "id": "hakuspace",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "105b2a262e4ab56cdf3d624e2bf303c327244d9bf63fabfa4713083c96c71be4",
+      "manifestSha256": "de5e665fb2b5c6cdc660a71f6cbed846551c836e78fe017456fb6543ccf2e0d5",
       "metadata": {
         "standaloneBar": true
       },
@@ -2428,513 +2428,513 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 3105694,
-          "files": 339,
+          "bytes": 3137731,
+          "files": 345,
           "name": "HakuSpace"
         },
         "clipboard/hakuspace-clipboard": {
-          "bytes": 1985047,
-          "files": 208,
+          "bytes": 1995766,
+          "files": 210,
           "name": "HakuSpace Clipboard"
         },
         "colorscheme/hakuspace-amber": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Amber"
         },
         "colorscheme/hakuspace-berry-rose": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Berry Rose"
         },
         "colorscheme/hakuspace-cobalt": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Cobalt"
         },
         "colorscheme/hakuspace-coral-red": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Coral Red"
         },
         "colorscheme/hakuspace-crimson": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Crimson"
         },
         "colorscheme/hakuspace-deep-teal": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Deep Teal"
         },
         "colorscheme/hakuspace-forest": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Forest"
         },
         "colorscheme/hakuspace-graphite": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Graphite"
         },
         "colorscheme/hakuspace-green": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Green"
         },
         "colorscheme/hakuspace-grey": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Grey"
         },
         "colorscheme/hakuspace-indigo": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Indigo"
         },
         "colorscheme/hakuspace-ink-black": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Ink Black"
         },
         "colorscheme/hakuspace-lavender": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Lavender"
         },
         "colorscheme/hakuspace-mint": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Mint"
         },
         "colorscheme/hakuspace-ochre": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Ochre"
         },
         "colorscheme/hakuspace-olive": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Olive"
         },
         "colorscheme/hakuspace-peach": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Peach"
         },
         "colorscheme/hakuspace-pink": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Pink"
         },
         "colorscheme/hakuspace-plum": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Plum"
         },
         "colorscheme/hakuspace-rose": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Rose"
         },
         "colorscheme/hakuspace-royal-indigo": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Royal Indigo"
         },
         "colorscheme/hakuspace-sage": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Sage"
         },
         "colorscheme/hakuspace-silver": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Silver"
         },
         "colorscheme/hakuspace-slate-blue": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Slate Blue"
         },
         "colorscheme/hakuspace-teal": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Teal"
         },
         "colorscheme/hakuspace-terracotta": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Terracotta"
         },
         "colorscheme/hakuspace-white": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace White"
         },
         "colorscheme/hakuspace-white-ink": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace White (Ink)"
         },
         "colorscheme/hakuspace-yellow": {
-          "bytes": 1526546,
-          "files": 152,
+          "bytes": 1537265,
+          "files": 154,
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 5279864,
-          "files": 604,
+          "bytes": 5321843,
+          "files": 611,
           "name": "HakuSpace"
         },
         "desktopWidgets/hakuspace-widgets": {
-          "bytes": 1640021,
-          "files": 174,
+          "bytes": 1650740,
+          "files": 176,
           "name": "HakuSpace widgets"
         },
         "dock/hakuspace-dock": {
-          "bytes": 1596417,
-          "files": 165,
+          "bytes": 1607136,
+          "files": 167,
           "name": "HakuSpace Dockbar"
         },
         "launcher/hakuspace-hakumenu": {
-          "bytes": 2265090,
-          "files": 230,
+          "bytes": 2275809,
+          "files": 232,
           "name": "HakuMenu"
         },
         "lockscreen/hakuspace-lock": {
-          "bytes": 1588806,
-          "files": 160,
+          "bytes": 1599525,
+          "files": 162,
           "name": "HakuSpace Lock"
         },
         "notification/hakuspace-notification": {
-          "bytes": 1543811,
-          "files": 155,
+          "bytes": 1554530,
+          "files": 157,
           "name": "HakuSpace Notifications"
         },
         "osd/hakuspace-osd": {
-          "bytes": 1530501,
-          "files": 152,
+          "bytes": 1541220,
+          "files": 154,
           "name": "HakuSpace OSD"
         },
         "overview/hakuspace-windows": {
-          "bytes": 1557702,
-          "files": 161,
+          "bytes": 1568421,
+          "files": 163,
           "name": "HakuSpace Window Navigator"
         },
         "powerMenu/hakuspace-power": {
-          "bytes": 1985035,
-          "files": 208,
+          "bytes": 1995754,
+          "files": 210,
           "name": "HakuSpace Power"
         },
         "preset/hakuspace-amber": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Amber"
         },
         "preset/hakuspace-amber-light": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Amber Light"
         },
         "preset/hakuspace-berry-rose": {
-          "bytes": 1526277,
-          "files": 152,
+          "bytes": 1536996,
+          "files": 154,
           "name": "HakuSpace Berry Rose"
         },
         "preset/hakuspace-berry-rose-light": {
-          "bytes": 1526278,
-          "files": 152,
+          "bytes": 1536997,
+          "files": 154,
           "name": "HakuSpace Berry Rose Light"
         },
         "preset/hakuspace-cobalt": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Cobalt"
         },
         "preset/hakuspace-cobalt-light": {
-          "bytes": 1526274,
-          "files": 152,
+          "bytes": 1536993,
+          "files": 154,
           "name": "HakuSpace Cobalt Light"
         },
         "preset/hakuspace-coral-red": {
-          "bytes": 1526276,
-          "files": 152,
+          "bytes": 1536995,
+          "files": 154,
           "name": "HakuSpace Coral Red"
         },
         "preset/hakuspace-coral-red-light": {
-          "bytes": 1526277,
-          "files": 152,
+          "bytes": 1536996,
+          "files": 154,
           "name": "HakuSpace Coral Red Light"
         },
         "preset/hakuspace-crimson": {
-          "bytes": 1526274,
-          "files": 152,
+          "bytes": 1536993,
+          "files": 154,
           "name": "HakuSpace Crimson"
         },
         "preset/hakuspace-crimson-light": {
-          "bytes": 1526275,
-          "files": 152,
+          "bytes": 1536994,
+          "files": 154,
           "name": "HakuSpace Crimson Light"
         },
         "preset/hakuspace-deep-teal": {
-          "bytes": 1526276,
-          "files": 152,
+          "bytes": 1536995,
+          "files": 154,
           "name": "HakuSpace Deep Teal"
         },
         "preset/hakuspace-deep-teal-light": {
-          "bytes": 1526277,
-          "files": 152,
+          "bytes": 1536996,
+          "files": 154,
           "name": "HakuSpace Deep Teal Light"
         },
         "preset/hakuspace-default": {
-          "bytes": 1526140,
-          "files": 152,
+          "bytes": 1536859,
+          "files": 154,
           "name": "HakuSpace"
         },
         "preset/hakuspace-forest": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Forest"
         },
         "preset/hakuspace-forest-light": {
-          "bytes": 1526274,
-          "files": 152,
+          "bytes": 1536993,
+          "files": 154,
           "name": "HakuSpace Forest Light"
         },
         "preset/hakuspace-graphite": {
-          "bytes": 1526275,
-          "files": 152,
+          "bytes": 1536994,
+          "files": 154,
           "name": "HakuSpace Graphite"
         },
         "preset/hakuspace-graphite-light": {
-          "bytes": 1526276,
-          "files": 152,
+          "bytes": 1536995,
+          "files": 154,
           "name": "HakuSpace Graphite Light"
         },
         "preset/hakuspace-green": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Green"
         },
         "preset/hakuspace-green-light": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Green Light"
         },
         "preset/hakuspace-grey": {
-          "bytes": 1526271,
-          "files": 152,
+          "bytes": 1536990,
+          "files": 154,
           "name": "HakuSpace Grey"
         },
         "preset/hakuspace-grey-light": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Grey Light"
         },
         "preset/hakuspace-indigo": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Indigo"
         },
         "preset/hakuspace-indigo-light": {
-          "bytes": 1526274,
-          "files": 152,
+          "bytes": 1536993,
+          "files": 154,
           "name": "HakuSpace Indigo Light"
         },
         "preset/hakuspace-ink-black": {
-          "bytes": 1526276,
-          "files": 152,
+          "bytes": 1536995,
+          "files": 154,
           "name": "HakuSpace Ink Black"
         },
         "preset/hakuspace-ink-black-light": {
-          "bytes": 1526277,
-          "files": 152,
+          "bytes": 1536996,
+          "files": 154,
           "name": "HakuSpace Ink Black Light"
         },
         "preset/hakuspace-lavender": {
-          "bytes": 1526275,
-          "files": 152,
+          "bytes": 1536994,
+          "files": 154,
           "name": "HakuSpace Lavender"
         },
         "preset/hakuspace-lavender-light": {
-          "bytes": 1526276,
-          "files": 152,
+          "bytes": 1536995,
+          "files": 154,
           "name": "HakuSpace Lavender Light"
         },
         "preset/hakuspace-mint": {
-          "bytes": 1526271,
-          "files": 152,
+          "bytes": 1536990,
+          "files": 154,
           "name": "HakuSpace Mint"
         },
         "preset/hakuspace-mint-light": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Mint Light"
         },
         "preset/hakuspace-ochre": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Ochre"
         },
         "preset/hakuspace-ochre-light": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Ochre Light"
         },
         "preset/hakuspace-olive": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Olive"
         },
         "preset/hakuspace-olive-light": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Olive Light"
         },
         "preset/hakuspace-peach": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Peach"
         },
         "preset/hakuspace-peach-light": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Peach Light"
         },
         "preset/hakuspace-pink": {
-          "bytes": 1526271,
-          "files": 152,
+          "bytes": 1536990,
+          "files": 154,
           "name": "HakuSpace Pink"
         },
         "preset/hakuspace-pink-light": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Pink Light"
         },
         "preset/hakuspace-plum": {
-          "bytes": 1526271,
-          "files": 152,
+          "bytes": 1536990,
+          "files": 154,
           "name": "HakuSpace Plum"
         },
         "preset/hakuspace-plum-light": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Plum Light"
         },
         "preset/hakuspace-rose": {
-          "bytes": 1526271,
-          "files": 152,
+          "bytes": 1536990,
+          "files": 154,
           "name": "HakuSpace Rose"
         },
         "preset/hakuspace-rose-light": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Rose Light"
         },
         "preset/hakuspace-royal-indigo": {
-          "bytes": 1526279,
-          "files": 152,
+          "bytes": 1536998,
+          "files": 154,
           "name": "HakuSpace Royal Indigo"
         },
         "preset/hakuspace-royal-indigo-light": {
-          "bytes": 1526280,
-          "files": 152,
+          "bytes": 1536999,
+          "files": 154,
           "name": "HakuSpace Royal Indigo Light"
         },
         "preset/hakuspace-sage": {
-          "bytes": 1526271,
-          "files": 152,
+          "bytes": 1536990,
+          "files": 154,
           "name": "HakuSpace Sage"
         },
         "preset/hakuspace-sage-light": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Sage Light"
         },
         "preset/hakuspace-silver": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Silver"
         },
         "preset/hakuspace-silver-light": {
-          "bytes": 1526274,
-          "files": 152,
+          "bytes": 1536993,
+          "files": 154,
           "name": "HakuSpace Silver Light"
         },
         "preset/hakuspace-slate-blue": {
-          "bytes": 1526277,
-          "files": 152,
+          "bytes": 1536996,
+          "files": 154,
           "name": "HakuSpace Slate Blue"
         },
         "preset/hakuspace-slate-blue-light": {
-          "bytes": 1526278,
-          "files": 152,
+          "bytes": 1536997,
+          "files": 154,
           "name": "HakuSpace Slate Blue Light"
         },
         "preset/hakuspace-teal": {
-          "bytes": 1526271,
-          "files": 152,
+          "bytes": 1536990,
+          "files": 154,
           "name": "HakuSpace Teal"
         },
         "preset/hakuspace-teal-light": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace Teal Light"
         },
         "preset/hakuspace-terracotta": {
-          "bytes": 1526277,
-          "files": 152,
+          "bytes": 1536996,
+          "files": 154,
           "name": "HakuSpace Terracotta"
         },
         "preset/hakuspace-terracotta-light": {
-          "bytes": 1526278,
-          "files": 152,
+          "bytes": 1536997,
+          "files": 154,
           "name": "HakuSpace Terracotta Light"
         },
         "preset/hakuspace-white": {
-          "bytes": 1526272,
-          "files": 152,
+          "bytes": 1536991,
+          "files": 154,
           "name": "HakuSpace White"
         },
         "preset/hakuspace-white-ink": {
-          "bytes": 1526276,
-          "files": 152,
+          "bytes": 1536995,
+          "files": 154,
           "name": "HakuSpace White (Ink)"
         },
         "preset/hakuspace-white-ink-light": {
-          "bytes": 1526277,
-          "files": 152,
+          "bytes": 1536996,
+          "files": 154,
           "name": "HakuSpace White (Ink) Light"
         },
         "preset/hakuspace-white-light": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace White Light"
         },
         "preset/hakuspace-yellow": {
-          "bytes": 1526273,
-          "files": 152,
+          "bytes": 1536992,
+          "files": 154,
           "name": "HakuSpace Yellow"
         },
         "preset/hakuspace-yellow-light": {
-          "bytes": 1526274,
-          "files": 152,
+          "bytes": 1536993,
+          "files": 154,
           "name": "HakuSpace Yellow Light"
         },
         "settings/hakuspace-settings": {
-          "bytes": 1539419,
-          "files": 152,
+          "bytes": 1551180,
+          "files": 154,
           "name": "HakuSpace"
         },
         "sidebar/hakuspace-sidebar": {
-          "bytes": 1608169,
-          "files": 160,
+          "bytes": 1618888,
+          "files": 162,
           "name": "HakuSpace Control Center"
         },
         "wallpaperPicker/hakuspace-wallpaper": {
-          "bytes": 1731499,
-          "files": 177,
+          "bytes": 1742218,
+          "files": 179,
           "name": "HakuSpace Wallpapers"
         }
       },
@@ -3085,7 +3085,7 @@
       ],
       "upstream": "https://github.com/hakuimaku/hakuspace",
       "upstreamTracked": true,
-      "version": "0.4.0",
+      "version": "0.4.1",
       "widgets": {
         "hakuspace-widgets": [
           {
