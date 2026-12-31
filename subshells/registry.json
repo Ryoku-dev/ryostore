@@ -186,7 +186,7 @@
       "id": "caelestia",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "75ba2e67f976a9e6a69069b04188964762194c5e9d5e1d1a79530f5c17635dca",
+      "manifestSha256": "5577c37b219cd32c32b44a06eca0768fc4ee62df0c429727c3509db62c32a0fb",
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
@@ -357,7 +357,7 @@
           "name": "Tokyonight Storm"
         },
         "desktop": {
-          "bytes": 7117500,
+          "bytes": 7117123,
           "files": 693,
           "name": "Caelestia"
         },
@@ -612,7 +612,7 @@
           "name": "Tokyonight Storm"
         },
         "recording/caelestia-recording": {
-          "bytes": 5675252,
+          "bytes": 5674875,
           "files": 446,
           "name": "Caelestia Recorder Card"
         }

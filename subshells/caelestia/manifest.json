@@ -1294,7 +1294,7 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "7dbb63067970b2f973883025010c3601397cba250d9269d823d4c831cbfb00f9",
+      "sha256": "c1626fe21cdc0cfbf287781481c2774b7d65e85445184255ba90db2ab99e10cf",
       "size": 78613,
       "source": "data/upstream/divergence.json"
     },
@@ -3494,8 +3494,8 @@
       "destination": "qml/modules/nexus/pages/WallpaperAndStyle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ab0ad5a8db3dbec4f7c4f72d275a7269f3bcebe9595923ed7d074d5e7c2ac04c",
-      "size": 5989,
+      "sha256": "762c0eda8404bd453566fb0285f728f49522d87914e3515f40bbadf99b608c75",
+      "size": 5612,
       "source": "qml/modules/nexus/pages/WallpaperAndStyle.qml"
     },
     {
@@ -5760,7 +5760,7 @@
       ]
     },
     "desktop": {
-      "bytes": 7117500,
+      "bytes": 7117123,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/caelestia-catppuccin-frappe.json",
@@ -7180,7 +7180,7 @@
       ]
     },
     "recording/caelestia-recording": {
-      "bytes": 5675252,
+      "bytes": 5674875,
       "files": [
         "qml/assets/google-sans-flex/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf",
         "qml/assets/logo.svg",
