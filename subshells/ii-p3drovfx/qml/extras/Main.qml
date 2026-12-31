@@ -441,6 +441,7 @@ Scope {
         if (timetable?.birthdays?.enable)
             BirthdaysService.enabled;
         ExtensionManager.load();
+        SpaceSessions.running; // calendar space sessions and their Pomodoro
         if (o?.googleDrive?.enabled)
             GoogleDriveService.configured;
         if (o?.appStats?.enable ?? false)

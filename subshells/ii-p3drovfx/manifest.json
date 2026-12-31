@@ -1174,7 +1174,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0e5dda0348356e092a5dafbec8e81dcb90c68dd4327327a37fad60d4f9a5df37",
+      "sha256": "fee59fe001b0d8cae9c22549fd382c17265f3042d6074b85d1c620f846a1ab74",
       "size": 401427,
       "source": "data/keybindings.json"
     },
@@ -6038,8 +6038,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "300dd0fef124676d2ea6a145c93930898ed83b6662679f7bf5023d71f17cddd1",
-      "size": 41193,
+      "sha256": "915ddfccdf2a8caea1692a76c5d3fc9660a38afe7024f3dba68bff122aebb2fd",
+      "size": 41845,
       "source": "data/upstream/integration.json"
     },
     {
@@ -15238,8 +15238,8 @@
       "destination": "qml/extras/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6253e1d40131a9ff8c2140f0ddced355e534c61b8c1d6620717f9589c61810b2",
-      "size": 20662,
+      "sha256": "01af817eacd355d1ff7367050e95d939e06fdf4cf630d1dd83e8797d67db2579",
+      "size": 20739,
       "source": "qml/extras/Main.qml"
     },
     {
@@ -55018,7 +55018,7 @@
       ]
     },
     "desktop": {
-      "bytes": 96987284,
+      "bytes": 96988013,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/ii-p3drovfx-amber-crt.json",

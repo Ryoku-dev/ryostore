@@ -258,7 +258,10 @@
     "scripts/ytmusic/kotlin/gradle/wrapper/**": "A compiled jar in the source tree; the wrapper is not used.",
     "scripts/ytmusic/kotlin/.gitignore": "Upstream's repository file.",
     "scripts/ytmusic/kotlin/src/test/**": "Upstream's developer tests.",
-    "scripts/ytmusic/login.py": "An unused sign-in script that would fetch unlocked packages."
+    "scripts/ytmusic/login.py": "An unused sign-in script that would fetch unlocked packages.",
+    "services/WorkspaceHomes.qml": "Needs the desktop: home workspaces are window rules inside the compositor (upstream's hypr/hyprland/homes.lua), and Ryoku gives a subshell no way to add them.",
+    "modules/settings/configs/workspaces/WorkspacesHomesPane.qml": "Needs the desktop: home workspaces are window rules inside the compositor (upstream's hypr/hyprland/homes.lua), and Ryoku gives a subshell no way to add them.",
+    "modules/settings/configs/widgets/WorkspaceHomeConfig.qml": "Needs the desktop: home workspaces are window rules inside the compositor (upstream's hypr/hyprland/homes.lua), and Ryoku gives a subshell no way to add them."
   },
   "identityExclusions": {},
   "origin": "upstream",
