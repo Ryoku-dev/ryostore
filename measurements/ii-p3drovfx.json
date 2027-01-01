@@ -1,45 +1,45 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.183,
-      "gpuMB": 147.9,
-      "launchesPerMin": 2.0,
-      "processes": 2,
-      "pssMB": 888.6,
-      "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 18.8
+      "cpuPct": 0.5,
+      "gpuMB": 135.0,
+      "launchesPerMin": 20.0,
+      "processes": 1,
+      "pssMB": 240.0,
+      "unseenPidsPerMin": 4.0,
+      "wakeupsPerSec": 143.2
     },
     "item": {
-      "cpuPct": 0.2,
-      "gpuMB": 154.1,
-      "launchesPerMin": 8.0,
-      "processes": 1,
-      "pssMB": 944.0,
-      "unseenPidsPerMin": 2.0,
-      "wakeupsPerSec": 25.8
+      "cpuPct": 0.533,
+      "gpuMB": 147.2,
+      "launchesPerMin": 28.0,
+      "processes": 2,
+      "pssMB": 310.4,
+      "unseenPidsPerMin": 6.0,
+      "wakeupsPerSec": 149.1
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.02,
-    "gpuMB": 6.2,
-    "launchesPerMin": 6.0,
-    "pssMB": 55.4,
-    "wakeupsPerSec": 7.0
+    "cpuPct": 0.03,
+    "gpuMB": 12.2,
+    "launchesPerMin": 8.0,
+    "pssMB": 70.4,
+    "wakeupsPerSec": 5.9
   },
   "id": "ii-p3drovfx",
   "leftoverProcesses": [],
   "machine": {
-    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
+    "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Raphael [Radeon 610M] (rev cb)",
     "outputs": [
-      "WAYLAND-1 1920x1080"
+      "HEADLESS-2 1920x1080"
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-13T06:38:29+00:00",
-  "ryoku": "hub-design/tree-sidebar-v1-871-gef818772f-dirty",
+  "measuredAt": "2026-12-31T23:21:55+00:00",
+  "ryoku": "2.1.2.r8902.gdcba2e9 (container without root, Hyprland on a headless tinywl host)",
   "tier": "standard",
-  "version": "1.2.1",
+  "version": "1.3.16",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,
