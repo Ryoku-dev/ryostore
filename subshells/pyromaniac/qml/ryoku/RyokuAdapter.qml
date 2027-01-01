@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Ryoku.Ui.Singletons
 import shell.services as Ryoku
+import stage as Stage
 import "../theme"
 import "../services"
 
@@ -49,6 +50,7 @@ QtObject {
         Runtime.hostToggles = Ryoku.Toggles;
         Runtime.hostSessionActions = Ryoku.SessionActions;
         Runtime.hostSession = Ryoku.Session;
+        Runtime.stageGlobalStates = Stage.GlobalStates;
 
         Apps.hostLaunch = function(entry) {
             Ryoku.AppLaunch.run(entry);

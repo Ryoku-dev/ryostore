@@ -19,11 +19,19 @@ PanelWindow {
     readonly property var activeWs: WmBridge.activeWorkspace(outputName)
     readonly property var wsList: WmBridge.workspacesOn(outputName)
     readonly property bool hasFullscreen: WmBridge.outputHasFullscreen(outputName)
+    readonly property bool stageEditing: {
+        var gs = Runtime.stageGlobalStates;
+        if (!gs || strip.outputName.length === 0) return false;
+        return gs.editModeMonitor === strip.outputName
+            && (!!gs.editMode || Number(gs.editProgress || 0) > 0);
+    }
     readonly property bool active: Settings.cityEnabled && !!targetScreen && !hasFullscreen && !Runtime.locked
 
     property bool _edgeHovered: false
     property bool _stripHovered: false
     property bool _revealed: true
+    property bool _bumpLayer: false
+    property bool _restoringAfterEdit: false
 
     // reveal when empty or no window sits near the strip; falls back to focusedWindow === null if compositor omits geometry ZXCVMNBQWER
     readonly property bool _noWindowNear: {
@@ -65,19 +73,57 @@ PanelWindow {
         return true;
     }
 
-    readonly property bool _shouldShow: !strip.autohide || strip._noWindowNear
-        || strip._edgeHovered || strip._stripHovered
+    readonly property bool _shouldShow: !strip.stageEditing && (!strip.autohide || strip._noWindowNear
+        || strip._edgeHovered || strip._stripHovered)
     readonly property bool _tuckedAway: slideBody.x <= -(Settings.cityWidth + 2)
 
     Component.onCompleted: {
-        strip._revealed = !strip.autohide || strip._noWindowNear;
+        strip._revealed = !strip.stageEditing && (!strip.autohide || strip._noWindowNear);
+    }
+    onStageEditingChanged: {
+        hideDelay.stop();
+        if (strip.stageEditing) {
+            editRestoreTimer.stop();
+            editBumpEndTimer.stop();
+            strip._bumpLayer = false;
+            strip._restoringAfterEdit = false;
+            strip._revealed = false;
+        } else {
+            // Wait for ryoku-widgets to return to WlrLayer.Bottom before re-stacking above it.
+            strip._revealed = false;
+            strip._restoringAfterEdit = true;
+            editRestoreTimer.restart();
+        }
+    }
+    Timer {
+        id: editRestoreTimer
+        interval: 320
+        repeat: false
+        onTriggered: {
+            if (strip.stageEditing) return;
+            // Toggle Bottom -> Top -> Bottom while tucked off-screen so windows never
+            // wiggle (exclusiveZone stays put) and CityStrip stacks above ryoku-widgets.
+            if (!strip.autohide) strip._bumpLayer = true;
+            editBumpEndTimer.restart();
+        }
+    }
+    Timer {
+        id: editBumpEndTimer
+        interval: 60
+        repeat: false
+        onTriggered: {
+            strip._bumpLayer = false;
+            strip._restoringAfterEdit = false;
+            strip._revealed = strip._shouldShow;
+        }
     }
     onAutohideChanged: {
         hideDelay.stop();
-        if (!strip.autohide) strip._revealed = true;
+        if (!strip.autohide && !strip.stageEditing) strip._revealed = true;
         else if (!strip._shouldShow) strip._revealed = false;
     }
     on_ShouldShowChanged: {
+        if (strip._restoringAfterEdit) return;
         if (strip._shouldShow) {
             hideDelay.stop();
             strip._revealed = true;
@@ -102,7 +148,7 @@ PanelWindow {
     }
     implicitWidth: Settings.cityWidth
 
-    WlrLayershell.layer: strip.autohide ? WlrLayer.Top : WlrLayer.Bottom
+    WlrLayershell.layer: (strip.autohide || strip._bumpLayer) ? WlrLayer.Top : WlrLayer.Bottom
     WlrLayershell.namespace: "pyromaniac-city"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     WlrLayershell.exclusionMode: ExclusionMode.Normal
@@ -116,8 +162,8 @@ PanelWindow {
         id: activeMaskItem
         x: 0
         y: 0
-        width: (strip.autohide && !strip._revealed) ? 6 : Settings.cityWidth
-        height: strip.height
+        width: strip.stageEditing ? 0 : ((strip.autohide && !strip._revealed) ? 6 : Settings.cityWidth)
+        height: strip.stageEditing ? 0 : strip.height
     }
 
     // Slim left-edge hover trigger when tucked away
@@ -126,13 +172,14 @@ PanelWindow {
         width: 8
         height: parent.height
         z: 10
+        enabled: !strip.stageEditing
         HoverHandler {
             onHoveredChanged: strip._edgeHovered = hovered
         }
     }
 
     Rectangle {
-        visible: strip.autohide && !strip._revealed && strip._tuckedAway
+        visible: strip.autohide && !strip.stageEditing && !strip._revealed && strip._tuckedAway
         x: 0
         anchors.verticalCenter: parent.verticalCenter
         width: 3
@@ -162,7 +209,7 @@ PanelWindow {
         id: slideBody
         width: Settings.cityWidth
         height: parent.height
-        x: (!strip.autohide || strip._revealed) ? 0 : -(Settings.cityWidth + 4)
+        x: (!strip.stageEditing && (!strip.autohide || strip._revealed)) ? 0 : -(Settings.cityWidth + 4)
 
         Behavior on x {
             enabled: !Settings.motionReduced
@@ -194,7 +241,7 @@ PanelWindow {
             workspaceCount: Math.max(1, strip.wsList.length)
             windowCount: strip.activeWs ? WmBridge.windowsOn(strip.activeWs.id).length : 0
             focusedApp: WmBridge.focusedWindow ? WmBridge.focusedWindow.appId : ""
-            running: strip.visible && strip._revealed && !strip.hasFullscreen && !Runtime.locked
+            running: strip.visible && strip._revealed && !strip.stageEditing && !strip.hasFullscreen && !Runtime.locked
             reducedMotion: Settings.motionReduced
             px: Settings.cityPixel
             followPalette: Settings.cityFollowsPalette
@@ -203,7 +250,7 @@ PanelWindow {
                 Runtime.cityCaption = caption;
             }
             onSpillover: function(burst) {
-                spilloverOverlay.emitBurst(burst);
+                if (!strip.stageEditing) spilloverOverlay.emitBurst(burst);
             }
         }
 
@@ -243,7 +290,7 @@ PanelWindow {
         originX: strip.autohide ? 0 : Settings.cityWidth
         originY: Settings.barAutohide ? 0 : Pyro.barHeight
         activeWs: strip.activeWs
-        hasFullscreen: strip.hasFullscreen
+        hasFullscreen: strip.hasFullscreen || strip.stageEditing
         reducedMotion: Settings.motionReduced
         followPalette: Settings.cityFollowsPalette
     }

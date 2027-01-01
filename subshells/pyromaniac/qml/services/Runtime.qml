@@ -50,6 +50,7 @@ Singleton {
     property var hostToggles: null
     property var hostSessionActions: null
     property var hostSession: null
+    property var stageGlobalStates: null
 
     // the city ticker & sandbox
     property string cityCaption: ""
