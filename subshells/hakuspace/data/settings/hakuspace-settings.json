@@ -10,9 +10,11 @@
         {"id": "theme", "title": "Theme"},
         {"id": "shape", "title": "Shape"},
         {"id": "screen", "title": "Rounded Screen"},
-        {"id": "font", "title": "Font"}
+        {"id": "font", "title": "Font"},
+        {"id": "wallpaper", "title": "Wallpaper"}
       ],
       "rows": [
+        {"id": "wallpaperTransition", "section": "wallpaper", "label": "Wallpaper change", "control": "segmented", "key": "wallpaper.transition", "default": "random", "detail": "How a new picture takes over: a random way each time, one kind, or Ryoku's own.", "options": [{"value": "random", "label": "Random"}, {"value": "fade", "label": "Fade"}, {"value": "wipe", "label": "Wipe"}, {"value": "grow", "label": "Grow"}, {"value": "ryoku", "label": "Ryoku"}]},
         {"id": "surfaceTone", "section": "theme", "label": "Surface tone", "control": "segmented", "key": "appearance.surfaceTone", "default": "dark",
          "detail": "Choose the background tone used by shell panels. Colours and light or dark follow Settings › Appearance › Style.",
          "options": [{"value": "ink", "label": "Ink"}, {"value": "dark", "label": "Dark"}, {"value": "soft", "label": "Soft"}, {"value": "slate", "label": "Slate"}]},

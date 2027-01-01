@@ -112,7 +112,7 @@ Item {
     function matchingCommands(query) {
         let out = [];
         let needle = query.toLowerCase();
-        let list = launcherCommands.items;
+        let list = launcherCommands.items.filter(c => c.widgetId !== "packagemanager" || SettingsService.packageWindowHere);
         for (let i = 0; i < list.length; i++) {
             let command = list[i];
             let matched = command.name.toLowerCase().indexOf(needle) !== -1;
@@ -285,7 +285,11 @@ Item {
             closeLauncher();
         } else if (item.type === "command") {
             closeLauncher();
-            if (item.verb)
+            // Alone, the launcher is unloaded after closing and cannot keep a window or an install
+            // alive: without the minflair bar or subshell, Ryoku Settings has the apps.
+            if (item.widgetId === "packagemanager" && !AppState.packageHosts.length)
+                Quickshell.execDetached(["ryoku-shell", "hub", "open", "installed-apps"]);
+            else if (item.verb)
                 Quickshell.execDetached(item.verb);
             else
                 AppState.openWidget(item.widgetId);

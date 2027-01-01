@@ -1,7 +1,32 @@
-/* SPDX-License-Identifier: GPL-3.0-only */
 Internet Angel (Windose 20) — Ryoku Subshell
+Copyright (C) 2026 dodo986
+https://github.com/dodo986
+https://github.com/Ryoku-dev/ryostore/tree/unstable-dev/subshells/internet-angel
 
-Bundled Fonts:
+Released under the GNU General Public License version 3 (GPL-3.0-only, see LICENSE),
+with the additional terms below.
+
+
+Additional terms (GNU GPL version 3, section 7)
+
+These terms cover what dodo986 wrote here. Work by other people in it keeps its own
+authors and licence. You may still run, study, change and share all of it under the GPL.
+
+1. Keep the credit (section 7(b)).
+   Every copy and every modified version keeps this NOTICE and the copyright lines.
+   A modified version, or a work that copies parts of this one, also shows this line in
+   its README and in any about or credits screen it has:
+
+     Based on Internet Angel by dodo986, made for Ryoku (https://github.com/Ryoku-dev/ryostore/tree/unstable-dev/subshells/internet-angel)
+
+2. Say that you changed it (section 7(c)).
+   A modified version is clearly marked as modified. Nobody presents this work, or a
+   changed copy of it, as their own original.
+
+
+Bundled Fonts & Visual Assets
+-----------------------------
+
 1. PixelMplus10 (PixelMplus10-Regular.ttf, PixelMplus10-Bold.ttf)
    Author: itouhiro / M+ FONTS PROJECT
    License: M+ FONT LICENSE (qml/assets/fonts/LICENSE_E)

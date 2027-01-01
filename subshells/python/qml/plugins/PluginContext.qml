@@ -3,7 +3,6 @@ import Quickshell
 import Quickshell.Io
 import "../"
 import "../singletons/widgetcontrols"
-import "../lock/redactor"
 import "Permissions.js" as Permissions
 import "PluginUtil.js" as Util
 
@@ -66,10 +65,7 @@ Scope {
     readonly property var power: _f.power || null
     readonly property var shellSettings: _f.shellSettings || null
     readonly property var brightness: _f.brightness || null
-    readonly property var shell: ShellApi {
-        version: PluginManager._version
-        _onLockScreen: LockLayoutStore.pluginIds.indexOf(root.pluginId) >= 0
-    }
+    readonly property var shell: PluginManager.shellApi
 
     readonly property var log: ({
         "info": function (msg) { root.writeLog("INFO", msg); },

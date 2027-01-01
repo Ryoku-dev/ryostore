@@ -8,7 +8,6 @@ Item {
     property string variant: ""
     property bool previewMode: false
     property bool editing: false
-    property bool lockScreen: false
 
     property real minWidth: 60
     property real minHeight: 30

@@ -21,9 +21,6 @@ Item {
     readonly property real d: IrisStyle.density
     readonly property var windows: NiriService.windows ?? []
     readonly property var focused: strip.windows.find(w => w.is_focused) ?? null
-    // Workspaces that hold something, and the one you are on even when empty (Niri always keeps an empty one last).
-    readonly property var cards: CompositorService.isJay ? strip.workspaces
-        : strip.workspaces.filter(ws => ws.is_active || strip.windows.some(w => w.workspace_id === ws.id))
     readonly property real cardWidth: Math.round(164 * strip.d)
 
     implicitHeight: Math.round(86 * strip.d)
@@ -64,7 +61,7 @@ Item {
             height: flick.height
             spacing: Math.round(8 * strip.d)
             Repeater {
-                model: strip.cards
+                model: strip.workspaces
                 Rectangle {
                     id: card
                     required property var modelData

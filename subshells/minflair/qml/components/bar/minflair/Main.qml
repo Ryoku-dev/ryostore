@@ -10,6 +10,7 @@ import "../../../Core/Windows"
 import "../../../Modules/Bar"
 import "../../../Modules/Bar/Styles/Convex"
 import "../../../Modules/Bar/Styles/Gaming"
+import "../../../Modules/PackageManager"
 import "../../../Modules/ScreenCapture"
 import "../../../Modules/Settings"
 
@@ -51,12 +52,22 @@ Scope {
             return widgetId === "systemUsage" ? "dashboard" : widgetId;
         }
 
+        // Without the AUR there is no package window: a typed command gets Ryoku's Updates page.
+        function elsewhere(widgetId: string): bool {
+            if (widgetId !== "packagemanager" || SettingsService.packageWindowHere)
+                return false;
+            Quickshell.execDetached(["ryoku-shell", "hub", "open", "updates"]);
+            return true;
+        }
+
         function toggle(widgetId: string) {
-            AppState.toggleWidget(known(widgetId));
+            if (!elsewhere(widgetId))
+                AppState.toggleWidget(known(widgetId));
         }
 
         function open(widgetId: string) {
-            AppState.openWidget(known(widgetId));
+            if (!elsewhere(widgetId))
+                AppState.openWidget(known(widgetId));
         }
 
         function close(widgetId: string) {
@@ -205,6 +216,9 @@ Scope {
 
         }
 
+    }
+
+    PackageWindow {
     }
 
     WidgetLoader {

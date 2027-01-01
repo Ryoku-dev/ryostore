@@ -1,0 +1,2257 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/pyromaniac",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "NOTICE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c975b6f7b28f434f2afb4f5ca0b181f56a4aa55bb108b6f41b0083c56ec5e67",
+      "size": 1992,
+      "source": "NOTICE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1bb70549120bb3a8727af63f3ab4f4c117df25cc2cab655a562c034b95441924",
+      "size": 2250,
+      "source": "README.md"
+    },
+    {
+      "destination": "bin/build-shaders.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "96581a54051c346173356cd18af6f9cf5fcf9118e27b2757d0218dc2d07d70d1",
+      "size": 432,
+      "source": "bin/build-shaders.sh"
+    },
+    {
+      "destination": "bin/lint.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "ee1143b7a8226184f04a0d8e8e2146b02270ed5b80e42316d0c8a01f0cb4327b",
+      "size": 668,
+      "source": "bin/lint.sh"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "84f720f4875c59b0156e1d1a7fe85339e63dd1c23e9255d0026a1c1f823389fa",
+      "size": 1489,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/colorschemes/pyromaniac-char.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5f217d186edaef8e008d5aaa1b269312d9ec8127d9470f2007abb2230238fe66",
+      "size": 424,
+      "source": "data/colorschemes/pyromaniac-char.json"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db5b5e6008222c961c63919ea0db17833d6313d9e34206774cb393586c73dcd6",
+      "size": 2934,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/pyromaniac-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "09e41f2743b0d2ba99f78ee09a7c18371ae093a75ea57fb9685585552696af79",
+      "size": 590,
+      "source": "data/presets/pyromaniac-default.json"
+    },
+    {
+      "destination": "data/settings/pyromaniac-settings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eaafc8467b33d78a4b0712a5583d359e4f75588d591d80a4cbc74c1f1fea4338",
+      "size": 4801,
+      "source": "data/settings/pyromaniac-settings.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e332ef7908ea59dba717b27e1328f35d3171738973403076c44c62abb914e689",
+      "size": 3479,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0536f0cb4bc37c7a3080ee301f4ed5d4982ac7afbb3d0662ff57101f3fae6682",
+      "size": 297364,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/Scene.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "53ea38591f826612ff7044d3e7639db8d484bf386ca295778e198f54d249690d",
+      "size": 5547,
+      "source": "qml/Scene.qml"
+    },
+    {
+      "destination": "qml/assets/fonts/Archivo-wdth-wght.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "size": 658596,
+      "source": "qml/assets/fonts/Archivo-wdth-wght.ttf"
+    },
+    {
+      "destination": "qml/assets/fonts/DepartureMono-Regular.otf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4d53f663155cf8bf7ffc8e688776e719625f7bbb80a8d90073438b249261a2e0",
+      "size": 84480,
+      "source": "qml/assets/fonts/DepartureMono-Regular.otf"
+    },
+    {
+      "destination": "qml/assets/fonts/OFL-Archivo.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "size": 4388,
+      "source": "qml/assets/fonts/OFL-Archivo.txt"
+    },
+    {
+      "destination": "qml/assets/fonts/OFL-DepartureMono.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b65e42750f3cb65437a97f4dfd781c58f199259949db2341012be60e32500e83",
+      "size": 4357,
+      "source": "qml/assets/fonts/OFL-DepartureMono.txt"
+    },
+    {
+      "destination": "qml/assets/hand.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "26e4b9b9733efc20fa1328ebb236bfdf8ffb44d475a4f20a1d15a6cb3984f776",
+      "size": 210306,
+      "source": "qml/assets/hand.png"
+    },
+    {
+      "destination": "qml/assets/ryoku-logo.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45c221c0d84f5de15947af42d4e3438538e2e69ec7057340c586a46f19968b08",
+      "size": 200478,
+      "source": "qml/assets/ryoku-logo.png"
+    },
+    {
+      "destination": "qml/components/bar/pyromaniac/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "26432dcd267c977d4d9cb30f34fe4bf4f469f4e50c21719e1774a19fa9a4a6b9",
+      "size": 4368,
+      "source": "qml/components/bar/pyromaniac/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/pyromaniac-cheatsheet/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3d205ffccfa02170c827b0446ff7e7908b9d219a87c5a45f937ea6d7b2e67c9",
+      "size": 1507,
+      "source": "qml/components/cheatsheet/pyromaniac-cheatsheet/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/pyromaniac-cheatsheet/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "468f27ddb9a2e684a3e0e27781f53aaf5061ab8fc2867b27f6e089cc9ccd6db2",
+      "size": 1050,
+      "source": "qml/components/cheatsheet/pyromaniac-cheatsheet/Preview.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/pyromaniac-cheatsheet/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "583d20236a135fb603038bf110bca06a9263a63181fb621bd18dbfcb54d4b14d",
+      "size": 287,
+      "source": "qml/components/cheatsheet/pyromaniac-cheatsheet/component.toml"
+    },
+    {
+      "destination": "qml/components/clipboard/pyromaniac-clipboard/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92565b5a6bf19c918d8f1dc6e7fc94cd44e4cacb0794f380e3dda463a700ff9c",
+      "size": 1573,
+      "source": "qml/components/clipboard/pyromaniac-clipboard/Main.qml"
+    },
+    {
+      "destination": "qml/components/clipboard/pyromaniac-clipboard/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cbb427b28f24fcd0e0d4b7e6a0157b2c8f9e20c61cce9ece9a09a8f7af914d82",
+      "size": 1314,
+      "source": "qml/components/clipboard/pyromaniac-clipboard/Preview.qml"
+    },
+    {
+      "destination": "qml/components/clipboard/pyromaniac-clipboard/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d04451044fef1b20f2b58745af6905fc045fcdfa62db08fb7e21c45b2d2ae0b",
+      "size": 293,
+      "source": "qml/components/clipboard/pyromaniac-clipboard/component.toml"
+    },
+    {
+      "destination": "qml/components/dock/pyromaniac-dock/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30e1bf8d65e73c7416916de39efb449c6a9233f4f9b7ada84fd840d17de59df2",
+      "size": 1047,
+      "source": "qml/components/dock/pyromaniac-dock/Main.qml"
+    },
+    {
+      "destination": "qml/components/dock/pyromaniac-dock/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ca4d715675dbf85fed0ed15877a9435006044e698a1d198dff03df8a1b737ea",
+      "size": 10564,
+      "source": "qml/components/dock/pyromaniac-dock/Preview.qml"
+    },
+    {
+      "destination": "qml/components/dock/pyromaniac-dock/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "69686b30666f3d519d052f422d89f213f72cc6657bb13f5cdde91da733c5de82",
+      "size": 344,
+      "source": "qml/components/dock/pyromaniac-dock/component.toml"
+    },
+    {
+      "destination": "qml/components/launcher/pyromaniac-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a53520831119eeb82e88d09c55e61759184cfa5f765768394e92a1e41d7b6459",
+      "size": 1886,
+      "source": "qml/components/launcher/pyromaniac-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/pyromaniac-launcher/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c1b3effdac09105080e27e90ed83c81c8f2ec45aa2b3b509b712df69df4b083c",
+      "size": 5822,
+      "source": "qml/components/launcher/pyromaniac-launcher/Preview.qml"
+    },
+    {
+      "destination": "qml/components/launcher/pyromaniac-launcher/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ce136135bf2804ad0bd212374a7fd64c6f627d8feb2301ebb58d67284e96cc3",
+      "size": 288,
+      "source": "qml/components/launcher/pyromaniac-launcher/component.toml"
+    },
+    {
+      "destination": "qml/components/lockscreen/pyromaniac-lockscreen/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "415bfb26430e699095ab2adb00898600d51a7fb1aa67ca63a77554f4e96060c7",
+      "size": 521,
+      "source": "qml/components/lockscreen/pyromaniac-lockscreen/Main.qml"
+    },
+    {
+      "destination": "qml/components/lockscreen/pyromaniac-lockscreen/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "afcbc7a9190831b97c4f6795cd7985114b39217cd69931ea9369e9d0a2cd9997",
+      "size": 1654,
+      "source": "qml/components/lockscreen/pyromaniac-lockscreen/Preview.qml"
+    },
+    {
+      "destination": "qml/components/lockscreen/pyromaniac-lockscreen/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "982b0136dabf9d73a8bc9349dd70a51e480ee9a51b9cee3ab929b7c1151e0b9f",
+      "size": 293,
+      "source": "qml/components/lockscreen/pyromaniac-lockscreen/component.toml"
+    },
+    {
+      "destination": "qml/components/notification/pyromaniac-notifications/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bf3110b38460b9ab334c8caeca1a24c4997afad529c218446736d8c72c133ed3",
+      "size": 846,
+      "source": "qml/components/notification/pyromaniac-notifications/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/pyromaniac-notifications/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "51578f5a14c6e66b526227b406ec91352a654cc11bdba2311288076884eec07f",
+      "size": 1651,
+      "source": "qml/components/notification/pyromaniac-notifications/Preview.qml"
+    },
+    {
+      "destination": "qml/components/notification/pyromaniac-notifications/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb2353bdfbde7551fb671aa647dc2221612e848d5d65d818077ff8c24ba4b40d",
+      "size": 342,
+      "source": "qml/components/notification/pyromaniac-notifications/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/pyromaniac-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "afa464ef760a255c7482a1c2c297e87a1428844575349e4d61da89b22833fdd6",
+      "size": 1044,
+      "source": "qml/components/osd/pyromaniac-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/pyromaniac-osd/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f3d9154825770ee09951d4f587bd7efc29f36d3b917e0393b591a0cf9bd4c919",
+      "size": 2383,
+      "source": "qml/components/osd/pyromaniac-osd/Preview.qml"
+    },
+    {
+      "destination": "qml/components/osd/pyromaniac-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9f72ad470fe541bdd934704ea18f1d8576704188ee14306d6f92f14a73a1136",
+      "size": 287,
+      "source": "qml/components/osd/pyromaniac-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/overview/pyromaniac-overview/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0f43c5923cfd26644bbdf53a3676c1366c03d6ffe1d29401ef7649efe8d1dbae",
+      "size": 1659,
+      "source": "qml/components/overview/pyromaniac-overview/Main.qml"
+    },
+    {
+      "destination": "qml/components/overview/pyromaniac-overview/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3841f32e478365b552e18adbd423f74f13246f8b52ae8e21e04837fd463ca1e9",
+      "size": 235,
+      "source": "qml/components/overview/pyromaniac-overview/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/pyromaniac-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "99600fded496511e85a4389fb2cc575df55c5f8c6ba5749262d0fd10b6cd8070",
+      "size": 357,
+      "source": "qml/components/polkit/pyromaniac-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/pyromaniac-polkit/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd505836acf7380564633751ba81cfc1c4dce8f6122677f1c9ad6f4e397d43e0",
+      "size": 1218,
+      "source": "qml/components/polkit/pyromaniac-polkit/Preview.qml"
+    },
+    {
+      "destination": "qml/components/polkit/pyromaniac-polkit/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "25bfe7533b690af0e9f72ea55f17953e25ba279e18760ad104d8e09063002b98",
+      "size": 318,
+      "source": "qml/components/polkit/pyromaniac-polkit/component.toml"
+    },
+    {
+      "destination": "qml/components/powerMenu/pyromaniac-power-menu/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c07d81d004aa74a5a16c70493111c4b4d037964fcc2db4c6016430593abb06ed",
+      "size": 1501,
+      "source": "qml/components/powerMenu/pyromaniac-power-menu/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/pyromaniac-power-menu/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "282508dece211d3c570f9a0d6d2500383a4752c4ae94780a9277477b84eb5813",
+      "size": 941,
+      "source": "qml/components/powerMenu/pyromaniac-power-menu/Preview.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/pyromaniac-power-menu/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e253814b30fe805da510a422c363e2147f3d2c181f243bd4538453aa56233730",
+      "size": 303,
+      "source": "qml/components/powerMenu/pyromaniac-power-menu/component.toml"
+    },
+    {
+      "destination": "qml/components/recording/pyromaniac-recording/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d0d4b7bbb21f5ddd61a80394573d6a39f9904defb7abb97591fa479763f30b1",
+      "size": 440,
+      "source": "qml/components/recording/pyromaniac-recording/Main.qml"
+    },
+    {
+      "destination": "qml/components/recording/pyromaniac-recording/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8fdc66c97a77c60d9fd0fef8004d3f92dfc9102857165ec8616d746b5b3cbffc",
+      "size": 952,
+      "source": "qml/components/recording/pyromaniac-recording/Preview.qml"
+    },
+    {
+      "destination": "qml/components/recording/pyromaniac-recording/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0877c0b85c46d04ba20f6e646734aab6b6a8c7c0a9fc5b6014a15c8c51befa3d",
+      "size": 309,
+      "source": "qml/components/recording/pyromaniac-recording/component.toml"
+    },
+    {
+      "destination": "qml/components/sidebar/pyromaniac-sidebar/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f64f33e6a158ebdf5222720cd328de7c663fb2ee357730b17e0cd52d2a695580",
+      "size": 2349,
+      "source": "qml/components/sidebar/pyromaniac-sidebar/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/pyromaniac-sidebar/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0de5c9b5d9f7bedec76f79c3ad59747a933fe374ca85af109983e493fa4f22a3",
+      "size": 2081,
+      "source": "qml/components/sidebar/pyromaniac-sidebar/Preview.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/pyromaniac-sidebar/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "90ca093e08fc663ea41ebb8da5ad182cf2aa1407a9a3940274295832c578cc62",
+      "size": 312,
+      "source": "qml/components/sidebar/pyromaniac-sidebar/component.toml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d7a3052e43fae332a4fa07f2aaf556f1f6d6774587079d23726e6f8606e47347",
+      "size": 1678,
+      "source": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "448b7716c4bcb5a2b8839969b538338555b69392fffcba543e8a1dc4d8525329",
+      "size": 1165,
+      "source": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Preview.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "df9ff51233812103ad14d9d4279fcfbc64d03c90b8c6dd884f878857b24b134a",
+      "size": 342,
+      "source": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/component.toml"
+    },
+    {
+      "destination": "qml/modules/bar/AudioPopout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82c98caff3262a8b3d4eaa0f6e997fd1587532b74d3d1984c49710b57e2e131c",
+      "size": 13416,
+      "source": "qml/modules/bar/AudioPopout.qml"
+    },
+    {
+      "destination": "qml/modules/bar/CcAudio.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5dc7a93c3a6c82d99b10f9d520f97a29369a73c646103f4cbb4dd77da104034c",
+      "size": 20809,
+      "source": "qml/modules/bar/CcAudio.qml"
+    },
+    {
+      "destination": "qml/modules/bar/CcBluetooth.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f4134f6387372f9dbe1a4d6f3db97aaf879117bd992275daaa457252f88de01",
+      "size": 13677,
+      "source": "qml/modules/bar/CcBluetooth.qml"
+    },
+    {
+      "destination": "qml/modules/bar/CcFocus.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4512dff0e451c84f0afb779b1b03618d7719ea0149660136bca705fc1c8652e7",
+      "size": 15340,
+      "source": "qml/modules/bar/CcFocus.qml"
+    },
+    {
+      "destination": "qml/modules/bar/CcNetwork.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3067efc124cb10efcc74f65eb6e5ccff69310ed467fe21e8acd92fa86e04278d",
+      "size": 14594,
+      "source": "qml/modules/bar/CcNetwork.qml"
+    },
+    {
+      "destination": "qml/modules/bar/CcPower.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50d5d0a704f1d1a0236853e37453b477a2790c0301193f8b65a8ce85c169fd83",
+      "size": 9402,
+      "source": "qml/modules/bar/CcPower.qml"
+    },
+    {
+      "destination": "qml/modules/bar/CcSession.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3c5989452f160d1d7e440c155a9720dcb6f60ab7dd55d92782a27b2640b96ac6",
+      "size": 24784,
+      "source": "qml/modules/bar/CcSession.qml"
+    },
+    {
+      "destination": "qml/modules/bar/ControlCenter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a41af0192ab060401071493c99db3aef962bacfc98526410e0defe52394b6150",
+      "size": 60487,
+      "source": "qml/modules/bar/ControlCenter.qml"
+    },
+    {
+      "destination": "qml/modules/bar/TopBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b5c09562f2b9b9abcb964dff69594a601fd8a33effb7fcd77cdb27d4725f4f4e",
+      "size": 49785,
+      "source": "qml/modules/bar/TopBar.qml"
+    },
+    {
+      "destination": "qml/modules/bar/TrayPopout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c771a9e6a03dcf7e3bb9a29d18e36faa143a5a071cfd042ce91e775e75656e35",
+      "size": 46303,
+      "source": "qml/modules/bar/TrayPopout.qml"
+    },
+    {
+      "destination": "qml/modules/bar/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e67f1b36eaa4d481e472fce7588d91d6479a301c7625e4c5e47839822fcb636",
+      "size": 280,
+      "source": "qml/modules/bar/qmldir"
+    },
+    {
+      "destination": "qml/modules/cheatsheet/PyroCheatsheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f0d889deded5d8b4c82ed564312fe05bf9a9f63812440d498cbbe9e1242a8979",
+      "size": 12218,
+      "source": "qml/modules/cheatsheet/PyroCheatsheet.qml"
+    },
+    {
+      "destination": "qml/modules/cheatsheet/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58409f9e7685622176aa16059dace4f65bef501df2a2560387e1f7547a543809",
+      "size": 38,
+      "source": "qml/modules/cheatsheet/qmldir"
+    },
+    {
+      "destination": "qml/modules/city/CityEvents.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b7d0914ba8c50f085d1d979f8d5bb0194ff7e1e400c7b1233987af1cfde5744a",
+      "size": 73506,
+      "source": "qml/modules/city/CityEvents.js"
+    },
+    {
+      "destination": "qml/modules/city/CityGen.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72a8d16f8b99281bd5e9e5402bcc5f437de73caa34ce2c7eaa2a7d0b93130802",
+      "size": 55601,
+      "source": "qml/modules/city/CityGen.js"
+    },
+    {
+      "destination": "qml/modules/city/CitySandbox.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbda09b67760445db3474646f94399932c7e7b508125db9e653a114dabd5013f",
+      "size": 39853,
+      "source": "qml/modules/city/CitySandbox.js"
+    },
+    {
+      "destination": "qml/modules/city/CitySpillover.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ba50e698b9f70600aa00c274dbdced15b426c812414e18cf9e75931cc009297b",
+      "size": 18572,
+      "source": "qml/modules/city/CitySpillover.qml"
+    },
+    {
+      "destination": "qml/modules/city/CityStrip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa2e3ef994e1c2894b54ef4cdf9e4a9d2aac72837267eb6c882df3d53bb183b0",
+      "size": 10025,
+      "source": "qml/modules/city/CityStrip.qml"
+    },
+    {
+      "destination": "qml/modules/city/CityToolBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "532dfde7eac394b314b82a0996a5e07c57ae83845d17b769c2ba15b3c40f0890",
+      "size": 15366,
+      "source": "qml/modules/city/CityToolBar.qml"
+    },
+    {
+      "destination": "qml/modules/city/PixelCity.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b1ba93388828d1b02903580e27aac6fd3bdd5a64b0145f73e1e77858fcae8378",
+      "size": 55252,
+      "source": "qml/modules/city/PixelCity.qml"
+    },
+    {
+      "destination": "qml/modules/city/Sprites.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bf414460e5aebfc02033733f6bb0c91548dc9b7ed31e60facfda7952ea2215a6",
+      "size": 16839,
+      "source": "qml/modules/city/Sprites.js"
+    },
+    {
+      "destination": "qml/modules/city/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "936f8e94f0beb44993e84758faf12d70293589f05b6fef113ad8f6d2edd29272",
+      "size": 124,
+      "source": "qml/modules/city/qmldir"
+    },
+    {
+      "destination": "qml/modules/clipboard/PyroClipboard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "883015d817be443d4acf4510b9ebe1f1b7752503c20a2ee1ea8173a746fcd73b",
+      "size": 40410,
+      "source": "qml/modules/clipboard/PyroClipboard.qml"
+    },
+    {
+      "destination": "qml/modules/clipboard/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18e77465c03292c56da9386260bdff828f32409c1ba110682702f01387794663",
+      "size": 36,
+      "source": "qml/modules/clipboard/qmldir"
+    },
+    {
+      "destination": "qml/modules/dock/DockPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d17a9ff5420f0339a1e715c55a4addbe24726c459c996292034fdfbcaafc49df",
+      "size": 51657,
+      "source": "qml/modules/dock/DockPanel.qml"
+    },
+    {
+      "destination": "qml/modules/dock/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b94c29b23cca085c7abd8f1f00beef8dc3150fec8c6915cc7b1b91fe38db254c",
+      "size": 28,
+      "source": "qml/modules/dock/qmldir"
+    },
+    {
+      "destination": "qml/modules/launcher/AppTile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "979e9371d773a208555956ea25a160fa606d5473d654d39082daa136f44ccb75",
+      "size": 2052,
+      "source": "qml/modules/launcher/AppTile.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/LauncherOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d48e2b21793af901c080182bbbfb67f766fd0514890be35352536d6d45348b8",
+      "size": 1072,
+      "source": "qml/modules/launcher/LauncherOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/LauncherScene.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "687bc27c5750d02991dcb14671993b00b6e701008767d4b1b367894ec592a5f6",
+      "size": 26599,
+      "source": "qml/modules/launcher/LauncherScene.qml"
+    },
+    {
+      "destination": "qml/modules/launcher/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ecda506619e4d14da9898d66f74e35156976ec0ff8a8bfdc51ee8169add897a5",
+      "size": 100,
+      "source": "qml/modules/launcher/qmldir"
+    },
+    {
+      "destination": "qml/modules/lockscreen/PyroLockscreen.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f0b8e0e2659790a69c924e4acf8622e205fa8e7fa8c62ac649f4ddb1c7aecb6",
+      "size": 17307,
+      "source": "qml/modules/lockscreen/PyroLockscreen.qml"
+    },
+    {
+      "destination": "qml/modules/lockscreen/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6942bea50e3f337da7b9439e28688f6b7a6a2de5a26983214c7139647560b4e4",
+      "size": 38,
+      "source": "qml/modules/lockscreen/qmldir"
+    },
+    {
+      "destination": "qml/modules/notifications/PyroNotifCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc684e48f23e74a0b07bd390db7b5ff512cfdaa167b2ba31e2330bb3593dbdc6",
+      "size": 13596,
+      "source": "qml/modules/notifications/PyroNotifCard.qml"
+    },
+    {
+      "destination": "qml/modules/notifications/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "66736807ad3fbe62e3c9feb10373a8d9f254c7adadfb9ea7872cb7a1d2ea14ab",
+      "size": 36,
+      "source": "qml/modules/notifications/qmldir"
+    },
+    {
+      "destination": "qml/modules/osd/PyroOsd.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "21ab4e70d1fa9b002040c81166712c91763298c83940c75f7639564b4080eb87",
+      "size": 16969,
+      "source": "qml/modules/osd/PyroOsd.qml"
+    },
+    {
+      "destination": "qml/modules/osd/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "acc816c0031f46bef8acd69dd26f186c0fedc1dcabc09b5329d1196f7df2cf96",
+      "size": 24,
+      "source": "qml/modules/osd/qmldir"
+    },
+    {
+      "destination": "qml/modules/overview/OverviewOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "002bc58c8829db6cd747e1489fdccdcf3b08a5dfe9c2ea9e4bed104d516f7dbf",
+      "size": 1055,
+      "source": "qml/modules/overview/OverviewOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/overview/OverviewScene.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a13645a082785ea2d10f3c4222b8ae23350fd4a5d09f34e06fda32a9af5d2ca7",
+      "size": 32152,
+      "source": "qml/modules/overview/OverviewScene.qml"
+    },
+    {
+      "destination": "qml/modules/overview/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "965f8092ed7346155f7786a5463e486aa69e4a0a41d75994f3b409af34605517",
+      "size": 76,
+      "source": "qml/modules/overview/qmldir"
+    },
+    {
+      "destination": "qml/modules/polkit/PyroPolkit.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d55b0fa597c5f740db33601e64c4759c7855e9eefc211178180f112018baabda",
+      "size": 15186,
+      "source": "qml/modules/polkit/PyroPolkit.qml"
+    },
+    {
+      "destination": "qml/modules/polkit/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dd5006679e388345bf0186d33568b42c5f85a27ec94f4154979f32cc573aa05d",
+      "size": 30,
+      "source": "qml/modules/polkit/qmldir"
+    },
+    {
+      "destination": "qml/modules/power/PyroPowerMenu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9023f8130b062f37d8d0e220d2d6e6af40350c624c8af7891aa217b002b07db1",
+      "size": 11093,
+      "source": "qml/modules/power/PyroPowerMenu.qml"
+    },
+    {
+      "destination": "qml/modules/power/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "409ccaad709c6ddfa4690fd9214a767cc6c133a745dcef3c5a2095796488a1be",
+      "size": 36,
+      "source": "qml/modules/power/qmldir"
+    },
+    {
+      "destination": "qml/modules/recording/PyroRecording.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "32cde4d09c0216980291a0ef46faefbfe848a106bacec5c88488b5da5b3d4d0f",
+      "size": 6078,
+      "source": "qml/modules/recording/PyroRecording.qml"
+    },
+    {
+      "destination": "qml/modules/recording/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0579c823bb6cfd5fd2021003828e96d68cf52d849658a8886784246094adc652",
+      "size": 36,
+      "source": "qml/modules/recording/qmldir"
+    },
+    {
+      "destination": "qml/modules/settings/SettingsOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "08a48cb20227f51308a82e5f25c9cb58410c195d91463c1ff3ffff87c8fa498f",
+      "size": 975,
+      "source": "qml/modules/settings/SettingsOverlay.qml"
+    },
+    {
+      "destination": "qml/modules/settings/SettingsScene.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "07916a4872d6e1b7224db6fdbe46d1abf30dda2d083d5399d93df3b791ac5fc9",
+      "size": 41930,
+      "source": "qml/modules/settings/SettingsScene.qml"
+    },
+    {
+      "destination": "qml/modules/settings/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9171a3f7d642286cf72c54f5ec3d18af863addf0feb66aa3f0bb1c4e2dc0f6c",
+      "size": 76,
+      "source": "qml/modules/settings/qmldir"
+    },
+    {
+      "destination": "qml/modules/wallpaper/PyroWallpaperPicker.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "651bd1b54f0ba1821d5b1654de698c2ebceac5402213d1693ffab22089d32bac",
+      "size": 44013,
+      "source": "qml/modules/wallpaper/PyroWallpaperPicker.qml"
+    },
+    {
+      "destination": "qml/modules/wallpaper/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e363b03cb4f4441fa9b752e0eef8548c19c873e1f889731d429e6929504a42c",
+      "size": 48,
+      "source": "qml/modules/wallpaper/qmldir"
+    },
+    {
+      "destination": "qml/primitives/BoneSlab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b45e79642573c9ee8c2d974eac539e89a7f422b15903d9b8d7d3b18cd3d3a323",
+      "size": 1775,
+      "source": "qml/primitives/BoneSlab.qml"
+    },
+    {
+      "destination": "qml/primitives/BurnReveal.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5267bfcc14b9ab6f43079cff0b2498be87947be971cf515bf020a1f81db14a39",
+      "size": 1853,
+      "source": "qml/primitives/BurnReveal.qml"
+    },
+    {
+      "destination": "qml/primitives/Chamfer.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9fccbbe89728dfc1dd05addb5f6821edc7d8cb0cbd26cbeaa353bea69478b89f",
+      "size": 1586,
+      "source": "qml/primitives/Chamfer.qml"
+    },
+    {
+      "destination": "qml/primitives/CharMesh.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e755b5c89354c45d22cf773ed45a1bbaecfc9ab2d8c23518c997d84d4e8076d9",
+      "size": 948,
+      "source": "qml/primitives/CharMesh.qml"
+    },
+    {
+      "destination": "qml/primitives/CloudPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7acf37614ce8c85c6bb5ef5ebe6e2696add8cc35ae80cc69c1db593e16df0033",
+      "size": 2169,
+      "source": "qml/primitives/CloudPanel.qml"
+    },
+    {
+      "destination": "qml/primitives/Dissolve.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7fdb2cd1941291137b4f8fbae73159a96016ad81d44916f1a61b042258dcbbaa",
+      "size": 1061,
+      "source": "qml/primitives/Dissolve.qml"
+    },
+    {
+      "destination": "qml/primitives/Facets.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "444c4898f7bf0794962fbf55c522f85574e84b252d58b4a5db89aae1153e0077",
+      "size": 2057,
+      "source": "qml/primitives/Facets.js"
+    },
+    {
+      "destination": "qml/primitives/Label.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3b6ed7e0a41f9c8e01ff24673cde77fb9d967d84cab845c6929c35755e3aa3b1",
+      "size": 809,
+      "source": "qml/primitives/Label.qml"
+    },
+    {
+      "destination": "qml/primitives/PixelParticles.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ff831cf1995cc75114dea69ba4ffd93199d399715b4987105af221a1af21e428",
+      "size": 4082,
+      "source": "qml/primitives/PixelParticles.qml"
+    },
+    {
+      "destination": "qml/primitives/PyroIcon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "89d323d109cf6b72f774a4916915b5ca57e3cdbc59e9539b82f8436e4442e915",
+      "size": 1874,
+      "source": "qml/primitives/PyroIcon.qml"
+    },
+    {
+      "destination": "qml/primitives/RetroFire.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9dcdb96e202d03afa494af723bd8428e1d0699aed791bd769429493d6fb4a40e",
+      "size": 1450,
+      "source": "qml/primitives/RetroFire.qml"
+    },
+    {
+      "destination": "qml/primitives/ScreenDoor.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e4353420a88a00e2da3fd79a32c2ddb1001f9ef9d93af4f4cfb8d24bbedf75cb",
+      "size": 388,
+      "source": "qml/primitives/ScreenDoor.qml"
+    },
+    {
+      "destination": "qml/primitives/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cf2fbe9d0a4738febed01a90a41e4f28a085eb043dae81399fe9d90b5f8ad859",
+      "size": 304,
+      "source": "qml/primitives/qmldir"
+    },
+    {
+      "destination": "qml/props/Ashtray.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "93c9f5eaf772a8e5f93bfb8736e980359fa79b1baf761dfaf0ca55cbc5ba5a99",
+      "size": 2591,
+      "source": "qml/props/Ashtray.qml"
+    },
+    {
+      "destination": "qml/props/Cigarette.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "06026d713e34e504e107d32de461cc65bc276d59649c322f1acdfdcb36083343",
+      "size": 3344,
+      "source": "qml/props/Cigarette.qml"
+    },
+    {
+      "destination": "qml/props/InkMaterial.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "60966f9fbb75407b53f293e24912c4601be0ff99b730c00724200e6acd04f126",
+      "size": 489,
+      "source": "qml/props/InkMaterial.qml"
+    },
+    {
+      "destination": "qml/props/Lighter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5338f66e3238a3189c6442b1c9fabdcf04a6a5173a498a6278fea78c85e10710",
+      "size": 6153,
+      "source": "qml/props/Lighter.qml"
+    },
+    {
+      "destination": "qml/props/Lowpoly.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20423c11de3fac17e4b544a436f5f47d2c20f91a24afed5860c7dcc0da4faf73",
+      "size": 7428,
+      "source": "qml/props/Lowpoly.js"
+    },
+    {
+      "destination": "qml/props/MatchStick.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "639175e8fbbe752c4213f3d6ae0fe95b1457ecda3261707bd7c984020f789af0",
+      "size": 3218,
+      "source": "qml/props/MatchStick.qml"
+    },
+    {
+      "destination": "qml/props/Matchbox.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b1a65dcef07ead5f428866f83d73503ff5a71d9fca4345ab4ce76ebdfee8d0f",
+      "size": 6767,
+      "source": "qml/props/Matchbox.qml"
+    },
+    {
+      "destination": "qml/props/PropPart.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52f3f805f19cdbafdfebaaed99555c929d9b904e9b59cd7218c2bde8ddf0f1cb",
+      "size": 1026,
+      "source": "qml/props/PropPart.qml"
+    },
+    {
+      "destination": "qml/props/Ps2Material.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dcf823b2bcaf8da4fc957aa63b7968e0fc1e864a96de8a9ce7c1296b1222a008",
+      "size": 641,
+      "source": "qml/props/Ps2Material.qml"
+    },
+    {
+      "destination": "qml/props/Ps2Stage.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "06039bb15527385d68308d8b028c90f21a592f0ed57e5ebf90fe63d53dac988f",
+      "size": 2638,
+      "source": "qml/props/Ps2Stage.qml"
+    },
+    {
+      "destination": "qml/props/ink.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c8aa7896b36d3bd1a39201b040d6a8c113b14cd8189c64de77adf01e2e1f4ae6",
+      "size": 98,
+      "source": "qml/props/ink.frag"
+    },
+    {
+      "destination": "qml/props/ink.vert",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30fbff56747399e0770f0fbedcf8b7afe7687fc2a7bc78d1a6f5178f4327f665",
+      "size": 583,
+      "source": "qml/props/ink.vert"
+    },
+    {
+      "destination": "qml/props/ps2.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f2f1ce0b395bfb50fff315fc1cdd4bd4d0356b98b1f0fd472bb8725aaf365327",
+      "size": 985,
+      "source": "qml/props/ps2.frag"
+    },
+    {
+      "destination": "qml/props/ps2.vert",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e92153ba0a707c28b67e19100e18a7bf413706426531472caf18a4787a877ccf",
+      "size": 307,
+      "source": "qml/props/ps2.vert"
+    },
+    {
+      "destination": "qml/props/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dd31bc528f9874acd5f93d333412c7c35c149952f41171b352d6edebe68861c0",
+      "size": 248,
+      "source": "qml/props/qmldir"
+    },
+    {
+      "destination": "qml/ryoku/RyokuAdapter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "61ce6e2f76eadf047b482ca095a3de1ccb366ba3c0d3422d152581b280c68fed",
+      "size": 3731,
+      "source": "qml/ryoku/RyokuAdapter.qml"
+    },
+    {
+      "destination": "qml/ryoku/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7cc84ce51e60bae5a7ac6ce236926594d86b3cb4536cd18484855cf8144e5578",
+      "size": 34,
+      "source": "qml/ryoku/qmldir"
+    },
+    {
+      "destination": "qml/services/Apps.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ae88e06c01a041af60ea0e5340c429fa5649bde5c26f9304ccacc1c3d4590fc",
+      "size": 4125,
+      "source": "qml/services/Apps.qml"
+    },
+    {
+      "destination": "qml/services/Runtime.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da6e5f242dc7f7b7c4d751ddaaa75ffbddb6f4d53fa562ce0fac990ba170208d",
+      "size": 4516,
+      "source": "qml/services/Runtime.qml"
+    },
+    {
+      "destination": "qml/services/Settings.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "15a1562856c8153ee7efe6f64187cc8cb81b0d629c0e8d5126f887dcc4741b37",
+      "size": 6230,
+      "source": "qml/services/Settings.qml"
+    },
+    {
+      "destination": "qml/services/WmBridge.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "312fd671141943d51c492abaa9b0fcb607af379ae8dd24047ebdf562574eaa76",
+      "size": 5391,
+      "source": "qml/services/WmBridge.qml"
+    },
+    {
+      "destination": "qml/services/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "48dbb931e96360adfc0ddd48ba52637b461d18526e186bebffb926ba156e5957",
+      "size": 134,
+      "source": "qml/services/qmldir"
+    },
+    {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e2c322e283a2797846755a52619da3dbfff56864006ff5fc68ba9bdd9b4d5f5e",
+      "size": 1740,
+      "source": "qml/settings/Main.qml"
+    },
+    {
+      "destination": "qml/shaders/burn.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "171c9773aa0a7ecfd8b7d361ebd04d94d078f01a31d0b11540f6f3e53e6e4004",
+      "size": 2600,
+      "source": "qml/shaders/burn.frag"
+    },
+    {
+      "destination": "qml/shaders/burn.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "75a664d7e16d68f2401a6190dc29d81f33f252fd1343975b22029964f9bc1bc9",
+      "size": 6415,
+      "source": "qml/shaders/burn.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/card_burn.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db957bcb09745dca71a38f85da63f83d5a10769318cc7f884fbbced224e214cf",
+      "size": 5295,
+      "source": "qml/shaders/card_burn.frag"
+    },
+    {
+      "destination": "qml/shaders/card_burn.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de887ea7cb10a39298bde38804577cd216ea091ac0650d7b3dbcded8bca73b4b",
+      "size": 10023,
+      "source": "qml/shaders/card_burn.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/charmesh.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6530434a120e63470be0cb2847115735ef8bf96d8bd9971801d1156f11107bd6",
+      "size": 3530,
+      "source": "qml/shaders/charmesh.frag"
+    },
+    {
+      "destination": "qml/shaders/charmesh.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2284856fbb367c34c3cc186584d89cf9c7607736325e52869d111e6b8a818845",
+      "size": 6903,
+      "source": "qml/shaders/charmesh.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/dissolve.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ff99d5a5322f6344802321b3c58be7e8d65c1400522690f669be15fabaf48c8b",
+      "size": 1236,
+      "source": "qml/shaders/dissolve.frag"
+    },
+    {
+      "destination": "qml/shaders/dissolve.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a285a96e3783d2d55bec9333265b85ef06dd9c73cd3d164cf25e2564a7aa4bc9",
+      "size": 3295,
+      "source": "qml/shaders/dissolve.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/fire.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c79dfed8a3293bd951985959255f58c2cc5ecd21b4ea2450d07339b370041458",
+      "size": 5284,
+      "source": "qml/shaders/fire.frag"
+    },
+    {
+      "destination": "qml/shaders/fire.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cda70d10e4439a53e1fd7560e432a44201ac49f771a088a728c9324100139328",
+      "size": 10837,
+      "source": "qml/shaders/fire.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/icon15.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f7c2f1b65a90915729c433d6c5f23acdacebd2893257ad8eeae6256d376b5556",
+      "size": 3139,
+      "source": "qml/shaders/icon15.frag"
+    },
+    {
+      "destination": "qml/shaders/icon15.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "13f6b04aabe67276074bfc7948bb14d6b2086270ca77991359b6dfdad242a4db",
+      "size": 7194,
+      "source": "qml/shaders/icon15.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/logo_burn.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec8ee76625d57d8b3d2c20b2570fd6eecf863dfaa87a187028f5a067903c0f4f",
+      "size": 7847,
+      "source": "qml/shaders/logo_burn.frag"
+    },
+    {
+      "destination": "qml/shaders/logo_burn.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "692c5c5ea3def74e29d76359f4d7dfdfec7252f39ab343f9603e43712f8fb948",
+      "size": 15108,
+      "source": "qml/shaders/logo_burn.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/ps2.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec99b9a63dd9b3887e6a1009a78901183c8aa068fbe06e824c163e33c103819f",
+      "size": 1194,
+      "source": "qml/shaders/ps2.frag"
+    },
+    {
+      "destination": "qml/shaders/ps2.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1af5df2275e1529bc68043eaa3fc8a1e4affa13b36fff24355aa118e794f173a",
+      "size": 3214,
+      "source": "qml/shaders/ps2.frag.qsb"
+    },
+    {
+      "destination": "qml/shaders/screendoor.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c0c0640daf94b53c2a9b6d423c5f43be732194c4240fbd900e0e0b600e5dd66a",
+      "size": 826,
+      "source": "qml/shaders/screendoor.frag"
+    },
+    {
+      "destination": "qml/shaders/screendoor.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "574b5fc6a54f2e458f2b13dd5cdc4c177f50cb9cb4e5c24ed050f1fb2b3c4c81",
+      "size": 2577,
+      "source": "qml/shaders/screendoor.frag.qsb"
+    },
+    {
+      "destination": "qml/theme/Pyro.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cdbc344a1575d1478624fc7c63e50c294a5c16916c3b69aedef12ff055a1f530",
+      "size": 9790,
+      "source": "qml/theme/Pyro.qml"
+    },
+    {
+      "destination": "qml/theme/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dbd7640a62efd775f172e6f135f7fe03950d6dcbc527793b5e90da40f8530ec2",
+      "size": 28,
+      "source": "qml/theme/qmldir"
+    },
+    {
+      "destination": "screenshots/cheatsheet-keymap.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ed44ea62a01bbde597d67b9ef2f9ba1e49cf7a21d16e25c77ab790f3d5d2ced4",
+      "size": 666278,
+      "source": "screenshots/cheatsheet-keymap.webp"
+    },
+    {
+      "destination": "screenshots/clipboard-deck.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2bfc93b84c38b84f2980f597253f0b2c9a7573a33960db2277a025a2bccd9d0c",
+      "size": 663778,
+      "source": "screenshots/clipboard-deck.webp"
+    },
+    {
+      "destination": "screenshots/control-center.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8372cc082834f434e223cab1201041f41fc59b51ad3ebe203f2ad1bb12fa2566",
+      "size": 808212,
+      "source": "screenshots/control-center.webp"
+    },
+    {
+      "destination": "screenshots/desktop-city.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ed146bd572e872ff94c62f94c3d190cd69fec08560578692da81bef4efd255f4",
+      "size": 303584,
+      "source": "screenshots/desktop-city.webp"
+    },
+    {
+      "destination": "screenshots/launcher-cloud.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b2fc120eb9dae8741dab30461c3010008ec5882f4bb3e1409269f5ecc390a754",
+      "size": 413542,
+      "source": "screenshots/launcher-cloud.webp"
+    },
+    {
+      "destination": "screenshots/launcher-ignite.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd8c20140c7917fcfcc20b0a59ff6909b67121b30b3e0cd0acb2a4b317054eec",
+      "size": 708390,
+      "source": "screenshots/launcher-ignite.webp"
+    },
+    {
+      "destination": "screenshots/notification-card.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "893f1eaa5f8d94d9b7a48bf8717b1e39d383c4c9956a0506dadfb268062ef128",
+      "size": 295560,
+      "source": "screenshots/notification-card.webp"
+    },
+    {
+      "destination": "screenshots/osd-match.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "476c2146b298101932581c49522761df85c6dc5e00d412b20580420ebf34985a",
+      "size": 298050,
+      "source": "screenshots/osd-match.webp"
+    },
+    {
+      "destination": "screenshots/overview-desk.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82ecd1737affb2362ca481efc807702083abad70d6ffb6566b56119db36534bb",
+      "size": 140368,
+      "source": "screenshots/overview-desk.webp"
+    },
+    {
+      "destination": "screenshots/power-switchboard.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6c23c43ab9ccb8c0ef2f1bd1b0f791c8105fc694a94a98a52df9b2953d8b06a3",
+      "size": 771276,
+      "source": "screenshots/power-switchboard.webp"
+    },
+    {
+      "destination": "screenshots/settings-lighter.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a225de89b3b0cb39361cf07939590031ed92ac625e63677d37adda2b2499abc4",
+      "size": 403542,
+      "source": "screenshots/settings-lighter.webp"
+    },
+    {
+      "destination": "screenshots/wallpaper-hand.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "85959366faf230360da1765c619a6d93de902f2eff0d78c05bc67943deff4001",
+      "size": 352832,
+      "source": "screenshots/wallpaper-hand.webp"
+    }
+  ],
+  "id": "pyromaniac",
+  "parts": {
+    "bar": {
+      "bytes": 1349715,
+      "files": [
+        "qml/components/bar/pyromaniac/Main.qml",
+        "qml/modules/bar/CcAudio.qml",
+        "qml/modules/bar/CcBluetooth.qml",
+        "qml/modules/bar/CcFocus.qml",
+        "qml/modules/bar/CcNetwork.qml",
+        "qml/modules/bar/CcPower.qml",
+        "qml/modules/bar/CcSession.qml",
+        "qml/modules/bar/ControlCenter.qml",
+        "qml/modules/bar/TopBar.qml",
+        "qml/modules/bar/TrayPopout.qml",
+        "qml/modules/bar/qmldir",
+        "qml/modules/launcher/AppTile.qml",
+        "qml/modules/launcher/LauncherOverlay.qml",
+        "qml/modules/launcher/LauncherScene.qml",
+        "qml/modules/launcher/qmldir",
+        "qml/modules/overview/OverviewOverlay.qml",
+        "qml/modules/overview/OverviewScene.qml",
+        "qml/modules/overview/qmldir",
+        "qml/modules/settings/SettingsOverlay.qml",
+        "qml/modules/settings/SettingsScene.qml",
+        "qml/modules/settings/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/settings/Main.qml"
+      ]
+    },
+    "cheatsheet/pyromaniac-cheatsheet": {
+      "bytes": 996872,
+      "files": [
+        "qml/components/cheatsheet/pyromaniac-cheatsheet/Main.qml",
+        "qml/components/cheatsheet/pyromaniac-cheatsheet/Preview.qml",
+        "qml/modules/cheatsheet/PyroCheatsheet.qml",
+        "qml/modules/cheatsheet/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "clipboard/pyromaniac-clipboard": {
+      "bytes": 1025392,
+      "files": [
+        "qml/components/clipboard/pyromaniac-clipboard/Main.qml",
+        "qml/components/clipboard/pyromaniac-clipboard/Preview.qml",
+        "qml/modules/clipboard/PyroClipboard.qml",
+        "qml/modules/clipboard/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "colorscheme/pyromaniac-char": {
+      "bytes": 978718,
+      "files": [
+        "data/colorschemes/pyromaniac-char.json"
+      ]
+    },
+    "core": {
+      "bytes": 978294,
+      "files": [
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "item.toml",
+        "qml/assets/fonts/Archivo-wdth-wght.ttf",
+        "qml/assets/fonts/DepartureMono-Regular.otf",
+        "qml/assets/fonts/OFL-Archivo.txt",
+        "qml/assets/fonts/OFL-DepartureMono.txt",
+        "qml/primitives/BoneSlab.qml",
+        "qml/primitives/BurnReveal.qml",
+        "qml/primitives/Chamfer.qml",
+        "qml/primitives/CharMesh.qml",
+        "qml/primitives/CloudPanel.qml",
+        "qml/primitives/Dissolve.qml",
+        "qml/primitives/Facets.js",
+        "qml/primitives/Label.qml",
+        "qml/primitives/PixelParticles.qml",
+        "qml/primitives/PyroIcon.qml",
+        "qml/primitives/RetroFire.qml",
+        "qml/primitives/ScreenDoor.qml",
+        "qml/primitives/qmldir",
+        "qml/props/Ashtray.qml",
+        "qml/props/Cigarette.qml",
+        "qml/props/InkMaterial.qml",
+        "qml/props/Lighter.qml",
+        "qml/props/Lowpoly.js",
+        "qml/props/MatchStick.qml",
+        "qml/props/Matchbox.qml",
+        "qml/props/PropPart.qml",
+        "qml/props/Ps2Material.qml",
+        "qml/props/Ps2Stage.qml",
+        "qml/props/ink.frag",
+        "qml/props/ink.vert",
+        "qml/props/ps2.frag",
+        "qml/props/ps2.vert",
+        "qml/props/qmldir",
+        "qml/services/Apps.qml",
+        "qml/services/Runtime.qml",
+        "qml/services/Settings.qml",
+        "qml/services/WmBridge.qml",
+        "qml/services/qmldir",
+        "qml/shaders/burn.frag",
+        "qml/shaders/burn.frag.qsb",
+        "qml/shaders/card_burn.frag",
+        "qml/shaders/card_burn.frag.qsb",
+        "qml/shaders/charmesh.frag",
+        "qml/shaders/charmesh.frag.qsb",
+        "qml/shaders/dissolve.frag",
+        "qml/shaders/dissolve.frag.qsb",
+        "qml/shaders/fire.frag",
+        "qml/shaders/fire.frag.qsb",
+        "qml/shaders/icon15.frag",
+        "qml/shaders/icon15.frag.qsb",
+        "qml/shaders/logo_burn.frag",
+        "qml/shaders/logo_burn.frag.qsb",
+        "qml/shaders/ps2.frag",
+        "qml/shaders/ps2.frag.qsb",
+        "qml/shaders/screendoor.frag",
+        "qml/shaders/screendoor.frag.qsb",
+        "qml/theme/Pyro.qml",
+        "qml/theme/qmldir"
+      ]
+    },
+    "desktop": {
+      "bytes": 8478747,
+      "files": [
+        "bin/build-shaders.sh",
+        "bin/lint.sh",
+        "data/KEYBINDINGS.md",
+        "data/colorschemes/pyromaniac-char.json",
+        "data/keybindings.json",
+        "data/presets/pyromaniac-default.json",
+        "data/settings/pyromaniac-settings.json",
+        "preview.webp",
+        "qml/Scene.qml",
+        "qml/assets/hand.png",
+        "qml/assets/ryoku-logo.png",
+        "qml/components/bar/pyromaniac/Main.qml",
+        "qml/components/cheatsheet/pyromaniac-cheatsheet/Main.qml",
+        "qml/components/cheatsheet/pyromaniac-cheatsheet/Preview.qml",
+        "qml/components/cheatsheet/pyromaniac-cheatsheet/component.toml",
+        "qml/components/clipboard/pyromaniac-clipboard/Main.qml",
+        "qml/components/clipboard/pyromaniac-clipboard/Preview.qml",
+        "qml/components/clipboard/pyromaniac-clipboard/component.toml",
+        "qml/components/dock/pyromaniac-dock/Main.qml",
+        "qml/components/dock/pyromaniac-dock/Preview.qml",
+        "qml/components/dock/pyromaniac-dock/component.toml",
+        "qml/components/launcher/pyromaniac-launcher/Main.qml",
+        "qml/components/launcher/pyromaniac-launcher/Preview.qml",
+        "qml/components/launcher/pyromaniac-launcher/component.toml",
+        "qml/components/lockscreen/pyromaniac-lockscreen/Main.qml",
+        "qml/components/lockscreen/pyromaniac-lockscreen/Preview.qml",
+        "qml/components/lockscreen/pyromaniac-lockscreen/component.toml",
+        "qml/components/notification/pyromaniac-notifications/Main.qml",
+        "qml/components/notification/pyromaniac-notifications/Preview.qml",
+        "qml/components/notification/pyromaniac-notifications/component.toml",
+        "qml/components/osd/pyromaniac-osd/Main.qml",
+        "qml/components/osd/pyromaniac-osd/Preview.qml",
+        "qml/components/osd/pyromaniac-osd/component.toml",
+        "qml/components/overview/pyromaniac-overview/Main.qml",
+        "qml/components/overview/pyromaniac-overview/component.toml",
+        "qml/components/polkit/pyromaniac-polkit/Main.qml",
+        "qml/components/polkit/pyromaniac-polkit/Preview.qml",
+        "qml/components/polkit/pyromaniac-polkit/component.toml",
+        "qml/components/powerMenu/pyromaniac-power-menu/Main.qml",
+        "qml/components/powerMenu/pyromaniac-power-menu/Preview.qml",
+        "qml/components/powerMenu/pyromaniac-power-menu/component.toml",
+        "qml/components/recording/pyromaniac-recording/Main.qml",
+        "qml/components/recording/pyromaniac-recording/Preview.qml",
+        "qml/components/recording/pyromaniac-recording/component.toml",
+        "qml/components/sidebar/pyromaniac-sidebar/Main.qml",
+        "qml/components/sidebar/pyromaniac-sidebar/Preview.qml",
+        "qml/components/sidebar/pyromaniac-sidebar/component.toml",
+        "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Main.qml",
+        "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Preview.qml",
+        "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/component.toml",
+        "qml/modules/bar/AudioPopout.qml",
+        "qml/modules/bar/CcAudio.qml",
+        "qml/modules/bar/CcBluetooth.qml",
+        "qml/modules/bar/CcFocus.qml",
+        "qml/modules/bar/CcNetwork.qml",
+        "qml/modules/bar/CcPower.qml",
+        "qml/modules/bar/CcSession.qml",
+        "qml/modules/bar/ControlCenter.qml",
+        "qml/modules/bar/TopBar.qml",
+        "qml/modules/bar/TrayPopout.qml",
+        "qml/modules/bar/qmldir",
+        "qml/modules/cheatsheet/PyroCheatsheet.qml",
+        "qml/modules/cheatsheet/qmldir",
+        "qml/modules/city/CityEvents.js",
+        "qml/modules/city/CityGen.js",
+        "qml/modules/city/CitySandbox.js",
+        "qml/modules/city/CitySpillover.qml",
+        "qml/modules/city/CityStrip.qml",
+        "qml/modules/city/CityToolBar.qml",
+        "qml/modules/city/PixelCity.qml",
+        "qml/modules/city/Sprites.js",
+        "qml/modules/city/qmldir",
+        "qml/modules/clipboard/PyroClipboard.qml",
+        "qml/modules/clipboard/qmldir",
+        "qml/modules/dock/DockPanel.qml",
+        "qml/modules/dock/qmldir",
+        "qml/modules/launcher/AppTile.qml",
+        "qml/modules/launcher/LauncherOverlay.qml",
+        "qml/modules/launcher/LauncherScene.qml",
+        "qml/modules/launcher/qmldir",
+        "qml/modules/lockscreen/PyroLockscreen.qml",
+        "qml/modules/lockscreen/qmldir",
+        "qml/modules/notifications/PyroNotifCard.qml",
+        "qml/modules/notifications/qmldir",
+        "qml/modules/osd/PyroOsd.qml",
+        "qml/modules/osd/qmldir",
+        "qml/modules/overview/OverviewOverlay.qml",
+        "qml/modules/overview/OverviewScene.qml",
+        "qml/modules/overview/qmldir",
+        "qml/modules/polkit/PyroPolkit.qml",
+        "qml/modules/polkit/qmldir",
+        "qml/modules/power/PyroPowerMenu.qml",
+        "qml/modules/power/qmldir",
+        "qml/modules/recording/PyroRecording.qml",
+        "qml/modules/recording/qmldir",
+        "qml/modules/settings/SettingsOverlay.qml",
+        "qml/modules/settings/SettingsScene.qml",
+        "qml/modules/settings/qmldir",
+        "qml/modules/wallpaper/PyroWallpaperPicker.qml",
+        "qml/modules/wallpaper/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir",
+        "qml/settings/Main.qml",
+        "screenshots/cheatsheet-keymap.webp",
+        "screenshots/clipboard-deck.webp",
+        "screenshots/control-center.webp",
+        "screenshots/desktop-city.webp",
+        "screenshots/launcher-cloud.webp",
+        "screenshots/launcher-ignite.webp",
+        "screenshots/notification-card.webp",
+        "screenshots/osd-match.webp",
+        "screenshots/overview-desk.webp",
+        "screenshots/power-switchboard.webp",
+        "screenshots/settings-lighter.webp",
+        "screenshots/wallpaper-hand.webp"
+      ]
+    },
+    "dock/pyromaniac-dock": {
+      "bytes": 1045355,
+      "files": [
+        "qml/components/dock/pyromaniac-dock/Main.qml",
+        "qml/components/dock/pyromaniac-dock/Preview.qml",
+        "qml/modules/dock/DockPanel.qml",
+        "qml/modules/dock/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "launcher/pyromaniac-launcher": {
+      "bytes": 1019590,
+      "files": [
+        "qml/components/launcher/pyromaniac-launcher/Main.qml",
+        "qml/components/launcher/pyromaniac-launcher/Preview.qml",
+        "qml/modules/launcher/AppTile.qml",
+        "qml/modules/launcher/LauncherOverlay.qml",
+        "qml/modules/launcher/LauncherScene.qml",
+        "qml/modules/launcher/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "lockscreen/pyromaniac-lockscreen": {
+      "bytes": 1198292,
+      "files": [
+        "qml/assets/ryoku-logo.png",
+        "qml/components/lockscreen/pyromaniac-lockscreen/Main.qml",
+        "qml/components/lockscreen/pyromaniac-lockscreen/Preview.qml",
+        "qml/modules/lockscreen/PyroLockscreen.qml",
+        "qml/modules/lockscreen/qmldir"
+      ]
+    },
+    "notification/pyromaniac-notifications": {
+      "bytes": 998188,
+      "files": [
+        "qml/components/notification/pyromaniac-notifications/Main.qml",
+        "qml/components/notification/pyromaniac-notifications/Preview.qml",
+        "qml/modules/notifications/PyroNotifCard.qml",
+        "qml/modules/notifications/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "osd/pyromaniac-osd": {
+      "bytes": 1002479,
+      "files": [
+        "qml/components/osd/pyromaniac-osd/Main.qml",
+        "qml/components/osd/pyromaniac-osd/Preview.qml",
+        "qml/modules/osd/PyroOsd.qml",
+        "qml/modules/osd/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "overview/pyromaniac-overview": {
+      "bytes": 1017001,
+      "files": [
+        "qml/components/overview/pyromaniac-overview/Main.qml",
+        "qml/modules/overview/OverviewOverlay.qml",
+        "qml/modules/overview/OverviewScene.qml",
+        "qml/modules/overview/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "polkit/pyromaniac-polkit": {
+      "bytes": 998850,
+      "files": [
+        "qml/components/polkit/pyromaniac-polkit/Main.qml",
+        "qml/components/polkit/pyromaniac-polkit/Preview.qml",
+        "qml/modules/polkit/PyroPolkit.qml",
+        "qml/modules/polkit/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "powerMenu/pyromaniac-power-menu": {
+      "bytes": 995630,
+      "files": [
+        "qml/components/powerMenu/pyromaniac-power-menu/Main.qml",
+        "qml/components/powerMenu/pyromaniac-power-menu/Preview.qml",
+        "qml/modules/power/PyroPowerMenu.qml",
+        "qml/modules/power/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "preset/pyromaniac-default": {
+      "bytes": 978884,
+      "files": [
+        "data/presets/pyromaniac-default.json"
+      ]
+    },
+    "recording/pyromaniac-recording": {
+      "bytes": 989565,
+      "files": [
+        "qml/components/recording/pyromaniac-recording/Main.qml",
+        "qml/components/recording/pyromaniac-recording/Preview.qml",
+        "qml/modules/recording/PyroRecording.qml",
+        "qml/modules/recording/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "settings/pyromaniac-settings": {
+      "bytes": 983095,
+      "files": [
+        "data/settings/pyromaniac-settings.json"
+      ]
+    },
+    "sidebar/pyromaniac-sidebar": {
+      "bytes": 1145862,
+      "files": [
+        "qml/components/sidebar/pyromaniac-sidebar/Main.qml",
+        "qml/components/sidebar/pyromaniac-sidebar/Preview.qml",
+        "qml/modules/bar/CcAudio.qml",
+        "qml/modules/bar/CcBluetooth.qml",
+        "qml/modules/bar/CcFocus.qml",
+        "qml/modules/bar/CcNetwork.qml",
+        "qml/modules/bar/CcPower.qml",
+        "qml/modules/bar/CcSession.qml",
+        "qml/modules/bar/ControlCenter.qml",
+        "qml/modules/bar/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
+    "wallpaperPicker/pyromaniac-wallpaper-picker": {
+      "bytes": 1239269,
+      "files": [
+        "qml/assets/hand.png",
+        "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Main.qml",
+        "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Preview.qml",
+        "qml/modules/wallpaper/PyroWallpaperPicker.qml",
+        "qml/modules/wallpaper/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "barEntry": "qml/components/bar/pyromaniac/Main.qml",
+    "entry": "qml/Scene.qml",
+    "env": {},
+    "fonts": [
+      {
+        "family": "Archivo",
+        "files": [
+          "qml/assets/fonts/Archivo-wdth-wght.ttf"
+        ],
+        "license": "OFL-1.1",
+        "licenseFile": "qml/assets/fonts/OFL-Archivo.txt"
+      },
+      {
+        "family": "Departure Mono",
+        "files": [
+          "qml/assets/fonts/DepartureMono-Regular.otf"
+        ],
+        "license": "OFL-1.1",
+        "licenseFile": "qml/assets/fonts/OFL-DepartureMono.txt"
+      }
+    ],
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "cheatsheet": [
+        {
+          "description": "Searchable two-column CharMesh shortcut sheet for Ryoku platform chords, Pyromaniac overlays, and system controls.",
+          "entry": "qml/components/cheatsheet/pyromaniac-cheatsheet/Main.qml",
+          "id": "pyromaniac-cheatsheet",
+          "name": "Pyromaniac Key Map",
+          "preview": "qml/components/cheatsheet/pyromaniac-cheatsheet/Preview.qml"
+        }
+      ],
+      "clipboard": [
+        {
+          "description": "CharMesh clipboard history vault with gliding filter tabs, search, image previews, pinning, delete, and instant re-copy.",
+          "entry": "qml/components/clipboard/pyromaniac-clipboard/Main.qml",
+          "id": "pyromaniac-clipboard",
+          "name": "Pyromaniac Clip Deck",
+          "preview": "qml/components/clipboard/pyromaniac-clipboard/Preview.qml"
+        }
+      ],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#8E1607",
+              "mOnError": "#E9E0CC",
+              "mOnPrimary": "#E9E0CC",
+              "mOnSecondary": "#0B0807",
+              "mOnSurface": "#E9E0CC",
+              "mOnSurfaceVariant": "#9A8F82",
+              "mOnTertiary": "#0B0807",
+              "mOutline": "#0B0807",
+              "mPrimary": "#E8410F",
+              "mSecondary": "#FF9A1F",
+              "mShadow": "#0B0807",
+              "mSurface": "#1C1614",
+              "mSurfaceVariant": "#2A211D",
+              "mTertiary": "#FFE066"
+            }
+          },
+          "description": "Warm near-black charcoal surfaces, bone-ivory foregrounds, and posterised ember-orange fire accents.",
+          "file": "data/colorschemes/pyromaniac-char.json",
+          "id": "pyromaniac-char",
+          "name": "Pyromaniac Char & Ember"
+        }
+      ],
+      "dock": [
+        {
+          "description": "Floating low-poly char-mesh dock with chamfered bone app tiles, Bayer-dithered pixel icons, a unified gliding ember flame, hover tooltips, autohide peek rail, and a PS2 right-click menu.",
+          "entry": "qml/components/dock/pyromaniac-dock/Main.qml",
+          "id": "pyromaniac-dock",
+          "name": "Pyromaniac Dock",
+          "preview": "qml/components/dock/pyromaniac-dock/Preview.qml"
+        }
+      ],
+      "launcher": [
+        {
+          "description": "PS2 low-poly cigarette and Zippo lighter choreography that burns open a faceted char-mesh smoke cloud of apps.",
+          "entry": "qml/components/launcher/pyromaniac-launcher/Main.qml",
+          "id": "pyromaniac-launcher",
+          "name": "Pyromaniac Lighter Launcher",
+          "preview": "qml/components/launcher/pyromaniac-launcher/Preview.qml"
+        }
+      ],
+      "lockscreen": [
+        {
+          "description": "Cold Bayer-dithered Ryoku logo on a CharMesh desk that ignites and burns upward with every character of your password.",
+          "entry": "qml/components/lockscreen/pyromaniac-lockscreen/Main.qml",
+          "id": "pyromaniac-lockscreen",
+          "name": "Pyromaniac Burn Lock",
+          "preview": "qml/components/lockscreen/pyromaniac-lockscreen/Preview.qml"
+        }
+      ],
+      "notification": [
+        {
+          "description": "Low-poly CharMesh notification cards rimmed in pixel fire that licks strictly outside the card frame so text stays razor sharp, with a burning countdown fuse.",
+          "entry": "qml/components/notification/pyromaniac-notifications/Main.qml",
+          "id": "pyromaniac-notifications",
+          "name": "Pyromaniac Burning Cards",
+          "preview": "qml/components/notification/pyromaniac-notifications/Preview.qml"
+        }
+      ],
+      "osd": [
+        {
+          "description": "Horizontal low-poly 3D match floating above a CharMesh flame-bar OSD whose firelight intensifies smoothly as volume increases.",
+          "entry": "qml/components/osd/pyromaniac-osd/Main.qml",
+          "id": "pyromaniac-osd",
+          "name": "Pyromaniac Match OSD",
+          "preview": "qml/components/osd/pyromaniac-osd/Preview.qml"
+        }
+      ],
+      "overview": [
+        {
+          "description": "Char-mesh desk overview with a central 3D Zippo lighter that yaws toward the hovered window card and ignites a pixel fire frame.",
+          "entry": "qml/components/overview/pyromaniac-overview/Main.qml",
+          "id": "pyromaniac-overview",
+          "name": "Pyromaniac Desk Overview"
+        }
+      ],
+      "polkit": [
+        {
+          "description": "Sealed low-poly CharMesh administrator prompt whose outer pixel fire warms up as you type, with spark bursts, masked ember pips, and fingerprint hints.",
+          "entry": "qml/components/polkit/pyromaniac-polkit/Main.qml",
+          "id": "pyromaniac-polkit",
+          "name": "Pyromaniac Auth Seal",
+          "preview": "qml/components/polkit/pyromaniac-polkit/Preview.qml"
+        }
+      ],
+      "powerMenu": [
+        {
+          "description": "Centered 5-switch CharMesh power menu with unified gliding selector, keyboard navigation (1-5/H/L), and a two-tap confirm fuse.",
+          "entry": "qml/components/powerMenu/pyromaniac-power-menu/Main.qml",
+          "id": "pyromaniac-power-menu",
+          "name": "Pyromaniac Switchboard",
+          "preview": "qml/components/powerMenu/pyromaniac-power-menu/Preview.qml"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "pyromaniac",
+              "cheatsheet": "pyromaniac-cheatsheet",
+              "clipboard": "pyromaniac-clipboard",
+              "dock": "pyromaniac-dock",
+              "launcher": "pyromaniac-launcher",
+              "lockscreen": "pyromaniac-lockscreen",
+              "notification": "pyromaniac-notifications",
+              "osd": "pyromaniac-osd",
+              "overview": "pyromaniac-overview",
+              "polkit": "pyromaniac-polkit",
+              "powerMenu": "pyromaniac-power-menu",
+              "recording": "pyromaniac-recording",
+              "sidebar": "pyromaniac-sidebar",
+              "wallpaperPicker": "pyromaniac-wallpaper-picker"
+            },
+            "settings": {}
+          },
+          "description": "Complete 2 a.m. PS2 desktop: char-mesh top bar, interactive pixel-art city strip, 3D Zippo lighter launcher, desk overview, and lighter settings.",
+          "file": "data/presets/pyromaniac-default.json",
+          "id": "pyromaniac-default",
+          "name": "Pyromaniac"
+        }
+      ],
+      "recording": [
+        {
+          "description": "Compact CharMesh top-center recording indicator with pulsing ember REC lamp, elapsed timer, audio tag, pause/resume, and stop controls.",
+          "entry": "qml/components/recording/pyromaniac-recording/Main.qml",
+          "id": "pyromaniac-recording",
+          "name": "Pyromaniac Tally Lamp",
+          "preview": "qml/components/recording/pyromaniac-recording/Preview.qml"
+        }
+      ],
+      "settings": [
+        {
+          "data": {
+            "pages": [
+              {
+                "icon": "preferences-desktop-theme",
+                "id": "pyromaniac-general",
+                "rows": [
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "cityEnabled",
+                    "key": "cityEnabled",
+                    "label": "Show city sidebar",
+                    "section": "city"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "cityAutohide",
+                    "key": "cityAutohide",
+                    "label": "City sidebar autohide",
+                    "section": "city"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": 360,
+                    "id": "cityWidth",
+                    "key": "cityWidth",
+                    "label": "City sidebar width",
+                    "options": [
+                      {
+                        "label": "240 px",
+                        "value": 240
+                      },
+                      {
+                        "label": "300 px",
+                        "value": 300
+                      },
+                      {
+                        "label": "360 px",
+                        "value": 360
+                      }
+                    ],
+                    "section": "city"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": 4,
+                    "id": "cityPixel",
+                    "key": "cityPixel",
+                    "label": "City pixel size",
+                    "options": [
+                      {
+                        "label": "2 px",
+                        "value": 2
+                      },
+                      {
+                        "label": "3 px",
+                        "value": 3
+                      },
+                      {
+                        "label": "4 px",
+                        "value": 4
+                      }
+                    ],
+                    "section": "city"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "cityTicker",
+                    "key": "cityTicker",
+                    "label": "City scanner ticker in bar",
+                    "section": "city"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "cityFollowsPalette",
+                    "key": "cityFollowsPalette",
+                    "label": "City follows wallpaper palette",
+                    "section": "city"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "barAutohide",
+                    "key": "barAutohide",
+                    "label": "Top bar autohide",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "clock24",
+                    "key": "clock24",
+                    "label": "24-hour clock",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "screencopy",
+                    "key": "screencopy",
+                    "label": "Live window previews in overview",
+                    "section": "bar"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "full",
+                    "id": "launcherIntro",
+                    "key": "launcherIntro",
+                    "label": "Launcher intro",
+                    "options": [
+                      {
+                        "label": "Full",
+                        "value": "full"
+                      },
+                      {
+                        "label": "Quick",
+                        "value": "quick"
+                      },
+                      {
+                        "label": "Off",
+                        "value": "off"
+                      }
+                    ],
+                    "section": "launcher"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": 150,
+                    "id": "launcherSpeed",
+                    "key": "launcherSpeed",
+                    "label": "Launcher animation speed",
+                    "options": [
+                      {
+                        "label": "0.5×",
+                        "value": 50
+                      },
+                      {
+                        "label": "1×",
+                        "value": 100
+                      },
+                      {
+                        "label": "1.5×",
+                        "value": 150
+                      },
+                      {
+                        "label": "2×",
+                        "value": 200
+                      }
+                    ],
+                    "section": "launcher"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": 4,
+                    "id": "stagePixel",
+                    "key": "stagePixel",
+                    "label": "3D prop pixel size",
+                    "options": [
+                      {
+                        "label": "2 px",
+                        "value": 2
+                      },
+                      {
+                        "label": "3 px",
+                        "value": 3
+                      },
+                      {
+                        "label": "4 px",
+                        "value": 4
+                      }
+                    ],
+                    "section": "launcher"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "accent",
+                    "id": "paletteMode",
+                    "key": "paletteMode",
+                    "label": "Wallpaper palette (matugen)",
+                    "options": [
+                      {
+                        "label": "Pyro",
+                        "value": "pyro"
+                      },
+                      {
+                        "label": "Accent",
+                        "value": "accent"
+                      },
+                      {
+                        "label": "Full",
+                        "value": "full"
+                      }
+                    ],
+                    "section": "theme"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "ditherIcons",
+                    "key": "ditherIcons",
+                    "label": "15-colour PS2 icon palette",
+                    "section": "theme"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": false,
+                    "id": "reducedMotion",
+                    "key": "reducedMotion",
+                    "label": "Reduce motion",
+                    "section": "theme"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "city",
+                    "title": "Left City Sidebar"
+                  },
+                  {
+                    "id": "bar",
+                    "title": "Top Bar & Desk"
+                  },
+                  {
+                    "id": "launcher",
+                    "title": "Launcher & 3D"
+                  },
+                  {
+                    "id": "theme",
+                    "title": "Theme & Motion"
+                  }
+                ],
+                "title": "Pyromaniac"
+              }
+            ],
+            "schema": 1,
+            "store": "item"
+          },
+          "file": "data/settings/pyromaniac-settings.json",
+          "id": "pyromaniac-settings",
+          "name": "Pyromaniac"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "Right-edge 3D matchbox control menu with a pulled-out burning match across Audio, Network, Bluetooth, Focus, Power, and Session + Notifications.",
+          "entry": "qml/components/sidebar/pyromaniac-sidebar/Main.qml",
+          "id": "pyromaniac-sidebar",
+          "name": "Pyromaniac Matchbox",
+          "preview": "qml/components/sidebar/pyromaniac-sidebar/Preview.qml"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "Fanned scrolling deck of wallpapers held above a PS2 hand where every non-focused card chars and burns around the edges, wired with core Ryogami actions.",
+          "entry": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Main.qml",
+          "id": "pyromaniac-wallpaper-picker",
+          "name": "Pyromaniac Burning Hand",
+          "preview": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Preview.qml"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    },
+    "settingsWindow": "qml/settings/Main.qml",
+    "standaloneBar": true
+  },
+  "version": "1.0.0"
+}

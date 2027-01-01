@@ -1,10 +1,15 @@
 from __future__ import annotations
 
+import importlib.util
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -151,6 +156,108 @@ class QSBarTranslationTests(unittest.TestCase):
         self.assertIn("connTag.implicitWidth", network)
         for label in ("speedTestLabel", "wifiToggleLabel"):
             self.assertIn(label + ".implicitWidth", network)
+
+
+
+class MinflairPackageWindowTest(unittest.TestCase):
+    def test_the_search_script_is_found_beside_the_window(self) -> None:
+        # shellDir is Ryoku's shell, not the item: every list came back empty.
+        folder = Path(__file__).resolve().parent.parent / "subshells/minflair/qml/Modules/PackageManager"
+        qml = (folder / "Components/PackageSearchController.qml").read_text()
+        self.assertIn('Qt.resolvedUrl("../scripts/search_packages.py")', qml)
+        self.assertNotIn("Quickshell.shellDir", qml)
+        self.assertTrue((folder / "scripts/search_packages.py").is_file())
+
+    def test_a_notice_from_the_helper_does_not_lose_the_results(self) -> None:
+        # yay prints this to stdout when the AUR is unreachable; read in pairs, every result was lost.
+        found = (" -> Showing repo packages only\n"
+                 "extra/figlet 2.2.5-6 (100.0 KiB 200.0 KiB) \n"
+                 "    A program for making large letters\n")
+        path = Path(__file__).resolve().parent.parent / (
+            "subshells/minflair/qml/Modules/PackageManager/scripts/search_packages.py")
+        spec = importlib.util.spec_from_file_location("search_packages", path)
+        script = importlib.util.module_from_spec(spec)
+        # No bytecode beside the item's file, and the script sets LC_ALL when it loads.
+        with mock.patch.object(sys, "dont_write_bytecode", True), mock.patch.dict(os.environ):
+            spec.loader.exec_module(script)
+
+        def run(args, **_):
+            out = found if args[1] == "-Ss" else "figlet\n"
+            return subprocess.CompletedProcess(args, 0, out, "")
+
+        with mock.patch.object(script.subprocess, "run", run):
+            results = script.search_packages("figlet")
+        self.assertEqual([(r["name"], r["description"]) for r in results],
+                         [("figlet", "A program for making large letters")])
+
+        # The same name in two repositories is one card: the one pacman would install, whatever the order.
+        rows = [{"name": "figlet", "repo": "extra"}, {"name": "toilet", "repo": "aur"},
+                {"name": "figlet", "repo": "cachyos"}]
+        repos = subprocess.CompletedProcess([], 0, "cachyos\nextra\n", "")
+        with mock.patch.object(script.subprocess, "run", lambda *a, **k: repos):
+            self.assertEqual(script.one_per_name(rows), [rows[1], rows[2]])
+
+
+    def test_the_search_script_gives_its_helper_no_input(self) -> None:
+        # The shell leaves stdin open; yay waited on it until the timeout emptied the list.
+        script = Path(__file__).resolve().parent.parent / (
+            "subshells/minflair/qml/Modules/PackageManager/scripts/search_packages.py")
+        tools = {"paru": "cat >/dev/null\nprintf 'extra/figlet 2.2.5-6\\n    Large letters\\n'", "pacman": "exit 0",
+                 "pacman-conf": "exit 0"}
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, body in tools.items():
+                Path(tmp, name).write_text(f"#!/bin/sh\n{body}\n")
+                Path(tmp, name).chmod(0o755)
+            run = subprocess.Popen([sys.executable, "-B", str(script), "figlet"], env={"PATH": f"{tmp}:/usr/bin:/bin"},
+                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            try:
+                run.wait(timeout=10)
+                self.assertIn(b"figlet", run.stdout.read())
+            finally:
+                run.kill()
+                run.stdin.close()
+                run.stdout.close()
+                run.wait()
+
+
+    def test_the_window_gets_out_of_the_terminals_way(self) -> None:
+        # Floating, it covered the terminal that asks for the password.
+        host = (REPO_ROOT / "subshells/minflair/qml/Modules/PackageManager/PackageWindow.qml").read_text()
+        session = host[host.index("PackageInstallSession {"):host.index("sourceComponent:")]
+        self.assertIn("onRunningChanged", session)
+        self.assertIn("packageManagerLoader.item.isOpen = false", session)
+        self.assertIn('AppState.openWidget("packagemanager")', session)
+
+    def test_the_bar_alone_has_the_package_window_and_the_launcher_alone_has_somewhere_to_go(self):
+        # Without the subshell, "Update" and "Package Manager" opened nothing.
+        qml = REPO_ROOT / "subshells/minflair/qml"
+        for entry in ("components/bar/minflair/Main.qml", "extras/Main.qml"):
+            self.assertRegex((qml / entry).read_text(), r"\bPackageWindow \{", entry)
+        parts = json.loads((REPO_ROOT / "subshells/minflair/manifest.json").read_text())["parts"]
+        for part in ("bar", "desktop"):
+            for name in ("PackageWindow.qml", "scripts/search_packages.py", "scripts/featured_packages.json"):
+                self.assertIn(f"qml/Modules/PackageManager/{name}", parts[part]["files"] + parts["core"]["files"], part)
+        # Ryoku destroys a launcher 15 s after it closes, so it must not hold the window or an install.
+        self.assertNotIn("PackageWindow {", (qml / "components/launcher/minflair-launcher/Main.qml").read_text())
+        launcher = (qml / "Modules/Launcher/LauncherContent.qml").read_text()
+        self.assertIn('item.widgetId === "packagemanager" && !AppState.packageHosts.length', launcher)
+
+    def test_details_describe_the_copy_pacman_installs(self):
+        parts = REPO_ROOT / "subshells/minflair/qml/Modules/PackageManager/Components"
+        self.assertIn('line.startsWith("Repository") && result["Repository"] !== undefined', (parts / "PackageDetailsOverlay.qml").read_text())
+        self.assertIn('if (line.trim() === "" && i > 0)', (parts / "PackageDelegate.qml").read_text())
+
+    def test_a_long_repository_name_shortens_before_the_size_or_the_button(self) -> None:
+        card = (REPO_ROOT / "subshells/minflair/qml/Modules/PackageManager/Components/PackageDelegate.qml").read_text()
+        self.assertIn("Layout.maximumWidth: implicitWidth", card)
+        self.assertEqual(card.count("Layout.minimumWidth: implicitWidth"), 2)
+
+    def test_only_web_pages_open_from_a_package(self) -> None:
+        # The URL is written by whoever packaged it; file: or a custom scheme must not be opened.
+        card = (Path(__file__).resolve().parent.parent / (
+            "subshells/minflair/qml/Modules/PackageManager/Components/PackageResourcesCard.qml")).read_text()
+        self.assertEqual(card.count("Qt.openUrlExternally("), 1)
+        self.assertIn("if (/^https?:\\/\\//i.test(url))\n            Qt.openUrlExternally(url);", card)
 
 
 if __name__ == "__main__":

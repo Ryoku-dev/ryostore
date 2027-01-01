@@ -1,0 +1,4 @@
+singleton Runtime 1.0 Runtime.qml
+singleton Settings 1.0 Settings.qml
+singleton WmBridge 1.0 WmBridge.qml
+singleton Apps 1.0 Apps.qml

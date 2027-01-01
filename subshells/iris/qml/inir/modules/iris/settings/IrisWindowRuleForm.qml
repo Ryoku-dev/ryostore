@@ -134,6 +134,46 @@ ColumnLayout {
         }
     }
     Line {
+        visible: root.rules?.has("attention") === true
+        title: Translation.tr("When it asks for attention")
+        note: Translation.tr("A link opened, a new message. As usual lets Niri decide.")
+        IrisSegmented {
+            width: parent.width
+            options: root.host.calls
+            current: String(root.rule?.attention ?? "")
+            accessibleName: Translation.tr("When it asks for attention")
+            onPicked: value => root.host.change(root.app, { attention: value }, root.host.calls.find(entry => entry.value === value)?.label ?? "")
+        }
+    }
+    RowLayout {
+        Layout.fillWidth: true
+        visible: root.rules?.has("grab") === true
+        spacing: Math.round(12 * root.d)
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: Math.round(2 * root.d)
+            IrisText {
+                Layout.fillWidth: true
+                text: Translation.tr("Keeps the pointer inside")
+                font.pixelSize: IrisStyle.typeBody
+                font.weight: IrisStyle.weight(Font.DemiBold)
+                wrapMode: Text.Wrap
+            }
+            IrisText {
+                Layout.fillWidth: true
+                text: Translation.tr("While it has the focus, for games that let it slip to the other screen.")
+                font.pixelSize: IrisStyle.typeMeta
+                color: IrisStyle.subtext
+                wrapMode: Text.Wrap
+            }
+        }
+        IrisSwitch {
+            name: Translation.tr("Keeps the pointer inside")
+            on: root.rule?.grab === true
+            onToggled: root.host.change(root.app, { grab: !(root.rule?.grab === true) }, (root.rule?.grab === true) ? Translation.tr("Off") : Translation.tr("On"))
+        }
+    }
+    Line {
         title: Translation.tr("Only windows titled")
         note: Translation.tr("Words its title holds, for one kind of window of the app. Empty: every window.")
         IrisField {

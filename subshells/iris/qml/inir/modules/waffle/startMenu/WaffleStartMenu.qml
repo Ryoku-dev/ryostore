@@ -53,7 +53,7 @@ Scope {
             exclusiveZone: 0
             WlrLayershell.namespace: "quickshell:wStartMenu"
             WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
+            WlrLayershell.keyboardFocus: PolkitService.active || GlobalStates.filePickerOpen ? WlrKeyboardFocus.None : WlrKeyboardFocus.Exclusive
             color: "transparent"
         BackgroundEffect.blurRegion: CompositorService.blurRegions && Lattice.blurs ? content.blurRegion : null
 

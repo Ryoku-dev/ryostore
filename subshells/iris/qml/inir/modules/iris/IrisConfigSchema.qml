@@ -372,8 +372,8 @@ JsonObject {
         property string plates: "zones" // Shelf: what the pieces rest on: "zones" (one plate per zone), "pieces" or "none"
         property bool tonal: false // Shelf and Pods: each piece on a plate in its group's tone of the accent
         // Extra pieces the Island carries itself, in the order they are
-        // switched on: registry kinds (weather, sound, tray, ...).
-        property list<string> pieces: []
+        // switched on: registry kinds (weather, sound, tray, ...). The battery shows only on a machine with one.
+        property list<string> pieces: ["battery"]
         property bool hoverExpand: true
         property int hoverDelay: 300
         // Expanded Island: page width (px) and its navigation, in order (media, activity, desktop,

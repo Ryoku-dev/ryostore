@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import Quickshell.Widgets
 import inir.services
 import inir.modules.common
@@ -316,7 +317,7 @@ FocusScope {
             boundsBehavior: Flickable.StopAtBounds
             cellWidth: Math.floor(width / root.columns)
             cellHeight: Math.round(cellWidth * 10 / 16)
-            model: root.images
+            model: ScriptModel { values: root.images; objectProp: "id" }
             reuseItems: true
             onAtYEndChanged: if (grid.atYEnd && grid.count > 0) root.more()
 
@@ -337,8 +338,9 @@ FocusScope {
                     color: NihilStyle.fill
 
                     Image {
+                        id: thumb
                         anchors.fill: parent
-                        CatalogImageSource { id: catalogThumb; remote: String(tile.modelData.preview_url ?? tile.modelData.sample_url ?? "") }
+                        CatalogImageSource { id: catalogThumb; remote: String(tile.modelData.preview_url ?? tile.modelData.sample_url ?? ""); status: thumb.status }
                         source: catalogThumb.resolved
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true

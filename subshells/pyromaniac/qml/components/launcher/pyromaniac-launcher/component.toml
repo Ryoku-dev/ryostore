@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Lighter Launcher"
+description = "PS2 low-poly cigarette and Zippo lighter choreography that burns open a faceted char-mesh smoke cloud of apps."
+preview = "qml/components/launcher/pyromaniac-launcher/Preview.qml"

@@ -20,6 +20,7 @@ MediaPane 1.0 MediaPane.qml
 ModuleHost 1.0 ModuleHost.qml
 singleton ModuleList 1.0 ModuleList.qml
 NetworkPane 1.0 NetworkPane.qml
+SignInForm 1.0 SignInForm.qml
 NewsPane 1.0 NewsPane.qml
 NotesPane 1.0 NotesPane.qml
 NoticesPane 1.0 NoticesPane.qml
