@@ -1,0 +1,18 @@
+{
+  "components": {
+    "bar": "pyromaniac",
+    "dock": "pyromaniac-dock",
+    "launcher": "pyromaniac-launcher",
+    "overview": "pyromaniac-overview",
+    "osd": "pyromaniac-osd",
+    "lockscreen": "pyromaniac-lockscreen",
+    "notification": "pyromaniac-notifications",
+    "wallpaperPicker": "pyromaniac-wallpaper-picker",
+    "polkit": "pyromaniac-polkit",
+    "clipboard": "pyromaniac-clipboard",
+    "recording": "pyromaniac-recording",
+    "powerMenu": "pyromaniac-power-menu",
+    "cheatsheet": "pyromaniac-cheatsheet"
+  },
+  "settings": {}
+}

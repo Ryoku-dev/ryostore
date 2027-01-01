@@ -1,0 +1,77 @@
+#:schema ../../schema/item.schema.json
+id = "pyromaniac"
+name = "Pyromaniac"
+version = "1.0.0"
+summary = "a retro like subshell for the ones who like the fire by dodo"
+description = "Retro desktop subshell by dodo986 with a pixel city sidebar, lighter launcher, matchbox control center, desk overview, burning-hand wallpaper picker, lockscreen, notifications, clipboard, and OSD."
+license = "GPL-3.0-only"
+authors = ["dodo986"]
+tags = ["subshell", "top", "dock", "retro", "ps2", "3d", "pixel-art", "launcher", "overview", "dark"]
+origin = "ryoku-original"
+official = false
+ryoku = "2.1"
+accent = "#e8410f"
+surface = "#1c1614"
+preview = "preview.webp"
+screenshots = [
+  "screenshots/desktop-city.webp",
+  "screenshots/control-center.webp",
+  "screenshots/launcher-ignite.webp",
+  "screenshots/launcher-cloud.webp",
+  "screenshots/overview-desk.webp",
+  "screenshots/settings-lighter.webp",
+  "screenshots/wallpaper-hand.webp",
+  "screenshots/clipboard-deck.webp",
+  "screenshots/power-switchboard.webp",
+  "screenshots/cheatsheet-keymap.webp",
+  "screenshots/osd-match.webp",
+  "screenshots/notification-card.webp",
+]
+
+[access]
+clipboard = "Reads clipboard history entries, pins, deletes, clears unstarred items, and re-copies selected entries in the Pyromaniac Clip Deck."
+notifications = "Reads Do Not Disturb state and lets the user toggle DND or clear notifications from the Control Center Focus/Session menus."
+keybinds = "Registers IPC handlers on target `pyromaniac` for toggling the launcher, overview, settings lighter, control center, and triggering city reactions."
+files = "Reads and writes user preferences under `~/.config/ryoku/subshells/pyromaniac/settings.json` and launcher frequency counts under `~/.local/state/pyromaniac/launches.json`."
+cache = "Reads `~/.cache/ryoku/colors.json` as a fallback matugen wallpaper palette when running standalone outside Ryoku's live Theme singleton."
+commands = "Launches installed desktop applications via Ryoku's AppLaunch service and triggers `ryoku-shell subshell-settings` when clicking the bar clock."
+screen = "Captures live window previews in the desk overview via Wayland screencopy when enabled."
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/components/bar/pyromaniac/Main.qml"
+settingsWindow = "qml/settings/Main.qml"
+standaloneBar = true
+frameHost = "each"
+modules = []
+shared = ["qml/assets/fonts", "qml/shaders", "qml/props", "qml/theme", "qml/primitives"]
+barInclude = ["qml/assets/fonts", "qml/shaders", "qml/props", "qml/theme", "qml/primitives"]
+
+[[fonts]]
+family = "Archivo"
+files = ["qml/assets/fonts/Archivo-wdth-wght.ttf"]
+license = "OFL-1.1"
+licenseFile = "qml/assets/fonts/OFL-Archivo.txt"
+
+[[fonts]]
+family = "Departure Mono"
+files = ["qml/assets/fonts/DepartureMono-Regular.otf"]
+license = "OFL-1.1"
+licenseFile = "qml/assets/fonts/OFL-DepartureMono.txt"
+
+[[provides.preset]]
+id = "pyromaniac-default"
+name = "Pyromaniac"
+description = "Complete 2 a.m. PS2 desktop: char-mesh top bar, interactive pixel-art city strip, 3D Zippo lighter launcher, desk overview, and lighter settings."
+file = "data/presets/pyromaniac-default.json"
+
+[[provides.settings]]
+id = "pyromaniac-settings"
+name = "Pyromaniac"
+file = "data/settings/pyromaniac-settings.json"
+
+[[provides.colorscheme]]
+id = "pyromaniac-char"
+name = "Pyromaniac Char & Ember"
+description = "Warm near-black charcoal surfaces, bone-ivory foregrounds, and posterised ember-orange fire accents."
+file = "data/colorschemes/pyromaniac-char.json"

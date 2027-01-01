@@ -6208,7 +6208,7 @@
       "id": "internet-angel",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "a1f84167445c3500ed992908d04a6b2b18cd07d35c3826b4747453848177e95d",
+      "manifestSha256": "03127e0a2dee8f651662b598822d5b4fafa56427ee03937879f265ff520be756",
       "metadata": {
         "standaloneBar": true
       },
@@ -6217,92 +6217,92 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 6945524,
+          "bytes": 6946585,
           "files": 237,
           "name": "Internet Angel"
         },
         "cheatsheet/internet-angel-cheatsheet": {
-          "bytes": 6737105,
+          "bytes": 6738166,
           "files": 216,
           "name": "Internet Angel README Shortcuts"
         },
         "colorscheme/internet-angel-pastel": {
-          "bytes": 6627978,
+          "bytes": 6629039,
           "files": 191,
           "name": "Windose 20 Pastel"
         },
         "desktop": {
-          "bytes": 8091806,
+          "bytes": 8092867,
           "files": 286,
           "name": "Internet Angel"
         },
         "desktopWidgets/internet-angel-widgets": {
-          "bytes": 6792079,
+          "bytes": 6793140,
           "files": 229,
           "name": "Internet Angel Widgets"
         },
         "dock/internet-angel-dock": {
-          "bytes": 6740605,
+          "bytes": 6741666,
           "files": 217,
           "name": "Internet Angel Shortcut Palette"
         },
         "launcher/internet-angel-launcher": {
-          "bytes": 6752505,
+          "bytes": 6753566,
           "files": 219,
           "name": "Internet Angel Start Menu"
         },
         "lockscreen/internet-angel-lock": {
-          "bytes": 6749076,
+          "bytes": 6750137,
           "files": 218,
           "name": "Internet Angel Login Screen"
         },
         "notification/internet-angel-notification": {
-          "bytes": 6734158,
+          "bytes": 6735219,
           "files": 216,
           "name": "Internet Angel Notifications"
         },
         "osd/internet-angel-osd": {
-          "bytes": 6735929,
+          "bytes": 6736990,
           "files": 217,
           "name": "Internet Angel OSD"
         },
         "overview/internet-angel-overview": {
-          "bytes": 6753260,
+          "bytes": 6754321,
           "files": 216,
           "name": "Internet Angel Task View"
         },
         "polkit/internet-angel-polkit": {
-          "bytes": 6743414,
+          "bytes": 6744475,
           "files": 218,
           "name": "Internet Angel Security Dialog"
         },
         "powerMenu/internet-angel-power": {
-          "bytes": 6744454,
+          "bytes": 6745515,
           "files": 217,
           "name": "Internet Angel Shut Down Dialog"
         },
         "preset/internet-angel-default": {
-          "bytes": 6627715,
+          "bytes": 6628776,
           "files": 191,
           "name": "Internet Angel (Windose 20)"
         },
         "recording/internet-angel-recording": {
-          "bytes": 6722409,
+          "bytes": 6723470,
           "files": 215,
           "name": "Internet Angel LIVE Indicator"
         },
         "settings/internet-angel-settings": {
-          "bytes": 6630829,
+          "bytes": 6631890,
           "files": 191,
           "name": "Internet Angel"
         },
         "sidebar/internet-angel-control": {
-          "bytes": 6777908,
+          "bytes": 6778969,
           "files": 220,
           "name": "Internet Angel Control Panel"
         },
         "wallpaperPicker/internet-angel-wallpapers": {
-          "bytes": 6765504,
+          "bytes": 6766565,
           "files": 219,
           "name": "Internet Angel Display Properties"
         }
@@ -8890,6 +8890,187 @@
       "version": "0.1.2"
     },
     {
+      "accent": "#e8410f",
+      "author": "dodo986",
+      "description": "Retro desktop subshell by dodo986 with a pixel city sidebar, lighter launcher, matchbox control center, desk overview, burning-hand wallpaper picker, lockscreen, notifications, clipboard, and OSD.\n\nWhat it touches\nKeybinds: Registers IPC handlers on target `pyromaniac` for toggling the launcher, overview, settings lighter, control center, and triggering city reactions.\nRuns other programs: Launches installed desktop applications via Ryoku's AppLaunch service and triggers `ryoku-shell subshell-settings` when clicking the bar clock.\nCache: Reads `~/.cache/ryoku/colors.json` as a fallback matugen wallpaper palette when running standalone outside Ryoku's live Theme singleton.\nYour files: Reads and writes user preferences under `~/.config/ryoku/subshells/pyromaniac/settings.json` and launcher frequency counts under `~/.local/state/pyromaniac/launches.json`.\nClipboard: Reads clipboard history entries, pins, deletes, clears unstarred items, and re-copies selected entries in the Pyromaniac Clip Deck.\nNotifications: Reads Do Not Disturb state and lets the user toggle DND or clear notifications from the Control Center Focus/Session menus.\nScreen capture: Captures live window previews in the desk overview via Wayland screencopy when enabled.",
+      "id": "pyromaniac",
+      "license": "GPL-3.0-only",
+      "manifest": "manifest.json",
+      "manifestSha256": "eed858ebd80c9289f7fed8813108533d085341138e15b2eda394d719a0a4afbc",
+      "metadata": {
+        "standaloneBar": true
+      },
+      "name": "Pyromaniac",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 1348659,
+          "files": 85,
+          "name": "Pyromaniac"
+        },
+        "cheatsheet/pyromaniac-cheatsheet": {
+          "bytes": 995986,
+          "files": 67,
+          "name": "Pyromaniac Key Map"
+        },
+        "clipboard/pyromaniac-clipboard": {
+          "bytes": 1024506,
+          "files": 67,
+          "name": "Pyromaniac Clip Deck"
+        },
+        "colorscheme/pyromaniac-char": {
+          "bytes": 977910,
+          "files": 62,
+          "name": "Pyromaniac Char & Ember"
+        },
+        "desktop": {
+          "bytes": 8470965,
+          "files": 173,
+          "name": "Pyromaniac"
+        },
+        "dock/pyromaniac-dock": {
+          "bytes": 1044469,
+          "files": 67,
+          "name": "Pyromaniac Dock"
+        },
+        "launcher/pyromaniac-launcher": {
+          "bytes": 1018704,
+          "files": 69,
+          "name": "Pyromaniac Lighter Launcher"
+        },
+        "lockscreen/pyromaniac-lockscreen": {
+          "bytes": 1197484,
+          "files": 66,
+          "name": "Pyromaniac Burn Lock"
+        },
+        "notification/pyromaniac-notifications": {
+          "bytes": 997302,
+          "files": 67,
+          "name": "Pyromaniac Burning Cards"
+        },
+        "osd/pyromaniac-osd": {
+          "bytes": 1001593,
+          "files": 67,
+          "name": "Pyromaniac Match OSD"
+        },
+        "overview/pyromaniac-overview": {
+          "bytes": 1016115,
+          "files": 67,
+          "name": "Pyromaniac Desk Overview"
+        },
+        "polkit/pyromaniac-polkit": {
+          "bytes": 997964,
+          "files": 67,
+          "name": "Pyromaniac Auth Seal"
+        },
+        "powerMenu/pyromaniac-power-menu": {
+          "bytes": 994744,
+          "files": 67,
+          "name": "Pyromaniac Switchboard"
+        },
+        "preset/pyromaniac-default": {
+          "bytes": 978039,
+          "files": 62,
+          "name": "Pyromaniac"
+        },
+        "recording/pyromaniac-recording": {
+          "bytes": 988679,
+          "files": 67,
+          "name": "Pyromaniac Tally Lamp"
+        },
+        "settings/pyromaniac-settings": {
+          "bytes": 982287,
+          "files": 62,
+          "name": "Pyromaniac"
+        },
+        "wallpaperPicker/pyromaniac-wallpaper-picker": {
+          "bytes": 1238383,
+          "files": 68,
+          "name": "Pyromaniac Burning Hand"
+        }
+      },
+      "path": "subshells/pyromaniac",
+      "preview": "preview.webp",
+      "provides": {
+        "cheatsheet": [
+          "pyromaniac-cheatsheet"
+        ],
+        "clipboard": [
+          "pyromaniac-clipboard"
+        ],
+        "colorscheme": [
+          "pyromaniac-char"
+        ],
+        "dock": [
+          "pyromaniac-dock"
+        ],
+        "launcher": [
+          "pyromaniac-launcher"
+        ],
+        "lockscreen": [
+          "pyromaniac-lockscreen"
+        ],
+        "notification": [
+          "pyromaniac-notifications"
+        ],
+        "osd": [
+          "pyromaniac-osd"
+        ],
+        "overview": [
+          "pyromaniac-overview"
+        ],
+        "polkit": [
+          "pyromaniac-polkit"
+        ],
+        "powerMenu": [
+          "pyromaniac-power-menu"
+        ],
+        "preset": [
+          "pyromaniac-default"
+        ],
+        "recording": [
+          "pyromaniac-recording"
+        ],
+        "settings": [
+          "pyromaniac-settings"
+        ],
+        "wallpaperPicker": [
+          "pyromaniac-wallpaper-picker"
+        ]
+      },
+      "screenshots": [
+        "screenshots/desktop-city.webp",
+        "screenshots/control-center.webp",
+        "screenshots/launcher-ignite.webp",
+        "screenshots/launcher-cloud.webp",
+        "screenshots/overview-desk.webp",
+        "screenshots/settings-lighter.webp",
+        "screenshots/wallpaper-hand.webp",
+        "screenshots/clipboard-deck.webp",
+        "screenshots/power-switchboard.webp",
+        "screenshots/cheatsheet-keymap.webp",
+        "screenshots/osd-match.webp",
+        "screenshots/notification-card.webp"
+      ],
+      "summary": "a retro like subshell for the ones who like the fire by dodo",
+      "surface": "#1c1614",
+      "tags": [
+        "subshell",
+        "top",
+        "dock",
+        "retro",
+        "ps2",
+        "3d",
+        "pixel-art",
+        "launcher",
+        "overview",
+        "dark"
+      ],
+      "upstream": "",
+      "version": "1.0.0"
+    },
+    {
       "accent": "#cba6f7",
       "author": "ilyamiro",
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own.\n\nPorted by the Ryoku team.",
@@ -11136,7 +11317,7 @@
       "id": "valentines",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "2fda3598782f1980edc32fe22a02104e19be5a6f84df47b6076b5e1152d8ed99",
+      "manifestSha256": "927f0bb817bdd8f7b9c3c8f24903c1021f92fe5d464e410c629d29a22cb15562",
       "metadata": {
         "standaloneBar": true
       },
@@ -11145,92 +11326,92 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 3177107,
+          "bytes": 3178084,
           "files": 180,
           "name": "Valentines"
         },
         "cheatsheet/valentines-cheatsheet": {
-          "bytes": 2547284,
+          "bytes": 2548261,
           "files": 130,
           "name": "Valentines Keys Page"
         },
         "colorscheme/valentines-pink": {
-          "bytes": 2366024,
+          "bytes": 2367001,
           "files": 96,
           "name": "Valentines Black & Pink"
         },
         "desktop": {
-          "bytes": 4294027,
+          "bytes": 4295004,
           "files": 249,
           "name": "Valentines"
         },
         "desktopWidgets/valentines-widgets": {
-          "bytes": 2574704,
+          "bytes": 2575681,
           "files": 140,
           "name": "Valentines Widgets"
         },
         "dock/valentines-dock": {
-          "bytes": 2624158,
+          "bytes": 2625135,
           "files": 140,
           "name": "Valentines Dock"
         },
         "launcher/valentines-launcher": {
-          "bytes": 2634908,
+          "bytes": 2635885,
           "files": 139,
           "name": "Valentines VALEN-01 3D Synthesizer"
         },
         "lockscreen/valentines-lock": {
-          "bytes": 2637965,
+          "bytes": 2638942,
           "files": 145,
           "name": "Valentines Lock Screen"
         },
         "notification/valentines-notification": {
-          "bytes": 2560715,
+          "bytes": 2561692,
           "files": 132,
           "name": "Valentines Notifications"
         },
         "osd/valentines-osd": {
-          "bytes": 2550292,
+          "bytes": 2551269,
           "files": 132,
           "name": "Valentines OSD"
         },
         "overview/valentines-overview": {
-          "bytes": 2614568,
+          "bytes": 2615545,
           "files": 140,
           "name": "Valentines Overview"
         },
         "polkit/valentines-polkit": {
-          "bytes": 2564024,
+          "bytes": 2565001,
           "files": 137,
           "name": "Valentines Polkit"
         },
         "powerMenu/valentines-power": {
-          "bytes": 2572257,
+          "bytes": 2573234,
           "files": 136,
           "name": "Valentines Power Menu"
         },
         "preset/valentines-default": {
-          "bytes": 2365709,
+          "bytes": 2366686,
           "files": 96,
           "name": "Valentines"
         },
         "recording/valentines-recording": {
-          "bytes": 2541093,
+          "bytes": 2542070,
           "files": 131,
           "name": "Valentines Recording Pill"
         },
         "settings/valentines-settings": {
-          "bytes": 2367542,
+          "bytes": 2368519,
           "files": 96,
           "name": "Valentines"
         },
         "sidebar/valentines-control": {
-          "bytes": 2687245,
+          "bytes": 2688222,
           "files": 145,
           "name": "Valentines Control Center"
         },
         "wallpaperPicker/valentines-wallpapers": {
-          "bytes": 2586366,
+          "bytes": 2587343,
           "files": 140,
           "name": "Valentines Wallpapers"
         }

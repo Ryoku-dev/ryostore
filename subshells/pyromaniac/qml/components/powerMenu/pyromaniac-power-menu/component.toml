@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Switchboard"
+description = "Centered 5-switch CharMesh power menu with unified gliding selector, keyboard navigation (1-5/H/L), and a two-tap confirm fuse."
+preview = "qml/components/powerMenu/pyromaniac-power-menu/Preview.qml"

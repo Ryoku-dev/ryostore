@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Tally Lamp"
+description = "Compact CharMesh top-center recording indicator with pulsing ember REC lamp, elapsed timer, audio tag, pause/resume, and stop controls."
+preview = "qml/components/recording/pyromaniac-recording/Preview.qml"

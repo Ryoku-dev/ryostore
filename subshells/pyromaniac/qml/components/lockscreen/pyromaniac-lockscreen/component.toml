@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Burn Lock"
+description = "Cold Bayer-dithered Ryoku logo on a CharMesh desk that ignites and burns upward with every character of your password."
+preview = "qml/components/lockscreen/pyromaniac-lockscreen/Preview.qml"
