@@ -44,6 +44,26 @@
       "author": "carlos",
       "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
       "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "dc701235fca94125d7e9ec2544ff7e03e9154117",
+      "subject": "[subshells] Minflair 1.3.0: list the package window's shortcuts"
+    },
+    {
+      "author": "carlos",
+      "sha": "72bfb2daa7ee234011deeada0989bf0a43a88b6b",
+      "subject": "[subshells] Minflair 1.3.0: minflair's package window"
+    },
+    {
+      "author": "carlos",
+      "sha": "0c803eb28779b4bb1bb40db57ac899de7991a40b",
+      "subject": "[subshells] Minflair 1.2.1: Super+. opens minflair's own settings window"
+    },
+    {
+      "author": "carlos",
+      "sha": "256385f1976c0c79bad74d51bf97276391efebe0",
+      "subject": "[subshells] Minflair 1.2.0: upstream v2.6.0, the Edge bar, profiles and audio settings"
     }
   ],
   "schema": 1,
@@ -1157,6 +1177,24 @@
       "sha": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
       "subject": "Merge pull request #42 from t4lentles5/docs/video-tutorial",
       "url": "https://github.com/t4lentles5/minflair/commit/a0ac6e7990e40d3624ab02426b2032b0ec1235d9"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "d4f1f179c3dddbede5d8373c3460da73dbfec814",
+      "subject": "fix(battery): ignore device-scoped power supplies",
+      "url": "https://github.com/t4lentles5/minflair/commit/d4f1f179c3dddbede5d8373c3460da73dbfec814"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "b334bc858c0d2888966b03eef73a104cdb8be056",
+      "subject": "chore(release): bump version to 2.6.1 and update changelog",
+      "url": "https://github.com/t4lentles5/minflair/commit/b334bc858c0d2888966b03eef73a104cdb8be056"
+    },
+    {
+      "author": "t4lentles5",
+      "sha": "3307dceb2c4bd182d21dbf04a0a79f7ef7df0328",
+      "subject": "Merge pull request #48 from t4lentles5/release-2.6.1",
+      "url": "https://github.com/t4lentles5/minflair/commit/3307dceb2c4bd182d21dbf04a0a79f7ef7df0328"
     }
   ]
 }
