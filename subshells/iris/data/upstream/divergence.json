@@ -3111,6 +3111,10 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ansi/modules/ScreenTimePane.qml"
     },
+    "qml/inir/modules/ansi/modules/SignInForm.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ansi/modules/SignInForm.qml"
+    },
     "qml/inir/modules/ansi/modules/Skies.js": {
       "class": "identical",
       "upstream": "snowarch/inir-hub:families/ansi/modules/Skies.js"
@@ -6212,6 +6216,10 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/kit/NoticeBox.qml"
     },
+    "qml/inir/modules/ii/kit/PowerModes.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/kit/PowerModes.qml"
+    },
     "qml/inir/modules/ii/kit/ResourceCard.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/kit/ResourceCard.qml"
@@ -6394,6 +6402,10 @@
     "qml/inir/modules/ii/pill/LinkWifi.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/pill/LinkWifi.qml"
+    },
+    "qml/inir/modules/ii/pill/LinkWifiSignIn.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/pill/LinkWifiSignIn.qml"
     },
     "qml/inir/modules/ii/pill/Marquee.qml": {
       "class": "transformed-only",
@@ -7602,6 +7614,10 @@
     "qml/inir/modules/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/ii/sidebarRight/wifiNetworks/WifiNetworkItem.qml"
+    },
+    "qml/inir/modules/ii/sidebarRight/wifiNetworks/WifiSignInForm.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/ii/sidebarRight/wifiNetworks/WifiSignInForm.qml"
     },
     "qml/inir/modules/ii/sidebarRight/wifiNetworks/qmldir": {
       "class": "transformed-only",
@@ -9076,6 +9092,10 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/iris/components/IrisSegmented.qml"
     },
+    "qml/inir/modules/iris/components/IrisSignInForm.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/iris/components/IrisSignInForm.qml"
+    },
     "qml/inir/modules/iris/components/IrisSkin.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/iris/components/IrisSkin.qml"
@@ -10462,6 +10482,10 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/iris/stage/CardHeader.qml"
     },
+    "qml/inir/modules/iris/stage/IrisBatteryCard.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/iris/stage/IrisBatteryCard.qml"
+    },
     "qml/inir/modules/iris/stage/IrisCardContent.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/iris/stage/IrisCardContent.qml"
@@ -10610,6 +10634,10 @@
     "qml/inir/modules/iris/translations/zh_CN.json": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/iris/translations/zh_CN.json"
+    },
+    "qml/inir/modules/iris/wallpaper/IrisOnlineGallery.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/iris/wallpaper/IrisOnlineGallery.qml"
     },
     "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml": {
       "class": "transformed-only",
@@ -11217,13 +11245,17 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/nihil/control/NihilControl.qml"
     },
+    "qml/inir/modules/nihil/control/SignInForm.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/nihil/control/SignInForm.qml"
+    },
     "qml/inir/modules/nihil/control/qmldir": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/nihil/control/qmldir"
     },
     "qml/inir/modules/nihil/critical/NihilVerbs.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": 5,
       "upstream": "snowarch/inir-hub:families/nihil/critical/NihilVerbs.qml"
     },
     "qml/inir/modules/nihil/critical/ShellNihilCriticalPanels.qml": {
@@ -11847,6 +11879,10 @@
     "qml/inir/modules/nihil/translations/zh_CN.json": {
       "class": "identical",
       "upstream": "snowarch/inir-hub:families/nihil/translations/zh_CN.json"
+    },
+    "qml/inir/modules/nihil/wallpapers/NihilOnlineGallery.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/nihil/wallpapers/NihilOnlineGallery.qml"
     },
     "qml/inir/modules/nihil/wallpapers/NihilWallpapers.qml": {
       "class": "transformed-only",
@@ -13296,6 +13332,10 @@
       "class": "transformed-only",
       "upstream": "modules/shared/overview/OverviewNiriWidget.qml"
     },
+    "qml/inir/modules/shared/overview/OverviewTyping.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/shared/overview/OverviewTyping.qml"
+    },
     "qml/inir/modules/shared/overview/SearchBar.qml": {
       "class": "transformed-only",
       "upstream": "modules/shared/overview/SearchBar.qml"
@@ -13451,9 +13491,21 @@
       "class": "transformed-only",
       "upstream": "modules/shared/wallpaperLauncher/qmldir"
     },
+    "qml/inir/modules/shared/wallpaperSelector/CatalogMosaic.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/shared/wallpaperSelector/CatalogMosaic.qml"
+    },
+    "qml/inir/modules/shared/wallpaperSelector/CatalogPicture.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/shared/wallpaperSelector/CatalogPicture.qml"
+    },
     "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapers.qml": {
       "class": "transformed-only",
       "upstream": "modules/shared/wallpaperSelector/OnlineWallpapers.qml"
+    },
+    "qml/inir/modules/shared/wallpaperSelector/OnlineWallpapersContent.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/shared/wallpaperSelector/OnlineWallpapersContent.qml"
     },
     "qml/inir/modules/shared/wallpaperSelector/WallpaperCoverflow.qml": {
       "class": "transformed-only",
@@ -13585,6 +13637,14 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/actionCenter/WaffleActionCenter.qml"
     },
+    "qml/inir/modules/waffle/actionCenter/battery/BatteryControl.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/actionCenter/battery/BatteryControl.qml"
+    },
+    "qml/inir/modules/waffle/actionCenter/battery/qmldir": {
+      "class": "identical",
+      "upstream": "snowarch/inir-hub:families/waffle/actionCenter/battery/qmldir"
+    },
     "qml/inir/modules/waffle/actionCenter/bluetooth/BluetoothControl.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/actionCenter/bluetooth/BluetoothControl.qml"
@@ -13684,6 +13744,10 @@
     "qml/inir/modules/waffle/actionCenter/wifi/WWifiNetworkItem.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/actionCenter/wifi/WWifiNetworkItem.qml"
+    },
+    "qml/inir/modules/waffle/actionCenter/wifi/WWifiSignInForm.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/actionCenter/wifi/WWifiSignInForm.qml"
     },
     "qml/inir/modules/waffle/actionCenter/wifi/WifiControl.qml": {
       "class": "transformed-only",
@@ -15921,6 +15985,14 @@
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/critical/qmldir"
     },
+    "qml/inir/modules/waffle/gallery/WOnlineGallery.qml": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/gallery/WOnlineGallery.qml"
+    },
+    "qml/inir/modules/waffle/gallery/qmldir": {
+      "class": "transformed-only",
+      "upstream": "snowarch/inir-hub:families/waffle/gallery/qmldir"
+    },
     "qml/inir/modules/waffle/lock/WaffleLockSurface.qml": {
       "class": "transformed-only",
       "upstream": "snowarch/inir-hub:families/waffle/lock/WaffleLockSurface.qml"
@@ -17162,6 +17234,9 @@
     "qml/inir/scripts/lib/ipc.json": {
       "class": "adapter"
     },
+    "qml/inir/scripts/lib/wifi-sign-in.sh": {
+      "class": "adapter"
+    },
     "qml/inir/scripts/lyrics/lyrics.py": {
       "class": "adapter"
     },
@@ -17825,6 +17900,10 @@
       "class": "identical",
       "upstream": "services/network/WifiAccessPoint.qml"
     },
+    "qml/inir/services/network/WifiSignIn.qml": {
+      "class": "transformed-only",
+      "upstream": "services/network/WifiSignIn.qml"
+    },
     "qml/inir/services/network/qmldir": {
       "class": "transformed-only",
       "upstream": "services/network/qmldir"
@@ -17931,17 +18010,17 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1249,
+  "patchedLines": 1253,
   "revisions": {
-    "snowarch/iNiR": "6960beea35803e8cdd7a9015da1f7b765dee15b5",
-    "snowarch/inir-hub": "5beb1e7441b538a0bbf4b58b53d3f40bc6b933e4"
+    "snowarch/iNiR": "d4e20ca783e8545d8e404f2c17dc149a19ef64d9",
+    "snowarch/inir-hub": "238a02dee60f5b62329ac0b8d966ab594f1fe0a3"
   },
   "schema": 1,
   "summary": {
-    "adapter": 156,
-    "identical": 1507,
+    "adapter": 157,
+    "identical": 1508,
     "patched": 170,
     "ryoku-only": 141,
-    "transformed-only": 2539
+    "transformed-only": 2557
   }
 }

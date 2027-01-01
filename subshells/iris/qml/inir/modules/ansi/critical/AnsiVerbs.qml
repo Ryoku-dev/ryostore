@@ -16,6 +16,7 @@ QtObject {
             toggle: () => AnsiState.toggle("launcher"),
             open: () => AnsiState.open("launcher"),
             close: () => AnsiState.close(),
+            search: text => { AnsiState.query = text; AnsiState.show("launcher", "", "", -1, AnsiState.edge) },
             clipboardToggle: () => { GlobalStates.clipboardOpen = !GlobalStates.clipboardOpen },
             actionOpen: () => AnsiState.open("launcher")
         },

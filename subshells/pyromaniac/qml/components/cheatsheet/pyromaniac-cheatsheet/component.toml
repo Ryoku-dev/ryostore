@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Key Map"
+description = "Searchable two-column CharMesh shortcut sheet for Ryoku platform chords, Pyromaniac overlays, and system controls."
+preview = "qml/components/cheatsheet/pyromaniac-cheatsheet/Preview.qml"

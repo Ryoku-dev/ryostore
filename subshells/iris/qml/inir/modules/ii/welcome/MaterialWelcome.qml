@@ -214,13 +214,13 @@ Item {
                 "material.bar.m3.layoutMode": "custom",
                 "material.bar.m3.layouts.leftLayout": ["leftSidebarButton", "workspaces"],
                 "material.bar.m3.layouts.middleLayout": ["docktoPanel"],
-                "material.bar.m3.layouts.rightLayout": ["clockWidget", "systemIcons", "rightSidebarButton"]
+                "material.bar.m3.layouts.rightLayout": ["clockWidget", "systemIcons", "batteryIndicator", "rightSidebarButton"]
             }
         return {
             "material.bar.m3.layoutMode": "compact",
             "material.bar.m3.layouts.leftLayout": ["leftSidebarButton", "media", "workspaces"],
             "material.bar.m3.layouts.middleLayout": ["docktoPanel"],
-            "material.bar.m3.layouts.rightLayout": ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "rightSidebarButton"]
+            "material.bar.m3.layouts.rightLayout": ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "batteryIndicator", "rightSidebarButton"]
         }
     }
 
@@ -271,7 +271,7 @@ Item {
                 "material.bar.m3.layoutMode": "custom",
                 "material.bar.m3.layouts.leftLayout": ["leftSidebarButton", "workspaces"],
                 "material.bar.m3.layouts.middleLayout": ["docktoPanel"],
-                "material.bar.m3.layouts.rightLayout": ["clockWidget", "systemIcons", "rightSidebarButton"],
+                "material.bar.m3.layouts.rightLayout": ["clockWidget", "systemIcons", "batteryIndicator", "rightSidebarButton"],
                 "news.enable": false,
                 "wallhaven.enable": false,
                 "ytmusic.enable": false,
@@ -311,7 +311,7 @@ Item {
                 "material.bar.m3.layoutMode": "compact",
                 "material.bar.m3.layouts.leftLayout": ["leftSidebarButton", "media", "workspaces"],
                 "material.bar.m3.layouts.middleLayout": ["docktoPanel"],
-                "material.bar.m3.layouts.rightLayout": ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "rightSidebarButton"],
+                "material.bar.m3.layouts.rightLayout": ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "batteryIndicator", "rightSidebarButton"],
                 "news.enable": true,
                 "wallhaven.enable": true,
                 "ytmusic.enable": true,
@@ -361,7 +361,7 @@ Item {
             "material.bar.m3.layoutMode": "compact",
             "material.bar.m3.layouts.leftLayout": ["leftSidebarButton", "media", "workspaces"],
             "material.bar.m3.layouts.middleLayout": ["docktoPanel"],
-            "material.bar.m3.layouts.rightLayout": ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "rightSidebarButton"],
+            "material.bar.m3.layouts.rightLayout": ["utilButtons", "weatherBar", "clockWidget", "systemIcons", "batteryIndicator", "rightSidebarButton"],
             "news.enable": true,
             "wallhaven.enable": true,
             "ytmusic.enable": false,

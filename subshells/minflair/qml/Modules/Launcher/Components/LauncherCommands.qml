@@ -19,8 +19,8 @@ QtObject {
         "keywords": ["keybinds", "keybindings", "shortcuts", "atajos", "teclas"]
     }, {
         "name": "Package Manager",
-        "subtitle": "Ryoku Settings",
-        "verb": ["ryoku-shell", "hub", "open", "installed-apps"],
+        "subtitle": "Minflair",
+        "widgetId": "packagemanager",
         "keywords": ["package", "packages", "paquetes", "pacman", "yay", "install", "instalar"]
     }, {
         "name": "Pomodoro",

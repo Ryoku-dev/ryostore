@@ -60,6 +60,18 @@ class HakuSpaceAdapters(unittest.TestCase):
             self.assertEqual('{"a": 1}', new.read_text())
             self.assertEqual(["settings.json"], [f.name for f in new.parent.iterdir()])
 
+    def test_every_wallpaper_change_choice_picks_a_way_that_is_drawn(self):
+        qml = (ITEM / "qml/components/bar/hakuspace/WallpaperTransitions.qml").read_text()
+        pick = re.search(r"    function pick\(.*?\n    }\n", qml, re.S)[0].replace("(chosen: string): string", "(chosen)")
+        pages = json.loads((ITEM / "data/settings/hakuspace-settings.json").read_text())["pages"]
+        row = next(r for p in pages for r in p["rows"] if r["id"] == "wallpaperTransition")
+        choices = [o["value"] for o in row["options"] if o["value"] != "ryoku"]
+        script = pick + f"JSON.stringify({choices!r}.map(c => [...new Set(Array.from({{length: 400}}, () => pick(c)))].sort()))"
+        out = subprocess.run(["node", "-p", script], capture_output=True, text=True, check=True).stdout
+        drawn = dict(zip(choices, json.loads(out)))
+        self.assertEqual({"fade": ["fade"], "wipe": ["bottom", "left", "right", "top"], "grow": ["any", "center", "outer"],
+                          "random": ["any", "bottom", "center", "fade", "left", "outer", "right", "top"]}, drawn)
+
     def test_the_agent_is_only_ever_the_pinned_commit(self):
         # "Update" failed on an unset variable, and would have installed the newest unread commit.
         script = ITEM / "qml/hakuspace/services/agent-repo.sh"

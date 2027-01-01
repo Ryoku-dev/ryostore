@@ -23,6 +23,7 @@ Ryoku, so it runs on niri, Hyprland and Umbriel alike.
 | Notification banner | notification | `minflair-notifications` |
 | Volume, microphone and brightness pill | osd | `minflair-osd` |
 | Recording pill | recording | `minflair-recording` |
+| Package window, on editions with the AUR: "Package Manager" in the launcher or "Update" in the dashboard | full subshell or bar; the launcher alone opens Ryoku Settings instead | |
 | Pomodoro window | full-subshell extras | |
 | Default and Default Light palettes | colorscheme | `minflair-default`, `minflair-default-light` |
 | Bar, effects, integrations and lock options | settings | `minflair-settings` |
@@ -42,12 +43,16 @@ upstream draws them; with another bar each opens as upstream's own floating
 window. The bar draws its own notifications, OSD and recording pill in its
 notch, so it owns those surfaces while it is active.
 
+The package window installs, removes and updates in a terminal, through Ryoku's
+own helpers. Installing an app brings the system up to date first
+(`ryoku-pkg-add` does that), so even a small app can take a while.
+
 ## Folder map
 
 ```text
 qml/
 ├── bar/Main.qml          bar entry (upstream shell.qml's surfaces)
-├── extras/Main.qml       Pomodoro window for the full subshell
+├── extras/Main.qml       package and Pomodoro windows for the full subshell
 ├── components/<kind>/<id>/Main.qml   one Ryoku contribution each
 ├── Core/                 upstream Core: Theme, Constants, Services, Windows, Components, Utils
 ├── Modules/              upstream Modules (Bar, Launcher, Clipboard, ...)
@@ -105,7 +110,7 @@ bind them in Settings > Windows > Keyboard shortcuts. See
 ## Not included
 
 Upstream's installer and CLI, its dotfiles for other apps, its theme pipeline
-and system scripts, and its package manager. See `NOTICE`. Also left out,
+and system scripts. See `NOTICE`. Also left out,
 because Ryoku already does it:
 
 - wallpaper drawing, transitions and shuffle (Ryogami);

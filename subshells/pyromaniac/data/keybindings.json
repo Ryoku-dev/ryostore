@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; opens Pyromaniac settingsWindow (qml/settings/Main.qml).",
+      "status": "platform"
+    },
+    {
+      "id": "pyromaniac.ipc.scene.0",
+      "sourceId": "c0237aaaf81f6e15",
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "pyromaniac",
+        "<method>"
+      ],
+      "status": "ported",
+      "reason": "Subshell IPC handler invoked by Ryoku/bar actions; no global key registration."
+    },
+    {
+      "id": "pyromaniac.ipc.bar.0",
+      "sourceId": "b4f4b0d76bafd45f",
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "pyromaniac",
+        "<method>"
+      ],
+      "status": "ported",
+      "reason": "Fallback bar IPC handler when Scene.qml is not mounted; no global key registration."
+    }
+  ],
+  "sources": [
+    {
+      "path": "qml/Scene.qml",
+      "sha256": "53ea38591f826612ff7044d3e7639db8d484bf386ca295778e198f54d249690d",
+      "inventory": [
+        {
+          "id": "c0237aaaf81f6e15",
+          "source": "qml/Scene.qml",
+          "line": 134,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "root.primary ? \"pyromaniac\" : \"\""
+        }
+      ]
+    },
+    {
+      "path": "qml/components/bar/pyromaniac/Main.qml",
+      "sha256": "26432dcd267c977d4d9cb30f34fe4bf4f469f4e50c21719e1774a19fa9a4a6b9",
+      "inventory": [
+        {
+          "id": "b4f4b0d76bafd45f",
+          "source": "qml/components/bar/pyromaniac/Main.qml",
+          "line": 103,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "pyromaniac"
+        }
+      ]
+    }
+  ]
+}

@@ -46,7 +46,7 @@ Scope {
             anchors { top: true; bottom: true; left: true; right: true }
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.namespace: "quickshell:ansi-edit"
-            WlrLayershell.keyboardFocus: desk.keyed && !PolkitService.active ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+            WlrLayershell.keyboardFocus: desk.keyed && !PolkitService.active && !GlobalStates.filePickerOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             component Hit: Item {
                 property rect at: Qt.rect(0, 0, 0, 0)
                 x: at.x

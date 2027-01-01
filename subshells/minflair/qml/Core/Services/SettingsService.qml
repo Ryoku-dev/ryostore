@@ -22,6 +22,26 @@ Item {
     id: settingsService
 
     property bool settingsLoaded: false
+    // The package manager: the page it opens on, and the command it reads package details with.
+    property string packageManagerMode: "install"
+
+    // pacman says "308.14 MiB" and "1747.06 KiB"; people read "308 MiB" and "1.7 MiB".
+    function roundSize(text) {
+        const match = /^([0-9.]+) (B|KiB|MiB|GiB)$/.exec(String(text).trim());
+        if (!match)
+            return text;
+        const units = ["B", "KiB", "MiB", "GiB"];
+        let size = Number(match[1]);
+        let unit = units.indexOf(match[2]);
+        while (size >= 1000 && unit < 3) {
+            size /= 1024;
+            unit++;
+        }
+        return (size >= 10 ? Math.round(size) : size.toFixed(1).replace(/\.0$/, "")) + " " + units[unit];
+    }
+    property string aurHelper: ""
+    // The package window reads with the Arch tools: it is offered on Arch editions only.
+    property bool packageWindowHere: false
     property int clipboardMaxItems: 100
     readonly property var enabledKbLayouts: RyokuUi.Wm.keyboardLayouts
     property string githubUsername: ""
@@ -333,6 +353,26 @@ Item {
 
     // umask 077 applies to the temporary file too, so the token is never
     // readable by another user; the value arrives on stdin.
+    Process {
+        command: ["ryoku-host", "capabilities"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    settingsService.packageWindowHere = JSON.parse(text).aur.supported === true;
+                } catch (e) {}
+            }
+        }
+    }
+
+    Process {
+        command: ["sh", "-c", "command -v paru || command -v yay || ryoku-host pkgmgr"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: settingsService.aurHelper = text.trim()
+        }
+    }
+
     Process {
         id: tokenWriter
 

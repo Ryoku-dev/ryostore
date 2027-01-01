@@ -54,13 +54,20 @@ decision for every upstream shortcut and IPC target.
 
 HakuSpace's settings live in `~/.config/ryoku/subshells/hakuspace/settings.json`
 (upstream's `hikai-shell.json` document, plus the Taskbar layout, launcher pin
-and font). Hub renders them on its Subshell settings page from
+and font). Super+. opens HakuSpace's own settings window, and Hub renders the
+same file on its Subshell settings page from
 `data/settings/hakuspace-settings.json`. Idle, light and dark, and notification
 popups and their timing are Ryoku's and are not offered here.
 
 The Cava underbar is off until you turn it on (Status Bar page, Underbar). It
 draws Ryoku's spectrum along the edge you pick, behind your windows, while
 HakuSpace's bar is up.
+
+While HakuSpace's bar is up, a new picture takes over the way upstream's does
+with awww: a random way each time, over three seconds. The Look page's
+Wallpaper row picks one kind, or Ryoku's own change. awww's wave and angled wipe
+are not drawn, and a Ryoku that does not hand the change to the item changes as
+it always does.
 
 Interface sounds are off until you turn them on (Sounds page). While they are on,
 one small Python process from the item plays them; it uses no network.
@@ -84,7 +91,6 @@ captures replace them.
 
 Ryoku already does these, so the item does not:
 
-- upstream's settings window (its settings are on Hub's Subshell settings page);
 - upstream's own widget grid and drawer (Ryoku's widget editor places them);
 - desktop icons and random wallpaper, and the Classic (Waybar) mode.
 

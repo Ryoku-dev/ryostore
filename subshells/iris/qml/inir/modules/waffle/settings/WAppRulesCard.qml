@@ -44,6 +44,10 @@ ColumnLayout {
     function screenName(name: string): string {
         return CompositorConfig.screenName(CompositorConfig.outputs.find(out => out.name === name) ?? { name: name })
     }
+    readonly property var calls: [
+        { displayName: Translation.tr("As usual"), value: "" }, { displayName: Translation.tr("Comes forward"), value: "focus" },
+        { displayName: Translation.tr("Only a mark"), value: "mark" }
+    ]
     // The rule in a line: what differs from a window of any other app.
     function sayOf(rule: var): string {
         if (!rule) return ""
@@ -56,6 +60,8 @@ ColumnLayout {
         if (String(rule.screen ?? "").length > 0) parts.push(root.screenName(rule.screen))
         if (Number(rule.opacity ?? 1) < 1) parts.push(`${Math.round(Number(rule.opacity) * 100)} %`)
         if (rule.hidden) parts.push(Translation.tr("Left out of captures"))
+        if (rule.attention) parts.push(root.calls.find(entry => entry.value === rule.attention)?.displayName ?? "")
+        if (rule.grab) parts.push(Translation.tr("Keeps the pointer inside"))
         if (String(rule.title ?? "").length > 0) parts.push(Translation.tr("Titled “%1”").arg(rule.title))
         return parts.join(" · ") || Translation.tr("As usual")
     }
@@ -371,6 +377,25 @@ ColumnLayout {
                     description: Translation.tr("Screenshots, recordings and screen sharing show a blank where its windows are.")
                     checked: root.current?.hidden === true
                     onToggled: checked => { if (root.current && checked !== (root.current.hidden === true)) root.change({ hidden: checked }) }
+                }
+                WSettingsDropdown {
+                    cardStyle: "item"
+                    enableSettingsSearch: false
+                    visible: root.rules?.has("attention") === true
+                    label: Translation.tr("When it asks for attention")
+                    description: Translation.tr("A link opened, a new message. As usual lets Niri decide.")
+                    options: root.calls
+                    currentValue: String(root.current?.attention ?? "")
+                    onSelected: newValue => root.change({ attention: newValue })
+                }
+                WSettingsSwitch {
+                    cardStyle: "item"
+                    enableSettingsSearch: false
+                    visible: root.rules?.has("grab") === true
+                    label: Translation.tr("Keeps the pointer inside")
+                    description: Translation.tr("While it has the focus, for games that let it slip to the other screen.")
+                    checked: root.current?.grab === true
+                    onToggled: checked => { if (root.current && checked !== (root.current.grab === true)) root.change({ grab: checked }) }
                 }
                 WSettingsTextField {
                     cardStyle: "item"

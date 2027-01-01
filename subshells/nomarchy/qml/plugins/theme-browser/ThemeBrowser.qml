@@ -55,8 +55,11 @@ Item {
   readonly property color accent: Commons.Color.menu.selectedText
   readonly property string fontFamily: Style.font.menuFamily
 
+  // {"search": "dune"} opens it on what was typed in the theme picker.
   function open(payload) {
-    searchInput.text = ""
+    var args = {}
+    try { args = JSON.parse(payload || "{}") || {} } catch (e) {}
+    searchInput.text = String(args.search || "")
     mode = "all"
     error = ""
     opened = true
@@ -183,13 +186,8 @@ Item {
       onRead: function(line) { root.readProgress(line) }
     }
     onExited: function(exitCode) {
-      if (exitCode === 0) {
-        root.dismiss()
-        return
-      }
-
       var reason = /^Error: (.+)$/m.exec(applyOutput.text)
-      root.error = reason ? reason[1] : I18n.t("themeBrowser.applyFailed")
+      if (exitCode !== 0) root.error = reason ? reason[1] : I18n.t("themeBrowser.applyFailed")
       installedProc.running = true
     }
   }

@@ -118,7 +118,7 @@ Scope {
         anchors { top: true; bottom: true; left: true; right: true }
         WlrLayershell.namespace: "quickshell:nihil-sheet"
         WlrLayershell.layer: stage.overlaid ? WlrLayer.Overlay : WlrLayer.Top
-        WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None
+        WlrLayershell.keyboardFocus: PolkitService.active || GlobalStates.filePickerOpen ? WlrKeyboardFocus.None
             : stage.interactive || stage.overviewHere ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         mask: stage.interactive ? null : rest
 

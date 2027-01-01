@@ -56,7 +56,7 @@ Scope {
         exclusiveZone: 0
         WlrLayershell.namespace: "quickshell:wactionCenter"
         WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : visible
+        WlrLayershell.keyboardFocus: PolkitService.active || GlobalStates.filePickerOpen ? WlrKeyboardFocus.None : visible
             ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         color: "transparent"
         BackgroundEffect.blurRegion: CompositorService.blurRegions && Lattice.blurs ? content.blurRegion : null

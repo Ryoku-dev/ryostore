@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Burning Hand"
+description = "Fanned scrolling deck of wallpapers held above a PS2 hand where every non-focused card chars and burns around the edges, wired with core Ryogami actions."
+preview = "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Preview.qml"

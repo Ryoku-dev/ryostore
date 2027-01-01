@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Burning Cards"
+description = "Low-poly CharMesh notification cards rimmed in pixel fire that licks strictly outside the card frame so text stays razor sharp, with a burning countdown fuse."
+preview = "qml/components/notification/pyromaniac-notifications/Preview.qml"

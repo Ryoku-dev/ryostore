@@ -1400,7 +1400,7 @@ Item {
             id: bubbleHover
             cursorShape: Qt.PointingHandCursor
             onHoveredChanged: {
-                if (bubble.kind !== "controls" && bubble.kind !== "battery") return
+                if (bubble.kind !== "controls" && (bubble.kind !== "battery" || root.opensCards)) return
                 if (bubbleHover.hovered) root.controlIntentSlot = bubble.slot
                 else if (root.controlIntentSlot === bubble.slot) root.controlIntentSlot = ""
             }

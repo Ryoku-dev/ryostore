@@ -15,7 +15,12 @@ Card {
     readonly property bool isUpdating: UpdateService.isSystemUpdating
 
     function runUpdate() {
-        Quickshell.execDetached(["ryoku-shell", "hub", "open", "updates"]);
+        if (!SettingsService.packageWindowHere) {
+            Quickshell.execDetached(["ryoku-shell", "hub", "open", "updates"]);
+            return;
+        }
+        SettingsService.packageManagerMode = "update";
+        AppState.openWidget("packagemanager");
     }
 
     backgroundColor: Theme.bgTertiary

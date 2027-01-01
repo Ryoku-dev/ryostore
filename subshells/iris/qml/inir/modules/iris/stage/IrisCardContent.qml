@@ -64,7 +64,8 @@ Item {
         case "anime": return IrisStyle.identity.pink
         case "watching": return IrisStyle.identity.pink
         case "shellUpdate": return IrisStyle.secondaryAccent
-        case "vpn": return IrisStyle.identity.green
+        case "vpn":
+        case "battery": return IrisStyle.identity.green
         default: return IrisStyle.wallpaperLight
         }
     }
@@ -100,6 +101,7 @@ Item {
             case "watching": return watchingCard
             case "shellUpdate": return shellUpdateCard
             case "vpn": return vpnCard
+            case "battery": return batteryCard
             default: return null
             }
         }
@@ -1332,6 +1334,10 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
             }
         }
+    }
+    Component {
+        id: batteryCard
+        IrisBatteryCard { light: root.light }
     }
     Component {
         id: watchingCard

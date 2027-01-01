@@ -599,7 +599,7 @@ Scope {
         WlrLayershell.namespace: root.isLeftEdge
             ? "quickshell:sidebarLeft" : "quickshell:sidebarRight"
         WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.keyboardFocus: PolkitService.active ? WlrKeyboardFocus.None : ShellEditSession.active
+        WlrLayershell.keyboardFocus: PolkitService.active || GlobalStates.filePickerOpen ? WlrKeyboardFocus.None : ShellEditSession.active
             || !root.roleOpen || root.roleHoldOpen
             ? WlrKeyboardFocus.None
             : root.otherRoleOpen ? WlrKeyboardFocus.OnDemand
@@ -786,9 +786,9 @@ Scope {
         CompositorFocusGrab {
             windows: [sidebarRoot]
             active: !ShellEditSession.active && CompositorService.isHyprland
-                && sidebarRoot.visible && !root.roleHoldOpen && !root.otherRoleOpen
+                && sidebarRoot.visible && !root.roleHoldOpen && !root.otherRoleOpen && !GlobalStates.filePickerOpen
             onCleared: () => {
-                if (!active && !root.roleHoldOpen)
+                if (!active && !root.roleHoldOpen && !GlobalStates.filePickerOpen)
                     sidebarRoot.hide()
             }
         }

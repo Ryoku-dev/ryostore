@@ -268,7 +268,7 @@ Item {
 
     if (ImagePickerModel.isMore(path)) {
       cancel()
-      shell.summon("omarchy.theme-browser", "{}")
+      shell.summon("omarchy.theme-browser", JSON.stringify({ search: filterText }))
       return
     }
 

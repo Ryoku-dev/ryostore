@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Matchbox"
+description = "Right-edge 3D matchbox control menu with a pulled-out burning match across Audio, Network, Bluetooth, Focus, Power, and Session + Notifications."
+preview = "qml/components/sidebar/pyromaniac-sidebar/Preview.qml"

@@ -15,7 +15,7 @@ import inir.modules.common.pill
  * WLAN drill-in for the link surface: back chevron, wifi enable toggle and the
  * live network list sorted by signal strength. Security and known-profile
  * ground truth come from nmcli; clicking a secured unknown network expands an
- * inline password row that connects through `nmcli dev wifi connect`. The pill
+ * inline password row that connects through Network. The pill
  * body provides the surface material, so this item draws no background.
  */
 Item {
@@ -69,20 +69,37 @@ Item {
      * the delegate's network object under it on a rescan.
      */
     property string pwDraft: ""
-    property string pendingPw: ""
-    property string attemptSsid: ""
-    property bool attemptWasKnown: false
 
     implicitHeight: hsBlock.y + hsBlock.height
 
     function isSecured(ssid) {
-        var sec = securityMap[ssid];
+        var sec = securityMap[ssid] ?? Network.wifiNetworks.find(ap => ap.ssid === ssid)?.security;
         return sec !== undefined && sec !== "" && sec !== "--";
     }
 
     function refresh() {
         secProc.running = true;
         profProc.running = true;
+        Network.refreshActiveNetworkDetails();
+    }
+
+    /**
+     * The network when it is WPA2/WPA3-Enterprise, null otherwise. Network joins
+     * those and holds the form for their login.
+     */
+    function enterpriseOf(ssid) {
+        return Network.wifiNetworks.find(ap => ap.ssid === ssid && ap.enterprise) ?? null;
+    }
+
+    Connections {
+        target: Network
+        enabled: root.active
+        function onWifiConnectTargetChanged() {
+            if (Network.wifiConnectTarget)
+                return;
+            root.refresh();
+            Qt.callLater(root.settle);
+        }
     }
 
     /**
@@ -107,6 +124,12 @@ Item {
         if (!net)
             return;
         var ssid = net.name || "";
+        var login = enterpriseOf(ssid);
+        if (login && login.askingPassword) {
+            Network.cancelWifi(login);
+            expandedSsid = "";
+            return;
+        }
         if (expandedSsid === ssid && ssid.length) {
             expandedSsid = "";
             return;
@@ -115,6 +138,11 @@ Item {
             connectFailed = false;
             pwDraft = "";
             expandedSsid = ssid;
+            return;
+        }
+        if (login) {
+            expandedSsid = "";
+            Network.connectToWifiNetwork(login);
             return;
         }
         if (!isSecured(ssid)) {
@@ -137,6 +165,11 @@ Item {
         if (!net)
             return;
         expandedSsid = "";
+        var login = enterpriseOf(net.name || "");
+        if (login) {
+            Network.connectToWifiNetwork(login);
+            return;
+        }
         if (typeof net.connect === "function")
             net.connect();
         refresh();
@@ -192,20 +225,33 @@ Item {
     }
 
     /**
-     * Connects via `nmcli --ask`, feeding the password through stdin so the
-     * secret never appears in the process command line (`/proc/<pid>/cmdline`
-     * is world-readable for the whole connection attempt).
+     * Joins a network with the password typed in its row, through Network.
      */
     function connectWithPassword(ssid, pw) {
-        if (connProc.running || !pw.length)
+        var ap = Network.wifiNetworks.find(ap => ap.ssid === ssid);
+        if (!ap || !pw.length || Network.wifiConnectTarget)
             return;
         connecting = true;
         connectFailed = false;
-        attemptSsid = ssid;
-        attemptWasKnown = knownProfiles[ssid] === true;
-        pendingPw = pw;
-        connProc.command = ["nmcli", "--ask", "dev", "wifi", "connect", ssid];
-        connProc.running = true;
+        Network.changePassword(ap, pw);
+    }
+
+    /**
+     * The end of that try: Network asks again when the password was refused.
+     */
+    function settle() {
+        if (!connecting)
+            return;
+        connecting = false;
+        var refused = Network.wifiNetworks.find(ap => ap.ssid === expandedSsid && ap.askingPassword);
+        connectFailed = refused !== undefined;
+        if (refused) {
+            // This row keeps its own draft.
+            Network.cancelWifi(refused);
+            return;
+        }
+        expandedSsid = "";
+        pwDraft = "";
     }
 
     /**
@@ -400,42 +446,6 @@ Item {
         }
     }
 
-    Process {
-        id: connProc
-        stdinEnabled: true
-        stdout: StdioCollector {}
-        stderr: StdioCollector {}
-        onStarted: {
-            write(root.pendingPw + "\n");
-            root.pendingPw = "";
-        }
-        onExited: function(exitCode) {
-            root.connecting = false;
-            if (exitCode === 0) {
-                root.expandedSsid = "";
-                root.pwDraft = "";
-                root.connectFailed = false;
-                root.refresh();
-            } else {
-                root.connectFailed = true;
-                if (!root.attemptWasKnown && root.attemptSsid.length) {
-                    cleanupProc.command = ["nmcli", "connection", "delete", "id", root.attemptSsid];
-                    cleanupProc.running = true;
-                }
-            }
-        }
-    }
-
-    /**
-     * A failed `nmcli dev wifi connect` still leaves a connection profile
-     * named after the SSID behind; without deleting it the network would be
-     * treated as known on the next click and silently fail forever.
-     */
-    Process {
-        id: cleanupProc
-        onExited: root.refresh()
-    }
-
     /**
      * Drops a saved profile on Forget. The list refreshes on exit so the row
      * loses its known/connected state and its lock falls back to dim.
@@ -603,7 +613,9 @@ Item {
         anchors.topMargin: 8 * root.s
         anchors.left: parent.left
         anchors.right: parent.right
-        height: root.wifiOn ? Math.min(Math.max(netCol.implicitHeight, 26 * root.s), 280 * root.s) : 0
+        height: root.wifiOn ? Math.min(Math.max(netCol.implicitHeight, 26 * root.s), (asked ? 480 : 280) * root.s) : 0
+        // A login with its options open needs the room.
+        readonly property bool asked: Network.wifiNetworks.some(ap => ap.askingPassword && ap.signIn?.more)
 
         Text {
             anchors.centerIn: parent
@@ -619,6 +631,11 @@ Item {
             anchors.fill: parent
             contentHeight: netCol.implicitHeight
             clip: true
+
+            function reveal(item) {
+                contentY = Math.max(0, Math.min(item.y, Math.max(contentY, item.y + item.height - height)));
+            }
+
             boundsBehavior: Flickable.StopAtBounds
 
             Column {
@@ -637,8 +654,9 @@ Item {
                         readonly property bool secured: root.isSecured(ssid)
                         readonly property bool known: root.knownProfiles[ssid] === true
                         readonly property bool expanded: ssid.length > 0 && root.expandedSsid === ssid
+                        readonly property var login: root.enterpriseOf(ssid)
                         readonly property bool confirming: expanded && (isActive || known)
-                        readonly property bool asking: expanded && !confirming
+                        readonly property bool asking: expanded && !confirming && login === null
                         width: netCol.width
                         spacing: 2 * root.s
 
@@ -648,7 +666,7 @@ Item {
                             pwField.forceActiveFocus();
                         }
 
-                        onExpandedChanged: if (asking) Qt.callLater(syncPwField)
+                        onAskingChanged: if (asking) Qt.callLater(syncPwField)
                         Component.onCompleted: if (asking) Qt.callLater(syncPwField)
 
                         Rectangle {
@@ -774,7 +792,7 @@ Item {
                                 Rectangle {
                                     id: revealBtn
                                     anchors.verticalCenter: parent.verticalCenter
-                                    visible: netItem.known
+                                    visible: netItem.known && netItem.login === null
                                     readonly property bool shown: root.revealedSsid === netItem.ssid
                                     width: revealLabel.implicitWidth + 22 * root.s
                                     height: 28 * root.s
@@ -890,6 +908,26 @@ Item {
                                 font.pixelSize: 11.5 * root.s
                                 font.weight: Font.Medium
                             }
+                        }
+
+                        Loader {
+                            active: netItem.login !== null && netItem.login.askingPassword
+                            visible: active
+                            width: parent.width
+                            onHeightChanged: if (active) Qt.callLater(netFlick.reveal, netItem)
+                            sourceComponent: LinkWifiSignIn {
+                                s: root.s
+                                network: netItem.login
+                            }
+                        }
+
+                        Text {
+                            visible: netItem.login !== null && Network.wifiConnectTarget === netItem.login
+                            text: Translation.tr("Connecting…")
+                            color: PillTheme.faint
+                            font.family: PillTheme.font
+                            font.pixelSize: 10.5 * root.s
+                            leftPadding: 10 * root.s
                         }
 
                         Item {

@@ -55,6 +55,8 @@ Item {
     signal openWidget(string widgetId)
     // Whether the settings window is up, for Super+. to close what it or the bar opened.
     property bool settingsShown: false
+    // Everything that could show the package window; see PackageWindow.
+    property var packageHosts: []
 
     function switchBarStyle(style) {
         if (style === selectedBarStyle)

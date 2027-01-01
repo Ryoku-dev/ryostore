@@ -1125,14 +1125,6 @@
       "status": "excluded"
     },
     {
-      "chord": "SUPER+SHIFT+CODE:201",
-      "command": [],
-      "id": "upstream-01bae73a42d6111f",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
-      "sourceId": "01bae73a42d6111f",
-      "status": "excluded"
-    },
-    {
       "chord": "SUPER+CTRL+E",
       "command": [],
       "id": "upstream-ebc999ae46ebd8cd",
@@ -1162,6 +1154,14 @@
       "id": "upstream-e3bdc6bb95d10c7f",
       "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
       "sourceId": "e3bdc6bb95d10c7f",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+CODE:201",
+      "command": [],
+      "id": "upstream-98b850f74b3fce35",
+      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "sourceId": "98b850f74b3fce35",
       "status": "excluded"
     },
     {
@@ -2778,7 +2778,7 @@
         }
       ],
       "path": "shell/shell.qml",
-      "sha256": "f1434e843f2c06f10c33e15bf1339ebfa5f4086042803c6a1ea79f3ecde5b696"
+      "sha256": "e95197c97edb2f13948517f7f902e636f0f36f0bd57f0e4242666c4c783898c1"
     },
     {
       "inventory": [
@@ -4091,37 +4091,37 @@
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
-          "chord": "SUPER+SHIFT+CODE:201",
-          "definition": "o.bind(\"SUPER + SHIFT + code:201\", \"Omi\", \"omarchy-voice toggle\")",
-          "id": "01bae73a42d6111f",
-          "line": 6,
-          "source": "default/hypr/bindings/utilities.lua"
-        },
-        {
           "chord": "SUPER+CTRL+E",
           "definition": "o.bind(\"SUPER + CTRL + E\", \"Emojis\", { panel = \"omarchy.emojis\" })",
           "id": "ebc999ae46ebd8cd",
-          "line": 7,
+          "line": 6,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+C",
           "definition": "o.bind(\"SUPER + CTRL + C\", \"Capture menu\", { menu = \"capture\" })",
           "id": "9c7f6d00039ea7d1",
-          "line": 8,
+          "line": 7,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+O",
           "definition": "o.bind(\"SUPER + CTRL + O\", \"Toggle menu\", { menu = \"toggle\" })",
           "id": "4cde61563bbec61c",
-          "line": 9,
+          "line": 8,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+H",
           "definition": "o.bind(\"SUPER + CTRL + H\", \"Hardware menu\", { menu = \"hardware\" })",
           "id": "e3bdc6bb95d10c7f",
+          "line": 9,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SUPER+SHIFT+CODE:201",
+          "definition": "o.bind(\"SUPER + SHIFT + code:201\", \"Omarchy menu\", { menu = \"root\" })",
+          "id": "98b850f74b3fce35",
           "line": 10,
           "source": "default/hypr/bindings/utilities.lua"
         },
@@ -4540,7 +4540,7 @@
         }
       ],
       "path": "default/hypr/bindings/utilities.lua",
-      "sha256": "c9625ab9339a6691bfb90e36dc0c96026ff461151f133e96e13bb90c2712876a"
+      "sha256": "d42dd02c56d1ba679f406eff5b1988d197ba302279528d4b806816443b7cd281"
     },
     {
       "inventory": [],
@@ -4806,7 +4806,7 @@
         }
       ],
       "path": "shell/plugins/menu/MenuModel.js",
-      "sha256": "355b41c66c289b08b908442e5e9b461159ec6189239ff9ac5be09f7b17d5b273"
+      "sha256": "51709ae19039ea24d30694cbcb5e1fcf18576ce9cd2c0b4c6fad51c79f85b2b9"
     },
     {
       "inventory": [],
@@ -5360,7 +5360,7 @@
         }
       ],
       "path": "qml/plugins/menu/MenuModel.js",
-      "sha256": "7c660ce22bb341ada88460c4137055ef6edbdf7edb4c8a950b8d6c73bd4baddf"
+      "sha256": "40d5fc727b1a37ba715e7a258bd61a8387168a100e2b4d4468b7d22d23d0b948"
     },
     {
       "inventory": [

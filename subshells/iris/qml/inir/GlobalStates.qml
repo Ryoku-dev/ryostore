@@ -129,6 +129,10 @@ Singleton {
     // iRiS Settings as a window: open or toggle with it mapped but not focused brings it forward instead.
     property bool settingsWindowBehind: false
     property int settingsRaiseRequest: 0
+    // Files or wallpapers are being picked over what is open. The surface under the picker lets go of the keyboard, or
+    // the compositor leaves it there. Each picker's window counts itself in while it stands.
+    property int pickersUp: 0
+    readonly property bool filePickerOpen: pickersUp > 0
     property var _settingsNativeDialogs: ({})
     readonly property bool settingsNativeDialogOpen:
         Object.keys(root._settingsNativeDialogs).length > 0
@@ -546,6 +550,14 @@ Singleton {
         overviewMode = "default"
         overviewTargetOutput = root.resolveOutputName(outputName, [])
         overviewOpen = true
+    }
+
+    /// The launcher of the family in use, with these words already in it.
+    function searchFor(text: string): void {
+        const verb = root.familyVerb("overview", "search")
+        if (verb) { verb(text); return }
+        overviewSearchPrefix = text
+        openOverview("")
     }
 
     function closeOverview(): void {

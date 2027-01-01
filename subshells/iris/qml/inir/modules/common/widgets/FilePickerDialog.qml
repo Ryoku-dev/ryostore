@@ -46,6 +46,8 @@ Scope {
         PanelWindow {
             id: window
             screen: GlobalStates.focusedScreen
+            Component.onCompleted: GlobalStates.pickersUp++
+            Component.onDestruction: GlobalStates.pickersUp--
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.namespace: "inir:filePicker"

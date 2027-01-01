@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Auth Seal"
+description = "Sealed low-poly CharMesh administrator prompt whose outer pixel fire warms up as you type, with spark bursts, masked ember pips, and fingerprint hints."
+preview = "qml/components/polkit/pyromaniac-polkit/Preview.qml"

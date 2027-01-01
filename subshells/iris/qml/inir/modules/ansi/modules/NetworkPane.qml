@@ -10,14 +10,16 @@ Pane {
         .sort((a, b) => (b.active - a.active) || (b.strength - a.strength))
     property string asking: ""
     readonly property var asked: root.nets.find(ap => ap.askingPassword || ap.ssid === root.asking) ?? null
-    rawStatus: !(Network.wifiDevice && Network.wifiScanning) && !Network.ethernet && Network.wifiEnabled
-    status: Network.wifiDevice && Network.wifiScanning ? Translation.tr("Searching") : Network.ethernet ? Translation.tr("Cable") : !Network.wifiEnabled ? Translation.tr("Off") : Network.networkName
-    hints: !Network.wifiDevice ? "v vpn" : "⏎ " + Translation.tr("Connect") + "  r " + Translation.tr("Search") + "  w wi-fi  v vpn"
+    // An enterprise network takes the pane for its login; the others ask for one password under the list.
+    readonly property bool signing: root.asked?.enterprise ?? false
+    rawStatus: root.signing || !(Network.wifiDevice && Network.wifiScanning) && !Network.ethernet && Network.wifiEnabled
+    status: root.signing ? root.asked.ssid : Network.wifiDevice && Network.wifiScanning ? Translation.tr("Searching") : Network.ethernet ? Translation.tr("Cable") : !Network.wifiEnabled ? Translation.tr("Off") : Network.networkName
+    hints: root.signing ? "⏎ " + Translation.tr("Connect") + "  esc " + Translation.tr("Cancel") : !Network.wifiDevice ? "v vpn" : "⏎ " + Translation.tr("Connect") + "  r " + Translation.tr("Search") + "  w wi-fi  v vpn"
     readonly property bool wanted: root.live && root.visible && Network.wifiEnabled
     // What goes through, under the list: coming in above the line, going out below it.
     readonly property bool watched: root.live && root.visible
     readonly property int trafficRows: root.asked ? 0 : list.count === 0 ? root.rows - 2 : root.rows >= 12 ? 6 : root.rows >= 8 ? 2 : 0
-    wants: 2 + (list.count === 0 ? 8 : Math.min(12, list.count) + 6)
+    wants: root.signing ? 2 + (login.item?.lines ?? 5) : 2 + (list.count === 0 ? 8 : Math.min(12, list.count) + 6)
     onWatchedChanged: root.watched ? NetworkTraffic.want(root) : NetworkTraffic.release(root)
     Component.onDestruction: NetworkTraffic.release(root)
     function rate(bytes: real): string {
@@ -34,12 +36,13 @@ Pane {
         ap.active ? Network.disconnectWifiNetwork() : Network.connectToWifiNetwork(ap)
     }
     function key(event: var): bool {
+        if (root.signing) { login.item?.take(); return true }
         if (event.key === Qt.Key_V) { Vpn.openList(); return true }
         if (event.key === Qt.Key_W) { Network.toggleWifi(); return true }
         if (event.key === Qt.Key_R) { Network.rescanWifi(); return true }
         return Network.wifiEnabled ? list.key(event) : false
     }
-    onAskedChanged: if (root.asked && root.active) ask.input.forceActiveFocus()
+    onAskedChanged: if (root.asked && root.active && !root.signing) ask.input.forceActiveFocus()
 
     Item {
         id: head
@@ -55,8 +58,21 @@ Pane {
             color: Network.ethernet ? Tui.green : Tui.yellow
         }
     }
+    Loader {
+        id: login
+        active: root.signing
+        y: head.height
+        width: parent.width
+        height: parent.height - y
+        onLoaded: if (root.active) item.take()
+        sourceComponent: SignInForm {
+            network: root.asked
+            onOver: root.letGo()
+        }
+    }
     TList {
         id: list
+        visible: !root.signing
         y: head.height
         width: parent.width
         height: parent.height - y - (ask.visible ? Tui.ch * 2 : root.trafficRows * Tui.ch)
@@ -71,7 +87,7 @@ Pane {
             tone: ap?.active ? Tui.accent : Tui.fg
             lead: Network.wifiConnectTarget === ap && Network.wifiConnecting ? "~" : ap?.active ? "*" : " "
             leadTone: Tui.accent
-            end: [ap?.isSecure ? "wpa" : Tui.say(Translation.tr("Open")), ap?.bandLabel ?? ""].filter(s => s).join(" ")
+            end: [(ap?.enterprise ? "802.1x" : ap?.isSecure ? "wpa" : Tui.say(Translation.tr("Open"))).padStart(root.nets.some(ap => ap.enterprise) ? 6 : 0), ap?.bandLabel ?? ""].filter(s => s).join(" ")
             TGauge { width: Tui.cw * 6; value: (row.ap?.strength ?? 0) / 100; tone: row.ap?.active ? Tui.accent : Tui.soft; anchors.verticalCenter: parent.verticalCenter }
         }
     }
@@ -106,7 +122,7 @@ Pane {
     }
     TField {
         id: ask
-        visible: root.asked !== null
+        visible: root.asked !== null && !root.signing
         anchors.bottom: parent.bottom
         x: Tui.cw
         width: parent.width - Tui.cw * 2

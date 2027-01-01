@@ -278,7 +278,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/components/bar/minflair/Main.qml
 
-- L48 `IpcHandler {`; keys: dynamic (fc9a5e4833f41aae)
+- L49 `IpcHandler {`; keys: dynamic (fc9a5e4833f41aae)
 
 ### qml/Core/Windows/AppWindow.qml
 
@@ -286,3 +286,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L24 `sequences: [StandardKey.Find]`; keys: dynamic (87dc2173755be43f)
 - L29 `Shortcut {`; keys: dynamic (1e725a08cf630fa2)
 - L30 `sequence: &quot;/&quot;`; keys: / (1ca3a876984ef650)
+
+### qml/Modules/PackageManager/PackageManager.qml
+
+- L181 `Shortcut {`; keys: dynamic (e67e0d1756159115)
+- L183 `sequence: &quot;Ctrl+I&quot;`; keys: CTRL+I (cdf80cdf2e15ef6b)
+- L194 `Shortcut {`; keys: dynamic (033b75c2effd3293)
+- L196 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (3db23e4f0c05f012)
+- L200 `Shortcut {`; keys: dynamic (bba4e2f6660d6a03)
+- L202 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (3d7b543cfd170de9)

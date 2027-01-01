@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Match OSD"
+description = "Horizontal low-poly 3D match floating above a CharMesh flame-bar OSD whose firelight intensifies smoothly as volume increases."
+preview = "qml/components/osd/pyromaniac-osd/Preview.qml"
