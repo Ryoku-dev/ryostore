@@ -130,9 +130,20 @@ Singleton {
         if (root.backend)
             root.backend.focusWorkspace(ws);
     }
+    // Compositors step on the output in use. The wheel over another output's
+    // bar steps through the workspaces that one has.
     function cycleWorkspace(delta, output) {
-        if (root.backend)
-            root.backend.cycleWorkspace(delta, output);
+        if (!root.backend)
+            return;
+        if (output && root.backend.focusedOutput && output !== root.backend.focusedOutput) {
+            const own = root.backend.workspaces.filter(w => w.output === output).sort((a, b) => a.index - b.index);
+            const at = own.findIndex(w => w.active);
+            const next = at < 0 ? null : own[at + (delta > 0 ? 1 : -1)];
+            if (next)
+                root.backend.focusWorkspace(next);
+            return;
+        }
+        root.backend.cycleWorkspace(delta, output);
     }
 
     // ── Open windows, for the page that shows them all: { key, toplevel,
@@ -154,19 +165,23 @@ Singleton {
                     height: 0
                 }));
     }
-    property var seen: []
+    // Kept in an object, so that naming a window while a list of them is made
+    // does not count as a change of that list.
+    readonly property var named: ({
+            seen: []
+        })
     function keyOf(t) {
-        let n = root.seen.findIndex(s => s?.t === t);
+        let n = root.named.seen.findIndex(s => s?.t === t);
         if (n < 0) {
             const open = Array.from(ToplevelManager.toplevels?.values ?? []);
-            const next = 1 + root.seen.reduce((a, s) => Math.max(a, s.n), 0);
-            root.seen = root.seen.filter(s => open.includes(s.t)).concat([{
+            const next = 1 + root.named.seen.reduce((a, s) => Math.max(a, s.n), 0);
+            root.named.seen = root.named.seen.filter(s => open.includes(s.t)).concat([{
                         t: t,
                         n: next
                     }]);
             return "t" + next;
         }
-        return "t" + root.seen[n].n;
+        return "t" + root.named.seen[n].n;
     }
     function focusWindow(w) {
         if (typeof root.backend?.focusWindow === "function" && w.id !== undefined)

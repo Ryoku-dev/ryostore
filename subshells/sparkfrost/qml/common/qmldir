@@ -18,7 +18,9 @@ singleton Icons 1.0 Icons.qml
 ListRow 1.0 ListRow.qml
 Marker 1.0 Marker.qml
 Meter 1.0 Meter.qml
+Notches 1.0 Notches.qml
 Pill 1.0 Pill.qml
+ReadOn 1.0 ReadOn.qml
 QuickToggle 1.0 QuickToggle.qml
 Reveal 1.0 Reveal.qml
 Ribbon 1.0 Ribbon.qml
@@ -70,3 +72,5 @@ MarkedBox 1.0 MarkedBox.qml
 RyokuMark 1.0 RyokuMark.qml
 singleton Figures 1.0 Figures.qml
 KeyHints 1.0 KeyHints.qml
+AiMark 1.0 AiMark.qml
+AiRing 1.0 AiRing.qml

@@ -195,7 +195,7 @@ Item {
                     GlyphBtn {
                         icon: "trash"
                         iconSize: 14
-                        label: I18n.t("lnDrop")
+                        label: I18n.t("remove")
                         onClicked: Themes.drop(card.modelData.title)
                     }
                 }

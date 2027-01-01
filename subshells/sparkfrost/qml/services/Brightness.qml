@@ -16,7 +16,8 @@ Singleton {
 
     function set(v) {
         root.value = Math.max(0.01, Math.min(1, v));
-        Quickshell.execDetached(["brightnessctl", "-q", "set", Math.round(root.value * 100) + "%"]);
+        // One at a time, the last one wins.
+        setter.run(["brightnessctl", "-q", "set", Math.round(root.value * 100) + "%"], () => after.restart());
     }
 
     // The keys, or another program, moved it: the kernel's file says so.
@@ -29,12 +30,26 @@ Singleton {
         printErrors: false
         onFileChanged: file.reload()
         onLoaded: {
+            // While the slider moves the file is a step behind.
+            if (setter.running || setter.pending) {
+                after.restart();
+                return;
+            }
             const now = parseInt(file.text());
             if (now >= 0 && root.most > 0 && Math.abs(now / root.most - root.value) > 0.006)
                 root.value = now / root.most;
         }
     }
 
+    Timer {
+        id: after
+        interval: 250
+        onTriggered: if (root.path !== "")
+            file.reload()
+    }
+    Cmd {
+        id: setter
+    }
     Cmd {
         id: probe
     }

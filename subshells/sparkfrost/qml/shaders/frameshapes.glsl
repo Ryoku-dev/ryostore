@@ -16,6 +16,9 @@ float bannerAt(vec2 px, vec4 box, float cutBox) {
         float c = p.x * p.y > 0.0 ? 30.0 : 12.0;
         return max(d, (a.x + a.y - b.x - b.y + c) * 0.7071);
     }
+    // A card of the desktop: its plate's two cut corners.
+    if (cutBox > 5.5)
+        return max(d, (a.x + a.y - b.x - b.y + (p.x * p.y > 0.0 ? 14.0 : 0.0)) * 0.7071);
     vec2 n = normalize(vec2(0.62, 1.0));
     if (cutBox > 4.5)
         return max(d, (a.x + a.y - b.x - b.y + 11.0) * 0.7071);

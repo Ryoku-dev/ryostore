@@ -28,12 +28,14 @@ Crystal {
             "calendar": 792,
             "terminal": 572,
             "tray": 360,
-            "battery": 360
+            "battery": 360,
+            "ai": 440
         })
     // Each panel has its own sky, by its place here.
-    readonly property var skies: ["cc", "media", "calendar", "network", "thermals", "storage", "gpu", "terminal", "tray", "battery"]
+    readonly property var skies: ["cc", "media", "calendar", "network", "thermals", "storage", "gpu", "terminal", "tray", "battery", "ai"]
     // The equalizer page is laid out wide, its picture beside the bands.
-    readonly property int panelWidth: root.current === "media" && ShellState.soundTab === "eq" ? 860 : (root.widths[root.current] ?? 412)
+    readonly property int panelWidth: Math.min(root.wish, Math.floor(root.areaWidth - 2 * Theme.panelGap))
+    readonly property int wish: root.current === "media" && ShellState.soundTab === "eq" ? 860 : root.current === "calendar" && root.areaWidth < 792 + 2 * Theme.panelGap ? 430 : (root.widths[root.current] ?? 412)
     readonly property int pad: 24
 
     // Where the bar item is, in the plate's own measure.
@@ -55,7 +57,7 @@ Crystal {
     sceneMirrored: root.current === "terminal" || root.current === "network" || root.current === "gpu"
     sceneRunning: root.shown
     sceneAim: over.hovered ? Qt.point(over.point.position.x / root.width * 2 - 1, over.point.position.y / root.height * 2 - 1) : Qt.point(0, 0)
-    art: Settings.o.panelArt !== "" ? "file://" + encodeURI(Settings.o.panelArt) : ""
+    art: Profile.expand(Settings.o.panelArt)
     artOpacity: Settings.o.panelArtOpacity / 100
     artPlay: root.shown
     tintTop: Theme.panelTop
@@ -173,6 +175,8 @@ Crystal {
                     return tray;
                 case "battery":
                     return battery;
+                case "ai":
+                    return ai;
                 }
                 return null;
             }
@@ -218,5 +222,9 @@ Crystal {
     Component {
         id: battery
         BatteryPanel {}
+    }
+    Component {
+        id: ai
+        AiPanel {}
     }
 }

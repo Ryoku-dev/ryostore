@@ -20,7 +20,7 @@ Singleton {
         let p = String(path);
         if (p.startsWith("~"))
             p = root.home + p.slice(1);
-        return p.startsWith("/") ? "file://" + p : p;
+        return p.startsWith("/") ? "file://" + p.split("/").map(encodeURIComponent).join("/") : p;
     }
 
     property bool hasFace: false
@@ -69,7 +69,7 @@ Singleton {
     }
 
     function resolve(value) {
-        return String(value ?? "").replace("{uptime}", Sys.formatUptime(Sys.uptime)).replace("{kernel}", Privacy.mask(root.kernel)).replace("{os}", root.os).replace("{host}", Privacy.mask(Sys.hostname)).replace("{user}", Privacy.mask(Sys.user));
+        return String(value ?? "").replace(/\{(uptime|kernel|os|host|user)\}/g, (_, k) => k === "uptime" ? Sys.formatUptime(Sys.uptime) : k === "os" ? root.os : Privacy.mask(k === "kernel" ? root.kernel : k === "host" ? Sys.hostname : Sys.user));
     }
     function labelFor(row) {
         if (row && row.label)

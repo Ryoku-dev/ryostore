@@ -22,7 +22,10 @@ Item {
         focus: true
         user: root.lock?.user ?? ""
         phase: root.lock?.state ?? "idle"
-        message: root.lock?.message === "" ? "" : I18n.t("lockWrong")
+        message: {
+            const m = String(root.lock?.message ?? "");
+            return m === "Wrong password" ? I18n.t("lockWrong") : m;
+        }
         onEntered: password => root.lock?.authenticate(password)
         onBegan: shell.say("near")
         onPhaseChanged: if (face.phase === "ok")

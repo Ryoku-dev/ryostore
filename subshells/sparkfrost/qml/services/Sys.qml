@@ -51,6 +51,11 @@ Singleton {
         return (d > 0 ? d + " d " : "") + h + " h " + m + " min";
     }
 
+    property string netNames: ""
+    property var netCards: []
+    Cmd {
+        id: cards
+    }
     function tick() {
         stat.reload();
         meminfo.reload();
@@ -79,11 +84,23 @@ Singleton {
         root.swapTotal = kb("SwapTotal");
         root.swapUsed = root.swapTotal - kb("SwapFree");
 
+        const names = netdev.text().split("\n").slice(2).map(l => l.trim().split(":")[0]).join(" ");
+        if (names !== root.netNames) {
+            root.netNames = names;
+            root.prevNet = null;
+            cards.run(["sh", "-c", "for d in /sys/class/net/*/device; do [ -e \"$d\" ] && d=${d%/device} && echo \"${d##*/}\"; done"], t => {
+                root.netCards = String(t).split("\n").filter(n => n !== "");
+                root.prevNet = null;
+            });
+        }
         let rx = 0, tx = 0;
         for (const line of netdev.text().split("\n").slice(2)) {
             const parts = line.trim().split(/[:\s]+/);
             const name = parts[0] ?? "";
-            if (name === "" || name === "lo" || /^(veth|docker|br-|virbr|vnet|tun|tap|tailscale|wg)/.test(name))
+            if (name === "" || name === "lo" || /^(veth|docker|br-|virbr|vnet|tun|tap|tailscale|wg|podman|bond|macv|ipvl|ifb|dummy|cni|lxc|zt)|^br\d|\./.test(name))
+                continue;
+            // Only what is a card: a bridge or a tunnel counts it again.
+            if (root.netCards.length > 0 && !root.netCards.includes(name))
                 continue;
             rx += Number(parts[1] ?? 0);
             tx += Number(parts[9] ?? 0);

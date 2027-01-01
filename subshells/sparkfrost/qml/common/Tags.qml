@@ -38,12 +38,12 @@ Singleton {
 
     // [light, deep] per tone, as the game's title tags.
     readonly property var tones: ({
-            ice: ["#5BE2FA", "#1E6F93"],
-            amethyst: ["#C356FC", "#4E2378"],
-            gold: ["#F7E3A3", "#8A6A2A"],
-            ember: ["#FF9A6B", "#8C2F1F"],
-            storm: ["#B79CFF", "#3D2A8C"],
-            jade: ["#7BE0B5", "#1F6B53"],
+            ice: ["#5BE2FA", "#12508F"],
+            amethyst: ["#C356FC", "#3F1A78"],
+            gold: ["#FFD978", "#7A4A12"],
+            ember: ["#FF6A2B", "#8C1A10"],
+            storm: ["#A07CFF", "#2A2290"],
+            jade: ["#4FE0C0", "#0F5560"],
             sun: ["#E2342A", "#3A0A07"],
             bone: ["#CDC4BA", "#3A3631"]
         })
@@ -53,7 +53,46 @@ Singleton {
     // north (tag.frag knows them by their place here).
     readonly property var scenes: ["none", "torii", "redsun", "bamboo", "polar", "galaxy", "moon"]
     // The frames round it, in the shader's order.
-    readonly property var frames: ["none", "line", "corners", "brush", "ice", "gold", "blossom", "rope", "neon", "lacquer"]
+    readonly property var frames: ["none", "line", "corners", "brush", "ice", "gold", "blossom", "rope", "neon", "lacquer", "gilt", "dial", "lava", "wings"]
+    // The modelled ones: whose pieces each wears (Frames.sheet).
+    readonly property var carved: ({
+            line: "aurora",
+            corners: "aurora",
+            ice: "frost",
+            gilt: "gilt",
+            dial: "orbit",
+            lava: "ember",
+            wings: "blades"
+        })
+    // What the body is made of (tag.frag's `matter`): the frame's own stuff.
+    // Without one, and with the other edition's tones and frames, it is a
+    // plain plate.
+    readonly property var stuff: ({
+            ice: 1,
+            gilt: 2,
+            line: 3,
+            corners: 3,
+            lava: 4,
+            wings: 5,
+            neon: 5,
+            dial: 7
+        })
+    function matter(t) {
+        if (["sun", "bone"].includes(t.tone) || ["brush", "gold", "blossom", "rope", "lacquer"].includes(t.frame) || (t.scene ?? "none") !== "none")
+            return 0;
+        if (t.fx?.flame?.on)
+            return 6;
+        return root.stuff[t.frame] ?? 0;
+    }
+    // The third colour of each tone, far from the other two.
+    readonly property var accents: ({
+            ice: "#9B7BFF",
+            amethyst: "#45D9FF",
+            gold: "#FF7A4D",
+            ember: "#FFD24A",
+            storm: "#3DF5B0",
+            jade: "#FFCF6B"
+        })
     // The light of each scene when a tag names none.
     readonly property var lights: ({
             torii: "#FFB27A",
@@ -223,8 +262,8 @@ Singleton {
                     }
                 }), root.make({
                     id: "tpl-galaxy",
-                    frame: "neon",
-                    trim: 45,
+                    frame: "corners",
+                    trim: 55,
                     tone: "auto",
                     deep: "#2E2A86",
                     light: "#8FC2FF",
@@ -240,8 +279,8 @@ Singleton {
                     }
                 }), root.make({
                     id: "tpl-moon",
-                    frame: "corners",
-                    trim: 70,
+                    frame: "dial",
+                    trim: 55,
                     tone: "auto",
                     deep: "#1D3F78",
                     light: "#BFE6FF",
@@ -292,6 +331,8 @@ Singleton {
         })]
     readonly property var templates: [root.make({
             id: "tpl-frost",
+            frame: "ice",
+            trim: 45,
             tone: "ice",
             shape: "cut",
             outline: 60,
@@ -303,6 +344,8 @@ Singleton {
             }
         }), root.make({
             id: "tpl-gold",
+            frame: "gilt",
+            trim: 50,
             tone: "gold",
             shape: "ribbon",
             outline: 55,
@@ -313,6 +356,8 @@ Singleton {
             }
         }), root.make({
             id: "tpl-aurora",
+            frame: "corners",
+            trim: 45,
             tone: "storm",
             shape: "capsule",
             outline: 40,
@@ -324,6 +369,8 @@ Singleton {
             }
         }), root.make({
             id: "tpl-ember",
+            frame: "lava",
+            trim: 50,
             tone: "ember",
             shape: "diamond",
             outline: 50,
@@ -335,6 +382,8 @@ Singleton {
             }
         }), root.make({
             id: "tpl-glitch",
+            frame: "wings",
+            trim: 50,
             tone: "amethyst",
             shape: "shard",
             outline: 70,
@@ -346,6 +395,8 @@ Singleton {
             }
         }), root.make({
             id: "tpl-flame",
+            frame: "line",
+            trim: 50,
             tone: "ember",
             shape: "slant",
             outline: 60,
@@ -356,6 +407,8 @@ Singleton {
             }
         }), root.make({
             id: "tpl-orbit",
+            frame: "dial",
+            trim: 50,
             tone: "jade",
             shape: "ticket",
             outline: 50,
@@ -458,7 +511,7 @@ Singleton {
             pair = [p[1], p[0]];
         }
         if (!from)
-            return pair.concat([light !== "" ? light : Qt.tint(pair[1], "#80ffffff")]);
+            return pair.concat([light !== "" ? light : (t.tone !== "custom" && t.tone !== "auto" && root.accents[t.tone]) || Qt.tint(pair[1], "#80ffffff")]);
         // A grey wallpaper makes a grey tag.
         const vivid = from.hslSaturation < 0.12 ? 0.15 : Math.min(1.1, 0.55 + from.hslSaturation * 0.7);
         const hue = from.hslHue < 0 ? 0 : from.hslHue;
@@ -474,14 +527,19 @@ Singleton {
         return t.tone !== "wallpaper" && !(t.tone === "auto" && root.dyed);
     }
     function anyMotion(t) {
+        if (root.matter(t) > 0)
+            return true;
         for (const e of root.effects)
             if (t.fx?.[e]?.on && (t.fx[e].amount ?? 0) > 0)
                 return true;
         return false;
     }
 
+    property int made: 0
     function newId() {
-        return "t" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+        // Many can be made in one millisecond (a file of tags).
+        root.made += 1;
+        return "t" + Date.now().toString(36) + root.made.toString(36) + "x" + Math.floor(Math.random() * 1296).toString(36);
     }
     function store(list) {
         Settings.o.tags = list;

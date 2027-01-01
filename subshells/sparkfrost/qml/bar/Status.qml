@@ -19,7 +19,7 @@ Row {
     // The width the row would take at a squeeze level: every item at its
     // own width, the song's title cut to that level's length.
     function widthAt(level) {
-        const items = [seal, bat, vol, tray, net, bell, cc].filter(i => i.visible);
+        const items = [seal, bat, ai, vol, tray, net, bell, cc].filter(i => i.visible);
         let w = 0;
         for (let i = 0; i < items.length; i++)
             w += items[i].implicitWidth + (i > 0 ? root.spacing : 0);
@@ -121,6 +121,82 @@ Row {
             weight: Font.Medium
             font.pixelSize: Math.round(13 * root.k)
             color: Battery.level > 0 ? Theme.severityColor(Battery.level) : Theme.text1
+        }
+    }
+
+    // The AI in use: its mark and how much of its limit is spent. A gold
+    // diamond while one waits for your answer; its ring turns while it works.
+    BarItem {
+        id: ai
+        k: root.k
+        visible: Ai.shown
+        anchors.verticalCenter: parent.verticalCenter
+        active: root.isOpen("ai")
+        readonly property var limits: Ai.limits[Ai.current?.limits ?? ""] ?? null
+        readonly property var window: ai.limits && !ai.limits.old ? Ai.worst(ai.limits) : null
+        readonly property int pct: ai.window?.pct ?? -1
+        readonly property int level: ai.pct >= 95 ? 2 : ai.pct >= 80 ? 1 : 0
+        label: "AI" + (Ai.current ? " · " + Ai.current.name : "") + (ai.pct >= 0 ? " · " + ai.pct + "%" : "") + (Ai.asks.length > 0 ? " · " + I18n.t("aiWaits") : "")
+        opens: "ai"
+        on: root.screen
+        onClicked: x => ShellState.toggle("ai", root.screen, x)
+        onMiddleClicked: Ai.open(Ai.current, null)
+
+        Item {
+            anchors.verticalCenter: parent.verticalCenter
+            width: 20 * root.k
+            height: 20 * root.k
+
+            AiMark {
+                anchors.centerIn: parent
+                size: 16 * root.k
+                mark: Ai.current?.mark ?? ""
+                icon: Ai.current?.icon ?? ""
+                name: Ai.current?.name ?? ""
+                color: root.isOpen("ai") ? Theme.select : Ai.running.length > 0 ? Theme.text1 : Theme.text2
+            }
+            // At work: two sparks go round it.
+            Item {
+                anchors.centerIn: parent
+                width: 24 * root.k
+                height: width
+                visible: Ai.working
+                rotation: atWork.t * 110 % 360
+                Repeater {
+                    model: 2
+                    Rectangle {
+                        required property int index
+                        x: index === 0 ? 0 : parent.width - width
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 3
+                        height: 3
+                        radius: 1.5
+                        color: Theme.gold
+                    }
+                }
+                Pulse {
+                    id: atWork
+                    anchors.fill: parent
+                    want: Ai.working
+                }
+            }
+            Rectangle {
+                visible: Ai.asks.length > 0
+                x: 15 * root.k
+                y: -1
+                width: 6
+                height: 6
+                rotation: 45
+                antialiasing: true
+                color: Theme.gold
+            }
+        }
+        Txt {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: Settings.o.barAiPct && ai.pct >= 0
+            text: ai.pct + "%"
+            font.pixelSize: Math.round(13 * root.k)
+            color: ai.level > 0 ? Theme.severityColor(ai.level) : Theme.text2
         }
     }
 

@@ -79,7 +79,7 @@ float level(float u) {
 float passing(float u) {
     if (beat < 0.0) return 0.0;
     float d = u - beat * 1.25;
-    return glow * exp(-d * d * (d > 0.0 ? 700.0 : 60.0)) * (1.0 - beat);
+    return glow * exp(-d * d * (d > 0.0 ? 700.0 : 60.0)) * (1.0 - beat) * min(1.0, beat * 11.0);
 }
 void over(inout vec4 o, vec3 c, float a) {
     a = clamp(a, 0.0, 1.0);
@@ -298,7 +298,7 @@ void print(inout vec4 o, vec2 p) {
         // Rings of its light, wider at each beat.
         float ring = e / max(2.5, up * 0.085);
         float rl = clamp(1.0 - abs(fract(ring) - 0.5) * 2.0 * max(2.5, up * 0.085) * 0.5, 0.0, 1.0);
-        over(o, accent.rgb, rl * step(r, e) * smoothstep(0.0, up * 0.30, p.y) * exp(-(e - r) / (r * (0.7 + 1.1 * bass * act))) * (0.22 + 0.4 * bass * act + 0.4 * glow * step(0.0, beat)));
+        over(o, accent.rgb, rl * step(r, e) * smoothstep(0.0, up * 0.30, p.y) * exp(-(e - r) / (r * (0.7 + 1.1 * bass * act))) * (0.22 + 0.4 * bass * act + 0.4 * glow * step(0.0, beat) * (1.0 - beat) * min(1.0, max(0.0, beat) * 11.0)));
         over(o, accent.rgb, clamp(r - e + 0.5, 0.0, 1.0) * bars * 0.96);
     }
     float pass = passing(along(p.x));

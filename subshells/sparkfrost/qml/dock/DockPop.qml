@@ -19,6 +19,7 @@ Scope {
     // How far from the screen's edge it stands.
     property real clear: 80
     property real dockLength: 0
+    property real shift: 0
     signal dismissed
 
     readonly property bool open: root.what !== null
@@ -88,6 +89,7 @@ Scope {
                     edge: root.edge
                     clear: root.clear
                     dockLength: root.dockLength
+                    shift: root.shift
                     areaWidth: room.width
                     areaHeight: room.height
                     onDone: root.dismissed()

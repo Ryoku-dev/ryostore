@@ -1,21 +1,24 @@
 import QtQuick
 import "../common"
-import "SettingsIndex.js" as Index
 
-// A section: its name, which folds it away, and the rows below.
+// A section: its name, unless the page's tabs say it, and the rows below.
 Item {
     id: root
 
     property string key: ""
     property string title: root.key !== "" ? I18n.t(root.key) : ""
-    property bool folded: false
-    readonly property bool shut: root.folded && !root.finding
     readonly property bool settingsSection: true
+    // On a page of many sections one shows at a time (SettingsPage.qml).
+    readonly property bool turned: root.finding || !(root.page?.tabbed ?? false) || root.page.part === root.key
+    visible: root.turned
     // The rows seldom changed show when asked for, and then stay so until the
     // shell starts again.
-    readonly property bool more: ShellState.settingsMore[root.key] === true
+    // Three or fewer are not worth a press where the section has the page
+    // to itself.
+    readonly property bool few: (root.page?.tabbed ?? false) && root.fines.length <= 3
+    readonly property bool more: root.few || ShellState.settingsMore[root.key] === true
     property var fines: []
-    readonly property bool hasMore: !root.finding && !root.shut && root.fines.some(r => r.visible)
+    readonly property bool hasMore: !root.finding && !root.few && root.fines.some(r => r.visible)
     function remember(on) {
         const m = Object.assign({}, ShellState.settingsMore);
         m[root.key] = on;
@@ -24,7 +27,7 @@ Item {
     default property alias rows: list.data
 
     width: parent ? parent.width : 400
-    implicitHeight: root.finding && list.implicitHeight < 1 ? 0 : header.height + (root.shut ? 0 : list.implicitHeight + (root.hasMore ? foot.height : 0))
+    implicitHeight: root.finding && list.implicitHeight < 1 ? 0 : header.height + list.implicitHeight + (root.hasMore ? foot.height : 0)
     // On the search page: a section with nothing found takes no room, and
     // its own part (a workshop, cards) shows only when its name was found.
     property Item page: null
@@ -41,7 +44,6 @@ Item {
         while (p && p.settingsPage !== true)
             p = p.parent;
         root.page = p;
-        root.folded = Index.isQuiet(root.key) && !root.more;
     }
     // Asked for from outside (your tag in the Terminal, a command): the page
     // goes there once it is laid out.
@@ -51,9 +53,11 @@ Item {
         interval: 160
         onTriggered: {
             ShellState.settingsAt = "";
-            root.folded = false;
             const p = root.page;
-            p.contentY = Math.max(0, Math.min(p.contentHeight - p.height, root.mapToItem(p.contentItem, 0, 0).y));
+            if (p.tabbed)
+                p.turn(root.key);
+            else
+                p.contentY = Math.max(0, Math.min(p.contentHeight - p.height, root.mapToItem(p.contentItem, 0, 0).y));
         }
     }
     clip: true
@@ -63,10 +67,37 @@ Item {
         color: Theme.alpha(Theme.card, 0.55)
     }
 
+    // It comes in from below when its tab is pressed.
+    onTurnedChanged: if (root.turned && !root.finding && root.page?.laid && Theme.k > 0)
+        enter.restart()
+    transform: Translate {
+        id: shift
+    }
+    ParallelAnimation {
+        id: enter
+        NumberAnimation {
+            target: root
+            property: "opacity"
+            from: 0
+            to: 1
+            duration: Theme.t300
+            easing.type: Easing.OutCubic
+        }
+        NumberAnimation {
+            target: shift
+            property: "y"
+            from: 14
+            to: 0
+            duration: Theme.t300
+            easing.type: Easing.OutCubic
+        }
+    }
+
     Item {
         id: header
         width: parent.width
-        height: 46
+        visible: root.finding || !(root.page?.tabbed ?? false)
+        height: visible ? 46 : 0
 
         Txt {
             x: Theme.s5
@@ -75,35 +106,6 @@ Item {
             text: root.title
             weight: Font.DemiBold
             font.pixelSize: 17
-            color: headMouse.containsMouse ? Theme.select : Theme.text1
-        }
-        Icon {
-            anchors.right: parent.right
-            anchors.rightMargin: Theme.s5
-            anchors.verticalCenter: parent.verticalCenter
-            anchors.verticalCenterOffset: 3
-            name: "chevronRight"
-            size: 14
-            color: Theme.text3
-            rotation: root.shut ? 0 : 90
-
-            Behavior on rotation {
-                NumberAnimation {
-                    duration: Theme.t200
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-        MouseArea {
-            id: headMouse
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                root.folded = !root.folded;
-                if (Index.isQuiet(root.key))
-                    root.remember(!root.folded);
-            }
         }
     }
 
@@ -111,7 +113,6 @@ Item {
         id: list
         y: header.height
         width: parent.width
-        visible: !root.shut
     }
 
     // More, or fewer, of them.

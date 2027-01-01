@@ -21,7 +21,7 @@ Singleton {
     readonly property string script: String(Qt.resolvedUrl("ryoku-card.sh")).replace("file://", "")
     // Changes with each new drawing, so the picture is read again.
     property int turn: 0
-    readonly property string source: root.turn > 0 ? "file://" + encodeURI(root.dir) + "/ryoku-card.png?" + root.turn : ""
+    readonly property string source: root.turn > 0 ? "file://" + root.dir.split("/").map(encodeURIComponent).join("/") + "/ryoku-card.png?" + root.turn : ""
     property bool drawing: false
     property string error: ""
     // "" | "busy" | "done" | "failed", for the share button.

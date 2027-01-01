@@ -207,3 +207,45 @@ function site(url) {
     const m = String(url ?? "").match(/^https?:\/\/(?:www\.)?([^/:?#]+)/i);
     return m ? m[1].toLowerCase() : "";
 }
+
+// Whether a window's title says it shows this clip.
+function shows(windowTitle, clip) {
+    const plain = t => String(t ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+    // A page puts how many messages wait before it: "(3) Clip - YouTube".
+    const c = plain(clip), w = plain(windowTitle).replace(/^\(\d+\+?\) /, "");
+    return c.length > 0 && w.startsWith(c) && /^($| [-–—|] )/.test(w.slice(c.length));
+}
+
+// What the page in that window takes for the next clip (by 1) or the one
+// before (-1), as wtype's words, or null. A Short is three minutes at most;
+// a longer YouTube video goes on with Shift+N and has no way back. The page's
+// address, where the browser gives it, says which it is; with neither, nothing
+// is pressed: an arrow on a video's page is its volume.
+function pageKey(windowTitle, seconds, by, url) {
+    const t = String(windowTitle ?? "");
+    if (/ - YouTube( |$)/i.test(t)) {
+        const at = String(url ?? ""), known = /^https?:\/\/([^/]+\.)?(youtube\.com|youtu\.be)\/./i.test(at);
+        if (known ? /\/shorts\//i.test(at) : seconds > 0 && seconds <= 185)
+            return ["-k", by > 0 ? "Down" : "Up"];
+        return by > 0 && (known || seconds > 185) ? ["-M", "shift", "-k", "n", "-m", "shift"] : null;
+    }
+    if (/\bTikTok\b|\bInstagram\b|\bFacebook\b/i.test(t))
+        return ["-k", by > 0 ? "Down" : "Up"];
+    return null;
+}
+
+// What the browser's link (assets/browser) put behind the album's name: the
+// page's address and its largest cover. { album, page, cover }
+function linked(album) {
+    // The addresses come in Unicode's tags, which nothing draws (page.js).
+    // Spread, never Array.from: Qt's cuts a string into halves of them.
+    const [name, page, cover] = String(album ?? "").split("\u2063").map((s, i) => i === 0 ? s : [...s].map(c => {
+        const n = c.codePointAt(0);
+        return n >= 0xe0020 && n <= 0xe007e ? String.fromCharCode(n - 0xe0000) : c;
+    }).join("")), web = u => /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}\//i.test(u ?? "") ? u : "";
+    return {
+        album: name,
+        page: web(page),
+        cover: web(cover)
+    };
+}

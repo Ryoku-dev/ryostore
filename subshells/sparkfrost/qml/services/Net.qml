@@ -35,6 +35,11 @@ Singleton {
     property real up: 0             // Mbit/s
 
     property int watchers: 0
+    readonly property var dnsPresets6: ({
+            "cloudflare": "2606:4700:4700::1111 2606:4700:4700::1001",
+            "google": "2001:4860:4860::8888 2001:4860:4860::8844",
+            "quad9": "2620:fe::fe 2620:fe::9"
+        })
     readonly property var dnsPresets: ({
             "cloudflare": "1.1.1.1 1.0.0.1",
             "google": "8.8.8.8 8.8.4.4",
@@ -96,7 +101,7 @@ Singleton {
     }
 
     function refresh() {
-        devices.run(root.nm("-t", "-f", "DEVICE,TYPE,STATE,CONNECTION", "device"), (text, code) => {
+        devices.run(root.nm("-t", "-f", "DEVICE,TYPE,STATE,CONNECTION,CON-UUID", "device"), text => {
             if (String(text).trim() === "") {
                 root.managed = false;
                 root.plain();
@@ -117,7 +122,8 @@ Singleton {
                     found = {
                         dev: f[0],
                         type: f[1],
-                        conn: f[3]
+                        // Two may have the same name.
+                        conn: f[4] || f[3]
                     };
             }
             root.hasWifi = wifiCard;
@@ -126,21 +132,33 @@ Singleton {
             root.device = found?.dev ?? "";
             root.type = found?.type ?? "";
             root.connection = found?.conn ?? "";
-            if (found)
+            if (found) {
                 root.details();
+            } else {
+                root.ip = root.gateway = root.ssid = root.dnsServers = "";
+                root.dnsProvider = "dhcp";
+                root.signal = root.linkSpeed = 0;
+            }
         });
         radio.run(root.nm("radio", "wifi"), text => root.wifiEnabled = String(text).trim() === "enabled");
     }
 
     function details() {
+        // An answer about a connection that is gone meanwhile is not taken.
+        const dev = root.device, conn = root.connection, gone = () => dev !== root.device || conn !== root.connection;
         info.run(root.nm("-t", "-f", "IP4.ADDRESS,IP4.GATEWAY", "device", "show", root.device), text => {
+            if (gone())
+                return;
+            let ip = "", gateway = "";
             for (const line of String(text).split("\n")) {
                 const f = root.fields(line);
                 if (f[0] === "IP4.ADDRESS[1]")
-                    root.ip = (f[1] ?? "").split("/")[0];
+                    ip = (f[1] ?? "").split("/")[0];
                 if (f[0] === "IP4.GATEWAY")
-                    root.gateway = f[1] ?? "";
+                    gateway = f[1] ?? "";
             }
+            root.ip = ip;
+            root.gateway = gateway;
         });
         speedFile.path = "/sys/class/net/" + root.device + "/speed";
         speedFile.reload();
@@ -148,6 +166,8 @@ Singleton {
         root.linkSpeed = s > 0 ? s : 0;
         if (root.type === "wifi") {
             wifi.run(root.nm("-t", "-f", "IN-USE,SSID,SIGNAL,RATE", "device", "wifi", "list", "--rescan", "no"), text => {
+                if (gone())
+                    return;
                 for (const line of String(text).split("\n")) {
                     const f = root.fields(line);
                     if (f[0] === "*") {
@@ -159,6 +179,8 @@ Singleton {
             });
         }
         dns.run(root.nm("-t", "-f", "ipv4.dns,ipv4.ignore-auto-dns", "connection", "show", root.connection), text => {
+            if (gone())
+                return;
             let servers = "", ignore = false;
             for (const line of String(text).split("\n")) {
                 const f = root.fields(line);
@@ -192,13 +214,16 @@ Singleton {
         const servers = provider === "custom" ? root.dnsOf(custom) : (root.dnsPresets[provider] ?? "");
         if (servers === "" && provider !== "dhcp")
             return;
-        const args = provider === "dhcp" ? root.nm("connection", "modify", root.connection, "ipv4.dns", "", "ipv4.ignore-auto-dns", "no") : root.nm("connection", "modify", root.connection, "ipv4.dns", servers, "ipv4.ignore-auto-dns", "yes");
-        apply.run(args, () => reapply.run(root.nm("device", "reapply", root.device), () => root.details()));
+        const auto = provider === "dhcp", conn = root.connection, dev = root.device;
+        const set = (v, list) => root.nm("connection", "modify", conn, v + ".dns", list, v + ".ignore-auto-dns", auto ? "no" : "yes");
+        // IPv6 in a call of its own: where it is turned off, NetworkManager
+        // refuses it, and the first one still holds.
+        apply.run(set("ipv4", servers), () => apply6.run(set("ipv6", root.dnsPresets6[provider] ?? ""), () => reapply.run(root.nm("device", "reapply", dev), () => root.details())));
     }
 
     function setWifi(on) {
         if (root.managed)
-            radio.run(root.nm("radio", "wifi", on ? "on" : "off"), () => root.refresh());
+            flip.run(root.nm("radio", "wifi", on ? "on" : "off"), () => root.refresh());
     }
 
     function speedTest() {
@@ -209,8 +234,9 @@ Singleton {
         root.down = 0;
         root.up = 0;
         root.testStep = "ping";
-        test.run(["curl", "-s", "-o", "/dev/null", "-w", "%{time_connect}", "https://speed.cloudflare.com/__down?bytes=0"], t => {
-            root.ping = Number(t) * 1000;
+        test.run(["curl", "-s", "-o", "/dev/null", "-w", "%{time_namelookup} %{time_connect}", "--max-time", "10", "https://speed.cloudflare.com/__down?bytes=0"], t => {
+            const [asked, there] = String(t).split(" ").map(Number);
+            root.ping = there > 0 ? Math.max(0, there - asked) * 1000 : 0;
             root.testStep = "down";
             test.run(["curl", "-s", "-o", "/dev/null", "-w", "%{speed_download}", "--max-time", "15", "https://speed.cloudflare.com/__down?bytes=25000000"], d => {
                 root.down = Number(d) * 8 / 1e6;
@@ -240,6 +266,9 @@ Singleton {
         id: radio
     }
     Cmd {
+        id: flip
+    }
+    Cmd {
         id: info
     }
     Cmd {
@@ -250,6 +279,9 @@ Singleton {
     }
     Cmd {
         id: apply
+    }
+    Cmd {
+        id: apply6
     }
     Cmd {
         id: reapply

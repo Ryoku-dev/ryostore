@@ -4,8 +4,9 @@ import QtQuick
 import "../common"
 import "../services"
 
-// The timers and alarms that are set, each with its ×, and a line to write a
-// new one in the words the launcher knows.
+// The timers and alarms that are set: a press on an alarm changes it, its
+// switch lets it rest. A new one is made here with its days and its sound, or
+// written in the words the launcher knows.
 Column {
     id: root
 
@@ -13,6 +14,10 @@ Column {
     topPadding: 12
     bottomPadding: 12
 
+    // 0 none, -1 a new one, else the id of the one being changed.
+    property real open: 0
+    property var half: null
+    onOpenChanged: root.half = null
     readonly property var draft: Alarms.read(field.text)
     function put() {
         if (!root.draft)
@@ -31,12 +36,17 @@ Column {
             onAccepted: root.put()
         }
         Btn {
-            ends: false
             id: go
-            text: I18n.t("alAdd")
-            icon: "alarm"
-            enabledState: root.draft !== null
-            onClicked: root.put()
+            ends: false
+            primary: root.draft === null && root.open !== -1
+            text: I18n.t(root.draft ? "alAdd" : "alNew")
+            icon: root.draft ? "alarm" : "plus"
+            onClicked: {
+                if (root.draft)
+                    root.put();
+                else
+                    root.open = root.open === -1 ? 0 : -1;
+            }
         }
     }
     Txt {
@@ -44,65 +54,113 @@ Column {
         visible: text !== ""
         text: root.draft ? Alarms.titleOf(root.draft) + "  ·  " + Alarms.detailOf(Object.assign({}, root.draft, {
             at: root.draft.at ?? Date.now() + root.draft.span * 1000
-        })) : field.text.trim().length > 3 ? I18n.t("alBad") : Alarms.count === 0 ? I18n.t("alNone") : ""
-        font.pixelSize: 12
+        })) : field.text.trim().length > 3 ? I18n.t("alBad") : Alarms.count === 0 && root.open === 0 ? I18n.t("alNone") : ""
+        font.pixelSize: 13
         color: root.draft ? Theme.gold : Theme.text3
         wrapMode: Text.Wrap
+    }
+    Loader {
+        active: root.open === -1
+        visible: active
+        width: root.width
+        sourceComponent: AlarmEdit {
+            onDone: root.open = 0
+        }
     }
 
     Repeater {
         model: Alarms.list
 
-        delegate: Rectangle {
+        delegate: Column {
             id: line
             required property var modelData
+            readonly property bool alarm: line.modelData.kind === "alarm"
+            readonly property bool opened: root.open === line.modelData.id
+            readonly property bool off: line.modelData.off ?? false
             width: root.width
-            height: 46
-            radius: Theme.rBtn
-            color: Theme.alpha(Theme.raised, hover.hovered ? 0.9 : 0.55)
-            border.width: 1
-            border.color: hover.hovered ? Theme.gold : Theme.hairline
 
-            HoverHandler {
-                id: hover
-            }
-            Icon {
-                x: 14
-                anchors.verticalCenter: parent.verticalCenter
-                name: "alarm"
-                size: 18
-                color: Theme.gold
-            }
-            Column {
-                x: 44
-                width: parent.width - 44 - 46
-                anchors.verticalCenter: parent.verticalCenter
+            Rectangle {
+                visible: !line.opened
+                width: parent.width
+                height: 60
+                radius: Theme.rBtn
+                color: Theme.alpha(Theme.raised, hover.containsMouse ? 0.9 : 0.55)
+                border.width: 1
+                border.color: hover.containsMouse ? Theme.gold : Theme.hairline
 
-                Txt {
-                    width: parent.width
-                    text: Alarms.titleOf(line.modelData)
-                    font.pixelSize: 13
-                    weight: Font.Medium
-                    elide: Text.ElideRight
+                MouseArea {
+                    id: hover
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    enabled: line.alarm
+                    cursorShape: Qt.PointingHandCursor
+                    Accessible.role: Accessible.Button
+                    Accessible.name: I18n.t("alChange") + " " + Alarms.titleOf(line.modelData)
+                    onClicked: root.open = line.modelData.id
                 }
                 Txt {
-                    width: parent.width
-                    text: Alarms.detailOf(line.modelData)
-                    font.pixelSize: 11
-                    color: Theme.text3
-                    elide: Text.ElideRight
+                    id: when
+                    x: 16
+                    width: 84
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Alarms.timeOf(line.modelData)
+                    font.pixelSize: 24
+                    weight: Font.DemiBold
+                    fontSizeMode: Text.HorizontalFit
+                    minimumPixelSize: 15
+                    color: line.off ? Theme.text3 : Theme.text1
+                }
+                Column {
+                    x: 112
+                    width: parent.width - 112 - tail.width - 20
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 2
+                    Txt {
+                        width: parent.width
+                        text: Alarms.titleOf(line.modelData)
+                        weight: Font.Medium
+                        color: line.off ? Theme.text3 : Theme.text1
+                    }
+                    Txt {
+                        width: parent.width
+                        text: [line.off ? I18n.t("alResting") : line.alarm ? Alarms.often(line.modelData) || I18n.t("alOnce") : Alarms.detailOf(line.modelData), line.alarm ? Sounds.nameOf(Alarms.manner(line.modelData).sound) : ""].filter(s => s !== "").join("   ")
+                        font.pixelSize: 12
+                        color: Theme.text3
+                    }
+                }
+                Row {
+                    id: tail
+                    anchors.right: parent.right
+                    anchors.rightMargin: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 8
+                    OnOff {
+                        visible: line.alarm
+                        anchors.verticalCenter: parent.verticalCenter
+                        current: !line.off
+                        onPicked: v => Alarms.turn(line.modelData.id, v)
+                    }
+                    IconBtn {
+                        anchors.verticalCenter: parent.verticalCenter
+                        implicitWidth: 30
+                        implicitHeight: 30
+                        icon: "trash"
+                        iconSize: 16
+                        label: I18n.t("alDrop")
+                        onClicked: Alarms.drop(line.modelData.id)
+                    }
                 }
             }
-            IconBtn {
-                anchors.right: parent.right
-                anchors.rightMargin: 8
-                anchors.verticalCenter: parent.verticalCenter
-                implicitWidth: 28
-                implicitHeight: 28
-                icon: "x"
-                iconSize: 14
-                label: I18n.t("alDrop")
-                onClicked: Alarms.drop(line.modelData.id)
+            Loader {
+                active: line.opened
+                visible: active
+                width: parent.width
+                sourceComponent: AlarmEdit {
+                    alarm: line.modelData
+                    half: root.half
+                    onChanged: half => root.half = half
+                    onDone: root.open = 0
+                }
             }
         }
     }

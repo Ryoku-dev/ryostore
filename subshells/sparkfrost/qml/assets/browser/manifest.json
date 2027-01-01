@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SparkFrost link",
+  "version": "1.1",
+  "description": "Lets your desktop's player skip, go back and show the real cover on YouTube, Shorts and other music pages, with the browser in the background too. Asks for nothing and sends nothing.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://*.tiktok.com/*",
+        "https://*.instagram.com/*",
+        "https://*.soundcloud.com/*",
+        "https://open.spotify.com/*",
+        "https://*.deezer.com/*",
+        "https://*.tidal.com/*",
+        "https://*.bandcamp.com/*",
+        "https://*.twitch.tv/*"
+      ],
+      "js": ["page.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

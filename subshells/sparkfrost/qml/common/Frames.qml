@@ -21,9 +21,20 @@ Singleton {
     id: root
 
     // In the shader's order (frame.frag).
-    readonly property var styles: ["gilt", "frost", "ember", "aurora", "orbit", "blades", "resonance", "burin"]
+    readonly property var styles: ["gilt", "frost", "ember", "aurora", "orbit", "blades", "resonance", "burin", "sakura", "waves", "moon", "dragon", "kintsugi", "storm"]
     readonly property var bannerShapes: ["arch", "round", "cut", "gate", "shield", "plate"]
     readonly property var avatarShapes: ["circle", "diamond", "hexagon", "square"]
+
+    // The sculpted ones have their pieces in a picture (ornate.frag); the
+    // engraved one is lines alone (frame.frag). The living ones are a fine line
+    // with one thing on it that moves as nothing else does (living.frag).
+    readonly property var living: ["sakura", "waves", "moon", "dragon", "kintsugi", "storm"]
+    function sheet(style) {
+        return style === "burin" ? "" : root.living.includes(style) ? Qt.resolvedUrl("../assets/frames/living.jpg") : Qt.resolvedUrl("../assets/frames/" + (root.styles.includes(style) ? style : "gilt") + ".jpg");
+    }
+    function shader(style) {
+        return style === "burin" ? Qt.resolvedUrl("../shaders/frame.frag.qsb") : root.living.includes(style) ? Qt.resolvedUrl("../shaders/living.frag.qsb") : Qt.resolvedUrl("../shaders/ornate.frag.qsb");
+    }
 
     function make(over) {
         return Object.assign({
@@ -61,10 +72,12 @@ Singleton {
         }), root.make({
             id: "tpl-aurora",
             style: "aurora",
-            tone: "storm",
+            tone: "custom",
+            deep: "#5B3FB0",
+            light: "#5FE0B8",
             size: 65,
             glow: 70,
-            gems: 0,
+            gems: 80,
             banner: "round"
         }), root.make({
             id: "tpl-orbit",
@@ -87,7 +100,7 @@ Singleton {
             tone: "jade",
             size: 80,
             glow: 45,
-            gems: 0,
+            gems: 80,
             banner: "cut",
             avatar: "hexagon"
         }), root.make({
@@ -98,6 +111,58 @@ Singleton {
             size: 70,
             glow: 30,
             banner: "plate"
+        }), root.make({
+            id: "tpl-sakura",
+            style: "sakura",
+            tone: "custom",
+            deep: "#8A5A48",
+            light: "#FFA9C6",
+            size: 70,
+            glow: 30
+        }), root.make({
+            id: "tpl-waves",
+            style: "waves",
+            tone: "custom",
+            deep: "#E0442F",
+            light: "#4C9BD8",
+            size: 75,
+            glow: 35,
+            banner: "round"
+        }), root.make({
+            id: "tpl-moon",
+            style: "moon",
+            tone: "custom",
+            deep: "#E8BE6A",
+            light: "#B4C6F2",
+            size: 70,
+            glow: 50
+        }), root.make({
+            id: "tpl-dragon",
+            style: "dragon",
+            tone: "custom",
+            deep: "#F0B94A",
+            light: "#C4302C",
+            size: 75,
+            glow: 45,
+            banner: "round"
+        }), root.make({
+            id: "tpl-kintsugi",
+            style: "kintsugi",
+            tone: "custom",
+            deep: "#F2B53C",
+            light: "#3A3438",
+            size: 65,
+            glow: 45,
+            banner: "cut"
+        }), root.make({
+            id: "tpl-storm",
+            style: "storm",
+            tone: "custom",
+            deep: "#6A4BD8",
+            light: "#8FC6FF",
+            size: 70,
+            glow: 55,
+            banner: "round"
         })]
 
     readonly property var saved: Settings.o.frames ?? []
@@ -105,6 +170,29 @@ Singleton {
     readonly property var current: {
         const found = Settings.o.frameCurrent !== "" ? root.saved.find(f => f.id === Settings.o.frameCurrent) : undefined;
         return found ? root.make(found) : null;
+    }
+
+    // For a card of the desktop, by what its setting holds: "auto" the
+    // edition's own, "none", a style, or the id of one of yours. A style
+    // wears its usual colours, turned to the shell's when those come from the
+    // wallpaper or are picked by hand.
+    function forCard(key) {
+        if (key === "none")
+            return null;
+        const own = root.saved.find(f => f.id === key);
+        if (own)
+            return root.make(own);
+        const t = root.templates.find(f => f.style === key) ?? root.templates.find(f => f.style === (Theme.ryoku ? "burin" : "aurora"));
+        const pair = t.style === "aurora" ? ["#5FE0B8", "#5B3FB0"] : t.style === "burin" ? ["#CDC4BA", "#3A3631"] : t.tone === "custom" ? [t.light, t.deep] : Tags.tones[t.tone] ?? Tags.tones.ice;
+        // Out on the desktop it is there all day: a calmer light.
+        // A branch stays brown and a dragon red, whatever the wallpaper.
+        return Object.assign({}, t, {
+            tone: root.living.includes(t.style) ? "custom" : "auto",
+            deep: pair[1],
+            light: pair[0],
+            width: Math.min(30, t.width),
+            glow: t.glow * 0.45
+        });
     }
 
     function addFrom(t) {

@@ -23,8 +23,30 @@ FocusScope {
         anchors.fill: parent
         focus: true
         source: "Door.qml"
-        onLoaded: face.item.clock24h = Qt.binding(() => root.clock24h)
+        onLoaded: {
+            face.item.clock24h = Qt.binding(() => root.clock24h);
+            face.item.forceActiveFocus();
+        }
         onStatusChanged: if (face.status === Loader.Error)
+            face.source = "Plain.qml"
+    }
+    Connections {
+        target: face.item
+        ignoreUnknownSignals: true
+        function onOther() {
+            face.source = "Plain.qml";
+        }
+    }
+    // Nobody to choose from: the one with a field for the name.
+    Instantiator {
+        id: listed
+        model: userModel
+        delegate: QtObject {}
+    }
+    Timer {
+        interval: 700
+        running: true
+        onTriggered: if (listed.count === 0 && userModel.lastUser === "")
             face.source = "Plain.qml"
     }
 }

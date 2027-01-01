@@ -14,6 +14,7 @@ Singleton {
 
     property string vendor: ""      // "nvidia" | "amd" | "intel" | ""
     property string name: ""
+    property bool named: false
     property real util: 0           // 0..1
     property real temp: 0
     property real tempLimit: 90
@@ -77,14 +78,20 @@ Singleton {
     // Intel tells how long the card has rested: the last answer, to compare.
     property var before: null
     function pollCard() {
-        query.run(["sh", root.script, "read", root.card], text => {
+        query.run(["sh", root.script, "read", root.card].concat(root.named ? ["named"] : []), text => {
             const v = {};
             for (const l of String(text).split("\n")) {
                 const at = l.indexOf(" ");
                 if (at > 0)
                     v[l.slice(0, at)] = l.slice(at + 1).trim();
             }
-            root.name = v.name || (root.vendor === "amd" ? "AMD GPU" : "Intel GPU");
+            // Asked once, and only of a card that is awake.
+            if (v.name)
+                root.name = v.name;
+            else if (root.name === "")
+                root.name = root.vendor === "amd" ? "AMD GPU" : "Intel GPU";
+            if (!v.asleep && v.at !== undefined)
+                root.named = true;
             if (v.asleep) {
                 root.before = null;
                 root.rest();
@@ -128,7 +135,7 @@ Singleton {
 
     Process {
         id: nvLoop
-        command: root.dozes ? ["sh", root.script, "doze", root.card, "10"] : ["nvidia-smi", "--query-gpu=name,utilization.gpu,temperature.gpu,memory.used,memory.total,clocks.gr,power.draw,power.limit,fan.speed,pstate,driver_version", "--format=csv,noheader,nounits", "-l", root.slow ? "10" : "2"]
+        command: root.dozes ? ["sh", root.script, "doze", root.card, "10"] : ["nvidia-smi", "-i", "0", "--query-gpu=name,utilization.gpu,temperature.gpu,memory.used,memory.total,clocks.gr,power.draw,power.limit,fan.speed,pstate,driver_version", "--format=csv,noheader,nounits", "-l", root.slow ? "10" : "2"]
         stdout: SplitParser {
             onRead: line => root.parseNvidia(line)
         }

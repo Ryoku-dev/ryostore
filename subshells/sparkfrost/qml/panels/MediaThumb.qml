@@ -37,7 +37,20 @@ Item {
         }
     }
 
-    onSourceChanged: img.opacity = 0
+    onSourceChanged: {
+        img.opacity = 0;
+        // Loaded before: no news of it will come.
+        Qt.callLater(root.reveal);
+    }
+    function reveal() {
+        if (!root.ready || img.opacity > 0 || fadeIn.running)
+            return;
+        root.landscape = img.ratio > 1.25;
+        if (Theme.k > 0)
+            fadeIn.restart();
+        else
+            img.opacity = 1;
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -60,6 +73,8 @@ Item {
             loadHeight: root.size * 2
             play: root.visible && ShellState.panelOpen && opacity > 0.5
             opacity: 0
+            onRatioChanged: if (status === Image.Ready)
+                root.landscape = ratio > 1.25
             onStatusChanged: {
                 if (status !== Image.Ready)
                     return;

@@ -211,19 +211,26 @@ Column {
                         value: "custom"
                     }
                 ]
-                current: customRow.visible ? "custom" : Net.dnsProvider
+                current: customRow.editing ? "custom" : Net.dnsProvider
                 onPicked: v => {
                     if (v === "custom")
-                        customRow.visible = true;
+                        customRow.editing = true;
                     else {
-                        customRow.visible = false;
+                        customRow.editing = false;
                         Net.setDns(v);
                     }
                 }
             }
             Row {
                 id: customRow
-                visible: Net.dnsProvider === "custom"
+                property bool editing: false
+                visible: customRow.editing || Net.dnsProvider === "custom"
+                Connections {
+                    target: ShellState
+                    function onOpenPanelChanged() {
+                        customRow.editing = false;
+                    }
+                }
                 width: parent.width
                 spacing: Theme.s2
 
@@ -233,14 +240,20 @@ Column {
                     width: parent.width - apply.width - Theme.s2
                     text: Net.dnsProvider === "custom" ? Net.dnsServers : ""
                     placeholderText: "1.1.1.1 9.9.9.9"
-                    onAccepted: Net.setDns("custom", text)
+                    onAccepted: {
+                        Net.setDns("custom", text);
+                        customRow.editing = false;
+                    }
                 }
                 Btn {
                     ends: false
                     id: apply
                     text: I18n.t("apply")
                     enabledState: Net.dnsOf(customField.text) !== ""
-                    onClicked: Net.setDns("custom", customField.text)
+                    onClicked: {
+                        Net.setDns("custom", customField.text);
+                        customRow.editing = false;
+                    }
                 }
             }
             Txt {

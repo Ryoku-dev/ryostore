@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MARK = ".sparkfrost-greeter"
 COMMON = ["Txt.qml", "Star.qml", "Sigil.qml", "RyokuMark.qml", "Icon.qml", "Icons.qml", "FramedArt.qml"]
-WORDS = ["lockAsk", "lockBusy", "lockWrong", "reboot", "shutdown"]
+WORDS = ["lockAsk", "lockBusy", "lockWrong", "lockOther", "reboot", "shutdown"]
 OWN = {
     "frost": {
         "files": ["lockspark.frag.qsb", "lockaurora.frag.qsb"],
@@ -122,11 +122,19 @@ def main():
     if args.out.exists():
         if not (args.out / MARK).is_file():
             sys.exit(f"greeter: {args.out} was not made by this; leaving it alone")
-        shutil.rmtree(args.out)
-    args.out.mkdir(parents=True)
-    (args.out / MARK).write_text("made by greeter/pack.py\n")
+    # Whole first, beside the one in use, and only then in its place.
+    new = args.out.with_name(args.out.name + ".new")
+    if new.exists():
+        if not (new / MARK).is_file():
+            sys.exit(f"greeter: {new} was not made by this; leaving it alone")
+        shutil.rmtree(new)
+    new.mkdir(parents=True)
+    (new / MARK).write_text("made by greeter/pack.py\n")
     for edition in OWN:
-        build(args.out / edition, edition, look)
+        build(new / edition, edition, look)
+    if args.out.exists():
+        shutil.rmtree(args.out)
+    new.rename(args.out)
     print(args.out)
 
 

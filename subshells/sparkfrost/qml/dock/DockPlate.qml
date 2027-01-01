@@ -3,6 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import "../common"
 import "../services"
+import "../common/Daylight.js" as Daylight
+import Quickshell
 
 // The dock itself: the launcher at one end, the games (or every window) at
 // the other, and between them the pinned and the open programs, evenly about
@@ -21,7 +23,16 @@ Item {
     signal asked(string kind, string key, real at)
 
     readonly property bool upright: root.edge === "left" || root.edge === "right"
-    readonly property var keys: Docked.keys
+    // Once the icons are at their smallest, no more than the screen's edge
+    // has room for: the pinned, then the newest of the others.
+    readonly property int fits: Math.max(1, Math.floor((root.most - 2 * root.pad - 2 * root.between) / 34) - 2)
+    readonly property var keys: {
+        const all = Docked.keys;
+        if (all.length <= root.fits)
+            return all;
+        const pins = all.filter(k => Docked.pinned(k)).slice(0, root.fits), rest = all.filter(k => !Docked.pinned(k));
+        return pins.concat(rest.slice(rest.length - (root.fits - pins.length)));
+    }
     // Smaller icons once a full row would not fit.
     readonly property real full: Docked.size
     readonly property real size: Math.max(20, Math.min(root.full, (root.most - 2 * root.pad - 34) / Math.max(1, root.keys.length + 2) - 14))
@@ -87,6 +98,24 @@ Item {
         return i >= 0 && i < root.keys.length ? root.keys[i] : "";
     }
     readonly property real first: (root.span - root.tiles) / 2
+    // The same, held over the gaps between the places, for the light; with a
+    // menu or the games open it stays with what they were asked from.
+    property string lastOver: ""
+    function hold() {
+        const key = root.open?.kind === "games" ? "far" : root.open ? root.open.key : root.overKey;
+        if (key !== "" || !tracker.hovered || !["launcher", "far"].includes(root.lastOver) && !root.keys.includes(root.lastOver))
+            root.lastOver = key;
+    }
+    // Later: as the pointer comes in, it is over the dock a moment before its
+    // place is known.
+    onOverKeyChanged: Qt.callLater(root.hold)
+    onOpenChanged: Qt.callLater(root.hold)
+    Connections {
+        target: tracker
+        function onHoveredChanged() {
+            Qt.callLater(root.hold);
+        }
+    }
 
     // ── The plate
     readonly property int frontAt: root.keys.indexOf(Docked.frontKey)
@@ -97,28 +126,46 @@ Item {
         readonly property vector2d size: Qt.vector2d(width, height)
         readonly property real side: ["bottom", "top", "left", "right"].indexOf(root.edge)
         readonly property real cut: 13
-        // Its light drifts under 4 px a second: seven pictures a second look the
-        // same as thirty while the pointer is elsewhere, for a third of the work.
-        readonly property real t: plate.hot > 0 ? pulse.t : Math.floor(pulse.t / 0.15) * 0.15
+        // Its sea drifts about a pixel a second: five pictures a second look the
+        // same as thirty while the pointer is elsewhere, for a sixth of the work.
+        readonly property real t: plate.hot > 0 ? pulse.t : Math.floor(pulse.t / 0.2) * 0.2
         property real sun: root.span / 2
-        property real lit: root.frontAt >= 0 ? 1 : 0
+        property real lit: plate.goal >= 0 ? 1 : 0
         readonly property real at: root.spot
         readonly property real hot: root.near
         readonly property real bone: Theme.ryoku ? 1 : 0
         readonly property real day: Theme.light ? 1 : 0
         readonly property real grain: Theme.grain
-        readonly property color tint: Theme.panel
-        readonly property color tintTop: Theme.panelTop
+        // The year and its feasts, as over the bar (SkyClock).
+        readonly property real knot: root.pad + root.cell + root.between / 2
+        readonly property vector4d seats: Qt.vector4d(root.first, root.cell, root.keys.length, root.size)
+        readonly property var kinds: ["spring", "summer", "autumn", "winter"]
+        readonly property var year: Settings.o.skySeason === "off" && !yearTurn.running ? [0, 0, 0, 0] : Daylight.seasons(plate.turned + (plate.kinds.includes(Settings.o.skySeason) ? plate.kinds.indexOf(Settings.o.skySeason) + 0.5 : Daylight.year(clock.date, Settings.o.latitude)))
+        readonly property vector4d season: Qt.vector4d(plate.year[0], plate.year[1], plate.year[2], plate.year[3])
+        readonly property string feast: ShellState.skyDay !== "" ? ShellState.skyDay : Settings.o.skyDays ? Daylight.feast(clock.date, Settings.o.skyBirthday) : "none"
+        readonly property real lamps: (Daylight.FEASTS[plate.feast] ?? Daylight.FEASTS.none).lights
+        // The whole year, played from Settings.
+        property real turned: 0
+        readonly property bool icy: !Theme.ryoku && Settings.o.barIce
+        readonly property vector4d ice: Qt.vector4d(plate.icy && Settings.o.barIcicles ? 1 : 0, plate.icy && Settings.o.barCrystals ? 1 : 0, 0, 0)
+        readonly property real solid: Math.max(0.80, Theme.glassAlpha + 0.25)
+        readonly property color tint: Theme.alpha(Theme.deepest, plate.solid)
+        readonly property color tintTop: plate.tint
         readonly property color hair: Theme.hairlineStrong
         readonly property color rim: Theme.rim
-        readonly property color ink: Theme.khaki
+        readonly property color ink: Theme.text2
         readonly property color fire: Theme.accentLit
+        readonly property color leaf_: Theme.accent
+        readonly property color warm: Theme.accent.hslHue > 0.2 && Theme.accent.hslHue < 0.88 ? Theme.warmGold : Theme.accent
+        // The bough in the wallpaper's colours, as over the bar (Landscape).
+        readonly property bool dyed: Settings.o.skyBranch === "wallpaper" && WallAccent.ready
+        readonly property color dye: plate.dyed ? Qt.rgba(WallAccent.color.r, WallAccent.color.g, WallAccent.color.b, 1) : Qt.rgba(1, 1, 1, 0)
         fragmentShader: Qt.resolvedUrl("../shaders/dock.frag.qsb")
 
         Behavior on sun {
             enabled: plate.lit > 0.05 && Theme.k > 0
             NumberAnimation {
-                duration: Theme.t500
+                duration: root.lastOver !== "" ? Theme.t300 : Theme.t500
                 easing.type: Easing.OutCubic
             }
         }
@@ -127,8 +174,12 @@ Item {
                 duration: Theme.t300
             }
         }
-        // It stays where it was while it goes out.
-        readonly property real goal: root.frontAt < 0 ? -1 : root.first + (root.frontAt + 0.5) * root.cell
+        // Behind what the pointer is on, else the program in front. It stays
+        // where it was while it goes out.
+        readonly property real goal: {
+            const key = root.lastOver, at = root.keys.indexOf(key), i = at < 0 ? root.frontAt : at;
+            return key === "launcher" ? root.pad + root.cell / 2 : key === "far" ? root.span - root.pad - root.cell / 2 : i < 0 ? -1 : root.first + (i + 0.5) * root.cell;
+        }
         onGoalChanged: if (plate.goal >= 0)
             plate.sun = plate.goal
         Component.onCompleted: if (plate.goal >= 0)
@@ -140,6 +191,27 @@ Item {
         color: Theme.alpha(Theme.deepest, 0.94)
         border.width: 1
         border.color: Theme.hairlineStrong
+    }
+    SystemClock {
+        id: clock
+        precision: SystemClock.Hours
+    }
+    NumberAnimation {
+        id: yearTurn
+        target: plate
+        property: "turned"
+        from: 0
+        to: 4
+        duration: 28000
+        easing.type: Easing.InOutSine
+        onStopped: plate.turned = 0
+    }
+    Connections {
+        target: ShellState
+        function onYearShowChanged() {
+            if (Theme.k > 0 && !ShellState.safe)
+                yearTurn.restart();
+        }
     }
     Pulse {
         id: pulse
@@ -236,6 +308,9 @@ Item {
     }
     function sync() {
         const keys = root.keys;
+        // Closed while it was carried: nothing says the button was let go.
+        if (root.dragged !== "" && !keys.includes(root.dragged))
+            root.dragged = "";
         for (let i = rows.count - 1; i >= 0; i--)
             if (!keys.includes(rows.get(i).key))
                 rows.remove(i);
@@ -254,7 +329,10 @@ Item {
                 rows.move(at, i, 1);
         }
     }
-    onKeysChanged: root.sync()
+    onKeysChanged: {
+        root.sync();
+        Qt.callLater(root.hold);
+    }
     Component.onCompleted: root.sync()
 
     // A pinned program carried along the dock to another place.

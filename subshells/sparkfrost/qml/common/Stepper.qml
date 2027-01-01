@@ -12,7 +12,8 @@ Item {
             if (root.options[i].value === root.current)
                 return i;
         }
-        return 0;
+        // A value from a file made by hand.
+        return -1;
     }
 
     signal picked(var value)
@@ -44,7 +45,7 @@ Item {
         anchors.right: next.left
         anchors.verticalCenter: parent.verticalCenter
         horizontalAlignment: Text.AlignHCenter
-        text: root.options.length > 0 ? root.options[root.index].label : ""
+        text: root.index >= 0 ? root.options[root.index].label : String(root.current ?? "") || (root.options[0]?.label ?? "")
     }
 
     IconBtn {

@@ -29,8 +29,24 @@ Singleton {
     function summaryOf(n) {
         return root.sealed ? I18n.t("contentHidden") : n?.summary ?? "";
     }
+    // As plain words: a body may hold a little markup (<b>, <a>, <img>, &amp;).
     function bodyOf(n) {
-        return root.sealed ? "" : n?.body ?? "";
+        if (root.sealed)
+            return "";
+        // A command is shown letter for letter.
+        if (n?.plain === true)
+            return String(n.body ?? "");
+        const named = {
+            lt: "<",
+            gt: ">",
+            quot: "\"",
+            apos: "'",
+            nbsp: " ",
+            amp: "&"
+        };
+        const point = (m, code) => code > 0 && code < 0x110000 ? String.fromCodePoint(code) : m;
+        // Only what is markup: "Ana <ana@…>" and "List<Text>" stay.
+        return String(n?.body ?? "").replace(/<(br|hr|\/p|\/div|\/li|\/tr|\/h[1-6])(\s[^<>]*)?\/?>/gi, "\n").replace(/<\/?(a|b|i|u|s|p|em|strong|img|span|font|small|big|sub|sup|tt|del|ins|code|pre|div|ul|ol|li|table|tr|td|th|h[1-6])(\s+[a-z-]+\s*=[^<>]*)?\s*\/?>/gi, "").replace(/&(?:#x([0-9a-f]{1,6})|#([0-9]{1,7})|(lt|gt|quot|apos|nbsp|amp));/gi, (m, h, d, k) => k ? named[k.toLowerCase()] : point(m, h ? parseInt(h, 16) : Number(d))).trim();
     }
     function follow() {
         if (!root.bridged)
@@ -61,12 +77,37 @@ Singleton {
     function urgent(n) {
         return n?.urgency === NotificationUrgency.Critical;
     }
+    // One of the Claude app's own that waits for you (it marks a finished task
+    // as low): it stays until you answer, put it away or look at the app. The
+    // app puts its own buttons on the ones that may be answered from here.
+    function ofClaude(n) {
+        return !!n && n.own !== true && n.alarm !== true && (/^com\.anthropic\.claude(\.desktop)?$/i.test(String(n.desktopEntry ?? "")) || n.appName === "Claude");
+    }
+    function waits(n) {
+        return n?.hold === true || (root.ofClaude(n) && n.urgency !== NotificationUrgency.Low && Alerts.mode("ai:ask") > 0);
+    }
     function show(n) {
-        root.popups = [n, ...root.popups.filter(p => p !== n)].slice(0, 4);
+        const list = [n, ...root.popups.filter(p => p !== n)];
+        // No room for all: the oldest goes, an urgent one or an alarm (with
+        // its Stop button) after all the others. The new one always shows.
+        while (list.length > 4) {
+            let at = list.length - 1;
+            for (const keep of [p => p.alarm === true || root.waits(p) || root.urgent(p), p => p.alarm === true]) {
+                let i = list.length - 1;
+                while (i > 0 && keep(list[i]))
+                    i--;
+                if (i > 0) {
+                    at = i;
+                    break;
+                }
+            }
+            list.splice(at, 1);
+        }
+        root.popups = list;
     }
     function dismissPopup(n) {
         root.popups = root.popups.filter(p => p !== n);
-        if (root.bridged && n && n.alarm !== true)
+        if (root.bridged && n && n.alarm !== true && n.own !== true)
             Host.ryoku.removePopup?.(n);
     }
 
@@ -87,12 +128,15 @@ Singleton {
     function prune() {
         if (!root.bridged)
             return;
-        const kept = root.popups.filter(p => p && (p.alarm === true || root.all.includes(p) || root.theirs.includes(p)));
+        const kept = root.popups.filter(p => p && (p.alarm === true || p.own === true || root.all.includes(p) || root.theirs.includes(p)));
         if (kept.length !== root.popups.length)
             root.popups = kept;
     }
     function dismiss(n) {
         root.dismissPopup(n);
+        // The shell's own are no more than their card.
+        if (n?.own === true || n?.alarm === true)
+            return;
         if (root.bridged)
             Host.ryoku.dismiss(n);
         else
@@ -105,7 +149,7 @@ Singleton {
             for (const n of root.all.slice())
                 n.dismiss();
         }
-        root.popups = root.popups.filter(p => p?.alarm === true);
+        root.popups = root.popups.filter(p => p?.alarm === true || p?.hold === true);
     }
 
     // Only when SparkFrost runs on its own: inside Ryoku the shell already

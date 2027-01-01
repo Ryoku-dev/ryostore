@@ -20,8 +20,12 @@ Scope {
     function tend() {
         if (root.primary && ShellState.settingsOpen)
             host.active = true;
-        else if (!root.primary || !keep.running)
+        else if (!root.primary || !keep.running) {
             host.active = false;
+            // Who would have brought them back left with them.
+            if (root.primary)
+                ShellState.settingsAside = false;
+        }
     }
 
     Timer {

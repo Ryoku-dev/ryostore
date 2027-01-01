@@ -43,7 +43,7 @@ Scope {
 
             Art {
                 anchors.fill: parent
-                source: "file://" + encodeURI(Settings.o.wallMotionPath)
+                source: Profile.expand(Settings.o.wallMotionPath)
                 fillMode: Settings.o.wallMotionFit === "contain" ? Image.PreserveAspectFit : Image.PreserveAspectCrop
                 loadHeight: win.modelData?.height ?? 1080
                 play: !ShellState.quiet && !win.covered

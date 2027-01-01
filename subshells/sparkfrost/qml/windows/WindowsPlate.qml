@@ -34,6 +34,7 @@ FocusScope {
         if (root.shown)
             root.turn();
     })
+    property int looks: 0
     function turn() {
         if (root.shown) {
             leave.stop();
@@ -42,6 +43,7 @@ FocusScope {
             root.pick = "";
             root.fresh = null;
             root.sync();
+            root.looks++;
             root.forceActiveFocus();
             arrive.restart();
         } else {
@@ -110,7 +112,7 @@ FocusScope {
             held[w.key] = Object.assign({
                 item: root.nameOf(w)
             }, w);
-            const s = spaces.find(s => String(s.id) === w.workspace || s.name === w.workspace);
+            const s = spaces.find(s => String(s.id) === w.workspace) ?? spaces.find(s => s.name === w.workspace);
             (s ? at[String(s.id)] : loose).wins.push(w.key);
         }
         for (const s of spaces)
@@ -315,7 +317,9 @@ FocusScope {
         const s = root.spaceAt(at);
         root.target = null;
         root.overPlus = false;
-        root.send(key, s);
+        // Left with Escape while it was in hand: it stays where it is.
+        if (root.shown)
+            root.send(key, s);
     }
 
     component Glide: NumberAnimation {
@@ -531,6 +535,7 @@ FocusScope {
                 drawn: root.drawn
                 movable: Compositor.moves
                 serial: card.index + 1
+                looks: root.looks
                 visible: !!card.box
                 z: card.lifted ? 5 : 1
                 x: card.box?.x ?? 0

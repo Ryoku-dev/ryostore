@@ -12,13 +12,16 @@ Rectangle {
     property bool selected: false
     property bool enabledState: true
     property int size: 32
+    // The widest it may be; a longer text ends in dots. 0 = as long as it is.
+    property real most: 0
+    readonly property real sides: root.size >= 40 ? 40 : 24
     // The diamonds at the two ends; off where buttons stand side by side.
     property bool ends: true
 
     signal clicked
 
     implicitHeight: root.size
-    implicitWidth: row.implicitWidth + (root.size >= 40 ? 40 : 24)
+    implicitWidth: row.implicitWidth + root.sides
     radius: height / 2
     opacity: root.enabledState ? 1 : 0.5
     color: {
@@ -109,7 +112,9 @@ Rectangle {
             color: root.primary ? Theme.textOnAccent : Theme.text1
         }
         Txt {
+            id: words
             anchors.verticalCenter: parent.verticalCenter
+            width: root.most > 0 ? Math.min(words.implicitWidth, root.most - root.sides - (root.icon !== "" ? 16 + row.spacing : 0)) : words.implicitWidth
             text: root.text
             weight: root.primary ? Font.Medium : Font.Normal
             font.pixelSize: root.size >= 40 ? Theme.fsBody : Theme.fsMeta

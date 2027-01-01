@@ -21,7 +21,7 @@ var words = {
 };
 var numbers = {
     transparency: [0, 100], frost: [0, 100], paletteFollow: [0, 100], starSize: [30, 46], starMotes: [0, 8], starGlow: [0, 100], starSpeed: [25, 300],
-    barSky: [0, 150], barThreads: [0, 150], barEnds: [0, 150], ambience: [0, 100], sceneStars: [0, 150], sceneOrbits: [0, 150], sceneHaze: [0, 150],
+    barSky: [0, 150], barEnds: [0, 150], ambience: [0, 100], sceneStars: [0, 150], sceneOrbits: [0, 150], sceneHaze: [0, 150],
     plateRim: [0, 200], plateOpenSpeed: [50, 200], sweepEvery: [6, 60], sweepStrength: [20, 200], animSpeed: [25, 200], waveSize: [40, 100], skySize: [80, 150],
     launcherFall: [0, 100], launcherDim: [0, 80]
 };
@@ -68,7 +68,7 @@ function read(text) {
 // of the one before: its colours too, unless you keep yours (themeKeep).
 var plain = {
     edition: "sparkfrost", barStyle: "line", accent: "ice", colorMode: "theme", reaction: "scene", barScene: "sound", transparency: 45, frost: 20, solidPanels: false, starLook: "auto", starTails: true, wsLook: "auto", skySeason: "auto",
-    waveTheme: "ice", waveColor: "", sweepColor: "", ambience: 60, scenes: true, sceneStars: 100, sceneOrbits: 100, sceneHaze: 100, barSky: 100, barThreads: 100,
+    waveTheme: "ice", waveColor: "", sweepColor: "", ambience: 60, scenes: true, sceneStars: 100, sceneOrbits: 100, sceneHaze: 100, barSky: 100,
     barIce: true, lightSweep: true, plateFlare: true, plateGrow: true, plateRunners: true, launcherStyle: "full", launcherOpening: "flow", launcherSky: true
 };
 function made(more) {
@@ -80,5 +80,5 @@ var ready = [
     { name: "themeAurora", look: made({ barStyle: "band", accent: "aurora", starLook: "aurora", waveTheme: "aurora", sceneHaze: 140 }) },
     { name: "themeWinter", look: made({ barStyle: "engraved", accent: "ice", starLook: "ice", skySeason: "winter", frost: 70, launcherOpening: "curtain" }) },
     { name: "themeAstral", look: made({ barStyle: "shards", accent: "amethyst", starLook: "silver", waveTheme: "astral", sceneStars: 140 }) },
-    { name: "themeQuiet", look: made({ barStyle: "line", accent: "ice", barScene: "land", transparency: 20, ambience: 20, starTails: false, scenes: false, sceneStars: 40, sceneOrbits: 0, barSky: 40, barThreads: 0, barIce: false, lightSweep: false, plateFlare: false, plateRunners: false, launcherStyle: "simple", launcherOpening: "fade" }) }
+    { name: "themeQuiet", look: made({ barStyle: "line", accent: "ice", barScene: "land", transparency: 20, ambience: 20, starTails: false, scenes: false, sceneStars: 40, sceneOrbits: 0, barSky: 40, barIce: false, lightSweep: false, plateFlare: false, plateRunners: false, launcherStyle: "simple", launcherOpening: "fade" }) }
 ];

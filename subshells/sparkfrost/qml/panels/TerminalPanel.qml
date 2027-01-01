@@ -14,6 +14,17 @@ Column {
     id: root
 
     property string armed: ""
+    Timer {
+        interval: 5000
+        running: root.armed !== ""
+        onTriggered: root.armed = ""
+    }
+    Connections {
+        target: ShellState
+        function onOpenPanelChanged() {
+            root.armed = "";
+        }
+    }
 
     spacing: root.low ? 9 : 14
 
@@ -31,11 +42,18 @@ Column {
         case "thermals":
         case "storage":
         case "gpu":
+        case "tray":
+        case "battery":
+        case "ai":
             ShellState.toggle(action, ShellState.panelScreen, -1);
             return;
         case "terminal":
             ShellState.close();
             Quickshell.execDetached(Session.clean(Session.inTerminal([])));
+            return;
+        case "power":
+            ShellState.close();
+            ShellState.powerAsked("");
             return;
         case "lock":
             ShellState.close();
@@ -84,6 +102,8 @@ Column {
             width: root.width
             // Your portrait, or Ryoku's card of you.
             readonly property bool ryokuCard: RyokuCard.on
+            // Room for what a sculpted frame wears on its top.
+            readonly property real crown: !who.ryokuCard && Frames.current && Frames.current.style !== "burin" && (Frames.current.gems ?? 0) > 0 ? (root.low ? 10 : 18) : 0
             readonly property bool close: held.item?.close ?? false
             readonly property real side: who.ryokuCard ? 12 + 196 + 28 : arch.x + arch.width + 30
             height: who.ryokuCard ? thread.y + thread.height : Math.max(ribbon.y + ribbon.height, info.y + info.implicitHeight)
@@ -117,7 +137,7 @@ Column {
                 id: arch
                 visible: !who.ryokuCard
                 x: 12
-                y: 12
+                y: 12 + who.crown
                 play: ShellState.panelOpen && !who.ryokuCard
             }
             // From one to the other.
@@ -144,7 +164,7 @@ Column {
             Column {
                 id: info
                 x: who.side
-                y: 14
+                y: 14 + who.crown
                 width: root.width - x
                 spacing: 10
                 visible: opacity > 0
@@ -168,8 +188,10 @@ Column {
                         // A scene stands taller by itself.
                         readonly property real grown: (scene > 0 ? 1.70 : 1.75) * (root.low ? 0.85 : 1)
                         scale: grown * Math.max(0.6, Math.min(1, (Tags.current.size ?? 100) / 100))
-                        room: tagBox.width / grown
-                        atLeast: Math.floor(tagBox.width / grown)
+                        // Its side pieces stay inside the panel.
+                        readonly property real across: tagBox.width / grown - 2 * Math.max(0, over - 6)
+                        room: across
+                        atLeast: Math.floor(across)
                         text: Profile.titleTag
                         design: Object.assign({}, Tags.current, {
                             size: 100

@@ -29,6 +29,14 @@ Item {
     property var first: null
     // An alarm of ours (services/Alarms.qml) rather than a program's.
     readonly property bool ours: root.notification?.alarm === true
+    // It waits for an answer, however long that takes.
+    readonly property bool hold: Notifs.waits(root.notification)
+    readonly property var ai: Notifs.ofClaude(root.notification) ? ({
+            mark: "claude",
+            icon: "",
+            name: "Claude"
+        }) : root.notification?.ai ?? null
+    property real born: 0
 
     function iconFor(value) {
         // Quickshell hands an icon's name over as image://icon/name, and that
@@ -38,7 +46,10 @@ Item {
             return "";
         if (v.startsWith("/"))
             return "file://" + v.split("/").map(encodeURIComponent).join("/");
-        return /^(file|image|https?):/.test(v) ? v : Quickshell.iconPath(v, true);
+        // Never from the network: whoever sends one would learn it was seen.
+        if (/^https?:/.test(v))
+            return "";
+        return /^(file|image):/.test(v) ? v : Quickshell.iconPath(v, true);
     }
     function read() {
         const n = root.notification;
@@ -46,22 +57,56 @@ Item {
             return;
         root.app = n.appName || I18n.t("notification");
         root.title = Notifs.summaryOf(n);
-        root.words = Notifs.bodyOf(n).replace(/<[^>]*>/g, "").trim();
+        root.words = Notifs.bodyOf(n);
         root.critical = Notifs.urgent(n);
-        root.picture = Notifs.sealed ? "" : root.iconFor(n.image) || root.iconFor(n.appIcon) || root.iconFor(n.desktopEntry);
-        const acts = Notifs.sealed ? [] : Array.from(n.actions ?? []);
+        root.picture = Notifs.sealed || root.ai ? "" : root.iconFor(n.image) || root.iconFor(n.appIcon) || root.iconFor(n.desktopEntry);
+        // An alarm can be stopped whoever watches.
+        const acts = Notifs.sealed && n.alarm !== true ? [] : Array.from(n.actions ?? []);
         root.first = acts.find(a => a.identifier === "default") ?? null;
         root.buttons = acts.filter(a => a !== root.first && String(a.text ?? "") !== "").slice(0, 3);
+        if (Notifs.ofClaude(n) && Notifs.waits(n) && !Notifs.sealed) {
+            // "View" is the app's own word for the same.
+            const view = root.buttons.find(a => a.identifier === "View" || a.text === "View") ?? null;
+            root.buttons = root.buttons.filter(a => a !== view).slice(0, 2).concat([
+                {
+                    identifier: "face",
+                    text: I18n.t("aiFace"),
+                    invoke: () => Ai.face(root.first ?? view)
+                }
+            ]);
+        }
     }
     onNotificationChanged: root.read()
+    // What is on the screen is covered too once it is shared.
     Connections {
-        target: root.ours ? null : root.notification
+        target: Notifs
+        function onSealedChanged() {
+            root.read();
+        }
+    }
+    Connections {
+        target: root.ours || root.notification?.own === true ? null : root.notification
         ignoreUnknownSignals: true
+        // Its program wrote it anew: the new words get their full time.
         function onSummaryChanged() {
             root.read();
+            root.remains = root.stay;
         }
         function onBodyChanged() {
             root.read();
+            root.remains = root.stay;
+        }
+        function onActionsChanged() {
+            Qt.callLater(root.read);
+        }
+        function onUrgencyChanged() {
+            Qt.callLater(root.read);
+        }
+        function onImageChanged() {
+            Qt.callLater(root.read);
+        }
+        function onAppIconChanged() {
+            Qt.callLater(root.read);
         }
     }
 
@@ -80,6 +125,9 @@ Item {
         Notifs.dismissPopup(root.notification);
     }
     function answer(action) {
+        // One that comes up under a click was not meant by it.
+        if (root.hold && Date.now() - root.born < 700)
+            return;
         if (root.notification && action)
             action.invoke();
         root.putAway();
@@ -87,6 +135,7 @@ Item {
 
     Component.onCompleted: {
         root.read();
+        root.born = Date.now();
         arrive.start();
     }
     onLeavingChanged: if (root.leaving) {
@@ -121,7 +170,7 @@ Item {
     // ── Its seconds
     readonly property real stay: Math.max(2, Settings.o.popStay)
     property real remains: root.stay
-    readonly property bool counting: !root.critical && !root.leaving && root.come >= 1 && !hover.hovered && !swipe.active
+    readonly property bool counting: !root.critical && !root.hold && !root.leaving && root.come >= 1 && !hover.hovered && !swipe.active
     Timer {
         interval: 50
         repeat: true
@@ -201,10 +250,19 @@ Item {
             Sigil {
                 anchors.centerIn: parent
                 radius: 22
-                bare: root.picture !== ""
-                icon: root.ours ? "alarm" : "bell"
+                bare: root.picture !== "" || !!root.ai
+                icon: root.notification?.glyph ?? (root.ours ? "alarm" : "bell")
                 iconSize: 20
                 lit: root.critical || root.ours
+            }
+            AiMark {
+                visible: !!root.ai
+                anchors.centerIn: parent
+                size: 25
+                mark: root.ai?.mark ?? ""
+                icon: root.ai?.icon ?? ""
+                name: root.ai?.name ?? ""
+                color: Theme.text1
             }
             Image {
                 anchors.centerIn: parent
@@ -269,12 +327,14 @@ Item {
                 font.pixelSize: 12
                 color: Theme.text2
                 wrapMode: Text.Wrap
-                maximumLineCount: hover.hovered ? 8 : 3
+                maximumLineCount: hover.hovered ? 10 : root.hold ? 5 : 3
                 elide: Text.ElideRight
                 lineHeight: 1.15
             }
-            Row {
+            // Under one another when they are too long for one line.
+            Flow {
                 visible: root.buttons.length > 0
+                width: parent.width
                 spacing: Theme.s2
                 topPadding: 6
 
@@ -286,6 +346,7 @@ Item {
                         required property int index
                         ends: false
                         size: 28
+                        most: texts.width
                         text: modelData.text
                         primary: index === 0
                         onClicked: root.answer(modelData)
@@ -296,7 +357,7 @@ Item {
 
         // The seconds left.
         Rectangle {
-            visible: !root.critical
+            visible: !root.critical && !root.hold
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 1
             x: 14

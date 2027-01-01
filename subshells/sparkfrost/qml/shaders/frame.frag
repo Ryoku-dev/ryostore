@@ -23,7 +23,7 @@ layout(std140, binding = 0) uniform buf {
     vec2 size;
     vec4 box;       // the banner: x, y, w, h
     vec3 face;      // the portrait: middle, radius
-    float cutBox;   // 0 arch, 1 round, 2 cut corners, 3 gate, 4 shield, 5 plate
+    float cutBox;   // 0 arch, 1 round, 2 cut corners, 3 gate, 4 shield, 5 plate, 6 card
     float cutFace;  // 0 circle, 1 diamond, 2 hexagon, 3 rounded square
     float style;
     float t;
@@ -61,6 +61,13 @@ float band(float i) { return pick(l0, i) + pick(l1, i - 4.0) + pick(l2, i - 8.0)
 #include "engrave.glsl"
 // Px along the banner's edge, from the top's middle down either side.
 float bannerRun(vec2 px) {
+    if (cutBox > 5.5) {
+        // Lying down: along the top, a side, and back under it.
+        vec2 b = box.zw * 0.5, p = px - box.xy - b;
+        if (abs(p.x) - b.x > abs(p.y) - b.y)
+            return b.x + clamp(p.y + b.y, 0.0, box.w);
+        return p.y < 0.0 ? min(abs(p.x), b.x) : b.x + box.w + max(0.0, b.x - abs(p.x));
+    }
     float r = box.z * 0.5;
     vec2 p = px - vec2(box.x + r, box.y + r);
     if (p.y < 0.0)
@@ -81,7 +88,7 @@ void frame(inout vec4 o, float d, float s, float side, float far, float sd) {
     float w = 0.8 + 2.4 * wide;
     float rim = line(d, 0.0, w);
     float soft = d > 0.0 ? exp(-d / (2.0 + 5.0 * glow)) : exp(d * 1.2);
-    float wave = beat < 0.0 ? 0.0 : (1.0 - beat) * act * exp(-sq((d - beat * far) / 2.5));
+    float wave = beat < 0.0 ? 0.0 : (1.0 - beat) * min(1.0, beat * 11.0) * act * exp(-sq((d - beat * far) / 2.5));
     add(o, light.rgb, soft * glow * (style > 6.5 ? 0.35 : 1.0) * (0.22 + 0.25 * bass * act + 0.06 * sin(t * 1.6 + s * 0.03)));
     // A light that runs down both sides.
     float run = mod(t * 34.0 + sd * 90.0, 520.0) - s;
@@ -233,13 +240,19 @@ void main() {
         over(o, light.rgb, step(-1.0, m) * step(m, 1.0) * step(-15.0, min(c.x, c.y)) * gems);
         float r = 8.0 + reach * 0.26;
         vec2 p = px - mid + vec2(0.0, reach * 0.36);
+        // Round a card the sun stands across from the portrait.
+        if (cutBox > 5.5) {
+            p = px - mid - vec2(0.0, face.y > box.y + box.w * 0.5 ? -reach * 0.40 : box.w + reach * 0.40);
+            r = 7.0;
+        }
         over(o, vec3(0.012), clamp(r + 2.5 - length(p), 0.0, 1.0) * gems);
         add(o, light.rgb, exp(-max(length(p) - r, 0.0) / 4.0) * 0.18 * glow * gems);
         over(o, vec3(0.886, 0.204, 0.165), sunDisc(p, r) * gems);
     } else if (gems > 0.0) {
         float g = 7.0 + reach * 0.16;
-        gem(o, px - mid, g);
-        vec2 c = px - vec2(mid.x, box.y + box.w * (cutBox > 3.5 ? 0.42 : 0.56));
+        if (cutBox < 5.5)
+            gem(o, px - mid, g);
+        vec2 c = px - vec2(mid.x, box.y + box.w * (cutBox > 5.5 ? 0.5 : cutBox > 3.5 ? 0.42 : 0.56));
         gem(o, vec2(abs(c.x) - box.z * 0.5, c.y), g * 0.62);
     }
     // The portrait's own, over the banner's: what lies under it goes.

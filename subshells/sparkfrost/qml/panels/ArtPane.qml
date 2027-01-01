@@ -430,14 +430,15 @@ Item {
         spacing: 6
 
         Txt {
-            text: root.mode === "game" ? I18n.cap(Games.store || I18n.t("game")) : (root.mode === "music" && !Media.hidden ? (Media.site !== "" ? Media.site : Media.source) : I18n.t("sound"))
+            width: parent.width
+            text: root.mode === "game" ? I18n.cap(Games.store || I18n.t("game")) : (root.mode === "music" && !Media.hidden ? (Media.siteFor(Media.audible) || Media.audible?.identity || I18n.t("sound")) : I18n.t("sound"))
             font.pixelSize: 13
             weight: Font.Medium
             color: Theme.gold
         }
         Txt {
             width: parent.width
-            text: root.mode === "game" ? Games.name : (root.mode === "music" ? (Media.title || I18n.t("nothingPlaying")) : I18n.t("nothingRunning"))
+            text: root.mode === "game" ? Games.name : (root.mode === "music" ? (Media.titleOf(Media.audible) || I18n.t("nothingPlaying")) : I18n.t("nothingRunning"))
             font.pixelSize: 21
             weight: Font.DemiBold
             wrapMode: Text.Wrap
@@ -448,7 +449,7 @@ Item {
         Txt {
             visible: text !== ""
             width: parent.width
-            text: root.mode === "game" ? (Games.genre !== "" ? I18n.t("eq_" + Games.genre) : I18n.t("unknownKind")) : (root.mode === "music" ? Media.artist : I18n.t("nothingRunningHint"))
+            text: root.mode === "game" ? (Games.genre !== "" ? I18n.t("eq_" + Games.genre) : I18n.t("unknownKind")) : (root.mode === "music" ? (Media.hidden ? "" : Media.audible?.trackArtist ?? "") : I18n.t("nothingRunningHint"))
             font.pixelSize: 13
             color: Theme.text2
             wrapMode: Text.Wrap

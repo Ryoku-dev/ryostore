@@ -19,8 +19,9 @@ Scope {
     property bool armed: false
 
     function show(kind) {
-        // An open panel has its own slider.
-        if (!root.on || !root.armed || ShellState.panelOpen || ShellState.settingsOpen)
+        // The panel that is open has this very slider.
+        const has = ShellState.openPanel === "cc" || ShellState.openPanel === "media" && kind !== "brightness";
+        if (!root.on || !root.armed || has)
             return;
         root.kind = kind;
         root.wanted = true;

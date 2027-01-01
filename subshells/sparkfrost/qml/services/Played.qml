@@ -82,8 +82,10 @@ Singleton {
         onTriggered: root.count()
     }
 
+    // The file is there and cannot be read: it is not written over.
+    property bool sealed: false
     function store() {
-        if (ShellState.retired)
+        if (ShellState.retired || root.sealed)
             return;
         saved.games = root.games;
         file.writeAdapter();
@@ -99,10 +101,19 @@ Singleton {
         path: root.stateDir + "/played.json"
         printErrors: false
         onLoaded: {
+            root.sealed = false;
+            try {
+                JSON.parse(file.text());
+            } catch (e) {
+                Quickshell.execDetached(["cp", "-p", file.path, file.path + ".broken"]);
+            }
             root.games = saved.games ?? {};
             root.loaded = true;
         }
-        onLoadFailed: root.loaded = true
+        onLoadFailed: error => {
+            root.sealed = error !== FileViewError.FileNotFound;
+            root.loaded = true;
+        }
         JsonAdapter {
             id: saved
             property var games: ({})

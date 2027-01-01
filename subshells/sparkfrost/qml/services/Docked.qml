@@ -219,11 +219,23 @@ Singleton {
             w.close();
     }
 
+    // Remembered outside the bindings, which must not follow it.
+    readonly property var told: ({
+            screens: Compositor.kind === "sway"
+        })
     // Nothing open on the workspace of an output.
     function bare(output) {
         const ws = Compositor.activeOn(output);
         if (ws && ws.windows >= 0)
             return ws.windows === 0;
-        return (ToplevelManager.toplevels?.values ?? []).length === 0;
+        // Not counted here (Sway, KDE …): what each window says it is on.
+        const all = Array.from(ToplevelManager.toplevels?.values ?? []).filter(t => t && !t.minimized);
+        // Sway names no screen for the windows of a hidden workspace; others
+        // may never name one at all, and there only the count is left.
+        if (all.some(t => t.screens.length > 0))
+            root.told.screens = true;
+        if (!root.told.screens)
+            return all.length === 0;
+        return !all.some(t => t.screens.some(s => s?.name === output));
     }
 }

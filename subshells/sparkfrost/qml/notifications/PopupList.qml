@@ -21,8 +21,13 @@ Item {
     function sync() {
         const now = Array.from(Notifs.popups);
         for (let i = 0; i < rows.count; i++) {
-            if (!now.includes(root.held[rows.get(i).serial]))
-                rows.setProperty(i, "leaving", true);
+            const serial = rows.get(i).serial;
+            if (rows.get(i).leaving || now.includes(root.held[serial]))
+                continue;
+            // No longer its keeper: should the same one come again while this
+            // card leaves, it gets a card of its own.
+            delete root.held[serial];
+            rows.setProperty(i, "leaving", true);
         }
         const shown = Object.values(root.held);
         for (const n of now.reverse()) {
@@ -36,13 +41,17 @@ Item {
             });
         }
     }
-    function drop(serial) {
-        delete root.held[serial];
-        for (let i = 0; i < rows.count; i++) {
-            if (rows.get(i).serial === serial) {
+    // Those that have left go together, after their signals have returned.
+    // Qt.callLater keeps only the last of several calls to one function, so
+    // each writes itself down first: of cards that left in the same moment
+    // all but one used to stay, unseen, and take the clicks.
+    property var finished: []
+    function sweep() {
+        const done = root.finished;
+        root.finished = [];
+        for (let i = rows.count - 1; i >= 0; i--) {
+            if (done.includes(rows.get(i).serial))
                 rows.remove(i);
-                return;
-            }
         }
     }
     Connections {
@@ -78,8 +87,10 @@ Item {
                 leaving: card.model.leaving
                 width: column.width
                 notification: root.held[card.serial] ?? null
-                // After the signal has returned: it removes the card itself.
-                onGone: Qt.callLater(root.drop, card.serial)
+                onGone: {
+                    root.finished.push(card.serial);
+                    Qt.callLater(root.sweep);
+                }
             }
         }
     }

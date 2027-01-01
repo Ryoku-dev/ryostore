@@ -156,10 +156,14 @@ Item {
 
         Rectangle {
             anchors.centerIn: parent
-            width: root.front ? 20 : 0
-            height: 2
+            width: root.front ? 22 : 0
+            height: 4
+            visible: width > 2
             antialiasing: true
-            color: Theme.ryoku ? Theme.select : Theme.accent
+            // Dark about it: it may lie on snow or on the sun.
+            border.width: 1
+            border.color: Theme.deepest
+            color: Theme.ryoku || root.over ? Theme.select : Theme.accent
             Behavior on width {
                 NumberAnimation {
                     duration: Theme.t300
@@ -169,16 +173,18 @@ Item {
         }
         Row {
             anchors.centerIn: parent
-            spacing: 4
+            spacing: 3
             visible: !root.front
             Repeater {
                 model: Math.min(3, root.wins.length)
                 Rectangle {
-                    width: 4
-                    height: 4
+                    width: 6
+                    height: 6
                     rotation: 45
                     antialiasing: true
-                    color: Theme.accent
+                    border.width: 1
+                    border.color: Theme.deepest
+                    color: root.over ? Theme.select : Theme.accent
                 }
             }
         }
@@ -219,13 +225,13 @@ Item {
             else
                 root.press();
         }
-        property real rolled: 0
         onWheel: w => {
-            tap.rolled += w.angleDelta.y;
-            if (Math.abs(tap.rolled) >= 120) {
-                Docked.turnWindow(root.key, tap.rolled > 0 ? -1 : 1);
-                tap.rolled = 0;
-            }
+            const n = notches.take(w);
+            if (n !== 0)
+                Docked.turnWindow(root.key, n > 0 ? -1 : 1);
+        }
+        Notches {
+            id: notches
         }
     }
 }

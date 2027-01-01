@@ -76,6 +76,7 @@ Singleton {
             return;
         if (on) {
             root.failed = false;
+            root.tries = 0;
             const sink = Pipewire.defaultAudioSink?.name ?? "";
             root.target = sink.startsWith("effect_input.sparkfrost") ? Settings.o.eqRestoreSink : sink;
             Settings.o.eqRestoreSink = root.target;
@@ -159,12 +160,13 @@ Singleton {
     // pavucontrol: the gain is its cube, 60·log10 in dB.
     readonly property real volumeDb: {
         const a = Audio.sink?.audio;
-        if (!a || a.muted)
+        // Muted counts as it was: the bass must not jump when it comes back.
+        if (!a)
             return -Infinity;
         let db = 60 * Math.log10(Math.max(1e-4, a.volume));
         const d = root.device?.audio;
         if (Settings.o.eqEnabled && d && root.device !== Audio.sink)
-            db += d.muted ? -Infinity : 60 * Math.log10(Math.max(1e-4, d.volume));
+            db += 60 * Math.log10(Math.max(1e-4, d.volume));
         return db;
     }
     readonly property real loudDb: Settings.o.eqLoudness ? Presets.loudnessDb(root.volumeDb, Settings.o.eqLoudRef) : 0
@@ -293,6 +295,8 @@ context.modules = [
     // The graph is built for the gains of the moment it starts.
     property var started: []
     property string conf: ""
+    property real begun: 0
+    property int tries: 0
     // Left behind (ShellState.retired), nothing here is touched: the filter
     // goes on under whoever took over, so the sound never breaks.
     // Unless another desktop altogether took over: then nothing of ours stays.
@@ -332,14 +336,24 @@ context.modules = [
     function start() {
         if (ShellState.retired)
             return;
+        // The settings are read after this service is made.
+        if (root.target === "" && Settings.o.eqRestoreSink !== "")
+            root.target = Settings.o.eqRestoreSink;
         root.crossing = !root.plain;
         root.started = root.now();
         root.conf = root.config(root.started, root.crossing);
+        root.begun = Date.now();
         chain.running = true;
+    }
+    // The settings come one by one, the switch before the gains and the
+    // output: started at once it would know neither.
+    function begin() {
+        if (root.active && !chain.running)
+            root.start();
     }
     onActiveChanged: {
         if (root.active) {
-            root.start();
+            Qt.callLater(root.begin);
         } else {
             chain.running = false;
             // A filter this shell kept from before (see the chain) is not
@@ -487,6 +501,10 @@ context.modules = [
     }
 
 
+    // It cannot run here: the sound goes back where it was.
+    onFailedChanged: if (root.failed && root.active && !ShellState.retired)
+        root.restore()
+
     // No EQ node a few seconds after the start: the filter did not load.
     Timer {
         id: watchdog
@@ -519,8 +537,20 @@ context.modules = [
             }
         }
         onExited: (exitCode, exitStatus) => {
-            if (!root.active || exitCode === 0 || ShellState.retired)
+            if (!root.active || ShellState.retired)
                 return;
+            // It played and ended by itself (PipeWire restarted, or one kept
+            // from an earlier shell fell): once more.
+            if (exitCode === 0) {
+                if (Date.now() - root.begun > 10000)
+                    root.tries = 0;
+                root.tries += 1;
+                if (root.tries < 4)
+                    resume.restart();
+                else
+                    root.failed = true;
+                return;
+            }
             // A PipeWire too old for the crossing graph: the plain chain.
             if (root.crossing) {
                 root.plain = true;
@@ -544,7 +574,8 @@ context.modules = [
         if (want !== "" && Presets.byKey(want)) {
             if (Settings.o.eqGamePreset === "")
                 Settings.o.eqBeforeGame = Settings.o.eqPreset;
-            if (Settings.o.eqPreset !== want)
+            // The one it plays already, or another you picked over it since.
+            if (Settings.o.eqPreset !== want && Settings.o.eqGamePreset !== want)
                 root.applyPreset(want);
             Settings.o.eqGamePreset = want;
         } else if (Settings.o.eqGamePreset !== "") {
@@ -572,7 +603,6 @@ context.modules = [
         // A crash while the EQ was on leaves the output pointing at it.
         if (Settings.o.eqEnabled && Settings.o.eqRestoreSink !== "")
             root.target = Settings.o.eqRestoreSink;
-        if (root.active)
-            root.start();
+        Qt.callLater(root.begin);
     }
 }

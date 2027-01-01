@@ -153,7 +153,7 @@ void main() {
         float turn_ = (a < 0.0 ? a + 6.2831853 : a) / 6.2831853 * 60.0;
         float near = abs(fract(turn_ + 0.5) - 0.5) / 60.0 * 6.2831853 * rr * unit;
         float five = step(abs(fract(floor(turn_ + 0.5) / 5.0 + 0.001)), 0.01);
-        float past = step(floor(turn_ + 0.5), minute + 0.01);
+        float past = step(mod(floor(turn_ + 0.5), 60.0), minute + 0.01);
         c = mix(c, link, cov(near - 0.35 - 0.3 * five) * step(R + 0.010, rr) * step(rr, R + 0.018 + 0.008 * five) * (0.12 + 0.62 * past));
         // Clouds pass before the sun's foot, their edges burning.
         float lowly = (1.0 - smoothstep(0.05, 0.45, up));

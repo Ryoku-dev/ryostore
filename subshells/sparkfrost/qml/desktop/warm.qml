@@ -72,7 +72,7 @@ ShellRoot {
                     height: 20
                     opacity: 0.01
                     readonly property vector2d size: Qt.vector2d(40, 20)
-                    fragmentShader: "file://" + encodeURI(root.files[root.at])
+                    fragmentShader: "file://" + root.files[root.at].split("/").map(encodeURIComponent).join("/")
                 }
             }
         }

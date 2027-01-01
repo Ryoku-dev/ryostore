@@ -3,7 +3,7 @@
 # once and keep them on the disk (warm.qml). Does nothing when that was done
 # for this version, kernel and driver.
 mark="${XDG_CACHE_HOME:-$HOME/.cache}/sparkfrost/shaders"
-key="$2 $(uname -r) $(cat /sys/module/nvidia/version 2>/dev/null)"
+key="$2 $(uname -r) $(cat /sys/module/nvidia/version 2>/dev/null) $(ls -lL /usr/lib/libgallium*.so /usr/lib64/libgallium*.so /usr/lib/*-linux-gnu/libgallium*.so /run/opengl-driver/lib/libgallium*.so 2>/dev/null | md5sum | cut -c1-12)"
 [ "$(cat "$mark" 2>/dev/null)" = "$key" ] && exit 0
 qs=$(command -v qs || command -v quickshell) || exit 0
 command -v timeout >/dev/null 2>&1 || exit 0

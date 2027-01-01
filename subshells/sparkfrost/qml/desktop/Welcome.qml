@@ -28,6 +28,10 @@ Item {
     function end() {
         root.phase = "";
         root.pid = 0;
+        // Taken away before it played, the picture would leave the whole
+        // shell in the lock screen's colours.
+        Theme.night = false;
+        Qt.callLater(() => Theme.night = false);
         waiter.running = false;
         limit.stop();
     }

@@ -28,21 +28,22 @@ Singleton {
     property int watchers: 0
     readonly property bool active: root.watchers > 0 || Settings.o.statTemp
 
+    readonly property var drive: root.drives.find(d => d.name.startsWith("NVMe")) ?? root.drives[0] ?? null
     // The reading the bar shows, picked in Settings: cpu | gpu | nvme
     readonly property real barValue: {
         const s = Settings.o.tempSensor;
         if (s === "gpu" && Gpu.temp > 0)
             return Gpu.temp;
-        if (s === "nvme" && root.drives.length > 0)
-            return root.drives[0].value;
+        if (s === "nvme" && root.drive)
+            return root.drive.value;
         return root.cpu;
     }
     readonly property real barLimit: {
         const s = Settings.o.tempSensor;
         if (s === "gpu" && Gpu.temp > 0)
             return Gpu.tempLimit;
-        if (s === "nvme" && root.drives.length > 0)
-            return root.drives[0].limit;
+        if (s === "nvme" && root.drive)
+            return root.drive.limit;
         return root.cpuLimit;
     }
 
@@ -72,9 +73,11 @@ Singleton {
             data = JSON.parse(text);
         } catch (e) {
             root.available = false;
-            return;
+            return false;
         }
         root.available = true;
+        // Whether a chip we know tells the processor's: else the kernel's file.
+        let told = false;
         const drives = [];
         let nvmeIndex = 0;
         for (const chip in data) {
@@ -82,6 +85,7 @@ Singleton {
             if (/^(k10temp|zenpower)/.test(chip)) {
                 const f = c["Tctl"] ?? c["Tdie"] ?? c["Tccd1"];
                 if (f) {
+                    told = true;
                     root.cpu = root.firstTemp(f);
                     root.cpuLimit = 95;
                     root.cpuLabel = "Tctl";
@@ -89,6 +93,7 @@ Singleton {
             } else if (/^coretemp/.test(chip)) {
                 const f = c["Package id 0"];
                 if (f) {
+                    told = true;
                     root.cpu = root.firstTemp(f);
                     const crit = root.tempField(f, "crit");
                     root.cpuLimit = isFinite(crit) ? crit : 100;
@@ -118,6 +123,7 @@ Singleton {
         }
         root.drives = drives;
         root.vain = root.cpu <= 0;
+        return told;
     }
     // lm_sensors knows no processor either: only a panel's list is worth it.
     property bool vain: false
@@ -168,12 +174,14 @@ Singleton {
             if (!isFinite(v) || v <= 0)
                 return;
             const d = root.drives.slice();
-            if (d.length > 0)
-                d[0] = Object.assign({}, d[0], {
+            // A SATA drive may come first in the list.
+            const at = d.findIndex(x => x.name.startsWith("NVMe"));
+            if (at >= 0)
+                d[at] = Object.assign({}, d[at], {
                     value: v
                 });
             else
-                d.push({
+                d.unshift({
                     name: "NVMe",
                     value: v,
                     limit: 70
@@ -202,8 +210,8 @@ Singleton {
                 sensors.run(["sh", "-c", "command -v sensors >/dev/null 2>&1 && exec sensors -j; echo none"], text => {
                     if (String(text).trim() === "none")
                         root.bare = true;
-                    else
-                        root.parse(text);
+                    else if (!root.parse(text))
+                        root.readQuick();
                 });
             else
                 root.readQuick();

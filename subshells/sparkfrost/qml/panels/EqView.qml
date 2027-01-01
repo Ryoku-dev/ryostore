@@ -21,19 +21,25 @@ Item {
     readonly property real artWidth: root.wide ? Math.round(root.width * 0.41) : 0
 
     implicitHeight: col.implicitHeight
+    // What it scrolls in (PanelFrame).
+    property Flickable scroller: null
+    function findScroller() {
+        let p = root.parent;
+        while (p && !(p instanceof Flickable))
+            p = p.parent;
+        root.scroller = p;
+    }
 
     // Programs making sound are looked at for a game while this page shows.
     readonly property bool live: ShellState.openPanel === "media"
-    onLiveChanged: Mixer.use(root.live)
+    Watching {
+        panel: "media"
+        onLooking: on => Mixer.use(on)
+    }
     Component.onCompleted: {
+        root.findScroller();
         root.fromG = Array.from(Settings.o.eqGains);
         root.toG = Array.from(Settings.o.eqGains);
-        if (root.live)
-            Mixer.use(true);
-    }
-    Component.onDestruction: {
-        if (root.live)
-            Mixer.use(false);
     }
 
     // New gains (a preset, a reset) arrive as a wave across the bands: each
@@ -122,8 +128,12 @@ Item {
 
     ArtPane {
         visible: root.wide
+        // On a small screen this page scrolls: the picture is as tall as what
+        // is seen and stays there, so its words are never under the edge.
+        readonly property real seen: root.scroller ? root.scroller.height - Math.max(0, root.scroller.contentHeight - col.implicitHeight) : col.implicitHeight
         width: root.artWidth
-        height: col.implicitHeight
+        height: Math.min(col.implicitHeight, Math.max(360, seen))
+        y: root.scroller ? Math.max(0, Math.min(col.implicitHeight - height, root.scroller.contentY)) : 0
     }
 
     Column {
@@ -407,6 +417,7 @@ Item {
                             color: band.hot ? Theme.select : Theme.text3
                         }
                         VSlider {
+                        wheels: !(root.scroller?.interactive ?? false)
                             id: slider
                             anchors.horizontalCenter: parent.horizontalCenter
                             height: 112

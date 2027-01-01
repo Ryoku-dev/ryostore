@@ -20,6 +20,9 @@ Rectangle {
     property bool rich: false
     // 0..1 draws the icon in a small ring gauge; below 0, bare.
     property real ratio: -1
+    // The panel a click opens, and the screen: built as the pointer arrives.
+    property string opens: ""
+    property var on: null
 
     signal clicked(real centerX)
     signal scrolled(int delta)
@@ -77,8 +80,17 @@ Rectangle {
         id: mouse
         anchors.fill: parent
         hoverEnabled: true
+        onContainsMouseChanged: if (root.opens !== "")
+            ShellState.expect(root.opens, root.on, mouse.containsMouse)
         cursorShape: Qt.PointingHandCursor
         onClicked: root.clicked(root.mapToItem(null, root.width / 2, 0).x)
-        onWheel: wheel => root.scrolled(wheel.angleDelta.y > 0 ? 1 : -1)
+        onWheel: wheel => {
+            const n = notches.take(wheel);
+            if (n !== 0)
+                root.scrolled(n);
+        }
+        Notches {
+            id: notches
+        }
     }
 }

@@ -1,4 +1,5 @@
 # SparkFrost – services
+singleton Ai 1.0 Ai.qml
 singleton Apps 1.0 Apps.qml
 singleton Audio 1.0 Audio.qml
 singleton Brightness 1.0 Brightness.qml
@@ -41,3 +42,12 @@ singleton Backups 1.0 Backups.qml
 singleton Updates 1.0 Updates.qml
 singleton Hikari 1.0 Hikari.qml
 singleton Docked 1.0 Docked.qml
+singleton GitHub 1.0 GitHub.qml
+singleton News 1.0 News.qml
+singleton Notes 1.0 Notes.qml
+singleton MiniPlayer 1.0 MiniPlayer.qml
+singleton Pages 1.0 Pages.qml
+singleton BrowserLink 1.0 BrowserLink.qml
+singleton Alerts 1.0 Alerts.qml
+singleton Sounds 1.0 Sounds.qml
+SoundPlayer 1.0 SoundPlayer.qml

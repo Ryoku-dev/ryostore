@@ -26,9 +26,11 @@ Singleton {
     // read: reading a file leaves alone whatever the file does not name.
     property var defaults: ({})
     // What is going on now rather than a choice: never taken from a copy.
-    readonly property var live: ["eqEnabled", "eqRestoreSink", "eqGamePreset", "eqBeforeGame", "gameByUs", "dndByStream", "healthTold", "waveMoved", "starMoved", "guide", "updateTold"]
+    readonly property var live: ["eqEnabled", "eqRestoreSink", "eqGamePreset", "eqBeforeGame", "gameByUs", "dndByStream", "healthTold", "waveMoved", "starMoved", "guide", "updateTold", "mpKeys"]
+    // Of these, the ones that hold only for the moment they were written in.
+    readonly property var passing: ["eqEnabled", "eqRestoreSink", "gameByUs", "dndByStream"]
     // Yours alone: left out of a file made to be given away.
-    readonly property var personal: ["profileName", "avatar", "banner", "avatarFrame", "bannerFrame", "recentPicDirs", "bio", "profileId", "profileRows", "shortcuts", "titleTag", "ribbon", "ribbonTag", "tags", "tagCurrent", "tagExtra", "city", "latitude", "longitude", "wallpaper", "wallMotionPath", "wallPicks", "panelArt", "alarmFile", "weFolder", "hiddenDrives", "programArt", "gameGenres", "launcherPins", "dockPins", "dockPinned", "dockBefore", "launcherUses", "eqLayers", "volLock", "editionBefore", "themeBefore"]
+    readonly property var personal: ["ghName", "ghPic", "meBanner", "newsOwn", "newsWords", "ntKinds", "profileName", "avatar", "banner", "avatarFrame", "bannerFrame", "recentPicDirs", "bio", "profileId", "profileRows", "shortcuts", "titleTag", "ribbon", "ribbonTag", "tags", "tagCurrent", "tagExtra", "city", "latitude", "longitude", "wallpaper", "wallMotionPath", "wallPicks", "panelArt", "alarmFile", "alarmSound", "ntSound", "weFolder", "hiddenDrives", "programArt", "gameGenres", "launcherPins", "dockPins", "dockPinned", "dockBefore", "launcherUses", "eqLayers", "volLock", "editionBefore", "themeBefore", "mpKeys", "skyBirthday", "launcherWays", "wgClockAt", "wgGitAt", "wgNewsAt", "wgMeAt", "aiOwn", "aiHidden", "aiLast", "aiAuto"]
 
     function snapshot() {
         const out = {};
@@ -54,6 +56,9 @@ Singleton {
         let changed = 0;
         for (const k of Object.keys(root.defaults)) {
             if (root.live.includes(k))
+                continue;
+            // The highest volume under a PIN changes only with the PIN.
+            if (adapter.volLock !== "" && (k === "volCap" || k === "volLock"))
                 continue;
             const has = Object.prototype.hasOwnProperty.call(from, k) && root.fits(k, from[k]);
             if (!has && !whole)
@@ -82,6 +87,12 @@ Singleton {
     // and a named preset plays its curve as it is today (the values can
     // change from one version to the next); only "custom" keeps yours.
     function migrate() {
+        // Lists of things, whatever the file held.
+        for (const k of ["tags", "frames", "themes", "shortcuts"]) {
+            const good = Array.from(adapter[k] ?? []).filter(t => t && typeof t === "object");
+            if (good.length !== adapter[k]?.length)
+                adapter[k] = good;
+        }
         // Ten numbers, whatever the file held.
         for (const k of ["eqGains", "eqCustom"]) {
             const g = adapter[k];
@@ -137,6 +148,7 @@ Singleton {
             adapter.starMoved = true;
             // Someone new: the guide comes up once.
             adapter.guide = "wait";
+            root.whole = true;
             root.writeNow();
         }
     }
@@ -147,16 +159,19 @@ Singleton {
     // what it wrote once it is on the disk, and a choice made in those few
     // milliseconds went back to what it was.
     property real lastWrite: 0
+    property string lastText: ""
+    property bool lost: false
     function writeNow() {
         saveLater.stop();
         // Left behind: the file belongs to the shell that took over.
-        if (ShellState.retired)
+        if (ShellState.retired || root.mending || root.unread || !root.whole)
             return;
         root.lastWrite = Date.now();
         const all = root.snapshot(), sorted = {};
         for (const k of Object.keys(all).sort())
             sorted[k] = all[k];
-        out.setText(JSON.stringify(sorted, null, 4) + "\n");
+        root.lastText = JSON.stringify(sorted, null, 4) + "\n";
+        out.setText(root.lastText);
     }
     // Before the shell restarts on purpose, so the last change is kept.
     function flush() {
@@ -199,22 +214,103 @@ Singleton {
     }
     // Somebody else's change. `file` passes over a file that is again as it
     // last read it (a copy put back by hand), so each value is looked at.
-    function adopt(text) {
+    // From a copy (`old`), what was going on then is left out.
+    function adopt(text, old) {
         let from = null;
         try {
             from = JSON.parse(text);
         } catch (e) {}
         if (!from || typeof from !== "object" || Array.isArray(from))
-            return;
+            return false;
+        // What does not fit has been taken by the view already.
         for (const k of Object.keys(root.defaults))
-            if (Object.prototype.hasOwnProperty.call(from, k) && root.fits(k, from[k]) && JSON.stringify(adapter[k]) !== JSON.stringify(from[k]))
+            if (typeof root.defaults[k] === "object" && Object.prototype.hasOwnProperty.call(from, k) && !root.fits(k, from[k]))
+                adapter[k] = JSON.parse(JSON.stringify(root.defaults[k]));
+        for (const k of Object.keys(root.defaults))
+            if (!(old && root.passing.includes(k)) && Object.prototype.hasOwnProperty.call(from, k) && root.fits(k, from[k]) && JSON.stringify(adapter[k]) !== JSON.stringify(from[k]))
                 adapter[k] = from[k];
+        return true;
+    }
+    // The file cannot be read at the start (a comma too many, cut short when
+    // the power went): writing now would put the first values in its place.
+    // It is kept beside as settings.broken.json, the newest copy that can be
+    // read comes back, and nothing is written until then.
+    property bool whole: false
+    property bool mending: false
+    // It is there and would not open (no right to read it, a disk that
+    // fails): it is tried again, and not written over meanwhile.
+    property bool unread: false
+    Timer {
+        interval: 5000
+        repeat: true
+        running: root.unread && !ShellState.retired
+        onTriggered: file.reload()
+    }
+    Process {
+        id: mend
+        command: ["sh", "-c", '[ -s "$1" ] && cp -p "$1" "$2/settings.broken.json" && echo kept; printf "\\036"; ls -1 "$2/backups" 2>/dev/null | grep -E "^[0-9]{8}-[0-9]{6}-(mine|day|before)\\.json$" | sort -r | head -n 8 | while read -r n; do cat "$2/backups/$n"; printf "\\036"; done', "sh", root.path, root.dir]
+        stdout: StdioCollector {
+            id: copies
+            onStreamFinished: {
+                // The file itself was put right meanwhile.
+                if (root.whole) {
+                    root.mending = false;
+                    saveLater.restart();
+                    return;
+                }
+                const parts = copies.text.split("\u001e");
+                mended.kept = parts[0].trim() === "kept";
+                const back = parts.slice(1).some(t => root.adopt(t, true));
+                root.whole = true;
+                root.mending = false;
+                root.migrate();
+                saveLater.restart();
+                mended.body = back ? "cfgBack" : "cfgFirst";
+                mended.start();
+            }
+        }
+    }
+    // Once the desktop is there to show it.
+    Timer {
+        id: mended
+        property string body: ""
+        property bool kept: false
+        interval: 6000
+        onTriggered: Quickshell.execDetached(["notify-send", "-a", "SparkFrost", "-i", "dialog-warning", I18n.t("cfgBroken"), I18n.t(mended.body) + (mended.kept ? " " + I18n.t("cfgKept") : "")])
     }
     FileView {
         id: out
         path: root.path
         preload: false
         printErrors: false
+        onSaved: root.lost = false
+        onSaveFailed: {
+            again.restart();
+            if (!root.lost)
+                Quickshell.execDetached(["notify-send", "-a", "SparkFrost", "-i", "dialog-warning", I18n.t("cfgNoSave"), I18n.t("cfgNoSaveWhy")]);
+            root.lost = true;
+        }
+    }
+    // A full disk, a file that may not be written: again, a little later.
+    Timer {
+        id: again
+        interval: 60000
+        onTriggered: root.writeNow()
+    }
+    // A change right after our own write may be ours or not: looked at once
+    // that write is over.
+    Timer {
+        id: peekLater
+        interval: 600
+        onTriggered: peek.reload()
+    }
+    FileView {
+        id: peek
+        path: root.path
+        preload: false
+        printErrors: false
+        onLoaded: if (!ShellState.retired && !root.lost && Date.now() - root.lastWrite > 400 && !saveLater.running && peek.text() !== root.lastText)
+            settle.restart()
     }
     FileView {
         id: file
@@ -224,17 +320,28 @@ Singleton {
         onFileChanged: {
             if (Date.now() - root.lastWrite > 400)
                 settle.restart();
-            else
+            else {
                 Qt.callLater(root.watchAnew);
+                peekLater.restart();
+            }
         }
         onAdapterUpdated: saveLater.restart()
         onLoaded: {
-            root.adopt(file.text());
-            root.migrate();
+            root.unread = false;
+            firstWrite.stop();
+            if (root.adopt(file.text())) {
+                root.whole = true;
+                root.mending = false;
+                root.migrate();
+            } else if (!root.whole && !root.mending) {
+                root.mending = true;
+                mend.running = true;
+            }
         }
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound)
                 firstWrite.restart();
+            root.unread = error !== FileViewError.FileNotFound;
         }
 
         JsonAdapter {
@@ -314,6 +421,16 @@ Singleton {
             // The tray: programs that keep running in the background
             // (Vesktop, Steam, …), listed in a small panel off the bar.
             property bool trayButton: true
+            // The AI button (services/Ai.qml), programs added by hand
+            // ({app} or {name, cmd}), ones taken out of the list, and what may
+            // go on unasked: "ask" nothing, "look" what only reads, "most" all
+            // but the risky (AiAsk.js).
+            property bool barAi: true
+            property bool barAiPct: true
+            property var aiOwn: []
+            property list<string> aiHidden: []
+            property string aiLast: ""
+            property string aiAuto: "ask"
             property bool trayPassive: true
 
             // The Terminal star at the left of the bar (Settings → Bar →
@@ -376,7 +493,6 @@ Singleton {
             property string waveTheme: "ice"
             // The bar's night sky and the threads of light, percent.
             property real barSky: 100
-            property real barThreads: 100
             property real barEnds: 100
             property bool barIce: true
             property bool barIceSheet: true
@@ -689,6 +805,54 @@ Singleton {
                 }
             ]
 
+            // On the desktop, under the windows (desktop/Widgets.qml): off at
+            // first. Where each stands: "output across down", in shares of the
+            // room left; "" is its first place.
+            property bool wgClock: false
+            property bool wgGit: false
+            property bool wgNews: false
+            property bool wgMe: false
+            property string wgClockShape: "day"         // "day" | "dial" | "plate"
+            property int wgSize: 100                    // per cent, 70..160
+            property string wgClockAt: ""
+            property string wgGitAt: ""
+            property string wgNewsAt: ""
+            property string wgMeAt: ""
+            // The banner with the drawer: "" is the profile's, and how high
+            // up in it to look; what comes out first.
+            property string meBanner: ""
+            property int meBannerY: 50
+            property string meFrame: "auto"
+            property string meFirst: "notes"            // notes news git sites last
+            property string meLast: "notes"
+            // GitHub: the name to show without the gh program; public only.
+            property string ghName: ""
+            property string ghPic: ""                   // "" is GitHub's own
+            property string ghFrame: "auto"             // see Frames.forCard
+            // News: which of NewsFeeds are read, and addresses of your own.
+            property list<string> newsFrom: ["ryoku", "arch"]
+            property list<string> newsOwn: []
+            property list<string> newsWords: []         // what makes one special
+            property bool newsPics: true
+            // To be told of them (services/Alerts.qml): which ("review": 0 no,
+            // 1 a card, 2 with a sound), and when.
+            property bool ntOn: false
+            property var ntKinds: ({})
+            property string ntWhen: "always"            // "always" | "hours"
+            property int ntFrom: 9                      // o'clock
+            property int ntTo: 22
+            property string ntDays: "0123456"           // Sunday is 0
+            property int ntEvery: 15                    // minutes between two looks
+            property string ntSound: "soft"             // see Sounds
+            property int ntVolume: 50
+            // The player over everything, games too (desktop/PlayerOver.qml).
+            property bool mpOn: false
+            property bool mpSong: false                 // comes at a new song
+            property string mpSide: "right"             // "right" | "left"
+            property int mpStay: 6                      // seconds, 0 stays
+            property list<string> mpButtons: ["shuffle", "loop", "volume", "players"]
+            property var mpKeys: ({})                   // action → keys, inside Ryoku
+
             // Weather
             // Empty: the city of this computer's time zone (Weather.guess).
             property string city: ""
@@ -712,9 +876,12 @@ Singleton {
             property bool powerAsk: true
             property real powerDim: 72
             property list<string> powerSkip: []
-            property string alarmSound: "auto"          // "auto" | "ice" | "bell" | "soft" | "custom" | "none"
+            property string alarmSound: "auto"          // see Sounds
             property string alarmFile: ""
             property int alarmVolume: 70
+            property bool alarmRise: false              // from nothing to full in half a minute
+            property int alarmSnooze: 5                 // minutes
+            property int alarmLength: 2                 // minutes
         }
     }
 }

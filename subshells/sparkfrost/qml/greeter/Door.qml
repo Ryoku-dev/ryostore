@@ -17,7 +17,12 @@ FocusScope {
     readonly property string desktop: desktops.count > 0 ? desktops.objectAt(Math.min(root.session, desktops.count - 1))?.label ?? "" : ""
     readonly property real k: face.k
 
+    // A name not in the list has to be typed.
+    readonly property bool partial: userModel.containsAllUsers === false || people.count === 0
+    signal other
+
     focus: true
+    onPersonChanged: face.clear()
     Component.onCompleted: Settings.o.clock24 = root.clock24h
 
     Instantiator {
@@ -51,6 +56,11 @@ FocusScope {
             sddm.login(root.who?.login || userModel.lastUser, password, root.session);
         }
     }
+    Binding {
+        target: Settings.o
+        property: "mine"
+        value: people.count < 2
+    }
     Connections {
         target: sddm
         function onLoginFailed() {
@@ -80,6 +90,7 @@ FocusScope {
         Accessible.role: Accessible.Button
         Accessible.name: way.text
         Keys.onReturnPressed: way.picked()
+        Keys.onEnterPressed: way.picked()
         Keys.onSpacePressed: way.picked()
 
         Rectangle {
@@ -141,6 +152,11 @@ FocusScope {
             visible: people.count > 1
             text: root.who?.label ?? ""
             onPicked: root.person = (root.person + 1) % people.count
+        }
+        Way {
+            visible: root.partial
+            text: I18n.t("lockOther")
+            onPicked: root.other()
         }
         Way {
             visible: root.desktop !== ""

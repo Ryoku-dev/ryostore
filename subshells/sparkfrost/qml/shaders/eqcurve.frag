@@ -61,7 +61,7 @@ void main() {
     float nrm = inversesqrt(1.0 + dy * dy);
     float d = abs(p.y - y) * nrm;
     float u = p.x / W, l = level(u) * act;
-    float wave = beat < 0.0 ? 0.0 : glow * (1.0 - beat) * exp(-sq((u - beat * 1.2) * 9.0));
+    float wave = beat < 0.0 ? 0.0 : glow * (1.0 - beat) * min(1.0, beat * 11.0) * exp(-sq((u - beat * 1.2) * 9.0));
     vec4 o = vec4(0.0);
 
     // A grid of small crosses, octave by octave.

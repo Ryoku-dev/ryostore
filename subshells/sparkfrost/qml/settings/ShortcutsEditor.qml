@@ -12,10 +12,14 @@ Column {
     readonly property var items: Settings.o.shortcuts ?? []
     readonly property var icons: ["terminal", "folder", "music", "cloudSun", "gear", "lock", "camera", "monitor", "sliders", "wave", "gamepad", "bolt", "star", "user"]
 
+    // A slot with an icon or a name and no command yet, kept here meanwhile.
+    property var drafts: ({})
+
     function write(index, key, value) {
+        const at = root.drafts[index];
         const next = [];
         for (let i = 0; i < 8; i++) {
-            const s = root.items[i] ?? {
+            const s = (i === index ? at : null) ?? root.items[i] ?? {
                 icon: "star",
                 label: "",
                 run: ""
@@ -26,7 +30,17 @@ Column {
                 run: s.run ?? ""
             });
         }
+        if (next[index][key] === value)
+            return;
         next[index][key] = value;
+        const kept = Object.assign({}, root.drafts);
+        delete kept[index];
+        if (next[index].run === "" && !root.items[index]) {
+            kept[index] = next[index];
+            root.drafts = kept;
+            return;
+        }
+        root.drafts = kept;
         Settings.o.shortcuts = next.filter(s => s.run !== "");
     }
 
@@ -38,7 +52,7 @@ Column {
         delegate: Row {
             id: line
             required property int index
-            readonly property var item: root.items[line.index] ?? null
+            readonly property var item: root.drafts[line.index] ?? root.items[line.index] ?? null
             spacing: 8
 
             Stepper {

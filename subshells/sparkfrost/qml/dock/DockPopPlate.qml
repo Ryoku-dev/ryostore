@@ -22,10 +22,12 @@ Crystal {
     // The menu stands over its icon; the shelf over the middle of the dock.
     readonly property real along: {
         const all = root.upright ? root.areaHeight : root.areaWidth, own = root.upright ? root.height : root.width;
-        const at = root.games ? all / 2 : all / 2 + (root.what?.at ?? 0) - root.dockLength / 2;
+        const mid = all / 2 + (root.upright ? root.shift : 0), at = root.games ? mid : mid + (root.what?.at ?? 0) - root.dockLength / 2;
         return Math.max(12, Math.min(all - own - 12, at - own / 2));
     }
     property real dockLength: 0
+    // How much lower than the screen's middle the dock's own is.
+    property real shift: 0
     readonly property real slide: (1 - root.shown) * 10
     property real shown: 0
 

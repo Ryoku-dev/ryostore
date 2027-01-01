@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import "../common"
 import "../services"
 
@@ -61,27 +62,29 @@ Column {
     // ── Programs
     SectionLabel {
         width: root.width
-        text: I18n.t("programs") + (Mixer.streams.length > 0 ? " (" + Mixer.streams.length + ")" : "")
+        text: I18n.t("programs") + (Mixer.programs.length > 0 ? " (" + Mixer.programs.length + ")" : "")
         order: 3 + Mixer.sinks.length
     }
     Repeater {
-        model: Mixer.streams
+        model: ScriptModel {
+            values: Mixer.programs
+        }
 
         delegate: Reveal {
             id: streamItem
-            required property var modelData
+            required property string modelData
             required property int index
             width: root.width
             order: 4 + Mixer.sinks.length + streamItem.index
 
             StreamRow {
                 width: root.width
-                stream: streamItem.modelData
+                stream: Mixer.mainOf(streamItem.modelData)
             }
         }
     }
     Reveal {
-        visible: Mixer.streams.length === 0
+        visible: Mixer.programs.length === 0
         width: root.width
         order: 4 + Mixer.sinks.length
 
@@ -109,11 +112,11 @@ Column {
     SectionLabel {
         width: root.width
         text: I18n.t("input")
-        order: 5 + Mixer.sinks.length + Mixer.streams.length
+        order: 5 + Mixer.sinks.length + Mixer.programs.length
     }
     Reveal {
         width: root.width
-        order: 6 + Mixer.sinks.length + Mixer.streams.length
+        order: 6 + Mixer.sinks.length + Mixer.programs.length
 
         LevelRow {
             width: root.width
@@ -134,7 +137,7 @@ Column {
             required property var modelData
             required property int index
             width: root.width
-            order: 7 + Mixer.sinks.length + Mixer.streams.length + sourceItem.index
+            order: 7 + Mixer.sinks.length + Mixer.programs.length + sourceItem.index
 
             DeviceRow {
                 width: root.width

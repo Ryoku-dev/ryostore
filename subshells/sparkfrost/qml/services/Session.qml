@@ -14,11 +14,15 @@ Singleton {
     // daemon listens, so a lock screen that is installed is started itself.
     readonly property string lockScript: `
         if [ -n "$2" ]; then
-            exec 9>"$XDG_RUNTIME_DIR/sparkfrost-lock"
-            flock -n 9 || exit 0
+            # One at a time, where that can be told; without it, locked still.
+            f=\${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/sparkfrost-lock
+            if command -v flock >/dev/null 2>&1 && ( : >"$f" ) 2>/dev/null; then
+                exec 9>"$f"
+                flock -n 9 || exit 0
+            fi
             for q in quickshell qs; do command -v "$q" >/dev/null 2>&1 && "$q" -p "$2" 9>&- && exit 0; done
         fi
-        pgrep -x "hyprlock|swaylock|gtklock|waylock" >/dev/null 2>&1 && exit 0
+        pgrep -u "$(id -u)" -x "hyprlock|swaylock|gtklock|waylock" >/dev/null 2>&1 && exit 0
         case "$1" in
         kde) ;;
         hyprland) set -- hyprlock swaylock gtklock waylock ;;
@@ -41,6 +45,7 @@ Singleton {
         command -v ryoku-host >/dev/null 2>&1 && exec ryoku-host power "$1"
         case $1 in suspend) m=Suspend ;; reboot) m=Reboot ;; *) m=PowerOff ;; esac
         gdbus call --system --dest org.freedesktop.login1 --object-path /org/freedesktop/login1 --method "org.freedesktop.login1.Manager.$m" true >/dev/null 2>&1 && exit 0
+        command -v systemctl >/dev/null 2>&1 && exec systemctl "$1"
         exec loginctl "$1"`
 
     // Before 0.3.1, a Quickshell that comes back after a crash leaves marks in

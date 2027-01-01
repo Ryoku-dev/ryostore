@@ -88,7 +88,8 @@ for at in 1 0; do
   [ -s "$d/.$k.new.jpg" ] && { mv "$d/.$k.new.jpg" "$d/$k.jpg"; break; }
 done
 rm -f -- "$d/.$k.jpg" "$d/.$k.mp4"
-[ -s "$d/$k.jpg" ] && printf '%s' "$d/$k.jpg"
+# Some ffmpeg versions cannot read a moving WebP: Qt can, from the file itself.
+if [ -s "$d/$k.jpg" ]; then printf '%s' "$d/$k.jpg"; else case $src in *.png|*.jpg|*.jpeg|*.webp|*.gif|*.bmp) printf '%s' "$src" ;; esac; fi
 `
 
     function hexOf(r, g, b) {

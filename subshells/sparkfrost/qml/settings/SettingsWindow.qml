@@ -29,9 +29,12 @@ PanelWindow {
     WlrLayershell.keyboardFocus: win.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     property bool ready: false
+    // Only back from stepping aside: the page is as it was left.
+    property bool back: false
     onOpenChanged: {
-        if (win.open && win.ready)
+        if (win.open && win.ready && !win.back)
             card.start();
+        win.back = !win.open && ShellState.settingsAside;
         // What was typed and not yet kept is kept on the way out.
         if (!win.open)
             card.forceActiveFocus();

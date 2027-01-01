@@ -42,6 +42,8 @@ Singleton {
     property real anchorX: 0
     // Where the open panel stands across its screen, unscaled: from, to, of.
     property var panelSpan: null
+    // The screen the page of all windows is open on; the dock there steps aside.
+    property string windowsOn: ""
     property bool settingsOpen: false
     // The first-run guide (guide/).
     property bool guideOpen: false
@@ -56,6 +58,8 @@ Singleton {
             language: "region",
             weather: "region"
         })
+    // The section each page was left on (SettingsPage.qml).
+    property var settingsPart: ({})
     // Sections shown whole (SettingsSection.qml).
     property var settingsMore: ({})
     // A section to go to on that page ("secTags"), once.
@@ -104,6 +108,8 @@ Singleton {
     property var coveredOutputs: []
     // Something plays (Media keeps it up to date).
     property bool playing: false
+    // The player over everything is out (services/MiniPlayer.qml).
+    property bool playerOpen: false
     // The computer is busy, or on its battery (services/Load.qml).
     property bool easing: false
 
@@ -141,7 +147,7 @@ Singleton {
         return screens.length > 0 ? screens[0] : null;
     }
 
-    readonly property var panels: ["cc", "media", "network", "thermals", "storage", "gpu", "calendar", "terminal", "tray", "battery"]
+    readonly property var panels: ["cc", "media", "network", "thermals", "storage", "gpu", "calendar", "terminal", "tray", "battery", "ai"]
     function toggle(name, screen, x) {
         if (!root.panels.includes(name)) {
             console.warn("SparkFrost: no panel called " + name + "; there are: " + root.panels.join(", "));
@@ -152,6 +158,9 @@ Singleton {
             root.openPanel = "";
             return;
         }
+        // On another screen: this one closes first, or it would be built there.
+        if (root.openPanel !== "" && root.panelScreen !== target)
+            root.openPanel = "";
         root.panelScreen = target;
         root.anchorX = x ?? -1;
         root.openPanel = name;
@@ -188,8 +197,9 @@ Singleton {
     // The sound panel on a given page; from another panel it opens in place.
     function openSound(tab, screen, x) {
         root.soundTab = tab;
-        if (root.openPanel !== "media")
-            root.toggle("media", screen ?? root.panelScreen, x ?? -1);
+        const at = screen ?? root.panelScreen;
+        if (root.openPanel !== "media" || root.panelScreen !== at)
+            root.toggle("media", at, x ?? -1);
     }
 
     function openSettings(tab, section) {
@@ -198,6 +208,8 @@ Singleton {
         if (tab)
             root.settingsTab = root.settingsMoved[tab] ?? tab;
         root.settingsScreen = root.focusedScreen();
+        // A file window they stepped aside for may have been forgotten.
+        root.settingsAside = false;
         root.settingsOpen = true;
     }
 

@@ -152,6 +152,25 @@ Singleton {
     // With launcherHideTitles no title leaves this list: a window has the name
     // of its program, with a number when the program has several, and is not
     // found by its title either.
+    // Each window's own number, the same while it is open. Read before
+    // `windows` is worked out, and not watched.
+    property var numbers: ({
+            next: 1,
+            list: []
+        })
+    function numberOf(t) {
+        const all = ToplevelManager.toplevels?.values ?? [], n = root.numbers;
+        let one = n.list.find(x => x.t === t);
+        if (!one) {
+            n.list = n.list.filter(x => all.includes(x.t));
+            one = {
+                t: t,
+                id: n.next++
+            };
+            n.list.push(one);
+        }
+        return one.id;
+    }
     readonly property var windows: (ToplevelManager.toplevels?.values ?? []).filter(t => t && (t.title || t.appId)).map((t, i, all) => {
         const app = root.appOf(t.appId) ?? root.games.find(g => root.isOf(t, g));
         const hide = Privacy.titles;
@@ -159,7 +178,7 @@ Singleton {
         const same = hide ? all.filter(o => o.appId === t.appId) : [];
         return {
             kind: "window",
-            id: "window:" + i,
+            id: "window:" + root.numberOf(t),
             title: !hide ? t.title || t.appId : same.length > 1 ? name + " " + (same.indexOf(t) + 1) : name,
             sub: hide ? I18n.t("lnWindow") : app?.title ?? t.appId ?? "",
             icon: app?.icon || root.iconOf(t.appId),
@@ -340,7 +359,7 @@ Singleton {
     }
     function sumOf(text) {
         const t = String(text).trim().replace(/^=\s*/, "");
-        const v = Find.sum(t);
+        const v = Find.sum(t, I18n.lang === "ro");
         if (v !== null)
             return root.answer(t, String(v));
         if ((String(text).trim().startsWith("=") || Find.isUnits(t)) && root.units.text === t && root.units.value !== "")
@@ -389,7 +408,7 @@ Singleton {
     // Units and money go to qalc, when it is installed, once typing pauses.
     function work(text) {
         const raw = String(text).trim(), t = raw.replace(/^=\s*/, "");
-        if (t === "" || Find.sum(t) !== null || !(raw.startsWith("=") || Find.isUnits(t))) {
+        if (t === "" || Find.sum(t, I18n.lang === "ro") !== null || !(raw.startsWith("=") || Find.isUnits(t))) {
             qalcWait.stop();
             return;
         }
@@ -524,7 +543,7 @@ Singleton {
     Connections {
         target: Hikari
         function onFailed(name, why) {
-            Quickshell.execDetached(["notify-send", "-a", "SparkFrost", "-i", "hikari", I18n.t("hkFailed").replace("%1", name || I18n.t("hkGame")), why.slice(0, 240)]);
+            Quickshell.execDetached(["notify-send", "-a", "SparkFrost", "-i", "hikari", I18n.t("hkFailed").replace("%1", () => name || I18n.t("hkGame")), why.slice(0, 240)]);
         }
     }
     function start(entry, action, ways) {

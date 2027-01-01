@@ -73,31 +73,40 @@ Scope {
     // The next new window of a program goes where the launcher was told: to
     // a workspace, or floating. names: what its class may be.
     readonly property bool places: true
-    property var due: null
+    property var due: []
     function place(names, workspace, floating) {
-        root.due = {
-            names: names,
-            workspace: workspace,
-            floating: floating,
-            known: (Wm.windows || []).map(w => String(w.id))
-        };
+        root.due = root.due.concat([{
+                names: names,
+                workspace: workspace,
+                floating: floating,
+                known: (Wm.windows || []).map(w => String(w.id)),
+                until: Date.now() + 20000
+            }]);
         patience.restart();
     }
     function settle() {
-        const d = root.due;
-        const w = d ? (Wm.windows || []).find(w => !d.known.includes(String(w.id)) && d.names.includes(String(w.appId || "").toLowerCase())) : null;
-        if (!w)
-            return;
-        root.due = null;
-        patience.stop();
-        if (d.floating && w.floating !== true)
-            Wm.floatWindow(w.id);
-        if (d.workspace > 0)
-            Wm.moveWindowToWorkspace(w.id, String(d.workspace));
+        const left = [], taken = [];
+        for (const d of root.due) {
+            const w = Date.now() > d.until ? null : (Wm.windows || []).find(w => !d.known.includes(String(w.id)) && !taken.includes(w.id) && d.names.includes(String(w.appId || "").toLowerCase()));
+            if (!w) {
+                if (Date.now() <= d.until)
+                    left.push(d);
+                continue;
+            }
+            taken.push(w.id);
+            if (d.floating && w.floating !== true)
+                Wm.floatWindow(w.id);
+            if (d.workspace > 0)
+                Wm.moveWindowToWorkspace(w.id, String(d.workspace));
+        }
+        // One that found its place is not the next one's.
+        for (const d of left)
+            d.known = d.known.concat(taken.map(String));
+        root.due = left;
     }
     Connections {
         target: Wm
-        enabled: root.due !== null
+        enabled: root.due.length > 0
         function onWindowsChanged() {
             Qt.callLater(root.settle);
         }
@@ -105,6 +114,6 @@ Scope {
     Timer {
         id: patience
         interval: 20000
-        onTriggered: root.due = null
+        onTriggered: root.due = []
     }
 }

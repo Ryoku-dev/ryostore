@@ -54,7 +54,7 @@ void main() {
     float lv = mix(level(int(at)), level(int(at) + 1), fr * fr * (3.0 - 2.0 * fr)) * act;
     // Fine teeth on the swell, as a burin leaves them.
     float push = reach * lv * (0.78 + 0.22 * cos(way * 0.55));
-    float run = beat < 0.0 ? 0.0 : exp(-sq((u - beat) * 9.0)) * (1.0 - beat);
+    float run = beat < 0.0 ? 0.0 : exp(-sq((u - beat) * 9.0)) * (1.0 - beat) * min(1.0, beat * 11.0);
     const float N = 5.0;
     float inner = 1.5 + (N - 1.0) * gap + push;
     vec4 o = vec4(0.0);

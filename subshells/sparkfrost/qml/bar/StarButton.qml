@@ -67,19 +67,17 @@ Item {
         root.lastT = -1;
     }
     onListeningChanged: {
-        Cava.watch(root.listening);
+        Sound.hold(root, root.listening, true);
         if (!root.listening)
             root.beat = 0;
     }
     Component.onCompleted: {
         AmbientClock.hold(root, root.alive);
-        if (root.listening)
-            Cava.watch(true);
+        Sound.hold(root, root.listening, true);
     }
     Component.onDestruction: {
         AmbientClock.hold(root, false);
-        if (root.listening)
-            Cava.watch(false);
+        Sound.hold(root, false, true);
     }
 
     Connections {
@@ -94,13 +92,7 @@ Item {
             root.lastT = t;
             root.phase = (root.phase + Math.min(0.25, dt) * root.speedK * root.boost) % 3600;
             if (root.listening) {
-                const l = Cava.levels;
-                const n = Math.min(4, l.length);
-                let bass = 0;
-                for (let i = 0; i < n; i++)
-                    bass += l[i];
-                bass = n > 0 ? bass / n : 0;
-                root.beat = Math.max(bass, root.beat * 0.8);
+                root.beat = Sound.bass * Sound.act;
             }
         }
     }

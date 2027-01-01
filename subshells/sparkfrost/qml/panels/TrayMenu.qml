@@ -38,6 +38,26 @@ Item {
     Component.onCompleted: if (root.tree)
         root.item?.fillMenu()
 
+    // The program took back an entry that led here: up to the last that lives.
+    property int dead: -1
+    function trim() {
+        if (root.dead >= 0 && root.dead < root.path.length)
+            root.path = root.path.slice(0, root.dead);
+        root.dead = -1;
+    }
+    Instantiator {
+        model: root.tree ? [] : root.path
+        delegate: QtObject {
+            required property var modelData
+            required property int index
+            property QtObject entry: modelData
+            onEntryChanged: if (!entry) {
+                root.dead = root.dead < 0 ? index : Math.min(root.dead, index);
+                Qt.callLater(root.trim);
+            }
+        }
+    }
+
     // An entry was picked: the panel closes, as a menu does.
     signal done
 
@@ -66,7 +86,7 @@ Item {
         Line {
             visible: root.path.length > 0
             width: parent.width
-            text: "‹  " + I18n.t("trayBack") + ": " + Tray.label(root.path.length > 0 ? root.path[root.path.length - 1].text : "")
+            text: "‹  " + I18n.t("trayBack") + ": " + Tray.label(root.path.length > 0 ? root.path[root.path.length - 1]?.text ?? "" : "")
             dim: true
             onPicked: root.path = root.path.slice(0, -1)
         }

@@ -2,7 +2,7 @@
 // What a player calls a song, as a lyrics service knows it.
 
 // "(Official Video)", "[4K]", "| Lyrics" and the like are not in the name.
-var EXTRA = /\s*[(\[【][^)\]】]*(official|video|audio|lyrics?|visuali[sz]er|remaster(ed)?|hd|hq|4k|mv|m\/v|clip|oficial|versuri|live at|explicit|amv|gmv|edit|prod\.?)[^)\]】]*[)\]】]/ig;
+var EXTRA = /\s*[(\[【][^)\]】]*\b(official|video\w*|audio|lyrics?\w*|visuali[sz]er|remaster(ed)?|hd|hq|4k|mv|m\/v|clip|oficial|versuri|live at|explicit|amv|gmv|edit|prod)\b[^)\]】]*[)\]】]/ig;
 
 // 𝙌𝙪𝙚𝙧𝙤 and Ｑｕｅｒｏ are Quero in fancy letters.
 function clean(title) {

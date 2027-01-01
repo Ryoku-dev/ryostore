@@ -93,10 +93,14 @@ FocusScope {
         return lib.all.filter(e => (root.kind === "all" || (root.kind === "loved" ? !!e.favourite : e.type === root.kind)) && (q === "" || (root.nameOf(e) + " " + (e.tags ?? "")).toLowerCase().includes(q)));
     }
     property string held: ""
+    property string sought: ""
     onListChanged: {
         // Stay on the same one while it is there.
         const i = root.list.findIndex(e => e.key === root.held);
-        root.go(i >= 0 ? i : 0, true);
+        // One that left the list by itself (its heart taken back): the next.
+        const what = root.kind + "\n" + root.query, same = what === root.sought;
+        root.sought = what;
+        root.go(i >= 0 ? i : same ? root.at : 0, true);
         Qt.callLater(root.settle);
     }
     function nameOf(e) {
@@ -235,7 +239,16 @@ FocusScope {
     // ── What you do with it
     property string screen: ""
     readonly property var screens: Object.keys(lib.outputs).sort()
-    readonly property string aim: root.screen !== "" ? root.screen : lib.here ? root.output : ""
+    readonly property string aim: root.screen !== "" && Array.from(Quickshell.screens).some(s => s.name === root.screen) ? root.screen : lib.here ? root.output : ""
+    Connections {
+        target: Quickshell
+        enabled: root.shown
+        function onScreensChanged() {
+            if (!Array.from(Quickshell.screens).some(s => s.name === root.screen))
+                root.screen = "";
+            lib.screens();
+        }
+    }
     function turnScreen() {
         const all = [""].concat(root.screens);
         root.screen = all[(all.indexOf(root.screen) + 1) % all.length];
@@ -316,9 +329,10 @@ FocusScope {
                 root.query = "";
             else
                 root.dismissed();
-        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter)
-            root.put();
-        else if (event.key === Qt.Key_Right || event.key === Qt.Key_Down)
+        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            if (!event.isAutoRepeat)
+                root.put();
+        } else if (event.key === Qt.Key_Right || event.key === Qt.Key_Down)
             root.go(root.at + 1);
         else if (event.key === Qt.Key_Left || event.key === Qt.Key_Up)
             root.go(root.at - 1);

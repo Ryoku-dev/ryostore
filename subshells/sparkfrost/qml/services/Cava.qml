@@ -45,9 +45,16 @@ Singleton {
     readonly property int rate: Math.max(20, Math.min(60, Settings.o.ambientFps))
     readonly property string config: ["[general]", "framerate = " + root.rate, "bars = 16", "autosens = 1", "[output]", "method = raw", "raw_target = /dev/stdout", "data_format = ascii", "ascii_max_range = 1000", "channels = mono", "mono_option = average", "[smoothing]", "noise_reduction = 30"].join("\n")
 
+    property int falls: 0
+    Timer {
+        id: rest
+        interval: 2000
+    }
     Process {
         id: proc
-        running: root.useOwn && root.wanted && root.ownAvailable
+        running: root.useOwn && root.wanted && root.ownAvailable && !rest.running
+        property real since: 0
+        onStarted: proc.since = Date.now()
         command: ["sh", "-c", "command -v cava >/dev/null || exit 127; f=\"${XDG_RUNTIME_DIR:-/tmp}/sparkfrost-cava.conf\"; printf '%s\\n' \"$1\" > \"$f\" && exec cava -p \"$f\"", "sh", root.config]
         stdout: SplitParser {
             onRead: data => {
@@ -67,6 +74,12 @@ Singleton {
             root.ownLevels = [];
             if (exitCode === 127)
                 root.ownAvailable = false;
+            // It fell (the sound server restarted): again, a few times.
+            else if (root.useOwn && root.wanted) {
+                root.falls = Date.now() - proc.since > 30000 ? 1 : root.falls + 1;
+                if (root.falls <= 5)
+                    rest.restart();
+            }
         }
     }
 }

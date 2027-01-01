@@ -19,36 +19,31 @@ Item {
 
     implicitHeight: Theme.barHeight
 
-    BarSky {
-        anchors.fill: parent
-        look: "shards"
-        lineY: bar.cy
-        gapL: Qt.vector2d(left.x, left.x + left.width)
-        gapR: Qt.vector2d(right.x, right.x + right.width)
-    }
-
-    BarEnds {
-        width: parent.width
-        height: bar.height
-        from: left.x - 2
-        to: right.x + right.width + 2
-        box: land.box
-        foot: bar.topY + bar.shardH - 1
-        land: land
-        plated: true
-    }
-
+    // One plate from edge to edge, as the Ryoku edition's: whatever plays or
+    // not, the groups stand on the same sea.
     Landscape {
         id: land
         joins: true
-        y: bar.topY + 1
         width: parent.width
-        height: bar.shardH + 2
-        free: 1
-        veil: 0.72
+        height: bar.height
         gapL: Qt.vector2d(left.x - 6, left.x + left.width + 6)
         gapR: Qt.vector2d(right.x - 6, right.x + right.width + 6)
         box: Qt.vector2d(s2.x, s2.x + s2.width)
+    }
+    Rectangle {
+        visible: GraphicsInfo.api === GraphicsInfo.Software
+        width: parent.width
+        height: land.height - 4
+        color: Theme.deepest
+    }
+    BarEnds {
+        width: parent.width
+        height: land.height
+        from: left.x - 2
+        to: right.x + right.width + 2
+        box: land.box
+        foot: land.height - 4
+        land: land
     }
 
     // ── Left shard: the star, workspaces and the window title

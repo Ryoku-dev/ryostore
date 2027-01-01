@@ -29,6 +29,10 @@ Item {
         ShellState.toggle("terminal", root.screen, root.mapToItem(null, root.width / 2, 0).x);
     }
 
+    readonly property bool listening: pulse.on && Settings.o.starMusic && Media.playing
+    onListeningChanged: Sound.hold(root, root.listening, true)
+    Component.onCompleted: Sound.hold(root, root.listening, true)
+    Component.onDestruction: Sound.hold(root, false, true)
     Pulse {
         id: pulse
         anchors.fill: parent

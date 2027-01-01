@@ -8,7 +8,8 @@ Process {
 
     property var callback: null
     property var pending: null
-    property int lastExitCode: 0
+    // Whether the program came up at all.
+    property bool began: false
 
     function run(args, cb) {
         if (root.running) {
@@ -18,7 +19,10 @@ Process {
             };
             return;
         }
+        // Newer than one that waits for its turn.
+        root.pending = null;
         root.callback = cb ?? null;
+        root.began = false;
         root.command = args;
         root.running = true;
     }
@@ -28,16 +32,27 @@ Process {
         onStreamFinished: {
             const cb = root.callback;
             if (cb)
-                cb(collector.text, root.lastExitCode);
+                cb(collector.text);
         }
     }
 
-    onExited: (exitCode, exitStatus) => {
-        root.lastExitCode = exitCode;
-        if (root.pending) {
-            const p = root.pending;
-            root.pending = null;
-            Qt.callLater(() => root.run(p.args, p.cb));
-        }
+    onStarted: root.began = true
+    onExited: () => Qt.callLater(root.next)
+    // A program that is not here never starts and never ends: its answer is
+    // nothing, and who asked goes on.
+    onRunningChanged: {
+        if (root.running || root.began || !root.callback)
+            return;
+        const cb = root.callback;
+        root.callback = null;
+        Qt.callLater(() => {
+            cb("");
+            root.next();
+        });
+    }
+    function next() {
+        const p = root.pending;
+        if (p && !root.running)
+            root.run(p.args, p.cb);
     }
 }

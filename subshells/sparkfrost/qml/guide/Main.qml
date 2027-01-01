@@ -26,6 +26,7 @@ Scope {
             root.lingering = false;
             root.screenAt = ShellState.focusedScreen();
             ShellState.closeAll();
+            ShellState.fronted(root);
             root.wanted = true;
         } else {
             root.lingering = true;

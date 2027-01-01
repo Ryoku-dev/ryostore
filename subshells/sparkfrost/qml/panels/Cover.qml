@@ -104,6 +104,11 @@ Item {
             loadHeight: Math.max(240, 2 * root.height)
             play: root.visible && ShellState.panelOpen && opacity > 0.5
             onStatusChanged: {
+                if (status === Image.Error && !(!root.front)) {
+                    // No cover for this one: the last one's is not its own.
+                    b.opacity = 0;
+                    root.landscape = false;
+                }
                 if (status !== Image.Ready || !root.front)
                     return;
                 root.measure(a);
@@ -120,6 +125,11 @@ Item {
             loadHeight: Math.max(240, 2 * root.height)
             play: root.visible && ShellState.panelOpen && opacity > 0.5
             onStatusChanged: {
+                if (status === Image.Error && !(root.front)) {
+                    // No cover for this one: the last one's is not its own.
+                    a.opacity = 0;
+                    root.landscape = false;
+                }
                 if (status !== Image.Ready || root.front)
                     return;
                 root.measure(b);

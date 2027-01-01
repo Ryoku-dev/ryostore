@@ -10,6 +10,8 @@ Item {
     property real from: -12
     property real to: 12
     property real value: 0
+    // On a page that scrolls, only once it was pressed, as in Slider.
+    property bool wheels: true
     property real step: 0.5
     property string label: ""
     property bool dim: false
@@ -228,6 +230,17 @@ Item {
                 root.set(valueAt(mouse.y));
         }
         onDoubleClicked: root.set(0)
-        onWheel: wheel => root.set(root.value + (wheel.angleDelta.y > 0 ? root.step : -root.step))
+        onWheel: wheel => {
+            if (!root.wheels && !root.activeFocus) {
+                wheel.accepted = false;
+                return;
+            }
+            const n = notches.take(wheel);
+            if (n !== 0)
+                root.set(root.value + n * root.step);
+        }
+        Notches {
+            id: notches
+        }
     }
 }
