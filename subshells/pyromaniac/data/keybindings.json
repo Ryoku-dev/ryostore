@@ -55,7 +55,7 @@
     },
     {
       "id": "pyromaniac.ipc.scene.0",
-      "sourceId": "6e5580279eefc256",
+      "sourceId": "c0237aaaf81f6e15",
       "chord": "",
       "command": [
         "qs",
@@ -71,7 +71,7 @@
     },
     {
       "id": "pyromaniac.ipc.bar.0",
-      "sourceId": "a30f95e9016d523f",
+      "sourceId": "b4f4b0d76bafd45f",
       "chord": "",
       "command": [
         "qs",
@@ -92,7 +92,7 @@
       "sha256": "53ea38591f826612ff7044d3e7639db8d484bf386ca295778e198f54d249690d",
       "inventory": [
         {
-          "id": "6e5580279eefc256",
+          "id": "c0237aaaf81f6e15",
           "source": "qml/Scene.qml",
           "line": 134,
           "chord": "",
@@ -106,7 +106,7 @@
       "sha256": "26432dcd267c977d4d9cb30f34fe4bf4f469f4e50c21719e1774a19fa9a4a6b9",
       "inventory": [
         {
-          "id": "a30f95e9016d523f",
+          "id": "b4f4b0d76bafd45f",
           "source": "qml/components/bar/pyromaniac/Main.qml",
           "line": 103,
           "chord": "",

@@ -18,8 +18,8 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/Scene.qml
 
-- L134 `IpcHandler {`; keys: dynamic (6e5580279eefc256)
+- L134 `IpcHandler {`; keys: dynamic (c0237aaaf81f6e15)
 
 ### qml/components/bar/pyromaniac/Main.qml
 
-- L103 `IpcHandler {`; keys: dynamic (a30f95e9016d523f)
+- L103 `IpcHandler {`; keys: dynamic (b4f4b0d76bafd45f)
