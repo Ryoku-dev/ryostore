@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "db7c762e053abdc0ff139a8b5c4e650d40f61231",
+  "from": "f568c1bf9a1cc22b603e7942cac1717adfa7374d",
   "rices": [
     {
       "id": "bernina",
@@ -7812,6 +7812,14 @@
           "manifest": "manifest.json",
           "manifestSha256": "e3dfd133d8d4b77f8445c62f2e51c3abcaf7db1181413b533eb22e9d48ada42b",
           "metadata": {
+            "resourceDelta": {
+              "cpuPct": 0.03,
+              "gpuMB": 12.2,
+              "launchesPerMin": 8.0,
+              "pssMB": 70.4,
+              "wakeupsPerSec": 5.9
+            },
+            "resourceTier": "standard",
             "standaloneBar": true
           },
           "name": "ii-p3drovfx",
