@@ -8,7 +8,7 @@ QtObject {
     id: root
 
     property string version: ""
-    property bool used: false
+    property bool _onLockScreen: false
 
     readonly property var focusedScreen: Compositor.focusedScreen()
     readonly property bool locked: ShellRouter.sessionLocked === true
@@ -32,7 +32,7 @@ QtObject {
     readonly property var _names: ({ "guide": "settings", "floating": "quickactions" })
     readonly property SubscriptionGate _gate: SubscriptionGate {
         target: Compositor
-        wanted: root.used && Quickshell.screens.length > 1
+        wanted: Quickshell.screens.length > 1
     }
 
     function _known(id) {
@@ -67,6 +67,6 @@ QtObject {
     }
 
     function isFullscreen(screen) {
-        return Compositor.isFullscreenOn(screen || focusedScreen);
+        return !(ShellRouter.sessionLocked && root._onLockScreen) && Compositor.isFullscreenOn(screen || focusedScreen);
     }
 }

@@ -475,6 +475,12 @@
           "desc": "Hiển thị khoảng cách giữa các widget khi di chuyển hoặc thay đổi kích thước trong trình chỉnh sửa",
           "ryoku_desc": "Hiện lưới đo khi di chuyển widget trong Stage Editor và bám vào lưới"
         },
+        "editor_style": {
+          "title": "Giao diện trình chỉnh sửa",
+          "desc": "Chọn giao diện của trình chỉnh sửa widget",
+          "sidebar": "Thanh bên",
+          "classic": "Cổ điển"
+        },
         "hide_presets": "Ẩn mẫu có sẵn",
         "choose_preset": "Chọn mẫu có sẵn",
         "presets": {
@@ -1978,7 +1984,6 @@
     "default_user": "Người dùng",
     "unknown": "Không rõ",
     "redactor": {
-      "done": "Xong",
       "element": {
         "avatar": "Ảnh đại diện",
         "user": "Người dùng",
@@ -2021,10 +2026,15 @@
         }
       },
       "setting": {
-        "show_text": "Hiện văn bản"
+        "show_text": "Hiện văn bản",
+        "clicks": "Cho phép nhấp"
       },
       "category": {
         "lockscreen": "Màn hình khóa"
+      },
+      "page": {
+        "screen": "Màn hình",
+        "panel": "Bảng"
       }
     }
   },
@@ -2479,7 +2489,8 @@
     },
     "redactor": {
       "no_widgets_active": "Không có tiện ích nào hoạt động",
-      "click_to_add": "Chọn một danh mục hoặc tìm kiếm ở thanh công cụ phía dưới để thêm tiện ích",
+      "click_to_add": "Chọn một tiện ích ở thanh bên để thêm",
+      "click_to_add_toolbar": "Chọn một danh mục ở thanh công cụ phía dưới để thêm tiện ích",
       "done": "Hoàn tất",
       "widget_singular": "tiện ích",
       "widgets_plural": "tiện ích",
@@ -2492,8 +2503,7 @@
         "plugins": "Plugin"
       },
       "search": "Tìm tiện ích",
-      "results": "Kết quả",
-      "no_results": "Không tìm thấy gì"
+      "results": "Kết quả"
     },
     "types": {
       "snake": "Rắn",
@@ -3459,9 +3469,12 @@
     "title": "Có gì mới",
     "exit": "Thoát",
     "notes": {
-      "wellbeing": "Sức khỏe số được thiết kế lại: biểu đồ rõ ràng hơn, điều hướng dễ hơn và hoàn tác khi xóa giới hạn",
-      "settings_tabs": "Plugin có thể thêm thẻ riêng vào phần cài đặt",
-      "marketplace": "Mở kho plugin ngay từ thẻ chào mừng",
+      "widget_editor": "Trình chỉnh sửa tiện ích được thiết kế lại: màn hình nền thu nhỏ và thanh bên hiển thị bản xem trước trực tiếp của mọi tiện ích",
+      "lock_editor": "Trình chỉnh sửa màn hình khóa có cùng giao diện mới",
+      "lock_plugins": "Có thể đặt tiện ích của plugin lên màn hình khóa",
+      "plugins_page": "Trang plugin được thiết kế lại, với cài đặt của từng plugin bên cạnh danh sách",
+      "settings_window": "Cài đặt có thể mở dưới dạng cửa sổ",
+      "screenshot_folders": "Ảnh chụp màn hình có thể được xếp vào thư mục theo ngày",
       "fixes": "Sửa lỗi và cải thiện hiệu năng"
     },
     "christmas": {

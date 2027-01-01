@@ -479,6 +479,12 @@
           "desc": "Show the distances between widgets while moving or resizing them in the redactor",
           "ryoku_desc": "Show the measuring grid while moving widgets in the Stage Editor and snap them to it"
         },
+        "editor_style": {
+          "title": "Redactor look",
+          "desc": "Choose how the widget redactor looks",
+          "sidebar": "Sidebar",
+          "classic": "Classic"
+        },
         "hide_presets": "Hide presets",
         "choose_preset": "Choose a preset",
         "presets": {
@@ -1991,7 +1997,6 @@
     "default_user": "User",
     "unknown": "Unknown",
     "redactor": {
-      "done": "Done",
       "element": {
         "avatar": "Avatar",
         "user": "User",
@@ -2034,10 +2039,15 @@
         }
       },
       "setting": {
-        "show_text": "Show text"
+        "show_text": "Show text",
+        "clicks": "Allow clicks"
       },
       "category": {
         "lockscreen": "Lock screen"
+      },
+      "page": {
+        "screen": "Screen",
+        "panel": "Panel"
       }
     }
   },
@@ -2492,7 +2502,8 @@
     },
     "redactor": {
       "no_widgets_active": "No widgets active",
-      "click_to_add": "Pick a category or search in the bottom toolbar to add a widget",
+      "click_to_add": "Pick a widget in the sidebar to add it",
+      "click_to_add_toolbar": "Pick a category in the bottom toolbar to add a widget",
       "done": "Done",
       "widget_singular": "widget",
       "widgets_plural": "widgets",
@@ -2505,8 +2516,7 @@
         "plugins": "Plugins"
       },
       "search": "Search widgets",
-      "results": "Results",
-      "no_results": "Nothing found"
+      "results": "Results"
     },
     "types": {
       "snake": "Snake",
@@ -3472,9 +3482,12 @@
     "title": "What's new",
     "exit": "Exit",
     "notes": {
-      "wellbeing": "Redesigned digital wellbeing: clearer charts, easier navigation, and undo for removed limits",
-      "settings_tabs": "Plugins can add their own tabs to the settings",
-      "marketplace": "Open the plugin marketplace right from the welcome tab",
+      "widget_editor": "Redesigned widget editor: the desktop zooms out, and a sidebar shows live previews of every widget",
+      "lock_editor": "The lock screen editor has the same new look",
+      "lock_plugins": "Plugin widgets can be placed on the lock screen",
+      "plugins_page": "Redesigned plugins page, with each plugin's settings next to the list",
+      "settings_window": "Settings can open as a window",
+      "screenshot_folders": "Screenshots can be sorted into folders by date",
       "fixes": "Bug fixes and performance improvements"
     },
     "christmas": {

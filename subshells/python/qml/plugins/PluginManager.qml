@@ -22,10 +22,6 @@ Singleton {
     readonly property bool busy: _busy
     readonly property string lastError: _lastError
     readonly property var updates: _updates
-    readonly property ShellApi shellApi: ShellApi {
-        version: root._version
-        used: root._revision > 0
-    }
     readonly property string shellLog: Caching.xdgRuntimeDir + "/quickshell/by-id/" + Quickshell.instanceId + "/log.log"
     readonly property string registrySource: Quickshell.env("SERPANTINUM_PLUGIN_REGISTRY") ? Quickshell.env("SERPANTINUM_PLUGIN_REGISTRY") : "https://raw.githubusercontent.com/ilyamiro/serpantinum-plugins/HEAD/registry.json"
 
@@ -407,6 +403,11 @@ Singleton {
         problems.push(_msg("plugins.problem.badEntry", "Skipped invalid {section} entry {index}", { "section": section, "index": index + 1 }));
     }
 
+    function _isThemeColor(value) {
+        let color = ThemeBackend[value];
+        return !!color && color.hslHue !== undefined;
+    }
+
     function _normalizeSettings(raw, problems) {
         let out = [];
         let seen = {};
@@ -418,7 +419,7 @@ Singleton {
                 continue;
             }
             seen[e.key] = true;
-            out.push(Object.assign({}, e, { "options": options }));
+            out.push(Object.assign({}, e, { "options": options, "swatches": e.type === "select" && e.swatches === true && options.every(o => _isThemeColor(o.value)) }));
         }
         return out;
     }
@@ -435,7 +436,7 @@ Singleton {
     function _editorSettings(list) {
         let types = { "switch": "toggle", "select": "dropdown", "number": "number", "text": "text" };
         return list.map(e => {
-            let out = { "id": e.key, "type": types[e.type], "property": e.key, "label": e.label, "row": "bottom", "defaultValue": e.default };
+            let out = { "id": e.key, "type": e.swatches ? "swatches" : types[e.type], "property": e.key, "label": e.label, "row": "bottom", "defaultValue": e.default };
             for (let key of ["min", "max", "step", "decimals", "suffix", "variants", "width"]) {
                 if (e[key] !== undefined && e[key] !== "") out[key] = e[key];
             }

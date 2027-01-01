@@ -475,6 +475,12 @@
           "desc": "Afficher les distances entre les widgets lors de leur déplacement ou redimensionnement dans l'éditeur",
           "ryoku_desc": "Afficher la grille de mesure en déplaçant les widgets dans le Stage Editor et les y aimanter"
         },
+        "editor_style": {
+          "title": "Apparence de l'éditeur",
+          "desc": "Choisir l'apparence de l'éditeur de widgets",
+          "sidebar": "Barre latérale",
+          "classic": "Classique"
+        },
         "hide_presets": "Masquer les préréglages",
         "choose_preset": "Choisir un préréglage",
         "presets": {
@@ -1976,7 +1982,6 @@
     "default_user": "Utilisateur",
     "unknown": "Inconnu",
     "redactor": {
-      "done": "Terminé",
       "element": {
         "avatar": "Avatar",
         "user": "Utilisateur",
@@ -2019,10 +2024,15 @@
         }
       },
       "setting": {
-        "show_text": "Afficher le texte"
+        "show_text": "Afficher le texte",
+        "clicks": "Autoriser les clics"
       },
       "category": {
         "lockscreen": "Écran de verrouillage"
+      },
+      "page": {
+        "screen": "Écran",
+        "panel": "Panneau"
       }
     }
   },
@@ -2477,7 +2487,8 @@
     },
     "redactor": {
       "no_widgets_active": "Aucun widget actif",
-      "click_to_add": "Choisissez une catégorie ou lancez une recherche dans la barre d'outils inférieure pour ajouter un widget",
+      "click_to_add": "Choisissez un widget dans la barre latérale pour l'ajouter",
+      "click_to_add_toolbar": "Choisissez une catégorie dans la barre d'outils inférieure pour ajouter un widget",
       "done": "Terminé",
       "widget_singular": "widget",
       "widgets_plural": "widgets",
@@ -2490,8 +2501,7 @@
         "plugins": "Plugins"
       },
       "search": "Rechercher des widgets",
-      "results": "Résultats",
-      "no_results": "Aucun résultat"
+      "results": "Résultats"
     },
     "types": {
       "snake": "Serpent",
@@ -3457,9 +3467,12 @@
     "title": "Nouveautés",
     "exit": "Quitter",
     "notes": {
-      "wellbeing": "Bien-être numérique repensé : graphiques plus clairs, navigation plus simple et annulation après la suppression d'une limite",
-      "settings_tabs": "Les plugins peuvent ajouter leurs propres onglets aux paramètres",
-      "marketplace": "Ouvrez la boutique de plugins directement depuis l'onglet d'accueil",
+      "widget_editor": "Éditeur de widgets repensé : le bureau se réduit et une barre latérale affiche un aperçu en direct de chaque widget",
+      "lock_editor": "L'éditeur de l'écran de verrouillage a la même nouvelle apparence",
+      "lock_plugins": "Les widgets de plugins peuvent être placés sur l'écran de verrouillage",
+      "plugins_page": "Page des plugins repensée, avec les paramètres de chaque plugin à côté de la liste",
+      "settings_window": "Les paramètres peuvent s'ouvrir dans une fenêtre",
+      "screenshot_folders": "Les captures d'écran peuvent être classées dans des dossiers par date",
       "fixes": "Corrections de bugs et améliorations des performances"
     },
     "christmas": {

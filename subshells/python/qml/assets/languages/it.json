@@ -475,6 +475,12 @@
           "desc": "Mostra le distanze tra i widget durante lo spostamento o il ridimensionamento nel redattore",
           "ryoku_desc": "Mostra la griglia di misura mentre sposti i widget nello Stage Editor e agganciali ad essa"
         },
+        "editor_style": {
+          "title": "Aspetto del redattore",
+          "desc": "Scegli l'aspetto del redattore dei widget",
+          "sidebar": "Barra laterale",
+          "classic": "Classico"
+        },
         "hide_presets": "Nascondi predefiniti",
         "choose_preset": "Scegli un predefinito",
         "presets": {
@@ -1976,7 +1982,6 @@
     "default_user": "Utente",
     "unknown": "Sconosciuto",
     "redactor": {
-      "done": "Fatto",
       "element": {
         "avatar": "Avatar",
         "user": "Utente",
@@ -2019,10 +2024,15 @@
         }
       },
       "setting": {
-        "show_text": "Mostra testo"
+        "show_text": "Mostra testo",
+        "clicks": "Consenti i clic"
       },
       "category": {
         "lockscreen": "Schermata di blocco"
+      },
+      "page": {
+        "screen": "Schermo",
+        "panel": "Pannello"
       }
     }
   },
@@ -2477,7 +2487,8 @@
     },
     "redactor": {
       "no_widgets_active": "Nessun widget attivo",
-      "click_to_add": "Scegli una categoria o cerca nella barra in basso per aggiungere un widget",
+      "click_to_add": "Scegli un widget nella barra laterale per aggiungerlo",
+      "click_to_add_toolbar": "Scegli una categoria nella barra in basso per aggiungere un widget",
       "done": "Fatto",
       "widget_singular": "widget",
       "widgets_plural": "widgets",
@@ -2490,8 +2501,7 @@
         "plugins": "Plugin"
       },
       "search": "Cerca widget",
-      "results": "Risultati",
-      "no_results": "Nessun risultato"
+      "results": "Risultati"
     },
     "types": {
       "snake": "Serpente",
@@ -3457,9 +3467,12 @@
     "title": "Novità",
     "exit": "Esci",
     "notes": {
-      "wellbeing": "Benessere digitale rinnovato: grafici più chiari, navigazione più semplice e annullamento per i limiti rimossi",
-      "settings_tabs": "I plugin possono aggiungere le proprie schede alle impostazioni",
-      "marketplace": "Apri il marketplace dei plugin direttamente dalla scheda di benvenuto",
+      "widget_editor": "Editor dei widget ridisegnato: il desktop si rimpicciolisce e una barra laterale mostra anteprime dal vivo di tutti i widget",
+      "lock_editor": "L'editor della schermata di blocco ha lo stesso nuovo aspetto",
+      "lock_plugins": "I widget dei plugin si possono mettere nella schermata di blocco",
+      "plugins_page": "Pagina dei plugin ridisegnata, con le impostazioni di ogni plugin accanto all'elenco",
+      "settings_window": "Le impostazioni si possono aprire come finestra",
+      "screenshot_folders": "Gli screenshot si possono ordinare in cartelle per data",
       "fixes": "Correzioni di bug e miglioramenti delle prestazioni"
     },
     "christmas": {

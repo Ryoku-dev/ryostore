@@ -65,8 +65,9 @@ BarFaceBase {
     readonly property var progressPlayer: isVertical ? targetPlayer : player
     readonly property real playProgress: {
         if (isPreview) return 0.42;
-        if (!progressPlayer || !(progressPlayer.length > 0)) return 0;
-        return Math.max(0, Math.min(1, MprisController.livePosition / progressPlayer.length));
+        let len = MprisController.trackLength(progressPlayer);
+        if (!(len > 0)) return 0;
+        return Math.max(0, Math.min(1, MprisController.livePosition / len));
     }
 
     property var player: MprisController.activePlayer
@@ -107,7 +108,7 @@ BarFaceBase {
         if (isPreview) return showRemaining ? "-02:18" : "01:24";
         if (!isMediaActive || !progressPlayer) return "--:--";
         let pos = MprisController.livePosition;
-        let len = progressPlayer.length;
+        let len = MprisController.trackLength(progressPlayer);
         if (showRemaining && len > 0) return "-" + MprisController.formatTime(len - pos);
         return MprisController.formatTime(pos);
     }

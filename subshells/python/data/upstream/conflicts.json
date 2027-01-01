@@ -1,0 +1,64 @@
+{
+  "conflicts": [
+    {
+      "kind": "merge",
+      "path": "src/quickshell/bar/faces/media/MediaFace.qml",
+      "places": [
+        {
+          "line": 85,
+          "upstream": "    property string rawArtUrl: MprisController.targetArtUrl\n",
+          "was": "    property string rawArtUrl: {\n        if (!targetPlayer) return \"\";\n        if (targetPlayer === MprisController.activePlayer) {\n            return MprisController.artUrl;\n        }\n        return targetPlayer.trackArtUrl || \"\";\n    }\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/bar/faces/media/MediaFace.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "src/quickshell/plugins/ShellApi.qml",
+      "places": [
+        {
+          "line": 14,
+          "upstream": "    readonly property bool locked: ShellRouter.sessionLocked && !root._onLockScreen\n",
+          "was": "    readonly property bool locked: ShellRouter.sessionLocked\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/plugins/ShellApi.qml"
+    },
+    {
+      "added": 1,
+      "diff": [
+        "@@ -479,7 +479,7 @@",
+        "             \"title\": root.trackTitle,",
+        "             \"artist\": root.trackArtist,",
+        "             \"album\": String((player && (player.trackAlbum || (player.metadata && player.metadata[\"xesam:album\"]))) || \"\"),",
+        "-            \"length\": Number(player && player.length) || 0",
+        "+            \"length\": Number(MprisController.trackLength(player)) || 0",
+        "         };",
+        "     }",
+        " "
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "src/quickshell/singletons/audio/Lyrics.qml",
+      "reason": "upstream changed the source of Ryoku adapter qml/singletons/audio/Lyrics.qml since 1fc3d8456e88: 1 line added, 1 line removed; the adapter already has 0 of the added lines",
+      "since": "1fc3d8456e888e6c2cb1bf02647c4e6905cfabec",
+      "target": "qml/singletons/audio/Lyrics.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "src/quickshell/widgets/faces/visualizer/VisualizerFace.qml",
+      "places": [
+        {
+          "line": 42,
+          "upstream": "        active: spectrumGate.active || root.previewDemo\n        previewDemo: root.previewDemo\n",
+          "was": "        active: spectrumGate.active\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/widgets/faces/visualizer/VisualizerFace.qml"
+    }
+  ],
+  "schema": 1
+}

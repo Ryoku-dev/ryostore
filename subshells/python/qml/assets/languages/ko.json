@@ -475,6 +475,12 @@
           "desc": "편집기에서 위젯을 이동하거나 크기를 조정할 때 위젯 사이의 거리를 표시합니다",
           "ryoku_desc": "Stage Editor에서 위젯을 옮길 때 측정 격자를 표시하고 격자에 맞춥니다"
         },
+        "editor_style": {
+          "title": "편집기 모양",
+          "desc": "위젯 편집기의 모양을 선택합니다",
+          "sidebar": "사이드바",
+          "classic": "클래식"
+        },
         "hide_presets": "프리셋 숨기기",
         "choose_preset": "프리셋 선택",
         "presets": {
@@ -1978,7 +1984,6 @@
     "default_user": "사용자",
     "unknown": "알 수 없음",
     "redactor": {
-      "done": "완료",
       "element": {
         "avatar": "아바타",
         "user": "사용자",
@@ -2021,10 +2026,15 @@
         }
       },
       "setting": {
-        "show_text": "텍스트 표시"
+        "show_text": "텍스트 표시",
+        "clicks": "클릭 허용"
       },
       "category": {
         "lockscreen": "잠금 화면"
+      },
+      "page": {
+        "screen": "화면",
+        "panel": "패널"
       }
     }
   },
@@ -2479,7 +2489,8 @@
     },
     "redactor": {
       "no_widgets_active": "활성화된 위젯 없음",
-      "click_to_add": "아래 도구 모음에서 카테고리를 선택하거나 검색해 위젯을 추가하세요",
+      "click_to_add": "사이드바에서 위젯을 선택해 추가하세요",
+      "click_to_add_toolbar": "아래 도구 모음에서 카테고리를 선택해 위젯을 추가하세요",
       "done": "완료",
       "widget_singular": "개 위젯",
       "widgets_plural": "개 위젯",
@@ -2492,8 +2503,7 @@
         "plugins": "플러그인"
       },
       "search": "위젯 검색",
-      "results": "결과",
-      "no_results": "찾을 수 없음"
+      "results": "결과"
     },
     "types": {
       "snake": "뱀",
@@ -3459,9 +3469,12 @@
     "title": "새로운 기능",
     "exit": "나가기",
     "notes": {
-      "wellbeing": "새로워진 사용 시간: 더 명확한 차트, 더 쉬운 탐색, 삭제한 제한 실행 취소",
-      "settings_tabs": "플러그인이 설정에 자체 탭을 추가할 수 있습니다",
-      "marketplace": "시작 탭에서 바로 플러그인 마켓플레이스를 열 수 있습니다",
+      "widget_editor": "새로워진 위젯 편집기: 바탕 화면이 축소되고 사이드바에 모든 위젯의 실시간 미리보기가 표시됩니다",
+      "lock_editor": "잠금 화면 편집기도 같은 새 모습으로 바뀌었습니다",
+      "lock_plugins": "플러그인 위젯을 잠금 화면에 놓을 수 있습니다",
+      "plugins_page": "새로워진 플러그인 페이지: 목록 옆에 각 플러그인의 설정이 표시됩니다",
+      "settings_window": "설정을 창으로 열 수 있습니다",
+      "screenshot_folders": "스크린샷을 날짜별 폴더로 정리할 수 있습니다",
       "fixes": "버그 수정 및 성능 개선"
     },
     "christmas": {

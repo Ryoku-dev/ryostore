@@ -475,6 +475,12 @@
           "desc": "在编辑器中移动或调整小组件大小时显示它们之间的间距",
           "ryoku_desc": "在 Stage Editor 中移动小部件时显示测量网格并吸附到网格"
         },
+        "editor_style": {
+          "title": "编辑器外观",
+          "desc": "选择小组件编辑器的外观",
+          "sidebar": "侧边栏",
+          "classic": "经典"
+        },
         "hide_presets": "隐藏预设",
         "choose_preset": "选择预设",
         "presets": {
@@ -1978,7 +1984,6 @@
     "default_user": "用户",
     "unknown": "未知",
     "redactor": {
-      "done": "完成",
       "element": {
         "avatar": "头像",
         "user": "用户",
@@ -2021,10 +2026,15 @@
         }
       },
       "setting": {
-        "show_text": "显示文字"
+        "show_text": "显示文字",
+        "clicks": "允许点击"
       },
       "category": {
         "lockscreen": "锁屏"
+      },
+      "page": {
+        "screen": "屏幕",
+        "panel": "面板"
       }
     }
   },
@@ -2479,7 +2489,8 @@
     },
     "redactor": {
       "no_widgets_active": "无活跃小组件",
-      "click_to_add": "在底部工具栏中选择一个类别或进行搜索以添加小组件",
+      "click_to_add": "在侧边栏中选择一个小组件以添加",
+      "click_to_add_toolbar": "在底部工具栏中选择一个类别以添加小组件",
       "done": "完成",
       "widget_singular": "个小组件",
       "widgets_plural": "个小组件",
@@ -2492,8 +2503,7 @@
         "plugins": "插件"
       },
       "search": "搜索小组件",
-      "results": "结果",
-      "no_results": "未找到任何内容"
+      "results": "结果"
     },
     "types": {
       "snake": "蛇",
@@ -3459,9 +3469,12 @@
     "title": "新功能",
     "exit": "退出",
     "notes": {
-      "wellbeing": "全新设计的数字健康：图表更清晰、导航更轻松，并可撤销对限制的移除",
-      "settings_tabs": "插件可以在设置中添加自己的标签页",
-      "marketplace": "直接从欢迎标签页打开插件市场",
+      "widget_editor": "全新设计的小组件编辑器：桌面会缩小，侧边栏显示所有小组件的实时预览",
+      "lock_editor": "锁屏编辑器也采用了相同的新外观",
+      "lock_plugins": "插件小组件可以放到锁屏上",
+      "plugins_page": "全新设计的插件页面，每个插件的设置就在列表旁边",
+      "settings_window": "设置可以以窗口形式打开",
+      "screenshot_folders": "截图可以按日期整理到文件夹中",
       "fixes": "错误修复和性能改进"
     },
     "christmas": {

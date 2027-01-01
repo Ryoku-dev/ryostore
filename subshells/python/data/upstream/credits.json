@@ -179,6 +179,46 @@
       "author": "carlos",
       "sha": "fe1c7e781198d28471e8060016abc6c718d76bce",
       "subject": "Add the subshells"
+    },
+    {
+      "author": "carlos",
+      "sha": "2c7f46ceb0bc367926ee4a48b2f16e22e04ec0a7",
+      "subject": "[subshells] python 1.11.0: a plugin's wallpaper source can be picked as where the picker searches online"
+    },
+    {
+      "author": "carlos",
+      "sha": "935c925aac6be07fa53527b3fbfcedc18196e928",
+      "subject": "[subshells] python 1.10.0: a plugin's lyrics source is asked, before the online search or when it finds nothing"
+    },
+    {
+      "author": "carlos",
+      "sha": "d2a7e7977f0a9b0b5e28d395aef0250eaab97b33",
+      "subject": "[subshells] python 1.9.0: a plugin's dock button and dock menu entries show in Python's dock"
+    },
+    {
+      "author": "carlos",
+      "sha": "a0c80f8e325d85edb9f64a4d6e21a410f5cd5deb",
+      "subject": "[subshells] python 1.8.1: one monitor is every monitor, and the editor's colour squares follow"
+    },
+    {
+      "author": "carlos",
+      "sha": "4f180b6be2f691cb57feefe64edebfd8a1415699",
+      "subject": "[subshells] python 1.8.0: the maker's theme editor, and a preset's own colours"
+    },
+    {
+      "author": "carlos",
+      "sha": "3742440cfab4c1ecfe525e3f09cadb3efe77d0d3",
+      "subject": "[subshells] python 1.7.0: Serpantinum's plugins, from the maker's own list"
+    },
+    {
+      "author": "carlos",
+      "sha": "f472716589f8b7a17430db9268adb67dd521935d",
+      "subject": "[subshells] python 1.6.0: 36 of the maker's fonts, on a click"
+    },
+    {
+      "author": "carlos",
+      "sha": "6ac34986b47e572e78eeb55dc12fcf8973ddccb2",
+      "subject": "[subshells] python 1.5.6: a widget on its own no longer keeps EasyEffects running"
     }
   ],
   "schema": 1,
@@ -290,6 +330,144 @@
       "sha": "496ab4543fcb83d07ff4200b2b774bd08b4b3155",
       "subject": "fix(update): keep an inactive release from overwriting the saved version (fixes #758)",
       "url": "https://github.com/ilyamiro/serpantinum/commit/496ab4543fcb83d07ff4200b2b774bd08b4b3155"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6f3b72119637e2dd64f73532d0255a84ff6a3f8b",
+      "subject": "fix(inputs): draw Arabic, Hebrew, Indic, Thai, East Asian text and emoji correctly in text fields",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6f3b72119637e2dd64f73532d0255a84ff6a3f8b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "26eefc898f8cd1d26fc2fa0caa7a10e7c332eef0",
+      "subject": "feat(lock): allow plugin widgets on the lock screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/26eefc898f8cd1d26fc2fa0caa7a10e7c332eef0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c3a1838525a5766ce4ae61310a6e465693ddf82b",
+      "subject": "docs(plugins): describe widgets on the lock screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c3a1838525a5766ce4ae61310a6e465693ddf82b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5ce3dfc63ecbcb734cc8bf9a590f94fce93149e1",
+      "subject": "feat(presets-worker): keep lock screen widgets of listed plugins only",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5ce3dfc63ecbcb734cc8bf9a590f94fce93149e1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "845ee667538dbcdabc39c85f1993cc13338cc886",
+      "subject": "fix(widgets): wrap the settings of a widget in the editors when they do not fit on the screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/845ee667538dbcdabc39c85f1993cc13338cc886"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "38251d7d0f7f9870e219ad26770cb8fc56062e4c",
+      "subject": "fix(lock): keep plugin settings, clicks and keyboard focus from breaking the lock screen and its editor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/38251d7d0f7f9870e219ad26770cb8fc56062e4c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2f92e18cebd4912095c93610fb543eb3d115ad1b",
+      "subject": "fix(presets): wait for slow widgets before taking the preview picture",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2f92e18cebd4912095c93610fb543eb3d115ad1b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "351f5206bc08d3c255b297f2211342bda9b11a83",
+      "subject": "chore: pin serpantinum-core 0.13.6",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/351f5206bc08d3c255b297f2211342bda9b11a83"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b6e5d29c3e74c66660785e33fa9e444302f378af",
+      "subject": "chore(plugins): check marketplace plugins with core 0.13.6",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b6e5d29c3e74c66660785e33fa9e444302f378af"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e9397c37e703b56cec6b03d491c82d4cf6e04f30",
+      "subject": "feat(widgets): zoom the desktop out in the widget editor and show live widget previews in a sidebar",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e9397c37e703b56cec6b03d491c82d4cf6e04f30"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c06219ebaf2df6d1d9e89646f5290bee984afd4a",
+      "subject": "feat(widgets): give the widget editor sidebar separate tabs, compact controls and previews on the wallpaper",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c06219ebaf2df6d1d9e89646f5290bee984afd4a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c1ab5df46a76cf8b702a4ddbda1bc15150b33794",
+      "subject": "fix(widgets): enlarge the widget editor sidebar and its controls",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c1ab5df46a76cf8b702a4ddbda1bc15150b33794"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "26fe7267a332ab2e07c4fc7ff4ca859dbddc6b92",
+      "subject": "feat(lock): give the lock screen editor the zoomed-out view and the widget editor's sidebar",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/26fe7267a332ab2e07c4fc7ff4ca859dbddc6b92"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "957e74225a1f58252e8ad9051a49417b8da06a8e",
+      "subject": "fix(lock): keep the lock screen editor's buttons readable with liquid glass",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/957e74225a1f58252e8ad9051a49417b8da06a8e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "7a2c7e6f84d9fc31b421e1a56cbd48937a1e1286",
+      "subject": "feat(plugins): let plugins show a color setting as a row of color squares",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/7a2c7e6f84d9fc31b421e1a56cbd48937a1e1286"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6f6b92664114d2674ac39e9ff2c8c84d5ccd9427",
+      "subject": "fix(plugins): center the ring of the color squares in the widget editor and give them the bar's shape",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6f6b92664114d2674ac39e9ff2c8c84d5ccd9427"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3a5f32734790b4ef0d9d49dde4b7310e856a771e",
+      "subject": "chore(install): raise the system revision for the Qt image formats package",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3a5f32734790b4ef0d9d49dde4b7310e856a771e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "242c98606c5d527797555f31de77321541a039a6",
+      "subject": "feat(whatsnew): add 2.8.4 release notes",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/242c98606c5d527797555f31de77321541a039a6"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6dd3cd611f2165669217b1d5bc5effbda54c6bc4",
+      "subject": "chore: release 2.8.4",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6dd3cd611f2165669217b1d5bc5effbda54c6bc4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "342a71e69534b403d9242194f7114ef911154db4",
+      "subject": "fix(media): show an unknown length as --:-- instead of a huge number and don't seek on it (#760)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/342a71e69534b403d9242194f7114ef911154db4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "228ead9a467cfc1739fbf2cef1d201cbd813f029",
+      "subject": "feat(widgets): bring back the classic widget editor as a choice in the settings and the plain empty state text",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/228ead9a467cfc1739fbf2cef1d201cbd813f029"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "248ce7043473cf8fd5bfc4dc6730ba2c0c479613",
+      "subject": "feat(widgets): draw the widget editor look previews like the real editors",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/248ce7043473cf8fd5bfc4dc6730ba2c0c479613"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "790b6ea37faa65ae5cb457fbb5d1e3a17034390d",
+      "subject": "fix(media): load web covers of a selected player through the shell's downloader instead of Qt",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/790b6ea37faa65ae5cb457fbb5d1e3a17034390d"
     }
   ]
 }
