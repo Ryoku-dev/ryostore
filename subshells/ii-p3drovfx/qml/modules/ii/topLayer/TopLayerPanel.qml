@@ -11,6 +11,7 @@ import "../dynamicIsland/core"
 import "../../common/widgets"
 import "../bar" as Bar
 import "../bar/shared"
+import "../bar/shared/popupMotion"
 import "../verticalBar" as VBar
 // Register URL-loaded modules in the classic scanner. No visual type from these
 // imports is needed to compile this window.
@@ -404,6 +405,7 @@ PanelWindow {
     }
     readonly property real shellHide: Math.max(shellHideProgress, GlobalStates.barPlacementSwapProgress)
     readonly property bool shellSeated: topPanel.shellHide < 0.999
+    readonly property bool shellFullySeated: topPanel.shellHide < 0.001
     // Loaders outlive the hide request by exactly one slide, so there is
     // something on screen to animate out.
     readonly property bool shellContentWanted: !topPanel.mediaModeHere || topPanel.shellSeated
@@ -456,6 +458,9 @@ PanelWindow {
         thickness: Appearance.sizes.barHeight
         inset: 0
     }
+    // Read by dashboard icon drivers so looping animations pause while the bar
+    // is slid off-screen (auto-hide, fullscreen, MediaMode, lock or swap).
+    readonly property bool barLive: topPanel.visible && barMotion.shown && barMotion.alpha > 0.01
 
     // 1. Wrapped Frame Visuals
     Loader {
@@ -585,6 +590,7 @@ PanelWindow {
 
                 property bool superShow: false
                 property bool mustShow: barMotion.holdOpen || hoverTriggered || superShow || topPanel.sidebarKeepsBarVisibleOnMonitor
+                    || PopupHandoff.coversBarOn(topPanel.screen?.name ?? "")
 
                 BarHoverArea {
                     id: hoverRegion
@@ -824,6 +830,7 @@ PanelWindow {
 
                 property bool superShow: false
                 property bool mustShow: barMotion.holdOpen || hoverTriggered || superShow || topPanel.sidebarKeepsBarVisibleOnMonitor
+                    || PopupHandoff.coversBarOn(topPanel.screen?.name ?? "")
 
                 BarHoverArea {
                     id: hoverRegion
@@ -1679,14 +1686,17 @@ PanelWindow {
     }
 
     // Mask region definitions
+    // Keep the bar masks empty until the translated shell is fully seated. Item-based
+    // regions observe local geometry rather than the ancestor Translate and would
+    // otherwise retain the off-screen coordinates captured when reloading after MediaMode.
     mask: Region {
         Region {
             // Bar horizontal
-            item: !topPanel.lockTransitionActive && (horizontalBarLoader.item && horizontalBarLoader.item.maskItem) ? horizontalBarLoader.item.maskItem : null
+            item: !topPanel.lockTransitionActive && !topPanel.shellHiddenWanted && topPanel.shellFullySeated && (horizontalBarLoader.item && horizontalBarLoader.item.maskItem) ? horizontalBarLoader.item.maskItem : null
         }
         Region {
             // Bar vertical
-            item: !topPanel.lockTransitionActive && (verticalBarLoader.item && verticalBarLoader.item.maskItem) ? verticalBarLoader.item.maskItem : null
+            item: !topPanel.lockTransitionActive && !topPanel.shellHiddenWanted && topPanel.shellFullySeated && (verticalBarLoader.item && verticalBarLoader.item.maskItem) ? verticalBarLoader.item.maskItem : null
         }
         Region {
             // Frame

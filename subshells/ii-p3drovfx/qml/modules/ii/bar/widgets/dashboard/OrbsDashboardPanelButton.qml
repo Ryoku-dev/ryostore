@@ -89,9 +89,13 @@ Item {
         onPressed: GlobalStates.toggleRightSidebar(root.screenName)
     }
 
+    readonly property var hostWindow: QsWindow.window ?? null
+    readonly property bool barLive: (hostWindow && hostWindow.barLive !== undefined) ? Boolean(hostWindow.barLive) : true
+
     // All three dashboard buttons share one state → cue mapping.
     DashboardIconDriver {
         id: iconDriver
+        live: root.barLive
         wifiIcon: wifiIcon
         ethernetIcon: ethernetIcon
         hotspotIcon: hotspotIcon
@@ -193,6 +197,7 @@ Item {
 
                 EthernetIcon {
                     id: ethernetIcon
+                    live: root.barLive
                     anchors.centerIn: parent
                     visible: iconDriver.shownNetworkKind === "ethernet"
                     iconSize: root.iconPixelSize
@@ -211,6 +216,7 @@ Item {
 
                 WifiIcon {
                     id: wifiIcon
+                    live: root.barLive
                     anchors.centerIn: parent
                     visible: iconDriver.shownNetworkKind === "wifi"
                     iconSize: root.iconPixelSize
@@ -238,6 +244,7 @@ Item {
                 ringWidth: root.ringWidth
                 BluetoothIcon {
                     id: bluetoothIcon
+                    live: root.barLive
                     anchors.centerIn: parent
                     iconSize: root.iconPixelSize
                     color: root.colInk
@@ -296,6 +303,7 @@ Item {
                 ringWidth: root.ringWidth
                 TimerIcon {
                     id: pomodoroIcon
+                    live: root.barLive
                     anchors.centerIn: parent
                     iconSize: root.iconPixelSize
                     color: root.colInk
@@ -376,6 +384,7 @@ Item {
                 ringWidth: root.ringWidth
                 EncryptedDnsIcon {
                     id: dnsIcon
+                    live: root.barLive
                     anchors.centerIn: parent
                     iconSize: root.iconPixelSize
                     color: root.colInk
@@ -433,6 +442,7 @@ Item {
                 ringWidth: root.ringWidth
                 MusicRecognitionIcon {
                     id: songRecIcon
+                    live: root.barLive
                     anchors.centerIn: parent
                     iconSize: root.iconPixelSize
                     color: root.colInk
@@ -452,6 +462,7 @@ Item {
                 ringWidth: root.ringWidth
                 AlarmIcon {
                     id: alarmIcon
+                    live: root.barLive
                     anchors.centerIn: parent
                     iconSize: root.iconPixelSize
                     color: root.colInk

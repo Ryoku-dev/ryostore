@@ -322,9 +322,13 @@ Item {
         }
     }
 
+    readonly property var hostWindow: QsWindow.window ?? null
+    readonly property bool barLive: (hostWindow && hostWindow.barLive !== undefined) ? Boolean(hostWindow.barLive) : true
+
     // All the dashboard buttons share one state → cue mapping.
     DashboardIconDriver {
         id: iconDriver
+        live: root.barLive
         wifiIcon: wifiRev.registeredIcon
         ethernetIcon: wifiRev.loadedContent?.ethernetRef ?? null
         hotspotIcon: wifiRev.loadedContent?.hotspotRef ?? null
@@ -459,6 +463,7 @@ Item {
     
                     EthernetIcon {
                         id: ethernetIcon
+                        live: root.barLive
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: netWrapper.glyphLift
                         anchors.horizontalCenterOffset: netWrapper.glyphShift
@@ -481,6 +486,7 @@ Item {
     
                     WifiIcon {
                         id: wifiIcon
+                        live: root.barLive
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: netWrapper.glyphLift
                         anchors.horizontalCenterOffset: netWrapper.glyphShift
@@ -516,6 +522,7 @@ Item {
                     vertical: root.vertical
                     BluetoothIcon {
                         id: bluetoothIcon
+                        live: root.barLive
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: btWrapper.glyphLift
                         anchors.horizontalCenterOffset: btWrapper.glyphShift
@@ -598,6 +605,7 @@ Item {
                     vertical: root.vertical
                     TimerIcon {
                         id: pomodoroIcon
+                        live: root.barLive
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: pomodoroWrapper.glyphLift
                         anchors.horizontalCenterOffset: pomodoroWrapper.glyphShift
@@ -710,6 +718,7 @@ Item {
                     vertical: root.vertical
                     EncryptedDnsIcon {
                         id: dnsIcon
+                        live: root.barLive
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: dnsWrapper.glyphLift
                         anchors.horizontalCenterOffset: dnsWrapper.glyphShift
@@ -791,6 +800,7 @@ Item {
                     vertical: root.vertical
                     MusicRecognitionIcon {
                         id: songRecIcon
+                        live: root.barLive
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: songRecWrapper.glyphLift
                         anchors.horizontalCenterOffset: songRecWrapper.glyphShift
@@ -818,6 +828,7 @@ Item {
                     vertical: root.vertical
                     AlarmIcon {
                         id: alarmIcon
+                        live: root.barLive
                         anchors.centerIn: parent
                         anchors.verticalCenterOffset: alarmWrapper.glyphLift
                         anchors.horizontalCenterOffset: alarmWrapper.glyphShift

@@ -137,3 +137,6 @@ singleton SpaceSessions 1.0 SpaceSessions.qml
 singleton SpecialDates 1.0 SpecialDates.qml
 singleton StudyAutomations 1.0 StudyAutomations.qml
 singleton WellbeingService 1.0 WellbeingService.qml
+singleton CursorStore 1.0 CursorStore.qml
+singleton PhoneAppLink 1.0 PhoneAppLink.qml
+singleton PhoneWallService 1.0 PhoneWallService.qml

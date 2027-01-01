@@ -12,6 +12,7 @@ import "../../../common/functions"
 import "../../wrappedFrame"
 import "../registry"
 import "../shared"
+import "../shared/popupMotion"
 import ".."
 
 // Encapsulates the two PanelWindows (space-reserver + main bar)
@@ -97,22 +98,27 @@ Scope {
         QtObject {
             id: visibleHeightPublisher
             readonly property string screenName: root.screen ? root.screen.name : ""
-            readonly property real visibleHeight: Math.min(Appearance.sizes.barHeight,
-                Math.max(0, Appearance.sizes.barHeight + (root.isBottom ? barContent.anchors.bottomMargin : barContent.anchors.topMargin)))
+            readonly property real visibleHeight: barRoot.shellSeated
+                ? Math.min(Appearance.sizes.barHeight,
+                    Math.max(0, Appearance.sizes.barHeight + (root.isBottom ? barContent.anchors.bottomMargin : barContent.anchors.topMargin)))
+                : 0
             onVisibleHeightChanged: GlobalStates.setHorizontalBarVisibleHeight(visibleHeightPublisher.screenName, visibleHeightPublisher.visibleHeight)
             Component.onCompleted: GlobalStates.setHorizontalBarVisibleHeight(visibleHeightPublisher.screenName, visibleHeightPublisher.visibleHeight)
             Component.onDestruction: GlobalStates.setHorizontalBarVisibleHeight(visibleHeightPublisher.screenName, 0)
         }
 
+        function updateHasActiveWindows() {
+            const monitor = HyprlandData.monitors.find(m => m.name === barRoot.screen.name);
+            const wsId = monitor?.activeWorkspace?.id;
+            barRoot.hasActiveWindows = wsId ? HyprlandData.windowList.some(w => w.workspace.id === wsId && !w.floating) : false;
+        }
+
         // ── Window tracking (for showBarBackground) ──────────────────────────
         Connections {
-            enabled: Config.options.bar.barBackgroundStyle === 2 || (Config.options.bar.barBackgroundStyle === 3 && (BarInteraction.cornerStyle === 0 || BarInteraction.cornerStyle === 1))
+            enabled: !barRoot.mediaCovered && (Config.options.bar.barBackgroundStyle === 2 || (Config.options.bar.barBackgroundStyle === 3 && (BarInteraction.cornerStyle === 0 || BarInteraction.cornerStyle === 1)))
             target: HyprlandData
             function onWindowListChanged() {
-                const monitor = HyprlandData.monitors.find(m => m.name === barRoot.screen.name);
-                const wsId = monitor?.activeWorkspace?.id;
-                const hasWindow = wsId ? HyprlandData.windowList.some(w => w.workspace.id === wsId && !w.floating) : false;
-                barRoot.hasActiveWindows = hasWindow;
+                barRoot.updateHasActiveWindows();
             }
         }
 
@@ -124,6 +130,7 @@ Scope {
             onTriggered: barRoot.superShow = true
         }
         Connections {
+            enabled: !barRoot.mediaCovered
             target: GlobalStates
             function onSuperDownChanged() {
                 if (!Config?.options.bar.autoHide.showWhenPressingSuper.enable)
@@ -140,6 +147,17 @@ Scope {
         // ── Fullscreen detection ──────────────────────────────────────────────
         readonly property bool hasFullscreenWindowOnMonitor:
             HyprlandData.monitorHasFullscreenWindow(barRoot.screen?.name ?? "")
+        readonly property bool mediaCovered: GlobalStates.mediaEdgeHideFor(root.screen?.name ?? "") >= 1
+        onMediaCoveredChanged: {
+            if (mediaCovered) {
+                showBarTimer.stop();
+                hoverOpenTimer.stop();
+                barRoot.superShow = false;
+                barRoot.hoverTriggered = false;
+            } else if (Config.options.bar.barBackgroundStyle === 2 || (Config.options.bar.barBackgroundStyle === 3 && (BarInteraction.cornerStyle === 0 || BarInteraction.cornerStyle === 1))) {
+                barRoot.updateHasActiveWindows();
+            }
+        }
 
         LockEdgeMotion {
             id: barMotion
@@ -149,11 +167,13 @@ Scope {
             previewFade: root.lockUsesFade
             bottom: false
             aligned: !root.isBottom
+            available: !barRoot.mediaCovered
             shown: barRoot.shellSeated && barRoot.hiddenAmount < Appearance.sizes.barHeight - 1
             span: barContent.islandExtent || barContent.width
             thickness: barContent.height
             inset: 0
         }
+        readonly property bool barLive: barRoot.visible && barMotion.shown && barMotion.alpha > 0.01
 
         // ── Shell edge slide ─────────────────────────────────────────────
         // Going fullscreen used to cut the bar and the frame to opacity 0 in a
@@ -213,6 +233,7 @@ Scope {
 
         property bool superShow: false
         property bool mustShow: barMotion.holdOpen || hoverTriggered || superShow || sidebarKeepsBarVisible || GlobalStates.editMode || GlobalStates.anyBarPopupOpen
+            || PopupHandoff.coversBarOn(root.screen?.name ?? "")
         // BarInteraction, not the stored flag: a touch-first family forces auto-hide off
         // without rewriting the preference the user has saved.
         property real hiddenAmount: (BarInteraction.autoHide && !mustShow) ? Appearance.sizes.barHeight : 0

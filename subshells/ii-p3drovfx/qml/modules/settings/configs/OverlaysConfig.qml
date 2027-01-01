@@ -5,6 +5,7 @@ import Quickshell.Io
 import "../../.."
 import "../../common"
 import "../../common/functions"
+import "../../common/utils"
 import "../../common/widgets"
 import "colors"
 import "overlays"
