@@ -142,7 +142,6 @@
     "default_user": "Użytkownik",
     "unknown": "Nieznany",
     "redactor": {
-      "done": "Gotowe",
       "element": {
         "avatar": "Awatar",
         "user": "Użytkownik",
@@ -185,10 +184,15 @@
         }
       },
       "setting": {
-        "show_text": "Pokaż tekst"
+        "show_text": "Pokaż tekst",
+        "clicks": "Zezwól na kliknięcia"
       },
       "category": {
         "lockscreen": "Ekran blokady"
+      },
+      "page": {
+        "screen": "Ekran",
+        "panel": "Panel"
       }
     }
   },
@@ -643,7 +647,8 @@
     },
     "redactor": {
       "no_widgets_active": "Brak aktywnych widżetów",
-      "click_to_add": "Wybierz kategorię lub wyszukaj na dolnym pasku, aby dodać widżet",
+      "click_to_add": "Wybierz widżet na pasku bocznym, aby go dodać",
+      "click_to_add_toolbar": "Wybierz kategorię na dolnym pasku, aby dodać widżet",
       "done": "Gotowe",
       "widget_singular": "widżet",
       "widgets_plural": "widżety",
@@ -656,8 +661,7 @@
         "plugins": "Wtyczki"
       },
       "search": "Szukaj widżetów",
-      "results": "Wyniki",
-      "no_results": "Nic nie znaleziono"
+      "results": "Wyniki"
     },
     "types": {
       "snake": "Wąż",
@@ -1934,6 +1938,12 @@
           "title": "Pokazuj odległości",
           "desc": "Pokazuj odległości między widżetami podczas ich przesuwania lub zmiany rozmiaru w edytorze",
           "ryoku_desc": "Pokazuj siatkę pomiarową podczas przesuwania widżetów w Stage Editorze i przyciągaj je do niej"
+        },
+        "editor_style": {
+          "title": "Wygląd edytora",
+          "desc": "Wybierz wygląd edytora widżetów",
+          "sidebar": "Pasek boczny",
+          "classic": "Klasyczny"
         },
         "hide_presets": "Ukryj szablony",
         "choose_preset": "Wybierz szablon",
@@ -3457,9 +3467,12 @@
     "title": "Co nowego",
     "exit": "Wyjdź",
     "notes": {
-      "wellbeing": "Odświeżona cyfrowa równowaga: czytelniejsze wykresy, łatwiejsza nawigacja i cofanie usunięcia limitów",
-      "settings_tabs": "Wtyczki mogą dodawać własne karty do ustawień",
-      "marketplace": "Otwórz sklep z wtyczkami prosto z karty powitalnej",
+      "widget_editor": "Odnowiony edytor widżetów: pulpit się oddala, a pasek boczny pokazuje podgląd na żywo każdego widżetu",
+      "lock_editor": "Edytor ekranu blokady ma ten sam nowy wygląd",
+      "lock_plugins": "Widżety wtyczek można umieszczać na ekranie blokady",
+      "plugins_page": "Odnowiona strona wtyczek, z ustawieniami każdej wtyczki obok listy",
+      "settings_window": "Ustawienia można otwierać jako okno",
+      "screenshot_folders": "Zrzuty ekranu można porządkować w folderach według daty",
       "fixes": "Poprawki błędów i wydajności"
     },
     "christmas": {

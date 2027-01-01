@@ -475,6 +475,12 @@
           "desc": "Afstanden tussen widgets tonen tijdens het verplaatsen of schalen in de editor",
           "ryoku_desc": "Toon het meetraster tijdens het verplaatsen van widgets in de Stage Editor en lijn ze erop uit"
         },
+        "editor_style": {
+          "title": "Uiterlijk van de editor",
+          "desc": "Kies hoe de widgeteditor eruitziet",
+          "sidebar": "Zijbalk",
+          "classic": "Klassiek"
+        },
         "hide_presets": "Voorinstellingen verbergen",
         "choose_preset": "Kies een voorinstelling",
         "presets": {
@@ -1976,7 +1982,6 @@
     "default_user": "Gebruiker",
     "unknown": "Onbekend",
     "redactor": {
-      "done": "Klaar",
       "element": {
         "avatar": "Avatar",
         "user": "Gebruiker",
@@ -2019,10 +2024,15 @@
         }
       },
       "setting": {
-        "show_text": "Tekst tonen"
+        "show_text": "Tekst tonen",
+        "clicks": "Klikken toestaan"
       },
       "category": {
         "lockscreen": "Vergrendelscherm"
+      },
+      "page": {
+        "screen": "Scherm",
+        "panel": "Paneel"
       }
     }
   },
@@ -2477,7 +2487,8 @@
     },
     "redactor": {
       "no_widgets_active": "Geen widgets actief",
-      "click_to_add": "Kies een categorie of zoek in de onderste werkbalk om een widget toe te voegen",
+      "click_to_add": "Kies een widget in de zijbalk om het toe te voegen",
+      "click_to_add_toolbar": "Kies een categorie in de onderste werkbalk om een widget toe te voegen",
       "done": "Klaar",
       "widget_singular": "widget",
       "widgets_plural": "widgets",
@@ -2490,8 +2501,7 @@
         "plugins": "Plug-ins"
       },
       "search": "Widgets zoeken",
-      "results": "Resultaten",
-      "no_results": "Niets gevonden"
+      "results": "Resultaten"
     },
     "types": {
       "snake": "Slang",
@@ -3457,9 +3467,12 @@
     "title": "Wat is er nieuw",
     "exit": "Afsluiten",
     "notes": {
-      "wellbeing": "Digitaal welzijn vernieuwd: duidelijkere grafieken, eenvoudigere navigatie en verwijderde limieten ongedaan maken",
-      "settings_tabs": "Plug-ins kunnen eigen tabbladen aan de instellingen toevoegen",
-      "marketplace": "Open de plug-inmarktplaats direct vanaf het welkomsttabblad",
+      "widget_editor": "Vernieuwde widgeteditor: het bureaublad zoomt uit en een zijbalk toont live voorbeelden van alle widgets",
+      "lock_editor": "De editor van het vergrendelscherm heeft hetzelfde nieuwe uiterlijk",
+      "lock_plugins": "Widgets van plug-ins kunnen op het vergrendelscherm worden geplaatst",
+      "plugins_page": "Vernieuwde pagina voor plug-ins, met de instellingen van elke plug-in naast de lijst",
+      "settings_window": "Instellingen kunnen als venster worden geopend",
+      "screenshot_folders": "Schermafbeeldingen kunnen op datum in mappen worden gesorteerd",
       "fixes": "Bugfixes en prestatieverbeteringen"
     },
     "christmas": {

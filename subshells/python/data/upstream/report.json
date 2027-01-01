@@ -1,0 +1,1472 @@
+{
+  "acceptance": {
+    "measurements": "requires current record",
+    "native": "not run by updater",
+    "owner": "required"
+  },
+  "acceptedRevision": "790b6ea37faa65ae5cb457fbb5d1e3a17034390d",
+  "adopted": [
+    "qml/guide/display/WidgetEditorPreview.qml",
+    "qml/guide/display/WidgetEditorStyleCard.qml"
+  ],
+  "automaticMerge": false,
+  "blockers": [],
+  "candidate": "790b6ea37faa65ae5cb457fbb5d1e3a17034390d",
+  "changes": [
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "CHANGELOG.md",
+      "old": "CHANGELOG.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/configure/Configure.md",
+      "old": "docs/configure/Configure.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "desktop"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/plugins/Desktop-widgets.md",
+      "old": "docs/plugins/Desktop-widgets.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/plugins/Overview.md",
+      "old": "docs/plugins/Overview.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/plugins/Settings.md",
+      "old": "docs/plugins/Settings.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/plugins/Shell-state.md",
+      "old": "docs/plugins/Shell-state.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/plugins/Using-plugins.md",
+      "old": "docs/plugins/Using-plugins.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/plugins/Window-additions.md",
+      "old": "docs/plugins/Window-additions.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/requirements.json",
+      "old": "install/requirements.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "nix/core.nix",
+      "old": "nix/core.nix",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "nix/settings-options.nix",
+      "old": "nix/settings-options.nix",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "packaging/aur/serpantinum-git/PKGBUILD",
+      "old": "packaging/aur/serpantinum-git/PKGBUILD",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "packaging/aur/serpantinum/PKGBUILD",
+      "old": "packaging/aur/serpantinum/PKGBUILD",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "services/plugin-registry/install-core.sh",
+      "old": "services/plugin-registry/install-core.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "services/presets-worker/src/safety.ts",
+      "old": "services/presets-worker/src/safety.ts",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "services/presets-worker/src/upload.ts",
+      "old": "services/presets-worker/src/upload.ts",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "services/presets-worker/test/safety.test.ts",
+      "old": "services/presets-worker/test/safety.test.ts",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/ar.json",
+      "new": "src/assets/languages/ar.json",
+      "old": "src/assets/languages/ar.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/az.json",
+      "new": "src/assets/languages/az.json",
+      "old": "src/assets/languages/az.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/bg.json",
+      "new": "src/assets/languages/bg.json",
+      "old": "src/assets/languages/bg.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/bn.json",
+      "new": "src/assets/languages/bn.json",
+      "old": "src/assets/languages/bn.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/de.json",
+      "new": "src/assets/languages/de.json",
+      "old": "src/assets/languages/de.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/en.json",
+      "new": "src/assets/languages/en.json",
+      "old": "src/assets/languages/en.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/es.json",
+      "new": "src/assets/languages/es.json",
+      "old": "src/assets/languages/es.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/fa.json",
+      "new": "src/assets/languages/fa.json",
+      "old": "src/assets/languages/fa.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/fr.json",
+      "new": "src/assets/languages/fr.json",
+      "old": "src/assets/languages/fr.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/hi.json",
+      "new": "src/assets/languages/hi.json",
+      "old": "src/assets/languages/hi.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/hr.json",
+      "new": "src/assets/languages/hr.json",
+      "old": "src/assets/languages/hr.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/hy.json",
+      "new": "src/assets/languages/hy.json",
+      "old": "src/assets/languages/hy.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/id.json",
+      "new": "src/assets/languages/id.json",
+      "old": "src/assets/languages/id.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/it.json",
+      "new": "src/assets/languages/it.json",
+      "old": "src/assets/languages/it.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/ja.json",
+      "new": "src/assets/languages/ja.json",
+      "old": "src/assets/languages/ja.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/ko.json",
+      "new": "src/assets/languages/ko.json",
+      "old": "src/assets/languages/ko.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/nl.json",
+      "new": "src/assets/languages/nl.json",
+      "old": "src/assets/languages/nl.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/pl.json",
+      "new": "src/assets/languages/pl.json",
+      "old": "src/assets/languages/pl.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/pt.json",
+      "new": "src/assets/languages/pt.json",
+      "old": "src/assets/languages/pt.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/ru.json",
+      "new": "src/assets/languages/ru.json",
+      "old": "src/assets/languages/ru.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/sr.json",
+      "new": "src/assets/languages/sr.json",
+      "old": "src/assets/languages/sr.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/tr.json",
+      "new": "src/assets/languages/tr.json",
+      "old": "src/assets/languages/tr.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/ua.json",
+      "new": "src/assets/languages/ua.json",
+      "old": "src/assets/languages/ua.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/vi.json",
+      "new": "src/assets/languages/vi.json",
+      "old": "src/assets/languages/vi.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/zh.json",
+      "new": "src/assets/languages/zh.json",
+      "old": "src/assets/languages/zh.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/assets/languages/zh_tw.json",
+      "new": "src/assets/languages/zh_tw.json",
+      "old": "src/assets/languages/zh_tw.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged but for 1 place(s)",
+      "local": "qml/bar/faces/media/MediaFace.qml",
+      "new": "src/quickshell/bar/faces/media/MediaFace.qml",
+      "old": "src/quickshell/bar/faces/media/MediaFace.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "guide"
+      ],
+      "disposition": "excluded: Not vendored in this baseline; see the reported diff before deciding to port it.",
+      "local": null,
+      "new": "src/quickshell/guide/display/DisplayWidgetsState.qml",
+      "old": "src/quickshell/guide/display/DisplayWidgetsState.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "guide"
+      ],
+      "disposition": "excluded: Not vendored in this baseline; see the reported diff before deciding to port it.",
+      "local": null,
+      "new": "src/quickshell/guide/display/DisplayWidgetsTab.qml",
+      "old": "src/quickshell/guide/display/DisplayWidgetsTab.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "guide"
+      ],
+      "disposition": "adopted",
+      "local": "qml/guide/display/WidgetEditorPreview.qml",
+      "new": "src/quickshell/guide/display/WidgetEditorPreview.qml",
+      "old": "src/quickshell/guide/display/WidgetEditorPreview.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "guide"
+      ],
+      "disposition": "adopted",
+      "local": "qml/guide/display/WidgetEditorStyleCard.qml",
+      "new": "src/quickshell/guide/display/WidgetEditorStyleCard.qml",
+      "old": "src/quickshell/guide/display/WidgetEditorStyleCard.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "guide"
+      ],
+      "disposition": "excluded: Not vendored in this baseline; see the reported diff before deciding to port it.",
+      "local": null,
+      "new": "src/quickshell/guide/display/qmldir",
+      "old": "src/quickshell/guide/display/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "guide"
+      ],
+      "disposition": "excluded: Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+      "local": null,
+      "new": "src/quickshell/guide/general/GeneralPresetsTab.qml",
+      "old": "src/quickshell/guide/general/GeneralPresetsTab.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "guide"
+      ],
+      "disposition": "excluded: Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+      "local": null,
+      "new": "src/quickshell/guide/general/LockPresetStage.qml",
+      "old": "src/quickshell/guide/general/LockPresetStage.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "guide",
+        "settings"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/guide/plugins/PluginSettingsForm.qml",
+      "new": "src/quickshell/guide/plugins/PluginSettingsForm.qml",
+      "old": "src/quickshell/guide/plugins/PluginSettingsForm.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/Lock.qml",
+      "old": "src/quickshell/lock/Lock.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/LockPowerControls.qml",
+      "old": "src/quickshell/lock/LockPowerControls.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/LockScreen.qml",
+      "old": "src/quickshell/lock/LockScreen.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/redactor/LockElementRegistry.qml",
+      "old": "src/quickshell/lock/redactor/LockElementRegistry.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/redactor/LockLayoutStore.qml",
+      "old": "src/quickshell/lock/redactor/LockLayoutStore.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/redactor/LockLayoutView.qml",
+      "old": "src/quickshell/lock/redactor/LockLayoutView.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/redactor/LockPanelStage.qml",
+      "old": "src/quickshell/lock/redactor/LockPanelStage.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/redactor/LockRedactor.qml",
+      "old": "src/quickshell/lock/redactor/LockRedactor.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/redactor/LockScene.qml",
+      "old": "src/quickshell/lock/redactor/LockScene.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/redactor/LockStageFrame.qml",
+      "old": "src/quickshell/lock/redactor/LockStageFrame.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
+      "local": null,
+      "new": "src/quickshell/lock/redactor/elements/LockPasswordElement.qml",
+      "old": "src/quickshell/lock/redactor/elements/LockPasswordElement.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/media/MusicTrackControls.qml",
+      "new": "src/quickshell/media/MusicTrackControls.qml",
+      "old": "src/quickshell/media/MusicTrackControls.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/plugins/PluginContext.qml",
+      "new": "src/quickshell/plugins/PluginContext.qml",
+      "old": "src/quickshell/plugins/PluginContext.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/plugins/PluginManager.qml",
+      "new": "src/quickshell/plugins/PluginManager.qml",
+      "old": "src/quickshell/plugins/PluginManager.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged but for 1 place(s)",
+      "local": "qml/plugins/ShellApi.qml",
+      "new": "src/quickshell/plugins/ShellApi.qml",
+      "old": "src/quickshell/plugins/ShellApi.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/plugins/facades/MediaApi.qml",
+      "new": "src/quickshell/plugins/facades/MediaApi.qml",
+      "old": "src/quickshell/plugins/facades/MediaApi.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/popouts/SideMusicPopout.qml",
+      "new": "src/quickshell/popouts/SideMusicPopout.qml",
+      "old": "src/quickshell/popouts/SideMusicPopout.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Editor chrome of Serpantinum's widget and lock redactors, which are not ported; nothing shipped uses it.",
+      "local": null,
+      "new": "src/quickshell/reusables/canvas/CanvasGeometry.js",
+      "old": "src/quickshell/reusables/canvas/CanvasGeometry.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Editor chrome of Serpantinum's widget and lock redactors, which are not ported; nothing shipped uses it.",
+      "local": null,
+      "new": "src/quickshell/reusables/canvas/EditorChrome.qml",
+      "old": "src/quickshell/reusables/canvas/EditorChrome.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Editor chrome of Serpantinum's widget and lock redactors, which are not ported; nothing shipped uses it.",
+      "local": null,
+      "new": "src/quickshell/reusables/canvas/SettingControlLoader.qml",
+      "old": "src/quickshell/reusables/canvas/SettingControlLoader.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/reusables/display/Snake.qml",
+      "new": "src/quickshell/reusables/display/Snake.qml",
+      "old": "src/quickshell/reusables/display/Snake.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/reusables/inputs/AccentSelector.qml",
+      "new": "src/quickshell/reusables/inputs/AccentSelector.qml",
+      "old": "src/quickshell/reusables/inputs/AccentSelector.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/reusables/inputs/AnimatedCharField.qml",
+      "new": "src/quickshell/reusables/inputs/AnimatedCharField.qml",
+      "old": "src/quickshell/reusables/inputs/AnimatedCharField.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/sdk/Widget.qml",
+      "new": "src/quickshell/sdk/Widget.qml",
+      "old": "src/quickshell/sdk/Widget.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/singletons/audio/Lyrics.qml",
+      "new": "src/quickshell/singletons/audio/Lyrics.qml",
+      "old": "src/quickshell/singletons/audio/Lyrics.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/singletons/audio/MprisController.qml",
+      "new": "src/quickshell/singletons/audio/MprisController.qml",
+      "old": "src/quickshell/singletons/audio/MprisController.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+      "local": null,
+      "new": "src/quickshell/singletons/system/CommunityPresetSafety.js",
+      "old": "src/quickshell/singletons/system/CommunityPresetSafety.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+      "local": null,
+      "new": "src/quickshell/singletons/system/CommunityPresets.qml",
+      "old": "src/quickshell/singletons/system/CommunityPresets.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's release notes window; Ryoku shows item updates in Settings.",
+      "local": null,
+      "new": "src/quickshell/singletons/system/WhatsNew.qml",
+      "old": "src/quickshell/singletons/system/WhatsNew.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Not vendored in this baseline; see the reported diff before deciding to port it.",
+      "local": null,
+      "new": "src/quickshell/singletons/widgetcontrols/WidgetSync.qml",
+      "old": "src/quickshell/singletons/widgetcontrols/WidgetSync.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's release notes window; Ryoku shows item updates in Settings.",
+      "local": null,
+      "new": "src/quickshell/whatsnew/ReleaseNotes.qml",
+      "old": "src/quickshell/whatsnew/ReleaseNotes.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Not vendored in this baseline; see the reported diff before deciding to port it.",
+      "local": null,
+      "new": "src/quickshell/widgets/WidgetLoader.qml",
+      "old": "src/quickshell/widgets/WidgetLoader.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/WidgetPicker.qml",
+      "old": "src/quickshell/widgets/WidgetPicker.qml",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/widgets/WidgetRegistry.qml",
+      "new": "src/quickshell/widgets/WidgetRegistry.qml",
+      "old": "src/quickshell/widgets/WidgetRegistry.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/widgets/faces/music/MusicFace.qml",
+      "new": "src/quickshell/widgets/faces/music/MusicFace.qml",
+      "old": "src/quickshell/widgets/faces/music/MusicFace.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/widgets/faces/music/MusicFaceCover.qml",
+      "new": "src/quickshell/widgets/faces/music/MusicFaceCover.qml",
+      "old": "src/quickshell/widgets/faces/music/MusicFaceCover.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged but for 1 place(s)",
+      "local": "qml/widgets/faces/visualizer/VisualizerFace.qml",
+      "new": "src/quickshell/widgets/faces/visualizer/VisualizerFace.qml",
+      "old": "src/quickshell/widgets/faces/visualizer/VisualizerFace.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Not vendored in this baseline; see the reported diff before deciding to port it.",
+      "local": null,
+      "new": "src/quickshell/widgets/qmldir",
+      "old": "src/quickshell/widgets/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/RedactorEmptyState.qml",
+      "old": "src/quickshell/widgets/redactor/RedactorEmptyState.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/RedactorSidebar.qml",
+      "old": "src/quickshell/widgets/redactor/RedactorSidebar.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/RedactorToolbar.qml",
+      "old": "src/quickshell/widgets/redactor/RedactorToolbar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/RedactorWidgetCard.qml",
+      "old": "src/quickshell/widgets/redactor/RedactorWidgetCard.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/RedactorWindow.qml",
+      "old": "src/quickshell/widgets/redactor/RedactorWindow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/RedactorWorkspace.qml",
+      "old": "src/quickshell/widgets/redactor/RedactorWorkspace.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/WidgetProxy.qml",
+      "old": "src/quickshell/widgets/redactor/WidgetProxy.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/WidgetRedactor.qml",
+      "old": "src/quickshell/widgets/redactor/WidgetRedactor.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+      "local": null,
+      "new": "src/quickshell/widgets/redactor/qmldir",
+      "old": "src/quickshell/widgets/redactor/qmldir",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "version.txt",
+      "old": "version.txt",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "src/version.txt",
+      "old": "src/version.txt",
+      "status": "M"
+    }
+  ],
+  "conflicts": [
+    {
+      "kind": "merge",
+      "path": "src/quickshell/bar/faces/media/MediaFace.qml",
+      "places": [
+        {
+          "line": 85,
+          "upstream": "    property string rawArtUrl: MprisController.targetArtUrl\n",
+          "was": "    property string rawArtUrl: {\n        if (!targetPlayer) return \"\";\n        if (targetPlayer === MprisController.activePlayer) {\n            return MprisController.artUrl;\n        }\n        return targetPlayer.trackArtUrl || \"\";\n    }\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/bar/faces/media/MediaFace.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "src/quickshell/plugins/ShellApi.qml",
+      "places": [
+        {
+          "line": 14,
+          "upstream": "    readonly property bool locked: ShellRouter.sessionLocked && !root._onLockScreen\n",
+          "was": "    readonly property bool locked: ShellRouter.sessionLocked\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/plugins/ShellApi.qml"
+    },
+    {
+      "added": 1,
+      "diff": [
+        "@@ -479,7 +479,7 @@",
+        "             \"title\": root.trackTitle,",
+        "             \"artist\": root.trackArtist,",
+        "             \"album\": String((player && (player.trackAlbum || (player.metadata && player.metadata[\"xesam:album\"]))) || \"\"),",
+        "-            \"length\": Number(player && player.length) || 0",
+        "+            \"length\": Number(MprisController.trackLength(player)) || 0",
+        "         };",
+        "     }",
+        " "
+      ],
+      "has": [],
+      "kind": "carry",
+      "path": "src/quickshell/singletons/audio/Lyrics.qml",
+      "reason": "upstream changed the source of Ryoku adapter qml/singletons/audio/Lyrics.qml since 1fc3d8456e88: 1 line added, 1 line removed; the adapter already has 0 of the added lines",
+      "since": "1fc3d8456e888e6c2cb1bf02647c4e6905cfabec",
+      "target": "qml/singletons/audio/Lyrics.qml"
+    },
+    {
+      "kind": "merge",
+      "path": "src/quickshell/widgets/faces/visualizer/VisualizerFace.qml",
+      "places": [
+        {
+          "line": 42,
+          "upstream": "        active: spectrumGate.active || root.previewDemo\n        previewDemo: root.previewDemo\n",
+          "was": "        active: spectrumGate.active\n"
+        }
+      ],
+      "reason": "1 place(s) where both sides changed the same lines",
+      "target": "qml/widgets/faces/visualizer/VisualizerFace.qml"
+    }
+  ],
+  "disabled": false,
+  "gain": "",
+  "keybindingChanges": [],
+  "localCommits": [
+    {
+      "author": "carlos",
+      "sha": "2c7f46ceb0bc367926ee4a48b2f16e22e04ec0a7",
+      "subject": "[subshells] python 1.11.0: a plugin's wallpaper source can be picked as where the picker searches online"
+    },
+    {
+      "author": "carlos",
+      "sha": "935c925aac6be07fa53527b3fbfcedc18196e928",
+      "subject": "[subshells] python 1.10.0: a plugin's lyrics source is asked, before the online search or when it finds nothing"
+    },
+    {
+      "author": "carlos",
+      "sha": "d2a7e7977f0a9b0b5e28d395aef0250eaab97b33",
+      "subject": "[subshells] python 1.9.0: a plugin's dock button and dock menu entries show in Python's dock"
+    },
+    {
+      "author": "carlos",
+      "sha": "a0c80f8e325d85edb9f64a4d6e21a410f5cd5deb",
+      "subject": "[subshells] python 1.8.1: one monitor is every monitor, and the editor's colour squares follow"
+    },
+    {
+      "author": "carlos",
+      "sha": "4f180b6be2f691cb57feefe64edebfd8a1415699",
+      "subject": "[subshells] python 1.8.0: the maker's theme editor, and a preset's own colours"
+    },
+    {
+      "author": "carlos",
+      "sha": "3742440cfab4c1ecfe525e3f09cadb3efe77d0d3",
+      "subject": "[subshells] python 1.7.0: Serpantinum's plugins, from the maker's own list"
+    },
+    {
+      "author": "carlos",
+      "sha": "f472716589f8b7a17430db9268adb67dd521935d",
+      "subject": "[subshells] python 1.6.0: 36 of the maker's fonts, on a click"
+    },
+    {
+      "author": "carlos",
+      "sha": "6ac34986b47e572e78eeb55dc12fcf8973ddccb2",
+      "subject": "[subshells] python 1.5.6: a widget on its own no longer keeps EasyEffects running"
+    },
+    {
+      "author": "carlos",
+      "sha": "cc2f402261fee0d8179d7f5c204893457c8b16e4",
+      "subject": "[subshells] Python 1.5.5: Super+. opens Python's own settings window"
+    },
+    {
+      "author": "carlos",
+      "sha": "26db49dd20089983b8c5ed4c8dedbfab2a65fb1f",
+      "subject": "[subshells] Python 1.5.4: EasyEffects stops with the subshell"
+    },
+    {
+      "author": "carlos",
+      "sha": "6f3b8ee099dd69c4eefe87600df45d803b8fd628",
+      "subject": "[subshells] Python 1.5.3: Serpantinum up to 1fc3d84"
+    },
+    {
+      "author": "carlos",
+      "sha": "729f953aa9ec05b2a034d209131f9ecbba6d0b80",
+      "subject": "[subshells] Record Python's edited volume panel in its key ledger"
+    },
+    {
+      "author": "carlos",
+      "sha": "30cd56919f2a3c5e6664618144553d0407fec0cf",
+      "subject": "[subshells] Fix four reported faults in three subshells"
+    },
+    {
+      "author": "carlos",
+      "sha": "6248857d425343bf682d9b14076ac6c86efa644d",
+      "subject": "[subshells] Python 1.5.1: keep accents readable on the badge clock"
+    },
+    {
+      "author": "carlos",
+      "sha": "daec354b68d16b0de11d3d452955203aa0c8a907",
+      "subject": "[subshells] Stop Tansu and Python tests requiring a measurement"
+    },
+    {
+      "author": "carlos",
+      "sha": "8cf8641bac2b3b01ac910f09abd3ededf1b1a2ba",
+      "subject": "[catalogue] Credit upstream authors and recognize team submissions"
+    },
+    {
+      "author": "carlos",
+      "sha": "6d99622f80c3d5c32057029d2739de21038bb77c",
+      "subject": "[catalogue] Move Ryoku v2 and reviewed local ports to Ryostore"
+    },
+    {
+      "author": "carlos",
+      "sha": "73d8c239484a079332050e2e4836a8e3fb23421d",
+      "subject": "Record the shortcut sources the upstream updates changed"
+    },
+    {
+      "author": "carlos",
+      "sha": "c587178974e52728f77137fd9880fb733c6b155c",
+      "subject": "Python: drop the updater's review report from the item"
+    },
+    {
+      "author": "carlos",
+      "sha": "faa50c52f2570c9ca8039799d308952882032987",
+      "subject": "Python: update to Serpantinum 492ed93f (2.6.4+)"
+    },
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "bebf0883e472042d25d4dc74371236f54bc821fb",
+      "subject": "Let items offer every part on its own and follow upstream per file"
+    },
+    {
+      "author": "carlos",
+      "sha": "ee113a416e3cf2e25e444ae4d20e40d7e13a347b",
+      "subject": "Bring Python and Shima desktop widgets up to upstream and Ryoku styles"
+    },
+    {
+      "author": "carlos",
+      "sha": "afb404c98522019e4a9c19834c7b28a3bf00f69d",
+      "subject": "Port the qsbar and Python bar fixes from Ryoku unstable"
+    },
+    {
+      "author": "carlos",
+      "sha": "7c6dfe7f009e2fbcd82448eb735574915023b7c3",
+      "subject": "[tooling] Add protected upstream subshell maintenance"
+    },
+    {
+      "author": "carlos",
+      "sha": "eb7cd8e894c8ba7bc3840ba2f153ea87f141b063",
+      "subject": "[ryoku] Modularize Hyperion subshells and desktop designs"
+    },
+    {
+      "author": "carlos",
+      "sha": "3ef8aa04646c89a03b7e7d8bc5c9279ad07440c2",
+      "subject": "[ryoku] Separate subshell bundles and appearance components"
+    },
+    {
+      "author": "carlos",
+      "sha": "25a88906016a701ddf49c350ab89f63f75dfcf5e",
+      "subject": "Load the moved Python launcher and dock icons from files"
+    },
+    {
+      "author": "carlos",
+      "sha": "48448d817c55e1aa6a5f6b90a7f7c538c4e8c470",
+      "subject": "Measure the updated Python, QS Bar and Shima items"
+    },
+    {
+      "author": "carlos",
+      "sha": "00a7d91d5593893c738a6b46c998be523730dd84",
+      "subject": "Follow the update notification choice in QS Bar and Python"
+    },
+    {
+      "author": "carlos",
+      "sha": "ae9d8bb3c8904b48509fba46e96e5ab5c8926f4e",
+      "subject": "Share Bluetooth discovery between Python's popups"
+    },
+    {
+      "author": "carlos",
+      "sha": "df5bd696990c8392412c15baba9fc606c5fd8c21",
+      "subject": "Load Python's theme icons from files"
+    },
+    {
+      "author": "carlos",
+      "sha": "968a2866d70db47ce52e2aeefe79d38637044ab8",
+      "subject": "Let Python's Matugen choice replace preset colours"
+    },
+    {
+      "author": "carlos",
+      "sha": "490a79a6d224196fc9bfb20b6f1e584f05dbae8d",
+      "subject": "Bring Python's media, blur and network fixes from unstable"
+    },
+    {
+      "author": "carlos",
+      "sha": "fe1c7e781198d28471e8060016abc6c718d76bce",
+      "subject": "Add the subshells"
+    }
+  ],
+  "media": {
+    "here": 142,
+    "left": [],
+    "theirs": 258
+  },
+  "needs": [],
+  "new": [],
+  "previous": "496ab4543fcb83d07ff4200b2b774bd08b4b3155",
+  "repository": "ilyamiro/serpantinum",
+  "schema": 2,
+  "settled": [
+    {
+      "file": "qml/bar/faces/media/MediaFace.qml",
+      "how": "upstream edited only lines that are gone from the port; Ryoku's text stays",
+      "line": 449
+    }
+  ],
+  "todo": [],
+  "uncarried": [],
+  "upstreamCommits": [
+    {
+      "author": "ilyamiro",
+      "sha": "6f3b72119637e2dd64f73532d0255a84ff6a3f8b",
+      "subject": "fix(inputs): draw Arabic, Hebrew, Indic, Thai, East Asian text and emoji correctly in text fields",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6f3b72119637e2dd64f73532d0255a84ff6a3f8b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "26eefc898f8cd1d26fc2fa0caa7a10e7c332eef0",
+      "subject": "feat(lock): allow plugin widgets on the lock screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/26eefc898f8cd1d26fc2fa0caa7a10e7c332eef0"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c3a1838525a5766ce4ae61310a6e465693ddf82b",
+      "subject": "docs(plugins): describe widgets on the lock screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c3a1838525a5766ce4ae61310a6e465693ddf82b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "5ce3dfc63ecbcb734cc8bf9a590f94fce93149e1",
+      "subject": "feat(presets-worker): keep lock screen widgets of listed plugins only",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/5ce3dfc63ecbcb734cc8bf9a590f94fce93149e1"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "845ee667538dbcdabc39c85f1993cc13338cc886",
+      "subject": "fix(widgets): wrap the settings of a widget in the editors when they do not fit on the screen",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/845ee667538dbcdabc39c85f1993cc13338cc886"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "38251d7d0f7f9870e219ad26770cb8fc56062e4c",
+      "subject": "fix(lock): keep plugin settings, clicks and keyboard focus from breaking the lock screen and its editor",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/38251d7d0f7f9870e219ad26770cb8fc56062e4c"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "2f92e18cebd4912095c93610fb543eb3d115ad1b",
+      "subject": "fix(presets): wait for slow widgets before taking the preview picture",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/2f92e18cebd4912095c93610fb543eb3d115ad1b"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "351f5206bc08d3c255b297f2211342bda9b11a83",
+      "subject": "chore: pin serpantinum-core 0.13.6",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/351f5206bc08d3c255b297f2211342bda9b11a83"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "b6e5d29c3e74c66660785e33fa9e444302f378af",
+      "subject": "chore(plugins): check marketplace plugins with core 0.13.6",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/b6e5d29c3e74c66660785e33fa9e444302f378af"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "e9397c37e703b56cec6b03d491c82d4cf6e04f30",
+      "subject": "feat(widgets): zoom the desktop out in the widget editor and show live widget previews in a sidebar",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/e9397c37e703b56cec6b03d491c82d4cf6e04f30"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c06219ebaf2df6d1d9e89646f5290bee984afd4a",
+      "subject": "feat(widgets): give the widget editor sidebar separate tabs, compact controls and previews on the wallpaper",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c06219ebaf2df6d1d9e89646f5290bee984afd4a"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "c1ab5df46a76cf8b702a4ddbda1bc15150b33794",
+      "subject": "fix(widgets): enlarge the widget editor sidebar and its controls",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/c1ab5df46a76cf8b702a4ddbda1bc15150b33794"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "26fe7267a332ab2e07c4fc7ff4ca859dbddc6b92",
+      "subject": "feat(lock): give the lock screen editor the zoomed-out view and the widget editor's sidebar",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/26fe7267a332ab2e07c4fc7ff4ca859dbddc6b92"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "957e74225a1f58252e8ad9051a49417b8da06a8e",
+      "subject": "fix(lock): keep the lock screen editor's buttons readable with liquid glass",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/957e74225a1f58252e8ad9051a49417b8da06a8e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "7a2c7e6f84d9fc31b421e1a56cbd48937a1e1286",
+      "subject": "feat(plugins): let plugins show a color setting as a row of color squares",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/7a2c7e6f84d9fc31b421e1a56cbd48937a1e1286"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6f6b92664114d2674ac39e9ff2c8c84d5ccd9427",
+      "subject": "fix(plugins): center the ring of the color squares in the widget editor and give them the bar's shape",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6f6b92664114d2674ac39e9ff2c8c84d5ccd9427"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "3a5f32734790b4ef0d9d49dde4b7310e856a771e",
+      "subject": "chore(install): raise the system revision for the Qt image formats package",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/3a5f32734790b4ef0d9d49dde4b7310e856a771e"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "242c98606c5d527797555f31de77321541a039a6",
+      "subject": "feat(whatsnew): add 2.8.4 release notes",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/242c98606c5d527797555f31de77321541a039a6"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "6dd3cd611f2165669217b1d5bc5effbda54c6bc4",
+      "subject": "chore: release 2.8.4",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/6dd3cd611f2165669217b1d5bc5effbda54c6bc4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "342a71e69534b403d9242194f7114ef911154db4",
+      "subject": "fix(media): show an unknown length as --:-- instead of a huge number and don't seek on it (#760)",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/342a71e69534b403d9242194f7114ef911154db4"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "228ead9a467cfc1739fbf2cef1d201cbd813f029",
+      "subject": "feat(widgets): bring back the classic widget editor as a choice in the settings and the plain empty state text",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/228ead9a467cfc1739fbf2cef1d201cbd813f029"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "248ce7043473cf8fd5bfc4dc6730ba2c0c479613",
+      "subject": "feat(widgets): draw the widget editor look previews like the real editors",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/248ce7043473cf8fd5bfc4dc6730ba2c0c479613"
+    },
+    {
+      "author": "ilyamiro",
+      "sha": "790b6ea37faa65ae5cb457fbb5d1e3a17034390d",
+      "subject": "fix(media): load web covers of a selected player through the shell's downloader instead of Qt",
+      "url": "https://github.com/ilyamiro/serpantinum/commit/790b6ea37faa65ae5cb457fbb5d1e3a17034390d"
+    }
+  ],
+  "upstreams": [
+    {
+      "accepted": "790b6ea37faa65ae5cb457fbb5d1e3a17034390d",
+      "candidate": "790b6ea37faa65ae5cb457fbb5d1e3a17034390d",
+      "previous": "496ab4543fcb83d07ff4200b2b774bd08b4b3155",
+      "repo": "ilyamiro/serpantinum"
+    }
+  ],
+  "warnings": []
+}

@@ -11,6 +11,7 @@ Item {
     anchors.fill: parent
 
     property bool previewMode: false
+    property bool previewDemo: false
 
     readonly property bool christmasRunning: Festive.decorations && root.visible && !root.previewMode
 

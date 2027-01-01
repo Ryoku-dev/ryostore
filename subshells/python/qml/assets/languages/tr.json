@@ -475,6 +475,12 @@
           "desc": "Düzenleyicide widget'ları taşırken veya yeniden boyutlandırırken aralarındaki mesafeleri göster",
           "ryoku_desc": "Stage Editor'da widget'ları taşırken ölçü ızgarasını göster ve onlara hizala"
         },
+        "editor_style": {
+          "title": "Düzenleyici görünümü",
+          "desc": "Widget düzenleyicisinin nasıl görüneceğini seçin",
+          "sidebar": "Kenar çubuğu",
+          "classic": "Klasik"
+        },
         "hide_presets": "Ön ayarları gizle",
         "choose_preset": "Bir ön ayar seçin",
         "presets": {
@@ -1978,7 +1984,6 @@
     "default_user": "Kullanıcı",
     "unknown": "Bilinmiyor",
     "redactor": {
-      "done": "Bitti",
       "element": {
         "avatar": "Avatar",
         "user": "Kullanıcı",
@@ -2021,10 +2026,15 @@
         }
       },
       "setting": {
-        "show_text": "Metni göster"
+        "show_text": "Metni göster",
+        "clicks": "Tıklamalara izin ver"
       },
       "category": {
         "lockscreen": "Kilit ekranı"
+      },
+      "page": {
+        "screen": "Ekran",
+        "panel": "Panel"
       }
     }
   },
@@ -2479,7 +2489,8 @@
     },
     "redactor": {
       "no_widgets_active": "Etkin widget yok",
-      "click_to_add": "Widget eklemek için alt araç çubuğundan bir kategori seçin veya arama yapın",
+      "click_to_add": "Eklemek için kenar çubuğundan bir widget seçin",
+      "click_to_add_toolbar": "Widget eklemek için alt araç çubuğundan bir kategori seçin",
       "done": "Tamam",
       "widget_singular": "widget",
       "widgets_plural": "widget",
@@ -2492,8 +2503,7 @@
         "plugins": "Eklentiler"
       },
       "search": "Widget ara",
-      "results": "Sonuçlar",
-      "no_results": "Hiçbir şey bulunamadı"
+      "results": "Sonuçlar"
     },
     "types": {
       "snake": "Yılan",
@@ -3459,9 +3469,12 @@
     "title": "Yenilikler",
     "exit": "Çık",
     "notes": {
-      "wellbeing": "Yenilenen dijital denge: daha anlaşılır grafikler, daha kolay gezinme ve kaldırılan sınırları geri alma",
-      "settings_tabs": "Eklentiler ayarlara kendi sekmelerini ekleyebilir",
-      "marketplace": "Eklenti mağazasını doğrudan karşılama sekmesinden açın",
+      "widget_editor": "Yenilenen widget düzenleyici: masaüstü uzaklaşır ve kenar çubuğu tüm widget'ların canlı önizlemesini gösterir",
+      "lock_editor": "Kilit ekranı düzenleyicisi de aynı yeni görünüme sahip",
+      "lock_plugins": "Eklenti widget'ları kilit ekranına yerleştirilebilir",
+      "plugins_page": "Yenilenen eklentiler sayfası: her eklentinin ayarları listenin yanında",
+      "settings_window": "Ayarlar pencere olarak açılabilir",
+      "screenshot_folders": "Ekran görüntüleri tarihe göre klasörlere ayrılabilir",
       "fixes": "Hata düzeltmeleri ve performans iyileştirmeleri"
     },
     "christmas": {

@@ -475,6 +475,12 @@
           "desc": "Mostrar as distâncias entre widgets ao movê-los ou redimensioná-los no editor",
           "ryoku_desc": "Mostrar a grelha de medida ao mover widgets no Stage Editor e encaixá-los nela"
         },
+        "editor_style": {
+          "title": "Aparência do editor",
+          "desc": "Escolha a aparência do editor de widgets",
+          "sidebar": "Barra lateral",
+          "classic": "Clássico"
+        },
         "hide_presets": "Ocultar predefinições",
         "choose_preset": "Escolher predefinição",
         "presets": {
@@ -1976,7 +1982,6 @@
     "default_user": "Usuário",
     "unknown": "Desconhecido",
     "redactor": {
-      "done": "Concluído",
       "element": {
         "avatar": "Avatar",
         "user": "Usuário",
@@ -2019,10 +2024,15 @@
         }
       },
       "setting": {
-        "show_text": "Mostrar texto"
+        "show_text": "Mostrar texto",
+        "clicks": "Permitir cliques"
       },
       "category": {
         "lockscreen": "Tela de bloqueio"
+      },
+      "page": {
+        "screen": "Tela",
+        "panel": "Painel"
       }
     }
   },
@@ -2477,7 +2487,8 @@
     },
     "redactor": {
       "no_widgets_active": "Nenhum widget ativo",
-      "click_to_add": "Escolha uma categoria ou pesquise na barra inferior para adicionar um widget",
+      "click_to_add": "Escolha um widget na barra lateral para adicioná-lo",
+      "click_to_add_toolbar": "Escolha uma categoria na barra inferior para adicionar um widget",
       "done": "Concluir",
       "widget_singular": "widget",
       "widgets_plural": "widgets",
@@ -2490,8 +2501,7 @@
         "plugins": "Plugins"
       },
       "search": "Pesquisar widgets",
-      "results": "Resultados",
-      "no_results": "Nada encontrado"
+      "results": "Resultados"
     },
     "types": {
       "snake": "Cobra",
@@ -3457,9 +3467,12 @@
     "title": "Novidades",
     "exit": "Sair",
     "notes": {
-      "wellbeing": "Bem-estar digital redesenhado: gráficos mais claros, navegação mais fácil e opção de desfazer a remoção de limites",
-      "settings_tabs": "Plugins podem adicionar suas próprias abas às configurações",
-      "marketplace": "Abra a loja de plugins direto da aba de boas-vindas",
+      "widget_editor": "Editor de widgets redesenhado: a área de trabalho se afasta e uma barra lateral mostra prévias ao vivo de todos os widgets",
+      "lock_editor": "O editor da tela de bloqueio tem o mesmo novo visual",
+      "lock_plugins": "Widgets de plugins podem ser colocados na tela de bloqueio",
+      "plugins_page": "Página de plugins redesenhada, com as configurações de cada plugin ao lado da lista",
+      "settings_window": "As configurações podem abrir como janela",
+      "screenshot_folders": "As capturas de tela podem ser organizadas em pastas por data",
       "fixes": "Correções de bugs e melhorias de desempenho"
     },
     "christmas": {
