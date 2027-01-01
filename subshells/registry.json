@@ -8896,7 +8896,7 @@
       "id": "pyromaniac",
       "license": "GPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "87e443fb4700f71d51634e99d971314f35f87aac074d1c863406bb6c1fb873e6",
+      "manifestSha256": "d4d59380ef952aa0069b8fd6dc5332d9b90dc520396e98f6c08c2a83b052d7c0",
       "metadata": {
         "standaloneBar": true
       },
@@ -8905,87 +8905,92 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 1349503,
+          "bytes": 1349715,
           "files": 85,
           "name": "Pyromaniac"
         },
         "cheatsheet/pyromaniac-cheatsheet": {
-          "bytes": 996830,
+          "bytes": 996872,
           "files": 67,
           "name": "Pyromaniac Key Map"
         },
         "clipboard/pyromaniac-clipboard": {
-          "bytes": 1025350,
+          "bytes": 1025392,
           "files": 67,
           "name": "Pyromaniac Clip Deck"
         },
         "colorscheme/pyromaniac-char": {
-          "bytes": 978676,
+          "bytes": 978718,
           "files": 62,
           "name": "Pyromaniac Char & Ember"
         },
         "desktop": {
-          "bytes": 8473756,
-          "files": 173,
+          "bytes": 8478747,
+          "files": 176,
           "name": "Pyromaniac"
         },
         "dock/pyromaniac-dock": {
-          "bytes": 1045313,
+          "bytes": 1045355,
           "files": 67,
           "name": "Pyromaniac Dock"
         },
         "launcher/pyromaniac-launcher": {
-          "bytes": 1019548,
+          "bytes": 1019590,
           "files": 69,
           "name": "Pyromaniac Lighter Launcher"
         },
         "lockscreen/pyromaniac-lockscreen": {
-          "bytes": 1198250,
+          "bytes": 1198292,
           "files": 66,
           "name": "Pyromaniac Burn Lock"
         },
         "notification/pyromaniac-notifications": {
-          "bytes": 998146,
+          "bytes": 998188,
           "files": 67,
           "name": "Pyromaniac Burning Cards"
         },
         "osd/pyromaniac-osd": {
-          "bytes": 1002437,
+          "bytes": 1002479,
           "files": 67,
           "name": "Pyromaniac Match OSD"
         },
         "overview/pyromaniac-overview": {
-          "bytes": 1016959,
+          "bytes": 1017001,
           "files": 67,
           "name": "Pyromaniac Desk Overview"
         },
         "polkit/pyromaniac-polkit": {
-          "bytes": 998808,
+          "bytes": 998850,
           "files": 67,
           "name": "Pyromaniac Auth Seal"
         },
         "powerMenu/pyromaniac-power-menu": {
-          "bytes": 995588,
+          "bytes": 995630,
           "files": 67,
           "name": "Pyromaniac Switchboard"
         },
         "preset/pyromaniac-default": {
-          "bytes": 978805,
+          "bytes": 978884,
           "files": 62,
           "name": "Pyromaniac"
         },
         "recording/pyromaniac-recording": {
-          "bytes": 989523,
+          "bytes": 989565,
           "files": 67,
           "name": "Pyromaniac Tally Lamp"
         },
         "settings/pyromaniac-settings": {
-          "bytes": 983053,
+          "bytes": 983095,
           "files": 62,
           "name": "Pyromaniac"
         },
+        "sidebar/pyromaniac-sidebar": {
+          "bytes": 1145862,
+          "files": 73,
+          "name": "Pyromaniac Matchbox"
+        },
         "wallpaperPicker/pyromaniac-wallpaper-picker": {
-          "bytes": 1239227,
+          "bytes": 1239269,
           "files": 68,
           "name": "Pyromaniac Burning Hand"
         }
@@ -9034,6 +9039,9 @@
         ],
         "settings": [
           "pyromaniac-settings"
+        ],
+        "sidebar": [
+          "pyromaniac-sidebar"
         ],
         "wallpaperPicker": [
           "pyromaniac-wallpaper-picker"

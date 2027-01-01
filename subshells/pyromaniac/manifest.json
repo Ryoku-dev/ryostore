@@ -70,8 +70,8 @@
       "destination": "data/presets/pyromaniac-default.json",
       "install": true,
       "mode": "0644",
-      "sha256": "5ce1485989166e4ebe8083e865cef67499571ec1bceffcf0fc3c4d6e9b1ede1d",
-      "size": 553,
+      "sha256": "09e41f2743b0d2ba99f78ee09a7c18371ae093a75ea57fb9685585552696af79",
+      "size": 590,
       "source": "data/presets/pyromaniac-default.json"
     },
     {
@@ -419,6 +419,30 @@
       "source": "qml/components/recording/pyromaniac-recording/component.toml"
     },
     {
+      "destination": "qml/components/sidebar/pyromaniac-sidebar/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f64f33e6a158ebdf5222720cd328de7c663fb2ee357730b17e0cd52d2a695580",
+      "size": 2349,
+      "source": "qml/components/sidebar/pyromaniac-sidebar/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/pyromaniac-sidebar/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0de5c9b5d9f7bedec76f79c3ad59747a933fe374ca85af109983e493fa4f22a3",
+      "size": 2081,
+      "source": "qml/components/sidebar/pyromaniac-sidebar/Preview.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/pyromaniac-sidebar/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "90ca093e08fc663ea41ebb8da5ad182cf2aa1407a9a3940274295832c578cc62",
+      "size": 312,
+      "source": "qml/components/sidebar/pyromaniac-sidebar/component.toml"
+    },
+    {
       "destination": "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Main.qml",
       "install": true,
       "mode": "0644",
@@ -510,8 +534,8 @@
       "destination": "qml/modules/bar/TopBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d20c27d9412d970a71ef2d040a21a95541130d6aa785b80de13036bcbcc4e45c",
-      "size": 49615,
+      "sha256": "b5c09562f2b9b9abcb964dff69594a601fd8a33effb7fcd77cdb27d4725f4f4e",
+      "size": 49785,
       "source": "qml/modules/bar/TopBar.qml"
     },
     {
@@ -1094,8 +1118,8 @@
       "destination": "qml/services/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "892d2b2a32e48dbbc34787e36762873a218b81bb572aca529690490efb1f0294",
-      "size": 4474,
+      "sha256": "da6e5f242dc7f7b7c4d751ddaaa75ffbddb6f4d53fa562ce0fac990ba170208d",
+      "size": 4516,
       "source": "qml/services/Runtime.qml"
     },
     {
@@ -1390,7 +1414,7 @@
   "id": "pyromaniac",
   "parts": {
     "bar": {
-      "bytes": 1349503,
+      "bytes": 1349715,
       "files": [
         "qml/components/bar/pyromaniac/Main.qml",
         "qml/modules/bar/CcAudio.qml",
@@ -1419,7 +1443,7 @@
       ]
     },
     "cheatsheet/pyromaniac-cheatsheet": {
-      "bytes": 996830,
+      "bytes": 996872,
       "files": [
         "qml/components/cheatsheet/pyromaniac-cheatsheet/Main.qml",
         "qml/components/cheatsheet/pyromaniac-cheatsheet/Preview.qml",
@@ -1430,7 +1454,7 @@
       ]
     },
     "clipboard/pyromaniac-clipboard": {
-      "bytes": 1025350,
+      "bytes": 1025392,
       "files": [
         "qml/components/clipboard/pyromaniac-clipboard/Main.qml",
         "qml/components/clipboard/pyromaniac-clipboard/Preview.qml",
@@ -1441,13 +1465,13 @@
       ]
     },
     "colorscheme/pyromaniac-char": {
-      "bytes": 978676,
+      "bytes": 978718,
       "files": [
         "data/colorschemes/pyromaniac-char.json"
       ]
     },
     "core": {
-      "bytes": 978252,
+      "bytes": 978294,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -1513,7 +1537,7 @@
       ]
     },
     "desktop": {
-      "bytes": 8473756,
+      "bytes": 8478747,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",
@@ -1559,6 +1583,9 @@
         "qml/components/recording/pyromaniac-recording/Main.qml",
         "qml/components/recording/pyromaniac-recording/Preview.qml",
         "qml/components/recording/pyromaniac-recording/component.toml",
+        "qml/components/sidebar/pyromaniac-sidebar/Main.qml",
+        "qml/components/sidebar/pyromaniac-sidebar/Preview.qml",
+        "qml/components/sidebar/pyromaniac-sidebar/component.toml",
         "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Main.qml",
         "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Preview.qml",
         "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/component.toml",
@@ -1630,7 +1657,7 @@
       ]
     },
     "dock/pyromaniac-dock": {
-      "bytes": 1045313,
+      "bytes": 1045355,
       "files": [
         "qml/components/dock/pyromaniac-dock/Main.qml",
         "qml/components/dock/pyromaniac-dock/Preview.qml",
@@ -1641,7 +1668,7 @@
       ]
     },
     "launcher/pyromaniac-launcher": {
-      "bytes": 1019548,
+      "bytes": 1019590,
       "files": [
         "qml/components/launcher/pyromaniac-launcher/Main.qml",
         "qml/components/launcher/pyromaniac-launcher/Preview.qml",
@@ -1654,7 +1681,7 @@
       ]
     },
     "lockscreen/pyromaniac-lockscreen": {
-      "bytes": 1198250,
+      "bytes": 1198292,
       "files": [
         "qml/assets/ryoku-logo.png",
         "qml/components/lockscreen/pyromaniac-lockscreen/Main.qml",
@@ -1664,7 +1691,7 @@
       ]
     },
     "notification/pyromaniac-notifications": {
-      "bytes": 998146,
+      "bytes": 998188,
       "files": [
         "qml/components/notification/pyromaniac-notifications/Main.qml",
         "qml/components/notification/pyromaniac-notifications/Preview.qml",
@@ -1675,7 +1702,7 @@
       ]
     },
     "osd/pyromaniac-osd": {
-      "bytes": 1002437,
+      "bytes": 1002479,
       "files": [
         "qml/components/osd/pyromaniac-osd/Main.qml",
         "qml/components/osd/pyromaniac-osd/Preview.qml",
@@ -1686,7 +1713,7 @@
       ]
     },
     "overview/pyromaniac-overview": {
-      "bytes": 1016959,
+      "bytes": 1017001,
       "files": [
         "qml/components/overview/pyromaniac-overview/Main.qml",
         "qml/modules/overview/OverviewOverlay.qml",
@@ -1697,7 +1724,7 @@
       ]
     },
     "polkit/pyromaniac-polkit": {
-      "bytes": 998808,
+      "bytes": 998850,
       "files": [
         "qml/components/polkit/pyromaniac-polkit/Main.qml",
         "qml/components/polkit/pyromaniac-polkit/Preview.qml",
@@ -1708,7 +1735,7 @@
       ]
     },
     "powerMenu/pyromaniac-power-menu": {
-      "bytes": 995588,
+      "bytes": 995630,
       "files": [
         "qml/components/powerMenu/pyromaniac-power-menu/Main.qml",
         "qml/components/powerMenu/pyromaniac-power-menu/Preview.qml",
@@ -1719,13 +1746,13 @@
       ]
     },
     "preset/pyromaniac-default": {
-      "bytes": 978805,
+      "bytes": 978884,
       "files": [
         "data/presets/pyromaniac-default.json"
       ]
     },
     "recording/pyromaniac-recording": {
-      "bytes": 989523,
+      "bytes": 989565,
       "files": [
         "qml/components/recording/pyromaniac-recording/Main.qml",
         "qml/components/recording/pyromaniac-recording/Preview.qml",
@@ -1736,13 +1763,30 @@
       ]
     },
     "settings/pyromaniac-settings": {
-      "bytes": 983053,
+      "bytes": 983095,
       "files": [
         "data/settings/pyromaniac-settings.json"
       ]
     },
+    "sidebar/pyromaniac-sidebar": {
+      "bytes": 1145862,
+      "files": [
+        "qml/components/sidebar/pyromaniac-sidebar/Main.qml",
+        "qml/components/sidebar/pyromaniac-sidebar/Preview.qml",
+        "qml/modules/bar/CcAudio.qml",
+        "qml/modules/bar/CcBluetooth.qml",
+        "qml/modules/bar/CcFocus.qml",
+        "qml/modules/bar/CcNetwork.qml",
+        "qml/modules/bar/CcPower.qml",
+        "qml/modules/bar/CcSession.qml",
+        "qml/modules/bar/ControlCenter.qml",
+        "qml/modules/bar/qmldir",
+        "qml/ryoku/RyokuAdapter.qml",
+        "qml/ryoku/qmldir"
+      ]
+    },
     "wallpaperPicker/pyromaniac-wallpaper-picker": {
-      "bytes": 1239227,
+      "bytes": 1239269,
       "files": [
         "qml/assets/hand.png",
         "qml/components/wallpaperPicker/pyromaniac-wallpaper-picker/Main.qml",
@@ -1914,6 +1958,7 @@
               "polkit": "pyromaniac-polkit",
               "powerMenu": "pyromaniac-power-menu",
               "recording": "pyromaniac-recording",
+              "sidebar": "pyromaniac-sidebar",
               "wallpaperPicker": "pyromaniac-wallpaper-picker"
             },
             "settings": {}
@@ -2177,6 +2222,15 @@
           "file": "data/settings/pyromaniac-settings.json",
           "id": "pyromaniac-settings",
           "name": "Pyromaniac"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "Right-edge 3D matchbox control menu with a pulled-out burning match across Audio, Network, Bluetooth, Focus, Power, and Session + Notifications.",
+          "entry": "qml/components/sidebar/pyromaniac-sidebar/Main.qml",
+          "id": "pyromaniac-sidebar",
+          "name": "Pyromaniac Matchbox",
+          "preview": "qml/components/sidebar/pyromaniac-sidebar/Preview.qml"
         }
       ],
       "wallpaperPicker": [

@@ -114,6 +114,7 @@ PanelWindow {
     readonly property bool _tuckedAway: slideGroup.y <= -(Pyro.barHeight + Pyro.shadow + 2)
 
     Component.onCompleted: {
+        Runtime.controlCenterBarHosts += 1;
         bar._revealed = !bar.autohide || bar._noWindowNear;
     }
     onAutohideChanged: {
@@ -190,6 +191,10 @@ PanelWindow {
             bar._trayPopMounted = false;
             bar._trayItem = null;
         }
+    }
+
+    Component.onDestruction: {
+        Runtime.controlCenterBarHosts = Math.max(0, Runtime.controlCenterBarHosts - 1);
     }
 
     Connections {

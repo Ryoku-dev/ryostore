@@ -13,6 +13,7 @@ Singleton {
     property bool overviewHostedExternally: false
     property bool settingsHostedExternally: false
     property bool dockHostedExternally: false
+    property int controlCenterBarHosts: 0
 
     property var targetScreen: Quickshell.screens.length > 0 ? Quickshell.screens[0] : null
     readonly property var _screens: Quickshell.screens
