@@ -32,7 +32,8 @@
     "config/quickshell/Scripts/**": "Theme pipeline, compositor scale/monitor helpers, system probes and PAM helper; Ryoku's palette, services and lock process replace them.",
     "config/quickshell/Core/Services/scripts/**": "Compositor preference readers/writers, game-mode and GitHub fetch scripts; the service adapters use Wm, Ryoku services and XMLHttpRequest.",
     "config/quickshell/Modules/*/scripts/**": "Per-module helper scripts (Wi-Fi, Bluetooth, apps, browsers, keybinds, players, capture, socket openers); Ryoku services and verbs replace them.",
-    "config/quickshell/Modules/PackageManager/**": "A pacman/AUR store with privileged installs; Ryoku installs software through Hub and RyoStore.",
+    "config/quickshell/Modules/PackageManager/scripts/install_packages.py": "Ran pacman in a pty console that needs the python module pyte; installs run in Ryoku's terminal through ryoku-host pkg.",
+    "config/quickshell/Modules/PackageManager/scripts/polkit_pacman.py": "Raised pacman through polkit; ryoku-host asks with sudo in the terminal.",
     "config/quickshell/Modules/Music/cava.conf": "Ryoku's shared AudioBars spectrum feeds the visualizer.",
     "config/quickshell/Modules/LockScreen/LockScreen.qml": "The session lock and PAM stay Ryoku's; the design is the minflair-lockscreen contribution.",
     "config/quickshell/Modules/LockScreen/Components/LockScreenIpcController.qml": "Ran upstream's PAM helper and a socket; Ryoku's lock process authenticates.",
@@ -74,6 +75,14 @@
     "config/quickshell/Modules/Settings/Components/NiriSettings.qml": "Writes niri's configuration; compositor settings are Ryoku Settings'."
   },
   "adapters": [
+    {
+      "target": "qml/Modules/PackageManager/Components/PackageInstallSession.qml",
+      "reason": "Ryoku adapter: installs, removals and updates run in Ryoku's terminal through ryoku-host pkg and ryoku update."
+    },
+    {
+      "target": "qml/Modules/PackageManager/scripts/search_packages.py",
+      "reason": "Upstream's read-only search script with the AUR helper choice inside it (upstream read the installer's choice file); its folder pattern is excluded."
+    },
     {
       "target": "qml/Core/Theme.qml",
       "reason": "Ryoku adapter: colours read live from Ryoku's palette bridge onto minflair's slot names; upstream's wallpaper theme pipeline is replaced by Settings > Appearance > Style."
@@ -270,7 +279,7 @@
         "ScreenCapture": "A bar panel; screenshots and recordings run through Ryoku's capture and recorder.",
         "Pomodoro": "A standalone app window, part of the full subshell's extras.",
         "Settings": "The item's own settings window, opened from the bar and Hub.",
-        "PackageManager": "Excluded: Ryoku installs software through Hub and RyoStore.",
+        "PackageManager": "A standalone app window: the full subshell and the bar can each host it.",
         "Wallpaper": "Ryogami draws wallpapers; not adopted."
       },
       "local": "qml/Modules"

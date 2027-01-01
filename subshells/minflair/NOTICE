@@ -45,8 +45,9 @@ Not ported
   preference readers and writers, system probes, PAM helper, socket openers):
   colours come from Ryoku's palette, system data from Ryoku's services, and
   authentication from Ryoku's lock process.
-- Modules/PackageManager: a pacman/AUR store with privileged installs; Ryoku
-  installs software through Hub and RyoStore.
+- Modules/PackageManager/scripts/install_packages.py and polkit_pacman.py:
+  the package window installs, removes and updates through Ryoku's own
+  helpers in a visible terminal, which asks for the password.
 - Modules/LockScreen/LockScreen.qml and LockScreenIpcController.qml: the
   session lock and PAM stay Ryoku's; the lock design is the
   minflair-lockscreen contribution.
