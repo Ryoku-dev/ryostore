@@ -116,34 +116,32 @@ Item {
              * name the guesser cannot map, a theme still warming up after a reload — so the
              * fallback is a first-letter plate rather than an empty square.
              */
-            // Decoded off the GUI thread: a synchronous decode per delegate is what made a
-            // fast scroll or a rebuilt grid stall. The pixmap cache makes a reopened drawer
-            // instant anyway, so the only visible cost is the first sight of an icon.
+            // Decoded off the GUI thread unless QT_QPA_PLATFORMTHEME activates KDE, where
+            // stock Quickshell's QQuickPixmapReader races KIconLoader (quickshell#1606).
             IconImage {
                 id: appIcon
                 anchors.fill: parent
-                asynchronous: true
+                asynchronous: !Appearance.kdePlatformTheme
                 visible: !root.isSystem && appIcon.status === Image.Ready
                 source: root.isSystem ? "" : Quickshell.iconPath(AppSearch.guessIcon(root.entry?.id ?? ""), "image-missing")
             }
 
-            // Only built for the tiles that need them; every tile used to carry both. The
-            // letter plate waits for a real failure, not a decode still in flight, or each
-            // icon would flash a letter on its way in.
-            Loader {
+            // Image.Null is also the initial state during delegate incubation.
+            // Do not construct and discard a nested Loader from that transient
+            // state; control visibility of the letter plate directly.
+            Rectangle {
+                id: fallbackPlate
                 anchors.fill: parent
-                active: !root.isSystem && (appIcon.status === Image.Error || appIcon.status === Image.Null)
-                sourceComponent: Rectangle {
-                    radius: width * 0.28
-                    color: Appearance.colors.colSecondaryContainer
+                visible: !root.isSystem && (appIcon.status === Image.Error || appIcon.status === Image.Null)
+                radius: width * 0.28
+                color: Appearance.colors.colSecondaryContainer
 
-                    StyledText {
-                        anchors.centerIn: parent
-                        text: (root.entry?.name ?? "?").trim().charAt(0).toLocaleUpperCase()
-                        font.pixelSize: Math.round(root.iconSize * 0.44)
-                        font.family: Appearance.font.family.title
-                        color: Appearance.colors.colOnSecondaryContainer
-                    }
+                StyledText {
+                    anchors.centerIn: parent
+                    text: fallbackPlate.visible ? (root.entry?.name ?? "?").trim().charAt(0).toLocaleUpperCase() : ""
+                    font.pixelSize: Math.round(root.iconSize * 0.44)
+                    font.family: Appearance.font.family.title
+                    color: Appearance.colors.colOnSecondaryContainer
                 }
             }
 

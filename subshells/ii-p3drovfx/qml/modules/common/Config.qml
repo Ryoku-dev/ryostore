@@ -1261,7 +1261,7 @@ Singleton {
     //
     // Bump `currentConfigVersion` and add a matching block to `migrateRaw()`
     // whenever an existing key changes type or meaning.
-    readonly property int currentConfigVersion: 37
+    readonly property int currentConfigVersion: 38
     // Defaults have to be captured before the file lands, because deserializing
     // is what destroys them. FileView loads asynchronously, so at component
     // completion the adapter still holds nothing but the QML defaults.
@@ -2127,6 +2127,13 @@ Singleton {
             const center = oldId.exec(raw.lock?.centerWidget);
             if (center)
                 raw.lock.centerWidget = center[1];
+        }
+
+        // v37 -> v38: the Android-style OSD became the Pixel's 374 px pill. 500 was the old
+        // default, written to every config; any other height was chosen and stays.
+        if (from < 38 && raw.osd?.height === 500) {
+            raw.osd.height = 374;
+            console.log("[Config] Migrated osd.height 500 -> 374");
         }
 
         raw.configVersion = root.currentConfigVersion;
@@ -3217,6 +3224,11 @@ Singleton {
                 // The PC's wallpaper as the phone's home and lock wallpaper, for a phone that
                 // turned "Use the PC's wallpaper" on (a 3840 px JPEG, once per image).
                 property JsonObject wallSync: JsonObject {
+                    property bool enable: true
+                }
+                // The phone's own wallpaper wherever the shell draws the phone, for a phone that
+                // turned "Show my wallpaper on the PC" on.
+                property JsonObject phoneWall: JsonObject {
                     property bool enable: true
                 }
                 // The desktop wallpaper behind the phone's PC card (a 1080 px JPEG, once per image).
@@ -6534,6 +6546,7 @@ Singleton {
                     property bool showSystem: false
                     property bool exposedOnly: false
                     property bool notifyNewExposed: false
+                    property bool warnOnOpenWifi: false
                     property bool hideWhenEmpty: false
                     property int minPort: 1
                     // Stop below the kernel's ephemeral range (32768+). Those are
@@ -6815,6 +6828,9 @@ Singleton {
                     property bool compactPopups: false
                     property real popupScaleMultiplier: 1.0
                     property int closeDelay: 50
+                    // How bar popups open and close: "seamless", "bounce" or "morph" (over the widget).
+                    // The styles are in modules/ii/bar/shared/popupMotion/PopupMotionStyles.js
+                    property string popupMotion: "seamless"
                     property bool enableColorPickerPopup: true
                     property bool enableBluetoothConnectionPopup: true
                     property bool enableDisplayModesPopup: true
@@ -7738,7 +7754,7 @@ Singleton {
                 property bool enable: true
                 property string style: "default"
                 property string position: "right"
-                property int height: 500
+                property int height: 374
                 property int timeout: 3000
                 property bool showValues: true
                 property bool hideWhenFullscreen: true
@@ -7957,6 +7973,7 @@ Singleton {
                 property string calculator: ""
                 property string programs: ""
                 property string monitor: ""
+                property string iitools: ""
             }
 
             property JsonObject fileManagerApp: JsonObject {
@@ -8075,6 +8092,12 @@ Singleton {
                 property bool enable: true
                 property bool openFloating: true
                 property bool history: true
+            }
+
+            // Standalone ii tools (apps/iitools.qml): the phone in a window of its own.
+            property JsonObject iiToolsApp: JsonObject {
+                property bool enable: true
+                property bool openFloating: true
             }
 
             // Standalone ii Calculator (apps/calculator.qml).

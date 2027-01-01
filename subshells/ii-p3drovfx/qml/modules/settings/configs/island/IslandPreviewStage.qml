@@ -13,6 +13,7 @@ import "../../../ii/bar/shared"
 import "../../../ii/dynamicIsland/core"
 import "../../../ii/dynamicIsland/bubble"
 import "../../../ii/dynamicIsland/styles/notch"
+import "../../../ii/topLayer/osd"
 import "../colors"
 import "IslandCatalog.js" as Catalog
 import "../../../../services/windowSwitcher/WindowSwitcherLogic.js" as SwitcherLogic

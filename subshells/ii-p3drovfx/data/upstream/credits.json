@@ -224,6 +224,106 @@
       "author": "carlos",
       "sha": "6393787aec492cc5abe519285506fffb117795e0",
       "subject": "[subshells] ii-p3drovfx 1.2.5: follow P3DROVFX to b729625, apps open again"
+    },
+    {
+      "author": "carlos",
+      "sha": "495b87969f3ce1054c43230c0314b33c720079f5",
+      "subject": "[subshells] ii-p3drovfx 1.3.16: quote the device path in the phone microphone lookup"
+    },
+    {
+      "author": "carlos",
+      "sha": "e4e05673ae13a7013bfa088a58530f66d0730c17",
+      "subject": "[subshells] ii-p3drovfx 1.3.15: coming back to ii keeps what it set"
+    },
+    {
+      "author": "carlos",
+      "sha": "eda5e28781e6371cf884a0f40ae2954d201e2f88",
+      "subject": "[subshells] ii-p3drovfx 1.3.14: the wallpaper is back on both lock screens"
+    },
+    {
+      "author": "carlos",
+      "sha": "2beb54ac52db70d883824b8bf9c062fe13c419bc",
+      "subject": "[subshells] ii-p3drovfx 1.3.13: give the keyboard back when you leave"
+    },
+    {
+      "author": "carlos",
+      "sha": "fb6299cb5cf205e9bfbf19a1b3a13bbe59b95803",
+      "subject": "[subshells] ii-p3drovfx: quote device ids in the pairing and file commands"
+    },
+    {
+      "author": "carlos",
+      "sha": "dc4ed0cab74b38454431f1603017d661db70f9ca",
+      "subject": "[subshells] ii-p3drovfx 1.3.11: the ii lock screen draws again"
+    },
+    {
+      "author": "carlos",
+      "sha": "21eda61cbf5be22b298a9aedf01ce49883b9c80b",
+      "subject": "[subshells] ii-p3drovfx: a preview's file name stays in the preview folder"
+    },
+    {
+      "author": "carlos",
+      "sha": "8f10aa22e52735497369a71dfc90f0e0891cdf28",
+      "subject": "[subshells] ii-p3drovfx 1.3.10: Modes presets stay set and colour previews work"
+    },
+    {
+      "author": "carlos",
+      "sha": "e8eb24ae3c754d31b53b265bfa18d82a22f6550f",
+      "subject": "[subshells] ii-p3drovfx: quote paths and addresses in download and save commands"
+    },
+    {
+      "author": "carlos",
+      "sha": "89e884a358b785372d549c3dc5985ec71035d5a1",
+      "subject": "[subshells] ii-p3drovfx: quote paths in the colour preview commands"
+    },
+    {
+      "author": "carlos",
+      "sha": "38b22fe119a1c981477d3354abcadaf49d785f1e",
+      "subject": "[subshells] ii-p3drovfx: a mode's Hyprland options stay set"
+    },
+    {
+      "author": "carlos",
+      "sha": "9a218b099ea6f87205e291a6e2069c85ba8f399b",
+      "subject": "[subshells] ii-p3drovfx: colour schemes and previews come from matugen"
+    },
+    {
+      "author": "carlos",
+      "sha": "bc117bafe2d89b8b13106d8c6859fcbd947b6f91",
+      "subject": "[subshells] ii-p3drovfx 1.3.9: missing Python parts and Steam say so, shortcut buttons open Ryoku's page"
+    },
+    {
+      "author": "carlos",
+      "sha": "294bce2a73ba8c2de62c45e15f13f7c40987714d",
+      "subject": "[subshells] ii-p3drovfx 1.3.8: Python features run or say what is missing"
+    },
+    {
+      "author": "carlos",
+      "sha": "f20abfdb3020493d9ef0683354d2a9456d732d83",
+      "subject": "[subshells] ii-p3drovfx 1.3.7: the maker's fixes up to 3eba68abad3c"
+    },
+    {
+      "author": "carlos",
+      "sha": "d2e9bb6fa12b3a41ac6f65537a2ea174c60d0a9a",
+      "subject": "[subshells] ii-p3drovfx 1.3.6: unlock only ever touches gnome-keyring"
+    },
+    {
+      "author": "carlos",
+      "sha": "40d96f90d2af5656f86b49a72b501d318e5798c3",
+      "subject": "[subshells] ii-p3drovfx 1.3.5: the keyring unlock really unlocks"
+    },
+    {
+      "author": "carlos",
+      "sha": "3112c0cfc8170b5c401b12c74b3922f7f16f49d4",
+      "subject": "[subshells] ii-p3drovfx 1.3.5: a setting's value is never code"
+    },
+    {
+      "author": "carlos",
+      "sha": "7897ea2de7bb07a6a473f766b1b3e0c3f6420778",
+      "subject": "[subshells] ii-p3drovfx 1.3.5: game mode, filters and LocalSend work here"
+    },
+    {
+      "author": "carlos",
+      "sha": "2ad28317dbb4f5fcbb9c8b7cd3e998c989a687e8",
+      "subject": "[subshells] ii-p3drovfx 1.3.4: programs"
     }
   ],
   "schema": 1,
@@ -3947,6 +4047,426 @@
       "sha": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
       "subject": "fix(iiLink): clear stale quiet state on reconnect",
       "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/3eba68abad3c02b56f55e3919fb1854369ad6d0c"
+    },
+    {
+      "author": "k4hav",
+      "sha": "6e4cb6cbbbf48d7c4c10a8772d63f68d0ad397ba",
+      "subject": "feat(portwatcher): warn on Wi-Fi networks without a password",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6e4cb6cbbbf48d7c4c10a8772d63f68d0ad397ba"
+    },
+    {
+      "author": "k4hav",
+      "sha": "51d0987c29874a7f7b1d6fc6f74252dd43e154c3",
+      "subject": "fix(portwatcher): address open Wi-Fi review feedback",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/51d0987c29874a7f7b1d6fc6f74252dd43e154c3"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "64bb21d76c0582abac30d46ec43779c61e94b456",
+      "subject": "feat(hyprland): add inline cursor maker for 2-image and Windows cursor themes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/64bb21d76c0582abac30d46ec43779c61e94b456"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "1efaa2d7d7bf22261e30f6dd515a3a47f45694bd",
+      "subject": "fix(hyprland): avoid colliding with AbstractButton checked/toggled in ToggleChip",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1efaa2d7d7bf22261e30f6dd515a3a47f45694bd"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "f220e780331c6582c04afbec003f331c8aa6e6d8",
+      "subject": "feat(hyprland): add URL fetch with auto-detection, full pack builder, and shareable pack export/import",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f220e780331c6582c04afbec003f331c8aa6e6d8"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "823c8841255cff08f4e0f2f13db3a6159c8b4aa9",
+      "subject": "feat(hyprland): resolve cursor files from any website, Pling, GitLab, Codeberg, and cloud links",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/823c8841255cff08f4e0f2f13db3a6159c8b4aa9"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "48bd8f72674b874a8860360d316dbdad1b1f4f0e",
+      "subject": "fix(rendering): improve text, crescent glyph, and SVG antialiasing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/48bd8f72674b874a8860360d316dbdad1b1f4f0e"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "87446ce747d6ea6ebab3f9808665253cd0d2bcee",
+      "subject": "fix(cheatsheet): split Nerd Font glyphs from monospace text in KeyChip",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/87446ce747d6ea6ebab3f9808665253cd0d2bcee"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "45d5da7043ccf24526094480b0ee4db950d30253",
+      "subject": "fix(worldClocks): eliminate light_mode inner seam and supersample card mask",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/45d5da7043ccf24526094480b0ee4db950d30253"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "f3a8b23ed82fbf3e62f02b54f2cfc220ccff24e8",
+      "subject": "fix(icons): keep image:// provider loads on GUI thread to avoid KIconLoader race",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f3a8b23ed82fbf3e62f02b54f2cfc220ccff24e8"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "73c2a0698ef8e68d51b7dd104c1636876e4a4295",
+      "subject": "perf(qml): reduce widget sync churn, duplicate lyrics fetches, and surface rebuilds",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/73c2a0698ef8e68d51b7dd104c1636876e4a4295"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "7ae8396a7a80a1b6a251ad1c46efba8d5b7cb69a",
+      "subject": "fix(neural): keep translucent NeuralCard edge crisp over compositor blur",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7ae8396a7a80a1b6a251ad1c46efba8d5b7cb69a"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "bd87b0bfa6c764ea62b94612c7f76a87522785c6",
+      "subject": "fix(mediaMode): stabilize close teardown and avoid surface remapping",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/bd87b0bfa6c764ea62b94612c7f76a87522785c6"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "6a7926b6cfce3993c31e28d939e1a625c6cb240b",
+      "subject": "fix(topLayer): wait for shellFullySeated before attaching bar input masks",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6a7926b6cfce3993c31e28d939e1a625c6cb240b"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "ac86bfd728a1c820c225e9a43f0b80513a01f14f",
+      "subject": "feat(filemanager): improve small-screen scaling, sidebar proportions, and settings sliders",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ac86bfd728a1c820c225e9a43f0b80513a01f14f"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "25c6179ddd54537255daabe4b2bdf75673208d10",
+      "subject": "fix(hyprland): fetch complete cursor pairs, preserve --cursor/--pointer tags, and dedup .cur/.png",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/25c6179ddd54537255daabe4b2bdf75673208d10"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "b44f8184bce71c8fa4dc70a5c747cbd5091b910a",
+      "subject": "feat(hyprland): add per-image rotate controls below each cursor slot",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b44f8184bce71c8fa4dc70a5c747cbd5091b910a"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "a413eaf456ea50012ff331de7a41b4127acb56b2",
+      "subject": "fix(hyprland): include 96px and 128px in default cursor sizes so >80px stays sharp",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a413eaf456ea50012ff331de7a41b4127acb56b2"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "e0d54f6ae41212db53cf65476f07c263ce910630",
+      "subject": "fix(hyprland): set 0755 permissions on built and installed cursor theme directories",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e0d54f6ae41212db53cf65476f07c263ce910630"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "b0144e21f0bf502b4f9dd9f831a502492ece414a",
+      "subject": "fix(hyprland): keep Full pack mode on fetch, ignore og:image/favicons, explain JS-only cursor sites",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b0144e21f0bf502b4f9dd9f831a502492ece414a"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "c18c51124d35e00a2b6bb13ad866d4ebec93ee75",
+      "subject": "feat(hyprland): render sweezycursors.net/#cursor-* packs directly as vector SVGs",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c18c51124d35e00a2b6bb13ad866d4ebec93ee75"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "b09c7a4da15eb1d856af93901f0ac4f89f3387ab",
+      "subject": "fix(hyprland): show online URL fetch bar only in 2-cursor mode",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/b09c7a4da15eb1d856af93901f0ac4f89f3387ab"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "713db28a4078ee217c38bd57db4c648bfbf7b336",
+      "subject": "feat(hyprland): add GitHub-backed community cursor store",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/713db28a4078ee217c38bd57db4c648bfbf7b336"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "e302c3eb0096048ce09322e5b88d42d12ebb74eb",
+      "subject": "feat(hyprland): allow publishing installed cursor themes directly from theme cards and store",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e302c3eb0096048ce09322e5b88d42d12ebb74eb"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "18a1bbb924e75c14bc9e8ac8255e52831548e7d2",
+      "subject": "fix(hyprland): resolve full theme path (dir/name) when publishing installed cursors",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/18a1bbb924e75c14bc9e8ac8255e52831548e7d2"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "99b3336ec93dafb53ed0ba954e7cf8ab8ccc3797",
+      "subject": "feat(hyprland): publish multiple cursors into a single ii-cursors repo",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/99b3336ec93dafb53ed0ba954e7cf8ab8ccc3797"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "c4ebfc34d971c0ebf696fa7e4f1de0d8521e3cc3",
+      "subject": "test(cheatsheet): add KeyChipTypography regression test",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c4ebfc34d971c0ebf696fa7e4f1de0d8521e3cc3"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "ba2f4b4ca4c7e9390f3cc091ef1e31fb5a965270",
+      "subject": "fix(mediaMode): pause hidden bar visuals and keep pinned dock exclusiveZone",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/ba2f4b4ca4c7e9390f3cc091ef1e31fb5a965270"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "fbc1bb794e27f38e61b0130704b60437a7f73eb8",
+      "subject": "fix(rendering): drop QSG_DISTANCEFIELD_ANTIALIASING=gray from PR scope",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/fbc1bb794e27f38e61b0130704b60437a7f73eb8"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "47c1b94cc12c13d3473fdeec147f4e4e07bba92e",
+      "subject": "fix(icons): scope synchronous image:// guard to KDE platform theme",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/47c1b94cc12c13d3473fdeec147f4e4e07bba92e"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "32510f2dd6ff0e40cebcae481c88cd97a258f6ee",
+      "subject": "fix(perf): address review feedback on lyrics retry, overview guards, widget monitors, and drawer loading",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/32510f2dd6ff0e40cebcae481c88cd97a258f6ee"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "95b7eda4dac2e7e653167eb13a8d24adca876f6a",
+      "subject": "fix(region-selector): map screenshot crops using actual capture scale",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/95b7eda4dac2e7e653167eb13a8d24adca876f6a"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "2e08936da34f64213d3d2060c669aee24e7ba3a8",
+      "subject": "fix(filemanager): commit scale sliders on release and keep sidebarScale per-window",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2e08936da34f64213d3d2060c669aee24e7ba3a8"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "674c14e296c3ac12c7fdf61a21dcdcaa90809afd",
+      "subject": "perf(ii): gate looping dashboard, loading and media animations on live visibility",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/674c14e296c3ac12c7fdf61a21dcdcaa90809afd"
+    },
+    {
+      "author": "Claude",
+      "sha": "54966f51466c73192a1d007011ed1ddd683a25eb",
+      "subject": "refactor(osd): rebuild the Android style after the Android 16 volume dialog",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/54966f51466c73192a1d007011ed1ddd683a25eb"
+    },
+    {
+      "author": "Claude",
+      "sha": "e29b597d7d5940e265cf8d5a8534681a464eddff",
+      "subject": "docs(osd): screenshots for the pull request",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e29b597d7d5940e265cf8d5a8534681a464eddff"
+    },
+    {
+      "author": "Claude",
+      "sha": "15357dbf6ce854d332071add577dea0cdc82255c",
+      "subject": "docs(osd): drop the screenshots, the pull request links them by commit",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/15357dbf6ce854d332071add577dea0cdc82255c"
+    },
+    {
+      "author": "Rythjaymm",
+      "sha": "84937b4810dcfc37052d4bc06c5bc10e8cb9d5bc",
+      "subject": "fix(perf): keep focused drawer resident, cool down Genius not-found, reset unfocused Overview state",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/84937b4810dcfc37052d4bc06c5bc10e8cb9d5bc"
+    },
+    {
+      "author": "Claude",
+      "sha": "2e1db54825f221e9591e45df18a258df9a74c7c6",
+      "subject": "feat(iiLink): receive Faster transfers over UDP",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/2e1db54825f221e9591e45df18a258df9a74c7c6"
+    },
+    {
+      "author": "Claude",
+      "sha": "253bc7f5d3d8499fbf0ff6deadf7dd8023f85c55",
+      "subject": "fix(music): end everything on close and keep the mix when minimizing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/253bc7f5d3d8499fbf0ff6deadf7dd8023f85c55"
+    },
+    {
+      "author": "Claude",
+      "sha": "99c8d8f57a9e119ecf540922fc8b06614f7ed805",
+      "subject": "docs: add ii Music header captures",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/99c8d8f57a9e119ecf540922fc8b06614f7ed805"
+    },
+    {
+      "author": "Claude",
+      "sha": "a4e2d337d4b656da861beceb860c47c834c04af7",
+      "subject": "docs: drop ii Music header captures from the tree",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a4e2d337d4b656da861beceb860c47c834c04af7"
+    },
+    {
+      "author": "Tanishk",
+      "sha": "de3020121398057cedabe2f3488490d063cb9f68",
+      "subject": "fix(hyprland): address PR #259 privacy, overwrite, repo safety, and search review findings",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/de3020121398057cedabe2f3488490d063cb9f68"
+    },
+    {
+      "author": "Claude",
+      "sha": "c29f29b5f7865323c07d8b2ed5d15eb051bd5246",
+      "subject": "feat(iiLink): receive the phone's own wallpaper",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c29f29b5f7865323c07d8b2ed5d15eb051bd5246"
+    },
+    {
+      "author": "Claude",
+      "sha": "a91ed22b07b7e530a69f8c7742b3a7913362c1d7",
+      "subject": "feat(iitools): ii-tools as an app of its own (work in progress)",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a91ed22b07b7e530a69f8c7742b3a7913362c1d7"
+    },
+    {
+      "author": "Claude",
+      "sha": "7bc26969bbf4f762e7d9128fd843977b49e06474",
+      "subject": "feat(iitools): Portuguese texts, layout fixes",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7bc26969bbf4f762e7d9128fd843977b49e06474"
+    },
+    {
+      "author": "Claude",
+      "sha": "e851b3706ecb0910715743cc762158e279fff749",
+      "subject": "feat(iitools): card in Settings, menu entry, logo, search action and shortcuts",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e851b3706ecb0910715743cc762158e279fff749"
+    },
+    {
+      "author": "Claude",
+      "sha": "a80ecbc10b0d0bc9d2949754230cf5f85d0672ee",
+      "subject": "test(iitools): a made-up phone behind the real services, and a memory probe",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a80ecbc10b0d0bc9d2949754230cf5f85d0672ee"
+    },
+    {
+      "author": "Claude",
+      "sha": "1cd66039d007bee641e7a02d01a010176290d5d6",
+      "subject": "docs(iitools): how the app works and is tested",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/1cd66039d007bee641e7a02d01a010176290d5d6"
+    },
+    {
+      "author": "Claude",
+      "sha": "c1a9e60b6bee3819c0fc384bec10fb4296001515",
+      "subject": "fix(iitools): short labels on the phone's buttons, and room above the charge",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c1a9e60b6bee3819c0fc384bec10fb4296001515"
+    },
+    {
+      "author": "Claude",
+      "sha": "6310b847541083a1e7c2e6deee1ac30781256be1",
+      "subject": "feat(bar): one motion engine for the bar popups",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6310b847541083a1e7c2e6deee1ac30781256be1"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "27296242a93edf0055411315667c18edbc654ebf",
+      "subject": "Merge pull request #255 from k4hav/feat/open-wifi-guard",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/27296242a93edf0055411315667c18edbc654ebf"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "063ce693a0784e7cac7ce222459cc52652564bda",
+      "subject": "Merge pull request #261 from Rythjaymm/pr/toplayer-bar-mask",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/063ce693a0784e7cac7ce222459cc52652564bda"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "7965ed4265f1a94fdee02a82e46b1a0f5285fdc9",
+      "subject": "Merge pull request #263 from Rythjaymm/pr/cheatsheet-keychip-font",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/7965ed4265f1a94fdee02a82e46b1a0f5285fdc9"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "75e021d55ea416c075fce429da5c8c76aabdd884",
+      "subject": "Merge pull request #264 from Rythjaymm/pr/neural-translucent-edge",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/75e021d55ea416c075fce429da5c8c76aabdd884"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "d4461f8e4b6c9147de53a650f0748fcb2d24eaf6",
+      "subject": "Merge pull request #265 from Rythjaymm/pr/rendering-antialiasing",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/d4461f8e4b6c9147de53a650f0748fcb2d24eaf6"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "0a9a10a7156541dcfb2d0929a277fffbe6dc8026",
+      "subject": "Merge pull request #266 from Rythjaymm/pr/icons-gui-thread-guard",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/0a9a10a7156541dcfb2d0929a277fffbe6dc8026"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "c058122f0b7046449db841c5db38f2353d30d957",
+      "subject": "Merge pull request #262 from Rythjaymm/pr/mediamode-teardown",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/c058122f0b7046449db841c5db38f2353d30d957"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "231e9740963e1c78c4f19afc244aeee2a6285497",
+      "subject": "Merge pull request #268 from Rythjaymm/pr/perf-qml-hotpaths",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/231e9740963e1c78c4f19afc244aeee2a6285497"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "34d2ee37b86c2adca18325f1f0673f0dd4553c00",
+      "subject": "Merge pull request #269 from Rythjaymm/pr/region-selector-capture-scale",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/34d2ee37b86c2adca18325f1f0673f0dd4553c00"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "6bb54aa5bc029e89888500930776b6cbc47a8724",
+      "subject": "Merge pull request #270 from Rythjaymm/pr/perf-hidden-animations-live",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/6bb54aa5bc029e89888500930776b6cbc47a8724"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "34b908ccaace89fe49abdac71770934f0c6e8b91",
+      "subject": "Merge pull request #259 from TanishkMalik01/feat/cursor-store",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/34b908ccaace89fe49abdac71770934f0c6e8b91"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "a7504c5210e89bb88324fe4ff87770391d54d6ef",
+      "subject": "Merge pull request #260 from P3DROVFX/fix/filemanager-scaling-proportions",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/a7504c5210e89bb88324fe4ff87770391d54d6ef"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "75b03b89393ac466987cb0945cd4900023e0dcd7",
+      "subject": "Merge pull request #272 from P3DROVFX/refactor/android-osd-pixel",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/75b03b89393ac466987cb0945cd4900023e0dcd7"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "e6bad6f6965ce118b64412451362caf553930f72",
+      "subject": "Merge pull request #273 from P3DROVFX/fast-lane-udp",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/e6bad6f6965ce118b64412451362caf553930f72"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "97c4bae8859f559378958cc4119e22db3a172255",
+      "subject": "Merge pull request #274 from P3DROVFX/fix/music-close-minimize",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/97c4bae8859f559378958cc4119e22db3a172255"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "457c313c0fab7ee696251a4a68237c870e2c2ead",
+      "subject": "Merge pull request #275 from P3DROVFX/phone-wallpaper",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/457c313c0fab7ee696251a4a68237c870e2c2ead"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "483b452ac2e705e0ea6f60c0435420a7cb27dac0",
+      "subject": "Merge pull request #276 from P3DROVFX/iitools-app",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/483b452ac2e705e0ea6f60c0435420a7cb27dac0"
+    },
+    {
+      "author": "Pedro Lucas",
+      "sha": "f3a13b41cc0a001c27a0baa69fedf84695122235",
+      "subject": "Merge pull request #277 from P3DROVFX/popup-motion-engine",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/f3a13b41cc0a001c27a0baa69fedf84695122235"
+    },
+    {
+      "author": "Scrimas",
+      "sha": "23d36f50913d59dfbc5990b73dfe1ce98e354d4c",
+      "subject": "perf(dock): pace window preview captures instead of looping at the refresh rate",
+      "url": "https://github.com/P3DROVFX/ii-p3drovfx/commit/23d36f50913d59dfbc5990b73dfe1ce98e354d4c"
     }
   ]
 }

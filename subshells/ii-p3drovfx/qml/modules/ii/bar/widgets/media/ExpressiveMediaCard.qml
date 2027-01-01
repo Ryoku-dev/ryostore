@@ -66,7 +66,7 @@ Item {
     }
 
     Timer {
-        running: root.player?.playbackState == MprisPlaybackState.Playing
+        running: root.visible && root.player?.playbackState == MprisPlaybackState.Playing
         interval: Config.options.resources.updateInterval
         repeat: true
         onTriggered: root.player.positionChanged()
@@ -124,7 +124,7 @@ Item {
                             to: 360
                             duration: 10000
                             loops: Animation.Infinite
-                            running: root.player?.isPlaying
+                            running: root.visible && (root.player?.isPlaying ?? false)
                         }
 
                         Image {
