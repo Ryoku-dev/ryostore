@@ -68,8 +68,20 @@ QtObject {
         if (!_useAccent) return [baseCoal, baseBlood, baseEmber, baseFlame, baseCore, baseHot];
         var p = _c("primary", baseEmber);
         var hsl = _rgbToHsl(p);
+        // Monochrome/greyscale wallpapers (white, grey, silver) have ~0 saturation and
+        // arbitrary hue 0 (red). Keep them pure neutral instead of forcing saturated red.
+        if (hsl.s < 0.08) {
+            return [
+                Qt.hsla(0, 0, 0.15, 1.0), // coal
+                Qt.hsla(0, 0, 0.28, 1.0), // blood
+                Qt.hsla(0, 0, 0.42, 1.0), // ember
+                Qt.hsla(0, 0, 0.62, 1.0), // flame
+                Qt.hsla(0, 0, 0.80, 1.0), // core
+                Qt.hsla(0, 0, 0.95, 1.0)  // hot
+            ];
+        }
         var h = hsl.h;
-        var s = Math.max(0.48, Math.min(0.95, hsl.s));
+        var s = hsl.s < 0.28 ? Math.min(0.48, hsl.s * 1.25) : Math.max(0.48, Math.min(0.95, hsl.s));
         // Cool blue/violet hues have lower perceived luminance than amber, so
         // lift mid-to-bright bands slightly to keep crisp PS2 contrast on charcoal
         var coolBoost = (h >= 0.48 && h <= 0.85) ? 0.06 : 0.0;
@@ -96,19 +108,21 @@ QtObject {
         var surf = _c("surface", baseChar0);
         var isLight = _lum(surf) > 0.55;
         var p = _c("primary", baseEmber);
-        var ph = _rgbToHsl(p).h;
+        var phsl = _rgbToHsl(p);
+        var ph = phsl.h;
+        var pt = phsl.s < 0.08 ? 0.0 : Math.min(1.0, phsl.s / 0.25);
         if (isLight) {
             // Keep Pyromaniac's crisp dark-chassis / bright-slab contrast even on light matugen schemes
             var onS = _c("onSurface", baseInk);
             var bright = _c("surfaceContainerLowest", surf);
             return {
                 ink:   _mix(onS, "#000000", 0.35),
-                char0: Qt.hsla(ph, 0.14, 0.08, 1.0),
-                char1: Qt.hsla(ph, 0.13, 0.12, 1.0),
-                char2: Qt.hsla(ph, 0.12, 0.17, 1.0),
-                char3: Qt.hsla(ph, 0.11, 0.23, 1.0),
-                smoke: Qt.hsla(ph, 0.08, 0.38, 1.0),
-                ash:   Qt.hsla(ph, 0.08, 0.58, 1.0),
+                char0: Qt.hsla(ph, 0.14 * pt, 0.08, 1.0),
+                char1: Qt.hsla(ph, 0.13 * pt, 0.12, 1.0),
+                char2: Qt.hsla(ph, 0.12 * pt, 0.17, 1.0),
+                char3: Qt.hsla(ph, 0.11 * pt, 0.23, 1.0),
+                smoke: Qt.hsla(ph, 0.08 * pt, 0.38, 1.0),
+                ash:   Qt.hsla(ph, 0.08 * pt, 0.58, 1.0),
                 bone2: _mix(bright, onS, 0.12),
                 bone:  bright
             };
