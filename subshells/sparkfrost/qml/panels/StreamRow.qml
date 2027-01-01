@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import "../common"
 import "../services"
 
@@ -22,7 +23,14 @@ Item {
     readonly property real volume: root.stream?.audio?.volume ?? 0
     readonly property bool muted: root.stream?.audio?.muted ?? false
     readonly property var route: Mixer.routeOf(root.stream)
-    readonly property real peak: tap.item?.peak ?? -1
+    readonly property real peak: {
+        taps.count;
+        taps.turns;
+        let most = -1;
+        for (let i = 0; i < taps.count; i++)
+            most = Math.max(most, taps.itemAt(i)?.item?.peak ?? -1);
+        return most;
+    }
 
     // The player behind this sound, and what it says about its track.
     readonly property var player: Media.playerFor(root.stream)
@@ -53,11 +61,22 @@ Item {
     implicitHeight: root.compact ? 30 : plate.implicitHeight
 
     // The meter: PwNodePeakMonitor, loaded on demand.
-    Loader {
-        id: tap
-        active: root.stream !== null && root.visible && Mixer.metersOn
-        source: Mixer.peakUrl
-        onLoaded: item.node = Qt.binding(() => root.stream)
+    // One for each of its sounds: the loudest shows.
+    Repeater {
+        id: taps
+        property int turns: 0
+        model: ScriptModel {
+            values: root.stream !== null && root.visible && Mixer.metersOn ? Mixer.groupOf(root.stream) : []
+        }
+        onItemAdded: taps.turns++
+        onItemRemoved: taps.turns++
+
+        delegate: Loader {
+            id: tap
+            required property var modelData
+            source: Mixer.peakUrl
+            onLoaded: item.node = Qt.binding(() => tap.modelData)
+        }
     }
 
     // ── Compact

@@ -40,7 +40,7 @@ Item {
     // A timer burning down round it (services/Alarms.qml), and the time left
     // in the date's place in its last hour.
     readonly property bool timed: Alarms.running !== null
-    readonly property string under: root.timed && Alarms.running.at - Alarms.now < 3600000 && !ShellState.quiet ? Alarms.leftText : root.dateText
+    readonly property string under: (Alarms.running?.at ?? Infinity) - Alarms.now < 3600000 && !ShellState.quiet ? Alarms.leftText : root.dateText
     Loader {
         active: root.timed && !ShellState.quiet && root.look === "row"
         x: -10

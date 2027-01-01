@@ -144,7 +144,7 @@ Singleton {
 
     function refresh() {
         // BusyBox's df (Alpine) has no --output: the same columns by awk.
-        df.run(["sh", "-c", "df -B1 --output=source,target,size,used,avail -x tmpfs -x devtmpfs -x efivarfs -x overlay -x squashfs 2>/dev/null || df -P -k | awk 'NR == 1 || $1 ~ /^\\//{printf \"%s %s %.0f %.0f %.0f\\n\", $1, $6, $2 * 1024, $3 * 1024, $4 * 1024}'"], dfText => {
+        df.run(["sh", "-c", "t=; command -v timeout >/dev/null && t='timeout 10'; $t df -l -B1 --output=size,used,avail,source,target -x tmpfs -x devtmpfs -x efivarfs -x overlay -x squashfs 2>/dev/null || $t df -P -k | awk 'NR == 1 || $1 ~ /^\\//{t = $6; for (i = 7; i <= NF; i++) t = t \" \" $i; printf \"%.0f %.0f %.0f %s %s\\n\", $2 * 1024, $3 * 1024, $4 * 1024, $1, t}'"], dfText => {
             lsblk.run(["lsblk", "-J", "-b", "-o", "NAME,PATH,MODEL,SERIAL,SIZE,TYPE,ROTA,TRAN,FSTYPE,LABEL,MOUNTPOINTS"], lsText => root.build(dfText, lsText));
         });
     }
@@ -153,23 +153,24 @@ Singleton {
         // df: one entry per filesystem source, keeping the first mount (btrfs
         // subvolumes share one source, so they count once).
         const fsBySource = {};
-        for (const line of String(dfText).split("\n").slice(1)) {
-            const p = line.trim().split(/\s+/);
-            if (p.length < 5)
+        for (const line of String(dfText).split("\n")) {
+            // The place comes last: it may hold spaces ("/run/media/me/My Passport").
+            const p = line.trim().match(/^(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s+(.+)$/);
+            if (!p)
                 continue;
-            const source = p[0].replace(/\[.*\]$/, "");
+            const source = p[4].replace(/\[.*\]$/, "");
             if (!fsBySource[source])
                 fsBySource[source] = {
-                    target: p[1],
-                    total: Number(p[2]),
-                    used: Number(p[3]),
-                    free: Number(p[4])
+                    target: p[5],
+                    total: Number(p[1]),
+                    used: Number(p[2]),
+                    free: Number(p[3])
                 };
-            if (p[1] === "/")
+            if (p[5] === "/")
                 root.rootFs = {
-                    total: Number(p[2]),
-                    used: Number(p[3]),
-                    free: Number(p[4])
+                    total: Number(p[1]),
+                    used: Number(p[2]),
+                    free: Number(p[3])
                 };
         }
 

@@ -129,7 +129,10 @@ Singleton {
         }
     }
     onOnChanged: {
+        root.turned = Date.now();
         root.missing = false;
+        again.stop();
+        root.up = true;
         root.clear();
     }
 
@@ -144,6 +147,7 @@ Singleton {
     }
     // It ends with the shell; if it falls, once more after a while.
     property bool up: true
+    property real turned: 0
     component Watcher: Process {
         id: watcher
         required property string kind
@@ -153,6 +157,11 @@ Singleton {
             onRead: line => root.hear(line)
         }
         onExited: {
+            // Turned off, not fallen.
+            if (!root.on)
+                return;
+            // Off and on again before the old ones had ended: at once.
+            again.interval = Date.now() - root.turned < 2000 ? 200 : 15000;
             root.up = false;
             again.restart();
         }

@@ -93,11 +93,16 @@ Item {
         turn.duration = ms;
         turn.start();
     }
+    // Another sky was chosen: that plays forward however far. The clock
+    // itself going back (summer time, a journey) is simply taken over.
+    property string followed: root.mode
     function follow() {
+        const moded = root.followed !== root.mode;
+        root.followed = root.mode;
         const way = (root.target - root.hour + 24) % 24;
         if (way < 0.0001 || way > 23.9999)
             return;
-        if (!(Theme.live || AmbientClock.gentle) || way > 23.5) {
+        if (!(Theme.live || AmbientClock.gentle) || way > 23.5 || way > 12 && !moded) {
             turn.stop();
             root.turned = root.target;
             return;

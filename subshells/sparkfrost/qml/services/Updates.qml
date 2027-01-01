@@ -20,7 +20,7 @@ Singleton {
     id: root
 
     // The same as in tools/store-entry.json (tools/lint.sh looks).
-    readonly property string version: "0.72.0"
+    readonly property string version: "0.87.2"
 
     readonly property string state: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/sparkfrost"
     property string source: ""
@@ -117,6 +117,7 @@ Singleton {
         root.applying = true;
         patience.restart();
         Settings.flush();
+        Notes.flush();
         Quickshell.execDetached(Session.clean(["sh", root.source + "/tools/update.sh", "start"]));
     }
     // It came to nothing (a locked screen, no network): free to try again.
@@ -130,13 +131,21 @@ Singleton {
     }
 
     function offer() {
-        note.plain = ["notify-send", "-a", "SparkFrost", "-i", "software-update-available", I18n.t("upThere").arg(root.next), root.title];
+        const plain = ["notify-send", "-a", "SparkFrost", "-i", "software-update-available", I18n.t("upThere").arg(root.next), root.title];
+        // The last one still waits for an answer: this one is only told.
+        if (note.running) {
+            Quickshell.execDetached(plain);
+            return;
+        }
+        note.plain = plain;
         note.command = note.plain.slice(0, 5).concat(["-A", "go=" + I18n.t("upGo")], note.plain.slice(5));
         note.running = true;
     }
     Process {
         id: note
         property var plain: []
+        property real since: 0
+        onStarted: note.since = Date.now()
         stdout: StdioCollector {
             id: noteOut
             onStreamFinished: if (noteOut.text.trim() === "go")
@@ -144,7 +153,8 @@ Singleton {
         }
         // A notify-send without -A: the plain message instead.
         onExited: code => {
-            if (code !== 0 && note.plain.length > 0)
+            // At once: later it is the message that went, not the way it was asked.
+            if (code !== 0 && note.plain.length > 0 && Date.now() - note.since < 1500)
                 Quickshell.execDetached(note.plain);
         }
     }

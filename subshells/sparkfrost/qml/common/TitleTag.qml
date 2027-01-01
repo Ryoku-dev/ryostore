@@ -53,11 +53,14 @@ Item {
         font.family: root.face
         font.weight: root.heavy
         font.italic: root.d.italic ?? false
-        font.pixelSize: (root.scene > 0 ? 14 : 12) * root.fit
+        font.pixelSize: root.size * root.fit
     }
+    // What it is made of; such a tag is a little larger, to show it.
+    readonly property int stuff: Tags.matter(root.d)
+    readonly property real size: root.scene > 0 ? 14 : root.stuff > 0 ? 13.5 : 12
     readonly property color ink: /^#[0-9a-fA-F]{6}$/.test(root.d.ink ?? "") ? root.d.ink : "white"
 
-    readonly property real letters: (root.scene > 0 ? 14 : 12) * root.zoom * root.fit
+    readonly property real letters: root.size * root.zoom * root.fit
     // The face of the words, how heavy, how far apart. Our own faces have
     // one weight, drawn as they are unless asked to be bold.
     readonly property string font: root.d.font ?? ""
@@ -130,7 +133,13 @@ Item {
         })[root.d.shape] ?? 12
 
     implicitWidth: Math.max(root.atLeast, Math.ceil(row.implicitWidth + (root.scene > 0 ? root.art + (4 + root.ends * 0.8) * root.zoom : 2 * root.ends * root.zoom)))
-    implicitHeight: Math.round((root.scene > 0 ? 40 : 26) * root.zoom)
+    implicitHeight: Math.round((root.scene > 0 ? 40 : root.stuff > 0 ? 32 : 26) * root.zoom)
+
+    // How far a modelled frame's side pieces reach past its ends, px (tag.frag).
+    readonly property real over: {
+        const f = root.d.frame, trim = (root.d.trim ?? 60) / 100;
+        return !Tags.carved[f] || f === "line" || trim <= 0 ? 0 : Math.min(18, 24 * 1.12 * (0.34 + 0.24 * trim) * root.implicitHeight / 33);
+    }
 
     // Without a graphics card no shader draws.
     Rectangle {
@@ -152,6 +161,18 @@ Item {
         readonly property vector2d size: Qt.vector2d(plate.width, plate.height)
         readonly property vector4d body: Qt.vector4d(plate.margin, plate.margin, root.width, root.height)
         readonly property real shape: Math.max(0, Tags.shapes.indexOf(root.d.shape))
+        readonly property real matter: root.stuff
+        // The pieces of a modelled frame, and what the north looks like.
+        readonly property Image art: Image {
+            source: Tags.carved[root.d.frame] && (root.d.trim ?? 60) > 0 ? Frames.sheet(Tags.carved[root.d.frame]) : ""
+            asynchronous: true
+            mipmap: true
+        }
+        readonly property Image north: Image {
+            source: root.scene > 3 ? Qt.resolvedUrl("../assets/tags/north.jpg") : ""
+            asynchronous: true
+            mipmap: true
+        }
         readonly property real t: root.t
         readonly property real outline: Math.max(0, Math.min(1, (root.d.outline ?? 45) / 100))
         readonly property real glow: Math.max(0, Math.min(1, (root.d.glow ?? 0) / 100))
@@ -299,13 +320,13 @@ Item {
             id: iconBox
             visible: root.d.icon !== "none" && !(root.d.icon === "emoji" && (root.d.emoji ?? "") === "") && !(root.d.icon === "image" && (root.d.image ?? "") === "")
             anchors.verticalCenter: parent.verticalCenter
-            width: root.d.icon === "image" ? 16 * root.zoom : (root.d.icon === "emoji" ? emoji.implicitWidth : 11 * root.zoom)
+            width: root.d.icon === "image" ? 16 * root.zoom : (root.d.icon === "emoji" ? emoji.implicitWidth : (root.stuff > 0 ? 13 : 11) * root.zoom)
             height: 16 * root.zoom
 
             Star {
                 visible: root.d.icon === "star"
                 anchors.centerIn: parent
-                size: 11 * root.zoom
+                size: (root.stuff > 0 ? 13 : 11) * root.zoom
                 stretchY: 1.3
                 color: "white"
             }
@@ -320,7 +341,7 @@ Item {
                 active: root.d.icon === "image" && (root.d.image ?? "") !== ""
                 anchors.fill: parent
                 sourceComponent: Art {
-                    source: String(root.d.image ?? "").startsWith("/") ? "file://" + encodeURI(root.d.image) : String(root.d.image ?? "")
+                    source: String(root.d.image ?? "").startsWith("/") ? "file://" + root.d.image.split("/").map(encodeURIComponent).join("/") : String(root.d.image ?? "")
                     loadHeight: 32
                     play: root.moving
                 }

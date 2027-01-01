@@ -20,38 +20,31 @@ Item {
 
     implicitHeight: Theme.barHeight
 
-    BarSky {
-        width: parent.width
-        height: bar.bandH + 4
-        look: "band"
-        lineY: bar.cy
-        ink: Theme.card
-        inkTop: Math.max(0.72, Theme.glassAlpha + 0.2)
-        gapL: Qt.vector2d(left.x, left.x + left.width)
-        gapR: Qt.vector2d(right.x, right.x + right.width)
-    }
-
-    BarEnds {
-        width: parent.width
-        height: bar.bandH + 4
-        from: left.x - 10
-        to: right.x + right.width + 10
-        box: land.box
-        foot: height - 4
-        land: land
-    }
-
+    // One plate from edge to edge, as the Ryoku edition's: whatever plays or
+    // not, the groups stand on the same sea.
     Landscape {
         id: land
         joins: true
-        y: 0
         width: parent.width
         height: bar.bandH + 4
-        free: 1
-        veil: 0
         gapL: Qt.vector2d(left.x - 12, left.x + left.width + 12)
         gapR: Qt.vector2d(right.x - 12, right.x + right.width + 12)
         box: Qt.vector2d(clock.x, clock.x + clock.width)
+    }
+    Rectangle {
+        visible: GraphicsInfo.api === GraphicsInfo.Software
+        width: parent.width
+        height: land.height - 4
+        color: Theme.deepest
+    }
+    BarEnds {
+        width: parent.width
+        height: land.height
+        from: left.x - 10
+        to: right.x + right.width + 10
+        box: land.box
+        foot: bar.bandH
+        land: land
     }
 
     // A beam of light crossing the band now and then (about every 13.5 s,

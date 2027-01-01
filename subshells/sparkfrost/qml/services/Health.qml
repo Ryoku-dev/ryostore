@@ -48,14 +48,14 @@ Singleton {
 
     readonly property string probe: ["p=$1; [ \"$p\" -gt 0 ] 2>/dev/null || p=$PPID",
         // The package manager's log, to look again after each transaction.
-        "for f in /var/log/pacman.log /var/log/dpkg.log /var/log/dnf.rpm.log; do", "    [ -r \"$f\" ] && { echo \"log $f\"; break; }", "done",
+        "for f in /var/log/pacman.log /var/log/dpkg.log /var/log/dnf5.log /var/log/dnf.rpm.log; do", "    [ -r \"$f\" ] && { echo \"log $f\"; break; }", "done",
         // Qt or Quickshell files the running shell maps that an update
         // removed from the disk. Only system paths: Quickshell's own QML
         // cache under ~/.cache is replaced all the time and is harmless.
         "grep -qE ' /usr/(lib|lib64|bin)/[^ ]*(Qt6|qt6|quickshell)[^ ]* \\(deleted\\)$' \"/proc/$p/maps\" 2>/dev/null && echo stale",
         // Whether the installed Quickshell starts, and what it says of its Qt.
-        "if command -v qs >/dev/null; then", "    if out=$(qs --version 2>&1); then",
-        "        qs --private-check-compat 2>/dev/null | sed -n 's/.*built against Qt \\([0-9.]*\\) but the system has updated to Qt \\([0-9.]*\\).*/compat \\1 \\2/p'",
+        "if q=$(command -v qs || command -v quickshell); then", "    if out=$(\"$q\" --version 2>&1); then",
+        "        \"$q\" --private-check-compat 2>/dev/null | sed -n 's/.*built against Qt \\([0-9.]*\\) but the system has updated to Qt \\([0-9.]*\\).*/compat \\1 \\2/p'",
         "    else", "        printf 'broken %s\\n' \"$(printf '%s' \"$out\" | head -n 1)\"", "    fi", "fi",
         // Crash reports of the last two weeks: when, the signal, and the
         // first frame with a name that is not the crash handler's own.
@@ -145,10 +145,11 @@ Singleton {
         if (!root.canRestart)
             return;
         Settings.flush();
+        Notes.flush();
         if (!ShellState.standalone)
             Quickshell.execDetached(Session.clean(["sh", "-c", "command -v ryoku >/dev/null && exec ryoku reload; exec ryoku-shell reload"]));
         else
-            Quickshell.execDetached(Session.clean(["sh", "-c", "if [ \"$1\" -gt 0 ]; then qs kill --pid \"$1\"; else qs kill -p \"$2\"; fi; sleep 0.5; [ -x \"$2/run.sh\" ] && exec \"$2/run.sh\"; exec qs -p \"$2\"", "sh", String(root.pid), Quickshell.shellDir]));
+            Quickshell.execDetached(Session.clean(["sh", "-c", "q=$(command -v qs || command -v quickshell) || exit 1; if [ \"$1\" -gt 0 ]; then \"$q\" kill --pid \"$1\"; else \"$q\" kill -p \"$2\"; fi; sleep 0.5; [ -x \"$2/run.sh\" ] && exec \"$2/run.sh\"; exec \"$q\" -p \"$2\"", "sh", String(root.pid), Quickshell.shellDir]));
     }
 
     Process {
@@ -167,13 +168,16 @@ Singleton {
     Process {
         id: note
         property var plain: []
+        property real since: 0
+        onStarted: note.since = Date.now()
         stdout: StdioCollector {
             id: noteOut
             onStreamFinished: if (noteOut.text.trim() === "restart")
                 root.restart()
         }
         onExited: code => {
-            if (code !== 0 && note.plain.length > 0)
+            // At once: later it is the message that went, not the way it was asked.
+            if (code !== 0 && note.plain.length > 0 && Date.now() - note.since < 1500)
                 Quickshell.execDetached(note.plain);
         }
     }

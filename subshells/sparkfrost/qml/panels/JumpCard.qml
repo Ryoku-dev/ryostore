@@ -97,7 +97,7 @@ Item {
         Item {
             readonly property var rows: {
                 const out = [Audio.muted ? 0 : Audio.volume];
-                for (const s of Mixer.streams.slice(0, 4))
+                for (const s of Mixer.programs.slice(0, 4).map(Mixer.mainOf).filter(n => n))
                     out.push(s.audio?.muted ? 0 : (s.audio?.volume ?? 0));
                 while (out.length < 5)
                     out.push(-1);

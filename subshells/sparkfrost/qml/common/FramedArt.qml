@@ -19,6 +19,8 @@ Item {
     readonly property real zoom: Math.max(1, Number(root.frame?.zoom ?? 1) || 1)
     readonly property real turn: Number(root.frame?.turn ?? 0) || 0
     readonly property real ratio: art.ratio
+    readonly property alias ready: art.ready
+    readonly property bool failed: art.status === Image.Error
     // A turned picture has to cover a larger box: this one, turned with it.
     readonly property real cos: Math.abs(Math.cos(root.turn * Math.PI / 180))
     readonly property real sin: Math.abs(Math.sin(root.turn * Math.PI / 180))

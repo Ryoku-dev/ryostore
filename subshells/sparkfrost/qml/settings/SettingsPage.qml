@@ -12,6 +12,9 @@ Flickable {
     property string desc: ""
     property real baseDelay: 0
     property Component preview: null
+    // Sections with a picture of their own: there the preview steps aside.
+    property var ownPicture: []
+    readonly property bool showing: root.preview !== null && !root.finding && !root.ownPicture.includes(root.part)
     readonly property bool settingsPage: true
     // On the search page (FindPage.qml): the keys to show, and nothing else.
     property var only: null
@@ -26,11 +29,35 @@ Flickable {
     interactive: !root.finding
     default property alias sections: list.data
 
+    // Its sections' names. From three on they are tabs, and one section shows
+    // at a time: a page is then a few rows, not a long way down. The page
+    // comes back to the one it was left on.
+    property var parts: []
+    readonly property bool tabbed: !root.finding && root.parts.length > 2
+    property string part: ""
+    property bool laid: false
+    readonly property real tabsHeight: tabs.height
+    function turn(key) {
+        if (!root.parts.includes(key) || key === root.part)
+            return;
+        root.held = null;
+        root.part = key;
+        const m = Object.assign({}, ShellState.settingsPart);
+        m[root.pageKey] = key;
+        ShellState.settingsPart = m;
+        root.contentY = 0;
+    }
+
     readonly property real whole: col.implicitHeight + Theme.s8
     onWholeChanged: root.settle()
     Component.onCompleted: {
         Theme.still(root);
+        root.parts = Array.from(list.children).filter(c => c.settingsSection === true).map(c => c.key);
+        // Asked for by name, or where it was left.
+        const at = ShellState.settingsAt, was = root.parts.includes(at) ? at : ShellState.settingsPart[root.pageKey] ?? "";
+        root.part = root.parts.includes(was) ? was : (root.parts[0] ?? "");
         root.settle();
+        root.laid = true;
     }
 
     // What you press stays where it is. A choice may show or hide rows above
@@ -87,6 +114,85 @@ Flickable {
             enabled: !root.finding
             onActiveChanged: if (active)
                 root.hold(point.position.x, point.position.y)
+        }
+    }
+    // The tabs, which stay in sight when the section is longer than the page.
+    Rectangle {
+        parent: root
+        z: 11
+        visible: root.tabbed
+        y: Math.max(0, strip.y - root.contentY)
+        width: root.width
+        height: tabs.height
+        color: strip.y < root.contentY ? Qt.rgba(Theme.panel.r, Theme.panel.g, Theme.panel.b, 1) : "transparent"
+
+        MouseArea {
+            anchors.fill: parent
+        }
+        Rectangle {
+            anchors.bottom: parent.bottom
+            width: parent.width
+            height: 1
+            color: Theme.hairline
+        }
+        Flow {
+            id: tabs
+            width: parent.width
+
+            Repeater {
+                model: root.tabbed ? root.parts : []
+
+                Item {
+                    id: tab
+                    required property string modelData
+                    readonly property bool on: root.part === tab.modelData
+                    width: name.implicitWidth + 28
+                    height: 42
+                    activeFocusOnTab: true
+                    Accessible.role: Accessible.PageTab
+                    Accessible.name: name.text
+                    Accessible.selected: tab.on
+                    Accessible.onPressAction: root.turn(tab.modelData)
+                    Keys.onReturnPressed: root.turn(tab.modelData)
+                    Keys.onSpacePressed: root.turn(tab.modelData)
+
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.bottomMargin: 1
+                        color: tabMouse.containsMouse && !tab.on ? Theme.hover : "transparent"
+                        border.width: tab.activeFocus ? 1 : 0
+                        border.color: Theme.hoverEdge
+                    }
+                    Txt {
+                        id: name
+                        anchors.centerIn: parent
+                        text: I18n.t(tab.modelData)
+                        weight: Font.Medium
+                        color: tab.on ? Theme.select : (tabMouse.containsMouse ? Theme.text1 : Theme.text2)
+                    }
+                    Rectangle {
+                        anchors.bottom: parent.bottom
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        width: tab.on ? parent.width - 12 : 0
+                        height: 2
+                        color: Theme.accent
+
+                        Behavior on width {
+                            NumberAnimation {
+                                duration: Theme.t300
+                                easing.type: Easing.OutCubic
+                            }
+                        }
+                    }
+                    MouseArea {
+                        id: tabMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.turn(tab.modelData)
+                    }
+                }
+            }
         }
     }
     clip: true
@@ -168,7 +274,7 @@ Flickable {
         }
 
         Rectangle {
-            visible: root.preview !== null && !root.finding
+            visible: root.showing
             width: parent.width
             height: visible ? previewLoader.implicitHeight + 2 * Theme.s4 : 0
             color: Theme.alpha(Theme.deepest, 0.5)
@@ -182,8 +288,15 @@ Flickable {
                 x: Theme.s4
                 y: Theme.s4
                 width: parent.width - 2 * Theme.s4
-                sourceComponent: root.finding ? null : root.preview
+                sourceComponent: root.showing ? root.preview : null
             }
+        }
+
+        Item {
+            id: strip
+            visible: root.tabbed
+            width: parent.width
+            height: tabs.height
         }
 
         Column {

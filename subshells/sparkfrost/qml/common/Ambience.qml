@@ -39,6 +39,7 @@ ShaderEffect {
     property real bass: 0
 
     property real slowEnergy: 0
+    property var shown: new Array(16).fill(0)
     property real lastBeat: 0
     // The clock's time of the beat that is fading; -1 for none.
     property real beatAt: -1
@@ -47,6 +48,8 @@ ShaderEffect {
 
     function feed() {
         const l = root.levels;
+        // The same at any rate of the clock; written for 30 a second.
+        const share = k => 1 - Math.pow(1 - k, AmbientClock.spacing * 0.03);
         const n = l ? l.length : 0;
         const s = Settings.o.sensitivity / 100;
         let e = 0;
@@ -56,8 +59,8 @@ ShaderEffect {
                 e += l[i];
             e = Math.min(1, e / m * 1.5 * s);
         }
-        root.energy += (e - root.energy) * 0.45;
-        root.slowEnergy += (e - root.slowEnergy) * 0.06;
+        root.energy += (e - root.energy) * share(0.45);
+        root.slowEnergy += (e - root.slowEnergy) * share(0.06);
 
         // A beat is the energy jumping above its own recent average.
         const now = Date.now();
@@ -68,15 +71,17 @@ ShaderEffect {
             root.beatAt = AmbientClock.t;
         }
 
-        const b = new Array(16);
-        for (let i = 0; i < 16; i++)
-            b[i] = n > 0 ? Math.min(1, l[Math.min(n - 1, Math.floor(i * n / 16))] * s) : 0;
+        const b = root.shown, near = share(0.55), away = share(0.30);
+        for (let i = 0; i < 16; i++) {
+            const v = n > 0 ? Math.min(1, l[Math.min(n - 1, Math.floor(i * n / 16))] * s) : 0;
+            b[i] += (v - b[i]) * (v > b[i] ? near : away);
+        }
         root.bandsA = Qt.vector4d(b[0], b[1], b[2], b[3]);
         root.bandsB = Qt.vector4d(b[4], b[5], b[6], b[7]);
         root.bandsC = Qt.vector4d(b[8], b[9], b[10], b[11]);
         root.bandsD = Qt.vector4d(b[12], b[13], b[14], b[15]);
         const lows = (b[0] + b[1] + b[2]) / 3;
-        root.bass = lows > root.bass ? lows : root.bass * 0.85 + lows * 0.15;
+        root.bass = root.bass + (lows - root.bass) * share(lows > root.bass ? 0.6 : 0.15);
     }
 
     // The sound is taken on the clock's tick, so a faster feed (Ryoku's

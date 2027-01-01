@@ -65,7 +65,9 @@ function turnWorkspace(list, by) {
     return n > 0 ? rest.concat(["ws:" + n]) : rest;
 }
 
-const HOMELESS = 'h=$1 n=$2; shift 2; x=$(readlink -f -- "$(command -v -- "$1")"); case $x in "$h"/*/*) set -- --ro-bind "${x%/*}" "${x%/*}" -- "$@";; "$h"/*) set -- --ro-bind "$x" "$x" -- "$@";; *) set -- -- "$@";; esac; [ "$n" = 1 ] && set -- --unshare-net "$@"; exec bwrap --dev-bind / / --tmpfs "$h" "$@"';
+// A program that is a link in the home folder is started by what it points to:
+// the link itself is hidden with the rest.
+const HOMELESS = 'h=$(readlink -f -- "$1") n=$2; l=$1; shift 2; c=$(command -v -- "$1"); x=$(readlink -f -- "$c"); case $x:$c in "$h"/*|*:"$h"/*|*:"$l"/*) shift; set -- "$x" "$@";; esac; case $x in */bin/*) [ -e "${x%/bin/*}/pyvenv.cfg" ] && x=${x%/bin/*}/pyvenv.cfg;; esac; case $x in "$h"/*/*) set -- --ro-bind "${x%/*}" "${x%/*}" -- "$@";; "$h"/*) set -- --ro-bind "$x" "$x" -- "$@";; *) set -- -- "$@";; esac; [ "$n" = 1 ] && set -- --unshare-net "$@"; exec bwrap --dev-bind / / --tmpfs "$h" "$@"';
 
 // The command that opens it these ways. env: { home, runtime, wayland,
 // display, xauthority }. Returns { argv, terminal }; hold: what the

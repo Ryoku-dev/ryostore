@@ -20,20 +20,13 @@ Column {
 
     spacing: 12
 
-    onLiveChanged: {
-        Mixer.use(root.live);
-        if (root.live)
-            Updates.recount();
-    }
-    Component.onCompleted: {
-        if (root.live) {
-            Mixer.use(true);
-            Updates.recount();
+    Watching {
+        panel: "cc"
+        onLooking: on => {
+            Mixer.use(on);
+            if (on)
+                Updates.recount();
         }
-    }
-    Component.onDestruction: {
-        if (root.live)
-            Mixer.use(false);
     }
 
     // ── Title
@@ -379,29 +372,31 @@ Column {
         }
     }
     Repeater {
-        model: Mixer.streams.slice(0, 3)
+        model: ScriptModel {
+            values: Mixer.programs.slice(0, 3)
+        }
 
         delegate: Reveal {
             id: appItem
-            required property var modelData
+            required property string modelData
             required property int index
             width: root.width
             order: 7 + appItem.index
 
             StreamRow {
                 width: root.width
-                stream: appItem.modelData
+                stream: Mixer.mainOf(appItem.modelData)
                 compact: true
             }
         }
     }
     Reveal {
-        visible: Mixer.streams.length > 3
+        visible: Mixer.programs.length > 3
         width: root.width
         order: 10
 
         Txt {
-            text: "+" + (Mixer.streams.length - 3) + ", " + I18n.t("mixer")
+            text: "+" + (Mixer.programs.length - 3) + ", " + I18n.t("mixer")
             font.pixelSize: 12
             color: moreMouse.containsMouse ? Theme.select : Theme.gold
 
@@ -463,7 +458,10 @@ Column {
         onActionClicked: Notifs.clearAll()
     }
     Repeater {
-        model: Notifs.all.slice(-4).reverse()
+        // The others stay as they are when one comes or goes.
+        model: ScriptModel {
+            values: Notifs.all.slice(-4).reverse()
+        }
 
         delegate: Reveal {
             id: notifItem

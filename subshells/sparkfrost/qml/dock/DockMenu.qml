@@ -44,6 +44,9 @@ FocusScope {
             add(I18n.t(n > 1 ? "dkCloseAll" : "lnClose"), "x", () => Docked.closeAll(root.key));
         return out;
     }
+    // Its last window is gone: nothing left to choose.
+    onStepsChanged: if (root.steps.length === 0)
+        Qt.callLater(root.done)
     implicitWidth: 248
     implicitHeight: list.y + list.height
     width: implicitWidth
@@ -59,6 +62,8 @@ FocusScope {
     }
     Keys.onPressed: e => {
         const n = root.steps.length;
+        if (n === 0)
+            return;
         if (e.key === Qt.Key_Down || e.key === Qt.Key_Tab)
             root.at = (root.at + 1) % n;
         else if (e.key === Qt.Key_Up || e.key === Qt.Key_Backtab)

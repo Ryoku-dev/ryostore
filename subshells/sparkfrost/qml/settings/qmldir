@@ -28,6 +28,7 @@ FindPage 1.0 FindPage.qml
 DemoSound 1.0 DemoSound.qml
 PictureRow 1.0 PictureRow.qml
 Clips 1.0 Clips.qml
+ClockShapes 1.0 ClockShapes.qml
 ThemeCards 1.0 ThemeCards.qml
 PlayedList 1.0 PlayedList.qml
 ColourCards 1.0 ColourCards.qml
@@ -36,3 +37,15 @@ WallDropper 1.0 WallDropper.qml
 AlarmList 1.0 AlarmList.qml
 BackupList 1.0 BackupList.qml
 OnPage 1.0 OnPage.qml
+DeskPage 1.0 DeskPage.qml
+KeyRow 1.0 KeyRow.qml
+DeskCards 1.0 DeskCards.qml
+OnOff 1.0 OnOff.qml
+ValueSlider 1.0 ValueSlider.qml
+GitFrames 1.0 GitFrames.qml
+SoundPick 1.0 SoundPick.qml
+TimeWheel 1.0 TimeWheel.qml
+AlarmEdit 1.0 AlarmEdit.qml
+AlertKinds 1.0 AlertKinds.qml
+WeekDays 1.0 WeekDays.qml
+AiPage 1.0 AiPage.qml

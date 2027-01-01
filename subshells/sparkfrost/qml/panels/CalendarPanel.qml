@@ -7,10 +7,21 @@ import "../services"
 import "../common/Daylight.js" as Daylight
 
 // Month on the left; time, weather and the next hours on the right.
-Row {
+Grid {
     id: root
 
     property date shown: new Date()
+    Connections {
+        target: ShellState
+        function onOpenPanelChanged() {
+            if (ShellState.openPanel === "calendar")
+                root.shown = new Date();
+        }
+    }
+    // One under the other where the screen is narrower than both.
+    readonly property bool narrow: (ShellState.panelScreen?.width ?? 1920) / Theme.zoom < 792 + 2 * Theme.panelGap
+    columns: root.narrow ? 1 : 3
+    horizontalItemAlignment: Grid.AlignHCenter
     readonly property date today: clock.date
 
     spacing: Theme.s6
@@ -126,6 +137,7 @@ Row {
     }
 
     Reveal {
+        visible: !root.narrow
         order: 2
 
         Rectangle {

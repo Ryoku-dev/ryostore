@@ -128,7 +128,7 @@ Item {
                 // shader is read when the page loads in the background.
                 property var source
                 readonly property vector2d size: Qt.vector2d(root.width, root.height)
-                readonly property vector4d lens: Qt.vector4d(glass.x, glass.y, glass.width, glass.height)
+                readonly property vector4d lens: glass.box
                 readonly property real amount: Settings.o.bannerFxAmount / 100
                 readonly property real t: drift.t
                 readonly property real cut: glass.cut
@@ -195,93 +195,13 @@ Item {
             anchors.fill: parent
             want: root.play && Settings.o.bannerFx !== "none"
         }
-        Item {
+        ReadingBox {
             id: glass
-            // A new place every five seconds, reached in one; worked out from
-            // the clock, so nothing animates in between.
-            readonly property real leg: drift.t / 5
-            readonly property real k: {
-                const u = Math.min(1, (glass.leg % 1) * 5);
-                return u * u * (3 - 2 * u);
-            }
-            function spot(n, a) {
-                const v = Math.sin((n + 1) * a) * 43758.5453;
-                return v - Math.floor(v);
-            }
-            function between(a) {
-                const n = Math.floor(glass.leg);
-                return glass.spot(n - 1, a) + (glass.spot(n, a) - glass.spot(n - 1, a)) * glass.k;
-            }
-            readonly property bool held: look.hovered
-            // The plate is cut anew every time it comes into view; then the
-            // box opens.
-            property real cut: 1
-            readonly property bool seen: picture.engraved && root.play && root.visible
-            readonly property real wide: Math.max(0, Math.min(1, (glass.cut - 0.8) * 5))
-            onSeenChanged: {
-                if (!glass.seen || Theme.k <= 0)
-                    return;
-                glass.cut = 0;
-                cutting.restart();
-            }
-            NumberAnimation {
-                id: cutting
-                target: glass
-                property: "cut"
-                to: 1
-                duration: Math.max(1, 1900 * Theme.k)
-                easing.type: Easing.InOutSine
-            }
-            // What the box reads out: who, and how the machine is.
-            readonly property var notes: [[root.name, "ID " + Profile.id], [I18n.t("uptime"), Sys.formatUptime(Sys.uptime)], [I18n.t("cpu"), Math.round(Sys.cpu * 100) + "%"], [I18n.t("ram"), Sys.formatBytes(Sys.memUsed, true)]]
-            readonly property var note: glass.notes[Math.abs(Math.floor(glass.leg)) % glass.notes.length]
-            width: Math.round((46 + 26 * glass.between(3.17)) * glass.wide)
-            height: Math.round((40 + 30 * glass.between(7.71)) * glass.wide)
-            x: Math.round(Math.max(4, Math.min(root.width - width - 4, glass.held ? look.point.position.x - width / 2 : 8 + (root.width - width - 16) * glass.between(12.9898))))
-            y: Math.round(Math.max(16, Math.min(root.height - height - 4, glass.held ? look.point.position.y - height / 2 : 14 + (root.height * 0.60 - height) * glass.between(78.233))))
-
-            // Its tag above and the reading under it, as on Ryoku's pages.
-            Rectangle {
-                visible: picture.engraved && glass.wide > 0.98
-                y: -height
-                width: Math.min(tag.implicitWidth + 6, root.width - glass.x - 4)
-                height: 11
-                color: "#CDC4BA"
-                Txt {
-                    id: tag
-                    x: 3
-                    width: parent.width - 6
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: glass.note[0]
-                    mono: true
-                    font.pixelSize: 8
-                    weight: Font.DemiBold
-                    color: "#050505"
-                    elide: Text.ElideRight
-                }
-            }
-            Rectangle {
-                visible: picture.engraved && glass.wide > 0.98
-                y: glass.height
-                width: Math.min(reading.implicitWidth + 6, root.width - glass.x - 4)
-                height: 11
-                color: "#000000"
-                Txt {
-                    id: reading
-                    x: 3
-                    width: parent.width - 6
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: glass.note[1]
-                    mono: true
-                    font.pixelSize: 8
-                    color: "#CDC4BA"
-                    elide: Text.ElideRight
-                }
-            }
-        }
-        HoverHandler {
-            id: look
-            enabled: picture.engraved
+            anchors.fill: parent
+            on: picture.engraved
+            play: root.play
+            t: drift.t
+            name: root.name
         }
         // What falls or drifts over the banner, and its shaded edges.
         ShaderEffect {
@@ -412,7 +332,14 @@ Item {
             readonly property var d: root.design ?? Frames.templates[0]
             readonly property var tones: Tags.colorsOf(own.d)
             readonly property real reach: 8 + 18 * (own.d.size ?? 55) / 100
-            readonly property real room: own.reach + 14
+            // A crown stands higher than the rail grows.
+            readonly property real room: own.reach + (own.d.style === "burin" ? 14 : 24)
+            readonly property Image art: Image {
+                source: Frames.sheet(own.d.style)
+                asynchronous: true
+                mipmap: true
+            }
+            visible: own.d.style === "burin" || own.art.status === Image.Ready
 
             x: -own.room
             y: -own.room
@@ -440,7 +367,7 @@ Item {
             readonly property vector4d l3: Sound.l3
             readonly property color deep: own.tones[0]
             readonly property color light: own.tones[1]
-            fragmentShader: Qt.resolvedUrl("../shaders/frame.frag.qsb")
+            fragmentShader: Frames.shader(own.d.style)
 
             onHearsChanged: Sound.hold(own, own.hears, true)
             Component.onCompleted: Sound.hold(own, own.hears, true)

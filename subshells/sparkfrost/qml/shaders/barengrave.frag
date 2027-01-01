@@ -54,6 +54,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 fest;      // fireworks, lights on the branch, lanterns, bats
     float hearts;
     vec4 dye;       // the wallpaper's colour on the branch, a its share
+    float loud;     // how loud the last second or two were, 0..1
 };
 
 #include "engrave.glsl"
@@ -168,14 +169,14 @@ void main() {
     float reach = px.x < mid ? mid - gapL.x : gapR.y - mid;
     float u = clamp(far / max(60.0, reach), 0.0, 1.0);
     float lvl = act * gap > 0.0 ? level(pow(u, 0.8)) * act * gap : 0.0;
-    float run = beat < 0.0 ? 0.0 : (1.0 - beat) * act * exp(-sq((far - beat * reach) / 34.0)) * gap;
+    float run = beat < 0.0 ? 0.0 : (1.0 - beat) * min(1.0, beat * 11.0) * act * exp(-sq((far - beat * reach) / 34.0)) * gap;
 
     // The sea: slow swells, and the sound heaving the lines up.
     float low = smoothstep(2.0, h, px.y);
     float hump = exp(-sq((px.y - h * 0.72) / (h * 0.38)));
     float swell = 2.4 * sin(px.x * 0.019 + t * 0.40) + 1.5 * sin(px.x * 0.047 - t * 0.55 + px.y * 0.05) + 2.6 * (eNoise(vec2(px.x * 0.028 - t * 0.12, px.y * 0.05)) - 0.5);
-    // Wind and storm raise the sea.
-    swell *= 1.0 + 0.5 * haze.y + 0.7 * air.w;
+    // Wind and storm raise the sea, and so does a loud passage.
+    swell *= 1.0 + 0.5 * haze.y + 0.7 * air.w + 0.9 * loud;
     float chop = 0.72 + 0.28 * sin(px.x * 0.30 + sin(px.x * 0.071) * 3.0 + t * 1.2);
     // Dusk and dawn: a swell of light on its way to the other side.
     float dx = px.x - glow.x;

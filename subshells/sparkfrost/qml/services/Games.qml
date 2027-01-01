@@ -167,11 +167,19 @@ Singleton {
         root.queue.push([cmd, text => {
                 const f = Finds.facts(run, text);
                 root.learn(g.key, f);
+                // Nothing found: asked again when it is next looked at, three
+                // times at most.
+                if (Object.keys(f ?? {}).length === 0) {
+                    root.misses[g.key] = (root.misses[g.key] ?? 0) + 1;
+                    if (root.misses[g.key] < 3)
+                        delete root.facts[g.key];
+                }
                 if (run.launcher === "heroic")
                     root.kept(g.key, f);
             }]);
         root.pump();
     }
+    property var misses: ({})
     function learn(key, f) {
         root.facts = Object.assign({}, root.facts, {
             [key]: f

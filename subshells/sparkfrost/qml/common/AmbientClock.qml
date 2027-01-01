@@ -23,8 +23,11 @@ Singleton {
     // save a third of the work. With music the bar dances at the full rate.
     // At 60 it stays at 60: 40 does not divide a 60 Hz screen, and shows.
     readonly property int quietFps: root.fps >= 50 ? root.fps : Math.max(15, Math.round(root.fps * 2 / 3))
+    // What dances to music shows every step below 60: there it goes, unless a
+    // lower rate than the usual was asked for, or on battery (easing).
+    readonly property int danceFps: Settings.o.ambientFps >= 30 && !ShellState.easing && Settings.o.reaction !== "off" ? 60 : root.fps
     // An open panel moves at the full rate too.
-    readonly property int rate: ShellState.playing || ShellState.panelOpen || ShellState.settingsOpen ? root.fps : root.quietFps
+    readonly property int rate: ShellState.playing ? root.danceFps : ShellState.panelOpen || ShellState.settingsOpen ? root.fps : root.quietFps
 
     // A brief flash now and then, on this clock: in every `period` seconds
     // one flash of `length` seconds, each at its own moment of the period

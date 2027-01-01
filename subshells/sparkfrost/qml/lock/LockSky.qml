@@ -22,11 +22,20 @@ Item {
     property bool want: true
     property real drive: -1
 
+    // The light of a key needs the clock to go out again.
     function typed() {
+        if (!Theme.live)
+            return;
         root.keyAt = root.t;
+        keyGone.restart();
+    }
+    Timer {
+        id: keyGone
+        interval: 2000
+        onTriggered: root.keyAt = -1
     }
 
-    property real keyAt: -10
+    property real keyAt: -1
     property real own: Date.now() / 1000 % 3600
     readonly property real t: root.drive >= 0 ? root.drive : root.own
     readonly property bool ice: !Theme.ryoku
@@ -195,7 +204,7 @@ Item {
         readonly property vector2d look: Qt.vector2d(root.aim.x, root.aim.y)
         readonly property real t: root.t
         readonly property real grown: root.grown
-        readonly property real key: Math.max(0, Math.min(9, root.t - root.keyAt))
+        readonly property real key: root.keyAt < 0 ? 9 : Math.min(9, (root.t - root.keyAt + 3600) % 3600)
         readonly property real bad: root.bad
         readonly property real busy: root.busy
         readonly property real minute: root.now.getMinutes()

@@ -41,6 +41,9 @@ FocusScope {
 
     focus: true
 
+    function clear() {
+        field.clear();
+    }
     onPhaseChanged: {
         if (root.phase === "failed") {
             field.clear();

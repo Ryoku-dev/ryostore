@@ -82,6 +82,7 @@ ShaderEffect {
     readonly property real act: Settings.o.reaction === "off" || !Theme.live ? 0 : Sound.act
     readonly property real bass: Sound.bass
     readonly property real beat: Sound.beat
+    readonly property real loud: root.act > 0 ? Math.min(1, Sound.swell) : 0
     readonly property vector4d l0: Sound.l0
     readonly property vector4d l1: Sound.l1
     readonly property vector4d l2: Sound.l2

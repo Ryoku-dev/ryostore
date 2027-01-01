@@ -80,7 +80,9 @@ float other(vec2 px) {
     if (way < 3.5) {
         // Six strokes, each out from the middle as the last is under way.
         float n = 6.0, h = plate.w / n, i = clamp(floor((px.y - plate.y) / h), 0.0, n - 1.0);
-        for (float k = max(0.0, i - 1.0); k <= min(n - 1.0, i + 1.0); k += 1.0) {
+        for (float j = -1.0; j < 1.5; j += 1.0) {
+            float k = i + j;
+            if (k < 0.0 || k > n - 1.0) continue;
             float go = ease((p - 0.10 - 0.062 * k) / 0.30);
             if (go <= 0.0) continue;
             float hair = ice > 0.5 ? facet(vec2(px.y * 0.16, k + seed) * 1.0) : eNoise(vec2(px.y * 0.55, k * 9.0 + seed));

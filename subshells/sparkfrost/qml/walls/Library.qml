@@ -20,12 +20,32 @@ Item {
     property bool here: false
     readonly property bool muted: Object.values(root.outputs).length > 0 && Object.values(root.outputs).every(o => o.mute)
 
+    // Asked to put one up, and not told yet how it went.
+    property int applying: 0
+    Timer {
+        id: slow
+        interval: 60000
+        onTriggered: if (root.applying > 0)
+            root.giveUp()
+    }
+    // No answer will come: who asked is told so.
+    function giveUp() {
+        const waits = Object.values(root.asked);
+        root.asked = {};
+        root.queue = [];
+        for (const cb of waits)
+            if (cb)
+                cb(null, "");
+    }
+
     property int serial: 0
     property var asked: ({})
     property var queue: []
     function ask(method, params, cb) {
         const id = ++root.serial;
         root.asked[id] = cb ?? null;
+        if (!line.connected)
+            nobody.restart();
         root.queue.push(JSON.stringify({
             id: id,
             method: method,
@@ -48,7 +68,7 @@ Item {
         late.restart();
         root.ask("wall.list", {}, r => {
             late.stop();
-            root.failed = !r;
+            root.failed = !r && root.all.length === 0;
             Baker.all();
             if (r)
                 root.all = (r.wallpapers ?? []).filter(e => typeof e?.key === "string");
@@ -57,6 +77,8 @@ Item {
         root.screens();
         // Two choices of Ryogami's own settings, kept to here as well.
         root.ask("settings.get", {}, r => {
+            if (!r)
+                return;
             root.closes = r?.values?.["general.closeOnSelection"] !== false;
             root.here = r?.values?.["general.applyOnPickerMonitor"] === true;
         });
@@ -76,7 +98,10 @@ Item {
         };
         if (e.type === "we")
             p.weId = e.we_id;
+        root.applying++;
+        slow.restart();
         root.ask("wall.apply", p, (r, why) => {
+            root.applying--;
             cb(!!r, why);
             root.screens();
         });
@@ -113,8 +138,12 @@ Item {
         id: line
         path: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/ryogami.sock"
         connected: false
-        onConnectedChanged: if (line.connected)
-            root.send()
+        onConnectedChanged: {
+            if (line.connected)
+                root.send();
+            else
+                root.giveUp();
+        }
         parser: SplitParser {
             onRead: text => {
                 let m = null;
@@ -130,6 +159,16 @@ Item {
             }
         }
     }
+    // No line after a while: who asked is told so, and nothing is kept to be
+    // done behind their back once Ryogami is up.
+    Timer {
+        id: nobody
+        interval: 3500
+        onTriggered: {
+            if (!line.connected)
+                root.giveUp();
+        }
+    }
     // Nobody answers: Ryogami is off, or not here.
     Timer {
         id: late
@@ -142,11 +181,9 @@ Item {
     // The line stays a little longer than the page: an answer may still come.
     Timer {
         interval: 9000
-        running: !root.wanted && line.connected
+        running: !root.wanted && line.connected && root.applying === 0
         onTriggered: {
             line.connected = false;
-            root.asked = {};
-            root.queue = [];
         }
     }
 }

@@ -39,8 +39,11 @@ FocusScope {
     readonly property int going: Math.max(1, root.drawn ? Math.round(320 * Theme.k) : Theme.t200)
     // See WindowsPlate: nothing moves from inside its own making.
     property bool whole: false
-    onShownChanged: if (root.whole)
-        root.turn()
+    onShownChanged: {
+        stuck.stop();
+        if (root.whole)
+            root.turn();
+    }
     Component.onCompleted: Qt.callLater(() => {
         root.whole = true;
         if (root.shown)
@@ -278,7 +281,7 @@ FocusScope {
                 anchors.horizontalCenter: parent.horizontalCenter
                 // Kept in its place, so nothing below it moves.
                 opacity: root.picked.grave && root.windows > 0 ? 1 : 0
-                text: root.windows === 1 ? I18n.t("pwOpenOne") : I18n.t("pwOpen").arg(root.windows)
+                text: root.windows === 1 ? I18n.t("pwOpenOne") : I18n.many("pwOpen", root.windows)
                 font.pixelSize: 13
                 color: Theme.text2
             }

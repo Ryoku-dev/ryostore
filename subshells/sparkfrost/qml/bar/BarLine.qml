@@ -19,36 +19,31 @@ Item {
 
     implicitHeight: Theme.barHeight
 
-    BarSky {
-        anchors.fill: parent
-        lineY: bar.lineY + 0.5
-        inkTop: Math.max(0.6, Theme.glassAlpha + 0.26)
-        inkMid: Math.max(0.36, Theme.glassAlpha * 0.8)
-        gapL: Qt.vector2d(left.x, left.x + left.width)
-        gapR: Qt.vector2d(right.x, right.x + right.width)
-    }
-
-    BarEnds {
-        width: parent.width
-        height: bar.height
-        from: left.x - 6
-        to: right.x + right.width + 6
-        box: land.box
-        foot: height - 4
-        land: land
-    }
-
+    // One plate from edge to edge, as the Ryoku edition's: whatever plays or
+    // not, the groups stand on the same sea.
     Landscape {
         id: land
         joins: true
-        y: 0
         width: parent.width
         height: bar.height
-        free: 1
-        veil: 0
         gapL: Qt.vector2d(left.x, left.x + left.width - 10)
         gapR: Qt.vector2d(right.x + 10, right.x + right.width)
         box: Qt.vector2d(clock.x, clock.x + clock.width)
+    }
+    Rectangle {
+        visible: GraphicsInfo.api === GraphicsInfo.Software
+        width: parent.width
+        height: land.height - 4
+        color: Theme.deepest
+    }
+    BarEnds {
+        width: parent.width
+        height: land.height
+        from: left.x - 6
+        to: right.x + right.width + 6
+        box: land.box
+        foot: land.height - 4
+        land: land
     }
 
     StarButton {

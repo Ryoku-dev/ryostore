@@ -152,6 +152,12 @@ done
         const known = root.thumbs[path];
         return known ? "file://" + known.split("/").map(encodeURIComponent).join("/") : "";
     }
+    // One that gave no still is tried again the next time.
+    function forget() {
+        for (const p of Object.keys(root.thumbs))
+            if (root.thumbs[p] === "")
+                delete root.thumbs[p];
+    }
     function want(path) {
         if (root.thumbs[path] !== undefined || root.wanted.includes(path))
             return;

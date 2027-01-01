@@ -17,6 +17,7 @@ Item {
     property real come: 1
     property real go: 0
     property int serial: 0
+    property int looks: 0
     readonly property bool lifted: drag.active
     readonly property bool moving: root.come < 1 || root.go > 0
     signal chosen
@@ -57,6 +58,7 @@ Item {
                 active: shot.able && Settings.o.winShots && !Privacy.titles && !!root.win?.toplevel
                 sourceComponent: WindowShot {
                     window: root.win?.toplevel ?? null
+                    looks: root.looks
                     live: root.picked && Settings.o.winLive && !root.moving && !ShellState.quiet
                 }
             }
@@ -164,7 +166,13 @@ Item {
             drag.last = drag.centroid.scenePosition;
             root.dragged(drag.last);
         }
-        onActiveChanged: if (!drag.active)
-            root.dropped(drag.last)
+        // Called off, it hears so right after it ends.
+        property bool off: false
+        onCanceled: drag.off = true
+        onActiveChanged: {
+            drag.off = false;
+            if (!drag.active)
+                Qt.callLater(() => root.dropped(drag.off ? Qt.point(-1e6, -1e6) : drag.last));
+        }
     }
 }

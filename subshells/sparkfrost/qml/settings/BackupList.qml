@@ -20,8 +20,10 @@ Column {
         Backups.say("");
         Backups.refresh();
     }
+    onArmedChanged: if (root.armed !== "")
+        forget.restart()
     Timer {
-        running: root.armed !== ""
+        id: forget
         interval: 5000
         onTriggered: root.armed = ""
     }
@@ -120,7 +122,7 @@ Column {
     Txt {
         width: root.width
         visible: Backups.note !== ""
-        text: Backups.note !== "" ? I18n.t(Backups.note) : ""
+        text: Backups.note === "" ? "" : I18n.t(Backups.note) + (Backups.note === "bkWritten" && Backups.where !== "" ? "  " + Backups.where : "")
         font.pixelSize: 12
         color: Backups.bad ? Theme.critical : Theme.gold
         wrapMode: Text.Wrap
@@ -128,7 +130,7 @@ Column {
     // Commands that came with an imported file, to read before they are taken.
     Column {
         width: root.width
-        visible: Backups.held.length > 0
+        visible: Object.keys(Backups.held).length > 0
         spacing: 8
 
         Txt {

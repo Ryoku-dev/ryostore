@@ -144,6 +144,13 @@ Item {
             else
                 root.clicked(x);
         }
-        onWheel: wheel => root.scrolled(wheel.angleDelta.y > 0 ? 1 : -1)
+        onWheel: wheel => {
+            const n = notches.take(wheel);
+            if (n !== 0)
+                root.scrolled(n);
+        }
+        Notches {
+            id: notches
+        }
     }
 }

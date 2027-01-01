@@ -93,7 +93,12 @@ files = []
 for r in roots:
     for depth in ("/*/Default/History", "/*/Profile */History", "/*/*/Default/History", "/*/*/Profile */History"):
         files += glob.glob(r + depth)
-files = sorted(set(files), key=os.path.getmtime, reverse=True)[:6]
+def age(f):
+    try:
+        return os.path.getmtime(f)
+    except OSError:
+        return 0
+files = sorted(set(files), key=age, reverse=True)[:6]
 best = (0, "")
 like = title.replace("!", "!!").replace("%", "!%").replace("_", "!_")
 for f in files:

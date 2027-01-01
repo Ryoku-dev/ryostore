@@ -6,7 +6,7 @@ import QtQuick
 Item {
     id: root
 
-    readonly property real zoom: Theme.zoom
+    property real zoom: Theme.zoom
 
     width: (root.parent?.width ?? 0) / root.zoom
     height: (root.parent?.height ?? 0) / root.zoom

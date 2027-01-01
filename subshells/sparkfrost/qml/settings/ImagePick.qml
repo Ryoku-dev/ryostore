@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import "../common"
 
 // A path field for an image (a path or a link can be typed or pasted), with
@@ -31,8 +32,9 @@ Row {
         text: root.value
         placeholderText: root.placeholder
         onEditingFinished: {
-            if (field.text !== root.value)
-                root.picked(field.text);
+            const path = field.text.trim().replace(/^~(?=\/)/, Quickshell.env("HOME") ?? "~");
+            if (path !== root.value)
+                root.picked(path);
         }
     }
     Btn {

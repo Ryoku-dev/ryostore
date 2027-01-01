@@ -15,12 +15,27 @@ Singleton {
     id: root
 
     property MprisPlayer manual: null
-    readonly property var players: Mpris.players.values
+    // playerctld only repeats the others.
+    readonly property var players: Mpris.players.values.filter(p => !/\.playerctld$/.test(p.dbusName))
+    // Paused, the one that played last stays: play goes on where you stopped,
+    // not in whichever player happens to be first.
+    property MprisPlayer lately: null
+    readonly property MprisPlayer sounding: root.players.find(p => p.isPlaying) ?? null
+    onSoundingChanged: {
+        if (!root.sounding)
+            return;
+        // The same one between two songs is not another.
+        const other = root.sounding !== root.lately;
+        root.lately = root.sounding;
+        // Another one starts while the one you picked is silent.
+        if (other && root.manual && !root.manual.isPlaying)
+            root.manual = null;
+    }
     readonly property MprisPlayer player: {
         const list = root.players;
         if (root.manual && list.includes(root.manual))
             return root.manual;
-        return list.find(p => p.isPlaying) ?? list[0] ?? null;
+        return root.sounding ?? (list.includes(root.lately) ? root.lately : list[0]) ?? null;
     }
     readonly property bool present: root.player !== null
     readonly property bool playing: root.player?.isPlaying ?? false
@@ -36,7 +51,7 @@ Singleton {
     readonly property string track: (root.player?.trackTitle ?? "") + "\u0001" + (root.player?.trackArtist ?? "")
     readonly property string title: root.titleOf(root.player)
     readonly property string artist: root.hidden ? "" : root.player?.trackArtist ?? ""
-    readonly property string album: root.hidden ? "" : root.player?.trackAlbum ?? ""
+    readonly property string album: root.hidden ? "" : Match.linked(root.player?.trackAlbum).album
     readonly property var picture: root.pictureFor(root.player)
     readonly property string art: root.picture.url
     readonly property string artFallback: root.picture.fallback
@@ -96,8 +111,15 @@ Singleton {
                 url: "",
                 fallback: ""
             };
-        const page = p.metadata?.["xesam:url"] ?? "";
+        const page = root.pageOf(p), link = Match.linked(p.trackAlbum);
         const sent = String(p.trackArtUrl ?? "");
+        if (link.cover !== "") {
+            const pic = Match.pictureOf(link.cover, page);
+            return {
+                url: pic.url,
+                fallback: pic.fallback || sent
+            };
+        }
         if (page === "" && root.isBrowser(p)) {
             const found = WebArt.pictureFor(p.trackTitle);
             if (found)
@@ -108,7 +130,13 @@ Singleton {
         }
         return Match.pictureOf(sent, page);
     }
-    readonly property string unknownPages: root.hidden ? "" : root.players.filter(p => root.isBrowser(p) && !p.metadata?.["xesam:url"] && p.trackTitle).map(p => p.trackTitle).join("\n")
+    // Where it plays: by the player's own word, or the browser's link.
+    function pageOf(p) {
+        return String(p?.metadata?.["xesam:url"] ?? "") || Match.linked(p?.trackAlbum).page;
+    }
+    // Whether a browser here has the link in it.
+    readonly property bool linked: root.players.some(p => String(p.trackAlbum ?? "").includes("\u2063"))
+    readonly property string unknownPages: root.hidden ? "" : root.players.filter(p => root.isBrowser(p) && root.pageOf(p) === "" && p.trackTitle).map(p => p.trackTitle).join("\n")
     onUnknownPagesChanged: root.askPages()
     Connections {
         target: Settings.o
@@ -122,7 +150,7 @@ Singleton {
     }
     // youtube.com, twitch.tv …: where a browser's track plays.
     function siteFor(p) {
-        return root.hidden ? "" : Match.site(p?.metadata?.["xesam:url"]);
+        return root.hidden ? "" : Match.site(root.pageOf(p));
     }
     // A stream with no end: a live broadcast, a radio.
     function isLive(p) {
@@ -199,7 +227,7 @@ Singleton {
     Timer {
         interval: 1000
         repeat: true
-        running: root.playing && !ShellState.retired && ((!ShellState.quiet && !ShellState.covered) || ShellState.panelOpen)
+        running: root.playing && !ShellState.retired && ((!ShellState.quiet && !ShellState.covered) || ShellState.panelOpen || ShellState.playerOpen)
         onTriggered: root.player?.positionChanged()
     }
 

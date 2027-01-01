@@ -48,9 +48,12 @@ PanelWindow {
         WallAccent.ready;
         GameMode.active;
         Hearing.on;
+        BrowserLink.where;
+        MiniPlayer.on;
         Health.ok;
         Load.heavy;
         Alarms.loaded;
+        Alerts.active;
         ShareWatch.sharing;
         Backups.ready;
         Updates.able;
@@ -113,6 +116,20 @@ PanelWindow {
         LyricsLine {}
     }
 
+    // What stands on the desktop, once.
+    LazyLoader {
+        active: win.primary
+
+        Widgets {}
+    }
+
+    // The player that comes over everything, once.
+    LazyLoader {
+        active: win.primary && Settings.o.mpOn
+
+        PlayerOver {}
+    }
+
     // The first-run guide, once.
     LazyLoader {
         active: win.primary
@@ -166,9 +183,15 @@ PanelWindow {
         function close(): void {
             ShellState.guideOpen = false;
             ShellState.closeAll();
+            ShellState.fronted(null);
         }
         function playPause(): void {
             Media.toggle();
+        }
+        // The player over everything: "toggle" (again puts it away), "play",
+        // "next", "previous", "up", "down" (how loud), "player" (another one).
+        function player(what: string): void {
+            MiniPlayer.run(what, true);
         }
         // Streaming mode: "on", "off" or "toggle".
         function streaming(mode: string): void {

@@ -180,6 +180,8 @@ Column {
                             }
                             Txt {
                                 anchors.verticalCenter: parent.verticalCenter
+                                width: Math.min(implicitWidth, stage.width - 48)
+                                elide: Text.ElideRight
                                 text: chip.label
                                 font.pixelSize: 13
                                 weight: Font.Medium

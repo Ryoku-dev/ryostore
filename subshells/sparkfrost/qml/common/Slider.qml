@@ -181,8 +181,14 @@ Item {
                 wheel.accepted = false;
                 return;
             }
-            root.set(root.value + (wheel.angleDelta.y > 0 ? root.wheelStep : -root.wheelStep));
+            const n = notches.take(wheel);
+            if (n === 0)
+                return;
+            root.set(root.value + n * root.wheelStep);
             wheelShow.restart();
+        }
+        Notches {
+            id: notches
         }
     }
 }

@@ -21,7 +21,15 @@ Scope {
     readonly property bool shown: root.open || root.lingering
 
     Component.onCompleted: ShellState.host(root, true)
-    Component.onDestruction: ShellState.host(root, false)
+    Component.onDestruction: {
+        ShellState.host(root, false);
+        if (root.open)
+            ShellState.windowsOn = "";
+    }
+    onOpenChanged: ShellState.windowsOn = root.open ? root.monitor : ""
+    // Asked for on another screen while it is up.
+    onMonitorChanged: if (root.open)
+        ShellState.windowsOn = root.monitor
 
     function screenOf(name) {
         const all = Array.from(Quickshell.screens);

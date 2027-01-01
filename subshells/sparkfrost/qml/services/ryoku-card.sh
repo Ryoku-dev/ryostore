@@ -7,7 +7,7 @@
 umask 077
 dir=$2
 card=$dir/ryoku-card.png
-new=$dir/ryoku-card.new.png
+new=$dir/ryoku-card.new.$$.png
 command -v ryoku-hub >/dev/null 2>&1 || { echo "failed none"; exit 0; }
 mkdir -p "$dir" || { echo "failed folder"; exit 0; }
 

@@ -1,7 +1,8 @@
 #!/bin/sh
 # What the graphics card says of itself, for services/Gpu.qml.
 #   gpu.sh find              which card to show: "<vendor> <card folder>"
-#   gpu.sh read <folder>     one reading, a "key value" to a line (amd, intel)
+#   gpu.sh read <folder> [named]  one reading, a "key value" to a line (amd,
+#                            intel); the name too, unless it is known
 #   gpu.sh doze <folder> <s> an NVIDIA card that may sleep: a line of
 #                            nvidia-smi every <s> seconds, or "asleep"
 # A laptop's second card sleeps while nothing uses it, and asking wakes it:
@@ -11,7 +12,7 @@ SYS=${SPARKFROST_SYS:-/sys}
 one() { cat "$1" 2>/dev/null; }
 say() { [ -n "$2" ] && echo "$1 $2"; }
 asleep() { case "$(one "$1/device/power/runtime_status")" in suspended | suspending) return 0 ;; esac; return 1; }
-ask() { nvidia-smi --query-gpu=name,utilization.gpu,temperature.gpu,memory.used,memory.total,clocks.gr,power.draw,power.limit,fan.speed,pstate,driver_version --format=csv,noheader,nounits; }
+ask() { nvidia-smi -i 0 --query-gpu=name,utilization.gpu,temperature.gpu,memory.used,memory.total,clocks.gr,power.draw,power.limit,fan.speed,pstate,driver_version --format=csv,noheader,nounits; }
 
 find_card() {
     best= most=-1 nv= intel= cards=0
@@ -42,8 +43,8 @@ find_card() {
 
 read_card() {
     c=$1
-    say name "$(lspci -s "$(basename "$(readlink -f "$c/device")")" 2>/dev/null | head -n 1 | sed 's/^[^ ]* [^:]*: //; s/ (rev [^)]*)$//; s/.*\[\([^]]*\)\]$/\1/; s/^Intel Corporation //')"
     asleep "$c" && { echo "asleep 1"; return; }
+    [ "$2" = named ] || say name "$(lspci -s "$(basename "$(readlink -f "$c/device")")" 2>/dev/null | head -n 1 | sed 's/^[^ ]* [^:]*: //; s/ (rev [^)]*)$//; s/.*\[\([^]]*\)\]$/\1/; s/^Intel Corporation //')"
     for h in "$c"/device/hwmon/hwmon*; do
         [ -d "$h" ] || continue
         say temp "$(one "$h/temp1_input")"
@@ -70,7 +71,7 @@ read_card() {
 
 case "$1" in
 find) find_card ;;
-read) read_card "$2" ;;
+read) read_card "$2" "$3" ;;
 doze)
     while :; do
         if asleep "$2"; then echo asleep; else ask || echo asleep; fi

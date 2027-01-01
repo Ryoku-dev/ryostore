@@ -140,7 +140,7 @@ void main() {
     {
         float y = p.y - 122.0, ax = abs(p.x) - gap;
         float run = ease(0.30, 1.35, at) * (half_ + 210.0 - gap);
-        if (ax > 0.0 && ax < run + 20.0) {
+        if (run > 0.0 && ax > 0.0 && ax < run + 20.0) {
             float fade = smoothstep(run, run * 0.35, ax) * smoothstep(0.0, 26.0, ax);
             float line = exp(-sq(y / (0.65 * px + 0.25)));
             float id = floor(ax / 9.0), fx = (fract(ax / 9.0) - 0.5) * 9.0;

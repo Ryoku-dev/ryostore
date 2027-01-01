@@ -32,12 +32,24 @@ Scope {
         }
     }
 
+    // It goes once the last card has left, never from inside that card's own
+    // leaving; and should a card not finish, it goes all the same: nothing
+    // unseen may lie over the screen and take its clicks.
+    readonly property int cards: loader.item?.cards ?? 0
+    Timer {
+        interval: root.cards > 0 ? 4000 : 400
+        running: root.wanted && root.waiting === 0
+        onTriggered: root.wanted = false
+    }
+
     LazyLoader {
+        id: loader
         active: root.wanted && root.screen !== null
 
         PanelWindow {
             id: win
 
+            readonly property int cards: list.count
             // An open panel keeps its place: the cards stand beside it, or
             // across from it when there is no room beside it.
             readonly property int room: list.width + 2 * 14
@@ -99,16 +111,7 @@ Scope {
                     x: win.side === "right" ? parent.width - width - 14 : win.side === "left" ? 14 : (parent.width - width) / 2
                     y: 14
                     width: 392
-                    onCountChanged: if (list.count === 0 && Notifs.popups.length === 0)
-                        rest.restart()
                 }
-            }
-            // Never from inside the card's own leaving.
-            Timer {
-                id: rest
-                interval: 400
-                onTriggered: if (list.count === 0 && Notifs.popups.length === 0)
-                    root.wanted = false
             }
         }
     }

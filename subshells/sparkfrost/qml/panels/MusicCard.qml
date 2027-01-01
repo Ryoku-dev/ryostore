@@ -215,6 +215,8 @@ Item {
                         Txt {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: !Media.hidden
+                            width: Math.min(implicitWidth, info.width - 12 - (Media.live ? 40 : 0))
+                            elide: Text.ElideRight
                             text: Media.site !== "" ? Media.source + " · " + Media.site : Media.source
                             font.pixelSize: 12
                             weight: Font.Medium

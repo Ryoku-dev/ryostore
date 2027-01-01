@@ -78,7 +78,7 @@ void main() {
     c += accent.rgb * clamp(1.0 - abs(d2), 0.0, 1.0) * clamp(h + 2.0 - abs(p.y), 0.0, 1.0) * (0.14 + 0.36 * arc);
     if (beat >= 0.0) {
         float d3 = d - beat * 16.0;
-        c += accent.rgb * exp(-d3 * d3 / 2.5) * inH * (1.0 - beat) * 0.9 * step(0.0, d);
+        c += accent.rgb * exp(-d3 * d3 / 2.5) * inH * (1.0 - beat) * min(1.0, beat * 11.0) * 0.9 * step(0.0, d);
     }
     float al = clamp(max(c.r, max(c.g, c.b)), 0.0, 1.0);
     fragColor = vec4(c, al) * qt_Opacity;

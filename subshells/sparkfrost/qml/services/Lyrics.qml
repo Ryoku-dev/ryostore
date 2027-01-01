@@ -54,7 +54,7 @@ Singleton {
     readonly property string song: root.active ? Media.track + "\u0001" + Settings.o.lyricsWeb : ""
 
     onSongChanged: {
-        if (root.song === "" || root.song === root.asked && root.state !== "offline")
+        if (root.song === "" || root.song === root.asked && root.state !== "offline" && !(root.unsure && root.timed))
             return root.follow();
         root.asked = "";
         root.state = "";
@@ -68,12 +68,23 @@ Singleton {
         interval: 1100
         onTriggered: root.look()
     }
+    // Some players tell how long a song is seconds after its name: until then
+    // it looks like a broadcast.
+    property bool unsure: false
+    readonly property bool timed: Media.length > 0
+    onTimedChanged: if (root.timed && root.unsure && root.song !== "" && root.song === root.asked)
+        settle.restart()
     function look() {
         if (root.song === "" || !root.player)
             return;
         const p = root.player, title = String(p.trackTitle ?? ""), length = Media.length;
         root.asked = root.song;
+        // What was being read was for the song before.
+        root.reading = false;
+        if (reader.running)
+            reader.running = false;
         root.index = -1;
+        root.unsure = !(length > 0);
         // A broadcast or an hour's recording is not a song.
         if (title === "" || Media.isLive(p) || length > 1200) {
             root.state = "none";
@@ -83,7 +94,7 @@ Singleton {
             root.state = "browser";
             return;
         }
-        const page = String(p.metadata?.["xesam:url"] ?? "");
+        const page = Media.pageOf(p);
         let file = "";
         if (page.startsWith("file:///")) {
             try {
@@ -96,9 +107,6 @@ Singleton {
         const mine = root.song;
         root.state = "search";
         const ask = [root.cache, root.own, file, String(Math.round(length)), video ? title : "", video ? String(p.trackArtist ?? "") : ""].concat(...pairs);
-        root.reading = false;
-        if (reader.running)
-            reader.running = false;
         finder.run(["python3", "-I", root.script, "get"].concat(ask), out => {
             if (mine !== root.asked)
                 return;

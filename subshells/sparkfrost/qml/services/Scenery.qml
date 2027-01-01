@@ -23,6 +23,10 @@ Singleton {
             return Settings.o.waveTheme === "ice" ? "ice" : "waves";
         return "stars";
     }
+    // With ice chosen, in either edition, that is an aurora over the landscape's own sea
+    // (BarEnds.qml): nothing has to go for it.
+    readonly property bool overSea: Settings.o.barIce && Settings.o.barEnds > 0 && Settings.o.barIceSheet
+    readonly property bool aurora: root.choice === "ice" && root.overSea
     readonly property string look: Settings.o.reaction === "wave" ? "tacet" : Settings.o.waveTheme
     function choose(what) {
         if (what === "land") {
@@ -31,7 +35,10 @@ Singleton {
         }
         // What was picked is there at once, music or not; the landscape for
         // the quiet hours is one row down.
-        if (root.mode === "land" || root.mode === "auto")
+        if (what === "ice" && root.overSea) {
+            if (root.mode === "land")
+                Settings.o.barScene = "auto";
+        } else if (root.mode === "land" || root.mode === "auto")
             Settings.o.barScene = "sound";
         if (what === root.choice)
             return;
@@ -53,7 +60,7 @@ Singleton {
         Settings.o.waveTheme = theme;
         Settings.o.reaction = reaction;
         if (root.mode === "land")
-            Settings.o.barScene = "sound";
+            Settings.o.barScene = reaction === "scene" && theme === "ice" && root.overSea ? "auto" : "sound";
         root.tried = true;
         trial.restart();
     }
@@ -92,7 +99,7 @@ Singleton {
         interval: 4000
         onTriggered: root.held = false
     }
-    readonly property bool turned: root.mode === "sound" || (root.mode === "auto" && (root.held || root.tried) && Settings.o.reaction !== "off")
+    readonly property bool turned: root.mode === "sound" || (root.mode === "auto" && !root.aurora && (root.held || root.tried) && Settings.o.reaction !== "off")
 
     // How much of the landscape is there, 0..1, and of the sound.
     property real land: root.turned ? 0 : 1
@@ -103,5 +110,5 @@ Singleton {
             easing.type: Easing.InOutSine
         }
     }
-    readonly property real wave: root.mode === "both" ? 1 : 1 - root.land
+    readonly property real wave: root.aurora ? 0 : root.mode === "both" ? 1 : 1 - root.land
 }

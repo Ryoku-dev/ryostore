@@ -150,7 +150,7 @@ Column {
                     }
                     Txt {
                         width: parent.width
-                        text: drive.state_.failing ? I18n.t("driveFailing") : (drive.state_.hours > 0 ? I18n.t("driveHours").arg(drive.state_.hours) : " ")
+                        text: drive.state_.failing ? I18n.t("driveFailing") : (drive.state_.hours > 0 ? I18n.many("driveHours", drive.state_.hours) : " ")
                         mono: !drive.state_.failing
                         font.pixelSize: Theme.fsMeta
                         color: drive.state_.failing ? Theme.severityColor(2) : Theme.text3

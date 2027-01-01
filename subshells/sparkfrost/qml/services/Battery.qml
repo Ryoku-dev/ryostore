@@ -32,8 +32,11 @@ Singleton {
     }
 
     // Once at 20% and once at 10%. Inside Ryoku the shell around us warns.
+    property int told: 0
     onLevelChanged: {
-        if (root.level > 0 && ShellState.standalone)
+        const worse = root.level > root.told;
+        root.told = root.level === 0 ? 0 : Math.max(root.told, root.level);
+        if (worse && ShellState.standalone)
             Quickshell.execDetached(["notify-send", "-u", root.level > 1 ? "critical" : "normal", "-a", "SparkFrost", "-i", "battery-low", I18n.t("batLowTitle").replace("%1", root.percent), I18n.t("batLowBody")]);
     }
 

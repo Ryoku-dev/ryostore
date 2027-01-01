@@ -60,14 +60,17 @@ Singleton {
         let sum = root.todayDose;
         const now = new Date();
         for (let i = 1; i < 7; i++) {
-            const d = new Date(now.getTime() - i * 86400000);
-            sum += Number(root.days[root.dayKey(d)] ?? 0);
+            sum += Number(root.days[root.dayKey(root.before(now, i))] ?? 0);
         }
         return sum;
     }
     readonly property real percent: root.weekDose / root.limit * 100
     readonly property bool over: root.on && root.percent >= 100
 
+    // By the calendar: a day the clock changes on is not 24 hours long.
+    function before(d, n) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n, 12);
+    }
     function dayKey(d) {
         return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     }
@@ -76,7 +79,7 @@ Singleton {
     // below full scale the sound plays.
     function levelOf(peak) {
         const a = Math.pow(Math.max(0, peak), 3) * root.deviceGain;
-        return a > 1e-6 ? Settings.o.hearMaxSpl - root.crest + 20 * Math.log10(a) : -Infinity;
+        return a > 1e-6 ? Math.max(80, Math.min(120, Settings.o.hearMaxSpl)) - root.crest + 20 * Math.log10(a) : -Infinity;
     }
 
     // Counting runs only while something is heard, and stops after 5 s of
@@ -96,20 +99,31 @@ Singleton {
                 root.silentTicks = 0;
                 root.playing = false;
             }
-            const key = root.dayKey(new Date());
-            if (key !== root.day) {
-                // A new day: yesterday goes into the week's list.
-                if (root.day !== "")
-                    root.store();
-                root.day = key;
-                root.todayDose = Number(root.days[key] ?? 0);
-            }
+            root.turn();
             const level = root.levelOf(tap.item?.peak ?? 0);
             if (!isFinite(level))
                 return;
             // Pa² for 0.25 s, in hours.
             root.todayDose += 4e-10 * Math.pow(10, level / 10) * (0.25 / 3600);
         }
+    }
+
+    // A new day: yesterday goes into the week's list, and is counted there
+    // only. The day turns with nothing playing too.
+    function turn() {
+        const key = root.dayKey(new Date());
+        if (key === root.day)
+            return;
+        const was = root.day, dose = root.todayDose;
+        root.todayDose = Number(root.days[key] ?? 0);
+        if (was !== "") {
+            const all = Object.assign({}, root.days);
+            all[was] = dose;
+            root.days = all;
+        }
+        root.day = key;
+        if (was !== "")
+            root.store();
     }
 
     // ── The message at 100% (once a day while above it), and a way down.
@@ -120,6 +134,7 @@ Singleton {
         if (!root.over || ShellState.retired || root.toldDay === root.day)
             return;
         root.toldDay = root.day;
+        root.store();
         Quickshell.execDetached(["notify-send", "-a", "SparkFrost", "-i", "audio-volume-high", I18n.t("hearDoseTitle"), I18n.t("hearDoseBody")]);
     }
     // 10 dB down: the cubic volume times 10^(-10/60).
@@ -179,8 +194,11 @@ Singleton {
 
     // ── The week on disk.
     readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/sparkfrost"
+    // Not before it was read, nor over one that is there and would not open.
+    property bool loaded: false
+    property bool sealed: false
     function store() {
-        if (ShellState.retired)
+        if (ShellState.retired || root.sealed || !root.loaded)
             return;
         const all = Object.assign({}, root.days);
         if (root.day !== "")
@@ -189,32 +207,48 @@ Singleton {
         const keep = {};
         const now = new Date();
         for (let i = 0; i < 7; i++) {
-            const k = root.dayKey(new Date(now.getTime() - i * 86400000));
+            const k = root.dayKey(root.before(now, i));
             if (all[k] !== undefined)
                 keep[k] = all[k];
         }
         root.days = keep;
         saved.days = keep;
         saved.crest = root.crest;
+        saved.told = root.toldDay;
         file.writeAdapter();
     }
     Timer {
         interval: 60000
         repeat: true
         running: root.measuring
-        onTriggered: root.store()
+        onTriggered: {
+            root.turn();
+            root.store();
+        }
     }
     FileView {
         id: file
         path: root.stateDir + "/hearing.json"
         printErrors: false
+        onLoadFailed: error => {
+            root.sealed = error !== FileViewError.FileNotFound;
+            root.loaded = true;
+        }
         onLoaded: {
+            root.sealed = false;
+            root.loaded = true;
+            try {
+                JSON.parse(file.text());
+            } catch (e) {
+                Quickshell.execDetached(["cp", "-p", file.path, file.path + ".broken"]);
+            }
             const days = Object.assign({}, saved.days ?? {});
             // Before 0.57.3 the peak itself was summed.
             if (saved.crest !== root.crest)
                 for (const k in days)
                     days[k] = Number(days[k]) * Math.pow(10, (saved.crest - root.crest) / 10);
             saved.crest = root.crest;
+            root.toldDay = saved.told;
             root.days = days;
             if (root.day !== "")
                 root.todayDose = Math.max(root.todayDose, Number(root.days[root.day] ?? 0));
@@ -223,6 +257,7 @@ Singleton {
             id: saved
             property var days: ({})
             property real crest: 0
+            property string told: ""
         }
     }
     Connections {

@@ -214,6 +214,9 @@ def layers(pack, scene, W, H):
             continue
 
 
+PIPES = ((b"\x89PNG", "png_pipe"), (b"\xff\xd8\xff", "jpeg_pipe"), (b"GIF8", "gif"), (b"BM", "bmp_pipe"), (b"DDS ", "dds_pipe"), (b"RIFF", "webp_pipe"))
+
+
 def main(path, out):
     pack = Pack(path)
     scene = pack.json("scene.json")
@@ -224,6 +227,8 @@ def main(path, out):
     s = min(1.0, WIDE / W)
     cw, ch = int(W * s) // 2 * 2, int(H * s) // 2 * 2
     tmp = tempfile.mkdtemp(prefix="sparkfrost-")
+    # Under another name until it is whole.
+    half = os.path.join(os.path.dirname(out), "." + os.path.basename(out))
     try:
         args, chain, last, n, covered = [], ["color=black:s=%dx%d,format=rgba[v0]" % (cw, ch)], "v0", 0, 0.0
         for kind, raw, w, h, iw, ih, x, y, dw, dh, alpha in layers(pack, scene, W, H):
@@ -234,10 +239,16 @@ def main(path, out):
                 continue
             if kind == "mp4":
                 if over > 0.6:
-                    with open(out + ".mp4", "wb") as f:
+                    with open(half + ".mp4", "wb") as f:
                         f.write(raw)
+                    os.replace(half + ".mp4", out + ".mp4")
                     print(out + ".mp4", end="")
                     return
+                continue
+            # Named by what it begins with: ffmpeg is not left to guess what a
+            # file from somebody else's wallpaper is.
+            shape = "dds_pipe" if kind.startswith("DXT") else next((p for m, p in PIPES if raw.startswith(m)), None)
+            if kind != "rgba" and not shape:
                 continue
             name = os.path.join(tmp, "%d.%s" % (n, "dds" if kind.startswith("DXT") else "bin"))
             with open(name, "wb") as f:
@@ -246,6 +257,8 @@ def main(path, out):
                 if len(raw) != w * h * 4:
                     continue
                 args += ["-f", "rawvideo", "-pix_fmt", "rgba", "-s", "%dx%d" % (w, h)]
+            else:
+                args += ["-f", shape]
             args += ["-i", name]
             flip = (",hflip" if dw < 0 else "") + (",vflip" if dh < 0 else "")
             chain.append("[%d:v]format=rgba,crop='min(iw,%d)':'min(ih,%d)':0:0,scale=%d:%d%s,colorchannelmixer=aa=%.3f[l%d]" % (n, iw, ih, tw, th, flip, alpha, n))
@@ -257,12 +270,16 @@ def main(path, out):
                 break
         if covered < 0.5:
             return
-        made = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y"] + args + ["-filter_complex", ";".join(chain), "-map", "[%s]" % last, "-frames:v", "1", "-q:v", "2", "-pix_fmt", "yuvj444p", out + ".jpg"], stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=60)
+        made = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y"] + args + ["-filter_complex", ";".join(chain), "-map", "[%s]" % last, "-frames:v", "1", "-q:v", "2", "-pix_fmt", "yuvj444p", half + ".jpg"], stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=60)
         if os.environ.get("SCENEPIC_DEBUG"):
             sys.stderr.write("%d layers %s\n" % (n, made.stderr.decode()[-300:]))
-        if made.returncode == 0 and os.path.getsize(out + ".jpg") > 0:
+        if made.returncode == 0 and os.path.getsize(half + ".jpg") > 0:
+            os.replace(half + ".jpg", out + ".jpg")
             print(out + ".jpg", end="")
     finally:
+        for end in (".mp4", ".jpg"):
+            if os.path.exists(half + end):
+                os.remove(half + end)
         shutil.rmtree(tmp, ignore_errors=True)
 
 

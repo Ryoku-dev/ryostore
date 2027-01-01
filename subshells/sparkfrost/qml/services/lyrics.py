@@ -23,6 +23,7 @@ import bisect
 import concurrent.futures
 import difflib
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -88,7 +89,10 @@ def choose(hits, title, artist, seconds):
     good = [h for h in hits if isinstance(h, dict) and same_song(h, title, artist)]
 
     def off(h):
-        return abs(float(h.get("duration") or 0) - seconds) if seconds > 0 else 0
+        try:
+            return abs(float(h.get("duration") or 0) - seconds) if seconds > 0 else 0
+        except (TypeError, ValueError):
+            return abs(seconds)
 
     # An exact title before one that only holds it.
     good.sort(key=lambda h: (flat(h.get("trackName")) != flat(title), off(h)))
@@ -522,31 +526,35 @@ def get(cache, folder, song, seconds, video, pairs):
             if result:
                 break
         lost = False
-    except (OSError, ValueError):
+    except (OSError, ValueError, http.client.HTTPException):
         lost = True
     try:
         result = from_video(result, video, seconds)
-    except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError):
-        pass
-    if lost and not result:
+    except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError, http.client.HTTPException):
+        lost = True
+    if lost and (not result or result.get("kind") == "none"):
         return {"kind": "offline", "lines": []}
     result = dict({"from": "web"}, **(result or {"kind": "none", "lines": []}))
     result.pop("off", None)
-    return keep(cache, path, result)
+    # With the service out of reach this is the second best: not for good.
+    return dict(result, lost=True) if lost else keep(cache, path, result)
 
 
 def read(cache, folder, song, seconds, video, pairs):
     """After a "get" that had "more": what is written on the video."""
     found = get(cache, folder, song, seconds, video, pairs)
-    name = found.pop("more", "")
+    name, lost = found.pop("more", ""), found.get("lost", False)
     if not re.fullmatch(r"[\w-]{11}", str(name)):
         return found
     try:
         found = read_video(found, name, seconds) or found
-    except (OSError, ValueError, TypeError, statistics.StatisticsError, subprocess.SubprocessError):
-        pass
+    except (OSError, ValueError, TypeError, statistics.StatisticsError, subprocess.SubprocessError, http.client.HTTPException):
+        # Cut short: it says nothing about the video, so it is tried again.
+        return found
     # Looked at once: not again the next time it plays.
     found.pop("far", None)
+    if found.pop("lost", False) or lost:
+        return found
     return keep(cache, place(cache, seconds, video, pairs), found)
 
 
@@ -566,7 +574,7 @@ def main():
         signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
         work = read if args[0] == "read" else get
         answer = work(args[1], args[2], args[3], float(args[4] or 0), (args[5], args[6]), pairs)
-        print(json.dumps({k: v for k, v in answer.items() if k != "far"}, ensure_ascii=False))
+        print(json.dumps({k: v for k, v in answer.items() if k not in ("far", "lost")}, ensure_ascii=False))
 
 
 main()

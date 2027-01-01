@@ -152,7 +152,7 @@ void main() {
         float hair = eNoise(vec2(along * 2.6 - since * 0.8, back * 210.0)) * 0.65 + eNoise(vec2(along * 7.0, back * 520.0)) * 0.35;
         float depth = 0.105 * bow * (0.35 + 0.65 * smoothstep(0.0, 0.25, since));
         float wake = smoothstep(0.40, 0.74, hair + 0.22 * (1.0 - back / depth)) * smoothstep(0.0, 0.004, back) * smoothstep(depth, 0.0, back) * body * exp(-max(passed, 0.0) * 4.6);
-        o = over(o, mix(accent.rgb, shifted(vec3(1.0, 0.86, 0.72), shift), exp(-back * 60.0)), wake * 0.62);
+        o = over(o, mix(accent.rgb, shifted(vec3(1.0, 0.86, 0.72), shift), exp(-max(back, 0.0) * 60.0)), wake * 0.62);
         o += vec4(mix(accent.rgb, shifted(vec3(1.0, 0.72, 0.50), shift), cool * 0.6), 0.35) * exp(-abs(l) * 46.0) * body * cool * 0.62;
         o = mix(o, vec4(1.0, 0.98, 0.94, 1.0), hot);
         for (int j = 0; j < 16; j++) {

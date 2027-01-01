@@ -11,6 +11,11 @@ Item {
     readonly property bool there: view.hasContent
     readonly property real ratio: view.hasContent && view.sourceSize.height > 0 ? view.sourceSize.width / view.sourceSize.height : 0
 
+    // The page is shown again with the picture of last time.
+    property int looks: 0
+    onLooksChanged: if (view.hasContent && !root.live)
+        view.captureFrame()
+
     ScreencopyView {
         id: view
         readonly property real shape: root.ratio || 1.6

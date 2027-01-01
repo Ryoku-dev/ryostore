@@ -116,13 +116,24 @@ function byAppId(appid) {
 
 // The first game whose words appear in any of these names (an executable,
 // a window class, a window title), or null.
+// "civilization vi" is not "civilization vii": a number goes to its end.
+function holds(text, word) {
+    const at = text.indexOf(word);
+    // A launcher is not its game; Unreal's own ending is the name of many.
+    if (at < 0 || /launcher(\.exe)?\s*$/.test(text))
+        return false;
+    if (word === "client-win64-shipping" && /[^\s\/\\]/.test(text[at - 1] ?? " "))
+        return false;
+    const next = text[at + word.length] ?? "";
+    return !(/\d$/.test(word) && /\d/.test(next) || /[ivx]$/.test(word) && /[ivx]/.test(next));
+}
 function byWords(names) {
     const hay = names.filter(n => n).map(n => String(n).toLowerCase());
     if (hay.length === 0)
         return null;
     for (const g of games) {
         for (const w of g.words) {
-            if (hay.some(h => h.includes(w)))
+            if (hay.some(h => holds(h, w)))
                 return g;
         }
     }

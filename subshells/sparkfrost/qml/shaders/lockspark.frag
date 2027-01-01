@@ -295,7 +295,7 @@ void main() {
     float k = turn * 60.0, near = abs(fract(k + 0.5) - 0.5) * TAU / 60.0 * r;
     float five = step(abs(fract(floor(k + 0.5) / 5.0 + 0.001)), 0.01);
     float tick = clamp(1.0 - near * unit, 0.0, 1.0) * smoothstep(0.0, e, r - R - 0.010) * smoothstep(0.0, e, R + 0.020 + 0.008 * five - r);
-    float past = step(floor(k + 0.5), minute + 0.01);
+    float past = step(mod(floor(k + 0.5), 60.0), minute + 0.01);
     c += (warm * past * 0.85 + ice * (1.0 - past) * 0.30) * tick * drawn;
     // Light flowing round the ring; two broken arcs turning against each other.
     float flow = 0.62 + 0.38 * sin(a * 3.0 - t * 0.9) * sin(a * 2.0 + t * 0.5);

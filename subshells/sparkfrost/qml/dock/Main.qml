@@ -44,7 +44,7 @@ Item {
     // Only a window over the whole screen keeps it away; beside a maximized
     // one it comes to the pointer as anywhere else.
     readonly property bool full: Compositor.covers(root.output)
-    readonly property bool wanted: root.stageEditing || !Docked.hides || (!root.full && (near.hovered || plate.held || root.pop !== null || Docked.showEmpty && Docked.bare(root.output)))
+    readonly property bool wanted: root.stageEditing || ShellState.windowsOn !== root.output && (!Docked.hides || (!root.full && (near.hovered || plate.held || root.pop !== null || Docked.showEmpty && Docked.bare(root.output))))
     // Shown at first, so that one knows it is there; then it goes as asked.
     property bool out: true
     Timer {
@@ -251,16 +251,26 @@ Item {
         what: root.pop
         clear: plate.depth + Docked.gap + 10
         dockLength: plate.length
+        // Beside the bar a dock that stays has less than the whole height.
+        shift: root.upright && !Docked.hides && win.height > 0 ? Math.max(0, (root.screen?.height ?? win.height) - win.height) / 2 / root.zoom : 0
         onDismissed: root.pop = null
     }
     Connections {
         target: ShellState
+        // The launcher, the wallpapers, the power menu, the guide.
+        function onFronted() {
+            root.pop = null;
+        }
         function onOpenPanelChanged() {
             if (ShellState.openPanel !== "")
                 root.pop = null;
         }
         function onSettingsOpenChanged() {
             if (ShellState.settingsOpen)
+                root.pop = null;
+        }
+        function onWindowsOnChanged() {
+            if (ShellState.windowsOn !== "")
                 root.pop = null;
         }
     }

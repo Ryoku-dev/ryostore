@@ -31,11 +31,16 @@ Row {
     // The drives that show: mounted ones, less those left out.
     readonly property var barDrives: Storage.drives.filter(d => d.total > 0 && !(Settings.o.hiddenDrives ?? []).includes(d.name))
     readonly property bool watchDrives: Settings.o.statDrives && !ShellState.quiet
-    onWatchDrivesChanged: Storage.watch(root.watchDrives)
-    Component.onCompleted: if (root.watchDrives)
-        Storage.watch(true)
-    Component.onDestruction: if (root.watchDrives)
-        Storage.watch(false)
+    property bool watches: false
+    function tend(on) {
+        if (root.watches === on)
+            return;
+        root.watches = on;
+        Storage.watch(on);
+    }
+    onWatchDrivesChanged: root.tend(root.watchDrives)
+    Component.onCompleted: root.tend(root.watchDrives)
+    Component.onDestruction: root.tend(false)
 
     // How lively an arrow is for a rate in bytes a second: still under
     // 2 kB/s, quicker with every tenfold.
@@ -203,6 +208,8 @@ Row {
             active: entry.open
             k: entry.k
             label: entry.label
+            opens: entry.panel
+            on: entry.host?.screen ?? null
             onClicked: x => entry.toggle(x)
 
             Arrow {

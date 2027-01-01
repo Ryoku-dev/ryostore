@@ -24,6 +24,7 @@ Singleton {
     // The files found, newest first: { path, name }.
     property var found: []
     property var before: null
+    property var brought: []
 
     function now() {
         return {
@@ -50,14 +51,18 @@ Singleton {
     function undo() {
         if (!root.before)
             return;
-        root.put(root.before);
+        // Only what the file brought leaves; tags made since then stay.
+        const was = root.before;
+        root.put(Object.assign({}, was, {
+            tags: was.tags.concat(Array.from(Settings.o.tags ?? []).filter(t => !root.brought.includes(t.id) && !was.tags.some(x => x.id === t.id)))
+        }));
         root.before = null;
         root.note = "";
     }
     // Worn as the file says. A tag you already have is not added again.
     function wear(s) {
         const was = root.now();
-        const all = was.tags.slice();
+        const all = was.tags.slice(), brought = [];
         const ids = s.tags.map(t => {
             const same = all.find(x => Tags.same(x, t));
             if (same)
@@ -66,6 +71,7 @@ Singleton {
                 id: Tags.newId()
             }));
             all.push(made);
+            brought.push(made.id);
             return made.id;
         });
         root.put({
@@ -79,6 +85,7 @@ Singleton {
             ribbonWords: s.ribbonWords
         });
         root.before = was;
+        root.brought = brought;
     }
 
     function save() {

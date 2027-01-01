@@ -125,6 +125,7 @@ Item {
         anchors.centerIn: parent
         width: Math.max(root.boxW + 140, 420)
         height: content.implicitHeight + 40
+        scale: Math.min(1, (root.height - 16) / Math.max(1, plate.height), (root.width - 16) / Math.max(1, plate.width))
         color: Theme.panel
         border.width: 1
         border.color: Theme.hairline

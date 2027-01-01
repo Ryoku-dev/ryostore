@@ -58,7 +58,7 @@ ListRow {
 
         Txt {
             width: parent.width
-            text: root.notification?.appName ?? ""
+            text: root.notification?.appName || I18n.t("notification")
             font.pixelSize: 11
             weight: Font.Medium
             color: Theme.gold

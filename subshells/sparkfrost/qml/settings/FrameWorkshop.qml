@@ -269,14 +269,20 @@ Column {
                 Btn {
                     ends: false
                     id: del
-                    property bool armed: false
+                    property string asked: ""
+                    readonly property bool armed: del.asked !== "" && del.asked === String(own.d?.id ?? "")
+                    Timer {
+                        interval: 5000
+                        running: del.armed
+                        onTriggered: del.asked = ""
+                    }
                     text: del.armed ? I18n.t("confirm") : I18n.t("frameDelete")
                     primary: del.armed
                     onClicked: {
                         if (del.armed)
                             Frames.remove(own.d.id);
                         else
-                            del.armed = true;
+                            del.asked = String(own.d?.id ?? "");
                     }
                 }
             }

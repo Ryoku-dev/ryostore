@@ -8,13 +8,13 @@ function fold(s) {
 }
 // One folded letter for each letter, so found places fit the shown name.
 function letters(s) {
-    return Array.from(String(s ?? "")).map(c => fold(c)[0] ?? " ");
+    return [...String(s ?? "")].map(c => fold(c)[0] ?? " ");
 }
 
 // How well `name` answers `query` (both folded): { score 0..100, marks } or
 // null. marks are the places of the letters found.
 function match(query, name) {
-    const q = Array.from(query), n = letters(name);
+    const q = [...query], n = letters(name);
     if (q.length === 0 || n.length === 0)
         return null;
     const text = n.join("");
@@ -106,8 +106,10 @@ function warmth(n, days) {
 
 // A sum with + - * / % ^ and brackets, worked out here: a number, or null
 // when it is not one (or only a bare number). Never evaluated as code.
-function sum(text) {
-    const s = String(text).replace(/\s+/g, "").replace(/,/g, ".").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/\*\*/g, "^").replace(/([\d.)π])(?=[(√π])/g, "$1*").replace(/([)π])(?=[\d.])/g, "$1*").replace(/π/g, "(" + Math.PI + ")");
+// "1,234,567" and "1,234.5" group by thousands everywhere; "1,000" only where
+// the comma is not the decimal mark (`comma`).
+function sum(text, comma) {
+    const s = String(text).replace(/\s+/g, "").replace(/(^|[^\d.,])(\d{1,3}(?:,\d{3})+)(\.\d+)?(?![\d.,])/g, (all, before, whole, part) => part || !comma || whole.split(",").length > 2 ? before + whole.replace(/,/g, "") + (part ?? "") : all).replace(/,/g, ".").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/\*\*/g, "^").replace(/([\d.)π])(?=[(√π])/g, "$1*").replace(/([)π])(?=[\d.])/g, "$1*").replace(/π/g, "(" + Math.PI + ")");
     if (s === "" || s.length > 200 || !/^[0-9.+\-*\/%^()√]+$/.test(s) || !/\d/.test(s) || !(/[+\-*\/%^]/.test(s.slice(1)) || /[√(]/.test(s)))
         return null;
     let i = 0, depth = 0;
@@ -188,7 +190,7 @@ function marked(name, marks, color) {
     for (const m of marks ?? [])
         on[m] = true;
     let out = "", open = false;
-    Array.from(String(name ?? "")).forEach((c, i) => {
+    [...String(name ?? "")].forEach((c, i) => {
         if (on[i] && !open)
             out += `<font color="${color}">`;
         if (!on[i] && open)
@@ -285,7 +287,8 @@ function readLibrary(text) {
         }
         if (head[0] === "have") {
             const list = Array.isArray(doc) ? doc : (Array.isArray(doc?.installed) ? doc.installed : Object.keys(doc ?? {}));
-            have[head[1]] = list.map(x => String(typeof x === "string" ? x : (x?.appName ?? x?.app_name ?? x?.id ?? "")));
+            // Heroic may be here twice, its own and the Flatpak.
+            have[head[1]] = (have[head[1]] ?? []).concat(list.map(x => String(typeof x === "string" ? x : (x?.appName ?? x?.app_name ?? x?.id ?? ""))));
         } else if (head[0] === "heroic") {
             shelves.push([head[1], doc?.library ?? doc?.games ?? []]);
         }
@@ -294,7 +297,7 @@ function readLibrary(text) {
     for (const [runner, list] of shelves)
         for (const g of Array.isArray(list) ? list : []) {
             const id = String(g?.app_name ?? "");
-            if (id === "" || !g.title || g.install?.is_dlc || !(have[runner]?.includes(id) || (runner === "sideload" && g.is_installed !== false)))
+            if (id === "" || games.some(o => o.key === "heroic:" + runner + ":" + id) || !g.title || g.install?.is_dlc || !(have[runner]?.includes(id) || (runner === "sideload" && g.is_installed !== false)))
                 continue;
             games.push({
                 key: "heroic:" + runner + ":" + id,
