@@ -91,6 +91,14 @@
       "source": "data/settings/minflair-settings.json"
     },
     {
+      "destination": "data/upstream/UPDATE.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd6d2a796eedc58eb2569ab78790fa867e7eabd76b0a562686322aa6a9fd6322",
+      "size": 1844,
+      "source": "data/upstream/UPDATE.md"
+    },
+    {
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
@@ -102,8 +110,8 @@
       "destination": "data/upstream/credits.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ee185779c8f9f571a199a13a940b6a8820397cdc8bb3835395f0c17e125cabaf",
-      "size": 57096,
+      "sha256": "c9a7386d6a1ae6b237ef0167582a75da77f6d3f288593e07cd6eb463f117273b",
+      "size": 58662,
       "source": "data/upstream/credits.json"
     },
     {
@@ -118,7 +126,7 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a754a40e418f20f228e9c6dc8d19ef706d7971e73e1ec0ec561d051ea3ccccc9",
+      "sha256": "2f1daa25633fbef793adf295d02c700c21fe8e1cb067a040e68c55659d1077fa",
       "size": 14167,
       "source": "data/upstream/integration.json"
     },
@@ -126,15 +134,23 @@
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "76ea9585cc6ec7209e79157acea4b0b3dc92a9583b7d859a9427adc92ea10831",
+      "sha256": "7f90fc9e6d84781ebf8d6f33d0902ebd4bd368c7cc1eea04ebdfe505d11e13f2",
       "size": 156698,
       "source": "data/upstream/lock.json"
+    },
+    {
+      "destination": "data/upstream/report.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "094036ab39189109751a2df82cbe760af4a3f62412d85edabf639ea643a88b19",
+      "size": 5758,
+      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "d61366d32e783875afa074028642c275b4d0a19e1b2174a29d078d5c86602b71",
+      "sha256": "c9aff93210cf117dd1da9fd2acdeab7776798d59934c4fdd0190e781744a93cb",
       "size": 2647,
       "source": "item.toml"
     },
@@ -518,7 +534,7 @@
       "destination": "qml/Core/Constants.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4b644f6019a3983efd6df81f463c30982dac030f1624c604385e012f9c2209d1",
+      "sha256": "d6a5ff79244fca6b81eaeef2aa40888084f202ca10cf92abcb4f7c2f5095c482",
       "size": 5585,
       "source": "qml/Core/Constants.qml"
     },
@@ -4480,7 +4496,7 @@
       ]
     },
     "desktop": {
-      "bytes": 2607746,
+      "bytes": 2616914,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/minflair-default-light.json",
@@ -4490,11 +4506,13 @@
         "data/presets/minflair-default.json",
         "data/presets/minflair-light.json",
         "data/settings/minflair-settings.json",
+        "data/upstream/UPDATE.md",
         "data/upstream/contributions.json",
         "data/upstream/credits.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
+        "data/upstream/report.json",
         "preview.webp",
         "qml/Core/Components/ActionMenu.qml",
         "qml/Core/Components/AnimatedMinflair.qml",
@@ -5892,5 +5910,5 @@
     "settingsWindow": "qml/extras/SettingsController.qml",
     "standaloneBar": true
   },
-  "version": "1.3.0"
+  "version": "1.3.1"
 }

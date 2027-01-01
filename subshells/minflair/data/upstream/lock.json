@@ -361,11 +361,11 @@
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Constants.qml": {
-      "blob": "c1d1355f79170e54c6b67f2ec60fb18b60217163",
+      "blob": "bac9b3eb9ed87aa1484136c42a7d31541fc90b0f",
       "path": "config/quickshell/Core/Constants.qml",
-      "sha256": "85e055723817a1113eedfb6a7d1b235b9a451ea46fb668c2a601e7d310c3762c",
-      "since": "a0ac6e7990e40d3624ab02426b2032b0ec1235d9",
-      "transformed": "4b644f6019a3983efd6df81f463c30982dac030f1624c604385e012f9c2209d1",
+      "sha256": "b3dd133f62a0a5088d2294c3a42ff4c368ef445374a2252d459aa7e6d7702c0e",
+      "since": "3307dceb2c4bd182d21dbf04a0a79f7ef7df0328",
+      "transformed": "d6a5ff79244fca6b81eaeef2aa40888084f202ca10cf92abcb4f7c2f5095c482",
       "upstream": "t4lentles5/minflair"
     },
     "qml/Core/Services/AppState.qml": {
