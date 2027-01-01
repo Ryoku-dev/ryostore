@@ -178,13 +178,6 @@
     },
     {
       "rule": "edition.distro_tool",
-      "path": "subshells/minflair/qml/Modules/Launcher/Components/LauncherCommands.qml",
-      "sha256": "9e9f97d0470d4891c348c1807a42b23e449699c26744284e603aab365f7883cc",
-      "reason": "Package tool names are multilingual search tags for the launcher.",
-      "expires": "2027-06-13"
-    },
-    {
-      "rule": "edition.distro_tool",
       "path": "subshells/python/qml/bar/BarModuleRegistry.qml",
       "sha256": "d65dd049d8837162544628b1decbbac39febd55b099c570e48a4fbcc60c4768a",
       "reason": "Pacman is the identifier for a visual bar style.",
@@ -559,6 +552,20 @@
       "path": "subshells/ii-p3drovfx/qml/apps/programs/components/ProgramsStyle.qml",
       "sha256": "a9f8590db522dac186b631cd8522d4a2a13eff6e92890b60d2226f2e5cec450e",
       "reason": "The label shown for a program that came from a package tool; nothing is run.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/minflair/qml/Modules/Launcher/Components/LauncherCommands.qml",
+      "sha256": "12f965e3cac81dbf3aaf293a74df17caaa731ebef1b883c63c1f285bf40d40cc",
+      "reason": "Package tool names are multilingual search tags for the launcher.",
+      "expires": "2027-06-13"
+    },
+    {
+      "rule": "edition.distro_tool",
+      "path": "subshells/minflair/qml/Modules/PackageManager/scripts/search_packages.py",
+      "sha256": "effe11b294f22a6d65ed2a50b2e3b4d33bc1a6137ae90951f05bc1be223bf0bc",
+      "reason": "Read-only package queries for minflair's package window; installs and removals go through ryoku-pkg-* in a terminal.",
       "expires": "2027-06-13"
     }
   ]
