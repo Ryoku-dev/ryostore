@@ -30,8 +30,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a10d54a4922abb40b9c4d02d36b6c604e7d6ece2830d897ea5ee9341d35e813a",
-      "size": 37918,
+      "sha256": "0d1d773e06c91fcb6855acfc8ced079c16071782cb0bbd3a3f1a4f2d0527a064",
+      "size": 38365,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "25641aa41b31a9ac1c388a22d8b7069fb56a0b80209bf0d161ad40bf1c8ebd1e",
-      "size": 73779,
+      "sha256": "61a9a796dc679d98e8f45d2908292ae84558d9331dd7b807d24df51a648190fb",
+      "size": 75289,
       "source": "data/keybindings.json"
     },
     {
@@ -4480,7 +4480,7 @@
       ]
     },
     "desktop": {
-      "bytes": 2605789,
+      "bytes": 2607746,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/minflair-default-light.json",

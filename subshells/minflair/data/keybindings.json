@@ -2078,6 +2078,54 @@
       ],
       "path": "qml/Core/Windows/AppWindow.qml",
       "sha256": "0af14ed09c24e249bf283b9cbc8a53876f41fd16f1ee6dd1cbedefab5c4458cf"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "e67e0d1756159115",
+          "line": 181,
+          "source": "qml/Modules/PackageManager/PackageManager.qml"
+        },
+        {
+          "chord": "CTRL+I",
+          "definition": "sequence: \"Ctrl+I\"",
+          "id": "cdf80cdf2e15ef6b",
+          "line": 183,
+          "source": "qml/Modules/PackageManager/PackageManager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "033b75c2effd3293",
+          "line": 194,
+          "source": "qml/Modules/PackageManager/PackageManager.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "3db23e4f0c05f012",
+          "line": 196,
+          "source": "qml/Modules/PackageManager/PackageManager.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "bba4e2f6660d6a03",
+          "line": 200,
+          "source": "qml/Modules/PackageManager/PackageManager.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "3d7b543cfd170de9",
+          "line": 202,
+          "source": "qml/Modules/PackageManager/PackageManager.qml"
+        }
+      ],
+      "path": "qml/Modules/PackageManager/PackageManager.qml",
+      "sha256": "f8dd7e58ee68f102239b37b3bc3f335dd4c050935478b3a19958152d3e3576f2"
     }
   ]
 }
