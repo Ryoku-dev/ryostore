@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Clip Deck"
+description = "CharMesh clipboard history vault with gliding filter tabs, search, image previews, pinning, delete, and instant re-copy."
+preview = "qml/components/clipboard/pyromaniac-clipboard/Preview.qml"

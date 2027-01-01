@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "store": "item",
+  "pages": [
+    {
+      "id": "pyromaniac-general",
+      "title": "Pyromaniac",
+      "icon": "preferences-desktop-theme",
+      "sections": [
+        { "id": "city", "title": "Left City Sidebar" },
+        { "id": "bar", "title": "Top Bar & Desk" },
+        { "id": "launcher", "title": "Launcher & 3D" },
+        { "id": "theme", "title": "Theme & Motion" }
+      ],
+      "rows": [
+        {
+          "id": "cityEnabled",
+          "section": "city",
+          "label": "Show city sidebar",
+          "control": "toggle",
+          "key": "cityEnabled",
+          "default": true
+        },
+        {
+          "id": "cityAutohide",
+          "section": "city",
+          "label": "City sidebar autohide",
+          "control": "toggle",
+          "key": "cityAutohide",
+          "default": true
+        },
+        {
+          "id": "cityWidth",
+          "section": "city",
+          "label": "City sidebar width",
+          "control": "segmented",
+          "key": "cityWidth",
+          "default": 360,
+          "options": [
+            { "value": 240, "label": "240 px" },
+            { "value": 300, "label": "300 px" },
+            { "value": 360, "label": "360 px" }
+          ]
+        },
+        {
+          "id": "cityPixel",
+          "section": "city",
+          "label": "City pixel size",
+          "control": "segmented",
+          "key": "cityPixel",
+          "default": 4,
+          "options": [
+            { "value": 2, "label": "2 px" },
+            { "value": 3, "label": "3 px" },
+            { "value": 4, "label": "4 px" }
+          ]
+        },
+        {
+          "id": "cityTicker",
+          "section": "city",
+          "label": "City scanner ticker in bar",
+          "control": "toggle",
+          "key": "cityTicker",
+          "default": true
+        },
+        {
+          "id": "cityFollowsPalette",
+          "section": "city",
+          "label": "City follows wallpaper palette",
+          "control": "toggle",
+          "key": "cityFollowsPalette",
+          "default": true
+        },
+        {
+          "id": "barAutohide",
+          "section": "bar",
+          "label": "Top bar autohide",
+          "control": "toggle",
+          "key": "barAutohide",
+          "default": false
+        },
+        {
+          "id": "clock24",
+          "section": "bar",
+          "label": "24-hour clock",
+          "control": "toggle",
+          "key": "clock24",
+          "default": true
+        },
+        {
+          "id": "screencopy",
+          "section": "bar",
+          "label": "Live window previews in overview",
+          "control": "toggle",
+          "key": "screencopy",
+          "default": true
+        },
+        {
+          "id": "launcherIntro",
+          "section": "launcher",
+          "label": "Launcher intro",
+          "control": "segmented",
+          "key": "launcherIntro",
+          "default": "full",
+          "options": [
+            { "value": "full", "label": "Full" },
+            { "value": "quick", "label": "Quick" },
+            { "value": "off", "label": "Off" }
+          ]
+        },
+        {
+          "id": "launcherSpeed",
+          "section": "launcher",
+          "label": "Launcher animation speed",
+          "control": "segmented",
+          "key": "launcherSpeed",
+          "default": 150,
+          "options": [
+            { "value": 50, "label": "0.5×" },
+            { "value": 100, "label": "1×" },
+            { "value": 150, "label": "1.5×" },
+            { "value": 200, "label": "2×" }
+          ]
+        },
+        {
+          "id": "stagePixel",
+          "section": "launcher",
+          "label": "3D prop pixel size",
+          "control": "segmented",
+          "key": "stagePixel",
+          "default": 4,
+          "options": [
+            { "value": 2, "label": "2 px" },
+            { "value": 3, "label": "3 px" },
+            { "value": 4, "label": "4 px" }
+          ]
+        },
+        {
+          "id": "paletteMode",
+          "section": "theme",
+          "label": "Wallpaper palette (matugen)",
+          "control": "segmented",
+          "key": "paletteMode",
+          "default": "accent",
+          "options": [
+            { "value": "pyro", "label": "Pyro" },
+            { "value": "accent", "label": "Accent" },
+            { "value": "full", "label": "Full" }
+          ]
+        },
+        {
+          "id": "ditherIcons",
+          "section": "theme",
+          "label": "15-colour PS2 icon palette",
+          "control": "toggle",
+          "key": "ditherIcons",
+          "default": true
+        },
+        {
+          "id": "reducedMotion",
+          "section": "theme",
+          "label": "Reduce motion",
+          "control": "toggle",
+          "key": "reducedMotion",
+          "default": false
+        }
+      ]
+    }
+  ]
+}

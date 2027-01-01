@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Pyromaniac Dock"
+description = "Floating low-poly char-mesh dock with chamfered bone app tiles, Bayer-dithered pixel icons, a unified gliding ember flame, hover tooltips, autohide peek rail, and a PS2 right-click menu."
+preview = "qml/components/dock/pyromaniac-dock/Preview.qml"

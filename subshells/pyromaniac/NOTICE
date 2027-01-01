@@ -1,0 +1,44 @@
+Pyromaniac
+Copyright (C) 2026 dodo986
+https://github.com/dodo986
+https://github.com/Ryoku-dev/ryostore/tree/unstable-dev/subshells/pyromaniac
+
+Released under the GNU General Public License version 3 (GPL-3.0-only, see LICENSE),
+with the additional terms below.
+
+
+Additional terms (GNU GPL version 3, section 7)
+
+These terms cover what dodo986 wrote here. Work by other people in it keeps its own
+authors and licence. You may still run, study, change and share all of it under the GPL.
+
+1. Keep the credit (section 7(b)).
+   Every copy and every modified version keeps this NOTICE and the copyright lines.
+   A modified version, or a work that copies parts of this one, also shows this line in
+   its README and in any about or credits screen it has:
+
+     Based on Pyromaniac by dodo986, made for Ryoku (https://github.com/Ryoku-dev/ryostore/tree/unstable-dev/subshells/pyromaniac)
+
+2. Say that you changed it (section 7(c)).
+   A modified version is clearly marked as modified. Nobody presents this work, or a
+   changed copy of it, as their own original.
+
+
+Bundled Fonts & Third-Party Assets
+----------------------------------
+
+1. Archivo (Variable: wdth, wght)
+   - File: qml/assets/fonts/Archivo-wdth-wght.ttf
+   - License: SIL Open Font License 1.1 (qml/assets/fonts/OFL-Archivo.txt)
+   - Author / Source: Omnibus-Type / Google Fonts (https://github.com/Omnibus-Type/Archivo)
+   - SHA-256: 0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053
+
+2. Departure Mono (Regular)
+   - File: qml/assets/fonts/DepartureMono-Regular.otf
+   - License: SIL Open Font License 1.1 (qml/assets/fonts/OFL-DepartureMono.txt)
+   - Author / Source: Helena Zhang (https://departuremono.com / https://github.com/rektdeckard/departure-mono)
+   - SHA-256: 4d53f663155cf8bf7ffc8e688776e719625f7bbb80a8d90073438b249261a2e0
+
+3. Visual Assets
+   - qml/assets/ryoku-logo.png: Ryoku logo used by the Burn Lock screen.
+   - qml/assets/hand.png: hand illustration used by the Burning Hand wallpaper picker.

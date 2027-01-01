@@ -14,8 +14,8 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "bb963b614e69d703dff34ebc2ea5b284cd27d6c3e7a8a90947bafe8a3d3f34cb",
-      "size": 731,
+      "sha256": "daf7a6f5c1a3bed5362bf9e2d686a8b18a9bf9efd42c1a03f6194ed77b06661b",
+      "size": 1792,
       "source": "NOTICE"
     },
     {
@@ -2294,7 +2294,7 @@
   "id": "internet-angel",
   "parts": {
     "bar": {
-      "bytes": 6945524,
+      "bytes": 6946585,
       "files": [
         "qml/components/bar/internet-angel/Main.qml",
         "qml/modules/bar/TrayMenuPopout.qml",
@@ -2346,7 +2346,7 @@
       ]
     },
     "cheatsheet/internet-angel-cheatsheet": {
-      "bytes": 6737105,
+      "bytes": 6738166,
       "files": [
         "qml/components/cheatsheet/internet-angel-cheatsheet/Main.qml",
         "qml/modules/cheatsheet/CheatsheetOverlay.qml",
@@ -2377,13 +2377,13 @@
       ]
     },
     "colorscheme/internet-angel-pastel": {
-      "bytes": 6627978,
+      "bytes": 6629039,
       "files": [
         "data/colorschemes/internet-angel-pastel.json"
       ]
     },
     "core": {
-      "bytes": 6627132,
+      "bytes": 6628193,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -2578,7 +2578,7 @@
       ]
     },
     "desktop": {
-      "bytes": 8091806,
+      "bytes": 8092867,
       "files": [
         "bin/build-shaders.sh",
         "bin/lint.sh",
@@ -2679,7 +2679,7 @@
       ]
     },
     "desktopWidgets/internet-angel-widgets": {
-      "bytes": 6792079,
+      "bytes": 6793140,
       "files": [
         "qml/components/desktopWidgets/internet-angel-widgets/Widget.qml",
         "qml/components/desktopWidgets/internet-angel-widgets/roster.json",
@@ -2723,7 +2723,7 @@
       ]
     },
     "dock/internet-angel-dock": {
-      "bytes": 6740605,
+      "bytes": 6741666,
       "files": [
         "qml/components/dock/internet-angel-dock/Main.qml",
         "qml/modules/dock/WindoseDock.qml",
@@ -2755,7 +2755,7 @@
       ]
     },
     "launcher/internet-angel-launcher": {
-      "bytes": 6752505,
+      "bytes": 6753566,
       "files": [
         "qml/components/launcher/internet-angel-launcher/Main.qml",
         "qml/components/launcher/internet-angel-launcher/Preview.qml",
@@ -2789,7 +2789,7 @@
       ]
     },
     "lockscreen/internet-angel-lock": {
-      "bytes": 6749076,
+      "bytes": 6750137,
       "files": [
         "qml/components/lockscreen/internet-angel-lock/Main.qml",
         "qml/modules/lockscreen/LockScreenContent.qml",
@@ -2822,7 +2822,7 @@
       ]
     },
     "notification/internet-angel-notification": {
-      "bytes": 6734158,
+      "bytes": 6735219,
       "files": [
         "qml/components/notification/internet-angel-notification/Main.qml",
         "qml/modules/notifications/NotificationCard.qml",
@@ -2853,7 +2853,7 @@
       ]
     },
     "osd/internet-angel-osd": {
-      "bytes": 6735929,
+      "bytes": 6736990,
       "files": [
         "qml/components/osd/internet-angel-osd/Main.qml",
         "qml/modules/osd/OsdPopup.qml",
@@ -2885,7 +2885,7 @@
       ]
     },
     "overview/internet-angel-overview": {
-      "bytes": 6753260,
+      "bytes": 6754321,
       "files": [
         "qml/components/overview/internet-angel-overview/Main.qml",
         "qml/modules/overview/WorkspaceOverview.qml",
@@ -2916,7 +2916,7 @@
       ]
     },
     "polkit/internet-angel-polkit": {
-      "bytes": 6743414,
+      "bytes": 6744475,
       "files": [
         "qml/components/polkit/internet-angel-polkit/Main.qml",
         "qml/modules/polkit/PolkitDialog.qml",
@@ -2949,7 +2949,7 @@
       ]
     },
     "powerMenu/internet-angel-power": {
-      "bytes": 6744454,
+      "bytes": 6745515,
       "files": [
         "qml/components/powerMenu/internet-angel-power/Main.qml",
         "qml/modules/powerMenu/PowerMenuOverlay.qml",
@@ -2981,13 +2981,13 @@
       ]
     },
     "preset/internet-angel-default": {
-      "bytes": 6627715,
+      "bytes": 6628776,
       "files": [
         "data/presets/internet-angel-default.json"
       ]
     },
     "recording/internet-angel-recording": {
-      "bytes": 6722409,
+      "bytes": 6723470,
       "files": [
         "qml/components/recording/internet-angel-recording/Main.qml",
         "qml/modules/recording/RecordingBadge.qml",
@@ -3017,13 +3017,13 @@
       ]
     },
     "settings/internet-angel-settings": {
-      "bytes": 6630829,
+      "bytes": 6631890,
       "files": [
         "data/settings/internet-angel-settings.json"
       ]
     },
     "sidebar/internet-angel-control": {
-      "bytes": 6777908,
+      "bytes": 6778969,
       "files": [
         "qml/components/sidebar/internet-angel-control/Main.qml",
         "qml/modules/controlCenter/ControlCenterPanel.qml",
@@ -3058,7 +3058,7 @@
       ]
     },
     "wallpaperPicker/internet-angel-wallpapers": {
-      "bytes": 6765504,
+      "bytes": 6766565,
       "files": [
         "qml/components/wallpaperPicker/internet-angel-wallpapers/Main.qml",
         "qml/modules/wallpaperPicker/WallpaperPickerOverlay.qml",
