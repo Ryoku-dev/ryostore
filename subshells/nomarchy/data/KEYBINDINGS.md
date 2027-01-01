@@ -143,11 +143,11 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+SPACE | ryoku-shell launcher | platform | Ryoku owns SUPER+SPACE and routes it to shell.launcher. The upstream assignment is not installed. |
 | SUPER+ALT+SPACE | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+D | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
+| SUPER+SHIFT+CODE:201 | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+CTRL+E | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+CTRL+C | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+CTRL+O | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+CTRL+H | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
-| SUPER+SHIFT+CODE:201 | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Ryoku-owned chord keeps its canonical action; the upstream definition is retained. |
 | XF86POWEROFF | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+K | ryoku-shell cheatsheet | platform | Ryoku owns SUPER+K and routes it to shell.cheatsheet. The upstream assignment is not installed. |
@@ -576,11 +576,11 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L3 `o.bind(&quot;SUPER + SPACE&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SPACE (1286dda7dd0eb0c4)
 - L4 `o.bind(&quot;SUPER + ALT + SPACE&quot;, &quot;Apps&quot;, { ipc = &quot;omarchy.dock.apps&quot; })`; keys: SUPER+ALT+SPACE (e04903e7502d9f92)
 - L5 `o.bind(&quot;SUPER + D&quot;, &quot;Omi&quot;, &quot;omarchy-voice toggle&quot;)`; keys: SUPER+D (bbe73aa23a1b26f7)
-- L6 `o.bind(&quot;SUPER + CTRL + E&quot;, &quot;Emojis&quot;, { panel = &quot;omarchy.emojis&quot; })`; keys: SUPER+CTRL+E (ebc999ae46ebd8cd)
-- L7 `o.bind(&quot;SUPER + CTRL + C&quot;, &quot;Capture menu&quot;, { menu = &quot;capture&quot; })`; keys: SUPER+CTRL+C (9c7f6d00039ea7d1)
-- L8 `o.bind(&quot;SUPER + CTRL + O&quot;, &quot;Toggle menu&quot;, { menu = &quot;toggle&quot; })`; keys: SUPER+CTRL+O (4cde61563bbec61c)
-- L9 `o.bind(&quot;SUPER + CTRL + H&quot;, &quot;Hardware menu&quot;, { menu = &quot;hardware&quot; })`; keys: SUPER+CTRL+H (e3bdc6bb95d10c7f)
-- L10 `o.bind(&quot;SUPER + SHIFT + code:201&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SHIFT+CODE:201 (98b850f74b3fce35)
+- L6 `o.bind(&quot;SUPER + SHIFT + code:201&quot;, &quot;Omi&quot;, &quot;omarchy-voice toggle&quot;)`; keys: SUPER+SHIFT+CODE:201 (01bae73a42d6111f)
+- L7 `o.bind(&quot;SUPER + CTRL + E&quot;, &quot;Emojis&quot;, { panel = &quot;omarchy.emojis&quot; })`; keys: SUPER+CTRL+E (ebc999ae46ebd8cd)
+- L8 `o.bind(&quot;SUPER + CTRL + C&quot;, &quot;Capture menu&quot;, { menu = &quot;capture&quot; })`; keys: SUPER+CTRL+C (9c7f6d00039ea7d1)
+- L9 `o.bind(&quot;SUPER + CTRL + O&quot;, &quot;Toggle menu&quot;, { menu = &quot;toggle&quot; })`; keys: SUPER+CTRL+O (4cde61563bbec61c)
+- L10 `o.bind(&quot;SUPER + CTRL + H&quot;, &quot;Hardware menu&quot;, { menu = &quot;hardware&quot; })`; keys: SUPER+CTRL+H (e3bdc6bb95d10c7f)
 - L11 `o.bind(&quot;SUPER + ESCAPE&quot;, &quot;System menu&quot;, { menu = &quot;system&quot; })`; keys: SUPER+ESCAPE (0d5092fd2aa2bab7)
 - L15 `o.bind(&quot;XF86PowerOff&quot;, &quot;Power menu&quot;, { menu = &quot;system&quot; })`; keys: XF86POWEROFF (30381e88fd61ebd4)
 - L16 `o.bind(&quot;SUPER + K&quot;, &quot;Keybindings&quot;, { menu = &quot;learn.keybindings&quot; })`; keys: SUPER+K (13ecde4136de3c24)

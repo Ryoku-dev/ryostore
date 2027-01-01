@@ -1534,7 +1534,7 @@ Panel {
           color: root.restricted ? (root.bar?.urgent ?? Commons.Color.urgent) : (root.bar?.foreground ?? Commons.Color.foreground)
           font.family: (root.bar?.fontFamily ?? Style.font.family)
           font.pixelSize: Style.font.display
-          opacity: root.networkManagerAvailable ? 1.0 : 0.5
+          opacity: root.networkManagerAvailable || root.kind !== "disconnected" ? 1.0 : 0.5
           anchors.left: parent.left
           anchors.verticalCenter: parent.verticalCenter
         }
@@ -1657,7 +1657,7 @@ Panel {
             font.family: (root.bar?.fontFamily ?? Style.font.family)
             font.pixelSize: Style.font.caption
             font.bold: true
-            font.letterSpacing: 1.2
+            font.letterSpacing: Commons.I18n.letterSpacing(1.2)
             elide: Text.ElideRight
           }
 
