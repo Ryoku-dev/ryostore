@@ -109,6 +109,21 @@
       "author": "carlos",
       "sha": "eb7cd8e894c8ba7bc3840ba2f153ea87f141b063",
       "subject": "[ryoku] Modularize Hyperion subshells and desktop designs"
+    },
+    {
+      "author": "carlos",
+      "sha": "973a172911bbe067b28e9aa27a0b8d59da456bb6",
+      "subject": "[subshells] Nomarchy 1.6.0: Omarchy's Bound and Giants themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "85fc13e083ba71c90b15528c5caad3c8176bf095",
+      "subject": "[subshells] Nomarchy 1.5.2: a theme keeps its colours, and Omarchy's videos"
+    },
+    {
+      "author": "carlos",
+      "sha": "34d6696773684c47b7a395f3e883d23fcb7f575c",
+      "subject": "[subshells] Nomarchy 1.5.1: the retro themes get their cursors, icons, fonts and sounds"
     }
   ],
   "schema": 1,
@@ -502,6 +517,426 @@
       "sha": "3ea055a040c9dc3ebec37f5dd8cba709b38cd486",
       "subject": "Automatically resolve Go via mise when building dev Go cores (#26076)",
       "url": "https://github.com/basecamp/omarchy/commit/3ea055a040c9dc3ebec37f5dd8cba709b38cd486"
+    },
+    {
+      "author": "Zhongyue Lin",
+      "sha": "a23bc0e47a530e6d511cb1395da7d74c6edc51e9",
+      "subject": "Document 2011 13-inch MacBook Pro (A1278) in Mac support table",
+      "url": "https://github.com/basecamp/omarchy/commit/a23bc0e47a530e6d511cb1395da7d74c6edc51e9"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "c2260c3ddd377a6a0566a7c8f0cd27c64b03207e",
+      "subject": "Install Muse web app without opening a terminal (#26083)",
+      "url": "https://github.com/basecamp/omarchy/commit/c2260c3ddd377a6a0566a7c8f0cd27c64b03207e"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "5c321fe1a0a931194e80bbe36603adfba7303093",
+      "subject": "Keep /tmp on disk instead of in memory (#24521)",
+      "url": "https://github.com/basecamp/omarchy/commit/5c321fe1a0a931194e80bbe36603adfba7303093"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e8e0d2dc7e97891cda859ba26b78a997b9540b13",
+      "subject": "Open the theme browser with an empty search and close it after an install (#26098)",
+      "url": "https://github.com/basecamp/omarchy/commit/e8e0d2dc7e97891cda859ba26b78a997b9540b13"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "9e57289cee89ee7f92e47328183b7618981f6ff0",
+      "subject": "Mix downloadable fonts into the main font list (#26097)",
+      "url": "https://github.com/basecamp/omarchy/commit/9e57289cee89ee7f92e47328183b7618981f6ff0"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "8b3e21fbdf68fca28f75512d18d93f09e4960230",
+      "subject": "Update translations (#26101)",
+      "url": "https://github.com/basecamp/omarchy/commit/8b3e21fbdf68fca28f75512d18d93f09e4960230"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "9425e04bdbbcf6c4e0f78f5125ff5548a1309a45",
+      "subject": "Stop offering Hex for dictation (#26063)",
+      "url": "https://github.com/basecamp/omarchy/commit/9425e04bdbbcf6c4e0f78f5125ff5548a1309a45"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c5c0bf592927991f975a1651de3c78d9ce41ae75",
+      "subject": "Update translations (#26105)",
+      "url": "https://github.com/basecamp/omarchy/commit/c5c0bf592927991f975a1651de3c78d9ce41ae75"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "994ddf7c8ccfbb893b6a1d1acc24979242b4b0ab",
+      "subject": "Have Omi greet you when you say nothing (#26099)",
+      "url": "https://github.com/basecamp/omarchy/commit/994ddf7c8ccfbb893b6a1d1acc24979242b4b0ab"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "93643a3d39a9c65ccc525402ff4a320133d3d76b",
+      "subject": "Update translations (#26109)",
+      "url": "https://github.com/basecamp/omarchy/commit/93643a3d39a9c65ccc525402ff4a320133d3d76b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "7cc07c0209ada9b0cabef23ad8910e3f80521bde",
+      "subject": "Open the tour's apps as Omi names them (#26100)",
+      "url": "https://github.com/basecamp/omarchy/commit/7cc07c0209ada9b0cabef23ad8910e3f80521bde"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "74e6efe03ded960a986c792f31ee77b69ab01ad9",
+      "subject": "Add a Clippy effect for Omi, and use it in Omarchy 95 (#26103)",
+      "url": "https://github.com/basecamp/omarchy/commit/74e6efe03ded960a986c792f31ee77b69ab01ad9"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "f0a9106f1bdfbe52f9ae150adb26a41dd5a28df6",
+      "subject": "Update translations (#26110)",
+      "url": "https://github.com/basecamp/omarchy/commit/f0a9106f1bdfbe52f9ae150adb26a41dd5a28df6"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "fed44368af3e6dc4c3dbb010aedf6d13a10361aa",
+      "subject": "Update translations (#26111)",
+      "url": "https://github.com/basecamp/omarchy/commit/fed44368af3e6dc4c3dbb010aedf6d13a10361aa"
+    },
+    {
+      "author": "z8",
+      "sha": "3be3a61d7c8a4cf581d4d7d8fdee86f71c4933ba",
+      "subject": "Keep VM commands running when their monitor disconnects (#25759)",
+      "url": "https://github.com/basecamp/omarchy/commit/3be3a61d7c8a4cf581d4d7d8fdee86f71c4933ba"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "a218f044b051a20b7022c5d33371ee0fc7d67f1d",
+      "subject": "Give Omi a command model that comes with Omarchy (#26102)",
+      "url": "https://github.com/basecamp/omarchy/commit/a218f044b051a20b7022c5d33371ee0fc7d67f1d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "5416d775eb5189c1ab6182e987cf9296035e034a",
+      "subject": "Update translations (#26114)",
+      "url": "https://github.com/basecamp/omarchy/commit/5416d775eb5189c1ab6182e987cf9296035e034a"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b59c597d95f8bf060618ef7c5518aac128395e96",
+      "subject": "Give existing machines Omi's command model (#26112)",
+      "url": "https://github.com/basecamp/omarchy/commit/b59c597d95f8bf060618ef7c5518aac128395e96"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b78e9704bfb5fbf9ba3d1e02e1aaf249cb0a212d",
+      "subject": "Add an Omi effect that puts a face on the Omarchy logo (#26113)",
+      "url": "https://github.com/basecamp/omarchy/commit/b78e9704bfb5fbf9ba3d1e02e1aaf249cb0a212d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "6f062cf0755a084afe8c2bfe597e7f560207b2ce",
+      "subject": "Update translations (#26118)",
+      "url": "https://github.com/basecamp/omarchy/commit/6f062cf0755a084afe8c2bfe597e7f560207b2ce"
+    },
+    {
+      "author": "Sedmio",
+      "sha": "021345e3c0a838a54405ce6a12239236a1d4d9ff",
+      "subject": "Pause system-update, notification clock, keyboard layout, and VM polling while locked (#26038)",
+      "url": "https://github.com/basecamp/omarchy/commit/021345e3c0a838a54405ce6a12239236a1d4d9ff"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e7b3252e505c4eaf1d29081de67393843bad2721",
+      "subject": "Pick a full theme in Theme Studio with a switch instead of a checkbox (#26119)",
+      "url": "https://github.com/basecamp/omarchy/commit/e7b3252e505c4eaf1d29081de67393843bad2721"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "1dba76eeedfa642565b3cbcd1a66459601796df3",
+      "subject": "Open Omi's conversation in a terminal with a double-click (#26129)",
+      "url": "https://github.com/basecamp/omarchy/commit/1dba76eeedfa642565b3cbcd1a66459601796df3"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e7f703ca4d8ba83cec14e3a4107975647f522092",
+      "subject": "Keep Theme Studio's preview in view while you change the theme (#26130)",
+      "url": "https://github.com/basecamp/omarchy/commit/e7f703ca4d8ba83cec14e3a4107975647f522092"
+    },
+    {
+      "author": "grantfriday",
+      "sha": "c33254e497f2b088f3aa04c703881e6311235136",
+      "subject": "Keep a session program's STOPPING=1 from ending the session (#23492)",
+      "url": "https://github.com/basecamp/omarchy/commit/c33254e497f2b088f3aa04c703881e6311235136"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "edc2f6fb6872a4c698270ea4b6c271bd609b918e",
+      "subject": "Let the tour run with a window on a hidden workspace (#26134)",
+      "url": "https://github.com/basecamp/omarchy/commit/edc2f6fb6872a4c698270ea4b6c271bd609b918e"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "653ecc6c8631f418f19319177c40bd0998f5b738",
+      "subject": "Measure the alias dispatch test in processor time (#26122)",
+      "url": "https://github.com/basecamp/omarchy/commit/653ecc6c8631f418f19319177c40bd0998f5b738"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c713b3509a99435f2c7660c12a798c5f26c40dee",
+      "subject": "Update translations (#26136)",
+      "url": "https://github.com/basecamp/omarchy/commit/c713b3509a99435f2c7660c12a798c5f26c40dee"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "05d494f764fb564ce453b76a620f837c852ed929",
+      "subject": "Update translations (#26138)",
+      "url": "https://github.com/basecamp/omarchy/commit/05d494f764fb564ce453b76a620f837c852ed929"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "aa3be0302ddd65a44ded6f51877370b555e0aae7",
+      "subject": "Share a computer, with your password saying who you are (#24764)",
+      "url": "https://github.com/basecamp/omarchy/commit/aa3be0302ddd65a44ded6f51877370b555e0aae7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3bffed87f5cca1204ec7edf08c4d7e9c82163e70",
+      "subject": "Update translations (#26151)",
+      "url": "https://github.com/basecamp/omarchy/commit/3bffed87f5cca1204ec7edf08c4d7e9c82163e70"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ceabec84eafeb3dd6d1424b98ddbdc5000ab0cfc",
+      "subject": "Order the first-login notifications by importance (#26152)",
+      "url": "https://github.com/basecamp/omarchy/commit/ceabec84eafeb3dd6d1424b98ddbdc5000ab0cfc"
+    },
+    {
+      "author": "Alessio Attilio",
+      "sha": "d7b08224bad389297951b320ba7b6b2560b343d1",
+      "subject": "Avoid clipboard sensitive test pipe race (#23570)",
+      "url": "https://github.com/basecamp/omarchy/commit/d7b08224bad389297951b320ba7b6b2560b343d1"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b7817c76681dfe8440e03dec3d703d1b88aae926",
+      "subject": "Bind Copilot key to Omi instead of Omarchy menu (#26081)",
+      "url": "https://github.com/basecamp/omarchy/commit/b7817c76681dfe8440e03dec3d703d1b88aae926"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "675a50d92064b0d43fa33229a2036b8c9b6f53a2",
+      "subject": "Update translations (#26158)",
+      "url": "https://github.com/basecamp/omarchy/commit/675a50d92064b0d43fa33229a2036b8c9b6f53a2"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "117c15e8abf8ff0cc14af9081588a9c27c5c60f9",
+      "subject": "Update translations (#26159)",
+      "url": "https://github.com/basecamp/omarchy/commit/117c15e8abf8ff0cc14af9081588a9c27c5c60f9"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "592d4952c09693532127b7b1e059f4748a4374ef",
+      "subject": "Don't offer or start Omi with less than 4GB of memory (#26157)",
+      "url": "https://github.com/basecamp/omarchy/commit/592d4952c09693532127b7b1e059f4748a4374ef"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c1e238c9945fae84b78787d2130b9667684fbc85",
+      "subject": "Update translations (#26179)",
+      "url": "https://github.com/basecamp/omarchy/commit/c1e238c9945fae84b78787d2130b9667684fbc85"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "381bccffd27ffa099110e7ef86c0b56b2042d188",
+      "subject": "Keep other tests' Hyprland events out of the polling test (#26173)",
+      "url": "https://github.com/basecamp/omarchy/commit/381bccffd27ffa099110e7ef86c0b56b2042d188"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "76fc4196f8ddcb5f5a00d7dbfd9f975a2d9eb1b6",
+      "subject": "Run Omi as an app, outside the desktop's protected memory (#26176)",
+      "url": "https://github.com/basecamp/omarchy/commit/76fc4196f8ddcb5f5a00d7dbfd9f975a2d9eb1b6"
+    },
+    {
+      "author": "Taha",
+      "sha": "fe6f1a83638ddc954657da6111ba2f40763d1bf8",
+      "subject": "Polish the Omi voice effect and its animation (#26155)",
+      "url": "https://github.com/basecamp/omarchy/commit/fe6f1a83638ddc954657da6111ba2f40763d1bf8"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "56eeccf8c138222c91bb659a1f102d16ad5d6788",
+      "subject": "Sign back in to a lone expired agent account instead of naming another (#26177)",
+      "url": "https://github.com/basecamp/omarchy/commit/56eeccf8c138222c91bb659a1f102d16ad5d6788"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "2e426fcc3e10c3f90ad9396390b257f5f9f7d235",
+      "subject": "Don't count a dead mise shim as an installed agent CLI (#26184)",
+      "url": "https://github.com/basecamp/omarchy/commit/2e426fcc3e10c3f90ad9396390b257f5f9f7d235"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "afb2f75f447d09c7bf945a39fdee55f97cb5dd2f",
+      "subject": "Manual updates after the rewrite (#21839)",
+      "url": "https://github.com/basecamp/omarchy/commit/afb2f75f447d09c7bf945a39fdee55f97cb5dd2f"
+    },
+    {
+      "author": "TechLuddite",
+      "sha": "cba39d5dc14156157235c8f5ae64f4c566aff2c1",
+      "subject": "Keep Omi's speech worker on fast physical cores (#25664)",
+      "url": "https://github.com/basecamp/omarchy/commit/cba39d5dc14156157235c8f5ae64f4c566aff2c1"
+    },
+    {
+      "author": "Tommy Martin",
+      "sha": "ad243436e944c062dc2ea7379179b10e7891c919",
+      "subject": "Keep Omi's glow in the theme's own colors (#26059)",
+      "url": "https://github.com/basecamp/omarchy/commit/ad243436e944c062dc2ea7379179b10e7891c919"
+    },
+    {
+      "author": "Rico Christensen",
+      "sha": "50e8d4fe7d3692df7366670444f34d80b834f05f",
+      "subject": "Keep joined letters together in spaced labels (#25661)",
+      "url": "https://github.com/basecamp/omarchy/commit/50e8d4fe7d3692df7366670444f34d80b834f05f"
+    },
+    {
+      "author": "Alexander Polle",
+      "sha": "d0b8f43b992d8ea300dc351b95acb02e465373d8",
+      "subject": "Keep a dollar sign in reminders, prompts and file names (#24225)",
+      "url": "https://github.com/basecamp/omarchy/commit/d0b8f43b992d8ea300dc351b95acb02e465373d8"
+    },
+    {
+      "author": "Ivan Nuić",
+      "sha": "2c293ade8bf0e04428f783fa67f7fa1f434f5c90",
+      "subject": "Keep voice status readable when state or brain selection is empty (#24803)",
+      "url": "https://github.com/basecamp/omarchy/commit/2c293ade8bf0e04428f783fa67f7fa1f434f5c90"
+    },
+    {
+      "author": "Rico Christensen",
+      "sha": "6aaa2e37b9604e5547abdbe26217241c2792c59d",
+      "subject": "Show a command with many escapes at once when Omi asks about it (#25652)",
+      "url": "https://github.com/basecamp/omarchy/commit/6aaa2e37b9604e5547abdbe26217241c2792c59d"
+    },
+    {
+      "author": "Ivan Nuić",
+      "sha": "faa29ae24ce5d59640fb8272a4f26159b0e63879",
+      "subject": "Resolve Voice launch requests against XDG apps and preserve URL targets (#24855)",
+      "url": "https://github.com/basecamp/omarchy/commit/faa29ae24ce5d59640fb8272a4f26159b0e63879"
+    },
+    {
+      "author": "Ivan Nuić",
+      "sha": "7399871b1b97ad67e0a0aafaabb06c2daa2570ac",
+      "subject": "Keep speaking after a code fence closes in the same chunk (#25058)",
+      "url": "https://github.com/basecamp/omarchy/commit/7399871b1b97ad67e0a0aafaabb06c2daa2570ac"
+    },
+    {
+      "author": "Ivan Nuić",
+      "sha": "2d4e9dee00e43dd24ceb7d8a1a6cd76c250f70af",
+      "subject": "Encode Wikipedia titles as a single path segment in Voice (#25059)",
+      "url": "https://github.com/basecamp/omarchy/commit/2d4e9dee00e43dd24ceb7d8a1a6cd76c250f70af"
+    },
+    {
+      "author": "W3",
+      "sha": "6c394ffa2a3f765b3dfbdffb6ea6f6c5ef40dd11",
+      "subject": "Recognize German and Greek requests to start a new Omi conversation (#26087)",
+      "url": "https://github.com/basecamp/omarchy/commit/6c394ffa2a3f765b3dfbdffb6ea6f6c5ef40dd11"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "289195fdff65dc462f4b265c50e53bdd7bf4b997",
+      "subject": "Update translations (#26193)",
+      "url": "https://github.com/basecamp/omarchy/commit/289195fdff65dc462f4b265c50e53bdd7bf4b997"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "0d1f111b69bc63e619d74c8036e7ccb5eebe306c",
+      "subject": "Open Grok Build's agents window rather than Grok Bot for Grok (#26186)",
+      "url": "https://github.com/basecamp/omarchy/commit/0d1f111b69bc63e619d74c8036e7ccb5eebe306c"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "996132ae692888dd33a56469bf82e6b7b9754d73",
+      "subject": "Recognize systemd-networkd Ethernet in first-run and network bar panel (#26185)",
+      "url": "https://github.com/basecamp/omarchy/commit/996132ae692888dd33a56469bf82e6b7b9754d73"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "7208690ac539da7d13a1b8beaa30889602b36773",
+      "subject": "Update translations (#26201)",
+      "url": "https://github.com/basecamp/omarchy/commit/7208690ac539da7d13a1b8beaa30889602b36773"
+    },
+    {
+      "author": "bjarneo",
+      "sha": "8381aa75d21a16749e1e9b64239cbb376da66d15",
+      "subject": "Control media in Voice with the shell instead of playerctl (#23776)",
+      "url": "https://github.com/basecamp/omarchy/commit/8381aa75d21a16749e1e9b64239cbb376da66d15"
+    },
+    {
+      "author": "Ivan Nuić",
+      "sha": "6fc2d85a6c24f2db9e1f16ec08417c85359612d1",
+      "subject": "Keep decimal precision in Voice arithmetic replies (#24918)",
+      "url": "https://github.com/basecamp/omarchy/commit/6fc2d85a6c24f2db9e1f16ec08417c85359612d1"
+    },
+    {
+      "author": "Ivan Nuić",
+      "sha": "7bbd0d61ef09650ac7ee1862b2198e21a261f9a8",
+      "subject": "Use the same recognition language for Voice previews and final turns (#25077)",
+      "url": "https://github.com/basecamp/omarchy/commit/7bbd0d61ef09650ac7ee1862b2198e21a261f9a8"
+    },
+    {
+      "author": "Zane Ramsey",
+      "sha": "c333ae1dbbf51c9461e5aa79468a5af3eb20d3d4",
+      "subject": "Prefer the requested region when local Omi voices are equally ready (#25656)",
+      "url": "https://github.com/basecamp/omarchy/commit/c333ae1dbbf51c9461e5aa79468a5af3eb20d3d4"
+    },
+    {
+      "author": "Mikhail Turov",
+      "sha": "343a11ed2b3cf35311ae1f34fac2bc7d46c9c974",
+      "subject": "Keep the Omi tour from crashing on special and named workspaces (#25982)",
+      "url": "https://github.com/basecamp/omarchy/commit/343a11ed2b3cf35311ae1f34fac2bc7d46c9c974"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "6392e3c75e47d96179e6b87ed1c5b25667cac6cf",
+      "subject": "Fall back to /usr/share/omarchy when dev-linked checkout is unreachable (#26188)",
+      "url": "https://github.com/basecamp/omarchy/commit/6392e3c75e47d96179e6b87ed1c5b25667cac6cf"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "da9395cddccd4abd2df69a4ad9c392c9333730f0",
+      "subject": "Add full-screen Add User panel (#26187)",
+      "url": "https://github.com/basecamp/omarchy/commit/da9395cddccd4abd2df69a4ad9c392c9333730f0"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3340ccc388878f287c1b5b59b6a76cd5ed3b85b9",
+      "subject": "Update translations (#26203)",
+      "url": "https://github.com/basecamp/omarchy/commit/3340ccc388878f287c1b5b59b6a76cd5ed3b85b9"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "d35051ae7e53e7d7461f69f1772e1fe9412a642d",
+      "subject": "Harden multi-user login screen isolation, handoff, and UX (#26189)",
+      "url": "https://github.com/basecamp/omarchy/commit/d35051ae7e53e7d7461f69f1772e1fe9412a642d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "655b135fd15ff7cdd7dca7e68aae21f6b127df46",
+      "subject": "Update translations (#26204)",
+      "url": "https://github.com/basecamp/omarchy/commit/655b135fd15ff7cdd7dca7e68aae21f6b127df46"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "4053d4963d18a0f1657d78196ee000d1cb95c5ac",
+      "subject": "Merge pull request #26085 from LeoLin990405/docs/mac-support-a1278-2011",
+      "url": "https://github.com/basecamp/omarchy/commit/4053d4963d18a0f1657d78196ee000d1cb95c5ac"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "088484af3d9669b5d64d06a357d91425c838a0ed",
+      "subject": "Update translations (#26244)",
+      "url": "https://github.com/basecamp/omarchy/commit/088484af3d9669b5d64d06a357d91425c838a0ed"
     }
   ]
 }

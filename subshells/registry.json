@@ -7961,7 +7961,7 @@
       "id": "nomarchy",
       "license": "MIT",
       "manifest": "manifest.json",
-      "manifestSha256": "942974ca36108d971e66d638bada9ca199ac965027b8be936d3382464f9b2bef",
+      "manifestSha256": "304049f34d9af0a78445302cee0c61016183379b4cd9541f2a17b7f9e87ed080",
       "metadata": {
         "standaloneBar": true
       },
@@ -7970,357 +7970,357 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 9587644,
-          "files": 845,
+          "bytes": 9939980,
+          "files": 853,
           "name": "Nomarchy"
         },
         "clipboard/nomarchy-clipboard": {
-          "bytes": 4910887,
+          "bytes": 5179348,
           "files": 415,
           "name": "Nomarchy clipboard"
         },
         "colorscheme/nomarchy-bound": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Bound"
         },
         "colorscheme/nomarchy-catppuccin": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Catppuccin"
         },
         "colorscheme/nomarchy-catppuccin-latte": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "Catppuccin Latte"
         },
         "colorscheme/nomarchy-ethereal": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Ethereal"
         },
         "colorscheme/nomarchy-everforest": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Everforest"
         },
         "colorscheme/nomarchy-flexoki-light": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "Flexoki Light"
         },
         "colorscheme/nomarchy-giants": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Giants"
         },
         "colorscheme/nomarchy-gruvbox": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Gruvbox"
         },
         "colorscheme/nomarchy-hackerman": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Hackerman"
         },
         "colorscheme/nomarchy-jade-horse": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Jade Horse"
         },
         "colorscheme/nomarchy-kanagawa": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Kanagawa"
         },
         "colorscheme/nomarchy-last-horizon": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Last Horizon"
         },
         "colorscheme/nomarchy-lumon": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Lumon"
         },
         "colorscheme/nomarchy-lupine": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "Lupine"
         },
         "colorscheme/nomarchy-matte-black": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Matte Black"
         },
         "colorscheme/nomarchy-miasma": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Miasma"
         },
         "colorscheme/nomarchy-nord": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Nord"
         },
         "colorscheme/nomarchy-omac-os-9": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "Omac Os 9"
         },
         "colorscheme/nomarchy-omac-os-x": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "Omac Os X"
         },
         "colorscheme/nomarchy-omadore-64": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Omadore 64"
         },
         "colorscheme/nomarchy-omarchy-95": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "Omarchy 95"
         },
         "colorscheme/nomarchy-omiga-workbench": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "Omiga Workbench"
         },
         "colorscheme/nomarchy-retro-82": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Afterglow"
         },
         "colorscheme/nomarchy-ristretto": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Ristretto"
         },
         "colorscheme/nomarchy-rose-pine": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "Rose Pine"
         },
         "colorscheme/nomarchy-solitude": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Solitude"
         },
         "colorscheme/nomarchy-starship": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Starship"
         },
         "colorscheme/nomarchy-tokyo-night": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Tokyo Night"
         },
         "colorscheme/nomarchy-vantablack": {
-          "bytes": 4671436,
+          "bytes": 4939529,
           "files": 373,
           "name": "Vantablack"
         },
         "colorscheme/nomarchy-white": {
-          "bytes": 4671437,
+          "bytes": 4939530,
           "files": 373,
           "name": "White"
         },
         "desktop": {
-          "bytes": 28959531,
-          "files": 1007,
+          "bytes": 29909602,
+          "files": 1018,
           "name": "Nomarchy"
         },
         "dock/nomarchy-dock": {
-          "bytes": 6779863,
+          "bytes": 7048324,
           "files": 578,
           "name": "Nomarchy Dock"
         },
         "launcher/nomarchy": {
-          "bytes": 6817293,
+          "bytes": 7087017,
           "files": 577,
           "name": "Nomarchy"
         },
         "lockscreen/nomarchy-lock": {
-          "bytes": 4871900,
+          "bytes": 5140361,
           "files": 409,
           "name": "Nomarchy lock screen"
         },
         "notification/nomarchy-notifications": {
-          "bytes": 4941733,
+          "bytes": 5210194,
           "files": 416,
           "name": "Nomarchy"
         },
         "osd/nomarchy-osd": {
-          "bytes": 4884434,
+          "bytes": 5152895,
           "files": 412,
           "name": "Nomarchy"
         },
         "polkit/nomarchy-polkit": {
-          "bytes": 4998470,
+          "bytes": 5266931,
           "files": 462,
           "name": "Nomarchy password prompt"
         },
         "powerMenu/nomarchy-system": {
-          "bytes": 6816673,
+          "bytes": 7086397,
           "files": 576,
           "name": "Nomarchy"
         },
         "preset/nomarchy-bound": {
-          "bytes": 4671571,
+          "bytes": 4939664,
           "files": 373,
           "name": "Bound"
         },
         "preset/nomarchy-catppuccin": {
-          "bytes": 4671504,
+          "bytes": 4939597,
           "files": 373,
           "name": "Catppuccin"
         },
         "preset/nomarchy-catppuccin-latte": {
-          "bytes": 4671511,
+          "bytes": 4939604,
           "files": 373,
           "name": "Catppuccin Latte"
         },
         "preset/nomarchy-default": {
-          "bytes": 4671328,
+          "bytes": 4939421,
           "files": 373,
           "name": "Nomarchy"
         },
         "preset/nomarchy-ethereal": {
-          "bytes": 4671502,
+          "bytes": 4939595,
           "files": 373,
           "name": "Ethereal"
         },
         "preset/nomarchy-everforest": {
-          "bytes": 4671504,
+          "bytes": 4939597,
           "files": 373,
           "name": "Everforest"
         },
         "preset/nomarchy-flexoki-light": {
-          "bytes": 4671508,
+          "bytes": 4939601,
           "files": 373,
           "name": "Flexoki Light"
         },
         "preset/nomarchy-giants": {
-          "bytes": 4671500,
+          "bytes": 4939593,
           "files": 373,
           "name": "Giants"
         },
         "preset/nomarchy-gruvbox": {
-          "bytes": 4671501,
+          "bytes": 4939594,
           "files": 373,
           "name": "Gruvbox"
         },
         "preset/nomarchy-hackerman": {
-          "bytes": 4671503,
+          "bytes": 4939596,
           "files": 373,
           "name": "Hackerman"
         },
         "preset/nomarchy-jade-horse": {
-          "bytes": 4671504,
+          "bytes": 4939597,
           "files": 373,
           "name": "Jade Horse"
         },
         "preset/nomarchy-kanagawa": {
-          "bytes": 4671502,
+          "bytes": 4939595,
           "files": 373,
           "name": "Kanagawa"
         },
         "preset/nomarchy-last-horizon": {
-          "bytes": 4671506,
+          "bytes": 4939599,
           "files": 373,
           "name": "Last Horizon"
         },
         "preset/nomarchy-lumon": {
-          "bytes": 4671570,
+          "bytes": 4939663,
           "files": 373,
           "name": "Lumon"
         },
         "preset/nomarchy-lupine": {
-          "bytes": 4671501,
+          "bytes": 4939594,
           "files": 373,
           "name": "Lupine"
         },
         "preset/nomarchy-matte-black": {
-          "bytes": 4671505,
+          "bytes": 4939598,
           "files": 373,
           "name": "Matte Black"
         },
         "preset/nomarchy-miasma": {
-          "bytes": 4671500,
+          "bytes": 4939593,
           "files": 373,
           "name": "Miasma"
         },
         "preset/nomarchy-nord": {
-          "bytes": 4671498,
+          "bytes": 4939591,
           "files": 373,
           "name": "Nord"
         },
         "preset/nomarchy-omac-os-9": {
-          "bytes": 4671504,
+          "bytes": 4939597,
           "files": 373,
           "name": "Omac Os 9"
         },
         "preset/nomarchy-omac-os-x": {
-          "bytes": 4671504,
+          "bytes": 4939597,
           "files": 373,
           "name": "Omac Os X"
         },
         "preset/nomarchy-omadore-64": {
-          "bytes": 4671504,
+          "bytes": 4939597,
           "files": 373,
           "name": "Omadore 64"
         },
         "preset/nomarchy-omarchy-95": {
-          "bytes": 4671505,
+          "bytes": 4939598,
           "files": 373,
           "name": "Omarchy 95"
         },
         "preset/nomarchy-omiga-workbench": {
-          "bytes": 4671510,
+          "bytes": 4939603,
           "files": 373,
           "name": "Omiga Workbench"
         },
         "preset/nomarchy-retro-82": {
-          "bytes": 4671502,
+          "bytes": 4939595,
           "files": 373,
           "name": "Afterglow"
         },
         "preset/nomarchy-ristretto": {
-          "bytes": 4671503,
+          "bytes": 4939596,
           "files": 373,
           "name": "Ristretto"
         },
         "preset/nomarchy-rose-pine": {
-          "bytes": 4671504,
+          "bytes": 4939597,
           "files": 373,
           "name": "Rose Pine"
         },
         "preset/nomarchy-solitude": {
-          "bytes": 4671502,
+          "bytes": 4939595,
           "files": 373,
           "name": "Solitude"
         },
         "preset/nomarchy-starship": {
-          "bytes": 4671502,
+          "bytes": 4939595,
           "files": 373,
           "name": "Starship"
         },
         "preset/nomarchy-tokyo-night": {
-          "bytes": 4671505,
+          "bytes": 4939598,
           "files": 373,
           "name": "Tokyo Night"
         },
         "preset/nomarchy-vantablack": {
-          "bytes": 4671504,
+          "bytes": 4939597,
           "files": 373,
           "name": "Vantablack"
         },
         "preset/nomarchy-white": {
-          "bytes": 4671500,
+          "bytes": 4939593,
           "files": 373,
           "name": "White"
         }
@@ -8435,7 +8435,7 @@
       ],
       "upstream": "https://github.com/basecamp/omarchy",
       "upstreamTracked": true,
-      "version": "1.6.0"
+      "version": "1.6.1"
     },
     {
       "accent": "#9aa7e8",
