@@ -275,6 +275,13 @@ bundle_preset_assets() {
     # Desktop photo widget images, as `{name}_photo<N>.<ext>`.
     python3 "$SCRIPTS_DIR/presets_helper.py" bundle-photos \
         "$PRESETS_DIR/$preset_name.json" "$PRESETS_DIR" "$preset_name"
+    dedupe_assets
+}
+
+# Presets mostly share their banner, profile picture and photos; keep one copy
+# of each on disk. Nothing depends on it, so a failure is not the save's.
+dedupe_assets() {
+    python3 "$SCRIPTS_DIR/presets_helper.py" dedupe "$PRESETS_DIR" || true
 }
 
 # Save the running settings as a preset. The desktop's wallpaper is Ryoku's,
@@ -433,6 +440,7 @@ case $action in
                 rm -f "$file"
             fi
         done
+        python3 "$SCRIPTS_DIR/presets_helper.py" delete-photos "$PRESETS_DIR" "$name" "$CONFIG_FILE"
         ;;
     scan)
         # One JSON line describing what applying this preset would let run.
@@ -651,6 +659,8 @@ case $action in
                     python3 "$SCRIPTS_DIR/presets_helper.py" sanitize "$config_json" "$PRESETS_DIR/$preset_name.json"
 
                     # Find and unpack assets (wallpaper, profile, banner)
+                    # A bundled asset may be hard-linked to other presets' copies:
+                    # replace it, never write into it.
                     for f in "$TMP_DIR"/*; do
                         if [[ -f "$f" ]]; then
                             fname=$(basename "$f")
@@ -659,24 +669,25 @@ case $action in
                             if [[ "$f_ext" != "json" && "$f_ext" != "zip" ]]; then
                                 fname_lower=$(echo "$fname" | tr '[:upper:]' '[:lower:]')
                                 if [[ "$fname_lower" =~ ^screen[0-9]+\.[^.]+$ ]]; then
-                                    cp "$f" "$PRESETS_DIR/${preset_name}_$fname_lower"
+                                    cp --remove-destination "$f" "$PRESETS_DIR/${preset_name}_$fname_lower"
                                 elif [[ "$fname_lower" =~ ^photo[0-9]+\.[^.]+$ ]]; then
-                                    cp "$f" "$PRESETS_DIR/${preset_name}_$fname_lower"
+                                    cp --remove-destination "$f" "$PRESETS_DIR/${preset_name}_$fname_lower"
                                 elif [[ "$fname_lower" == profile.* || "$fname_lower" == *profile*.* ]]; then
-                                    cp "$f" "$PRESETS_DIR/${preset_name}_profile.$f_ext"
+                                    cp --remove-destination "$f" "$PRESETS_DIR/${preset_name}_profile.$f_ext"
                                 elif [[ "$fname_lower" == banner.* || "$fname_lower" == *banner*.* ]]; then
-                                    cp "$f" "$PRESETS_DIR/${preset_name}_banner.$f_ext"
+                                    cp --remove-destination "$f" "$PRESETS_DIR/${preset_name}_banner.$f_ext"
                                 elif [[ "$fname_lower" == wallpaper.* || "$fname_lower" == *wallpaper*.* || "$fname_lower" == "$preset_name".* ]]; then
-                                    cp "$f" "$PRESETS_DIR/$preset_name.$f_ext"
+                                    cp --remove-destination "$f" "$PRESETS_DIR/$preset_name.$f_ext"
                                 else
                                     # Fallback to main preset wallpaper if no specific match
                                     if [[ ! -f "$PRESETS_DIR/$preset_name.$f_ext" ]]; then
-                                        cp "$f" "$PRESETS_DIR/$preset_name.$f_ext"
+                                        cp --remove-destination "$f" "$PRESETS_DIR/$preset_name.$f_ext"
                                     fi
                                 fi
                             fi
                         fi
                     done
+                    dedupe_assets
                     echo 'success'
                 fi
                 rm -rf "$TMP_DIR"

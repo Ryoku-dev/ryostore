@@ -525,16 +525,16 @@ Singleton {
             const used = root.usedFor(limit);
             const remaining = root.budgetFor(limit) - used;
             const warned = root.dayState.warned?.[id] ?? ({});
-            const name = root.ruleName(limit);
             const icon = limit.kind === "total" ? "" : (limit.keys?.[0] ?? "");
 
             if (remaining > 0) {
                 if (warnAt > 0 && remaining <= warnAt && !warned.warn) {
-                    root.notify(Translation.tr("%1 left on %2").arg(root.formatSeconds(remaining)).arg(name),
+                    root.notify(Translation.tr("%1 left on %2").arg(root.formatSeconds(remaining)).arg(root.ruleName(limit)),
                         Translation.tr("Your daily limit is almost up."), icon);
                     changes.push(d => root.markWarned(d, id, "warn"));
                 } else if ((root.opts?.warnLastMinute ?? true) && remaining <= 60 && !warned.last) {
-                    root.notify(Translation.tr("1 minute left on %1").arg(name), Translation.tr("Save what you are doing."), icon);
+                    root.notify(Translation.tr("1 minute left on %1").arg(root.ruleName(limit)),
+                        Translation.tr("Save what you are doing."), icon);
                     changes.push(d => root.markWarned(d, id, "last"));
                 }
                 continue;
@@ -542,7 +542,7 @@ Singleton {
 
             if (!warned.limit) {
                 if (root.opts?.notifyOnLimit ?? true)
-                    root.notify(Translation.tr("Time's up for %1").arg(name),
+                    root.notify(Translation.tr("Time's up for %1").arg(root.ruleName(limit)),
                         Translation.tr("You reached your daily limit of %1.").arg(root.formatMinutes(limit.minutes ?? 0)), icon);
                 changes.push(d => {
                     root.markWarned(d, id, "limit");
@@ -744,6 +744,10 @@ Singleton {
         return hit(allow).length > 0 ? "" : hit(patterns);
     }
 
+    // Qt throws on \p{L}. So past ASCII, a letter or digit is anything outside the
+    // punctuation, symbol, space and surrogate blocks.
+    readonly property string letters: "0-9A-Za-z\\u00c0-\\u00d6\\u00d8-\\u00f6\\u00f8-\\u1fff\\u2070-\\u209f\\u20d0-\\u218f\\u2c00-\\u2dff\\u2e80-\\u2fff\\u3040-\\ud7ff\\ue000-\\ufe2f\\ufe70-\\ufeff\\uff10-\\uff19\\uff21-\\uff3a\\uff41-\\uff5a\\uff66-\\uffef"
+
     function titleHas(page: string, pattern: string): bool {
         const p = pattern.trim();
         if (!p.length)
@@ -763,7 +767,7 @@ Singleton {
         if (lower.length < 4)
             return false;
         const escaped = lower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        return new RegExp("(^|[^\\p{L}\\p{N}])" + escaped + "($|[^\\p{L}\\p{N}])", "iu").test(page);
+        return new RegExp("(^|[^" + root.letters + "])" + escaped + "($|[^" + root.letters + "])", "i").test(page);
     }
 
     function focusedAddress(): string {

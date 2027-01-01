@@ -71,7 +71,28 @@ Scope {
 
         active: GlobalStates.settingsOpen || GlobalStates.settingsSuspendedForScreenshot || keptAlive
         asynchronous: false
-        source: "../SettingsWindow.qml"
+        // The window upstream's apps/settingsApp/settings.qml builds around the page.
+        sourceComponent: FloatingWindow {
+            id: window
+            property Item settingsController: null
+            readonly property real screenWidth: window.screen?.width ?? 1920
+            readonly property real screenHeight: window.screen?.height ?? 1080
+
+            title: "illogical-impulse Settings"
+            implicitWidth: Math.min(1100, Math.round(screenWidth * 0.92))
+            implicitHeight: Math.min(750, Math.round(screenHeight * 0.88))
+            minimumSize: Qt.size(Math.min(750, Math.round(screenWidth * 0.9)), Math.min(500, Math.round(screenHeight * 0.75)))
+            color: "transparent"
+            visible: false
+            Component.onCompleted: visible = GlobalStates.settingsOpen
+
+            SettingsWindow {
+                hostWindow: window
+                parent: window.contentItem
+                anchors.fill: parent
+                Component.onCompleted: window.settingsController = this
+            }
+        }
         onLoaded: {
             const screen = root.screenFor(root.monitor);
             if (screen)

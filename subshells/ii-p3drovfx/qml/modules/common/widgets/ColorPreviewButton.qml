@@ -8,6 +8,7 @@ import "."
 import "../functions"
 import "../../../ryoku"
 import "../../../services/themePreview"
+import "../../../services/themePreview/ThemePreviewLogic.js" as PreviewLogic
 
 RippleButton {
     id: root
@@ -20,11 +21,11 @@ RippleButton {
 
     property bool builtInTheme: false
     readonly property string builtInThemeFilePath: builtInThemeDirectory + "/" + colorScheme + ".json"
-    readonly property string builtInThemeCommand: `jq -r '.primary, .primary_container, (.tertiary // .secondary)' ${builtInThemeFilePath}`
+    readonly property string builtInThemeCommand: `jq -r '.primary, .primary_container, (.tertiary // .secondary)' ${PreviewLogic.shellQuote(builtInThemeFilePath)}`
 
     property bool customTheme: false
     readonly property string customThemeFilePath: customThemeDirectory + "/" + colorScheme + ".json"
-    readonly property string customThemeCommand: `jq -r '.primary, .primary_container, (.tertiary // .secondary)' ${customThemeFilePath}`
+    readonly property string customThemeCommand: `jq -r '.primary, .primary_container, (.tertiary // .secondary)' ${PreviewLogic.shellQuote(customThemeFilePath)}`
 
     // The image the shell is actually showing - which is the shipped default
     // when the user has not chosen a wallpaper yet, not "no wallpaper". Without
@@ -37,7 +38,7 @@ RippleButton {
     // scheme-auto is passed through: the script resolves it from the image the
     // same way switchwall does, instead of always previewing tonal spot.
     readonly property string fullCommand: activeWallpaperPath !== ""
-        ? `${scriptPath} --path "${activeWallpaperPath}" --scheme ${colorScheme} --preview`
+        ? `${PreviewLogic.shellQuote(scriptPath)} --path ${PreviewLogic.shellQuote(activeWallpaperPath)} --scheme ${PreviewLogic.shellQuote(colorScheme)} --preview`
         : ""
 
     // Widget color previews receive their colors directly and do not need a
@@ -114,10 +115,22 @@ RippleButton {
         const themePath = FileUtils.trimFileProtocol(themeFilePath);
         const targetPath = FileUtils.trimFileProtocol(Directories.generatedMaterialThemePath);
         const recolor = FileUtils.trimFileProtocol(`${Directories.scriptPath}/colors/recolor_icons.py`);
-        let command = `cp "${themePath}" "${targetPath}.tmp" && mv "${targetPath}.tmp" "${targetPath}"`;
-        if (Config.options.appearance.icons.enableThemed)
-            command += ` && python3 "${recolor}"`;
-        Quickshell.execDetached(["bash", "-c", command]);
+        const render = FileUtils.trimFileProtocol(`${Directories.scriptPath}/colors/render_app_theme.py`);
+        const command = `
+            staged=$(mktemp "$2.tmp.XXXXXX") || exit 1
+            trap 'rm -f -- "$staged"' EXIT
+            cp -- "$1" "$staged" && mv -f -- "$staged" "$2" || exit 1
+            if [[ "$4" == "true" ]]; then
+                python3 "$3" vesktop "$2" --mode auto
+            fi
+            if [[ "$6" == "true" ]]; then
+                python3 "$5"
+            fi
+        `;
+        Quickshell.execDetached(["env", "-u", "LD_LIBRARY_PATH", "-u", "PYTHONHOME", "-u", "PYTHONPATH",
+            "bash", "-c", command, "ii-color-preview", themePath, targetPath,
+            render, String(Config.options.appearance.wallpaperTheming.enableAppsAndShell),
+            recolor, String(Config.options.appearance.icons.enableThemed)]);
     }
 
     onClicked: {

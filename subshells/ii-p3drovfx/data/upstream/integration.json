@@ -1,6 +1,11 @@
 {
   "adapters": [
     {
+      "reason": "Upstream downloads or builds an mpv plugin on first use; here the state is always unavailable and the player uses QtMultimedia.",
+      "replaces": "modules/common/video/VideoEngineSetup.qml",
+      "target": "qml/modules/common/video/VideoEngineSetup.qml"
+    },
+    {
       "reason": "Relative imports need qmldir files on disk (Quickshell writes them only for qs.* imports); each lists its folder's types and marks the singletons.",
       "target": "qml/**/qmldir"
     },
@@ -58,6 +63,52 @@
       "reason": "Ryoku seam: the preset in use is the theme Ryoku applied last (its shells index's lookApplied) and reverting is there while Ryoku keeps the user's own look, instead of presets.sh's marker file in ~/.config/illogical-impulse.",
       "replaces": "services/PresetStore.qml",
       "target": "qml/services/PresetStore.qml"
+    },
+    {
+      "reason": "Free dot font that stands in for the fonts the Store may not ship.",
+      "target": "qml/assets/fonts/Doto*"
+    },
+    {
+      "reason": "Free tall narrow digits that stand in for Nagasaki.",
+      "target": "qml/assets/fonts/LeagueGothic.ttf"
+    },
+    {
+      "reason": "Licence of League Gothic.",
+      "target": "qml/assets/fonts/OFL-LeagueGothic.txt"
+    },
+    {
+      "reason": "The maker's product pictures, fetched on a click.",
+      "target": "qml/modules/common/MakerPictures.qml"
+    },
+    {
+      "reason": "Ryoku's helper for parts made by others: fetch at a commit, unpack safely, switch off after a crash at load.",
+      "target": "data/scripts/community_parts.py"
+    },
+    {
+      "reason": "The maker's unlicensed fonts, fetched on a click.",
+      "target": "qml/modules/common/MakerFonts.qml"
+    },
+    {
+      "reason": "The click for the maker's fonts.",
+      "target": "qml/modules/common/widgets/MakerFontButton.qml"
+    },
+    {
+      "reason": "What a community widget slot shows while it is empty.",
+      "target": "qml/modules/ii/background/widgets/community/CommunitySlotWidget.qml"
+    },
+    {
+      "reason": "Extensions come only from the maker's catalogue, at one commit, after the page's warning; upstream's helper clones any URL or folder.",
+      "replaces": "scripts/extensions.py",
+      "target": "data/scripts/extensions.py"
+    },
+    {
+      "reason": "Desktop widgets, the same way: the listed repositories only, after the warning; upstream's helper clones any URL over git.",
+      "replaces": "scripts/widget_extensions.py",
+      "target": "data/scripts/widget_extensions.py"
+    },
+    {
+      "reason": "The maker's theme, icon and font files from outside the shell folder, shipped with their licences; not applied by themselves.",
+      "target": "data/maker-assets/**"
     }
   ],
   "bindingSources": [],
@@ -106,6 +157,18 @@
     "SettingsWindow.qml": "qml/SettingsWindow.qml"
   },
   "excluded": {
+    "apps/video/tests/**": "Upstream's developer tests.",
+    "apps/texteditor/tests/**": "Upstream's developer tests.",
+    "apps/monitor/tests/**": "Upstream's developer tests.",
+    "apps/camera/tests/**": "Upstream's developer tests.",
+    "apps/notes/tests/**": "Upstream's developer tests.",
+    "apps/programs/tests/**": "Upstream's developer tests.",
+    "apps/calculator/tests/**": "Upstream's developer tests.",
+    "scripts/video/build-mpv-player-plugin.sh": "Builds the mpv engine and installs it into the system with sudo; the player uses Qt Multimedia.",
+    "scripts/video/player-plugin.sh": "Downloads or builds the mpv engine and installs it with sudo; the player uses Qt Multimedia.",
+    "scripts/video/default_player.py": "Makes itself the system's default video player; the item changes no default app.",
+    "scripts/texteditor/system_integration.sh": "Installs a desktop file and default app into the system.",
+    "modules/shell.qml": "Empty file upstream; the compile check rejects it and nothing imports it.",
     "**/.env.example": "Template for upstream's API-key file; the item ships no secrets template.",
     "**/.gitignore": "Repository housekeeping.",
     "**/.qmlformat.ini": "Formatter settings for upstream development.",
@@ -120,6 +183,12 @@
     "apps/gallery/edgeFadeMask.frag.qsb": "Symlink to a gallery shader; the item carries a copy as an adapter.",
     "apps/modules/common/WeatherIcons.qml": "Symlink to modules/common/WeatherIcons.qml; the item carries a copy as an adapter.",
     "apps/modules/common/animations": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/animations.",
+    "apps/modules/common/utils": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/utils.",
+    "apps/modules/common/video": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/video.",
+    "apps/modules/ii/contextMenu": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/ii/contextMenu.",
+    "apps/services/dates": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/services/dates.",
+    "apps/services/vitals": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/services/vitals.",
+    "apps/gallery/tests/**": "Upstream's developer tests; they poll on repeating timers and the item never runs them.",
     "apps/modules/common/functions": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/functions.",
     "apps/modules/common/models": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/models.",
     "apps/modules/common/widgets": "Symlink into the main tree (the store refuses symlinks); the apps' imports point at qml/modules/common/widgets.",
@@ -129,13 +198,17 @@
     "docs/**": "Upstream design notes and audits, not part of the payload.",
     "end-4/rounded-polygon-qmljs:README.md": "Upstream documentation, not part of the payload.",
     "end-4/rounded-polygon-qmljs:example*.qml": "Examples for the shape library, not used by the shell.",
-    "gameMode.qml": "Separate game-mode process that rewrites Hyprland and the wallpaper.",
+    "gameMode.qml": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
+    "scripts/colors/test_runner.py": "Maker's own test script, nothing calls it, and it ends every mpvpaper on the computer by name.",
+    "scripts/videos/record.sh.bak": "Backup copy nothing calls.",
+    "services/FullGameMode.qml": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
+    "services/fullGameMode/**": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
+    "scripts/gameMode/**": "Needs the desktop: full game mode ends the running shell and starts another one; only Ryoku's own shell may be swapped by the desktop. Upstream's script killed every Quickshell process here and started a file the item does not ship.",
     "killDialog.qml": "Asks to kill other notification daemons and trays; Ryoku owns both.",
     "memoryShell.qml": "Memory-test shell for upstream development.",
     "modules/common/panels/lock/pam/**": "PAM files for /etc/pam.d; Ryoku's lock keeps PAM and the system's fingerprint setup.",
     "modules/ii/background/Background.qml": "Draws the wallpaper and its own widget canvas; Ryogami owns the wallpaper and Ryoku's Desktop hosts the widget faces.",
     "modules/ii/background/wallpaper/**": "ii's image/video (mpv) wallpaper surfaces; Ryogami owns the wallpaper, including video wallpapers, and ii's wallpaper choices apply through it.",
-    "modules/settings/configs/widgets/WidgetExtensionsContent.qml": "The item ships no remote-code loader (git-installed third-party widgets).",
     "panelFamilies/**": "ii's panel families; Ryoku's component host loads each panel on its own.",
     "plugins/**": "mpv wallpaper plugin; Ryogami owns the wallpaper, and the wallpaper selector applies through it.",
     "scripts/**/tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
@@ -156,11 +229,71 @@
     "scripts/tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
     "scripts/thermal/**": "Fan-control daemon installed as a systemd unit through pkexec; not init-agnostic, and the store refuses privilege escalation in item scripts.",
     "scripts/videos/keypress_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
-    "services/WidgetExtensionManager.qml": "The item ships no remote-code loader (git-installed third-party widgets).",
     "services/jobview_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
     "shell.qml": "ii's entry point and startup services; Ryoku's entries (qml/components/bar/ii-p3drovfx, qml/extras, qml/components) load each panel instead.",
     "tests/**": "Upstream's test suite for its own development; Ryoku's lab proves the port.",
-    "welcome.qml": "First-run welcome; Ryoku's welcome is the only one."
+    "welcome.qml": "First-run welcome; Ryoku's welcome is the only one.",
+    "apps/filemanager-picker.qml": "Used only by stand-alone apps that are left out.",
+    "apps/vitals/**": "Ryoku: the shell's vitals window draws the same pages; no second copy.",
+    "apps/vitals.qml": "Ryoku: the shell's vitals window draws the same pages; no second copy.",
+    "scripts/texteditor/build-highlighter-plugin.sh": "Builds a QML plugin into ~/.local/lib, outside the item, and nothing on screen runs it.",
+    "apps/settingsApp/**": "Runs ii's settings as a second shell process; the item shows its settings window inside Ryoku's shell.",
+    "scripts/askpass/**": "A sudo wrapper with its own password window; Ryoku's polkit agent asks for passwords and the store refuses privilege escalation.",
+    "services/ChargeLimit.qml": "The charge limit: it needs the root helper in scripts/battery; Ryoku owns power settings.",
+    "modules/settings/configs/power/ChargeLimit*.qml": "The charge limit pages; Ryoku owns power settings.",
+    "services/IdleTimeouts.qml": "Rewrites hypridle.conf; Ryoku's Settings owns the lock and suspend timers.",
+    "modules/settings/configs/power/IdleTimeoutsConfig.qml": "The page for those timers; Ryoku's Settings owns them.",
+    "scripts/hyprland/idle_timeouts.py": "Rewrites the compositor's idle settings; Ryoku owns idle.",
+    "modules/common/video/MpvEngine.qml": "Needs the compiled MpvPlayer plugin, which Ryoku does not ship; the player uses QtMultimedia.",
+    "modules/common/video/VideoSeekPreview.qml": "Seek pictures from the same plugin.",
+    "modules/common/video/tests/**": "Upstream's developer tests; the item never runs them.",
+    "modules/ii/background/blur/VideoEdgeBlur.qml": "Blurs the edge of ii's own video wallpaper; Ryogami draws video wallpapers.",
+    "services/maintenance/QuickshellRebuild.qml": "Rebuilds ii's own Quickshell package after a Qt update; Ryoku ships and updates Quickshell.",
+    "scripts/battery/**": "Installs a udev rule and a systemd unit as root (charge limit); Ryoku owns power settings.",
+    "scripts/polkit/**": "Installs a polkit rule into /etc; items do not change system policy.",
+    "scripts/hyprglass/**": "Builds and loads a compositor plugin with hyprpm; Ryoku ships the compositor and its plugins.",
+    "scripts/appStats/install-net-helper.sh": "Installs or builds as root; the store refuses privilege escalation in item scripts.",
+    "scripts/health/crash-access.sh": "Installs or builds as root; the store refuses privilege escalation in item scripts.",
+    "scripts/health/install-missing-libs.sh": "Installs or builds as root; the store refuses privilege escalation in item scripts.",
+    "scripts/videos/build-mpv-wallpaper-plugin.sh": "Downloads, builds and installs a plugin; Ryogami owns the wallpaper.",
+    "scripts/wallpapers/build-sand-transition-plugin.sh": "Downloads, builds and installs a plugin; Ryogami owns the wallpaper.",
+    "scripts/iiLink/web/**": "A prebuilt minified web page the phone link serves; it cannot be screened or rebuilt here.",
+    "assets/fonts/Ndot57-Regular.otf": "Nothing's font, for Nothing brand materials only: not passed on.",
+    "assets/fonts/LED Dot-Matrix.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml).",
+    "assets/fonts/nagasaki.ttf": "No licence stated: fetched from the maker's pinned commit when the person asks (MakerFonts.qml).",
+    "assets/images/devices/anker_q30_.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/galaxy_buds_3.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/galaxy_buds_3_pro.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_3d.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_buds.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_headphone1.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_headphone_2_complete.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/pixel_headphone_2_front.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/samsung_s23.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/samsung_s24_ultra.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/images/devices/xbox_elite_series_2.png": "Other companies' product renders: fetched from the maker's pinned commit when the person asks (MakerPictures.qml).",
+    "assets/profile.png": "A drawing of an anime character, plainly someone else's; nothing loads it.",
+    "assets/icons/macos-trash.png": "Apple's artwork; nothing loads it.",
+    "assets/icons/macos-trash-dark.png": "Apple's artwork; nothing loads it.",
+    "apps/music/tests/**": "Upstream's developer tests.",
+    "scripts/ytmusic/default_music.py": "Makes itself the system's default music player; the item changes no default app.",
+    "scripts/ytmusic/install-desktop.sh": "Installs a desktop file and a default app into the system.",
+    "scripts/ytmusic/test_*.py": "Upstream's developer tests.",
+    "scripts/ytmusic/*.md": "The music player's backend (sign-in, downloads, mixer); the music app is left out.",
+    "scripts/ytmusic/ii-music.desktop": "The music player's backend (sign-in, downloads, mixer); the music app is left out.",
+    "scripts/ytmusic/integrations/**": "The music player's backend (sign-in, downloads, mixer); the music app is left out.",
+    "scripts/ytmusic/tests/**": "The music player's backend (sign-in, downloads, mixer); the music app is left out.",
+    "scripts/ytmusic/worker/**": "The music player's backend (sign-in, downloads, mixer); the music app is left out.",
+    "scripts/ytmusic/backend-bundle.sh": "Downloads a ready-made backend; nothing compiled is fetched, build_backend.py builds it here.",
+    "scripts/ytmusic/kotlin/native-build": "Upstream's native-image build; the backend runs on the JVM here.",
+    "scripts/ytmusic/kotlin/gradlew*": "The wrapper is not used: build_backend.py fetches Gradle itself and checks its sha256.",
+    "scripts/ytmusic/kotlin/gradle/wrapper/**": "A compiled jar in the source tree; the wrapper is not used.",
+    "scripts/ytmusic/kotlin/.gitignore": "Upstream's repository file.",
+    "scripts/ytmusic/kotlin/src/test/**": "Upstream's developer tests.",
+    "scripts/ytmusic/login.py": "An unused sign-in script that would fetch unlocked packages.",
+    "services/WorkspaceHomes.qml": "Needs the desktop: home workspaces are window rules inside the compositor (upstream's hypr/hyprland/homes.lua), and Ryoku gives a subshell no way to add them.",
+    "modules/settings/configs/workspaces/WorkspacesHomesPane.qml": "Needs the desktop: home workspaces are window rules inside the compositor (upstream's hypr/hyprland/homes.lua), and Ryoku gives a subshell no way to add them.",
+    "modules/settings/configs/widgets/WorkspaceHomeConfig.qml": "Needs the desktop: home workspaces are window rules inside the compositor (upstream's hypr/hyprland/homes.lua), and Ryoku gives a subshell no way to add them."
   },
   "identityExclusions": {},
   "origin": "upstream",
@@ -197,10 +330,6 @@
     {
       "from": "scripts/email/**",
       "to": "data/scripts/email/**"
-    },
-    {
-      "from": "scripts/gameMode/**",
-      "to": "data/scripts/gameMode/**"
     },
     {
       "from": "scripts/images/**",
@@ -879,7 +1008,7 @@
     {
       "branch": "dev",
       "repo": "P3DROVFX/ii-p3drovfx",
-      "revision": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
+      "revision": "3eba68abad3c02b56f55e3919fb1854369ad6d0c",
       "subdir": "dots/.config/quickshell/ii"
     },
     {

@@ -13,6 +13,7 @@ import "../modules/common"
 import "../modules/common/functions"
 import "../modules/ii/overlay/perfMonitor"
 import "rustHelperBuild"
+import "localSend"
 
 /**
  * ii link: the channel to the ii tools Android app (~/Projects/ii-tools).
@@ -75,27 +76,30 @@ Singleton {
         return out;
     }
 
+    /// The phone came over the USB cable (`adb reverse`, IiLinkUsbService).
+    function isLoopback(addr): bool {
+        const a = String(addr);
+        return a.startsWith("127.") || a === "::1" || a.startsWith("::ffff:127.");
+    }
+
+    /// Phones reach the link over USB right now (also what keeps the USB route alive).
+    readonly property bool usbReady: IiLinkUsbService.ready
+
     function isTailnet(addr): bool {
         const p = String(addr).split(".").map(Number);
         return p.length === 4 && p[0] === 100 && p[1] >= 64 && p[1] < 128;
     }
 
     // Remote access reads Tailscale's state only when it can matter (the helper starting,
-    // a phone connecting, the switch turned on), never on a timer, and brings it up if
-    // it is stopped.
+    // a phone connecting, the switch turned on), never on a timer. It never brings
+    // Tailscale up: that is the user's call, from the Tailscale toggle. Once it is up,
+    // `routes` changes and connected phones get a new hello.
     function _syncTailscale(): void {
         if (root.tailscaleEnabled && root.running)
             TailscaleService.refresh();
     }
     onTailscaleEnabledChanged: root._syncTailscale()
     onRunningChanged: root._syncTailscale()
-    Connections {
-        target: TailscaleService
-        enabled: root.tailscaleEnabled && root.running
-        function onStatusUpdated() {
-            TailscaleService.ensureUp();
-        }
-    }
     readonly property bool perfEnabled: root.opts?.perf?.enable ?? true
     readonly property bool mediaEnabled: root.opts?.media?.enable ?? true
     // The helper turns the phone's players into MPRIS ones itself; it only needs telling.
@@ -111,8 +115,12 @@ Singleton {
     }
     readonly property bool pcMediaEnabled: root.opts?.pcMedia?.enable ?? true
     onPcMediaEnabledChanged: {
-        if (!root.pcMediaEnabled)
+        if (!root.pcMediaEnabled) {
             root._clearPcLyricsWatchers();
+            root._pcQueueWatchers = ({});
+            root._pcMixDev = "";
+            root._pcMixPending = null;
+        }
     }
     readonly property bool lookEnabled: root.opts?.look?.enable ?? true
     readonly property bool filesEnabled: root.opts?.files?.enable ?? true
@@ -155,37 +163,11 @@ Singleton {
         sourceDir: `${root.helperDir}/ii_link_src`
         crateName: "ii_link"
         onFinished: ok => {
-            // A download that failed (offline, a fork, no release yet) falls back to a
-            // compile when cargo is here, once.
-            if (!ok && root.helperBuild.fetchResult === "failed" && root._autoInstalling && root.helperBuild.cargoAvailable) {
-                root._autoInstalling = false;
-                root.helperBuild.build();
-                return;
-            }
-            root._autoInstalling = false;
             root.checkBinary();
             // The stamp check below restarts the helper; reading now covers a missed event.
             if (ok)
                 stampFile.reload();
         }
-    }
-
-    // ── Kept current by itself ───────────────────────────────────────────
-    // Whenever the link is wanted and the helper is missing or older than its sources
-    // (an update, a pull), the shell downloads the CI's build of these sources, and
-    // builds it here only if that cannot be had. Once per shell start: a failure stays
-    // on screen (Settings → ii tools → Helper) with Download and Rebuild buttons.
-    property bool _autoInstalled: false
-    property bool _autoInstalling: false
-    readonly property bool _helperNeedsInstall: root.enabled && root.wanted && root.probed
-        && root.helperBuild.prebuilt && (!root.binaryPresent || root.helperBuild.outdated)
-    on_HelperNeedsInstallChanged: {
-        if (!root._helperNeedsInstall || root._autoInstalled || root.helperBuild.building || root.helperBuild.fetching)
-            return;
-        root._autoInstalled = true;
-        root._autoInstalling = true;
-        console.info("[IiLink] the helper is missing or older than its sources: downloading it");
-        root.helperBuild.fetch();
     }
 
     // ── A new binary restarts the helper ─────────────────────────────────
@@ -591,6 +573,7 @@ Singleton {
                 Notifications.publishInternalNotification({
                     appName: "ii tools",
                     appIcon: "folder-download",
+                    category: "transfer.complete",
                     summary: Translation.tr("Received from %1").arg(root._pcName(p.fp)),
                     body: p.name
                 });
@@ -712,6 +695,27 @@ Singleton {
     property var connections: ({})
     readonly property var connectedList: Object.values(root.connections)
     readonly property bool phoneConnected: root.connectedList.length > 0
+    readonly property bool anyConnected: root.phoneConnected || IiWebService.webConnected
+
+    function _isWeb(dev): bool {
+        return String(dev ?? "").startsWith("web:");
+    }
+
+    function _isLive(dev): bool {
+        const d = String(dev ?? "");
+        return d.startsWith("web:")
+            ? IiWebService.connections[d] !== undefined
+            : root.connections[d] !== undefined;
+    }
+
+    function _devName(dev): string {
+        const d = String(dev ?? "");
+        if (d.startsWith("web:"))
+            return String(IiWebService.connections[d]?.name
+                ?? IiWebService.peers.find(p => p.id === d)?.name ?? "");
+        return String(root.connections[d]?.name
+            ?? root.peers.find(p => p.id === d)?.name ?? "");
+    }
 
     // ── Actions a phone can ask for ─────────────────────────────────────
     /// The whole catalog. A phone sees (and can run) only those whose integration is on.
@@ -746,13 +750,13 @@ Singleton {
         .concat(root.voiceEnabled ? ["voice"] : [])
         .concat(root.perfEnabled ? ["perf"] : [])
         .concat(root.mediaEnabled ? ["media"] : [])
-        .concat(root.pcMediaEnabled ? ["pcMedia", "pcLyrics"] : [])
+        .concat(root.pcMediaEnabled ? ["pcMedia", "pcLyrics", "pcQueue", "pcMix"] : [])
         .concat(root.filesEnabled ? ["files"] : [])
         .concat(root.galleryEnabled ? ["gallery"] : [])
         .concat(root.touchpadEnabled ? ["touchpad"] : [])
         .concat(root.drawEnabled ? ["draw"] : [])
         .concat(root.presentEnabled ? ["present"] : [])
-        .concat(PhoneScreenService.enabled ? (PhoneScreenService.wirelessEnabled ? ["screen", "screenWifi", "screenTools", "screenAudio", "screenUdp"] : ["screen", "screenTools"]) : [])
+        .concat(PhoneScreenService.enabled ? (PhoneScreenService.wirelessEnabled ? ["screen", "screenWifi", "screenTools", "screenWindows", "screenAudio", "screenUdp"] : ["screen", "screenTools", "screenWindows"]) : [])
         .concat(root.cameraEnabled ? ["camera"] : [])
         .concat(root.micEnabled ? ["mic"] : [])
         .concat(root.usageEnabled ? ["usage"] : [])
@@ -794,8 +798,8 @@ Singleton {
     // A string, so the push happens on a real change and not on every re-evaluation.
     readonly property string _stateKey: root.activeActions.join(",")
     on_StateKeyChanged: {
-        if (root.phoneConnected)
-            root.sendTo("*", root._state());
+        if (root.anyConnected)
+            root._broadcast(root._state());
     }
 
     function _state(): var {
@@ -810,6 +814,7 @@ Singleton {
             // Unlocking stays with the PC's own authentication.
             if (GlobalStates.screenLocked)
                 return "locked";
+            console.info("[IiLink] a phone asked to lock the PC");
             ShellActionRegistry.trigger("lock", "");
             return "";
         case "lockAod":
@@ -818,8 +823,10 @@ Singleton {
                 GlobalStates.oledSaverMonitors = [];
                 return "";
             }
-            if (!GlobalStates.screenLocked)
+            if (!GlobalStates.screenLocked) {
+                console.info("[IiLink] a phone asked to lock the PC (AOD)");
                 ShellActionRegistry.trigger("lock", "");
+            }
             // The lock raises its AOD on the same monitors list once it is up.
             lockAodTimer.restart();
             return "";
@@ -934,7 +941,7 @@ Singleton {
 
     readonly property bool _recording: Persistent.states?.screenRecord?.active ?? false
     readonly property var _deckActive: {
-        if (!root.deckEnabled || !root.phoneConnected)
+        if (!root.deckEnabled || !root.anyConnected)
             return [];
         const on = [];
         const add = (id, cond) => {
@@ -1054,7 +1061,7 @@ Singleton {
         if (appIconProc.running || root._appIconQueue.length === 0)
             return;
         const next = root._appIconQueue.shift();
-        if (!root.connections[next.dev]) {
+        if (!root._isLive(next.dev)) {
             Qt.callLater(root._nextAppIconBatch);
             return;
         }
@@ -1077,7 +1084,7 @@ Singleton {
                 } catch (e) {
                     return;
                 }
-                if (obj?.name && obj?.png && root.connections[appIconProc.dev]) {
+                if (obj?.name && obj?.png && root._isLive(appIconProc.dev)) {
                     root.sendTo(appIconProc.dev, { t: "appIcon", name: String(obj.name), png: String(obj.png) });
                 }
             }
@@ -1464,7 +1471,7 @@ Singleton {
         if (clipDecode.running || root._clipDecodeQueue.length === 0)
             return;
         const next = root._clipDecodeQueue.shift();
-        if (!root.connections[next.dev]) {
+        if (!root._isLive(next.dev)) {
             Qt.callLater(root._nextClipDecode);
             return;
         }
@@ -1531,7 +1538,7 @@ Singleton {
     // copying an entry onto the PC's clipboard (`clipCopyPc`). Blocked while locked.
 
     property string _clipHistoryDev: ""
-    readonly property bool _clipHistorySubActive: root.clipHistoryEnabled && root._clipHistoryDev !== "" && root.connections[root._clipHistoryDev] !== undefined
+    readonly property bool _clipHistorySubActive: root.clipHistoryEnabled && root._clipHistoryDev !== "" && root._isLive(root._clipHistoryDev)
     property bool _clipHistoryDirtyWhileLocked: false
     property var _clipThumbQueue: []
     property bool _clipThumbCacheMayExist: false
@@ -1733,7 +1740,7 @@ Singleton {
         if (clipThumbProc.running || root._clipThumbQueue.length === 0)
             return;
         const next = root._clipThumbQueue.shift();
-        if (!root.clipHistoryEnabled || GlobalStates.screenLocked || !root.connections[next.dev]) {
+        if (!root.clipHistoryEnabled || GlobalStates.screenLocked || !root._isLive(next.dev)) {
             Qt.callLater(root._nextClipThumbBatch);
             return;
         }
@@ -1748,7 +1755,7 @@ Singleton {
         property string dev: ""
         stdout: SplitParser {
             onRead: line => {
-                if (!root.clipHistoryEnabled || GlobalStates.screenLocked || !root.connections[clipThumbProc.dev])
+                if (!root.clipHistoryEnabled || GlobalStates.screenLocked || !root._isLive(clipThumbProc.dev))
                     return;
                 let obj;
                 try {
@@ -1819,13 +1826,115 @@ Singleton {
             return "bad_arg";
         Cliphist.markInternalCopy();
         Quickshell.clipboardText = text;
+        root._recordPhoneClip({
+            kind: "text",
+            text: text,
+            path: "",
+            dev: dev,
+            at: Date.now()
+        });
         root._announceClip(dev, text.replace(/\s+/g, " ").trim().slice(0, 160));
         return "";
     }
 
+    /// Latest clipboard item received from the phone (text, copied image, or screenshot)
+    /// and a rolling history of the last 10 items for the Drop Shelf's Clipboard tab.
+    property var lastPhoneClip: null
+    property var phoneClipHistory: []
+    readonly property string phoneClipDir: `${FileUtils.trimFileProtocol(Directories.cache)}/iilink/phoneclip`
+
+    function _recordPhoneClip(entry): void {
+        root.lastPhoneClip = entry;
+        const key = entry.kind === "image" ? entry.path : entry.text;
+        const filtered = (root.phoneClipHistory ?? []).filter(it => (it.kind === "image" ? it.path : it.text) !== key);
+        root.phoneClipHistory = [entry].concat(filtered).slice(0, 10);
+    }
+
+    /// Asks the connected phone to read its current clipboard (text or image) and push it here.
+    function pullPhoneClipboard(deviceId): bool {
+        const dev = deviceId ? root._peerOf(deviceId) : (root.clipDev || Object.keys(root.connections)[0] || "");
+        if (!dev || root.connections[dev] === undefined)
+            return false;
+        return root.phoneAct(dev, "pullClip");
+    }
+
+    /// Copies a local file to the Wayland clipboard: images as genuine image/png (for VS Code,
+    /// Chromium, Discord, Electron paste), other files as text/uri-list.
+    function copyFileToClipboard(path): bool {
+        const clean = FileUtils.trimFileProtocol(String(path ?? "")).trim();
+        if (clean === "")
+            return false;
+        const isImg = /\.(png|jpe?g|webp|gif|bmp|avif|heic|heif)$/i.test(clean);
+        if (isImg) {
+            Quickshell.execDetached([`${Directories.scriptPath}/clipboard/copy_image_to_clipboard.py`, clean]);
+        } else {
+            Quickshell.execDetached(["sh", "-c", 'printf "file://%s\r\n" "$1" | wl-copy --type text/uri-list', "sh", clean]);
+        }
+        return true;
+    }
+
+    /// Captures the mirrored phone screen over ADB directly to a PNG file, copies it to the
+    /// Wayland clipboard as image/png (immediate Ctrl+V in VS Code), and invokes `onDone(path)`.
+    property var _mirrorSnapCallback: null
+    Process {
+        id: mirrorSnapProc
+        property string dest: ""
+        onExited: code => {
+            const path = mirrorSnapProc.dest;
+            const cb = root._mirrorSnapCallback;
+            mirrorSnapProc.dest = "";
+            root._mirrorSnapCallback = null;
+            if (code !== 0 || path === "")
+                return;
+            root._recordPhoneClip({
+                kind: "image",
+                text: "",
+                path: path,
+                dev: root.clipDev || Object.keys(root.connections)[0] || "",
+                at: Date.now()
+            });
+            root._announceClip(root.clipDev || "", Translation.tr("Phone screen copied"));
+            if (typeof cb === "function")
+                cb(path);
+        }
+    }
+
+    Process {
+        id: phoneClipImgProc
+        property string dest: ""
+        property string dev: ""
+        onExited: code => {
+            const p = phoneClipImgProc.dest;
+            const d = phoneClipImgProc.dev;
+            phoneClipImgProc.dest = "";
+            phoneClipImgProc.dev = "";
+            if (code === 0 && p !== "")
+                root._recordPhoneClip({ kind: "image", text: "", path: p, dev: d, at: Date.now() });
+        }
+    }
+
+    function snapPhoneMirrorToClipboard(onDone): bool {
+        if (mirrorSnapProc.running)
+            return false;
+        const stamp = Qt.formatDateTime(new Date(), "yyyyMMdd-HHmmss");
+        const dest = `${root.phoneClipDir}/mirror-${stamp}.png`;
+        root._mirrorSnapCallback = onDone ?? null;
+        KdeConnectService.withAdbTarget(args => {
+            const adbArgs = Array.isArray(args) ? args : [];
+            mirrorSnapProc.dest = dest;
+            mirrorSnapProc.command = [
+                "sh", "-c",
+                'dir="$1"; dest="$2"; copy="$3"; shift 3; mkdir -p -- "$dir" && adb "$@" exec-out screencap -p > "$dest" && [ -s "$dest" ] && "$copy" "$dest" && ls -1t "$dir" 2>/dev/null | tail -n +13 | while IFS= read -r f; do rm -f -- "$dir/$f"; done',
+                "sh", root.phoneClipDir, dest, `${Directories.scriptPath}/clipboard/copy_image_to_clipboard.py`
+            ].concat(adbArgs);
+            mirrorSnapProc.running = true;
+        });
+        return true;
+    }
+
     /// Says a copy arrived: a popup only (phone-like: never kept in the history).
     function _announceClip(dev, body): void {
-        const phone = root.connections[dev]?.name || Translation.tr("the phone");
+        const phone = root._devName(dev) || Translation.tr("the phone");
         Notifications.publishInternalNotification({
             appName: "ii tools",
             appIcon: "edit-paste",
@@ -2470,6 +2579,8 @@ Singleton {
             return;
         }
         root._dndOwed = false;
+        // The phone does not echo changes the PC asked for: record the request as its state.
+        root.phoneDnd = root.wantPhoneDnd;
         root.sendTo(root.dndDev, { t: "dnd", on: root.wantPhoneDnd });
     }
 
@@ -2559,8 +2670,9 @@ Singleton {
         return { t: "pcLive", items: items };
     }
 
-    // "" while no phone wants it, so nothing is computed for nobody.
-    readonly property string _liveKey: root.liveDev !== "" ? JSON.stringify(root._pcLive()) : ""
+    // "" while no client wants it, so nothing is computed for nobody.
+    readonly property bool _pcLiveActive: root.pcLiveEnabled && (root.liveDev !== "" || IiWebService.webConnected)
+    readonly property string _liveKey: root._pcLiveActive ? JSON.stringify(root._pcLive()) : ""
     // Progress can move many times a second: at most two pushes a second.
     on_LiveKeyChanged: {
         if (root._liveKey === "")
@@ -2568,17 +2680,29 @@ Singleton {
         else if (!livePush.running)
             livePush.start();
     }
+    function _publishPcLive(): void {
+        const key = root._liveKey;
+        const prev = root._sentKeys["pcLive"] ?? "";
+        root._sentKeys["pcLive"] = key;
+        if (key === "" || key === prev)
+            return;
+        const m = JSON.parse(key);
+        if (root.liveDev !== "")
+            root.sendTo("*", m);
+        if (IiWebService.webConnected)
+            root.sendTo("web:*", m);
+    }
     Timer {
         id: livePush
         interval: 500
-        onTriggered: root._publish("pcLive", root._liveKey)
+        onTriggered: root._publishPcLive()
     }
 
     function _flushPcLive(): void {
-        if (root.liveDev === "")
+        if (!root._pcLiveActive)
             return;
         livePush.stop();
-        root._publish("pcLive", root._liveKey);
+        root._publishPcLive();
     }
 
     function _timers(): var {
@@ -2730,13 +2854,13 @@ Singleton {
         };
     }
 
-    readonly property string _voiceSummaryKey: (root.phoneConnected && root.voiceEnabled)
+    readonly property string _voiceSummaryKey: (root.anyConnected && root.voiceEnabled)
         ? JSON.stringify(root._voiceSummary())
         : ""
     on_VoiceSummaryKeyChanged: root._publish("voiceSummary", root._voiceSummaryKey)
 
     property string _voiceDev: ""
-    readonly property bool _voiceLive: root.voiceEnabled && root._voiceDev !== "" && root.connections[root._voiceDev] !== undefined
+    readonly property bool _voiceLive: root.voiceEnabled && root._voiceDev !== "" && root._isLive(root._voiceDev)
     property string _voiceSentKey: ""
     property string _voiceSpeakSentKey: ""
     property string _voicePrevChannelId: ""
@@ -3051,8 +3175,10 @@ Singleton {
         return (player?.dbusName ?? "").startsWith("org.mpris.MediaPlayer2.iitools_");
     }
 
+    readonly property bool _pcMediaActive: root.pcMediaEnabled && (root.pcMediaDev !== "" || IiWebService.webConnected)
+
     readonly property var pcMediaPlayer: {
-        if (root.pcMediaDev === "")
+        if (!root._pcMediaActive)
             return null;
         const active = MprisController.activePlayer;
         if (active && !root._isPhonePlayer(active))
@@ -3094,7 +3220,11 @@ Singleton {
             canSeek: (p.canSeek ?? false) && MprisController.hasTrackLength(p),
             art: root._pcArt,
             // The page being played (browsers, YouTube…): lets the phone continue it.
-            url: root.playerUrl(p)
+            url: root.playerUrl(p),
+            // This player shares its queue: the phone may ask for it (`pcQueue`).
+            queue: root._pcQueuePath !== "",
+            // ii-music has its DJ mixer enabled: the phone can open the Transition Editor (`pcMix`).
+            mix: Boolean(p.metadata?.["ii:mix"])
         };
     }
 
@@ -3202,7 +3332,7 @@ Singleton {
         }
     }
 
-    readonly property string _pcMediaKey: root.pcMediaDev !== "" ? JSON.stringify(root._pcMedia()) : ""
+    readonly property string _pcMediaKey: root._pcMediaActive ? JSON.stringify(root._pcMedia()) : ""
     /// What the phone was last told about the position: {pos (s), wall (ms), playing, rate}.
     property var _pcSent: null
     property bool _pcForce: false
@@ -3215,6 +3345,15 @@ Singleton {
         } else if (!pcMediaPush.running) {
             pcMediaPush.start();
         }
+    }
+    function _sendPcMediaTo(dev): void {
+        if (!root.pcMediaEnabled)
+            return;
+        const m = root._pcMedia();
+        const p = root.pcMediaPlayer;
+        if (m.on && p)
+            m.position = Math.round(MprisController.trackPositionOf(p) * 1000);
+        root.sendTo(dev, m);
     }
     Timer {
         id: pcMediaPush
@@ -3232,7 +3371,10 @@ Singleton {
                 m.position = Math.round(pos * 1000);
                 root._pcSent = { pos: pos, wall: Date.now(), playing: m.playing, rate: m.rate || 1 };
             }
-            root.sendTo(root.pcMediaDev, m);
+            if (root.pcMediaDev !== "")
+                root.sendTo(root.pcMediaDev, m);
+            if (IiWebService.webConnected)
+                root.sendTo("web:*", m);
         }
     }
     Connections {
@@ -3253,19 +3395,44 @@ Singleton {
     }
 
     property string _pcArtSent: ""
+    /// "web:<id>" -> art hash last sent on that connection.
+    property var _webArtSent: ({})
     on_PcArtChanged: root._sendPcArt()
     onPcMediaDevChanged: {
         root._pcArtSent = "";
         root._sendPcArt();
     }
-    function _sendPcArt(): void {
-        if (root.pcMediaDev === "" || root._pcArt === "" || root._pcArt === root._pcArtSent)
+    function _sendPcArtTo(dev): void {
+        if (!root.pcMediaEnabled || root._pcArt === "" || root._pcArtPath === "")
             return;
-        root._pcArtSent = root._pcArt;
-        if (root._phoneHas(root.pcMediaDev, "pcMediaArt", root._pcArt))
+        if (root._webArtSent[dev] === root._pcArt)
             return;
-        root.send({ op: "sendFile", dev: root.pcMediaDev, id: 700000 + root._fileSerial++, path: root._pcArtPath,
+        const have = IiWebService.webHave[dev]?.pcMediaArt;
+        if (Array.isArray(have) && have.includes(root._pcArt)) {
+            root._webArtSent[dev] = root._pcArt;
+            return;
+        }
+        root._webArtSent[dev] = root._pcArt;
+        root.send({ op: "sendFile", dev: dev, id: 700000 + root._fileSerial++, path: root._pcArtPath,
             name: root._pcArt, purpose: "pcMediaArt" });
+    }
+    function _sendPcArt(): void {
+        if (root._pcArt === "" || root._pcArtPath === "")
+            return;
+        if (root.pcMediaDev !== "" && root._pcArt !== root._pcArtSent) {
+            root._pcArtSent = root._pcArt;
+            if (!root._phoneHas(root.pcMediaDev, "pcMediaArt", root._pcArt)) {
+                root.send({ op: "sendFile", dev: root.pcMediaDev, id: 700000 + root._fileSerial++, path: root._pcArtPath,
+                    name: root._pcArt, purpose: "pcMediaArt" });
+            }
+        }
+        if (IiWebService.webConnected) {
+            for (const dev of Object.keys(IiWebService.connections)) {
+                if (IiWebService.webCaps[dev] === undefined)
+                    continue;
+                root._sendPcArtTo(dev);
+            }
+        }
     }
 
     // ── The PC's lyrics on the phone ────────────────────────────────────
@@ -3279,9 +3446,19 @@ Singleton {
     property var _pcLyricsWatchers: ({})
     property bool _pcLyricsClaimed: false
     property bool _pcLyricsForce: false
-    readonly property bool _pcLyricsWatching: root.pcMediaEnabled
-        && root.pcLyricsDev !== ""
-        && (root._pcLyricsWatchers[root.pcLyricsDev] ?? 0) > 0
+    readonly property var _pcLyricsTargets: {
+        if (!root.pcMediaEnabled)
+            return [];
+        const out = [];
+        if (root.pcLyricsDev !== "" && (root._pcLyricsWatchers[root.pcLyricsDev] ?? 0) > 0)
+            out.push(root.pcLyricsDev);
+        for (const dev of Object.keys(root._pcLyricsWatchers)) {
+            if (root._isWeb(dev) && IiWebService.connections[dev] !== undefined && (root._pcLyricsWatchers[dev] ?? 0) > 0)
+                out.push(dev);
+        }
+        return out;
+    }
+    readonly property bool _pcLyricsWatching: root._pcLyricsTargets.length > 0
 
     function _syncPcLyricsClaim(): void {
         const watching = Object.keys(root._pcLyricsWatchers).length > 0;
@@ -3432,9 +3609,11 @@ Singleton {
     readonly property string _pcLyricsKey: root._pcLyricsWatching ? JSON.stringify(root._pcLyrics()) : ""
 
     onPcLyricsDevChanged: {
-        root._sentKeys["pcLyrics"] = "";
-        if (root._pcLyricsKey !== "" && !pcLyricsPush.running)
-            pcLyricsPush.start();
+        if (root.pcLyricsDev !== "" && (root._pcLyricsWatchers[root.pcLyricsDev] ?? 0) > 0) {
+            root._sentKeys["pcLyrics"] = "";
+            if (root._pcLyricsKey !== "" && !pcLyricsPush.running)
+                pcLyricsPush.start();
+        }
     }
     on_PcLyricsKeyChanged: {
         if (root._pcLyricsKey === "") {
@@ -3454,21 +3633,248 @@ Singleton {
                 return;
             root._pcLyricsForce = false;
             root._sentKeys["pcLyrics"] = key;
-            root.sendTo(root.pcLyricsDev, JSON.parse(key));
+            const msg = JSON.parse(key);
+            for (const dev of root._pcLyricsTargets)
+                root.sendTo(dev, msg);
         }
+    }
+
+    // ── The PC's queue on the phone ─────────────────────────────────────
+    // MPRIS has no queue, so a player that shares one (ii Music, MusicQueueLink.qml) names a
+    // socket in its metadata (`ii:queue`). It is open only while a phone shows the queue
+    // (`cmd pcQueue {a: "watch"}`); the rows around the current one go whole on every change,
+    // and covers only when the phone asks for them, since most rows are never scrolled to.
+
+    readonly property string _pcQueuePath: {
+        const path = String(root.pcMediaPlayer?.metadata?.["ii:queue"] ?? "");
+        return path.startsWith(`${Quickshell.env("XDG_RUNTIME_DIR")}/ii-`) ? path : "";
+    }
+    readonly property int _pcQueueBefore: 20
+    /// dev id -> how many rows after the current one it wants
+    property var _pcQueueWatchers: ({})
+    readonly property int _pcQueueAfter: Object.values(root._pcQueueWatchers).reduce((a, b) => Math.max(a, b), -1)
+    /// The topic as last sent, and the address of each cover it names.
+    property var _pcQueue: null
+    property var _pcQueueCovers: ({})
+    property Socket _pcQueueSocket: null
+    /// Device currently running a remote DJ mixer session, if any.
+    property string _pcMixDev: ""
+    property var _pcMixPending: null
+
+    on_PcQueueAfterChanged: root._askPcQueue()
+    on_PcQueuePathChanged: root._dropPcQueue()
+
+    Variants {
+        model: (root._pcQueueAfter >= 0 || root._pcMixDev !== "") && root._pcQueuePath !== "" ? [root._pcQueuePath] : []
+        Socket {
+            id: pcQueueSocket
+            required property string modelData
+            path: modelData
+            connected: true
+            parser: SplitParser {
+                onRead: line => root._receivePcQueue(line)
+            }
+            onConnectedChanged: {
+                if (pcQueueSocket.connected) {
+                    root._pcQueueSocket = pcQueueSocket;
+                    root._askPcQueue();
+                    if (root._pcMixPending) {
+                        const p = root._pcMixPending;
+                        root._pcMixPending = null;
+                        root._tellPcQueue(p);
+                    }
+                } else if (root._pcQueueSocket === pcQueueSocket) {
+                    root._pcQueueSocket = null;
+                    root._dropPcQueue();
+                }
+            }
+        }
+    }
+
+    function _tellPcQueue(m): bool {
+        if (!root._pcQueueSocket?.connected)
+            return false;
+        root._pcQueueSocket.write(JSON.stringify(m) + "\n");
+        root._pcQueueSocket.flush();
+        return true;
+    }
+    function _askPcQueue(): void {
+        if (root._pcQueueAfter >= 0)
+            root._tellPcQueue({ op: "watch", before: root._pcQueueBefore, after: root._pcQueueAfter });
+        else
+            root._pcQueue = null;
+    }
+    function _sendPcQueue(dev): void {
+        root.sendTo(dev, root._pcQueue ?? { t: "pcQueue", on: false });
+    }
+    function _dropPcQueue(): void {
+        if (!root._pcQueue)
+            return;
+        root._pcQueue = null;
+        Object.keys(root._pcQueueWatchers).forEach(root._sendPcQueue);
+    }
+    function _receivePcQueue(line): void {
+        let q = null;
+        try {
+            q = JSON.parse(line);
+        } catch (e) {
+            return;
+        }
+        if (q?.mixEvent) {
+            if (root._pcMixDev !== "" && root._isLive(root._pcMixDev)) {
+                const ev = Object.assign({ t: "pcMix" }, q);
+                ev.event = String(q.mixEvent);
+                delete ev.mixEvent;
+                root.sendTo(root._pcMixDev, ev);
+            }
+            return;
+        }
+        if (!Array.isArray(q?.rows))
+            return;
+        const covers = ({});
+        const items = q.rows.map(r => {
+            const cover = String(r.cover ?? "");
+            const art = cover !== "" ? Qt.md5(cover) : "";
+            if (art !== "")
+                covers[art] = cover;
+            const row = { id: String(r.id ?? ""), title: String(r.title ?? ""), artist: String(r.artist ?? ""), length: Number(r.length ?? 0), art: art };
+            if (r.tr)
+                row.tr = r.tr;
+            return row;
+        });
+        root._pcQueueCovers = covers;
+        root._pcQueue = {
+            t: "pcQueue",
+            on: true,
+            index: q.index,
+            total: q.total,
+            start: q.start,
+            more: q.more === true,
+            mix: q.mix === true,
+            playlistId: String(q.playlistId ?? ""),
+            items: items
+        };
+        Object.keys(root._pcQueueWatchers).forEach(root._sendPcQueue);
+    }
+
+    function _releasePcQueueDev(dev): void {
+        if (root._pcMixDev === dev) {
+            root._pcMixDev = "";
+            root._pcMixPending = null;
+            root._tellPcQueue({ op: "mixClose" });
+        }
+        if (root._pcQueueWatchers[dev] === undefined)
+            return;
+        const next = Object.assign({}, root._pcQueueWatchers);
+        delete next[dev];
+        root._pcQueueWatchers = next;
+        root._pcQueueArtJobs = root._pcQueueArtJobs.filter(j => j.dev !== dev);
+    }
+
+    /// Remote DJ Transition Editor commands forwarded to ii-music's queue socket.
+    function _runPcMix(dev, arg): string {
+        if (root._pcQueuePath === "")
+            return "not_found";
+        const a = String(arg?.a ?? "");
+        const map = { open: "mixOpen", auto: "mixAuto", preview: "mixPreview", save: "mixSave", bpm: "mixBpm", close: "mixClose" };
+        const op = map[a];
+        if (!op)
+            return "bad_arg";
+        if (op === "mixClose") {
+            if (root._pcMixDev === dev)
+                root._pcMixDev = "";
+            root._pcMixPending = null;
+            root._tellPcQueue({ op: "mixClose" });
+            return "";
+        }
+        root._pcMixDev = dev;
+        const msg = Object.assign({}, arg, { op: op });
+        delete msg.a;
+        if (!root._tellPcQueue(msg))
+            root._pcMixPending = msg;
+        return "";
+    }
+
+    /// The queue on the phone: {a: "watch", on, after} | {a: "select", id} | {a: "art", keys}.
+    function _runPcQueue(dev, arg): string {
+        switch (String(arg?.a ?? "")) {
+        case "watch": {
+            if (typeof arg.on !== "boolean")
+                return "bad_arg";
+            if (!arg.on) {
+                root._releasePcQueueDev(dev);
+                return "";
+            }
+            const next = Object.assign({}, root._pcQueueWatchers);
+            next[dev] = Math.max(0, Math.min(400, Math.round(Number(arg.after ?? 0)) || 0));
+            root._pcQueueWatchers = next;
+            // What is already known shows at once; the player's answer follows.
+            if (root._pcQueue || root._pcQueuePath === "")
+                root._sendPcQueue(dev);
+            return "";
+        }
+        case "select": {
+            const id = String(arg.id ?? "");
+            if (id === "")
+                return "bad_arg";
+            return root._tellPcQueue({ op: "select", id: id }) ? "" : "not_found";
+        }
+        case "art": {
+            if (!Array.isArray(arg.keys))
+                return "bad_arg";
+            for (const k of arg.keys.slice(0, 64)) {
+                const key = String(k);
+                const src = root._pcQueueCovers[key];
+                if (src && !root._pcQueueArtJobs.some(j => j.dev === dev && j.key === key))
+                    root._pcQueueArtJobs.push({ dev: dev, key: key, src: src });
+            }
+            root._nextPcQueueArt();
+            return "";
+        }
+        }
+        return "bad_arg";
+    }
+
+    property var _pcQueueArtJobs: []
+    readonly property string pcQueueArtDir: `${FileUtils.trimFileProtocol(Directories.cache)}/iilink/queuecovers`
+    function _nextPcQueueArt(): void {
+        if (pcQueueArtProc.running || root._pcQueueArtJobs.length === 0)
+            return;
+        pcQueueArtProc.jobs = root._pcQueueArtJobs.splice(0, 64);
+        pcQueueArtProc.running = true;
+    }
+    Process {
+        id: pcQueueArtProc
+        property var jobs: []
+        command: ["python3", `${root.helperDir}/render_queue_covers.py`, root.pcQueueArtDir]
+        stdinEnabled: true
+        onStarted: pcQueueArtProc.write(JSON.stringify(pcQueueArtProc.jobs.map(j => ({ key: j.key, src: j.src }))) + "\n")
+        stdout: SplitParser {
+            onRead: line => {
+                const key = line.trim();
+                for (const j of pcQueueArtProc.jobs) {
+                    if (j.key === key && root._isLive(j.dev))
+                        root.send({ op: "sendFile", dev: j.dev, id: 770000 + root._fileSerial++, path: `${root.pcQueueArtDir}/${key}.jpg`, name: key, purpose: "pcQueueArt" });
+                }
+            }
+        }
+        onExited: Qt.callLater(root._nextPcQueueArt)
     }
 
     // ── The shell's look on the phone ───────────────────────────────────
     // The desktop wallpaper behind the phone's PC card: a JPEG at most 1080 px wide
     // (a video's first frame), made when the wallpaper changes or a phone that asks for
     // it (`look`) connects, sent once per image per connection, then named in the topic.
-    // Nothing runs for a phone that does not ask.
+    // Web devices that ask get it too, each on its own. Nothing runs for one that does not ask.
 
     readonly property string lookDev: root.lookEnabled ? root._capDev("look") : ""
     readonly property string lookDir: `${root.stateDir}/look`
     readonly property string _wallPath: Config.options?.background?.wallpaperPath ?? ""
     readonly property string _lookName: root._wallPath !== "" ? Qt.md5(root._wallPath) : ""
     property string _lookSent: ""
+    /// "web:<id>" -> wallpaper name last sent on that connection.
+    property var _webLookSent: ({})
+    onLookEnabledChanged: root._makeLook()
     onLookDevChanged: {
         root._lookSent = "";
         root._makeLook();
@@ -3478,15 +3884,42 @@ Singleton {
         root._makeWallSync();
     }
 
-    function _makeLook(): void {
-        if (root.lookDev === "" || root._lookName === "" || root._lookName === root._lookSent || lookProc.running)
-            return;
-        // The phone kept this one from an earlier connection: only the topic.
-        if (root._phoneHas(root.lookDev, "look", root._lookName)) {
-            root._lookSent = root._lookName;
-            root.sendTo(root.lookDev, { t: "look", wall: root._lookName });
+    /// Web devices that show the wallpaper and do not have this one yet.
+    function _webLookWaiting(): var {
+        if (!root.lookEnabled || root._lookName === "")
+            return [];
+        return Object.keys(IiWebService.connections).filter(dev =>
+            (IiWebService.webCaps[dev] ?? []).includes("look") && root._webLookSent[dev] !== root._lookName);
+    }
+
+    /// One that kept the image over a reconnect gets only the topic, without making the file.
+    function _sendLookTo(dev): void {
+        const have = IiWebService.webHave[dev]?.look;
+        if (root._webLookWaiting().includes(dev) && Array.isArray(have) && have.includes(root._lookName)) {
+            root._webLookSent[dev] = root._lookName;
+            root.sendTo(dev, { t: "look", wall: root._lookName });
             return;
         }
+        root._makeLook();
+    }
+
+    function _sendLookFile(dev): void {
+        root.send({ op: "sendFile", dev: dev, id: 600000 + root._fileSerial++, path: lookProc.out,
+            name: lookProc.name, purpose: "look" });
+        root.sendTo(dev, { t: "look", wall: lookProc.name });
+    }
+
+    function _makeLook(): void {
+        if (root._lookName === "" || lookProc.running)
+            return;
+        // The phone kept this one from an earlier connection: only the topic.
+        if (root.lookDev !== "" && root._lookName !== root._lookSent && root._phoneHas(root.lookDev, "look", root._lookName)) {
+            root._lookSent = root._lookName;
+            root.sendTo(root.lookDev, { t: "look", wall: root._lookName });
+        }
+        const phoneWaits = root.lookDev !== "" && root._lookName !== root._lookSent;
+        if (!phoneWaits && root._webLookWaiting().length === 0)
+            return;
         const out = `${root.lookDir}/${root._lookName}.jpg`;
         const video = /\.(mp4|mkv|webm|mov|avi|gif)$/i.test(root._wallPath);
         // Made once per wallpaper and kept; older ones go.
@@ -3505,13 +3938,18 @@ Singleton {
         property string out
         property string name
         onExited: code => {
-            if (code === 0 && root.lookDev !== "") {
+            if (code === 0 && root.lookDev !== "" && root._lookSent !== lookProc.name) {
                 root._lookSent = lookProc.name;
-                root.send({ op: "sendFile", dev: root.lookDev, id: 600000 + root._fileSerial++, path: lookProc.out,
-                    name: lookProc.name, purpose: "look" });
-                root.sendTo(root.lookDev, { t: "look", wall: lookProc.name });
+                root._sendLookFile(root.lookDev);
             }
-            // The wallpaper changed again while this one was being made.
+            if (code === 0 && root._lookName === lookProc.name) {
+                for (const dev of root._webLookWaiting()) {
+                    root._webLookSent[dev] = lookProc.name;
+                    root._sendLookFile(dev);
+                }
+            }
+            // The wallpaper changed, or another device came, while this one was being made.
+            // A failure is not tried again until one of those happens.
             if (root._lookName !== lookProc.name)
                 root._makeLook();
         }
@@ -3643,7 +4081,7 @@ Singleton {
             next[dev] = 1;
             root._pcLyricsWatchers = next;
             root._syncPcLyricsClaim();
-            if (dev === root.pcLyricsDev) {
+            if (dev === root.pcLyricsDev || root._isWeb(dev)) {
                 root._pcLyricsForce = true;
                 pcLyricsPush.restart();
             }
@@ -3986,19 +4424,66 @@ Singleton {
         const paths = Array.isArray(m.paths) ? m.paths.map(String) : [];
         // Internal storage first; the folder above it shows every volume.
         const open = paths.length === 1 ? `${dir}${paths[0]}` : (paths.length > 0 ? `${dir}${paths[0]}` : dir);
+        // Over USB the phone came from loopback: its SFTP port reaches the PC through
+        // `adb forward` to a free local port.
+        if (root.isLoopback(addr)) {
+            const serial = IiLinkUsbService.serialFor(dev);
+            if (serial === "") {
+                root._filesUsbFailed(dev);
+                return;
+            }
+            filesForward.args = { dev: dev, dir: dir, open: open, key: key, password: String(m.password ?? ""), user: String(m.user ?? "iitools") };
+            filesForward.serial = serial;
+            filesForward.command = ["adb", "-s", serial, "forward", "tcp:0", `tcp:${port}`];
+            filesForward.running = true;
+            return;
+        }
+        root._mountFiles(dev, dir, open, addr, port, key, String(m.password ?? ""), String(m.user ?? "iitools"), null);
+    }
+
+    Process {
+        id: filesForward
+        property var args: ({})
+        property string serial: ""
+        stdout: StdioCollector { id: filesForwardOut }
+        onExited: code => {
+            const a = filesForward.args;
+            const local = Number(String(filesForwardOut.text ?? "").trim());
+            if (code !== 0 || !(local > 0)) {
+                root._filesUsbFailed(a.dev);
+                return;
+            }
+            root._mountFiles(a.dev, a.dir, a.open, "127.0.0.1", local, a.key, a.password, a.user, { serial: filesForward.serial, port: local });
+        }
+    }
+
+    function _filesUsbFailed(dev): void {
+        if (!root._filesSilent[dev])
+            root._filesProblem(Translation.tr("Could not reach the phone's storage over the USB cable"));
+        root._resolveFilesMount(dev, "", "", "usb");
+    }
+
+    function _mountFiles(dev, dir, open, addr, port, key, password, user, fwd): void {
         filesMount.dev = dev;
         filesMount.dir = dir;
         filesMount.open = open;
-        filesMount.environment = { IILINK_PW: String(m.password ?? "") };
+        filesMount.fwd = fwd;
+        // sshfs injects the password through a PTY it watches; the island's
+        // SSH_ASKPASS_REQUIRE=prefer would divert that prompt to the askpass card.
+        filesMount.environment = {
+            IILINK_PW: password,
+            SSH_ASKPASS_REQUIRE: "never"
+        };
         filesMount.command = ["bash", "-c",
-            'set -e; fusermount3 -uz -- "$1" 2>/dev/null || true; '
+            'command -v sshfs >/dev/null 2>&1 || exit 127; '
+            + 'set -e; fusermount3 -uz -- "$1" 2>/dev/null || true; '
             + 'mkdir -p -m 700 -- "$1"; '
             + 'printf "[%s]:%s %s\n" "$2" "$3" "$4" > "$5"; '
             + 'printf %s "$IILINK_PW" | sshfs -p "$3" -o password_stdin,reconnect,ServerAliveInterval=15,ServerAliveCountMax=3,'
             + 'UserKnownHostsFile="$5",StrictHostKeyChecking=yes,PubkeyAuthentication=no,idmap=user,'
             + 'uid=$(id -u),gid=$(id -g),follow_symlinks,fsname=ii-tools '
             + '"$6@$2:/" "$1"',
-            "mount", dir, addr, String(port), key, `${root.stateDir}/files_known_hosts`, String(m.user ?? "iitools")];
+            "mount", dir, addr, String(port), key, `${root.stateDir}/files_known_hosts`, user];
         filesMount.running = true;
     }
 
@@ -4007,21 +4492,31 @@ Singleton {
         property string dev: ""
         property string dir: ""
         property string open: ""
+        property var fwd: null
         stderr: StdioCollector { id: filesMountErr }
         onExited: exitCode => {
             if (exitCode !== 0) {
+                root._unforward(filesMount.fwd);
                 console.warn("[IiLinkService] sshfs failed:", filesMountErr.text);
-                const msg = Translation.tr("Could not mount the phone's storage: %1").arg(filesMountErr.text.trim() || exitCode);
+                // 127: sshfs is not installed (checked before mounting).
+                const msg = exitCode === 127
+                    ? Translation.tr("Can't open the phone's files: sshfs is not installed. Install the \"sshfs\" package (\"fuse-sshfs\" on Fedora) and try again.")
+                    : Translation.tr("Could not mount the phone's storage: %1").arg(filesMountErr.text.trim() || exitCode);
                 if (!root._filesSilent[filesMount.dev])
                     root._filesProblem(msg);
                 root._resolveFilesMount(filesMount.dev, "", "", msg);
                 return;
             }
             const next = Object.assign({}, root.filesMounts);
-            next[filesMount.dev] = { dir: filesMount.dir, open: filesMount.open };
+            next[filesMount.dev] = { dir: filesMount.dir, open: filesMount.open, fwd: filesMount.fwd };
             root.filesMounts = next;
             root._resolveFilesMount(filesMount.dev, filesMount.dir, filesMount.open, "");
         }
+    }
+
+    function _unforward(fwd): void {
+        if (fwd && fwd.serial)
+            Quickshell.execDetached(["adb", "-s", fwd.serial, "forward", "--remove", `tcp:${fwd.port}`]);
     }
 
     /// The phone went away (or stops sharing): let the mount go, lazily, so an open
@@ -4032,6 +4527,7 @@ Singleton {
         if (!m)
             return;
         Quickshell.execDetached(["fusermount3", "-uz", "--", m.dir]);
+        root._unforward(m.fwd);
         const next = Object.assign({}, root.filesMounts);
         delete next[dev];
         root.filesMounts = next;
@@ -4114,7 +4610,7 @@ Singleton {
     property string _perfDev: ""
     PerfSampler {
         id: perfSampler
-        active: root.perfEnabled && root._perfDev !== "" && root.connections[root._perfDev] !== undefined
+        active: root.perfEnabled && root._perfDev !== "" && root._isLive(root._perfDev)
     }
     Timer {
         interval: 1000
@@ -4220,7 +4716,8 @@ Singleton {
                 signalStrength: Math.max(0, Number(st?.net?.signal ?? 0)),
                 supportedPlugins: plugins,
                 loadedPlugins: plugins,
-                reachableAddresses: conn ? [conn.addr] : [],
+                // Loopback is the USB cable: no address another tool could dial.
+                reachableAddresses: conn && !root.isLoopback(conn.addr) ? [conn.addr] : [],
                 backend: "iitools"
             };
         });
@@ -4520,6 +5017,8 @@ Singleton {
             Quickshell.execDetached(["rm", "-f", "--", path]);
             root.sendTo(dev, { t: "err", id: id, code: code });
         };
+        if (root._isWeb(dev) && !root._webAllowedFilePurposes.includes(String(ev.purpose ?? "")))
+            return refuse("disabled");
         // A contact's photo, by the key the contacts list gave it.
         if (ev.purpose === "contactPhoto") {
             const key = name.replace(/\.jpg$/, "");
@@ -4562,17 +5061,29 @@ Singleton {
             phoneShot.dest = dest;
             phoneShot.command = ["sh", "-c", 'mkdir -p -- "$1" && mv -f -- "$2" "$3" && chmod 644 -- "$3" && "$4" "$3"', "sh", root.phoneShotDir, path, dest, `${Directories.scriptPath}/clipboard/copy_image_to_clipboard.py`];
             phoneShot.running = true;
+            root._recordPhoneClip({ kind: "image", text: "", path: dest, dev: dev, at: Date.now() });
             root.sendTo(dev, { t: "ok", id: id });
             return;
         }
-        // An image copied on the phone: onto this clipboard as PNG, then gone from disk.
+        // An image copied on the phone: keep a rolling copy in phoneClipDir (for dragging
+        // and re-copying from the Drop Shelf) AND put it on the Wayland clipboard as PNG.
         if (ev.purpose === "clip") {
             if (!root.clipEnabled)
                 return refuse("disabled");
             if (!root._imageName.test(name))
                 return refuse("bad_arg");
+            const ext = name.includes(".") ? name.slice(name.lastIndexOf(".")).toLowerCase() : ".png";
+            const dest = `${root.phoneClipDir}/clip-${Date.now()}${ext}`;
             Cliphist.markInternalCopy();
-            Quickshell.execDetached([`${Directories.scriptPath}/clipboard/copy_image_to_clipboard.py`, "--delete", path]);
+            phoneClipImgProc.running = false;
+            phoneClipImgProc.dest = dest;
+            phoneClipImgProc.dev = dev;
+            phoneClipImgProc.command = [
+                "sh", "-c",
+                'dir="$1"; src="$2"; dest="$3"; copy="$4"; mkdir -p -- "$dir" && mv -f -- "$src" "$dest" && chmod 644 -- "$dest" && "$copy" "$dest" && ls -1t "$dir" 2>/dev/null | tail -n +13 | while IFS= read -r f; do rm -f -- "$dir/$f"; done',
+                "sh", root.phoneClipDir, path, dest, `${Directories.scriptPath}/clipboard/copy_image_to_clipboard.py`
+            ];
+            phoneClipImgProc.running = true;
             root._announceClip(dev, Translation.tr("An image"));
             root.sendTo(dev, { t: "ok", id: id });
             return;
@@ -4683,8 +5194,8 @@ Singleton {
         }
     }
 
-    readonly property bool _remoteLive: root.phoneConnected && root.remoteEnabled
-    readonly property bool _audioLive: root.phoneConnected && root.audioEnabled
+    readonly property bool _remoteLive: root.anyConnected && root.remoteEnabled
+    readonly property bool _audioLive: root.anyConnected && root.audioEnabled
 
     // Volumes are read only from nodes Pipewire is asked to track: devices and app
     // streams, only while a phone listens.
@@ -4695,7 +5206,7 @@ Singleton {
     readonly property string _workspacesKey: root._remoteLive ? JSON.stringify(root._workspaces()) : ""
     readonly property string _modesKey: root._remoteLive ? JSON.stringify(root._modes()) : ""
     readonly property string _presetsKey: root._remoteLive ? JSON.stringify(root._presets()) : ""
-    readonly property string _deckKey: (root.phoneConnected && root.deckEnabled) ? JSON.stringify(root._deck()) : ""
+    readonly property string _deckKey: (root.anyConnected && root.deckEnabled) ? JSON.stringify(root._deck()) : ""
     readonly property string _audioKey: root._audioLive ? JSON.stringify(root._audio()) : ""
 
     property var _sentKeys: ({})
@@ -4703,7 +5214,7 @@ Singleton {
         const prev = root._sentKeys[name] ?? "";
         root._sentKeys[name] = key;
         if (key !== "" && key !== prev)
-            root.sendTo("*", JSON.parse(key));
+            root._broadcast(JSON.parse(key));
     }
     on_WorkspacesKeyChanged: root._publish("workspaces", root._workspacesKey)
     on_ModesKeyChanged: root._publish("modes", root._modesKey)
@@ -4730,7 +5241,7 @@ Singleton {
     // through "no window" and the deck must not bounce to its default page and back.
 
     property string _focusDev: ""
-    readonly property bool _focusLive: root.deckEnabled && root._focusDev !== "" && root.connections[root._focusDev] !== undefined
+    readonly property bool _focusLive: root.deckEnabled && root._focusDev !== "" && root._isLive(root._focusDev)
     property string _focusClass: ""
     property var _focusOpen: []
 
@@ -4781,7 +5292,7 @@ Singleton {
     // Computed only while a phone has the screen open.
 
     property string _displayDev: ""
-    readonly property bool _displayLive: root.remoteEnabled && root._displayDev !== "" && root.connections[root._displayDev] !== undefined
+    readonly property bool _displayLive: root.remoteEnabled && root._displayDev !== "" && root._isLive(root._displayDev)
 
     function _display(): var {
         const monitor = Brightness.getTargetMonitor();
@@ -4827,6 +5338,20 @@ Singleton {
             root.sendTo(dev, root._deck());
         if (root.pcLiveEnabled && (root.phoneCaps[dev] ?? []).includes("pcLive"))
             root.sendTo(dev, root._pcLive());
+        if (root.voiceEnabled)
+            root.sendTo(dev, root._voiceSummary());
+    }
+
+    function _webTopics(dev): void {
+        if (root.remoteEnabled) {
+            root.sendTo(dev, root._workspaces());
+            root.sendTo(dev, root._modes());
+            root.sendTo(dev, root._presets());
+        }
+        if (root.audioEnabled)
+            root.sendTo(dev, root._audio());
+        if (root.deckEnabled)
+            root.sendTo(dev, root._deck());
         if (root.voiceEnabled)
             root.sendTo(dev, root._voiceSummary());
     }
@@ -5041,10 +5566,13 @@ Singleton {
             const req = root._pendingUnlock;
             root._pendingUnlock = null;
             console.warn("[IiLink] unlock timed out");
-            if (req)
+            if (req && root._isLive(req.dev))
                 root.sendTo(req.dev, { t: "err", id: req.id, code: "timeout" });
         }
     }
+
+    property int _webUnlockFails: 0
+    property double _webUnlockBlockedUntil: 0
 
     Connections {
         target: GlobalStates
@@ -5054,6 +5582,20 @@ Singleton {
             root._pendingUnlock = null;
             if (!req)
                 return;
+            if (root._isWeb(req.dev)) {
+                if (ok) {
+                    root._webUnlockFails = 0;
+                    root._webUnlockBlockedUntil = 0;
+                } else if ((code || "wrong_password") === "wrong_password") {
+                    root._webUnlockFails += 1;
+                    if (root._webUnlockFails >= 5) {
+                        root._webUnlockBlockedUntil = Date.now() + 60000;
+                        root._webUnlockFails = 0;
+                    }
+                }
+            }
+            if (!root._isLive(req.dev))
+                return;
             if (!ok)
                 console.warn("[IiLink] unlock failed:", code);
             root.sendTo(req.dev, ok ? { t: "ok", id: req.id } : { t: "err", id: req.id, code: code || "wrong_password" });
@@ -5061,8 +5603,12 @@ Singleton {
     }
 
     function _runUnlock(dev, id, arg): void {
-        if (!root.remoteEnabled) {
+        if (!root.remoteEnabled || (root._isWeb(dev) && !IiWebService.unlockEnabled)) {
             root.sendTo(dev, { t: "err", id: id, code: "disabled" });
+            return;
+        }
+        if (root._isWeb(dev) && Date.now() < root._webUnlockBlockedUntil) {
+            root.sendTo(dev, { t: "err", id: id, code: "busy" });
             return;
         }
         if (!GlobalStates.screenLocked) {
@@ -5090,7 +5636,7 @@ Singleton {
     }
 
     function _runUnlockBio(dev, id): void {
-        if (!root.remoteEnabled) {
+        if (!root.remoteEnabled || root._isWeb(dev)) {
             root.sendTo(dev, { t: "err", id: id, code: "disabled" });
             return;
         }
@@ -5114,8 +5660,48 @@ Singleton {
     }
 
     // ── Public API ──────────────────────────────────────────────────────
+    // Settings is its own process. The helper's port takes one owner, so when the shell runs
+    // it, Settings starts none: it shows what the shell writes and asks it to pair over IPC.
+    readonly property bool _inShell: Quickshell.env("II_SETTINGS_APP") !== "1"
+    /// The shell answered (or never will): until then Settings does not know who runs it.
+    property bool _shellKnown: root._inShell
+    property bool _shellRuns: false
+    Timer {
+        interval: 2000
+        running: !root._shellKnown
+        onTriggered: root._shellKnown = true
+    }
+
+    /// What Settings needs of the phone's side, written by the shell (IiWebService's snapshot).
+    function settingsStatus(includeTransient): var {
+        return {
+            running: root.wanted && root.binaryPresent,
+            pairing: includeTransient ? root.pairing : null,
+            pairingRequested: includeTransient ? root.pairingRequested : false,
+            lastPaired: includeTransient ? root.lastPaired : null,
+            lastError: root.lastError
+        };
+    }
+
+    function applySettingsStatus(d, fresh): void {
+        if (root._inShell || !fresh || !d || typeof d !== "object")
+            return;
+        root._shellRuns = d.running === true;
+        root._shellKnown = true;
+        if (!root._shellRuns)
+            return;
+        root.pairing = d.pairing ?? null;
+        root.pairingRequested = d.pairingRequested === true;
+        root.lastPaired = d.lastPaired ?? null;
+        root.lastError = String(d.lastError ?? "");
+    }
+
     function startPairing(): void {
         root.lastPaired = null;
+        if (root._shellRuns) {
+            IiWebService._callShell("pair");
+            return;
+        }
         root.pairingRequested = true;
         if (root.running)
             root.send({ op: "pair" });
@@ -5123,6 +5709,10 @@ Singleton {
     }
 
     function cancelPairing(): void {
+        if (root._shellRuns) {
+            IiWebService._callShell("cancelPairing");
+            return;
+        }
         root.pairingRequested = false;
         root.pairing = null;
         if (root.running)
@@ -5130,7 +5720,9 @@ Singleton {
     }
 
     function unpair(id): void {
-        if (root.running)
+        if (root._shellRuns)
+            IiWebService._callShell("unpair", [id]);
+        else if (root.running)
             root.send({ op: "unpair", id: String(id) });
         else
             Quickshell.execDetached([root.binaryPath, "unpair", "--state-dir", root.stateDir, "--id", String(id)]);
@@ -5146,6 +5738,11 @@ Singleton {
         // "pc:<fp>" or "pc:*": the linked PCs (the clipboard decode queue serves both).
         if (d.startsWith("pc:")) {
             root.send({ op: "pcSend", pc: d.slice(3), m: message });
+            return;
+        }
+        // "web:<id>" or "web:*": web devices never use Android screen-off quiet holding.
+        if (d.startsWith("web:")) {
+            root.send({ op: "send", dev: d, m: message });
             return;
         }
         if (root._holdable(message)) {
@@ -5166,6 +5763,14 @@ Singleton {
             }
         }
         root.send({ op: "send", dev: d, m: message });
+    }
+
+    /// Broadcasts a shared topic to phones and web devices without changing what a phone alone sees.
+    function _broadcast(message): void {
+        if (root.phoneConnected)
+            root.sendTo("*", message);
+        if (IiWebService.webConnected)
+            root.sendTo("web:*", message);
     }
 
     // ── Quiet phones ────────────────────────────────────────────────────
@@ -5246,7 +5851,135 @@ Singleton {
         }
     }
 
+    // ── Web protocol: filtered hello, theme topic and message allowlist ──
+    readonly property var _webExcludedCaps: [
+        "calls", "notifs", "notifFilter", "phoneData", "dnd", "media", "files", "gallery",
+        "usage", "vitals", "wallSave", "pcLink", "wakeRelay", "shots", "mirrorRadio",
+        "unlockBio", "screenUdp", "fileLane"
+    ]
+    readonly property var _webAllowedTypes: ["cmd", "ping", "sub", "unsub", "get", "present", "draw", "screen", "camera", "mic", "caps"]
+    readonly property var _webAllowedCmds: [
+        "lock", "lockAod", "oledSaver", "mediaMode", "scratchpad",
+        "workspace", "mode", "preset", "volume", "mute", "default", "eePreset", "eeBypass",
+        "brightness", "night", "nightTemp", "power", "unlock",
+        "pcMedia", "pcLyrics", "pcQueue", "deck", "focus", "live", "voice",
+        "clip", "clipPull", "clipCopyPc", "share"
+    ]
+    readonly property var _webAllowedSubs: ["perf", "display", "focus", "voice", "clipHistory"]
+    readonly property var _webAllowedGets: ["apps", "appIcons", "timers", "clipHistory", "clipThumbs"]
+    readonly property var _webAllowedFilePurposes: ["share", "clip", "wallpaper"]
+
+    readonly property var webCapabilities: root.capabilities.filter(c => {
+        if (root._webExcludedCaps.includes(c))
+            return false;
+        if (c === "unlock" && !IiWebService.unlockEnabled)
+            return false;
+        return true;
+    })
+
+    function _webHello(): var {
+        return {
+            t: "hello",
+            v: 1,
+            // The name picked in Settings: a host name can be anything, even an address.
+            name: IiWebService.local && IiWebService.name !== "" ? IiWebService.name : root.hostName,
+            caps: root.webCapabilities,
+            actions: root.allowedActions
+        };
+    }
+
+    readonly property string _webHelloKey: IiWebService.webConnected ? JSON.stringify(root._webHello()) : ""
+    on_WebHelloKeyChanged: {
+        if (IiWebService.webConnected && root._webHelloKey !== "") {
+            root.sendTo("web:*", root._webHello());
+            root.sendTo("web:*", root._state());
+        }
+    }
+
+    function _hexRgb(c): string {
+        const col = Qt.color(c);
+        const ch = n => Math.round(Math.max(0, Math.min(255, n * 255))).toString(16).padStart(2, "0");
+        return "#" + ch(col.r) + ch(col.g) + ch(col.b);
+    }
+
+    function _theme(): var {
+        const m = Appearance.m3colors;
+        return {
+            t: "theme",
+            dark: Boolean(m.darkmode),
+            colors: {
+                primary: root._hexRgb(m.m3primary),
+                onPrimary: root._hexRgb(m.m3onPrimary),
+                primaryContainer: root._hexRgb(m.m3primaryContainer),
+                onPrimaryContainer: root._hexRgb(m.m3onPrimaryContainer),
+                secondary: root._hexRgb(m.m3secondary),
+                onSecondary: root._hexRgb(m.m3onSecondary),
+                secondaryContainer: root._hexRgb(m.m3secondaryContainer),
+                onSecondaryContainer: root._hexRgb(m.m3onSecondaryContainer),
+                tertiary: root._hexRgb(m.m3tertiary),
+                onTertiary: root._hexRgb(m.m3onTertiary),
+                tertiaryContainer: root._hexRgb(m.m3tertiaryContainer),
+                onTertiaryContainer: root._hexRgb(m.m3onTertiaryContainer),
+                error: root._hexRgb(m.m3error),
+                onError: root._hexRgb(m.m3onError),
+                errorContainer: root._hexRgb(m.m3errorContainer),
+                onErrorContainer: root._hexRgb(m.m3onErrorContainer),
+                surface: root._hexRgb(m.m3surface),
+                onSurface: root._hexRgb(m.m3onSurface),
+                onSurfaceVariant: root._hexRgb(m.m3onSurfaceVariant),
+                surfaceContainerLowest: root._hexRgb(m.m3surfaceContainerLowest),
+                surfaceContainerLow: root._hexRgb(m.m3surfaceContainerLow),
+                surfaceContainer: root._hexRgb(m.m3surfaceContainer),
+                surfaceContainerHigh: root._hexRgb(m.m3surfaceContainerHigh),
+                surfaceContainerHighest: root._hexRgb(m.m3surfaceContainerHighest),
+                outline: root._hexRgb(m.m3outline),
+                outlineVariant: root._hexRgb(m.m3outlineVariant)
+            }
+        };
+    }
+
+    readonly property string _themeKey: IiWebService.webConnected ? JSON.stringify(root._theme()) : ""
+    on_ThemeKeyChanged: {
+        if (root._themeKey === "") {
+            themePush.stop();
+            root._sentKeys["theme"] = "";
+        } else if (!themePush.running) {
+            themePush.start();
+        }
+    }
+    Timer {
+        id: themePush
+        interval: 200
+        onTriggered: {
+            const key = root._themeKey;
+            if (key === "" || key === (root._sentKeys["theme"] ?? "") || !IiWebService.webConnected)
+                return;
+            root._sentKeys["theme"] = key;
+            root.sendTo("web:*", JSON.parse(key));
+        }
+    }
+
     function _handleMessage(dev, m): void {
+        if (root._isWeb(dev)) {
+            const t = String(m.t ?? "");
+            if (!root._webAllowedTypes.includes(t))
+                return;
+            if (t === "cmd" && !root._webAllowedCmds.includes(String(m.a ?? ""))) {
+                root.sendTo(dev, { t: "err", id: Number(m.id ?? 0), code: "disabled" });
+                return;
+            }
+            if ((t === "sub" || t === "unsub") && !root._webAllowedSubs.includes(String(m.what ?? "")))
+                return;
+            if (t === "get" && !root._webAllowedGets.includes(String(m.what ?? "")))
+                return;
+            if (t === "caps") {
+                IiWebService.setCaps(dev, Array.isArray(m.caps) ? m.caps.map(String) : [],
+                    (m.have && typeof m.have === "object") ? m.have : {});
+                root._sendPcArtTo(dev);
+                root._sendLookTo(dev);
+                return;
+            }
+        }
         switch (m.t) {
         // The phone, away or on Tailscale, asks this PC to wake another one on its LAN.
         case "wakeFor": {
@@ -5286,6 +6019,10 @@ Singleton {
                 why = root.pcMediaEnabled ? root._runPcMedia(m.arg) : "disabled";
             else if (action === "pcLyrics")
                 why = root.pcMediaEnabled ? root._runPcLyrics(dev, m.arg) : "disabled";
+            else if (action === "pcQueue")
+                why = root.pcMediaEnabled ? root._runPcQueue(dev, m.arg) : "disabled";
+            else if (action === "pcMix")
+                why = root.pcMediaEnabled ? root._runPcMix(dev, m.arg) : "disabled";
             else if (action === "clip")
                 why = !root.clipEnabled ? "disabled" : (GlobalStates.screenLocked ? "locked" : root._clipFromPhone(dev, m.arg));
             else if (action === "clipPull") {
@@ -5405,6 +6142,10 @@ Singleton {
                 VitalsService.handleMessage(m);
             return;
         case "caps": {
+            // Capture before updating caps: if a web device already made these active,
+            // the key binding will not change when this phone becomes liveDev/pcMediaDev.
+            const wasPcLiveActive = root._pcLiveActive;
+            const wasPcMediaActive = root._pcMediaActive;
             // Before the caps: assigning them wakes the senders that read it.
             const have = Object.assign({}, root.phoneHave);
             have[dev] = (m.have && typeof m.have === "object") ? m.have : {};
@@ -5413,8 +6154,14 @@ Singleton {
             const next = Object.assign({}, root.phoneCaps);
             next[dev] = Array.isArray(m.caps) ? m.caps.map(String) : [];
             root.phoneCaps = next;
-            if (root.pcLiveEnabled && !prevCaps.includes("pcLive") && next[dev].includes("pcLive") && dev !== root.liveDev)
-                root.sendTo(dev, root._pcLive());
+            if (root.pcLiveEnabled && !prevCaps.includes("pcLive") && next[dev].includes("pcLive")) {
+                if (dev !== root.liveDev || (wasPcLiveActive && (!livePush.running || root._liveKey === (root._sentKeys["pcLive"] ?? ""))))
+                    root.sendTo(dev, root._pcLive());
+            }
+            if (root.pcMediaEnabled && !prevCaps.includes("pcMedia") && next[dev].includes("pcMedia") && dev === root.pcMediaDev) {
+                if (wasPcMediaActive && (!pcMediaPush.running || (!root._pcForce && root._pcMediaKey === (root._sentKeys["pcMedia"] ?? ""))))
+                    root._sendPcMediaTo(dev);
+            }
             const takes = next[dev].includes("shots");
             if (Boolean(root._shotsReceivers[dev]) !== takes) {
                 const shots = Object.assign({}, root._shotsReceivers);
@@ -5507,6 +6254,50 @@ Singleton {
         }
     }
 
+    function _releaseWebDev(dev): void {
+        delete root._webArtSent[dev];
+        delete root._webLookSent[dev];
+        if (root._perfDev === dev)
+            root._perfDev = "";
+        if (root._voiceDev === dev)
+            root._voiceDev = "";
+        if (root._focusDev === dev)
+            root._focusDev = "";
+        if (root._displayDev === dev)
+            root._displayDev = "";
+        if (root._clipHistoryDev === dev) {
+            root._clipHistoryDev = "";
+            root._clipHistoryDirtyWhileLocked = false;
+        }
+        if (root._drawDev === dev) {
+            root._drawDev = "";
+            LiveDraw.close();
+        }
+        if (root._presentDev === dev)
+            root._presentDev = "";
+        root._releasePcLyricsDev(dev);
+        root._releasePcQueueDev(dev);
+        IiCameraService.handleDisconnect(dev);
+        IiMicService.handleDisconnect(dev);
+    }
+
+    // Revoking a web peer or turning web access off ends its media sessions at once
+    // instead of waiting out the media socket reconnect grace.
+    Connections {
+        target: IiWebService.inShell ? IiWebService : null
+        function onPeerRevoked(dev) {
+            root._releaseWebDev(dev);
+            PhoneScreenService.stopForDev(dev, "revoked");
+            IiCameraService.stopForDev(dev);
+            IiMicService.stopForDev(dev);
+        }
+        function onWebStopped() {
+            PhoneScreenService.stopWeb("disabled");
+            IiCameraService.stopWeb();
+            IiMicService.stopWeb();
+        }
+    }
+
     function handleLine(line): void {
         let ev;
         try {
@@ -5527,7 +6318,50 @@ Singleton {
             root.discovery = ev.discovery === true;
             if (root.pairingRequested && !root.pairing)
                 root.send({ op: "pair" });
+            IiWebService.onHelperReady();
             break;
+        case "web":
+        case "webPeers":
+        case "webPairing":
+        case "webPairingEnd":
+        case "webRequest":
+        case "webRequestGone":
+        case "webName":
+        case "webSetup":
+        case "webStep":
+            IiWebService.handleEvent(ev);
+            break;
+        case "webConnected": {
+            const dev = String(ev.dev ?? "");
+            // Reconnects replace the old socket with 4001 without a prior webDisconnected.
+            root._releaseWebDev(dev);
+            const wasAnyLive = root.anyConnected;
+            const themeMsg = root._theme();
+            root.sendTo(dev, root._webHello());
+            root.sendTo(dev, root._state());
+            root.sendTo(dev, themeMsg);
+            root._sentKeys["theme"] = JSON.stringify(themeMsg);
+            IiWebService.handleEvent(ev);
+            if (wasAnyLive)
+                root._webTopics(dev);
+            if (root.pcMediaEnabled)
+                root._sendPcMediaTo(dev);
+            if (root.pcLiveEnabled)
+                root.sendTo(dev, root._pcLive());
+            if (root.remoteEnabled)
+                root._listPresets();
+            break;
+        }
+        case "webDisconnected": {
+            const dev = String(ev.dev ?? "");
+            IiWebService.handleEvent(ev);
+            root._releaseWebDev(dev);
+            if (root._pendingUnlock && root._pendingUnlock.dev === dev) {
+                root._pendingUnlock = null;
+                unlockTimeoutTimer.stop();
+            }
+            break;
+        }
         case "peers":
             root._setPeers(JSON.stringify(ev.list ?? []));
             break;
@@ -5557,9 +6391,13 @@ Singleton {
                 root.peers = root.peers.concat([{ id: String(ev.dev.id), name: String(ev.dev.name ?? ""), model: String(ev.dev.model ?? ""), pairedAt: Date.now(), lastSeen: Date.now() }]);
             break;
         case "connected": {
+            // A phone that reconnects before its old socket times out replaces it without
+            // a `disconnected` event; drop any stale quiet state before pushing topics.
+            delete root._quietDevs[ev.dev];
+            delete root._held[ev.dev];
             // hello first; assigning `connections` then makes the topics live, which
             // sends them to the first phone.
-            const wasLive = root.phoneConnected;
+            const wasLive = root.anyConnected;
             root.sendTo(ev.dev, root._hello());
             root.sendTo(ev.dev, root._state());
             const next = Object.assign({}, root.connections);
@@ -5605,6 +6443,7 @@ Singleton {
             if (root._presentDev === ev.dev)
                 root._presentDev = "";
             root._releasePcLyricsDev(String(ev.dev));
+            root._releasePcQueueDev(String(ev.dev));
             root._setRinging(String(ev.dev), false);
             IiCameraService.handleDisconnect(String(ev.dev));
             IiMicService.handleDisconnect(String(ev.dev));
@@ -5619,7 +6458,7 @@ Singleton {
             // Only "Send to PC" files are announced; wallpapers and app icons show themselves.
             if (ev.purpose === "share" && root.shareEnabled) {
                 root.transfer = {
-                    id: Number(ev.id ?? 0), dev: String(ev.dev), from: root.connections[ev.dev]?.name ?? "",
+                    id: Number(ev.id ?? 0), dev: String(ev.dev), from: root._devName(ev.dev),
                     name: String(ev.name ?? ""), size: Number(ev.size ?? 0), received: 0, state: "receiving", path: ""
                 };
                 GlobalStates.phoneFilePopupOpen = true;
@@ -5685,6 +6524,50 @@ Singleton {
         }
         function unpair(id: string): void {
             root.unpair(id);
+        }
+        function webPair(): void {
+            IiWebService.startPairing();
+        }
+        function webCancelPairing(): void {
+            IiWebService.cancelPairing();
+        }
+        function webApprove(req: string): void {
+            IiWebService.approve(req);
+        }
+        function webRefuse(req: string): void {
+            IiWebService.refuse(req);
+        }
+        function webRevoke(id: string): void {
+            IiWebService.revoke(id);
+        }
+        function webRetry(): void {
+            IiWebService.retry();
+        }
+        function webCertReset(): void {
+            IiWebService.resetCertificate();
+        }
+        function webStartTailscale(): void {
+            IiWebService.startTailscale();
+        }
+        function webStatus(): string {
+            IiWebService.publishStatus();
+            return JSON.stringify({
+                enabled: IiWebService.enabled,
+                state: IiWebService.state,
+                problem: IiWebService.problem,
+                fixUrl: IiWebService.fixUrl,
+                lastError: IiWebService.lastError,
+                unlock: IiWebService.unlockEnabled,
+                origin: IiWebService.origin,
+                mode: IiWebService.local ? "local" : "tailscale",
+                name: IiWebService.name,
+                fingerprint: IiWebService.fingerprint,
+                setupUrls: IiWebService.setupUrls,
+                peers: IiWebService.peers,
+                connected: IiWebService.connectedList,
+                pairing: IiWebService.pairing,
+                requests: IiWebService.requests
+            });
         }
         /// Sends files to a linked PC (`pc`: a fingerprint, a name, or "" for the only one
         /// connected). Paths separated by newlines, for a file manager's "Send to" action.
@@ -5851,8 +6734,63 @@ Singleton {
         }
     }
 
+    // ── Send to phone (file manager app) ────────────────────────────────
+    /// The way a file reaches the phone right now, in priority order: ii tools with a
+    /// connected phone, KDE Connect when it is the phone service and the phone is
+    /// reachable, LocalSend while its server runs. `method` is "" when none works.
+    function _phoneShareRoute(): var {
+        const ii = root.enabled ? root.phoneDevices.find(d => d.reachable) : null;
+        if (ii)
+            return { method: "iiTools", dev: ii.id, device: String(ii.name ?? "") };
+        if (KdeConnectService.activePhoneService === "kdeconnect") {
+            const d = KdeConnectService.activeDevice;
+            if (d && d.reachable && d.paired && !KdeConnectService._isIi(d.id))
+                return { method: "kdeconnect", dev: d.id, device: String(d.name ?? "") };
+        }
+        if (LocalSend.serverRunning)
+            return { method: "localsend", dev: "", device: "" };
+        return { method: "", dev: "", device: "" };
+    }
+
+    IpcHandler {
+        target: "phoneShare"
+
+        /// {"method": "iiTools"|"kdeconnect"|"localsend"|"", "device": name}
+        function status(): string {
+            const r = root._phoneShareRoute();
+            return JSON.stringify({ method: r.method, device: r.device });
+        }
+        /// Files (newline-separated absolute paths) to the phone through the current route.
+        function send(paths: string): string {
+            const list = String(paths ?? "").split("\n").map(p => p.trim()).filter(p => p !== "");
+            if (list.length === 0)
+                return "no_files";
+            const r = root._phoneShareRoute();
+            if (r.method === "iiTools") {
+                const sent = list.filter(p => root.sendFileToPhone(r.dev, p)).length;
+                return sent > 0 ? `iiTools ${sent}` : "unavailable";
+            }
+            if (r.method === "kdeconnect") {
+                for (const p of list)
+                    KdeConnectService.shareUrl(r.dev, "file://" + p.split("/").map(s => encodeURIComponent(s)).join("/"));
+                return `kdeconnect ${list.length}`;
+            }
+            if (r.method === "localsend") {
+                // The dashboard's LocalSend dialog picks the device and sends the queue.
+                LocalSend.clearDroppedFiles();
+                for (const p of list)
+                    LocalSend.addDroppedFile("file://" + p);
+                GlobalStates.localSendDialogPending = true;
+                GlobalStates.sidebarRightOpen = true;
+                return `localsend ${list.length}`;
+            }
+            return "unavailable";
+        }
+    }
+
     // ── Process ─────────────────────────────────────────────────────────
-    readonly property bool wanted: root.enabled && (root.hasPeers || (root.pcLinkEnabled && root.hasPcPeers) || root.pairingRequested || root._linger)
+    readonly property bool wanted: (root.enabled && (root.hasPeers || (root.pcLinkEnabled && root.hasPcPeers) || root.pairingRequested || root._linger))
+        || IiWebService.wanted
 
     // Unpairing the last phone: stay up a moment so the phone hears "unpaired" before
     // the socket goes away with the process.
@@ -5925,7 +6863,7 @@ Singleton {
 
     Process {
         id: helper
-        running: root.wanted && root.probed && root.binaryPresent && !root._restarting
+        running: root.wanted && root.probed && root.binaryPresent && !root._restarting && root._shellKnown && !root._shellRuns
         stdinEnabled: true
         command: [root.binaryPath, "--state-dir", root.stateDir, "--port", String(root.port)]
 
@@ -5941,10 +6879,16 @@ Singleton {
         onExited: (code, status) => {
             root.running = false;
             root.connections = ({});
+            root._webArtSent = ({});
+            root._webLookSent = ({});
             root.ringing = ({});
             ringFallbackTimer.stop();
             root.pairing = null;
             root._clearPcLyricsWatchers();
+            root._pcQueueWatchers = ({});
+            root._pcMixDev = "";
+            root._pcMixPending = null;
+            IiWebService.onHelperExited();
             if (root._restartPending) {
                 root._restartPending = false;
                 backoff.stop();

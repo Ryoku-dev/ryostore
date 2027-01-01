@@ -126,10 +126,14 @@ AbstractBackgroundWidget {
     onClicked: mouse => {
         if (mouse.button !== Qt.LeftButton || root._movedSincePress || root.isPreview || root.editModeActive)
             return;
-        const target = root.pageDelegateAt(mouse.x, mouse.y);
+        root.tapAt(mouse.x, mouse.y);
+    }
+    // Also called by Ryoku's slot, which owns the press on a hosted widget.
+    function tapAt(x, y) {
+        const target = root.pageDelegateAt(x, y);
         if (!target)
             return;
-        const p = target.mapFromItem(root, mouse.x, mouse.y);
+        const p = target.mapFromItem(root, x, y);
         const hit = target.actionAt(p.x, p.y);
         if (hit.complication) {
             AtAGlanceService.runAction(hit.action);

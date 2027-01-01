@@ -296,6 +296,19 @@ Singleton {
         root.helperBuild.build();
     }
 
+    // ── Downloading it instead ──────────────────────────────────────────────
+    /// The CI publishes the build of exactly these sources, and this helper was not
+    /// compiled here — so installing it means downloading it, with no toolchain.
+    readonly property bool downloadable: root.helperBuild.prebuilt && !root.helperBuild.builtHere
+    readonly property bool fetching: root.helperBuild.fetching
+    readonly property string fetchResult: root.helperBuild.fetchResult
+    readonly property string fetchOutput: root.helperBuild.fetchOutput
+
+    /// The download, or a compile when there is none (or it fails and cargo is here).
+    function installHelper() {
+        root.helperBuild.install();
+    }
+
     Process {
         id: helperProcess
 

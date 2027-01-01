@@ -99,7 +99,7 @@ Item {
                 }
                 text: Translation.tr("More Internet settings")
                 onClicked: {
-                    Quickshell.execDetached(["qs", "-p", Quickshell.shellPath(""), "ipc", "call", "sidebarLeft", "toggle"]);
+                    Quickshell.execDetached(["ryoku-shell", "ipc", "call", "sidebarLeft", "toggle"]);
                     GlobalStates.openSettingsPage("network", "", "Wi-Fi");
                 }
             }

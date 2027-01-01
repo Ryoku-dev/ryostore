@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
+import "../../../../.."
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../../common/functions"
@@ -154,7 +155,7 @@ AbstractBackgroundWidget {
 
     FontLoader {
         id: ledFont
-        source: Qt.resolvedUrl("../../../../../assets/fonts/LED Dot-Matrix.ttf")
+        source: MakerFonts.led
     }
 
     Timer {
@@ -190,6 +191,7 @@ AbstractBackgroundWidget {
                 text: root.trackTitle.toUpperCase()
                 color: root.colText
                 font.family: ledFont.name
+                font.variableAxes: ({"ROND": 100, "wght": 900}) // the Doto stand-in, heavy
                 font.pixelSize: 28
                 font.weight: Font.Light
                 elide: Text.ElideRight

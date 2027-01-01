@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 
 import Quickshell
 import QtQuick
-import QtPositioning
 
 import "../modules/common"
 
@@ -334,8 +333,8 @@ Singleton {
             // If manual city is set and GPS is off, use geocoding
             fetchCoordinates(root.city);
         } else {
-            // Fallback to IP location
-            fetchIpLocation();
+            // Ryoku: location is off and no city is set, so nothing is looked up by address.
+            root.refreshFailed("Set a city or turn location on");
         }
     }
 
@@ -389,38 +388,8 @@ Singleton {
         xhr.send();
     }
 
+    // Ryoku: upstream asks ip-api.com first, over plain http; only the https lookup is kept.
     function fetchIpLocation() {
-        const xhr = new XMLHttpRequest();
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === XMLHttpRequest.DONE) {
-                if (xhr.status === 200) {
-                    try {
-                        const loc = JSON.parse(xhr.responseText);
-                        if (loc.status === "success") {
-                            root.location.lat = loc.lat;
-                            root.location.lon = loc.lon;
-                            root.location.long = loc.lon;
-                            root.location.city = loc.city || "";
-                            root.location.valid = true;
-                            fetchWeather(loc.lat, loc.lon, loc.city || "Current Location");
-                            return;
-                        } else {
-                            console.error("[WeatherService] ip-api failed:", loc.message);
-                        }
-                    } catch (e) {
-                        console.error("[WeatherService] Failed to parse location:", e);
-                    }
-                } else {
-                    console.error("[WeatherService] ip-api error:", xhr.status);
-                }
-                fetchIpInfoFallback();
-            }
-        };
-        xhr.open("GET", "http://ip-api.com/json/");
-        xhr.send();
-    }
-
-    function fetchIpInfoFallback() {
         const xhr = new XMLHttpRequest();
         xhr.onreadystatechange = function() {
             if (xhr.readyState === XMLHttpRequest.DONE) {
@@ -524,7 +493,7 @@ Singleton {
 
     Timer {
         id: fallbackTimer
-        interval: 5000
+        interval: positionSource.gps?.valid ? 5000 : 0
         repeat: false
         onTriggered: {
             if (!root.location.valid) {
@@ -535,11 +504,32 @@ Singleton {
         }
     }
 
-    PositionSource {
+    // Ryoku: PositionSource needs qt6-positioning, which a fresh install does not have. An
+    // import that fails here takes down every part that uses the weather, so WeatherGps.qml
+    // holds it and is opened by name. Without it the IP lookup answers at once.
+    QtObject {
         id: positionSource
-        updateInterval: root.fetchInterval
+        property var gps: null
 
-        onPositionChanged: {
+        function start() {
+            if (!gps) {
+                const component = Qt.createComponent("WeatherGps.qml");
+                if (component.status === Component.Ready)
+                    gps = component.createObject(root, { updateInterval: Qt.binding(() => root.fetchInterval) });
+            }
+            gps?.start();
+        }
+
+        function stop() {
+            gps?.stop();
+        }
+    }
+
+    Connections {
+        target: positionSource.gps
+
+        function onPositionChanged() {
+            const position = positionSource.gps.position;
             if (position.latitudeValid && position.longitudeValid) {
                 fallbackTimer.stop();
                 const newLat = position.coordinate.latitude;
@@ -565,8 +555,8 @@ Singleton {
             }
         }
 
-        onValidityChanged: {
-            if (!positionSource.valid) {
+        function onValidityChanged() {
+            if (!positionSource.gps.valid) {
                 positionSource.stop();
                 fallbackTimer.stop();
                 Quickshell.execDetached(["notify-send", Translation.tr("Weather Service"), Translation.tr("Cannot find a GPS service. Using the fallback method instead."), "-a", "Shell"]);

@@ -240,26 +240,26 @@ Singleton {
     }
 
     readonly property var _droidcamInstallCommands: ({
-        arch: "yay -S droidcam",
-        fedora: "# Enable RPM Fusion first, then:\nsudo dnf install android-tools\n# Download from https://www.dev47apps.com/droidcam/linux/",
+        arch: "ryoku-host pkg install --aur droidcam",
+        fedora: "# Enable RPM Fusion first, then:\nryoku-host pkg install android-tools\n# Download from https://www.dev47apps.com/droidcam/linux/",
         debian: "# Download from https://www.dev47apps.com/droidcam/linux/\n# Or: sudo apt install droidcam",
         opensuse: "# Download from https://www.dev47apps.com/droidcam/linux/\nsudo zypper install android-tools"
     })
     readonly property var _v4l2loopbackInstallCommands: ({
-        arch: "yay -S v4l2loopback-dkms\nsudo modprobe v4l2loopback\necho v4l2loopback | sudo tee /etc/modules-load.d/v4l2loopback.conf",
-        fedora: "sudo dnf install akmod-v4l2loopback\nsudo modprobe v4l2loopback\necho v4l2loopback | sudo tee /etc/modules-load.d/v4l2loopback.conf",
+        arch: "ryoku-host pkg install --aur v4l2loopback-dkms\nsudo modprobe v4l2loopback\necho v4l2loopback | sudo tee /etc/modules-load.d/v4l2loopback.conf",
+        fedora: "ryoku-host pkg install akmod-v4l2loopback\nsudo modprobe v4l2loopback\necho v4l2loopback | sudo tee /etc/modules-load.d/v4l2loopback.conf",
         debian: "sudo apt install v4l2loopback-dkms\nsudo modprobe v4l2loopback\necho v4l2loopback | sudo tee /etc/modules-load.d/v4l2loopback.conf",
         opensuse: "sudo zypper install v4l2loopback-kmp-default\nsudo modprobe v4l2loopback\necho v4l2loopback | sudo tee /etc/modules-load.d/v4l2loopback.conf"
     })
     readonly property var _v4lUtilsInstallCommands: ({
-        arch: "sudo pacman -S v4l-utils",
-        fedora: "sudo dnf install v4l-utils",
+        arch: "ryoku-host pkg install v4l-utils",
+        fedora: "ryoku-host pkg install v4l-utils",
         debian: "sudo apt install v4l-utils",
         opensuse: "sudo zypper install v4l-utils"
     })
     readonly property var _mpvInstallCommands: ({
-        arch: "sudo pacman -S mpv",
-        fedora: "sudo dnf install mpv",
+        arch: "ryoku-host pkg install mpv",
+        fedora: "ryoku-host pkg install mpv",
         debian: "sudo apt install mpv",
         opensuse: "sudo zypper install mpv"
     })
@@ -546,6 +546,7 @@ Singleton {
     IpcHandler {
         target: "phoneCamera"
         function status(): string {
+            const st = IiCameraService.phoneStatus || ({})
             return JSON.stringify({
                 backend: root.backend,
                 available: root.available,
@@ -554,11 +555,22 @@ Singleton {
                 videoDevice: root.videoDevice,
                 activeIp: root.activeIp,
                 activePort: root.activePort,
-                lastError: root.lastError
+                lastError: root.lastError,
+                lens: root.backend === "ii" ? String(st.lens ?? "") : "",
+                lenses: (root.backend === "ii" && Array.isArray(st.lenses)) ? st.lenses.map(l => String(l)) : [],
+                quality: root.backend === "ii" ? String(st.quality ?? "") : ""
             })
         }
         function toggle(): void { root.toggleCamera() }
         function flip(): void { root.flipCamera() }
+        function setLens(lens: string): void {
+            if (root.backend === "ii" && lens && lens.length > 0)
+                IiCameraService.set({ lens: lens })
+        }
+        function setQuality(quality: string): void {
+            if (root.backend === "ii" && (quality === "720p" || quality === "1080p"))
+                IiCameraService.set({ quality: quality })
+        }
     }
 
     // ─── Public API ────────────────────────────────────────
@@ -957,7 +969,7 @@ Singleton {
         ipFetcher.command = ["bash", "-c",
             "QDBUS=$(command -v qdbus-qt6 || command -v qdbus6 || command -v qdbus); " +
             "$QDBUS org.kde.kdeconnect " +
-            "/modules/kdeconnect/devices/" + devId +
+            KdeConnectService._shellQuote("/modules/kdeconnect/devices/" + devId) +
             " org.kde.kdeconnect.device.reachableAddresses 2>/dev/null"]
         ipFetcher.running = true
     }

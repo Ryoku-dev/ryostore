@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell.Io
 import Qt5Compat.GraphicalEffects
 import Quickshell
+import "../../../.."
 import "../../../../services"
 import "../../../common"
 import "../../../common/widgets"

@@ -58,7 +58,7 @@ PanelWindow {
     // this one number to land at exactly 1:1; cancelling only the edit
     // matrix left the menu sampled at the overview's 1.09 — off its native
     // grid, jagged text and icons, which is what the 2026-09-18 editMode
-    // screenshot showed. Mirrors transformContainer's three transforms
+    // screenshot showed. Mirrors transformContainer's transforms
     // term for term; if one of them changes, this changes with it.
     readonly property real contentScale:
         (bgWidgetsWindow.isGnomeLikeOverview && !bgWidgetsWindow.isScrollingLayout
@@ -66,6 +66,7 @@ PanelWindow {
         * (bgWidgetsWindow.overviewController && bgWidgetsWindow.overviewController.followWidgetsScale
             ? bgWidgetsWindow.overviewController.scale : 1.0)
         * bgWidgetsWindow.editTransform.scale
+        * desktopMenuScale.xScale
 
     // Edit Mode's viewport: the same pure function, on the same inputs, on the same scalar as the
     // wallpaper surface (BackgroundRoot), so the canvas and the wallpaper shrink as one rectangle
@@ -277,10 +278,7 @@ PanelWindow {
     onIsFullscreenChanged: fullscreenDeferTimer.restart()
 
     readonly property bool isTargetMonitor: {
-        const cfg = Config && Config.options && Config.options.background && Config.options.background.widgets;
-        if (!cfg || !cfg.showOnlyOnSingleMonitor)
-            return true;
-        const target = cfg.targetMonitor ?? "";
+        const target = CF.WidgetPlacement.singleMonitor;
         return target === "" || (modelData && modelData.name === target);
     }
     readonly property bool hasWidgets: widgetStateManager && widgetStateManager.model ? widgetStateManager.model.count > 0 : false
@@ -341,8 +339,7 @@ PanelWindow {
     // ── Edit Mode's wallpaper framing ────────────────────────────────────────
     // While the Wallpaper catalogue is open over this screen the card belongs
     // to the picture: the overlay below takes the pointer and the widgets step
-    // back. Also the one reason a screen that shows no widgets
-    // (`showOnlyOnSingleMonitor`) needs this surface at all.
+    // back. A fixed lock preview can also use a monitor without widgets.
     readonly property bool wallpaperFramingHere: bgWidgetsWindow.isEditMonitor
         && WallpaperLayout.liveScreen !== ""
         && WallpaperLayout.liveScreen === bgWidgetsWindow.editScreenName
@@ -352,7 +349,12 @@ PanelWindow {
         animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(bgWidgetsWindow)
     }
 
-    visible: (isTargetMonitor || bgWidgetsWindow.wallpaperFramingHere) && widgetsNeedSurface && (GlobalStates.screenLocked || !bgWidgetsWindow.deferredFullscreen || !(Config && Config.options && Config.options.background && Config.options.background.hideWhenFullscreen))
+    readonly property bool lockPreviewHere: bgWidgetsWindow.isEditMonitor
+        && (GlobalStates.editMode || GlobalStates.editTabProgress > 0.001)
+        && (isTargetMonitor || (Config.neuralLockLayout && (GlobalStates.editLockPreview || GlobalStates.editTabProgress > 0.001)))
+    readonly property bool showSurface: (isTargetMonitor || wallpaperFramingHere || lockPreviewHere)
+        && widgetsNeedSurface && (GlobalStates.screenLocked || !deferredFullscreen || !Config.options.background.hideWhenFullscreen)
+    visible: showSurface
 
     // Z-ordering fix: when BackgroundRoot transitions from WlrLayer.Overlay back to
     // WlrLayer.Bottom after media mode closes, the compositor re-stacks it at the top
@@ -370,7 +372,7 @@ PanelWindow {
                     bgWidgetsWindow.visible = false;
                     Qt.callLater(function() {
                         bgWidgetsWindow.visible = Qt.binding(function() {
-                            return (isTargetMonitor || bgWidgetsWindow.wallpaperFramingHere) && widgetsNeedSurface && (GlobalStates.screenLocked || !bgWidgetsWindow.deferredFullscreen || !(Config && Config.options && Config.options.background && Config.options.background.hideWhenFullscreen));
+                            return bgWidgetsWindow.showSurface;
                         });
                     });
                 }
@@ -390,7 +392,7 @@ PanelWindow {
         let idx = Math.max(1, Math.min(10, intensity)) - 1;
         return intensitySpans[idx] !== undefined ? intensitySpans[idx] : 10;
     }
-    readonly property bool useWorkspaceMap: Config.options.bar.workspaces.useWorkspaceMap
+    readonly property bool useWorkspaceMap: HyprlandData.workspaceMapActive
     readonly property var workspaceMap: Config.options.bar.workspaces.workspaceMap
     readonly property int monitorIndex: HyprlandData.workspaceMapIndex(modelData.name)
     readonly property int workspaceOffset: useWorkspaceMap ? workspaceMap[monitorIndex] : 0
@@ -623,6 +625,16 @@ PanelWindow {
     // Edit Mode's AOD tab drains the card the same way, at the tab's own pace.
     readonly property real aodProgress: Math.max(bgWidgetsWindow.lockAodProgress,
         bgWidgetsWindow.isEditMonitor ? GlobalStates.editAodProgress : 0)
+    // The fixed card replaces free widgets only on the lock, never on a widget AOD.
+    // The editor previews just its own monitor. Reuse both transition clocks.
+    readonly property bool fixedLockPreview: Config.neuralLockLayout && bgWidgetsWindow.isEditMonitor && GlobalStates.editLockPreview
+    readonly property real fixedLockProgress: !Config.neuralLockLayout ? 0
+        : Math.max(GlobalStates.lockEdgeProgress * (GlobalStates.aodUsesClockFace ? 1 : 1 - bgWidgetsWindow.lockAodProgress),
+            bgWidgetsWindow.isEditMonitor ? GlobalStates.editTabProgress : 0)
+    // A lock-only widget fades in while that card fades the canvas out, and showed half-way
+    // through. With the fixed card its one place left is the widget AOD.
+    readonly property bool lockOnlyWidgetsHidden: Config.neuralLockLayout
+        && (GlobalStates.aodUsesClockFace || bgWidgetsWindow.aodProgress <= 0)
     // Same gate as WindowBlur: the widgets live in their own layer surface, so the wallpaper's
     // capture never reaches them and they are blurred here instead. The edit card stays sharp.
     readonly property bool windowBlurActive: !videoEffectsDisabled && Config.options.background.blurWhenWindowsOpen && hasWindowsInActiveWorkspace && !GlobalStates.screenLocked && !GlobalStates.editMode
@@ -711,6 +723,16 @@ PanelWindow {
         smooth: true
 
         transform: [
+            // Follow the live pivot as well as the scale. At the limits of
+            // parallax the wallpaper cannot shrink about the screen centre.
+            Scale {
+                id: desktopMenuScale
+                readonly property var zoom: DepthEffect.planes[bgWidgetsWindow.editScreenName]?.widgetMenuZoom ?? null
+                origin.x: zoom?.origin.x ?? 0
+                origin.y: zoom?.origin.y ?? 0
+                xScale: zoom?.xScale ?? 1
+                yScale: zoom?.yScale ?? 1
+            },
             Scale {
                 origin.x: bgWidgetsWindow.overviewController ? bgWidgetsWindow.overviewController.scaleOriginX : bgWidgetsWindow.width / 2
                 origin.y: bgWidgetsWindow.overviewController ? bgWidgetsWindow.overviewController.scaleOriginY : bgWidgetsWindow.height / 2
@@ -737,12 +759,23 @@ PanelWindow {
             animation: Appearance.animation.elementMoveEnter.numberAnimation.createObject(transformContainer)
         }
 
-        // Edit Mode's Lockscreen tab: the lock's islands drawn over the widgets,
-        // inside the same shrunk desktop, on the monitor being edited. The
-        // context handed in is the plain preview object whose unlock paths are
-        // empty by contract - never the real LockContext, which builds PAM
-        // contexts the moment it exists. Nothing in here takes input: the
-        // surface is inert, so clicks reach the widgets underneath.
+        // The preview below uses a LockPreviewContext, so only its host handles
+        // input. In classic mode clicks reach the widgets behind the islands.
+        // Keep focus on the canvas for Escape and undo in the fixed layout,
+        // but never let a hidden widget receive a drag, wheel or right-click.
+        MouseArea {
+            anchors.fill: parent
+            z: 4
+            visible: bgWidgetsWindow.fixedLockPreview
+            acceptedButtons: Qt.AllButtons
+            hoverEnabled: true
+            onWheel: wheel => wheel.accepted = true
+            onVisibleChanged: if (visible) {
+                widgetCanvas.cancelActiveDrag();
+                widgetCanvas.clearSelection();
+            }
+        }
+
         Loader {
             id: lockPreview
             anchors.fill: parent
@@ -759,9 +792,7 @@ PanelWindow {
             // constructing the complete lock surface on the first tab click.
             // It stays out of the scene while the desktop tab is active, so
             // preloading does not add another full-screen composition pass.
-            active: (GlobalStates.editMode || GlobalStates.editTabProgress > 0.001)
-                && bgWidgetsWindow.isTargetMonitor
-                && GlobalStates.editModeMonitor === (bgWidgetsWindow.screen ? bgWidgetsWindow.screen.name : "")
+            active: bgWidgetsWindow.lockPreviewHere
             visible: status === Loader.Ready && opacity > 0.001
             sourceComponent: LockSurface {
                 interactive: false
@@ -798,6 +829,7 @@ PanelWindow {
             visible: depthCutoutLoader.item?.copyActive ?? false
             sourceComponent: DepthWallpaperCopy {
                 plane: DepthEffect.planes[bgWidgetsWindow.editScreenName] ?? null
+                screenName: bgWidgetsWindow.editScreenName
                 lockLook: GlobalStates.lockLookFor(bgWidgetsWindow.editScreenName)
                 overviewController: bgWidgetsWindow.overviewController
                 containerEditMatrix: bgWidgetsWindow.editMatrix
@@ -832,9 +864,10 @@ PanelWindow {
                     const p = mapToItem(null, mouse.x, mouse.y);
                     GlobalStates.openDesktopMenu(bgWidgetsWindow.editScreenName, p.x, p.y);
                 }
+                DesktopHoldRing { handler: desktopStripLongPress }
                 TapHandler {
                     id: desktopStripLongPress
-                    gesturePolicy: TapHandler.WithinBounds
+                    gesturePolicy: TapHandler.DragThreshold
                     onLongPressed: {
                         const pos = desktopStripLongPress.point.position;
                         const p = desktopStripLongPress.parent.mapToItem(null, pos.x, pos.y);
@@ -882,10 +915,11 @@ PanelWindow {
 
         WidgetCanvas {
             id: widgetCanvas
+            readonly property var lockHoverPoint: !Config.neuralLockLayout && GlobalStates.screenLocked && bgWidgetsWindow.editScreenName !== ""
+                && GlobalStates.lockHoverScreen === bgWidgetsWindow.editScreenName ? GlobalStates.lockHoverPosition : null
             PointerBoundsEscape {}
             parent: desktopStack
-            // A screen that shows no widgets only maps this surface for the
-            // wallpaper framing below; the canvas stays off it.
+            // Framing and a fixed lock preview can map a widget-free screen.
             visible: bgWidgetsWindow.isTargetMonitor
             // The widgets step back while the wallpaper is being framed: still
             // there to frame the picture around, not in the way of it.
@@ -893,15 +927,9 @@ PanelWindow {
             // An AOD drawing its own clock (LockSurface) fades the widgets out instead.
             opacity: (1 - 0.75 * bgWidgetsWindow.wallpaperFramingProgress)
                 * (GlobalStates.aodUsesClockFace ? 1 - bgWidgetsWindow.aodProgress : 1)
+                * (1 - bgWidgetsWindow.fixedLockProgress)
             // Faded out under an AOD clock on the AOD tab: nothing left to drag there.
             enabled: !(GlobalStates.aodUsesClockFace && GlobalStates.editAodPreview && bgWidgetsWindow.isEditMonitor)
-            // The canvas STAYS visible under the lock preview. The preview's
-            // LockSurface only draws the islands over a transparent surface -
-            // the lock wallpaper lives in the background window, and the
-            // widgets in their lock state (keep/center/lockOnly, the centered
-            // ones force-centered by `editLockPreview`) are this canvas. A
-            // cross-fade here blanked the lock tab: do not re-add one. (The
-            // window blur's is off while locked and in the mode, so it never runs there.)
             antialiasing: true
             smooth: true
             // Always On Display over the lock: the widgets stay where the lock put them,
@@ -1060,7 +1088,9 @@ PanelWindow {
                 // align bar's 200); at rest it stays under the widgets, so a desktop
                 // icon never covers one the user placed.
                 z: desktopIcons.item?.dialogOpen ? 1000 : 0
-                active: PanelFamily.isIi && !GlobalStates.screenLocked
+                property bool initialized: false
+                Component.onCompleted: initialized = true
+                readonly property bool wanted: initialized && PanelFamily.isIi && !GlobalStates.screenLocked
                     && DesktopShortcuts.itemsFor(bgWidgetsWindow.editScreenName).length > 0
                 visible: !GlobalStates.isMediaModeActiveForScreen(bgWidgetsWindow.editScreenName)
                 // The lock screen never shows desktop icons, so Edit Mode's Lock
@@ -1070,16 +1100,18 @@ PanelWindow {
                 opacity: bgWidgetsWindow.isEditMonitor
                     ? 1 - Math.max(GlobalStates.editTabProgress, GlobalStates.editAodProgress) : 1
                 enabled: !(GlobalStates.editLockLayout && bgWidgetsWindow.isEditMonitor)
-                sourceComponent: DesktopShortcutsLayer {
-                    screenName: bgWidgetsWindow.editScreenName
-                    // The window's NET content scale (overview + edit
-                    // shrink included), handed in so the modal cards undo
-                    // all of it and draw at exactly 1:1 (their counterScale).
-                    surfaceScale: bgWidgetsWindow.contentScale
-                    // The canvas owns the press on empty desktop (its marquee
-                    // predates the icons); it hands the settled band over so
-                    // one rubber band selects widgets and icons alike.
-                    canvas: widgetCanvas
+                // Compile icons separately. A missing folder-art dependency must
+                // not prevent the entire desktop and lock widget layer loading.
+                onWantedChanged: {
+                    if (!wanted) {
+                        source = "";
+                        return;
+                    }
+                    setSource(Qt.resolvedUrl("shortcuts/DesktopShortcutsLayer.qml"), {
+                        screenName: Qt.binding(() => bgWidgetsWindow.editScreenName),
+                        surfaceScale: Qt.binding(() => bgWidgetsWindow.contentScale),
+                        canvas: widgetCanvas
+                    });
                 }
             }
 
@@ -1101,7 +1133,8 @@ PanelWindow {
                     wallpaperScale: lockAnim.effectiveWallpaperScale
                     wallpaperSafetyTriggered: bgWidgetsWindow.wallpaperSafetyTriggered
                     lockAnimationActive: lockAnim.lockAnimationActive
-                    widgetsPaused: bgWidgetsWindow.widgetsPaused
+                    lockOnlyHidden: bgWidgetsWindow.lockOnlyWidgetsHidden
+                    widgetsPaused: bgWidgetsWindow.widgetsPaused || bgWidgetsWindow.fixedLockProgress === 1
                 }
             }
         }

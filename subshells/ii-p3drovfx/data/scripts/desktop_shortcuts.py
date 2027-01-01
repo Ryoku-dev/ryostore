@@ -151,6 +151,22 @@ def folder_previews(path: Path):
     return previews
 
 
+def child_count(path: Path, cap=2):
+    """How many visible entries a folder holds, counted up to `cap`: the
+    folder art only tells an empty folder, one sheet and a stack apart."""
+    count = 0
+    try:
+        with os.scandir(path) as it:
+            for entry in it:
+                if not entry.name.startswith("."):
+                    count += 1
+                    if count >= cap:
+                        break
+    except OSError:
+        pass
+    return count
+
+
 def resolve_path(path: Path):
     # Everything up to the last component is resolved, the last is not: a
     # link on the desktop stays the link, so rename and trash act on it and
@@ -166,6 +182,7 @@ def resolve_path(path: Path):
 
 SHELL_APPS = {
     "gallery": {"name": "Gallery", "icon": "material:photo_library", "exec": "qs -c ii ipc call gallery open"},
+    "video": {"name": "Video", "icon": "material:movie", "exec": "qs -c ii ipc call video open"},
     "clock": {"name": "Clock", "icon": "material:alarm", "exec": "qs -c ii ipc call clock open"},
     "notes": {"name": "Notes", "icon": "material:note_stack", "exec": "qs -c ii ipc call notes open"},
     "easyeffects": {"name": "EasyEffects", "icon": "material:graphic_eq", "exec": "qs -c ii ipc call easyEffects open"},
@@ -201,6 +218,7 @@ def describe_path(path: Path):
             "fileName": path.name,
             "icon": "folder",
             "previews": folder_previews(path),
+            "children": child_count(path),
             "modified": int(path.stat().st_mtime * 1000) if path.exists() else 0
         }
     if not path.is_file():

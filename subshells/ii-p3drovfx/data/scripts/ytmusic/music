@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -eu
+base=$(cd "$(dirname "$0")" && pwd)
+source "$base/env.sh"
+data="${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/community-parts/ii-p3drovfx/music"
+# A child, not an exec: the app kills the process it started when it leaves, and the backend must
+# survive that when another process of the app takes it over (op "detach"). Without one, the end
+# of its input stops it. fd 9 is the lock of launch.sh, which belongs to the app alone.
+run() {
+    "$@" <&0 9>&- &
+    code=0
+    wait $! || code=$?
+    exit $code
+}
+jvm=(-Xms16m -Xmx64m -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=25 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2)
+# Ryoku: built on this computer by build_backend.py when the reader asks; nothing ready-made is fetched.
+if home=$(python3 "$base/build_backend.py" home); then
+    export PATH="$data/venv/bin:$PATH"
+    run "$home/bin/java" "${jvm[@]}" -cp "$data/lib/*" MainKt "$base/worker" "$@"
+fi
+printf '%s\n' "$home"
+exit 3

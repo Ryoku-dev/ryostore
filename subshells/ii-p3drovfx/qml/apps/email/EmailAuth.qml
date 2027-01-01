@@ -20,7 +20,7 @@ Item {
 
     Process {
         id: loadGmailCredentialsProc
-        command: ["python3", Quickshell.shellPath("scripts/email/get_gmail_credentials.py")]
+        command: ["python3", Directories.shellPath("scripts/email/get_gmail_credentials.py")]
         stdout: StdioCollector {
             onStreamFinished: {
                 try {
@@ -37,7 +37,7 @@ Item {
 
     Process {
         id: saveGmailCredentialsProc
-        command: ["python3", Quickshell.shellPath("scripts/email/backup_gmail_env.py"), EmailService.tempGmailClientId, EmailService.tempGmailClientSecret]
+        command: ["python3", Directories.shellPath("scripts/email/backup_gmail_env.py"), EmailService.tempGmailClientId, EmailService.tempGmailClientSecret]
         onExited: (code) => {
             console.log("[EmailAuth] Gmail credentials backup finished with code:", code);
             EmailService.gmailCredentialsTempLoaded = false;

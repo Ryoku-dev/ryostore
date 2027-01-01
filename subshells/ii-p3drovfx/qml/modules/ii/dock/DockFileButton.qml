@@ -116,15 +116,9 @@ DockButton {
         return Item.Bottom;
     }
 
-    property real pressProgress: _pressed ? 1 : 0
-    scale: (1 - pressProgress * 0.12) * magScale
-    Behavior on pressProgress {
-        NumberAnimation {
-            duration: Appearance.animation.elementMoveFast.duration
-            easing.type: Appearance.animation.elementMoveFast.type
-            easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
-        }
-    }
+    // The slot's springs draw the press (DockItemSprings).
+    readonly property real pressProgress: _pressed ? 1 : 0
+    scale: magScale
     // Two tiers (see the delegate wrapper's z): no per-frame render stack reorder.
     z: magScale > 1.01 ? 2 : 1
 
@@ -140,12 +134,15 @@ DockButton {
         cursorShape: Qt.PointingHandCursor
         onEntered: {
             root.fileHovered = true;
+            if (root.isDirectory)
+                stackPopup.warm();
             if (dockContent?.suppressHover)
                 return;
             dockContent?.onButtonEntered(root);
         }
         onExited: {
             root.fileHovered = false;
+            stackPopup.cool();
             dockContent?.onButtonExited(root);
         }
     }
@@ -230,6 +227,11 @@ DockButton {
         id: stackPopup
         folderPath: root.filePath
         anchorItem: root
+        // The icon has no plate of its own: the card appears around it.
+        originItem: fileIconContainer
+        originColor: ColorUtils.applyAlpha(stackPopup.surfaceColor, 0)
+        originCount: 0
+        faceItem: fileIconContainer
     }
 
     DockFileContextMenu {
@@ -274,12 +276,13 @@ DockButton {
         id: fileTooltip
         parentItem: root
         text: root.fileName
-        showTooltip: root.fileHovered
+        showTooltip: root.fileHovered && !stackPopup.active
         tooltipOffset: -root.dotMargin
     }
 
     contentItem: Item {
         anchors.fill: parent
+        opacity: stackPopup.covering ? 0 : 1
 
         Item {
             id: fileIconContainer

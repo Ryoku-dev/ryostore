@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
+import "../../../../.."
 import "../../../../common"
 import "../../../../common/widgets"
 import "../../../../common/functions"
@@ -27,7 +28,7 @@ Item {
     readonly property color colBtnSecondaryHover: Appearance.colors.colSecondaryContainerHover
     readonly property color colBtnSecondaryActive: Appearance.colors.colSecondaryContainerActive
     readonly property color colBtnPlayBg: Appearance.colors.colPrimary
-    readonly property color colBtnPlayRipple: Appearance.colors.colPrimaryHover
+    readonly property color colBtnPlayHover: Appearance.colors.colPrimaryHover
     readonly property color colBtnPlayIcon: Appearance.colors.colOnPrimary
     readonly property color colBtnIcon: Appearance.colors.colOnSecondaryContainer
     readonly property color colAlbumBorder: Appearance.m3colors.m3surfaceContainer
@@ -61,7 +62,7 @@ Item {
 
     FontLoader {
         id: ledFont
-        source: Qt.resolvedUrl("../../../assets/fonts/LED Dot-Matrix.ttf")
+        source: MakerFonts.led
     }
 
     Timer {
@@ -91,6 +92,7 @@ Item {
                 text: root.trackTitle.toUpperCase()
                 color: root.colText
                 font.family: ledFont.name
+                font.variableAxes: ({"ROND": 100, "wght": 900}) // the Doto stand-in, heavy
                 font.pixelSize: 28
                 font.weight: Font.Light
                 elide: Text.ElideRight
@@ -239,7 +241,8 @@ Item {
                                 Layout.topMargin: 3
                                 colBackground: "transparent"
                                 colBackgroundHover: root.colBtnSecondaryHover
-                                colRipple: root.colBtnSecondaryActive
+                                colBackgroundActive: root.colBtnSecondaryActive
+                                colRipple: colBackgroundActive
                                 buttonRadius: Appearance.rounding.full
                                 contentItem: MaterialSymbol {
                                     text: "keep"
@@ -309,7 +312,8 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter
                                 colBackground: root.colBtnSecondary
                                 colBackgroundHover: root.colBtnSecondaryHover
-                                colRipple: root.colBtnSecondaryActive
+                                colBackgroundActive: root.colBtnSecondaryActive
+                                colRipple: colBackgroundActive
                                 buttonRadius: root.btnRadius
                                 contentItem: MaterialSymbol {
                                     text: "skip_previous"
@@ -325,7 +329,9 @@ Item {
                                 implicitWidth: root.btnPlayWidth
                                 implicitHeight: root.btnPlayWidth
                                 colBackground: root.colBtnPlayBg
-                                colRipple: root.colBtnPlayRipple
+                                colBackgroundHover: root.colBtnPlayHover
+                                colBackgroundActive: Appearance.colors.colPrimaryActive
+                                colRipple: colBackgroundActive
                                 buttonRadius: root.player?.isPlaying ? Appearance.rounding.small : Appearance.rounding.full
 
                                 Behavior on buttonRadius {
@@ -352,7 +358,8 @@ Item {
                                 Layout.alignment: Qt.AlignVCenter
                                 colBackground: root.colBtnSecondary
                                 colBackgroundHover: root.colBtnSecondaryHover
-                                colRipple: root.colBtnSecondaryActive
+                                colBackgroundActive: root.colBtnSecondaryActive
+                                colRipple: colBackgroundActive
                                 buttonRadius: root.btnRadius
                                 contentItem: MaterialSymbol {
                                     text: "skip_next"

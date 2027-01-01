@@ -64,6 +64,36 @@
             ]
         },
         {
+            "id": "music",
+            "tier": "required",
+            "label": "ii Music",
+            "description": "Playing audio, keeping the sign-in in the keyring and reading local files' tags in ii Music.",
+            "packages": [
+                { "name": "mpv", "bin": "mpv" },
+                { "name": "libsecret", "bin": "secret-tool" },
+                { "arch": "python-mutagen", "fedora": "python3-mutagen", "python": "mutagen" }
+            ]
+        },
+        {
+            "id": "music-mixer",
+            "tier": "optional",
+            "label": "ii Music Mix",
+            "description": "Analyze tracks, mix transitions and export DJ sets in ii Music.",
+            "packages": [
+                { "arch": "python-numpy", "fedora": "python3-numpy", "python": "numpy" },
+                { "arch": "python-scipy", "fedora": "python3-scipy", "python": "scipy" },
+                { "arch": "ffmpeg", "fedora": "ffmpeg-free", "bin": "ffmpeg" },
+                { "arch": "libpulse", "fedora": "pulseaudio-libs" }
+            ]
+        },
+        {
+            "id": "music-mixer-rubberband",
+            "tier": "optional",
+            "label": "ii Music Mix · Rubber Band",
+            "description": "Preserve pitch during tempo changes in ii Music Mix.",
+            "packages": [{ "arch": "rubberband", "fedora": "rubberband-libs" }]
+        },
+        {
             "id": "bluez-utils",
             "tier": "required",
             "label": "bluetoothctl",
@@ -252,15 +282,15 @@
         {
             "id": "rust-helpers",
             "tier": "optional",
-            "label": "Rust helpers",
-            "description": "Compiling the gesture, tray, keyboard and workspace helpers.",
+            "label": "Rust helpers from source",
+            "description": "Building the gesture, tray, keyboard and workspace helpers here instead of downloading them.",
             "packages": [{ "arch": "rust", "fedora": "cargo", "bin": "cargo" }]
         },
         {
             "id": "cpp-helpers",
             "tier": "optional",
             "label": "C++ helpers from source",
-            "description": "Building the Bluetooth, KDE Connect, keypress, privacy and other C++ helpers here instead of running the committed binaries.",
+            "description": "Building the Bluetooth, KDE Connect, keypress, privacy and other C++ helpers here instead of downloading them.",
             "packages": [
                 { "arch": "gcc", "fedora": "gcc-c++", "bin": ["g++", "clang++"] },
                 { "arch": "pkgconf", "fedora": "pkgconf-pkg-config", "bin": "pkg-config" },

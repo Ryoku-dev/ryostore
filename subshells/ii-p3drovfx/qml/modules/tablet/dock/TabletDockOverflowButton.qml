@@ -3,6 +3,7 @@ import QtQuick
 import "../../common"
 import "../../common/dock"
 import "../../common/widgets"
+import "../../../services"
 
 /**
  * The apps that did not fit, as one target.
@@ -52,6 +53,7 @@ RippleButton {
                 width: Math.round((root.iconSize - previewGrid.spacing) / 2)
                 height: width
                 appId: modelData
+                desktopEntry: TaskbarApps.getCachedDesktopEntry(modelData)
                 isRunning: false
             }
         }

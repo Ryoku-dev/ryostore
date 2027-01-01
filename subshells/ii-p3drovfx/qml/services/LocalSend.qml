@@ -562,10 +562,8 @@ Singleton {
             return
         }
 
-        // kill any existing servers
-        // or else it gives an error saying "address already in use" and doesn't start
-        Quickshell.execDetached(["pkill", "-f", "localsend_bridge.py"])
-        Quickshell.execDetached(["pkill", "-f", "localsend-cli"])
+        // Ryoku: no pkill here. The bridge ends its own localsend-cli on SIGTERM and when the
+        // shell goes away, so nothing of ours is left holding the port.
         serverStartDelayTimer.restart()
     }
 

@@ -21,6 +21,8 @@ Item {
 
     required property var context
     property bool passwordView: false
+    // Ryoku: its current wallpaper, until the person picks one in ii.
+    property string ryokuWallpaper: ""
 
 
     Component.onCompleted: {
@@ -45,7 +47,7 @@ Item {
                 openAnim.restart();
             }
         }
-        source: Config.options.background.wallpaperPath
+        source: Config.options.background.wallpaperPath || root.ryokuWallpaper
         fillMode: Image.PreserveAspectCrop
 
         PropertyAnimation {

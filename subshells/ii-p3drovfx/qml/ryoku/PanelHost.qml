@@ -231,7 +231,10 @@ Singleton {
             if (!GlobalStates.overviewOpen || root.anyHeld(["overview", "wTaskView"]))
                 return;
             GlobalStates.overviewOpen = false;
-            RyokuHost.route([GlobalStates.searchOnlyMode ? "launcher" : "overview"]);
+            // A named search panel is a request for that tool, not for the overview.
+            const panel = GlobalStates.consumePendingSearchPanel();
+            const tools = { "ai": "ask", "clipboard": "clipboard", "keybinds": "cheatsheet", "settings": "subshell-settings" };
+            RyokuHost.route([panel ? (tools[panel] ?? "launcher") : GlobalStates.searchOnlyMode ? "launcher" : "overview"]);
         }
         function onSearchOpenChanged() {
             if (!GlobalStates.searchOpen || root.held("wStartMenu"))

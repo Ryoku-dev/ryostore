@@ -29,6 +29,11 @@
 #       and centres the new window through `ryoku wm act window.place`.
 #   launch.sh toggle <app> <float 0|1> <width|-> <height|->
 #       quits the running instance, or starts one.
+#   launch.sh runner <app>
+#       builds the runtime and prints the runner's path, for ii's own launch
+#       scripts (video, text editor) to give to `qs -p`.
+#   launch.sh focus <app>
+#       brings the running app's window forward (for the maker's own scripts).
 #   launch.sh call <app> <ipc function> [args ...]
 #       only asks the running instance (quit, reload, ...).
 set -u
@@ -43,7 +48,7 @@ cache=${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/subshells/$item_id/apps-runtime
 mode=${1:-}
 app=${2:-}
 case $app in
-calendar | clock | email | filemanager | files | gallery) ;;
+calculator | calendar | camera | clock | email | filemanager | files | gallery | monitor | music | notes | programs | texteditor | video | weather) ;;
 *)
     echo "launch.sh: unknown app '$app'" >&2
     exit 2
@@ -64,12 +69,44 @@ forward() {
     sed -n "s#^\(\(singleton \)\{0,1\}[A-Za-z_][A-Za-z0-9_]* [0-9.]* \)\([^ /]*\.qml\)\$#\1$2/\3#p" "$1"
 }
 
+# Link every folder of $1 into $2, except the names that follow.
+links() {
+    from=$1 to=$2
+    shift 2
+    for dir in "$from"/*/; do
+        dir=${dir%/}
+        case " $* " in *" ${dir##*/} "*) continue ;; esac
+        [ -d "$to/${dir##*/}" ] && [ ! -L "$to/${dir##*/}" ] && continue
+        ln -sfn "$dir" "$to/${dir##*/}"
+    done
+}
+
+# services/<name>/qmldir names one service one folder up. Where the apps have a
+# slim stand-in for it, the folder's qmldir names that one instead.
+slim_folders() {
+    for dir in "$qml"/services/*/; do
+        dir=${dir%/}
+        line=$(sed -n 's#^singleton \([A-Za-z0-9_]*\) \([0-9.]*\) \.\./\([A-Za-z0-9_]*\.qml\)$#\1 \2 \3#p' "$dir/qmldir" 2>/dev/null)
+        [ -n "$line" ] || continue
+        set -- $line
+        [ -f "$apps/services/$3" ] || continue
+        out=$cache/qml/services/${dir##*/}
+        [ -L "$out" ] && rm -f "$out"
+        mkdir -p "$out"
+        put "$out/qmldir" "singleton $1 $2 ../../apps/services/$3"
+    done
+}
+
 build() {
     mkdir -p "$cache/qml/modules/common" "$cache/qml/services" "$cache/qml/ryoku" "$cache/run" || exit 1
     ln -sfn "$apps" "$cache/qml/apps"
-    for dir in widgets functions models animations; do
-        ln -sfn "$qml/modules/common/$dir" "$cache/qml/modules/common/$dir"
-    done
+    # Everything of the item stays reachable by the path it has in the item; only
+    # the folders whose qmldir the apps replace are real folders here.
+    links "$qml" "$cache/qml" apps modules services ryoku
+    links "$qml/modules" "$cache/qml/modules" common
+    links "$qml/modules/common" "$cache/qml/modules/common"
+    links "$qml/services" "$cache/qml/services"
+    slim_folders
     put "$cache/qml/modules/common/qmldir" "$(forward "$apps/modules/common/qmldir" ../../apps/modules/common)"
     put "$cache/qml/services/qmldir" "$(forward "$apps/services/qmldir" ../apps/services)"
     put "$cache/qml/qmldir" "singleton GlobalStates 1.0 apps/GlobalStates.qml"
@@ -96,7 +133,9 @@ Scope {
 }
 
 ipc() {
-    [ -f "$runner" ] && qs -p "$runner" ipc call "$app" "$@" >/dev/null 2>&1
+    target=$app
+    [ "$app" = camera ] && target=iiCamera # Ryoku answers "camera" itself
+    [ -f "$runner" ] && qs -p "$runner" ipc call "$target" "$@" >/dev/null 2>&1
 }
 
 # Float and centre the window of process $1 at $2x$3 (or its own size) on the
@@ -137,7 +176,9 @@ try:
         h = int(want_h) if want_h.isdigit() else int(window.get("height") or 0)
         if not (ow and oh and w and h):
             break
-        w, h = min(w, ow - 48), min(h, oh - 48)
+        # window.place does not know the bar's reserved area: a window this much smaller than the output,
+        # centred, leaves 64px on every side, so it clears a bar on any edge.
+        w, h = min(w, ow - 128), min(h, oh - 128)
         subprocess.run(["ryoku", "wm", "act", "window.place", str(window["id"]),
                         str((ow - w) // 2), str((oh - h) // 2), str(w), str(h), name],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -146,6 +187,18 @@ finally:
     watch.kill()
     timer.kill()
 PY
+}
+
+# Bring the running app's window forward. Its own raise() cannot on Wayland.
+focus() {
+    command -v ryoku >/dev/null 2>&1 || return 0
+    pids=$(qs list -p "$runner" -j 2>/dev/null | sed -n 's/.*"pid": *\([0-9][0-9]*\).*/\1/p')
+    [ -n "$pids" ] || return 0
+    id=$(ryoku wm state | python3 -c 'import json, sys
+pids = set(map(int, sys.argv[1:]))
+print(next((w["id"] for w in json.load(sys.stdin).get("windows") or [] if w.get("pid") in pids), ""))' $pids) || return 0
+    [ -n "$id" ] && ryoku wm act window.focus "$id" >/dev/null 2>&1
+    return 0
 }
 
 start() {
@@ -157,23 +210,33 @@ start() {
 }
 
 case $mode in
+runner)
+    build
+    printf '%s\n' "$runner"
+    ;;
 open)
     [ $# -ge 6 ] || exit 2
     float=$3 width=$4 height=$5
     shift 5
-    ipc "$@" && exit 0
+    if ipc "$@"; then
+        focus
+        exit 0
+    fi
     start "$float" "$width" "$height"
     ;;
 toggle)
     ipc quit && exit 0
     start "${3:-1}" "${4:--}" "${5:--}"
     ;;
+focus)
+    focus
+    ;;
 call)
     shift 2
     ipc "$@"
     ;;
 *)
-    echo "usage: launch.sh open|toggle|call <app> ..." >&2
+    echo "usage: launch.sh open|toggle|runner|focus|call <app> ..." >&2
     exit 2
     ;;
 esac

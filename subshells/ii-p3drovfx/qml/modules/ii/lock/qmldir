@@ -3,3 +3,10 @@ LockContextMenu 1.0 LockContextMenu.qml
 LockNotifications 1.0 LockNotifications.qml
 LockSurface 1.0 LockSurface.qml
 PasswordChars 1.0 PasswordChars.qml
+NeuralLockAction 1.0 NeuralLockAction.qml
+NeuralLockCard 1.0 NeuralLockCard.qml
+NeuralLockClock 1.0 NeuralLockClock.qml
+NeuralLockHeader 1.0 NeuralLockHeader.qml
+NeuralLockMedia 1.0 NeuralLockMedia.qml
+NeuralLockTile 1.0 NeuralLockTile.qml
+NeuralLockWeather 1.0 NeuralLockWeather.qml

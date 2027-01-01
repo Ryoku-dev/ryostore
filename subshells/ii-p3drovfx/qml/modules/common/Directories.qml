@@ -186,9 +186,25 @@ Singleton {
     property string localSendDownloadPath: FileUtils.trimFileProtocol(`${Directories.home}/Downloads/localsend`)
     // Widget extensions
     property string userWidgetsPath: `${Directories.shellConfig}/user_widgets`
+    // Ryoku: extensions are community parts, fetched by data/scripts/community_parts.py.
+    // Ryoku: parts run from the adapted copy, whose imports name this ii's folders.
+    function adaptedPart(path: string): string {
+        return String(path).replace("/community-parts/ii-p3drovfx/parts/", "/community-parts/ii-p3drovfx/adapted/");
+    }
+    property string extensionsRegistryPath: `${Directories.shellConfig}/extensions.json`
+    property string extensionsDiscoverCache: FileUtils.trimFileProtocol(`${Directories.cache}/extensions/discover.json`)
+    property string widgetExtensionsDiscoverCache: FileUtils.trimFileProtocol(`${Directories.cache}/extensions/widgets.json`)
+    property string extensionConfigsPath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/extensions`)
     property string widgetExtensionsPath: `${Directories.shellConfig}/widget_extensions.json`
     property string widgetBackupsPath: `${Directories.shellConfig}/user_widgets/.backups`
     property string userProfileImagePath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/profile.png`)
+    // Upstream's, at the same places under this item's folders.
+    property string rustHelpersScriptPath: FileUtils.trimFileProtocol(`${Directories.scriptPath}/rust-helpers.sh`)
+    property string cursorPictures: FileUtils.trimFileProtocol(`${Directories.cache}/media/cursors`)
+    property string studyPath: FileUtils.trimFileProtocol(`${Directories.state}/user/study.json`)
+    property string specialDatesPath: FileUtils.trimFileProtocol(`${Directories.state}/user/special-dates.json`)
+    property string todoRemoteCachePath: FileUtils.trimFileProtocol(`${Directories.state}/user/generated/todo_remote.json`)
+    property string notificationsImportanceLogPath: FileUtils.trimFileProtocol(`${Directories.state}/user/notifications/importance.jsonl`)
 
     // Cleanup on init
     Component.onCompleted: {
@@ -209,6 +225,7 @@ Singleton {
         Quickshell.execDetached(["mkdir", "-p", `${FileUtils.parentDirectory(customLyricsPath)}`]);
         Quickshell.execDetached(["mkdir", "-p", `${userActions}`]);
         Quickshell.execDetached(["mkdir", "-p", `${userWidgetsPath}`]);
+        Quickshell.execDetached(["mkdir", "-p", extensionConfigsPath]);
         Quickshell.execDetached(["rm", "-rf", `${tempImages}`]);
         Quickshell.execDetached(["mkdir", "-p", `${screenshotTemp}`]);
         Quickshell.execDetached(["mkdir", "-p", `${localMediaLyricsCache}`]);

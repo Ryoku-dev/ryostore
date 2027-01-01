@@ -64,7 +64,7 @@ FooterRectangle {
                     TimerService.resetPomodoro();
                 } else {
                     TimerService.togglePomodoro();
-                    Quickshell.execDetached(["qs", "-p", Quickshell.shellPath(""), "ipc", "call", "sidebarRight", "toggle"]);
+                    Quickshell.execDetached(["ryoku-shell", "ipc", "call", "sidebarRight", "toggle"]);
                 }
             }
         }

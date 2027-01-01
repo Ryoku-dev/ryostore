@@ -7,6 +7,8 @@ singleton Directories 1.0 Directories.qml
 singleton Icons 1.0 Icons.qml
 singleton Images 1.0 Images.qml
 singleton LocalPreferences 1.0 LocalPreferences.qml
+singleton MakerFonts 1.0 MakerFonts.qml
+singleton MakerPictures 1.0 MakerPictures.qml
 singleton PanelFamily 1.0 PanelFamily.qml
 singleton PanelSchedule 1.0 PanelSchedule.qml
 singleton Persistent 1.0 Persistent.qml
@@ -22,3 +24,7 @@ singleton TouchGestureDragRegistry 1.0 TouchGestureDragRegistry.qml
 singleton TransientLayerRegistry 1.0 TransientLayerRegistry.qml
 singleton WeatherIcons 1.0 WeatherIcons.qml
 singleton WindowActionRegistry 1.0 WindowActionRegistry.qml
+BarStartupFrame 1.0 BarStartupFrame.qml
+DevToolsEngineHost 1.0 DevToolsEngineHost.qml
+ExclusiveZoneReserver 1.0 ExclusiveZoneReserver.qml
+LockEdgeMotion 1.0 LockEdgeMotion.qml

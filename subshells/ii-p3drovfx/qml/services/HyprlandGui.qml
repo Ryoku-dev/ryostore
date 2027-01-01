@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
 import ".."
+import "../ryoku"
 import "../modules/common"
 import "../modules/common/functions"
 
@@ -74,12 +75,14 @@ Singleton {
 
     /// Keys Appearance.qml re-pushes with `hyprctl eval` after every reload. A file can't win
     /// against that, so the hub shows them read-only and points at the page that really owns them.
-    readonly property var shellOwnedKeys: ({
-        "general:gaps_in": "windows",
-        "general:gaps_out": "windows",
+    readonly property var shellOwnedKeys: Object.assign({}, root._alwaysShellOwned, Appearance.bordersManaged ? {
         "general:border_size": "windows",
         "general:col.active_border": "appearance",
-        "group:col.border_active": "appearance",
+        "group:col.border_active": "appearance"
+    } : {})
+    readonly property var _alwaysShellOwned: ({
+        "general:gaps_in": "windows",
+        "general:gaps_out": "windows",
         "group:groupbar:col.active": "appearance",
         "decoration:rounding": "windows",
         "decoration:blur:size": "windows",
@@ -155,7 +158,7 @@ Singleton {
 
     /// env name -> { value, file, line } for the last hand-written hl.env above the region.
     /// Only custom/env.lua is read here; what hyprland/env.lua sets before it, and what
-    /// hyprland/variables.lua sets after it, are the Environment tab's own business.
+    /// hyprland/variables.lua sets after it, are the Cursor & icons page's own business.
     property var inheritedEnv: ({})
 
     /// device name -> the spec this page wrote for it, for the per-device cards.
@@ -191,6 +194,9 @@ Singleton {
      * talk to yet - the tab is left here and picked up whenever the page finally loads.
      */
     function openTab(tab: string) {
+        // Ryoku: keybinds are Ryoku's, and its Hyprland never reads what ii's editor writes.
+        if (tab === "shortcuts")
+            return RyokuHost.route(["hub", "open", "shortcuts"]);
         root.pendingTab = String(tab ?? "");
         GlobalStates.openSettingsPage("hyprland", "", "");
     }
@@ -253,7 +259,10 @@ Singleton {
         writeProc.result = null;
         writeProc.payload = "";
         writeProc.stderrText = "";
-        gc();
+        // A full collection here stalls the next Settings page on every
+        // departure. The standalone engine collects its discarded objects.
+        if (Quickshell.env("II_SETTINGS_APP") !== "1")
+            gc();
     }
 
     Timer {
@@ -401,6 +410,24 @@ Singleton {
         });
         root._writeQueue = [{ target: "general", strip: false, sent: null, reloadTick: 0,
             entries: saved.concat(animations) }];
+        root._drainWrites();
+    }
+
+    function hasSavedAnimations(entries: var): bool {
+        return root.ready && (root._stored.general ?? []).some(saved =>
+            entries.some(entry => entry.kind === saved.kind && entry.id === saved.id));
+    }
+
+    /// Takes back what saveAnimations() wrote. The managed block loads after the hand-written
+    /// lines, so it would keep winning over them. Other drafts of the page stay pending.
+    function removeAnimations(entries: var) {
+        if (!root.ready || root.busy || root._writeQueue.length > 0 || !root.hasSavedAnimations(entries)) return;
+        const ours = entry => entries.some(animation => animation.kind === entry.kind && animation.id === entry.id);
+        root.batch(() => {
+            for (const entry of entries) root._remove(entry.kind, entry.id);
+        });
+        root._writeQueue = [{ target: "general", strip: false, sent: null, reloadTick: 0,
+            entries: (root._stored.general ?? []).filter(entry => !ours(entry)) }];
         root._drainWrites();
     }
 
@@ -569,6 +596,15 @@ Singleton {
     function save() {
         root.clearShadowing(root._shadowingAfterSave());
         root._flush();
+    }
+
+    /// Write a single staged target (e.g. "keybinds") immediately without committing unrelated
+    /// staged edits in other custom/*.lua files.
+    function saveTarget(target: string) {
+        if (!target || root.targetFiles[target] === undefined) return;
+        if (target === "general")
+            root.clearShadowing(root._shadowingAfterSave());
+        root._flush([target]);
     }
 
     /// What would be shadowed once the staged edits are on disk - the keys already managed plus
@@ -882,13 +918,15 @@ Singleton {
         return { same: same, changed: changed };
     }
 
-    function _flush() {
+    function _flush(onlyTargets: var) {
         const queued = {};
         for (const job of root._writeQueue) queued[job.target] = true;
+        const filter = Array.isArray(onlyTargets) ? onlyTargets : null;
         // A staged file that matches the disk again is not written; it is simply forgotten.
         const staged = Object.assign({}, root._desired);
         let dropped = false;
         for (const target of Object.keys(staged)) {
+            if (filter !== null && !filter.includes(target)) continue;
             if (root.pending.targets.includes(target)) continue;
             delete staged[target];
             dropped = true;
@@ -897,7 +935,8 @@ Singleton {
             root._desired = staged;
             root._reindex();
         }
-        const targets = root.pending.targets.filter(target => queued[target] !== true);
+        const targets = root.pending.targets.filter(target =>
+            queued[target] !== true && (filter === null || filter.includes(target)));
         if (targets.length === 0) return;
         root._writeQueue = root._writeQueue.concat(
             targets.map(target => ({ target: target, strip: false, sent: null, reloadTick: 0 })));

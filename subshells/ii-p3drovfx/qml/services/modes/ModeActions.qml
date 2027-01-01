@@ -6,6 +6,7 @@ import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 import "../.."
 import ".."
+import "../desktopTools"
 import "../../modules/common"
 import "../../modules/common/functions"
 import "../../modules/common/models/hyprland"
@@ -152,21 +153,10 @@ QtObject {
         return out;
     }
 
-    // The Game Mode toggle's own heuristic: animations disabled ⇒ game mode on.
-    property HyprlandConfigOption animationsOption: HyprlandConfigOption {
-        key: "animations:enabled"
-    }
-    readonly property bool gameModeOn: root.animationsOption.value === 0
-        || root.animationsOption.value === false
+    readonly property bool gameModeOn: RyokuGameMode.active
 
     function setGameMode(on) {
-        if (on) {
-            HyprlandConfig.setMany(ModeSchema.GAME_MODE_OPTIONS, { addLines: [ModeSchema.GAME_MODE_RULE] });
-            return;
-        }
-        HyprlandConfig.resetMany(Object.keys(ModeSchema.GAME_MODE_OPTIONS), {
-            removeMatching: [ModeSchema.GAME_MODE_RULE_MARKER]
-        });
+        RyokuGameMode.set(on);
     }
 
     function closeWindowsByClass(classes) {

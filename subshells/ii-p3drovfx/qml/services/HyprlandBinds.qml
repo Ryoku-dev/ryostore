@@ -177,7 +177,7 @@ Singleton {
           "template": "hl.dsp.window.move({ workspace = \"%1\" })", "param": "workspace" },
         { "id": "sendWorkspaceSilent", "icon": "move_down",
           "label": Translation.tr("Send the window to workspace, and stay here"),
-          "template": "hl.dsp.window.move({ workspace = \"%1\", silent = true })", "param": "workspace" },
+          "template": "hl.dsp.window.move({ workspace = \"%1\", follow = false })", "param": "workspace" },
         { "id": "scratchpad", "icon": "inventory_2", "label": Translation.tr("Toggle the scratchpad"),
           "template": "hl.dsp.workspace.toggle_special(\"special\")" },
         { "id": "splitRatio", "icon": "splitscreen", "label": Translation.tr("Change the split ratio"),
@@ -755,13 +755,16 @@ Singleton {
 
     function beginEdit(row: var) {
         const read = root.readAction(row?.action ?? "");
+        const mods = Array.from(row?.mods ?? []);
+        const key = row?.key ?? "";
         root.editId = row?.id ?? "";
         root.editRowId = row?.rowId ?? "";
         root.editIsNew = false;
         root.draft = {
             "id": row?.id ?? "",
-            "mods": Array.from(row?.mods ?? []),
-            "key": row?.key ?? "",
+            "mods": mods,
+            "key": key,
+            "originalCombo": root.comboSource(mods, key),
             "actionId": read.id,
             "actionValue": read.value,
             "actionRaw": read.raw,
@@ -778,14 +781,14 @@ Singleton {
         root.editRowId = "";
         root.editIsNew = true;
         root.draft = {
-            "id": "", "mods": [], "key": "", "actionId": "global", "actionValue": "",
+            "id": "", "mods": [], "key": "", "originalCombo": "", "actionId": "global", "actionValue": "",
             "actionRaw": "", "description": "", "opts": {}, "wasManaged": false,
             "fromFile": "", "fromLine": 0
         };
     }
 
     /// Set when something outside Settings has asked for the editor to open on a draft it has
-    /// already filled in. The Shortcuts tab reads it whenever it next exists, which is usually
+    /// already filled in. The Shortcuts page reads it whenever it next exists, which is usually
     /// after the settings window has finished building - so this waits rather than being
     /// delivered.
     property bool pendingEditor: false
@@ -842,7 +845,9 @@ Singleton {
         const draft = root.draft ?? {};
         if (!draft.key || String(draft.key).trim() === "")
             out.push(Translation.tr("Choose a key."));
-        const action = root.buildAction(draft.actionId ?? "", draft.actionValue ?? "");
+        const action = (draft.actionId ?? "") === ""
+            ? String(draft.actionRaw ?? "")
+            : root.buildAction(draft.actionId ?? "", draft.actionValue ?? "");
         if (root.normaliseLua(action) === "")
             out.push(Translation.tr("Choose what it should do."));
         const entry = root.catalogueEntry(draft.actionId ?? "");
@@ -859,6 +864,21 @@ Singleton {
         return out;
     }
 
+    /// Expand file-local helper variables from hyprland/keybinds.lua so a raw stock action
+    /// copied into custom/keybinds.lua does not fail with nil concatenation on reload.
+    function _expandStockLocals(action: string): string {
+        let out = String(action ?? "");
+        const locals = {
+            "qsScripts": '"$HOME/.config/quickshell/$qsConfig/scripts"',
+            "hyprScripts": '"$HOME/.config/hypr/hyprland/scripts"',
+            "qsIpcCall": '"qs -c $qsConfig ipc call"',
+            "qsIsAlive": '"qs -c $qsConfig ipc call TEST_ALIVE"'
+        };
+        for (const name of Object.keys(locals))
+            out = out.replace(new RegExp(`\\b${name}\\b`, "g"), locals[name]);
+        return out;
+    }
+
     function commitDraft() {
         if (root.draftProblems.length > 0) return false;
         const draft = root.draft;
@@ -867,10 +887,21 @@ Singleton {
         const opts = Object.assign({}, draft.opts ?? {});
         if (String(draft.description ?? "").trim() !== "") opts.description = draft.description.trim();
         else delete opts.description;
+        const rawAction = draft.actionId === ""
+            ? root._expandStockLocals(draft.actionRaw ?? "")
+            : root.buildAction(draft.actionId, draft.actionValue);
+        const hadHandWritten = Boolean(draft.id) && root.handWritten.some(row =>
+            row.kind === "bind" && row.resolved && row.canonical === draft.id);
         HyprlandGui.batch(() => {
-            // Moving a shortcut to a different key leaves the old release behind otherwise.
-            if (draft.id && draft.id !== id) root.removeBind(draft.id);
-            root.saveBind(id, combo, root.buildAction(draft.actionId, draft.actionValue), opts);
+            if (draft.id && draft.id !== id) {
+                // Moving a shortcut off a stock/hand-written key must release the old key in
+                // custom/keybinds.lua; moving a purely managed shortcut removes the old entry.
+                if (hadHandWritten && draft.originalCombo)
+                    root.releaseOnly(draft.id, draft.originalCombo);
+                else
+                    root.removeBind(draft.id);
+            }
+            root.saveBind(id, combo, rawAction, opts);
         });
         root.editId = id;
         root.editRowId = `managed:${id}`;
@@ -890,7 +921,7 @@ Singleton {
 
     /**
      * Re-parsing costs four processes, so it happens when someone is reading rather than on
-     * every reload for the rest of the session. The Shortcuts tab holds the page open; a
+     * every reload for the rest of the session. The Shortcuts page holds the page open; a
      * routine's trigger form asks for itself with ensureFresh().
      */
     property bool stale: false

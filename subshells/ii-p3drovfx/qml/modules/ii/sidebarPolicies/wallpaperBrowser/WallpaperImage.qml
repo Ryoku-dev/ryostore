@@ -11,6 +11,7 @@ import Qt5Compat.GraphicalEffects
 import Quickshell  
 import Quickshell.Io  
 import Quickshell.Hyprland  
+import "../../../../services/imageBrowsers"
   
 Button {  
     id: root  
@@ -18,7 +19,7 @@ Button {
     property var rowHeight  
     property string downloadPath  
     property string nsfwPath  
-    property string fileName: decodeURIComponent((imageData.file_url).substring((imageData.file_url).lastIndexOf('/') + 1))  
+    property string fileName: decodeURIComponent((imageData.file_url).substring((imageData.file_url).lastIndexOf('/') + 1)).split('/').pop()  
     property int maxTagStringLineLength: 50  
     property real imageRadius: Appearance.rounding.small  
   
@@ -167,7 +168,7 @@ Button {
                                     root.showActions = false;  
                                     const targetPath = root.imageData.is_nsfw ? root.nsfwPath : root.downloadPath;  
                                     Quickshell.execDetached(["bash", "-c",   
-                                        `mkdir -p '${targetPath}' && curl '${root.imageData.file_url}' -o '${targetPath}/${root.fileName}' && notify-send '${Translation.tr("Download complete")}' '${root.downloadPath}/${root.fileName}' -a 'Shell'`  
+                                        `mkdir -p '${StringUtils.shellSingleQuoteEscape(targetPath)}' && curl '${StringUtils.shellSingleQuoteEscape(root.imageData.file_url)}' -o '${StringUtils.shellSingleQuoteEscape(targetPath)}/${StringUtils.shellSingleQuoteEscape(root.fileName)}' && notify-send '${StringUtils.shellSingleQuoteEscape(Translation.tr("Download complete"))}' '${StringUtils.shellSingleQuoteEscape(root.downloadPath)}/${StringUtils.shellSingleQuoteEscape(root.fileName)}' -a 'Shell'`  
                                     ])  
                                 }  
                             }  

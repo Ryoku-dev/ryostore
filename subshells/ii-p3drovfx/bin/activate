@@ -1,0 +1,4 @@
+#!/bin/sh
+# ii is on again (switched back, or updated): the reload bin/deactivate left
+# waiting would wipe what ii is about to set.
+rm -f "${XDG_RUNTIME_DIR:-/nonexistent}/ryoku-ii-p3drovfx-leaving"

@@ -12,6 +12,7 @@ Item {
 
     property alias contentY: page.contentY
     property alias activeSubPage: subPageOverlay.activeSubPage
+    property string selectedWidgetId: ""
 
     // Every gallery card re-runs mapToItem() when this changes. Quantising the
     // scroll position keeps that off the per-pixel path: the load/unload
@@ -145,7 +146,8 @@ Item {
         anchors.fill: parent
         forceWidth: false
         opacity: subPageOverlay.slideProgress
-        visible: opacity > 0
+        visible: opacity > 0 && !extConfigOverlay.overlayActive
+        enabled: visible
 
         ContentSection {
             title: Translation.tr("Desktop Widgets")
@@ -198,16 +200,6 @@ Item {
                     stepSize: 0.05
                     onValueChanged: {
                         Config.options.background.widgets.widgetsScale = value;
-                    }
-                }
-
-                ConfigSwitch {
-                    Layout.fillWidth: true
-                    buttonIcon: "lock"
-                    text: Translation.tr("Lock widget positions")
-                    checked: Config.options.background.widgets.lockWidgetPositions ?? false
-                    onCheckedChanged: {
-                        Config.options.background.widgets.lockWidgetPositions = checked;
                     }
                 }
 
@@ -1064,6 +1056,7 @@ Item {
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: {
+                                widgetsConfigRoot.selectedWidgetId = cardItem.widgetData.widgetId;
                                 widgetsConfigRoot.activeSubPage = Qt.resolvedUrl(cardItem.widgetData.configPage);
                             }
                         }
@@ -1294,6 +1287,10 @@ Item {
 
     ConfigSubPageHost {
         id: subPageOverlay
+        onSubPageLoaded: item => {
+            if (item.hasOwnProperty("desktopWidgetId"))
+                item.desktopWidgetId = widgetsConfigRoot.selectedWidgetId;
+        }
         anchors.fill: parent
         z: 10
     }

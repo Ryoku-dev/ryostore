@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Window
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
@@ -27,6 +28,20 @@ PanelWindow {
 
     required property var modelData
     required property var widgetStateManager
+    property bool prioritizeStartup: false
+    property bool sizeInitialized: false
+    property bool initialDecode: false
+    readonly property bool deferSizeProbe: initialDecode && !PanelSchedule.afterFirstPaint
+    onDeferSizeProbeChanged: if (!deferSizeProbe && sizeInitialized) Qt.callLater(bgRoot.updateZoomScale)
+
+    Connections {
+        target: bgRoot.prioritizeStartup && PanelSchedule.waitingForWallpaperFrame
+            && contentRoot.visible && wallpaperImage.startupPictureReady ? contentRoot.Window.window : null
+
+        function onFrameSwapped() {
+            PanelSchedule.finishStartupFrame("wallpaper", "frame");
+        }
+    }
 
     property bool anyWidgetIsDragging: (widgetStateManager?.draggingActive) ?? false
 
@@ -60,51 +75,58 @@ PanelWindow {
     property real baseWallpaperScale: 1 // Calculated scale from wallpaper size
     property int wallpaperWidth: modelData.width // Some reasonable init value, to be updated
     property int wallpaperHeight: modelData.height // Some reasonable init value, to be updated
-    // Those init values are the screen's, not the wallpaper file's, so the wallpaper plane changes
-    // size the moment the probe answers. Effects that capture the plane into a texture must wait
-    // for it: the capture is taken once, when the effect is created, and is never retaken, so a
-    // plane that grows underneath one leaves a band the blurred texture no longer reaches.
+    // Effects that capture the plane once wait for validated geometry.
+    // The first image can decode against persisted dimensions or the output size.
     property bool wallpaperSizeKnown: false
-    // Whether the size probe has answered *for the current path*. TransitionImage freezes the
-    // decode at source-set and never re-decodes, so feeding it a source before the probe answers
-    // would freeze the PREVIOUS wallpaper's decode size (native on boot, or the wrong size after
-    // a preset switch). The wallpaper source is committed to the plane only while this is true.
     property bool wallpaperSizeFresh: false
-    // The file revision (WallpaperLayout.fileRevisions) the probe last answered
-    // for: a file rewritten in place keeps its path, so `wallpaperSizeFresh`
-    // alone cannot tell the old answer from the new one.
     property int probedRevision: 0
 
-    // State controllers
     WallpaperSizeProbe {
         id: getWallpaperSizeProc
-        path: bgRoot.wallpaperPath
+        property string requestedPath: ""
+        property int requestedRevision: -1
+        property bool current: requestedPath === bgRoot.wallpaperPath
+            && requestedRevision === bgRoot.wallpaperRevision
+
         onSizeDetected: function(w, h) {
+            if (!current)
+                return;
             bgRoot.wallpaperWidth = w;
             bgRoot.wallpaperHeight = h;
             bgRoot.recalcWallpaperScale();
-            bgRoot.wallpaperSizeKnown = true;
-            bgRoot.wallpaperSizeFresh = true;
-            bgRoot.probedRevision = WallpaperLayout.revisionOf(bgRoot.wallpaperPath);
+            const path = WallpaperLayout.cleanPath(requestedPath);
+            const entries = Persistent.states.wallpaper.dimensions ?? {};
+            if (path !== "" && (entries[path]?.width !== w || entries[path]?.height !== h)) {
+                const next = {};
+                for (const key of Object.keys(entries).filter(key => key !== path).slice(-15))
+                    next[key] = entries[key];
+                next[path] = { width: w, height: h };
+                Persistent.states.wallpaper.dimensions = next;
+            }
         }
-        // A missing or failing `magick` must never keep the wallpaper effects switched off for the
-        // whole session - let them capture the screen-sized guess instead.
-        onExited: (exitCode, exitStatus) => {
-            bgRoot.wallpaperSizeKnown = true;
-            bgRoot.wallpaperSizeFresh = true;
-            bgRoot.probedRevision = WallpaperLayout.revisionOf(bgRoot.wallpaperPath);
+        onExited: {
+            wallpaperProbeTimeout.stop();
+            if (current)
+                bgRoot.finishSizeProbe();
+            else
+                Qt.callLater(bgRoot.updateZoomScale);
         }
     }
 
     Timer {
         id: wallpaperProbeTimeout
         interval: 3000
-        repeat: false
         onTriggered: {
-            bgRoot.wallpaperSizeKnown = true;
-            bgRoot.wallpaperSizeFresh = true;
-            bgRoot.probedRevision = WallpaperLayout.revisionOf(bgRoot.wallpaperPath);
+            if (getWallpaperSizeProc.current)
+                bgRoot.finishSizeProbe();
+            getWallpaperSizeProc.running = false;
         }
+    }
+
+    function finishSizeProbe() {
+        bgRoot.probedRevision = bgRoot.wallpaperRevision;
+        bgRoot.wallpaperSizeKnown = true;
+        bgRoot.wallpaperSizeFresh = true;
     }
 
     // ── Lock animation reusing the overview designs ─────────────────────────
@@ -145,9 +167,6 @@ PanelWindow {
         baseScale: bgRoot.baseWallpaperScale
         hasWindowsInActiveWorkspace: bgRoot.hasWindowsInActiveWorkspace
         effectDriven: bgRoot.lockEffectStyle !== "default"
-        onRequestRipple: function(x, y) {
-            lockScreenRippleEffect.startRipple(x, y);
-        }
     }
 
     ParallaxController {
@@ -232,7 +251,6 @@ PanelWindow {
     // Expose properties from controllers for internal bindings
     readonly property bool lockAnimationActive: lockAnim.lockAnimationActive
     readonly property bool parallaxFrozen: lockAnim.parallaxFrozen
-    readonly property bool rippleActive: lockAnim.rippleActive
     readonly property real effectiveWallpaperScale: lockAnim.effectiveWallpaperScale
     readonly property real overviewCoverScale: overviewController.overviewCoverScale
 
@@ -267,7 +285,21 @@ PanelWindow {
         onTriggered: bgRoot.deferredFullscreen = bgRoot.isFullscreen
     }
     onIsFullscreenChanged: fullscreenDeferTimer.restart()
-    visible: GlobalStates.screenLocked || !bgRoot.deferredFullscreen || !(Config && Config.options && Config.options.background && Config.options.background.hideWhenFullscreen)
+    // Holds the first map until there is a picture (no black first frame), then
+    // latches. startupPictureReady reads the items' `visible`, and an unmapped
+    // layer surface has no window, so its items read invisible: un-gating again
+    // (a static -> video switch reloads the poster while the video has no frame
+    // yet) hid the window and nothing inside could ever bring it back.
+    property bool pictureMappedOnce: false
+    readonly property bool pictureReadyNow: wallpaperImage.startupPictureReady
+        || bgRoot.videoEffectsDisabled
+        || bgRoot.wallpaperSafetyTriggered
+        || WallpaperLayout.cleanPath(bgRoot.wallpaperPath) === ""
+    // Any change means it was true on one side of it (an initial true emits none).
+    onPictureReadyNowChanged: bgRoot.pictureMappedOnce = true
+    readonly property bool _pictureReadyToMap: bgRoot.pictureMappedOnce || bgRoot.pictureReadyNow
+    visible: bgRoot._pictureReadyToMap
+        && (GlobalStates.screenLocked || !bgRoot.deferredFullscreen || !(Config && Config.options && Config.options.background && Config.options.background.hideWhenFullscreen))
 
     // Workspaces calculations
     property HyprlandMonitor monitor: Hyprland.monitorFor(modelData)
@@ -292,7 +324,7 @@ PanelWindow {
         let idx = Math.max(1, Math.min(10, intensity)) - 1;
         return intensitySpans[idx] !== undefined ? intensitySpans[idx] : 10;
     }
-    readonly property bool useWorkspaceMap: Config.options.bar.workspaces.useWorkspaceMap
+    readonly property bool useWorkspaceMap: HyprlandData.workspaceMapActive
     readonly property var workspaceMap: Config.options.bar.workspaces.workspaceMap
     readonly property int monitorIndex: HyprlandData.workspaceMapIndex(modelData.name)
     readonly property int workspaceOffset: useWorkspaceMap ? workspaceMap[monitorIndex] : 0
@@ -391,12 +423,37 @@ PanelWindow {
     readonly property bool videoInShell: wallpaperIsVideo && Wallpapers.videoRenderedByShell
         && !(!Appearance.m3colors.darkmode && useSeparateLightModeWallpaper && lightModeWallpaperPath !== "")
     readonly property bool videoEffectsDisabled: (wallpaperIsVideo && !videoInShell) || Config.options.background.useWallpaperEngine
+    // A picked video lands in the config at once, its poster frame only when switchwall.sh has
+    // extracted it: until then thumbnailPath is the last video's. The picture on screen is
+    // held over that gap, or the change played to the wrong poster and then jumped.
+    readonly property bool videoPosterPending: {
+        if (!bgRoot.videoInShell || bgRoot.heldWallpaperPath === "")
+            return false;
+        const video = String(Config.options.background.wallpaperPath ?? "");
+        const name = video.slice(video.lastIndexOf("/") + 1);
+        const thumb = String(Config.options.background.thumbnailPath ?? "");
+        const poster = thumb.slice(thumb.lastIndexOf("/") + 1);
+        return poster !== name + ".jpg" && !poster.startsWith(name + "@") && bgRoot.posterGivenUpFor !== video;
+    }
+    property string heldWallpaperPath: ""
+    property string posterGivenUpFor: ""
+    function holdWallpaperPath() {
+        bgRoot.heldWallpaperPath = bgRoot.wallpaperPath;
+    }
+    Timer {
+        // No poster is coming (ffmpeg failed, a thumbnail named by something else).
+        interval: 4000
+        running: bgRoot.videoPosterPending
+        onTriggered: bgRoot.posterGivenUpFor = String(Config.options.background.wallpaperPath ?? "")
+    }
     property string wallpaperPath: {
         if (bgRoot.ownWallpaperPath !== "")
             return bgRoot.ownWallpaperPath;
         if (!Appearance.m3colors.darkmode && useSeparateLightModeWallpaper && lightModeWallpaperPath !== "") {
             return lightModeWallpaperPath;
         }
+        if (bgRoot.videoPosterPending)
+            return bgRoot.heldWallpaperPath;
         if (wallpaperIsVideo) {
             const thumb = Config.options && Config.options.background && Config.options.background.thumbnailPath ? Config.options.background.thumbnailPath : "";
             if (thumb !== "") return thumb;
@@ -512,27 +569,26 @@ PanelWindow {
         left: true
         right: true
     }
-    color: {
-        if (!bgRoot.wallpaperSafetyTriggered || (bgRoot.wallpaperIsVideo && !bgRoot.videoInShell))
-            return "transparent";
-        return CF.ColorUtils.mix(Appearance.colors.colLayer0, Appearance.colors.colPrimary, 0.75);
-    }
-    Behavior on color {
-        animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
+    // Keep PanelWindow.color as a literal "transparent" so QQuickWindow never
+    // initializes its Wayland/EGL clear color with Qt's default Qt::white
+    // before JS bindings settle (which caused a brief full-screen white flash).
+    color: "transparent"
+
+    function wallpaperGeometryChanged() {
+        if (!bgRoot.sizeInitialized)
+            return;
+        bgRoot.initialDecode = false;
+        bgRoot.wallpaperSizeFresh = false;
+        Qt.callLater(bgRoot.updateZoomScale);
     }
 
     onWallpaperPathChanged: {
-        // A new file has unknown dimensions until its own probe answers; the
-        // decode-geometry gate in WallpaperImage holds the source until then.
-        bgRoot.wallpaperSizeFresh = false;
-        bgRoot.updateZoomScale();
+        // Later: the binding that is changing right now reads it.
+        Qt.callLater(bgRoot.holdWallpaperPath);
+        wallpaperGeometryChanged();
     }
-    // The same file rewritten (a quarter turn written into it): new dimensions.
     readonly property int wallpaperRevision: WallpaperLayout.revisionOf(bgRoot.wallpaperPath)
-    onWallpaperRevisionChanged: {
-        bgRoot.wallpaperSizeFresh = false;
-        bgRoot.updateZoomScale();
-    }
+    onWallpaperRevisionChanged: wallpaperGeometryChanged()
     onPreferredWallpaperScaleChanged: bgRoot.recalcWallpaperScale()
 
     function recalcWallpaperScale() {
@@ -551,9 +607,17 @@ PanelWindow {
         bgRoot.baseWallpaperScale = targetScale;
     }
 
-    // Wallpaper zoom scale
     function updateZoomScale() {
-        getWallpaperSizeProc.path = bgRoot.wallpaperPath;
+        if (bgRoot.deferSizeProbe || getWallpaperSizeProc.running)
+            return;
+        const path = WallpaperLayout.cleanPath(bgRoot.wallpaperPath);
+        if (path === "") {
+            bgRoot.finishSizeProbe();
+            return;
+        }
+        getWallpaperSizeProc.requestedPath = bgRoot.wallpaperPath;
+        getWallpaperSizeProc.requestedRevision = bgRoot.wallpaperRevision;
+        getWallpaperSizeProc.path = path;
         getWallpaperSizeProc.running = true;
         wallpaperProbeTimeout.restart();
     }
@@ -728,14 +792,29 @@ PanelWindow {
     }
 
     Component.onCompleted: {
+        bgRoot.heldWallpaperPath = bgRoot.wallpaperPath;
         GlobalStates.registerOverviewBackgroundController(bgRoot.screen ? bgRoot.screen.name : "", overviewController);
         DepthEffect.registerPlane(bgRoot.screen ? bgRoot.screen.name : "", wallpaperImage);
         bgRoot.publishFramingGeometry();
         // Do not re-run matugen / switchwall on quickshell reload/startup.
         // Theme colors and wallpaper are already persisted on disk.
-        // The path-changed handler cannot carry the first probe on its own: when the config is
-        // already loaded by the time this is created the path never changes, and the plane would
-        // keep the screen-sized guess for the whole session.
+        bgRoot.probedRevision = bgRoot.wallpaperRevision;
+        if (bgRoot.prioritizeStartup && PanelSchedule.waitingForWallpaperFrame) {
+            const path = WallpaperLayout.cleanPath(bgRoot.wallpaperPath);
+            const size = Persistent.states.wallpaper.dimensions?.[path];
+            if (bgRoot.wallpaperRevision === 0 && size?.width > 0 && size?.height > 0) {
+                bgRoot.wallpaperWidth = size.width;
+                bgRoot.wallpaperHeight = size.height;
+                bgRoot.recalcWallpaperScale();
+                bgRoot.wallpaperSizeFresh = true;
+            }
+            if (PanelSchedule.traceStartup)
+                console.info("II_BOOT wallpaper dimensions", bgRoot.wallpaperSizeFresh ? "cache-hit" : "uncached");
+            bgRoot.initialDecode = true;
+            if (bgRoot.videoEffectsDisabled || bgRoot.wallpaperSafetyTriggered || (path === "" && !bgRoot.videoInShell))
+                PanelSchedule.finishStartupFrame("wallpaper", "no-shell-picture");
+        }
+        bgRoot.sizeInitialized = true;
         bgRoot.updateZoomScale();
     }
 
@@ -747,24 +826,39 @@ PanelWindow {
         DepthEffect.unregisterPlane(bgRoot.screen ? bgRoot.screen.name : "", wallpaperImage);
     }
 
-    LockRippleEffect {
-        id: lockScreenRippleEffect
-    }
-
     Item {
         id: contentRoot
         anchors.fill: parent
         opacity: bgRoot.mediaModeContentFade
         visible: GlobalStates.screenLocked || !bgRoot.deferredFullscreen || !(Config && Config.options && Config.options.background && Config.options.background.hideWhenFullscreen)
 
+        Rectangle {
+            anchors.fill: parent
+            visible: bgRoot.wallpaperSafetyTriggered && !(bgRoot.wallpaperIsVideo && !bgRoot.videoInShell)
+            color: CF.ColorUtils.mix(Appearance.colors.colLayer0, Appearance.colors.colPrimary, 0.75)
+            Behavior on color {
+                enabled: bgRoot.sizeInitialized
+                animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
+            }
+        }
+
+        LockRippleEffect {
+            id: wallpaperRipple
+            screenName: bgRoot.editScreenName
+        }
+
         WallpaperImage {
             id: wallpaperImage
+            parent: wallpaperRipple
+            unlockRippleActive: wallpaperRipple.active
+            desktopGroupOpen: DesktopShortcuts.openGroupScreens.includes(bgRoot.editScreenName)
             overviewController: overviewController
             screen: bgRoot.screen
             wallpaperPath: bgRoot.wallpaperPath
             lockscreenWallpaperPath: bgRoot.lockscreenWallpaperPath
             useSeparateLockscreenWallpaper: bgRoot.useSeparateLockscreenWallpaper
             wallpaperIsVideo: bgRoot.wallpaperIsVideo && !bgRoot.videoInShell
+            shellVideoPosterPending: bgRoot.videoPosterPending
             shellVideoPath: bgRoot.videoInShell ? (Config.options.background.wallpaperPath ?? "") : ""
             wallpaperSafetyTriggered: bgRoot.wallpaperSafetyTriggered
             preferredWallpaperScale: bgRoot.preferredWallpaperScale
@@ -777,6 +871,7 @@ PanelWindow {
             framingKey: bgRoot.framingSourcePath
             wallpaperSizeKnown: bgRoot.wallpaperSizeKnown
             wallpaperSizeFresh: bgRoot.wallpaperSizeFresh
+            allowInitialDecode: bgRoot.initialDecode
             probedRevision: bgRoot.probedRevision
             wallpaperToScreenRatio: bgRoot.wallpaperToScreenRatio
             movableXSpace: bgRoot.movableXSpace
@@ -794,7 +889,6 @@ PanelWindow {
             mediaModeOpen: bgRoot.mediaModeOpen
             lockAnimationActive: bgRoot.lockAnimationActive
             hasWindowsInActiveWorkspace: bgRoot.hasWindowsInActiveWorkspace
-            widgetStateManager: bgRoot.widgetStateManager
             editMatrix: bgRoot.editMatrix
             // The same per-monitor scalar the plane's own shrink is built from,
             // so the wallpaper's parallax ramps to centre on the mode's clock
@@ -820,9 +914,10 @@ PanelWindow {
             }
 
             // A long press on the wallpaper: opens the desktop menu at the touch position.
+            DesktopHoldRing { handler: bgRootLongPress }
             TapHandler {
                 id: bgRootLongPress
-                gesturePolicy: TapHandler.WithinBounds
+                gesturePolicy: TapHandler.DragThreshold
                 onLongPressed: {
                     GlobalStates.openDesktopMenu(bgRoot.editScreenName, bgRootLongPress.point.position.x, bgRootLongPress.point.position.y);
                 }
@@ -863,6 +958,14 @@ PanelWindow {
         // WallpaperImage keeps the blur in sync with its rendered wallpaper.
         BarGradientOverlay {
             sourceItem: wallpaperImage
+            lockLook: GlobalStates.lockLookFor(bgRoot.editScreenName)
+            screenWidth: bgRoot.screen.width
+            screenHeight: bgRoot.screen.height
+        }
+
+        DockGradientOverlay {
+            sourceItem: wallpaperImage
+            screenName: bgRoot.editScreenName
             lockLook: GlobalStates.lockLookFor(bgRoot.editScreenName)
             screenWidth: bgRoot.screen.width
             screenHeight: bgRoot.screen.height
@@ -969,9 +1072,15 @@ PanelWindow {
                         right: true
                     }
 
-                    MediaMode {
+                    Loader {
+                        id: mediaModeContent
                         anchors.fill: parent
-                        onCloseRequested: function(allMonitors) {
+                        source: Qt.resolvedUrl("MediaMode.qml")
+                    }
+
+                    Connections {
+                        target: mediaModeContent.item
+                        function onCloseRequested(allMonitors) {
                             if (allMonitors)
                                 GlobalStates.mediaModeCloseAllTrigger++;
                             else

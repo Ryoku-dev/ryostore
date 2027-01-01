@@ -17,7 +17,7 @@ import "../services/outlookIcsImport"
 import "../services/remindersSync"
 import "../services/tabletButtons"
 import "../services/videoColorSampler"
-import "../services/calendarSubscriptions"
+import "../services/calendarImports"
 import "../services/healthService"
 import "../services/touchGestureService"
 import "../services/bedtimeService"
@@ -118,11 +118,6 @@ Scope {
     }
 
     // ── Apps: a keybind and an IPC target, the window built while open ──────
-    PanelClaim {
-        name: "notes"
-        path: "modules/ii/notes/NotesApp.qml"
-        active: root.ii && (Config.options.notes.enable ?? true)
-    }
     PanelClaim {
         // Its keybinds and IPC switch presets with the app off too.
         name: "easyEffectsApp"
@@ -445,6 +440,8 @@ Scope {
         }
         if (timetable?.birthdays?.enable)
             BirthdaysService.enabled;
+        ExtensionManager.load();
+        SpaceSessions.running; // calendar space sessions and their Pomodoro
         if (o?.googleDrive?.enabled)
             GoogleDriveService.configured;
         if (o?.appStats?.enable ?? false)
@@ -477,6 +474,14 @@ Scope {
             PhoneContactsService.available;
             PhoneScrcpyService.available;
         }
+        // Countdowns the widget kept in the settings move to their own file.
+        if ((o?.background?.widgets?.people_countdowns?.events?.length ?? 0) > 0)
+            SpecialDates.ready;
+        // Answers the calendar app's wellbeing page and keeps the break widget's session.
+        if ((o?.calendarApp?.enable ?? true) || (o?.background?.widgets?.wellbeing_break?.enable ?? false))
+            WellbeingService.sessionStart;
+        if (o?.calendar?.dashboard?.automations ?? true)
+            StudyAutomations.enabled;
         if (o?.localMedia?.enabled) {
             LocalMediaService.hasSession;
             LocalMediaSelection.lastSelectionDescription;
