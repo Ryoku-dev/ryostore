@@ -202,7 +202,8 @@ class MinflairPackageWindowTest(unittest.TestCase):
         # The shell leaves stdin open; yay waited on it until the timeout emptied the list.
         script = Path(__file__).resolve().parent.parent / (
             "subshells/minflair/qml/Modules/PackageManager/scripts/search_packages.py")
-        tools = {"paru": "cat >/dev/null\nprintf 'extra/figlet 2.2.5-6\\n    Large letters\\n'", "pacman": "exit 0"}
+        tools = {"paru": "cat >/dev/null\nprintf 'extra/figlet 2.2.5-6\\n    Large letters\\n'", "pacman": "exit 0",
+                 "pacman-conf": "exit 0"}
         with tempfile.TemporaryDirectory() as tmp:
             for name, body in tools.items():
                 Path(tmp, name).write_text(f"#!/bin/sh\n{body}\n")

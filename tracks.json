@@ -128,7 +128,7 @@
       }
     }
   ],
-  "from": "72bfb2daa7ee234011deeada0989bf0a43a88b6b",
+  "from": "dc701235fca94125d7e9ec2544ff7e03e9154117",
   "rices": [
     {
       "id": "bernina",
@@ -14805,7 +14805,7 @@
         }
       },
       "unstable": {
-        "commit": "72bfb2daa7ee234011deeada0989bf0a43a88b6b",
+        "commit": "dc701235fca94125d7e9ec2544ff7e03e9154117",
         "row": {
           "accent": "#a77ef5",
           "author": "t4lentles5 (Omar Obregon)",
@@ -14813,7 +14813,7 @@
           "id": "minflair",
           "license": "GPL-3.0-only",
           "manifest": "manifest.json",
-          "manifestSha256": "c6426eb97ebd43f6ab4fc569574354489b8cca3772ee1ad69f25b7e7da0c6300",
+          "manifestSha256": "5c130a2eae3ab8020a7b4c741184a3a7c28599d82b70825fb29bbbbe6245a8a9",
           "metadata": {
             "standaloneBar": true
           },
@@ -14847,7 +14847,7 @@
               "name": "Default Light"
             },
             "desktop": {
-              "bytes": 2605789,
+              "bytes": 2607746,
               "files": 488,
               "name": "Minflair"
             },
