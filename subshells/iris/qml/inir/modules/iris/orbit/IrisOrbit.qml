@@ -397,6 +397,15 @@ Item {
                     return root.height - y - bottom
                 }
                 onSettledChanged: if (surface.settled && surface.open) stage.focusInput()
+                // The chassis holds the keys only while this is up, so the window is inactive when it opens: the
+                // keyboard lands a beat after the layer grabs it, and on a cold open nothing here holds focus yet,
+                // so the first letters typed at once had nowhere to land. As the window wakes, take them.
+                Connections {
+                    target: stage.Window.window
+                    function onActiveChanged(): void {
+                        if (stage.Window.window?.active && root.wanted) stage.focusInput()
+                    }
+                }
                 // Album: the page opens on the picture, out of focus, and thins into its own body.
                 Loader {
                     width: parent.width
