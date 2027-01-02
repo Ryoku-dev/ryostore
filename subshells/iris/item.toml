@@ -140,7 +140,7 @@ include = [
   "qml/inir/assets/fonts",
   "qml/inir/defaults/widgets",
 ]
-screenshots = ["screenshots/launcher/launcher.png", "screenshots/launcher/search.png", "screenshots/launcher/calculator.png"]
+screenshots = ["screenshots/launcher/launcher.png", "screenshots/launcher/search.png", "screenshots/launcher/calculator.png", "screenshots/launcher/launcher-open.png", "screenshots/launcher/launcher-search.png", "screenshots/launcher/launcher-math.png", "screenshots/launcher/launcher-clipboard.png", "screenshots/launcher/launcher-actions.png"]
 
 [[provides.overview]]
 id = "iris-orbit"
