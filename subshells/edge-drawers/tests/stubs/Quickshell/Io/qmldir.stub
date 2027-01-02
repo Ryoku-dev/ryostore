@@ -1,0 +1,7 @@
+module Quickshell.Io
+singleton Fake 1.0 Fake.qml
+Process 1.0 Process.qml
+FileView 1.0 FileView.qml
+FileViewError 1.0 FileViewError.qml
+IpcHandler 1.0 IpcHandler.qml
+StdioCollector 1.0 StdioCollector.qml

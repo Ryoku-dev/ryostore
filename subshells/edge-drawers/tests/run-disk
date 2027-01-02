@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""NoteStore with Quickshell's real file code, in a throwaway folder: saving,
+changes by another app, the trash, a full disk, and being killed while typing."""
+from concurrent.futures import ThreadPoolExecutor
+import json, os, re, shutil, subprocess, sys, tempfile, time, random
+
+here = os.path.dirname(os.path.abspath(__file__))
+work = tempfile.mkdtemp(prefix="notes-test-", dir=os.path.expanduser("~/.cache"))
+shutil.copy(here + "/disk/shell.qml", work)
+shutil.copytree(here + "/../qml/drawers", work + "/drawers")
+failed = 0
+
+def check(what, ok, more=""):
+    global failed
+    failed += not ok
+    print("PASS" if ok else "FAIL", what, "" if ok else more)
+
+def start(act, dir, wrap=()):
+    env = {**os.environ, "DIR": dir, "ACT": act, "QT_QPA_PLATFORM": "offscreen", "XDG_DATA_HOME": dir + "/data"}
+    return subprocess.Popen([*wrap, "qs", "-p", work], env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+def run(act, dir, wrap=()):
+    p = start(act, dir, wrap)
+    try: text = p.communicate(timeout=15)[0]
+    except subprocess.TimeoutExpired: p.kill(); text = p.communicate()[0]
+    got = {k: json.loads(v) for k, v in re.findall(r"OUT (\w+)=(.*?)(?:\x1b\[0m)?$", text, re.M)}
+    if not got: print(text)
+    return got
+
+def folder(name):
+    os.makedirs(f"{work}/{name}/data")
+    return f"{work}/{name}"
+
+def life():
+    g = run("life", folder("life"))
+    check("saves under the first line", g.get("saved") and g["path"].endswith("/notes/Café plan.md") and not g["unsaved"], g)
+    check("tells a missing file from one that is there", g.get("missing") is False and g.get("there") is True, g)
+    check("follows a change by another app", g.get("followed") == "from another app", g)
+    check("lists it", g.get("listed") == ["Café plan"], g)
+    check("deletes to the trash", g.get("trashed") is True, g)
+    check("brings it back", g.get("back") == ["from another app", "newer"], g)
+    check("saves one with nothing left in it", g.get("emptied") == [True, True, ""], g)
+
+def folders():
+    g = run("folders", folder("folders"))
+    odd = "Büro $(x) 'q'"
+    check("a note moves into a category, its unsaved text with it", g.get("problem") == "" and g.get("placed") == [f"/{odd}/n odd.md", "-n odd", "-n odd, unsaved", False], g)
+    check("a note is renamed, whatever it is called", g.get("renamed") == [f"/{odd}/-rf.md", "-n odd", False], g)
+    check("a category is renamed under an open note", g.get("category") == [["Work"], "/Work/-rf.md", False, True], g)
+    check("a deleted one gives its notes back, and stays while it holds more", g.get("stays", [[]])[0] == ["Work"] and "photo.png" in g["stays"][1] and g["stays"][2:] == ["p", "-n odd", "another"], g)
+    check("and goes when it is empty", g.get("gone") == [[], False], g)
+    check("a move never goes over a file", g.get("over") is False and g.get("whole") == ["-n odd", "another"], g)
+    check("the text is saved where the note is now", g.get("saved") == "-n odd, unsaved", g)
+
+def contents():
+    d = folder("contents"); g = run("contents", d)
+    odd, notes, texts = "Büro $(x) 'q'", ["dash", "a\r\nb", "ü\n"], ["dash, unsaved", "loose", "never saved"]
+    check("a category's notes go, and nothing else in it", g.get("kept", [])[:5] == [["", "", ""], "p", "deep", "loose", [odd]] and "stays" in g["kept"][5], g)
+    check("one undo brings every note back, unsaved text too", g.get("back") == [notes, texts], g)
+    check("with nothing else in it the category goes", g.get("gone") == [[], False, ["loose"]], g)
+    check("and its notes come back under All", g.get("all") == [notes, texts], g)
+    check("a note the trash does not take stays, and it is told", g.get("stuck", [""])[0] == "s" and "Stuck" in g["stuck"][1] and "could not be deleted" in g["stuck"][2], g)
+    trash = os.listdir(d + "/data/Trash/files") if os.path.isdir(d + "/data/Trash/files") else []
+    check("the trash has them as well", len(trash) == 10, trash)
+
+def tasks():
+    d = folder("tasks")
+    for f in ("state", "has", "locked"): os.makedirs(f"{d}/{f}")
+    json.dump([{"id": "1", "text": "a"}], open(f"{d}/state/todos.json", "w"))
+    json.dump({"names": ["Work"]}, open(f"{d}/state/todo-categories.json", "w"))
+    json.dump([{"id": "2", "text": "b"}], open(f"{d}/has/todos.json", "w"))
+    os.chmod(f"{d}/locked", 0o555)
+    g = run("tasks", d)
+    check("tasks move to a new folder, their categories too", g.get("moved") == ["", ["a"], ["Work"], True], g)
+    check("a folder that can't be written to is refused", g.get("locked", ["", 0])[0] != "" and g["locked"][1] == ["new", "a"], g)
+    check("a list already there is used, the other left", g.get("has") == ["", ["b"]] and len(json.load(open(f"{d}/My $(x) 'tasks'/todos.json"))) == 2, g)
+    check("and back to the widget's own folder, the list with it", g.get("back") == ["", ["b"]] and json.load(open(f"{d}/state/todos.json"))[0]["text"] == "b", g)
+    check("a folder that is gone is not made, and is found when it is back", g.get("gone") == [False, True] and g.get("found") == ["late"], g)
+    check("nor is one that goes meanwhile, and it goes on when it is back", g.get("went") == [False, False] and g.get("told") is True and g.get("again") == ["", True, ["kept", "late"]], g)
+
+def odd_files(rng):
+    """Whole files of every kind the notes folder can hold, and some at random."""
+    text = ["é\n", "\r\n", "\r", "\n", "ü 漢 🙂", "word ", "\t", "\u2028"]
+    bad = [b"\xe9", b"\xff\xfe", b"\x00", b"\xc3", b"\xed\xa0\x80", b"\xf0\x9f\x99", "\ufffd".encode()]
+    files = [b"plain", b"", b"a\r\nb\nc\r\n", b"a\rb\r\rc", b"\xef\xbb\xbfbom\r\nx", b"\xef\xbb\xbf", b"x\xef\xbb\xbfy", b"caf\xe9", b"\xef\xbb\xbfcaf\xe9", b"a\x00b", *bad]
+    for i in range(18):
+        parts = [rng.choice(text).encode() for _ in range(rng.randint(1, 12))]
+        if i % 3 == 0: parts.insert(rng.randint(0, len(parts)), rng.choice(bad))
+        if i % 6 == 1: parts.insert(0, b"\xef\xbb\xbf")
+        files.append(b"".join(parts))
+    return files + [rng.randbytes(rng.randint(1, 40)) for _ in range(5)]
+
+def is_text(raw):
+    try: return not re.search("[\0\ufffd]", raw.decode())
+    except UnicodeDecodeError: return False
+
+def bytes_back():
+    seed = int(os.environ.get("SEED") or random.randrange(10**6))
+    print("SEED", seed)
+    d = folder("bytes"); notes = d + "/state/notes"; os.makedirs(notes)
+    files = {f"{how}-{i}": raw for i, raw in enumerate(odd_files(random.Random(seed))) for how in "co"}
+    for name, raw in files.items(): open(f"{notes}/{name}.md", "wb").write(raw)
+    g = run("bytes", d).get("got", {})
+    left = {f[:-3]: open(f"{notes}/{f}", "rb").read() for f in os.listdir(notes)}
+    bin = d + "/data/Trash/files/"
+    trash = {f[:-3]: open(bin + f, "rb").read() for f in os.listdir(bin)} if os.path.isdir(bin) else {}
+    wrong = []
+    for name, raw in files.items():
+        undone, said = g.get(name, [None, ""])
+        ok = trash.get(name) == raw and undone is is_text(raw) and left.get(name) == (raw if undone else None) and ("Ctrl+Z" in said) is undone
+        if not ok: wrong.append((name, raw, left.get(name), undone, said))
+    check(f"all {len(files)} files, deleted and undone, are the same bytes or whole in the trash", not wrong and set(left) <= set(files), f"seed {seed}: " + "\n  ".join(map(str, wrong)))
+
+def rewritten():
+    d = folder("rewritten"); g = run("rewritten", d); at = d + "/state/notes/"
+    here = {f: open(at + f, "rb").read() for f in os.listdir(at)}
+    check("an open note is kept when its file is no text any more", g.get("kept") == ["saved", True], g)
+    check("and saved beside it", g.get("mine") == ["/saved (mine).md", "saved, and more"], g)
+    check("going back to such a file is refused", g.get("reverted") == "typed in", g)
+    check("which is never written over", here == {"saved.md": b"caf\xe9", "typed.md": b"caf\xe9", "saved (mine).md": b"saved, and more", "typed (mine).md": b"typed in"}, here)
+
+def meanwhile():
+    d = folder("meanwhile"); g = run("meanwhile", d); bin = d + "/data/Trash/files/plan.md"
+    check("what is typed while a note goes to the trash is kept", g.get("typed") == ["plan and more", True, False] and g.get("typedSaved") == "plan and more", g)
+    check("and the trash has it as it was", os.path.exists(bin) and open(bin).read() == "plan", g)
+    check("a new file in the place of a ruined one does not take the note's text", g.get("ruined") is True and g.get("anew") == ["long", True], g)
+
+def refused():
+    d = folder("refused"); open(d + "/data/Trash", "w").close(); g = run("refused", d)
+    check("a trash that takes nothing: three tries leave no copies", g.get("none") == [["/Plan.md"], "Plan", "Plan, more", True, "Could not move it to the trash"], g)
+    check("one that takes only the copy: none either", len(g.get("some", [])) == 5 and not any("Fixed 2" in p or p == "/Fixed, more.md" for p in g["some"][0]) and g["some"][1:] == ["Fixed", "Fixed, more", True, "Could not move it to the trash"], g)
+
+def locked():
+    g = run("locked", folder("locked"))
+    check("a place that cannot be written keeps the text", g.get("locked") is False and g.get("text") == "x", g)
+
+def drive():
+    d = folder("drive"); notes = d + "/drive/notes"; os.makedirs(d + "/state")
+    json.dump({"tabs": [{"uid": "", "path": notes + "/Old.md"}], "current": 0, "folder": notes}, open(d + "/state/notes.json", "w"))
+    g = run("drive", d, ["env", "CHOSEN=" + notes])
+    check("a notes folder on a drive that is not there is not made", g.get("gone") == [False, False, "typed without it"], g)
+    check("and its open note is back when the drive is", len(g.get("back", [[]])[0]) == 2 and g["back"][1:] == [True, True], g)
+
+def rebuilt():
+    g = run("rebuild", folder("rebuild"))
+    check("rebuilt while typing: nothing is lost", g.get("kept") is True, g)
+
+def full():
+    d = folder("full")
+    g = run("full", d, ["unshare", "-rm", "sh", "-c", f'mount -t tmpfs -o size=1m none "{d}" && exec "$@"', "sh"])
+    check("a full disk: the old file is whole and the text kept", g.get("small") is True and g.get("big") is False and g.get("file") == "small" and g.get("unsaved") is True, g)
+    check("a full disk is told", "backed up" in g.get("message", "") or "Could not save" in g.get("message", ""), g)
+
+def killed(i):
+    d = folder(f"kill{i}"); p = start("endless", d)
+    time.sleep(3.2 + random.random()); p.kill(); p.wait()
+    g = run("show", d)
+    check("killed while typing: the text is whole", g.get("whole") is True, g)
+
+try:
+    with ThreadPoolExecutor(3) as pool:
+        for job in [pool.submit(life), pool.submit(folders), pool.submit(contents), pool.submit(locked), pool.submit(drive), pool.submit(tasks), pool.submit(full), pool.submit(rebuilt), pool.submit(bytes_back), pool.submit(rewritten), pool.submit(meanwhile), pool.submit(refused)] + [pool.submit(killed, i) for i in range(5)]:
+            job.result()
+finally:
+    shutil.rmtree(work)
+sys.exit(bool(failed))

@@ -1,0 +1,1873 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/edge-drawers",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6aed662a20f484aff99c84b51fcc73aacacdddc8be6fc7e53478341935718ec0",
+      "size": 1067,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "57c1f7cff1cec188aec0e5f2c66dcf9a2b5169db99bd000070114b0c35dfc2e0",
+      "size": 1516,
+      "source": "README.md"
+    },
+    {
+      "destination": "bin/edge-drawers-sysinfo",
+      "install": true,
+      "mode": "0755",
+      "sha256": "be2e272dc5aa76431adca1383ffe4ad6a7def3cc9fb1cbc93ccab39c19ee39b1",
+      "size": 3952,
+      "source": "bin/edge-drawers-sysinfo"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2953c880d4098202fadad4f4ea9311ec16405693ce1c24eb640d5b2e98f6dd09",
+      "size": 1782,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6c9d52d0ac78a146ded3b760e8b484567a22a178d282e4db402ce1e0243a23bf",
+      "size": 200676,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/edge-drawers/EdgeDrawersOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "80556fd387ef379b9957939980743d3bb5e58e4cf5dc54de7f07f33ac97e0de3",
+      "size": 9729,
+      "source": "qml/components/desktopWidgets/edge-drawers/EdgeDrawersOptions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/edge-drawers/TileFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de6395563d274d85eaa7f1702ba0b4ae5fc9530b11867072d21e7ac75d87fecb",
+      "size": 2682,
+      "source": "qml/components/desktopWidgets/edge-drawers/TileFace.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/edge-drawers/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d0a71120e89242853d7e5ec09c368fc75d4551207101b387a795ba8a4de3a860",
+      "size": 2986,
+      "source": "qml/components/desktopWidgets/edge-drawers/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/edge-drawers/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "350b1834a6b1d69326811ea194cddf9daea585db4997e7aad24c1185fdc71b87",
+      "size": 238,
+      "source": "qml/components/desktopWidgets/edge-drawers/roster.json"
+    },
+    {
+      "destination": "qml/drawers/ArrangeBlock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "13b1684a066f6c4d6d76aa9e4b7db7b929f50778a9ebc75a5affe9ba6651e72b",
+      "size": 6697,
+      "source": "qml/drawers/ArrangeBlock.qml"
+    },
+    {
+      "destination": "qml/drawers/ArrangeCard.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c720dc8af1b66f712cd563ec45ed34099e2576b183026c0ea346bcf3d3b9d25a",
+      "size": 5955,
+      "source": "qml/drawers/ArrangeCard.qml"
+    },
+    {
+      "destination": "qml/drawers/ArrangeView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c84f6d1cf73c2c901b5e5801b4fcc4265ef4137ffd202b68ce8bcda1ac4c35a5",
+      "size": 17133,
+      "source": "qml/drawers/ArrangeView.qml"
+    },
+    {
+      "destination": "qml/drawers/Bar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79da5621bfe401ad316c81ee591fb44a58fdef9b3cfd456f60f6a57a3037e251",
+      "size": 263,
+      "source": "qml/drawers/Bar.qml"
+    },
+    {
+      "destination": "qml/drawers/CalendarBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c487d9eebdc25ea5223ea86ebffb9ea9cb805b3b43a3cc8de32af16810c2ab99",
+      "size": 1114,
+      "source": "qml/drawers/CalendarBody.qml"
+    },
+    {
+      "destination": "qml/drawers/CalendarView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b18952a0bc1a62afdba682b4594cb4d86f47ed880700868fe3090b2e4fd83d60",
+      "size": 17593,
+      "source": "qml/drawers/CalendarView.qml"
+    },
+    {
+      "destination": "qml/drawers/Card.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b4ed816e16abc6727299cc906ea6738a1a76127b2b8ca76e6f5a14e21ae6bcca",
+      "size": 1077,
+      "source": "qml/drawers/Card.qml"
+    },
+    {
+      "destination": "qml/drawers/CategoryRow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4d018829fbc8bb2515a8b09bf198917465350725a2d18f478e32667242ee35d7",
+      "size": 12010,
+      "source": "qml/drawers/CategoryRow.qml"
+    },
+    {
+      "destination": "qml/drawers/ClickAway.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4be75b56f00b81b8760af7e1ec72f11db2aba97a36e571983a7c86e2a12f2223",
+      "size": 2390,
+      "source": "qml/drawers/ClickAway.qml"
+    },
+    {
+      "destination": "qml/drawers/CyberPlate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "878209981dff4e4bf7fe5593bc1417d3ceb8074d1008912ac7d99d7ef2410651",
+      "size": 5089,
+      "source": "qml/drawers/CyberPlate.qml"
+    },
+    {
+      "destination": "qml/drawers/CyberStrip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c9dbd3fee56ec0a3f91bddcd6f38f5b4a2a30711683714069abc9851e43ce05c",
+      "size": 2679,
+      "source": "qml/drawers/CyberStrip.qml"
+    },
+    {
+      "destination": "qml/drawers/CyberSwitch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9b5793122cad69006d58ec51394aadaddf189dcfbd63dc4f7431790ff1831f69",
+      "size": 2017,
+      "source": "qml/drawers/CyberSwitch.qml"
+    },
+    {
+      "destination": "qml/drawers/DateFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c3a0476b996f72fd2434aefc5e9efc793c23f509c63cc1d428cdbe91bc8b0381",
+      "size": 2591,
+      "source": "qml/drawers/DateFace.qml"
+    },
+    {
+      "destination": "qml/drawers/Drawer.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd11d37a35694356d5f558de1a6c43fa827c8ce1ecb1112cb5cd4ecc98806b85",
+      "size": 15226,
+      "source": "qml/drawers/Drawer.qml"
+    },
+    {
+      "destination": "qml/drawers/DrawerBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ff5434082ad22156d7142b3f129ea351a3fe55661ecda09aa5d1f6a4f8c68630",
+      "size": 3927,
+      "source": "qml/drawers/DrawerBody.qml"
+    },
+    {
+      "destination": "qml/drawers/DrawerCtl.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "56312a81cd0cd7c70316af88602b735007811a783d5bceec0a41b3658190d6db",
+      "size": 5453,
+      "source": "qml/drawers/DrawerCtl.qml"
+    },
+    {
+      "destination": "qml/drawers/DrawerHeader.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fa6bdbf8812f5e07ae334715d01aa4c680de0343ad3df1049ec1b692de58a3d0",
+      "size": 1436,
+      "source": "qml/drawers/DrawerHeader.qml"
+    },
+    {
+      "destination": "qml/drawers/DrawerSettings.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de30bb651de5d21df75c5833e3a0a30e62dfbe66f1f141dd767ea5dd377c3fc2",
+      "size": 4490,
+      "source": "qml/drawers/DrawerSettings.qml"
+    },
+    {
+      "destination": "qml/drawers/EventStore.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f6e5f84d48355298d29ee75c1d35a08e4b0d95ea4232cfe2e47aa4059a5bcb79",
+      "size": 1857,
+      "source": "qml/drawers/EventStore.qml"
+    },
+    {
+      "destination": "qml/drawers/Field.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d415b2eda9132a7db65cdb4642ddaa9ddc12fc441c197c7c05d700811133708c",
+      "size": 1701,
+      "source": "qml/drawers/Field.qml"
+    },
+    {
+      "destination": "qml/drawers/HeaderTitle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d02473f834e784b00c0aca2318e1f28eee6bba6c1adb3792259828d1c885e9ac",
+      "size": 3105,
+      "source": "qml/drawers/HeaderTitle.qml"
+    },
+    {
+      "destination": "qml/drawers/HelpView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dec782e768d9a99b62394e53d2b2044180339cda6050966a2c17649df6d76008",
+      "size": 2075,
+      "source": "qml/drawers/HelpView.qml"
+    },
+    {
+      "destination": "qml/drawers/Hint.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9d128742b982893bbe1b5bf162c3f0f5fd9e051694ea210aa013fedb9238fdf",
+      "size": 824,
+      "source": "qml/drawers/Hint.qml"
+    },
+    {
+      "destination": "qml/drawers/IconButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20d72f8aeecb745a6c19ed1a8a69e27a7d43cea766ac67d15a053818cf896b7e",
+      "size": 1129,
+      "source": "qml/drawers/IconButton.qml"
+    },
+    {
+      "destination": "qml/drawers/ImageBrowser.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fead87c2b2fbf4515b5f62841bbb3a788f51cd61af7a8d97a297236c6e59a8ba",
+      "size": 1246,
+      "source": "qml/drawers/ImageBrowser.qml"
+    },
+    {
+      "destination": "qml/drawers/ItemList.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f6f2b7cc70ff80b9a4c3e5bc1ce195df0942dbc029910ebea1a6142c6287967",
+      "size": 1215,
+      "source": "qml/drawers/ItemList.qml"
+    },
+    {
+      "destination": "qml/drawers/JsonFile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "308d73b1e35ba5e71bb9daa1ee3a734cdab71ffe68b4994339a9f1a3bf078b9a",
+      "size": 5938,
+      "source": "qml/drawers/JsonFile.qml"
+    },
+    {
+      "destination": "qml/drawers/ListStore.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b68be822fa017203e66fa00d145ae952ab04f034c1489c2827faf0951352e1f",
+      "size": 1948,
+      "source": "qml/drawers/ListStore.qml"
+    },
+    {
+      "destination": "qml/drawers/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31af4a4b10fc70c4ad63413bffa99dcdde9e56c56a1b64f99bb998e132ac159d",
+      "size": 15971,
+      "source": "qml/drawers/Main.qml"
+    },
+    {
+      "destination": "qml/drawers/Meter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f5f6abb498b26ff527a6bef36e8a98bd2e8bd2f201513757afd54148cf0ad1ff",
+      "size": 1420,
+      "source": "qml/drawers/Meter.qml"
+    },
+    {
+      "destination": "qml/drawers/NameEdit.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3630dd6bf6f061c9e6cac54b534b311db75c6d032929bb236a2e3f97e393587",
+      "size": 851,
+      "source": "qml/drawers/NameEdit.qml"
+    },
+    {
+      "destination": "qml/drawers/Note.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5d8b181bad126da656a9c9fc328a0cfa4988c866f840953a6bdd9177d1039a55",
+      "size": 820,
+      "source": "qml/drawers/Note.qml"
+    },
+    {
+      "destination": "qml/drawers/NoteEditor.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dfe6057a3ab2f1a8ace5c1d215d5facbbe8af72912ea0f456592e4c1b7e7dcc5",
+      "size": 5811,
+      "source": "qml/drawers/NoteEditor.qml"
+    },
+    {
+      "destination": "qml/drawers/NoteFiles.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c2c7bcc744fef0c70f3b1127143141b95b12f791d08cdd00264461abde9e428c",
+      "size": 4729,
+      "source": "qml/drawers/NoteFiles.qml"
+    },
+    {
+      "destination": "qml/drawers/NoteList.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "57dee05a952410d80fea8c1338b7c8780775598955eea0284dabb8a480319779",
+      "size": 3778,
+      "source": "qml/drawers/NoteList.qml"
+    },
+    {
+      "destination": "qml/drawers/NotePath.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f69fa40030642384cbc7e625a31d46ea9967544e3ad465db4b4a9b8f1e921c22",
+      "size": 4096,
+      "source": "qml/drawers/NotePath.qml"
+    },
+    {
+      "destination": "qml/drawers/NoteStore.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5e7c3f59d25dc1ecd4d176682170c2e4380dd1c78589d26feecf9c85546eb7f7",
+      "size": 27503,
+      "source": "qml/drawers/NoteStore.qml"
+    },
+    {
+      "destination": "qml/drawers/NoteTabs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e15a994980d4031cb15504c19fc9e8f371c6897eb9011d1c223d634d286236b8",
+      "size": 3911,
+      "source": "qml/drawers/NoteTabs.qml"
+    },
+    {
+      "destination": "qml/drawers/NoteTrash.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f04b9890a9d819de6c4905e56ca0cdd07fed6661eb8c60c7a241b5ad5103a63f",
+      "size": 10230,
+      "source": "qml/drawers/NoteTrash.qml"
+    },
+    {
+      "destination": "qml/drawers/NotesBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dccee99283628ac473e622dddcd187e68f2b8856565c914e17419ae4e71881a0",
+      "size": 837,
+      "source": "qml/drawers/NotesBody.qml"
+    },
+    {
+      "destination": "qml/drawers/NotesView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa9d5e10f7549508863bdf22427e1981687fed0d3119ba2b35b096fb4469ee1d",
+      "size": 16460,
+      "source": "qml/drawers/NotesView.qml"
+    },
+    {
+      "destination": "qml/drawers/Notice.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2a19473ade99d06942beb1b6605a66d47fba0dbb086b57f0fb8eeae2ba357d9f",
+      "size": 923,
+      "source": "qml/drawers/Notice.qml"
+    },
+    {
+      "destination": "qml/drawers/Page.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e021f09cd9e3004a62e2deb75562452d44ee52a3278bc9d0e22b3b4702befe93",
+      "size": 1150,
+      "source": "qml/drawers/Page.qml"
+    },
+    {
+      "destination": "qml/drawers/PageHeader.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "edde5f55446e6cddf06cb7aebc77123d07e4ace07882150152177878cd2cdc34",
+      "size": 810,
+      "source": "qml/drawers/PageHeader.qml"
+    },
+    {
+      "destination": "qml/drawers/PickMenu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d61c14597e5b0cf9a07f1307dc22d5ec51f8e226fad44e12eb52c46491a48db8",
+      "size": 4211,
+      "source": "qml/drawers/PickMenu.qml"
+    },
+    {
+      "destination": "qml/drawers/PlainLabel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "38f095139f9ae57d6e980bedf711604f5b47d0ac8d36a04fb54866f5e24e1c34",
+      "size": 1043,
+      "source": "qml/drawers/PlainLabel.qml"
+    },
+    {
+      "destination": "qml/drawers/Plate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa796a1a13f35daeaefce54b32f7452716eca5bb89c578ff484fa09232d35b4e",
+      "size": 3100,
+      "source": "qml/drawers/Plate.qml"
+    },
+    {
+      "destination": "qml/drawers/Press.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aed7677fa1fe6223053d6a502eb42350aaa00e9c4a34a3749cbeac47c5a8e228",
+      "size": 445,
+      "source": "qml/drawers/Press.qml"
+    },
+    {
+      "destination": "qml/drawers/RowPlate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "61257ee887bf711a492dac336d5c4e1d15a6bcb83f8dcaa9a98fd307fc832049",
+      "size": 800,
+      "source": "qml/drawers/RowPlate.qml"
+    },
+    {
+      "destination": "qml/drawers/Ruler.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ffc93f0ad9a06900366a1da450cd5bd4375f14c9ad368af2385c93bd17828940",
+      "size": 754,
+      "source": "qml/drawers/Ruler.qml"
+    },
+    {
+      "destination": "qml/drawers/Run.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bebf0ebadb7f540cf34ba65eaa2d0e936110ff86dfca2df2e2ccdf03fa6b8620",
+      "size": 519,
+      "source": "qml/drawers/Run.qml"
+    },
+    {
+      "destination": "qml/drawers/Scroller.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7128c488cdc0ae899283369ff151cec898ab8a9e4536916c4ba730d5ca7a4450",
+      "size": 487,
+      "source": "qml/drawers/Scroller.qml"
+    },
+    {
+      "destination": "qml/drawers/SectionLabel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cfc9b1bff9f2a3e2e3440dd27c501b3d8b2816feb501bbf29a553619cbd57bfe",
+      "size": 1715,
+      "source": "qml/drawers/SectionLabel.qml"
+    },
+    {
+      "destination": "qml/drawers/SettingsView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a4a3c2ec1d7385e499a82eccab11f137aeef9481fa25fd9fb0d541e733d6df84",
+      "size": 16760,
+      "source": "qml/drawers/SettingsView.qml"
+    },
+    {
+      "destination": "qml/drawers/Spark.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d26c69bec82966de1d0c9a9f007cb136b71971a21c2ec97fdf38e5482aa19757",
+      "size": 2972,
+      "source": "qml/drawers/Spark.qml"
+    },
+    {
+      "destination": "qml/drawers/Strip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0299d42df1ee840b69e31a1e7b6c03673a9caa2947a1459fe7ffe8f13b38adee",
+      "size": 5614,
+      "source": "qml/drawers/Strip.qml"
+    },
+    {
+      "destination": "qml/drawers/StyleSwitch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb58c3fe818fe5dc682017e151b46ec461433ea8808264e41498df1d4dbbbf9d",
+      "size": 1050,
+      "source": "qml/drawers/StyleSwitch.qml"
+    },
+    {
+      "destination": "qml/drawers/SystemBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6868486b6853a5a9010271c23f124b0631a0a9bbdd0f3aaa62d58d5870f4d336",
+      "size": 706,
+      "source": "qml/drawers/SystemBody.qml"
+    },
+    {
+      "destination": "qml/drawers/SystemView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e2f009531480648561d4768cf761ef1a8bac3ed83c9e9c22682c64b4ed770c01",
+      "size": 14002,
+      "source": "qml/drawers/SystemView.qml"
+    },
+    {
+      "destination": "qml/drawers/TaskStore.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44c33443256cccafb72160a2bdabe69999a3e674ddb5feb06746bb76f62a962e",
+      "size": 7648,
+      "source": "qml/drawers/TaskStore.qml"
+    },
+    {
+      "destination": "qml/drawers/TodoBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6271977464d186d692b4f7c60c7db850101651342a6494765a730ea626cbf307",
+      "size": 1605,
+      "source": "qml/drawers/TodoBody.qml"
+    },
+    {
+      "destination": "qml/drawers/TodoView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3ada71ae46419fc92937c18fb3cf7cc0fbacfe795c967cb4f4298a3b2ad574f4",
+      "size": 15328,
+      "source": "qml/drawers/TodoView.qml"
+    },
+    {
+      "destination": "qml/drawers/TrayBody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "95f4e8159eaeb3c456303fc5768600f5052105fb8e0013374b3f6eea642012fa",
+      "size": 652,
+      "source": "qml/drawers/TrayBody.qml"
+    },
+    {
+      "destination": "qml/drawers/TrayFace.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "19fcda7dc3e58aeeb2dd135830db9c321cadc8f1cdade999e005a58d28e65ce2",
+      "size": 592,
+      "source": "qml/drawers/TrayFace.qml"
+    },
+    {
+      "destination": "qml/drawers/TrayIcon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "253b2d547c2070b7e6e4a66000837c2989494ffecaf850b4682e965e64d1e8e8",
+      "size": 1121,
+      "source": "qml/drawers/TrayIcon.qml"
+    },
+    {
+      "destination": "qml/drawers/TrayItems.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1a7dc18e2bc0c6262064d5e371d56661bdfb7e16692228912d822b2afebf8cbe",
+      "size": 4898,
+      "source": "qml/drawers/TrayItems.qml"
+    },
+    {
+      "destination": "qml/drawers/TrayMenu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9538446592c7295a60a37397e51e168833017e5baec9173e83e38eb0a6d1e586",
+      "size": 2227,
+      "source": "qml/drawers/TrayMenu.qml"
+    },
+    {
+      "destination": "qml/drawers/TrayView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "663223d256b84a383577a91938ab53cb801ad10771afb8607421a97f606f5cf8",
+      "size": 14920,
+      "source": "qml/drawers/TrayView.qml"
+    },
+    {
+      "destination": "qml/drawers/Twice.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e6f6a720a6f45b5d22a59273846b86b7d719b2aad8f6266970bf970d141219cb",
+      "size": 955,
+      "source": "qml/drawers/Twice.qml"
+    },
+    {
+      "destination": "qml/drawers/Vim.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "96a9261989a5c55dc71dcd5de61c0e7ae683e3d963b195f6372ad31c8c30788d",
+      "size": 15427,
+      "source": "qml/drawers/Vim.qml"
+    },
+    {
+      "destination": "qml/drawers/calendar.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ac00822cd8b46b70f22c3ff69a4fce0732d96d423f3bdc6fd7ef13be6ddca23c",
+      "size": 2113,
+      "source": "qml/drawers/calendar.js"
+    },
+    {
+      "destination": "qml/drawers/categories.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "46a8973e92d4de7a5340fc9b005d613c71c9c11b881099cc6a71e7db6aba17ca",
+      "size": 1758,
+      "source": "qml/drawers/categories.js"
+    },
+    {
+      "destination": "qml/drawers/cyber.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4a0077b796a4421cec1a74f51c46b2d7b85093d82fe291373a8ab591f2447996",
+      "size": 880,
+      "source": "qml/drawers/cyber.js"
+    },
+    {
+      "destination": "qml/drawers/drag.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "61e9552e753102e831015fe4b4bf18e548f1ec16bee3595d7d03cba93c6b51ce",
+      "size": 10433,
+      "source": "qml/drawers/drag.js"
+    },
+    {
+      "destination": "qml/drawers/kept.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b2c9eab2e4e2a7cfc1bc7add5218dab9bf83ca1e3a1f149f8560643df1e2c26b",
+      "size": 346,
+      "source": "qml/drawers/kept.js"
+    },
+    {
+      "destination": "qml/drawers/keys.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f1c20b36c75f3d4a31625b110cb17d422c85c8f0c17e985a2d4842aa2aac8c8",
+      "size": 2534,
+      "source": "qml/drawers/keys.js"
+    },
+    {
+      "destination": "qml/drawers/kit/RyokuLook.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ccf1c4972ac5e0e695e87e3a3be3b028a8997fde1d6a5245cc33f8ac0cc3f58",
+      "size": 3068,
+      "source": "qml/drawers/kit/RyokuLook.qml"
+    },
+    {
+      "destination": "qml/drawers/kit/RyokuMeter.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "09d776589aaa93ebe1bc7338ff2bd2745d25a05d13617fc10bc6fe4db2941b01",
+      "size": 979,
+      "source": "qml/drawers/kit/RyokuMeter.qml"
+    },
+    {
+      "destination": "qml/drawers/kit/RyokuPlate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "89ed997701656aa1d2b1906ee524bec53293d4be589f0e47577c38bc06a811e6",
+      "size": 3264,
+      "source": "qml/drawers/kit/RyokuPlate.qml"
+    },
+    {
+      "destination": "qml/drawers/kit/RyokuStrip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c727ed161b9e9314a5ffa8bc98f9d489cf18406dc696223d3316fb7ac9f591e",
+      "size": 2414,
+      "source": "qml/drawers/kit/RyokuStrip.qml"
+    },
+    {
+      "destination": "qml/drawers/kit/RyokuSwitch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "273550cf8bad1ea09986a3e345442e0299781d8185d6ebba11d176832ea57232",
+      "size": 229,
+      "source": "qml/drawers/kit/RyokuSwitch.qml"
+    },
+    {
+      "destination": "qml/drawers/kit/Theme.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb7344b2f7b0af3947414e3d592cca2627c1ad1ddabaeeacb739d9305000ac6f",
+      "size": 2194,
+      "source": "qml/drawers/kit/Theme.qml"
+    },
+    {
+      "destination": "qml/drawers/kit/Trim.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c5db7caed70d4a76a07d337fc85b7943090906ec89241fd5e6876dd0122326e",
+      "size": 1343,
+      "source": "qml/drawers/kit/Trim.qml"
+    },
+    {
+      "destination": "qml/drawers/kit/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a9e1301a00c98c76b795513d7ea8f550f6c16b5c3ab662b40e158412009f546",
+      "size": 30,
+      "source": "qml/drawers/kit/qmldir"
+    },
+    {
+      "destination": "qml/drawers/layout.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b8c60982ab6e9b1acf693019eba8deb0847083d28cf11312029ed1941281ee2c",
+      "size": 16644,
+      "source": "qml/drawers/layout.js"
+    },
+    {
+      "destination": "qml/drawers/list.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "62cb73e64959c0d22851b92ec44276f1772b603079fc7013aa09ed05db54a149",
+      "size": 1748,
+      "source": "qml/drawers/list.js"
+    },
+    {
+      "destination": "qml/drawers/look.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "454ab1e3a828dfa5f45f6691aa2ee0f44484f48e10ab17d106f54f633063b304",
+      "size": 1157,
+      "source": "qml/drawers/look.js"
+    },
+    {
+      "destination": "qml/drawers/notes.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7fd7645db235188ca1471cf599d9d7c5f14c61edf01b4b1a24182f7468356f05",
+      "size": 3388,
+      "source": "qml/drawers/notes.js"
+    },
+    {
+      "destination": "qml/drawers/settings.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "582722818a392eaba6392d0db02d1e19165bddc7602f7d0e2f17ed6613ab81db",
+      "size": 3029,
+      "source": "qml/drawers/settings.js"
+    },
+    {
+      "destination": "qml/drawers/shared.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "90f3bf99812961e4fb50095d60cfd74c43d25ddb565ca4805d5927200ff11236",
+      "size": 1813,
+      "source": "qml/drawers/shared.js"
+    },
+    {
+      "destination": "qml/drawers/sysinfo.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f8a27033f8b66edcaf54e4df4a67d0a9c2f49c28e66963c8171b53ae432b494",
+      "size": 8443,
+      "source": "qml/drawers/sysinfo.js"
+    },
+    {
+      "destination": "qml/drawers/tray.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de5f26ffa7b9e44fbb4b64f135e013b5581f101ce85c4e052c05395632a7cd92",
+      "size": 4232,
+      "source": "qml/drawers/tray.js"
+    },
+    {
+      "destination": "qml/drawers/vim.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "88b77d071f4d697ff1b0793f361eeca40c05852ed124dd9a79bd30519855c3ee",
+      "size": 5908,
+      "source": "qml/drawers/vim.js"
+    },
+    {
+      "destination": "qml/set/DrawerSet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6cffa896610e1c0730504f90f790c04cb208502c286bbb778077e583fd01e08c",
+      "size": 206,
+      "source": "qml/set/DrawerSet.qml"
+    },
+    {
+      "destination": "qml/set/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a98ffa52f1a943e0f2a2715f37a878c96b5a63e0b45765ff8e3b9d67561168ab",
+      "size": 38,
+      "source": "qml/set/qmldir"
+    },
+    {
+      "destination": "screenshots/arrange.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2d74012d1d2052a767634a486d64495a5e7fcb69de1f360eb3792455e4f0b582",
+      "size": 136084,
+      "source": "screenshots/arrange.webp"
+    },
+    {
+      "destination": "screenshots/drawers-original.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c75d105690207b4b0e41e85fc9d715fb392a1b11b0138379c0c67caa72ba4a35",
+      "size": 129968,
+      "source": "screenshots/drawers-original.webp"
+    },
+    {
+      "destination": "screenshots/settings.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb62c843e5f68d380600f7635e2020928793daf76eb4204985224bb546e4ed20",
+      "size": 69198,
+      "source": "screenshots/settings.webp"
+    },
+    {
+      "destination": "screenshots/strips-outline.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0582ea52d2196269c1fa0c0ae2314fbae9b9a0f5a531d62addf5aa1b61cb7c66",
+      "size": 178342,
+      "source": "screenshots/strips-outline.webp"
+    },
+    {
+      "destination": "screenshots/system-todo.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da463c2ee665cb35dcdcd299935e39606c2b0866f4221c52582b4385e3794f8e",
+      "size": 414748,
+      "source": "screenshots/system-todo.webp"
+    },
+    {
+      "destination": "tests/FakeCtl.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2455738bc2a7316dfdaaf32c20f836bcd86b8966992f68d33c4f274244a00682",
+      "size": 1323,
+      "source": "tests/FakeCtl.qml"
+    },
+    {
+      "destination": "tests/FakeFiles.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "94e6289eb6e0ef197cecfd4552e901fe1c23cee0041e1d2808261ff75e20de96",
+      "size": 3447,
+      "source": "tests/FakeFiles.qml"
+    },
+    {
+      "destination": "tests/FakeMenuEntry.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e25ec2ae5b03dccac9326a13bbd978422d9de9495004c84454989766d032337",
+      "size": 431,
+      "source": "tests/FakeMenuEntry.qml"
+    },
+    {
+      "destination": "tests/FakeTrayItem.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9cefe5e8f7c81bf654c10371175fe16f99dca8d1afb05601e46e5def85b41bf1",
+      "size": 687,
+      "source": "tests/FakeTrayItem.qml"
+    },
+    {
+      "destination": "tests/Host.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0a349ccf41dcec8e8f338be9c2225ea9e970aa66b1fe90ab888f19d2265fc74d",
+      "size": 1684,
+      "source": "tests/Host.qml"
+    },
+    {
+      "destination": "tests/disk/shell.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78e445b94c96ef88def20f857baed8e85f77981187e429611a147956711ae8e8",
+      "size": 13274,
+      "source": "tests/disk/shell.qml"
+    },
+    {
+      "destination": "tests/fixtures/tigerlake.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "28f59f21ff51792fae37b2230d20dc264d0dbe8cb5f40b1cc789fb4a094ef1d2",
+      "size": 1790,
+      "source": "tests/fixtures/tigerlake.js"
+    },
+    {
+      "destination": "tests/run",
+      "install": true,
+      "mode": "0755",
+      "sha256": "8783dd670891fe12e25f1091fb33c93ac7e0fa49fef5bb846e2ce571ab1ff0c6",
+      "size": 1376,
+      "source": "tests/run"
+    },
+    {
+      "destination": "tests/run-disk",
+      "install": true,
+      "mode": "0755",
+      "sha256": "afaec8d1e5b15c1ef90063b4f3ded4d5c08c49cafe718fe93999c2afd0bd192e",
+      "size": 10957,
+      "source": "tests/run-disk"
+    },
+    {
+      "destination": "tests/run-sysinfo",
+      "install": true,
+      "mode": "0755",
+      "sha256": "8ae28992350dd25a7df6dda0c0a1a2adcfc3a88ce9484b2dae1b9e65a2f469f2",
+      "size": 12499,
+      "source": "tests/run-sysinfo"
+    },
+    {
+      "destination": "tests/run-update",
+      "install": true,
+      "mode": "0755",
+      "sha256": "f3964db2c7f42dbe05619f59e6fd52a08990a6d37d37b3e33a3bbdb02fc4a7a3",
+      "size": 3930,
+      "source": "tests/run-update"
+    },
+    {
+      "destination": "tests/run-vim",
+      "install": true,
+      "mode": "0755",
+      "sha256": "a02caf71bc8082c0198150426175b1fafb4a5ba475ed4e20dd53c1a459e61e08",
+      "size": 6141,
+      "source": "tests/run-vim"
+    },
+    {
+      "destination": "tests/stubs/Lithic/Blade.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ed4a81a9e270e1bd9ec3501dadf6b0f657246fc21084de5d9ab6504ab644a5b9",
+      "size": 117,
+      "source": "tests/stubs/Lithic/Blade.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/CutRect.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e76264425c14e83283a3ce247f5b48802ec7479cb803a61b49494261c57bbe8",
+      "size": 525,
+      "source": "tests/stubs/Lithic/CutRect.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/Label.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f76c8b595b9a3c369e490e39224b71f837754d7510b52c3999360203bcd34a1",
+      "size": 74,
+      "source": "tests/stubs/Lithic/Label.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/Lithic.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fb761cf46187fdb92476190fcdc3767b3992e597551b8b2faabaffb058f7d588",
+      "size": 2397,
+      "source": "tests/stubs/Lithic/Lithic.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/LithicTokens.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a334f6ded665fc462b03a1c8ef92590f5946ac274e69b4887c8f33c6d0e0f97c",
+      "size": 101,
+      "source": "tests/stubs/Lithic/LithicTokens.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/Notch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "63f0e4a60db79a245408ec332121dea9e6b64484ce41cbc87b8d695567cc0233",
+      "size": 142,
+      "source": "tests/stubs/Lithic/Notch.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/Plaque.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "332e7dd5dfcbdbe770fcb762cc1d9e5ca41659ef3cf9382ffd4599f8e4c120e9",
+      "size": 148,
+      "source": "tests/stubs/Lithic/Plaque.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/Segmented.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cbef2224e8b0e9241be999187eb6210a38bb560d18f1e4376e13b723a5bdf595",
+      "size": 158,
+      "source": "tests/stubs/Lithic/Segmented.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/Slider.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b592f4a5438e8228efd7778d72de51c970b3ee6aa5d60e24f52ffc0c1cc18523",
+      "size": 109,
+      "source": "tests/stubs/Lithic/Slider.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/TextField.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "833c2f4c063f2a47e0b2ab85dbd6ca36a849bbbcbc189c29a24ed66f0dbd279d",
+      "size": 100,
+      "source": "tests/stubs/Lithic/TextField.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/Toggle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "77a88f60d33f2f95560bf140abae4c0a6fbcbfb1e052d241fdd709a086af7d27",
+      "size": 154,
+      "source": "tests/stubs/Lithic/Toggle.qml"
+    },
+    {
+      "destination": "tests/stubs/Lithic/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f0b7d833320273b31a3738b31e1bcf586b96595b708ff8890cbc8be9554f7f70",
+      "size": 297,
+      "source": "tests/stubs/Lithic/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/ExclusionMode.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7cfd747b7ea627524b1cff9eb5b28a84b7424a1fe0715b2f54aad2b1f046162",
+      "size": 63,
+      "source": "tests/stubs/Quickshell/ExclusionMode.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Hyprland/Hyprland.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e53749dffa9b0b4fdccd836c6857c897efde082c6f7646b349359181d185a87f",
+      "size": 330,
+      "source": "tests/stubs/Quickshell/Hyprland/Hyprland.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Hyprland/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aca138487f111d833e8fe9e0a5f0c6c509597caef53b0abab074317e16243938",
+      "size": 63,
+      "source": "tests/stubs/Quickshell/Hyprland/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Intersection.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d2d1853dec1d9b9037e17053be6966a8fca53b29b29c381e5ab98982750f980",
+      "size": 76,
+      "source": "tests/stubs/Quickshell/Intersection.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Io/Fake.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c755517486914f8889955b7c71731a360ea0b1464148bca51bf82f10d0fc67ef",
+      "size": 935,
+      "source": "tests/stubs/Quickshell/Io/Fake.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Io/FileView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c72f6604a07ea30f16e2818287c6035bd0e793af55b3a26a3c6b844876b0e3e6",
+      "size": 892,
+      "source": "tests/stubs/Quickshell/Io/FileView.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Io/FileViewError.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "205aecb072d17378ca108bbd048b7cece94b5a99089d286f4b04781f07eff296",
+      "size": 101,
+      "source": "tests/stubs/Quickshell/Io/FileViewError.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Io/IpcHandler.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f5f390a6355973dba143e6ab8983eba742e8eb2e3fe1d666b3a4c521e4a7c927",
+      "size": 80,
+      "source": "tests/stubs/Quickshell/Io/IpcHandler.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Io/Process.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a5ae47103870b38f34781734e13153ff7d3878536e34c91ea6ce7845689f085",
+      "size": 560,
+      "source": "tests/stubs/Quickshell/Io/Process.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Io/StdioCollector.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd57b89350b04a71698577b01f4d46723526cced16196d160eb155819a280bd6",
+      "size": 74,
+      "source": "tests/stubs/Quickshell/Io/StdioCollector.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Io/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2704e2db4edb0fe7bea299ec58eddc8d035d54fa205966a66df8648865bd4a31",
+      "size": 203,
+      "source": "tests/stubs/Quickshell/Io/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/LazyLoader.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e65fe507903556818a7ace27cc0c9732706168009d609ab12a5ca81671f86481",
+      "size": 275,
+      "source": "tests/stubs/Quickshell/LazyLoader.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/PanelWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6694339c56ed4b92727f4809aa6bc25201a6d5be10a9ad9331cde36c23b86039",
+      "size": 803,
+      "source": "tests/stubs/Quickshell/PanelWindow.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/QsMenuButtonType.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "63467665532f89a82c72f9897ab0ed99d9942b0f294d85704e0c977f36287ea8",
+      "size": 67,
+      "source": "tests/stubs/Quickshell/QsMenuButtonType.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/QsMenuOpener.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7074256ffd43fa1ff121797ea92c4cb1573daba089bd879edce31d1eb9734569",
+      "size": 145,
+      "source": "tests/stubs/Quickshell/QsMenuOpener.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Quickshell.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0b17f3a2efce96de51b9106fa9bacc0be20698f22e636ae7ae2b4820cb4050bb",
+      "size": 279,
+      "source": "tests/stubs/Quickshell/Quickshell.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Region.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "418dc03a0bc3cbe4301bfae46b6aeb92f6310a7f52940928f5e4e9cda2cdec11",
+      "size": 188,
+      "source": "tests/stubs/Quickshell/Region.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Services/SystemTray/Status.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dd75e0262af388e224d100842143c8a463dc75818d75d695015fa90bbb3772ce",
+      "size": 71,
+      "source": "tests/stubs/Quickshell/Services/SystemTray/Status.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Services/SystemTray/SystemTray.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f76da1d47a5bab458700815acf7c35a9187aea1fe4df313ddebbc32e0894689",
+      "size": 82,
+      "source": "tests/stubs/Quickshell/Services/SystemTray/SystemTray.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Services/SystemTray/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d60056a54341d04cd397731865eadd5e7069554ce2fc7734a3fcb579a7a12a5",
+      "size": 100,
+      "source": "tests/stubs/Quickshell/Services/SystemTray/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/SystemClock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6be1516b2d077cb7077f286af42c6295254673992cd8473e5cad9a07670a6021",
+      "size": 174,
+      "source": "tests/stubs/Quickshell/SystemClock.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/Variants.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5d3390a40de3f2d2bd07b4fb4f704e84f2bd073a29a8f13908fba8af8033cfd0",
+      "size": 180,
+      "source": "tests/stubs/Quickshell/Variants.qml"
+    },
+    {
+      "destination": "tests/stubs/Quickshell/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b797ed28bb5a7c2bc3bfc47c23e9b1fe8216d7ee59a0de4c24818b8fe5ce47b",
+      "size": 346,
+      "source": "tests/stubs/Quickshell/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/Ryoku/Ui/PickFile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc79586c4b4e3e7bfe78a13267de30601b769a19bbeda7e0828b36594fc8b0df",
+      "size": 193,
+      "source": "tests/stubs/Ryoku/Ui/PickFile.qml"
+    },
+    {
+      "destination": "tests/stubs/Ryoku/Ui/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d7f96fd26fc7ddf2d455a063abea6471fd7d67e0ed6791232ed96247591dca04",
+      "size": 42,
+      "source": "tests/stubs/Ryoku/Ui/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/shell/barkit/MaterialIcon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "27b69dff257ea0a38430949d352d3b24dbf617bb4fa863743bb208d83740bbe4",
+      "size": 23,
+      "source": "tests/stubs/shell/barkit/MaterialIcon.qml"
+    },
+    {
+      "destination": "tests/stubs/shell/barkit/StyleRect.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ca3af944dca304e9f9f146824a7384ca3e49b0f3529fe7a3be2765082d818e4",
+      "size": 28,
+      "source": "tests/stubs/shell/barkit/StyleRect.qml"
+    },
+    {
+      "destination": "tests/stubs/shell/barkit/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1a8faa10302c9f84050f05dcf3d1c55aea8c2abe1eb08f5a59f77e363222434c",
+      "size": 82,
+      "source": "tests/stubs/shell/barkit/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/shell/modules/desktop/Singletons/Config.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72910639fae019ec22b9973476be9f91a3c772375eeb6d77af627ee1903eb8c1",
+      "size": 369,
+      "source": "tests/stubs/shell/modules/desktop/Singletons/Config.qml"
+    },
+    {
+      "destination": "tests/stubs/shell/modules/desktop/Singletons/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f6cbc2592198748869c5f8f8f2214abcd8c7b4db15840780bb35ef0835b67c61",
+      "size": 72,
+      "source": "tests/stubs/shell/modules/desktop/Singletons/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/shell/services/Config.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "278d305b5e5fbe0cd8a09d72326ff33fe44da82b985064f75ad82893baddb428",
+      "size": 95,
+      "source": "tests/stubs/shell/services/Config.qml"
+    },
+    {
+      "destination": "tests/stubs/shell/services/ShellState.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c1a05fe24ebbebfefb50453a25a15a5d56af71c773692824e6c309a93607a1a8",
+      "size": 164,
+      "source": "tests/stubs/shell/services/ShellState.qml"
+    },
+    {
+      "destination": "tests/stubs/shell/services/Shells.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "abb772f19b883faa6ca7528def5344602da88ec5df9dac1852c65893efed30ad",
+      "size": 436,
+      "source": "tests/stubs/shell/services/Shells.qml"
+    },
+    {
+      "destination": "tests/stubs/shell/services/Theme.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "24d43f58e4f4e87e07d2cd1c951379e16b544717656a9fce9ce73838089a572c",
+      "size": 613,
+      "source": "tests/stubs/shell/services/Theme.qml"
+    },
+    {
+      "destination": "tests/stubs/shell/services/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42d95695d7bac68e38f5044724242ea0df257fa941d83a48a48889b443ee8db4",
+      "size": 156,
+      "source": "tests/stubs/shell/services/qmldir.stub"
+    },
+    {
+      "destination": "tests/stubs/stage/modules/common/widgets/MaterialShape.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92ee943ea65e54ffd2a6802b7f737f2859a60e0275b8fd0df0a68d3e1d7a415b",
+      "size": 57,
+      "source": "tests/stubs/stage/modules/common/widgets/MaterialShape.qml"
+    },
+    {
+      "destination": "tests/stubs/stage/modules/common/widgets/qmldir.stub",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a33f98acf158a29fec84cbc852500d004481b31f053a9a2adef4bc51e4bcab7e",
+      "size": 72,
+      "source": "tests/stubs/stage/modules/common/widgets/qmldir.stub"
+    },
+    {
+      "destination": "tests/tst_arrange.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "56b50cda5e8dee6b6a810f1de541ba9deaa9bbc9b83a7065f7d1f8adb4483aa3",
+      "size": 39715,
+      "source": "tests/tst_arrange.qml"
+    },
+    {
+      "destination": "tests/tst_calendar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5c79c165183451028ea1d74fa3a09084744a31eb9d946627226877f997eca3c",
+      "size": 2072,
+      "source": "tests/tst_calendar.qml"
+    },
+    {
+      "destination": "tests/tst_calendarbody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b0a3f8d388642c47a5ffa16cfa18d14a150bac22419a4d0c089e7faebbd069e9",
+      "size": 11067,
+      "source": "tests/tst_calendarbody.qml"
+    },
+    {
+      "destination": "tests/tst_categories.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e161e71b9c6e56865e3677450059c15be30086cbe3ab70af32bf082f5ed797b4",
+      "size": 23809,
+      "source": "tests/tst_categories.qml"
+    },
+    {
+      "destination": "tests/tst_drawer.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "88a4f81cb7122390377bda89468002ace16f17b776c8bf66574df8cdca7864a6",
+      "size": 22265,
+      "source": "tests/tst_drawer.qml"
+    },
+    {
+      "destination": "tests/tst_drawerctl.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc279ccc025f826e6566397e8cadf2e791b7b1b67f609482523c902e6490a010",
+      "size": 1634,
+      "source": "tests/tst_drawerctl.qml"
+    },
+    {
+      "destination": "tests/tst_drawers.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "72fc54f72a1db43bdf5aeef738f4fadae7e2d6c291fd1ed56511278a454e9976",
+      "size": 18993,
+      "source": "tests/tst_drawers.qml"
+    },
+    {
+      "destination": "tests/tst_jsonfile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8922644e16c02afb946bf96c232259f7fec36ae446d1146f81b8960900544fd0",
+      "size": 7655,
+      "source": "tests/tst_jsonfile.qml"
+    },
+    {
+      "destination": "tests/tst_layout.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "24bab6a2b1a4b311ef52ef612efa71820dffac9a5303b5029fa1b75e87178431",
+      "size": 23329,
+      "source": "tests/tst_layout.qml"
+    },
+    {
+      "destination": "tests/tst_main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58d8e50920776ca81ddf2f3a10db733480375a7bd6747f7c7d01b3183bdb36eb",
+      "size": 16728,
+      "source": "tests/tst_main.qml"
+    },
+    {
+      "destination": "tests/tst_noteeditor.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e29f4068462ae5560ada75442b37299f0596ce0d4efb67aff43ab93810819459",
+      "size": 6519,
+      "source": "tests/tst_noteeditor.qml"
+    },
+    {
+      "destination": "tests/tst_notesbody.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4983f7788972931a54a74f6558fee17d15ba65353ee3a9571d3f80a9774628b8",
+      "size": 20532,
+      "source": "tests/tst_notesbody.qml"
+    },
+    {
+      "destination": "tests/tst_notestore.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "26fb7cb75dd2bb3535d79caeec3b4fe6ef3f8b8affc59bf3b2172549bda57e97",
+      "size": 36022,
+      "source": "tests/tst_notestore.qml"
+    },
+    {
+      "destination": "tests/tst_settings.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4fec7da225a64c40a02d97b4f586f964abcf10723216990f4980d90bd5e87e9a",
+      "size": 7154,
+      "source": "tests/tst_settings.qml"
+    },
+    {
+      "destination": "tests/tst_sysinfo.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "60dc5bc3141e6a178f1e8770ef996c6d701d6d9910df17a86cf1250d244e7192",
+      "size": 14562,
+      "source": "tests/tst_sysinfo.qml"
+    },
+    {
+      "destination": "tests/tst_tray.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7978f4fbb1fafab8aeff9f98532baa8137e273d57c398a7852db7653dbcda028",
+      "size": 22111,
+      "source": "tests/tst_tray.qml"
+    },
+    {
+      "destination": "tests/tst_vim.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ab3feb9f07af0782953398d27693df57e2654ba8e3cb4e55ddecb1c94590c34",
+      "size": 6344,
+      "source": "tests/tst_vim.qml"
+    },
+    {
+      "destination": "tests/tst_widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "33524b0da0de02e61ee53408adaec61fc4510686baa5bb2a72d6447f6633a70f",
+      "size": 6800,
+      "source": "tests/tst_widget.qml"
+    },
+    {
+      "destination": "tests/update/shell.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d14f0fe8dc4b3f192e7d867adacb4af15bfe0a8db3366c8b4b16f6d415d2f50d",
+      "size": 2282,
+      "source": "tests/update/shell.qml"
+    }
+  ],
+  "id": "edge-drawers",
+  "parts": {
+    "core": {
+      "bytes": 4365,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 1938131,
+      "files": [
+        "bin/edge-drawers-sysinfo",
+        "preview.webp",
+        "qml/components/desktopWidgets/edge-drawers/EdgeDrawersOptions.qml",
+        "qml/components/desktopWidgets/edge-drawers/TileFace.qml",
+        "qml/components/desktopWidgets/edge-drawers/Widget.qml",
+        "qml/components/desktopWidgets/edge-drawers/roster.json",
+        "qml/drawers/ArrangeBlock.qml",
+        "qml/drawers/ArrangeCard.qml",
+        "qml/drawers/ArrangeView.qml",
+        "qml/drawers/Bar.qml",
+        "qml/drawers/CalendarBody.qml",
+        "qml/drawers/CalendarView.qml",
+        "qml/drawers/Card.qml",
+        "qml/drawers/CategoryRow.qml",
+        "qml/drawers/ClickAway.qml",
+        "qml/drawers/CyberPlate.qml",
+        "qml/drawers/CyberStrip.qml",
+        "qml/drawers/CyberSwitch.qml",
+        "qml/drawers/DateFace.qml",
+        "qml/drawers/Drawer.qml",
+        "qml/drawers/DrawerBody.qml",
+        "qml/drawers/DrawerCtl.qml",
+        "qml/drawers/DrawerHeader.qml",
+        "qml/drawers/DrawerSettings.qml",
+        "qml/drawers/EventStore.qml",
+        "qml/drawers/Field.qml",
+        "qml/drawers/HeaderTitle.qml",
+        "qml/drawers/HelpView.qml",
+        "qml/drawers/Hint.qml",
+        "qml/drawers/IconButton.qml",
+        "qml/drawers/ImageBrowser.qml",
+        "qml/drawers/ItemList.qml",
+        "qml/drawers/JsonFile.qml",
+        "qml/drawers/ListStore.qml",
+        "qml/drawers/Main.qml",
+        "qml/drawers/Meter.qml",
+        "qml/drawers/NameEdit.qml",
+        "qml/drawers/Note.qml",
+        "qml/drawers/NoteEditor.qml",
+        "qml/drawers/NoteFiles.qml",
+        "qml/drawers/NoteList.qml",
+        "qml/drawers/NotePath.qml",
+        "qml/drawers/NoteStore.qml",
+        "qml/drawers/NoteTabs.qml",
+        "qml/drawers/NoteTrash.qml",
+        "qml/drawers/NotesBody.qml",
+        "qml/drawers/NotesView.qml",
+        "qml/drawers/Notice.qml",
+        "qml/drawers/Page.qml",
+        "qml/drawers/PageHeader.qml",
+        "qml/drawers/PickMenu.qml",
+        "qml/drawers/PlainLabel.qml",
+        "qml/drawers/Plate.qml",
+        "qml/drawers/Press.qml",
+        "qml/drawers/RowPlate.qml",
+        "qml/drawers/Ruler.qml",
+        "qml/drawers/Run.qml",
+        "qml/drawers/Scroller.qml",
+        "qml/drawers/SectionLabel.qml",
+        "qml/drawers/SettingsView.qml",
+        "qml/drawers/Spark.qml",
+        "qml/drawers/Strip.qml",
+        "qml/drawers/StyleSwitch.qml",
+        "qml/drawers/SystemBody.qml",
+        "qml/drawers/SystemView.qml",
+        "qml/drawers/TaskStore.qml",
+        "qml/drawers/TodoBody.qml",
+        "qml/drawers/TodoView.qml",
+        "qml/drawers/TrayBody.qml",
+        "qml/drawers/TrayFace.qml",
+        "qml/drawers/TrayIcon.qml",
+        "qml/drawers/TrayItems.qml",
+        "qml/drawers/TrayMenu.qml",
+        "qml/drawers/TrayView.qml",
+        "qml/drawers/Twice.qml",
+        "qml/drawers/Vim.qml",
+        "qml/drawers/calendar.js",
+        "qml/drawers/categories.js",
+        "qml/drawers/cyber.js",
+        "qml/drawers/drag.js",
+        "qml/drawers/kept.js",
+        "qml/drawers/keys.js",
+        "qml/drawers/kit/RyokuLook.qml",
+        "qml/drawers/kit/RyokuMeter.qml",
+        "qml/drawers/kit/RyokuPlate.qml",
+        "qml/drawers/kit/RyokuStrip.qml",
+        "qml/drawers/kit/RyokuSwitch.qml",
+        "qml/drawers/kit/Theme.qml",
+        "qml/drawers/kit/Trim.qml",
+        "qml/drawers/kit/qmldir",
+        "qml/drawers/layout.js",
+        "qml/drawers/list.js",
+        "qml/drawers/look.js",
+        "qml/drawers/notes.js",
+        "qml/drawers/settings.js",
+        "qml/drawers/shared.js",
+        "qml/drawers/sysinfo.js",
+        "qml/drawers/tray.js",
+        "qml/drawers/vim.js",
+        "qml/set/DrawerSet.qml",
+        "qml/set/qmldir",
+        "screenshots/arrange.webp",
+        "screenshots/drawers-original.webp",
+        "screenshots/settings.webp",
+        "screenshots/strips-outline.webp",
+        "screenshots/system-todo.webp",
+        "tests/FakeCtl.qml",
+        "tests/FakeFiles.qml",
+        "tests/FakeMenuEntry.qml",
+        "tests/FakeTrayItem.qml",
+        "tests/Host.qml",
+        "tests/disk/shell.qml",
+        "tests/fixtures/tigerlake.js",
+        "tests/run",
+        "tests/run-disk",
+        "tests/run-sysinfo",
+        "tests/run-update",
+        "tests/run-vim",
+        "tests/stubs/Lithic/Blade.qml",
+        "tests/stubs/Lithic/CutRect.qml",
+        "tests/stubs/Lithic/Label.qml",
+        "tests/stubs/Lithic/Lithic.qml",
+        "tests/stubs/Lithic/LithicTokens.qml",
+        "tests/stubs/Lithic/Notch.qml",
+        "tests/stubs/Lithic/Plaque.qml",
+        "tests/stubs/Lithic/Segmented.qml",
+        "tests/stubs/Lithic/Slider.qml",
+        "tests/stubs/Lithic/TextField.qml",
+        "tests/stubs/Lithic/Toggle.qml",
+        "tests/stubs/Lithic/qmldir.stub",
+        "tests/stubs/Quickshell/ExclusionMode.qml",
+        "tests/stubs/Quickshell/Hyprland/Hyprland.qml",
+        "tests/stubs/Quickshell/Hyprland/qmldir.stub",
+        "tests/stubs/Quickshell/Intersection.qml",
+        "tests/stubs/Quickshell/Io/Fake.qml",
+        "tests/stubs/Quickshell/Io/FileView.qml",
+        "tests/stubs/Quickshell/Io/FileViewError.qml",
+        "tests/stubs/Quickshell/Io/IpcHandler.qml",
+        "tests/stubs/Quickshell/Io/Process.qml",
+        "tests/stubs/Quickshell/Io/StdioCollector.qml",
+        "tests/stubs/Quickshell/Io/qmldir.stub",
+        "tests/stubs/Quickshell/LazyLoader.qml",
+        "tests/stubs/Quickshell/PanelWindow.qml",
+        "tests/stubs/Quickshell/QsMenuButtonType.qml",
+        "tests/stubs/Quickshell/QsMenuOpener.qml",
+        "tests/stubs/Quickshell/Quickshell.qml",
+        "tests/stubs/Quickshell/Region.qml",
+        "tests/stubs/Quickshell/Services/SystemTray/Status.qml",
+        "tests/stubs/Quickshell/Services/SystemTray/SystemTray.qml",
+        "tests/stubs/Quickshell/Services/SystemTray/qmldir.stub",
+        "tests/stubs/Quickshell/SystemClock.qml",
+        "tests/stubs/Quickshell/Variants.qml",
+        "tests/stubs/Quickshell/qmldir.stub",
+        "tests/stubs/Ryoku/Ui/PickFile.qml",
+        "tests/stubs/Ryoku/Ui/qmldir.stub",
+        "tests/stubs/shell/barkit/MaterialIcon.qml",
+        "tests/stubs/shell/barkit/StyleRect.qml",
+        "tests/stubs/shell/barkit/qmldir.stub",
+        "tests/stubs/shell/modules/desktop/Singletons/Config.qml",
+        "tests/stubs/shell/modules/desktop/Singletons/qmldir.stub",
+        "tests/stubs/shell/services/Config.qml",
+        "tests/stubs/shell/services/ShellState.qml",
+        "tests/stubs/shell/services/Shells.qml",
+        "tests/stubs/shell/services/Theme.qml",
+        "tests/stubs/shell/services/qmldir.stub",
+        "tests/stubs/stage/modules/common/widgets/MaterialShape.qml",
+        "tests/stubs/stage/modules/common/widgets/qmldir.stub",
+        "tests/tst_arrange.qml",
+        "tests/tst_calendar.qml",
+        "tests/tst_calendarbody.qml",
+        "tests/tst_categories.qml",
+        "tests/tst_drawer.qml",
+        "tests/tst_drawerctl.qml",
+        "tests/tst_drawers.qml",
+        "tests/tst_jsonfile.qml",
+        "tests/tst_layout.qml",
+        "tests/tst_main.qml",
+        "tests/tst_noteeditor.qml",
+        "tests/tst_notesbody.qml",
+        "tests/tst_notestore.qml",
+        "tests/tst_settings.qml",
+        "tests/tst_sysinfo.qml",
+        "tests/tst_tray.qml",
+        "tests/tst_vim.qml",
+        "tests/tst_widget.qml",
+        "tests/update/shell.qml"
+      ]
+    },
+    "desktopWidgets/edge-drawers": {
+      "bytes": 449172,
+      "files": [
+        "bin/edge-drawers-sysinfo",
+        "qml/components/desktopWidgets/edge-drawers/EdgeDrawersOptions.qml",
+        "qml/components/desktopWidgets/edge-drawers/TileFace.qml",
+        "qml/components/desktopWidgets/edge-drawers/Widget.qml",
+        "qml/components/desktopWidgets/edge-drawers/roster.json",
+        "qml/drawers/ArrangeBlock.qml",
+        "qml/drawers/ArrangeCard.qml",
+        "qml/drawers/ArrangeView.qml",
+        "qml/drawers/Bar.qml",
+        "qml/drawers/CalendarBody.qml",
+        "qml/drawers/CalendarView.qml",
+        "qml/drawers/Card.qml",
+        "qml/drawers/CategoryRow.qml",
+        "qml/drawers/ClickAway.qml",
+        "qml/drawers/CyberPlate.qml",
+        "qml/drawers/CyberStrip.qml",
+        "qml/drawers/CyberSwitch.qml",
+        "qml/drawers/DateFace.qml",
+        "qml/drawers/Drawer.qml",
+        "qml/drawers/DrawerBody.qml",
+        "qml/drawers/DrawerCtl.qml",
+        "qml/drawers/DrawerHeader.qml",
+        "qml/drawers/DrawerSettings.qml",
+        "qml/drawers/EventStore.qml",
+        "qml/drawers/Field.qml",
+        "qml/drawers/HeaderTitle.qml",
+        "qml/drawers/HelpView.qml",
+        "qml/drawers/Hint.qml",
+        "qml/drawers/IconButton.qml",
+        "qml/drawers/ImageBrowser.qml",
+        "qml/drawers/ItemList.qml",
+        "qml/drawers/JsonFile.qml",
+        "qml/drawers/ListStore.qml",
+        "qml/drawers/Main.qml",
+        "qml/drawers/Meter.qml",
+        "qml/drawers/NameEdit.qml",
+        "qml/drawers/Note.qml",
+        "qml/drawers/NoteEditor.qml",
+        "qml/drawers/NoteFiles.qml",
+        "qml/drawers/NoteList.qml",
+        "qml/drawers/NotePath.qml",
+        "qml/drawers/NoteStore.qml",
+        "qml/drawers/NoteTabs.qml",
+        "qml/drawers/NoteTrash.qml",
+        "qml/drawers/NotesBody.qml",
+        "qml/drawers/NotesView.qml",
+        "qml/drawers/Notice.qml",
+        "qml/drawers/Page.qml",
+        "qml/drawers/PageHeader.qml",
+        "qml/drawers/PickMenu.qml",
+        "qml/drawers/PlainLabel.qml",
+        "qml/drawers/Plate.qml",
+        "qml/drawers/Press.qml",
+        "qml/drawers/RowPlate.qml",
+        "qml/drawers/Ruler.qml",
+        "qml/drawers/Run.qml",
+        "qml/drawers/Scroller.qml",
+        "qml/drawers/SectionLabel.qml",
+        "qml/drawers/SettingsView.qml",
+        "qml/drawers/Spark.qml",
+        "qml/drawers/Strip.qml",
+        "qml/drawers/StyleSwitch.qml",
+        "qml/drawers/SystemBody.qml",
+        "qml/drawers/SystemView.qml",
+        "qml/drawers/TaskStore.qml",
+        "qml/drawers/TodoBody.qml",
+        "qml/drawers/TodoView.qml",
+        "qml/drawers/TrayBody.qml",
+        "qml/drawers/TrayFace.qml",
+        "qml/drawers/TrayIcon.qml",
+        "qml/drawers/TrayItems.qml",
+        "qml/drawers/TrayMenu.qml",
+        "qml/drawers/TrayView.qml",
+        "qml/drawers/Twice.qml",
+        "qml/drawers/Vim.qml",
+        "qml/drawers/calendar.js",
+        "qml/drawers/categories.js",
+        "qml/drawers/cyber.js",
+        "qml/drawers/drag.js",
+        "qml/drawers/kept.js",
+        "qml/drawers/keys.js",
+        "qml/drawers/kit/RyokuLook.qml",
+        "qml/drawers/kit/RyokuMeter.qml",
+        "qml/drawers/kit/RyokuPlate.qml",
+        "qml/drawers/kit/RyokuStrip.qml",
+        "qml/drawers/kit/RyokuSwitch.qml",
+        "qml/drawers/kit/Theme.qml",
+        "qml/drawers/kit/Trim.qml",
+        "qml/drawers/kit/qmldir",
+        "qml/drawers/layout.js",
+        "qml/drawers/list.js",
+        "qml/drawers/look.js",
+        "qml/drawers/notes.js",
+        "qml/drawers/settings.js",
+        "qml/drawers/shared.js",
+        "qml/drawers/sysinfo.js",
+        "qml/drawers/tray.js",
+        "qml/drawers/vim.js",
+        "qml/set/DrawerSet.qml",
+        "qml/set/qmldir"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "desktopWidgets": [
+        {
+          "id": "edge-drawers",
+          "name": "Edge Drawers",
+          "options": "qml/components/desktopWidgets/edge-drawers",
+          "roster": "qml/components/desktopWidgets/edge-drawers/roster.json",
+          "rosterRecords": [
+            {
+              "gloss": "引き出し",
+              "icon": "side_navigation",
+              "id": "drawers",
+              "kind": "face",
+              "label": "Edge drawers",
+              "prefix": "edgeDrawers",
+              "sizes": [
+                "Card",
+                "Circle",
+                "Cookie4Sided",
+                "Cookie9Sided",
+                "Cookie12Sided"
+              ],
+              "style": "ryoku"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/edge-drawers/Widget.qml"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    }
+  },
+  "version": "1.1.0"
+}
