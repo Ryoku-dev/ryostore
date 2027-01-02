@@ -8509,7 +8509,7 @@
       "id": "oxta",
       "license": "AGPL-3.0-only",
       "manifest": "manifest.json",
-      "manifestSha256": "fea997429d44b2722e8bf51312db8af1ee5a90c3a98c2f29c369a5ffc9c89d02",
+      "manifestSha256": "0c953c7db67cf1d3ae392b4903a33b87e44fda98e9248bb6116bb089f8298479",
       "metadata": {
         "standaloneBar": true
       },
@@ -8518,12 +8518,12 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 20148844,
+          "bytes": 20149203,
           "files": 270,
           "name": "0xta"
         },
         "clipboard/oxta-clipboard": {
-          "bytes": 2803471,
+          "bytes": 2803830,
           "files": 156,
           "name": "0xta Clipboard"
         },
@@ -8588,42 +8588,42 @@
           "name": "Yoru"
         },
         "desktop": {
-          "bytes": 22453980,
+          "bytes": 22454641,
           "files": 541,
           "name": "0xta"
         },
         "dock/oxta-dock": {
-          "bytes": 1935136,
+          "bytes": 1935495,
           "files": 145,
           "name": "0xta Dock"
         },
         "launcher/oxta-launcher": {
-          "bytes": 2802997,
+          "bytes": 2803356,
           "files": 155,
           "name": "0xta Launcher"
         },
         "lockscreen/oxta-lockscreen": {
-          "bytes": 1946873,
+          "bytes": 1947232,
           "files": 147,
           "name": "0xta lock screen"
         },
         "notification/oxta-notification": {
-          "bytes": 1917177,
+          "bytes": 1917536,
           "files": 142,
           "name": "0xta notifications"
         },
         "osd/oxta-osd": {
-          "bytes": 1883004,
+          "bytes": 1883363,
           "files": 135,
           "name": "0xta OSD"
         },
         "overview/oxta-overview": {
-          "bytes": 1999381,
+          "bytes": 1999740,
           "files": 148,
           "name": "0xta Overview"
         },
         "powerMenu/oxta-powermenu": {
-          "bytes": 1900277,
+          "bytes": 1900636,
           "files": 138,
           "name": "0xta Power Menu"
         },
@@ -8673,7 +8673,7 @@
           "name": "Retro"
         },
         "recording/oxta-recording": {
-          "bytes": 1898887,
+          "bytes": 1899246,
           "files": 136,
           "name": "0xta recording"
         },
@@ -8683,12 +8683,12 @@
           "name": "0xta"
         },
         "sidebar/oxta-widgets": {
-          "bytes": 2015596,
+          "bytes": 2015955,
           "files": 155,
           "name": "0xta widgets"
         },
         "wallpaperPicker/oxta-wallpapers": {
-          "bytes": 1974001,
+          "bytes": 1974360,
           "files": 139,
           "name": "0xta wallpapers"
         }
@@ -8784,7 +8784,7 @@
       ],
       "upstream": "https://github.com/Axenide/Ambxst",
       "upstreamTracked": true,
-      "version": "0.3.3"
+      "version": "0.3.4"
     },
     {
       "accent": "#7aa2f7",
