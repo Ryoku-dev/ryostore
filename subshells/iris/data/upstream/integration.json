@@ -130,7 +130,7 @@
     }
   ],
   "budget": {
-    "maxPatchedLines": 1255
+    "maxPatchedLines": 1280
   },
   "bindingSources": [
     "defaults/niri/config.d/70-binds.kdl"

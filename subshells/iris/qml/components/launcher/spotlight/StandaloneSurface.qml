@@ -63,5 +63,14 @@ Variants {
             anchors.margins: IrisFrame.band
             screen: win.modelData
         }
+
+        // The keyboard lands a beat after the layer grabs it, and a cold open has nothing holding focus yet, so
+        // the first letters typed at once had nowhere to land. As the window wakes, take them.
+        Connections {
+            target: win
+            function onActiveChanged(): void {
+                if (win.active && root.open) palette.focusInput()
+            }
+        }
     }
 }
