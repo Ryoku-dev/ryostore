@@ -1,0 +1,193 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/tefuda",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c52309157e0c8904bbf7b37bbb6ccd3423d840df5a9a35ad1e7d95d3819539b6",
+      "size": 1061,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "65fcec540b1d407511f612d80ed35bd6ea7ca174729362269fa04332159d044c",
+      "size": 1796,
+      "source": "README.md"
+    },
+    {
+      "destination": "bin/tefuda",
+      "install": true,
+      "mode": "0755",
+      "sha256": "dff4117c427666f550efd6770fcdb7cf432c243b398eba12471a90ed546d0ecd",
+      "size": 8691,
+      "source": "bin/tefuda"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e501a70bad71bf9dfdbb91ec05dc095c0b2cfad999d9a45e04bd90cb58d35b0c",
+      "size": 1372,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d5dbe2075e8f358568b07e693b9522ba1b5c59e3f344c6d6273eb386a8b744a",
+      "size": 287796,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/tefuda/Card.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea1ba484f68702f7142c2f37a1f5f551c2c14a0bbf21592963ce9b9e10d70749",
+      "size": 5712,
+      "source": "qml/components/wallpaperPicker/tefuda/Card.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/tefuda/Deck.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1aada904ec36ad949e2f73cb01af6842411e9a7571311d6dc35f838ba9550910",
+      "size": 3998,
+      "source": "qml/components/wallpaperPicker/tefuda/Deck.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/tefuda/Hand.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "99fbfb2289d902189842c20da6b066080c6d793599867c3718a0a9ca01a84d76",
+      "size": 11016,
+      "source": "qml/components/wallpaperPicker/tefuda/Hand.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/tefuda/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "673354d1be436abb592de852e162414bc4e19aa0e64e64ea3d980740a4602253",
+      "size": 1253,
+      "source": "qml/components/wallpaperPicker/tefuda/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/tefuda/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "371ac02a863e0ccd23f0eb5f4f57361c295b42eda4dd274b34bbd0725b15215f",
+      "size": 221,
+      "source": "qml/components/wallpaperPicker/tefuda/component.toml"
+    },
+    {
+      "destination": "screenshots/adwaita-dark.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2886b174dbe78e1ec9020530be4175ce119dcb6c749a6193a58085257029c671",
+      "size": 551054,
+      "source": "screenshots/adwaita-dark.webp"
+    },
+    {
+      "destination": "screenshots/fluent-light.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c4bfb498568eb67680127de998e2edccc36d05b98b361386a1ab3e49d6edd346",
+      "size": 315856,
+      "source": "screenshots/fluent-light.webp"
+    },
+    {
+      "destination": "screenshots/material-light.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ac33d71882516d9134087111ae0d6aab7712a0bf594a5f853cedf272683d446e",
+      "size": 454178,
+      "source": "screenshots/material-light.webp"
+    },
+    {
+      "destination": "screenshots/wallhaven.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fa4346228c85a4d9f8593dfb27bc7a53465eae7409ac54f284a66f2ee2d365a2",
+      "size": 597462,
+      "source": "screenshots/wallhaven.webp"
+    },
+    {
+      "destination": "tests/test_helper.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "064b2aae20e63e5c547c826755bacf57ea7795b79b0e11467d67ec561d22e253",
+      "size": 2914,
+      "source": "tests/test_helper.py"
+    }
+  ],
+  "id": "tefuda",
+  "parts": {
+    "core": {
+      "bytes": 12920,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "bin/tefuda",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 2244380,
+      "files": [
+        "preview.webp",
+        "qml/components/wallpaperPicker/tefuda/Card.qml",
+        "qml/components/wallpaperPicker/tefuda/Deck.qml",
+        "qml/components/wallpaperPicker/tefuda/Hand.qml",
+        "qml/components/wallpaperPicker/tefuda/Main.qml",
+        "qml/components/wallpaperPicker/tefuda/component.toml",
+        "screenshots/adwaita-dark.webp",
+        "screenshots/fluent-light.webp",
+        "screenshots/material-light.webp",
+        "screenshots/wallhaven.webp",
+        "tests/test_helper.py"
+      ]
+    },
+    "wallpaperPicker/tefuda": {
+      "bytes": 34899,
+      "files": [
+        "qml/components/wallpaperPicker/tefuda/Card.qml",
+        "qml/components/wallpaperPicker/tefuda/Deck.qml",
+        "qml/components/wallpaperPicker/tefuda/Hand.qml",
+        "qml/components/wallpaperPicker/tefuda/Main.qml"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "wallpaperPicker": [
+        {
+          "description": "Your wallpapers as a hand of trading cards that rises from the bottom edge.",
+          "entry": "qml/components/wallpaperPicker/tefuda/Main.qml",
+          "id": "tefuda",
+          "name": "Tefuda",
+          "screenshots": []
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    }
+  },
+  "version": "0.1.0"
+}

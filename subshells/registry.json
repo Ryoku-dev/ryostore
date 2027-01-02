@@ -11319,6 +11319,55 @@
       }
     },
     {
+      "accent": "#7aa2f7",
+      "author": "Dani",
+      "description": "A wallpaper picker. Press Super+W and your wallpapers rise from the bottom edge as a hand of trading cards, each framed in its own colours. Flick through with the arrows or the wheel and press Enter to use the one in front. It also finds new ones on Wallhaven and adds them to your folder, and lists Wallpaper Engine scenes and videos.\n\nWhat it touches\nNetwork: Searches wallhaven.cc and downloads from it, only after you open the Wallhaven search.\nRuns other programs: Runs its own helper, which makes the card pictures with ImageMagick, and ryogami to set the wallpaper.\nCache: Keeps card pictures and their colours in ~/.cache/ryoku/tefuda.\nYour files: Reads your wallpaper folder and Wallpaper Engine library, and saves the Wallhaven images you choose in that folder.",
+      "id": "tefuda",
+      "license": "MIT",
+      "manifest": "manifest.json",
+      "manifestSha256": "c76a0d92890dde938a2671b52790018dc41ef52492050fdbb6b7efa9593daa63",
+      "metadata": {
+        "componentsOnly": true
+      },
+      "name": "Tefuda",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 2244380,
+          "files": 15,
+          "name": "Tefuda"
+        },
+        "wallpaperPicker/tefuda": {
+          "bytes": 34899,
+          "files": 8,
+          "name": "Tefuda"
+        }
+      },
+      "path": "subshells/tefuda",
+      "preview": "preview.webp",
+      "provides": {
+        "wallpaperPicker": [
+          "tefuda"
+        ]
+      },
+      "screenshots": [
+        "screenshots/material-light.webp",
+        "screenshots/adwaita-dark.webp",
+        "screenshots/fluent-light.webp",
+        "screenshots/wallhaven.webp"
+      ],
+      "summary": "Your wallpapers as a hand of trading cards",
+      "surface": "#101010",
+      "tags": [
+        "wallpaper",
+        "picker",
+        "cards"
+      ],
+      "upstream": "https://github.com/DaniForte14/ryoku-other-tefuda",
+      "version": "0.1.0"
+    },
+    {
       "accent": "#e84c8b",
       "author": "dodo986",
       "description": "Valentines brings the Valen music player's design to your Wayland desktop as an official Ryoku subshell and standalone shell by dodo986: Liquid Glass bar, autohide dock, control center with connectivity bubble menus, notifications, VALEN-01 3D synthesizer app launcher, 3D iPod music deck, 3D CRT workspace overview, wallpaper picker, lock screen, power menu, shortcuts, and desktop widgets.",
