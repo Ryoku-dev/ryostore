@@ -1,0 +1,5 @@
+module shell.services
+singleton Shells 1.0 Shells.qml
+singleton ShellState 1.0 ShellState.qml
+singleton Config 1.0 Config.qml
+singleton Theme 1.0 Theme.qml

@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""bin/edge-drawers-sysinfo: what it prints, how many programs that takes, and
+that a program that hangs does not stop it. It runs on a made-up /proc and
+/sys, put in a throwaway copy of the script, and once on this machine's own."""
+from concurrent.futures import ThreadPoolExecutor
+import glob, os, re, shutil, signal, subprocess, sys, tempfile, time
+
+here = os.path.dirname(os.path.abspath(__file__))
+script = here + "/../bin/edge-drawers-sysinfo"
+work = tempfile.mkdtemp(prefix="sysinfo-test-")
+failed = 0
+
+def check(what, ok, more=""):
+    global failed
+    failed += not ok
+    print("PASS" if ok else "FAIL", what, "" if ok else more)
+
+def put(root, files):
+    for path, text in files.items():
+        os.makedirs(os.path.dirname(f"{root}/{path}"), exist_ok=True)
+        with open(f"{root}/{path}", "w") as f: f.write(text)
+
+DISKS = "Filesystem Type 1B-blocks Used Mounted on\n/dev/sda1 ext4 100 40 /\n/dev/sdb1 ext4 50 10 /mnt/my data\n"
+NVIDIA = "sys/bus/pci/devices/0000:01:00.0"
+AMD = "sys/bus/pci/devices/0000:03:00.0"
+
+class Machine:
+    """A made-up machine, and the only programs the script can find on it."""
+    def __init__(self, name):
+        self.root, self.bin = f"{work}/{name}", f"{work}/{name}/bin"
+        put(self.root, {
+            "log": "", "pids": "", "df.out": DISKS, "smi.out": "7, 45\n9, 50\n",
+            "proc/uptime": "123.45 400.00\n",
+            "proc/stat": "cpu  1 2 3 4 5 6 7 8 9 10\ncpu0 1 2 3 4 5 6 7 8 9 10\nintr 5\n",
+            "proc/meminfo": "MemTotal:       16000 kB\nMemFree:         1000 kB\nMemAvailable:    8000 kB\nBuffers: 1 kB\n",
+            # a space is \\040 there; the drives on nas and cloud: must be left alone
+            "proc/self/mounts": "/dev/sda1 / ext4 rw 0 0\nproc /proc proc rw 0 0\n/dev/sdb1 /mnt/my\\040data ext4 rw 0 0\n"
+                "/dev/sdc1:/dev/sdd1 /pool\\0402 bcachefs rw 0 0\nnas:/x /nas nfs4 rw 0 0\n//nas/y /smb cifs rw 0 0\ncloud: /cloud fuse.rclone rw 0 0\n",
+            "proc/1/stat": "1 (init) S 0 1\n",
+            "proc/42/stat": "42 (o|d) $(x) * \\n @end) S 1 42\n",
+            "proc/43/comm": "went while it was read\n",
+            "sys/class/net/lo/statistics/rx_bytes": "9\n",
+            "sys/class/net/eth0/device/x": "",
+            "sys/class/net/eth0/statistics/rx_bytes": "1000",                  # no newline
+            "sys/class/net/eth0/statistics/tx_bytes": "2000\n",
+            "sys/class/net/eth1/device/x": "",
+            "sys/class/net/eth1/statistics/rx_bytes": "5\n",                   # tx_bytes gone
+            "sys/class/power_supply/AC/type": "Mains\n",
+            "sys/class/power_supply/BAT0/type": "Battery",
+            "sys/class/power_supply/BAT0/uevent": "POWER_SUPPLY_NAME=BAT0\nPOWER_SUPPLY_MODEL_NAME= A \\n b \nPOWER_SUPPLY_CAPACITY=50\n",
+            "sys/class/power_supply/BAT1/type": "Battery\n",
+            "sys/class/power_supply/BAT1/uevent": "POWER_SUPPLY_NAME=BAT1\n",
+            "sys/class/power_supply/BAT2/uevent": "POWER_SUPPLY_NAME=gone\n",
+            "sys/class/hwmon/hwmon0/name": "coretemp\n",
+            "sys/class/hwmon/hwmon0/temp1_input": "53000\n",
+            "sys/class/hwmon/hwmon0/temp1_label": "Package id 0\n",
+            "sys/class/hwmon/hwmon0/temp2_input/x": "",                        # opens, but reading it fails
+            "sys/class/hwmon/hwmon0/temp2_label": "Core 0\n",
+            "sys/class/hwmon/hwmon0/temp3_input": "-4000",
+            "sys/class/hwmon/hwmon1/temp1_input": "30000\n",
+            "sys/class/hwmon/hwmon2/name": "fan\n",
+            "sys/bus/pci/devices/0000:00:00.0/class": "0x060000\n",
+            "sys/bus/pci/devices/0000:00:02.0/class": "0x030000\n",
+            "sys/bus/pci/devices/0000:00:02.0/vendor": "0x8086\n",
+        })
+        os.makedirs(self.bin)
+        os.symlink(shutil.which("bash"), self.bin + "/bash")
+        for p in ("cat", "getconf", "grep", "head", "tail", "timeout"): self.program(p, f'exec {shutil.which(p)} "$@"')
+        self.program("df", f'exec {shutil.which("cat")} {self.root}/df.out')
+        self.program("nvidia-smi", f'exec {shutil.which("cat")} {self.root}/smi.out')
+        with open(script) as f: text = f.read()
+        self.script = self.root + "/sysinfo"
+        with open(self.script, "w") as f: f.write(re.sub(r"/(sys|proc)/", rf"{self.root}/\1/", text))
+
+    def program(self, name, does):
+        with open(f"{self.bin}/{name}", "w") as f:
+            f.write(f'#!{shutil.which("bash")}\necho "{name} $*" >> {self.root}/log\n{does}\n')
+        os.chmod(f"{self.bin}/{name}", 0o755)
+
+    def hangs(self, name, stubborn=False):
+        deaf = "trap '' TERM; " if stubborn else ""
+        self.program(name, f'{deaf}echo $$ >> {self.root}/pids; exec {shutil.which("sleep")} 1000')
+
+    def gpu(self, at, vendor, status=None, busy=None, temp=None):
+        put(self.root, {k: v for k, v in {f"{at}/class": "0x030000\n", f"{at}/vendor": vendor + "\n", f"{at}/power/runtime_status": status,
+                                          f"{at}/gpu_busy_percent": busy, f"{at}/hwmon/hwmon5/temp1_input": temp}.items() if v is not None})
+
+    def trap(self, path):
+        """A file that must not be read: whoever opens it waits forever."""
+        os.makedirs(os.path.dirname(f"{self.root}/{path}"), exist_ok=True)
+        os.mkfifo(f"{self.root}/{path}")
+
+    def read(self, *args):
+        began, self.left = time.monotonic(), []
+        p = subprocess.Popen(["bash", self.script, *args], env={"PATH": self.bin}, stdin=subprocess.DEVNULL,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+        try: self.out, self.err = p.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            self.left = self.stuck()                 # so the pipe closes
+            self.out, self.err = p.communicate()
+        self.took = time.monotonic() - began
+        with open(self.root + "/log") as f: self.ran = f.read().splitlines()
+        return self.out
+
+    def stuck(self):
+        """The hung programs still there, which are ended."""
+        with open(self.root + "/pids") as f: pids = [int(p) for p in f.read().split()]
+        left = []
+        for p in pids:
+            try: os.kill(p, signal.SIGKILL); left.append(p)
+            except ProcessLookupError: pass
+        return left
+
+    def about(self): return f"{self.took:.1f} s\n{self.out}{self.err}"
+
+def expected(df=True, gpu=""):
+    conf = [os.sysconf(n) for n in ("SC_CLK_TCK", "SC_NPROCESSORS_ONLN", "SC_PAGE_SIZE")]
+    return (f"@conf {conf[0]} {conf[1]} {conf[2]}\n@uptime 123.45\n@stat\ncpu  1 2 3 4 5 6 7 8 9 10\n"
+        "@mem\nMemTotal:       16000 kB\nMemAvailable:    8000 kB\n@net\neth0 1000 2000\neth1 5 \n"
+        "@procs\n1 (init) S 0 1\n42 (o|d) $(x) * \\n @end) S 1 42\n\n"
+        + ("@df\n" + DISKS.split("\n", 1)[1] if df else "") +
+        "@battery BAT0\nPOWER_SUPPLY_NAME=BAT0\nPOWER_SUPPLY_MODEL_NAME= A \\n b \nPOWER_SUPPLY_CAPACITY=50\n@battery BAT1\nPOWER_SUPPLY_NAME=BAT1\n"
+        "@temps\ncoretemp|Package id 0|53000\ncoretemp|Core 0|\ncoretemp||-4000\n||30000\n@gpu\n" + gpu + "@end\n")
+
+def awkward():
+    m = Machine("awkward"); m.gpu(NVIDIA, "0x10de", "active\n"); m.gpu(AMD, "0x1002", "active\n", "12", "61500\n")
+    m.gpu("sys/bus/pci/devices/0000:04:00.0", "0x1002", busy="3\n")              # says nothing of power or heat
+    m.gpu("sys/bus/pci/devices/0000:05:00.0", "0x1002", "active\n")              # reports no usage: no row
+    want = expected(gpu="nvidia|active|7, 45\namd|active|12, 61\namd|active|3, \n")
+    check("awkward files come out as they always did", m.read() == want, m.about())
+    check("a reading starts few programs", len(m.ran) <= 10, f"{len(m.ran)}: {m.ran}")
+    check("df is asked about the local disks only", [r.split(" -- ")[-1] for r in m.ran if r.startswith("df ")] == ["/ /mnt/my data /pool 2"], m.ran)
+
+def unasked():
+    m = Machine("unasked"); m.gpu(NVIDIA, "0x10de", "active\n"); m.gpu(AMD, "0x1002", "active\n", "12", "61500\n")
+    check("told to, it leaves out the NVIDIA GPU's numbers only", m.read("no-nvidia-smi") == expected(gpu="nvidia|active|\namd|active|12, 61\n"), m.about())
+    check("and does not run nvidia-smi", not any("nvidia-smi" in r for r in m.ran), m.ran)
+
+def quiet():
+    m = Machine("quiet"); m.read()
+    check("missing files are not complained about", m.err == "", m.err)
+
+def bare():
+    m = Machine("bare")
+    for gone in ("class/power_supply", "class/hwmon", "bus/pci", "class/net"): shutil.rmtree(f"{m.root}/sys/{gone}")
+    m.read()
+    check("no battery, sensor, GPU or network card: empty sections", re.search(r"@net\n@procs\n", m.out) and m.out.endswith("/mnt/my data\n@temps\n@gpu\n@end\n"), m.about())
+
+def diskless():
+    m = Machine("diskless"); put(m.root, {"proc/self/mounts": "tmpfs / tmpfs rw 0 0\nnas:/x /nas nfs4 rw 0 0\n"}); m.read()
+    check("no local disk: none, which is not the same as not known", "\n@df\n@battery" in m.out and not any(r.startswith("df") for r in m.ran), m.about())
+
+def asleep():
+    for status in ("suspended", "suspending"):
+        m = Machine(status); m.gpu(NVIDIA, "0x10de", status + "\n"); m.gpu(AMD, "0x1002", status + "\n")
+        m.trap(AMD + "/gpu_busy_percent"); m.trap(AMD + "/hwmon/hwmon5/temp1_input")
+        check(f"a GPU that is {status} is left alone", m.read() == expected(gpu=f"nvidia|{status}|\namd|{status}|\n"), m.about())
+        check(f"nvidia-smi is not run when {status}", not any("nvidia-smi" in r for r in m.ran), m.ran)
+
+def asleep_sensor():
+    m = Machine("sensor"); m.gpu(AMD, "0x1002", "suspended\n"); m.trap(AMD + "/hwmon/hwmon5/temp1_input")
+    put(m.root, {AMD + "/hwmon/hwmon5/name": "amdgpu\n"})
+    os.symlink("../..", f"{m.root}/{AMD}/hwmon/hwmon5/device")
+    os.symlink(f"{m.root}/{AMD}/hwmon/hwmon5", m.root + "/sys/class/hwmon/hwmon5")
+    check("nor is a sleeping GPU's sensor read among the others", m.read() == expected(), m.about())
+
+def hung(what, name, stubborn):
+    m = Machine(what.replace(" ", "-")); m.gpu(NVIDIA, "0x10de", "active\n"); m.hangs(name, stubborn)
+    want = expected(df=name != "df", gpu="nvidia|active|\n" if name == "nvidia-smi" else "nvidia|active|7, 45\n")
+    m.read()
+    check(f"{what}: the rest arrives, and soon", m.out == want and m.took < 3, m.about())
+    time.sleep(0.2)
+    check(f"{what}: it does not stay behind", m.left + m.stuck() == [])
+    check(f"{what}: nothing is complained about", "Killed" not in m.err and "Terminated" not in m.err, m.err)
+
+def this_machine():
+    p = subprocess.run([script], capture_output=True, text=True, timeout=10)
+    parts = re.findall(r"^@(\w+)(.*)\n((?:(?!@).*\n)*)", p.stdout, re.M)
+    names = [n for n, _, _ in parts if n != "battery"]
+    check("here: every section, in order", names == ["conf", "uptime", "stat", "mem", "net", "procs", "df", "temps", "gpu", "end"], names)
+    body = {n: b.splitlines() for n, _, b in reversed(parts)}
+    def disk(row):
+        s = os.statvfs(row.split(None, 4)[4])
+        return row.startswith("/dev/") and s.f_blocks * s.f_frsize != int(row.split()[2])
+    check("here: the disks have their sizes", body["df"] and not any(disk(r) for r in body["df"]), body["df"])
+    def text(path):
+        try:
+            with open(path) as f: return f.read().strip()
+        except OSError: return ""
+    want = [f"{text(os.path.dirname(t) + '/name')}|{text(t[:-5] + 'label')}" for h in sorted(glob.glob("/sys/class/hwmon/hwmon*"))
+            if text(h + "/device/power/runtime_status") not in ("suspended", "suspending") for t in sorted(glob.glob(h + "/temp*_input"))]
+    check("here: the sensors are all there", [r.rsplit("|", 1)[0] for r in body["temps"]] == want, (body["temps"], want))
+    bats = [os.path.basename(b) for b in sorted(glob.glob("/sys/class/power_supply/*")) if text(b + "/type") == "Battery"]
+    check("here: the batteries are all there", [a.strip() for n, a, _ in parts if n == "battery"] == bats, bats)
+
+try:
+    with ThreadPoolExecutor(6) as pool:
+        for job in [pool.submit(f) for f in (awkward, unasked, quiet, bare, diskless, asleep, asleep_sensor, this_machine)] + [
+                pool.submit(hung, *a) for a in (("a hung df", "df", False), ("a df deaf to TERM", "df", True),
+                                                ("a hung nvidia-smi", "nvidia-smi", False), ("an nvidia-smi deaf to TERM", "nvidia-smi", True))]:
+            job.result()
+finally:
+    shutil.rmtree(work)
+sys.exit(bool(failed))

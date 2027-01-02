@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Runs the unit tests, or only the test files named (`tests/run tst_drawer.qml`).
+# Quickshell's own types exist only inside `qs`, so the widget's QML runs here
+# against the stand-ins in tests/stubs. Its layer-shell lines, which QML
+# cannot stand in for, are cut from a throwaway copy.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+copy="$(mktemp -d)"
+trap 'rm -rf "$copy"' EXIT
+cp -r "$root/qml" "$root/tests" "$copy/"
+# they are kept as qmldir.stub, or the Store's check takes them for the widget's own
+find "$copy/tests/stubs" -name qmldir.stub -execdir mv {} qmldir \;
+sed -i -E '/^ *WlrLayershell\.keyboardFocus: !win/,/OnDemand/d; /^ *WlrLayershell\./d; /^import Quickshell.Wayland/d' "$copy"/qml/drawers/*.qml
+export QT_QPA_PLATFORM=offscreen QML_XHR_ALLOW_FILE_READ=1
+status=0
+pids=()
+if [ $# -eq 0 ]; then set -- "$copy"/tests/tst_*.qml; fi
+for t in "$@"; do
+	t="$(basename "$t")"
+	# the drawer's window waits on real timers, so its tests run side by side
+	only=("")
+	[ "$t" != tst_drawer.qml ] || mapfile -t only < <(grep -oP 'function \Ktest_\w+(?<!_data)(?=\()' "$copy/tests/$t" | sed 's/^/Drawer::/')
+	for f in "${only[@]}"; do
+		timeout 60 /usr/lib/qt6/bin/qmltestrunner -import "$copy/tests/stubs" -input "$copy/tests/$t" ${f:+"$f"} &
+		pids+=($!)
+	done
+done
+for p in "${pids[@]}"; do wait "$p" || status=1; done
+exit $status

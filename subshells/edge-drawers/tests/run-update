@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""An update while a note is being typed in an open drawer, in Quickshell itself: the old version
+stops and leaves everything to the new one, keybinds included. Ryoku's shell is
+the stand-in from tests/stubs; the drawing library is the real one."""
+import glob, json, os, re, shutil, subprocess, sys, tempfile
+
+here = os.path.dirname(os.path.abspath(__file__))
+work = tempfile.mkdtemp(prefix="edge-update-", dir=os.path.expanduser("~/.cache"))
+failed = 0
+
+def check(what, ok, more=""):
+    global failed
+    failed += not ok
+    print("PASS" if ok else "FAIL", what, "" if ok else more)
+
+try:
+    os.makedirs(work + "/host"); os.makedirs(work + "/run", 0o700)
+    shutil.copy(here + "/update/shell.qml", work + "/host")
+    shutil.copytree(here + "/stubs/shell", work + "/modules/shell")
+    for f in glob.glob(work + "/modules/shell/**/qmldir.stub", recursive=True): os.rename(f, f[:-5])
+    for v in ("v1", "v2"):
+        shutil.copytree(here + "/../qml", f"{work}/{v}/qml"); shutil.copytree(here + "/../bin", f"{work}/{v}/bin")
+        # there is no layer shell offscreen: the drawers get plain windows
+        shutil.copy(here + "/stubs/Quickshell/PanelWindow.qml", f"{work}/{v}/qml/drawers/PlainPanel.qml")
+        for f in glob.glob(f"{work}/{v}/qml/drawers/*.qml"):
+            q = open(f).read()
+            q = re.sub(r"^ *WlrLayershell\.keyboardFocus: !win.*?OnDemand.*?\n", "", q, flags=re.M | re.S)
+            open(f, "w").write(re.sub(r"^ *WlrLayershell\..*\n", "", q, flags=re.M).replace("\nPanelWindow {", "\nPlainPanel {"))
+    os.makedirs(work + "/config/ryoku/subshells/edge-drawers")
+    json.dump({"layout": {"right": {"anchor": "end", "items": ["notes", "todo"], "separators": [8, 8, 8]}}},
+        open(work + "/config/ryoku/subshells/edge-drawers/settings.json", "w"))
+    # Qt's offscreen screen has no name of its own, and the drawers go by it
+    json.dump({"screens": [{"name": "TEST-1", "x": 0, "y": 0, "width": 1920, "height": 1080, "logicalDpi": 96, "logicalBaseDpi": 96, "dpr": 1}]}, open(work + "/screens.json", "w"))
+    env = {k: v for k, v in os.environ.items() if k not in ("WAYLAND_DISPLAY", "DISPLAY", "HYPRLAND_INSTANCE_SIGNATURE")}
+    env |= {"DIR": work, "HOME": work, "XDG_RUNTIME_DIR": work + "/run", "XDG_CONFIG_HOME": work + "/config", "XDG_STATE_HOME": work + "/state",
+        "XDG_CACHE_HOME": work + "/cache", "QT_QPA_PLATFORM": f"offscreen:configfile={work}/screens.json", "QML_IMPORT_PATH": work + "/modules", "QML2_IMPORT_PATH": work + "/modules"}
+    qs = ["qs", "-p", work + "/host", "--no-color"]
+    log = open(work + "/log", "w+")
+    p = subprocess.Popen(["timeout", "25", *qs], env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+    text = ""
+    while p.poll() is None and "READY" not in text:
+        try: p.wait(0.2)
+        except subprocess.TimeoutExpired: pass
+        text = open(work + "/log").read()
+    said = subprocess.run([*qs, "ipc", "call", "edgeDrawers", "state", "notes"], env=env, capture_output=True, text=True, timeout=10).stdout.strip() if p.poll() is None else ""
+    if p.poll() is None: p.terminate(); p.wait()
+    text = open(work + "/log").read()
+    g = {k: json.loads(v) for k, v in re.findall(r"OUT (\w+)=(.*)", text)}
+    check("the old version stops at once, and stays stopped", g.get("oldStopped") is True and g.get("oldAfter") is False, g)
+    check("the new one has the note as it was typed", g.get("note") == "half a though", g)
+    check("and an edit that was not saved yet", g.get("width") == 500, g)
+    check("and answers the keybinds", said == "closed", said)
+    wrong = [l for l in text.splitlines() if re.search(r"TypeError|ReferenceError|is not a type|refus|already registered", l)]
+    check("nothing is said to be wrong", not wrong, "\n  " + "\n  ".join(wrong[:12]))
+    if failed or "-v" in sys.argv: print(text[-6000:])
+finally:
+    shutil.rmtree(work)
+sys.exit(bool(failed))

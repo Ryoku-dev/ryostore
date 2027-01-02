@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+# Checks the notes' vim keys against vim itself: the same random keys go to both,
+# and the text and cursor must match. `tests/run-vim [how many] [seed]`.
+# A few odd corners differ on purpose: `aw` on a blank line stays in it, and a
+# command that copied nothing keeps the last copy. So up to 2% may differ.
+# Needs vim. It loads no config, and touches no file but its own.
+import json, os, random, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+root = Path(__file__).resolve().parent.parent
+many = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
+seed = int(sys.argv[2]) if len(sys.argv) > 2 else random.randrange(10**6)
+rnd = random.Random(seed)
+vim = shutil.which("vim") or sys.exit("needs vim")
+
+TEXTS = ["one two three\nfour, five\n\n  six (seven eight) nine\nten", "a\nb\nc\nd\ne", "x = \"a b\" + f(c, [d, e]);\n\nend here",
+         "word", "a b  c\n   \nlast. one, two", "- [x] done\n- [ ] to do\n\n# Title"]
+MOVES = ["h", "j", "k", "l", "w", "b", "e", "0", "^", "$", "gg", "G", "2G", "fe", "Fe", "to", "To", ";", ",", "f ", "t,"]
+OBJECTS = ["iw", "aw", 'i"', 'a"', "i(", "a(", "i[", "a["]
+def count(): return rnd.choice(["", "", "", "2", "3"])
+def command():
+    r = rnd.random()
+    if r < .35: return count() + rnd.choice(MOVES)
+    if r < .50: return count() + rnd.choice("dcy") + rnd.choice(["", "", "2"]) + rnd.choice(MOVES)
+    if r < .58: return rnd.choice("dcy") + rnd.choice(OBJECTS)
+    if r < .66: return count() + rnd.choice(["dd", "yy", "cc"])
+    if r < .78: return count() + rnd.choice(["x", "p", "P"])
+    if r < .84: return rnd.choice(["D", "C"])
+    if r < .92: return rnd.choice("iaIAoO") + "new"
+    return rnd.choice("vV") + "".join(rnd.choice(MOVES) for _ in range(rnd.randint(0, 2))) + rnd.choice(["d", "y", "c", "x", "p"])
+def keys():
+    out = []
+    for _ in range(rnd.randint(1, 5)):
+        c = command()
+        # back to normal mode, wherever the command ended
+        out.append(c + "\x1b")
+    return out
+cases = [{"text": rnd.choice(TEXTS), "keys": keys()} for _ in range(many)]
+for c in cases: c["at"] = rnd.randrange(len(c["text"]))
+
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    (tmp / "in.json").write_text(json.dumps(cases))
+    (tmp / "go.vim").write_text(f'''
+set nocompatible encoding=utf-8 nostartofline& startofline selection=inclusive whichwrap= nojoinspaces noautoindent backspace=indent,eol,start cpoptions&vim
+set lazyredraw nottimeout notimeout noruler noshowcmd shortmess+=I
+let g:out = []
+let g:all = json_decode(join(readfile("{tmp}/in.json"), ""))
+func Next()
+  if len(g:out) < len(g:all)
+    let c = g:all[len(g:out)]
+    %delete _
+    call setreg('"', "R", "c")
+    call setline(1, split(c.text, "\\n", 1))
+    call setcharsearch({{"char": ""}})
+    let before = split(strpart(c.text, 0, c.at), "\\n", 1)
+    call cursor(len(before), len(before[-1]) + 1)
+  endif
+endfunc
+func Done()
+  call add(g:out, {{"text": join(getline(1, "$"), "\\n"), "line": line("."), "col": col(".")}})
+  if len(g:out) == len(g:all)
+    call writefile([json_encode(g:out)], "{tmp}/out.json")
+    qa!
+  endif
+endfunc
+''')
+    # typed from a file, as if by hand: what follows a failed command still counts
+    (tmp / "keys").write_text("".join(":call Next()\r" + "".join(c["keys"]) + ":call Done()\r" for c in cases))
+    ran = subprocess.run([vim, "-u", "NONE", "-i", "NONE", "-n", "--not-a-term", "-S", str(tmp / "go.vim"), "-s", str(tmp / "keys")], timeout=50,
+        env=dict(os.environ, TERM="dumb"), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if not (tmp / "out.json").exists(): sys.exit("vim did not finish: " + ran.stderr[-500:])
+    for c, o in zip(cases, json.loads((tmp / "out.json").read_text())):
+        c["want"] = o["text"]
+        c["wantAt"] = sum(len(l) + 1 for l in o["text"].split("\n")[:o["line"] - 1]) + o["col"] - 1
+    shutil.copytree(root / "qml" / "drawers", tmp / "drawers")
+    (tmp / "tests").mkdir()
+    (tmp / "tests/cases.js").write_text(".pragma library\nvar all = " + json.dumps(cases) + ";\n")
+    (tmp / "tests/tst_real.qml").write_text('''
+import QtQuick
+import QtTest
+import "../drawers"
+import "cases.js" as Cases
+Item {
+    width: 400; height: 300
+    TextEdit { id: edit; textFormat: TextEdit.PlainText }
+    Vim { id: vim; edit: edit; on: true; shared: ({ reg: "", line: false, found: null }) }
+    TestCase {
+        name: "RealVim"
+        function test_all() {
+            let bad = 0;
+            for (const c of Cases.all) {
+                vim.shared.reg = "R"; vim.shared.line = false; vim.shared.found = null;
+                edit.text = c.text; vim.mode = "normal"; vim.clear(); vim.go(c.at);
+                for (const k of c.keys.join("")) {
+                    const esc = k === "\\x1b";
+                    if (!vim.key({ key: esc ? Qt.Key_Escape : 0, modifiers: 0, text: k }) && !esc) edit.insert(edit.cursorPosition, k);
+                }
+                if (edit.text !== c.want || vim.spot !== c.wantAt) {
+                    bad++;
+                    const show = (t, at) => JSON.stringify(t.slice(0, at) + "|" + t.slice(at));
+                    console.log("BAD " + show(c.text, c.at) + "  " + c.keys.join("").replace(/\\x1b/g, "<Esc>") + "\\n  vim   " + show(c.want, c.wantAt) + "\\n  notes " + show(edit.text, vim.spot));
+                }
+            }
+            console.log("DONE", Cases.all.length, bad);
+        }
+    }
+}
+''')
+    env = dict(os.environ, QT_QPA_PLATFORM="offscreen", LC_ALL="en_US.UTF-8")
+    got = subprocess.run(["/usr/lib/qt6/bin/qmltestrunner", "-input", str(tmp / "tests/tst_real.qml"), "-maxwarnings", "0"], env=env, timeout=50, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    out = got.stdout + got.stderr
+bad = [p for p in out.split("QDEBUG") if "BAD " in p]
+bad.sort(key=len)
+for p in bad[:25]: print(p[p.index("BAD "):].split("\nPASS")[0].rstrip())
+done = [l for l in out.splitlines() if "DONE" in l]
+if not done: sys.exit(out[-1500:])
+ok = len(bad) <= many * 0.02
+print(f"{'PASS' if ok else 'FAIL'}: {many - len(bad)} of {many} the same as vim, seed {seed}")
+sys.exit(0 if ok else 1)

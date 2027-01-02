@@ -1,0 +1,11 @@
+module Quickshell
+singleton Quickshell 1.0 Quickshell.qml
+PanelWindow 1.0 PanelWindow.qml
+LazyLoader 1.0 LazyLoader.qml
+Region 1.0 Region.qml
+Variants 1.0 Variants.qml
+ExclusionMode 1.0 ExclusionMode.qml
+Intersection 1.0 Intersection.qml
+SystemClock 1.0 SystemClock.qml
+QsMenuButtonType 1.0 QsMenuButtonType.qml
+QsMenuOpener 1.0 QsMenuOpener.qml
