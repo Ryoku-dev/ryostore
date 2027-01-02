@@ -1,0 +1,25 @@
+#:schema https://raw.githubusercontent.com/Ryoku-dev/ryostore/main/schema/item.schema.json
+
+id = "tefuda"
+name = "Tefuda"
+version = "0.1.0"
+summary = "Your wallpapers as a hand of trading cards"
+description = "A wallpaper picker. Press Super+W and your wallpapers rise from the bottom edge as a hand of trading cards, each framed in its own colours. Flick through with the arrows or the wheel and press Enter to use the one in front. It also finds new ones on Wallhaven and adds them to your folder, and lists Wallpaper Engine scenes and videos."
+license = "MIT"
+authors = ["Dani"]
+tags = ["wallpaper", "picker", "cards"]
+origin = "ryoku-original"
+repo = "https://github.com/DaniForte14/ryoku-other-tefuda"
+ryoku = "2.1"
+preview = "preview.webp"
+screenshots = ["screenshots/material-light.webp", "screenshots/adwaita-dark.webp", "screenshots/fluent-light.webp", "screenshots/wallhaven.webp"]
+
+[access]
+network = "Searches wallhaven.cc and downloads from it, only after you open the Wallhaven search."
+files = "Reads your wallpaper folder and Wallpaper Engine library, and saves the Wallhaven images you choose in that folder."
+commands = "Runs its own helper, which makes the card pictures with ImageMagick, and ryogami to set the wallpaper."
+cache = "Keeps card pictures and their colours in ~/.cache/ryoku/tefuda."
+
+[shell]
+componentsOnly = true
+shared = ["bin/tefuda"]

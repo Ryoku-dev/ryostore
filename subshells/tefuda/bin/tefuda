@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Tefuda's helper: turns the wallpaper folder into cards.
+
+  tefuda list [OUTPUT]       cards as JSON; missing thumbnails are made in the background
+  tefuda prepare             makes the missing thumbnails and palettes
+  tefuda search PAGE [TEXT]  one page of Wallhaven results as cards (SFW, no account)
+  tefuda download URL        saves a Wallhaven image in the wallpaper folder, prints its path
+
+Writes to ~/.cache/ryoku/tefuda, and to the wallpaper folder only on download.
+"""
+import colorsys
+import fcntl
+import hashlib
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+
+HOME = pathlib.Path.home()
+CONFIG = pathlib.Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
+CACHE_HOME = pathlib.Path(os.environ.get("XDG_CACHE_HOME") or HOME / ".cache")
+CACHE = CACHE_HOME / "ryoku/tefuda"
+IMAGES = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".avif", ".jxl"}
+WORKSHOP = [HOME / ".local/share/Steam/steamapps/workshop/content/431960",
+            HOME / ".steam/steam/steamapps/workshop/content/431960"]
+DOWNLOAD = re.compile(r"https://w\.wallhaven\.cc/full/[a-z0-9]{2}/(wallhaven-[a-z0-9]+\.(?:jpg|jpeg|png|webp))")
+AGENT = {"User-Agent": "tefuda/0.1"}
+FALLBACK = ["#6b7280"]
+
+
+def read_json(path):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def folder():
+    chosen = (read_json(CONFIG / "ryoku/ryogami.json").get("paths") or {}).get("wallpaper")
+    return pathlib.Path(os.path.expanduser(chosen or "~/Pictures/Wallpapers"))
+
+
+def title(path):
+    name = re.sub(r"[_\-\s]+", " ", path.stem).strip()
+    return name[:1].upper() + name[1:] if name else path.name
+
+
+def wallpapers():
+    """(wallpaper, picture for the card, name, kind) for everything Ryogami can set."""
+    base, found = folder(), []
+    if base.is_dir():
+        files = (p for p in base.iterdir() if p.suffix.lower() in IMAGES and p.is_file())
+        found = [(p, p, title(p), "image") for p in sorted(files, key=lambda p: p.name.lower())]
+    engine, seen = [], set()
+    for base in WORKSHOP:
+        if not base.is_dir() or base.resolve() in seen:
+            continue
+        seen.add(base.resolve())
+        for item in base.iterdir():
+            project = read_json(item / "project.json")
+            kind = str(project.get("type", "")).lower()
+            preview = item / str(project.get("preview") or "missing")
+            if kind in ("scene", "video") and preview.is_file():
+                engine.append((item, preview, " ".join(str(project.get("title") or item.name).split()), kind))
+    return found + sorted(engine, key=lambda e: e[2].lower())
+
+
+def cached(picture):
+    stat = picture.stat()
+    key = hashlib.sha1(f"{picture}:{stat.st_mtime_ns}:{stat.st_size}".encode()).hexdigest()[:16]
+    return CACHE / f"{key}.jpg", CACHE / f"{key}.json"
+
+
+def current(output):
+    shown = read_json(CACHE_HOME / "ryogami/outputs.json")
+    entry = shown.get(output) or shown.get("*") or next(iter(shown.values()), {})
+    return os.path.expanduser(entry.get("path", "")) if isinstance(entry, dict) else ""
+
+
+def vividness(colour):
+    r, g, b = (int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    _, light, saturation = colorsys.rgb_to_hls(r, g, b)
+    return max(saturation * (1 - abs(light - 0.5) * 1.6), 0.02)
+
+
+def palette(thumb):
+    """Main colours, the liveliest common one first: it frames the card."""
+    text = subprocess.run(["magick", str(thumb), "-resize", "80x80", "-colors", "8", "-format", "%c",
+                           "histogram:info:-"], capture_output=True, text=True, timeout=30).stdout
+    counts = sorted(((int(n), c) for n, c in re.findall(r"^\s*(\d+):.*?(#[0-9A-Fa-f]{6})", text, re.M)), reverse=True)
+    if not counts:
+        return FALLBACK
+    lead = max(counts, key=lambda c: vividness(c[1]) ** 1.5 * c[0] ** 0.4)
+    return [lead[1]] + [c for _, c in counts if c != lead[1]][:4]
+
+
+def prepare_one(picture):
+    thumb, meta = cached(picture)
+    if thumb.exists() and meta.exists():
+        return
+    CACHE.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["magick", f"{picture}[0]", "-thumbnail", "640x", "-quality", "86", str(thumb)],
+                   capture_output=True, timeout=60)
+    size = subprocess.run(["magick", "identify", "-format", "%w %h", f"{picture}[0]"],
+                          capture_output=True, text=True, timeout=30).stdout.split()
+    width, height = (int(n) for n in size[:2]) if len(size) > 1 else (0, 0)
+    colours = palette(thumb) if thumb.exists() else FALLBACK
+    meta.write_text(json.dumps({"colors": colours, "width": width, "height": height}))
+
+
+def list_cards(output):
+    cards, missing = [], 0
+    for path, picture, name, kind in wallpapers():
+        try:
+            thumb, meta = cached(picture)
+        except OSError:
+            continue  # gone since the folder was read
+        data = read_json(meta)
+        missing += not data
+        cards.append({"path": str(path), "name": name, "kind": kind,
+                      "thumb": thumb.as_uri() if data and thumb.exists() else "",
+                      "colors": data.get("colors", FALLBACK),
+                      "width": data.get("width", 0), "height": data.get("height", 0)})
+    if missing:
+        subprocess.Popen([sys.argv[0], "prepare"], start_new_session=True,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return {"current": current(output), "missing": missing, "cards": cards}
+
+
+def prepare():
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with open(CACHE / "prepare.lock", "w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return  # another run is at it
+        for _, picture, _, _ in wallpapers():
+            try:
+                prepare_one(picture)
+            except (OSError, subprocess.SubprocessError) as error:
+                print(f"{picture}: {error}", file=sys.stderr)
+
+
+def fetch(url, timeout):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=timeout)
+
+
+def results(data, owned):
+    """Cards for a page of results; owned has file names without extension, as Ryogami may convert a file."""
+    cards = []
+    for entry in data.get("data") or []:
+        found = DOWNLOAD.fullmatch(str(entry.get("path")))
+        if not found:
+            continue
+        colours = [c for c in entry.get("colors") or [] if re.fullmatch(r"#[0-9a-fA-F]{6}", str(c))]
+        colours.sort(key=vividness, reverse=True)
+        cards.append({"path": entry["path"], "name": "Wallhaven " + str(entry.get("id", "")), "kind": "wallhaven",
+                      "thumb": (entry.get("thumbs") or {}).get("large", ""), "colors": colours or FALLBACK,
+                      "width": int(entry.get("dimension_x") or 0), "height": int(entry.get("dimension_y") or 0),
+                      "owned": pathlib.Path(found[1]).stem in owned})
+    return {"cards": cards, "pages": (data.get("meta") or {}).get("last_page", 1)}
+
+
+def search(page, text):
+    query = {"categories": "111", "purity": "100", "page": page, "sorting": "toplist", "topRange": "1M"}
+    if text.strip():
+        query.update(q=text.strip(), sorting="relevance")
+    with fetch("https://wallhaven.cc/api/v1/search?" + urllib.parse.urlencode(query), 20) as reply:
+        data = json.load(reply)
+    base = folder()
+    return results(data, {p.stem for p in base.iterdir()} if base.is_dir() else set())
+
+
+def download(url):
+    found = DOWNLOAD.fullmatch(url)
+    if not found:
+        sys.exit("not a Wallhaven image")
+    target = folder() / found[1]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    mine = next((p for p in target.parent.iterdir() if p.stem == target.stem and p.suffix in IMAGES), None)
+    if mine:
+        target = mine
+    else:
+        part = target.with_name(target.name + ".part")
+        try:
+            with fetch(url, 120) as reply, open(part, "wb") as out:
+                while chunk := reply.read(1 << 16):
+                    out.write(chunk)
+            part.rename(target)
+        finally:
+            part.unlink(missing_ok=True)
+    prepare_one(target)
+    return str(target)
+
+
+def main(args):
+    match args:
+        case ["list", *output]:
+            print(json.dumps(list_cards(output[0] if output else "")))
+        case ["prepare"]:
+            prepare()
+        case ["search", page, *text]:
+            print(json.dumps(search(max(1, int(page)), " ".join(text))))
+        case ["download", url]:
+            print(download(url))
+        case _:
+            sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
