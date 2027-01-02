@@ -1327,6 +1327,70 @@
     },
     {
       "accent": "#7aa2f7",
+      "author": "Braine-Ded",
+      "description": "Slide-out drawers on the edges of your screen, over any window: a todo list, a system monitor, a calendar with events, notes, and the system tray. Push the pointer against a strip to peek, click to stay, or use a key. One hidden tile on the desktop holds the switches and where each drawer sits.\n\nWhat it touches\nRuns other programs: Reads /proc, /sys, df and nvidia-smi for the system drawer, makes and renames the folders and files of your notes and tasks, and moves deleted notes to the trash with gio. If you set a command for the tile, a click runs it.\nYour files: Keeps tasks, events and notes in its own folder, or in a folder you choose. Shows an image you choose on the tile.\nNotifications: Sends one if a drawer or its settings cannot be loaded.",
+      "id": "edge-drawers",
+      "license": "MIT",
+      "manifest": "manifest.json",
+      "manifestSha256": "31af3701e33cb8b9091844c7a34ad5daa409b345038ad9f56315e2103ca5e889",
+      "metadata": {
+        "componentsOnly": true
+      },
+      "name": "Edge Drawers",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "desktop": {
+          "bytes": 1940346,
+          "files": 174,
+          "name": "Edge Drawers"
+        },
+        "desktopWidgets/edge-drawers": {
+          "bytes": 458006,
+          "files": 87,
+          "name": "Edge Drawers"
+        }
+      },
+      "path": "subshells/edge-drawers",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "edge-drawers"
+        ]
+      },
+      "screenshots": [
+        "screenshots/system-todo.webp",
+        "screenshots/drawers-original.webp",
+        "screenshots/strips-outline.webp",
+        "screenshots/arrange.webp",
+        "screenshots/settings.webp"
+      ],
+      "summary": "Slide-out drawers on the edges of your screen: todo, system, calendar, notes and tray",
+      "surface": "#101010",
+      "tags": [
+        "widget",
+        "drawers",
+        "todo",
+        "calendar",
+        "notes",
+        "system-monitor",
+        "tray"
+      ],
+      "upstream": "https://github.com/Braine-Ded/ryoku-widget-edge-drawers",
+      "version": "1.1.0",
+      "widgets": {
+        "edge-drawers": [
+          {
+            "icon": "side_navigation",
+            "id": "drawers",
+            "label": "Edge drawers"
+          }
+        ]
+      },
+      "windowManager": "hyprland"
+    },
+    {
+      "accent": "#7aa2f7",
       "author": "pc trade and end4-pC contributors, end-4 and illogical-impulse contributors",
       "description": "A faithful port of end-4-PC by pc trade, the maintained fork of end-4's illogical-impulse. Its bar, dock, overview search, clipboard, session menu, wallpaper selector, sidebar, notifications, OSD, polkit prompt, lock screen and desktop widgets are each selectable on their own; the complete subshell adds the left sidebar, overlay widgets, media controls, on-screen keyboard and its settings window.\n\nPorted by the Ryoku team.",
       "id": "end-4-pc",

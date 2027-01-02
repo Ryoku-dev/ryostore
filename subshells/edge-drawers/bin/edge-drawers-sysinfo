@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# One snapshot of the machine for the system drawer, as tagged sections that
+# qml/drawers/sysinfo.js parses. Reads /proc and /sys; runs df, and nvidia-smi only
+# when the NVIDIA GPU is already awake, so a sleeping GPU stays asleep. It runs
+# every second, so bash reads the small files itself, and a program that hangs
+# is ended rather than waited for.
+export LC_ALL=C
+
+# the first line of a file, in $got; empty when it is missing or cannot be
+# read. `read` fails on a line with no newline too, but still fills $got.
+get() { got=""; { IFS= read -r got < "$1"; } 2> /dev/null; }
+# is the device in this folder asleep, or going to sleep? Its state is left in
+# $got. "unsupported" means no runtime power management, so it is always on.
+asleep() { get "$1/power/runtime_status"; [ "$got" = suspended ] || [ "$got" = suspending ]; }
+
+echo "@conf $(getconf CLK_TCK) $(getconf _NPROCESSORS_ONLN) $(getconf PAGESIZE)"
+read -r up _ < /proc/uptime
+echo "@uptime $up"
+echo "@stat"
+get /proc/stat
+echo "$got"
+echo "@mem"
+while IFS= read -r line; do
+    case "$line" in MemTotal:* | MemAvailable:*) echo "$line" ;; esac
+done < /proc/meminfo
+echo "@net"
+for i in /sys/class/net/*; do
+    [ -e "$i/device" ] || continue          # physical interfaces only
+    get "$i/statistics/rx_bytes"; rx=$got
+    get "$i/statistics/tx_bytes"
+    echo "${i##*/} $rx $got"
+done
+echo "@procs"
+cat /proc/[0-9]*/stat 2>/dev/null           # hundreds of files: one cat is quickest
+echo
+# Only what is mounted from a device: a network drive that does not answer would
+# hang df. (df -l takes a bcachefs of two devices for a network drive.) When df is
+# ended for taking too long there is no @df at all, which says "not known" rather
+# than "no disks". It takes a few milliseconds when all is well.
+mounts=()
+while read -r dev at _; do
+    # a space is \040 there, and printf wants \0040
+    case "$dev" in /dev/*) printf -v at %b "${at//\\/\\0}"; mounts+=("$at") ;; esac
+done < /proc/self/mounts
+if [ ${#mounts[@]} = 0 ]; then echo "@df"; else
+    disks=$(timeout -k 0.1 0.3 df -B1 --output=source,fstype,size,used,target -- "${mounts[@]}" 2>/dev/null)
+    [ -z "$disks" ] || printf '@df\n%s\n' "${disks#*$'\n'}"
+fi
+for b in /sys/class/power_supply/*; do
+    get "$b/type"
+    [ "$got" = Battery ] || continue
+    echo "@battery ${b##*/}"
+    mapfile -t lines 2>/dev/null < "$b/uevent" && printf '%s\n' "${lines[@]}"
+done
+echo "@temps"
+for h in /sys/class/hwmon/hwmon*; do
+    asleep "$h/device" && continue          # reading a GPU's sensor can wake it
+    get "$h/name"; n=$got
+    for t in "$h"/temp*_input; do
+        [ -r "$t" ] || continue
+        get "${t%_input}_label"; label=$got
+        get "$t"
+        echo "$n|$label|$got"
+    done
+done
+echo "@gpu"
+for d in /sys/bus/pci/devices/*; do
+    get "$d/class"
+    case "$got" in 0x0300* | 0x0302*) ;; *) continue ;; esac
+    get "$d/vendor"
+    case "$got" in
+    0x10de)
+        line=""
+        # it can need a second or more when nothing else is using the GPU
+        if ! asleep "$d" && command -v nvidia-smi > /dev/null; then
+            line=$(timeout -k 0.2 2 nvidia-smi --id="${d##*/}" --query-gpu=utilization.gpu,temperature.gpu \
+                --format=csv,noheader,nounits 2>/dev/null)
+        fi
+        echo "nvidia|${got:-unknown}|${line%%$'\n'*}" ;;
+    0x1002)
+        # only a GPU that reports usage gets a row; a sleeping one is not read
+        [ -r "$d/gpu_busy_percent" ] || continue
+        if asleep "$d"; then echo "amd|$got|"; continue; fi
+        s=${got:-active} temp=""
+        for t in "$d"/hwmon/hwmon*/temp1_input; do
+            get "$t"
+            [ -z "$got" ] || { temp=$((got / 1000)); break; }
+        done
+        get "$d/gpu_busy_percent"
+        echo "amd|$s|$got, $temp" ;;
+    esac
+done
+echo "@end"

@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+""".github/carry-over on made-up folders."""
+import json, os, subprocess, sys, tempfile
+here = os.path.dirname(os.path.abspath(__file__))
+failed = 0
+def check(what, ok, more=""):
+    global failed
+    failed += not ok
+    print("PASS" if ok else "FAIL", what, "" if ok else more)
+def put(path, v):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f: f.write(v if isinstance(v, str) else json.dumps(v))
+def get(path):
+    with open(path) as f: return json.load(f)
+def tree(d): return {os.path.relpath(os.path.join(a, f), d): (os.readlink(os.path.join(a, f)) if os.path.islink(os.path.join(a, f)) else open(os.path.join(a, f)).read()) for a, _, fs in os.walk(d) for f in fs}
+
+with tempfile.TemporaryDirectory() as w:
+    c, s = w + "/config/ryoku", w + "/state/ryoku"
+    old, new = s + "/plugins/edge-drawers", s + "/subshells/edge-drawers"
+    def run(*a):
+        r = subprocess.run([here + "/../.github/carry-over", *a], env={**os.environ, "HOME": w, "XDG_CONFIG_HOME": w + "/config", "XDG_STATE_HOME": w + "/state"}, capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+    check("without a plugin it does nothing", run()[0] == 1 and not os.path.exists(new))
+    plug = {"edge-drawers": {"enabled": True, "settings": {"arrangeNow": False, "stripStyle": "line", "layout": {"left": 1}, "notes": {"folder": old + "/notes/x"}, "todo": {"folder": "~/Sync"}}}, "other": 1}
+    put(c + "/plugins.json", plug)
+    put(old + "/todos.json", '[{"id":"a","text":"é","odd":1}]')
+    put(old + "/notes.json", {"tabs": [{"uid": "u", "path": old + "/notes/Home/a.md"}, {"uid": "v", "path": "/else/b.md"}], "folder": old + "/notes", "outside": ["/else/b.md"]})
+    put(old + "/notes/Home/a.md", "see " + old + "/notes\n"); put(old + "/drafts/u.json", {"path": old + "/notes/Home/a.md", "text": old + "/typed"})
+    put(w + "/real.md", "linked"); os.symlink(w + "/real.md", old + "/notes/l.md"); os.makedirs(old + "/notes/Empty")
+    was = tree(old)
+    check("not while the plugin is on", run()[0] == 1 and not os.path.exists(new))
+    plug["edge-drawers"]["enabled"] = False; put(c + "/plugins.json", plug)
+    put(c + "/subshells/edge-drawers/settings.json", {"stripStyle": "tab", "tile": {"shape": "Heart"}})
+    code, said = run()
+    check("copies", code == 0, said)
+    got = tree(new)
+    check("tasks are the same to the letter", got["todos.json"] == was["todos.json"])
+    n = get(new + "/notes.json")
+    check("open notes point to their copies", [t["path"] for t in n["tabs"]] == [new + "/notes/Home/a.md", "/else/b.md"] and n["folder"] == new + "/notes", n)
+    d = get(new + "/drafts/u.json")
+    check("a draft goes with its note, its words as they were", d == {"path": new + "/notes/Home/a.md", "text": old + "/typed"}, d)
+    check("a note's words stay", got["notes/Home/a.md"] == was["notes/Home/a.md"])
+    check("a link stays a link, an empty category stays", os.path.islink(new + "/notes/l.md") and os.path.isdir(new + "/notes/Empty"))
+    check("settings are the plugin's, the tile's stay", get(c + "/subshells/edge-drawers/settings.json") == {"stripStyle": "line", "layout": {"left": 1}, "notes": {"folder": new + "/notes/x"}, "todo": {"folder": "~/Sync"}, "tile": {"shape": "Heart"}})
+    check("the plugin's files are untouched", tree(old) == was and get(c + "/plugins.json") == plug)
+    put(new + "/todos.json", "[1]"); kept = tree(new)
+    check("never over what is there", run()[0] == 1 and tree(new) == kept)
+    code, said = run("--replace")
+    check("unless asked, and then it is in the backup", code == 0 and tree(new) == got and tree(said.split("sides: ")[-1].strip() + "/widget") == kept, said)
+    put(old + "/notes.json", "{half"); now = tree(new)
+    check("a damaged file changes nothing", run("--replace")[0] != 0 and tree(new) == now)
+sys.exit(failed > 0)
